@@ -41,10 +41,11 @@
 # « aux mêmes dates et dans les mêmes conditions que celles prévues pour les
 # pensions de vieillesse par l'article L. 161-23-1 ») ; depuis, au 1er janvier,
 # « d'un taux au moins égal à l'évolution, depuis le 1er janvier précédent, du
-# salaire minimum de croissance » (L. 351-10) — coefficients 1,0337, 1,0197 et
-# 1,0118 de 2024 à 2026 (circulaires Cnav 2024/3, 2025/8 et 2025/33) ; le
-# plafond, « aux mêmes dates et dans les mêmes proportions que le salaire
-# minimum de croissance » (D. 173-21-0-0-1), jusqu'au 1er juin 2026.
+# salaire minimum de croissance » (L. 351-10) — coefficients 1,0337, 1,0197,
+# 1,0118 et 1,0408 de 2024 à 2027 (circulaires Cnav 2024/3, 2025/8, 2025/33 et
+# 2026/43) ; le plafond, « aux mêmes dates et dans les mêmes proportions que le
+# salaire minimum de croissance » (D. 173-21-0-0-1), jusqu'au relèvement du 1er
+# décembre 2026 (circulaire 2026/38), que le 1er janvier 2027 garde.
 #
 # Montants EN EUROS PAR AN : les francs d'avant 2002 convertis à 6,55957, le
 # plafond, publié au mois, multiplié par douze.
@@ -106,6 +107,7 @@ montant_base,2023-09-01,8509.610000,certifiee
 montant_base,2024-01-01,8796.380000,haute
 montant_base,2025-01-01,8969.660000,haute
 montant_base,2026-01-01,9075.500000,haute
+montant_base,2027-01-01,9445.780000,haute
 montant_majore,2004-01-01,6706.390000,certifiee
 montant_majore,2005-01-01,6840.510000,haute
 montant_majore,2006-01-01,7172.540000,certifiee
@@ -129,6 +131,7 @@ montant_majore,2023-09-01,10170.860000,certifiee
 montant_majore,2024-01-01,10513.610000,haute
 montant_majore,2025-01-01,10720.720000,haute
 montant_majore,2026-01-01,10847.220000,haute
+montant_majore,2027-01-01,11289.780000,haute
 plafond_ecretement,2012-01-01,12060.000000,certifiee
 plafond_ecretement,2012-07-01,12301.200000,haute
 plafond_ecretement,2013-01-01,12338.040000,haute
@@ -153,3 +156,5 @@ plafond_ecretement,2024-11-01,16733.280000,haute
 plafond_ecretement,2025-01-01,16733.280000,haute
 plafond_ecretement,2026-01-01,16930.680000,haute
 plafond_ecretement,2026-06-01,17338.680000,haute
+plafond_ecretement,2026-12-01,17616.000000,haute
+plafond_ecretement,2027-01-01,17616.000000,haute

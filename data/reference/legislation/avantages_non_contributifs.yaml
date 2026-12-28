@@ -476,6 +476,10 @@ avantages:
     regimes: fonction publique, régimes spéciaux
     etat_modele: chiffre
     ligne_cascade: minimum_garanti
+    sans_chiffre: >-
+      La ligne reste vide quand aucune carrière de fonctionnaire de la grille du coût
+      n'a sa pension sous le minimum : il relève les petits traitements et les
+      carrières courtes, que les cas types de ces régimes dépassent.
     cout:
       mesurable_par: modele
       source_id: sre_minimum_garanti

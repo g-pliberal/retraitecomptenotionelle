@@ -33,7 +33,12 @@ de soixante-deux ans et neuf mois.
 
 from __future__ import annotations
 
+import csv
 import json
+import re
+import shutil
+import sqlite3
+import subprocess
 
 import pytest
 
@@ -266,6 +271,96 @@ def test_celui_des_policiers_n_y_entre_pas(simulateur):
     pension = pensions["fonction_publique_etat"]
     assert "× 96/150" in pension.detail
     assert pension.montant == pytest.approx(0.80 * reference, abs=0.02)
+
+
+# -- l'indice majoré du minimum garanti d'avant 2004 --------------------------
+
+def _lignes(serie: str) -> list[dict]:
+    chemin = RACINE_DONNEES / "reference" / "legislation" / f"{serie}.csv"
+    with chemin.open(encoding="utf-8", newline="") as flux:
+        return list(csv.DictReader(ligne for ligne in flux if not ligne.startswith("#")))
+
+
+def _redactions(serie: str):
+    """Les lignes de la série qui nomment la rédaction LEGI où elles se relisent."""
+    return pytest.mark.parametrize(
+        "ligne", [ligne for ligne in _lignes(serie) if ligne["legi"]],
+        ids=lambda ligne: f"{ligne['date_effet']}{'-bas' * bool(ligne.get('indice_maximum'))}")
+
+
+def _texte(identifiant: str) -> str:
+    base = RACINE_DONNEES / "brut" / "dila" / "legi.sqlite"
+    if not base.exists():
+        pytest.skip("l'index LEGI n'est pas récupéré (dila_index.py legi --recuperer)")
+    with sqlite3.connect(f"file:{base}?mode=ro", uri=True) as connexion:
+        lu = connexion.execute("select texte from doc where id = ?", (identifiant,)).fetchone()
+    assert lu is not None, identifiant
+    return " ".join(lu[0].split())
+
+
+def test_l_indice_du_minimum_garanti_d_avant_2004_est_celui_du_decret_85_1148():
+    """« Au traitement brut afférent à l'indice 100 » (L. 17, LEGIARTI000006362711) : de 194
+    à 216 selon la date, par le second alinéa de l'article 7 du décret n° 85-1148. Le modèle
+    servait 216 depuis 1976. Les attendus sont dans l'essai du portage."""
+    if shutil.which("node") is None:
+        pytest.skip("node absent : le portage n'est pas vérifiable ici")
+    execution = subprocess.run(
+        ["node", "--test", "tests/js/indice-100-du-minimum-garanti.test.js"],
+        cwd=RACINE_DONNEES.parent, capture_output=True, text=True, encoding="utf-8",
+        check=False)
+    assert execution.returncode == 0, execution.stdout[-6000:] + execution.stderr[-2000:]
+
+
+@_redactions("indice_100_minimum_garanti")
+def test_chaque_indice_du_minimum_se_relit_dans_sa_redaction_de_l_article_7(ligne):
+    """Le second alinéa de chaque rédaction, dans l'index LEGI quand il est là : il déroge
+    au premier pour L. 17, et nomme l'indice majoré que la série porte."""
+    derogation = _texte(ligne["legi"]).split("Par dérogation à l'alinéa précédent")[1]
+    assert derogation.startswith(
+        ", ce même traitement est constitué par le traitement afférent à l'indice majoré "
+        f"{ligne['indice_majore']} (indice brut "), ligne
+    assert "Application des articles L. 17, L. 22, L. 28," in derogation, ligne
+
+
+MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre",
+        "octobre", "novembre", "décembre")
+
+
+@_redactions("point_indice_releves")
+def test_chaque_valeur_du_point_se_relit_dans_sa_redaction_de_l_article_3(ligne):
+    """« La valeur annuelle du traitement […] afférents à l'indice 100 majoré […] est fixée
+    à 31 799 F à compter du 1er mars 1995 » (décret n° 85-1148, article 3). Les trois
+    premières rédactions n'écrivent pas la date ; celles de 1994 fixent, au second alinéa,
+    une valeur plus haute aux indices de 275 et moins."""
+    texte = re.sub(r"(?<=\d) (?=\d{3}\b)", "", _texte(ligne["legi"]))
+    general, _, derogation = texte.partition("Par dérogation à l'alinéa précédent")
+    annee, mois = map(int, ligne["date_effet"].split("-")[:2])
+    attendu = ligne["valeur"].replace(".", ",") + (" F" if ligne["unite"] == "F" else " Euros")
+    if annee > 1987:
+        attendu += f" à compter du 1er {MOIS[mois - 1]} {annee}"
+    if ligne["indice_maximum"]:
+        assert f"inférieur ou égal à {ligne['indice_maximum']}" in derogation, ligne
+        assert attendu in derogation, ligne
+    else:
+        assert "à l'indice 100 majoré" in general, ligne
+        assert attendu in general, ligne
+
+
+@pytest.mark.parametrize("annee", range(1976, 2004))
+def test_le_point_de_chaque_date_est_au_1er_janvier_celui_de_la_serie_annuelle(annee):
+    """Deux séries, une même valeur chaque 1er janvier ; en 1994, où l'article 3 en fixe
+    deux, la série annuelle porte leur moyenne."""
+    en_vigueur: dict[str, tuple[str, float]] = {}
+    for ligne in _lignes("point_indice_releves"):
+        if ligne["date_effet"] <= f"{annee}-01-01":
+            francs = float(ligne["valeur"]) * (1 if ligne["unite"] == "F" else 6.55957)
+            en_vigueur[ligne["indice_maximum"]] = (ligne["date_effet"], francs)
+    derniere = max(date for date, _ in en_vigueur.values())
+    valeurs = [francs for date, francs in en_vigueur.values() if date == derniere]
+    assert len(valeurs) == (2 if annee == 1994 else 1)
+    annuelle = {ligne["annee"]: float(ligne["valeur"])
+                for ligne in _lignes("point_indice_fonction_publique")}[str(annee)]
+    assert sum(valeurs) / len(valeurs) == pytest.approx(annuelle * 655.957, rel=1e-5)
 
 
 # -- la surcote de l'emploi classé -------------------------------------------

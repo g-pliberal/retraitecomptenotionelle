@@ -1457,8 +1457,28 @@ export class MinimumGaranti {
     this._anneesMontants = Object.keys(this._montants).map(Number).sort((a, b) => a - b);
     // L'indice majoré dont le traitement est celui de l'indice 100 (article 7
     // du décret n° 85-1148), par date d'effet : [année, mois, jour, indice,
-    // fiabilité], dans l'ordre.
+    // fiabilité], dans l'ordre ; le premier alinéa, puis le second, par
+    // dérogation pour le minimum garanti, jusqu'en 2003.
     this._indice100 = contenu.indice_100 ?? [];
+    this._indice100DuMinimum = contenu.indice_100_du_minimum ?? [];
+    // Le point à chaque relèvement, de 1976 à 2003 : [année, mois, jour, euros par an, plus
+    // haut indice qu'il paie ou null, fiabilité].
+    this._pointReleves = contenu.point_releves ?? [];
+  }
+
+  /**
+   * L'indice majoré et la fiabilité d'une série de l'article 7 le premier jour
+   * de `mois`, ou `null` avant sa première date.
+   */
+  static _indiceAuPremier(serie, annee, mois) {
+    let applicable = null;
+    for (const [debutAnnee, debutMois, debutJour, indice, fiabilite] of serie) {
+      if (debutAnnee < annee || (debutAnnee === annee
+          && (debutMois < mois || (debutMois === mois && debutJour <= 1)))) {
+        applicable = [indice, fiabilite];
+      }
+    }
+    return applicable;
   }
 
   /**
@@ -1470,13 +1490,7 @@ export class MinimumGaranti {
    * sans point. Voir le Python.
    */
   traitementDeLIndice100(annee, mois) {
-    let applicable = null;
-    for (const [debutAnnee, debutMois, debutJour, indice, fiabilite] of this._indice100) {
-      if (debutAnnee < annee || (debutAnnee === annee
-          && (debutMois < mois || (debutMois === mois && debutJour <= 1)))) {
-        applicable = [indice, fiabilite];
-      }
-    }
+    const applicable = MinimumGaranti._indiceAuPremier(this._indice100, annee, mois);
     const point = this._pointIndice(annee);
     if (applicable === null || point === null) {
       return null;
@@ -1518,6 +1532,18 @@ export class MinimumGaranti {
     return this._point[String(Math.max(...annees))];
   }
 
+  /**
+   * Le traitement annuel d'un point pour cet indice majoré au premier jour de `mois`, de
+   * 1976 à 2003, et sa fiabilité, ou `null`. En 1994, l'article 3 du décret n° 85-1148 en
+   * fixe un plus haut jusqu'à l'indice majoré 275.
+   */
+  _pointAuPremier(annee, mois, indice) {
+    const ouvert = ([a, m, j, , maximum]) => (a < annee || (a === annee
+      && (m < mois || (m === mois && j <= 1)))) && (maximum === null || indice <= maximum);
+    const applicable = this._pointReleves.findLast(ouvert);
+    return applicable === undefined ? null : [applicable[3], applicable[5]];
+  }
+
   /** L'année où commence la série du point. */
   get premiereAnneeDuPoint() {
     return Math.min(...Object.keys(this._point).map(Number));
@@ -1545,8 +1571,9 @@ export class MinimumGaranti {
    * revalorisée comme les pensions civiles jusqu'à la date d'effet, depuis le
    * montant publié le plus récent ; au-delà de la dernière revalorisation
    * connue, sur les prix. Avant 2004, le gel n'existe pas et c'est le
-   * traitement de l'indice majoré de l'année, au point d'indice de cette
-   * année-là. Voir `reference` du Python.
+   * traitement de l'indice 100, celui de l'indice majoré que le second alinéa
+   * de l'article 7 du décret n° 85-1148 donne à ce jour, au point de ce jour.
+   * Voir `reference` du Python.
    */
   reference(anneeLiquidation, mois = 1) {
     const bareme = this.bareme(anneeLiquidation);
@@ -1558,11 +1585,19 @@ export class MinimumGaranti {
 
     if (anneeLiquidation <= MinimumGaranti.ANNEE_GEL
         && this._montants[String(anneeLiquidation)] === undefined) {
-      const point = this._pointIndice(anneeLiquidation);
+      const applicable = anneeLiquidation < MinimumGaranti.ANNEE_GEL
+        ? MinimumGaranti._indiceAuPremier(this._indice100DuMinimum, anneeLiquidation, mois)
+        : [indice, fiabiliteBareme];
+      let point = null;
+      if (applicable !== null) {
+        point = anneeLiquidation < MinimumGaranti.ANNEE_GEL
+          ? this._pointAuPremier(anneeLiquidation, mois, applicable[0])
+          : this._pointIndice(anneeLiquidation);
+      }
       if (point === null) {
         return null;
       }
-      return [indice * point[0], Math.min(fiabiliteBareme, point[1])];
+      return [applicable[0] * point[0], Math.min(fiabiliteBareme, applicable[1], point[1])];
     }
 
     if (this._anneesMontants.length === 0) {
@@ -1611,18 +1646,22 @@ export class MinimumGaranti {
   }
 
   /**
-   * Ce que vaut un indice majoré l'année demandée, revalorisé comme la
+   * Ce que vaut un indice majoré au premier jour de `mois`, revalorisé comme la
    * référence du minimum garanti depuis le 1er janvier 2004 : la rente viagère
-   * d'invalidité lit l'indice 681 (L. 28). Voir `valeur_d_un_indice` du Python.
+   * d'invalidité lit l'indice 681 (L. 28). Avant, elle lisait « le triple du
+   * traitement brut afférent à l'indice 100 » : la même part, trois fois, de la
+   * référence d'alors. Voir `valeur_d_un_indice` du Python.
    */
-  valeurDUnIndice(indice, annee) {
-    const reference = this.reference(annee);
+  valeurDUnIndice(indice, annee, mois = 1) {
+    const reference = this.reference(annee, mois);
     const bareme = this.bareme(annee);
     if (reference === null || reference === undefined || bareme === null
         || bareme === undefined) {
       return null;
     }
-    return [reference[0] * indice / bareme[0], reference[1]];
+    const entier = annee < MinimumGaranti.ANNEE_GEL ? MinimumGaranti.INDICE_REFERENCE
+      : bareme[0];
+    return [reference[0] * indice / entier, reference[1]];
   }
 
   /**

@@ -966,13 +966,12 @@ def test_la_rente_viagere_d_invalidite_et_le_plafond_du_traitement(saisies):
 
 
 def test_la_rente_compte_pour_le_tiers_au_dela_du_seuil():
-    rente_viagere_d_invalidite = invalidite.rente_viagere_d_invalidite
-    assert rente_viagere_d_invalidite(30_000.0, 0.5, 40_000.0) == pytest.approx(15_000.0)
-    assert rente_viagere_d_invalidite(70_000.0, 0.5, 40_000.0) == pytest.approx(
-        0.5 * (40_000.0 + 30_000.0 / 3.0))
-    # Au-delà de dix fois le seuil, rien ne compte plus.
-    assert rente_viagere_d_invalidite(900_000.0, 1.0, 40_000.0) == pytest.approx(
-        40_000.0 + 360_000.0 / 3.0)
+    def rente(traitement, taux):
+        return invalidite.rente_viagere_d_invalidite(traitement, taux, 40_000.0, 400_000.0)
+    assert rente(30_000.0, 0.5) == pytest.approx(15_000.0)
+    assert rente(70_000.0, 0.5) == pytest.approx(0.5 * (40_000.0 + 30_000.0 / 3.0))
+    # Au-delà du plafond, dix fois le seuil depuis 2004, rien ne compte plus.
+    assert rente(900_000.0, 1.0) == pytest.approx(40_000.0 + 360_000.0 / 3.0)
 
 
 def test_le_minimum_garanti_de_l_invalidite_en_quinziemes(saisies):

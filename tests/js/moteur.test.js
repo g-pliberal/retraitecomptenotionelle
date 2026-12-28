@@ -601,7 +601,6 @@ test("le minimum se calcule comme les circulaires de 2005 et 2009", () => {
     prorataCotise: Math.min(cotisee, proratisation) / proratisation, tauxPlein: true,
     dureeRegime: regime, cotiseeRegime: cotisee, proratisation, requis,
     dureeTousRegimes: regime + autres, cotiseeTousRegimes: cotisee + cotiseeAutres,
-    porteAvpf: true,
   });
   const cas2005 = [
     [[162, 156, 0, 0], 6840.51], [[140, 140, 0, 0], 6218.63], [[140, 40, 0, 0], 6089.26],
@@ -621,10 +620,10 @@ test("le minimum se calcule comme les circulaires de 2005 et 2009", () => {
     false, true) - 576.78) < 0.01);
   // De janvier 2004 à juin 2005 : le majoré, au prorata de la durée d'assurance.
   const transitoire = { majoration: "sans_distinction" };
-  const mono = selonLaRegle(eligible(140, 40, 152, 160), transitoire, 0);
+  const mono = selonLaRegle(eligible(140, 40, 152, 160), transitoire);
   assert.ok(Math.abs(plancherDuRegime(mono, 6511.06, 6706.39, true, true)
     - 6706.39 * 140 / 152) < 1e-9);
-  const poly = selonLaRegle(eligible(60, 10, 152, 160, 140, 130), transitoire, 0);
+  const poly = selonLaRegle(eligible(60, 10, 152, 160, 140, 130), transitoire);
   assert.ok(Math.abs(plancherDuRegime(poly, 6511.06, 6706.39, true, true)
     - 6706.39 * 60 / 200) < 1e-9);
 });

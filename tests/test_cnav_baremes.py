@@ -1366,6 +1366,19 @@ def test_les_dernieres_valeurs_de_la_caisse_sont_celles_des_series():
     assert MAJORATION_CONJOINT[-1][1] == v["majoration pour conjoint à charge"]
 
 
+def test_le_minimum_contributif_suit_le_smic_de_decembre_2026():
+    """Au 1er janvier 2027, le minimum et le majoré prennent la hausse du SMIC depuis le 1er
+    janvier 2026, 4,08 % (circulaire Cnav n° 2026/43 du 24 décembre 2026, point 2.4) ; le
+    plafond de l'écrêtement, qui suit chaque relèvement du SMIC, 1 468 € par mois dès le
+    1er décembre (circulaire n° 2026/38 du 4 décembre 2026, point 2.2)."""
+    porte = {(ligne["mesure"], ligne["date"]): float(ligne["valeur"])
+             for ligne in _csv(LEGISLATION / "minimum_contributif.csv")}
+    assert porte.get(("montant_base", "2027-01-01")) == 9_445.78
+    assert porte.get(("montant_majore", "2027-01-01")) == 11_289.78
+    assert porte.get(("plafond_ecretement", "2026-12-01")) == 12 * 1_468.0
+    assert porte.get(("plafond_ecretement", "2027-01-01")) == 12 * 1_468.0
+
+
 # -- les indépendants des DOM -----------------------------------------------------
 
 #: « Taux de cotisations travailleurs indépendants - DOM » de 2020 à 2024

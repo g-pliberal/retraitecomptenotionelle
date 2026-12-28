@@ -106,8 +106,8 @@ FINS = {
     "pmr_chef": "2026-12-31",
     "pmr_conjoint": "2021-12-31",
     "plafond": "2026-12-31",
-    "plafond_depuis_septembre_2023": "2026-12-31",
-    "pmr_depuis_septembre_2023": "2026-12-31",
+    "plafond_depuis_septembre_2023": "2027-12-31",
+    "pmr_depuis_septembre_2023": "2027-12-31",
 }
 
 

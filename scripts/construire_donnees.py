@@ -136,7 +136,7 @@ CALIBRATIONS = DONNEES / "derive" / "calibrations_mortalite.json"
 #: qu'un site en cache ne lise pas un paquet qu'il ne comprend pas : le site
 #: attend la sienne (``VERSION_PAQUET``, ``moteur/js/contexte.js``), et redemande
 #: au serveur un paquet qui n'a pas celle-là, depuis le 11 octobre 2026.
-VERSION = 52
+VERSION = 53
 
 
 def _serie(serie: SerieAnnuelle) -> dict:
@@ -2214,13 +2214,17 @@ def _minimum_garanti() -> dict:
         "point_indice": {str(annee): [valeur, int(fiabilite)]
                          for annee, (valeur, fiabilite)
                          in sorted(minimum._point.items())},
+        # Le point à chaque relèvement, de 1976 à 2003, pour les minimums d'avant 2004.
+        "point_releves": [[*ligne[:5], int(ligne[5])] for ligne in minimum._point_releves],
         "montants": {str(annee): [valeur, int(fiabilite)]
                      for annee, (valeur, fiabilite)
                      in sorted(minimum._montants.items())},
-        # Le traitement de l'indice 100 (article 7 du décret n° 85-1148), que
-        # le plafond des marins lit (R. 11, 3°).
-        "indice_100": [[annee, mois, jour, indice, int(fiabilite)]
-                       for annee, mois, jour, indice, fiabilite in minimum._indice_100],
+        # Le traitement de l'indice 100 (article 7 du décret n° 85-1148) : celui
+        # du premier alinéa, que le plafond des marins lit (R. 11, 3°), et celui
+        # du second, pour le minimum garanti d'avant 2004.
+        "indice_100": [[*ligne[:4], int(ligne[4])] for ligne in minimum._indice_100],
+        "indice_100_du_minimum": [[*ligne[:4], int(ligne[4])]
+                                  for ligne in minimum._indice_100_du_minimum],
     }
 
 

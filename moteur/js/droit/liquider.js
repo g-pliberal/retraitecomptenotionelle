@@ -34,7 +34,8 @@ import {
 } from "./commun.js";
 import {
   FICHE_DE_LA_CONDUITE, FICHE_DU_DECOMPTE, JOURS_PAR_TRIMESTRE, arrondirLesServices, joursDeLaLigne,
-  moisDeLAnnee, moisDeLAnneeEntre, servicesDuCodeDe1948, trimestresDUnEmploi, trimestresDesLignesEntre,
+  moisDeLAnnee, moisDeLAnneeEntre, servicesDuCodeDe1948, trimestresAvpf, trimestresDUnEmploi,
+  trimestresDesLignesEntre,
 } from "./compter.js";
 import * as coordonner from "./coordonner.js";
 import { REGIMES_CODE_DES_PENSIONS } from "./coordonner.js";
@@ -1834,14 +1835,16 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         horsMinimum: (fractionCultes === null ? 0.0 : fractionCultes.montant)
           + majorationHandicap,
         // Ce que le minimum d'un polypensionné lit depuis 2004, et l'AVPF que
-        // le régime général valide.
+        // le régime général valide, dans la place que ses propres cotisés laissent.
         dureeTousRegimes: dureeRegime + autresDeBase.reduce(
           (somme, autre) => somme + durees.trimestresParRegime.get(autre), 0)
           + carriere.trimestresDuTabac,
         cotiseeTousRegimes: cotiseeRegime + autresDeBase.reduce(
           (somme, autre) => somme + cumulPlafonne("cotises", [autre]), 0)
           + carriere.trimestresDuTabac,
-        porteAvpf: membres.includes("regime_general"),
+        avpfDuRegime: !membres.includes("regime_general") ? 0
+          : trimestresAvpf(carriere, (annee) => durees.cumulPlafonne(
+            "cotises", membresDeLaDuree, (autre) => autre === annee)),
         // Les droits d'avant 1973 des artisans et des commerçants, qui bornent
         // leur minimum (D. 634-6) : voir `EligibleMinimum` du Python.
         borneeAvec,
@@ -3824,7 +3827,7 @@ function partsDuMinimum(parts, eligible) {
     ...(part.regime === null ? {} : {
       dureeTousRegimes: eligible.dureeTousRegimes - perdus("trimestres", "bruts"),
       cotiseeTousRegimes: eligible.cotiseeTousRegimes - perdus("cotises", "cotisesBruts"),
-      porteAvpf: false,
+      avpfDuRegime: 0,
     }),
   }));
 }

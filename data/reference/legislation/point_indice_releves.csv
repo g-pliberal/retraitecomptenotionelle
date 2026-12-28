@@ -1,0 +1,114 @@
+# Le point d'indice de la fonction publique, à chaque relèvement, de 1976 à 2003
+# ---------------------------------------------------------------------------
+# source_id: legifrance_textes, openfisca_france
+#
+# `point_indice_fonction_publique.csv` porte la valeur du 1er janvier de chaque
+# année ; ce fichier porte celle de chaque date. Le minimum garanti des pensions
+# prises avant 2004 est un traitement, « traitement brut afférent à l'indice 100 »
+# (L. 17 du code des pensions) : il se lit au point du jour de la pension, et le
+# point montait jusqu'à sept fois par an, de 12 % dans la seule année 1981. Au
+# point de janvier, le minimum était trop bas de 1,2 % en juillet 1995 et de 0,6 %
+# en juillet 2002. Depuis 2004, il ne suit plus le point.
+#
+# valeur : le traitement annuel brut de CENT points d'indice majoré, dans la
+# monnaie du texte (F, puis EUR ; un euro vaut 6,55957 F).
+#
+# DEPUIS NOVEMBRE 1985, l'article 3 du décret n° 85-1148 du 24 octobre 1985 :
+# « La valeur annuelle du traitement […] afférents à l'indice 100 majoré et soumis
+# aux retenues pour pension est fixée à 31 799 F à compter du 1er mars 1995. » Une
+# ligne par valeur, avec l'identifiant LEGI de la rédaction ; la date est celle que
+# le texte écrit, ou, pour les trois premières rédactions, qui n'en écrivent pas, le
+# premier du mois où la base les ouvre ou le suivant, comme OpenFisca. Celle du
+# 1er août 1991 en écrit deux, la seconde au 1er novembre 1991.
+#
+# EN 1994, DEUX VALEURS. L'article en fixe une plus haute, « par dérogation […] pour
+# les agents dont l'indice majoré est inférieur ou égal à 275 » : sa ligne porte cet
+# `indice_maximum`. Le minimum garanti est le traitement de l'indice majoré 202 : la
+# plus haute vaut pour lui. L'écart est de 0,3 %.
+#
+# AVANT NOVEMBRE 1985, OpenFisca-France, transcription des décrets
+# (`remuneration_dans_fonction_publique/indicefp/point_indice_en_nominal.yaml`,
+# paquet Python 177.1.9, lu le 28 décembre 2026), un point fois cent. Quatre
+# recoupements : les tableaux de l'article 6 du même décret (LEGIARTI000006454502),
+# où le groupe A, indice majoré 872, touche 220 529 F, 223 834 F et 227 147 F aux
+# 1er janvier, 1er février et 1er juillet 1985, et la circulaire ministérielle
+# n° 84/22, 4 009,16 F par mois pour l'indice 194 au 1er juillet 1984. De décembre
+# 1982 à novembre 1983, la valeur est une moyenne, les décrets relevant davantage les
+# bas traitements : le minimum y est sans doute un peu trop bas (niveau `moyenne`).
+date_effet,valeur,unite,indice_maximum,legi,fiabilite
+1976-01-01,10234,F,,,haute
+1976-04-01,10456,F,,,haute
+1976-07-01,10668,F,,,haute
+1976-10-01,11019,F,,,haute
+1977-01-01,11256,F,,,haute
+1977-04-01,11373,F,,,haute
+1977-06-01,11653,F,,,haute
+1977-09-01,11945,F,,,haute
+1977-12-01,12225,F,,,haute
+1978-02-01,12408,F,,,haute
+1978-06-01,12897,F,,,haute
+1978-09-01,13203,F,,,haute
+1978-11-01,13576,F,,,haute
+1979-01-01,13600,F,,,haute
+1979-03-01,13804,F,,,haute
+1979-06-01,14178,F,,,haute
+1979-07-01,14382,F,,,haute
+1979-09-01,14829,F,,,haute
+1979-11-01,15033,F,,,haute
+1979-12-01,15237,F,,,haute
+1980-01-01,15346,F,,,haute
+1980-03-01,15730,F,,,haute
+1980-04-01,15998,F,,,haute
+1980-07-01,16482,F,,,haute
+1980-10-01,17153,F,,,haute
+1981-01-01,17613,F,,,haute
+1981-04-01,18144,F,,,haute
+1981-07-01,18742,F,,,haute
+1981-10-01,19690,F,,,haute
+1982-01-01,20306,F,,,haute
+1982-04-01,20883,F,,,haute
+1982-11-01,21703,F,,,haute
+1982-12-01,21904.5,F,,,moyenne
+1983-01-01,22327.57,F,,,moyenne
+1983-04-01,22769.62,F,,,moyenne
+1983-07-01,23211.75,F,,,moyenne
+1983-11-01,23890.64,F,,,moyenne
+1984-01-01,24553,F,,,haute
+1984-04-01,24799,F,,,haute
+1984-11-01,25290,F,,,haute
+1985-02-01,25669,F,,,haute
+1985-07-01,26049,F,,,haute
+1985-11-01,26428,F,,LEGIARTI000006454423,haute
+1987-03-01,26587,F,,LEGIARTI000006454425,haute
+1987-08-01,26719,F,,LEGIARTI000006454426,haute
+1988-03-01,27253,F,,LEGIARTI000006454427,haute
+1988-09-01,27523,F,,LEGIARTI000006454428,haute
+1989-03-01,27798,F,,LEGIARTI000006454429,haute
+1989-09-01,28129,F,,LEGIARTI000006454430,haute
+1990-01-01,28270,F,,LEGIARTI000006454431,haute
+1990-04-01,28607,F,,LEGIARTI000006454432,haute
+1990-12-01,28973,F,,LEGIARTI000006454433,haute
+1991-08-01,29118,F,,LEGIARTI000006454434,haute
+1991-11-01,29408,F,,LEGIARTI000006454434,haute
+1992-02-01,29784,F,,LEGIARTI000006454435,haute
+1992-10-01,30190,F,,LEGIARTI000006454436,haute
+1993-02-01,30711,F,,LEGIARTI000006454437,haute
+1994-01-01,30926,F,,LEGIARTI000006454438,haute
+1994-01-01,31018,F,275,LEGIARTI000006454438,haute
+1994-08-01,31080,F,,LEGIARTI000006454439,haute
+1994-08-01,31173,F,275,LEGIARTI000006454439,haute
+1994-12-01,31422,F,,LEGIARTI000006454440,haute
+1995-03-01,31799,F,,LEGIARTI000006454441,haute
+1995-11-01,32244,F,,LEGIARTI000006454442,haute
+1997-03-01,32405,F,,LEGIARTI000006454443,haute
+1997-10-01,32567,F,,LEGIARTI000006454444,haute
+1998-04-01,32828,F,,LEGIARTI000006454445,haute
+1998-11-01,32990,F,,LEGIARTI000006454446,haute
+1999-04-01,33155,F,,LEGIARTI000006454447,haute
+1999-12-01,33419,F,,LEGIARTI000006454448,haute
+2000-12-01,33586,F,,LEGIARTI000006454449,haute
+2001-05-01,33754,F,,LEGIARTI000006454450,haute
+2001-11-01,33990,F,,LEGIARTI000006454451,haute
+2002-01-01,5181.75,EUR,,LEGIARTI000006454452,haute
+2002-03-01,5212.84,EUR,,LEGIARTI000006454453,haute
+2002-12-01,5249.33,EUR,,LEGIARTI000006454454,haute

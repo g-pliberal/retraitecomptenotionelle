@@ -171,7 +171,9 @@ def test_la_pmr_et_le_plafond_d_avant_septembre_2023_suivent_les_pensions_de_bas
     seule, son minimum (L. 732-54-3), 1 012,02 € par mois en 2024. Le plafond
     du II suit le SMIC en 2026, quand se révisent les pensions prises de
     septembre 2023 à 2025 : 12 732,96 € menés comme le plafond de L. 173-2,
-    de 1 352,23 à 1 410,89 € par mois."""
+    de 1 352,23 à 1 410,89 € par mois, puis à 1 468 € depuis décembre 2026 ; en
+    2027, la PMR vaut le minimum contributif majoré de la circulaire Cnav
+    n° 2026/43, 11 289,78 €."""
     valeurs = {(mesure, jour): valeur
                for mesure, jour, valeur, _ in _recuperateur_de_la_pmr().serie()}
     janviers = [f"{annee}-01-01" for annee in (2024, 2025, 2026)]
@@ -179,6 +181,8 @@ def test_la_pmr_et_le_plafond_d_avant_septembre_2023_suivent_les_pensions_de_bas
     assert [valeurs[("plafond", jour)] for jour in janviers] == [12144.27, 12411.44, 12523.14]
     assert round(valeurs[("plafond", "2024-01-01")] / 12, 2) == 1012.02
     assert valeurs[("plafond_depuis_septembre_2023", "2026-01-01")] == 13285.31
+    assert valeurs[("plafond_depuis_septembre_2023", "2027-01-01")] == 13823.08
+    assert valeurs[("pmr_depuis_septembre_2023", "2027-01-01")] == 11289.78
 
 
 def test_au_dela_du_dernier_bareme_la_pmr_d_avant_septembre_2023_suit_les_prix(simulateur):
@@ -197,9 +201,9 @@ def test_au_dela_du_dernier_bareme_la_pmr_d_avant_septembre_2023_suit_les_prix(s
         assert valeur == pytest.approx(en_2026 * macro.coefficient_prix(2026, 2030), abs=1e-9)
         assert fiabilite == Fiabilite.ESTIMEE
     valeur, _ = pmr.montant("pmr_depuis_septembre_2023", 2030, 6)
-    assert valeur == pytest.approx(10847.22 * macro.coefficient_smic(2026, 2030), abs=1e-9)
+    assert valeur == pytest.approx(11289.78 * macro.coefficient_smic(2027, 2030), abs=1e-9)
     valeur, _ = pmr.montant("plafond_depuis_septembre_2023", 2030, 6)
-    assert valeur == pytest.approx(13605.47 * macro.coefficient_smic(2026, 2030), abs=1e-9)
+    assert valeur == pytest.approx(13823.08 * macro.coefficient_smic(2027, 2030), abs=1e-9)
     assert macro.coefficient_prix(2026, 2030) != macro.coefficient_smic(2026, 2030)
 
 

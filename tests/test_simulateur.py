@@ -4583,26 +4583,28 @@ def test_le_minimum_contributif_suit_chaque_revalorisation(simulateur):
 
     # Depuis 2024, le 1er janvier, « d'un taux au moins égal à l'évolution,
     # depuis le 1er janvier précédent, du salaire minimum de croissance »
-    # (L. 351-10) : 1,0337, 1,0197 puis 1,0118 (circulaires 2024/3, 2025/8 et
-    # 2025/33), sur le mensuel arrondi au centime.
-    for annee, coefficient in ((2024, 1.0337), (2025, 1.0197), (2026, 1.0118)):
+    # (L. 351-10) : 1,0337, 1,0197, 1,0118 puis 1,0408 (circulaires 2024/3,
+    # 2025/8, 2025/33 et 2026/43), sur le mensuel arrondi au centime.
+    for annee, coefficient in ((2024, 1.0337), (2025, 1.0197), (2026, 1.0118), (2027, 1.0408)):
         avant = minimum.valeurs(annee - 1, 12)
         apres = minimum.valeurs(annee, 1)
         assert apres[0] / avant[0] == pytest.approx(coefficient, abs=1e-4), annee
         assert apres[1] / avant[1] == pytest.approx(coefficient, abs=1e-4), annee
 
     # Le plafond suit le SMIC à chacun de ses relèvements : le 1er novembre
-    # 2024, le 1er juin 2026 (circulaire 2026/16), et non au 1er janvier seul.
+    # 2024, le 1er juin et le 1er décembre 2026 (circulaires 2026/16 et
+    # 2026/38), et non au 1er janvier seul.
     assert minimum.valeurs(2024, 10)[2] == pytest.approx(1367.51 * 12)
     assert minimum.valeurs(2024, 11)[2] == pytest.approx(1394.44 * 12)
     assert minimum.valeurs(2026, 5)[2] == pytest.approx(1410.89 * 12)
-    assert minimum.valeurs(2026, 6)[2] == pytest.approx(1444.89 * 12)
+    assert minimum.valeurs(2026, 11)[2] == pytest.approx(1444.89 * 12)
+    assert minimum.valeurs(2026, 12)[2] == pytest.approx(1468.00 * 12)
 
     # Au-delà du dernier montant publié, le SMIC de chaque année traversée.
     macro = simulateur.macro
-    connu, porte = minimum.valeurs(2026, 1), minimum.valeurs(2029, 1)
-    assert porte[0] == pytest.approx(connu[0] * macro.coefficient_smic(2026, 2029))
-    assert porte[1] == pytest.approx(connu[1] * macro.coefficient_smic(2026, 2029))
+    connu, porte = minimum.valeurs(2027, 1), minimum.valeurs(2029, 1)
+    assert porte[0] == pytest.approx(connu[0] * macro.coefficient_smic(2027, 2029))
+    assert porte[1] == pytest.approx(connu[1] * macro.coefficient_smic(2027, 2029))
 
 
 def test_les_montants_sont_ceux_que_la_cnav_a_servis(simulateur):
@@ -4690,7 +4692,7 @@ def _eligible(regime: int, cotisee_regime: int, proratisation: int, requis: int,
         taux_plein=True, duree_regime=regime, cotisee_regime=cotisee_regime,
         proratisation=proratisation, requis=requis,
         duree_tous_regimes=regime + autres,
-        cotisee_tous_regimes=cotisee_regime + cotisee_autres, porte_avpf=True)
+        cotisee_tous_regimes=cotisee_regime + cotisee_autres)
 
 
 def test_les_exemples_des_circulaires_de_2005_et_2009_sont_rejoues():
@@ -4739,10 +4741,10 @@ def test_la_majoration_de_2004_ne_distinguait_pas_les_periodes_cotisees():
     la durée tous régimes."""
     regle = {"majoration": "sans_distinction"}
     base, majore = 6511.06, 6706.39
-    mono = completer.selon_la_regle(_eligible(140, 40, 152, 160), regle, 0)
+    mono = completer.selon_la_regle(_eligible(140, 40, 152, 160), regle)
     assert completer.plancher_du_regime(mono, base, majore, True, True) == pytest.approx(
         majore * 140 / 152)
-    poly = completer.selon_la_regle(_eligible(60, 10, 152, 160, 140, 130), regle, 0)
+    poly = completer.selon_la_regle(_eligible(60, 10, 152, 160, 140, 130), regle)
     assert completer.plancher_du_regime(poly, base, majore, True, True) == pytest.approx(
         majore * 60 / 200)
 
@@ -5750,7 +5752,7 @@ def test_sans_annees_d_avant_1973_la_borne_ne_joue_pas():
     plancher = completer.plancher_du_regime(eligible, base, majore, True, True)
     assert plancher == pytest.approx(base * 100 / 167 + (majore - base) * 100 / 167 * 120 / 166)
     assert completer.borne_avec_les_droits_d_avant_1973(
-        plancher, eligible, 0.0, 0, 0, base, majore, True, regle, 0) == plancher
+        plancher, eligible, 0.0, 0, 0, base, majore, True, regle) == plancher
     if shutil.which("node") is None:
         return
     script = """
@@ -5762,7 +5764,7 @@ const eligible = {
   borneeAvec: ["cancava_avant_1973"], borneeAuMinimumEntier: false };
 const plancher = plancherDuRegime(eligible, base, majore, true, true);
 process.stdout.write(JSON.stringify([plancher, borneAvecLesDroitsDAvant1973(
-  plancher, eligible, 0.0, 0, 0, base, majore, true, { majoration: "periodes_cotisees" }, 0)]));
+  plancher, eligible, 0.0, 0, 0, base, majore, true, { majoration: "periodes_cotisees" })]));
 """
     execution = subprocess.run(
         ["node", "--input-type=module", "-e", script],

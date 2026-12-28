@@ -145,9 +145,11 @@ versions:
     rente: >-
       au fonctionnaire dont l'invalidité résulte du service, « une rente viagère
       d'invalidité cumulable avec la pension rémunérant les services » (L. 28), égale à
-      la fraction des émoluments de base « égale au pourcentage d'invalidité », la part
-      au-delà d'un seuil ne comptant que pour le tiers ; pension et rente ne peuvent
-      dépasser les émoluments de base
+      la fraction des émoluments de base « égale au pourcentage d'invalidité » : la part
+      qui « dépasse le triple du traitement brut afférent à l'indice 100 » n'y compte que
+      pour le tiers, et « la fraction excédant dix fois ce traitement brut », pour rien, de
+      même à la CNRACL (décret n° 65-773, article 31) ; pension et rente ne peuvent dépasser
+      les émoluments de base
     parametres:
       jouissance: immediate
       duree_de_services_minimale: 0
@@ -456,12 +458,14 @@ approximations:
 - ecart: >-
     le seuil de la rente viagère, l'indice majoré 681 au 1er janvier 2004 revalorisé
     comme les pensions d'invalidité (L. 341-6 CSS), est pris à trois fois la référence
-    du minimum garanti, revalorisée comme les pensions de retraite ; avant 2004, au
-    traitement de l'indice 681 au point de l'année, quand le texte d'alors n'est pas lu
+    du minimum garanti, revalorisée comme les pensions de retraite ; avant 2004, au triple
+    du traitement de l'indice 100 (L. 28, LEGIARTI000006362743 et LEGIARTI000006362744),
+    aux mêmes approximations que lui (fiche `minimum_garanti`)
   effet: >-
     la part du traitement au-delà du seuil, que la rente ne compte que pour le tiers :
-    les seuls traitements au-dessus de quarante-huit mille euros par an environ ; non
-    mesuré
+    les seuls traitements au-dessus de quarante-huit mille euros par an environ
+    aujourd'hui, de vingt-deux mille sept cents en 1985 et de trente-quatre mille en 2003 ;
+    non mesuré
 - ecart: >-
     le minimum garanti se compare à la pension et à la rente ensemble, quand il ne vise
     que la pension ; la majoration pour tierce personne (L. 30 bis), la rente portée à
@@ -544,6 +548,15 @@ sources:
       proportionnellement réduit »
     url: https://www.service-public.gouv.fr/particuliers/vosdroits/F550
     date: 2026-10-01
+  - type: legifrance
+    reference: >-
+      L. 28 CPCMR de 1964 et de 2000 (LEGIARTI000006362743 et LEGIARTI000006362744) et
+      décret n° 65-773, article 31, de 1965 à 2003 (LEGIARTI000006368251 à
+      LEGIARTI000006368253) : « Toutefois, il n'est pas tenu compte de la fraction excédant
+      dix fois ce traitement brut », celui de l'indice 100 ; de 2004 (LEGIARTI000006362745) :
+      « dix fois ce montant brut », celui de l'indice majoré 681 ; dans l'index LEGI du
+      dépôt à jour au 27 décembre 2026
+    date: 2026-12-28
 textes_sans_effet:
 - {id: LEGIARTI000006362752, article: "L. 31 CPCMR", en_vigueur: 1964-12-01,
    motif: "la procédure : la commission de réforme apprécie l'invalidité, le ministre décide"}
@@ -576,7 +589,9 @@ code:
     plancher_part_du_traitement, plafond_total, revalorisation
   tests: >-
     tests/test_invalidite.py ; les témoins invalidite_radiation_* des simulations, et la
-    page simuler_radiation_invalidite, dans les deux moteurs
+    page simuler_radiation_invalidite, dans les deux moteurs ;
+    tests/js/indice-100-du-minimum-garanti.test.js : le seuil et le plafond de la rente
+    avant 2004 et depuis
   moteur: >-
     departs_et_demandes liquide la pension à la radiation (MOTIF_RADIATION), à tout
     âge ; liquider_chaque_regime la sert sans décote, au minimum garanti. La
@@ -593,6 +608,11 @@ historique:
 - >-
   2026-10-01 — rejouée par quatre exemples du Service des retraites de l'État, à la
   quatrième étape du domaine.
+- >-
+  2026-12-28 — la rente d'avant 2004 (action 198) : le seuil au traitement de l'indice 100 du
+  mois de la radiation, et non de l'année ; le plafond à dix fois l'indice 100, et non à dix
+  fois son triple. Un traitement de 120 000 € par an, invalide à 50 % du fait du service en
+  décembre 1995 : 26 478,52 € de rente, au lieu de 29 929,44 €.
 effet: >-
   Les fonctionnaires radiés des cadres pour invalidité, à tout âge. Le modèle les fait
   partir à leur radiation, sans décote, à leurs planchers et avec leur rente ; il les

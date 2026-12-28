@@ -228,10 +228,10 @@
   "valeur": "db68ac2afaac1f08"
  },
  "test_lectures_decision_29.py::cas types sous le taux 0.1123": {
-  "valeur": "d5927d688b7d32fe"
+  "valeur": "2861858dda1ccf9e"
  },
  "test_lectures_decision_29.py::cas types sous le taux 0.18": {
-  "valeur": "4222750dd4d305ff"
+  "valeur": "067bd1ef60ef2452"
  },
  "test_mortalite_population.py::capitaux du compte": {
   "valeur": "69b7a4bacf0811c9"
@@ -246,7 +246,7 @@
   "valeur": "20476029e77acfa7"
  },
  "test_pont.py::cases": {
-  "valeur": "c22e10db54491480"
+  "valeur": "bb9a150671356207"
  },
  "test_pont.py::cases de la grille des carrières types": {
   "valeur": "0415b6235612f554"
@@ -255,22 +255,22 @@
   "valeur": "9ac1714aca64af49"
  },
  "test_pont.py::cases sous la proposition prospective": {
-  "valeur": "457e0e8473e26a69"
+  "valeur": "a070737490b24332"
  },
  "test_pont.py::cases sous le barème ((1.0, 0.2815, 0.1145), (8.0, 0.2215, 0.0904), (None, 0.024, 0.004))": {
-  "valeur": "0d26c184d2834755"
+  "valeur": "f8a43542fa922858"
  },
  "test_pont.py::cases sous le barème ((None, 0.229, 0.095),)": {
-  "valeur": "b661329e2662feb2"
+  "valeur": "2d2712c97a5e404b"
  },
  "test_pont.py::cases sous le stock acquis": {
-  "valeur": "4ab8f9fa6ef936a1"
+  "valeur": "0ad78dfad0de84e1"
  },
  "test_pont.py::cases sous le stock droit_commun": {
-  "valeur": "ed2f1d2a55341b48"
+  "valeur": "f3af6e1a7acf46cc"
  },
  "test_pont.py::cases sous le stock tout_droit": {
-  "valeur": "ed2f1d2a55341b48"
+  "valeur": "f3af6e1a7acf46cc"
  },
  "test_pont.py::comptes de la grille du coût sous le barème ((1.0, 0.2815, 0.1145), (8.0, 0.2215, 0.0904), (None, 0.024, 0.004))": {
   "valeur": "75868fb3599266eb"
@@ -279,31 +279,31 @@
   "valeur": "3e3754e595dae756"
  },
  "test_pont.py::coût des avantages": {
-  "valeur": "84779492f2b7bf35"
+  "valeur": "2f290cd187258165"
  },
  "test_pont.py::dates des départs des facteurs de la dépense": {
   "valeur": "3f02fbdd62b702eb"
  },
  "test_pont.py::décomposition des avantages": {
-  "valeur": "8cb2a0fcf10d9cb7"
+  "valeur": "441ce385e434b94e"
  },
  "test_pont.py::grille d'essai du coût": {
-  "valeur": "d1d85fc91b2e27f9"
+  "valeur": "bf86acf2dc5b82c5"
  },
  "test_pont.py::grille d'essai du coût sous la proposition prospective": {
-  "valeur": "99d22eccbe2971e8"
+  "valeur": "848d217eb1113137"
  },
  "test_pont.py::grille d'essai du coût sous le stock acquis": {
-  "valeur": "3dec92e8b0783094"
+  "valeur": "5a070be1979676e4"
  },
  "test_pont.py::grille d'essai du coût sous le stock droit_commun": {
-  "valeur": "a1a55beece6d1ec1"
+  "valeur": "d56f12c442b42510"
  },
  "test_pont.py::grille d'essai du coût sur des données d'ailleurs": {
-  "valeur": "5e1af33f66b36ceb"
+  "valeur": "0ef80017249790e3"
  },
  "test_pont.py::grille d'essai du coût, nés toute l'année": {
-  "valeur": "226b9e1cf50e1bd2"
+  "valeur": "256fefef4b6590b9"
  },
  "test_pont.py::grille du coût": {
   "valeur": "33ac39f09d679cb0"

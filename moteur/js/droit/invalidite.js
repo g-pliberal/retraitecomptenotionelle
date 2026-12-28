@@ -21,6 +21,7 @@ import { premierJanvier } from "../axes.js";
 import { DateMois, enMois, premierMoisDepuis } from "../calendrier.js";
 import { finDeLaTranche } from "../carriere.js";
 import { formatFixe } from "../format.js";
+import { MinimumGaranti } from "../regimes.js";
 import { Fiabilite } from "../serie.js";
 import {
   ageDuTauxPleinDeLAssure, ageLegalDeLAssure, dateDEffet, ligneCotisee,
@@ -240,10 +241,13 @@ export function retraitePourInvalidite(moteur, regime, carriere) {
 /** L'indice majoré qui borne la part du traitement que la rente compte entière. */
 export const INDICE_DE_LA_RENTE = 681;
 
-/** La rente viagère d'invalidité de L. 28. Voir le Python. */
-export function renteViagereDInvalidite(traitement, taux, seuil) {
+/**
+ * La rente viagère d'invalidité de L. 28 : le taux d'invalidité du traitement jusqu'au
+ * seuil, du tiers de ce qui le dépasse, et de rien au-delà du plafond.
+ */
+export function renteViagereDInvalidite(traitement, taux, seuil, plafond) {
   const compte = Math.min(traitement, seuil)
-    + Math.max(0.0, Math.min(traitement, 10.0 * seuil) - seuil) / 3.0;
+    + Math.max(0.0, Math.min(traitement, plafond) - seuil) / 3.0;
   return taux * compte;
 }
 
@@ -266,9 +270,14 @@ export function pensionDuFonctionnaireInvalide(moteur, carriere, version, pensio
   }
   let rente = 0.0;
   if (radiation.imputable && taux > 0) {
-    const valeur = moteur.minimumGaranti.valeurDUnIndice(INDICE_DE_LA_RENTE, annee);
+    const valeur = moteur.minimumGaranti.valeurDUnIndice(INDICE_DE_LA_RENTE, annee,
+      carriere.moisLiquidation);
     const seuil = valeur !== null ? valeur[0] : traitement;
-    rente = renteViagereDInvalidite(traitement, taux, seuil);
+    // Rien ne compte au-delà de « dix fois ce traitement brut », celui de l'indice 100, dont le
+    // seuil est le triple, avant 2004 (LEGIARTI000006362743) ; de « dix fois ce montant brut »,
+    // le seuil même, depuis (LEGIARTI000006362745).
+    const unite = annee < MinimumGaranti.ANNEE_GEL ? seuil / 3.0 : seuil;
+    rente = renteViagereDInvalidite(traitement, taux, seuil, 10.0 * unite);
   }
   const total = servie + rente;
   if (parametres.plafond_total && traitement > 0 && total > traitement) {

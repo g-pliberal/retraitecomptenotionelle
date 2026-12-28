@@ -19,7 +19,10 @@
 # les pensions, c'est-à-dire sur les prix. Elle ne suit donc PAS le point
 # d'indice, gelé de 2010 à 2016 puis de 2017 à 2022 : c'est pourquoi le
 # minimum garanti l'a dépassé. Les liquidations antérieures à 2004 prennent le
-# point d'indice de leur année (`point_indice_fonction_publique.csv`).
+# point d'indice de leur date (`point_indice_releves.csv`), et l'indice majoré
+# que le décret n° 85-1148 lui donne, de 194 à 216
+# (`indice_100_minimum_garanti.csv`) : l'indice de la ligne 1976, celui de 2003,
+# ne se lit pas.
 #
 # LE BARÈME EST UN ESCALIER À TROIS MARCHES, sur la durée de SERVICES :
 #

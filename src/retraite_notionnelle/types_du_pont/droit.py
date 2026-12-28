@@ -1096,9 +1096,10 @@ class EligibleMinimum:
     #: régime sans limite de quatre trimestres par an.
     duree_tous_regimes: int = 0
     cotisee_tous_regimes: int = 0
-    #: Le régime valide-t-il l'AVPF et l'AVA, que la majoration compte depuis
-    #: septembre 2023 ? Le régime général, seul.
-    porte_avpf: bool = False
+    #: Les trimestres d'AVPF et d'AVA que le régime valide, chaque année dans la
+    #: place que ses propres trimestres cotisés laissent, et que la majoration
+    #: compte depuis septembre 2023 : au régime général seul, 0 ailleurs.
+    avpf_du_regime: int = 0
     #: Les régimes dont la pension s'ajoute à celle-ci, et la durée à sa durée,
     #: sous le minimum qui borne leur total : les droits d'avant 1973 des
     #: artisans et des commerçants (D. 634-6), que nomme la période de chacun

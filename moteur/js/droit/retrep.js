@@ -1370,7 +1370,7 @@ export function prestationDeLaRente(moteur, carriere, _sortie = null) {
     carriere.anneeLiquidation);
   const seuil = valeur !== null ? valeur[0] : traitement;
   const taux = Number(radiation.taux) / 100;
-  const rente = invalidite.renteViagereDInvalidite(traitement, taux, seuil);
+  const rente = invalidite.renteViagereDInvalidite(traitement, taux, seuil, 10.0 * seuil);
   const { montant: servi, etapes } = chiffrer(moteur, carriere, avantage);
   const montant = Math.min(rente, Math.max(0.0, traitement - servi));
   // L'avantage qui perd la majoration de l'enfant à charge laisse plus de

@@ -21,7 +21,8 @@ janvier 2004 de l'indice majoré 227 (227 × 52,7558), revalorisée comme les pe
 civiles : + 2 % en 2005, 1,8 % en 2006 et en 2007, 1,1 % puis 0,8 % en 2008, 1 % en 2009,
 0,9 % en 2010, 2,1 % en 2011 et en 2012, 1,3 % en 2013, soit 13 882,80 € en janvier 2015.
 Jusqu'en 2012, un tableau en prend un indice plus bas : 220 en 2007, 221 en 2008 (loi
-n° 2003-775, article 66, V).
+n° 2003-775, article 66, V). Avant 2004, c'est le traitement d'un indice majoré au point du
+jour (décret n° 85-1148, articles 7 et 3).
 """
 
 from __future__ import annotations
@@ -44,6 +45,8 @@ EN_AOUT_2008 = 11975.57 * 221 / 227 * 1.02 * 1.018 * 1.018 * 1.011
 #: Publiée à 1 258,32 € par mois en janvier 2023, après + 4 % en juillet 2022 et 0,8 % ce mois-là.
 EN_2023 = 1258.32 * 12
 EN_JANVIER_2022 = EN_2023 / 1.008 / 1.04
+#: L'indice majoré 202, à « 29 408 F à compter du 1er novembre 1991 » pour cent points.
+EN_JANVIER_1992 = 202 * 294.08 / 6.55957
 
 
 @pytest.fixture(scope="module")
@@ -131,18 +134,18 @@ def test_les_annees_des_enfants_n_y_comptent_pas_toujours(simulateur, caisse, na
     assert pension.montant == pytest.approx(part * reference, abs=0.02)
 
 
-@pytest.mark.parametrize("caisse, entree, part, montant", [
-    (OPERA, 57.0, 0.32, 3098.80), (COMEDIE, 53.0, 0.48, 4648.20)], ids=["opera", "comedie"])
-def test_avant_1995_et_1993_aucune_duree_n_est_exigee(simulateur, caisse, entree, part, montant):
+@pytest.mark.parametrize("caisse, entree, part", [
+    (OPERA, 57.0, 0.32), (COMEDIE, 53.0, 0.48)], ids=["opera", "comedie"])
+def test_avant_1995_et_1993_aucune_duree_n_est_exigee(simulateur, caisse, entree, part):
     """« Le montant de la pension ne peut être inférieur […], par année de services
     effectifs », à 4 % : sans réserve, donc à la pension de soixante-cinq ans de qui n'a pas
     les quinze ans non plus (Opéra, article 11 bis ; Comédie-Française, article 6 bis). Née
     en janvier 1927, partie en janvier 1992 : huit ans à l'Opéra, douze à la
-    Comédie-Française, sur 9 683,76 €. Les deux caisses ne renvoient ces pensions au minimum
+    Comédie-Française, sur 9 056,11 €. Les deux caisses ne renvoient ces pensions au minimum
     du régime général qu'en 1995 et en 1993."""
     pension, services = _pension(simulateur, caisse, 1927, 1, entree, 65.0)
     assert services == round(part * 100)
-    assert pension.montant == pytest.approx(montant, abs=0.02)
+    assert pension.montant == pytest.approx(part * EN_JANVIER_1992, abs=0.02)
 
 
 def test_a_temps_partiel_l_opera_ouvre_a_la_duree_entiere(simulateur):

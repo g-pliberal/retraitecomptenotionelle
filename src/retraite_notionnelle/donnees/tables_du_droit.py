@@ -1974,17 +1974,50 @@ class MinimumGaranti:
         self._annees_montants = sorted(self._montants)
         # L'indice majoré dont le traitement est celui de l'indice 100 (article
         # 7 du décret n° 85-1148), par date d'effet : (année, mois, jour,
-        # indice, fiabilité), dans l'ordre.
-        self._indice_100: list[tuple[int, int, int, int, Fiabilite]] = []
-        chemin = dossier / "indice_100_fonction_publique.csv"
-        if chemin.exists():
-            with chemin.open(encoding="utf-8") as flux:
-                lignes = (l for l in flux if not l.lstrip().startswith("#"))
-                for ligne in csv.DictReader(lignes):
-                    annee, mois, jour = (int(x) for x in ligne["date_effet"].split("-"))
-                    self._indice_100.append((annee, mois, jour, int(ligne["indice_majore"]),
-                                             Fiabilite.depuis_texte(ligne["fiabilite"])))
-            self._indice_100.sort()
+        # indice, fiabilité), dans l'ordre ; le premier alinéa, puis le second,
+        # par dérogation pour le minimum garanti, jusqu'en 2003.
+        self._indice_100 = self._serie_de_l_article_7(
+            dossier / "indice_100_fonction_publique.csv")
+        self._indice_100_du_minimum = self._serie_de_l_article_7(
+            dossier / "indice_100_minimum_garanti.csv")
+        # Le point à chaque relèvement, de 1976 à 2003 : (année, mois, jour, euros
+        # par an, plus haut indice qu'il paie ou ``None``, fiabilité).
+        self._point_releves = self._releves_du_point(dossier / "point_indice_releves.csv")
+
+    @staticmethod
+    def _releves_du_point(chemin: Path
+                          ) -> list[tuple[int, int, int, float, int | None, Fiabilite]]:
+        if not chemin.exists():
+            return []
+        with chemin.open(encoding="utf-8") as flux:
+            lignes = (l for l in flux if not l.lstrip().startswith("#"))
+            return [
+                (*(int(x) for x in ligne["date_effet"].split("-")),
+                 float(ligne["valeur"]) / 100 / (6.55957 if ligne["unite"] == "F" else 1.0),
+                 int(ligne["indice_maximum"]) if ligne["indice_maximum"] else None,
+                 Fiabilite.depuis_texte(ligne["fiabilite"]))
+                for ligne in csv.DictReader(lignes)]
+
+    @staticmethod
+    def _serie_de_l_article_7(chemin: Path) -> list[tuple[int, int, int, int, Fiabilite]]:
+        if not chemin.exists():
+            return []
+        with chemin.open(encoding="utf-8") as flux:
+            lignes = (l for l in flux if not l.lstrip().startswith("#"))
+            return sorted(
+                (*(int(x) for x in ligne["date_effet"].split("-")), int(ligne["indice_majore"]),
+                 Fiabilite.depuis_texte(ligne["fiabilite"]))
+                for ligne in csv.DictReader(lignes))
+
+    @staticmethod
+    def _indice_au_premier(serie, annee: int, mois: int) -> tuple[int, Fiabilite] | None:
+        """L'indice majoré et la fiabilité d'une série de l'article 7 le premier
+        jour de ``mois``, ou ``None`` avant sa première date."""
+        applicable = None
+        for debut_annee, debut_mois, debut_jour, indice, fiabilite in serie:
+            if (debut_annee, debut_mois, debut_jour) <= (annee, mois, 1):
+                applicable = (indice, fiabilite)
+        return applicable
 
     def traitement_de_l_indice_100(self, annee: int, mois: int
                                    ) -> tuple[float, Fiabilite] | None:
@@ -1993,10 +2026,7 @@ class MinimumGaranti:
         décret n° 85-1148 lui fait correspondre ce jour-là, au point de l'année
         (au 1er janvier ; le dernier connu au-delà de la série). ``None`` avant
         la rédaction d'origine de l'article, le 5 novembre 1985, ou sans point."""
-        applicable = None
-        for debut_annee, debut_mois, debut_jour, indice, fiabilite in self._indice_100:
-            if (debut_annee, debut_mois, debut_jour) <= (annee, mois, 1):
-                applicable = (indice, fiabilite)
+        applicable = self._indice_au_premier(self._indice_100, annee, mois)
         point = self._point_indice(annee)
         if applicable is None or point is None:
             return None
@@ -2022,6 +2052,17 @@ class MinimumGaranti:
         anterieures = [a for a in self._point if a <= annee]
         return self._point[max(anterieures)] if anterieures else None
 
+    def _point_au_premier(self, annee: int, mois: int, indice: int
+                          ) -> tuple[float, Fiabilite] | None:
+        """Le traitement annuel d'un point pour cet indice majoré au premier jour
+        de ``mois``, de 1976 à 2003, et sa fiabilité (``point_indice_releves.csv``)."""
+        applicable = None
+        for debut_annee, debut_mois, debut_jour, valeur, maximum, fiabilite in self._point_releves:
+            if (debut_annee, debut_mois, debut_jour) <= (annee, mois, 1) \
+                    and (maximum is None or indice <= maximum):
+                applicable = (valeur, fiabilite)
+        return applicable
+
     #: Indice majoré auquel se rapportent les montants transcrits.
     INDICE_REFERENCE = 227
 
@@ -2044,7 +2085,10 @@ class MinimumGaranti:
           de trop en 2019, 4,6 % en janvier 2022, qui recevait dès janvier le
           +4 % de juillet ;
         * **avant 2004**, le gel n'existe pas : c'est le traitement de l'indice
-          majoré de l'année, au point d'indice de cette année-là.
+          100, celui de l'indice majoré que le second alinéa de l'article 7 du
+          décret n° 85-1148 donne à la date d'effet, de 194 à 216, au point
+          d'indice de ce jour-là. Le modèle servait l'indice 216 au point de
+          janvier à toutes ces années : 5,7 % de trop en juillet 1995.
 
         Le montant est ensuite ramené à l'indice majoré de l'année de
         liquidation, qui monte de 217 en 2004 à 227 en 2013.
@@ -2055,10 +2099,16 @@ class MinimumGaranti:
         indice, _, _, _, _, fiabilite_bareme, _, _ = bareme
 
         if annee_liquidation <= self.ANNEE_GEL and annee_liquidation not in self._montants:
-            point = self._point_indice(annee_liquidation)
+            applicable = (
+                self._indice_au_premier(self._indice_100_du_minimum, annee_liquidation, mois)
+                if annee_liquidation < self.ANNEE_GEL else (indice, fiabilite_bareme))
+            point = None if applicable is None else (
+                self._point_au_premier(annee_liquidation, mois, applicable[0])
+                if annee_liquidation < self.ANNEE_GEL
+                else self._point_indice(annee_liquidation))
             if point is None:
                 return None
-            return indice * point[0], min(fiabilite_bareme, point[1])
+            return applicable[0] * point[0], min(fiabilite_bareme, applicable[1], point[1])
 
         if not self._annees_montants:
             return None
@@ -2088,16 +2138,19 @@ class MinimumGaranti:
         return produit(RevalorisationsPensions.retenues(
             self._revalorisations, depuis, jusqu_a, False, 0.0))
 
-    def valeur_d_un_indice(self, indice: int, annee: int) -> tuple[float, Fiabilite] | None:
-        """Ce que vaut un indice majoré l'année demandée, revalorisé comme la
+    def valeur_d_un_indice(self, indice: int, annee: int, mois: int = 1
+                           ) -> tuple[float, Fiabilite] | None:
+        """Ce que vaut un indice majoré au premier jour de ``mois``, revalorisé comme la
         référence du minimum garanti depuis le 1er janvier 2004 : la rente
-        viagère d'invalidité lit l'indice 681 (L. 28), trois fois le 227.
-        Avant 2004, le traitement de l'indice au point de l'année."""
-        reference = self.reference(annee)
+        viagère d'invalidité lit l'indice 681 (L. 28), trois fois le 227. Avant
+        2004, la même part de la référence d'alors, « le triple du traitement
+        brut afférent à l'indice 100 »."""
+        reference = self.reference(annee, mois)
         bareme = self.bareme(annee)
         if reference is None or bareme is None:
             return None
-        return reference[0] * indice / bareme[0], reference[1]
+        entier = self.INDICE_REFERENCE if annee < self.ANNEE_GEL else bareme[0]
+        return reference[0] * indice / entier, reference[1]
 
     def bareme(self, annee_liquidation: int):
         """Paramètres en vigueur l'année de liquidation, ou ``None`` avant 1976."""

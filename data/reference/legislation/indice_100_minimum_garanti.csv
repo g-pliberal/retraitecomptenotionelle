@@ -1,0 +1,69 @@
+# L'indice majoré du minimum garanti de la fonction publique, avant 2004
+# ----------------------------------------------------------------------
+# source_id: legifrance_textes
+#
+# Jusqu'au 31 décembre 2003, vingt-cinq ans de services donnent au moins le
+# « traitement brut afférent à l'indice 100 prévu par l'article 1er du décret
+# n° 48-1108 du 10 juillet 1948 et les textes subséquents » (article L. 17 du
+# code des pensions civiles et militaires de retraite, LEGIARTI000006362711),
+# à l'État comme à la CNRACL (article 17 du décret n° 65-773) et chez les
+# ouvriers de l'État (article 10 du décret n° 65-836).
+#
+# Ce traitement n'est pas celui de l'indice majoré 100, ni celui de l'indice
+# brut 100 : le second alinéa de l'article 7 du décret n° 85-1148 du 24 octobre
+# 1985 le fixe par dérogation pour « les articles L. 17, L. 22, L. 28 […] du
+# code des pensions », l'article 17 du décret de la CNRACL compris : 194 à la
+# rédaction d'origine, 216 depuis le 1er juillet 2001. Il ne nomme pas le décret
+# des ouvriers de l'État, à qui le modèle donne le même indice (fiche
+# `minimum_garanti`, approximations). Il ne dit plus rien depuis le 1er janvier
+# 2004, où L. 17 nomme lui-même l'indice majoré 227.
+# L'autre série, `indice_100_fonction_publique.csv`, suit le premier alinéa du
+# même article, qui ne vaut pas pour le minimum garanti.
+#
+# Le modèle servait à toutes ces années l'indice 216, que le tableau de la loi
+# n° 2003-775 donne pour la seule année 2003, quand il est de 202 en 1995 et de 196
+# en 1985.
+#
+# L'article L. 28 du même code, dans ses rédactions d'avant 2004, compte la rente
+# d'invalidité jusqu'au « triple du traitement brut afférent à l'indice 100 » : le
+# même second alinéa le vise, et la même série vaut.
+#
+# Une ligne par rédaction qui change l'indice, avec son identifiant LEGI. La date
+# est celle que le décret modificatif écrit (« à compter du »), quand la base LEGI
+# date la rédaction de sa publication : voir l'en-tête de
+# `indice_100_fonction_publique.csv`. L'indice brut correspondant est 175 jusqu'au
+# 30 juin 1998, 169 jusqu'au 30 juin 1999, 164 jusqu'au 30 juin 2001, 173 ensuite.
+# La valeur du point qui multiplie l'indice est dans `point_indice_releves.csv`.
+#
+# LES TROIS PREMIÈRES LIGNES. La rédaction d'origine, à 194, est du 5 novembre 1985 ;
+# la circulaire ministérielle n° 84/22 du 5 décembre 1984 donne déjà 4 009,16 F par
+# mois au 1er juillet 1984 pour vingt-cinq ans de services (§ 212), soit l'indice
+# 194 au point de ce jour-là, et le barème du décret n° 82-1105, l'indice majoré 194
+# à l'indice brut 175 depuis le 1er janvier 1983 (`grilles/bareme/indices.csv`) : que
+# le minimum ait déjà suivi l'indice brut 175 de janvier 1983 à juin 1984 s'en déduit.
+# Avant, aucun texte lu ne donne l'indice : la ligne de 1976, où commence le barème
+# du minimum, reprend 194 au niveau `estimee`. Il est sans doute trop haut avant
+# septembre 1979, date que la source du barème donne à la colonne où il paraît : les
+# bas indices étaient relevés d'année en année.
+#
+# L'indice 196 est daté du 1er janvier 1985, et non du 7 février 1986 que porte la
+# base : le décret n° 86-166 le donne à l'indice brut 175 « à compter du 1er janvier
+# 1985 » (article 2, LEGIARTI000006455048), et l'article 6 du décret n° 85-1148, récrit
+# en même temps que l'article 7, chiffre les traitements depuis la même date
+# (LEGIARTI000006454502). Le décret qui récrit l'article 7 n'est dans aucun index du
+# dépôt.
+#
+# Lues dans l'index LEGI du dépôt ; `tests/test_fonction_publique_etat.py` relit
+# chaque rédaction quand l'index est là.
+date_effet,indice_majore,legi,fiabilite
+1976-01-01,194,,estimee
+1983-01-01,194,LEGIARTI000006454537,haute
+1985-01-01,196,LEGIARTI000006454538,haute
+1988-10-01,198,LEGIARTI000006454539,haute
+1989-02-01,199,LEGIARTI000006454540,haute
+1990-01-01,200,LEGIARTI000006454541,haute
+1991-08-01,202,LEGIARTI000006454542,haute
+1999-04-01,203,LEGIARTI000006454545,haute
+1999-12-01,204,LEGIARTI000006454547,haute
+2001-05-01,213,LEGIARTI000006454549,haute
+2001-07-01,216,LEGIARTI000006454550,haute

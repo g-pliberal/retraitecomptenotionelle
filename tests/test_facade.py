@@ -829,7 +829,7 @@ def test_une_regle_ne_recoit_que_ce_que_la_facade_sait_transmettre(simulateur):
 ELIGIBLE = EligibleMinimum(
     indice=0, prorata_assurance=140 / 152, prorata_cotise=40 / 152, taux_plein=True,
     duree_regime=140, cotisee_regime=40, proratisation=152, requis=160,
-    duree_tous_regimes=140, cotisee_tous_regimes=40, porte_avpf=True,
+    duree_tous_regimes=140, cotisee_tous_regimes=40, avpf_du_regime=30,
     bornee_avec=("cancava_avant_1973",))
 
 
@@ -838,7 +838,7 @@ def test_une_regle_recoit_un_eligible_au_minimum_et_la_regle_de_sa_fiche(simulat
     en revient sous son type ; la règle de la fiche, un dictionnaire de valeurs
     simples, passe telle quelle. De janvier 2004 à juin 2005, la durée cotisée
     vaut la durée d'assurance (lettre ministérielle du 25 mars 2004)."""
-    sans_distinction = completer.selon_la_regle(ELIGIBLE, {"majoration": "sans_distinction"}, 0)
+    sans_distinction = completer.selon_la_regle(ELIGIBLE, {"majoration": "sans_distinction"})
     assert type(sans_distinction) is EligibleMinimum
     assert sans_distinction == dataclasses.replace(
         ELIGIBLE, cotisee_regime=140, prorata_cotise=140 / 152, cotisee_tous_regimes=140)
@@ -2044,13 +2044,13 @@ def test_l_age_de_l_aspa_se_demande_au_portage(simulateur):
 def test_la_rente_d_invalidite_se_demande_au_portage():
     """La rente viagère d'invalidité du fonctionnaire : le taux d'invalidité
     du traitement jusqu'au seuil, du tiers de ce qui le dépasse au-delà, et de
-    rien passé dix fois le seuil (L. 28 du code des pensions ; article 37 du
-    décret de la CNRACL)."""
-    assert invalidite.rente_viagere_d_invalidite(30_000.0, 0.5, 40_000.0) == 15_000.0
-    assert invalidite.rente_viagere_d_invalidite(70_000.0, 0.5, 40_000.0) == pytest.approx(
-        0.5 * (40_000.0 + 30_000.0 / 3.0))
-    assert invalidite.rente_viagere_d_invalidite(900_000.0, 1.0, 40_000.0) == pytest.approx(
-        40_000.0 + 360_000.0 / 3.0)
+    rien passé le plafond (L. 28 du code des pensions ; article 37 du décret de
+    la CNRACL)."""
+    def rente(traitement, taux):
+        return invalidite.rente_viagere_d_invalidite(traitement, taux, 40_000.0, 400_000.0)
+    assert rente(30_000.0, 0.5) == 15_000.0
+    assert rente(70_000.0, 0.5) == pytest.approx(0.5 * (40_000.0 + 30_000.0 / 3.0))
+    assert rente(900_000.0, 1.0) == pytest.approx(40_000.0 + 360_000.0 / 3.0)
 
 
 def test_le_taux_plein_du_handicape_se_demande_au_portage(simulateur):

@@ -3,7 +3,9 @@ id: minimum_garanti
 intitule: >-
   Plancher de la pension civile, barème en escalier sur la durée de services effectifs,
   arrondis au décompte final, référence gelée en 2004 puis revalorisée comme les pensions
-  civiles (L. 16). Le montant se pose aux années entières, les trimestres suivant la ligne
+  civiles (L. 16) ; avant, le traitement de l'indice 100 au jour de la pension, celui de
+  l'indice majoré 194 en 1984, de 216 depuis juillet 2001 (décret n° 85-1148, articles 3
+  et 7). Le montant se pose aux années entières, les trimestres suivant la ligne
   droite entre deux, et quinze ans valent, de 2004 à 2012, au moins 57,1 % de l'indice 227,
   comme le Bulletin officiel du service des pensions le publie. Les bonifications de L. 12 y
   entrent toutes jusqu'en 2003, cinq ans au plus en 2004, quatre en 2005, trois en 2006,
@@ -24,7 +26,7 @@ regimes:
 - fonction_publique_etat
 - fspoeie
 - opera_de_paris
-etat: conforme
+etat: approchee
 etape: completer_tous_regimes
 effet: >-
   Fonctionnaires à carrière courte. Jusqu'au 24 septembre 2026, le modèle servait
@@ -36,11 +38,47 @@ effet: >-
   pension liquidée avant restait sans plancher, alors que le barème de 1976 et
   le texte étaient dans le dépôt ; le militaire liquidé à sa sortie de l'armée
   en 2000, qu'un départ par régime fait paraître, perdait 2 378,39 € par an en
-  euros de son départ déclaré.
+  euros de son départ déclaré. Jusqu'au 28 décembre 2026, les pensions prises avant 2004
+  avaient l'indice de 2001 au point de janvier : 5,7 % de trop en juillet 1995, 10,2 % en
+  janvier 1985, 0,6 % de moins en juillet 2002.
+approximations:
+- ecart: >-
+    avant 2004, le minimum prend l'indice et le point du jour de la pension aux articles 7 et
+    3 du décret n° 85-1148. Avant leurs rédactions, l'indice majoré 194 est estimé de 1976 à
+    1982, et le point de décembre 1982 à novembre 1983 est une moyenne, les décrets d'alors
+    relevant davantage les bas traitements. En 1994, le point est celui que l'article 3
+    réserve aux « agents dont l'indice majoré est inférieur ou égal à 275 », le minimum
+    étant le traitement de l'indice 202
+  effet: >-
+    les pensions prises avant 1984, non mesuré ; le choix de 1994 vaut 0,3 %
+- ecart: >-
+    les ouvriers de l'État ont le même indice que les fonctionnaires. L'article 10 du décret
+    n° 65-836 renvoie comme L. 17 à « l'indice 100 prévu par l'article 1er du décret
+    n° 48-1108 » ; mais le second alinéa de l'article 7, qui relève cet indice, nomme L. 17
+    et le décret de la CNRACL, et non le leur
+  effet: >-
+    à la lettre du premier alinéa, leur minimum d'avant 2004 serait de 20 à 23 % plus bas ;
+    aucun texte lu ne dit ce que le fonds servait
 sources:
-  lu_le: 2026-10-16
+  lu_le: 2026-12-28
   prochaine_relecture: 2027-04-30
   a_relire:
+  - >-
+    L'INDICE D'AVANT NOVEMBRE 1985. L'index LEGI ouvre l'article 7 du décret n° 85-1148 au
+    5 novembre 1985, à l'indice majoré 194. La circulaire ministérielle n° 84/22 donne le
+    même au 1er juillet 1984, et le barème du décret n° 82-1105 depuis le 1er janvier 1983,
+    à l'indice brut 175 que nomme l'article 7. De 1976 à 1982, la série garde 194, estimé,
+    sans doute trop haut avant septembre 1979, date que la source du barème donne à la
+    colonne où il paraît : les décrets que celui de 1985 remplace (n° 74-652 et ses
+    modificatifs) le donneraient.
+  - >-
+    L'INDICE 196 AU 1er JANVIER 1985. La base date du 7 février 1986 la rédaction de
+    l'article 7 qui l'écrit, et aucun index du dépôt ne porte le décret qui l'a modifiée. La
+    série le fait partir du 1er janvier 1985 : le décret n° 86-166 donne 196 à l'indice brut
+    175 « à compter du 1er janvier 1985 » (article 2, LEGIARTI000006455048), et l'article 6
+    du même décret n° 85-1148, récrit avec lui, chiffre les traitements depuis la même date
+    (LEGIARTI000006454502). Lire ce décret modificatif au Journal officiel du début de
+    février 1986.
   - >-
     Le montant de 2020 : la DREES (fiche « Les bénéficiaires d'un minimum de pension »,
     éditions de 2021 et 2022, citée par une recherche et non lue, son site refusant le
@@ -77,6 +115,18 @@ sources:
     (article 66, V) les tient hors de la limite de 2004 à 2008 : le modèle ne connaît ni les
     uns ni les autres. Les porter demande que la saisie les connaisse.
   lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 85-1148 du 24 octobre 1985, article 7, quatorze rédactions en vigueur du
+      5 novembre 1985 à 2004 (LEGIARTI000006454537 à LEGIARTI000006454550), dans l'index
+      LEGI du dépôt : au traitement de l'indice 100 du premier alinéa, le second déroge
+      « dans les cas suivants : Application des articles L. 17, L. 22, L. 28 […] », où « ce
+      même traitement est constitué par le traitement afférent à l'indice majoré » 194, puis
+      196, 198, 199, 200, 202, 203, 204, 213, et 216 depuis le 1er juillet 2001. Le triple
+      de l'indice 100 borne aussi la rente d'invalidité (L. 28). Article 3, trente et une
+      rédactions de la même période (LEGIARTI000006454423 à LEGIARTI000006454454) : « la
+      valeur annuelle du traitement […] afférents à l'indice 100 majoré », à chaque date
+    date: 2026-12-28
   - type: legifrance
     reference: >-
       loi n° 2003-775, article 66, V (LEGIARTI000006758610), décret n° 2003-1306, article 65,
@@ -245,6 +295,21 @@ textes_a_rattacher:
 - reference: >-
     décret n° 2010-1744 du 30 décembre 2010, article 3 (JORFARTI000023334941)
 textes_sans_effet:
+- id: LEGIARTI000047751780
+  article: décret n° 85-1148, article 7
+  en_vigueur: 2024-01-01
+  motif: >-
+    le traitement de « l'indice 100 » à l'indice majoré 208, et à 250 « pour l'application de
+    l'article 65 de la loi du 11 janvier 1984 » seule : depuis 2004, L. 17 ne se réfère plus
+    à cet indice, mais à la valeur de l'indice majoré 227 au 1er janvier 2004
+- id: LEGIARTI000047751772
+  article: décret n° 85-1148, article 3
+  en_vigueur: 2023-07-01
+  motif: >-
+    « La valeur annuelle du traitement […] est fixée à 5 907,34 € à compter du 1er juillet
+    2023 », celle de cent points d'indice majoré : le minimum ne suit plus le point depuis
+    2004, où L. 17 prend la valeur de l'indice majoré 227 au 1er janvier 2004, revalorisée
+    comme les pensions
 - id: LEGIARTI000048697797
   article: code des pensions civiles et militaires de retraite, article L. 17
   en_vigueur: 2023-12-28
@@ -281,6 +346,13 @@ textes_sans_effet:
     depuis l'origine 2004 et 2005 (« 2005 59,7 % 217 […] 2004 59,4 % 218 ») : une coquille,
     les autres lignes baissant d'année en année comme dans la loi
 historique:
+- >-
+  2026-12-28 — avant juillet 2001, le minimum se lit à l'indice que l'article 7 du décret
+  n° 85-1148 fixait à la date d'effet, et non à l'indice 216 de 2001 ; avant 2004, le point
+  est celui de ce jour, et non du 1er janvier (action 198). Né en juin 1935, trente ans à
+  l'État à petit traitement, parti en juillet 1995 : 9 792,41 € par an, au lieu de
+  10 346,94 €. Aucune carrière de la grille du coût n'y est plus portée : la
+  page Coût ne chiffre plus cette ligne, qui valait 197 M€ en 1986 et 7 M€ en 2024.
 - >-
   2026-12-27 — les bonifications de L. 12 entrent au minimum de 2004 à 2008, dans la limite
   de l'année, et non plus aucune ; avant 2004, le cinquième des policiers n'y entre plus,
@@ -350,8 +422,11 @@ code:
     avantages_non_contributifs ; legislation/minimum_garanti.csv : indice_majore,
     part_15_ans, points_15_30, points_30_40, trimestres_seuil, bonifications_trimestres,
     plancher_15_ans ;
+    legislation/indice_100_minimum_garanti.csv : indice_majore ;
+    legislation/point_indice_releves.csv : valeur ;
     legislation/minimum_garanti_montants.csv : valeur
   tests:
+  - tests/js/indice-100-du-minimum-garanti.test.js
   - tests/test_fonction_publique_etat.py
   - tests/test_minimum_garanti_banque_de_france.py
   - tests/test_minimum_garanti_des_theatres.py

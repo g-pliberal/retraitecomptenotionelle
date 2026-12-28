@@ -108,8 +108,9 @@ export function demandeDeDepart(carriere, nature = "definitive") {
 /**
  * L'état que la liquidation lit : la carrière, le journal de l'échéancier, et
  * les pensions que les départs précédents servent déjà, menées jusqu'à la date
- * d'effet (`{regime, montant, au_plafond}`, `droit/departs.js`) : le minimum
- * contributif s'écrête sur elles aussi (L. 173-2, R. 173-7). Après une retraite
+ * d'effet (`{regime, montant, au_plafond, minimum}`, `droit/departs.js`) : le minimum
+ * contributif s'écrête sur elles aussi (L. 173-2, R. 173-7), et, avant 2004, la limite
+ * du cumul des minimums compte celles qui y sont portées. Après une retraite
  * progressive (`droit/progressive.js`), `initiales` porte la pension
  * provisoire de chacun de ses régimes de base, menée jusqu'à la date d'effet
  * (`[[régime, montant], …]`) : la pension complète ne descend pas sous elle,
@@ -443,7 +444,7 @@ export function liquider(demande, etat, contexte) {
     .map((servie) => servie.date_effet).sort();
   const complements = completer(moteur, releve, ouverture, liquidees, contexte,
     etat.totalServi, etat.initiales, etat.recalcul, nationales, demande.nature,
-    premieres.length > 0 ? premieres[0] : null, etat.serviAuPlafond);
+    premieres.length > 0 ? premieres[0] : null, etat.serviAuPlafond, etat.servies);
   // La pension provisoire que la pension complète garde est un droit acquis
   // par cotisation : elle entre au total contributif, comme la pension.
   totalContributif += complements.plancher;

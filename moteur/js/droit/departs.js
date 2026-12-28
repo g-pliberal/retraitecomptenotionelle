@@ -929,6 +929,7 @@ export function liquiderLesDeparts(moteur, carriere, contexte, nature = "definit
         servies.push({ regime: pension.regime, montant: menes[i],
           au_plafond: pension.montant > 0 ? menes[i] / pension.montant
             * auPlafond(pension, anterieure.avantages, depart.dateEffet) : 0.0,
+          minimum: anterieure.complements.auMinimum.get(pension.regime) ?? null,
           date_effet: anterieure.demande.dateEffet });
       });
     }

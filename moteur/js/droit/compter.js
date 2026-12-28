@@ -1172,6 +1172,19 @@ export function trimestresAssimiles(moteur, carriere, assurance) {
     .filter((a) => a.trimestres > 0 && !carriere.anneesDeclarees.has(a.annee));
 }
 
+/**
+ * Les trimestres d'AVPF et d'AVA de la carrière, chaque année dans la place que laissent
+ * les trimestres cotisés de `cotises(annee)` : ceux de tous les régimes au seuil de la
+ * majoration, ceux du seul régime général à son calcul (`avpfDuRegime`, `liquider.js`).
+ */
+export function trimestresAvpf(carriere, cotises) {
+  const anneeLiquidation = carriere.anneeLiquidation;
+  const avpf = carriere.trimestresParAnnee(carriere.lignes.filter(
+    (ligne) => ligne.revenu_avpf > 0 && ligne.annee <= anneeLiquidation));
+  return [...avpf].reduce((somme, [annee, trimestres]) => somme + Math.min(trimestres,
+    Math.max(0, carriere.plafondTrimestres(annee) - cotises(annee))), 0);
+}
+
 /** La fiche des trimestres que Mayotte attribue pour 1987 à 2002. */
 export const FICHE_DES_TRIMESTRES_DE_MAYOTTE = "mayotte_trimestres_1987_2002";
 

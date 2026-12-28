@@ -404,8 +404,10 @@ versions:
     reference: >-
       décret n° 84-995 du 5 novembre 1984 pris pour l'application de l'article 6 de la loi
       n° 83-430 du 31 mai 1983 : « régime du cumul de plusieurs pensions personnelles de
-      retraite » (titre au Journal officiel)
+      retraite » (titre au Journal officiel) ; ses articles 2 à 10, lus dans la base de
+      législation de la Cnav, sont devenus R. 173-6 à R. 173-14, aux renvois près
     publie_le: 1984-11-10
+    lu_le: 2026-12-28
   - id: LEGIARTI000006740908
     article: L. 173-2 CSS
     en_vigueur: 1985-12-21
@@ -416,6 +418,52 @@ versions:
       somme supérieure au montant de la pension minimale la plus élevée susceptible d'être
       servie dans le régime le plus favorable »
     lu_le: 2026-10-04
+  - id: LEGIARTI000006747874
+    article: R. 173-7 CSS
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Le régime le plus favorable […] est celui qui garantit le montant minimum de pension
+      non proratisé le plus élevé » : le minimum garanti des fonctionnaires, quelle que soit
+      la durée de leurs services, dès qu'elle leur ouvre une pension (circulaire
+      ministérielle n° 84/22, point 12)
+    lu_le: 2026-12-28
+  - id: LEGIARTI000006747878
+    article: R. 173-11 CSS
+    en_vigueur: 1985-12-21
+    citation: >-
+      Aux mêmes règles de minimum, « chacune des pensions est portée au minimum » de sa
+      durée ; si leur somme « excède le montant du minimum de pension non proratisé », le
+      régime de la plus longue affiliation garde la sienne, « les autres régimes versent
+      éventuellement à l'intéressé, jusqu'à concurrence du montant minimum, un complément
+      dont la charge est répartie […] proportionnellement à la durée d'assurance »
+    lu_le: 2026-12-28
+  - id: LEGIARTI000006747879
+    article: R. 173-12 CSS
+    en_vigueur: 1985-12-21
+    citation: >-
+      À des règles différentes, « seule la pension due par le régime le plus favorable […]
+      est portée au minimum garanti par ce régime » ; les autres reçoivent un complément
+      jusqu'au « montant du minimum qui serait versé par ce régime pour la totalité des
+      périodes d'assurance ou d'affiliation », que la circulaire lit comme le minimum
+      entier, « en valeur absolue » (point 212), sans passer leur propre minimum
+    lu_le: 2026-12-28
+  - id: LEGIARTI000006747881
+    article: R. 173-14 CSS
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Lors des liquidations ultérieures de pension, chacun des régimes attribue
+      éventuellement, au titre du minimum de pension, un complément », dans les mêmes
+      limites ; « dans le cas où plusieurs liquidations ultérieures ont la même date
+      d'effet, les dispositions des articles R. 173-11 et R. 173-12 sont applicables ». La
+      première pension servie garde son minimum (R. 173-13, LEGIARTI000006747880)
+    lu_le: 2026-12-28
+  - reference: >-
+      circulaire ministérielle n° 84/22 du 5 décembre 1984 (Affaires sociales) : le champ de
+      la limite, le régime le plus favorable, et dix exemples en francs du 1er juillet 1984,
+      aux liquidations simultanées et successives ; les pensions d'avant le 1er décembre
+      1984 comptent dans la limite de celles d'après, sans être réduites
+    publie_le: 1984-12-05
+    lu_le: 2026-12-28
   - reference: >-
       Cnav, exposé « Minimum avant 2012 », partie « Du 01/04/1983 au 31/12/2003 » : la
       limite « était le minimum entier le plus élevé susceptible d'être servi par le
@@ -445,9 +493,14 @@ versions:
   contenu:
     droit: >-
       la règle de 1983, et le total des pensions portées au minimum dans plusieurs régimes
-      de base limité au minimum entier ; le régime de la plus longue durée sert sa pension
-      portée au minimum, les autres un complément différentiel au prorata de leurs durées.
-      Aux artisans et aux commerçants qui ont des périodes d'avant 1973, le cumul borné au
+      de base limité au minimum entier du régime le plus favorable, le minimum garanti des
+      fonctionnaires compris. À minimum égal, le régime de la plus longue durée sert sa
+      pension portée au minimum, les autres un complément différentiel au prorata de leurs
+      durées ; à minimums différents, le régime le plus favorable sert la sienne, les autres
+      un complément jusqu'à la même limite, sans passer leur propre minimum. Une pension
+      déjà servie garde son minimum, et compte dans la limite des suivantes, où ce premier
+      régime se cherche parmi toutes les pensions, servies ou nouvelles. La pension
+      calculée ne se réduit jamais. Aux artisans et aux commerçants qui ont des périodes d'avant 1973, le cumul borné au
       minimum entier jusqu'au 31 décembre 1989 ; depuis le 1er janvier 1990, le total des
       pensions d'avant et d'après 1973 au minimum calculé au prorata de la durée totale,
       celle d'avant 1973 comprise, sur la durée de proratisation (D. 634-6)
@@ -460,6 +513,10 @@ versions:
       cumul_des_minima: true
       duree_tous_regimes: false
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 28 décembre 2026 : les dix exemples de la circulaire ministérielle n° 84/22 donnent
+    des pensions, non des carrières ; tests/js/cumul-des-minimums.test.js les rejoue sur la
+    fonction. Elle imprime 472,72 F au cinquième, où sa formule fait 474,73
 - id: majoration_sans_distinction_2004
   statut: lue
   textes:
@@ -732,8 +789,9 @@ versions:
   contenu:
     droit: >-
       la règle de 2012, et les trimestres d'AVPF et d'AVA comptés parmi les périodes
-      cotisées, pour le seuil de 120 trimestres comme pour le prorata de la majoration,
-      dans la limite de 24 ; depuis le 28 décembre 2025, les trimestres que la fonction
+      cotisées, dans la limite de 24 : pour le seuil de 120 trimestres, à quatre par an au
+      plus avec les trimestres cotisés de tous les régimes ; pour le prorata de la
+      majoration, avec ceux du seul régime général ; depuis le 28 décembre 2025, les trimestres que la fonction
       publique valide au même titre s'imputent sur ces 24 (D. 351-2-2, III)
     parametres:
       existe: true
@@ -752,18 +810,35 @@ approximations:
     que chaque régime communique ; la durée cotisée tous régimes, de même ; les périodes
     reconnues équivalentes, que la Cnav en exclut, n'y sont pas distinguées
   effet: non mesuré
+- version: limitation_du_cumul_1984
+  ecart: >-
+    la limite du cumul compte le minimum contributif et le minimum garanti que le modèle
+    sert ; elle ignore celui que la SNCF et d'autres régimes spéciaux servaient avant 2008,
+    qu'il ne porte pas. À durées égales, le régime qui garde son minimum est celui de la
+    dernière affiliation, lue à l'année. Le complément d'une pension déjà réduite ne se
+    recalcule pas quand une autre s'ouvre ensuite. Quand trois régimes se partagent le
+    reste et que la pension calculée de l'un passe sa part, les autres gardent la leur,
+    comme la méthode de la circulaire le fait lire, et le total passe la limite de ce que
+    ce régime a de plus : aucun de ses dix exemples ne le montre
+  effet: >-
+    les pensions prises de décembre 1984 à 2003 par qui a deux régimes à minimum ; non
+    mesuré
 - ecart: >-
-    la limitation du cumul d'avant 2004 ne compare que les régimes qui portent le minimum
-    contributif (régime général et régimes alignés) ; le minimum garanti de la fonction
-    publique, qu'elle comprenait, n'y entre pas, et les attributions successives sont
-    traitées comme simultanées
-  effet: non mesuré
-- ecart: >-
-    les trimestres d'AVPF et d'AVA se comptent ligne par ligne, chaque année après les
-    trimestres cotisés de l'année et dans la limite de quatre, dans l'ordre des années ;
-    ceux que la fonction publique valide au même titre (D. 351-2-2, III) ne sont pas
+    les trimestres d'AVPF et d'AVA se comptent à l'année, après les trimestres cotisés
+    et dans la limite de quatre : la circulaire Cnav n° 2024/28 (point 3.3.2) convertit à
+    part chacun des deux salaires de l'année, 420 et 190 heures de SMIC faisant deux
+    trimestres et un, non quatre ; ceux que la fonction publique valide au même titre (D. 351-2-2, III) ne sont pas
     distingués
   effet: non mesuré
+- ecart: >-
+    au calcul d'une pension proratisée entre la France et un autre pays, les trimestres
+    d'AVPF et d'AVA entrent dans la durée cotisée totale à raison de quatre par an au plus
+    avec ceux que l'assuré a cotisés dans tous les régimes, comme au seuil de 120, et non
+    avec ceux du seul régime général, comme au calcul national : aucune circulaire lue ne dit
+    ce qu'il en est depuis septembre 2023
+  effet: >-
+    nul sans année où l'assuré cotise ailleurs qu'au régime général pendant que la CAF
+    cotise pour lui ; sinon, non mesuré
 - ecart: >-
     au-delà du dernier montant publié, le minimum et le majoré se revalorisent chaque
     année sur le SMIC annuel du modèle, et non sur son évolution d'un 1er janvier à
@@ -840,8 +915,8 @@ approximations:
     aucune de leurs carrières n'a d'années d'indépendant d'avant 1973 et une pension
     d'après portée au minimum
 sources:
-  lu_le: 2026-11-12
-  prochaine_relecture: 2027-01-31
+  lu_le: 2026-12-28
+  prochaine_relecture: 2027-06-30
   a_relire:
   - >-
     La surcote parentale dans le total de L. 173-2 : lus le 28 décembre 2026, l'exposé « Minimum
@@ -873,10 +948,25 @@ sources:
   - Relire les montants à chaque revalorisation de janvier (circulaire Cnav « Revalorisation
     du Smic ») et le plafond à chaque relèvement du SMIC.
   - >-
-    Lire le décret n° 84-995 du 5 novembre 1984 au Journal officiel (l'index du dépôt n'en
-    garde que le titre) et les articles R. 173-7 à R. 173-14 de 1985, pour la limitation du
-    cumul des pensions attribuées successivement.
+    Le minimum de pension que la SNCF servait avant 2008 : la circulaire ministérielle
+    n° 84/22 l'oppose à la limite du cumul (point 22), et le modèle ne le porte pas.
   lectures:
+  - type: circulaire_cnav
+    reference: >-
+      circulaires Cnav n° 2026/38 du 4 décembre 2026 (le plafond de l'écrêtement, 1 468 €
+      par mois au 1er décembre 2026) et n° 2026/43 du 24 décembre 2026 (au 1er janvier 2027,
+      le minimum à 9 445,78 € par an, le majoré à 11 289,78 €, par le coefficient de 1,0408 ;
+      le plafond inchangé)
+    url: https://legislation.lassuranceretraite.fr/Pdf/circulaire_cnav_2026_43_24122026.pdf
+    date: 2026-12-28
+  - type: legifrance
+    reference: >-
+      R. 173-6 à R. 173-14 CSS, en vigueur du 21 décembre 1985 au 17 mars 2011
+      (LEGIARTI000006747872, LEGIARTI000006747874 à LEGIARTI000006747881), dans l'index LEGI
+      du dépôt ; le décret n° 84-995 et la circulaire ministérielle n° 84/22, dans la base
+      de législation de la Cnav
+    url: https://legislation.lassuranceretraite.fr/#/references-reglementaires?file_leaf_ref=CR_MIN_8422_05121984.aspx
+    date: 2026-12-28
   - type: legifrance
     reference: >-
       décret n° 45-0179, articles 70-5 (1976) et 70-7 (1982 et 1983) ; décret n° 51-727,
@@ -980,6 +1070,13 @@ textes_a_rattacher:
 - reference: D. 351-2-1 CSS, dernier alinéa (décret n° 2008-1509, articles 6 et 8)
 - reference: L. 173-2 CSS
 textes_sans_effet:
+- id: LEGIARTI000023719561
+  article: R. 173-6 CSS, rédaction du 17 mars 2011
+  en_vigueur: 2011-03-17
+  motif: >-
+    l'avance versée « sans attendre l'achèvement des opérations de détermination du montant
+    mensuel » du complément, puis « une régularisation des droits de l'assuré » : une date
+    de paiement, et non un montant
 - id: LEGIARTI000036391874
   article: L. 173-2 CSS, rédaction du 1er janvier 2018
   en_vigueur: 2018-01-01
@@ -1024,8 +1121,9 @@ code:
     moteur/js/regimes.js : MinimumContributif.valeurs,
     MinimumContributif.pensionMinimum, MinimumContributif.regle ;
     moteur/js/droit/completer.js : completer, auPlafond, plancherDAvant1983,
-    complementDesAlignes, borneAvecLesDroitsDAvant1973, avpfRetenue, limiterLeCumul,
-    complementMinimum ;
+    complementDesAlignes, borneAvecLesDroitsDAvant1973, avpfRetenue, limitesDuCumul,
+    limiterLeCumul, complementMinimum ;
+    moteur/js/droit/compter.js : trimestresAvpf ;
     moteur/js/droit/departs.js : liquiderLesDeparts ;
     moteur/js/droit/liquider.js : liquiderChaqueRegime, regimesQuiBornentLeMinimum,
     coefficientDeSurcote, majorationsIrcantec
@@ -1044,13 +1142,17 @@ code:
     test_les_annees_d_avant_1973_bornent_le_minimum_des_independants : la borne de D. 634-6
     et du décret n° 73-937, de 1987 à 2022, dans les deux moteurs, et
     test_sans_annees_d_avant_1973_la_borne_ne_joue_pas : sans elles, aucune ;
-    tests/test_plafond_du_minimum_contributif.py : ce que le plafond de L. 173-2 compte
+    tests/test_plafond_du_minimum_contributif.py : ce que le plafond de L. 173-2 compte ;
+    tests/js/cumul-des-minimums.test.js : la limite du cumul de 1984 à 2003, les dix
+    exemples de la circulaire ministérielle n° 84/22 et des carrières entières ;
+    tests/js/avpf-au-minimum.test.js : l'AVPF au seuil et au calcul de la majoration ;
+    tests/test_cnav_baremes.py : les montants de décembre 2026 et de janvier 2027
   moteur: >-
     MinimumContributif lit les montants (valeurs, pension_minimum) et la règle de la
     date d'effet (regle). EligibleMinimum porte ce que le minimum lit de chaque
     pension : la durée tous régimes, ses trimestres cotisés, l'AVPF, les régimes avec
     lesquels il se borne, la borne au minimum entier (duree_tous_regimes,
-    cotisee_tous_regimes, porte_avpf, bornee_avec, bornee_au_minimum_entier) ; le
+    cotisee_tous_regimes, avpf_du_regime, bornee_avec, bornee_au_minimum_entier) ; le
     portage, sans la classe, en bâtit l'objet dans liquiderChaqueRegime. Le plancher
     national est une fonction locale de completer (plancherNational, au portage). Les
     périodes de la CANCAVA, de l'ORGANIC et du RSI portent
@@ -1109,6 +1211,16 @@ historique:
   sans la surcote que R. 173-7 écarte, et qu'il comptait. Née en janvier 1957, au salaire de
   30 % de la moyenne, vingt-six ans dans le privé et seize à la territoriale, mère de trois
   enfants, partie en janvier 2019 : 14 129,28 € par an, le plafond, au lieu de 15 666,58 €.
+- >-
+  2026-12-28 — écrite une seconde fois en Catala d'après les seuls textes, puis comparée au
+  moteur (action 198) : la limite du cumul de 1984 à 2003 compte le minimum garanti des
+  fonctionnaires, les pensions déjà servies et le partage entre plus de deux régimes ;
+  l'AVPF entre au prorata de la majoration sans que les trimestres cotisés dans un autre
+  régime lui ôtent sa place ; les montants de décembre 2026 et de janvier 2027. Vingt-deux
+  ans à l'État et 51 trimestres au privé, parti en juillet 2002 : 11 259,73 € par an, au
+  lieu de 11 994,06 €. Né en juin 1959, salarié à petit salaire depuis 1996, exploitant
+  agricole et parent au foyer de 1998 à 2003, parti en juillet 2026 : 7 924,32 € par an au
+  régime général, au lieu de 7 669,70 €.
 exemples:
 - cnav_2005_30_minimum_majore_monopensionne
 - sp_a15703_minimum_contributif_2026
