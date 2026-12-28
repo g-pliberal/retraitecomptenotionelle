@@ -251,10 +251,8 @@ DROIT_DU_PORTAGE = pont.droit
 #: Le témoin du droit : sous l'empreinte de chaque demande que les tests font
 #: au droit à travers le pont (:func:`empreinte_de_la_demande`), les fonctions
 #: qu'elle appelle et l'empreinte de ce que le portage en rend et en refuse
-#: (action 161, étape 8e). Une variable d'environnement du même nom le
-#: déplace, pour que ``construire_temoins.py --droit`` le refasse à part.
-TEMOIN_DU_DROIT = Path(os.environ.get(
-    "TEMOIN_DU_DROIT", Path(__file__).resolve().parent / "temoins" / "droit.json"))
+#: (action 161, étape 8e). ``construire_temoins.py --droit`` le refait à part.
+TEMOIN_DU_DROIT = Path(__file__).resolve().parent / "temoins" / "droit.json"
 
 
 def empreinte_de_la_demande(appels: dict[str, tuple], parametres=None) -> str:
@@ -303,6 +301,16 @@ def _figer_le_droit(empreinte: str, entree: dict) -> None:
     droit_fige.cache_clear()
 
 
+def _figer_a_la_suite(demandes: Path, empreinte: str, entree: dict) -> None:
+    """Ajoute une demande au fichier ``demandes``, sur sa ligne, sous verrou :
+    ce que coûte de refaire le témoin est alors ce que coûtent ses tests."""
+    import fcntl  # POSIX seul : figer ne se fait que sous Linux ou macOS
+
+    with open(demandes, "a", encoding="utf-8") as tenu:
+        fcntl.flock(tenu, fcntl.LOCK_EX)
+        tenu.write(json.dumps([empreinte, entree], ensure_ascii=False) + "\n")
+
+
 def droit_et_fige(appels: dict[str, tuple], parametres=None, paquet: bytes | None = None,
                   ) -> tuple[dict[str, object], dict[str, str]]:
     """Ce que le portage rend de chaque appel du droit (:func:`pont.droit`),
@@ -313,7 +321,9 @@ def droit_et_fige(appels: dict[str, tuple], parametres=None, paquet: bytes | Non
     place du jumeau Python qui refaisait chaque appel tant que le moteur
     Python restait (action 161, étape 8e) : ce que les assertions d'un test
     ne disent pas, le témoin le garde. Sous ``FIGER_DROIT=1``, une demande
-    absente s'y ajoute, et un rendu qui a bougé s'y refait. Sur un autre
+    absente s'y ajoute, et un rendu qui a bougé s'y refait ; quand
+    ``FIGER_DROIT`` nomme un fichier, chaque demande s'y écrit à la suite, et
+    le témoin n'est ni lu ni touché. Sur un autre
     paquet que celui du dépôt, ni sous la garde des présomptions
     (``PRESOMPTIONS_DECALEES``, ``tests/conftest.py``), qui décale ce que le
     témoin a figé, il n'y a rien à confronter."""
@@ -324,11 +334,15 @@ def droit_et_fige(appels: dict[str, tuple], parametres=None, paquet: bytes | Non
         return lus, refus
     empreinte = empreinte_de_la_demande(appels, parametres)
     rendu = empreinte_de_la_valeur({"lus": lus, "refus": refus})
+    fonctions = sorted({fonction for fonction, *_ in appels.values()})
+    figer = os.environ.get("FIGER_DROIT")
+    if figer and figer != "1":
+        _figer_a_la_suite(Path(figer), empreinte, {"fonctions": fonctions, "rendu": rendu})
+        return lus, refus
     fige = droit_fige().get(empreinte)
     if fige is not None and fige["rendu"] == rendu:
         return lus, refus
-    fonctions = sorted({fonction for fonction, *_ in appels.values()})
-    if os.environ.get("FIGER_DROIT") == "1":
+    if figer:
         _figer_le_droit(empreinte, {"fonctions": fonctions, "rendu": rendu})
         return lus, refus
     if fige is None:
@@ -343,16 +357,45 @@ def droit_et_fige(appels: dict[str, tuple], parametres=None, paquet: bytes | Non
 
 def fichiers_qui_appellent_le_droit() -> list[str]:
     """Les fichiers de tests qui appellent :func:`droit_et_fige`, nommés sous
-    ``tests/`` : ceux que ``construire_temoins.py --droit`` relance. Ceux qui
-    chargent ``scripts/simulateurs.py`` l'appellent aussi, par les fonctions
-    de ``tests/test_oracle.py``, comme ceux qui les importent : la carte de
-    justesse rejoue ses preuves par ``_confronter``."""
+    ``tests/`` : ceux où ``construire_temoins.py --droit`` cherche les tests à
+    relancer. Ceux qui chargent ``scripts/simulateurs.py`` l'appellent aussi,
+    par les fonctions de ``tests/test_oracle.py``, comme ceux qui les
+    importent : la carte de justesse rejoue ses preuves par ``_confronter``."""
     racine = Path(__file__).resolve().parent
     return sorted(chemin.name for chemin in racine.glob("test_*.py")
                   if chemin.name != "test_droit_fige.py"
                   and any(marque in chemin.read_text(encoding="utf-8")
                           for marque in ("droit_et_fige", '"simulateurs.py"',
                                          "from test_oracle import")))
+
+
+def tests_qui_appellent_le_droit() -> list[str]:
+    """Les tests qui appellent :func:`droit_et_fige`, ``<fichier>::<test>``
+    sous ``tests/`` : ceux que ``construire_temoins.py --droit`` relance, eux
+    seuls. Une fonction de ``tests/test_oracle.py`` l'appelle pour le fichier
+    qui l'importe ; un fichier qui charge ``scripts/simulateurs.py`` l'appelle
+    à travers un script, que cette lecture ne suit pas : il se relance entier.
+    Un test qui lui échapperait laisserait sa demande absente du témoin, et la
+    suite le dirait."""
+    import ast
+
+    from outils_valeurs import noms_qui_passent_par, tests_qui_passent_par
+
+    racine = Path(__file__).resolve().parent
+    de_l_oracle = noms_qui_passent_par(
+        (racine / "test_oracle.py").read_text(encoding="utf-8"), {"droit_et_fige"})
+    tests = []
+    for fichier in fichiers_qui_appellent_le_droit():
+        source = (racine / fichier).read_text(encoding="utf-8")
+        if '"simulateurs.py"' in source:
+            tests.append(fichier)
+            continue
+        importes = {alias.asname or alias.name for noeud in ast.walk(ast.parse(source))
+                    if isinstance(noeud, ast.ImportFrom) and noeud.module == "test_oracle"
+                    for alias in noeud.names if alias.name in de_l_oracle}
+        tests += [f"{fichier}::{nom}"
+                  for nom in tests_qui_passent_par(source, {"droit_et_fige"} | importes)]
+    return tests
 
 
 @functools.cache

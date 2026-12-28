@@ -135,25 +135,56 @@ def fichiers_qui_figent() -> list[str]:
     return sorted({chemin.partition("::")[0] for chemin in tests_qui_figent()})
 
 
+def _lectures(source: str) -> dict[str, set[str]]:
+    """Ce que le code ``source`` définit — fonctions, classes, valeurs du
+    module —, et les noms que chacun lit : dans son corps, en argument, comme
+    une fixture, ou à travers un module importé."""
+    import ast
+
+    lus: dict[str, set[str]] = {}
+    for noeud in ast.parse(source).body:
+        if isinstance(noeud, (ast.FunctionDef, ast.ClassDef)):
+            noms = {noeud.name}
+        elif isinstance(noeud, (ast.Assign, ast.AnnAssign)):
+            cibles = noeud.targets if isinstance(noeud, ast.Assign) else [noeud.target]
+            noms = {n.id for cible in cibles for n in ast.walk(cible) if isinstance(n, ast.Name)}
+        else:
+            continue
+        morceaux = list(ast.walk(noeud))
+        lit = ({n.id for n in morceaux if isinstance(n, ast.Name)}
+               | {n.attr for n in morceaux if isinstance(n, ast.Attribute)}
+               | {n.arg for n in morceaux if isinstance(n, ast.arg)}) - noms
+        for nom in noms:
+            lus[nom] = lus.get(nom, set()) | lit
+    return lus
+
+
+def noms_qui_passent_par(source: str, depart: set[str]) -> set[str]:
+    """Les noms du code ``source`` qui passent par l'un de ``depart``, de
+    proche en proche, ``depart`` compris."""
+    lus = _lectures(source)
+    passent = set(depart)
+    avance = True
+    while avance:
+        de_plus = {nom for nom, noms in lus.items() if nom not in passent and noms & passent}
+        passent |= de_plus
+        avance = bool(de_plus)
+    return passent
+
+
+def tests_qui_passent_par(source: str, depart: set[str]) -> list[str]:
+    """Les tests du code ``source`` qui passent par l'un de ``depart``."""
+    passent = noms_qui_passent_par(source, depart)
+    return [nom for nom in _lectures(source)
+            if nom.startswith(("test_", "Test")) and nom in passent]
+
+
 def tests_qui_figent_dans(source: str) -> list[str]:
     """Les tests du code ``source`` qui figent une valeur : ceux dont le corps
     appelle :func:`valeur_figee`, ou qui nomment — en argument, comme une
     fixture, ou dans leur corps — une fonction du fichier qui la fige, de
     proche en proche."""
-    import ast
-
-    fonctions = {noeud.name: noeud for noeud in ast.parse(source).body
-                 if isinstance(noeud, ast.FunctionDef)}
-    lus = {nom: {n.id for n in ast.walk(fonction) if isinstance(n, ast.Name)}
-           | {argument.arg for argument in fonction.args.args}
-           for nom, fonction in fonctions.items()}
-    figent = {nom for nom, noms in lus.items() if "valeur_figee" in noms}
-    avance = True
-    while avance:
-        de_plus = {nom for nom, noms in lus.items() if nom not in figent and noms & figent}
-        figent |= de_plus
-        avance = bool(de_plus)
-    return [nom for nom in fonctions if nom.startswith("test_") and nom in figent]
+    return tests_qui_passent_par(source, {"valeur_figee"})
 
 
 def tests_qui_figent() -> list[str]:

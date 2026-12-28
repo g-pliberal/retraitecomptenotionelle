@@ -12,8 +12,9 @@ et de ce qu'il en refuse, chaque flottant lu à douze chiffres significatifs
 (:func:`outils_valeurs.empreinte_de_la_valeur`). Une demande neuve s'y
 ajoute, et un rendu qui a bougé s'y refait, par
 ``FIGER_DROIT=1 python -m pytest <fichier>`` ;
-``scripts/construire_temoins.py --droit`` relance ainsi chaque fichier qui
-appelle le droit.
+``scripts/construire_temoins.py --droit`` relance chaque test qui appelle le
+droit, ``FIGER_DROIT`` nommant le fichier où leurs demandes s'écrivent à la
+suite.
 """
 
 from __future__ import annotations
@@ -140,12 +141,34 @@ def test_le_jumeau_python_du_droit_est_retire():
         assert not hasattr(outils_pont, nom), nom
 
 
-def test_chaque_fichier_qui_appelle_le_droit_se_relance_pour_refaire_le_temoin():
+def test_sous_un_fichier_a_figer_les_demandes_s_y_ecrivent_a_la_suite(temoin_vide, portage,
+                                                                      monkeypatch, tmp_path):
+    """Refaire le témoin fige trois mille demandes de quatre processus : le
+    récrire en entier à chacune, sous verrou, prenait plus de temps que les
+    tests. ``FIGER_DROIT`` nomme alors le fichier où chaque demande s'ajoute,
+    sur sa ligne ; le témoin du dépôt n'est ni lu ni touché."""
+    a_la_suite = tmp_path / "demandes.jsonl"
+    monkeypatch.setenv("FIGER_DROIT", str(a_la_suite))
+    temoin_vide.write_text("illisible", encoding="utf-8")
+    assert droit_et_fige(dict(APPELS)) == ({"a": 3.0}, {"b": "refusé"})
+    autres = {"c": ("calendrier.en_mois", 4.0)}
+    droit_et_fige(autres)
+    assert [json.loads(ligne) for ligne in a_la_suite.read_text(encoding="utf-8").splitlines()] == [
+        [empreinte_de_la_demande(dict(APPELS)), {
+            "fonctions": ["calendrier.en_mois", "liquider.refusee"],
+            "rendu": empreinte_de_la_valeur({"lus": {"a": 3.0}, "refus": {"b": "refusé"}})}],
+        [empreinte_de_la_demande(autres), {
+            "fonctions": ["calendrier.en_mois"],
+            "rendu": empreinte_de_la_valeur({"lus": {"c": 8.0}, "refus": {}})}]]
+    assert temoin_vide.read_text(encoding="utf-8") == "illisible"
+
+
+def test_chaque_test_qui_appelle_le_droit_se_relance_pour_refaire_le_temoin():
     """``scripts/construire_temoins.py --droit`` refait le témoin du droit en
-    relançant chaque fichier de tests qui appelle :func:`droit_et_fige` sous
-    ``FIGER_DROIT=1``, sur un témoin vide, à part : une demande qu'aucun test
-    ne fait plus en sort, et le témoin du dépôt n'est pas touché tant que le
-    script ne l'écrit pas."""
+    relançant, sur tous les cœurs, chaque test qui appelle
+    :func:`droit_et_fige`, et non son fichier entier : leurs demandes
+    s'écrivent à part, une demande qu'aucun test ne fait plus sort du témoin,
+    et celui du dépôt n'est pas touché tant que le script ne l'écrit pas."""
     racine = outils_pont.TEMOIN_DU_DROIT.parents[2]
     chemin = racine / "scripts" / "construire_temoins.py"
     specification = importlib.util.spec_from_file_location("construire_temoins", chemin)
@@ -155,18 +178,39 @@ def test_chaque_fichier_qui_appelle_le_droit_se_relance_pour_refaire_le_temoin()
 
     def lancer(commande, cwd, env, **_):
         lancees.append(commande)
-        assert env["FIGER_DROIT"] == "1" and cwd == racine
-        temoin = outils_pont.Path(env["TEMOIN_DU_DROIT"])
-        assert json.loads(temoin.read_text(encoding="utf-8")) == {}
-        temoin.write_text(json.dumps({"0" * 16: {"fonctions": [], "rendu": "1" * 16}}),
-                          encoding="utf-8")
+        assert cwd == racine and "TEMOIN_DU_DROIT" not in env
+        with open(env["FIGER_DROIT"], "a", encoding="utf-8") as a_la_suite:
+            for empreinte, rendu in (("0" * 16, "1" * 16), ("2" * 16, "3" * 16),
+                                     ("0" * 16, "1" * 16)):
+                a_la_suite.write(json.dumps([empreinte, {"fonctions": [], "rendu": rendu}]) + "\n")
 
-    assert construire_temoins.droit(lancer) == {"0" * 16: {"fonctions": [], "rendu": "1" * 16}}
+    assert construire_temoins.droit(lancer) == {
+        "0" * 16: {"fonctions": [], "rendu": "1" * 16},
+        "2" * 16: {"fonctions": [], "rendu": "3" * 16}}
     [commande] = lancees
     assert commande[1:3] == ["-m", "pytest"]
-    assert "tests/test_oracle.py" in commande and "tests/test_droit_fige.py" not in commande
-    assert commande[-len(outils_pont.fichiers_qui_appellent_le_droit()):] == [
-        f"tests/{fichier}" for fichier in outils_pont.fichiers_qui_appellent_le_droit()]
+    assert commande[commande.index("-n"):][:4] == ["-n", "auto", "--dist", "worksteal"]
+    tests = outils_pont.tests_qui_appellent_le_droit()
+    assert commande[-len(tests):] == [f"tests/{test}" for test in tests]
+
+
+def test_seuls_les_tests_qui_appellent_le_droit_se_relancent():
+    """Le témoin relançait en entier les fichiers qui appellent le droit :
+    2 174 tests, dont 876 l'appelaient, et les trois quarts du temps allaient
+    aux autres (mesure du 28 décembre 2026). Un test l'appelle par son corps,
+    par une aide de son fichier, ou par une fonction de ``test_oracle.py``
+    qu'il importe ; un fichier qui charge ``scripts/simulateurs.py`` l'appelle
+    à travers un script, et se relance entier."""
+    tests = outils_pont.tests_qui_appellent_le_droit()
+    assert {
+        "test_reversion.py::test_la_majoration_reversee_depuis_2019_ne_garde_pas_le_coefficient",
+        "test_oracle.py::test_l_age_legal_se_mesure_a_la_date_d_effet_de_la_pension",
+        "test_justesse.py::test_chaque_cas_des_preuves_du_depot_est_rejoue",
+        "test_simulateurs.py",
+    } <= set(tests)
+    assert "test_reversion.py::test_la_base_des_liberaux_attend_cinquante_cinq_ans" not in tests
+    assert {test.partition("::")[0] for test in tests} == set(
+        outils_pont.fichiers_qui_appellent_le_droit())
 
 
 def test_les_temoins_des_valeurs_et_du_droit_se_refont_en_meme_temps_que_le_reste(

@@ -27,12 +27,12 @@ site calcule et ce qu'il écrit :
   161, étape 8c) ;
 * ``tests/temoins/valeurs.json`` — l'empreinte de ce que le portage rend à une
   fonction Python dans les confrontations du pont (``outils_valeurs.valeur_figee``),
-  refaite en relançant, sous ``FIGER_VALEURS=1``, chaque fichier de tests qui
-  en fige une (action 161, étape 8d) ;
+  refaite en relançant, sous ``FIGER_VALEURS=1``, chaque test qui en fige une
+  (action 161, étape 8d) ;
 * ``tests/temoins/droit.json`` — l'empreinte de ce que le portage rend de
   chaque demande que les tests font au droit (``outils_pont.droit_et_fige``),
-  refaite en relançant, sous ``FIGER_DROIT=1``, chaque fichier de tests qui
-  en fait une (action 161, étape 8e).
+  refaite en relançant, sous ``FIGER_DROIT``, chaque test qui en fait une
+  (action 161, étape 8e).
 
 Ces fichiers sont versionnés : une différence de chiffre entre les deux
 implémentations fait échouer la confrontation du moteur Python, et une
@@ -2957,6 +2957,12 @@ def sorties(figes: dict[str, dict]) -> dict[str, dict]:
     return refaire(figes)
 
 
+#: Pytest sur tous les cœurs : des tests visés un à un tourneraient sinon en
+#: série (``retraite_notionnelle/pytest_parallele.py``).
+PYTEST_REPARTI = (sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
+                  "-n", "auto", "--dist", "worksteal")
+
+
 def valeurs(lancer=subprocess.run) -> dict[str, dict]:
     """Le témoin des valeurs refait à neuf : chaque test qui fige une valeur
     (``outils_valeurs.tests_qui_figent``), relancé sous
@@ -2968,30 +2974,29 @@ def valeurs(lancer=subprocess.run) -> dict[str, dict]:
     with tempfile.TemporaryDirectory() as dossier:
         temoin = Path(dossier) / "valeurs.json"
         temoin.write_text("{}\n", encoding="utf-8")
-        lancer([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
-                *(f"tests/{test}" for test in tests_qui_figent())],
+        lancer([*PYTEST_REPARTI, *(f"tests/{test}" for test in tests_qui_figent())],
                cwd=RACINE, check=False, capture_output=True,
                env={**os.environ, "FIGER_VALEURS": "1", "TEMOIN_DES_VALEURS": str(temoin)})
         return json.loads(temoin.read_text(encoding="utf-8"))
 
 
 def droit(lancer=subprocess.run) -> dict[str, dict]:
-    """Le témoin du droit refait à neuf : chaque fichier de tests qui appelle
-    le droit (``outils_pont.fichiers_qui_appellent_le_droit``), relancé sous
-    ``FIGER_DROIT=1`` sur un témoin vide, à part (action 161, étape 8e). Un
-    test qui échoue avant de figer laisse sa demande absente : la suite le
-    dit."""
+    """Le témoin du droit refait à neuf : chaque test qui appelle le droit
+    (``outils_pont.tests_qui_appellent_le_droit``), relancé, ``FIGER_DROIT``
+    nommant le fichier où leurs demandes s'écrivent, à part (action 161,
+    étape 8e). Un test qui échoue avant de figer laisse sa demande absente :
+    la suite le dit."""
     sys.path.insert(0, str(RACINE / "tests"))
-    from outils_pont import fichiers_qui_appellent_le_droit
+    from outils_pont import tests_qui_appellent_le_droit
 
     with tempfile.TemporaryDirectory() as dossier:
-        temoin = Path(dossier) / "droit.json"
-        temoin.write_text("{}\n", encoding="utf-8")
-        lancer([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
-                *(f"tests/{fichier}" for fichier in fichiers_qui_appellent_le_droit())],
+        demandes = Path(dossier) / "demandes.jsonl"
+        demandes.touch()
+        lancer([*PYTEST_REPARTI, *(f"tests/{test}" for test in tests_qui_appellent_le_droit())],
                cwd=RACINE, check=False, capture_output=True,
-               env={**os.environ, "FIGER_DROIT": "1", "TEMOIN_DU_DROIT": str(temoin)})
-        return json.loads(temoin.read_text(encoding="utf-8"))
+               env={**os.environ, "FIGER_DROIT": str(demandes)})
+        return dict(json.loads(ligne)
+                    for ligne in demandes.read_text(encoding="utf-8").splitlines())
 
 
 def construire(seulement_les_servis: bool = False,

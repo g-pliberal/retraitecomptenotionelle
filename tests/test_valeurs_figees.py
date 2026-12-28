@@ -157,6 +157,16 @@ def test_un_test_fige_aussi_par_une_fixture_ou_une_aide_qui_fige():
         "def test_sans(): assert True\n")
     assert outils_valeurs.tests_qui_figent_dans(source) == [
         "test_par_son_corps", "test_par_la_fixture", "test_par_une_aide"]
+    # Et par une valeur du module, ou par une aide d'un autre fichier, importée.
+    source = (
+        "import ailleurs\n"
+        "from ailleurs import _figer as figer\n"
+        "LUES = figer(1)\n"
+        "def test_par_une_valeur_du_module(): assert LUES\n"
+        "def test_par_le_module_importe(): ailleurs._figer(2)\n"
+        "def test_sans(): assert True\n")
+    assert outils_valeurs.tests_qui_passent_par(source, {"figer", "_figer"}) == [
+        "test_par_une_valeur_du_module", "test_par_le_module_importe"]
     figent = set(outils_valeurs.tests_qui_figent())
     for nom in outils_valeurs.valeurs_figees():
         fichier, _, valeur = nom.partition("::")
@@ -189,6 +199,8 @@ def test_le_temoin_se_refait_a_neuf_en_relancant_les_tests_qui_figent():
     assert construire_temoins.valeurs(lancer) == {"test_pont.py::essai": {"valeur": "1" * 16}}
     [commande] = lancees
     assert commande[1:3] == ["-m", "pytest"]
+    assert commande[commande.index("-n"):][:4] == ["-n", "auto", "--dist", "worksteal"], (
+        "des tests visés un à un tourneraient sur un seul cœur (pytest_parallele.py)")
     assert "tests/test_pont.py::test_le_pont_rend_des_cases_ce_que_le_temoin_des_valeurs_porte" in (
         commande)
     assert not any(morceau.endswith(".py") for morceau in commande[3:]), (
