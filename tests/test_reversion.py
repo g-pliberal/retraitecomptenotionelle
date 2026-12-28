@@ -2419,16 +2419,52 @@ def test_la_reversion_de_la_carmf_attend_les_soixante_deux_ans_du_survivant(
     assert ligne == (regime, taux, attendu, "servie", "reglement_de_2026", "2032-02-01")
 
 
-@pytest.mark.parametrize("regime", ["carmf_complementaire", "asv_conventionnes"])
-def test_avant_le_reglement_de_2026_la_reversion_de_la_carmf_n_est_pas_portee(simulateur,
-                                                                             regime):
-    """Les statuts d'avant le règlement de 2026, en vigueur le 18 juillet, ne
-    sont au Journal officiel que par leurs modifications : la réversion d'un
-    décès antérieur n'est pas servie, et sa ligne le dit, en attendant la
-    décision du propriétaire sur le guide de la caisse de juin 2026."""
-    carriere = _carriere(simulateur, 1950, 65.0, "1952", "2026-07-17", mariage="1975-06")
-    assert _lignes(simulateur, carriere, [(regime, 9600.0)], 2026) == [
-        (regime, 0.0, 0.0, "non_portee", None, None)]
+@pytest.mark.parametrize("regime, base, taux, attendu", [
+    ("carmf_complementaire", 9600.0, 0.60, 5760.0),
+    ("asv_conventionnes", 4800.0, 0.50, 2400.0),
+])
+@pytest.mark.parametrize("naissance, conjoint, deces, version, effet", [
+    # Soixante-quatre ans au décès : le mois qui suit.
+    (1928, "1930-05-10", "1995-02-20", "soixante_ans_de_1981", "1995-03-01"),
+    # Soixante ans le 20 octobre 2024, avant l'arrêté.
+    (1955, "1964-10-20", "2023-05-10", "soixante_ans_de_1981", "2024-11-01"),
+    # Soixante ans le 15 mars 2025, après lui : soixante-deux ans, deux ans plus tard.
+    (1955, "1965-03-15", "2023-05-10", "soixante_ans_de_1981", "2027-04-01"),
+    # Soixante et un ans au décès de juin 2025 : soixante-deux ans le 10 mars 2026.
+    (1955, "1964-03-10", "2025-06-05", "soixante_deux_ans_de_2025", "2026-04-01"),
+    (1955, "1960-03-15", "2026-07-17", "soixante_deux_ans_de_2025", "2026-08-01"),
+])
+def test_la_reversion_de_la_carmf_s_ouvre_a_soixante_ans_jusqu_en_janvier_2025(
+        simulateur, regime, base, taux, attendu, naissance, conjoint, deces, version, effet):
+    """La caisse publie sa règle : « Âge 60 ans », « Taux de réversion RCV : 60 %, ASV : 50 % »,
+    « 2 ans (sauf dérogations statutaires) » de mariage (octobre 2009, et de même en 2008, 2011,
+    2016, 2021 et 2024). L'arrêté du 7 janvier 2025, publié le 10, l'a portée à soixante-deux
+    ans : à l'article 36 des statuts du régime complémentaire, « les mots : « de 60 » sont
+    remplacés par les mots : « d'au moins soixante-deux » », et à l'article 15 de l'ASV, « le
+    mot : « 60 » est remplacé par le mot : « soixante-deux » » (JORFARTI000050962838, II, 2°, et
+    IV, 4°). L'âge est celui des statuts en vigueur quand la réversion prend effet. Jusqu'au
+    28 décembre 2026, le modèle ne servait rien des décès d'avant le 18 juillet 2026."""
+    carriere = _carriere(simulateur, naissance, 65.0, conjoint, deces, mariage="1985-06")
+    ligne, = _lignes(simulateur, carriere, [(regime, base)], int(deces[:4]))
+    assert ligne == (regime, taux, attendu, "servie", version, effet)
+
+
+@pytest.mark.parametrize("regime, deces, motif", [
+    ("carmf_complementaire", "1980-12-31", "non_portee"),
+    ("carmf_complementaire", "1981-01-10", "servie"),
+    ("asv_conventionnes", "1981-03-27", "non_portee"),
+    ("asv_conventionnes", "1981-03-28", "servie"),
+])
+def test_avant_1981_la_reversion_de_la_carmf_n_est_pas_portee(simulateur, regime, deces, motif):
+    """La complémentaire reverse 60 % depuis 1981 : « 1972 - Le taux de réversion est porté de
+    50 à 55 % (et de 55 à 60 % à partir de 1977 à raison de 1 % par an) », « 1978 - L'âge de la
+    réversion est réduit à 60 ans » (CARMF, mars 2008). À l'ASV, l'arrêté du 11 mars 1981,
+    publié le 27, « abaisse […] l'âge d'attribution de la pension de réversion de 65 à 60 ans »
+    (rapport du directeur pour 2016, p. 67). Avant, les conditions ne sont lues qu'en partie : la
+    ligne le dit, sans montant."""
+    carriere = _carriere(simulateur, 1912, 65.0, "1914", deces, mariage="1940-06")
+    ligne, = _lignes(simulateur, carriere, [(regime, 9600.0)], int(deces[:4]))
+    assert ligne[3] == motif
 
 
 @pytest.mark.parametrize("mariage, enfants, servie", [

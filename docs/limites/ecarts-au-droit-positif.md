@@ -883,8 +883,9 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   caisse l'écrit (fiche `surcote_regimes_speciaux`) ; ailleurs, aucun texte lu ne
   l'arrête, et le modèle sert entière la pension que vingt-sept trimestres de
   surcote portent au-delà. L'article 97 du décret n° 90-1215, lui, nomme les
-  majorations des clercs qu'il borne, sans la surcote : le modèle la laisse
-  au-delà, en attendant de lire la caisse. Restent sans plafond les agents de la
+  majorations des clercs qu'il borne, sans la surcote ; leur caisse la compte
+  dans le montant qu'elle arrête au salaire, et le modèle la suit depuis le
+  28 décembre 2026. Restent sans plafond les agents de la
   SNCF et de la RATP partis avant juillet 2008, dont le règlement d'alors n'est
   pas lu, et la pension sans enfant des
   clercs, que le même article paraît borner. Le modèle ne sait pas la catégorie

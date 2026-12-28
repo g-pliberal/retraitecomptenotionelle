@@ -211,11 +211,14 @@ sources:
     plein, ni la longueur du trimestre : la caisse appliquait-elle déjà ce que la
     rédaction du 14 septembre 2023 écrit, comme le modèle le présume ?
   - >-
-    La base documentaire du régime, fermée du 25 au 27 décembre 2026 : dit-elle, à sa page « La
-    surcote » ou aux voisines, que les trimestres des enfants avancent la date où le taux plein est
-    atteint ? Le modèle le tient du texte et de cette page, lue le 27 septembre : la surcote compte
-    les trimestres faits après la date « à laquelle est atteint le taux plein », et la durée du taux
-    plein compte ceux des enfants (L. 351-4).
+    Aucune page de la base documentaire du régime, relue le 28 décembre 2026, ne dit que les trimestres
+    des enfants avancent la date où le taux plein est atteint. Le modèle le tient du texte et de la page
+    « La surcote » : elle compte les trimestres faits après la date « à laquelle sont réunies les
+    conditions du taux plein », et la durée du taux plein compte ceux des enfants (L. 351-4).
+  - >-
+    La même base écrit qu'« aucune surcote ne doit être attribuée » quand la demande de retraite vient
+    du conjoint survivant (page « Surcote et droit dérivés ») : vérifier que la réversion de l'agent
+    mort avant son départ n'en porte pas.
   lectures:
   - type: legifrance
     reference: >-

@@ -73,7 +73,9 @@ sources:
     `crpcen_decote_maria`, et le modèle le rend : 168 trimestres, droit ouvert en juillet
     2023, trois trimestres de décote ; l'âge d'annulation qu'il écrit, 66 ans et 2 mois,
     contredit le tableau de la même page (66 ans et 5 mois pour novembre 1961), que le
-    modèle suit, sans rien changer au décompte. Celui de Philippe est en situation de
+    modèle suit, sans rien changer au décompte. Celui de Catherine (page « Le montant de votre
+    pension »), née en juillet 1959 et partie le 1er août 2020 avec 165 trimestres sur 167, l'est
+    aussi, `crpcen_decote_catherine` : « minorée de 2,5 % ». Celui de Philippe est en situation de
     handicap, que le modèle ne porte pas.
   lectures_divergentes:
   - >-
@@ -245,7 +247,7 @@ sources:
       ensuite ; « Le montant de votre pension de retraite est réduit de 1,25% par trimestre
       manquant »
     url: https://www.crpcen.fr/affilies/la-decote
-    date: 2026-09-27
+    date: 2026-12-28
   - type: autre
     reference: >-
       CPRPSNCF, « Comprendre vos droits » : la décote n'y est pas chiffrée
@@ -426,6 +428,7 @@ exemples:
 - cnieg_2024_15_madame_b
 - cnieg_2024_15_monsieur_c
 - crpcen_decote_maria
+- crpcen_decote_catherine
 code:
   interrupteurs:
     bareme_decote: regimes_speciaux

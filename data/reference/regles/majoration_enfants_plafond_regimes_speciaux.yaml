@@ -295,8 +295,8 @@ approximations:
   effet: >-
     non mesuré ; sans surcote avant 2008, les seuls agents de huit enfants et plus
 sources:
-  lu_le: 2026-12-27
-  prochaine_relecture: 2026-12-28
+  lu_le: 2026-12-28
+  prochaine_relecture: 2027-12-31
   lectures_divergentes:
   - >-
     Depuis la décision du Conseil d'État du 29 décembre 2020 (n° 428626), l'État et la CNRACL
@@ -308,9 +308,6 @@ sources:
     de la Comédie-Française et de la Banque de France, qui bornent la pension ainsi majorée ; la
     SEITA et les députés n'ont pas de surcote.
   a_relire:
-  - >-
-    La page « Calcul retraite » de la Caisse des dépôts pour la Banque de France, fermée du 25 au
-    27 décembre 2026 : ce qu'elle dit de la surcote sous le plafond.
   - >-
     Les règlements de l'Opéra et de la Comédie-Française d'avant 1968, de la SEITA d'avant 1962,
     de la Banque de France d'avant avril 2007, de la SNCF et de la RATP d'avant juillet 2008, et des
@@ -331,11 +328,17 @@ sources:
     date: 2026-12-27
   - type: autre
     reference: >-
-      Caisse des dépôts, « Calcul retraite » de la Banque de France, par les extraits d'un moteur de
-      recherche, le site étant fermé : le total de la pension et de la majoration ne peut pas dépasser
-      le traitement servant au calcul de la retraite
+      Caisse des dépôts, « Calcul retraite » de la Banque de France : « Montant du dernier traitement
+      indiciaire brut* x Taux de liquidation après décote, surcote », la surcote dans la retraite
     url: https://politiques-sociales.caissedesdepots.fr/retraite-banquedefrance/calcul-retraite
-    date: 2026-12-27
+    date: 2026-12-28
+  - type: autre
+    reference: >-
+      Caisse des dépôts, « Ma carrière » à la Banque de France : « Le total de votre retraite et de la
+      majoration ne peut dépasser le traitement servant au calcul de votre retraite » : la surcote compte
+      sous le plafond
+    url: https://politiques-sociales.caissedesdepots.fr/retraite-banquedefrance/ma-carriere
+    date: 2026-12-28
   - type: legifrance
     reference: >-
       décret n° 2008-639, article 16, et décret n° 2008-637, article 25, chaque rédaction ; annexe 3

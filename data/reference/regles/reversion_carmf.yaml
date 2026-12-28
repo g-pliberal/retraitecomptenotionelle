@@ -3,9 +3,10 @@ id: reversion_carmf
 intitule: >-
   Retraite de réversion du régime complémentaire de la CARMF (règlement de 2026,
   articles 10 à 17 et 23) : 60 % de la retraite complémentaire du médecin, au conjoint
-  survivant de 62 ans marié depuis deux ans au moins, sauf enfant né de l'union ;
-  partagée avec les précédents conjoints divorcés non remariés, perdue au remariage,
-  majorée de 10 % pour trois enfants. Sans condition de ressources.
+  survivant de 62 ans, de 60 ans jusqu'en janvier 2025, marié depuis deux ans au moins,
+  sauf enfant né de l'union ; partagée avec les précédents conjoints divorcés non
+  remariés, perdue au remariage, majorée de 10 % pour trois enfants. Sans condition de
+  ressources.
 domaine: reversion
 regimes:
 - carmf_complementaire
@@ -26,40 +27,157 @@ dates_qui_decident:
 - conjoint.deces
 # Les versions forment un partage de la date du décès (§ 4.1), comme celles de
 # la réversion de la CARCDSF. Les statuts d'avant le règlement de 2026 ne sont
-# au Journal officiel que par leurs modifications, qui ne disent ni le taux ni
-# l'âge du conjoint : le moteur ne sert pas la réversion d'un décès d'avant le
-# 18 juillet 2026 (`portee: false`), en attendant que le propriétaire dise s'il
-# faut la servir sur le guide de la caisse de juin 2026.
+# au Journal officiel que par leurs modifications : celle du 7 janvier 2025 dit
+# l'âge qu'elle porte de soixante à soixante-deux ans, celle du 30 novembre 2016
+# la pension reversée sans la minoration du médecin ; le reste vient de ce que la
+# caisse en publie depuis 2008.
 versions:
-- id: avant_le_reglement_de_2026
+- id: avant_1981
   statut: supposee
   hypothese: >-
-    les statuts du régime complémentaire d'avant le règlement de 2026 ne sont à l'index
-    du Journal officiel que par les arrêtés qui les modifient : celui du 9 août 2010
-    (JORFARTI000022758875) parle du conjoint survivant « qui, à 60 ans, n'a pu
-    bénéficier d'une majoration » ; le guide de la caisse de juin 2026 dit 62 ans, 60 %,
-    deux ans de mariage ; la date du passage de 60 à 62 ans n'est lue nulle part. Le
-    moteur ne sert pas la réversion d'un décès d'avant le 18 juillet 2026, et sa ligne
-    le dit ; la question est soumise au propriétaire le 22 novembre 2026
+    la caisse résume l'histoire de sa réversion (diapositives de mars 2008, « Les
+    principales dates ») : « 1972 - Le taux de réversion est porté de 50 à 55 % (et de 55 à
+    60% à partir de 1977 à raison de 1 % par an) », « 1978 - […] L'âge de la réversion est
+    réduit à 60 ans ». Les statuts d'alors, que le Journal officiel renvoie au Bulletin
+    officiel du ministère, ne sont pas lus : l'âge d'avant 1978 et la durée du mariage
+    manquent. Le moteur ne sert pas la réversion d'un décès d'avant 1981, et sa ligne le dit
   fiabilite: estimee
   textes:
-  - id: JORFARTI000022758875
+  - id: JORFTEXT000000272791
     article: >-
-      arrêté du 9 août 2010, annexe, statuts du régime d'assurance vieillesse
-      complémentaire des médecins
-    publie_le: 2010-09-01
+      arrêté du 30 mars 1967, approbation du nouveau règlement de la section
+      professionnelle des médecins relatif à leur régime d'assurance vieillesse
+      complémentaire
+    publie_le: 1967-05-14
     citation: >-
-      « Le conjoint survivant qui, à 60 ans, n'a pu bénéficier d'une majoration ou qui a
-      bénéficié d'une majoration partielle conserve la possibilité de solliciter une
-      nouvelle application des règles définies au présent article »
+      « N. B. — Le texte du nouveau règlement sera inséré au Bulletin officiel du ministère
+      des affaires sociales. »
   bornes:
-    conjoint.deces: [null, 2026-07-18]
+    conjoint.deces: [null, 1981-01-01]
   contenu:
-    droit: la réversion des statuts d'avant 2026, que nul texte lu ne dit en entier
+    droit: la réversion des statuts d'avant 1981, que nul texte lu ne dit en entier
     parametres:
       portee: false
       fiabilite: estimee
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 28 décembre 2026, dans les documents de la caisse en ligne depuis 2008 : aucun ne
+    chiffre une réversion d'avant 1981
+- id: soixante_ans_de_1981
+  statut: supposee
+  hypothese: >-
+    les statuts ne sont publiés que par leurs modifications : l'arrêté du 7 janvier 2025 dit
+    l'âge qu'il remplace, celui du 30 novembre 2016 que la pension du médecin se reverse sans
+    sa minoration. Le reste est ce que la caisse publie, le même en mars 2008, octobre 2009,
+    avril 2011, 2016, décembre 2021 et 2024 : « Âge 60 ans », « 2 ans (sauf dérogations
+    statutaires) » de mariage, « Taux de réversion 60 % », « 10 % des points si le conjoint a
+    eu au moins 3 enfants avec le médecin », cumul « Oui (sans limite) », partage entre « le
+    conjoint survivant et les conjoints divorcés non remariés, au prorata de la durée de
+    chaque mariage », « Perte du droit à la pension de réversion » au remariage. Le modèle
+    tient ces conditions depuis 1981, où le taux atteint 60 % ; celles du mariage et du
+    partage ne sont pas lues d'avant 2008, ni la pension reversée sans la minoration avant
+    la rédaction que l'arrêté de 2016 remplace
+  fiabilite: moyenne
+  textes:
+  - id: JORFARTI000050962838
+    article: >-
+      arrêté du 7 janvier 2025, annexe, II, 2° et 3° : articles 36 et 42 bis des statuts du
+      régime d'assurance vieillesse complémentaire des médecins, l'âge qu'il remplace
+    en_vigueur: 2025-01-11
+    publie_le: 2025-01-10
+    citation: >-
+      « 2° A l'article 36, les mots : « de 60 » sont remplacés par les mots : « d'au moins
+      soixante-deux » ; 3° A l'article 42 bis : a) Au premier alinéa, le mot : « soixante »
+      est remplacé par le mot : « soixante-deux » »
+  - id: JORFARTI000033521562
+    article: >-
+      arrêté du 30 novembre 2016, annexe, 4° : article 41 des statuts du même régime
+    en_vigueur: 2017-01-01
+    publie_le: 2016-12-04
+    citation: >-
+      « a) Au deuxième alinéa, les mots : « demandé la liquidation de ses droits par
+      anticipation au titre de l'article 15 » sont remplacés par les mots : « liquidé ses
+      droits par anticipation avant le 1er janvier 2017 au titre de l'article 15 » ; b) Après
+      le deuxième alinéa, il est inséré un nouvel alinéa ainsi rédigé : « Lorsque le
+      coefficient de majoration dont a bénéficié le médecin ayant liquidé ses droits à partir
+      du 1er janvier 2017 en vertu du deuxième alinéa de l'article 15 est inférieur à 15 %, ce
+      coefficient est porté à 15 % pour le calcul de la pension de réversion. » »
+  bornes:
+    conjoint.deces: [1981-01-01, 2025-01-11]
+  contenu:
+    droit: >-
+      60 % de la retraite complémentaire du médecin, sans la minoration de qui est parti avant
+      2017, et sa majoration portée à 15 % au moins s'il est parti depuis ; la majoration de
+      10 % pour trois enfants s'y applique
+    beneficiaire: >-
+      le conjoint survivant, et le précédent conjoint divorcé non remarié ; entre plusieurs,
+      un partage au prorata de la durée de chaque mariage
+    conditions: >-
+      60 ans, 62 si la réversion prend effet depuis le 11 janvier 2025 ; un mariage de deux ans
+      au moins au décès, sauf enfant né de l'union ; perdue au remariage ; aucune condition de
+      ressources
+    parametres:
+      taux: 0.60
+      age_minimum: 60
+      age_minimum_releve: 62
+      age_minimum_releve_depuis: "2025-01-11"
+      mariage_minimum_annees: 2
+      ex_conjoints: non_remaries
+      perte_au_remariage: [mariage]
+      majoration_reversible: 0.60
+      sans_abattement: true
+      majoration_minimale_du_defunt: 0.15
+      majoration_minimale_depuis: "2017-01-01"
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 28 décembre 2026, aux diapositives de la caisse de 2008, 2009 et 2011, au rapport du
+    directeur pour 2016, aux Informations de décembre 2021 et à « La CARMF en 2024 » : la règle
+    y est, sans calcul chiffré
+- id: soixante_deux_ans_de_2025
+  statut: supposee
+  hypothese: >-
+    l'arrêté du 7 janvier 2025 porte l'âge du conjoint à soixante-deux ans ; les autres
+    conditions sont celles que la caisse publie en 2025 et en 2026 (« La CARMF en 2025 » et
+    « La CARMF en 2026 », p. 67), les mêmes qu'avant
+  fiabilite: moyenne
+  textes:
+  - id: JORFARTI000050962838
+    article: >-
+      arrêté du 7 janvier 2025, annexe, II, 2° et 3° : articles 36 et 42 bis des statuts du
+      régime d'assurance vieillesse complémentaire des médecins
+    en_vigueur: 2025-01-11
+    publie_le: 2025-01-10
+    citation: >-
+      « 2° A l'article 36, les mots : « de 60 » sont remplacés par les mots : « d'au moins
+      soixante-deux » »
+  nee_de: JORFARTI000050962838
+  bornes:
+    conjoint.deces: [2025-01-11, 2026-07-18]
+  contenu:
+    droit: la même réversion, à soixante-deux ans
+    beneficiaire: >-
+      le conjoint survivant, et le précédent conjoint divorcé non remarié ; entre plusieurs,
+      un partage au prorata de la durée de chaque mariage
+    conditions: >-
+      62 ans ; un mariage de deux ans au moins au décès, sauf enfant né de l'union ; perdue au
+      remariage ; aucune condition de ressources
+    parametres:
+      taux: 0.60
+      age_minimum: 62
+      mariage_minimum_annees: 2
+      ex_conjoints: non_remaries
+      perte_au_remariage: [mariage]
+      majoration_reversible: 0.60
+      sans_abattement: true
+      majoration_minimale_du_defunt: 0.15
+      majoration_minimale_depuis: "2017-01-01"
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 28 décembre 2026, à « La CARMF en 2025 » et « La CARMF en 2026 », au guide des droits au
+    décès de juin 2026 et à la page « Conditions à remplir » : la règle y est, sans calcul
+    chiffré du régime complémentaire
 - id: reglement_de_2026
   statut: lue
   textes:
@@ -120,17 +238,22 @@ versions:
       fiabilite: haute
   exemples: aucun trouvé
 approximations:
-- version: [avant_le_reglement_de_2026]
+- version: [avant_1981]
   ecart: >-
-    la réversion d'un décès d'avant le 18 juillet 2026 n'est pas servie : sa ligne le dit
-    (`non_portee`), quand la caisse la sert, d'après son guide de juin 2026, à 60 % dès
-    62 ans
+    la réversion d'un décès d'avant 1981 n'est pas servie : sa ligne le dit (`non_portee`),
+    quand la caisse la servait, à 50 % avant 1972, 55 % ensuite, puis un point de plus par an
+    depuis 1977
   effet: >-
-    toute la réversion complémentaire des veufs de médecins morts avant le 18 juillet
-    2026 : 5 760 € par an pour 9 600 € de complémentaire
-- ecart: >-
-    la version se choisit à la date du décès, non à celle où la réversion prend effet
-  effet: non mesuré
+    toute la réversion complémentaire des veufs de médecins morts avant 1981 : 5 280 € par an
+    à 55 %, pour 9 600 € de complémentaire
+- version: [soixante_ans_de_1981]
+  ecart: >-
+    l'âge se lit à la date où la réversion prend effet, au mois qui suit : le conjoint qui
+    atteint soixante ans entre le 1er et le 10 janvier 2025, ou que le décès laisse veuf ces
+    jours-là entre soixante et soixante-deux ans, attend soixante-deux ans, quand ses
+    conditions étaient réunies sous les anciens statuts. Aucun texte lu ne dit la transition
+  effet: >-
+    deux ans de réversion au plus : 11 520 € pour 9 600 € de complémentaire
 - ecart: >-
     la réversion du médecin mort avant sa retraite prend effet au premier jour du mois
     qui suit le décès, quand l'article 25 la fait partir « au lendemain du décès du
@@ -183,8 +306,9 @@ approximations:
   effet: non mesuré
 - ecart: >-
     le simulateur d'info-retraite refuse au survivant de 56 ans la réversion « (CARMF) »
-    à « l'âge requis (60 ans) » ; le règlement et le guide de la caisse disent 62 ans :
-    le modèle suit le texte
+    à « l'âge requis (60 ans) », celui d'avant l'arrêté du 7 janvier 2025, que le guide de la
+    caisse « Vous êtes maintenant allocataire » dit encore en juin 2026 ; le règlement, le
+    guide des droits au décès et la page de la caisse disent 62 ans : le modèle suit le texte
   effet: aucun sur le montant ; deux ans de réversion selon que l'on suit l'un ou l'autre
 presomptions:
   reversion_demandee_dans_l_annee: >-
@@ -205,9 +329,39 @@ sources:
     Ouverte le 22 novembre 2026, sur la confrontation au simulateur de réversion
     d'info-retraite : jusque-là, le modèle ne servait aucune réversion de la CARMF.
   - >-
-    Les statuts d'avant 2026, pour les décès d'avant le 18 juillet 2026 : le passage de
-    60 à 62 ans, le taux, que la caisse publie et que le Journal officiel ne porte pas.
+    Les statuts d'avant 1981, au Bulletin officiel du ministère de la santé, pour les décès de
+    ces années-là ; et ceux d'avant 2008, pour la durée du mariage et le partage.
   lectures:
+  - type: jorf
+    reference: >-
+      arrêté du 7 janvier 2025, publié le 10, annexe, II, 2° et 3° (JORFARTI000050962838) : l'âge
+      du conjoint, de 60 à 62 ans, que la note du 22 novembre citait sans l'y voir ; arrêté du
+      21 février 2024 (JORFARTI000049205175), qui n'avait porté à 62 ans que la rente temporaire ;
+      rectificatif du 8 août 2026 (JORFARTI000054642802) et arrêté du 21 septembre 2026
+      (JORFARTI000054888279), qui ne touchent la réversion que de l'enfant infirme
+    date: 2026-12-28
+  - type: autre
+    reference: >-
+      CARMF, diapositives de mars 2008, « Régime Complémentaire », p. 2 et 13 : les dates du
+      taux et de l'âge, et le tableau de la pension de réversion, « Âge 60 ans », « 2 ans (sauf
+      dérogations statutaires) », « 60 % »
+    date: 2026-12-28
+    url: https://www.carmf.fr/focus/slides/2008/medec2008/rcv.pdf
+  - type: autre
+    reference: >-
+      CARMF, diapositives d'octobre 2009 et d'avril 2011, « Réversion des régimes
+      Complémentaire et ASV » : « RCV : 60 % ASV : 50 % », 60 ans, deux ans de mariage ; rapport
+      du directeur pour 2016, p. 59 : « réversible à 60 % sur la tête du conjoint survivant à 60
+      ans » ; Informations de la CARMF n° 69, décembre 2021 ; « La CARMF en 2024 », p. 67 : « 60
+      ans (sera porté à 62 ans après approbation des modifications statutaires) »
+    date: 2026-12-28
+  - type: autre
+    reference: >-
+      CARMF, « La CARMF en 2025 » et « La CARMF en 2026 », p. 67, et la page « Conditions à
+      remplir » : « Âge 62 ans », « 2 ans (sauf dérogations statutaires) », « 60 % » à la
+      complémentaire et « 50 % » à l'ASV
+    date: 2026-12-28
+    url: https://www.carmf.fr/page.php?page=cdrom/rev/rev-condi.htm
   - type: autre
     reference: >-
       CARMF, rapport du directeur pour 2016, p. 106 : « L'allocation du conjoint survivant
@@ -248,8 +402,9 @@ code:
     admisAilleurs, repriseDuCoefficient ; moteur/js/regimes.js : Reversions
   parametres: >-
     contenu.parametres de chaque version : portee, fiabilite, taux, age_minimum,
-    mariage_minimum_annees, ex_conjoints, perte_au_remariage, majoration_reversible,
-    sans_abattement, majoration_minimale_du_defunt, majoration_minimale_depuis
+    age_minimum_releve, age_minimum_releve_depuis, mariage_minimum_annees, ex_conjoints,
+    perte_au_remariage, majoration_reversible, sans_abattement,
+    majoration_minimale_du_defunt, majoration_minimale_depuis
   tests: tests/test_reversion.py
 historique:
 - >-
@@ -257,10 +412,16 @@ historique:
   modèle ne servait aucune réversion de la CARMF, motif `non_portee` ; il en sert
   depuis 60 % à 62 ans pour les décès depuis le 18 juillet 2026, dans les deux
   moteurs.
+- >-
+  2026-12-28 — action 193 : la réversion des décès de 1981 au 17 juillet 2026, à soixante
+  ans, puis à soixante-deux depuis l'arrêté du 7 janvier 2025, aux règles que la caisse
+  publie depuis 2008 ; jusque-là, elle ne servait rien (`non_portee`).
 effet: >-
-  Tout conjoint, ou conjoint divorcé non remarié, d'un médecin qui décède depuis le
-  18 juillet 2026. Veuve née le 15 mars 1960, médecin mort le 15 novembre 2026 avec
-  9 600 € par an de complémentaire : 5 760 € par an au lieu de rien.
+  Tout conjoint, ou conjoint divorcé non remarié, d'un médecin qui décède depuis 1981.
+  Veuve née le 15 mars 1960, médecin mort le 15 novembre 2026 avec 9 600 € par an de
+  complémentaire : 5 760 € par an au lieu de rien. Veuve née en 1948 et mariée en 1975
+  d'un médecin né le 15 mars 1945, entré à 30 ans, toujours au double du salaire moyen,
+  parti à 65 ans et mort le 10 juin 2020 : 7 821,32 € par an au lieu de rien.
   Corrigée le 28 décembre 2026 (action 193) : jusque-là, la réversion reprenait 60 % de
   la pension servie, minoration du médecin comprise. Conjoint d'un médecin entré à 30
   ans, toujours au double du salaire moyen, mort le 10 septembre 2026 : né le 10 mai 1952

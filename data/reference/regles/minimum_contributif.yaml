@@ -815,9 +815,10 @@ approximations:
     2023 dont le total atteint le plafond ; le reste, non mesuré
 - ecart: >-
     à qui a la majoration pour enfants, le complément baisse du dépassement divisé par 1,10,
-    qui amène le total au plafond juste, puisque la majoration de 10 % baisse avec lui ; la
-    caisse de l'arrêt du 30 novembre 2023 retirait le dépassement après « un abattement de
-    10 % »
+    qui amène le total au plafond juste, puisque la majoration de 10 % baisse avec lui : la
+    circulaire de la Cnav n° 2022-26, § 3.1, le chiffre ainsi (minimum « écrêté : 134,7 euros »,
+    pour une pension de 478,17 euros qui porte le total au plafond, 1 135,73) ; la caisse de
+    l'arrêt du 30 novembre 2023 retirait le dépassement après « un abattement de 10 % »
   effet: un centième du dépassement servi en moins, 15 € par an pour 1 500 €
 - ecart: >-
     la condition de subsidiarité (L. 351-10-1), depuis 2012, se présume remplie : toutes les
@@ -843,10 +844,9 @@ sources:
   prochaine_relecture: 2027-01-31
   a_relire:
   - >-
-    La base de législation de la Cnav, fermée du 25 au 27 décembre 2026 : l'exposé « Minimum
-    contributif » (depuis 2012) et les circulaires n° 2012-35, 2022-26 et 2023-21, pour la
-    surcote parentale dans le total de L. 173-2, et pour la façon dont le dépassement se
-    retire à qui a la majoration pour enfants.
+    La surcote parentale dans le total de L. 173-2 : lus le 28 décembre 2026, l'exposé « Minimum
+    contributif » de la Cnav et ses circulaires n° 2022-26, 2023-21, 2025-22 et 2026-7 excluent
+    « la surcote », sans parler de celle des parents.
   - >-
     Une circulaire de la CANCAVA, de l'ORGANIC ou du RSI qui applique D. 634-6 depuis
     1990, que la base de législation de la Cnav ne garde pas avant 2006 : ce que vaut le

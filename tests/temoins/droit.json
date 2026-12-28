@@ -55,6 +55,12 @@
   ],
   "rendu": "c6d97801e0ef1e54"
  },
+ "00c5aea774e45a93": {
+  "fonctions": [
+   "calendrier.origine_des_ages"
+  ],
+  "rendu": "53000676d776db48"
+ },
  "00c8f81a7a2b9517": {
   "fonctions": [
    "scenario_actuel.calculer"
@@ -879,6 +885,13 @@
   ],
   "rendu": "c69da71979586a43"
  },
+ "0b6a99215417d8ae": {
+  "fonctions": [
+   "scenario_actuel.calculer",
+   "simulateur.carriere_simple"
+  ],
+  "rendu": "9f90941140cbe951"
+ },
  "0b85ca9db6bbdae3": {
   "fonctions": [
    "calendrier.origine_des_ages"
@@ -896,6 +909,12 @@
    "ouvrir.age_legal_a_l_effet"
   ],
   "rendu": "1a8b42b9ed21122c"
+ },
+ "0ba6b6df02167aa7": {
+  "fonctions": [
+   "scenario_actuel.calculer"
+  ],
+  "rendu": "22ca2dbff6186022"
  },
  "0bb92ed7cc270aa7": {
   "fonctions": [
@@ -4092,6 +4111,12 @@
   ],
   "rendu": "3021be7f3486d907"
  },
+ "347e173803740026": {
+  "fonctions": [
+   "simulateur.carriere_simple"
+  ],
+  "rendu": "8fe9053d2aea2caf"
+ },
  "348b74153726a032": {
   "fonctions": [
    "liquider.majoration_rafp"
@@ -4968,6 +4993,12 @@
    "scenario_actuel.calculer"
   ],
   "rendu": "05240287fda6fc51"
+ },
+ "3f4b2a7ffb77c1be": {
+  "fonctions": [
+   "ouvrir.age_ouverture_droit"
+  ],
+  "rendu": "0a305d4af3268acb"
  },
  "3f73e430c4761aed": {
   "fonctions": [
@@ -6691,6 +6722,12 @@
    "scenario_actuel.calculer"
   ],
   "rendu": "fba4bc5e20459718"
+ },
+ "54acc91863d6318b": {
+  "fonctions": [
+   "ouvrir.age_ouverture_droit"
+  ],
+  "rendu": "1a8b42b9ed21122c"
  },
  "54ad5d07c186c845": {
   "fonctions": [
@@ -12671,6 +12708,13 @@
   ],
   "rendu": "2257b57a09967895"
  },
+ "9b4bfec1436de313": {
+  "fonctions": [
+   "scenario_actuel.calculer",
+   "simulateur.carriere_simple"
+  ],
+  "rendu": "fb0b19072caed41b"
+ },
  "9b52fcf891f3d8a0": {
   "fonctions": [
    "scenario_actuel.calculer"
@@ -14524,6 +14568,12 @@
   ],
   "rendu": "202e33e629f85863"
  },
+ "b447c8e62ca4bb04": {
+  "fonctions": [
+   "calendrier.origine_des_ages"
+  ],
+  "rendu": "ab52f3bba4794d58"
+ },
  "b44a516550bd4dab": {
   "fonctions": [
    "scenario_actuel.calculer"
@@ -14947,6 +14997,12 @@
   ],
   "rendu": "0674168e91abdaf1"
  },
+ "b98994f7801429b0": {
+  "fonctions": [
+   "scenario_actuel.calculer"
+  ],
+  "rendu": "35babe1535b1d5d8"
+ },
  "b99f9f131988ac03": {
   "fonctions": [
    "liquider.mois_apres_le_depart"
@@ -15088,6 +15144,12 @@
    "simulateur.carriere_simple"
   ],
   "rendu": "df898a41fd1b85f8"
+ },
+ "bacf487b22380199": {
+  "fonctions": [
+   "calendrier.origine_des_ages"
+  ],
+  "rendu": "a535fb109c416e65"
  },
  "baf05d8b31ca462f": {
   "fonctions": [
@@ -18882,6 +18944,13 @@
    "scenario_actuel.calculer"
   ],
   "rendu": "9eb780ef45fc207f"
+ },
+ "e9c10947cf6e9c65": {
+  "fonctions": [
+   "scenario_actuel.calculer",
+   "simulateur.carriere_simple"
+  ],
+  "rendu": "158397c9bea8d1b9"
  },
  "e9dd0cf3751b3473": {
   "fonctions": [

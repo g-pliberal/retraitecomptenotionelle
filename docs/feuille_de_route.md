@@ -3443,15 +3443,15 @@ fabriqués.
 
 ### 130. L'architecture du dépôt : décidée, les phases 0 à 8 faites, les domaines à ouvrir — `en cours`
 
-**Reprise, au 22 novembre 2026.** La file des trente corrections du 13 novembre est
-close (note `130/2026-11-13-corrections-decidees.md`). Le 22 novembre, la réversion de
-la base des libéraux est servie, par renvoi au régime général (L. 643-7), puis celle de
-la complémentaire et de l'ASV de la CARMF, au règlement de 2026, pour les décès depuis
-le 18 juillet 2026 ; avant, non servie, en attendant la décision du propriétaire sur le
-guide de la caisse. Reste la réversion des autres complémentaires des libéraux, de
+**Reprise, au 28 décembre 2026.** La file des trente corrections du 13 novembre est
+close (note `130/2026-11-13-corrections-decidees.md`). Servies depuis : la réversion de la
+base des libéraux, par renvoi au régime général (L. 643-7), et celles de la complémentaire
+et de l'ASV de la CARMF, pour les décès depuis 1981 (note
+`193/2026-12-28-les-veufs-des-medecins-et-le-plafond-des-clercs.md`). Reste la réversion
+de la base des libéraux qui prend effet avant 2004, de leurs autres complémentaires, de
 leurs ASV et PCV, puis des régimes spéciaux et agricoles ; celle des agents généraux,
 servie trop bas après une minoration ; les navigants avant cinquante ans ; la fiche du
-décret n° 2026-418. Par quoi commencer : la CARPIMKO, au même règlement de 2026.
+décret n° 2026-418. Par quoi commencer : la CARPIMKO, à son règlement de 2026.
 À lire d'abord : `130/2026-11-22-reversion-de-la-carmf.md`.
 
 Le dépôt devenait de plus en plus lourd à faire avancer. Une modification du
@@ -8481,10 +8481,10 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 
 **Reprise, au 28 décembre 2026.** La page « Les régimes de retraite »
 (`regimes/`) a 109 fiches : 67 ouverts, 25 fermés, 17 annexes. Lire d'abord
-`docs/definitions.md`. Reste : effectifs de la Caisse des dépôts ; surcote des
-clercs ; artisans d'avant juin 2009 (décote, réversion), d'avant 1973 (appel) ;
-plafond du minimum contributif (première note) ; mines (deuxième) ; minimum
-garanti (troisième) ; clercs, enfants des marins et de l'Opéra (quatrième) ;
+`docs/definitions.md`. Reste : effectifs de la Caisse des dépôts ; artisans
+d'avant juin 2009 (décote, réversion), d'avant 1973 (appel) ; plafond du
+minimum contributif (première note) ; mines (deuxième) ; minimum garanti
+(troisième) ; clercs, enfants des marins et de l'Opéra (quatrième) ;
 réforme SNCF et RATP (cinquième) ; carrière longue (septième) ; enfants SNCF et
 RATP, exploitants (huitième) ; revalorisation (neuvième et dixième) ; avocats
 et libéraux (treizième) ; IEG : garantie, chômage, foyer ; invalidité, régimes
@@ -8504,7 +8504,7 @@ de Strasbourg ; sénateurs ; notaire d'Alsace-Moselle ; règles CNRACL. Notes :
 `193/2026-12-27-la-pension-servie-des-medecins-et-des-sages-femmes.md`,
 `193/2026-12-28-les-liberaux-partis-avant-avril-1983.md`,
 `193/2026-12-28-les-avocats-partis-avant-2004.md`,
-`193/2026-12-28-la-minoration-des-medecins.md`,
+`193/2026-12-28-les-veufs-des-medecins-et-le-plafond-des-clercs.md`,
 `193/2026-12-27-les-annees-au-foyer-et-la-fin-des-allocations.md`,
 `193/2026-12-27-les-fonctionnaires-malades-ou-au-chomage.md`,
 `193/2026-12-27-l-analyse-de-deepseek.md`,

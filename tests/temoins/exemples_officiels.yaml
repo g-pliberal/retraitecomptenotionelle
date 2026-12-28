@@ -1242,6 +1242,28 @@ exemples:
     carriere: {naissance: "1969-01-01", sexe: F, affiliation: fonctionnaire_territorial_hospitalier, liquidation: "2033-01", trimestres_valides: 174, nombre_enfants: 1}
     attendu: {trimestres_requis: 172, taux_liquidation: 0.75, trimestres_de_surcote_parentale: 2}
 
+  # La page, relue le 28 décembre 2026, est « actualisée suite à la suspension » :
+  # son premier exemple est refait aux âges de la loi du 30 décembre 2025.
+  - id: cnracl_surcote_enfants_puis_de_droit_commun
+    source: {editeur: "CNRACL", reference: "juris-cnracl.retraites.fr, « Calcul de la surcote », surcote au titre des enfants, exemple 1", verifie_le: "2026-12-28"}
+    enonce: >-
+      « Un fonctionnaire sédentaire né le 01/01/1966 atteint son âge légal (63
+      ans et 3 mois) le 01/04/2029. Il décide de poursuivre son activité jusqu'à
+      ses 64 ans. L'âge de surcote au titre des enfants applicable à sa
+      génération est 62 ans et 3 mois. A cette date, il réunit 172 trimestres de
+      durée d'assurance "surcote", dont 1 trimestre de bonification pour enfant
+      né avant le 1er janvier 2004. [...] il pourra bénéficier de 4 trimestres de
+      surcote au titre des enfants pour la période allant de ses 62 ans et 3 mois
+      jusqu'à ses 63 ans et 3 mois et de 3 trimestres de surcote de droit commun
+      de ses 63 ans et 3 mois à ses 64 ans. Coefficient de majoration : (4 X
+      1.25%) + (3 X 1.25%) = 8.75 % ». L'agent est ici une mère d'un enfant,
+      entrée en avril 1986, 168 trimestres de services et 4 de bonification à 62
+      ans et 3 mois ; le taux porte la surcote de droit commun, 75 % × 1,0375.
+      L'âge légal n'est pas comparé : entrée avant vingt et un ans, sa carrière
+      longue lui ouvre le droit à 63 ans.
+    carriere: {naissance: "1966-01-01", sexe: F, affiliation: fonctionnaire_territorial_hospitalier, liquidation: "2030-01", debut: "1986-04", nombre_enfants: 1}
+    attendu: {trimestres_requis: 172, taux_liquidation: 0.778125, trimestres_de_surcote_parentale: 4}
+
   - id: cnracl_carriere_longue_avant_soixante_ans
     source: {editeur: "CNRACL", reference: "juris-cnracl.retraites.fr, « Durée d'assurance requise - Fonctionnaire bénéficiant d'un départ anticipé avant 60 ans pour un autre motif », mise à jour du 1er septembre 2026, second exemple", verifie_le: "2026-09-24"}
     enonce: >-
@@ -1970,6 +1992,53 @@ exemples:
       ne décide pas, et il n'est pas rejoué.
     carriere: {naissance: "1961-11-12", sexe: F, affiliation: clerc_de_notaire, liquidation: "2024-01", trimestres_valides: 165}
     attendu: {trimestres_requis: 168, date_age_legal: "2023-07", taux_liquidation: 0.721875}
+
+  # Trois pages de la CRPCEN lues le 28 décembre 2026, à la réouverture de son
+  # site. « La surcote » a un second exemple, Patrice, né le 16 octobre 1963,
+  # dont elle date les 62 ans et 3 mois du 16 janvier 2025 : ils sont du
+  # 16 janvier 2026, et sa surcote, comptée depuis août 2025, commence avant
+  # l'âge ; il n'est pas rejoué.
+  - id: crpcen_surcote_karima
+    source: {editeur: "CRPCEN", reference: "crpcen.fr, « La surcote », mise à jour du 4 avril 2024, exemple 1, Karima", verifie_le: "2026-12-28"}
+    enonce: >-
+      « Karima est née le 17 avril 1961. L'âge légal de la retraite qui lui est
+      applicable est fixé à 61 ans et 8 mois, qu'elle atteint le 17 décembre
+      2022. Son nombre de trimestres requis est de 168, qu'elle totalise le
+      31 mars 2023. Karima poursuit son activité à temps plein au-delà de cette
+      date et demande sa pension de retraite au 1er janvier 2024. Depuis le 1er
+      avril 2023, Karima a travaillé 9 mois, soit 3 trimestres entiers
+      supplémentaires. Sa pension de retraite est en conséquence majorée de
+      3,75 %. (3 x 1,25 %) ». Quarante-deux ans jusqu'au 31 mars 2023 : elle est
+      ici clerc depuis avril 1981, et son taux est de 75 % × 1,0375.
+    carriere: {naissance: "1961-04-17", sexe: F, affiliation: clerc_de_notaire, liquidation: "2024-01", debut: "1981-04"}
+    attendu: {trimestres_requis: 168, date_age_legal: "2022-12", taux_liquidation: 0.778125}
+
+  - id: crpcen_decote_catherine
+    source: {editeur: "CRPCEN", reference: "crpcen.fr, « Le montant de votre pension », mise à jour du 12 septembre 2023, exemple de Catherine", verifie_le: "2026-12-28"}
+    enonce: >-
+      « Catherine est née en juillet 1959. Elle a droit à sa pension CRPCEN à
+      partir de 61 ans, soit en juillet 2020. Le nombre de trimestres requis qui
+      lui est applicable pour éviter une décote est de 167 [...]. Catherine
+      sollicite le bénéfice de sa pension au 1er août 2020. A cette date, sa
+      durée d'assurance totale [...] est de 165 trimestres. Il lui manque donc 2
+      trimestres pour atteindre 167 [...] sa pension est minorée de 2,5 % (2 ×
+      1,25 %) ». Toute sa carrière est ici chez les notaires : 75 % × 165/167 ×
+      0,975, dont le taux porte la décote.
+    carriere: {naissance: "1959-07-10", sexe: F, affiliation: clerc_de_notaire, liquidation: "2020-08", trimestres_valides: 165}
+    attendu: {trimestres_requis: 167, date_age_legal: "2020-07", taux_liquidation: 0.73125}
+
+  - id: crpcen_surcote_parentale_nathalie
+    source: {editeur: "CRPCEN", reference: "crpcen.fr, « Annexe les éléments clés du calcul de la retraite CRPCEN : les majorations de pension », mars 2024, exemple de Nathalie", verifie_le: "2026-12-28"}
+    enonce: >-
+      « Nathalie, née en 1967, totalise, à 62 ans et 3 mois, 172 trimestres tous
+      régimes de retraite de base dont 8 trimestres de majoration de durée
+      d'assurance pour enfant. Elle pourra avoir droit à une surcote parentale
+      de 5% au titre des 4 trimestres travaillés et cotisés entre 62 ans et 3
+      mois et 63 ans et 3 mois », l'âge légal des nés en 1967. Mère de deux
+      enfants, elle est ici clerc depuis avril 1988, 164 trimestres à 62 ans et
+      3 mois, et part le mois d'après ses 63 ans et 3 mois.
+    carriere: {naissance: "1967-01-10", sexe: F, affiliation: clerc_de_notaire, liquidation: "2030-05", debut: "1988-04", nombre_enfants: 2}
+    attendu: {trimestres_requis: 172, trimestres_de_surcote_parentale: 4}
 
   # ---- Agirc-Arrco -------------------------------------------------------
   # Le dépliant « Décrypter la retraite complémentaire Agirc tranche C »

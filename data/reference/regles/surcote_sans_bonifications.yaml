@@ -118,8 +118,10 @@ versions:
   exemples: aucun trouvé
   exemples_cherches: >-
     le 26 décembre 2026, tests/temoins/exemples_officiels.yaml et la page « La surcote » du
-    service des retraites de l'État, qui dit la règle sans l'illustrer ; les exemples de la
-    CNRACL ne se lisent que par extraits, son site étant fermé jusqu'au 27 décembre
+    service des retraites de l'État, qui dit la règle sans l'illustrer ; le 28, la page de la
+    CNRACL « Calcul de la surcote », dont les exemples 1 et 2 de droit commun retirent trois et six
+    trimestres de bonifications sans dire de quoi elles viennent ; le 3 garde les huit trimestres
+    d'enfants et de handicap
 - id: banque_de_france_de_2016
   statut: lue
   textes:
@@ -244,16 +246,15 @@ sources:
   prochaine_relecture: 2027-12-26
   a_relire:
   - >-
-    Lire la circulaire de la Cnav n° 2018-04 du 1er février 2018, « Majoration de la retraite
-    dite surcote », § 2, pour savoir si la caisse écarte ces bonifications sans attendre le
-    décret : son site répond 503 le 26 décembre 2026. Les extraits que les moteurs de recherche
-    en donnent ne le disent pas.
+    La Cnav écarte-t-elle ces bonifications sans attendre le décret ? Sa circulaire n° 2018-04 du
+    1er février 2018, « Majoration de la retraite dite surcote », lue le 28 décembre 2026, n'en
+    parle pas.
   - >-
-    Relire la page de la CNRACL « Calcul de la surcote », fermée jusqu'au 27 décembre 2026 : les
-    moteurs de recherche en donnent « la durée d'assurance tous régimes confondus à laquelle on
-    soustrait les trimestres correspondants aux bonifications et majorations, autres que celles
-    accordées au titre des enfants et du handicap ». Son règlement (décret n° 2003-1306,
-    article 20) et celui des ouvriers de l'État (n° 2004-1056, article 16) n'ont pas la phrase.
+    La CNRACL écrit la règle à sa page « Calcul de la surcote », relue le 28 décembre 2026 : « la durée
+    d'assurance tous régimes confondus à laquelle on soustrait les trimestres correspondants aux
+    bonifications et majorations, autres que celles accordées au titre des enfants et du
+    handicap ». Son règlement (décret n° 2003-1306, article 20) et celui des ouvriers de l'État
+    (n° 2004-1056, article 16) n'ont pas la phrase.
   - >-
     Savoir si les caisses de la SNCF, de la RATP, des clercs, de l'Opéra, de la Comédie-Française
     et de la Banque de France gardent, comme celle des IEG, les bonifications de qui surcotait

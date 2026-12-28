@@ -151,7 +151,7 @@ sources:
     du 1er janvier 1966 ». À la lettre, l'âge du code, relevé pour tous depuis septembre 2026, donnerait
     trois trimestres au lieu de quatre aux nées de 1966 à 1969, et deux ou trois, au lieu d'aucun, aux
     nées en 1964 parties avant septembre 2026 et aux nées d'avril à décembre 1965. Le site de la Caisse
-    des dépôts, qui paie ces pensions, n'a pas pu être lu le 27 décembre 2026 :
+    des dépôts, qui paie ces pensions, lu le 28 décembre 2026, ne parle pas de la surcote des parents :
     https://politiques-sociales.caissedesdepots.fr/retraite-banquedefrance
   - >-
     Au fonctionnaire qui a les deux surcotes, le modèle arrondit chacune au trimestre entier
@@ -307,9 +307,15 @@ sources:
       titre des enfants, quatre trimestres d'enfants puis deux de droit commun,
       « Coefficient de majoration : (4 X 1.25%) + (2 X 1.25%) = 7.5 % », sur la formule
       « Montant de la pension X [1+(coefficient de majoration applicable X nombre de
-      trimestres supplémentaires)] ». Ses exemples nés en 1964 et en 1966 datent d'avant
-      la suspension de 2026 ; celui de 1969, l'exemple 2, se rejoue.
-    date: 2025-02-17
+      trimestres supplémentaires)] ». La page, relue le 28 décembre 2026, suit la suspension de
+      2026 : « Aucun droit » aux nés en 1964 et au premier trimestre de 1965, la surcote des
+      enfants dès 62 ans aux nés d'avril à décembre 1965, dès 62 ans et 3 mois en 1966, puis
+      trois mois plus tard à chaque génération, jusqu'à 63 ans en 1969. Ses exemples 1 et 2,
+      de 1966 et de 1969, se rejouent ; le 3, où la majoration pour enfant handicapé ne vient
+      qu'à 63 ans, n'est pas rejoué. Un autre, plus haut dans la page, donne quatre trimestres
+      d'enfants à l'assuré né en 1964, contre sa propre table et contre la condition des
+      63 ans : le modèle suit la table.
+    date: 2026-12-28
     url: >-
       https://www.juris-cnracl.retraites.fr/pension-normale/duree-dassurance-decote-et-surcote/calcul-de-la-surcote-0
   - type: autre
@@ -403,6 +409,8 @@ textes_a_rattacher:
 - reference: D. 351-2-1 CSS (LEGIARTI000047961314)
 exemples:
 - cnracl_surcote_enfants_duree_atteinte_dans_l_annee
+- cnracl_surcote_enfants_puis_de_droit_commun
+- crpcen_surcote_parentale_nathalie
 textes_sans_effet:
 - id: LEGIARTI000051289367
   article: L. 732-18 du code rural
@@ -519,8 +527,8 @@ code:
     tests/test_cycle_de_vie_script.py et tests/test_pont.py, qui confrontent les deux
     moteurs sur des carrières qui la portent
   - >-
-    tests/temoins/exemples_officiels.yaml, que tests/test_oracle.py rejoue :
-    cnracl_surcote_enfants_duree_atteinte_dans_l_annee
+    tests/temoins/exemples_officiels.yaml, que tests/test_oracle.py rejoue : deux exemples de la
+    CNRACL, un de la CRPCEN
   - >-
     tests/temoins/simulations.json, que le portage rejoue (tests/js/moteur.test.js) :
     douze témoins changent sans elle — surcote_parentale,

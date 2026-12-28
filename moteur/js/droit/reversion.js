@@ -2446,6 +2446,12 @@ export function reversion(moteur, pensions, carriere, annee, decesSuppose = null
       : lendemain;
     let dateEffet = aLAge(conjoint.naissance, debut,
       ageAgircArrco(parametres, regime, conjoint.sexe));
+    const releveDepuis = parametres.age_minimum_releve_depuis ?? null;
+    if (releveDepuis !== null && dateEffet >= String(releveDepuis)) {
+      // L'âge est celui du texte en vigueur quand la réversion prend effet :
+      // relevé depuis le décès, il la reporte (`age_minimum_releve`).
+      dateEffet = aLAge(conjoint.naissance, debut, Number(parametres.age_minimum_releve));
+    }
     if (conjoint.invalidite !== null && conjoint.invalidite !== undefined
         && parametres.invalidite_sans_age) {
       // L'invalidité du survivant, au décès ou plus tard, lève l'âge : la

@@ -3494,7 +3494,14 @@ sources:
       (data/reference/regles/reversion_crpcen.yaml), et l'orphelin de 10 %, non
       porté. Restent la surcote parentale, la majoration d'ancienneté et la part
       de l'employeur, que l'article 4, 1°, fixe à 16,91 % depuis 2026 et que
-      docs/limites.md dit encore introuvable.
+      docs/limites.md dit encore introuvable. Relue le 28 décembre 2026, avec « La
+      surcote » et l'annexe de mars 2024 sur les majorations : trois exemples
+      rejoués (`crpcen_surcote_karima`, `crpcen_decote_catherine`,
+      `crpcen_surcote_parentale_nathalie`, tests/temoins/exemples_officiels.yaml) ;
+      la surcote compte sous le plafond de la pension majorée pour enfants
+      (corrigé, fiche majoration_enfants_plafond_crpcen). Reste la retraite
+      anticipée pour handicap, que la caisse majore d'un tiers au prorata et que
+      le modèle ne sert pas.
 
   - id: cprpf_comprendre_droits
     url: https://www.cprpf.fr/actifs/preparer-ma-retraite/preparer-ma-retraite-rs/comprendre-vos-droits/
@@ -5202,7 +5209,11 @@ sources:
       fiche surcote_parentale) ; l'exemple 2 entre aux témoins
       (`cnracl_surcote_enfants_duree_atteinte_dans_l_annee`,
       tests/temoins/exemples_officiels.yaml), et l'exemple 3 de droit commun
-      y est depuis l'action 132.
+      y est depuis l'action 132. Relue le 28 décembre 2026, refaite après la
+      suspension : son nouvel exemple 1 des enfants, génération 1966, y entre
+      (`cnracl_surcote_enfants_puis_de_droit_commun`). Restent les exemples 1 et
+      2 de droit commun, avec trois et six trimestres d'autres bonifications que
+      celles des enfants, sortis de la durée « surcote ».
 
   - id: juris_cnracl_minimum_garanti
     url: https://www.juris-cnracl.retraites.fr/pension-normale/minimum-garanti

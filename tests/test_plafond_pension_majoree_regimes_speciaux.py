@@ -51,9 +51,14 @@ industries électriques et gazières le chiffre (circulaire n° 2024/04, § 4,
 de la majoration pour enfants ne peut pas dépasser la rémunération de base. Dans
 le cas d'un dépassement, une réduction proportionnelle de la pension et de la
 majoration pour enfants est opérée ». Le modèle rend le même total, la pension
-entière et la majoration réduite. Chez les clercs de
-notaires, l'article 97 nomme les majorations qu'il borne, sans la surcote de
-l'article 85-1 : le modèle la laisse au-delà, en attendant la caisse.
+entière et la majoration réduite. L'article 97 des
+clercs de notaires nomme les majorations qu'il borne, sans la surcote de
+l'article 85-1 ; leur caisse la compte dans la pension, « salaire annuel moyen x
+taux de pension x éventuel taux de décote ou de surcote », dont « le montant […],
+augmenté de la majoration enfants, ne peut pas dépasser le montant du salaire
+servant au calcul de votre pension de retraite » (« Le montant de votre pension »,
+et l'annexe « Les majorations de la pension de retraite CRPCEN » de mars 2024,
+lues le 28 décembre 2026).
 
 Le modèle servait la majoration entière. Les parts attendues se posent à la main.
 """
@@ -282,24 +287,24 @@ def test_une_pension_egale_au_salaire_ne_laisse_rien_a_la_majoration(simulateur)
     assert not [a for a in resultat.avantages_appliques if a.code == "majoration_enfants"]
 
 
-def test_la_surcote_des_clercs_de_notaires_reste_hors_du_plafond(simulateur):
-    """Né en janvier 1955 et parti à soixante-sept ans, le clerc a 75 %, 10 % de
-    plus pour deux années après soixante-cinq ans, soit 82,5 %, et 35 % de surcote,
-    111,375 % en tout. Trois enfants : 90,75 % sans la surcote, rien ne borne sa
-    majoration. Dix enfants, 45 % : elle s'arrête aux 17,5 % qui manquent au
-    salaire, et la surcote s'y ajoute. Parti à soixante-neuf ans, quatre années
-    après soixante-cinq font 90 % : trois enfants ne lui valent plus que les 10 %
-    qui manquent au salaire."""
-    part, majoration, detail = _parts(simulateur, "clerc_de_notaire", 1955, 20, 67, 3)
-    assert part == pytest.approx(1.11375, abs=1e-5)
-    assert majoration == pytest.approx(0.10 * part)
+def test_la_surcote_des_clercs_de_notaires_compte_sous_le_plafond(simulateur):
+    """Né en janvier 1961, entré à vingt ans et parti à soixante-six ans, le clerc
+    a 75 % et seize trimestres de surcote, 20 % : 90 %. Trois enfants, 10 % de
+    cette pension, tiennent sous le salaire ; cinq, 20 %, n'ont plus que les 10 %
+    qui manquent. Né en janvier 1955 et parti à soixante-sept ans, il a 75 %, 10 %
+    de plus pour deux années après soixante-cinq ans et 35 % de surcote,
+    111,375 % : la pension passe déjà le salaire, et la majoration n'a pas lieu."""
+    part, majoration, detail = _parts(simulateur, "clerc_de_notaire", 1961, 20, 66, 3)
+    assert part == pytest.approx(0.90, abs=1e-5)
+    assert majoration == pytest.approx(0.09, abs=1e-5)
     assert "bornée" not in detail
-    _, majoration, detail = _parts(simulateur, "clerc_de_notaire", 1955, 20, 67, 10)
-    assert majoration == pytest.approx(1.0 - 0.825, abs=1e-5)
+    part, majoration, detail = _parts(simulateur, "clerc_de_notaire", 1961, 20, 66, 5)
+    assert part == pytest.approx(0.90, abs=1e-5)
+    assert majoration == pytest.approx(0.10, abs=1e-5)
     assert "bornée" in detail
-    _, majoration, detail = _parts(simulateur, "clerc_de_notaire", 1955, 20, 69, 3)
-    assert majoration == pytest.approx(1.0 - 0.90, abs=1e-5)
-    assert "bornée" in detail
+    part, majoration, _ = _parts(simulateur, "clerc_de_notaire", 1955, 20, 67, 3)
+    assert part == pytest.approx(1.11375, abs=1e-5)
+    assert majoration == 0.0
 
 
 @pytest.mark.parametrize("entree, pension", [(20, 0.72), (30, 0.54), (18, 0.75)])
@@ -488,7 +493,7 @@ def test_chaque_reglement_a_sa_date(simulateur, date_effet, regimes):
 
 @pytest.mark.parametrize("date_effet, existe, surcote", [
     ("1951-06-01", False, None), ("1951-07-01", True, "dans_le_plafond"),
-    ("2008-06-01", True, "dans_le_plafond"), ("2008-07-01", True, "hors_du_plafond"),
+    ("2008-06-01", True, "dans_le_plafond"), ("2008-07-01", True, "dans_le_plafond"),
 ])
 def test_le_plafond_des_clercs_de_notaires_date_de_1951(simulateur, date_effet, existe, surcote):
     """Aucun plafond avant le décret de 1951 ; la surcote naît en juillet 2008."""
