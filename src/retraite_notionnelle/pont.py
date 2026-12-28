@@ -345,10 +345,16 @@ def carrieres(cas: list[dict], scenarios, paquet: bytes | None = None,
     return resultats, reponse["echecs"]
 
 
+#: Ce que JSON écrit tel quel : l'essentiel des valeurs d'une carrière.
+_TELS_QUELS = frozenset({bool, float, int, str, type(None)})
+
+
 def _en_donnees(valeur):
     """Une valeur telle que JSON l'écrit et que le portage la lit : un membre
     d'énumération par sa valeur, un dataclass par ses champs, une suite en
     liste."""
+    if type(valeur) in _TELS_QUELS:
+        return valeur
     if isinstance(valeur, enum.Enum):
         return valeur.value
     if dataclasses.is_dataclass(valeur):
@@ -400,40 +406,58 @@ def _depuis_donnees(type_, valeur):
     entier ; un membre d'énumération revient de sa valeur, un dataclass de ses
     champs, tous et rien d'autre, une suite en tuple ou en liste, un
     dictionnaire clé par clé."""
-    if typing.get_origin(type_) in (typing.Union, types.UnionType):
-        if valeur is None:
-            return None
-        (autre,) = (membre for membre in typing.get_args(type_) if membre is not type(None))
-        return _depuis_donnees(autre, valeur)
+    return _lecteur(type_)(valeur)
+
+
+@functools.cache
+def _lecteur(type_):
+    """Ce qui relit une valeur de ce type (:func:`_depuis_donnees`), établi une
+    fois : la grille du coût en relit deux millions."""
+    origine, arguments = typing.get_origin(type_), typing.get_args(type_)
+    if origine in (typing.Union, types.UnionType):
+        (autre,) = (membre for membre in arguments if membre is not type(None))
+        return lambda valeur: None if valeur is None else _lecteur(autre)(valeur)
     if type_ is float:
-        return _flottant(valeur)
+        return _flottant
     if type_ is int:
-        if type(valeur) is not int:
-            raise TypeError(f"entier attendu, le portage a écrit {valeur!r}")
-        return valeur
+        return _entier_ecrit
     if isinstance(type_, type) and issubclass(type_, enum.Enum):
-        return type_(valeur)
+        return type_
     if dataclasses.is_dataclass(type_):
-        champs = dataclasses.fields(type_)
-        if set(valeur) != {champ.name for champ in champs}:
-            raise ValueError(f"{type_.__name__} : le portage écrit les champs {sorted(valeur)}")
-        indices = _indices(type_)
-        return type_(**{champ.name: _depuis_donnees(indices[champ.name], valeur[champ.name])
-                        for champ in champs})
-    if typing.get_origin(type_) is dict:
-        type_des_cles, type_des_valeurs = typing.get_args(type_)
-        return {_depuis_donnees(type_des_cles, cle): _depuis_donnees(type_des_valeurs, element)
-                for cle, element in valeur.items()}
-    if typing.get_origin(type_) in (tuple, list):
-        arguments = typing.get_args(type_)
-        if len(arguments) == 2 and arguments[1] is Ellipsis:
-            arguments = (arguments[0],) * len(valeur)
-        elif typing.get_origin(type_) is list:
-            arguments = arguments * len(valeur)
-        return typing.get_origin(type_)(_depuis_donnees(sous_type, element)
-                                        for sous_type, element in zip(arguments, valeur,
-                                                                      strict=True))
+        return _lecteur_de_dataclass(type_)
+    if origine is dict:
+        lire_la_cle, lire_l_element = map(_lecteur, arguments)
+        return lambda valeur: {lire_la_cle(cle): lire_l_element(element)
+                               for cle, element in valeur.items()}
+    if origine is list or (origine is tuple and arguments[1:] == (Ellipsis,)):
+        lire = _lecteur(arguments[0])
+        return lambda valeur: origine(map(lire, valeur))
+    if origine is tuple:
+        lecteurs = [_lecteur(argument) for argument in arguments]
+        return lambda valeur: tuple(lire(element) for lire, element
+                                    in zip(lecteurs, valeur, strict=True))
+    return lambda valeur: valeur
+
+
+def _entier_ecrit(valeur) -> int:
+    if type(valeur) is not int:
+        raise TypeError(f"entier attendu, le portage a écrit {valeur!r}")
     return valeur
+
+
+def _lecteur_de_dataclass(type_):
+    """:func:`_lecteur` d'un dataclass : ses champs, tous et rien d'autre."""
+    indices = _indices(type_)
+    lecteurs = {champ.name: _lecteur(indices[champ.name])
+                for champ in dataclasses.fields(type_)}
+
+    def lire(valeur):
+        if valeur.keys() != lecteurs.keys():
+            raise ValueError(f"{type_.__name__} : le portage écrit les champs {sorted(valeur)}")
+        return type_(**{nom: lire_le_champ(valeur[nom])
+                        for nom, lire_le_champ in lecteurs.items()})
+
+    return lire
 
 
 def parametres_des_donnees(donnees: dict):

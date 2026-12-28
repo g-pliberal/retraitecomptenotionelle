@@ -3783,8 +3783,21 @@ function interpoleTranches(profil, milieux, age) {
   return points[points.length - 1][1];
 }
 
-/** Pente de carrière de l'année, rapportée à celle de l'année de référence. */
+const MODULATIONS_PAR_PAQUET = new WeakMap();
+
+/** Pente de carrière de l'année, rapportée à celle de l'année de référence, lue une fois. */
 function modulationAnnee(paquet, annee) {
+  if (!MODULATIONS_PAR_PAQUET.has(paquet)) {
+    MODULATIONS_PAR_PAQUET.set(paquet, new Map());
+  }
+  const lues = MODULATIONS_PAR_PAQUET.get(paquet);
+  if (!lues.has(annee)) {
+    lues.set(annee, lireLaModulation(paquet, annee));
+  }
+  return lues.get(annee);
+}
+
+function lireLaModulation(paquet, annee) {
   const table = paquet.profil_salaire_age ?? {};
   const annees = Object.keys(table).map(Number).sort((a, b) => a - b);
   if (annees.length === 0) {

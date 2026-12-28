@@ -227,6 +227,23 @@ export function borneCarriere(carriere) {
 
 
 /**
+ * `calculer(moteur, carriere)`, fait une fois par carrière, qui ne change plus, et refait sous un
+ * autre moteur : la recherche d'un âge de départ redemande dix fois le même. Ce qui en revient est
+ * partagé, et personne ne le modifie.
+ */
+function uneFoisParCarriere(calculer) {
+  const faits = new WeakMap();
+  return (moteur, carriere) => {
+    let fait = faits.get(carriere);
+    if (fait?.moteur !== moteur) {
+      fait = { moteur, rendu: calculer(moteur, carriere) };
+      faits.set(carriere, fait);
+    }
+    return fait.rendu;
+  };
+}
+
+/**
  * Les régimes que ces statuts atteignent, une année au moins.
  *
  * C'est la seconde garde du droit dérogatoire, et elle n'est pas de confort.
@@ -239,32 +256,42 @@ export function borneCarriere(carriere) {
 export function regimesRoutes(moteur, statuts) {
   const codes = new Set();
   for (const statut of statuts) {
-    for (const periode of moteur.affiliations.periodes(statut)) {
-      for (const code of periode.regimes ?? []) {
-        codes.add(code);
-      }
-    }
+    regimesDuStatutRoute(moteur, statut).forEach((code) => codes.add(code));
   }
   return codes;
+}
+
+const ROUTES_PAR_AFFILIATIONS = new WeakMap();
+
+/** Ceux d'un seul statut, lus une fois : partagés, personne ne les modifie. */
+function regimesDuStatutRoute({ affiliations }, statut) {
+  if (!ROUTES_PAR_AFFILIATIONS.has(affiliations)) {
+    ROUTES_PAR_AFFILIATIONS.set(affiliations, new Map());
+  }
+  const lus = ROUTES_PAR_AFFILIATIONS.get(affiliations);
+  if (!lus.has(statut)) {
+    lus.set(statut, new Set(affiliations.periodes(statut).flatMap(({ regimes }) => regimes ?? [])));
+  }
+  return lus.get(statut);
 }
 
 /** Les statuts qui atteignent l'un de ces régimes (`regimesRoutes`), parmi `statuts`. */
 export function statutsRoutesVers(moteur, regimes, statuts = moteur.affiliations.codesDuDroit) {
   return statuts.filter((statut) => {
-    const routes = regimesRoutes(moteur, [statut]);
+    const routes = regimesDuStatutRoute(moteur, statut);
     return regimes.some((code) => routes.has(code));
   });
 }
 
 /** Ce statut relève-t-il de l'État, ou des pensions civiles d'avant 1948 ? */
 function estDeLEtat(moteur, statut) {
-  const routes = regimesRoutes(moteur, [statut]);
+  const routes = regimesDuStatutRoute(moteur, statut);
   return routes.has("fonction_publique_etat") || routes.has("pensions_civiles_1853");
 }
 
 /** Relève-t-il de l'État, de la CNRACL ou du fonds des ouvriers de l'État ? */
 function estPublic(moteur, statut) {
-  const routes = regimesRoutes(moteur, [statut]);
+  const routes = regimesDuStatutRoute(moteur, statut);
   return estDeLEtat(moteur, statut) || REGIMES_INTERPENETRES.some((code) => routes.has(code));
 }
 
@@ -277,6 +304,10 @@ function estPublic(moteur, statut) {
  * @returns {Set<string>}
  */
 export function regimesInterpenetres(moteur, carriere) {
+  return new Set(interpenetresDe(moteur, carriere));
+}
+
+const interpenetresDe = uneFoisParCarriere((moteur, carriere) => {
   const militaires = moteur.affiliations.categoriesMilitaires;
   const publics = carriere.tranchesDeService((statut) => estPublic(moteur, statut))
     .filter(({ motif }) => !motif);
@@ -286,7 +317,7 @@ export function regimesInterpenetres(moteur, carriere) {
     regimes.delete("fonction_publique_etat");
   }
   return regimes;
-}
+});
 
 /**
  * LA PENSION MILITAIRE SERVIE À PART. Le militaire que l'armée pensionne et qui prend un emploi
@@ -338,6 +369,22 @@ export function pensionDuMilitaireDevenuCivil(moteur, carriere) {
     ? { aPart, avantLAgeLegal: ouvrir.droitMilitaire(moteur, periode, aLaSortie) !== null } : null;
 }
 
+/** `(statut, annee)`, les régimes d'une tranche de cette carrière, chacun lu une fois. */
+const regimesDesTranches = uneFoisParCarriere(({ affiliations }, carriere) => {
+  const parStatut = new Map();
+  return (statut, annee) => {
+    if (!parStatut.has(statut)) {
+      parStatut.set(statut, new Map());
+    }
+    const parAnnee = parStatut.get(statut);
+    if (!parAnnee.has(annee)) {
+      parAnnee.set(annee, affiliations.regimes(statut, annee,
+        affiliations.dateEntree(carriere, statut, annee)));
+    }
+    return parAnnee.get(annee);
+  };
+});
+
 /**
  * Les services que la pension de ce régime réunit — ceux des trois régimes
  * interpénétrés ensemble —, tranche par tranche (`Carriere.tranchesDeService`),
@@ -346,7 +393,7 @@ export function pensionDuMilitaireDevenuCivil(moteur, carriere) {
  * et à la pension de la seule armée ; `regimesDuStatut(statut, annee)`, ceux d'une tranche.
  */
 export function servicesDeLaPension(moteur, code, carriere,
-  interpenetres = regimesInterpenetres(moteur, carriere)) {
+  interpenetres = interpenetresDe(moteur, carriere)) {
   // Les pensions civiles d'avant 1948 sont celles de l'État.
   const regime = code === "pensions_civiles_1853" ? "fonction_publique_etat" : code;
   let regimes;
@@ -364,9 +411,7 @@ export function servicesDeLaPension(moteur, code, carriere,
   if (regimes.has("fonction_publique_etat")) {
     regimes.add("pensions_civiles_1853");
   }
-  const regimesDuStatut = (statut, annee) => moteur.affiliations.regimes(
-    statut, annee, moteur.affiliations.dateEntree(carriere, statut, annee),
-  );
+  const regimesDuStatut = regimesDesTranches(moteur, carriere);
   const services = carriere.tranchesDeService(
     (statut, annee) => regimesDuStatut(statut, annee).some((c) => regimes.has(c)),
     borneCarriere(carriere));
@@ -1052,9 +1097,8 @@ export function retablir(moteur, carriere) {
  * l'agent n'a pas, et le dernier traitement que le régime général porte au
  * compte de ses années. Voir `_retablir` dans le Python.
  */
-function retablirEnDetail(moteur, carriere) {
-  return retablirRangee(moteur, rangerLeServiceNational(moteur, carriere));
-}
+const retablirEnDetail = uneFoisParCarriere((moteur, carriere) => retablirRangee(
+  moteur, rangerLeServiceNational(moteur, carriere)));
 
 /** Les mêmes, sur la carrière dont le service national est où il doit être. */
 function retablirRangee(moteur, carriere) {
