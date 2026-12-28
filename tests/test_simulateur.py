@@ -3905,6 +3905,49 @@ def test_la_liquidation_unique_compte_le_chomage_qu_un_autre_regime_valide(
     assert trimestres(2010, 2011, 2012) == 112 + apport
 
 
+def test_la_liquidation_unique_ne_recompte_pas_une_retraite_deja_obtenue(simulateur):
+    """« Les droits personnels ne peuvent pas être attribués dans le cadre de la Lura, si l'assuré
+    a déjà obtenu une de ses retraites personnelles, dans l'un des trois régimes visés, avant le
+    1er juillet 2017 » (circulaire Cnav 2017/27, point 1.3.1). Salariée vingt ans, artisane de 1996
+    à février 2017, l'assurée née en janvier 1954 prend sa retraite du régime général en mars 2017
+    et demande celle des indépendants pour janvier 2018 : cette dernière ne paie que ses années
+    d'artisane, 84 trimestres, et non une seconde fois celles de salariée. Hors de la liquidation
+    unique, les vingt-cinq années du salaire moyen se partagent (R. 173-4-3), 25 × 80/164, soit
+    douze au régime général, et 25 × 84/164, soit treize au RSI, qui reste un des « régimes » de
+    l'article quand le régime général sert sa pension, depuis 2018."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1954, mois_naissance=1, jour_naissance=1, sexe="F",
+        metiers=[Metier("salarie_prive_non_cadre", 22.0), Metier("artisan", 42.0)],
+        age_liquidation=63 + 2 / 12, macro=simulateur.macro, demandes_de_pension={"rsi": 64.0})
+    pensions = {p.regime: p.detail
+                for p in simulateur.echeancier(carriere).au_depart.pensions_par_regime}
+    assert "× 80/165" in pensions["regime_general"]
+    assert "× 84/165" in pensions["rsi"] and "regime_general" not in pensions["rsi"]
+    partage = "{} années au plus au salaire annuel moyen (R. 173-4-3)"
+    assert partage.format(12) in pensions["regime_general"]
+    assert partage.format(13) in pensions["rsi"]
+
+
+def test_la_retraite_progressive_d_avant_juillet_2017_exclut_la_liquidation_unique(simulateur):
+    """« Lorsque la retraite progressive a été attribuée, avant le 1er juillet 2017, la retraite
+    définitive doit être examinée dans les mêmes conditions et ne doit pas être déterminée dans le
+    cadre de la Lura » (circulaire Cnav 2017/27, point 1.3.1). Salariée de 1977 à 1996, puis
+    salariée agricole, l'assurée née en janvier 1955 prend une retraite progressive en 2016 et
+    part en janvier 2019 : chaque régime sert la sienne. Demandée en août 2017, la progressive
+    laisse la liquidation unique aux deux."""
+    def regimes(progressive):
+        carriere = Carriere.depuis_parcours(
+            annee_naissance=1955, mois_naissance=1, jour_naissance=1, sexe="F",
+            metiers=[Metier("salarie_prive_non_cadre", 22.0), Metier("salarie_agricole", 42.0)],
+            age_liquidation=64.0, macro=simulateur.macro,
+            retraite_progressive={"age": progressive, "quotite": 0.5})
+        return {p.regime for p in simulateur.echeancier(carriere).au_depart.pensions_par_regime
+                if p.montant and p.regime in ("regime_general", "msa_salaries")}
+
+    assert regimes(61.0) == {"regime_general", "msa_salaries"}
+    assert regimes(62 + 7 / 12) == {"msa_salaries"}
+
+
 @pytest.mark.parametrize("premiere_annee", [1984, 1985])
 def test_la_liquidation_unique_prend_le_salaire_de_la_mere_au_foyer(simulateur, premiere_annee):
     """« Les salaires et revenus annuels de base de chacun des régimes » (L. 173-1-2, I, 3°) : le

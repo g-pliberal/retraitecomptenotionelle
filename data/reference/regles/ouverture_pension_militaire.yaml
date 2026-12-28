@@ -810,16 +810,17 @@ approximations:
 - version: [code_de_1964, redaction_de_1982, loi_de_2003, statut_general_de_2005,
     loi_de_2010, decret_de_decembre_2011, loi_de_2014, reforme_2023, suspension_de_2026]
   ecart: >-
-    l'ancien militaire devenu fonctionnaire de l'État est tenu pour avoir renoncé à sa
-    pension militaire (L. 77) : une pension unique, ouverte, décotée et surcotée comme
-    celle d'un civil ; qui ne renonce pas dans les trois mois en a deux. Et la première
-    pension n'est pas « définitivement rétablie » quand la pension unique lui est
-    inférieure
+    la renonciation de L. 77 n'est pas saisie : le militaire pensionné qui prend un emploi
+    public civil est supposé garder sa pension militaire, et en a deux ; qui y renonce dans les
+    trois mois n'en a qu'une, civile, sur toute sa carrière, et la militaire est
+    « définitivement rétablie » quand celle-ci lui est inférieure. Celui que l'armée ne
+    pensionne qu'à l'âge légal est supposé renoncer, ce qui « reste possible tant que cette
+    pension n'est pas mise en paiement » (service des retraites de l'État, « La double
+    carrière »). La page de résultat dit l'une et l'autre supposition
   effet: >-
-    non mesuré ; né en 1980, engagé à vingt ans et fonctionnaire à trente-huit, qui garde sa
-    pension militaire la touche dès trente-huit ans, quand la pension unique attend sa
-    carrière longue, à soixante-trois ans et un mois ; l'officier de trente-cinq ans de
-    services devenu fonctionnaire en octobre 2025, à cinquante-cinq ans, soixante-trois ans
+    né en janvier 1962, militaire de 1980 à 1999, puis à l'État jusqu'en janvier 2026 : 41 379,46 €
+    par an en deux pensions, dont 15 126,62 € servis depuis janvier 2000 ; 45 504,93 € en une
+    seule, à compter de février 2026, à qui a renoncé
 sources:
   lu_le: 2026-11-24
   prochaine_relecture: 2027-11-24
@@ -879,6 +880,13 @@ sources:
     url: >-
       https://retraitesdeletat.gouv.fr/actif/les-specificites-des-militaires/louverture-des-droits-retraite-et-lage-legal-de-depart
     date: 2026-11-24
+  - type: autre
+    reference: >-
+      service des retraites de l'État, « La double carrière » : la renonciation du militaire
+      devenu fonctionnaire, dans les trois mois, ou jusqu'à la mise en paiement d'une pension
+      différée
+    url: https://retraitesdeletat.gouv.fr/actif/militaires/double-carriere
+    date: 2026-12-28
 textes_sans_effet:
 - id: LEGIARTI000006362727
   article: L. 24, rédaction du 31 décembre 2004
@@ -899,19 +907,18 @@ textes_sans_effet:
     disciplinaire, que le modèle ne calcule pas
 code:
   moteur: >-
-    droitMilitaire lit la durée de L. 24, II, par année où l'ancienne est atteinte, et
-    l'âge de L. 25 par génération ; sous quinze ans de services, pas de pension
-    militaire, d'où l'âge légal du 5° de L. 25 ; droitAPension lit L. 6 par la date du
-    premier engagement ; radieParLimiteDAge liquide dès la radiation à la limite d'âge du
-    grade (fiche limite_age_militaires), sans la durée. Le régime qui pensionne l'ancien
-    militaire au titre d'un emploi civil repris après l'armée ne lui oppose rien de tout
-    cela (L. 77) ; à qui finit sous l'uniforme, il compte ses services civils avec ceux de
-    l'armée pour l'âge, lu au premier mois où il les réunit sous l'uniforme
-    (ageSousLUniforme), et l'armée seule pour la décote (L. 14, II).
-    Il lit aujourd'hui
-    duree_services_militaires.csv, age_jouissance_militaire.csv et
-    services_ouvrant_pension.csv ; à l'intégration, les tables des versions
-    (contenu.table)
+    droitMilitaire lit la durée de L. 24, II, par année où l'ancienne est atteinte, et l'âge
+    de L. 25 par génération ; sous quinze ans de services, pas de pension militaire, d'où
+    l'âge légal du 5° de L. 25 ; droitAPension lit L. 6 par la date du premier engagement ;
+    radieParLimiteDAge liquide dès la radiation à la limite d'âge du grade (fiche
+    limite_age_militaires), sans la durée. La pension militaire que l'État sert à part à qui
+    prend ensuite un emploi public civil suit ces règles sous son propre code
+    (`pension_militaire`, fiche interpenetration_fonction_publique), et la pension civile
+    n'en suit aucune (L. 77) ; à qui finit sous l'uniforme, le moteur compte les services
+    civils avec ceux de l'armée pour l'âge, lu au premier mois où il les réunit sous
+    l'uniforme (ageSousLUniforme), et l'armée seule pour la décote (L. 14, II). Il lit
+    aujourd'hui duree_services_militaires.csv, age_jouissance_militaire.csv et
+    services_ouvrant_pension.csv ; à l'intégration, les tables des versions (contenu.table)
   javascript: >-
     moteur/js/droit/ouvrir.js : droitMilitaire, ageSousLUniforme ;
     moteur/js/droit/coordonner.js : droitAPension
@@ -951,6 +958,11 @@ historique:
   2026-12-28 — à qui finit sous l'uniforme, les « services effectifs » de L. 24, II, et de
   L. 25 comptent ses emplois civils publics (action 193, fiche
   `interpenetration_fonction_publique`) : le moteur ne lisait que l'armée.
+- >-
+  2026-12-28 — la pension militaire de qui prend ensuite un emploi public civil est servie à
+  part, à sa sortie de l'armée ou à l'âge de L. 25, ses services civils d'avant compris
+  (action 193, même fiche) : le moteur la fondait dans la pension de l'État, ou la servait
+  au départ déclaré. L'officier sorti du rang réunit les services de ses deux catégories.
 effet: >-
   Au scénario 1, le militaire radié à la limite d'âge de son grade sans la durée de L. 24,
   II, liquide dès sa radiation : le non-officier né le 15 janvier 1968, engagé en 2014 à

@@ -1406,7 +1406,9 @@ radiation (`droit/invalidite.py`) — ou que la personne demande — un acte,
 alors —, et chacun liquide ses seuls
 régimes, sur la carrière arrêtée à sa date, en
 voyant servies les pensions des précédents, menées au mois de sa date d'effet
-(`droit/departs.py`). L'activité exercée après le départ en est un autre :
+(`droit/departs.py`), et en comptant à sa durée d'assurance ce que ces
+pensions-là ont compté, sous les règles de leur propre date
+(`Carriere.datesDesPensions`). L'activité exercée après le départ en est un autre :
 l'échéancier dit, mois par mois, ce que chaque pension en garde
 (`droit/cumul.py`), et inscrit la pension réduite, suspendue ou non due pour
 les seuls mois où elle l'est — une entrée dont l'effet est borné, dans la

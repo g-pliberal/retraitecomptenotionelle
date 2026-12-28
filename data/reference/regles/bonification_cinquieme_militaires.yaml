@@ -21,10 +21,11 @@ lit:
   réduisent et suppriment la bonification
 - l'âge légal de la génération (legislation/age_ouverture_requis.csv), de juillet 2011
   à août 2023
-- liquidation.date_effet
+- liquidation.date_effet, celle de la pension militaire
 ecrit:
 - les trimestres de bonification, aux services liquidés de la fonction publique de
-  l'État, au-delà du pourcentage maximum, et à la durée d'assurance (Durees.emplois)
+  l'État, au-delà du pourcentage maximum, et à la durée d'assurance (Durees.emplois), de
+  cette pension et de celles que d'autres régimes servent après elle
 dates_qui_decident:
 - liquidation.date_effet
 # Les paramètres que le moteur lit (droit/compter.py, `trimestres_des_emplois`, et
@@ -380,15 +381,12 @@ approximations:
   ecart: >-
     Jusqu'en août 2023, la bonification ne va qu'au militaire, et non à l'ancien
     militaire qui liquide une pension civile : le modèle l'entend de la dernière année
-    des services du code des pensions, servie ou non dans un statut militaire. Le
-    militaire de dix-sept ans devenu fonctionnaire civil touche au droit sa pension
-    militaire dès sa radiation, bonification comprise, à moins d'y renoncer pour la
-    fondre dans sa pension civile ; le modèle ne liquide qu'une pension du code, à son
-    départ, et la lui retire donc, sauf quand l'emploi civil de l'État dure moins d'un an
-    et laisse sa pension militaire à part (fiche interpenetration_fonction_publique). Le
-    policier devenu militaire, qui jusqu'alors ne
-    cumule pas les deux bonifications, garde la sienne et reçoit l'autre.
-  effet: non mesuré ; touche le militaire devenu fonctionnaire civil de l'État
+    des services que la pension réunit, servie ou non dans un statut militaire. Le
+    militaire pensionné qui prend un emploi public civil la garde donc à sa pension
+    militaire, servie à part de la civile (fiche interpenetration_fonction_publique). Le
+    policier devenu militaire, qui jusqu'alors ne cumule pas les deux bonifications, garde
+    la sienne et reçoit l'autre.
+  effet: non mesuré
 - version: [loi_de_finances_pour_1972, loi_du_30_octobre_1975, redaction_du_14_juillet_1982,
             loi_du_21_aout_2003, loi_du_9_novembre_2010, loi_du_14_avril_2023]
   ecart: >-
@@ -512,11 +510,10 @@ textes_sans_effet:
     et L. 13 portent depuis 2004
 code:
   javascript: >-
-    moteur/js/regimes.js : FichesDatees ; moteur/js/droit/compter.js :
-    trimestresDesEmplois, trimestresDUnEmploi, conditionDUnEmploi, servicesAuDela ;
-    moteur/js/droit/coordonner.js : statutsDeLaPension ;
-    moteur/js/carriere.js : dureeDeServiceAvant ; moteur/js/droit/liquider.js :
-    liquiderChaqueRegime
+    moteur/js/regimes.js : FichesDatees ; moteur/js/droit/compter.js : trimestresDesEmplois,
+    dateDuRegime, regleDesEmplois, trimestresDUnEmploi, conditionDUnEmploi, servicesAuDela ;
+    moteur/js/pension-militaire.js : reglePourLaPensionMilitaire ; moteur/js/carriere.js :
+    dureeDeServiceAvant ; moteur/js/droit/liquider.js : liquiderChaqueRegime
   parametres: >-
     contenu.parametres de chaque version : existe, nature, statuts, regime,
     services_comptes, fraction, plafond_trimestres, condition, annees_dans_l_emploi,
@@ -549,6 +546,15 @@ historique:
   2026-12-28 — l'emploi civil de quelques mois à l'État, qui laisse la pension militaire à
   part, y laisse aussi la bonification (action 193) : ses mois ont depuis ce jour leur propre
   ligne dans la carrière, et les derniers services du code ne sont plus alors ceux de l'armée.
+- >-
+  2026-12-28 — la pension militaire de l'ancien militaire devenu fonctionnaire de l'État est
+  servie à part (action 193, fiche `interpenetration_fonction_publique`), avec sa
+  bonification, que la pension unique du modèle lui ôtait.
+- >-
+  2026-12-28 — la bonification se lit au mois de la pension militaire, pour les pensions qui
+  la suivent aussi (action 193) : quinze ans de services suffisaient avant juillet 2011, et
+  la durée d'assurance de la retraite de 2027 perdait les douze trimestres que la pension de
+  2004 compte.
 effet: >-
   Le militaire qui réunit dix-sept ans de services, quinze avant juillet 2011 : vingt
   trimestres à qui en a servi vingt-cinq, soit un cinquième de pension en plus au

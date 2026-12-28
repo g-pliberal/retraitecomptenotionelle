@@ -35,16 +35,21 @@ sources:
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
-    Rien sur les deux premières conditions. Deux choses restent hors de portée d'une
-    carrière du dépôt, et `limites.md` les porte : la troisième condition — la LURA
-    ne s'applique pas à qui avait déjà obtenu, avant le 1er juillet 2017, une retraite
-    de même nature dans l'un des trois régimes —, qu'une carrière liquidant tout
-    à la fois ne peut pas produire ; et la somme des salaires et revenus d'une MÊME
-    année civile avant écrêtement au plafond, qu'un parcours à un métier à la fois
-    ne produisait jamais — elle est servie dans les deux moteurs depuis le 22 septembre
-    2026, quand l'assuré déclare deux activités à la fois. Aucun exemple chiffré
-    publié n'a été trouvé pour rejouer le calcul : la circulaire 2017/27 n'en donne
-    que de compétence.
+    Rien sur les trois conditions, que le modèle applique : la troisième, qui en écarte
+    l'assuré pensionné avant le 1er juillet 2017 par l'un des trois régimes, ou en retraite
+    progressive avant cette date, depuis le 28 décembre 2026. Aucun exemple chiffré publié
+    n'a été trouvé pour rejouer le calcul : la circulaire 2017/27 n'en donne que de
+    compétence.
+  - >-
+    ÉCART, relevé le 28 décembre 2026 : hors de la liquidation unique (né avant 1953, ou
+    retraite progressive d'avant juillet 2017), le régime général et les indépendants se
+    réunissent quand même depuis janvier 2018, le premier servant la pension des seconds,
+    alors que R. 173-4-3 (LEGIARTI000038790394) les sépare encore : 19 305 € au lieu de 9
+    081 et 10 211 € sur un cas.
+  - >-
+    ÉCART, relevé le même jour : la pension d'un régime aligné demandée après celle d'un
+    autre, depuis juillet 2017, est servie à sa date, quand L. 173-1-2 la « répute »
+    demandée avec l'autre.
   lectures:
   - type: legifrance
     reference: L. 173-1-2 CSS
@@ -67,6 +72,13 @@ sources:
       2017/27 du 21 juillet 2017, « Liquidation unique des régimes alignés » — régime
       compétent, revenu annuel moyen, proratisation ; ses exemples portent sur la
       compétence, aucun ne chiffre une pension
+    date: 2017-07-21
+  - type: circulaire_cnav
+    reference: >-
+      2017/27, point 1.3.1, relu le 28 décembre 2026 : « Les droits personnels ne peuvent pas être
+      attribués dans le cadre de la Lura, si l'assuré a déjà obtenu une de ses retraites
+      personnelles, dans l'un des trois régimes visés, avant le 1er juillet 2017 »
+      https://legislation.lassuranceretraite.fr/Pdf/circulaire_cnav_2017_27_21072017.pdf
     date: 2017-07-21
 textes_a_rattacher:
 - reference: L. 173-1-2 CSS
@@ -91,7 +103,8 @@ code:
     liquidation unique.
   javascript: >-
     moteur/js/droit/coordonner.js : REGIMES_ALIGNES, REGIMES_ALIGNES_TETE,
-    LURA_PREMIERE_GENERATION, LURA_DATE_EFFET, luraApplicable, groupesDeSuccession ;
+    LURA_PREMIERE_GENERATION, LURA_DATE_EFFET, luraApplicable, pensionAnterieure,
+    groupesDeSuccession ;
     moteur/js/droit/liquider.js : anneesDesRegimesAlignes,
     trimestresEtrangersAuSalaireMoyen ; moteur/js/droit/reversion.js : reversion ;
     moteur/js/droit/invalidite.js : plancherDeLaSubstitution
@@ -107,6 +120,9 @@ code:
     test_la_liquidation_unique_compte_le_chomage_qu_un_autre_regime_valide : l'artisan et le
     salarié agricole que le régime général valide au chômage ; et
     test_la_liquidation_unique_prend_le_salaire_de_la_mere_au_foyer
+  - >-
+    tests/test_simulateur.py, test_la_liquidation_unique_ne_recompte_pas_une_retraite_deja_obtenue
+    et test_la_retraite_progressive_d_avant_juillet_2017_exclut_la_liquidation_unique
   - tests/test_reversion.py
   - tests/test_etranger.py
   - >-

@@ -444,16 +444,19 @@ def test_une_annuite_de_moins_par_annee_entiere_puis_rien_apres_l_age_legal(simu
     assert durees.emplois == ()
 
 
-def test_jusqu_en_2023_l_ancien_militaire_n_en_a_pas(simulateur):
+@pytest.mark.parametrize("naissance, liquidation", [(1958, 62.0), (1962, 63.0)])
+def test_l_ancien_militaire_garde_la_sienne_dans_sa_pension_militaire(
+        simulateur, naissance, liquidation):
     """Vingt-deux ans de services militaires, puis fonctionnaire civil de l'État
-    jusqu'à la liquidation. « À tous les militaires » jusqu'en août 2023 :
-    l'ancien militaire n'a rien. Depuis, « à tous les militaires et anciens
-    militaires » : un cinquième de vingt-deux ans, dix-huit trimestres."""
+    jusqu'à la liquidation, en 2020 ou en 2025. « À tous les militaires »
+    jusqu'en août 2023, « à tous les militaires et anciens militaires » depuis :
+    il était militaire quand l'armée l'a pensionné, et le cinquième de ses
+    vingt-deux ans, dix-huit trimestres, est à cette pension, qu'il garde
+    (L. 77) ; la civile n'en a rien."""
     metiers = [Metier(MILITAIRE, 18.0, 1.0), Metier("fonctionnaire_etat", 40.0, 1.0)]
-    durees, _, _ = _calculer(simulateur, metiers, naissance=1958, liquidation=62.0)
-    assert durees.emplois == ()
-    durees, _, _ = _calculer(simulateur, metiers, naissance=1962, liquidation=63.0)
-    assert [(e.version, e.services) for e in durees.emplois] == [("loi_du_14_avril_2023", 18)]
+    durees, _, pensions = _calculer(simulateur, metiers, naissance, liquidation)
+    assert [(e.regime, e.services) for e in durees.emplois] == [("pension_militaire", 18)]
+    assert "× 106/150" in pensions["pension_militaire"].detail
 
 
 def test_dix_sept_ans_de_services_depuis_2011_quinze_avant(simulateur):
@@ -486,26 +489,45 @@ def test_trois_annuites_de_1972_a_1975_et_rien_avant(simulateur):
     assert [(e.version, e.services) for e in durees.emplois] == [("loi_du_30_octobre_1975", 20)]
 
 
-def test_avec_celle_du_policier_dans_la_limite_de_vingt_trimestres(simulateur):
-    """Militaire dix-sept ans, puis policier vingt-neuf : depuis septembre 2023,
-    la bonification du militaire, un cinquième de dix-sept ans, et celle du
-    policier « peuvent se cumuler, dans la limite de vingt trimestres » (L. 12).
-    L'ancien militaire garde la sienne, acquise la première, et la seule qui
-    porte sa pension au-delà de 75 % ; celle du policier complète."""
-    metiers = [Metier(MILITAIRE, 18.0, 1.0), Metier(POLICIER, 35.0, 1.0)]
-    durees, _, _ = _calculer(simulateur, metiers, naissance=1965, liquidation=64.0)
-    assert [(e.fiche, e.services) for e in durees.emplois] == [
-        ("bonification_cinquieme_militaires", 14),
-        ("bonification_cinquieme_police_penitentiaire", 6)]
-
-
-def test_la_pension_militaire_ne_prend_rien_a_celle_du_sapeur_pompier(simulateur):
-    """Militaire dix-huit ans, puis sapeur-pompier professionnel vingt-sept : il a
-    deux pensions, la militaire, qu'il garde (L. 77), et celle de la CNRACL. La
-    limite de vingt trimestres est celle des bonifications d'une même pension
-    (décret n° 2003-1306, article 15, IV) : la sienne au militaire, quatorze
-    trimestres, et son plein au sapeur-pompier, vingt."""
-    metiers = [Metier(MILITAIRE, 19.0, 1.0), Metier("sapeur_pompier_professionnel", 37.0, 1.0)]
-    durees, _, _ = _calculer(simulateur, metiers, naissance=1978, liquidation=64.0)
+@pytest.mark.parametrize("emploi, regime, naissance", [
+    (POLICIER, "fonction_publique_etat", 1965), (POMPIER, "cnracl", 1978)])
+def test_la_pension_militaire_ne_prend_rien_a_celle_de_l_emploi_civil(
+        simulateur, emploi, regime, naissance):
+    """Militaire dix-huit ans, puis policier ou sapeur-pompier professionnel vingt-sept : il a
+    deux pensions, la militaire, qu'il garde (L. 77), et celle de l'État ou de la CNRACL. La
+    limite de vingt trimestres est celle des bonifications d'une même pension (L. 12 ; décret
+    n° 2003-1306, article 15, IV) : la sienne au militaire, quatorze trimestres, et son plein au
+    policier ou au pompier, vingt."""
+    metiers = [Metier(MILITAIRE, 19.0, 1.0), Metier(emploi, 37.0, 1.0)]
+    durees, _, _ = _calculer(simulateur, metiers, naissance, liquidation=64.0)
     assert [(e.regime, e.services) for e in durees.emplois] == [
-        ("fonction_publique_etat", 14), ("cnracl", 20)]
+        ("pension_militaire", 14), (regime, 20)]
+
+
+@pytest.mark.parametrize("statut, regime, taux", [
+    ("salarie_prive_non_cadre", "regime_general", "47.500%"),
+    ("fonctionnaire_territorial_hospitalier", "cnracl", "71.250%"),
+    ("fonctionnaire_etat", "fonction_publique_etat", "71.250%"),
+])
+def test_les_pensions_suivantes_comptent_ce_que_la_premiere_a_compte(
+        simulateur, statut, regime, taux):
+    """Né en janvier 1965, sous l'uniforme de février 1989 à février 2004 : quinze ans et un mois,
+    dont le cinquième, douze trimestres, entre à sa pension de mars 2004, où quinze ans
+    suffisaient. Il en faut dix-sept depuis juillet 2011, mais cette pension ne se refait pas : ses
+    154 trimestres d'octobre 2027 en font 166 sur 170, quatre de décote et non seize."""
+    _, _, pensions = _calculer(
+        simulateur, [Metier(MILITAIRE, 24 + 1 / 12, 1.0), Metier(statut, 39 + 2 / 12, 1.0)],
+        naissance=1965, liquidation=62 + 8 / 12)
+    assert f"× taux {taux} ×" in pensions[regime].detail
+
+
+def test_la_pension_deja_servie_ne_gagne_rien_a_une_regle_plus_douce(simulateur):
+    """Né en janvier 1968, salarié six ans, policier vingt ans, puis douze ans aux égouts : sa
+    pension de 2022 ne compte aucune bonification, la police seule faisant alors les vingt-sept
+    ans. Les égouts les complètent depuis septembre 2023, sans rien ajouter à une pension déjà
+    servie : le régime général lit en 2031 152 trimestres sur 172, et sa décote est celle des
+    treize trimestres qui précèdent les soixante-sept ans, non de quatre."""
+    metiers = [Metier("salarie_prive_non_cadre", 16.0, 1.0), Metier(POLICIER, 22.0, 1.0),
+               Metier("fonctionnaire_territorial_hospitalier_super_actif", 42.0, 1.0)]
+    _, _, pensions = _calculer(simulateur, metiers, naissance=1968, liquidation=54.0)
+    assert "× taux 41.875% ×" in pensions["regime_general"].detail

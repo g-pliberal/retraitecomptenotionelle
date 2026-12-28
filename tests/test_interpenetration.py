@@ -19,6 +19,8 @@ revient dans un régime interpénétré. Ce fichier tient ce qu'elle a corrigé.
 
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from retraite_notionnelle.types_du_pont.carriere import Metier
@@ -101,14 +103,57 @@ def test_meme_separes_par_le_prive(simulateur):
     assert "× 60/169" in pensions["regime_general"].detail
 
 
-def test_le_militaire_garde_sa_pension_militaire(simulateur):
-    """Vingt ans sous l'uniforme, puis la territoriale : le militaire garde sa
-    pension, et ne la troque contre une pension unique que par une renonciation
-    expresse (L. 77). Le modèle suit ce défaut : deux pensions."""
+@pytest.mark.parametrize("civil, regime", [
+    ("fonctionnaire_etat", "fonction_publique_etat"),
+    ("fonctionnaire_territorial_hospitalier", "cnracl"), ("ouvrier_etat", "fspoeie")])
+def test_le_militaire_pensionne_garde_sa_pension_a_cote_de_la_civile(simulateur, civil, regime):
+    """Vingt ans sous l'uniforme, puis un emploi public civil : le militaire garde sa pension, et
+    ne la troque contre une pension unique que par une renonciation expresse (L. 77). « Les
+    militaires retraités qui n'exercent pas la faculté de renonciation [...] acquièrent des droits
+    à pension civile au titre de leur nouvel emploi », et la civile ne liquide pas les services que
+    la militaire rémunère (L. 11, 1°).
+
+    Né en janvier 1962, engagé à dix-huit ans, sorti à trente-huit en janvier 2000 : quatre-vingts
+    trimestres et seize de bonification du cinquième, sur les 150 de 2000. Civil depuis, parti à
+    soixante-quatre ans : cent quatre trimestres sur 169 ; l'armée compte dans sa durée d'assurance,
+    et ses six trimestres depuis soixante-deux ans et demi le majorent de 7,5 %. À l'État, le
+    modèle servait une seule pension, sur tous les services, au plafond de 80 %."""
+    pensions = _pensions(simulateur, _carriere(simulateur, [("militaire", 18), (civil, 38)]))
+    assert set(pensions) - {"rafp"} == {"pension_militaire", regime}
+    assert pensions["pension_militaire"].date_effet == "2000-01-01"
+    assert "taux 75.000% × 96/150" in pensions["pension_militaire"].detail
+    assert "taux 80.625% × 104/169" in pensions[regime].detail
+
+
+@pytest.mark.parametrize("metiers, sortie", [
+    ([("militaire", 18)], 40), ([("militaire", 23)], 40), ([("militaire_officier", 22)], 40),
+    ([("militaire", 18), ("militaire_officier", 24)], 40),
+    ([("ouvrier_etat", 22), ("militaire", 23)], 40),
+    pytest.param([("militaire", 35)], 60, id="à cinquante-huit ans, sa limite d'âge l'a radié")])
+def test_l_emploi_public_qui_suit_ne_change_rien_a_la_pension_militaire(
+        simulateur, metiers, sortie):
+    """La pension militaire est liquidée à la sortie de l'armée, avant l'emploi qui la suit : celle
+    du militaire devenu fonctionnaire est, au centime, celle du même devenu salarié."""
+    lues = {}
+    for ensuite in ("salarie_prive_non_cadre", "fonctionnaire_etat", "ouvrier_etat",
+                    "fonctionnaire_territorial_hospitalier"):
+        pensions = _pensions(simulateur, _carriere(
+            simulateur, [*metiers, (ensuite, sortie)], 1968))
+        militaire = pensions.get("pension_militaire") or pensions["fonction_publique_etat"]
+        lues[ensuite] = (militaire.date_effet, militaire.montant,
+                         re.match(r"SR .* × taux \S+ × \d+/\d+", militaire.detail)[0])
+    assert len(set(lues.values())) == 1, lues
+
+
+def test_la_mere_de_trois_enfants_que_l_armee_pensionne_attend_l_age_des_militaires(simulateur):
+    """Le départ immédiat du parent de trois enfants est celui du fonctionnaire civil (L. 24, I,
+    3°). Un an dans une commune puis dix-huit ans d'officier font une pension militaire, différée
+    à cinquante ans (L. 25, 2°) : née le 15 janvier 1955, elle la touche en février 2005, et non à
+    sa sortie de janvier 1994."""
     pensions = _pensions(simulateur, _carriere(simulateur, [
-        ("militaire", 18), ("fonctionnaire_territorial_hospitalier", 38)]))
-    assert set(pensions) >= {"fonction_publique_etat", "cnracl"}
-    assert "caisses liquidées ensemble" not in pensions["cnracl"].detail
+        ("fonctionnaire_territorial_hospitalier", 20), ("militaire_officier", 21),
+        ("salarie_prive_non_cadre", 39)], 1955, 62, enfants=3, sexe="F"))
+    assert pensions["fonction_publique_etat"].date_effet == "2005-02-01"
 
 
 @pytest.mark.parametrize("civil, regime", [
@@ -127,10 +172,126 @@ def test_le_militaire_sans_pension_a_ses_services_dans_la_pension_civile(simulat
     assert "taux 64.688% × 156/167" in pensions[regime].detail
 
 
+def test_l_engage_depuis_2014_que_l_armee_ne_paie_pas_encore_a_une_seule_pension(simulateur):
+    """Engagé en 2015, sorti au bout de huit ans : ses deux ans de services lui ouvrent une pension
+    militaire, mais à l'âge légal seulement (L. 25, 5°). Elle n'a rien « rémunéré » (L. 11, 1°)
+    quand l'agent communal part à soixante-cinq ans : la CNRACL compte ses services militaires
+    avec les siens. Cent quatre-vingts trimestres, bornés aux 172 requis."""
+    pensions = _pensions(simulateur, _carriere(simulateur, [
+        ("militaire", 20), ("fonctionnaire_territorial_hospitalier", 28)], 1995, 65))
+    assert set(pensions) <= {"cnracl", "rafp"}
+    assert "× 172/172" in pensions["cnracl"].detail
+
+
+def test_un_emploi_civil_court_apres_l_armee_a_sa_pension(simulateur):
+    """Six mois à l'État après vingt ans d'armée : les services militaires comptent « dans la
+    constitution du droit » (L. 5, 2°), et l'exception de L. 11, 1° ne vaut que pour la
+    liquidation. L'emploi a donc sa pension, sur deux trimestres. Le modèle l'envoyait au régime
+    général et à l'Ircantec."""
+    pensions = _pensions(simulateur, _carriere(simulateur, [
+        ("militaire", 18), ("fonctionnaire_etat", 38), ("salarie_prive_non_cadre", 38.5)]))
+    assert "ircantec" not in pensions
+    assert "× 2/169" in pensions["fonction_publique_etat"].detail
+
+
+@pytest.mark.parametrize("civil", ["fonctionnaire_etat", "fonctionnaire_territorial_hospitalier"])
+def test_l_armee_pensionne_les_services_civils_d_avant_elle(simulateur, civil):
+    """Trois ans fonctionnaire, dix-sept sous l'uniforme, puis salarié : la pension militaire
+    liquide « les services énumérés aux articles L. 5 et L. 8 » (L. 11, 2°), donc les civils avec
+    les militaires, et se sert dès la sortie de l'armée (L. 24, II). Né en janvier 1962 : vingt ans
+    font quatre-vingts trimestres ; le cinquième des dix-sept ans, treize et demi, compte pour
+    quatorze ; 94 sur 150. Le modèle la servait au départ déclaré, et envoyait les années
+    communales au régime général et à l'Ircantec."""
+    pensions = _pensions(simulateur, _carriere(simulateur, [
+        (civil, 20), ("militaire", 23), ("salarie_prive_non_cadre", 40)]))
+    assert not {"cnracl", "ircantec", "pension_militaire"} & set(pensions)
+    unique = pensions["fonction_publique_etat"]
+    assert unique.date_effet == "2002-01-01"
+    assert "taux 75.000% × 94/150" in unique.detail
+    assert "× 96/169" in pensions["regime_general"].detail
+
+
+@pytest.mark.parametrize("civil, regime", [
+    ("fonctionnaire_etat", "fonction_publique_etat"),
+    ("fonctionnaire_territorial_hospitalier", "cnracl")])
+def test_l_enfant_que_la_pension_militaire_compte_n_est_pas_compte_deux_fois(
+        simulateur, civil, regime):
+    """L'enfant né sous l'uniforme ajoute un an à la pension militaire (L. 12, b), et rien à la
+    pension civile : un même temps n'entre pas dans deux pensions, et un seul régime accorde les
+    trimestres d'un enfant (R. 173-15). Le modèle l'ajoutait aux deux."""
+    pensions = _pensions(simulateur, _carriere(simulateur, [
+        ("militaire", 18), (civil, 38)], enfants=1, sexe="F"))
+    assert "× 100/150" in pensions["pension_militaire"].detail
+    assert "× 104/169" in pensions[regime].detail
+
+
+@pytest.mark.parametrize("naissance, militaire, cnracl", [
+    pytest.param("2010-05", 65, 112, id="sous_l_uniforme"),
+    pytest.param("2014-05", 65, 112, id="au_prive"),
+    pytest.param("2018-05", 64, 113, id="a_la_commune")])
+def test_l_enfant_ne_avant_la_pension_militaire_differee(
+        simulateur, naissance, militaire, cnracl):
+    """Officier seize ans, jusqu'en janvier 2012, salariée quatre ans, puis dans une commune
+    vingt-huit ans ; sa pension militaire attend l'automne 2031 (L. 25). La mère a accouché
+    « postérieurement à [son] recrutement » : un trimestre s'ajoute aux services (L. 12, b ter), à
+    la première de ses pensions du code qui puisse le compter. Aucune n'est « liquidé[e] avant la
+    naissance », et le régime général n'a que ses seize trimestres (R. 173-15). L'enfant né dans
+    l'emploi public qui suit va à la pension de celui-ci, la dernière affiliation."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1978, sexe="F", jour_naissance=15, metiers=[
+            Metier("militaire_officier", 18.0), Metier("salarie_prive_non_cadre", 34.0),
+            Metier("fonctionnaire_territorial_hospitalier", 38.0)],
+        age_liquidation=66, macro=simulateur.macro, nombre_enfants=1,
+        naissances_enfants=(naissance,))
+    pensions = _pensions(simulateur, carriere)
+    assert f"× {militaire}/172" in pensions["pension_militaire"].detail
+    assert f"× {cnracl}/172" in pensions["cnracl"].detail
+    assert "× 16/172" in pensions["regime_general"].detail
+
+
+@pytest.mark.parametrize("civil, regime", [
+    ("fonctionnaire_etat", "fonction_publique_etat"),
+    ("fonctionnaire_territorial_hospitalier", "cnracl")])
+@pytest.mark.parametrize("imputable", [False, True])
+def test_l_invalidite_de_l_emploi_civil_laisse_la_pension_militaire(
+        simulateur, civil, regime, imputable):
+    """Vingt ans sous l'uniforme, puis dix d'un emploi civil, dont il est radié pour invalidité à
+    cinquante ans, avec un taux de 70 %. Le plancher de la moitié du traitement (L. 30) et la rente
+    (L. 28) sont ceux du « fonctionnaire civil radié des cadres » : la pension civile les a, sur
+    quarante trimestres. La militaire est acquise depuis la sortie de l'armée (L. 77), et rien n'y
+    change. Le modèle la refaisait à la radiation, plancher et rente compris."""
+    def pensions(**options) -> dict:
+        carriere = Carriere.depuis_parcours(
+            annee_naissance=1970, sexe="H", jour_naissance=15, metiers=[
+                Metier("militaire", 20.0), Metier(civil, 40.0)],
+            age_liquidation=50, macro=simulateur.macro, **options)
+        return _pensions(simulateur, carriere)
+
+    radie = pensions(invalidite={"radiation": {"age": 50.0, "imputable": imputable, "taux": 70}})
+    militaire = radie["pension_militaire"]
+    assert militaire.date_effet == "2010-01-01"
+    assert militaire.montant == pytest.approx(pensions()["pension_militaire"].montant)
+    assert "× 40/" in radie[regime].detail and "invalidité" in radie[regime].detail
+
+
+def test_l_officier_sorti_du_rang_compte_tous_ses_services(simulateur):
+    """Cinq ans sous-officier et vingt-deux ans officier font les « services effectifs » qui
+    ouvrent la pension de l'officier (L. 24, II, 1°) : il la touche à la sortie, en juillet 2012,
+    et non à cinquante-deux ans. Engagé en juillet 1985, il a eu ses vingt-cinq ans en juin 2010,
+    avant que la loi en demande vingt-sept : 162 trimestres sont requis, et il en manque deux aux
+    vingt-sept ans et demi de L. 14, II, à 0,625 % l'un. Cent huit trimestres, et vingt de
+    bonification."""
+    pensions = _pensions(simulateur, _carriere(simulateur, [
+        ("militaire", 20.5), ("militaire_officier", 25.5),
+        ("salarie_prive_non_cadre", 47.5)], 1965))
+    militaire = pensions["fonction_publique_etat"]
+    assert militaire.date_effet == "2012-07-01"
+    assert "taux 74.063% × 128/162" in militaire.detail
+
+
 def test_un_fonctionnaire_civil_de_l_etat_est_reuni_meme_ancien_militaire(simulateur):
-    """Des services civils à l'État suffisent : la pension de l'État, que le
-    catalogue ne scinde pas entre services civils et militaires, rejoint la
-    pension unique."""
+    """Dix ans d'armée ne lui ouvrent pas de pension militaire : tous ses
+    services font une pension unique, que sert la CNRACL, la dernière."""
     pensions = _pensions(simulateur, _carriere(simulateur, [
         ("militaire", 18), ("fonctionnaire_etat", 28),
         ("fonctionnaire_territorial_hospitalier", 40)]))
@@ -139,23 +300,21 @@ def test_un_fonctionnaire_civil_de_l_etat_est_reuni_meme_ancien_militaire(simula
 
 
 def test_l_ancien_militaire_fonctionnaire_de_l_etat_a_la_pension_d_un_civil(simulateur):
-    """Dix-huit ans d'armée, puis l'État : la pension unique est acquise « au
-    titre dudit emploi » (L. 77), qui est civil. Elle s'ouvre donc à l'âge de
-    L. 24, I, soixante-quatre ans pour qui est né en 1980, et non au bout de dix-sept
-    ans de services militaires (L. 24, II). La surcote des civils la majore à
-    soixante-sept ans : quarante-cinq ans de services font 180 trimestres, huit
-    « en sus » des 172 requis, la bonification du cinquième « pas prise en
-    compte » (L. 14, III), et 75 % × (1 + 8 × 1,25 %) = 82,5 %. Le modèle
-    l'ouvrait avant quarante ans, et sans surcote."""
+    """Dix-huit ans d'armée, que l'armée pensionne en janvier 2020, puis l'État : la pension que
+    l'emploi civil lui acquiert (L. 77) est celle d'un civil. Elle s'ouvre donc à l'âge de
+    L. 24, I, soixante-quatre ans pour qui est né en janvier 1980, et non au bout de dix-sept ans
+    de services militaires (L. 24, II). La surcote des civils la majore à soixante-sept ans :
+    quarante-cinq ans de services font 180 trimestres, huit « en sus » des 172 requis, la
+    bonification du cinquième « pas prise en compte » (L. 14, III), et
+    75 % × (1 + 8 × 1,25 %) = 82,5 %, sur les 108 trimestres de l'emploi civil."""
     metiers = [("militaire", 22), ("fonctionnaire_etat", 40)]
-    actuel = simulateur.scenario_actuel
     a_57_ans, a_64_ans, a_67_ans = (
-        actuel.calculer(_carriere(simulateur, metiers, 1980, age)) for age in (57, 64, 67))
-    assert not a_57_ans.liquidation_ouverte
-    assert a_57_ans.age_ouverture_opposable == 64.0
-    assert a_64_ans.liquidation_ouverte
-    pension, = (p for p in a_67_ans.pensions_par_regime if p.regime == "fonction_publique_etat")
-    assert "taux 82.500%" in pension.detail
+        _pensions(simulateur, _carriere(simulateur, metiers, 1980, age)) for age in (57, 64, 67))
+    assert {p["pension_militaire"].date_effet for p in (a_57_ans, a_64_ans, a_67_ans)} == {
+        "2020-01-01"}
+    civiles = [p["fonction_publique_etat"] for p in (a_57_ans, a_64_ans, a_67_ans)]
+    assert [p.date_effet for p in civiles] == ["2044-02-01", "2044-02-01", "2047-02-01"]
+    assert "taux 82.500% × 108/172" in civiles[2].detail
 
 
 def test_un_regime_special_qui_n_est_pas_interpenetre_reste_a_part(simulateur):

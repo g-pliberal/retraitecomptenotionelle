@@ -57,7 +57,10 @@ versions:
   contenu:
     droit: >-
       l'activité après une première pension ouvre des droits dans les régimes qui ne
-      l'ont pas liquidée, selon leurs propres règles
+      l'ont pas liquidée, selon leurs propres règles ; la pension servie « n'est pas
+      susceptible d'être révisée pour tenir compte des versements afférents à une période
+      postérieure » (R. 351-10, que D. 634-1 applique aux indépendants), sous quelque nom que
+      son régime continue, et la pension civile est « unique » (L. 77 du code des pensions)
     parametres:
       droits_nouveaux: selon_le_regime
   exemples: [cnav_2015_08_exemple_6_premiere_retraite_d_avant_2015]
@@ -306,15 +309,26 @@ sources:
     date: 2026-09-29
 approximations:
 - ecart: >-
-    avant septembre 2023, pour une première pension d'avant 2015, et toujours pour
-    une pension militaire, l'activité ouvre des droits dans les régimes qui n'ont pas
-    liquidé : le
-    modèle les liquide à la fin de l'activité, ou à l'âge d'ouverture du régime s'il
-    vient après, sur la carrière prolongée des années qui les ouvrent, dont la durée
-    tous régimes fait le taux, surcote comprise ; il tient pour définitive la pension
-    du régime qui l'a déjà servie, et la pension d'un régime que le départ liquide
-    plus tard, à son âge d'ouverture, ne compte pas l'activité
+    avant septembre 2023, pour une première pension d'avant 2015, et toujours pour une
+    pension militaire, l'activité ouvre des droits dans les régimes qui n'ont pas liquidé :
+    le modèle les liquide à la fin de l'activité, ou à l'âge d'ouverture du régime s'il
+    vient après, sur la carrière prolongée des années qui les ouvrent, dont la durée tous
+    régimes fait le taux, surcote comprise ; il tient pour définitive la pension du régime
+    qui l'a déjà servie, et la pension d'un régime que le départ liquide plus tard, à son
+    âge d'ouverture, ne compte pas l'activité : du militaire qui avait cotisé un an au
+    régime général avant l'armée, l'emploi privé qui la suit n'augmente pas la pension de ce
+    régime (424 € par an au lieu d'environ 4 500 € sur un cas)
   effet: non mesuré
+- ecart: >-
+    le fonctionnaire retraité que l'État ou une collectivité titularise de nouveau n'a pas de
+    seconde pension : L. 77, premier alinéa, suspend la première et les réunit à la fin de
+    l'emploi, ce que le modèle ne calcule pas
+  effet: non mesuré
+- ecart: >-
+    les services de l'État rétablis au régime général, faute de durée, sont payés une seconde
+    fois à qui revient à l'État après son départ
+  effet: >-
+    7 565 € par an, soit 50 trimestres sur 161 au lieu de 10, sur un cas ; rare
 - ecart: >-
     les points de l'Agirc-Arrco acquis en cumul avant 2015 ne sont pas calculés ; les
     marins, pour qui la règle de 2014 n'entre en vigueur qu'en 2018, et les exceptions
@@ -327,7 +341,7 @@ approximations:
   effet: non mesuré
 code:
   javascript: >-
-    moteur/js/droit/seconde.js : droits, versionDesDroits, motif,
+    moteur/js/droit/seconde.js : droits, versionDesDroits, motif, regimesDuDepart,
     liquiderLesRegimesNouveaux ;
     moteur/js/echeancier.js : Echeancier._liquiderLesRegimesNouveaux ;
     moteur/js/pages.js : sansNouveauxDroits, droitsDuCumul
@@ -376,6 +390,11 @@ historique:
   et non du 1er janvier. La version transition_2023 porte ses mois de janvier à août
   2023 : des droits ordinaires dans le régime qui n'a rien liquidé, et déjà, en cumul
   intégral, ceux d'une seconde pension dans le régime qui sert la première (XII, 3°).
+- >-
+  2026-12-28 — la pension d'un régime nouveau ne paie que l'activité qui suit le départ, dans un
+  régime qui ne servait rien sous aucun de ses noms : le salarié parti en 2014, artisan ensuite
+  quatre ans, a 904 € par an de nouvelle pension, et non 17 614 € (R. 351-10,
+  LEGIARTI000006749354 ; L. 634-6, LEGIARTI000036391441 ; action 193).
 effet: >-
   Toute personne qui travaille après sa première pension, dans le même régime ou dans
   un autre : le fonctionnaire de catégorie active parti à cinquante-sept ans et passé

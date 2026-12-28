@@ -16,15 +16,18 @@
 
 import { DateMois, MOIS_PAR_AN, trimestresCivils } from "../calendrier.js";
 import { AnneeCarriere, forfaitMicro, revenuCotise } from "../carriere.js";
+import { PENSION_MILITAIRE as REGIME_MILITAIRE } from "../pension-militaire.js";
 import { menerAuMois } from "../revalorisation.js";
 import { assietteMinimale } from "./acquerir.js";
+import { REGIMES_ALIGNES, luraApplicable, teteDeSuccession } from "./coordonner.js";
 import * as lesDeparts from "./departs.js";
 import * as liquidation from "./liquidation.js";
 import { dureeProratisation, valeurDuPoint } from "./liquider.js";
 import { dateDEffet, periodeDeLiquidation } from "./commun.js";
 import { FICHE_DU_VERSEMENT_RCI, salaireDeReferencePoints } from "./completer.js";
 import {
-  FONCTION_PUBLIQUE, dureeDuTauxPlein, fonctionPubliqueQuittee, jour,
+  COMPLEMENTAIRES_DES_INDEPENDANTS, FONCTION_PUBLIQUE, dureeDuTauxPlein, estMilitaire,
+  fonctionPubliqueQuittee, jour, premierePension,
 } from "./cumul.js";
 
 /** Ce que le droit fait d'un mois d'activité après le départ. */
@@ -108,19 +111,21 @@ export class NouvellePension {
 
 /**
  * La pension d'un régime que l'activité après le départ ouvre, liquidée à sa
- * date : par an, en euros de cette date.
+ * date : par an, en euros de cette date ; `capital`, le versement unique qui la
+ * remplace quand elle est trop petite, ou `null`.
  */
 export class PensionDeRegimeNouveau {
-  constructor(regime, dateEffet, montant, detail) {
+  constructor(regime, dateEffet, montant, detail, capital = null) {
     this.regime = regime;
     this.date_effet = dateEffet;
     this.montant = montant;
     this.detail = detail;
+    this.capital = capital;
   }
 
   donnees() {
     return { regime: this.regime, date_effet: jour(this.date_effet), montant: this.montant,
-      detail: this.detail };
+      detail: this.detail, capital: this.capital };
   }
 }
 
@@ -150,6 +155,48 @@ export class DroitsApresDepart {
 
 /** Le mois d'un jour AAAA-MM-JJ, que porte une borne ou un paramètre de fiche. */
 const moisDuJour = (texte) => new DateMois(Number(texte.slice(0, 4)), Number(texte.slice(5, 7)));
+
+/** Les régimes que le code des pensions réunit en une pension civile (L. 77). */
+const PENSION_CIVILE = [...FONCTION_PUBLIQUE].filter((code) => code !== REGIME_MILITAIRE);
+/** L'Agirc-Arrco et les régimes dont elle a pris la suite. */
+const COMPLEMENTAIRES_DES_SALARIES = ["agirc_arrco", "arrco", "arrco_tranche_2", "agirc"];
+/**
+ * L'assurance vieillesse des artisans et des commerçants : leurs caisses, que le RSI a réunies en
+ * 2006, et le régime général, qui la sert depuis 2018 et n'y ferme rien à leurs salaires.
+ */
+const DES_INDEPENDANTS = ["cancava", "cancava_avant_1973", "organic", "organic_avant_1973",
+  "rsi"];
+const SUITE_DES_INDEPENDANTS = [...DES_INDEPENDANTS, "regime_general"];
+/** Les régimes que la liquidation unique réunit dès que l'assuré en a deux (L. 173-1-2). */
+const LIQUIDATION_UNIQUE = [["regime_general"], ["msa_salaries"], DES_INDEPENDANTS];
+
+/**
+ * Les régimes que le départ liquide, vus de l'activité qui le suit, celle de `cumul` : `servis`,
+ * le mois de chacun ; `fermes`, ceux où elle n'ouvre plus de pension — les mêmes, et ceux que la
+ * loi tient pour un seul avec eux : la pension civile est « unique » (L. 77 du code des pensions),
+ * celle des régimes alignés l'est sous la liquidation unique, et un régime garde ses pensionnés
+ * sous le nom de celui qui l'absorbe. `militaire` : le code de la pension de qui a fini sous
+ * l'uniforme, le sien quand un emploi civil la suit et la laisse à part (même article).
+ */
+function regimesDuDepart(moteur, carriere, cumul, militaire = REGIME_MILITAIRE) {
+  const [bases, suivies] = lesDeparts.regimesDeLaCarriere(moteur, carriere);
+  const servis = new Map(lesDeparts.departs(moteur, carriere).flatMap(
+    ({ date, unique, regimes }) => (unique ? [...bases, ...suivies.keys()] : [...regimes])
+      .map((code) => [estMilitaire(moteur, carriere, code) ? militaire : code, date])));
+  const servi = (codes) => codes.some((code) => servis.has(code));
+  const reunis = LIQUIDATION_UNIQUE.filter((codes) => codes.some((code) => (
+    servis.has(code) && luraApplicable(carriere.liquideeAu(servis.get(code))))));
+  const fermes = [...servis].map(([code, date]) => teteDeSuccession(moteur, code, date.annee));
+  for (const ensemble of [PENSION_CIVILE, COMPLEMENTAIRES_DES_SALARIES,
+    [...COMPLEMENTAIRES_DES_INDEPENDANTS]]) {
+    if (servi(ensemble)) fermes.push(...ensemble);
+  }
+  if (cumul.groupe === INDEPENDANTS && servi(DES_INDEPENDANTS)) {
+    fermes.push(...SUITE_DES_INDEPENDANTS);
+  }
+  if (reunis.length > 1) fermes.push(...REGIMES_ALIGNES);
+  return { servis, fermes: new Set([...servis.keys(), ...fermes]) };
+}
 
 /**
  * La fiche `nom`, telle que le paquet la porte. Sans elle, le paquet est
@@ -254,20 +301,21 @@ export function effetDeLaNouvellePension(moteur, fin, premiere) {
  */
 export function droits(moteur, carriere, resultat, cumul) {
   if (cumul === null || resultat === null) return null;
-  const premiere = carriere.dateLiquidation;
-  const sixMois = cumul.employeur === "dernier" && cumul.debut.rang < premiere.plusMois(6).rang;
+  const premiere = premierePension(moteur, carriere, resultat);
+  const sixMois = cumul.employeur === "dernier"
+    && cumul.debut.rang < carriere.dateLiquidation.plusMois(6).rang;
   const unite = (code) => lesDeparts.ETAGES_DES_UNITES.has(moteur.catalogue.obtenir(code).etage);
   const bases = resultat.pensions_par_regime.map((p) => p.regime).filter(unite);
   const militaire = fonctionPubliqueQuittee(moteur, carriere)[0] && bases.length > 0
     && bases.every((code) => FONCTION_PUBLIQUE.has(code));
-  const liquides = new Set(resultat.pensions_par_regime.map((p) => p.regime));
+  const { fermes } = regimesDuDepart(moteur, carriere, cumul);
   const nouveaux = (annee) => moteur.affiliations.regimes(cumul.affiliation, annee)
-    .filter(unite).some((code) => !liquides.has(code));
+    .filter(unite).some((code) => !fermes.has(code));
   const periodes = [];
   const ouverts = [];
   for (let r = cumul.debut.rang; r < cumul.fin.rang; r += 1) {
     const mois = DateMois.depuisRang(r);
-    const [leMotif, regle] = motif(moteur, mois, premiere, cumul.integral_depuis, sixMois,
+    const [leMotif, regle] = motif(moteur, mois, premiere(mois), cumul.integral_depuis, sixMois,
       militaire, nouveaux(mois.annee));
     if (leMotif === NOUVELLE_PENSION) ouverts.push(mois);
     const derniere = periodes[periodes.length - 1];
@@ -281,9 +329,9 @@ export function droits(moteur, carriere, resultat, cumul) {
   const pensions = [];
   const nonCalcules = new Set();
   const dateEffet = ouverts.length > 0
-    ? effetDeLaNouvellePension(moteur, cumul.fin, premiere) : null;
+    ? effetDeLaNouvellePension(moteur, cumul.fin, premiere(cumul.fin)) : null;
   if (dateEffet !== null) {
-    const regle = regleDeLaNouvellePension(moteur, dateEffet, premiere);
+    const regle = regleDeLaNouvellePension(moteur, dateEffet, premiere(cumul.fin));
     const auPlusTot = (texte) => {
       const borne = moisDuJour(texte);
       return dateEffet.rang >= borne.rang ? dateEffet : borne;
@@ -547,13 +595,16 @@ export function liquiderLesRegimesNouveaux(moteur, carriere, resultat, droits, c
   if (droits === null || droits === undefined || cumul === null) return [];
   const lignes = lignesQuiOuvrent(carriere.lignes_apres_depart, droits.periodes);
   if (lignes.length === 0) return [];
-  const etendue = carriere.avecLignes(
+  const prolongee = carriere.avecLignes(
     [...carriere.lignes, ...lignes].sort((a, b) => a.annee - b.annee),
   ).liquideeAu(cumul.fin);
-  const liquides = new Set(resultat.pensions_par_regime.map((p) => p.regime));
-  const [bases, suivies] = lesDeparts.regimesDeLaCarriere(moteur, etendue);
-  const nouveaux = new Set([...bases, ...suivies.keys()].filter((code) => !liquides.has(code)));
+  const [bases, suivies] = lesDeparts.regimesDeLaCarriere(moteur, prolongee);
+  const codes = [...bases, ...suivies.keys()];
+  const militaire = codes.includes(REGIME_MILITAIRE) ? REGIME_MILITAIRE : "fonction_publique_etat";
+  const { servis, fermes } = regimesDuDepart(moteur, carriere, cumul, militaire);
+  const nouveaux = new Set(codes.filter((code) => !fermes.has(code)));
   if (nouveaux.size === 0) return [];
+  const etendue = prolongee.avecLesDatesDesPensions(servis);
   const parDate = new Map();
   for (const depart of lesDeparts.departs(moteur, etendue)) {
     const ici = depart.unique ? [...nouveaux]
@@ -567,9 +618,9 @@ export function liquiderLesRegimesNouveaux(moteur, carriere, resultat, droits, c
     const date = DateMois.depuisRang(rangDate);
     const menes = menerAuMois(moteur, resultat.pensions_par_regime,
       carriere.dateLiquidation, date);
-    const servies = resultat.pensions_par_regime.map((pension, i) => ({
-      regime: pension.regime, montant: menes[i],
-      date_effet: pension.date_effet ?? dateDEffet(carriere) }));
+    const servies = resultat.pensions_par_regime.map(({ regime, date_effet: effet }, i) => ({
+      regime: estMilitaire(moteur, carriere, regime) ? militaire : regime,
+      montant: menes[i], date_effet: effet ?? dateDEffet(carriere) }));
     const demande = new liquidation.Demande({
       personne: carriere.personne, dateEffet: jour(date), dateEvenement: jour(date),
       regimes: [...parDate.get(rangDate)].sort(),

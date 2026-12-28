@@ -23,13 +23,18 @@
  */
 
 import { DateMois } from "../calendrier.js";
-import { enFinDAnnee, partCouverte } from "../carriere.js";
-import { ageDuTauxPleinDeLAssure, periodeDeLiquidation } from "./commun.js";
-import { REGIMES_ALIGNES } from "./coordonner.js";
+import { enFinDAnnee, partCouverte, salaireMoyenAnnuel } from "../carriere.js";
+import { PENSION_MILITAIRE, estAPart, statutDeclare } from "../pension-militaire.js";
+import { MOIS_DES_TRANCHES } from "../revalorisation.js";
+import {
+  ageDuTauxPleinDeLAssure, partsCommencees, partsDeLaMajoration, periodeDeLiquidation,
+} from "./commun.js";
+import { REGIMES_ALIGNES, avecLaPensionMilitaireAPart } from "./coordonner.js";
 import * as lesDeparts from "./departs.js";
 import * as invalidite from "./invalidite.js";
 import * as limiteDAge from "./limite_age.js";
-import { dureeRequise } from "./ouvrir.js";
+import { REGIMES_DES_NAVIGANTS } from "./navigants.js";
+import { dureeRequise, servicesDansLeRegime } from "./ouvrir.js";
 
 /** Ce que le droit fait d'une pension, pour un mois d'activité. */
 export const LIBRE = "libre";
@@ -60,6 +65,9 @@ export const LIBERALISE_2009 = "cumul_liberalise_2009";
 export const PREMIERES_2015 = "premieres_pensions_de_2015";
 export const REDUCTION_2015 = "reduction_du_depassement_2015";
 export const AGES_2027 = "trois_regimes_selon_l_age_2027";
+/** Les versions de la fiche `cumul_emploi_retraite_marins`. */
+export const MARINS_2004 = "regles_des_fonctionnaires";
+export const MARINS_2027 = "derogation_2027";
 export const FP_1970 = "limite_d_age_1970";
 export const FP_2004 = "tiers_de_la_pension_2004";
 export const FP_2009 = "cumul_integral_2009";
@@ -163,8 +171,8 @@ export const FRANCHISE_1970 = 0.25;
  */
 export const SERVICES_DU_NON_OFFICIER = 25;
 
-export const FONCTION_PUBLIQUE = new Set(["fonction_publique_etat", "cnracl", "fspoeie",
-  "pensions_civiles_1853"]);
+export const FONCTION_PUBLIQUE = new Set(["fonction_publique_etat", PENSION_MILITAIRE, "cnracl",
+  "fspoeie", "pensions_civiles_1853"]);
 export const OUTRE_MER = new Set(["cafat_nouvelle_caledonie", "cps_polynesie",
   "cps_polynesie_tranche_b", "cps_saint_pierre_et_miquelon", "cssm_mayotte",
   "wallis_et_futuna", "fonctionnaires_pacifique", "crfm_mayotte", "elus_pacifique"]);
@@ -189,6 +197,21 @@ export const COMPLEMENTAIRES_DES_LIBERAUX = new Set(["carcdsf_complementaire",
 export const GROUPES_COMPLEMENTAIRES_2027 = new Set(["rci", "ircantec", "rco_agricole",
   "liberales"]);
 export const ALIGNES = new Set(["regime_general"]);
+/**
+ * Les pensions que le plafond du salarié compare à son revenu : « servies par ces mêmes régimes »
+ * — général, des salariés agricoles, spéciaux « au sens de l'article L. 711-1 » — « ainsi que par
+ * les régimes complémentaires légalement obligatoires régis par le livre IX » (L. 161-22, deuxième
+ * alinéa). La circulaire Cnav 2017/41 (point 2.4.2) les énumère : l'Agirc-Arrco, l'Ircantec et la
+ * caisse des navigants y sont, avec les régimes spéciaux qu'elle nomme ; la fonction publique, les
+ * marins, les élus, les cultes et les non-salariés n'y sont pas.
+ */
+export const GROUPES_DU_PLAFOND = new Set(["salaries", "agirc_arrco", "ircantec"]);
+export const HORS_DU_PLAFOND = new Set(["marins", "cavimac", "assemblees_parlementaires",
+  "senateurs", "cese_membres"]);
+const MARINS = "marins";
+/** Les fiches dont le calcul lit les paramètres, au mois de l'activité. */
+const FICHE_DU_FONCTIONNAIRE = "cumul_emploi_retraite_fonction_publique";
+const FICHE_DU_MARIN = "cumul_emploi_retraite_marins";
 /** La limite d'âge de l'emploi quitté, avant 2004, selon son classement. */
 export const LIMITES_D_AGE_1970 = {
   aucune: 65.0, active: 60.0, super_active: 55.0, egoutier: 60.0,
@@ -245,6 +268,12 @@ export function groupeDeLaPension(moteur, regime) {
   if (fiche.famille === "non_salarie") return "independants";
   if (["base_prive", "agricole", "special"].includes(fiche.famille)) return "salaries";
   return "autres";
+}
+
+/** La pension de `regime` compte-t-elle dans le plafond du salarié ? */
+export function compteAuPlafondDuSalarie(moteur, regime) {
+  return REGIMES_DES_NAVIGANTS.includes(regime)
+    || (GROUPES_DU_PLAFOND.has(groupeDeLaPension(moteur, regime)) && !HORS_DU_PLAFOND.has(regime));
 }
 
 /** Le premier jour d'un mois (AAAA-MM-01). */
@@ -307,21 +336,56 @@ export function fonctionPubliqueQuittee(moteur, carriere) {
   return [false, LIMITES_D_AGE_1970.aucune];
 }
 
+/** La pension de ce régime est-elle militaire : servie à part, ou à qui a fini sous l'uniforme ? */
+export function estMilitaire(moteur, carriere, regime) {
+  return regime === PENSION_MILITAIRE
+    || (regime === "fonction_publique_etat" && fonctionPubliqueQuittee(moteur, carriere)[0]);
+}
+
 /**
- * La pension militaire que l'État sert, pour L. 86 du code des pensions dans
- * sa rédaction du 31 décembre 2025 : la catégorie du dernier statut de
- * fonctionnaire avant le départ, quand il est militaire, les années de
- * services, militaires et civils, que la pension rémunère, et la limite d'âge
- * que le modèle prête à son grade (`limite_age.js`) ; `null` sinon.
+ * Le mois de la première pension de base, vu de chaque mois d'activité : il dit la loi du cumul
+ * et des droits nouveaux (loi n° 2014-40, article 19, VIII ; loi n° 2025-1403, article 102, XI).
+ * C'est la plus ancienne des pensions de `resultat` servies ce mois-là, la militaire comprise. Le
+ * droit de 2027, lui, ne regarde ni la militaire ni celle allouée pour invalidité
+ * (L. 161-22-1-2, 4° et 5°) : il vaut pour qui a pris les autres depuis cette année-là.
  */
-export function pensionMilitaireServie(moteur, carriere) {
+export function premierePension(moteur, carriere, resultat) {
+  const bases = resultat.pensions_par_regime
+    .filter((p) => p.montant > 0
+      && lesDeparts.ETAGES_DES_UNITES.has(moteur.catalogue.obtenir(p.regime).etage))
+    .map((p) => ({
+      date: p.date_effet ? moisDe(p.date_effet) : carriere.dateLiquidation,
+      exceptee: estMilitaire(moteur, carriere, p.regime)
+        || invalidite.radiationDuRegime(moteur, p.regime, carriere) !== null,
+    }))
+    .sort((a, b) => a.date.rang - b.date.rang);
+  return (mois) => {
+    const servies = bases.filter(({ date }) => date.rang <= mois.rang);
+    const autre = servies.find(({ exceptee }) => !exceptee);
+    if (autre !== undefined && autre.date.rang >= PREMIERE_2027) return autre.date;
+    return servies[0]?.date ?? carriere.dateLiquidation;
+  };
+}
+
+/**
+ * La pension militaire que l'État sert, pour L. 86 du code des pensions : la
+ * catégorie du dernier statut de fonctionnaire avant le départ, quand il est
+ * militaire, les années de services, militaires et civils, que la pension
+ * rémunère, et la limite d'âge que le modèle prête à son grade
+ * (`limite_age.js`) ; `null` sinon. De la carrière qui a une pension militaire
+ * à part (`avecLaPensionMilitaireAPart`), les services que celle-ci réunit.
+ */
+export function pensionMilitaireServie(moteur, carriereSaisie) {
   const affiliations = moteur.affiliations;
-  const services = carriere.lignes.filter((ligne) => ligne.annee <= carriere.anneeLiquidation
+  const carriere = avecLaPensionMilitaireAPart(moteur, carriereSaisie);
+  const publics = carriere.lignes.filter((ligne) => ligne.annee <= carriere.anneeLiquidation
     && affiliations.regimes(ligne.affiliation, ligne.annee)
       .some((code) => FONCTION_PUBLIQUE.has(code)));
+  const aPart = publics.filter(({ affiliation }) => estAPart(affiliation));
+  const services = aPart.length > 0 ? aPart : publics;
   if (services.length === 0) return null;
   const derniere = services[services.length - 1];
-  const categorie = affiliations.pensionMilitaire(derniere.affiliation);
+  const categorie = affiliations.pensionMilitaire(statutDeclare(derniere.affiliation));
   if (categorie === null) return null;
   return {
     categorie,
@@ -446,7 +510,7 @@ class Calcul {
     this.public = moteur.affiliations.famille(this.affiliation) === "public";
     this.declare = carriere.dateLiquidation;
     this.ancre = Math.max(anneeCourante, this.declare.annee);
-    this.premiere = this.declare.rang;
+    this.premiere = premierePension(moteur, carriere, resultat);
     this.pensions = resultat.pensions_par_regime.map((p) => [
       p.regime, (p.date_effet ? moisDe(p.date_effet) : this.declare).rang,
       groupeDeLaPension(moteur, p.regime),
@@ -454,20 +518,32 @@ class Calcul {
     this.ageLegal = lesDeparts.ageLegal(moteur, carriere);
     const automatique = ageDuTauxPleinDeLAssure(moteur, carriere);
     this.ageAutomatique = automatique !== null ? automatique[0] : 65.0;
-    if (this.premiere < AGES_DE_2010
+    if (this.declare.rang < AGES_DE_2010
         && !this.pensions.some(([, , groupe]) => groupe === "fonction_publique")) {
-      // La première pension d'avant le 1er juillet 2011 : les âges de sa date
-      // d'effet, soixante et soixante-cinq ans. Voir le Python.
+      // La pension d'avant le 1er juillet 2011 : les âges de sa date d'effet,
+      // soixante et soixante-cinq ans. Voir le Python.
       this.ageLegal = Math.min(this.ageLegal, 60.0);
       this.ageAutomatique = Math.min(this.ageAutomatique, 65.0);
     }
     this.duree = resultat.trimestres_valides
       >= dureeDuCumulIntegral(moteur, carriere, resultat.pensions_par_regime);
-    [this.militaire, this.limiteDAge] = fonctionPubliqueQuittee(moteur, carriere);
-    // La pension militaire de la première pension de 2027 (L. 86 de 2025).
-    this.pensionMilitaire = this.militaire && this.premiere >= PREMIERE_2027
+    [, this.limiteDAge] = fonctionPubliqueQuittee(moteur, carriere);
+    // Ce que L. 86 regarde : les pensions militaires, leurs services et leur
+    // grade ; celles, civiles ou militaires, allouées pour invalidité.
+    const codes = this.pensions.map(([regime]) => regime);
+    this.militaires = new Set(codes.filter((code) => estMilitaire(moteur, carriere, code)));
+    this.pensionMilitaire = this.militaires.size > 0
       ? pensionMilitaireServie(moteur, carriere) : null;
-    this.entieres = new Map();
+    this.invalidites = new Set(codes.filter((code) => (
+      invalidite.radiationDuRegime(moteur, code, carriere) !== null)));
+    // Ce que le plafond du salarié compte : les pensions de ses régimes, et leur part de la
+    // majoration pour enfants, « avantage accessoire » de chacune (D. 161-2-11).
+    this.auPlafond = new Set(codes.filter((code) => compteAuPlafondDuSalarie(moteur, code)));
+    const parts = [...partsDeLaMajoration(resultat.avantages_appliques),
+      ...partsCommencees(resultat.avantages_appliques)];
+    const somme = (retenues) => retenues.reduce((cumul, [, part]) => cumul + part, 0.0);
+    this.partDeLaMajorationAuPlafond = parts.length === 0 ? 0.0
+      : somme(parts.filter(([code]) => this.auPlafond.has(code))) / somme(parts);
     this.independant = carriere.lignes.some((ligne) => ligne.annee <= this.declare.annee
       && INDEPENDANTS.has(ligne.affiliation));
     this.dernier = this.dernierSalaire();
@@ -562,7 +638,7 @@ class Calcul {
     const age = this.age(mois);
     // La première pension de 2027 ne se cumule entièrement qu'à l'âge du taux
     // plein automatique (L. 161-22, III, A, 3°).
-    if (this.premiere >= PREMIERE_2027) return age >= this.ageAutomatique - 1e-9;
+    if (this.premiere(mois).rang >= PREMIERE_2027) return age >= this.ageAutomatique - 1e-9;
     return age >= this.ageAutomatique - 1e-9 || (age >= this.ageLegal - 1e-9 && this.duree);
   }
 
@@ -572,8 +648,11 @@ class Calcul {
       const depuis = jour(this.declare);
       const jusqua = mois.annee <= this.ancre ? jour(mois)
         : `${String(this.ancre).padStart(4, "0")}-12-31`;
+      // Celle de janvier 2020 dépend de la retraite servie en décembre 2019.
+      const mensuel2019 = depuis <= MOIS_DES_TRANCHES && MOIS_DES_TRANCHES < jusqua
+        ? this.pensionsDe(this.ancre)[2] ?? 0.0 : null;
       let coefficient = jusqua > depuis
-        ? this.moteur.revalorisationsPensions.generale(depuis, jusqua, false, null)[0]
+        ? this.moteur.revalorisationsPensions.generale(depuis, jusqua, false, mensuel2019)[0]
         : 1.0;
       if (mois.annee > this.ancre) {
         coefficient *= this.moteur.macro.coefficientPrix(this.ancre, mois.annee);
@@ -604,13 +683,22 @@ class Calcul {
 
   version(mois, dateEffet) {
     if (dateEffet < LOI_1983) return AVANT_1983;
-    if (this.premiere >= PREMIERE_2027) return AGES_2027;
+    if (this.premiere(mois).rang >= PREMIERE_2027) return AGES_2027;
     if (mois.rang < LOI_2009) {
       if (dateEffet < LOI_2004) return RUPTURE_1983;
       return mois.rang < LOI_2007 ? PLAFOND_2004 : PLAFOND_160_SMIC_2007;
     }
-    if (this.premiere < PREMIERE_2015) return LIBERALISE_2009;
-    return mois.rang < REDUCTION_SALARIES ? PREMIERES_2015 : REDUCTION_2015;
+    // L'article 20 de la loi n° 2014-40 réduit toutes les pensions, la première prise avant 2015
+    // ou depuis ; son décret, l'activité d'avril 2017 (n° 2017-416, article 3).
+    if (mois.rang >= REDUCTION_SALARIES) return REDUCTION_2015;
+    return this.premiere(mois).rang < PREMIERE_2015 ? LIBERALISE_2009 : PREMIERES_2015;
+  }
+
+  /** La version de la fiche `nom` qui vaut pour l'activité de ce mois et la première pension. */
+  dansLaFiche(nom, mois) {
+    return this.moteur.fichesDatees.versionAuxDates(nom, {
+      "liquidation.premiere_pension_de_base": jour(this.premiere(mois)),
+      "periode.debut": jour(mois) });
   }
 
   dansLesSixMois(mois, dateEffet) {
@@ -626,9 +714,16 @@ class Calcul {
       && (annee.pensions[regime] ?? 0.0) > 0);
     const montants = {};
     for (const [regime] of servies) montants[regime] = (annee.pensions[regime] ?? 0.0) / 12.0;
-    const total = Object.values(montants).reduce((somme, m) => somme + m, 0.0)
-      + (servies.length ? annee.majoration / 12.0 : 0.0);
+    const majoration = servies.length ? annee.majoration / 12.0 : 0.0;
+    // L'Agirc-Arrco compte toutes les pensions, « de base » et « complémentaires légalement
+    // obligatoires » (circulaire Agirc-Arrco 2020-02-DRJ, fiche 3, II.2.2.2) ; L. 161-22, celles de
+    // ses régimes.
+    const total = Object.values(montants).reduce((somme, m) => somme + m, majoration);
+    const auPlafond = servies.filter(([regime]) => this.auPlafond.has(regime))
+      .reduce((somme, [regime]) => somme + montants[regime],
+        majoration * this.partDeLaMajorationAuPlafond);
     const integral = this.integral(mois);
+    const de2027 = this.premiere(mois).rang >= PREMIERE_2027;
     const resultats = [];
     // Les pensions de base que la règle de 2027 réduit : le C du III de
     // L. 161-22 en sort la pension militaire et celle de l'invalide.
@@ -645,11 +740,12 @@ class Calcul {
     for (const [regime, dateEffet, groupe] of servies) {
       const montant = montants[regime];
       let decision;
-      if (this.premiere >= PREMIERE_2027 && this.entiere2027(regime, groupe)) {
-        decision = this.horsDesAges2027(mois, regime, dateEffet);
-      } else if (this.premiere >= PREMIERE_2027 && GROUPES_DE_BASE.has(groupe)) {
+      if (de2027 && this.entiere2027(regime, groupe)) {
+        decision = regime === MARINS ? this.marin(mois, regime, dateEffet, montant)
+          : this.horsDesAges2027(mois, regime, dateEffet);
+      } else if (de2027 && GROUPES_DE_BASE.has(groupe)) {
         decision = this.regle2027(mois, dateEffet, groupe, montant, annee, base2027);
-      } else if (this.premiere >= PREMIERE_2027 && GROUPES_COMPLEMENTAIRES_2027.has(groupe)) {
+      } else if (de2027 && GROUPES_COMPLEMENTAIRES_2027.has(groupe)) {
         decision = this.complementaire2027(mois, dateEffet, montant,
           montant / complementaires2027, annee, base2027);
       } else if (groupe === "fonction_publique") {
@@ -660,18 +756,22 @@ class Calcul {
         decision = this.complementaireDesIndependants(mois, dateEffet, montant,
           montant / complementaire, annee, integral, servies, montants);
       } else if (groupe === "ircantec") {
-        decision = this.ircantec(mois, dateEffet, montant, annee, total, integral);
+        decision = this.ircantec(mois, dateEffet, montant, annee, auPlafond, integral);
       } else if (groupe === "rco_agricole") {
         decision = this.rcoAgricole();
       } else if (groupe === "liberales") {
         decision = this.complementaireDesLiberaux(mois, regime, dateEffet, montant, annee,
           integral, servies, montants);
-      } else if (groupe === "complementaires" || groupe === "autres") {
+      } else if (regime === MARINS) {
+        decision = this.marin(mois, regime, dateEffet, montant);
+      } else if (groupe === "complementaires" || groupe === "autres"
+        || HORS_DU_PLAFOND.has(regime)) {
+        // L. 161-22 ne réduit que les pensions des régimes que son plafond compte.
         decision = [LIBRE, "", "non_lue", 0.0, null];
       } else if (!this.concerne(regime, groupe)) {
         decision = [LIBRE, "", "autre_regime", 0.0, null];
       } else if (this.groupe === "salaries") {
-        decision = this.salarie(mois, dateEffet, montant, annee, total, integral);
+        decision = this.salarie(mois, dateEffet, montant, annee, auPlafond, integral);
       } else if (SEUILS_NON_SALARIES[this.groupe] !== undefined) {
         decision = this.nonSalarie(mois, dateEffet, this.groupe, montant, annee, integral,
           servies, montants);
@@ -743,9 +843,8 @@ class Calcul {
     let regle;
     if (mois.rang < LOI_2007) regle = PLAFOND_2004;
     else if (mois.rang < LOI_2009) regle = PLAFOND_160_SMIC_2007;
-    else if (this.premiere < PREMIERE_2015) regle = LIBERALISE_2009;
-    else if (mois.rang < REDUCTION_NON_SALARIES) regle = PREMIERES_2015;
-    else regle = REDUCTION_2015;
+    else if (mois.rang >= REDUCTION_NON_SALARIES) regle = REDUCTION_2015;
+    else regle = this.premiere(mois).rang < PREMIERE_2015 ? LIBERALISE_2009 : PREMIERES_2015;
     if (integral) return [INTEGRAL, regle, "taux_plein", 0.0, null];
     const seuil = this.seuilNonSalarie(mois, groupe, annee);
     const depassement = annee.revenu - seuil;
@@ -956,26 +1055,90 @@ class Calcul {
     return [REDUITE, SECTIONS_STATUTS, motif, depassement, seuil];
   }
 
+  /**
+   * La pension du code des pensions, hors du droit de 2027. Les articles L. 84 à L. 86-1 de la
+   * loi n° 2003-775 valent pour toutes les pensions, dès l'activité de janvier 2004 ; celle mise
+   * en paiement avant garde l'ancienne règle, si elle lui est plus favorable, jusqu'à la fin de
+   * 2005 (article 66, VI).
+   */
   fonctionnaire(mois, regime, dateEffet, montant, annee, integral) {
-    if (dateEffet < LOI_2004) {
-      if (!this.public) return [LIBRE, FP_1970, "employeur_prive", 0.0, null];
-      if (this.militaire) return [NON_CALCULE, FP_1970, "militaire", 0.0, null];
-      if (this.age(mois) >= this.limiteDAge - 1e-9) {
-        return [LIBRE, FP_1970, "limite_d_age", 0.0, null];
-      }
-      if (annee.revenu <= FRANCHISE_1970 * montant) {
-        return [PLAFONNEE, FP_1970, "quart_de_la_pension", 0.0, FRANCHISE_1970 * montant];
-      }
-      return [REDUITE, FP_1970, "remuneration", annee.revenu, null];
+    if (mois.rang < LOI_2004) return this.fonctionnaireDe1970(mois, regime, montant, annee);
+    const decision = this.fonctionnaireDe2004(mois, regime, dateEffet, integral);
+    const { ancienne_regle_avant: fin } = this.dansLaFiche(FICHE_DU_FONCTIONNAIRE, mois)
+      .parametres;
+    if (dateEffet >= LOI_2004 || fin === undefined || jour(mois) >= fin) return decision;
+    const ancienne = this.fonctionnaireDe1970(mois, regime, montant, annee);
+    return ancienne[0] !== NON_CALCULE && ancienne[3] < Math.min(decision[3], montant)
+      ? ancienne : decision;
+  }
+
+  /** L. 86 de 1970 : l'employeur public suspend la pension jusqu'à la limite d'âge. */
+  fonctionnaireDe1970(mois, regime, montant, annee) {
+    if (!this.public) return [LIBRE, FP_1970, "employeur_prive", 0.0, null];
+    const entiere = this.entiereParLArticle86(mois, regime, FP_1970);
+    if (entiere !== null) return entiere;
+    if (this.militaires.has(regime)) return [NON_CALCULE, FP_1970, "militaire", 0.0, null];
+    if (this.age(mois) >= this.limiteDAge - 1e-9) {
+      return [LIBRE, FP_1970, "limite_d_age", 0.0, null];
     }
-    let regle;
-    if (mois.rang < LOI_2009) regle = FP_2004;
-    else if (this.premiere < PREMIERE_2015) regle = FP_2009;
-    else regle = FP_2015;
+    if (annee.revenu <= FRANCHISE_1970 * montant) {
+      return [PLAFONNEE, FP_1970, "quart_de_la_pension", 0.0, FRANCHISE_1970 * montant];
+    }
+    return [REDUITE, FP_1970, "remuneration", annee.revenu, null];
+  }
+
+  /**
+   * L. 84 à L. 86-1 depuis 2004 : l'excédent sur le tiers de la pension, devant un employeur
+   * public, ou devant tout employeur pour la pension civile dont la première date de 2015.
+   */
+  fonctionnaireDe2004(mois, regime, dateEffet, integral) {
+    const depuis2015 = this.premiere(mois).rang >= PREMIERE_2015;
+    let regle = FP_2004;
+    if (mois.rang >= LOI_2009) regle = depuis2015 ? FP_2015 : FP_2009;
     if (mois.rang >= LOI_2009 && integral) return [INTEGRAL, regle, "taux_plein", 0.0, null];
-    const toutEmployeur = this.premiere >= PREMIERE_2015 && !this.militaire;
-    if (!(this.public || toutEmployeur)) return [LIBRE, regle, "employeur_prive", 0.0, null];
-    const [deduction, plafond] = this.deductionFonctionPublique(regime, dateEffet, mois.annee);
+    const entiere = this.entiereParLArticle86(mois, regime, regle);
+    if (entiere !== null) return entiere;
+    // La limite d'âge atteinte « avant le 1er janvier 2004 » (L. 86, II, 3°) : l'anniversaire,
+    // et non le mois qui le suit, où l'âge du modèle s'atteint.
+    const { annee_naissance: annee, mois_naissance: naissance } = this.carriere;
+    if (rang(annee, naissance) + Math.round(this.limiteDAge * 12) < LOI_2004) {
+      return [LIBRE, regle, "limite_d_age", 0.0, null];
+    }
+    if (!this.public && !depuis2015) return [LIBRE, regle, "employeur_prive", 0.0, null];
+    return this.auTiersDeLaPension(mois, regime, dateEffet, regle,
+      (m) => (m.rang >= LOI_2009 && this.integral(m)) || this.passeLaLimiteDuGrade(m, regime));
+  }
+
+  /**
+   * La pension que L. 86 laisse cumuler entièrement, sous la version `regle` : celle allouée
+   * pour invalidité ; la militaire, devant un employeur que L. 86-1 ne nomme pas, du non-officier
+   * de moins de vingt-cinq ans de services, ou passé la limite d'âge du grade. `null` sinon.
+   */
+  entiereParLArticle86(mois, regime, regle) {
+    const libre = (motif) => [LIBRE, regle, motif, 0.0, null];
+    if (this.invalidites.has(regime)) return libre("pension_d_invalidite");
+    if (!this.militaires.has(regime)) return null;
+    if (!this.public) return libre("employeur_prive");
+    const { categorie, services } = this.pensionMilitaire ?? {};
+    if (categorie === "non_officier" && services < SERVICES_DU_NON_OFFICIER - 1e-9) {
+      return libre("moins_de_vingt_cinq_ans_de_services");
+    }
+    return this.passeLaLimiteDuGrade(mois, regime) ? libre("limite_d_age") : null;
+  }
+
+  /** L'âge de ce mois atteint-il la limite d'âge du grade, pour la pension militaire ? */
+  passeLaLimiteDuGrade(mois, regime) {
+    const limite = this.pensionMilitaire?.limite ?? null;
+    return this.militaires.has(regime) && limite !== null && this.age(mois) >= limite - 1e-9;
+  }
+
+  /**
+   * L. 85 : l'excédent des revenus sur le tiers de la pension et la moitié du minimum garanti
+   * est déduit ; `entier` dit les mois où elle se cumule entièrement.
+   */
+  auTiersDeLaPension(mois, regime, dateEffet, regle, entier) {
+    const [deduction, plafond] = this.deductionFonctionPublique(regime, dateEffet, mois.annee,
+      entier);
     if (deduction <= 0) return [PLAFONNEE, regle, "sous_le_plafond", 0.0, plafond];
     return [REDUITE, regle, "depassement", deduction, plafond];
   }
@@ -984,17 +1147,16 @@ class Calcul {
    * L'excédent des revenus de l'année sur le tiers de la pension de l'année et
    * la moitié du minimum garanti, réparti sur les mois d'activité où la règle
    * vaut, et ce plafond, par mois ; `entier` dit les mois où la pension se
-   * cumule entièrement, ceux du cumul intégral à défaut.
+   * cumule entièrement.
    */
-  deductionFonctionPublique(regime, dateEffet, anneeCivile, entier = null) {
+  deductionFonctionPublique(regime, dateEffet, anneeCivile, entier) {
     const annee = this.annee(anneeCivile);
     const mois = [];
     for (let r = this.debut.rang; r < this.fin.rang; r += 1) {
       const m = DateMois.depuisRang(r);
       if (m.annee === anneeCivile) mois.push(m);
     }
-    const cumuleEntierement = entier ?? ((m) => m.rang >= LOI_2009 && this.integral(m));
-    const couverts = mois.filter((m) => !cumuleEntierement(m));
+    const couverts = mois.filter((m) => !entier(m));
     const annuelle = annee.pensions[regime] ?? 0.0;
     let servis = 0;
     for (let m = 1; m <= 12; m += 1) {
@@ -1013,48 +1175,72 @@ class Calcul {
   }
 
   /**
-   * La pension que le C du III de L. 161-22 sort des trois régimes selon l'âge,
-   * pour la première pension de 2027 : la pension militaire (L. 161-22-1-2, 4°)
-   * et la pension du code des pensions allouée pour invalidité (5°).
+   * La pension du marin, « soumis, en matière de cumul, aux dispositions du titre III du livre II
+   * du code des pensions civiles et militaires » (L. 5552-38 du code des transports, L. 31 du code
+   * des pensions des marins avant lui) : réduite au tiers devant un employeur public, elle ne
+   * l'est pas devant un autre, que L. 84 ne vise que « pour les fonctionnaires civils ». Celle de
+   * 2027 garde ce tiers même au taux plein : L. 86 n'y connaît plus de cumul intégral. Qui navigue
+   * de nouveau ne la touche qu'à cinquante-cinq ans (L. 5552-5).
    */
-  entiere2027(regime, groupe) {
-    if (groupe !== "fonction_publique") return false;
-    if (!this.entieres.has(regime)) {
-      this.entieres.set(regime, this.militaire
-        || invalidite.radiationDuRegime(this.moteur, regime, this.carriere) !== null);
+  marin(mois, regime, dateEffet, montant) {
+    const { id: regle, parametres } = this.dansLaFiche(FICHE_DU_MARIN, mois);
+    if (this.age(mois) < parametres.age_de_la_navigation - 1e-9
+        && this.moteur.affiliations.regimes(this.affiliation, mois.annee).includes(regime)) {
+      return [NON_DUE, regle, "navigation", montant, null];
     }
-    return this.entieres.get(regime);
-  }
-
-  /** L'âge de ce mois atteint-il la limite d'âge du grade du militaire ? */
-  limiteDuGradeAtteinte(mois) {
-    const limite = this.pensionMilitaire.limite;
-    return limite !== null && this.age(mois) >= limite - 1e-9;
+    if (!this.public) return [LIBRE, regle, "employeur_prive", 0.0, null];
+    if (mois.rang < LOI_2004) return [LIBRE, "", "non_lue", 0.0, null];
+    if (this.petitePensionDeMarin(parametres)) {
+      return [INTEGRAL, regle, "pension_proportionnelle", 0.0, null];
+    }
+    const entier = (m) => parametres.cumul_integral_au_taux_plein && this.integral(m);
+    if (entier(mois)) return [INTEGRAL, regle, "taux_plein", 0.0, null];
+    return this.auTiersDeLaPension(mois, regime, dateEffet, regle, entier);
   }
 
   /**
-   * Le cumul de la pension que `entiere2027` désigne : entier pour la pension
-   * d'invalidité (L. 86, 3°, pour le militaire) et pour la pension militaire —
-   * que L. 86 du code des pensions, rédaction du 31 décembre 2025, ne plafonne,
-   * « par dérogation au C », que devant un employeur de L. 86-1 : le tiers de
-   * la pension et la moitié du minimum garanti de l'année, l'excédent déduit,
-   * sauf pour le non-officier de moins de vingt-cinq ans de services et passé
-   * la limite d'âge du grade.
+   * La pension proportionnelle, de quinze à vingt-cinq ans de services (R. 3 du code des pensions
+   * des marins), que l'emploi public ne réduit pas : celle du marin classé, en fin de carrière,
+   * dans l'une des neuf premières catégories (décret n° 52-540, article 5), et celle du marin
+   * qu'un employeur public avait recruté avant 2004 (loi n° 2007-148, article 51).
+   */
+  petitePensionDeMarin({ services_de_la_pension_proportionnelle: [debut, fin],
+    derniere_categorie_cumulable: derniereCategorie, recrutement_public_avant: avant }) {
+    const { statuts, servies } = servicesDansLeRegime(this.moteur, { regime: MARINS },
+      this.carriere);
+    if (servies < debut - 1e-9 || servies >= fin - 1e-9) return false;
+    const emplois = this.emplois();
+    const publicEn = (annee) => [...emplois, ...this.carriere.lignes_apres_depart]
+      .some((l) => l.annee === annee
+        && this.moteur.affiliations.famille(l.affiliation) === "public");
+    const { annee } = moisDe(avant);
+    if (publicEn(annee - 1) && publicEn(annee)) return true;
+    const derniere = emplois.filter((l) => statuts.includes(l.affiliation))
+      .reduce((a, b) => (b.annee >= a.annee ? b : a));
+    const [, categorie] = this.moteur.grilles.forfait(MARINS, derniere.annee,
+      derniere.revenuAnnualise, (a) => salaireMoyenAnnuel(this.moteur.macro, a));
+    return categorie <= derniereCategorie;
+  }
+
+  /**
+   * La pension que le C du III de L. 161-22 sort des trois régimes selon l'âge, pour la première
+   * pension de 2027 : celle du marin (L. 161-22-1-2, 1°), la pension militaire (4°) et la pension
+   * du code des pensions allouée pour invalidité (5°).
+   */
+  entiere2027(regime, groupe) {
+    return regime === MARINS || (groupe === "fonction_publique"
+      && (this.militaires.has(regime) || this.invalidites.has(regime)));
+  }
+
+  /**
+   * Le cumul de la pension que `entiere2027` désigne : entier, sauf la pension militaire que
+   * L. 86 du code des pensions, rédaction du 31 décembre 2025, plafonne encore, « par
+   * dérogation au C », devant un employeur de L. 86-1.
    */
   horsDesAges2027(mois, regime, dateEffet) {
-    if (invalidite.radiationDuRegime(this.moteur, regime, this.carriere) !== null) {
-      return [LIBRE, FP_2027, "pension_d_invalidite", 0.0, null];
-    }
-    if (!this.public) return [LIBRE, FP_2027, "employeur_prive", 0.0, null];
-    const { categorie, services } = this.pensionMilitaire;
-    if (categorie === "non_officier" && services < SERVICES_DU_NON_OFFICIER - 1e-9) {
-      return [LIBRE, FP_2027, "moins_de_vingt_cinq_ans_de_services", 0.0, null];
-    }
-    if (this.limiteDuGradeAtteinte(mois)) return [LIBRE, FP_2027, "limite_d_age", 0.0, null];
-    const [deduction, plafond] = this.deductionFonctionPublique(regime, dateEffet, mois.annee,
-      (m) => this.limiteDuGradeAtteinte(m));
-    if (deduction <= 0) return [PLAFONNEE, FP_2027, "sous_le_plafond", 0.0, plafond];
-    return [REDUITE, FP_2027, "depassement", deduction, plafond];
+    return this.entiereParLArticle86(mois, regime, FP_2027)
+      ?? this.auTiersDeLaPension(mois, regime, dateEffet, FP_2027,
+        (m) => this.passeLaLimiteDuGrade(m, regime));
   }
 
   regle2027(mois, dateEffet, groupe, montant, annee, base) {
@@ -1084,9 +1270,11 @@ function memeCle(a, b) {
 /**
  * Le cumul de l'activité que `carriere` exerce après son départ, ou `null`
  * sans elle. `resultat` est le scénario 1 au départ ; `pensionsDe(annee)` rend
- * `[pensions, majoration]`, la pension annuelle de chaque régime menée à cette
- * année — l'étape « faire vivre » —, et la majoration pour enfants ; au-delà
- * de `anneeCourante`, le module les mène par les prix.
+ * `[pensions, majoration, decembre2019]`, la pension annuelle de chaque régime
+ * menée à cette année — l'étape « faire vivre » —, la majoration pour enfants, et
+ * ce que toutes servaient par mois en décembre 2019, dont dépend la
+ * revalorisation de 2020 ; au-delà de `anneeCourante`, le module les mène par
+ * les prix.
  */
 export function cumuler(moteur, carriere, resultat, pensionsDe, anneeCourante) {
   if (carriere.emploiRetraite === null || resultat === null) return null;

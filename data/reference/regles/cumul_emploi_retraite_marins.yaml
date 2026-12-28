@@ -1,0 +1,151 @@
+schema_version: 1
+id: cumul_emploi_retraite_marins
+intitule: >-
+  Cumul emploi-retraite de la pension des marins : elle suit les règles des fonctionnaires,
+  ne se réduit que d'un emploi public, au tiers de la pension, et reste entière au petit
+  pensionné de quinze à vingt-cinq ans de services ; naviguer de nouveau la suspend jusqu'à
+  cinquante-cinq ans.
+domaine: cumul
+regimes: [marins]
+etape: echeancier
+face: droit
+etat: approchee
+lit:
+- l'activité exercée après le départ, ses dates, son statut et son revenu
+- la date de la première pension de base, et l'âge
+- les années de navigation, le salaire de la dernière et l'emploi public d'avant 2004
+ecrit:
+- la pension du marin servie pendant l'activité, et la règle qui la réduit
+dates_qui_decident:
+- liquidation.premiere_pension_de_base
+- periode.debut
+versions:
+- id: regles_des_fonctionnaires
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006791934, article: "L. 31 du code des pensions des marins", en_vigueur: 1968-03-31, citation: "Les retraités de la caisse de retraite des marins sont soumis, en matière de cumul, aux dispositions du titre III du livre II du Code des pensions civiles et militaires de retraite."}
+  - {id: LEGIARTI000023079169, article: "L. 5552-38 du code des transports", en_vigueur: 2010-12-01, citation: "Le titulaire d'une pension du régime de l'assurance vieillesse des marins est soumis, en matière de cumul, aux dispositions du titre III du livre II du code des pensions civiles et militaires de retraite."}
+  - {id: LEGIARTI000023654328, article: "L. 5552-5 du code des transports", en_vigueur: 2010-12-01, citation: "En cas de reprise de l'une de ces activités après liquidation de la pension, celle-ci est suspendue jusqu'à la date ou l'âge mentionnés au premier alinéa."}
+  - {id: LEGIARTI000006791972, article: "R. 2 du code des pensions des marins", en_vigueur: 1968-03-31, citation: "L'âge d'entrée en jouissance de la pension, prévu au deuxième alinéa de l'article L. 4, est fixé à cinquante-cinq ans."}
+  - {id: LEGIARTI000006791973, article: "R. 3 du code des pensions des marins", en_vigueur: 1968-03-31, citation: "Le droit à pension proportionnelle est acquis après quinze années de services"}
+  - {id: LEGIARTI000006773010, article: "décret n° 52-540 du 7 mai 1952, article 5", en_vigueur: 1952-01-01, citation: "les marins classés, lors de la liquidation de leur pension, dans l'une des neuf premières catégories"}
+  - {id: LEGIARTI000006451628, article: "loi n° 2007-148 du 2 février 2007, article 51", en_vigueur: 2007-02-06, citation: "les marins devenus fonctionnaires ou agents publics recrutés avant le 1er janvier 2004 et qui demeurent en activité à cette même date"}
+  nee_de: LEGIARTI000006791934
+  bornes:
+    liquidation.premiere_pension_de_base: [null, 2027-01-01]
+  contenu:
+    droit: >-
+      le marin est « soumis, en matière de cumul, aux dispositions du titre III du livre II
+      du code des pensions civiles et militaires de retraite » : depuis 2004, les revenus d'un
+      employeur public qui dépassent le tiers de la pension et la moitié du minimum garanti
+      s'en déduisent (L. 84 et L. 85), sauf au taux plein. L'employeur privé ne la réduit pas :
+      L. 84 ne le vise que « pour les fonctionnaires civils ». La pension proportionnelle, de
+      quinze à vingt-cinq ans de services, se cumule entièrement avec l'emploi public pour le
+      marin des neuf premières catégories et pour celui qu'un employeur public avait recruté
+      avant 2004. Qui navigue de nouveau ne touche sa pension qu'à cinquante-cinq ans
+    parametres:
+      employeurs_qui_reduisent: publics
+      fraction_de_la_pension: 0.3333333333
+      fraction_du_minimum_garanti: 0.5
+      age_de_la_navigation: 55
+      services_de_la_pension_proportionnelle: [15, 25]
+      derniere_categorie_cumulable: 9
+      recrutement_public_avant: "2004-01-01"
+      cumul_integral_au_taux_plein: true
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 28 décembre 2026 : les pages de l'ENIM sur le cumul, la réponse à la question
+    n° 98216 et les circulaires de 2014 et de 2017, qui disent la règle sans la chiffrer
+- id: derogation_2027
+  statut: lue
+  textes:
+  - {id: LEGIARTI000053279775, article: "L. 5552-38 du code des transports", en_vigueur: 2025-12-31, citation: "Le deuxième alinéa du présent article n'est pas applicable au marin titulaire d'une pension proportionnelle qui remplit les conditions fixées par voie réglementaire."}
+  - {id: LEGIARTI000053279638, article: "L. 86 du code des pensions", en_vigueur: 2025-12-31, citation: "peut cumuler intégralement sa pension et ces revenus dans la limite d'un plafond annuel égal à la somme, pour l'année considérée, du tiers du montant brut de sa pension et de la moitié du minimum fixé au a de l'article L. 17."}
+  - {id: LEGIARTI000053279758, article: "L. 161-22-1-2 CSS", en_vigueur: 2025-12-31, citation: "1° Des assurés relevant du régime mentionné à l'article L. 5551-1 du code des transports"}
+  nee_de: LEGIARTI000053279775
+  bornes:
+    liquidation.premiere_pension_de_base: [2027-01-01, null]
+  contenu:
+    droit: >-
+      la première pension de 2027 suit L. 161-22, dont le C du III laisse celle du marin
+      entière (L. 161-22-1-2, 1°), sauf devant un employeur public, où le tiers demeure « par
+      dérogation » ; L. 86 n'y connaît plus de cumul intégral au taux plein
+    parametres:
+      employeurs_qui_reduisent: publics
+      fraction_de_la_pension: 0.3333333333
+      fraction_du_minimum_garanti: 0.5
+      age_de_la_navigation: 55
+      services_de_la_pension_proportionnelle: [15, 25]
+      derniere_categorie_cumulable: 9
+      recrutement_public_avant: "2004-01-01"
+      cumul_integral_au_taux_plein: false
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 28 décembre 2026 : les pages de l'ENIM, qui ne disent pas encore la règle de 2027
+approximations:
+- version: [regles_des_fonctionnaires]
+  ecart: >-
+    avant 2004, le titre III limitait le cumul par d'autres règles, que le modèle n'a pas lues
+    pour le marin : la pension est servie entière, et le résultat dit « règle non lue »
+  effet: non mesuré
+- version: [regles_des_fonctionnaires, derogation_2027]
+  ecart: >-
+    la catégorie « lors de la liquidation » est celle dont le salaire forfaitaire est le plus
+    proche du revenu de la dernière année de navigation, et l'emploi public d'avant 2004 se
+    reconnaît à des années publiques en 2003 et en 2004
+  effet: non mesuré
+sources:
+  lu_le: 2026-12-28
+  prochaine_relecture: 2027-06-30
+  a_relire:
+  - >-
+    Demander à l'ENIM comment elle applique le tiers de la pension : ses pages disent l'emploi
+    privé permis, l'emploi public sous conditions et la navigation interdite avant
+    cinquante-cinq ans, sans exemple chiffré ; son formulaire de non-cumul n'est plus en ligne.
+  lectures:
+  - type: legifrance
+    reference: >-
+      les articles cités, dans l'index LEGI du dépôt ; L. 4 du code des pensions des marins
+      (LEGIARTI000006791883), L. 84, L. 85 et L. 86-1 du code des pensions
+    date: 2026-01-01
+  - type: autre
+    reference: >-
+      réponse à la question n° 98216, JO Assemblée nationale du 29 août 2006, page 9224 : « Le
+      montant brut des revenus d'activité ne peut, en principe, excéder le tiers du montant
+      brut de la pension »
+      https://questions.assemblee-nationale.fr/dyn/12/questions/QANR5L12QE98216.pdf
+    date: 2006-08-29
+  - type: autre
+    reference: >-
+      circulaires DSS/3A/2014/347, points 1.2.1, 1.2.3 et 1.3.8, et DSS/SD3B/2017/313 sur le
+      cumul de la pension des marins
+      https://legislation.lassuranceretraite.fr/Pdf/circulaire_ministerielle_2014_347_29122014.pdf
+      https://www.cfdt-ufetam.org/wp-content/uploads/2018/01/cir_08-11-17_cumul_pension_activite-1.pdf
+    date: 2017-11-08
+textes_sans_effet:
+- {id: LEGIARTI000023079259, article: "L. 5552-6 du code des transports", en_vigueur: 2010-12-01,
+   motif: "l'emploi dans les services techniques d'un armement ou un foyer du marin suspend la pension d'ancienneté : la saisie ne le déclare pas"}
+code:
+  javascript: >-
+    moteur/js/droit/cumul.js : marin, petitePensionDeMarin, auTiersDeLaPension,
+    deductionFonctionPublique, entiere2027, Calcul.dansLaFiche ;
+    moteur/js/pages.js : sortDeLaBase, sortDesBases
+  parametres: >-
+    contenu.parametres de chaque version : employeurs_qui_reduisent, fraction_de_la_pension,
+    fraction_du_minimum_garanti, age_de_la_navigation, services_de_la_pension_proportionnelle,
+    derniere_categorie_cumulable, recrutement_public_avant, cumul_integral_au_taux_plein
+  tests: >-
+    tests/test_emploi_retraite.py, tests/test_web.py
+  moteur: >-
+    cumul.js lit la version et ses paramètres au paquet ; la réduction se calcule comme celle du
+    fonctionnaire, sur l'année civile.
+historique:
+- >-
+  2026-12-28 — née de la fiche cumul_emploi_retraite_et_retraite_progressive, qui réduisait la
+  pension du marin du plafond du salarié du régime général (action 193).
+effet: >-
+  Partie à cinquante-cinq ans avec 18 000 € de pension, l'assurée née en 1962 gagne 24 000 €
+  dans l'année de ses cinquante-six ans : salariée du privé, elle garde sa pension entière ;
+  contractuelle d'un employeur public, elle perd ce qui dépasse 6 000 € et la moitié du
+  minimum garanti, sauf si sa pension paie moins de vingt-cinq ans de services dans l'une des
+  neuf premières catégories.

@@ -2794,16 +2794,19 @@ export function anneesDesRegimesAlignes(moteur, carriere, releve, membres, total
   const lura = coordonner.luraApplicable(carriere);
   if (etrangers || (!lura
       && carriere.dateLiquidation.rang >= coordonner.REPARTITION_ENTRE_REGIMES_ALIGNES_DEPUIS)) {
-    const propre = coordonner.teteDeSuccession(moteur, membres[0], carriere.anneeLiquidation);
+    const payeur = (code) => coordonner.teteDeSuccession(moteur, code, carriere.anneeLiquidation)
+      + coordonner.pensionAnterieure(carriere, code);
+    const propre = payeur(membres[0]);
     const dureesDesGroupes = new Map();
     if (lura) {
       dureesDesGroupes.set(propre, dureeDuRegimeAligne(carriere, durees, membres));
     } else {
-      // Un régime, et non un nom de caisse : par leur tête de succession.
+      // Un régime, et non un nom de caisse : par leur tête de succession, et par la pension que
+      // l'un d'eux sert déjà.
       const groupes = new Map();
       for (const autre of durees.trimestresParRegime.keys()) {
         if (coordonner.REGIMES_ALIGNES.has(autre)) {
-          const tete = coordonner.teteDeSuccession(moteur, autre, carriere.anneeLiquidation);
+          const tete = payeur(autre);
           if (!groupes.has(tete)) {
             groupes.set(tete, []);
           }
@@ -2820,7 +2823,7 @@ export function anneesDesRegimesAlignes(moteur, carriere, releve, membres, total
     if (dureesDesGroupes.has(propre) && (dureesDesGroupes.size >= 2 || etrangers)) {
       if (reforme && !etrangers) {
         return [repartirLesAnnees(part, dureesDesGroupes, new Map(),
-          ["regime_general", "msa_salaries"]).get(propre), "R. 173-3-2"];
+          ["regime_general", "msa_salaries"].map(payeur)).get(propre), "R. 173-3-2"];
       }
       let somme = etrangers;
       for (const duree of dureesDesGroupes.values()) {

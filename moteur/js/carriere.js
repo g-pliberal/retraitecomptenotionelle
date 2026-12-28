@@ -1451,6 +1451,10 @@ export class Carriere {
     //: obtenue » : sans décote ni coefficient d'anticipation (R. 353-6 ;
     //: L. 14, I, du code des pensions). Voir `carriere.py`.
     au_deces = false,
+    //: Le mois où chaque régime liquide sa pension (code -> `DateMois`), quand ils n'ont pas
+    //: tous le même (`departs.liquiderLesDeparts`) : la pension que l'un a servie avant garde
+    //: les règles de sa date, et ce qu'elle a compté entre à la durée des suivantes.
+    dates_des_pensions = new Map(),
   }) {
     if (sexe !== "H" && sexe !== "F") {
       throw new Error(`sexe attendu 'H' ou 'F', reçu ${sexe}`);
@@ -1511,6 +1515,7 @@ export class Carriere {
     this.personne = personne;
     this.lignes_apres_depart = [...lignes_apres_depart];
     this.au_deces = au_deces;
+    this._datesDesPensions = dates_des_pensions;
     this._naissancesDesEnfants = undefined;
     this._enfantInvalide = undefined;
     this._origineDesAges = undefined;
@@ -2114,7 +2119,7 @@ export class Carriere {
    * après son constructeur, qui veut en changer les lignes en construit une
    * autre.
    */
-  avecLignes(lignes) {
+  avecLignes(lignes, dates_entree = this.dates_entree) {
     return new Carriere({
       annee_naissance: this.annee_naissance,
       sexe: this.sexe,
@@ -2125,12 +2130,25 @@ export class Carriere {
       nombre_enfants: this.nombre_enfants,
       naissances_enfants: this.naissances_enfants,
       identifiant: this.identifiant,
-      dates_entree: { ...this.dates_entree },
+      dates_entree: { ...dates_entree },
       chronologie: this.chronologie,
       personne: this.personne,
       lignes_apres_depart: this.lignes_apres_depart,
       au_deces: this.au_deces,
+      dates_des_pensions: this._datesDesPensions,
     });
+  }
+
+  /** Le mois où chaque régime liquide, quand ils n'ont pas tous le même (`dates_des_pensions`). */
+  get datesDesPensions() {
+    return this._datesDesPensions;
+  }
+
+  /** La même carrière, qui le sait. */
+  avecLesDatesDesPensions(dates) {
+    const carriere = this.avecLignes(this.lignes);
+    carriere._datesDesPensions = dates;
+    return carriere;
   }
 
   /**
@@ -2158,6 +2176,7 @@ export class Carriere {
       personne: this.personne,
       lignes_apres_depart: this.lignes_apres_depart,
       au_deces: this.au_deces,
+      dates_des_pensions: this._datesDesPensions,
     });
   }
 

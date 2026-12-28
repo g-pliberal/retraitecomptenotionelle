@@ -178,9 +178,10 @@ def test_la_fiche_date_l_age_du_parent_de_trois_enfants():
     # « au moins une année » d'interruption, dans un congé ou une disponibilité
     # de R. 13, 1° ; « huit trimestres » avant, deux fois. Le congé de maternité
     # en est, mais ne dure pas une année : seule l'année « élever un enfant »,
-    # qui dit le congé parental ou la disponibilité, la compte entière.
+    # qui dit le congé parental ou la disponibilité, la compte entière. Le moteur
+    # ajoute la pension militaire servie à part, que l'État doit aussi.
     assert regle["fonctionnaires"] == {
-        "regimes": ["fonction_publique_etat", "cnracl", "fspoeie"],
+        "regimes": ["fonction_publique_etat", "cnracl", "fspoeie", "pension_militaire"],
         "interruptions": ["education_enfant"],
         "interruption_au_moins_annees": 1, "avant_au_moins": 8, "activite_au_moins": 8}
     assert fiches.regle(nom, "2025-12-01")["parents_de_trois_enfants"]["enfants"] == 3

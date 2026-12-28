@@ -575,6 +575,30 @@ def test_un_enfant_ne_apres_la_date_d_effet_n_ouvre_rien(simulateur):
     assert [e.enfant for e in apres.enfants] == ["enfant_1"]
 
 
+def test_l_enfant_ne_apres_la_pension_speciale_va_au_regime_general(simulateur):
+    """« Si les droits à pension statutaire ont été liquidés avant la naissance d'un ou plusieurs
+    enfants, il est fait application des règles de priorité prévues aux premier et deuxième
+    alinéas » (R. 173-15), et le régime général passe le premier. Pensionnée par l'armée en 2014,
+    après dix-neuf ans, puis salariée vingt-cinq ans, mère en 2016 : elle a bien accouché après
+    son recrutement (L. 12 bis), mais ses cent trimestres de salariée en font 108."""
+    carriere = _carriere(simulateur, 1975, [("militaire", 20), ("salarie_prive_non_cadre", 39)],
+                         64, enfants=1, naissances=("2016-06",))
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    assert "× 108/172" in _pension(resultat, "regime_general").detail
+
+
+def test_l_enfant_que_la_premiere_pension_a_compte_n_est_pas_compte_deux_fois(simulateur):
+    """Contractuelle trois ans, puis policière vingt-cinq, mère en 1968 : sa pension de l'État, en
+    1997, compte tout enfant, même né avant le recrutement (L. 12, b), quatre trimestres. Les
+    règles de 2004, qui l'écarteraient, ne défont pas cette pension : le régime général, en 2005,
+    n'a que ses douze trimestres de contractuelle, et non vingt."""
+    carriere = _carriere(simulateur, 1945, [
+        ("contractuel_public", 24), ("fonctionnaire_etat_super_actif", 27)],
+        52, enfants=1, naissances=("1968-06",))
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    assert "× 12/154" in _pension(resultat, "regime_general").detail
+
+
 def test_la_liquidation_nomme_les_deux_regimes(simulateur):
     """L'avantage que la cascade mesure dit les deux dispositifs et les deux
     régimes, quand les enfants en relèvent de deux."""

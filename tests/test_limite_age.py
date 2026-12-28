@@ -295,22 +295,20 @@ def test_le_metier_d_apres_la_radiation_part_au_depart_saisi(simulateur):
 
 @pytest.mark.parametrize("naissance, metiers, depart, attendues", [
     (1980, (("fonctionnaire_territorial_hospitalier", 22.0), ("militaire", 35.0)), 67.0,
-     [("fonction_publique_etat", DateMois(2038, 2), departs.MOTIF_LIMITE),
-      ("cnracl", DateMois(2047, 2), departs.MOTIF_DEPART)]),
+     [("cnracl", DateMois(2038, 2), departs.MOTIF_LIMITE),
+      ("fonction_publique_etat", DateMois(2038, 2), departs.MOTIF_LIMITE)]),
     (1960, (("militaire", 20.0), ("fonctionnaire_territorial_hospitalier", 40.0)), 72.0,
-     [("fonction_publique_etat", DateMois(2000, 1), departs.MOTIF_SORTIE),
+     [("pension_militaire", DateMois(2000, 1), departs.MOTIF_SORTIE),
       ("cnracl", DateMois(2030, 2), departs.MOTIF_LIMITE)]),
 ], ids=["territorial_puis_militaire", "militaire_puis_territorial"])
-def test_la_limite_d_age_n_ouvre_que_la_pension_de_son_emploi(
+def test_la_limite_d_age_ouvre_la_pension_qui_compte_ses_services(
         simulateur, naissance, metiers, depart, attendues):
-    """Pension civile et pension militaire sont deux pensions (L. 77 du code des
-    pensions, fiche interpenetration_fonction_publique). Né le 15 janvier 1980,
-    territorial puis militaire, radié de l'armée à cinquante-huit ans (L.
-    4139-16) : cette limite n'ouvre pas la pension de la CNRACL, qu'il demande
-    quand il part, à soixante-sept ans (décret n° 2003-1306, article 25). Né le
-    15 janvier 1960, militaire vingt ans puis territorial, radié à soixante-dix
-    ans : sa pension militaire est servie depuis qu'il a quitté l'armée (L. 24,
-    II), non depuis sa limite d'âge de territorial."""
+    """Né le 15 janvier 1980, territorial puis militaire, radié de l'armée à cinquante-huit ans
+    (L. 4139-16) : la pension militaire liquide aussi ses services de territorial (L. 11, 2°, du
+    code des pensions), et tout s'ouvre à cette limite. Né le 15 janvier 1960, militaire vingt ans
+    puis territorial, radié à soixante-dix ans : il a deux pensions (L. 77), et la militaire est
+    servie depuis qu'il a quitté l'armée (L. 24, II), non depuis sa limite d'âge de
+    territorial."""
     moteur = simulateur.scenario_actuel
     carriere = Carriere.depuis_parcours(
         annee_naissance=naissance, mois_naissance=1, jour_naissance=15, sexe="H",
@@ -683,22 +681,25 @@ def test_l_age_ou_s_ouvre_la_pension_du_militaire_radie_est_sa_limite(simulateur
     assert ouverture.age_ouverture_opposable == limite
 
 
-@pytest.mark.parametrize("premier, attendu", [
-    ("fonctionnaire_etat", DateMois(1983, 11)), ("militaire", DateMois(1974, 10))])
-def test_quelques_mois_du_dernier_emploi_suffisent_a_sa_limite(simulateur, premier, attendu):
+@pytest.mark.parametrize("premier, regime, attendu", [
+    ("fonctionnaire_etat", "fonction_publique_etat", DateMois(1983, 11)),
+    ("militaire", "fonction_publique_etat", DateMois(1983, 11)),
+    ("militaire", "pension_militaire", DateMois(1974, 10))])
+def test_quelques_mois_du_dernier_emploi_suffisent_a_sa_limite(
+        simulateur, premier, regime, attendu):
     """Né le 15 octobre 1928, fonctionnaire seize ans, salarié, puis policier deux
     mois avant ses cinquante-cinq ans : sa pension s'ouvre à la limite de ce
     dernier emploi (L. 24, I, 1°), le 1er novembre 1983, bien que l'année aille
-    au métier de salarié. Le militaire touche la sienne depuis sa sortie de
-    l'armée, en octobre 1974, où commence le métier de salarié : ces deux mois de
-    police n'en changent pas la date (L. 77)."""
+    au métier de salarié. Militaire et non fonctionnaire ces seize ans, il en touche la pension
+    depuis sa sortie de l'armée, en octobre 1974, où commence le métier de salarié : ces deux mois
+    de police n'en changent pas la date (L. 77), et lui en valent une autre, à leur limite."""
     metiers = [Metier(premier, 30.0), Metier(PRIVE, 46.0),
                Metier("policier", 54 + 10 / 12)]
     carriere = Carriere.depuis_parcours(
         annee_naissance=1928, mois_naissance=10, jour_naissance=15, sexe="H", metiers=metiers,
         age_liquidation=72.0, macro=simulateur.macro)
     radiee = limite_age.radier(simulateur.scenario_actuel, carriere)
-    debut, _ = _la_pension(simulateur, radiee, "fonction_publique_etat")
+    debut, _ = _la_pension(simulateur, radiee, regime)
     assert debut == attendu
 
 

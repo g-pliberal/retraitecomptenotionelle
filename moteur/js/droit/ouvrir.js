@@ -21,6 +21,7 @@ import {
   AnneeCarriere, chomageComplementaires, dureeServie, finDeLaTranche, moisDeLaDuree,
   suitesDeService,
 } from "../carriere.js";
+import { PENSION_MILITAIRE } from "../pension-militaire.js";
 import { DUREES_AVANT_LE_DECRET } from "../regimes.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import * as categories from "./categories.js";
@@ -798,20 +799,6 @@ function rangDeLaCarriereLongue(moteur, periode, carriere) {
     moteur, periode, carriere.liquideeAu(DateMois.depuisRang(depuis - 1))));
 }
 
-/** La catégorie militaire que la carrière a servie le plus longtemps, l'officier à égalité. */
-function categorieMilitaire(moteur, carriere) {
-  let categorie = null;
-  let laPlusLongue = 0;
-  for (const [statut, sienne] of Object.entries(moteur.affiliations.categoriesMilitaires)) {
-    const duree = carriere.dureeDeService([statut], borneCarriere(carriere));
-    if (duree > laPlusLongue || (duree > 0 && duree === laPlusLongue && sienne === "officier")) {
-      categorie = sienne;
-      laPlusLongue = duree;
-    }
-  }
-  return categorie;
-}
-
 /**
  * L'âge que les emplois classés ouvrent à la pension de ce régime, et ce que leur
  * classement déplace avec lui ; null sans la durée de services qu'il demande.
@@ -994,24 +981,21 @@ function ageSousLUniforme(moteur, carriere, statuts, annees) {
  * moins de quinze ans et n'est pas radié à sa limite n'a pas de pension
  * militaire.
  *
- * Rien non plus à qui l'État ou la CNRACL pensionne au titre d'un emploi civil : la « pension
- * unique rémunérant la totalité de la carrière » est acquise « au titre dudit emploi » (L. 77),
- * et s'ouvre, se décote et se surcote comme celle d'un civil. À qui finit sous l'uniforme, elle
- * est militaire, et réunit ses « services effectifs », civils et militaires
- * (`coordonner.droitAPension`, dont la `cle` dit laquelle c'est).
+ * Rien non plus à la pension d'un emploi civil, qui s'ouvre, se décote et se surcote comme celle
+ * de tout civil, même quand elle compte des services militaires que l'armée ne pensionne pas
+ * (L. 11, 2°). Celle de qui finit sous l'uniforme est militaire, et réunit ses « services
+ * effectifs », civils et militaires (`coordonner.droitAPension`, dont la `cle` dit laquelle c'est) ;
+ * l'emploi public civil qui la suit n'y change rien (`coordonner.avecLaPensionMilitaireAPart`).
  */
 export function droitMilitaire(moteur, periode, carriere) {
   if (!periode.avantages_non_contributifs.includes("categorie_active")) {
     return null;
   }
   const categories = moteur.affiliations.categoriesMilitaires;
-  const categorie = categorieMilitaire(moteur, carriere);
-  if (categorie === null) {
-    return null;
-  }
-  const statuts = Object.keys(categories)
-    .filter((code) => categories[code] === categorie);
-  if (!coordonner.regimesRoutes(moteur, statuts).has(periode.regime)) {
+  const statuts = Object.keys(categories);
+  const derniere = carriere.tranchesDeService(
+    (statut) => Object.hasOwn(categories, statut), borneCarriere(carriere)).at(-1);
+  if (derniere === undefined) {
     return null;
   }
   const droit = coordonner.droitAPension(
@@ -1019,12 +1003,14 @@ export function droitMilitaire(moteur, periode, carriere) {
   if (droit?.cle !== "militaires") {
     return null;
   }
+  // L'officier ou le non-officier qu'il est « à la date de [son] admission à la retraite », et
+  // tous ses services : l'officier sorti du rang garde ceux de sous-officier (L. 24, II).
+  const categorie = categories[derniere.statut];
   const base = moteur.dureesServicesMilitaires.dureeDeBase(categorie);
   if (base === null) {
     return null;
   }
-  const comptes = droit.regimes.has("cnracl")
-    ? coordonner.statutsRoutesVers(moteur, [...droit.regimes]) : statuts;
+  const comptes = coordonner.statutsRoutesVers(moteur, [...droit.regimes]);
   const dateBase = carriere.dateDeService(comptes, base);
   const anneeBase = dateBase === null
     ? 9999.0
@@ -1054,7 +1040,7 @@ export function droitMilitaire(moteur, periode, carriere) {
     if (parGeneration === null) {
       return null;
     }
-    ageOuverture = officierRadieAvant1967(moteur, carriere, categorie, statuts, servies)
+    ageOuverture = officierRadieAvant1967(moteur, carriere, categorie, comptes, servies)
       ?? parGeneration[0];
     differee = true;
     fiabilite = Math.min(fiabilite, parGeneration[1]);
@@ -1939,12 +1925,12 @@ function ageDesMeresDe1964(moteur, periode, carriere, derogation) {
 
 /**
  * Les années de services qui ouvrent le droit au code de 1948 : celles de
- * l'État et des collectivités, même celles que la pension de l'État ne liquide
- * pas (loi n° 48-1450, art. 8, I, 1° et 5°, et 11, I) ; l'article 8 ne nomme pas
- * les ouvriers de l'État.
+ * l'État, armée comprise, et des collectivités, même celles que la pension de l'État
+ * ne liquide pas (loi n° 48-1450, art. 8, I, 1° et 5°, et 11, I) ; l'article 8 ne nomme
+ * pas les ouvriers de l'État.
  */
 const REGIMES_DES_SERVICES_DE_1948 = [
-  "fonction_publique_etat", "cnracl", "pensions_civiles_1853"];
+  "fonction_publique_etat", PENSION_MILITAIRE, "cnracl", "pensions_civiles_1853"];
 
 /** Les années de services de {@link REGIMES_DES_SERVICES_DE_1948}. */
 export function servicesDuDroitDe1948(moteur, carriere) {

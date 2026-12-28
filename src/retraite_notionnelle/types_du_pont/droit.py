@@ -982,10 +982,12 @@ class PensionDeRegimeNouveau:
     date_effet: DateMois
     montant: float
     detail: str
+    #: Le versement unique qui remplace la pension trop petite, ou ``None``.
+    capital: float | None = None
 
     def donnees(self) -> dict:
         return {"regime": self.regime, "date_effet": jour(self.date_effet),
-                "montant": self.montant, "detail": self.detail}
+                "montant": self.montant, "detail": self.detail, "capital": self.capital}
 
 
 @dataclass(frozen=True)

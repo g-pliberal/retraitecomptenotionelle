@@ -29,7 +29,6 @@ lit:
 ecrit:
 - la pension servie pendant l'activité, réduite de l'excédent des revenus
 dates_qui_decident:
-- liquidation.date_effet
 - liquidation.premiere_pension_de_base
 - periode.debut
 versions:
@@ -38,7 +37,7 @@ versions:
   textes:
   - {id: LEGIARTI000006362847, article: "L. 86 CPCMR", en_vigueur: 1970-12-31, citation: "rayés des cadres [...] avant d'avoir atteint la limite d'âge qui leur était applicable dans leur ancien emploi, et qui perçoivent une rémunération d'activité servie par l'une des collectivités énumérées à l'article L. 84, ne peuvent bénéficier de leur pension avant d'avoir atteint l'âge correspondant à cette limite d'âge, sauf à percevoir [...] l'excédent de la pension sur le montant de cette rémunération"}
   bornes:
-    liquidation.date_effet: [null, 2004-01-01]
+    periode.debut: [null, 2004-01-01]
   contenu:
     droit: >-
       les pensionnés « rayés des cadres [...] avant d'avoir atteint la limite d'âge qui
@@ -53,6 +52,9 @@ versions:
       employeur: public
       franchise_en_part_de_pension: 0.25
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 28 décembre 2026 : les pages et la brochure du Service des retraites de l'État sur le
+    cumul, qui ne disent que le droit en vigueur, et la circulaire DSS/3A/2014/347
 - id: tiers_de_la_pension_2004
   statut: lue
   textes:
@@ -89,8 +91,7 @@ versions:
       « Pour l'application des règles prévues à l'article L. 84, sont considérées comme
       revenus d'activité par année civile : 1° S'agissant des activités salariées : »
   bornes:
-    liquidation.date_effet: [2004-01-01, null]
-    periode.debut: [null, 2009-01-01]
+    periode.debut: [2004-01-01, 2009-01-01]
   contenu:
     droit: >-
       « L'article L. 161-22 du code de la sécurité sociale n'est pas applicable » au
@@ -100,18 +101,24 @@ versions:
       est déduit de la pension après application d'un abattement égal à la moitié du
       minimum fixé au a de l'article L. 17 » (L. 85) ; cumul entier pour les activités
       artistiques, l'invalidité, les militaires non officiers de moins de vingt-cinq
-      ans de services, la limite d'âge atteinte avant 2004 (L. 86)
+      ans de services, la limite d'âge atteinte avant 2004 (L. 86). La règle vaut depuis
+      2004 pour toute pension, celles d'avant comprises
     parametres:
       employeur: public
       part_de_la_pension: 0.333333
       abattement_en_minimum_garanti: 0.5
+      services_du_non_officier_en_annees: 25
+      pension_d_invalidite: cumul_entier
+      ancienne_regle_avant: "2006-01-01"
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 28 décembre 2026 : les mêmes pages et la même circulaire ; l'exemple du tiers de la
+    pension y est celui d'une première pension de 2015 (version tout_employeur_2015)
 - id: cumul_integral_2009
   statut: lue
   textes:
   - {id: LEGIARTI000019959634, article: "L. 84 CPCMR", en_vigueur: 2008-12-19, citation: "peut être entièrement cumulée"}
   bornes:
-    liquidation.date_effet: [2004-01-01, null]
     liquidation.premiere_pension_de_base: [null, 2015-01-01]
     periode.debut: [2009-01-01, null]
   contenu:
@@ -123,13 +130,15 @@ versions:
       employeur: public
       cumul_integral: true
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 28 décembre 2026 : les mêmes pages, qui disent les conditions du cumul entier sans le
+    chiffrer
 - id: tout_employeur_2015
   statut: lue
   textes:
   - {id: LEGIARTI000028498621, article: "L. 84 CPCMR", en_vigueur: 2014-01-22, citation: "les articles L. 161-22 et L. 161-22-1 A du même code ne sont pas applicables aux bénéficiaires d'une pension militaire"}
   - {id: LEGIARTI000047453522, article: "L. 84 CPCMR", en_vigueur: 2023-09-01, citation: "de l'un des employeurs mentionnés à l'article L. 86-1, ou de tout autre employeur pour les fonctionnaires civils"}
   bornes:
-    liquidation.date_effet: [2004-01-01, null]
     liquidation.premiere_pension_de_base: [2015-01-01, 2027-01-01]
     periode.debut: [2009-01-01, null]
   contenu:
@@ -163,8 +172,8 @@ versions:
       abrogé, R. 92 renvoyé à L. 86 ; décret n° 2026-1017 du 2 novembre 2026, article 1er
       (JORFARTI000055047356) : D. 37 et D. 37 bis du code des pensions
     en_vigueur: 2027-01-01
+    lu_le: 2026-11-12
   bornes:
-    liquidation.date_effet: [2004-01-01, null]
     liquidation.premiere_pension_de_base: [2027-01-01, null]
     periode.debut: [2009-01-01, null]
   contenu:
@@ -196,13 +205,19 @@ versions:
         services_du_non_officier_en_annees: 25
       pension_d_invalidite: cumul_entier
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 28 décembre 2026 : la page « Le cumul emploi et retraite » du Service des retraites de
+    l'État et sa brochure, à jour de 2027, dont le seul exemple est celui d'une pension
+    antérieure
 approximations:
 - ecart: >-
     avant 2004, la franchise du traitement de l'indice 100 n'est pas lue : seule celle
     du quart de la pension s'applique, mois par mois ; la limite d'âge est de
     soixante-cinq ans, soixante en catégorie active, cinquante-cinq en catégorie
-    super-active ; la pension militaire d'avant 2004 payée par un employeur public
-    n'est pas calculée, et la page le dit
+    super-active, atteinte au jour anniversaire ; le cumul de la pension militaire avec un
+    emploi public d'avant 2004 n'est pas calculé, et la page le dit ; l'option de garder
+    jusqu'à la fin de 2005 la règle d'avant (loi n° 2003-775, article 66, VI,
+    JORFARTI000002020831) est tenue pour prise quand elle est plus favorable
   effet: non mesuré
 - ecart: >-
     l'excédent de l'année se répartit également entre ses mois d'activité, hors ceux
@@ -211,9 +226,8 @@ approximations:
     employeur public
   effet: non mesuré
 - ecart: >-
-    les activités que L. 86 laisse libres (artistiques, invalidité, sous-officiers de
-    moins de vingt-cinq ans de services) ne se déclarent pas ; la CNRACL et les
-    ouvriers de l'État suivent la règle du code des pensions, que leurs décrets
+    les activités artistiques, que L. 86 laisse libres, ne se déclarent pas ; la CNRACL et
+    les ouvriers de l'État suivent la règle du code des pensions, que leurs décrets
     reprennent sans que le modèle les ait relus
   effet: non mesuré
 - version: [regles_communes_2027]
@@ -229,20 +243,19 @@ approximations:
     tôt ; non mesuré
 - version: [regles_communes_2027]
   ecart: >-
-    les années de services que la pension rémunère sont celles des statuts de
-    fonctionnaire et de militaire de la carrière, au mois près, bonifications exclues ;
-    l'employeur public est celui du contractuel de la fonction publique, sans
-    distinguer l'établissement industriel et commercial, que L. 86-1 ne nomme pas ;
-    l'année où la limite d'âge est atteinte, l'excédent ne compte que les revenus des
-    mois qui la précèdent, et se répartit entre eux
+    les années de services que la pension rémunère sont celles des statuts de fonctionnaire
+    et de militaire de la carrière, ou celles que réunit la pension militaire servie à part
+    de la civile, au mois près, bonifications exclues ; l'employeur public est celui du
+    contractuel de la fonction publique, sans distinguer l'établissement industriel et
+    commercial, que L. 86-1 ne nomme pas ; l'année où la limite d'âge est atteinte,
+    l'excédent ne compte que les revenus des mois qui la précèdent, et se répartit entre eux
   effet: non mesuré
-- version: [regles_communes_2027]
-  ecart: >-
-    la première pension de base est celle du départ déclaré : la pension militaire ou
-    d'invalidité prise avant 2027 par qui déclare un départ en 2027 ou après suit la
-    règle de 2027, comme le XI de l'article 102 l'écrit, mais dès l'activité qui précède
-    l'entrée en jouissance de son autre pension de base
-  effet: non mesuré
+- ecart: >-
+    la pension militaire servie pendant l'emploi public civil qui suit l'armée n'est pas
+    réduite de ses traitements, quand L. 84 et L. 85 l'écrêtent à qui n'est ni non-officier de
+    moins de vingt-cinq ans de services ni radié à sa limite d'âge (L. 86) : le modèle
+    chiffre les pensions depuis le départ déclaré
+  effet: nul sur les pensions du départ, que cette réduction ne change pas
 sources:
   lu_le: 2026-11-12
   prochaine_relecture: 2027-03-31
@@ -253,13 +266,6 @@ sources:
     dans l'index : R. 91 et R. 92 disent la déclaration et les revenus retenus.
     Vérifier que les décrets de la CNRACL et des ouvriers de l'État (décret
     n° 2003-1306, article 64 ; décret n° 2004-1056) suivent la même règle.
-  - >-
-    Relevé le 12 novembre 2026, en portant la pension militaire de 2027 : avant 2027, le
-    modèle plafonne devant un employeur public la pension d'invalidité et celle du
-    non-officier de moins de vingt-cinq ans de services, que L. 86, dans ses rédactions
-    de 2004 à 2023, laisse se cumuler entièrement ; depuis que la saisie porte la
-    radiation pour invalidité et que le cumul de 2027 compte les services, les deux se
-    calculent. À écrire, le test d'abord, sur les versions de 2004 à 2015.
   - >-
     La page du service des retraites de l'État (« Les règles de cumul », lue le 12
     novembre 2026) et la fiche F12402 de service-public, vérifiée le 1er janvier 2026,
@@ -323,6 +329,26 @@ sources:
       sur 2027
     url: https://retraitesdeletat.gouv.fr/actif/militaires/cumul
     date: 2026-11-12
+  - type: autre
+    reference: >-
+      Service des retraites de l'État, « Le cumul emploi et retraite », lue le 28 décembre
+      2026, à jour des règles de 2027 : forfait de 8 345,60 € au 1er janvier 2027, revenus de
+      remplacement comptés, seuil de 7 000 € ; sa brochure rejoue pour 2027 la pension de
+      18 000 € et le revenu de 21 623 €, dont 7 277,40 € se déduisent
+    url: https://retraitesdeletat.gouv.fr/retraite/la-reprise-dactivite/le-cumul-emploi-et-retraite
+    date: 2026-12-28
+  - type: autre
+    reference: >-
+      circulaire DSS/3A/2014/347 du 29 décembre 2014, points 1.1.3 et 1.3.8 : la pension
+      militaire est une première pension, qui dit la règle du cumul des suivantes
+    url: https://legislation.lassuranceretraite.fr/Pdf/circulaire_ministerielle_2014_347_29122014.pdf
+    date: 2026-12-28
+  - type: legifrance
+    reference: >-
+      L. 86, II, rédactions de 2004 à 2023 (LEGIARTI000006362848, LEGIARTI000028498632,
+      LEGIARTI000033714281, LEGIARTI000043540729, LEGIARTI000046806551,
+      LEGIARTI000046872081)
+    date: 2026-12-28
 textes_sans_effet:
 - {id: LEGIARTI000053279653, article: "L. 86-1 CPCMR", en_vigueur: 2025-12-31,
    motif: "la liste des employeurs publics est inchangée ; le renvoi passe du deuxième alinéa de L. 84 au premier de L. 86"}
@@ -330,13 +356,15 @@ code:
   javascript: >-
     moteur/js/droit/cumul.js : fonctionnaire, deductionFonctionPublique, entiere2027,
     horsDesAges2027, fonctionPubliqueQuittee, pensionMilitaireServie,
+    entiereParLArticle86, fonctionnaireDe2004, premierePension, Calcul.dansLaFiche,
     PART_DE_LA_PENSION, ABATTEMENT_MINIMUM_GARANTI, SERVICES_DU_NON_OFFICIER,
     FRANCHISE_1970, LIMITES_D_AGE_1970 ; moteur/js/droit/limite_age.js :
     limiteDeLaLigne ; moteur/js/echeancier.js : Echeancier._cumuler ;
     moteur/js/pages.js : cumulEmploiRetraite, sortDeLaBase
   parametres: >-
     contenu.parametres de chaque version : employeur, franchise_en_part_de_pension,
-    part_de_la_pension, abattement_en_minimum_garanti, cumul_integral, regle,
+    part_de_la_pension, abattement_en_minimum_garanti, services_du_non_officier_en_annees,
+    ancienne_regle_avant, cumul_integral, regle,
     pension_militaire, pension_d_invalidite ;
     legislation/minimum_garanti.csv, legislation/minimum_garanti_montants.csv
   tests: >-
@@ -359,6 +387,16 @@ historique:
   III, C, 1°) ; la pension militaire garde, devant un employeur public, le plafond du
   tiers de L. 86, avec ses exceptions. L. 86 du 31 décembre 2025 est rattaché à la
   version regles_communes_2027.
+- >-
+  2026-12-28 — le militaire pensionné devenu agent public a deux pensions (action 193, fiche
+  interpenetration_fonction_publique), et chacune sa règle : la militaire, celle de l'armée
+  qu'il a quittée ; la civile, celle de son dernier emploi. Le modèle les disait l'une et
+  l'autre du dernier emploi.
+- >-
+  2026-12-28 — les exceptions de L. 86 se calculent depuis 2004 : la pension du non-officier de
+  moins de vingt-cinq ans de services, celle allouée pour invalidité et celle de qui avait
+  atteint sa limite d'âge avant 2004 se cumulent entièrement avec un emploi public ; la règle
+  suit la date de l'activité, non celle de la pension (action 193).
 effet: >-
   Le fonctionnaire retraité qui travaille avant le taux plein : payé par un employeur
   public, ou par tout employeur s'il est civil et parti depuis 2015, il perd l'excédent

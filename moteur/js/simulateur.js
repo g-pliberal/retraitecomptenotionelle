@@ -26,6 +26,7 @@ import { PatrimoineMenages } from "./patrimoine.js";
 import { VieEnCouple } from "./vie-en-couple.js";
 import { EffectifsCotisants, EffectifsRetraites } from "./effectifs.js";
 import { fusionner } from "./fusion.js";
+import { avecLaPensionMilitaire } from "./pension-militaire.js";
 import * as lesTemporaires from "./droit/temporaire.js";
 import { BaremePrelevements, remunerationDeLaCarriere } from "./remuneration.js";
 import {
@@ -580,7 +581,8 @@ function dernierRevenuAnnualise(carriere, macro) {
 
 /** Façade : charge les données une fois, simule autant de carrières que voulu. */
 export class Simulateur {
-  constructor(paquet, parametres = PARAMETRES_DEFAUT) {
+  constructor(donnees, parametres = PARAMETRES_DEFAUT) {
+    const paquet = avecLaPensionMilitaire(donnees);
     this.paquet = paquet;
     this.parametres = parametres;
 

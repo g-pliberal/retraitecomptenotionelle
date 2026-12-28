@@ -4896,6 +4896,72 @@ def test_mort_avant_son_depart_la_reversion_lit_la_pension_qu_il_eut_obtenue(sai
     assert fictive["sortes_du_deces"] == {"evenement", "liquidation"}
 
 
+@pytest.mark.parametrize("emploi, regime", [
+    ("fonctionnaire_etat", "pension_militaire"),
+    ("fonctionnaire_territorial_hospitalier", "pension_militaire"),
+    ("salarie_prive_non_cadre", "fonction_publique_etat"),
+])
+def test_la_pension_que_le_defunt_touchait_se_reverse_telle_qu_il_l_a_obtenue(
+        simulateur, emploi, regime):
+    """« 50 % de la pension obtenue par le fonctionnaire ou qu'il aurait pu obtenir au jour de
+    son décès » (L. 38 du code des pensions). Pensionné de l'armée à trente-huit ans, en février
+    2000, puis au travail dans un autre emploi jusqu'à sa mort, le 2 juin 2015, il touchait la
+    pension de 2000 : sa veuve en a la moitié, comme s'il avait cessé son emploi la veille, et
+    non la moitié d'une pension refaite aux règles de 2015, plus basse d'un huitième. Celle de
+    l'emploi qu'il exerçait, il ne l'avait pas obtenue : elle se liquide à son décès."""
+    def reversions(depart):
+        carriere = Carriere.depuis_parcours(
+            annee_naissance=1962, sexe="H", jour_naissance=15, age_liquidation=depart,
+            metiers=[Metier("militaire", 18.0), Metier(emploi, 38.0)], macro=simulateur.macro,
+            conjoint={"naissance": "1964-01-15", "sexe": "F", "mariage": "1990-06"},
+            deces="2015-06-02")
+        return {ligne.regime: ligne for ligne in simulateur.echeancier(carriere).reversion.regimes}
+
+    en_activite, la_veille = reversions(64.0), reversions(53.0 + 4 / 12)
+    assert en_activite[regime].base == pytest.approx(la_veille[regime].base)
+    assert en_activite[regime].montant == pytest.approx(la_veille[regime].base / 2)
+    assert len(en_activite) == len(la_veille) > 1
+
+
+@pytest.mark.parametrize("deces, touchee", [
+    ("2015-04-30", False), ("2015-05-15", True), ("2015-06-15", True), ("2015-07-01", True)])
+def test_la_pension_ouverte_le_trimestre_du_deces_etait_obtenue(simulateur, deces, touchee):
+    """L'officier né en mai 1963, qui a quitté l'armée en 2005 après vingt ans, a sa pension à
+    cinquante-deux ans, le 1er mai 2015. Mort le 15 mai ou le 15 juin, il l'avait « obtenue » :
+    sa veuve a la moitié de celle-là. Mort la veille, elle a la moitié de celle qu'il aurait pu
+    obtenir (L. 38 du code des pensions)."""
+    def base(depart, deces):
+        carriere = Carriere.depuis_parcours(
+            annee_naissance=1963, mois_naissance=5, jour_naissance=1, sexe="H",
+            age_liquidation=depart, metiers=[Metier("militaire_officier", 22.0),
+                                             Metier("salarie_prive_non_cadre", 42.0)],
+            macro=simulateur.macro,
+            conjoint={"naissance": "1964-01-15", "sexe": "F", "mariage": "1990-06"}, deces=deces)
+        return next(ligne.base for ligne in simulateur.echeancier(carriere).reversion.regimes
+                    if ligne.regime == "fonction_publique_etat")
+
+    obtenue = base(52.0, "2015-07-01")
+    assert (base(64.0, deces) == pytest.approx(obtenue)) is touchee
+
+
+def test_le_capital_du_regime_additionnel_verse_avant_la_mort_ne_laisse_rien_a_reverser(saisies):
+    """« Aucune réversion n'est due lorsque la prestation additionnelle de droit direct a été servie
+    sous forme de capital » (arrêté du 26 novembre 2004). Le fonctionnaire que sa limite d'âge,
+    prolongée de dix trimestres, a mis à la retraite en août 2015 a reçu en capital ses points,
+    moins de 5 125 ; mort en juin 2017 dans l'emploi privé qu'il avait pris, il ne laisse à sa
+    veuve que la réversion de ses pensions de l'État et du régime général."""
+    sortie = saisies.simuler({
+        "naissance": "1948", "statut": "fonctionnaire_etat", "debut": "30", "primes": "0.02",
+        "metier2_statut": "salarie_prive_non_cadre", "metier2_debut": "68", "liquidation": "70",
+        "conjoint": "1950", "deces": "2017-06"}).dictionnaire()
+    servies = {p["regime"]: p for p in sortie["scenarios"]["actuel"]["par_regime"]}
+    assert servies["rafp"]["date_effet"] == "2015-08-01"
+    assert "versé en capital" in servies["rafp"]["detail"]
+    reversees = {ligne["regime"] for ligne in sortie["reversion"]["regimes"]}
+    assert "fonction_publique_etat" in reversees
+    assert "rafp" not in reversees
+
+
 @pytest.mark.parametrize("deces, effet, trimestres", [
     ("2024-03", "2024-01-01", 132), ("2024-04", "2024-04-01", 133)])
 def test_la_duree_s_arrete_au_trimestre_qui_precede_le_deces(saisies, deces, effet,

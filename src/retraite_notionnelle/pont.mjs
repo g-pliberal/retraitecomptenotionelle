@@ -1025,8 +1025,9 @@ const FONCTIONS_DU_DROIT = {
   // scénario 1 de la carrière liquidée, que le portage refait ; ou tel que
   // l'échéancier le calcule.
   "cumul.cumuler.pensions_pretees": (moteur, carriere, liquidee, pretees, anneeCourante) => cumul
-    .cumuler(moteur, carriere, moteur.calculer(liquidee), () => [{ ...pretees }, 0.0],
-      anneeCourante),
+    .cumuler(moteur, carriere, moteur.calculer(liquidee), () => [{ ...pretees }, 0.0,
+      Object.values(pretees).reduce((somme, pension) => somme + pension, 0.0) / 12.0],
+    anneeCourante),
   "echeancier.parcourir.au_depart.cumul":
     (simulateur, carriere) => parcourue(simulateur, carriere).auDepart.cumul,
   // Ce que lisent les exemples de quatre étapes : le minimum vieillesse du

@@ -10,6 +10,8 @@ départ arrête, ne les voit pas.
 
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from retraite_notionnelle import chronologie as chrono
@@ -254,6 +256,112 @@ def test_la_reduction_du_depassement_attend_avril_2017(simulateur):
     apres = {s for s in statuts if s[0] >= DateMois(2017, 4)}
     assert avant and {(s[1], s[2]) for s in avant} == {(cumul.SUSPENDUE, cumul.PREMIERES_2015)}
     assert apres and {(s[1], s[2]) for s in apres} == {(cumul.REDUITE, cumul.REDUCTION_2015)}
+
+
+@pytest.mark.parametrize("metier, pensions, revenu, premier_mois", [
+    ("salarie_prive_non_cadre", {"regime_general": 10800.0, "arrco": 9600.0},
+     12 * 1000 / 0.9825, 4),
+    ("artisan", {"rsi": 10800.0}, 39228 / 2 + 12 * 331.57, 1),
+])
+def test_la_reduction_du_depassement_vaut_aussi_pour_la_premiere_pension_d_avant_2015(
+        simulateur, metier, pensions, revenu, premier_mois):
+    """« Les pensions servies par ces régimes sont réduites à due concurrence du dépassement »
+    vient de l'article 20 de la loi n° 2014-40, que l'article 19, VIII, ne réserve pas aux
+    premières pensions de 2015. Son décret la fait jouer pour l'activité salariée du 1er avril
+    2017 et pour les revenus non salariés de 2017 (n° 2017-416, article 3) : elle « s'applique
+    pour les activités exercées à compter du 1er avril 2017 » (circulaire Cnav 2017/41, point
+    2.10). La pension de mai 2014, 900 € par mois, suspendue jusque-là, ne perd plus que le
+    dépassement : 331,57 € dans l'exemple de la circulaire, où les pensions et 1 000 € de revenus
+    font 2 700 € pour une limite de 2 368,43 € ; autant à l'artisane qui gagne chaque mois
+    331,57 € de plus que la moitié du plafond de la sécurité sociale, 39 228 €."""
+    resultat = _cumul_prete(
+        simulateur, 1953, 61.25, [Metier(metier, 26.0, 0.5)],
+        _emploi(62 + 11 / 12, 64 + 11 / 12, affiliation=metier), pensions,
+        {2016: 60000.0, 2017: revenu})
+    regime = next(iter(pensions))
+    sorts = {(tranche.debut.plus_mois(k)): (p.statut, p.regle, p.motif, round(p.reduction, 2))
+             for tranche in resultat.tranches for p in [_pension(tranche, regime)]
+             for k in range(tranche.mois)}
+    avant = {sort for mois, sort in sorts.items() if mois < DateMois(2017, premier_mois)}
+    apres = {sort for mois, sort in sorts.items() if DateMois(2017, premier_mois) <= mois
+             < DateMois(2018, 1)}
+    assert (cumul.SUSPENDUE, cumul.LIBERALISE_2009, "depassement", 900.0) in avant
+    assert {regle for _, regle, _, _ in avant} == {cumul.LIBERALISE_2009}
+    assert apres == {(cumul.REDUITE, cumul.REDUCTION_2015, "depassement", 331.57)}
+
+
+@pytest.mark.parametrize("autre_metier, pensions", [
+    ("fonctionnaire_etat", {"arrco": 9600.0, "fonction_publique_etat": 18000.0}),
+    ("fonctionnaire_territorial_hospitalier", {"arrco": 9600.0, "cnracl": 18000.0}),
+    ("artisan", {"arrco": 9600.0, "cancava": 6000.0}),
+    ("marin", {"arrco": 9600.0, "marins": 12000.0}),
+    ("agent_sncf", {"sncf": 9600.0}),
+    ("personnel_navigant", {"crpnpac": 9600.0}),
+])
+def test_le_plafond_du_salarie_ne_compte_que_les_pensions_de_ses_regimes(
+        simulateur, autre_metier, pensions):
+    """Le plafond compare aux revenus les pensions « servies par ces mêmes régimes » — général,
+    des salariés agricoles, spéciaux « au sens de l'article L. 711-1 » — « ainsi que par les
+    régimes complémentaires légalement obligatoires » (L. 161-22, deuxième alinéa). La circulaire
+    Cnav 2017/41 (point 2.4.2) nomme la SNCF et la caisse des navigants, non la fonction publique,
+    les marins ni les artisans. Dans son exemple, 900 € et 800 € de pensions et 1 000 € de revenus
+    font 331,57 € de plus que la limite, 2 368,43 € : la pension d'un régime qu'elle ne nomme pas
+    n'y change rien."""
+    resultat = _cumul_prete(
+        simulateur, 1954, 62.25, [Metier(autre_metier, 26.0, 0.5),
+                                  Metier("salarie_prive_non_cadre", 46.0, 0.5)],
+        _emploi(62 + 11 / 12, 63 + 11 / 12), {"regime_general": 10800.0, **pensions},
+        {2017: 12 * 1000 / 0.9825})
+    depuis_avril = [t for t in resultat.tranches if t.debut >= DateMois(2017, 4)]
+    assert {round(_pension(t, "regime_general").reduction, 2) for t in depuis_avril} == {331.57}
+
+
+@pytest.mark.parametrize("pension, coefficient", [
+    (1500.0, 1.01), (2005.0, 1.008), (2010.0, 1.006), (2013.0, 1.004), (2500.0, 1.003)])
+def test_le_dernier_salaire_suit_la_revalorisation_de_2020_de_la_pension(
+        simulateur, pension, coefficient):
+    """Le dernier salaire, l'autre plafond, est « revalorisé [...] dans les mêmes conditions que les
+    pensions servies par le régime » où il a cotisé (D. 161-2-8). Celles de janvier 2020 le sont de
+    1 % à qui touchait 2 000 € par mois au plus en décembre 2019, de 0,8 % jusqu'à 2 008 €, de
+    0,6 % jusqu'à 2 012 €, de 0,4 % jusqu'à 2 014 €, de 0,3 % au-delà (loi n° 2019-1446, article 81 ;
+    circulaire Cnav 2020/9). La salariée partie en mai 2019, au salaire moyen, a donc en 2020 un
+    plafond d'autant plus haut que sa retraite est petite ; la page refusait sa saisie."""
+    resultat = _cumul_prete(
+        simulateur, 1957, 62 + 3 / 12, [Metier("salarie_prive_non_cadre", 30.0)],
+        _emploi(62 + 5 / 12, 63 + 11 / 12), {"regime_general": 12 * pension},
+        dict.fromkeys(range(2019, 2022), 60000.0))
+    plafonds = {t.debut.annee: _pension(t, "regime_general").plafond for t in resultat.tranches}
+    assert plafonds[2019] > 1.6 * 10.03 * 1820 / 12
+    assert plafonds[2020] / plafonds[2019] == pytest.approx(coefficient)
+
+
+def test_la_retraite_de_decembre_2019_revalorise_le_dernier_salaire(simulateur):
+    """La même, sur la retraite que le modèle sert : le régime général et l'Arrco d'une salariée
+    au salaire moyen pendant trente-deux ans, moins de 2 000 € par mois."""
+    resultat, _ = _cumul(simulateur, 1957, 62 + 3 / 12, _emploi(62 + 5 / 12, 63 + 11 / 12),
+                         [Metier("salarie_prive_non_cadre", 30.0)])
+    plafonds = {t.debut.annee: _pension(t, "regime_general").plafond for t in resultat.tranches}
+    assert plafonds[2020] / plafonds[2019] == pytest.approx(1.01)
+
+
+def test_le_plafond_compte_la_majoration_pour_enfants_des_pensions_qu_il_compte(simulateur):
+    """« Sont également pris en compte les avantages accessoires de ces pensions » (D. 161-2-11) :
+    la mère de trois enfants, fonctionnaire de l'État puis contractuelle, a 10 % de plus sur
+    chacune de ses trois pensions ; le plafond du régime général compte ceux de ses pensions du
+    régime général et de l'Ircantec, non ceux de la pension de l'État."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1958, sexe="F", jour_naissance=15, age_liquidation=62.25,
+        metiers=[Metier("fonctionnaire_etat", 30.0, 0.7), Metier("contractuel_public", 46.0, 0.7)],
+        macro=simulateur.macro, nombre_enfants=3, naissances_enfants=(1982, 1984, 1986),
+        emploi_retraite=_emploi(62.5, 62 + 10 / 12, niveau=0.8))
+    depart = simulateur.echeancier(carriere).au_depart
+    tranche = next(t for t in depart.cumul.tranches if t.debut.annee == 2020)
+    general, ircantec = _pension(tranche, "regime_general"), _pension(tranche, "ircantec")
+    revenu = next(l.revenu for l in carriere.lignes_apres_depart) / tranche.mois
+    assert general.motif == "depassement"
+    assert _pension(tranche, "fonction_publique_etat").montant > 0
+    assert general.reduction == pytest.approx(
+        1.1 * (general.montant + ircantec.montant) + 0.9825 * revenu - general.plafond)
 
 
 @pytest.mark.parametrize("employeur, statut", [("dernier", cumul.NON_DUE),
@@ -935,7 +1043,7 @@ def test_le_plafond_passe_a_160_pour_cent_du_smic_des_2007(simulateur):
 # -- la suspension de la base des non-salariés, et la durée requise du libéral -----
 
 def _cumul_prete(simulateur: Simulateur, naissance: int, depart: float, metiers: list[Metier],
-                 emploi: dict, pensions: dict, revenus: dict):
+                 emploi: dict, pensions: dict, revenus: dict, jour: int = 15, mois: int = 1):
     """Le cumul de cette carrière, d'une assurée née le 15 janvier, quand chaque
     régime de ``pensions`` sert cette pension annuelle et que l'activité rapporte,
     chaque année de ``revenus``, ce revenu brut : ce qu'un exemple de la caisse
@@ -944,7 +1052,7 @@ def _cumul_prete(simulateur: Simulateur, naissance: int, depart: float, metiers:
 
     carriere = Carriere.depuis_parcours(
         annee_naissance=naissance, sexe="F", metiers=metiers, age_liquidation=depart,
-        macro=simulateur.macro, jour_naissance=15, emploi_retraite=emploi)
+        macro=simulateur.macro, jour_naissance=jour, mois_naissance=mois, emploi_retraite=emploi)
     carriere = replace(carriere, lignes_apres_depart=tuple(
         replace(ligne, revenu=revenus.get(ligne.annee, ligne.revenu))
         for ligne in carriere.lignes_apres_depart))
@@ -1152,6 +1260,27 @@ def test_le_non_officier_de_moins_de_vingt_cinq_ans_de_services_cumule_entiereme
         (cumul.LIBRE, cumul.FP_2027, "moins_de_vingt_cinq_ans_de_services", 0.0)}
 
 
+def test_le_militaire_devenu_agent_communal_cumule_ses_deux_pensions_chacune_a_sa_regle(
+        simulateur):
+    """Vingt-deux ans sous l'uniforme, puis une commune jusqu'à la carrière longue : deux
+    pensions (L. 77 du code des pensions). Payée par un employeur public, l'ancienne
+    sous-officière garde la militaire entière : elle rémunère moins de vingt-cinq ans de services
+    (L. 86, 1°). La civile, avant l'âge légal, « est réduite à due concurrence des revenus »
+    (L. 161-22, III, A, 1°) : 5 000 € en 2031, dont la CSG retient 98,25 %, en ôtent 409,38 € par
+    mois jusqu'à cet âge."""
+    resultat = _cumul_prete(
+        simulateur, 1968, 62.0, [Metier("militaire", 18.0),
+                                 Metier("fonctionnaire_territorial_hospitalier", 40.0)],
+        _emploi(62.25, 64, affiliation="contractuel_public"),
+        {"pension_militaire": 12000.0, "cnracl": 18000.0}, {2031: 5000.0})
+    tranche = next(t for t in resultat.tranches if t.debut.annee == 2031)
+    militaire, civile = (_pension(tranche, code) for code in ("pension_militaire", "cnracl"))
+    assert (militaire.statut, militaire.regle, militaire.motif, militaire.reduction) == (
+        cumul.LIBRE, cumul.FP_2027, "moins_de_vingt_cinq_ans_de_services", 0.0)
+    assert (civile.statut, civile.motif, civile.reduction) == (
+        cumul.REDUITE, "avant_l_age_legal", pytest.approx(5000.0 / 12 * 0.9825))
+
+
 def test_passe_la_limite_d_age_de_son_grade_le_militaire_cumule_entierement(simulateur):
     """L. 86, 1° : cumule entièrement « le titulaire d'une pension militaire
     qui atteint la limite d'âge du grade qu'il détenait en activité » — pour le
@@ -1183,6 +1312,61 @@ def test_la_pension_militaire_d_avant_2027_garde_sa_regle(simulateur):
                               {2028: 36000.0}, naissance=1981)
         assert {(p.statut, p.regle, p.motif) for t in resultat.tranches
                 if t.debut.annee == 2028 for p in t.par_regime} == sorts
+
+
+@pytest.mark.parametrize("naissance, depart, regle", [
+    (1958, 44.0, cumul.FP_2004), (1968, 44.0, cumul.FP_2009), (1981, 44.0, cumul.FP_2015),
+])
+def test_avant_2027_le_non_officier_de_moins_de_vingt_cinq_ans_cumulait_deja_entierement(
+        simulateur, naissance, depart, regle):
+    """L. 86, II, 2°, depuis le 1er janvier 2004 : cumulent « intégralement le montant de leur
+    pension avec des revenus d'activité […] les titulaires de pensions militaires non officiers
+    rémunérant moins de vingt-cinq ans de services ». La sous-officière en a vingt-quatre ;
+    pensionnée en février 2002, 2012 ou 2025, elle travaille un an, deux ans plus tard, pour un
+    employeur public."""
+    resultat = _militaire(simulateur, _emploi(46, 47, affiliation="contractuel_public"),
+                          {naissance + 46: 36000.0}, naissance=naissance, depart=depart)
+    pensions = [_pension(t, "fonction_publique_etat") for t in resultat.tranches]
+    assert {(p.statut, p.regle, p.motif, p.reduction) for p in pensions} == {
+        (cumul.LIBRE, regle, "moins_de_vingt_cinq_ans_de_services", 0.0)}
+
+
+def test_avant_2027_la_limite_d_age_du_grade_liberait_deja_la_pension(simulateur):
+    """L. 86, II, 2° : cumulent intégralement « les titulaires de pensions militaires atteignant
+    la limite d'âge du grade qu'ils détenaient en activité ». Vingt-cinq ans de services, une
+    pension de février 2006, cinquante-huit ans en janvier 2019 : plafonnée jusque-là, la
+    sous-officière garde ensuite tout, quoi qu'elle gagne."""
+    resultat = _militaire(simulateur, _emploi(57.5, 59, affiliation="contractuel_public"),
+                          {2018: 15000.0, 2019: 36000.0}, naissance=1961)
+    sorts = _mois_par_mois(resultat, "fonction_publique_etat")
+    assert {sort[:2] for mois, sort in sorts.items() if mois < DateMois(2019, 2)} <= {
+        (cumul.REDUITE, "depassement"), (cumul.PLAFONNEE, "sous_le_plafond")}
+    assert {sort for mois, sort in sorts.items() if mois >= DateMois(2019, 2)} == {
+        (cumul.LIBRE, "limite_d_age", 0.0)}
+
+
+@pytest.mark.parametrize("naissance, depart, sort", [
+    (1962, 62.5, (cumul.LIBRE, cumul.FP_2009, "employeur_prive")),
+    (1964, 62.75, (cumul.REDUITE, cumul.FP_2015, "depassement")),
+])
+def test_la_pension_militaire_est_la_premiere_pension_de_base(
+        simulateur, naissance, depart, sort):
+    """« Le présent article […] est applicable aux assurés dont la première pension prend effet
+    à compter du 1er janvier 2015 » (loi n° 2014-40, article 19, VIII), et la pension militaire
+    est une « première pension de base » (circulaire DSS/3A/2014/347, point 1.3.8). L'officière
+    partie à quarante-huit ans, après vingt ans de services, entre en jouissance de la sienne à
+    cinquante-deux ans : en 2014 si elle est née en 1962, en 2016 si elle est née en 1964.
+    Devenue fonctionnaire de l'État, puis salariée du privé après 2023, elle garde dans le
+    premier cas sa pension civile entière, qu'un employeur public seul réduirait ; dans le
+    second, tout employeur compte."""
+    resultat = _cumul_prete(
+        simulateur, naissance, depart,
+        [Metier("militaire_officier", 28.0), Metier("fonctionnaire_etat", 48.0)],
+        _emploi(63, 65), {"pension_militaire": 12000.0, "fonction_publique_etat": 24000.0},
+        {naissance + 64: 36000.0})
+    pensions = [_pension(t, "fonction_publique_etat") for t in resultat.tranches
+                if t.debut.annee == naissance + 64]
+    assert {(p.statut, p.regle, p.motif) for p in pensions} == {sort}
 
 
 def test_la_pension_militaire_de_2027_ne_prend_aucune_part_de_la_reduction(simulateur):
@@ -1226,6 +1410,207 @@ def test_la_pension_d_invalidite_de_2027_se_cumule_entierement(simulateur):
     # La pension du régime général, elle, suit les trois régimes selon l'âge.
     assert {_pension(t, "regime_general").regle for t in resultat.tranches} == {
         cumul.AGES_2027}
+
+
+def test_avant_2027_la_pension_d_invalidite_se_cumulait_deja_entierement(simulateur):
+    """L. 86, II, 1°, depuis 2004 : cumulent intégralement « les titulaires de pensions civiles
+    et militaires […] allouées pour invalidité ». La fonctionnaire radiée pour invalidité à
+    cinquante ans, en 2012, puis salariée jusqu'en 2024, est payée ensuite par un employeur
+    public : sa pension de l'État reste entière."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1962, sexe="F", jour_naissance=15, age_liquidation=62.5,
+        metiers=[Metier("fonctionnaire_etat", 28.0), Metier("salarie_prive_non_cadre", 50.0)],
+        macro=simulateur.macro, emploi_retraite=_emploi(63, 64, affiliation="contractuel_public"),
+        invalidite={"radiation": {"age": 50.0, "imputable": False, "taux": 70}})
+    resultat = simulateur.echeancier(carriere).au_depart.cumul
+    pensions = [_pension(t, "fonction_publique_etat") for t in resultat.tranches]
+    assert {(p.statut, p.regle, p.motif, p.reduction) for p in pensions} == {
+        (cumul.LIBRE, cumul.FP_2009, "pension_d_invalidite", 0.0)}
+
+
+# -- la pension de fonctionnaire mise en paiement avant 2004 -----------------------
+
+def _fonctionnaire_d_avant_2004(simulateur, naissance, depart, revenu, jour=15, mois=1):
+    """Le sort, année par année de 2003 à 2006, de la pension de 24 000 € que l'État sert à une
+    fonctionnaire partie à ``depart``, contractuelle d'un ministère pour ``revenu`` par an."""
+    resultat = _cumul_prete(
+        simulateur, naissance, depart, [Metier("fonctionnaire_etat", 24.0)],
+        _emploi(depart + 0.5, 2007 - naissance, affiliation="contractuel_public"),
+        {"fonction_publique_etat": 24000.0}, dict.fromkeys(range(2003, 2007), revenu), jour, mois)
+    annees = {annee: set() for annee in range(2003, 2007)}
+    for tranche in resultat.tranches:
+        pension = _pension(tranche, "fonction_publique_etat")
+        annees.get(tranche.debut.annee, set()).add(
+            (pension.statut, pension.regle, pension.motif, round(pension.reduction, 2)))
+    return annees
+
+
+def test_la_pension_prise_avant_2004_suit_depuis_2004_la_regle_du_tiers(simulateur):
+    """Les articles L. 84 à L. 86-1 de la loi n° 2003-775 valent pour toutes les pensions, celles
+    « mise[s] en paiement avant le 1er janvier 2004 » comprises (article 66, VI). Partie en 2002,
+    la fonctionnaire gagne 12 000 € par an, 1 000 € par mois. En 2003, plus du quart de sa
+    pension : elle n'en reçoit que ce qui dépasse sa rémunération, 1 000 € de moins par mois.
+    Depuis 2004, le tiers de sa pension, 8 000 €, et la moitié du minimum garanti, plus de
+    5 000 €, ne sont pas dépassés : rien ne lui est retiré."""
+    assert _fonctionnaire_d_avant_2004(simulateur, 1942, 60.0, 12000.0) == {
+        2003: {(cumul.REDUITE, cumul.FP_1970, "remuneration", 1000.0)},
+        **{annee: {(cumul.PLAFONNEE, cumul.FP_2004, "sous_le_plafond", 0.0)}
+           for annee in (2004, 2005, 2006)}}
+
+
+def test_l_ancienne_regle_reste_a_qui_elle_est_plus_favorable_jusqu_a_la_fin_de_2005(simulateur):
+    """« Par dérogation à l'article L. 85, les titulaires d'une pension mise en paiement avant le
+    1er janvier 2004 peuvent, jusqu'au 31 décembre 2005, bénéficier des règles de cumul […] en
+    vigueur au 31 décembre 2003 si elles se révèlent plus favorables » (loi n° 2003-775, article
+    66, VI). Pour 36 000 € par an, l'ancienne règle retire toute la pension, 2 000 € par mois,
+    avant soixante-cinq ans, et rien après ; la nouvelle, ce qui dépasse 8 000 € et la moitié du
+    minimum garanti, à tout âge. Née le 15 janvier 1940, la fonctionnaire a soixante-cinq ans en
+    2005 : la nouvelle lui vaut mieux en 2004, l'ancienne en 2005 ; en 2006, il ne reste que la
+    nouvelle."""
+    minimum = simulateur.scenario_actuel.minimum_garanti.reference
+    excedent = {annee: round((36000.0 - 8000.0 - minimum(annee)[0] / 2) / 12, 2)
+                for annee in (2004, 2006)}
+    annees = _fonctionnaire_d_avant_2004(simulateur, 1940, 62.0, 36000.0)
+    assert {sort[:3] for sort in annees[2003]} == {
+        (cumul.REDUITE, cumul.FP_1970, "remuneration")}
+    assert annees[2004] == {(cumul.REDUITE, cumul.FP_2004, "depassement", excedent[2004])}
+    assert (cumul.LIBRE, cumul.FP_1970, "limite_d_age", 0.0) in annees[2005]
+    assert annees[2006] == {(cumul.REDUITE, cumul.FP_2004, "depassement", excedent[2006])}
+
+
+def test_la_limite_d_age_atteinte_avant_2004_libere_la_pension_pour_toujours(simulateur):
+    """L. 86, II, 3° : cumulent intégralement « les titulaires de pensions ayant atteint, avant le
+    1er janvier 2004, la limite d'âge qui leur était applicable dans leur ancien emploi »,
+    soixante-cinq ans pour la fonctionnaire née en janvier 1938, ou le 15 décembre 1938. Celle qui
+    les a le 1er janvier 2004 même ne les a pas eus avant ce jour : la règle du tiers s'applique à
+    elle en 2006."""
+    annees = _fonctionnaire_d_avant_2004(simulateur, 1938, 62.0, 36000.0)
+    assert annees[2004] == annees[2005] == annees[2006] == {
+        (cumul.LIBRE, cumul.FP_2004, "limite_d_age", 0.0)}
+    du_jour_meme = _fonctionnaire_d_avant_2004(simulateur, 1939, 62.0, 36000.0, jour=1)
+    assert {sort[:3] for sort in du_jour_meme[2006]} == {
+        (cumul.REDUITE, cumul.FP_2004, "depassement")}
+    de_decembre = _fonctionnaire_d_avant_2004(simulateur, 1938, 62.0, 36000.0, mois=12)
+    assert {sort[:3] for sort in de_decembre[2006]} == {
+        (cumul.LIBRE, cumul.FP_2004, "limite_d_age")}
+
+
+def _marin(simulateur, naissance, emploi):
+    """Le sort de la pension de la marine partie à cinquante-cinq ans, 18 000 € par an, quand
+    ``emploi`` lui rapporte 24 000 € l'année de ses cinquante-six ans."""
+    resultat = _cumul_prete(
+        simulateur, naissance, 55.0, [Metier("marin", 18.0)], emploi, {"marins": 18000.0},
+        {naissance + 56: 24000.0})
+    (tranche,) = resultat.tranches
+    return _pension(tranche, "marins")
+
+
+@pytest.mark.parametrize("naissance, regle", [
+    (1955, cumul.MARINS_2004), (1962, cumul.MARINS_2004), (1973, cumul.MARINS_2027)])
+def test_la_pension_du_marin_ne_se_reduit_que_d_un_emploi_public(simulateur, naissance, regle):
+    """« Le titulaire d'une pension du régime de l'assurance vieillesse des marins est soumis, en
+    matière de cumul, aux dispositions du titre III du livre II du code des pensions civiles et
+    militaires » (L. 5552-38 du code des transports) : « Le cumul d'une pension de retraite avec
+    une activité rémunérée tirée d'un emploi public est désormais limité. Le montant brut des
+    revenus d'activité ne peut, en principe, excéder le tiers du montant brut de la pension »
+    (réponse à la question n° 98216, JO AN du 29 août 2006). L'employeur privé ne la réduit pas :
+    L. 84 ne le vise que « pour les fonctionnaires civils ». En 2027, le cumul est entier, sauf
+    devant les employeurs publics, au même tiers. Pour 18 000 € de pension et 24 000 € de
+    revenus dans l'année de ses cinquante-six ans, la contractuelle perd ce qui dépasse 6 000 € et
+    la moitié du minimum garanti."""
+    annee = (55 + 11 / 12, 56 + 11 / 12)
+    privee = _marin(simulateur, naissance, _emploi(*annee))
+    assert (privee.statut, privee.regle, privee.motif, privee.reduction) == (
+        cumul.LIBRE, regle, "employeur_prive", 0.0)
+    publique = _marin(simulateur, naissance, _emploi(*annee, affiliation="contractuel_public"))
+    assert (publique.statut, publique.regle, publique.motif) == (
+        cumul.REDUITE, regle, "depassement")
+    minimum = simulateur.scenario_actuel.minimum_garanti.reference(naissance + 56)[0]
+    tiers = publique.montant * 12 / 3
+    assert tiers == pytest.approx(6000.0) or naissance + 56 > simulateur.parametres.annee_courante
+    assert publique.reduction == pytest.approx((24000.0 - tiers - minimum / 2) / 12)
+
+
+@pytest.mark.parametrize("niveau, puis, sort", [
+    (0.8, [Metier("salarie_prive_non_cadre", 38.0)], (cumul.INTEGRAL, "pension_proportionnelle")),
+    (1.2, [Metier("salarie_prive_non_cadre", 38.0)], (cumul.REDUITE, "depassement")),
+    (1.2, [Metier("contractuel_public", 38.0)], (cumul.INTEGRAL, "pension_proportionnelle")),
+    (0.8, [Metier("marin", 38.0, 0.8), Metier("salarie_prive_non_cadre", 44.0)],
+     (cumul.REDUITE, "depassement")),
+])
+def test_la_petite_pension_du_marin_se_cumule_avec_un_emploi_public(
+        simulateur, niveau, puis, sort):
+    """« Peuvent […] cumuler intégralement une pension proportionnelle sur la caisse de retraites
+    des marins avec les émoluments correspondant à un emploi public, les marins classés, lors de
+    la liquidation de leur pension, dans l'une des neuf premières catégories » (décret n° 52-540
+    du 7 mai 1952, article 5) et « les marins devenus fonctionnaires ou agents publics recrutés
+    avant le 1er janvier 2004 et qui demeurent en activité à cette même date » (loi n° 2007-148 du
+    2 février 2007, article 51). La pension est proportionnelle de quinze à vingt-cinq ans de
+    services (R. 3 du code des pensions des marins). Vingt ans de navigation, de 1980 à 1999 : au
+    salaire moyen de 1,2, au-delà de la neuvième catégorie, l'emploi public de 2018 la réduit,
+    sauf à qui l'occupait déjà en 2000 ; vingt-six ans ne sont plus une pension proportionnelle."""
+    resultat = _cumul_prete(
+        simulateur, 1962, 55.25, [Metier("marin", 18.0, niveau), *puis],
+        _emploi(55 + 11 / 12, 56 + 11 / 12, affiliation="contractuel_public"),
+        {"marins": 12000.0}, {2018: 30000.0})
+    assert {(p.statut, p.motif) for t in resultat.tranches for p in [_pension(t, "marins")]} == {
+        sort}
+
+
+def test_le_marin_pensionne_puis_recrute_avant_2004_garde_sa_petite_pension(simulateur):
+    """L'article 51 de la loi du 2 février 2007 vaut aussi pour « les marins devenus » agents publics
+    après leur pension : née en 1945, pensionnée en 2000 de vingt ans de navigation, la
+    contractuelle recrutée en février 2002 la touche entière en 2004, quel que soit son classement."""
+    resultat = _cumul_prete(
+        simulateur, 1945, 55.25,
+        [Metier("marin", 18.0, 1.2), Metier("salarie_prive_non_cadre", 38.0)],
+        _emploi(57, 60, affiliation="contractuel_public"), {"marins": 12000.0},
+        dict.fromkeys(range(2002, 2006), 30000.0))
+    assert _mois_par_mois(resultat, "marins")[DateMois(2004, 6)] == (
+        cumul.INTEGRAL, "pension_proportionnelle", 0.0)
+
+
+def test_le_marin_de_2027_reste_au_tiers_devant_un_employeur_public(simulateur):
+    """« Par dérogation au C du III de l'article L. 161-22 », la pension du marin partie en 2027
+    suit, devant un employeur public, L. 86 du code des pensions (L. 5552-38 du code des
+    transports), dont la rédaction du 31 décembre 2025 ne connaît plus de cumul intégral : passé
+    soixante-sept ans, elle perd encore ce qui dépasse le tiers."""
+    resultat = _cumul_prete(
+        simulateur, 1960, 67.25, [Metier("marin", 18.0)],
+        _emploi(67 + 11 / 12, 68 + 11 / 12, affiliation="contractuel_public"),
+        {"marins": 18000.0}, {2028: 24000.0})
+    assert {(p.statut, p.regle) for t in resultat.tranches for p in [_pension(t, "marins")]} == {
+        (cumul.REDUITE, cumul.MARINS_2027)}
+
+
+def test_le_marin_qui_reprend_la_navigation_attend_cinquante_cinq_ans(simulateur):
+    """« En cas de reprise de l'une de ces activités après liquidation de la pension, celle-ci est
+    suspendue jusqu'à la date ou l'âge mentionnés au premier alinéa » (L. 5552-5 du code des
+    transports), cinquante-cinq ans (R. 2 du code des pensions des marins). Partie à cinquante-deux
+    ans et demi, la marine qui navigue de nouveau de cinquante-trois à cinquante-six ans n'est
+    payée qu'à compter de cinquante-cinq."""
+    resultat = _cumul_prete(
+        simulateur, 1962, 52.5, [Metier("marin", 15.0)], _emploi(53, 56, affiliation="marin"),
+        {"marins": 18000.0}, dict.fromkeys(range(2015, 2019), 24000.0))
+    mois = _mois_par_mois(resultat, "marins")
+    assert mois[DateMois(2017, 1)] == (cumul.NON_DUE, "navigation", 1500.0)
+    assert {sort for quand, sort in mois.items() if quand >= DateMois(2017, 2)} == {
+        (cumul.LIBRE, "employeur_prive", 0.0)}
+
+
+@pytest.mark.parametrize("metier, regime", [
+    ("ministre_du_culte", "cavimac"), ("senateur", "senateurs")])
+def test_le_plafond_du_salarie_ne_reduit_que_les_pensions_de_ses_regimes(
+        simulateur, metier, regime):
+    """« Les pensions servies par ces régimes sont réduites à due concurrence du dépassement »
+    (L. 161-22, troisième alinéa) : celles du régime général, des salariés agricoles et des
+    régimes spéciaux de L. 711-1, non celle des cultes ni des parlementaires, dont le modèle n'a
+    pas lu la règle et qu'il sert entière."""
+    resultat = _cumul_prete(
+        simulateur, 1954, 62.25, [Metier(metier, 30.0)], _emploi(62 + 11 / 12, 63 + 11 / 12),
+        {regime: 18000.0}, dict.fromkeys(range(2016, 2019), 60000.0))
+    assert {(p.statut, p.motif) for t in resultat.tranches for p in [_pension(t, regime)]} == {
+        (cumul.LIBRE, "non_lue")}
 
 
 # -- les droits de l'activité et la nouvelle pension (droit/seconde.py) -------------
@@ -1610,6 +1995,159 @@ def test_la_pension_militaire_ouvre_le_regime_general_a_son_age(simulateur):
     assert base.date_effet > echeancier.au_depart.cumul.fin
     assert base.date_effet.annee >= 1975 + 62
     assert carriere.pensions_par_regime[0].regime == "fonction_publique_etat"
+
+
+def test_la_pension_militaire_d_avant_2015_laisse_ouvrir_les_autres_regimes(simulateur):
+    """« Les assurés ayant liquidé une première pension de base avant le 1er janvier 2015 restent
+    soumis à la législation en vigueur avant la loi du 20 janvier 2014 » (circulaire
+    DSS/3A/2014/347, point 2). Pensionnée de l'armée en 1999, fonctionnaire de l'État jusqu'en
+    2019, salariée ensuite jusqu'en 2021 : le régime général, qui ne lui sert rien, lui ouvre des
+    droits."""
+    droits, _ = _droits(simulateur, 1957, 62.0, _emploi(62.25, 64),
+                        [Metier("militaire", 22.0), Metier("fonctionnaire_etat", 42.0)])
+    assert {(p.motif, p.regle) for p in droits.periodes} == {
+        (seconde.REGIMES_NON_LIQUIDES, seconde.SANS_REGLE_GENERALE)}
+    assert "regime_general" in {p.regime for p in droits.regimes_nouveaux}
+
+
+@pytest.mark.parametrize("statut, regime", [
+    ("fonctionnaire_etat", "fonction_publique_etat"),
+    ("fonctionnaire_territorial_hospitalier", "cnracl"),
+])
+def test_la_pension_militaire_deja_servie_n_est_pas_une_nouvelle_pension(
+        simulateur, statut, regime):
+    """« Les militaires retraités qui n'exercent pas la faculté de renonciation ci-dessus
+    acquièrent des droits à pension civile au titre de leur nouvel emploi » (L. 77 du code des
+    pensions). Militaire de 1990 à février 2017, puis fonctionnaire d'août 2017 à la fin de
+    janvier 2032, soit quatorze ans et demi : 58 trimestres, sur les 172 de la génération 1970.
+    La pension que l'armée lui sert depuis 2017 n'en est pas une autre."""
+    droits, echeancier = _droits(simulateur, 1970, 47.1, _emploi(47.5, 62, affiliation=statut),
+                                 [Metier("militaire", 20.0)])
+    assert [p.regime for p in echeancier.au_depart.pensions_par_regime if p.montant] == [
+        "fonction_publique_etat"]
+    assert {p.regime for p in droits.regimes_nouveaux} == {regime}
+    assert "× 58/172" in droits.regimes_nouveaux[0].detail
+
+
+def test_l_activite_ne_recompte_pas_ce_qu_une_pension_deja_servie_a_paye(simulateur):
+    """« La Lura ne s'applique pas lorsque l'assuré a déjà obtenu, avant le 1er juillet 2017, une
+    de ses retraites de même nature dans l'un des régimes visés » (circulaire Cnav 2017/27, point
+    1.3). Pensionnée de l'armée en 1995, du régime général en février 2017, l'artisane de juillet
+    2017 à janvier 2018 a deux trimestres au régime des indépendants, sur 166 : les vingt-deux
+    ans de salariée n'y entrent pas."""
+    droits, _ = _droits(simulateur, 1955, 62.0, _emploi(62 + 5 / 12, 63, affiliation="artisan"),
+                        [Metier("militaire", 20.0), Metier("salarie_prive_non_cadre", 40.0)])
+    base = next(p for p in droits.regimes_nouveaux if p.regime == "rsi")
+    assert "× 2/166" in base.detail and "ensemble" not in base.detail
+
+
+@pytest.mark.parametrize("metier, affiliation, attendues", [
+    ("salarie_prive_non_cadre", "artisan", {"rsi": 10}),
+    ("artisan", "salarie_prive_non_cadre", {"regime_general": 16}),
+    ("salarie_prive_non_cadre", "salarie_agricole", {"msa_salaries": 16}),
+])
+def test_le_regime_nouveau_ne_paie_que_l_activite_d_apres_le_depart(
+        simulateur, metier, affiliation, attendues):
+    """Première pension de 2014, quatre ans d'un autre métier à partir de juillet 2015 : seize
+    trimestres sur les 165 de la génération 1953, dix à l'artisane, dont le régime des
+    indépendants ferme en 2018. Les trente-neuf ans d'avant, que la première pension paie, n'y
+    entrent ni par la liquidation unique (circulaire Cnav 2017/27, point 1.3) ni par la réunion
+    des indépendants au régime général ; et l'Agirc-Arrco de 2019 ne se tient pas pour un régime
+    nouveau quand l'Arrco sert déjà sa retraite."""
+    droits, echeancier = _droits(
+        simulateur, 1953, 61.6, _emploi(62 + 5 / 12, 66 + 5 / 12, affiliation=affiliation),
+        [Metier(metier, 22.0)])
+    bases = {p.regime: int(re.search(r"× (\d+)/165", p.detail).group(1))
+             for p in droits.regimes_nouveaux if "/165" in p.detail}
+    assert bases == attendues
+    servis = {p.regime for p in echeancier.au_depart.pensions_par_regime if p.montant}
+    assert not ({"arrco", "agirc_arrco"} & {p.regime for p in droits.regimes_nouveaux}
+                and "arrco" in servis)
+
+
+@pytest.mark.parametrize("metiers, emploi", [
+    ([Metier("artisan", 21.0)], _emploi(69, 73, affiliation="artisan")),
+    ([Metier("artisan", 21.0), Metier("salarie_prive_non_cadre", 34.0)],
+     _emploi(62, 66, affiliation="artisan")),
+    ([Metier("artisan", 18.0), Metier("salarie_prive_non_cadre", 23.0)],
+     _emploi(62, 66, affiliation="artisan")),
+])
+def test_l_independant_pensionne_ne_rouvre_pas_son_regime_sous_un_autre_nom(
+        simulateur, metiers, emploi):
+    """La pension « n'est pas susceptible d'être révisée pour tenir compte des versements
+    afférents à une période postérieure » (R. 351-10, que D. 634-1 applique aux artisans). La
+    caisse des artisans est devenue le RSI en 2006, puis l'assurance vieillesse des indépendants
+    au régime général en 2018, et leurs complémentaires le RCI en 2013 : pensionnée en 2010,
+    l'artisane qui reprend son métier n'y a pas de seconde pension, même quand la première ne
+    paie que des années d'avant 1973."""
+    droits, _ = _droits(simulateur, 1949, 61.0, emploi, metiers)
+    assert droits.regimes_nouveaux == ()
+    assert seconde.REGIME_LIQUIDE in {p.motif for p in droits.periodes}
+
+
+def test_l_artisane_pensionnee_devenue_salariee_ouvre_le_regime_general(simulateur):
+    """Le régime général n'a rien servi à l'artisane que le RSI pensionne depuis 2010 : ses cinq
+    ans de salariée, de janvier 2018 à décembre 2022, y ouvrent vingt trimestres sur 161."""
+    droits, _ = _droits(simulateur, 1949, 61.0, _emploi(68 + 11 / 12, 73 + 11 / 12),
+                        [Metier("artisan", 21.0)])
+    base = next(p for p in droits.regimes_nouveaux if p.regime == "regime_general")
+    assert "× 20/161" in base.detail
+
+
+@pytest.mark.parametrize("metiers, trimestres", [
+    ([Metier("militaire", 20.0), Metier("salarie_prive_non_cadre", 40.0)], 12),
+    ([Metier("militaire", 20.0), Metier("salarie_prive_non_cadre", 40.0),
+      Metier("artisan", 50.0)], None),
+])
+def test_la_liquidation_unique_ne_ferme_que_les_regimes_qu_elle_reunit(
+        simulateur, metiers, trimestres):
+    """« La Lura concerne les assurés relevant ou ayant relevé […] d'au moins deux des régimes
+    suivants : le régime général, le régime des salariés agricoles, le régime social des
+    indépendants » (circulaire Cnav 2017/27, point 1.1). Pensionnée de l'armée en 1995 et du seul
+    régime général depuis juillet 2017, la salariée agricole de 2019 à 2021 ouvre la MSA : douze
+    trimestres sur 166. Celle qui a aussi été artisane est « réputée avoir demandé à liquider
+    l'ensemble de ses pensions » de ces régimes (L. 173-1-2) : rien ne s'y ouvre. Hors de la
+    liquidation unique, les vingt-cinq années du salaire moyen se partagent avec le régime général
+    déjà servi, qui compte 90 trimestres de janvier 1995 à juin 2017 : 25 × 12/102, soit trois."""
+    emploi = _emploi(63 + 11 / 12, 66 + 11 / 12, affiliation="salarie_agricole")
+    droits, _ = _droits(simulateur, 1955, 62 + 5 / 12, emploi, metiers)
+    msa = [p for p in droits.regimes_nouveaux if p.regime == "msa_salaries"]
+    if trimestres is None:
+        assert msa == []
+    else:
+        assert f"× {trimestres}/166" in msa[0].detail
+        assert "3 années au plus au salaire annuel moyen (R. 173-4-3)" in msa[0].detail
+
+
+def test_le_fonctionnaire_pensionne_n_a_pas_deux_pensions_civiles(simulateur):
+    """« Les titulaires de pensions civiles […] nommés à un nouvel emploi de l'Etat ou d'une des
+    collectivités dont les agents sont tributaires de la [CNRACL] acquièrent au titre dudit
+    emploi des droits à une pension unique rémunérant la totalité de la carrière. La pension dont
+    ils bénéficiaient est alors annulée » (L. 77 du code des pensions). La fonctionnaire de l'État
+    partie en 2014, puis fonctionnaire territoriale, n'ajoute pas à sa pension une pension de la
+    CNRACL qui paierait une seconde fois ses services de l'État."""
+    droits, _ = _droits(simulateur, 1953, 61.5, _emploi(62.5, 64.5,
+                        affiliation="fonctionnaire_territorial_hospitalier"),
+                        [Metier("fonctionnaire_etat", 22.0)])
+    assert droits.regimes_nouveaux == ()
+
+
+def test_deux_pensions_ouvertes_le_meme_mois_ont_chacune_leur_majoration(simulateur):
+    """La mère de trois enfants, partie de l'État en août 1997, demande sa pension du régime
+    général pour février 2004, le mois où cesse son activité d'artisane : ce mois ouvre aussi celle
+    des artisans, et la majoration de chacune s'inscrit. La page refusait cette saisie."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1937, mois_naissance=8, jour_naissance=1, sexe="F",
+        metiers=[Metier("fonctionnaire_etat", 20.0), Metier("salarie_prive_non_cadre", 43.0)],
+        age_liquidation=60.0, macro=simulateur.macro, nombre_enfants=3,
+        naissances_enfants=[1960, 1962, 1964], demandes_de_pension={"regime_general": 66.5},
+        emploi_retraite=_emploi(63, 66.5, affiliation="artisan"))
+    echeancier = simulateur.echeancier(carriere)
+    nouveaux = echeancier.au_depart.droits_apres_depart.regimes_nouveaux
+    assert {p.regime: p.date_effet for p in nouveaux}["cancava"] == DateMois(2004, 2)
+    servies = {e.id for e in echeancier.journal.servi("2004-02-01", "2004-03-01", "composante")}
+    assert {"majoration_enfants_2004-02-01",
+            "majoration_enfants_2004-02-01_regimes_nouveaux"} <= servies
 
 
 def test_apres_2015_l_activite_n_ouvre_aucun_regime_nouveau(simulateur):

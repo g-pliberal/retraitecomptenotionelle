@@ -27917,12 +27917,14 @@
       ],
       "regimes_nouveaux": [
        {
+        "capital": null,
         "date_effet": "2046-02-01",
         "detail": "cotisations revalorisées 9,099 € × rendement 7.63% × coefficient d'anticipation 0.8800",
         "montant": 610.9224437111395,
         "regime": "ircantec"
        },
        {
+        "capital": null,
         "date_effet": "2046-02-01",
         "detail": "SR 40,936.96 € × taux 42.500% × 7/172",
         "montant": 708.0666419130335,
@@ -38069,12 +38071,14 @@
       ],
       "regimes_nouveaux": [
        {
+        "capital": null,
         "date_effet": "2013-02-01",
         "detail": "127.50 points × valeur de service 1.2414 € × coefficient d'anticipation 0.8800",
         "montant": 139.28507792378872,
         "regime": "arrco"
        },
        {
+        "capital": null,
         "date_effet": "2013-02-01",
         "detail": "SR 29,927.51 € × taux 41.000% × 3/163",
         "montant": 225.83332872922475,
@@ -38667,12 +38671,14 @@
       ],
       "regimes_nouveaux": [
        {
+        "capital": null,
         "date_effet": "2039-02-01",
         "detail": "586.21 points × valeur de service 1.796301 € × coefficient d'anticipation 0.8800",
         "montant": 926.6558263627222,
         "regime": "agirc_arrco"
        },
        {
+        "capital": null,
         "date_effet": "2039-02-01",
         "detail": "SR 39,692.87 € × taux 42.500% × 17/172",
         "montant": 1667.3312671892504,
@@ -117745,7 +117751,7 @@
        "montant_a_l_effet": 11754.727523436206,
        "motif": "sortie",
        "regimes": [
-        "fonction_publique_etat"
+        "pension_militaire"
        ]
       },
       {
@@ -117767,7 +117773,7 @@
        "detail": "SR 24,489.02 € × taux 75.000% × 96/150 ; servie depuis le 1er janvier 2000, 11,754.73 € à cette date, 16,831.07 € au départ",
        "montant": 16831.068810686917,
        "montant_a_l_effet": 11754.727523436206,
-       "regime": "fonction_publique_etat"
+       "regime": "pension_militaire"
       },
       {
        "date_effet": "2026-02-01",

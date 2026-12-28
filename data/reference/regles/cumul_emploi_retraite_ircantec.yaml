@@ -172,10 +172,10 @@ approximations:
 - version: [l_161_22_2004]
   ecart: >-
     l'allocation suit la règle que le modèle applique à la pension de base du salarié : le
-    plafond compare le revenu à toutes les pensions servies, et, depuis avril 2017, elle perd
-    le dépassement entier, comme chaque pension de base ; aucune instruction ni aucun exemple
-    de l'Ircantec, de 2004 à 2020, ne dit si elle l'imputait plutôt une fois, ou d'abord sur
-    la base
+    plafond compare le revenu aux pensions que L. 161-22 nomme, et, depuis avril 2017, elle
+    perd le dépassement entier, comme chaque pension de base ; aucune instruction ni aucun
+    exemple de l'Ircantec, de 2004 à 2020, ne dit si elle l'imputait plutôt une fois, ou
+    d'abord sur la base
   effet: non mesuré
 - version: [sans_le_troisieme_alinea_2020]
   ecart: >-

@@ -46,11 +46,13 @@ import { AssietteTva } from "./tva.js";
 import { chargerFrontiere } from "./frontiere.js";
 import {
   AGIRC_ARRCO as AGIRC_ARRCO_DU_CUMUL, COMPLEMENTAIRES_DES_INDEPENDANTS,
-  COMPLEMENTAIRES_DES_LIBERAUX, PRIORITE as PRIORITE_DU_CUMUL,
+  COMPLEMENTAIRES_DES_LIBERAUX, FONCTION_PUBLIQUE as FONCTION_PUBLIQUE_DU_CUMUL,
+  MARINS_2004, MARINS_2027, PRIORITE as PRIORITE_DU_CUMUL, compteAuPlafondDuSalarie,
+  groupeDeLaPension,
 } from "./droit/cumul.js";
 import { partsDeLaMajoration, periodeDeLiquidation } from "./droit/commun.js";
 import { supposeAuxAteliers } from "./droit/compter.js";
-import { coordonner } from "./droit/coordonner.js";
+import { coordonner, pensionDuMilitaireDevenuCivil } from "./droit/coordonner.js";
 import { premiereOuverture } from "./droit/departs.js";
 import { pereDUnRegimeSpecial } from "./droit/ouvrir.js";
 import { FICHE_DE_L_AGE_D_AFFILIATION } from "./droit/preparer.js";
@@ -1165,7 +1167,7 @@ export function formulaire(saisie, contexte, comparaison = null) {
   ${basculeMontants(saisie, echelle, tauxPension)}
   ${mentionConversion(saisie, echelle)}
   ${conjointFormulaire(saisie, contexte)}
-  ${apresLeDepartFormulaire(saisie, contexte, affiliations, echelle)}
+  ${apresLeDepartFormulaire(saisie, contexte, affiliations, echelle, comparaison)}
   ${invaliditeFormulaire(saisie)}
   ${etrangerFormulaire(saisie, contexte)}
   ${assimileesFormulaire(saisie)}
@@ -1400,7 +1402,7 @@ function regimesDeBaseSaisis(saisie, affiliations, catalogue) {
  * revenu et son employeur, fait le cumul emploi-retraite et ses droits. Les
  * dates s'écrivent comme celle du départ.
  */
-function apresLeDepartFormulaire(saisie, contexte, affiliations, echelle) {
+function apresLeDepartFormulaire(saisie, contexte, affiliations, echelle, comparaison) {
   const date = (age) => (age === null ? "" : saisie.jourDe(age, true));
   const bornes = {
     min: saisie.jourDe(AGE_DEBUT_MINIMAL, true),
@@ -1422,7 +1424,7 @@ function apresLeDepartFormulaire(saisie, contexte, affiliations, echelle) {
       "en % d'un temps plein", "number", { min: "1", max: "99", step: "1" },
       "De 40 à 80 % depuis décembre 2014, de 50 à 90 % pour un fonctionnaire ; "
       + "80 % au plus avant."),
-    ...datesDesPensions(saisie, contexte, affiliations),
+    ...datesDesPensions(saisie, contexte, affiliations, comparaison),
     g.champDate("emploi_retraite", "Activité après le départ, depuis",
       date(saisie.emploi_retraite), "facultatif", "", bornes,
       "Le cumul emploi-retraite : pendant qu'elle dure, votre pension est servie "
@@ -1717,11 +1719,20 @@ function assimileesFormulaire(saisie) {
  * elle en compte plusieurs, et chaque régime dont l'adresse dit déjà la date.
  * Vide, la date est présumée (`depart_de_chaque_regime`) ; une date plus
  * tardive la remplace, une plus précoce ne l'avance pas (`droit/departs.js`).
+ * La pension militaire que le calcul sert à part a son champ, à côté de celui de
+ * la pension civile de l'État, ou à sa place quand l'État n'en sert pas.
  */
-function datesDesPensions(saisie, contexte, affiliations) {
+function datesDesPensions(saisie, contexte, affiliations, comparaison) {
   const catalogue = contexte.simulateur().catalogue;
-  const declarees = new Map(saisie.demandes);
-  const codes = regimesDeBaseSaisis(saisie, affiliations, catalogue);
+  const servis = new Set(
+    (comparaison?.actuel.pensions_par_regime ?? []).map(({ regime }) => regime));
+  const codes = regimesDeBaseSaisis(saisie, affiliations, catalogue).flatMap((code) => {
+    const aPart = [...servis].filter((servi) => servi !== code
+      && regimeQuiSert(catalogue, servi) === code);
+    return aPart.length === 0 || servis.has(code) ? [...aPart, code] : aPart;
+  });
+  const declarees = new Map(saisie.demandes.map(([code, date]) => [codes.includes(code) ? code
+    : codes.find((autre) => regimeQuiSert(catalogue, autre) === code) ?? code, date]));
   const aDater = codes.length > 1 ? [...codes] : [];
   for (const code of declarees.keys()) {
     if (!aDater.includes(code)) aDater.push(code);
@@ -4285,12 +4296,19 @@ function caisseDuRegime(code, inventaire, gestionnaires) {
   return noms.join(" et ");
 }
 
+/** Le régime qui sert cette pension : l'État, pour la militaire (`pension-militaire.js`). */
+function regimeQuiSert(catalogue, code) {
+  return (catalogue.contient(code) && catalogue.obtenir(code).tire_de) || code;
+}
+
 /**
  * Le régime d'aujourd'hui qui répond d'un régime du résultat, et sa fiche
  * (action 196, 23 décembre 2026) : lui-même quand il a une fiche, sinon le
  * premier de sa chaîne de repreneurs (`integre_dans`) qui en a une — la
  * Cancava mène au régime général par le RSI. Le résultat du simulateur nomme
- * chaque régime par là, et y range les anciens sous celui qui les a repris.
+ * chaque régime par là, et y range les anciens sous celui qui les a repris. La
+ * pension militaire que l'État sert à part de la civile a sa ligne, avant la
+ * sienne, et la fiche du même régime (`regimeQuiSert`).
  */
 function fichesDesRegimes(contexte) {
   const { inventaire = [], gestionnaires = {}, bulles_des_caisses: textes = {} } = contexte.paquet;
@@ -4298,6 +4316,7 @@ function fichesDesRegimes(contexte) {
   const idents = new Map(Object.entries(textes).map(([ident, t]) => [t.regime, ident]));
   const catalogue = contexte.simulateur().catalogue;
   const rangs = new Map([...catalogue].map((regime, rang) => [regime.code, rang]));
+  const rangDe = (code) => rangs.get(code) ?? rangs.get(regimeQuiSert(catalogue, code)) - 0.5;
   const dAujourdhui = (code) => {
     let courant = code;
     for (let garde = 0; garde <= lignes.size && courant; garde += 1) {
@@ -4307,9 +4326,10 @@ function fichesDesRegimes(contexte) {
     return code;
   };
   const nom = (code) => echapper(catalogue.contient(code) ? catalogue.obtenir(code).nom : code);
+  const ficheDe = (chef) => idents.get(regimeQuiSert(catalogue, chef));
   /** Le nom de sa bulle, le plus court : « SNCF », « Libéraux ». */
   const court = (code) => {
-    const texte = textes[idents.get(dAujourdhui(code))];
+    const texte = textes[ficheDe(dAujourdhui(code))];
     return texte ? echapper(texte.court) : nom(code);
   };
   /**
@@ -4319,10 +4339,11 @@ function fichesDesRegimes(contexte) {
    */
   const lie = (code, parts = [code]) => {
     const chef = dAujourdhui(code);
-    const ident = idents.get(chef);
+    const ident = ficheDe(chef);
     if (!ident) return nom(code);
     const texte = textes[ident];
-    const caisse = texte.gerePar || caisseDuRegime(chef, inventaire, gestionnaires);
+    const caisse = texte.gerePar
+      || caisseDuRegime(regimeQuiSert(catalogue, chef), inventaire, gestionnaires);
     // Le nom porte souvent le sigle de sa caisse : on ne le dit pas deux fois.
     const sansArticle = echapper(caisse.replace(/^(la|le|les|fédération) /i, ""));
     const suite = chef !== code ? `repris par : ${echapper(texte.court)}`
@@ -4339,7 +4360,7 @@ function fichesDesRegimes(contexte) {
    */
   const ranger = (codes, vaut = () => true) => {
     const groupes = new Map();
-    for (const code of [...codes].sort((a, b) => rangs.get(a) - rangs.get(b))) {
+    for (const code of [...codes].sort((a, b) => rangDe(a) - rangDe(b))) {
       const chef = dAujourdhui(code);
       groupes.set(chef, [...(groupes.get(chef) ?? []), code]);
     }
@@ -5500,6 +5521,24 @@ function sansPensionDeSonRegime(contexte, { carriere, actuel }) {
 }
 
 /**
+ * Le militaire pensionné devenu agent public (action 193) : ce que le calcul suppose du choix que
+ * l'article L. 77 du code des pensions lui laisse, garder sa pension ou y renoncer pour une seule.
+ */
+function choixDuMilitaire(contexte, { carriere }) {
+  const pension = pensionDuMilitaireDevenuCivil(contexte.simulateur().scenarioActuel, carriere);
+  if (pension === null) return "";
+  return `<div class="note"><strong>Militaire puis agent public : ${pension.avantLAgeLegal
+    ? "vous gardez votre pension militaire.</strong> Le calcul compte donc deux pensions. La loi "
+      + "laisse trois mois, après l'entrée dans la fonction publique civile, pour renoncer par "
+      + "écrit à la première, ou jusqu'à son premier versement s'il vient plus tard : les années "
+      + "d'armée comptent alors dans la seconde. Si vous l'avez fait, votre montant est différent, "
+      + "plus haut ou plus bas."
+    : "une seule pension.</strong> L'armée vous en doit une aussi, mais à l'âge légal seulement. "
+      + "Le calcul suppose que vous y renoncez, ce qui se peut tant qu'elle n'est pas servie : vos "
+      + "années d'armée comptent alors dans votre pension civile."}</div>`;
+}
+
+/**
  * L'agent admis avant dix-huit ans à la SNCF ou à la RATP, qui ne l'affiliaient qu'à cet âge
  * (action 193, `FICHE_DE_L_AGE_D_AFFILIATION`) : où vont ses premières années.
  */
@@ -5914,25 +5953,53 @@ function moisDuCumul(debut, fin) {
 }
 
 /**
- * Les règles du fonctionnaire qui plafonnent au tiers de la pension et à la
- * moitié du minimum garanti, par le début de leur nom : celles de 2004 à 2015,
- * et celle de 2027, qui n'y soumet plus que la pension militaire.
+ * Les règles qui plafonnent au tiers de la pension et à la moitié du minimum
+ * garanti, par le début de leur nom : celles du fonctionnaire de 2004 à 2015,
+ * celle de 2027, qui n'y soumet plus que la pension militaire, et celles du marin.
  */
-const AU_TIERS_DE_LA_PENSION = ["tiers", "cumul_integral", "tout_employeur", "regles_communes"];
+const AU_TIERS_DE_LA_PENSION = ["tiers", "cumul_integral", "tout_employeur", "regles_communes",
+  MARINS_2004, MARINS_2027];
+
+/** De qui est la pension que le plafond du salarié ne compte pas, par groupe du cumul. */
+const HORS_DU_PLAFOND_DU_SALARIE = {
+  fonction_publique: "de la fonction publique", independants: "des artisans et commerçants",
+  liberaux: "des professions libérales", avocats: "des avocats",
+  exploitants: "des exploitants agricoles", outre_mer: "de votre régime d'outre-mer",
+};
+
+const REGIMES_HORS_DU_PLAFOND = {
+  marins: "des marins", cavimac: "des cultes", assemblees_parlementaires: "des parlementaires",
+  senateurs: "des parlementaires", cese_membres: "du Conseil économique et social",
+};
+
+/** De qui sont, parmi `bases`, les pensions que le plafond du salarié ne compte pas. */
+function horsDuPlafondDuSalarie(catalogue, bases) {
+  return [...new Set(bases.filter((p) => !compteAuPlafondDuSalarie({ catalogue }, p.regime))
+    .map((p) => REGIMES_HORS_DU_PLAFOND[p.regime]
+      ?? HORS_DU_PLAFOND_DU_SALARIE[groupeDeLaPension({ catalogue }, p.regime)])
+    .filter(Boolean))];
+}
 
 /**
- * Ce que le droit fait de la pension de base pendant une période du cumul
- * (`droit/cumul.js`), dit au lecteur : une proposition, sans majuscule ni
+ * Ce que le droit fait des pensions de base `famille` pendant une période du
+ * cumul (`droit/cumul.js`), dit au lecteur : une proposition, sans majuscule ni
  * point.
  */
-function sortDeLaBase(base, periode, groupe) {
+function sortDeLaBase(famille, periode, groupe) {
+  const { base } = famille;
   const plafond = base.plafond === null ? "" : `${g.euros(base.plafond)} par mois en `
     + `${periode.debut.annee}`;
-  const perte = periode.mois > 0 ? g.euros(periode.perteBase / periode.mois) : "";
+  const perte = periode.mois > 0 ? g.euros(famille.perte / periode.mois) : "";
+  // Le plafond du salarié ne compare aux revenus que les pensions de ses régimes.
+  const comptees = periode.horsDuPlafond.length === 0 ? "vos pensions"
+    : `vos pensions, hors ${periode.horsDuPlafond.map((qui) => `celle ${qui}`).join(" et ")},`;
   switch (`${base.statut}/${base.motif}`) {
     case "integral/taux_plein":
       return "vous avez liquidé toutes vos pensions et atteint le taux plein : le cumul "
         + "est intégral, votre pension est servie entière";
+    case "integral/pension_proportionnelle":
+      return "votre pension de marin rémunère moins de vingt-cinq ans de services : elle se "
+        + "cumule entièrement, même avec les revenus d'un employeur public";
     case "integral/age_du_taux_plein":
       return "passé l'âge du taux plein automatique, votre pension se cumule entièrement";
     case "libre/avant_1983":
@@ -5950,8 +6017,8 @@ function sortDeLaBase(base, periode, groupe) {
       return "votre activité ne relève pas du régime qui vous sert votre pension de "
         + "base : chaque régime ne réduit que ses pensions, et la vôtre est servie entière";
     case "libre/employeur_prive":
-      return "votre pension de fonctionnaire ne se réduit que des revenus d'un employeur "
-        + "public : elle vous est servie entière";
+      return `votre pension de ${base.regime === "marins" ? "marin" : "fonctionnaire"} ne se `
+        + "réduit que des revenus d'un employeur public : elle vous est servie entière";
     case "libre/limite_d_age":
       return "passé la limite d'âge de votre emploi, votre pension de fonctionnaire se "
         + "cumule librement";
@@ -5967,7 +6034,7 @@ function sortDeLaBase(base, periode, groupe) {
           + `garanti, ${plafond} : votre pension est servie entière`;
       }
       return groupe === "salaries"
-        ? `vos revenus et vos pensions restent sous le plafond, ${plafond} : votre pension `
+        ? `vos revenus et ${comptees} restent sous le plafond, ${plafond} : votre pension `
           + "est servie entière"
         : `vos revenus restent sous le seuil de votre régime, ${plafond} : votre pension `
           + "est servie entière";
@@ -5996,12 +6063,15 @@ function sortDeLaBase(base, periode, groupe) {
     case "non_due/dernier_employeur":
       return "avant 2004, le service de la pension supposait la rupture avec le dernier "
         + "employeur : tant que vous y travaillez, elle ne vous est pas servie";
+    case "non_due/navigation":
+      return "naviguer de nouveau suspend votre pension de marin jusqu'à cinquante-cinq ans : "
+        + "elle ne vous est pas servie";
     case "non_due/meme_entreprise":
       return "avant 2004, la pension de l'artisan ou du commerçant était suspendue quand "
         + "il reprenait l'entreprise qu'il exploitait";
     case "suspendue/depassement":
       return groupe === "salaries"
-        ? `vos revenus et vos pensions dépassent le plafond, ${plafond} : votre pension est `
+        ? `vos revenus et ${comptees} dépassent le plafond, ${plafond} : votre pension est `
           + "suspendue"
         : `vos revenus dépassent le seuil de votre régime, ${plafond} : votre pension est `
           + "suspendue";
@@ -6012,8 +6082,9 @@ function sortDeLaBase(base, periode, groupe) {
           + "mois en moyenne";
       }
       return groupe === "salaries"
-        ? `vos revenus et vos pensions dépassent le plafond, ${plafond} : chaque pension de `
-          + `base est réduite du dépassement, ${perte} par mois en moyenne`
+        ? `vos revenus et ${comptees} dépassent le plafond, ${plafond} : chaque pension de `
+          + `base ${periode.horsDuPlafond.length === 0 ? "" : "qui y compte "}est réduite du `
+          + `dépassement, ${perte} par mois en moyenne`
         : `vos revenus dépassent le seuil de votre régime, ${plafond} : votre pension est `
           + `réduite du dépassement, ${perte} par mois en moyenne`;
     case "reduite/remuneration":
@@ -6027,12 +6098,48 @@ function sortDeLaBase(base, periode, groupe) {
         + "réduite de la moitié de ce qui dépasse un seuil qu'aucun décret n'a encore fixé : "
         + "le modèle la sert entière";
     case "non_calcule/militaire":
-      return "le modèle ne calcule pas encore le cumul d'une pension militaire d'avant "
-        + "2004 avec un emploi public : votre pension est servie entière";
+      return "le modèle ne calcule pas le cumul d'une pension militaire et d'un emploi "
+        + "public d'avant 2004 : votre pension est servie entière";
     default:
       return "le modèle n'a pas encore lu la règle de cumul de votre régime pour cette "
         + "activité : votre pension est servie entière";
   }
+}
+
+/** Les pensions de base qui ont leur propre règle de cumul, et ce qui les nomme déjà. */
+const REGLES_PROPRES = [
+  { regimes: FONCTION_PUBLIQUE_DU_CUMUL, pension: "de la fonction publique",
+    nommee: /pension (de fonctionnaire|militaire)/ },
+  { regimes: new Set(["marins"]), pension: "de marin", nommee: /pension de marin/ },
+];
+
+/** Les pensions de base `bases`, une liste par règle : les propres, puis celle des autres. */
+function parRegleDuCumul(bases) {
+  const autres = bases.filter((p) => !REGLES_PROPRES.some(({ regimes }) => regimes.has(p.regime)));
+  return [...REGLES_PROPRES.map(({ regimes }) => bases.filter((p) => regimes.has(p.regime))),
+    autres].filter((pensions) => pensions.length > 0);
+}
+
+/**
+ * Ce que le droit fait des pensions de base d'une période : une proposition, ou une par règle
+ * quand les pensions n'ont pas le même sort.
+ */
+function sortDesBases(catalogue, periode, groupe) {
+  const sorts = periode.familles.map((famille) => sortDeLaBase(famille, periode, groupe));
+  if (new Set(sorts).size === 1) return sorts[0];
+  // Le cumul intégral vaut pour toutes les pensions : il se dit une fois.
+  const integrale = periode.familles.findIndex(({ base }) => base.statut === "integral");
+  if (integrale >= 0 && periode.familles.every(({ perte }) => perte === 0)) {
+    return sorts[integrale];
+  }
+  return periode.familles.map(({ base }, rang) => {
+    const propre = REGLES_PROPRES.find(({ regimes }) => regimes.has(base.regime));
+    if (propre?.nommee.test(sorts[rang])) return sorts[rang];
+    if (propre !== undefined) return `pour votre pension ${propre.pension}, ${sorts[rang]}`;
+    return base.motif === "autre_regime"
+      ? "votre activité ne réduit pas vos autres pensions de base"
+      : `${aupresDe(catalogue, base.regime)}, ${sorts[rang]}`;
+  }).join(" ; ");
 }
 
 /** Ce que le droit fait de la retraite complémentaire Agirc-Arrco, s'il en fait
@@ -6203,7 +6310,7 @@ function droitsDuCumul(contexte, droits) {
       const ecrete = p.plafond !== null && p.brute > p.plafond
         ? `, écrêtée à 5 % du plafond de la sécurité sociale, ${g.euros(p.plafond)}` : "";
       return `une nouvelle pension de ${g.euros(p.montant)} par an ${ou} — `
-        + `${p.trimestres} trimestres, au taux plein${ecrete} —`;
+        + `${p.trimestres} trimestre${p.trimestres > 1 ? "s" : ""}, au taux plein${ecrete} —`;
     });
     // Sous quarante points, un versement unique remplace la pension du RCI
     // (article 39 de son règlement).
@@ -6235,12 +6342,12 @@ function droitsDuCumul(contexte, droits) {
   const nouveaux = [...(droits.regimes_nouveaux ?? [])]
     .sort((a, b) => Number(deBase(b)) - Number(deBase(a)));
   if (nouveaux.length > 0) {
-    const parts = nouveaux.map((p) => `${g.euros(p.montant)} ${aupresDe(catalogue, p.regime)}`);
+    const parts = nouveaux.map((p) => (p.capital === null ? `${g.euros(p.montant)} par an `
+      : `${g.euros(p.capital)} en une seule fois `) + aupresDe(catalogue, p.regime));
     const liste = parts.length < 2 ? parts.join("")
       : `${parts.slice(0, -1).join(", ")} et ${parts[parts.length - 1]}`;
     phrases.push(`Ces droits vous servent, à partir du 1<sup>er</sup> `
-      + `${echapper(String(nouveaux[0].date_effet))}, ${liste} par an, en euros de cette `
-      + "année-là.");
+      + `${echapper(String(nouveaux[0].date_effet))}, ${liste}, en euros de cette année-là.`);
   }
   if (droits.non_calcules.length > 0) {
     const noms = droits.non_calcules.map((code) => echapper(
@@ -6259,43 +6366,45 @@ function droitsDuCumul(contexte, droits) {
 function cumulEmploiRetraite(contexte, comparaison) {
   const cumul = comparaison.actuel.cumul;
   if (!cumul) return "";
-  const affiliations = contexte.simulateur().affiliations;
+  const { affiliations, catalogue } = contexte.simulateur();
   const periodes = [];
   // Les mois de chaque année où la base est suspendue.
   const suspendus = new Map();
   for (const tranche of cumul.tranches) {
+    const perte = (pensions) => pensions.reduce((somme, p) => somme + p.reduction, 0.0)
+      * tranche.mois;
     const bases = tranche.par_regime.filter((p) => !AGIRC_ARRCO_DU_CUMUL.has(p.regime)
       && !COMPLEMENTAIRES_A_PART.has(p.regime));
+    // La fonction publique et les marins ont leur règle, les autres bases la leur.
+    const familles = parRegleDuCumul(bases)
+      .map((pensions) => ({ base: laPlusToucheeDuCumul(pensions), perte: perte(pensions) }));
     const aPart = tranche.par_regime.filter((p) => COMPLEMENTAIRES_A_PART.has(p.regime));
-    const base = laPlusToucheeDuCumul(bases);
     const complementaireAPart = laPlusToucheeDuCumul(aPart);
     const complementaire = laPlusToucheeDuCumul(
       tranche.par_regime.filter((p) => AGIRC_ARRCO_DU_CUMUL.has(p.regime)));
-    const perte = (pensions) => pensions.reduce((somme, p) => somme + p.reduction, 0.0)
-      * tranche.mois;
     const annee = tranche.debut.annee;
-    if (base?.statut === "suspendue") {
+    if (familles.some(({ base }) => base.statut === "suspendue")) {
       suspendus.set(annee, (suspendus.get(annee) ?? 0) + tranche.mois);
     }
     // Les mois hors de la suspension se disent par année : chacune a les siens.
-    const cle = [base?.statut, base?.motif, complementaireAPart?.statut,
-      complementaireAPart?.motif, complementaire?.statut,
-      base?.motif === "hors_des_mois_suspendus" ? annee : ""].join("/");
+    const cle = [...familles.flatMap(({ base }) => [base.regime, base.statut, base.motif,
+      base.motif === "hors_des_mois_suspendus" ? annee : ""]), complementaireAPart?.statut,
+    complementaireAPart?.motif, complementaire?.statut].join("/");
     const derniere = periodes[periodes.length - 1];
     if (derniere !== undefined && derniere.cle === cle) {
       derniere.fin = tranche.fin;
       derniere.mois += tranche.mois;
-      derniere.perteBase += perte(bases);
+      familles.forEach((famille, rang) => { derniere.familles[rang].perte += famille.perte; });
       derniere.perteComplementaire += perte(aPart);
       continue;
     }
     periodes.push({ cle, debut: tranche.debut, fin: tranche.fin, mois: tranche.mois,
-      perteBase: perte(bases), perteComplementaire: perte(aPart), base,
-      complementaireAPart, complementaire });
+      familles, perteComplementaire: perte(aPart), complementaireAPart, complementaire,
+      horsDuPlafond: horsDuPlafondDuSalarie(catalogue, bases) });
   }
   for (const periode of periodes) periode.suspendus = suspendus.get(periode.debut.annee) ?? 0;
-  const retenues = periodes.filter((periode) => periode.base !== null);
-  const sorts = retenues.map((periode) => sortDeLaBase(periode.base, periode, cumul.groupe)
+  const retenues = periodes.filter((periode) => periode.familles.length > 0);
+  const sorts = retenues.map((periode) => sortDesBases(catalogue, periode, cumul.groupe)
     + sortDeLaComplementaireAPart(periode.complementaireAPart, periode)
     + sortDeLaComplementaire(periode.complementaire));
   // Une seule période : une phrase ; plusieurs : une par période, datée.
@@ -7302,6 +7411,7 @@ ${revenuDeduit(contexte, comparaison, saisie, montants)}
   ${capitalisation}
   ${minimum}
   ${ouverture}${hypothesesDesRegimesSpeciaux(contexte, saisie, comparaison, carriereQuiOuvre)}\
+${choixDuMilitaire(contexte, comparaison)}\
 ${avantSonAffiliation(contexte, comparaison)}\
 ${sansPensionDeSonRegime(contexte, comparaison)}\
 ${chomageSansRegime(contexte, comparaison)}\
@@ -10075,7 +10185,9 @@ function parOrigine(contexte, comparaison) {
     && catalogue.obtenir(code).hors_repartition;
 
   for (const pension of actuel.pensions_par_regime) {
-    if (!provisionne(pension.regime)) porter(pension.regime, 0, pension.montant);
+    if (!provisionne(pension.regime)) {
+      porter(regimeQuiSert(catalogue, pension.regime), 0, pension.montant);
+    }
   }
   const avantages = [];
   for (const avantage of actuel.avantages_appliques) {

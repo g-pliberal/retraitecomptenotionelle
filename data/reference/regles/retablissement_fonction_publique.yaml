@@ -149,9 +149,7 @@ code:
     durée qu'elle exige, quinze ans pour qui est radié avant 2011, deux depuis, le militaire
     à son premier engagement (`ServicesOuvrantPension.annees`). Sans elle, et radié après le
     28 janvier 1950 (`RETABLISSEMENT_DEPUIS`), chacune de ses années reçoit son dernier
-    traitement, hors primes (`revenu_retabli`), et de même celles de l'emploi civil de moins
-    d'un an que l'ancien militaire a repris à l'État (`emploiCivilDuMilitaire`), à moins
-    qu'il ne passe ensuite à la CNRACL ou au FSPOEIE, et celles de l'armée qui n'ouvrent
+    traitement, hors primes (`revenu_retabli`), et de même celles de l'armée qui n'ouvrent
     rien à l'ancien fonctionnaire pensionné (`armeeSansPension`) : `regimes_de` la route où
     va le contractuel du public, le régime général et l'Ircantec ou ses devancières, les
     assurances sociales du salarié avant 1945 (`STATUTS_DU_RETABLISSEMENT`), et lui garde le
@@ -159,12 +157,10 @@ code:
     `acquerir` valide à l'Ircantec celui de l'année.
   javascript: >-
     moteur/js/droit/coordonner.js : retablir, retablirEnDetail, retablirSeul,
-    emploiCivilDuMilitaire, armeeSansPension, droitAPension,
-    dansLesCadres, regimesDe, REGIMES_RETABLIS, RETABLISSEMENT_DEPUIS,
-    STATUTS_DU_RETABLISSEMENT ;
-    moteur/js/regimes.js : ServicesOuvrantPension, ServicesOuvrantPension.annees ;
-    moteur/js/droit/liquider.js : assietteDeReference ; moteur/js/droit/acquerir.js :
-    acquerir
+    armeeSansPension, droitAPension, dansLesCadres, regimesDe, REGIMES_RETABLIS,
+    RETABLISSEMENT_DEPUIS, STATUTS_DU_RETABLISSEMENT ; moteur/js/regimes.js :
+    ServicesOuvrantPension, ServicesOuvrantPension.annees ; moteur/js/droit/liquider.js :
+    assietteDeReference ; moteur/js/droit/acquerir.js : acquerir
   parametres: >-
     legislation/services_ouvrant_pension.csv : fonction_publique_etat, militaires,
     cnracl, fspoeie, seita, radiation_depuis, annees, annees_en_fonctions,

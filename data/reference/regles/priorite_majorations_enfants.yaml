@@ -8,6 +8,7 @@ intitule: >-
   quand le régime général accorderait plus. Sinon le régime général, prioritaire
   parmi les régimes alignés ; sans lui, le régime de la dernière affiliation et,
   entre affiliations simultanées, celui qui servirait la pension la plus élevée.
+  L'enfant né après la liquidation de la pension spéciale suit ces règles-là.
   Le droit à la bonification pour un enfant né avant 2004 vaut pour tout enfant
   jusqu'en 2003, pour l'enfant né en service de 2004 à 2010, pour l'enfant né avant
   la radiation depuis 2011 ; la majoration pour un enfant né depuis 2004 suppose
@@ -85,7 +86,7 @@ lit:
 - enfant.naissance
 - recrutement
 - radiation
-- liquidation.date_effet
+- liquidation.date_effet, celle de chaque régime quand ils n'ont pas tous la même
 - les régimes de la carrière, et la durée de services de chaque régime spécial à la
   radiation
 ecrit:
@@ -259,9 +260,9 @@ versions:
     article: R. 173-15
     en_vigueur: 2017-05-06
     citation: >-
-      « Les dispositions des deux premiers alinéas sont applicables à la majoration de
-      durée d'assurance instituée à l'article L. 351-4-2, lorsqu'elle est prévue dans les
-      régimes mentionnés aux mêmes alinéas. »
+      « Si les droits à pension statutaire ont été liquidés avant la naissance d'un ou
+      plusieurs enfants, il est fait application des règles de priorité prévues aux
+      premier et deuxième alinéas ci-dessus. »
   nee_de: LEGIARTI000024083898
   bornes:
     liquidation.date_effet: [2011-05-30, null]
@@ -271,8 +272,9 @@ versions:
       alignés, élargis aux professions libérales et aux cultes ; le régime spécial qui
       prévoit une majoration au titre de l'accouchement, de la grossesse, de l'adoption
       ou de l'éducation en priorité, s'il peut servir une pension selon ses propres
-      règles ; l'enfant handicapé au dernier régime spécial ; depuis 2015, la majoration
-      de L. 351-4-2 suit les deux premiers alinéas
+      règles, et n'a pas liquidé la sienne avant la naissance ; l'enfant handicapé au
+      dernier régime spécial ; depuis 2015, la majoration de L. 351-4-2 suit les deux
+      premiers alinéas
     conditions: >-
       enfant par enfant : le régime général est compétent « si un ou plusieurs enfants
       n'ouvrent pas droit à majoration » dans le régime spécial (circulaire Cnav 2017-01,
@@ -319,20 +321,22 @@ sources:
     sont les rédactions de l'article 16 du décret n° 75-109 et de R. 173-15, lues
     dans l'index LEGI le même jour.
   - >-
-    Aucun exemple chiffré publié n'a été trouvé. Quatre approximations sont assumées.
-    Le modèle date la radiation d'un relevé au 1er janvier qui suit la dernière année de
+    Aucun exemple chiffré publié n'a été trouvé. Quatre approximations sont assumées. Le
+    modèle date la radiation d'un relevé au 1er janvier qui suit la dernière année de
     services et fait naître les enfants aux trente ans de leur mère. Il applique à tous les
-    régimes spéciaux les conditions de la fonction publique (L. 12 bis, R. 13),
-    comme il leur applique déjà sa table. Il ne lit la règle des militaires — quinze
-    ans pour qui s'est engagé avant le 1er janvier 2014 (L. 6 ; loi n° 2014-40,
-    article 42, II) — que pour une carrière d'État seulement militaire, depuis le
-    24 septembre 2026, et date le premier engagement d'un relevé au 1er janvier de sa
-    première année. Hors du modèle : l'exception de la CRPCEN, dont la fiche ne déclare pas
-    de bonification ; la pension statutaire liquidée avant la naissance ; l'enfant
-    handicapé, qui va au dernier régime spécial. Avant 1985, R. 173-15 n'est pas
-    dans l'index, et le modèle applique la même règle. Le rétablissement au régime
-    général de qui n'a pas la durée est fait depuis le 24 septembre 2026 (`retablissement_fonction_publique`)
-    : la mère rétablie reçoit les trimestres de ses enfants du régime général.
+    régimes spéciaux les conditions de la fonction publique (L. 12 bis, R. 13), comme il
+    leur applique déjà sa table. Il lit la règle des militaires — quinze ans pour qui s'est
+    engagé avant le 1er janvier 2014 (L. 6 ; loi n° 2014-40, article 42, II) — pour la
+    pension militaire, et date le premier engagement d'un relevé au 1er janvier de sa
+    première année. À qui a deux pensions du code, la militaire et la civile (L. 77),
+    l'enfant né avant la sortie de l'armée compte dans la militaire, liquidée à cette
+    sortie, et le suivant dans la civile : aucun texte ne règle le partage entre deux
+    pensions du même code, et R. 173-15 ne laisse pas un enfant compter deux fois. Hors du
+    modèle : l'exception de la CRPCEN, dont la fiche ne déclare pas de bonification ;
+    l'enfant handicapé, qui va au dernier régime spécial. Avant 1985, R. 173-15 n'est pas dans l'index, et le modèle applique la
+    même règle. Le rétablissement au régime général de qui n'a pas la durée est fait depuis
+    le 24 septembre 2026 (`retablissement_fonction_publique`) : la mère rétablie reçoit les
+    trimestres de ses enfants du régime général.
   lectures:
   - type: legifrance
     reference: >-
@@ -413,7 +417,7 @@ textes_a_rattacher:
 code:
   javascript: >-
     moteur/js/droit/compter.js : majorationPourEnfants, droitRegimeSpecial, bonificationOuverte,
-    dernieresAnnees, choisir
+    dernieresAnnees, choisir, dateDuRegime
   parametres: >-
     legislation/services_ouvrant_pension.csv
   tests: [tests/test_priorite_enfants.py]
@@ -428,3 +432,10 @@ historique:
   6.2a et 6.2b), puis la relation mûrit avec le domaine des enfants : elle relie les
   deux fiches découpées, et ses versions sont les rédactions de 1975, 1982, 1985, 2001,
   2008 et 2011, lues dans l'index LEGI.
+- >-
+  2026-12-28 — l'enfant né après la liquidation de la pension spéciale va au régime général
+  (R. 173-15, quatrième alinéa, puis cinquième), et chaque régime lit l'enfant sous les
+  règles du mois où il a liquidé (action 193). Le modèle lisait tout au mois de la pension
+  qu'il calculait : la militaire pensionnée en 2014 et mère en 2016 avait deux trimestres
+  de l'État, et non huit du régime général ; l'enfant né avant le recrutement, que la
+  pension de l'État de 1997 compte, comptait encore au régime général en 2005.

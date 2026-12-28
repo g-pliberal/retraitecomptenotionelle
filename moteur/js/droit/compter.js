@@ -18,9 +18,13 @@ import {
 } from "../calendrier.js";
 import { moisDesStatutsJusqua, trimestresAcheves } from "../carriere.js";
 import * as chrono from "../chronologie.js";
+import {
+  PENSION_MILITAIRE, avecLesStatutsAPart, estAPart, reglePourLaPensionMilitaire,
+} from "../pension-militaire.js";
 import { fiabiliteDepuisTexte, nomFiabilite, Fiabilite } from "../serie.js";
 import {
   SANS_DATE_D_EFFET, ageLegalDeLAssure, dateDEffet, ligneCotisee, periodeDeLiquidation,
+  premierJour,
 } from "./commun.js";
 import * as coordonner from "./coordonner.js";
 import { compterLesPeriodes, familleDesRegimes } from "./etranger.js";
@@ -1660,23 +1664,54 @@ export function servicesDuCodeDe1948(moteur, durees, membres, categorieB,
 }
 
 /**
- * Ce que les emplois classés de la carrière ajoutent, une fiche après l'autre
+ * La version de cette fiche à la date d'effet, `[[fiche, version]]`, et la même, écrite pour la
+ * pension militaire que l'État sert à part, à qui en a une (`avecLaPensionMilitaireAPart`) : son
+ * cinquième du temps de service n'est pas celui de l'emploi civil. Vide quand rien n'existe.
+ */
+function regleDesEmplois(moteur, carriere, fiche, dateEffet) {
+  const version = moteur.fichesDatees.version(fiche, dateEffet);
+  if (version === null || !version.parametres.existe) {
+    return [];
+  }
+  const aPart = carriere.lignes.some(({ affiliation }) => estAPart(affiliation))
+    ? reglePourLaPensionMilitaire(version.parametres) : null;
+  return [[fiche, version],
+    ...(aPart === null ? [] : [[fiche, { ...version, parametres: aPart }]])];
+}
+
+/** Le mois où ce régime liquide : celui de la carrière, ou le sien quand il a liquidé avant. */
+function dateDuRegime(carriere, regime, date) {
+  const servie = carriere.datesDesPensions.get(regime);
+  return servie !== undefined && servie.rang < date.rang ? servie : date;
+}
+
+/**
+ * Ce que les emplois classés de la carrière ajoutent, chacun lu au mois où son régime liquide
+ * (`dateDuRegime`) : la pension servie avant celle que l'on calcule ne se refait pas sous les
+ * règles du jour, et la suivante compte la bonification que celle-là compte.
+ */
+export function trimestresDesEmplois(moteur, carriere, anneeLiquidation) {
+  const date = new DateMois(anneeLiquidation,
+    carriere.age_liquidation !== null ? carriere.dateLiquidation.mois : 1);
+  const mois = new Map([...carriere.datesDesPensions.keys()]
+    .map((regime) => dateDuRegime(carriere, regime, date)).map((quand) => [quand.rang, quand]));
+  return [...mois.set(date.rang, date).values()].flatMap((quand) => trimestresDesEmploisDuMois(
+    moteur, quand === date ? carriere : carriere.liquideeAu(quand), quand)
+    .filter(({ regime }) => dateDuRegime(carriere, regime, date).rang === quand.rang));
+}
+
+/**
+ * Les mêmes pour les régimes qui liquident ce mois-ci, une fiche après l'autre
  * (`FICHES_DES_EMPLOIS`), chacune lue à la date d'effet de la pension ; une
  * version qui borne le cumul ne garde de son effet en durée que ce que les fiches
  * qui la précèdent lui laissent. Voir `trimestres_des_emplois` du Python.
  */
-export function trimestresDesEmplois(moteur, carriere, anneeLiquidation) {
-  const mois = carriere.age_liquidation !== null ? carriere.dateLiquidation.mois : 1;
-  const dateEffet = `${String(anneeLiquidation).padStart(4, "0")}-${String(mois).padStart(2, "0")}-01`;
-  // La limite du cumul est celle d'une pension : l'ancien militaire que pensionne
-  // la CNRACL a la sienne à part (L. 77 ; décret n° 2003-1306, article 15, IV).
+function trimestresDesEmploisDuMois(moteur, carriere, date) {
+  // La limite du cumul est celle d'une pension (décret n° 2003-1306, article 15, IV).
   const reunis = coordonner.regimesInterpenetres(moteur, carriere);
   const emplois = [];
-  for (const nom of FICHES_DES_EMPLOIS) {
-    const version = moteur.fichesDatees.version(nom, dateEffet);
-    if (version === null || !version.parametres.existe) {
-      continue;
-    }
+  for (const [nom, version] of FICHES_DES_EMPLOIS.flatMap(
+    (fiche) => regleDesEmplois(moteur, carriere, fiche, premierJour(date)))) {
     let emploi = trimestresDUnEmploi(moteur, carriere, nom, version);
     if (emploi === null) {
       continue;
@@ -1746,7 +1781,7 @@ export function trimestresDUnEmploi(moteur, carriere, fiche, version, avant = In
     throw new Error(`${fiche}.${version.id} : condition inconnue, ${JSON.stringify(condition)}`);
   }
   const regime = parametres.regime;
-  const statuts = coordonner.statutsDeLaPension(moteur, regime, carriere, parametres.statuts);
+  const { statuts } = parametres;
   if (!moteur.catalogue.contient(regime)
       || !coordonner.regimesRoutes(moteur, statuts).has(regime)) {
     return null;
@@ -1951,8 +1986,7 @@ export function conditionDUnEmploi(moteur, carriere, condition, parametres, serv
     }
     if (parametres.en_fonction) {
       const borne = coordonner.borneCarriere(carriere);
-      const comptes = carriere.bornesDeService(coordonner.statutsDeLaPension(
-        moteur, parametres.regime, carriere, parametres.services_comptes), borne);
+      const comptes = carriere.bornesDeService(parametres.services_comptes, borne);
       const dansLEmploi = carriere.bornesDeService([...parametres.statuts], borne);
       if (comptes === null || dansLEmploi === null || dansLEmploi[1] < comptes[1]) {
         return null;
@@ -1975,7 +2009,7 @@ export function conditionDUnEmploi(moteur, carriere, condition, parametres, serv
       return fiabiliteDepuisTexte(parametres.fiabilite);
     }
     const borne = coordonner.borneCarriere(carriere);
-    const publiques = carriere.dureeDeService([...parametres.services_comptes], borne);
+    const publiques = carriere.dureeDeService(avecLesStatutsAPart(parametres.services_comptes), borne);
     if (servies + 1e-9 < Number(parametres.annees_dans_l_emploi)
         || publiques + 1e-9 < Number(parametres.annees_de_services)) {
       return null;
@@ -1996,7 +2030,7 @@ export function conditionDUnEmploi(moteur, carriere, condition, parametres, serv
       return fiabiliteDepuisTexte(parametres.fiabilite);
     }
     // Depuis septembre 2023, tous les services super-actifs font la durée.
-    const comptes = [...(parametres.services_comptes ?? parametres.statuts)];
+    const comptes = avecLesStatutsAPart(parametres.services_comptes ?? parametres.statuts);
     const superActives = carriere.dureeDeService(comptes, coordonner.borneCarriere(carriere));
     if (derogation === null || superActives + 1e-9 < servicesActifsRequis(
       moteur, carriere, parametres.classement, comptes, derogation.servicesRequis)) {
@@ -2031,31 +2065,6 @@ export function conditionDUnEmploi(moteur, carriere, condition, parametres, serv
 }
 
 /**
- * Trimestres dus au titre des enfants, enfant par enfant, et régime qui porte
- * ceux de chacun. Voir `majoration_pour_enfants` du Python.
- *
- * Chaque enfant compte à sa date : la version de la fiche se lit sur sa
- * naissance et sur la date d'effet de la pension, et la condition qu'elle lui
- * pose sur sa naissance ; la période qui fige la règle au jour d'un transfert
- * (`majoration_de_duree_lue_au`) lit la version de ce jour. Un enfant né à la
- * date d'effet ou après n'ouvre rien. Pour chaque enfant, un seul régime les accorde, et R. 173-15 dit lequel :
- *
- * 1. un RÉGIME SPÉCIAL, qui déclare `bonifications`, passe le premier s'il
- *    peut servir une pension à l'assurée — la durée de services qu'il exige,
- *    `ServicesOuvrantPension` — et si l'enfant y ouvre le droit
- *    (`bonificationOuverte`), même quand il accorde moins (TA Amiens, 2 juin
- *    2017). Entre deux régimes spéciaux, le dernier servi ;
- * 2. sinon la rente de la retraitée d'avant un transfert
- *    (`majoration_de_duree_avant_le_regime_general`), puis le RÉGIME
- *    GÉNÉRAL, prioritaire parmi les régimes alignés, et
- *    compétent pour l'enfant qui n'ouvre pas droit dans le régime spécial
- *    (circulaire Cnav 2017-01, fiches n° 6.2a et 6.2b) ;
- * 3. sans lui, le régime de la dernière affiliation, puis celui qui compte le
- *    plus de trimestres.
- *
- * @returns {MajorationEnfants|null}
- */
-/**
  * Les trimestres de services d'une année travaillée à `quotite` : sa durée
  * réelle, arrondie au trimestre, un demi-trimestre et plus comptant pour un
  * (L. 13), année par année. Voir `services_a_temps_partiel` du Python.
@@ -2067,12 +2076,42 @@ export function servicesATempsPartiel(trimestres, quotite) {
   return Math.floor(trimestres * quotite + 0.5);
 }
 
+/**
+ * Trimestres dus au titre des enfants, enfant par enfant, et régime qui porte
+ * ceux de chacun. Voir `majoration_pour_enfants` du Python.
+ *
+ * Chaque enfant compte à sa date : la version de la fiche se lit sur sa
+ * naissance et sur la date d'effet de la pension, celle du régime quand il a
+ * liquidé avant (`dateDuRegime`), et la condition qu'elle lui pose sur sa
+ * naissance ; la période qui fige la règle au jour d'un transfert
+ * (`majoration_de_duree_lue_au`) lit la version de ce jour. Un enfant né à la
+ * date d'effet ou après n'ouvre rien. Pour chaque enfant, un seul régime les
+ * accorde, et R. 173-15 dit lequel :
+ *
+ * 1. un RÉGIME SPÉCIAL, qui déclare `bonifications`, passe le premier s'il
+ *    peut servir une pension à l'assurée — la durée de services qu'il exige,
+ *    `ServicesOuvrantPension` — et si l'enfant y ouvre le droit
+ *    (`bonificationOuverte`), même quand il accorde moins (TA Amiens, 2 juin
+ *    2017). Entre deux régimes spéciaux, le dernier servi, sauf à l'enfant né sous
+ *    l'uniforme, qui est à la pension militaire que l'État sert à part ;
+ * 2. sinon la rente de la retraitée d'avant un transfert
+ *    (`majoration_de_duree_avant_le_regime_general`), puis le RÉGIME
+ *    GÉNÉRAL, prioritaire parmi les régimes alignés, et
+ *    compétent pour l'enfant qui n'ouvre pas droit dans le régime spécial
+ *    (circulaire Cnav 2017-01, fiches n° 6.2a et 6.2b) ;
+ * 3. sans lui, le régime de la dernière affiliation, puis celui qui compte le
+ *    plus de trimestres.
+ *
+ * @returns {MajorationEnfants|null}
+ */
 export function majorationPourEnfants(moteur, carriere, trimestresParRegime, anneeLiquidation) {
   // La date d'effet de la pension, au mois de la liquidation : l'année est
   // celle que l'appelant demande, comme pour le droit à pension.
-  const mois = carriere.age_liquidation !== null ? carriere.dateLiquidation.mois : 1;
-  const dateEffet = `${String(anneeLiquidation).padStart(4, "0")}-${String(mois).padStart(2, "0")}-01`;
-  const nes = carriere.naissancesDesEnfants.filter(([, naissance]) => naissance < dateEffet);
+  const date = new DateMois(anneeLiquidation,
+    carriere.age_liquidation !== null ? carriere.dateLiquidation.mois : 1);
+  const nesAvant = (jour) => carriere.naissancesDesEnfants.filter(([, naissance]) => (
+    naissance < jour));
+  const nes = nesAvant(premierJour(date));
   if (nes.length === 0) {
     return null;
   }
@@ -2084,7 +2123,9 @@ export function majorationPourEnfants(moteur, carriere, trimestresParRegime, ann
       continue;
     }
     const regime = moteur.catalogue.obtenir(code);
-    const periode = periodeDeLiquidation(regime, new DateMois(anneeLiquidation, mois));
+    const quand = dateDuRegime(carriere, code, date);
+    const dateEffet = premierJour(quand);
+    const periode = periodeDeLiquidation(regime, quand);
     if (periode === null) {
       continue;
     }
@@ -2104,7 +2145,7 @@ export function majorationPourEnfants(moteur, carriere, trimestresParRegime, ann
           && titreDeLaCciParis(moteur, periode, carriere, dateEffet)?.titreA === false) {
         continue;
       }
-      candidats.push([code, valides, dispositif, periode]);
+      candidats.push([code, valides, dispositif, periode, dateEffet]);
     }
   }
   // Le droit à pension de chaque régime spécial, et la dernière année de
@@ -2138,17 +2179,18 @@ export function majorationPourEnfants(moteur, carriere, trimestresParRegime, ann
     let fiabiliteEcartes = Fiabilite.CERTIFIEE;
     // Les régimes qui prennent la majoration de durée avant le régime général.
     const avantLeRegimeGeneral = new Set();
-    for (const [code, valides, dispositif, periode] of candidats) {
+    for (const [code, valides, dispositif, periode, dateEffet] of candidats) {
+      if (naissance >= dateEffet) {
+        continue;
+      }
       // LA RÈGLE DES ENFANTS FIGÉE AU TRANSFERT : la rente de la Compagnie
       // générale des eaux compte la majoration « selon la réglementation en
       // vigueur au 1er janvier 1991 » (circulaire Cnav n° 49/91, § 21), celle
       // de la CCI de Roubaix selon celle du 1er janvier 1998 (n° 34/98,
       // § 212) : la version de ce jour, l'âge des enfants à la date d'effet.
       const lueAu = periode.majoration_de_duree_lue_au ?? null;
-      const accorde = moteur.majorationsEnfants.parEnfant(
-        dispositif, carriere.sexe, naissance, lueAu ?? dateEffet, nes.map(([, jour]) => jour),
-        dateEffet,
-      );
+      const accorde = moteur.majorationsEnfants.parEnfant(dispositif, carriere.sexe, naissance,
+        lueAu ?? dateEffet, nesAvant(dateEffet).map(([, jour]) => jour), dateEffet);
       if (accorde === null) {
         continue;
       }
@@ -2185,7 +2227,10 @@ export function majorationPourEnfants(moteur, carriere, trimestresParRegime, ann
       }
     }
     if (speciaux.size > 0) {
-      enfants.push(retenir(speciaux));
+      // L'enfant né sous l'uniforme reste à la pension militaire servie à part.
+      const [, militaire] = speciaux.get(PENSION_MILITAIRE) ?? [];
+      enfants.push(militaire && naissance < droits.get(PENSION_MILITAIRE).radiation
+        ? militaire : retenir(speciaux));
       continue;
     }
     let retenue;

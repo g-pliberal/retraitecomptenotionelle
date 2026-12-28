@@ -11,6 +11,7 @@
 
 import { Carriere } from "../carriere.js";
 import * as chrono from "../chronologie.js";
+import { statutDeclare } from "../pension-militaire.js";
 import { nomFiabilite } from "../serie.js";
 import * as acquerirEtape from "./acquerir.js";
 import { dateDEffet, ligneCotisee } from "./commun.js";
@@ -402,7 +403,7 @@ class Faits {
     const statuts = new Set();
     coordination.carriere.lignes.forEach((ligne, i) => {
       if (ligne.annee === annee && coordination.regimes[i].includes(code)) {
-        statuts.add(ligne.affiliation);
+        statuts.add(statutDeclare(ligne.affiliation));
       }
     });
     const couvrent = this.periodes.filter(

@@ -8,8 +8,10 @@ intitule: >-
   traitement détenu six mois à la fin de la carrière publique et sur tous ses services. Le
   rétablissement au régime général de qui était parti sans droit est annulé quand il revient
   dans un régime interpénétré. Le militaire titulaire d'une pension militaire la garde, sauf
-  renonciation (L. 77) ; les services de celui à qui l'armée seule n'en doit pas font une
-  seule pension avec ses emplois civils.
+  renonciation (L. 77), et l'emploi public civil qu'il prend ensuite lui en ouvre une autre,
+  sur les seuls services de cet emploi ; la militaire réunit tous ceux qu'il a faits avant de
+  quitter l'armée, civils compris (L. 11, 2°). Les services de celui à qui l'armée n'en doit
+  pas, ou pas avant l'âge légal, font une seule pension avec ses emplois civils.
 regimes: [cnracl, fonction_publique_etat, fspoeie, pensions_civiles_1853]
 etat: transcrite
 etape: coordonner_les_affiliations
@@ -54,8 +56,10 @@ versions:
     en_vigueur: 1964-12-01
     lu_le: 2026-12-28
     citation: >-
-      « Les militaires retraités qui n'exercent pas la faculté de renonciation ci-dessus acquièrent
-      des droits à pension civile au titre de leur nouvel emploi. »
+      « La renonciation doit être expresse et formulée dans les trois mois de la notification aux
+      intéressés de leur remise en activité ; elle est irrévocable. [...] Les militaires retraités
+      qui n'exercent pas la faculté de renonciation ci-dessus acquièrent des droits à pension civile
+      au titre de leur nouvel emploi. »
   - id: LEGIARTI000006368184
     article: décret n° 65-773, article 6 (CNRACL)
     en_vigueur: 1985-11-19
@@ -205,22 +209,15 @@ sources:
   - >-
     Aucun exemple chiffré publié n'a été trouvé. La dernière affiliation se lit au mois ;
     quand deux régimes du groupe finissent le même, le modèle retient celui que la chaîne
-    des successions désigne. Il ne scinde pas la pension de l'État entre services civils et
-    militaires : un militaire devenu fonctionnaire civil reçoit une pension unique, comme
-    s'il avait renoncé à sa pension militaire. Acquise « au titre dudit emploi » (L. 77,
-    fiche `ouverture_pension_militaire`), elle s'ouvre, se décote et se surcote comme celle
-    d'un civil. Qui ne renonce pas a deux pensions, la militaire dès sa radiation et la
-    civile à l'âge de son emploi : les servir demande de scinder le régime de l'État. Un
-    emploi civil de l'État de moins d'un an laisse sa pension militaire, sa date et son
-    montant, à qui n'a servi l'État avec lui que sous l'uniforme ; ses mois comptent à la
-    CNRACL ou au FSPOEIE quand l'assuré y passe, et sont sinon rétablis au régime général et
-    à l'Ircantec, quand le droit leur ouvrirait une pension civile, à part. La pension
-    militaire qui compte des services civils est servie au départ déclaré, et non à la
-    sortie de l'armée. L'agent de la CNRACL ou l'ouvrier de l'État devenu militaire, et que
-    l'armée seule pensionne, garde deux pensions, ou son rétablissement, quand L. 11, 2°, et
-    L. 77 n'en font qu'une. Le rétablissement de qui n'a pas la durée minimale est fait
-    depuis le 24 septembre 2026 (`retablissement_fonction_publique`), et c'est la même
-    lecture des trois régimes ensemble qui l'annule au retour dans l'un d'eux.
+    des successions désigne. La renonciation de L. 77 n'est pas saisie : le modèle suppose
+    que le militaire pensionné garde sa pension, et lui en sert deux (approximation de
+    `ouverture_pension_militaire`) ; et que celui à qui l'armée n'en doit une qu'à l'âge
+    légal y renonce, le choix restant ouvert tant qu'elle n'est pas servie. L. 77 ramène
+    aussi à une pension unique le titulaire d'une pension civile nommé à un nouvel emploi
+    public : la saisie refuse cet emploi après une radiation pour invalidité. Le
+    rétablissement de qui n'a pas la durée minimale est fait depuis le 24 septembre 2026
+    (`retablissement_fonction_publique`), et c'est la même lecture des trois régimes
+    ensemble qui l'annule au retour dans l'un d'eux.
   lectures:
   - type: legifrance
     reference: >-
@@ -248,6 +245,16 @@ sources:
     date: 2026-09-24
     url: >-
       https://www.juris-cnracl.retraites.fr/pension-normale/les-trimestres-liquidables/regles-de-coordination-avec-les-autres-regimes
+  - type: autre
+    reference: >-
+      Service des retraites de l'État, « La double carrière » du militaire : « Dans le délai de
+      3 mois suivant sa reprise d'activité comme fonctionnaire, le militaire peut renoncer à sa
+      pension militaire de retraite au profit de l'attribution ultérieure d'une pension civile
+      unique rémunérant la totalité de sa carrière. Ce choix est irrévocable. Toutefois, dans
+      le cas d'une pension militaire de retraite à jouissance différée, le choix reste possible
+      tant que cette pension n'est pas mise en paiement »
+    date: 2026-12-28
+    url: https://retraitesdeletat.gouv.fr/actif/militaires/double-carriere
 textes_a_rattacher:
 - reference: >-
     L. 24 du code des pensions (LEGIARTI000047452804) et article 25 du décret n°
@@ -257,35 +264,35 @@ code:
   moteur: >-
     `regimes_interpenetres` dit les régimes du code des pensions qu'une carrière réunit
     (`REGIMES_CODE_DES_PENSIONS`) : les trois, ou la CNRACL et le FSPOEIE seuls quand
-    l'assuré n'a servi l'État que sous l'uniforme, ou n'y a eu avec cela qu'un emploi civil
-    de moins d'un an, et garde la pension que l'armée lui doit à sa sortie
-    (`pensionneParLArmee`, L. 77). `servicesMilitairesAPart` compte ces années dans la durée
-    qui ouvre la pension civile. Les mois de cet emploi, tenu depuis l'armée
-    (`emploiCivilDuMilitaire`), prennent le statut de celui de la CNRACL ou d'ouvrier de
-    l'État qui les suit (`avecLEmploiCivilDuMilitaire`), sédentaire ou actif comme ils
-    l'étaient (`EMPLOIS_SEDENTAIRE_ET_ACTIF`), ou sont rétablis. `groupes_de_succession` les
-    range sous une même tête (`REGIMES_INTERPENETRES_TETE`), et le régime de la dernière
-    période les liquide ensemble (`liquider_chaque_regime`) : un traitement, celui de la fin
-    de la carrière publique, et une proratisation sur tous leurs services. `droit_a_pension`
-    compte sur les trois ensemble, pensions civiles d'avant 1948 comprises, la durée qui
-    ouvre la pension : le retour dans l'un d'eux annule ainsi le rétablissement. À qui finit
-    sous l'uniforme, c'est la durée du militaire (L. 6) ; sans elle, il garde la pension que
-    sa radiation civile d'avant lui a ouverte, et l'armée seule est rétablie
-    (`armeeSansPension`). La pension de l'État n'est pas scindée entre services civils et
-    militaires.
+    l'assuré n'a servi l'État que sous l'uniforme. La pension que l'armée doit, avant l'âge
+    légal, à qui prend ensuite un emploi public civil (`pensionDuMilitaireDevenuCivil`) est
+    d'un autre régime, `pension_militaire`, que `pension-militaire.js` tire de la fiche de
+    l'État, ses règles comprises : `avecLaPensionMilitaireAPart` y met les années d'avant la
+    sortie de l'armée, civiles comprises, sous des statuts à part, et
+    `servicesDeLaPensionMilitaire` les compte dans la durée qui ouvre la pension civile.
+    `groupes_de_succession` range les régimes réunis sous une même tête
+    (`REGIMES_INTERPENETRES_TETE`), et le régime de la dernière période les liquide ensemble
+    (`liquider_chaque_regime`) : un traitement, celui de la fin de la carrière publique, et
+    une proratisation sur tous leurs services. `droit_a_pension` compte sur les trois
+    ensemble, pensions civiles d'avant 1948 comprises, la durée qui ouvre la pension : le
+    retour dans l'un d'eux annule ainsi le rétablissement. À qui finit sous l'uniforme,
+    c'est la durée du militaire (L. 6) ; sans elle, il garde la pension que sa radiation
+    civile d'avant lui a ouverte, et l'armée seule est rétablie (`armeeSansPension`).
   javascript: >-
-    moteur/js/droit/coordonner.js : regimesInterpenetres, pensionneParLArmee,
-    servicesMilitairesAPart, armeeSansPension, emploiCivilDuMilitaire,
-    avecLEmploiCivilDuMilitaire, EMPLOIS_SEDENTAIRE_ET_ACTIF, groupesDeSuccession,
-    droitAPension, REGIMES_CODE_DES_PENSIONS, REGIMES_INTERPENETRES_TETE ;
-    moteur/js/droit/liquider.js : liquiderChaqueRegime ; moteur/js/droit/ouvrir.js :
-    droitMilitaire ; moteur/js/droit/limite_age.js : regimesDeLEmploi
+    moteur/js/droit/coordonner.js : regimesInterpenetres, avecLaPensionMilitaireAPart,
+    pensionDuMilitaireDevenuCivil, servicesDeLaPension, servicesDeLaPensionMilitaire,
+    armeeSansPension, groupesDeSuccession, droitAPension, REGIMES_CODE_DES_PENSIONS,
+    REGIMES_INTERPENETRES_TETE ; moteur/js/pension-militaire.js : avecLaPensionMilitaire,
+    reglePourLaPensionMilitaire ; moteur/js/droit/liquider.js : liquiderChaqueRegime ;
+    moteur/js/droit/ouvrir.js : droitMilitaire ; moteur/js/droit/limite_age.js :
+    regimesDeLEmploi ; moteur/js/pages.js : choixDuMilitaire
   parametres: >-
     aucun : les trois régimes sont nommés dans le code (`REGIMES_CODE_DES_PENSIONS`),
     et le traitement comme la durée sont ceux de leurs fiches
   tests:
   - tests/test_interpenetration.py
   - tests/test_services_au_mois.py
+  - tests/test_departs.py, où chacune des deux pensions du militaire se demande à sa date
   - >-
     tests/test_retablissement.py, où le retour dans un régime interpénétré annule le
     rétablissement
@@ -325,3 +332,13 @@ historique:
   pensionné a la pension civile d'un emploi trop court pour l'ouvrir à lui seul. Et qui finit sous
   l'uniforme a la pension du militaire, sur tous ses services : sa durée, son âge, sans surcote ;
   sans cette durée, celle que son emploi civil lui avait ouverte.
+- >-
+  2026-12-28 — le militaire pensionné qui entre dans la fonction publique civile a deux pensions
+  (action 193). Né en janvier 1962, militaire de 1980 à 1999, puis à l'État jusqu'en janvier
+  2026 : 15 126,62 € par an de la pension militaire, servie depuis janvier 2000, et 26 252,84 €
+  de la civile, au lieu d'une pension unique de 45 504,93 €, que seule sa renonciation lui
+  donnerait. Trois ans à l'État avant dix-sept ans d'armée comptent dans la pension militaire,
+  servie dès janvier 2000 et non au départ du privé. L'engagé de 2015, sorti au bout de huit ans
+  puis agent communal, à qui l'armée ne doit rien avant l'âge légal, n'a qu'une pension, de la
+  CNRACL : 81 513,76 € par an en 2060, au lieu de 77 915,78 € en deux. Et l'emploi civil de
+  quelques mois après l'armée a sa pension, que le modèle envoyait au régime général.

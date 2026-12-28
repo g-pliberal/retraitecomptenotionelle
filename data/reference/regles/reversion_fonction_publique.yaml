@@ -846,6 +846,10 @@ historique:
   mariages (L. 45, L. 43), avec les précédents conjoints non remariés
   (ex_conjoints), et la perte de la réversion au remariage ou au concubinage notoire
   du survivant (L. 46, perte_au_remariage).
+- >-
+  2026-12-28 — la pension militaire déjà servie au jour du décès, ou ouverte ce mois-là, se
+  reverse telle qu'elle a été obtenue, à part de la pension civile (action 193) : la veuve du
+  militaire né en 1962, mort en juin 2015, a 6 410,32 € par an, et non 5 581,34 €.
 effet: >-
   Tout conjoint, ou ex-conjoint, d'un fonctionnaire de l'État ou d'un agent des
   collectivités qui décède. Le modèle la calcule pour le conjoint que la saisie

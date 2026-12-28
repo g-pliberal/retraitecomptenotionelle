@@ -421,6 +421,28 @@ def test_un_regime_sans_pension_le_dit(simulateur):
     assert (demande.retenue, demande.motif) == (None, departs.SANS_PENSION)
 
 
+@pytest.mark.parametrize("civil, code, motifs", [
+    ("fonctionnaire_etat", "pension_militaire", ["demande", "depart"]),
+    ("fonctionnaire_territorial_hospitalier", "pension_militaire", ["demande", "depart"]),
+    # Une seule pension de l'État : la dire « de l'État » la désigne encore.
+    ("fonctionnaire_territorial_hospitalier", "fonction_publique_etat", ["demande", "depart"]),
+    ("fonctionnaire_etat", "fonction_publique_etat", ["sortie", "demande"]),
+])
+def test_chacune_des_deux_pensions_du_militaire_se_demande(simulateur, civil, code, motifs):
+    """Dix-sept ans sous l'uniforme, puis la fonction publique civile : deux pensions,
+    que l'assuré peut demander l'une et l'autre plus tard, la militaire à quarante ans
+    plutôt qu'à sa sortie de l'armée, la civile un an après son départ."""
+    age = 40 if motifs[0] == "demande" else 65
+    carriere = _carriere(simulateur, [Metier("militaire", 18.0), Metier(civil, 35.0)],
+                         naissance=1965, demandes_de_pension={code: age})
+    liste, [demande] = departs.departs_et_demandes(simulateur.scenario_actuel, carriere)
+    pensions = [depart for depart in liste if depart.regimes != frozenset({"rafp"})]
+    assert [depart.motif for depart in pensions] == motifs
+    assert "pension_militaire" in pensions[0].regimes
+    assert demande.motif == departs.MOTIF_DEMANDE
+    assert demande.retenue == carriere.date_de_l_age(age)
+
+
 def test_un_seul_regime_differe_se_liquide_a_la_date_demandee(simulateur):
     """La salariée d'un seul régime qui demande sa pension deux ans après son
     départ la touche à cette date : un seul départ, qui n'est pas le déclaré,

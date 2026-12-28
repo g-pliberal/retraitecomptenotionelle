@@ -23,6 +23,7 @@
 
 import { DateMois, premierMoisDepuis } from "../calendrier.js";
 import { finDeLaLigne } from "../carriere.js";
+import { PENSION_MILITAIRE } from "../pension-militaire.js";
 import { FICHE_DE_L_AGE_LEGAL } from "../regimes.js";
 import { menerAuMois } from "../revalorisation.js";
 import {
@@ -482,12 +483,14 @@ function carriereLongueAcquise(moteur, carriere, periodes) {
 }
 
 /**
- * L'unité sert-elle une pension militaire ? Celle de l'État, quand l'assuré
- * n'y a servi que sous l'uniforme. Voir `_pension_militaire` dans le Python.
+ * L'unité sert-elle une pension militaire ? Celle que l'État sert à part à qui a
+ * pris un emploi public depuis l'armée, ou celle de qui a fini sous l'uniforme, ses
+ * services civils d'avant compris (`coordonner.droitAPension`, dont la `cle` le dit).
  */
 function pensionMilitaire(moteur, carriere, unite) {
-  return unite.has("fonction_publique_etat")
-    && !coordonner.regimesInterpenetres(moteur, carriere).has("fonction_publique_etat");
+  return ["fonction_publique_etat", PENSION_MILITAIRE].some((code) => unite.has(code)
+    && coordonner.droitAPension(moteur, code, carriere, carriere.anneeLiquidation)?.cle
+      === "militaires");
 }
 
 /**
@@ -607,13 +610,28 @@ export function departsEtDemandes(moteur, carriereSaisie) {
     ? lus : departsDe(moteur, carriereSaisie, carriere.avecLignes(lignes));
 }
 
+/**
+ * Les dates que la personne demande, par régime. La pension de l'État est la
+ * militaire quand il ne lui en sert pas d'autre : la CNRACL paie ses services civils.
+ */
+function pensionsDemandees(carriereSaisie, codes) {
+  const demandees = carriereSaisie.demandesDePension;
+  const etat = "fonction_publique_etat";
+  if (!demandees.has(etat) || demandees.has(PENSION_MILITAIRE)
+      || codes.includes(etat) || !codes.includes(PENSION_MILITAIRE)) {
+    return demandees;
+  }
+  return new Map([...demandees].map(([code, date]) => (
+    [code === etat ? PENSION_MILITAIRE : code, date])));
+}
+
 /** Les mêmes, sur la carrière saisie et ce que la coordination en fait, `carriere`. */
 function departsDe(moteur, carriereSaisie, carriere) {
   const declare = carriereSaisie.dateLiquidation;
   const unique = [new Depart(declare)];
-  const demandees = carriereSaisie.demandesDePension;
   const routes = routage(moteur, carriere);
   const codes = regimesAcquis(moteur, carriere, routes);
+  const demandees = pensionsDemandees(carriereSaisie, codes);
   const bases = basesDe(moteur, codes);
   if (bases.length === 0) {
     return [unique, examiner(demandees, new Map(), new Set(), null)];
@@ -891,9 +909,11 @@ function examiner(demandees, parRegime, unites, legal) {
 export function liquiderLesDeparts(moteur, carriere, contexte, nature = "definitive",
   liste = null, journal = null, progressive = null) {
   const lesDeparts = liste ?? departs(moteur, carriere);
+  const dates = new Map(
+    lesDeparts.flatMap(({ date, regimes }) => [...regimes].map((code) => [code, date])));
   // L'année de service national va à une seule pension, chacune lue à sa date.
-  const rangee = coordonner.rangerLeServiceNational(moteur, carriere, new Map(
-    lesDeparts.flatMap(({ date, regimes }) => [...regimes].map((code) => [code, date]))));
+  const rangee = coordonner.rangerLeServiceNational(
+    moteur, carriere.avecLesDatesDesPensions(dates), dates);
   const liquidations = [];
   for (const depart of lesDeparts) {
     const demande = new liquidation.Demande({

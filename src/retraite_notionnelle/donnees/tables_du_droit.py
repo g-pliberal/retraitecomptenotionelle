@@ -957,6 +957,7 @@ class FichesDatees:
             "sportifs_haut_niveau", "conge_supplementaire_naissance",
             "minimum_pension_sncf", "retraite_progressive",
             "cotisation_rco_agricole_2026", "decote_banque_de_france",
+            "cumul_emploi_retraite_fonction_publique", "cumul_emploi_retraite_marins",
             "droits_apres_la_premiere_pension", "seconde_pension",
             "surcote_banque_de_france", "majoration_apres_age_crpcen",
             "minimum_garanti_banque_de_france", "minimum_garanti_comedie_francaise",

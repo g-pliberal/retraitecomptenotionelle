@@ -12,9 +12,10 @@
 import { premierDuMois, premierJanvier } from "../axes.js";
 import { DateMois, MOIS_PAR_AN, trimestresCivils } from "../calendrier.js";
 import {
-  AnneeCarriere, INTERRUPTIONS_DE_RUPTURE, dureeServie, finDeLaLigne, finDeLaTranche, reunies,
+  AnneeCarriere, INTERRUPTIONS_DE_RUPTURE, dureeServie, finDeLaLigne, finDeLaTranche,
 } from "../carriere.js";
 import { moisDe } from "../chronologie.js";
+import { PENSION_MILITAIRE, estAPart, statutAPart } from "../pension-militaire.js";
 import { nomFiabilite, Fiabilite } from "../serie.js";
 import {
   SANS_DATE_D_EFFET, dateDEffet, derniereAnnee, periodeDeLiquidation, plafonneeAvantUnAge,
@@ -31,12 +32,15 @@ import * as ouvrir from "./ouvrir.js";
  */
 export const SCHEMA_VERSION = 3;
 
+/** Les trois régimes que L. 5 et L. 11 du code des pensions interpénètrent. */
+const REGIMES_INTERPENETRES = Object.freeze(["fonction_publique_etat", "cnracl", "fspoeie"]);
+
 /**
- * Les régimes que L. 13 du code des pensions et le XXIV visent : l'État, et
- * par renvoi la CNRACL et le FSPOEIE. Ce sont aussi les trois que L. 5 et
- * L. 11 interpénètrent (`regimesInterpenetres`).
+ * Les régimes que L. 13 du code des pensions et le XXIV visent : l'État, par
+ * renvoi la CNRACL et le FSPOEIE, et la pension militaire que l'État sert à part
+ * (`avecLaPensionMilitaireAPart`).
  */
-export const REGIMES_CODE_DES_PENSIONS = new Set(["fonction_publique_etat", "cnracl", "fspoeie"]);
+export const REGIMES_CODE_DES_PENSIONS = new Set([...REGIMES_INTERPENETRES, PENSION_MILITAIRE]);
 
 /**
  * Les régimes dont le statut renvoie, pour la pension, à ce même code : celui du personnel
@@ -88,7 +92,8 @@ export const REGIMES_INTERPENETRES_TETE = "regimes_interpenetres";
  * Voir `retablir` dans le Python.
  */
 export const REGIMES_RETABLIS = new Set([
-  "fonction_publique_etat", "pensions_civiles_1853", "cnracl", "fspoeie", "seita",
+  "fonction_publique_etat", PENSION_MILITAIRE, "pensions_civiles_1853", "cnracl", "fspoeie",
+  "seita",
 ]);
 /**
  * LA COORDINATION DES AUTRES RÉGIMES SPÉCIAUX : l'agent parti de la SNCF, de la RATP, des
@@ -244,39 +249,11 @@ export function regimesRoutes(moteur, statuts) {
 }
 
 /** Les statuts qui atteignent l'un de ces régimes (`regimesRoutes`), parmi `statuts`. */
-export function statutsRoutesVers(moteur, regimes, statuts = moteur.affiliations.codes) {
+export function statutsRoutesVers(moteur, regimes, statuts = moteur.affiliations.codesDuDroit) {
   return statuts.filter((statut) => {
     const routes = regimesRoutes(moteur, [statut]);
     return regimes.some((code) => routes.has(code));
   });
-}
-
-/**
- * Les régimes du code des pensions que cette carrière réunit en une pension
- * unique : les trois, sauf l'État quand l'assuré n'y a servi que sous
- * l'uniforme, ou n'y a tenu avec cela un emploi civil que moins d'un an — le
- * militaire garde sa pension militaire, et n'y renonce que par un choix exprès (L. 77).
- * Celui que l'armée seule ne pensionne pas n'a rien à garder : ses services civils et
- * militaires font une seule pension (L. 5, 2°, et L. 6, 1°).
- *
- * @returns {Set<string>}
- */
-export function regimesInterpenetres(moteur, carriere) {
-  const militaires = moteur.affiliations.categoriesMilitaires;
-  const deLEtat = (statut) => estDeLEtat(moteur, statut);
-  const publics = carriere.tranchesDeService((statut) => deLEtat(statut)
-    || [...regimesRoutes(moteur, [statut])].some((code) => REGIMES_CODE_DES_PENSIONS.has(code)))
-    .filter(({ motif }) => !motif);
-  const civils = publics.filter(({ statut }) => !Object.hasOwn(militaires, statut));
-  const civilsDeLEtat = civils.filter(({ statut }) => deLEtat(statut));
-  const mixte = civils.length > 0 && civils.length < publics.length;
-  const regimes = new Set(REGIMES_CODE_DES_PENSIONS);
-  if (civilsDeLEtat.length > 0 && (!mixte || dureeServie(civilsDeLEtat) >= 1.0 - 1e-9)) {
-    return regimes;
-  }
-  const sansLEtat = new Set(regimes);
-  sansLEtat.delete("fonction_publique_etat");
-  return mixte && !pensionneParLArmee(moteur, carriere, sansLEtat) ? regimes : sansLEtat;
 }
 
 /** Ce statut relève-t-il de l'État, ou des pensions civiles d'avant 1948 ? */
@@ -285,22 +262,80 @@ function estDeLEtat(moteur, statut) {
   return routes.has("fonction_publique_etat") || routes.has("pensions_civiles_1853");
 }
 
-/** L'armée pensionne-t-elle, à la sortie, les services que l'État a reçus jusque-là ? */
-function pensionneParLArmee(moteur, carriere, interpenetres) {
-  const civiles = new Set(civilesDepuisLArmee(moteur, carriere));
-  const jusqueLa = carriere.avecLignes(carriere.lignes.filter((ligne) => !civiles.has(ligne)));
-  return droitAPension(moteur, "fonction_publique_etat", jusqueLa, carriere.anneeLiquidation,
-    interpenetres)?.pension !== false;
+/** Relève-t-il de l'État, de la CNRACL ou du fonds des ouvriers de l'État ? */
+function estPublic(moteur, statut) {
+  const routes = regimesRoutes(moteur, [statut]);
+  return estDeLEtat(moteur, statut) || REGIMES_INTERPENETRES.some((code) => routes.has(code));
 }
 
 /**
- * Ceux de ces statuts que compte la pension de ce régime : tous, sauf les emplois civils de l'État
- * à côté desquels l'ancien militaire garde la sienne (`regimesInterpenetres`).
+ * Les régimes du code des pensions que cette carrière réunit en une pension
+ * unique : les trois, sauf l'État quand l'assuré n'y a pas servi, ou n'a servi
+ * que sous l'uniforme. La pension militaire que l'armée doit à qui prend ensuite
+ * un emploi public n'en est pas (`avecLaPensionMilitaireAPart`).
+ *
+ * @returns {Set<string>}
  */
-export function statutsDeLaPension(moteur, regime, carriere, statuts) {
-  return regime !== "fonction_publique_etat"
-    || regimesInterpenetres(moteur, carriere).has(regime) ? [...statuts]
-    : statuts.filter((statut) => Object.hasOwn(moteur.affiliations.categoriesMilitaires, statut));
+export function regimesInterpenetres(moteur, carriere) {
+  const militaires = moteur.affiliations.categoriesMilitaires;
+  const publics = carriere.tranchesDeService((statut) => estPublic(moteur, statut))
+    .filter(({ motif }) => !motif);
+  const regimes = new Set(REGIMES_INTERPENETRES);
+  if (publics.every(({ statut }) => Object.hasOwn(militaires, statut))
+      || !publics.some(({ statut }) => estDeLEtat(moteur, statut))) {
+    regimes.delete("fonction_publique_etat");
+  }
+  return regimes;
+}
+
+/**
+ * LA PENSION MILITAIRE SERVIE À PART. Le militaire que l'armée pensionne et qui prend un emploi
+ * public civil garde sa pension, et en acquiert une autre « au titre de [son] nouvel emploi »
+ * (L. 77 du code des pensions). La première réunit ses services jusqu'à sa sortie de l'armée,
+ * ceux qu'il a faits au civil avant elle compris (L. 5, L. 11) ; la seconde, ceux d'après.
+ *
+ * La carrière, les années de la première sous leurs statuts à part (`pension-militaire.js`).
+ * Telle quelle sans emploi public civil depuis l'armée ; telle quelle aussi quand l'armée ne
+ * pensionne pas, ou pas avant l'âge légal (L. 25, 5°) : les services militaires entrent alors
+ * dans la pension du dernier emploi (L. 11, 2°).
+ */
+export function avecLaPensionMilitaireAPart(moteur, carriere) {
+  const pension = pensionDuMilitaireDevenuCivil(moteur, carriere);
+  return pension?.avantLAgeLegal ? pension.aPart : carriere;
+}
+
+/**
+ * La pension que l'armée doit au militaire qu'un emploi public civil suit : la carrière, ses
+ * années sous leurs statuts à part (`aPart`), et si elle s'ouvre avant l'âge légal
+ * (`avantLAgeLegal`). `null` quand l'armée ne pensionne pas, ou qu'aucun tel emploi ne suit.
+ */
+export function pensionDuMilitaireDevenuCivil(moteur, carriere) {
+  const militaires = moteur.affiliations.categoriesMilitaires;
+  const militaire = (statut) => Object.hasOwn(militaires, statut);
+  const sortie = carriere.finDeService(militaire);
+  if (sortie === null || carriere.lignes.some(({ affiliation }) => estAPart(affiliation))) {
+    return null;
+  }
+  const civil = (statut) => !militaire(statut) && estPublic(moteur, statut);
+  if (!(carriere.finDeService(civil)?.rang > sortie.rang)) {
+    return null;
+  }
+  const ranger = (statut) => (estAPart(statut) ? statut : statutAPart(statut));
+  const entrees = Object.entries(carriere.dates_entree)
+    .filter(([statut]) => militaire(statut) || civil(statut))
+    .map(([statut, entree]) => [ranger(statut), entree]);
+  const aPart = carriere.avecLignes(carriere.lignes.map((ligne) => (
+    militaire(ligne.affiliation) || (civil(ligne.affiliation) && finDeLaLigne(ligne) < sortie.rang)
+      ? new AnneeCarriere({
+        ...ligne, affiliation: ranger(ligne.affiliation),
+        mois_des_statuts: ligne.mois_des_statuts.map(([statut, ...mois]) => [
+          ranger(statut), ...mois]),
+      }) : ligne)), { ...carriere.dates_entree, ...Object.fromEntries(entrees) });
+  const aLaSortie = rangerLeServiceNational(moteur, aPart.liquideeAu(sortie));
+  const periode = periodeDeLiquidation(moteur.catalogue.obtenir(PENSION_MILITAIRE), sortie);
+  return periode !== null
+    && droitAPension(moteur, PENSION_MILITAIRE, aLaSortie, aLaSortie.anneeLiquidation)?.pension
+    ? { aPart, avantLAgeLegal: ouvrir.droitMilitaire(moteur, periode, aLaSortie) !== null } : null;
 }
 
 /**
@@ -319,7 +354,7 @@ export function servicesDeLaPension(moteur, code, carriere,
   if (interpenetres.has(regime)) {
     regimes = new Set(interpenetres);
     cle = regime;
-  } else if (regime === "fonction_publique_etat") {
+  } else if (regime === "fonction_publique_etat" || regime === PENSION_MILITAIRE) {
     regimes = new Set([regime]);
     cle = "militaires";
   } else {
@@ -473,25 +508,21 @@ export function misEnReforme(services, enPoste, depart) {
 }
 
 /**
- * Les services militaires que ces `regimes` du code des pensions ne liquident pas, une pension les
- * rémunérant déjà (L. 11, 1°), mais qui comptent dans la constitution du droit à la pension civile
- * (L. 5, 2°) : ceux qui précèdent le `dernier` service civil.
+ * Les services que la pension militaire servie à part rémunère (`avecLaPensionMilitaireAPart`) :
+ * la pension civile que ces `regimes` doivent ensuite ne les liquide pas (L. 11, 1°), mais ils
+ * comptent dans la constitution de son droit (L. 5).
  */
-function servicesMilitairesAPart(moteur, carriere, regimes, dernier) {
-  if (!regimes.has("cnracl") || regimes.has("fonction_publique_etat")) {
-    return [];
-  }
-  const militaires = moteur.affiliations.categoriesMilitaires;
-  return carriere.tranchesDeService((statut) => Object.hasOwn(militaires, statut),
-    borneCarriere(carriere)).filter((tranche) => !tranche.motif
-      && finDeLaTranche(tranche).rang <= finDeLaTranche(dernier).rang);
+function servicesDeLaPensionMilitaire(carriere, regimes) {
+  return REGIMES_INTERPENETRES.some((code) => regimes.has(code))
+    ? carriere.tranchesDeService(estAPart, borneCarriere(carriere)).filter(({ motif }) => !motif)
+    : [];
 }
 
 /**
  * Ce régime peut-il pensionner cet agent ? `null` s'il n'y a pas servi. La
  * durée exigée se compte sur les années que le régime a effectivement
  * reçues — celles des trois régimes interpénétrés ensemble, avec les services
- * militaires qui précèdent (`servicesMilitairesAPart`) —, et se lit à la
+ * d'une pension militaire (`servicesDeLaPensionMilitaire`) —, et se lit à la
  * radiation, sauf aux IEG, où elle se lit aussi à la date d'effet de la
  * pension ; une carrière d'État seulement militaire se lit à la règle des
  * militaires (L. 6), et à son premier engagement : les deux ans de R. 4-1
@@ -608,7 +639,7 @@ function droitALaRadiation(moteur, code, carriere, anneeLiquidation, interpenetr
   }
   const servies = dureeServie(duDroit)
     + servicesSansEmploi(moteur, carriere, { regimes, cle, services: duDroit, duRegime, enPoste })
-    + dureeServie(servicesMilitairesAPart(moteur, carriere, regimes, dernier));
+    + dureeServie(servicesDeLaPensionMilitaire(carriere, regimes));
   return {
     regimes,
     cle,
@@ -956,7 +987,7 @@ export function rangerLeServiceNational(moteur, declaree, effets = new Map()) {
   }
   const militaires = moteur.affiliations.categoriesMilitaires;
   const aSaDate = (code, vue) => (effets.has(code) ? vue.liquideeAu(effets.get(code)) : vue);
-  const saisie = auxServicesDesMines(moteur, declaree);
+  const saisie = auxServicesDesMines(moteur, avecLaPensionMilitaireAPart(moteur, declaree));
   let carriere = saisie;
   saisie.lignes.forEach((ligne, rang) => {
     if (!serviceARanger(ligne) || ligne.annee > saisie.anneeLiquidation) {
@@ -1213,69 +1244,18 @@ function anneeRetablie(ligne, code, traitement, coordonne) {
   };
 }
 
-/** Les années de l'emploi civil que l'ancien militaire a tenu à l'État depuis l'armée. */
-function civilesDepuisLArmee(moteur, carriere) {
-  const militaires = moteur.affiliations.categoriesMilitaires;
-  const sortie = carriere.finDeService((statut) => Object.hasOwn(militaires, statut));
-  return sortie === null ? [] : carriere.lignes.filter((ligne) => finDeLaLigne(ligne) >= sortie.rang
-    && !Object.hasOwn(militaires, ligne.affiliation) && estDeLEtat(moteur, ligne.affiliation));
-}
-
-/** Celles que la pension militaire qu'il en garde ne compte pas (`regimesInterpenetres`). */
-function emploiCivilDuMilitaire(moteur, carriere) {
-  return regimesInterpenetres(moteur, carriere).has("fonction_publique_etat") ? []
-    : civilesDepuisLArmee(moteur, carriere);
-}
-
-/** Celles que l'ancien fonctionnaire a servies à l'armée, et que sa pension civile ne compte pas. */
+/** Les années que le fonctionnaire a servies à l'armée, et que sa pension civile ne compte pas. */
 function armeeSansPension(moteur, carriere) {
   const droit = droitAPension(moteur, "fonction_publique_etat", carriere, carriere.anneeLiquidation);
   return droit === null || droit.cle === "militaires" || !droit.pension ? []
     : armeeDepuisLeCivil(moteur, carriere, droit.regimes);
 }
 
-/** L'emploi sédentaire et l'emploi de la catégorie active de ces régimes. */
-const EMPLOIS_SEDENTAIRE_ET_ACTIF = Object.freeze({
-  cnracl: ["fonctionnaire_territorial_hospitalier", "fonctionnaire_territorial_hospitalier_actif"],
-  fspoeie: ["ouvrier_etat", "ouvrier_etat_actif"],
-});
-
-/**
- * La carrière, ces années-là au régime de l'emploi de la CNRACL ou d'ouvrier de l'État qui les
- * suit, ou à défaut les précède, dans leur classement : l'ancien militaire y acquiert « des droits
- * à pension civile au titre de [son] nouvel emploi » (L. 77 du code des pensions), et ces régimes
- * comptent les services de l'État avec les leurs. Rendue telle quelle à qui n'en a pas eu de tel.
- */
-function avecLEmploiCivilDuMilitaire(moteur, carriere) {
-  const civiles = new Set(emploiCivilDuMilitaire(moteur, carriere));
-  const regimeDe = ({ affiliation }) => Object.keys(EMPLOIS_SEDENTAIRE_ET_ACTIF)
-    .find((code) => regimesRoutes(moteur, [affiliation]).has(code));
-  const suivis = civiles.size === 0 ? []
-    : carriere.lignes.filter((ligne) => ligne.cotise && regimeDe(ligne) !== undefined);
-  if (suivis.length === 0) {
-    return carriere;
-  }
-  return carriere.avecLignes(reunies(carriere.lignes.map((ligne) => {
-    if (!civiles.has(ligne)) {
-      return ligne;
-    }
-    const suivi = suivis.find(({ annee }) => annee >= ligne.annee) ?? suivis.at(-1);
-    const [sedentaire, actif] = EMPLOIS_SEDENTAIRE_ET_ACTIF[regimeDe(suivi)];
-    const affiliation = moteur.affiliations.categorieActive(ligne.affiliation) === null
-      ? sedentaire : actif;
-    return new AnneeCarriere({
-      ...ligne, affiliation,
-      mois_des_statuts: ligne.mois_des_statuts.map(([, ...mois]) => [affiliation, ...mois]),
-    });
-  })));
-}
-
 /** Le rétablissement seul, et la coordination. Voir `_retablir` dans le Python. */
-function retablirSeul(moteur, declaree) {
-  if (declaree.age_liquidation === null || declaree.age_liquidation === undefined) {
-    return { carriere: declaree, retablissements: [] };
+function retablirSeul(moteur, carriere) {
+  if (carriere.age_liquidation === null || carriere.age_liquidation === undefined) {
+    return { carriere, retablissements: [] };
   }
-  const carriere = avecLEmploiCivilDuMilitaire(moteur, declaree);
   const anneeLiquidation = carriere.anneeLiquidation;
   const vus = new Set();
   const retablies = new Map();
@@ -1306,12 +1286,11 @@ function retablirSeul(moteur, declaree) {
       }
     }
   }
-  // Trop court pour une pension « au titre dudit emploi », celui que l'ancien militaire reprend, ou
-  // que le fonctionnaire prend sous l'uniforme, va au régime général de même (L. 65 du code des
-  // pensions, dernier alinéa).
-  const civiles = [...emploiCivilDuMilitaire(moteur, carriere), ...armeeSansPension(moteur, carriere)]
+  // Trop court pour une pension « au titre dudit emploi », celui que le fonctionnaire prend sous
+  // l'uniforme va au régime général de même (L. 65 du code des pensions, dernier alinéa).
+  const sousLUniforme = armeeSansPension(moteur, carriere)
     .filter((ligne) => ligne.annee <= anneeLiquidation && !retablies.has(ligne));
-  const derniere = civiles.findLast(({ cotise }) => cotise);
+  const derniere = sousLUniforme.findLast(({ cotise }) => cotise);
   if (derniere !== undefined
       && premierDuMois(DateMois.depuisRang(finDeLaLigne(derniere) + 1)) >= RETABLISSEMENT_DEPUIS) {
     const traitement = derniere.revenuAnnualise * (1.0 - derniere.part_primes);
@@ -1319,7 +1298,7 @@ function retablirSeul(moteur, declaree) {
       regimes: new Set(["fonction_publique_etat"]), coordonne: null,
       radiation: premierDuMois(DateMois.depuisRang(finDeLaLigne(derniere) + 1)),
     }, traitement]);
-    for (const ligne of civiles) {
+    for (const ligne of sousLUniforme) {
       const retablie = anneeRetablie(ligne, "fonction_publique_etat", traitement, null);
       if (retablie !== null) {
         retablies.set(ligne, retablie);
@@ -1450,12 +1429,27 @@ function routerLesLignes(moteur, { carriere, retablissements }) {
 }
 
 /**
- * La liquidation unique vaut-elle pour cette carrière ? La génération, et la
- * date d'effet au mois près. Voir `lura_applicable` dans le Python.
+ * La liquidation unique vaut-elle pour cette carrière ? La génération, la date d'effet au mois
+ * près, et ni retraite progressive ni retraite d'un régime aligné obtenue avant juillet 2017
+ * (circulaire Cnav 2017/27, 1.3). Depuis, qui demande l'une est « réputé » les demander toutes
+ * (L. 173-1-2) : le régime aligné abordé après une pension servie n'est pas de ce lot non plus.
  */
 export function luraApplicable(carriere) {
+  const { dateLiquidation, retraiteProgressive } = carriere;
   return carriere.generation >= LURA_PREMIERE_GENERATION
-    && carriere.dateLiquidation.rang >= LURA_DATE_EFFET;
+    && dateLiquidation.rang >= LURA_DATE_EFFET
+    && (retraiteProgressive === null || retraiteProgressive[0].rang >= LURA_DATE_EFFET)
+    && ![...carriere.datesDesPensions].some(([code, date]) => REGIMES_ALIGNES.has(code)
+      && date.rang < dateLiquidation.rang);
+}
+
+/**
+ * Ce qui distingue de sa tête de succession le régime dont `carriere` a pris la pension avant
+ * celle qu'elle demande : sa date. Cette pension a payé ses années, qui n'entrent pas dans l'autre.
+ */
+export function pensionAnterieure(carriere, code) {
+  const servie = carriere?.datesDesPensions.get(code);
+  return servie !== undefined && servie.rang < carriere.dateLiquidation.rang ? `, ${servie}` : "";
 }
 
 /**
@@ -1572,6 +1566,7 @@ export function groupesDeSuccession(moteur, codes, anneeLiquidation, finParRegim
     if (interpenetres.has(tete)) {
       tete = REGIMES_INTERPENETRES_TETE;
     }
+    tete += pensionAnterieure(carriere, code);
     if (!parTete.has(tete)) {
       parTete.set(tete, []);
     }

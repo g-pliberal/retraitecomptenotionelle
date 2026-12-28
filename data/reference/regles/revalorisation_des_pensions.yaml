@@ -40,17 +40,16 @@ sources:
   prochaine_relecture: 2027-01-31
   a_relire:
   - >-
-    Chaque 1er janvier : relancer scripts/fetch/cnav_revalorisation_pensions.py
-    et relire la circulaire de la Cnav ; surtout si une loi de financement déroge
-    à L. 161-25 — un gel ou une sous-indexation ne se verrait pas dans la série
-    des prix, et c'est ce qui a séparé, plusieurs fois depuis 2014, le montant servi
-    de ce que les prix auraient donné. Reste à lire : la péréquation des pensions
-    de l'État avant 2004 au-delà du point d'indice (tableaux d'assimilation), les
-    revalorisations des régimes spéciaux avant 2009, un texte ou une circulaire
-    du service des retraites de l'État qui dise si la revalorisation du jour du
-    départ est servie depuis 2009 comme les décrets de 2004 à 2007 la servaient,
-    et comment la tranche de 2020 a été appliquée aux pensions prenant effet le
-    1er janvier 2020 dans la fonction publique.
+    Chaque 1er janvier : relancer scripts/fetch/cnav_revalorisation_pensions.py et relire la
+    circulaire de la Cnav ; surtout si une loi de financement déroge à L. 161-25 — un gel ou
+    une sous-indexation ne se verrait pas dans la série des prix, et c'est ce qui a séparé,
+    plusieurs fois depuis 2014, le montant servi de ce que les prix auraient donné. Reste à
+    lire : la péréquation des pensions de l'État avant 2004 au-delà du point d'indice, que
+    le salaire moyen remplace avant 1960 (tableaux d'assimilation), les revalorisations des
+    régimes spéciaux avant 2009, un texte ou une circulaire du service des retraites de
+    l'État qui dise si la revalorisation du jour du départ est servie depuis 2009 comme les
+    décrets de 2004 à 2007 la servaient, et comment la tranche de 2020 a été appliquée aux
+    pensions prenant effet le 1er janvier 2020 dans la fonction publique.
   - >-
     DROIT EN PROJET, À SUIVRE JUSQU'À LA PROMULGATION : l'article 35 du projet de loi de
     financement pour 2027 (n° 3211) déroge, pour la seule année 2027, à L. 161-23-1. Le
@@ -150,33 +149,34 @@ textes_a_rattacher:
 - reference: loi n° 2022-1158, art. 9 (JORFARTI000046186749)
 code:
   moteur: >-
-    `RevalorisationsPensions` lit les coefficients des pensions servies, date par date,
-    et `generale` en fait le produit entre deux dates, celui de L. 161-23-1, les
-    dérogations de 2019 et de 2020 lues sur la retraite totale de décembre 2019
-    (`mensuel_superieur_a`, `mensuel_au_plus`) ; après la dernière parue, chaque 1er
-    janvier porte les prix projetés de l'année écoulée
-    (`RevalorisationsPensions.generalesJusqua`). `PensionServie.coefficient` revalorise
-    chaque pension, de son départ à l'échéance, par la règle de son régime : la valeur
-    de son point, publiée puis projetée, pour un régime en points qui en publie une ;
-    pour la fonction publique, la péréquation par le point d'indice jusqu'en 2003, les
-    décrets de 2004 à 2008, puis L. 161-23-1
+    `RevalorisationsPensions` lit les coefficients des pensions servies, date par date, et
+    `generale` en fait le produit entre deux dates, celui de L. 161-23-1, les dérogations de
+    2019 et de 2020 lues sur la retraite totale de décembre 2019 (`mensuel_superieur_a`,
+    `mensuel_au_plus`) ; après la dernière parue, chaque 1er janvier porte les prix projetés
+    de l'année écoulée (`RevalorisationsPensions.generalesJusqua`).
+    `PensionServie.coefficient` revalorise chaque pension, de son départ à l'échéance, par
+    la règle de son régime : la valeur de son point, publiée puis projetée, pour un régime
+    en points qui en publie une ; pour la fonction publique, la péréquation par le point
+    d'indice jusqu'en 2003, et par le salaire moyen avant 1960, où sa série commence
+    (`PensionServie._perequation`), les décrets de 2004 à 2008, puis L. 161-23-1
     (`PensionServie._fonction_publique`) ; L. 161-23-1 pour les autres, majorations
     forfaitaires de 1972 à 1982 comprises, que le texte les y rattache
     (`REGIMES_REGLE_GENERALE`) ou non. Les revalorisations que le montant du départ contient
     déjà ne s'y ajoutent plus (`departDesRevalorisations`) : des salaires portés au compte,
     celles que la colonne en vigueur leur a données ; d'une valeur que la caisse date du
-    mois, celle du jour. Au régime spécial, tout autre montant reçoit ensuite celle du jour :
-    un dernier traitement, une valeur lue à l'année, des salaires que le modèle ne revalorise
-    pas jusqu'au départ (clercs partis avant février 1977, chambre de commerce de Paris depuis
-    2006). Ailleurs, un dernier traitement ne reçoit que celles d'après le départ, et un
-    montant lu à l'année, celles d'après le 1er janvier. `faire_vivre` mène ainsi la pension
-    de départ jusqu'à l'année demandée, et `pension_aujourd_hui` sert au simulateur la pension
-    d'aujourd'hui.
+    mois, celle du jour. Au régime spécial, tout autre montant reçoit ensuite celle du jour
+    : un dernier traitement, une valeur lue à l'année, des salaires que le modèle ne
+    revalorise pas jusqu'au départ (clercs partis avant février 1977, chambre de commerce de
+    Paris depuis 2006). Ailleurs, un dernier traitement ne reçoit que celles d'après le
+    départ, et un montant lu à l'année, celles d'après le 1er janvier. `faire_vivre` mène
+    ainsi la pension de départ jusqu'à l'année demandée, et `pension_aujourd_hui` sert au
+    simulateur la pension d'aujourd'hui.
   javascript: >-
     moteur/js/revalorisation.js : RevalorisationsPensions,
     RevalorisationsPensions.generale, RevalorisationsPensions.generalesJusqua,
     PensionServie, PensionServie.coefficient,
-    PensionServie._fonctionPublique, REGIMES_REGLE_GENERALE, REGIMES_FONCTION_PUBLIQUE,
+    PensionServie._fonctionPublique, PensionServie._perequation, REGIMES_REGLE_GENERALE,
+    REGIMES_FONCTION_PUBLIQUE,
     faireVivre, pensionAujourdhui ; moteur/js/droit/liquider.js : departDesRevalorisations,
     salairesPortesAuCompte
   parametres: >-

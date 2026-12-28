@@ -154,10 +154,10 @@ sources:
     date: 2018-10-01
 code:
   javascript: >-
-    moteur/js/primes.js : PrimesSoumises ; moteur/js/droit/primes.js : primeDeLaPension
-    ; moteur/js/droit/coordonner.js : statutsDeLaPension ;
-    moteur/js/droit/liquider.js : liquiderChaqueRegime ; moteur/js/compte.js :
-    ConstructeurCompte._cotisationLigne ; moteur/js/remuneration.js : blocDroitEnVigueur
+    moteur/js/primes.js : PrimesSoumises ; moteur/js/droit/primes.js : primeDeLaPension ;
+    moteur/js/pension-militaire.js : statutDeclare ; moteur/js/droit/liquider.js :
+    liquiderChaqueRegime ; moteur/js/compte.js : ConstructeurCompte._cotisationLigne ;
+    moteur/js/remuneration.js : blocDroitEnVigueur
   parametres: >-
     contenu.parametres de chaque version : existe, statuts, regime, nature, prorata,
     condition, plafond, fiabilite ; legislation/primes_soumises_a_retenue.yaml

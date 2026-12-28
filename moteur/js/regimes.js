@@ -1,5 +1,6 @@
 import { DateMois, MOIS_PAR_AN, premierMoisDepuis } from "./calendrier.js";
 import { anneesRevolues } from "./chronologie.js";
+import { PENSION_MILITAIRE, estAPart } from "./pension-militaire.js";
 import { Fiabilite, fiabiliteDepuisTexte } from "./serie.js";
 import { applicable } from "./versions.js";
 import {
@@ -1517,6 +1518,11 @@ export class MinimumGaranti {
     return this._point[String(Math.max(...annees))];
   }
 
+  /** L'année où commence la série du point. */
+  get premiereAnneeDuPoint() {
+    return Math.min(...Object.keys(this._point).map(Number));
+  }
+
   /**
    * Ce que devient un traitement indiciaire entre deux années : un
    * fonctionnaire garde son indice, son traitement suit le point. `null` quand
@@ -2818,7 +2824,7 @@ CarriereLongue.ENFANTS_REPUTES_COTISES_MAXIMUM = 2;
  * aussi : L. 25 bis leur est « applicable » (loi n° 2004-1484, article 119, II).
  */
 CarriereLongue.REGIMES_FONCTION_PUBLIQUE = new Set(
-  ["fonction_publique_etat", "cnracl", "fspoeie"]);
+  ["fonction_publique_etat", PENSION_MILITAIRE, "cnracl", "fspoeie"]);
 CarriereLongue.PORTES_FONCTION_PUBLIQUE_DEPUIS = new Map([
   [59, new DateMois(2005, 1).rang], [58, new DateMois(2006, 7).rang],
   [56, new DateMois(2008, 1).rang]]);
@@ -3480,7 +3486,7 @@ export class CatalogueRegimes {
     if (this._regimes.size === 0) {
       throw new Error("aucun régime chargé");
     }
-    this.codes = [...this._regimes.keys()].sort();
+    this.codes = [...this].map(({ code }) => code).sort();
   }
 
   obtenir(code) {
@@ -3527,8 +3533,13 @@ export class CatalogueRegimes {
     return this._regimes.size;
   }
 
+  /** Les régimes des fiches, sans la pension militaire servie à part (`pension-militaire.js`). */
   * [Symbol.iterator]() {
-    yield* this._regimes.values();
+    for (const regime of this._regimes.values()) {
+      if (regime.tire_de === undefined) {
+        yield regime;
+      }
+    }
   }
 
 }
@@ -3574,7 +3585,10 @@ export class Affiliations {
     if (!this._profils || Object.keys(this._profils).length === 0) {
       throw new Error("aucun profil d'affiliation chargé");
     }
-    this.codes = Object.keys(this._profils).sort();
+    // `codes`, les statuts qui se déclarent ; `codesDuDroit`, ceux de la pension militaire
+    // servie à part compris (`pension-militaire.js`).
+    this.codesDuDroit = Object.keys(this._profils).sort();
+    this.codes = this.codesDuDroit.filter((code) => !estAPart(code));
     // `maintien`, statut par statut : chaque routage le demande.
     this._maintiens = new Map();
     this._classementsActifs = null;
@@ -3862,7 +3876,7 @@ export class Affiliations {
   /** Les statuts où `lue` rend quelque chose, et ce qu'elle y rend : lus une fois. */
   _tableDes(lue) {
     return Object.freeze(Object.fromEntries(
-      this.codes.map((code) => [code, lue(code)]).filter(([, valeur]) => valeur !== null)));
+      this.codesDuDroit.map((code) => [code, lue(code)]).filter(([, valeur]) => valeur !== null)));
   }
 
   /** Régimes applicables à ce statut cette année-là.

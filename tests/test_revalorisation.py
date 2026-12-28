@@ -182,6 +182,17 @@ def test_la_fonction_publique_suit_le_point_d_indice_jusqu_en_2003(simulateur):
     assert etat.fiabilite == Fiabilite.MOYENNE
 
 
+def test_la_pension_militaire_d_avant_1960_suit_le_salaire_moyen_puis_le_point(simulateur):
+    """La série du point commence en 1960. La pension servie depuis 1955 suit jusque-là le salaire
+    moyen par tête, qui gagne 9,519 %, 9,545 %, 13,343 %, 9,453 % et 7,992 % de 1956 à 1960, puis
+    le point, de 3,5612 à 12,0999 en 1974. Le modèle la servait en 1974 à son montant de 1955."""
+    pension = SimpleNamespace(regime="fonction_publique_etat", type_calcul="annuites")
+    salaires = 1.09519 * 1.09545 * 1.13343 * 1.09453 * 1.07992
+    servie = PensionServie(simulateur).coefficient(
+        pension, 1955, date(1955, 4, 1), date(1974, 4, 1), None)[0]
+    assert servie == pytest.approx(salaires * 12.0999 / 3.5612, rel=1e-9)
+
+
 def test_un_regime_special_parti_avant_2009_est_estime(simulateur):
     """Avant les décrets de 2008, la pension d'un cheminot suivait les
     salaires de ses collègues en activité, qu'aucune série ne donne."""

@@ -31,6 +31,7 @@
 
 import { DateMois } from "../calendrier.js";
 import { finDeLaTranche, ligneArretee, moisDeLaDuree } from "../carriere.js";
+import { PENSION_MILITAIRE, statutDeclare } from "../pension-militaire.js";
 import { applicable } from "../versions.js";
 import { moisRevolusAu, periodeDeLiquidation } from "./commun.js";
 import { servicesActifsRequis } from "./compter.js";
@@ -135,7 +136,8 @@ function jourDe(carriere, enMois) {
  * `null` pour un statut sans limite d'âge au modèle. Voir `emploi_de` du
  * Python.
  */
-export function emploiDe(moteur, affiliation, annee, entree = null) {
+export function emploiDe(moteur, statut, annee, entree = null) {
+  const affiliation = statutDeclare(statut);
   const categorie = moteur.affiliations.pensionMilitaire(affiliation);
   if (categorie !== null) {
     return [FICHE_DES_MILITAIRES, categorie];
@@ -196,9 +198,9 @@ function exceptions(moteur, nom, jour) {
   return nommees === undefined || nommees === null ? TOUTES : new Set(nommees);
 }
 
-/** Les fiches dont la radiation arrête les services. */
+/** Les fiches dont la radiation arrête les services : l'armée n'arrête que les siens. */
 function memesEmplois(nom) {
-  return FICHES_DU_CODE_DES_PENSIONS.has(nom) ? FICHES_DU_CODE_DES_PENSIONS : new Set([nom]);
+  return nom === FICHE_DE_LA_LIMITE ? FICHES_DU_CODE_DES_PENSIONS : new Set([nom]);
 }
 
 /**
@@ -591,10 +593,12 @@ function jusquALaLimite(moteur, carriere, depuis, classe, nomDeLaLimite, jour, l
 
 /**
  * Les groupes d'emplois à limite d'âge de la carrière (`groupeDe`), dans l'ordre
- * où finissent leurs services ; aucun d'une carrière sans départ.
+ * où finissent leurs services ; aucun d'une carrière sans départ. L'armée fait
+ * un groupe à part quand un emploi civil la suit : elle radie d'abord le sien.
  */
 function groupesALimite(moteur, carriere) {
   const fins = new Map();
+  const finDe = (groupe, fin) => fins.set(groupe, Math.max(fins.get(groupe) ?? 0, fin));
   if (carriere.age_liquidation === null || carriere.age_liquidation === undefined) {
     return [];
   }
@@ -606,10 +610,15 @@ function groupesALimite(moteur, carriere) {
       const emploi = emploiDeLaLigne(moteur, carriere,
         { affiliation: tranche.statut, annee: tranche.annee });
       if (emploi !== null) {
-        const groupe = groupeDe(emploi[0]);
-        fins.set(groupe, Math.max(fins.get(groupe) ?? 0, finDeLaTranche(tranche).rang));
+        finDe(groupeDe(emploi[0]), finDeLaTranche(tranche).rang);
+        if (emploi[0] === FICHE_DES_MILITAIRES) {
+          finDe(FICHE_DES_MILITAIRES, finDeLaTranche(tranche).rang);
+        }
       }
     }
+  }
+  if (fins.get(FICHE_DES_MILITAIRES) === fins.get(FICHE_DE_LA_LIMITE)) {
+    fins.delete(FICHE_DES_MILITAIRES);
   }
   return [...fins.keys()].sort((a, b) => fins.get(a) - fins.get(b));
 }
@@ -631,7 +640,7 @@ export function suiviALaLimite(carriere, fin, limite) {
 }
 
 /**
- * Le dernier emploi de ce groupe (`groupeDe`), les services du groupe, tranche par
+ * Le dernier emploi de ce groupe (`groupesALimite`), les services du groupe, tranche par
  * tranche, sa limite d'âge, et le mois où l'agent l'atteint ; `null` sans emploi ou
  * sans limite. `fin` est le mois où ses services s'arrêtent : le départ déclaré, le
  * début du métier suivant, ou sa radiation à la limite (`suiviALaLimite`).
@@ -642,7 +651,7 @@ function dernierEmploi(moteur, carriere, groupe) {
   }
   const services = carriere.tranchesDeService((affiliation, annee) => {
     const emploi = emploiDeLaLigne(moteur, carriere, { affiliation, annee });
-    return emploi !== null && groupeDe(emploi[0]) === groupe;
+    return emploi !== null && (emploi[0] === groupe || groupeDe(emploi[0]) === groupe);
   }, carriere.anneeLiquidation).map((tranche) => ({ ...tranche, affiliation: tranche.statut }));
   const derniere = services.at(-1);
   if (derniere === undefined) {
@@ -683,7 +692,8 @@ function servicesDeLEmploi(moteur, carriere, { services, nom }) {
  * Les régimes dont la limite d'âge de cet emploi ouvre la pension. La pension
  * militaire et la pension civile sont deux pensions (L. 77 du code des
  * pensions) : la limite d'âge de l'une n'ouvre pas l'autre. La `cle` du droit
- * (`droitAPension`) dit laquelle est celle de l'État.
+ * (`droitAPension`) dit laquelle est celle de l'État ; celle que l'armée sert à
+ * part, sous son code, est toujours militaire.
  */
 function regimesDeLEmploi(moteur, carriere, emploi) {
   const codeDesPensions = FICHES_DU_CODE_DES_PENSIONS.has(emploi.nom);
@@ -693,7 +703,8 @@ function regimesDeLEmploi(moteur, carriere, emploi) {
       continue;
     }
     for (const code of regimesDeLaLigne(moteur, carriere, tranche)) {
-      if (REGIMES_RADIES.has(code) || !codeDesPensions) {
+      if (code === PENSION_MILITAIRE ? militaire(emploi.classe)
+        : REGIMES_RADIES.has(code) || !codeDesPensions) {
         regimes.add(code);
       }
     }
@@ -765,15 +776,13 @@ export function gradeDetenu(moteur, carriere, regime) {
 }
 
 /**
- * La radiation du militaire dont l'armée est le dernier emploi public ; `null`
- * d'un autre. Elle ne lit aucune durée d'assurance : `ouvrir.dureeRequise` peut
- * la demander, là où celle du fonctionnaire, que prolonge sa carrière
- * incomplète, la redemanderait sans fin.
+ * La radiation du militaire par la limite d'âge de son dernier grade ; `null`
+ * de qui n'a pas servi. Elle ne lit aucune durée d'assurance :
+ * `ouvrir.dureeRequise` peut la demander, là où celle du fonctionnaire, que
+ * prolonge sa carrière incomplète, la redemanderait sans fin.
  */
 export function radiationDuMilitaire(moteur, carriere) {
-  const emploi = dernierEmploi(moteur, carriere, FICHE_DE_LA_LIMITE);
-  return emploi !== null && militaire(emploi.classe)
-    ? radiationDe(moteur, carriere, emploi) : null;
+  return radiationDuGroupe(moteur, carriere, FICHE_DES_MILITAIRES);
 }
 
 /** La radiation du dernier emploi de ce groupe ; `null` quand il finit avant sa limite. */

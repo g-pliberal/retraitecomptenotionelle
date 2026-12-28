@@ -147,9 +147,9 @@ sources:
     date: 2026-11-24
 code:
   javascript: >-
-    moteur/js/regimes.js : FichesDatees ; moteur/js/droit/compter.js :
-    trimestresDesEmplois, trimestresDUnEmploi, conditionDUnEmploi ;
-    moteur/js/droit/coordonner.js : statutsDeLaPension ;
+    moteur/js/regimes.js : FichesDatees ; moteur/js/droit/compter.js : trimestresDesEmplois,
+    regleDesEmplois, trimestresDUnEmploi, conditionDUnEmploi ;
+    moteur/js/pension-militaire.js : reglePourLaPensionMilitaire ;
     moteur/js/droit/liquider.js : liquiderChaqueRegime
   parametres: >-
     contenu.parametres de chaque version : existe, nature, statuts, regime,

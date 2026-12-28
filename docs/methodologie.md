@@ -990,6 +990,12 @@ pas de pension militaire et c'est l'âge légal qui vaut : ces années vont au
 régime général et à l'Ircantec, ou font une seule pension avec un emploi civil
 public (L. 5, 2°, et L. 6).
 
+**Le militaire pensionné qui prend un emploi public civil a deux pensions.** Il
+garde la première, à sa date et sous ses règles, et l'emploi civil lui en vaut
+une seconde sur ses seuls services (L. 77), à moins qu'il n'y renonce par écrit
+dans les trois mois. À l'inverse, celui qui finit sous l'uniforme n'en a qu'une,
+la militaire, qui compte aussi ses services civils (L. 11, 2°).
+
 Deux règles suivent le militaire. Il n'a **pas de surcote** — le III de
 l'article L. 14 ne la donne qu'au « fonctionnaire civil ». Et sa **décote** est
 celle du II du même article, qui ne compte pas des âges : elle oppose « le

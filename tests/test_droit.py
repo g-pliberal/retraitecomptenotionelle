@@ -208,6 +208,8 @@ CARRIERES = {
     "retabli": dict(metiers=[Metier("salarie_prive_non_cadre", 20.0),
                              Metier("fonctionnaire_etat", 22.0),
                              Metier("salarie_prive_non_cadre", 23.0)]),
+    "militaire_puis_commune": dict(metiers=[
+        Metier("militaire", 18.0), Metier("fonctionnaire_territorial_hospitalier", 38.0)]),
     "artisan_puis_salarie": dict(metiers=[Metier("artisan", 20.0),
                                           Metier("salarie_prive_non_cadre", 40.0)], naissance=1960),
     "chef_d_exploitation": dict(metiers=[Metier("exploitant_agricole", 20.0)], naissance=1955),

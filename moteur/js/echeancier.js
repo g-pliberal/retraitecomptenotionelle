@@ -228,11 +228,12 @@ export class Echeancier {
       });
       this._inscrire(evenement, evenement.id, "evenement", evenement, quand);
       this._inscrire(evenement, `liquidation_${evenement.id}`, "liquidation", liquidee, quand);
-      this._composantes(evenement, liquidee);
+      this._composantes(evenement, liquidee,
+        new Set(this.auDepart.pensions_par_regime.map((p) => p.regime)));
       for (const p of liquidee.regimes) {
         if (p.montant > 0) {
           pensions.push(new laSeconde.PensionDeRegimeNouveau(p.regime, date, p.montant,
-            p.detail));
+            p.detail, p.capital ?? null));
         }
       }
     }
@@ -282,7 +283,7 @@ export class Echeancier {
       const vivante = faireVivre(this.simulateur, carriere, this.auDepart, annee);
       const pensions = {};
       for (const regime of vivante.regimes) pensions[regime.regime] = regime.aujourd_hui;
-      return [pensions, vivante.majoration_servie];
+      return [pensions, vivante.majoration_servie, vivante.mensuel_decembre_2019];
     };
     const cumul = leCumul.cumuler(this.moteur, carriere, this.auDepart, pensionsDe,
       this.simulateur.parametres.annee_courante);
@@ -424,6 +425,21 @@ export class Echeancier {
     const eues = this._lirePensionsEues(liquiderAu(auDeces, `liquidation_${deces.id}`,
       carriere.arreteeAuDeces(debut)),
       auDeces, annee, 1.0, Fiabilite.CERTIFIEE);
+    /** Prend d'`autres`, une lecture des mêmes pensions, ce qu'elle dit des régimes `retenus`. */
+    const reprendre = (autres, retenus) => {
+      const lues = new Map(autres.pensions.map((pension) => [pension[0], pension]));
+      eues.pensions = eues.pensions.map((pension) => (retenus(pension[0])
+        && lues.has(pension[0]) ? lues.get(pension[0]) : pension));
+      for (const cle of ["majorations", "minima", "maxima", "durees", "apres",
+        "sansAnticipation"]) {
+        for (const regime of Object.keys(eues[cle])) {
+          if (retenus(regime)) delete eues[cle][regime];
+        }
+        for (const [regime, valeur] of Object.entries(autres[cle])) {
+          if (retenus(regime)) eues[cle][regime] = valeur;
+        }
+      }
+    };
     // Du 1er janvier 1974 au 30 juin 2004, la pension principale du régime
     // général se prend aux règles de la date d'effet de la réversion, et non du
     // décès, sur la même carrière, au même taux de l'inaptitude (décret
@@ -440,22 +456,40 @@ export class Echeancier {
             Number(regles.slice(5, 7))))),
         regles, annee, coefficient, fiabilite);
       const table = this.moteur.reversions;
-      const generale = (regime) => table.ficheDuRegime(regime)?.id === "reversion";
-      const aLaDate = new Map(aLEffet.pensions.map((pension) => [pension[0], pension]));
-      eues.pensions = eues.pensions.map((pension) => (generale(pension[0])
-        && aLaDate.has(pension[0]) ? aLaDate.get(pension[0]) : pension));
-      for (const cle of ["majorations", "minima", "maxima", "durees", "apres",
-        "sansAnticipation"]) {
-        for (const regime of Object.keys(eues[cle])) {
-          if (generale(regime)) delete eues[cle][regime];
-        }
-        for (const [regime, valeur] of Object.entries(aLEffet[cle])) {
-          if (generale(regime)) eues[cle][regime] = valeur;
-        }
-      }
+      reprendre(aLEffet, (regime) => table.ficheDuRegime(regime)?.id === "reversion");
     }
-    return [annee, eues.pensions, new Set(), eues.majorations, eues.minima, eues.maxima,
-      eues.durees, eues.apres, eues.sansAnticipation];
+    const obtenues = this._pensionsObtenuesAvantLeDeces(carriere);
+    if (obtenues !== null) reprendre(obtenues, (regime) => obtenues.regimes.has(regime));
+    return [annee, eues.pensions, obtenues?.enCapital ?? new Set(), eues.majorations,
+      eues.minima, eues.maxima, eues.durees, eues.apres, eues.sansAnticipation];
+  }
+
+  /**
+   * Les pensions que l'assuré mort avant son départ touchait déjà, telles que la réversion les
+   * lit : la militaire de qui a pris un autre emploi, celle demandée plus tôt. Il les a
+   * « obtenue[s] » (L. 38 du code des pensions) dès lors qu'elles se sont ouvertes au plus tard
+   * le mois de sa mort : elles sont celles d'un départ ce mois-là, menées à son année. `null`
+   * s'il n'en touchait aucune.
+   */
+  _pensionsObtenuesAvantLeDeces(carriere) {
+    const mois = new DateMois(Number(carriere.deces.slice(0, 4)),
+      Number(carriere.deces.slice(5, 7)));
+    const regimes = new Set(lesDeparts.departs(this.moteur, carriere)
+      .filter((d) => !d.unique && d.date.rang <= mois.rang).flatMap((d) => [...d.regimes]));
+    if (regimes.size === 0) return null;
+    const partie = carriere.liquideeAu(mois);
+    const departs = lesDeparts.departs(this.moteur, partie);
+    const echeancier = new Echeancier(this.simulateur);
+    if (departs.length === 1 && departs[0].unique) {
+      echeancier._traiter(departDe(partie), partie);
+    } else {
+      echeancier._partir(partie, departs);
+    }
+    const [, pensions, capitaux, majorations, minima, maxima, apres, sansAnticipation] = (
+      echeancier._pensionsAuDeces(partie, carriere.deces));
+    return { regimes, pensions, majorations, minima, maxima, apres, sansAnticipation,
+      enCapital: new Set([...capitaux].filter((regime) => regimes.has(regime))),
+      durees: echeancier.dureesAuDepart };
   }
 
   /**
@@ -651,14 +685,21 @@ export class Echeancier {
   /**
    * Les composantes d'une liquidation définitive, inscrites : celles qu'une
    * retraite progressive servait déjà sont remplacées dans leur lignée.
+   * `servis` : les régimes du départ, quand celles-ci s'ouvrent après lui. L'État qui
+   * paie déjà la pension militaire peut devoir ensuite la civile, sous le même code :
+   * elle porte sa date ; et leur majoration pour enfants, qu'un régime du départ peut
+   * servir le même mois, dit qu'elle est la leur.
    */
-  _composantes(evenement, resultat) {
+  _composantes(evenement, resultat, servis = new Set()) {
     for (const composante of resultat.composantes()) {
       const cle = composante.id.startsWith("majoration_enfants")
         ? "majoration_enfants" : composante.id;
       const remplace = this.progressives.get(cle) ?? null;
       this.progressives.delete(cle);
-      this._inscrire(evenement, composante.id, "composante", composante, evenement.date,
+      let { id } = composante;
+      if (servis.has(composante.regime)) id = `${id}_${evenement.date}`;
+      else if (servis.size > 0 && cle === "majoration_enfants") id = `${id}_regimes_nouveaux`;
+      this._inscrire(evenement, id, "composante", { ...composante, id }, evenement.date,
         remplace);
     }
   }

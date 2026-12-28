@@ -21,22 +21,35 @@ colonne nomme la note de ce dossier, ou la fiche, où le défaut est décrit ; l
 
 | Qui | Ce que le modèle fait de faux | Ordre de grandeur | Où reprendre |
 |---|---|---|---|
+| Infirmières, policiers, surveillants et militaires qui ont eu un congé de maternité ou de maladie, et quittent l'emploi classé ou l'armée près du seuil | ce congé ne compte pas dans les dix-sept ans de services du départ anticipé, ni dans les quinze, dix-sept ou vingt-sept ans du militaire | infirmière née en 1975, une année de maternité : 64 ans et 28 720 € au lieu de 59 ans et 38 294 ; militaire né en 1980, une année de maladie : 12 647 € au lieu de 16 261 | `carriere.js`, `dureeDeService`, après la page de la CNRACL sur les services actifs |
 | Fonctionnaires et agents des régimes spéciaux partis le jour d'une revalorisation | la hausse de ce jour s'ajoute à la pension | la hausse du jour, 5,3 % en janvier 2024 ; au minimum garanti, 16 743 € au lieu de 15 900 | « La revalorisation du jour du départ » |
 | Départs un 1er janvier, régimes au dernier salaire | le modèle lit le salaire de l'année qui commence | 0,6 % : 38 945 € au lieu de 38 716 aux IEG | `liquider.js`, `salaireDeReference` |
 | Personnel de la caisse des mines | la majoration pour enfants, le départ des parents de trois enfants et le salaire du départ différé ne suivent pas le code des pensions | quatre enfants : 36 253 € au lieu de 37 901 | « Les services des théâtres et des mines » |
 | Parents de trois enfants, SNCF et RATP | la majoration commence au départ, et non aux seize ans du troisième | non mesuré | « Le jour où la majoration pour enfants commence » |
 | Navigants | leur retraite suit la hausse générale, et non la leur | non mesuré | « La revalorisation du jour du départ » |
 | Ministres des cultes, pensions de 1979 à 1997 | de même | 3 380 € au lieu de 3 575 en 1997 | la même |
+| Militaires qui avaient cotisé au privé avant l'armée, et y retournent après leur pension | l'emploi d'après n'augmente pas leur pension du régime général | 424 € au lieu d'environ 4 500 sur un cas | fiche `droits_apres_la_premiere_pension` |
+| Militaires radiés pour infirmité, puis employés d'une commune | leur pension ne suit pas la règle de l'armée, qui l'ouvre à tout âge et garantit la moitié du traitement | environ 6 000 € sur un cas | « Le militaire pensionné devenu fonctionnaire » |
+| Invalides de la SNCF, de la RATP, de la Banque de France, de l'Opéra et de la Comédie-Française | leur pension attend l'âge et subit la décote | agent de la SNCF né en 1968 : 11 455 € au lieu de 13 417 | « Le handicap et l'invalidité des théâtres » |
+| Agents de la SNCF embauchés avant 2020, invalides depuis, avec une petite pension du régime général | ils reçoivent un minimum auquel ils n'ont pas droit | 5 340 € de trop | `invalidite.js`, `regimeDeLaPensionDInvalidite` |
+| Agents handicapés de la SNCF, de la RATP, des IEG et de la Banque de France | pas de départ anticipé | non mesuré | « Le handicap et l'invalidité des théâtres » |
+| Fonctionnaires handicapés, ou parents d'un enfant invalide, au minimum garanti | le minimum attend l'âge ou la durée ordinaires | non mesuré | « Le minimum garanti des théâtres » |
+| Ouvriers de l'État devenus fonctionnaires ; anciens égoutiers depuis septembre 2023 | à vérifier à la CNRACL : le sort des travaux insalubres, et l'âge où la décote de l'égoutier s'annule ; sa bonification manque | non mesuré | « Le policier parti tôt a l'âge anticipé » |
+| Navigants partis de 1995 à 2011 | la valeur annuelle du fonds et l'indice de la caisse manquent | non mesuré | « Les années sans vol des navigants » |
+| Fonctionnaires civils retraités, puis titularisés de nouveau ; radiés pour invalidité, puis repris | la première pension n'est pas refaite à la fin du second emploi (L. 77) ; la saisie refuse le second cas | non mesuré, rare | fiche `interpenetration_fonction_publique` |
+| Agents partis sans la durée minimale, revenus à l'État après leur retraite | leurs anciennes années sont payées deux fois | 7 565 € sur un cas, rare | fiche `droits_apres_la_premiere_pension` |
 
 **Autres régimes et régime général**
 
 | Qui | Ce que le modèle fait de faux | Ordre de grandeur | Où reprendre |
 |---|---|---|---|
+| Retraités de 2027 et après qui travaillent entre l'âge légal et 67 ans | leur pension est servie entière, quand le décret n° 2026-1017 en retire la moitié de ce qu'ils gagnent au-delà de 7 000 € par an | 8 500 € pour un salaire de 24 000, par la seule règle | fiche `cumul_emploi_retraite_et_retraite_progressive` |
 | Exploitants agricoles partis de 2015 à octobre 2021 | le complément n'est pas relevé à 85 % du SMIC net | environ 1 890 € de moins | fiche `complement_differentiel_rco` |
 | Buralistes, agents d'assurance, artistes-auteurs | la complémentaire déjà servie suit les prix, et non la valeur du point | non mesuré | « La pension servie des médecins et des sages-femmes » |
 | Carrières longues | plus de quatre trimestres réputés cotisés par an | né en janvier 1960 : départ ouvert avec 164 trimestres pour 167 | `regimes.js`, `cotisesReputes` |
 | Salariés de 1945 et 1946, départs de 1955 à 1982 | ces deux salaires sont revalorisés une fois de trop | de 5 à 22 % sur ces deux années | fiche `sam_annees_d_avant_1947` |
 | Retraités qui touchent leurs pensions à des dates différentes | le minimum contributif n'est pas recalculé à la seconde ; après 2026, la projection ne l'ajoute pas | non mesuré | « Le plafond du minimum contributif » |
+| Salariés devenus artisans ou commerçants, nés avant 1953 | une seule pension depuis 2018, quand la règle en garde deux | 13 et 161 € sur deux cas | fiche `liquidation_unique_regimes_alignes` |
 | Mayotte, Saint-Pierre-et-Miquelon | deux baisses de pension que rien n'explique | 2 270 € à 60 ans et 2 061 à 62 ; 3 % par an de 1992 à 1998 | à comprendre d'abord |
 
 **À trancher par le propriétaire**, sans urgence : la surcote des parents entre-t-elle dans le plafond du minimum contributif (la Cnav ne le

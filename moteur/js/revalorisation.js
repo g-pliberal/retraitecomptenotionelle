@@ -32,6 +32,7 @@ import { pensionsALEcretement, pensionsEtrangeresServies } from "./droit/etrange
 import { conditionDeResidence, foyerEtNet } from "./droit/foyer.js";
 import { ageDeLAspa } from "./droit/invalidite.js";
 import { complementGarantie } from "./garantie.js";
+import { PENSION_MILITAIRE } from "./pension-militaire.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "./serie.js";
 
 /** Fin de la péréquation des pensions civiles et militaires. */
@@ -61,7 +62,7 @@ export const FICHE_REVALORISATION_CHEMINS_FER_SECONDAIRES =
   "revalorisation_chemins_fer_secondaires";
 
 export const REGIMES_FONCTION_PUBLIQUE = new Set([
-  "fonction_publique_etat", "pensions_civiles_1853", "cnracl", "fspoeie",
+  "fonction_publique_etat", PENSION_MILITAIRE, "pensions_civiles_1853", "cnracl", "fspoeie",
 ]);
 
 export const REGIMES_REGLE_GENERALE = new Set([
@@ -539,13 +540,23 @@ export class PensionServie {
     return [coefficient, REGLE_REGIME_SPECIAL, fiabilite];
   }
 
+  /**
+   * La péréquation d'une année à l'autre : la pension suit le traitement de l'indice, et, avant
+   * 1960, où commence la série du point, le salaire moyen, comme le dernier traitement.
+   */
+  _perequation(depart, fin) {
+    const { minimumGaranti, macro } = this.actuel;
+    const charniere = Math.min(Math.max(depart, minimumGaranti.premiereAnneeDuPoint), fin);
+    return macro.coefficientRevalorisationSalaires(depart, charniere)
+      * (minimumGaranti.ratioPointIndice(charniere, fin) ?? 1.0);
+  }
+
   _fonctionPublique(anneeLiquidation, depart, jusqua, mensuel2019) {
     let coefficient = 1.0;
     let fiabilite = Fiabilite.CERTIFIEE;
     if (depart < FIN_PEREQUATION) {
       const fin = Math.min(Number(jusqua.slice(0, 4)), DERNIERE_ANNEE_PEREQUATION);
-      const ratio = this.actuel.minimumGaranti.ratioPointIndice(anneeLiquidation, fin);
-      if (ratio !== null) coefficient *= ratio;
+      coefficient *= this._perequation(anneeLiquidation, fin);
       fiabilite = Fiabilite.MOYENNE;
     }
     const [decrets, fiabiliteDecrets] = produit(RevalorisationsPensions.retenues(

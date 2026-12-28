@@ -1801,6 +1801,78 @@ def _centimes(cellule: str) -> float | None:
     return float(montant.group(1).replace(" ", "").replace(",", "."))
 
 
+@pytest.mark.parametrize("civil, civile, dates", [
+    ("fonctionnaire_etat", None, ["pension_militaire", "fonction_publique_etat"]),
+    ("fonctionnaire_territorial_hospitalier", "CNRACL", ["pension_militaire", "cnracl"]),
+])
+def test_la_page_montre_les_deux_pensions_du_militaire_devenu_fonctionnaire(
+        civil, civile, dates):
+    """Vingt ans sous l'uniforme, puis un emploi public civil : le calcul du système 1
+    a une ligne par pension, la militaire d'abord, qui mène à la fiche du régime de
+    l'État ; les quatre systèmes, un compte par régime, les réunissent sous ce régime ;
+    le formulaire propose la date de chacune, et nul statut que le modèle s'est fait."""
+    corps = rendre("/simuler", {
+        "naissance": "1962", "statut": "militaire", "debut": "18", "liquidation": "64",
+        "unite_revenu": "moyen", "salaire": "1", "metier2_debut": "38",
+        "metier2_statut": civil})[1]
+    armee, etat = ("Pension militaire de retraite", "Régime des pensions civiles et militaires")
+
+    def lignes(titre: str) -> list[tuple[str, float | None]]:
+        rangees = re.findall(r"<tr>(.*?)</tr>", _bloc(corps, titre, "</table>"), re.S)[1:]
+        cellules = [re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", rangee, re.S) for rangee in rangees]
+        return [(html.unescape(libelle), _centimes(montant)) for libelle, montant, *_ in cellules
+                if 'class="dont"' in libelle]
+
+    calcul = lignes("Pension du système actuel, régime par régime")
+    assert armee in calcul[0][0] and (civile or etat) in calcul[1][0], calcul
+    fiche = re.search(r'href="([^"]*#caisse-[^"]*)"', calcul[0][0]).group(1)
+    militaire_seul = rendre("/simuler", {
+        "naissance": "1962", "statut": "militaire", "debut": "18", "liquidation": "45"})[1]
+    assert f'<a href="{fiche}">{etat}' in html.unescape(militaire_seul)
+
+    systemes = "Les quatre systèmes, régime par régime, en euros de"
+    [origine] = [montant for libelle, montant in lignes(systemes) if etat in libelle]
+    assert origine == pytest.approx(
+        sum(montant for _, montant in calcul[:2 if civile is None else 1]), abs=0.011)
+    assert armee not in _bloc(corps, systemes, "</table>")
+    assert re.findall(r'<input type="date" id="demande_(\w+)"', corps) == dates
+    assert "pension_militaire:" not in corps
+
+
+@pytest.mark.parametrize("champs, titre", [
+    ({"metier2_debut": "38"}, "vous gardez votre pension militaire"),
+    # Engagé en 2015, sorti après huit ans : l'armée le pensionne à l'âge légal.
+    ({"naissance": "1995", "debut": "20", "metier2_debut": "28", "liquidation": "65"},
+     "une seule pension"),
+    # Dix ans sous l'uniforme avant 2014 : aucune pension militaire à garder.
+    ({"metier2_debut": "28"}, None),
+    ({"metier2_debut": "38", "metier2_statut": "salarie_prive_non_cadre"}, None),
+])
+def test_la_page_dit_ce_que_le_calcul_suppose_du_choix_du_militaire(champs, titre):
+    """Le militaire pensionné qui entre dans la fonction publique civile peut renoncer à sa
+    pension pour une seule, sur toute sa carrière (code des pensions, article L. 77). Le
+    calcul suppose qu'il la garde, sauf quand elle attendrait l'âge légal, et la page le dit."""
+    corps = rendre("/simuler", {
+        "naissance": "1962", "statut": "militaire", "debut": "18", "liquidation": "64",
+        "metier2_statut": "fonctionnaire_territorial_hospitalier", **champs})[1]
+    assert re.findall(r"<strong>Militaire puis agent public : (.*?)\.</strong>", corps) == (
+        [] if titre is None else [titre])
+
+
+def test_la_pension_militaire_demandee_comme_celle_de_l_etat_garde_sa_date():
+    """L'agent communal que l'armée pensionne n'a qu'une pension de l'État : une
+    adresse qui en dit la date sous le code du régime date la militaire, et le
+    formulaire la montre à son champ, sans en ouvrir un second."""
+    corps = rendre("/simuler", {
+        "naissance": "1962", "statut": "militaire", "debut": "18", "liquidation": "64",
+        "metier2_debut": "38", "metier2_statut": "fonctionnaire_territorial_hospitalier",
+        "demande_fonction_publique_etat": "2003-01-01"})[1]
+    champs = re.findall(r'<input type="date" id="demande_(\w+)"[^>]*?value="([^"]*)"', corps)
+    assert champs == [("pension_militaire", "2003-01-01"), ("cnracl", "")]
+    assert "servie depuis le 1er janvier 2003" in html.unescape(corps)
+    assert "n'est pas retenue" not in html.unescape(corps)
+
+
 @pytest.mark.parametrize("nom,champs", [
     # Le système 4 y part un an plus tard, et le régime unique a sa ligne.
     ("carrière ordinaire", {"naissance": "1975"}),
@@ -6350,6 +6422,111 @@ def test_la_page_dit_que_la_pension_militaire_n_eteint_pas_les_droits(page, requ
     comme `sans_regle_generale` en 2013, et non la seule phrase générale."""
     note, _ = _note_du_cumul(page, {**_CUMUL_MILITAIRE_2027, **requete})
     assert "votre pension militaire n'éteint pas vos droits" in note
+
+
+def test_la_page_dit_la_pension_que_le_plafond_du_salarie_ne_compte_pas(page):
+    """Le plafond de L. 161-22 compare aux revenus les pensions du régime général, des régimes
+    spéciaux et de leurs complémentaires, non celle de l'État (circulaire Cnav 2017/41, point
+    2.4.2) : la page le dit à la fonctionnaire devenue salariée, et ne le dit pas à la salariée qui
+    n'a que des pensions comptées."""
+    requete = {
+        "naissance": "1958", "sexe": "F", "statut": "fonctionnaire_etat", "debut": "30",
+        "metier2_debut": "46", "metier2_statut": "salarie_prive_non_cadre", "liquidation": "62.25",
+        "unite_revenu": "moyen", "salaire": "0.7", "emploi_retraite": "2020-08",
+        "emploi_retraite_fin": "2021-01", "emploi_retraite_salaire": "0.9"}
+    note, _ = _note_du_cumul(page, requete)
+    assert ("vos revenus et vos pensions, hors celle de la fonction publique, dépassent le "
+            "plafond") in note, note
+    assert "chaque pension de base qui y compte est réduite du dépassement" in note
+    note, _ = _note_du_cumul(page, {**requete, "statut": "salarie_prive_non_cadre"})
+    assert "vos revenus et vos pensions dépassent le plafond" in note, note
+    assert "chaque pension de base est réduite du dépassement" in note
+
+
+def test_la_page_dit_le_sort_de_la_pension_publique_et_celui_des_autres(page):
+    """La pension de l'État et celle du régime général ont chacune leur règle : la page dit les
+    deux quand elles diffèrent, chacune avec ce qu'elle perd ; une seule fois le cumul intégral, qui
+    vaut pour toutes ; et, de l'activité qui ne relève pas du régime général, qu'elle ne réduit pas
+    sa pension."""
+    requete = {
+        "naissance": "1958", "sexe": "F", "statut": "fonctionnaire_etat", "debut": "30",
+        "metier2_debut": "46", "metier2_statut": "salarie_prive_non_cadre", "liquidation": "62.25",
+        "unite_revenu": "moyen", "salaire": "0.7", "emploi_retraite": "2020-08",
+        "emploi_retraite_fin": "2021-01", "emploi_retraite_salaire": "0.9"}
+    note, _ = _note_du_cumul(page, requete)
+    assert re.search(
+        r"pour votre pension de la fonction publique, vos revenus dépassent le tiers de votre "
+        r"pension .* l'excédent est déduit de votre pension, [\d\s]+ € par mois en moyenne ; au "
+        r"régime général, vos revenus et vos pensions", note), note
+    note, _ = _note_du_cumul(page, {**requete, "emploi_retraite_statut": "fonctionnaire_etat"})
+    assert "par mois en moyenne ; votre activité ne réduit pas vos autres pensions de base" in note
+    note, _ = _note_du_cumul(page, {**requete, "debut": "20", "emploi_retraite_statut":
+                                    "fonctionnaire_etat"})
+    assert ("Le droit en vigueur : vous avez liquidé toutes vos pensions et atteint le taux plein : "
+            "le cumul est intégral, votre pension est servie entière. ") in note, note
+
+
+def test_la_page_dit_la_regle_du_marin_qui_travaille_apres_son_depart(page):
+    """La pension du marin ne se réduit que d'un emploi public (L. 5552-38 du code des transports),
+    et naviguer de nouveau la suspend jusqu'à cinquante-cinq ans (L. 5552-5) : la page le lui dit,
+    et non la règle du fonctionnaire ni le plafond du salarié."""
+    requete = {
+        "naissance": "1962", "statut": "marin", "debut": "18", "liquidation": "52.5",
+        "unite_revenu": "moyen", "salaire": "1", "emploi_retraite": "2015-02",
+        "emploi_retraite_fin": "2016-01"}
+    note, _ = _note_du_cumul(page, {**requete, "emploi_retraite_statut": "salarie_prive_non_cadre"})
+    assert ("votre pension de marin ne se réduit que des revenus d'un employeur public : elle vous "
+            "est servie entière") in note, note
+    note, _ = _note_du_cumul(page, {**requete, "emploi_retraite_statut": "marin"})
+    assert ("naviguer de nouveau suspend votre pension de marin jusqu'à cinquante-cinq ans") in note
+    note, _ = _note_du_cumul(page, {**requete, "emploi_retraite_statut": "contractuel_public"})
+    assert "vos revenus dépassent le tiers de votre pension et la moitié du minimum garanti" in note
+    note, _ = _note_du_cumul(page, {
+        **requete, "salaire": "0.8", "metier2_debut": "38", "liquidation": "55",
+        "metier2_statut": "salarie_prive_non_cadre", "emploi_retraite": "2018-02",
+        "emploi_retraite_fin": "2019-01", "emploi_retraite_statut": "contractuel_public"})
+    assert ("votre pension de marin rémunère moins de vingt-cinq ans de services : elle se cumule "
+            "entièrement, même avec les revenus d'un employeur public") in note, note
+
+
+def test_la_page_dit_la_regle_du_marin_devenu_salarie_puis_contractuel(page):
+    """Chacune de ses deux pensions a la sienne : le tiers pour celle du marin, le plafond du
+    salarié pour celle du régime général, qui ne compte pas l'autre."""
+    note, _ = _note_du_cumul(page, {
+        "naissance": "1958", "statut": "marin", "debut": "30", "metier2_debut": "46",
+        "metier2_statut": "salarie_prive_non_cadre", "liquidation": "62", "unite_revenu": "moyen",
+        "salaire": "1", "emploi_retraite": "2020-08", "emploi_retraite_fin": "2021-01",
+        "emploi_retraite_statut": "contractuel_public"})
+    assert re.search(
+        r"pour votre pension de marin, vos revenus dépassent le tiers de votre pension .* ; au "
+        r"régime général, vos revenus et vos pensions, hors celle des marins,", note), note
+
+
+def test_la_page_dit_la_nouvelle_pension_d_un_seul_trimestre(page):
+    """« 1 trimestre », non « 1 trimestres » : l'activité d'un mois de 2023 en cumul intégral en
+    valide un."""
+    note, _ = _note_du_cumul(page, {
+        "naissance": "1960", "statut": "salarie_prive_non_cadre", "debut": "18",
+        "liquidation": "62.5", "unite_revenu": "moyen", "salaire": "0.7",
+        "emploi_retraite": "2022-09", "emploi_retraite_fin": "2023-02",
+        "emploi_retraite_salaire": "0.9"})
+    assert "au régime général — 1 trimestre, au taux plein" in note, note
+
+
+def test_la_page_dit_la_petite_pension_nouvelle_versee_en_une_fois(page):
+    """Sous 157,48 € par an en 2017, la pension du régime des indépendants est « remplacée par un
+    versement forfaitaire unique » (R. 351-26 du code de la sécurité sociale) à qui a pris sa
+    première retraite avant 2016. Militaire vingt ans, salarié jusqu'en janvier 2017, puis artisan
+    six mois, l'assuré ne touche pas une pension de 107 € par an, mais quinze fois ce montant, une
+    seule fois, et de même les points de sa complémentaire."""
+    note, _ = _note_du_cumul(page, {
+        "naissance": "1955", "statut": "militaire", "debut": "20", "metier2_debut": "40",
+        "metier2_statut": "salarie_prive_non_cadre", "liquidation": "62",
+        "emploi_retraite": "2017-07", "emploi_retraite_fin": "2018-01",
+        "emploi_retraite_statut": "artisan"})
+    assert re.search(r"Ces droits vous servent, à partir du 1er janvier 2018, [\d\s]+ € en une seule "
+                     r"fois au régime .* et [\d\s]+ € en une seule fois à la retraite "
+                     r"complémentaire des indépendants, en euros de cette année-là", note), note
 
 
 def test_la_page_dit_les_mois_de_2023_de_la_premiere_pension_d_avant_2015(page):

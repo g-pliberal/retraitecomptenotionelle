@@ -947,6 +947,7 @@ code:
     liquiderChaqueRegime ; moteur/js/droit/completer.js : completer ;
     moteur/js/scenario-actuel.js : resultatDesDeparts ; moteur/js/echeancier.js :
     Echeancier._partir ; moteur/js/revalorisation.js : menerAuMois, faireVivre ;
+    moteur/js/droit/compter.js : dateDuRegime ;
     moteur/js/pages.js : departsEchelonnes, demandesNonSuivies, datesDesPensions,
     estimationOfficielle ; moteur/js/pilote.js : agesDeLEstimation ;
     moteur/js/droit/departs.js : unitesDeLaCarriere ; moteur/js/droit/liquidation.js :
@@ -958,11 +959,18 @@ code:
     tests/test_complementaires_liberales_a_leur_age.py ; tests/test_ircantec.py,
     l'Ircantec sans la base ; les témoins departs_*, demande_* et metiers_militaire_* des
     simulations, et simuler_demande_de_pension des pages ;
-    tests/test_liquidation.py, qui compare les journaux des deux moteurs
+    tests/test_liquidation.py, qui compare les journaux des deux moteurs ;
+    tests/test_bonifications_emplois.py et tests/test_priorite_enfants.py, ce qu'une pension
+    servie avant les autres leur laisse compter
   moteur: >-
     Une demande nomme les régimes qu'elle liquide (Demande.regimes) ; l'état porte les
     pensions que des départs précédents servent déjà (Etat.servies), que completer
-    compte à l'écrêtement du minimum contributif (servies). L'estimation au format de
+    compte à l'écrêtement du minimum contributif (servies). La carrière liquidée dit le mois
+    où chaque régime liquide (Carriere.datesDesPensions) : la pension déjà servie garde les
+    règles de ce mois, et ce qu'elle a compté — la bonification d'un emploi classé, les
+    trimestres d'un enfant (compter.dateDuRegime) — entre tel quel à la durée tous régimes des
+    suivantes, qui totalise les périodes « validées dans un ou plusieurs autres régimes »
+    (L. 14, I, du code des pensions). L'estimation au format de
     « Mon estimation retraite » date de même chaque unité de régimes à ses âges
     (agesDeLEstimation) : celui où elle s'ouvre, le premier trimestre où sa pension est
     servie sans minoration (sansMinoration), et celui où la décote s'annule, ou la
@@ -1014,6 +1022,12 @@ historique:
   taux plein, 2 795 €, et soixante-sept ans, 3 122 €. L'article veut encore
   « l'âge atteint l'année où est établie l'estimation » quand il dépasse les autres : le
   modèle ne le donne pas.
+- >-
+  2026-12-28 — une pension déjà servie garde ses règles, et les suivantes comptent ce qu'elle
+  a compté (action 193, relecture de la pension du militaire) : la bonification d'emploi et
+  les trimestres d'enfants des autres régimes se lisaient au mois de la pension calculée.
+  Militaire quinze ans, pensionné en mars 2004, puis salarié jusqu'en octobre 2027, l'assuré
+  né en janvier 1965 a au régime général 47,5 % et non 40 %.
 effet: >-
   Tout polypensionné dont les régimes n'ouvrent pas au même âge : le fonctionnaire de
   catégorie active ou le militaire qui a aussi travaillé dans le privé, l'agent d'un

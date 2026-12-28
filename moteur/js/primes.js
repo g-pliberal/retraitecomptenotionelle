@@ -12,6 +12,8 @@
  * de décision 0005).
  */
 
+import { statutDeclare } from "./pension-militaire.js";
+
 /** Ce que la rémunération d'une ligne porte, en parts d'elle. */
 export class Parts {
   constructor(traitement, prime = 0.0, soumise = 0.0) {
@@ -114,7 +116,7 @@ export class PrimesSoumises {
 
   /** La prime soumise à retenue que ce statut perçoit, ou `null`. */
   prime(statut) {
-    return this.primes.find((p) => p.statuts.has(statut)) ?? null;
+    return this.primes.find((p) => p.statuts.has(statutDeclare(statut))) ?? null;
   }
 
   /** Le partage de la rémunération d'une année : voir le Python. */

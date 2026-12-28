@@ -494,10 +494,11 @@ approximations:
     (`enfant_invalide`), et l'est jusqu'au départ.
   effet: non mesuré
 - ecart: >-
-    Le militaire n'en reçoit rien : sa pension s'ouvre à sa durée de services, et le
-    départ de l'officier parent de trois enfants (L. 24, II, 1° bis, puis l'article 44,
-    III) n'est pas servi ; l'âge de l'article L. 4139-16 du code de la défense, qui
-    décide de son ancien calcul, n'est pas lu.
+    Le militaire n'en reçoit rien, ni la pension militaire qui compte ses services civils
+    d'avant l'armée : elle s'ouvre à sa durée de services, et le départ de l'officier parent
+    de trois enfants (L. 24, II, 1° bis, puis l'article 44, III) n'est pas servi ; l'âge de
+    l'article L. 4139-16 du code de la défense, qui décide de son ancien calcul, n'est pas
+    lu.
   effet: non mesuré ; les officiers partis avant vingt-cinq, puis vingt-sept ans de services
 - version: [loi_du_9_novembre_2010]
   ecart: >-
