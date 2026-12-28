@@ -17,13 +17,17 @@ script en tire ce que `scripts/publier_fabrique.sh` attend :
   chacune de ses tranches et la garde — sa plus longue — ont duré, en
   secondes ;
 - `durees_suite` : le tableau des durées par fichier de tests
-  (`scripts/durees_suite.py`), écrit quand chaque tranche a rendu les siennes :
-  la course en refait une colonne, sans mémoire des calculs ou avec ;
+  (`scripts/durees_suite.py`), écrit quand chaque tranche a rendu les siennes.
+  La vague partie de front dit ce que la suite dure sans mémoire des calculs,
+  ou avec, si la course en a repris une ; la suite qui rejoue après la
+  fabrique, dont elle a les calculs, avec ;
 - `<dossier>/suite.txt` et `<dossier>/garde.txt` : les sorties, bout à bout.
 
 Entrées, par l'environnement : TRANCHES et TRANCHES_DE_LA_GARDE, les nombres de
 tranches ; FABRICATION, l'issue de la fabrique ; DUREE_FABRIQUE, ses secondes ; MEMOIRE, la clé de la
-mémoire des calculs reprise, vide si la course est partie sans.
+mémoire des calculs reprise, vide si la course est partie sans ; PREFIXE, vide
+quand la suite rassemblée a joué après la fabrique. Les tranches parties de
+front sont alors à côté du dossier, dans `front/front-tranche-1`….
 
 Il tourne sous le Python de la machine, sans le paquet ni PyYAML.
 """
@@ -69,8 +73,15 @@ def _reunir(dossier: Path, prefixe: str, nom: str, tranches: int) -> tuple[bool,
     return vertes, {rang: secondes for rang, (_, secondes) in issues.items()}
 
 
+def _releves(dossier: Path, prefixe: str, tranches: int) -> list[Path]:
+    """Les durées, test par test, de chaque tranche ; rien s'il en manque une."""
+    releves = [dossier / f"{prefixe}-{rang}" / "durees.xml" for rang in range(1, tranches + 1)]
+    return releves if all(releve.is_file() for releve in releves) else []
+
+
 def rassembler(dossier: Path, tranches: int, tranches_de_la_garde: int, fabrication: str,
-               duree_fabrique: str, memoire: str, avant: str = "") -> dict[str, str]:
+               duree_fabrique: str, memoire: str, avant: str = "",
+               rejouee: bool = False) -> dict[str, str]:
     durees = [f"fabrique={duree_fabrique}"] if duree_fabrique else []
     if fabrication != "success":
         return {"suite": "skipped", "garde": "skipped", "durees": " ".join(durees),
@@ -84,11 +95,13 @@ def rassembler(dossier: Path, tranches: int, tranches_de_la_garde: int, fabricat
     if de_la_garde:
         durees.append(f"garde={max(map(int, de_la_garde.values()))}")
     tableau = ""
-    releves = [dossier / f"tranche-{rang}" / "durees.xml" for rang in range(1, tranches + 1)]
-    if all(releve.is_file() for releve in releves):
+    if releves := _releves(dossier, "tranche", tranches):
         tableau = str(dossier / "durees.tsv")
+        if de_front := _releves(dossier.parent / "front", "front-tranche", tranches):
+            avant = durees_suite.tableau(durees_suite.par_fichier(de_front), avant,
+                                         avec_memoire=bool(memoire))
         Path(tableau).write_text(durees_suite.tableau(durees_suite.par_fichier(releves), avant,
-                                                      avec_memoire=bool(memoire)),
+                                                      avec_memoire=bool(memoire) or rejouee),
                                  encoding="utf-8")
     return {
         "suite": "success" if suite else "failure",
@@ -103,6 +116,7 @@ if __name__ == "__main__":
                        int(os.environ["TRANCHES_DE_LA_GARDE"]),
                        os.environ.get("FABRICATION", ""),
                        os.environ.get("DUREE_FABRIQUE", ""), os.environ.get("MEMOIRE", ""),
-                       TABLEAU.read_text(encoding="utf-8") if TABLEAU.is_file() else "")
+                       TABLEAU.read_text(encoding="utf-8") if TABLEAU.is_file() else "",
+                       rejouee=not os.environ.get("PREFIXE"))
     for nom, valeur in rendu.items():
         print(f"{nom}={valeur}")

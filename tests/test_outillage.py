@@ -15,6 +15,7 @@ import multiprocessing
 import os
 import pickle
 import re
+import shutil
 import subprocess
 import sys
 import urllib.request
@@ -450,6 +451,39 @@ def test_une_course_partie_avec_sa_memoire_garde_les_durees_sans_elle(tmp_path):
                                          fabrication="failure", duree_fabrique="12", memoire="")
     assert rendu == {"suite": "skipped", "garde": "skipped", "durees": "fabrique=12",
                      "durees_suite": ""}
+
+
+def test_seule_la_vague_partie_de_front_dit_ce_que_dure_la_suite_sans_calculs(tmp_path):
+    """La suite qui rejoue reprend les calculs de la fabrique et ceux de la vague
+    partie de front : ses durées sont celles d'une suite qui a sa mémoire. Le
+    28 décembre 2026, écrites dans l'autre colonne, elles donnaient 142 secondes
+    à ``test_cout.py``, qui en tient 1 290 sans aucun calcul, et une machine sur
+    huit a joué quinze minutes quand les autres finissaient en trois à neuf."""
+    import rassembler_course
+
+    course = _course(tmp_path / "course", {1: ("0 30", "a\n"), 2: ("0 20", "b\n")},
+                     {1: "0 9", 2: "0 9"})
+    for tranche in _course(tmp_path / "front", {1: ("0 90", "a\n"), 2: ("1 80", "b\n")},
+                           {}).glob("tranche-*"):
+        durees = tranche / "durees.xml"
+        durees.write_text(durees.read_text(encoding="utf-8").replace('time="', 'time="10'),
+                          encoding="utf-8")
+        tranche.rename(tranche.with_name(f"front-{tranche.name}"))
+
+    def tableau(rejouee: bool, avant: str = "") -> list[str]:
+        rendu = rassembler_course.rassembler(
+            course, tranches=2, tranches_de_la_garde=2, fabrication="success",
+            duree_fabrique="80", memoire="", avant=avant, rejouee=rejouee)
+        return [l for l in Path(rendu["durees_suite"]).read_text(encoding="utf-8").splitlines()
+                if not l.startswith("#")]
+
+    # 101,4 et 102,4 s de front, et le fichier commun, 101,5 + 101,5 s.
+    assert tableau(rejouee=True) == [
+        "tests/test_1.py\t101\t1", "tests/test_2.py\t102\t2", "tests/test_commun.py\t203\t3"]
+    # La nuit, rien n'est parti de front, et la suite a les calculs de la fabrique.
+    shutil.rmtree(tmp_path / "front")
+    assert tableau(rejouee=True, avant="tests/test_1.py\t50\t9\n") == [
+        "tests/test_1.py\t50\t1", "tests/test_2.py\t2\t2", "tests/test_commun.py\t3\t3"]
 
 
 # -- l'inscription des rédactions, chaque lundi (action 184, étape 4) -------------

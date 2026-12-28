@@ -61,12 +61,21 @@ def zonage():
     return verifier_prose.charger_zonage()
 
 
+def controle_de_la_prose(zonage):
+    """Les anomalies du contrôle de la prose. La fabrique vient de le passer, ou
+    le passe au même moment (``fabrique.compare_ailleurs``) : le test se saute,
+    car son étape « prose » échoue sur chaque anomalie qu'elle ne corrige pas."""
+    if fabrique.compare_ailleurs("prose"):
+        pytest.skip("la fabrique a contrôlé la prose, et rien n'a bougé depuis")
+    return verifier_prose.controler(zonage, corriger=False)[0]
+
+
 @pytest.fixture(scope="module")
 def anomalies(zonage):
     """Les anomalies du contrôle de la prose, une fois par processus : quatre
     tests les lisent, et chaque contrôle recalculait les quatre cents mesures
     que la prose cite, près d'une minute sous Windows."""
-    return verifier_prose.controler(zonage, corriger=False)[0]
+    return controle_de_la_prose(zonage)
 
 
 def tenue(derive, plateforme: str = sys.platform) -> bool:
@@ -78,19 +87,14 @@ def tenue(derive, plateforme: str = sys.platform) -> bool:
 # -- ce que le dépôt doit tenir ----------------------------------------------
 
 
-def test_aucun_chiffre_ancre_n_a_derive(request):
+def test_aucun_chiffre_ancre_n_a_derive(anomalies):
     """Chaque chiffre ancré est recalculé, et doit tomber juste.
 
     C'est le contrôle qui remplace les tests écrits un par un : là où un test
     tenait un chiffre et un seul, celui-ci tient tous ceux qu'on a ancrés, et
-    le suivant sans rien écrire de plus que l'ancre. Juste après une
-    régénération réussie, rien à refaire (``fabrique.py``). Hors de Linux,
-    les mesures du portage propres à la plateforme ne comptent pas
-    (``PROPRES_A_LINUX``).
+    le suivant sans rien écrire de plus que l'ancre. Hors de Linux, les mesures
+    du portage propres à la plateforme ne comptent pas (``PROPRES_A_LINUX``).
     """
-    if fabrique.compare_ailleurs("prose"):
-        pytest.skip("chiffres ancrés inchangés depuis la dernière fabrication")
-    anomalies = request.getfixturevalue("anomalies")
     derives = [a for a in anomalies if a.genre == "derive" and tenue(a)]
     assert not derives, "\n".join(
         f"{a.fichier}:{a.ligne}: {a.message}" for a in derives
@@ -133,6 +137,24 @@ def test_zones_yaml_ne_declare_que_des_sections_qui_existent(anomalies):
     """
     orphelines = [a for a in anomalies if a.genre == "section"]
     assert not orphelines, "\n".join(f"{a.fichier}: {a.message}" for a in orphelines)
+
+
+def test_la_prose_que_la_fabrique_vient_de_controler_ne_se_recontrole_pas(monkeypatch):
+    """L'étape « prose » de la fabrique est ce contrôle même : elle corrige les
+    chiffres qui ont dérivé, et refuse toute autre anomalie. De front avec elle,
+    et tant que rien n'a bougé depuis, le refaire coûtait six minutes à une
+    tranche sans mémoire (mesure du 28 décembre 2026)."""
+    for genre in ("nu", "lettres", "sonde", "section"):
+        une = verifier_prose.Anomalie("README.md", 1, genre, "dit pour l'exemple")
+        monkeypatch.setattr(verifier_prose, "controler", lambda *_, une=une, **__: ([une], []))
+        monkeypatch.setattr(sys, "argv", ["verifier_prose.py", "--corriger"])
+        assert verifier_prose.main() == 1, genre
+        monkeypatch.delenv(fabrique.SANS_MEMOIRE, raising=False)
+        monkeypatch.setenv(fabrique.DE_FRONT, "1")
+        with pytest.raises(pytest.skip.Exception):
+            controle_de_la_prose(None)
+        monkeypatch.setenv(fabrique.SANS_MEMOIRE, "1")
+        assert controle_de_la_prose(None) == [une]
 
 
 def test_les_deux_cliquets_ne_remontent_jamais(zonage):
@@ -699,11 +721,13 @@ def test_le_chiffrage_plf_n_est_pas_perime():
     annuelle comprises.
 
     Le contrôle coûte deux exécutions de `calculer_cout` — la variante
-    rétroactive et la prospective —, soit une trentaine de secondes, ce qui en
-    fait l'un des tests les plus lents de la suite. C'est le prix d'un chiffrage
-    qui ne se périme pas en silence, et xdist l'absorbe.
+    rétroactive et la prospective —, une minute sur une machine sans mémoire :
+    il se saute quand la fabrique vient de le faire, ou le fait au même moment.
     """
     import subprocess
+
+    if fabrique.compare_ailleurs("chiffrage"):
+        pytest.skip("chiffrage inchangé depuis la dernière fabrication")
 
     rendu = subprocess.run(
         [sys.executable, "-X", "utf8", "scripts/chiffrage_plf.py", "--verifier"],

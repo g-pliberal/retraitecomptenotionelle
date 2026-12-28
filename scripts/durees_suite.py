@@ -5,10 +5,11 @@ et chaque tranche écrit ses durées, test par test (`pytest --junitxml`). Ce
 script les somme par fichier de tests, sur toutes les tranches, et en écrit le
 tableau : `python scripts/durees_suite.py tranche-1.xml tranche-2.xml`.
 `scripts/publier_fabrique.sh` le publie avec le verdict, dans
-`.github/durees_suite.tsv`, en deux colonnes : la dernière course partie sans
-mémoire des calculs, et la dernière qui l'avait reprise ; le greffon `pytest_parallele` s'y pèse pour partager les fichiers
-entre les tranches de la course suivante, et une session y lit, sans API
-GitHub, où passe le temps de la suite (action 135).
+`.github/durees_suite.tsv`, en deux colonnes : la dernière vague partie sans
+mémoire des calculs, et la dernière qui en avait une, reprise d'une autre
+course ou de la fabrique ; le greffon `pytest_parallele` s'y pèse pour partager
+les fichiers entre les tranches de la course suivante, et une session y lit,
+sans API GitHub, où passe le temps de la suite (action 135).
 
 Les secondes sont celles des processus : la préparation, le test et son
 rangement, sommés sur tous les processus de toutes les machines. Un calcul
@@ -55,8 +56,8 @@ def tableau(durees: dict[str, float], avant: str = "", avec_memoire: bool = Fals
             fichier, sans, *avec = ligne.split("\t")
             anciennes[fichier] = [int(sans), int(avec[0] if avec else sans)]
     lignes = ["# Ce que chaque fichier de tests a duré, en secondes de processus, à la",
-              "# dernière course de tests.yml partie sans mémoire des calculs, puis à la",
-              "# dernière qui l'avait reprise : écrit par GitHub (scripts/durees_suite.py),",
+              "# dernière vague de tests.yml partie sans mémoire des calculs, puis à la",
+              "# dernière qui en avait une : écrit par GitHub (scripts/durees_suite.py),",
               "# jamais à la main. Action 135."]
     for fichier, secondes in sorted(durees.items()):
         mesures = anciennes.get(fichier, [round(secondes)] * 2)
