@@ -2,7 +2,8 @@
 
 La règle du minimum contributif, écrite en Catala 1.3.2 (le langage de l'Inria pour
 la loi) d'après les textes seuls, sans lire le moteur, puis comparée à lui. Le site ne
-s'en sert pas : la branche attend la décision du propriétaire, continuer ou s'arrêter.
+s'en sert pas encore : la version Catala remplacera celle du moteur quand elle couvrira
+tous ses cas (action 198 de la feuille de route, qui en garde la note).
 
 - `src/minimum_contributif.catala_fr` : le droit depuis le 1er avril 1983 au régime
   général, chaque article cité au-dessus du calcul qui l'applique.
@@ -32,7 +33,15 @@ journal :
     mkdir comparaison/moteur && cp -r <dépôt>/moteur/js <dépôt>/moteur/donnees.json comparaison/moteur/
     python3 comparaison/instrumenter.py comparaison/moteur
     NAISSANCES=1940-1964 node comparaison/carrieres.mjs 1500 1 toutes
-    NAISSANCES=1925-1943 node comparaison/garanti.mjs 1500 41 fonction
+    DATES=1 NAISSANCES=1925-1943 node comparaison/garanti.mjs 1500 41 fonction
 
-La règle n'a pas été retouchée depuis la lecture du moteur : l'histoire de l'essai, ses
-écarts et leur sort sont dans la note de feuille de route de l'action 137.
+`src/minimum_contributif.catala_fr` n'a pas été retouché depuis la lecture du moteur.
+`src/cumul_avant_2004.catala_fr` l'a été une fois, le 28 décembre 2026 : un relecteur qui
+n'avait écrit ni l'une ni l'autre version y a trouvé une erreur de lecture que les deux
+partageaient, sur les pensions qui partent après une première (R. 173-14).
+
+Ce qu'elle n'écrit pas : les pensions d'avant le 1er avril 1983, celles qui comptent des
+périodes à l'étranger, les artisans et commerçants d'avant 1973, la part qu'un régime
+spécial paie au titre de la coordination, la fraction d'avant 1998 des cultes, les
+révisions. Les essais de `tests/js/cumul-des-minimums.test.js`, au dépôt, rejouent les
+mêmes exemples contre le moteur.

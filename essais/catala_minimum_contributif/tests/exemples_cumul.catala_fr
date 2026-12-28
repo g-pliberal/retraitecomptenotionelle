@@ -121,3 +121,52 @@ champ d'application LiquidationsSuccessives:
   ]
   assertion ratp.servies = [890,92€; 712,74€]
 ```
+
+## Après une première pension, plusieurs le même jour
+
+La circulaire ne chiffre pas ces cas : les attendus sont posés à la main sur ses montants.
+4 009,16 − 610,36 − 3 207,32 = 191,48 ; 2 288,87 − 305,18 − 1 220,73 = 762,96 ;
+(2 288,87 − 1 220,73) × 12 / 20 = 640,88, et × 8 / 20 = 427,256 ; 4 009,16 − 1 831,10 = 2 178,06.
+
+```catala
+#[test]
+déclaration champ d'application LiquidationsUltérieuresSimultanées:
+  favorable champ d'application C.CumulDesMinimums
+  longue champ d'application C.CumulDesMinimums
+  servie champ d'application C.CumulDesMinimums
+  seule champ d'application C.CumulDesMinimums
+  bornée champ d'application C.CumulDesMinimums
+
+champ d'application LiquidationsUltérieuresSimultanées:
+  définition favorable.antérieures égal à [ (régime_aligné de 10, 1, 610,36€, 610,36€) ]
+  définition favorable.simultanées égal à [
+    (régime_aligné de 5, 2, 150€, 305,18€);
+    (fonction_publique de 20, 3, 3 000€, 3 207,32€)
+  ]
+  assertion favorable.servies = [191,48€; 3 207,32€]
+
+  définition longue.antérieures égal à [ (régime_aligné de 5, 1, 305,18€, 305,18€) ]
+  définition longue.simultanées égal à [
+    (régime_aligné de 20, 2, 1 040€, 1 220,73€);
+    (régime_aligné de 18, 3, 700€, 1 098,65€)
+  ]
+  assertion longue.servies = [1 220,73€; 762,96€]
+
+  définition servie.antérieures égal à [ (régime_aligné de 20, 1, 1 220,73€, 1 220,73€) ]
+  définition servie.simultanées égal à [
+    (régime_aligné de 12, 2, 500€, 732,43€);
+    (régime_aligné de 8, 3, 300€, 488,29€)
+  ]
+  assertion servie.servies = [640,88€; 427,25€]
+
+  définition seule.antérieures égal à [ (régime_aligné de 30, 1, 1 831,10€, 1 831,10€) ]
+  définition seule.simultanées égal à [ (fonction_publique de 20, 2, 1 500€, 3 207,32€) ]
+  assertion seule.servies = [2 178,06€]
+
+  définition bornée.antérieures égal à [ (régime_aligné de 30, 1, 1 831,10€, 1 831,10€) ]
+  définition bornée.simultanées égal à [
+    (régime_aligné de 5, 2, 150€, 305,18€);
+    (fonction_publique de 20, 3, 1 500€, 3 207,32€)
+  ]
+  assertion bornée.servies = [150€; 2 178,06€]
+```

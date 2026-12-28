@@ -25,9 +25,12 @@ déclaration champ d'application CumulDesMinimums:
 
   interne limite contenu argent
   interne total contenu argent
+  interne déjà_servi contenu argent
   interne favorables contenu liste de PensionAuMinimum
   interne principale contenu optionnel de PensionAuMinimum
   interne autres contenu liste de PensionAuMinimum
+  ## Ce que sert la pension principale, si elle prend effet ce jour-là.
+  interne part_principale contenu argent
   interne à_répartir contenu argent
   interne durée_des_autres contenu entier
 
@@ -66,25 +69,48 @@ comme plus favorables […], le régime qui verse la pension portée au minimum 
 celui auquel l'intéressé a été affilié le plus longtemps ou, en cas de durée égale
 d'affiliation, celui dont il a relevé en dernier lieu. »
 
-Quand une pension portée au minimum est déjà servie (article R. 173-14), elle tient
-ce rôle, et les suivantes se partagent ce qu'elle laisse sous la limite.
+## Article R. 173-14 | LEGIARTI000006747881
+
+« Lors des liquidations ultérieures de pension, chacun des régimes attribue
+éventuellement, au titre du minimum de pension, un complément à la pension calculée
+[…], dans les limites du montant le plus favorable […]. Dans le cas où plusieurs
+liquidations ultérieures ont la même date d'effet, les dispositions des articles
+R. 173-11 et R. 173-12 sont applicables. »
+
+La pension principale se cherche donc parmi toutes les pensions portées au minimum,
+celles qui sont déjà servies comprises : dans les trois exemples de la circulaire
+(§ 222), la SNCF, la CNRACL et la RATP, servies les premières, tiennent ce rôle.
+Quand la principale prend effet après une autre, elle sert son minimum dans la limite.
 
 ```catala
 champ d'application CumulDesMinimums:
+  définition déjà_servi égal à
+    Argent.somme de (transforme chaque p parmi antérieures en p.portée_au_minimum)
+
   définition favorables égal à
-    liste de p parmi simultanées tel que p.minimum_entier = limite
+    liste de p parmi (simultanées ++ antérieures) tel que p.minimum_entier = limite
 
   définition principale égal à
-    si nombre de antérieures > 0 ou nombre de favorables = 0 alors Absent
+    si nombre de favorables = 0 alors Absent
     sinon
       Présent contenu
         (contenu de p parmi favorables
           tel que p.durée * 1000 + p.rang est maximum)
 
   définition autres égal à
+    liste de p parmi simultanées tel que principale != Présent contenu p
+
+  définition part_principale égal à
     selon principale sous forme
-    -- Absent : simultanées
-    -- Présent contenu tête : liste de p parmi simultanées tel que p != tête
+    -- Absent : 0€
+    -- Présent contenu tête :
+      si existe p parmi simultanées tel que p = tête alors
+        Argent.max de
+          tête.calculée,
+          (Argent.min de
+            tête.portée_au_minimum,
+            (Argent.en_excès de limite, déjà_servi))
+      sinon 0€
 ```
 
 « Si le montant de la pension ainsi versée par le régime le plus favorable est
@@ -102,12 +128,7 @@ somme que laisse le régime principal, et non le seul complément.
 ```catala
 champ d'application CumulDesMinimums:
   définition à_répartir égal à
-    Argent.en_excès de
-      limite,
-      ((Argent.somme de (transforme chaque p parmi antérieures en p.portée_au_minimum))
-        + (selon principale sous forme
-            -- Absent : 0€
-            -- Présent contenu tête : tête.portée_au_minimum))
+    Argent.en_excès de limite, (déjà_servi + part_principale)
 
   définition durée_des_autres égal à
     Entier.somme de (transforme chaque p parmi autres en p.durée)
@@ -121,7 +142,7 @@ champ d'application CumulDesMinimums:
     sous condition total > limite
     conséquence égal à
       transforme chaque p parmi simultanées en
-        si principale = Présent contenu p alors p.portée_au_minimum
+        si principale = Présent contenu p alors part_principale
         sinon
           Argent.max de
             p.calculée,
