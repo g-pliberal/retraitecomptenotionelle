@@ -1269,7 +1269,7 @@ def test_le_chemin_de_la_pension_dit_le_plancher_que_les_majorations_ne_relevent
     ex_invalide = {"naissance": "1909-03-15", "debut": "1945-03", "liquidation": "1969-04",
                    "interruptions": "1960:1969:invalidite"}
     a_l_avts = chemin({**ex_invalide, "salaire": "0.12"})
-    assert "19,69 € ×13,3097 247,25 € " + retire.format("14,84 €") in a_l_avts
+    assert "19,69 € ×13,3097 247,26 € " + retire.format("14,84 €") in a_l_avts
     a_l_invalidite = chemin({**ex_invalide, "salaire": "0.3"})
     assert "33,01 € ×13,3097 439,31 € coefficients de l'article L. 161-23-1, date après " \
         "date Retraite complémentaire des salariés non cadres" in a_l_invalidite

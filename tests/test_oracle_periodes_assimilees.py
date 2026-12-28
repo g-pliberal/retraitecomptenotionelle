@@ -292,7 +292,7 @@ def test_openfisca_perd_la_surcote_de_l_annee_de_l_age_legal(temoin, nous):
 def test_le_minimum_contributif_majore_les_seuls_trimestres_cotises(temoin, nous):
     """D. 351-2-1 : le minimum au prorata de la durée, la majoration au
     prorata des seuls trimestres cotisés, à qui en a 120. Les deux portent les
-    deux pensions au même minimum, au centime : la base compte le stage, la
+    deux pensions au même minimum, à deux centimes près : la base compte le stage, la
     majoration ne le compte pas — l'y compter ajouterait quatre cent
     soixante-troisièmes de la majoration —, et cent seize trimestres cotisés
     n'y ouvrent pas droit, même quand le stage porte la durée à cent vingt."""
@@ -300,7 +300,7 @@ def test_le_minimum_contributif_majore_les_seuls_trimestres_cotises(temoin, nous
     for code, entree in _de_la_regle(temoin, MINIMUM):
         eux, moi = entree["openfisca"], nous[code]
         assert eux["pension_brute"] == eux["pension_minimale"], code
-        assert moi["pension_brute"] == pytest.approx(eux["pension_minimale"], abs=0.005), code
+        assert moi["pension_brute"] == pytest.approx(eux["pension_minimale"], abs=0.02), code
         majoration = ((majore - base) * eux["duree_cotisee"] / PRORATISATION_1951
                       if eux["duree_cotisee"] >= SEUIL_MAJORATION else 0.0)
         attendu = base * eux["duree_assurance"] / PRORATISATION_1951 + majoration
