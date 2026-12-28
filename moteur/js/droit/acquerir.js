@@ -9,7 +9,7 @@
  * schéma, `data/reference/etapes/acquerir_les_droits.yaml`.
  */
 
-import { DateMois } from "../calendrier.js";
+import { DateMois, trimestresCivils } from "../calendrier.js";
 import {
   assietteMinimale as assietteMinimaleDe, chomageComplementaires, CONJOINTS_COLLABORATEURS,
   dispenseLesComplementaires, forfaitMicro, montantAssietteMinimale, salaireMoyenAnnuel,
@@ -197,7 +197,9 @@ export function assietteDeLExercice(macro, periode, carriere, ligne, base, part,
  * atteignent, et la règle couvre la cessation de ce mois s'il n'est pas
  * antérieur à celui de la date de la table. L'année où l'activité commence
  * garde ses mois. Et sauf LA PREMIÈRE ET LA DERNIÈRE ANNÉE AU TRIMESTRE CIVIL
- * (`prorata_au_trimestre_civil`, la CARPV) : `partAuTrimestreCivil`. Les points (`acquerirLesDroits`) et le compte
+ * (`prorata_au_trimestre_civil`, la CARPV) : `partAuTrimestreCivil`. Et sauf
+ * L'ANNÉE OÙ LE RÉGIME DEVIENT OBLIGATOIRE (`obligatoire_depuis`, l'ASV des
+ * médecins en 1972) : `partDepuis`. Les points (`acquerirLesDroits`) et le compte
  * (`ConstructeurCompte`) la lisent tous deux.
  *
  * @returns {number}
@@ -205,7 +207,9 @@ export function assietteDeLExercice(macro, periode, carriere, ligne, base, part,
 export function partDeLExercice(periode, carriere, ligne, part) {
   const depuis = periode.cotisation_entiere_l_annee_de_cessation?.[ligne.affiliation];
   const auTrimestre = Boolean(periode.prorata_au_trimestre_civil);
-  if ((!depuis && !auTrimestre) || !ligne.cotise || part <= 0.0 || part >= 1.0) {
+  const obligation = moisDObligation(periode, ligne.annee);
+  if (!ligne.cotise || part <= 0.0
+      || (obligation === null && ((!depuis && !auTrimestre) || part >= 1.0))) {
     return part;
   }
   const exerce = (annee) => carriere.lignesDe(annee).some(
@@ -213,6 +217,9 @@ export function partDeLExercice(periode, carriere, ligne, part) {
       && carriere.partRetenueLigne(autre) > 0.0);
   const avant = exerce(ligne.annee - 1);
   const apres = exerce(ligne.annee + 1);
+  if (obligation !== null) {
+    return partDepuis(part, avant, apres, obligation);
+  }
   if (auTrimestre) {
     return partAuTrimestreCivil(part, avant, apres);
   }
@@ -222,6 +229,29 @@ export function partDeLExercice(periode, carriere, ligne, part) {
   const [an, mois] = String(depuis).split("-").map(Number);
   const dernierMois = Math.round(part * 12);
   return ligne.annee * 12 + dernierMois >= an * 12 + mois ? 1.0 : part;
+}
+
+/**
+ * Le mois de l'année `annee` où le régime devient obligatoire
+ * (`obligatoire_depuis`), `null` les autres années.
+ */
+export function moisDObligation(periode, annee) {
+  const [an, mois] = String(periode.obligatoire_depuis ?? "").split("-").map(Number);
+  return an === annee ? mois : null;
+}
+
+/**
+ * L'ANNÉE OÙ LE RÉGIME DEVIENT OBLIGATOIRE, le premier jour du mois `mois` :
+ * la part qu'elle cotise, ses mois d'exercice depuis ce jour. L'ASV des
+ * médecins, « à compter du 1er juillet 1972 », n'appelle pour 1972 qu'un
+ * semestre. Les mois de l'année où l'exercice cesse sont les premiers de
+ * l'année, ceux de l'année où il commence les derniers ; une année isolée, ou
+ * entre deux autres, garde ses mois, dans la limite de ceux qui restent.
+ */
+export function partDepuis(part, avant, apres, mois) {
+  const exerces = Math.round(part * 12);
+  return (avant && !apres
+    ? Math.max(0, exerces - (mois - 1)) : Math.min(exerces, 13 - mois)) / 12;
 }
 
 /**
@@ -1318,8 +1348,12 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
         ? moteur.affiliations.tranches(regime, ligne.annee, ligne.affiliation)
         : regime.deLAnnee(ligne.annee);
       for (const [tranche, periode] of tranches.entries()) {
-        // L'ANNÉE DE CESSATION DUE ENTIÈRE : voir `partDeLExercice`.
+        // L'ANNÉE DE CESSATION DUE ENTIÈRE, celle où le régime devient
+        // obligatoire : voir `partDeLExercice`.
         const part = partDeLExercice(periode, carriere, ligne, partDeLaLigne);
+        if (part <= 0) {
+          continue;
+        }
         // LA DISPENSE DE DÉBUT D'EXERCICE : ni cotisation ni points, ou la
         // seule part proportionnelle, plus bas. Voir `dispenseDeDebut`.
         const dispensee = dispenseDeDebut(
@@ -1585,8 +1619,11 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
           // d'avant 2004.
           const [echelleTrim, fiabiliteEchelleTrim] = moteur.conversionsPoints
             .echelle(bareme, ligne.annee, anneeLiquidation);
-          let points = periode.points_par_trimestre_valide
-            * carriere.trimestresRetenus(ligne);
+          let trimestres = carriere.trimestresRetenus(ligne);
+          if (moisDObligation(periode, ligne.annee) !== null) {
+            trimestres = Math.min(trimestres, trimestresCivils(Math.round(part * 12)));
+          }
+          let points = periode.points_par_trimestre_valide * trimestres;
           // Le plafond de la durée est une règle de liquidation : il se lit
           // sur la ligne de la date d'effet, comme son application plus bas
           // (note de décision 0009, amendement du 22 novembre 2026).

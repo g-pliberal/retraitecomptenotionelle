@@ -50,7 +50,7 @@ liquidation:
     au: 2014-01-01
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
-    age_taux_plein: 67
+    age_taux_plein: 65
     age_taux_plein_par_generation: age_annulation_decote
     duree_requise_trimestres: null
     taux_plein: 1.0
@@ -58,6 +58,19 @@ liquidation:
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
+    notes: >-
+      L'ÂGE SANS MINORATION AVANT LE 1ER AVRIL 1983 est de soixante-cinq ans
+      (`age_taux_plein`), l'âge où le régime de base des professions libérales
+      sert son allocation : « sans pouvoir être antérieure au
+      soixante-cinquième anniversaire [...] » (décret n° 49-456, article 2,
+      LEGIARTI000006764242, du 2 avril 1949 au 13 décembre 1984 ; soixante ans
+      pour l'inapte) ; depuis, la fiche `age_annulation_decote` le donne.
+      De même, la pension de coordination entre notaires et clercs est servie
+      par la complémentaire des notaires « à partir de soixante-cinq ans au
+      plus tôt » (décret n° 61-1524, article 9, LEGIARTI000006775924).
+      Soixante-sept ans, l'âge de la loi du 9 novembre 2010 que la ligne
+      portait jusqu'au 28 décembre 2026, ôtait jusqu'à 10 % à qui partait à
+      soixante-cinq ans sans la durée d'assurance (action 193).
   - du: 2014-01-01
     au: 2024-01-01
     age_ouverture: 62
@@ -106,7 +119,7 @@ cotisation:
       d'option. Les classes, leurs points et la classe d'office de chaque
       rédaction, jusqu'au décret n° 2026-418 : fiche `cprn_section_b_classes`.
 caisse:
-  relue: {le: 2026-12-23, regle: "3be79e3964f6"}
+  relue: {le: 2026-12-28, regle: "3be79e3964f6"}
   ident: cprn_section_b
   rang: 435
   famille: independant

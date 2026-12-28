@@ -966,6 +966,10 @@ def _champs_du_paquet(p) -> dict:
                 # La CARPV depuis 2013 : absent, au prorata des mois.
                 **({"prorata_au_trimestre_civil": True}
                    if p.prorata_au_trimestre_civil else {}),
+                # L'ASV des médecins, des auxiliaires et des directeurs de
+                # laboratoire : absent, l'année entière.
+                **({"obligatoire_depuis": p.obligatoire_depuis}
+                   if p.obligatoire_depuis else {}),
                 # Celles de la CAVAMAC : absent, toute la cotisation versée
                 # ouvre des droits.
                 **({"droits_au_taux_de_calcul": True}

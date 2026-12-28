@@ -1761,13 +1761,13 @@ def test_la_valeur_de_service_de_l_asv_des_medecins_est_celle_du_texte(
 
 def test_l_asv_de_2002_et_de_2005_se_pose_a_la_main(asv_a_65_ans):
     """Né le 1er janvier 1937, médecin de 1967 à 2001 : le régime court depuis
-    1972, vingt-deux années à 30,16 points (1972 à 1993) et huit à 27 points
-    (1994 à 2001), 663,52 + 216 = 879,52 points ; × 15,55 € = 13 676,54 € par
-    an, quand le modèle servait 11 709,34 € : 1 967,20 € de moins. Né en 1940,
-    trois années à 27 points de plus, 960,52 points ; × 15,55 € = 14 936,09 €,
-    au lieu de 13 575,33 €."""
-    assert asv_a_65_ans["1937"]["montant"] == pytest.approx(13_676.54, abs=0.005)
-    assert asv_a_65_ans["1940"]["montant"] == pytest.approx(14_936.09, abs=0.005)
+    le 1er juillet 1972, une demi-année à 15,08 points, vingt et une années à
+    30,16 points (1973 à 1993) et huit à 27 points (1994 à 2001), 15,08 +
+    633,36 + 216 = 864,44 points ; × 15,55 € = 13 442,04 € par an. Né en 1940,
+    trois années à 27 points de plus, 945,44 points ; × 15,55 € =
+    14 701,59 €."""
+    assert asv_a_65_ans["1937"]["montant"] == pytest.approx(13_442.04, abs=0.005)
+    assert asv_a_65_ans["1940"]["montant"] == pytest.approx(14_701.59, abs=0.005)
 
 
 def test_passe_le_dernier_exercice_fixe_la_valeur_de_l_asv_suit_les_prix(

@@ -186,6 +186,33 @@ def test_le_point_des_medecins_suit_la_consultation_puis_les_pensions(s, naissan
     assert service == pytest.approx(francs / FRANC, abs=0.0003)  # 102 F s'écrivent 15,55 €
 
 
+@pytest.mark.parametrize("regime,statut,annee,par_trimestre", [
+    ("asv_conventionnes", "medecin_liberal", 1972, 7.54),
+    ("asv_auxiliaires_medicaux", "auxiliaire_medical", 1975, 11.0),
+    ("asv_directeurs_laboratoire", "biologiste_liberal", 1981, 32.75),
+])
+def test_l_annee_ou_le_regime_devient_obligatoire_compte_depuis_le_1er_juillet(
+        s, regime, statut, annee, par_trimestre):
+    """Obligatoire au 1er juillet 1972 pour le médecin (décret n° 72-968), 1975 pour
+    l'auxiliaire médical (décret n° 75-891), 1981 pour le directeur de laboratoire
+    (décret n° 81-1046). Cette année-là, qui exerçait déjà, qui s'installe le 15 février
+    et qui s'installe le 15 mai ont chacun les deux trimestres du second semestre ; qui
+    s'installe le 15 août, le dernier seul. Né un 15 décembre, à vingt-sept ans et tant de
+    mois ; le même, installé en janvier suivant, n'a rien de cette année-là."""
+    def points(mois):
+        c = Carriere.depuis_parcours(
+            annee_naissance=annee - 28, sexe="H",
+            metiers=[Metier(statut, 27 + mois / 12, 1.0)], age_liquidation=65.0,
+            macro=s.macro, mois_naissance=12, jour_naissance=15)
+        r = s.scenario_actuel.calculer(c)
+        return _points_et_service(next(
+            p for p in r.pensions_par_regime if p.regime == regime).detail)[0]
+    l_an_suivant = points(13)
+    trimestres = {mois: round((points(mois) - l_an_suivant) / par_trimestre, 2)
+                  for mois in (0, 2, 5, 8)}
+    assert trimestres == {0: 2.0, 2: 2.0, 5: 2.0, 8: 1.0}
+
+
 def test_au_premier_semestre_2007_le_directeur_de_laboratoire_garde_une_valeur_unique(s):
     """Décret n° 2007-597, article 3 : « 1,92 euros pour le premier semestre de
     l'exercice 2007 », quelle que soit l'année des points. Né en janvier 1941,

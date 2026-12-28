@@ -249,10 +249,10 @@ def test_la_pension_du_medecin_d_avant_1999_suit_le_point(s, naissance, annee, r
 @pytest.mark.parametrize("annee,valeur", [(2012, 15.25), (2025, 14.63)])
 def test_la_pension_du_medecin_de_2000_suit_le_decret(s, annee, valeur):
     """Liquidée avant 2006 : la valeur du I de l'article 4 pour tous ses points,
-    22 × 30,16 + 6 × 27 = 825,52."""
+    15,08 du second semestre de 1972, 21 × 30,16 et 6 × 27, soit 810,44."""
     carriere, resultat = _carriere(s, "medecin_liberal", 31, 1935, 65)
     servie = _servie(s, carriere, resultat, "asv_conventionnes", annee)
-    assert servie.aujourd_hui == pytest.approx(825.52 * valeur, abs=0.02)
+    assert servie.aujourd_hui == pytest.approx(810.44 * valeur, abs=0.02)
 
 
 @pytest.mark.parametrize("naissance,depart,annee,rapport", [

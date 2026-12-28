@@ -58,6 +58,15 @@
 #     4 ». Un point d'avant 1991 vaut donc 1,33 point d'après, et non quatre
 #     tiers : la caisse compte 5,32 points, pas 5,33.
 #
+#   asv_conventionnes (échelle), 1981 — un arrêté du 11 mars 1981 « porte
+#     [...] le nombre de points [...] de 24,12 à 30,16 pour les cotisations
+#     versées à titre obligatoire à compter du 1er juillet 1972 » ; il ne vise
+#     « que les allocataires dont les droits ont été liquidés à une date d'effet
+#     postérieure au 31 décembre 1980 » (CARMF, rapport du directeur de 2012,
+#     page 66). Le coefficient est 30,16 ÷ 24,12. La pension servie avant 1981
+#     garde ses points : elle vaut les siens à la valeur du jour
+#     (`valeurDeLExercice`), sans lire cette ligne. Action 193, 28 décembre 2026.
+#
 #   arrco -> agirc_arrco, 2019 — accord national interprofessionnel du
 #     17 novembre 2017 : un point Agirc-Arrco vaut un point Arrco. La valeur de
 #     service du régime unifié a été fixée au 1er janvier 2019 à celle de
@@ -127,4 +136,5 @@ igrante,1971,,1.035000,haute
 igrante,1971,ircantec,1.000000,moyenne
 rco_artisans,2013,rci,0.277800,haute
 carmf_complementaire,1991,,1.330000,haute
+asv_conventionnes,1981,,1.2504145936982,haute
 nric,2013,rci,1.000000,haute

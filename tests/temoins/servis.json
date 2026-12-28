@@ -2903,12 +2903,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 47914.501872741486,
+    "pension_annuelle": 47914.501872741545,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
       "detail": "1,250.58 points × valeur de service 11.31 € × coefficient de majoration 1.2325",
-      "montant": 17432.497558610114,
+      "montant": 17432.497558610172,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -3321,12 +3321,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 60364.20530092608,
+    "pension_annuelle": 60141.50386092615,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,453.43 points × valeur de service 11.36 € × coefficient de majoration 1.3000",
-      "montant": 21464.247788155368,
+      "detail": "1,438.35 points × valeur de service 11.36 € × coefficient de majoration 1.3000",
+      "montant": 21241.54634815544,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -3432,12 +3432,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 15401.198515303953,
+    "pension_annuelle": 15419.022293428952,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "5,429.76 points × valeur de service 0.625833 € (moyenne : 49.12 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 2,236.63 points × 0.324679 €) × coefficient d'anticipation 0.7500",
-      "montant": 2548.590597000756,
+      "detail": "5,446.13 points × valeur de service 0.628315 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 2,236.63 points × 0.324679 €) × coefficient d'anticipation 0.7500",
+      "montant": 2566.414375125756,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -3564,12 +3564,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 32026.12972406317,
+    "pension_annuelle": 32026.129724063176,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
       "detail": "994.14 points × valeur de service 13 €",
-      "montant": 12923.837841279332,
+      "montant": 12923.837841279339,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -5508,7 +5508,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 14740.17780899412,
+    "pension_annuelle": 14740.17780899416,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -5531,7 +5531,7 @@
      },
      {
       "detail": "301.60 points × valeur de service 9.909186 €",
-      "montant": 2988.6104976,
+      "montant": 2988.6104976000415,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -6312,12 +6312,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 31631.35609917136,
+    "pension_annuelle": 31396.86209917144,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "879.52 points × valeur de service 15.55 €",
-      "montant": 13676.536,
+      "detail": "864.44 points × valeur de service 15.55 €",
+      "montant": 13442.04200000008,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -6783,12 +6783,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 46169.85456084445,
+    "pension_annuelle": 46169.854560844506,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
       "detail": "1,235.50 points × valeur de service 11.31 € × coefficient de majoration 1.2000",
-      "montant": 16768.15133560416,
+      "montant": 16768.15133560422,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -8030,12 +8030,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 48324.600727563884,
+    "pension_annuelle": 48324.60072756394,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
       "detail": "1,250.58 points × valeur de service 11.31 € × coefficient de majoration 1.2450",
-      "montant": 17609.297736689325,
+      "montant": 17609.297736689383,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -9219,12 +9219,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 33211.33436036935,
+    "pension_annuelle": 32976.840360369424,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "960.52 points × valeur de service 15.55 €",
-      "montant": 14936.086000000001,
+      "detail": "945.44 points × valeur de service 15.55 €",
+      "montant": 14701.592000000079,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -9528,12 +9528,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 55509.39258655307,
+    "pension_annuelle": 55509.39258655308,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
       "detail": "1,347.15 points × valeur de service 11.82 € × coefficient de majoration 1.2025",
-      "montant": 19147.77767288352,
+      "montant": 19147.777672883527,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -10293,12 +10293,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 17273.39848301006,
+    "pension_annuelle": 17291.22226113506,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "5,988.58 points × valeur de service 0.59958 € (moyenne : 49.12 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 2,795.45 points × 0.328639 €) × coefficient d'anticipation 0.7500",
-      "montant": 2692.97180333475,
+      "detail": "6,004.95 points × valeur de service 0.601902 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 2,795.45 points × 0.328639 €) × coefficient d'anticipation 0.7500",
+      "montant": 2710.795581459749,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -11232,7 +11232,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 15907.165473512714,
+    "pension_annuelle": 15757.734948632764,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -11254,8 +11254,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "361.92 points × valeur de service 9.909186 €",
-      "montant": 3586.3325971200006,
+      "detail": "346.84 points × valeur de service 9.909186 €",
+      "montant": 3436.9020722400505,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -11718,12 +11718,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13277.9656897288,
+    "pension_annuelle": 13291.165689728801,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,502.54 points × valeur de service 2.049947 € (moyenne : 16.50 points acquis jusqu'en 1975 × 2.4 €, 528.00 points acquis de 1976 à 1987 × 2.33 €, 440.00 points acquis de 1988 à 1997 × 2.13 €, 352.00 points acquis de 1998 à 2005 × 1.93 €, 166.04 points × 1.166742 €)",
-      "montant": 3080.1239174888256,
+      "detail": "1,508.04 points × valeur de service 2.051224 € (moyenne : 22.00 points acquis jusqu'en 1975 × 2.4 €, 528.00 points acquis de 1976 à 1987 × 2.33 €, 440.00 points acquis de 1988 à 1997 × 2.13 €, 352.00 points acquis de 1998 à 2005 × 1.93 €, 166.04 points × 1.166742 €)",
+      "montant": 3093.323917488826,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -11954,12 +11954,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 17133.878988855424,
+    "pension_annuelle": 17151.702766980423,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "5,988.58 points × valeur de service 0.59958 € (moyenne : 49.12 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 2,795.45 points × 0.328639 €) × coefficient d'anticipation 0.7500",
-      "montant": 2692.97180333475,
+      "detail": "6,004.95 points × valeur de service 0.601902 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 2,795.45 points × 0.328639 €) × coefficient d'anticipation 0.7500",
+      "montant": 2710.795581459749,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -14380,12 +14380,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 46307.006847088785,
+    "pension_annuelle": 46307.006847088844,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
       "detail": "1,236.67 points × valeur de service 11.31 € × coefficient de majoration 1.2000",
-      "montant": 16784.07971640285,
+      "montant": 16784.079716402906,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -15459,12 +15459,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 45063.95982265247,
+    "pension_annuelle": 45063.95982265252,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
       "detail": "1,244.01 points × valeur de service 11.31 € × coefficient de majoration 1.1500",
-      "montant": 16180.169285685432,
+      "montant": 16180.169285685486,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -15726,7 +15726,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "carriere_longue",
-    "pension_annuelle": 18037.0127754381,
+    "pension_annuelle": 18046.5002754381,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -15736,8 +15736,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "1,752.22 points × valeur de service 1.778958 € (moyenne : 16.50 points acquis jusqu'en 1975 × 2.3 €, 528.00 points acquis de 1976 à 1987 × 2.2 €, 440.00 points acquis de 1988 à 1997 × 1.9 €, 352.00 points acquis de 1998 à 2005 × 1.6 €, 415.72 points × 1.246938 €) × coefficient d'anticipation 0.7500 ; servie à partir du 1er décembre 2017, 2,337.85 € de 2017, soit 2,337.85 € de 2017",
-      "montant": 2337.846605425222,
+      "detail": "1,757.72 points × valeur de service 1.780589 € (moyenne : 22.00 points acquis jusqu'en 1975 × 2.3 €, 528.00 points acquis de 1976 à 1987 × 2.2 €, 440.00 points acquis de 1988 à 1997 × 1.9 €, 352.00 points acquis de 1998 à 2005 × 1.6 €, 415.72 points × 1.246938 €) × coefficient d'anticipation 0.7500 ; servie à partir du 1er décembre 2017, 2,347.33 € de 2017, soit 2,347.33 € de 2017",
+      "montant": 2347.3341054252214,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -17586,12 +17586,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 60008.90962752765,
+    "pension_annuelle": 59897.558907527724,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,445.89 points × valeur de service 11.36 € × coefficient de majoration 1.3000",
-      "montant": 21352.897068155366,
+      "detail": "1,438.35 points × valeur de service 11.36 € × coefficient de majoration 1.3000",
+      "montant": 21241.54634815544,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -19869,12 +19869,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 27256.870692867597,
+    "pension_annuelle": 27281.876978276217,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "7,386.34 points × valeur de service 0.587089 € (moyenne : 49.12 points acquis jusqu'en 1981 × 1.527101 €, 655.00 points acquis de 1982 à 1986 × 1.308974 €, 655.00 points acquis de 1987 à 1991 × 1.090847 €, 655.00 points acquis de 1992 à 1996 × 0.872614 €, 655.00 points acquis de 1997 à 2001 × 0.599982 €, 524.00 points acquis de 2002 à 2005 × 0.381749 €, 4,193.22 points × 0.363671 €)",
-      "montant": 4336.437787519978,
+      "detail": "7,402.72 points × valeur de service 0.589168 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.527101 €, 655.00 points acquis de 1982 à 1986 × 1.308974 €, 655.00 points acquis de 1987 à 1991 × 1.090847 €, 655.00 points acquis de 1992 à 1996 × 0.872614 €, 655.00 points acquis de 1997 à 2001 × 0.599982 €, 524.00 points acquis de 2002 à 2005 × 0.381749 €, 4,193.22 points × 0.363671 €)",
+      "montant": 4361.4440729286025,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -21783,12 +21783,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 10594.668405670298,
+    "pension_annuelle": 10604.568405670298,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,502.54 points × valeur de service 2.049947 € (moyenne : 16.50 points acquis jusqu'en 1975 × 2.4 €, 528.00 points acquis de 1976 à 1987 × 2.33 €, 440.00 points acquis de 1988 à 1997 × 2.13 €, 352.00 points acquis de 1998 à 2005 × 1.93 €, 166.04 points × 1.166742 €) × coefficient d'anticipation 0.7500",
-      "montant": 2310.0929381166193,
+      "detail": "1,508.04 points × valeur de service 2.051224 € (moyenne : 22.00 points acquis jusqu'en 1975 × 2.4 €, 528.00 points acquis de 1976 à 1987 × 2.33 €, 440.00 points acquis de 1988 à 1997 × 2.13 €, 352.00 points acquis de 1998 à 2005 × 1.93 €, 166.04 points × 1.166742 €) × coefficient d'anticipation 0.7500",
+      "montant": 2319.9929381166194,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -22954,12 +22954,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 37783.222639663545,
+    "pension_annuelle": 37783.22263966355,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
       "detail": "1,056.74 points × valeur de service 11.31 € × coefficient de majoration 1.2025",
-      "montant": 14371.890252335696,
+      "montant": 14371.890252335701,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -22988,7 +22988,7 @@
     "regimes": [
      {
       "date_effet": "2026-09-01",
-      "montant": 7509.979787029528,
+      "montant": 7509.979787029531,
       "regime": "asv_conventionnes"
      },
      {
@@ -24872,12 +24872,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 41977.923429306466,
+    "pension_annuelle": 41977.923429306495,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
       "detail": "1,215.59 points × valeur de service 11.31 € × coefficient de majoration 1.0875",
-      "montant": 14951.295780289176,
+      "montant": 14951.295780289205,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -25171,12 +25171,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 56616.31062509418,
+    "pension_annuelle": 56383.92971009425,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,303.36 points × valeur de service 11.31 € × coefficient de majoration 1.3625",
-      "montant": 20084.552613133896,
+      "detail": "1,288.28 points × valeur de service 11.31 € × coefficient de majoration 1.3625",
+      "montant": 19852.17169813397,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -25222,12 +25222,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 37783.222639663545,
+    "pension_annuelle": 37783.22263966355,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
       "detail": "1,056.74 points × valeur de service 11.31 € × coefficient de majoration 1.2025",
-      "montant": 14371.890252335696,
+      "montant": 14371.890252335701,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -25660,7 +25660,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13384.829258472555,
+    "pension_annuelle": 13384.829258472562,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -25683,7 +25683,7 @@
      },
      {
       "detail": "150.80 points × valeur de service 10.671431 €",
-      "montant": 1609.2517948000002,
+      "montant": 1609.251794800006,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -25752,12 +25752,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 42535.42650506938,
+    "pension_annuelle": 42535.42650506941,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
       "detail": "1,223.09 points × valeur de service 11.31 € × coefficient de majoration 1.1000",
-      "montant": 15216.457254775261,
+      "montant": 15216.457254775289,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -27585,12 +27585,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 45130.97416353404,
+    "pension_annuelle": 45130.9741635341,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
       "detail": "1,244.59 points × valeur de service 11.31 € × coefficient de majoration 1.1500",
-      "montant": 16187.801634818134,
+      "montant": 16187.801634818188,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },

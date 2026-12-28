@@ -186,20 +186,6 @@ liquidation:
       toutes les années.
 cotisation:
   - du: 1975-01-01
-    au: 1976-01-01
-    assiette: plafonnee_5_pass
-    taux_cotisation_retraite: 0.000000
-    part_assurance_maladie_forfait: 0.666667
-    part_assurance_maladie_taux: 0.6
-    cotisation_forfaitaire_euros: 44.00
-    cotisation_forfaitaire_annee: 2007
-    points_par_trimestre_valide: 5.5
-    notes: >-
-      Le régime n'est obligatoire qu'au 1er juillet 1975 (décret n° 75-891),
-      facultatif avant : le modèle, qui ne sait pas qui avait adhéré, ne
-      sert que le second semestre, 22 points, la moitié des 44 de l'année,
-      répartis sur les trimestres de 1975 ; la moitié de la cotisation.
-  - du: 1976-01-01
     au: 2008-01-01
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.000000
@@ -208,7 +194,14 @@ cotisation:
     cotisation_forfaitaire_euros: 88.00
     cotisation_forfaitaire_annee: 2007
     points_par_trimestre_valide: 11.0
+    obligatoire_depuis: 1975-07-01
     notes: >-
+      1975 NE COMPTE QUE SON SECOND SEMESTRE (`obligatoire_depuis`), 22 points
+      et la moitié de la cotisation : le régime n'est obligatoire qu'au 1er
+      juillet 1975 (décret n° 75-891), facultatif avant, et le modèle ne sait
+      pas qui avait adhéré. Jusqu'au 28 décembre 2026, ces 22 points se
+      répartissaient sur les quatre trimestres de 1975, et l'auxiliaire
+      installé en cours d'année n'en avait qu'une part (action 193).
       POINTS : 44 par année cotisée, en index AMV (décret n° 75-891, art.
       3, 2°, LEGIARTI000006765969), 11 par trimestre validé, depuis le
       3 décembre 2026 (action 191), au lieu de la règle de 2010 (24,5)

@@ -3,7 +3,8 @@ id: asv_medecins_points
 intitule: >-
   Le médecin libéral conventionné acquiert dans l'ASV, par une cotisation forfaitaire
   que les caisses d'assurance maladie paient aux deux tiers, un nombre fixe de points par
-  année cotisée — 37,52 avant juillet 1972, 30,16 jusqu'en 1993, 27 depuis —, au prorata
+  année cotisée — 37,52 avant juillet 1972, 30,16 jusqu'en 1993, 27 depuis ; 30 et 24,12
+  au lieu de 37,52 et 30,16 pour une pension prenant effet avant 1981 —, au prorata
   des trimestres ; depuis 2012, une cotisation d'ajustement proportionnelle au revenu lui
   en ajoute neuf au plus par an, 9,5 depuis 2026 ; la prestation vaut les points
   multipliés par une valeur de service qui dépend, depuis 2006, de l'année d'acquisition et de l'année de
@@ -161,7 +162,17 @@ versions:
     points: >-
       « 30,16 points de retraite pour les périodes de cotisation comprises entre le 1er
       juillet 1972 et le 31 décembre 1993 », au prorata des trimestres (article 2) :
-      7,54 points par trimestre, sans égard au revenu
+      7,54 points par trimestre, sans égard au revenu. LA PENSION QUI PREND EFFET AVANT
+      LE 1ER JANVIER 1981 n'en compte que 24,12 par an, 6,03 par trimestre : un arrêté du
+      11 mars 1981 (JORFTEXT000000458248, dont l'index JORF n'a que le titre) « porte
+      ensuite le nombre de points de 30 à 37,52 pour les cotisations versées à titre
+      volontaire entre le 1er janvier 1960 et le 30 juin 1972 et de 24,12 à 30,16 pour les
+      cotisations versées à titre obligatoire à compter du 1er juillet 1972 [...] ; ces
+      dispositions ne visent que les allocataires dont les droits ont été liquidés à une
+      date d'effet postérieure au 31 décembre 1980 » (CARMF, rapport du directeur de 2012,
+      p. 66 ; de même le résumé du décret n° 81-274,
+      JORFTEXT000000685106 : « CES DISPOSITIONS SONT APPLICABLES AUX PRESTATIONS
+      SUPPLEMENTAIRES LIQUIDEES AVEC UNE DATE D'EFFET POSTERIEURE AU 31-12-1980 »)
     cotisation: >-
       jusqu'en 1985, l'article 1er, a, du décret n° 71-544 du 2 juillet 1971, que
       l'article 2 de 1981 nomme et que l'index LEGI ne porte pas : un décret, non un
@@ -563,11 +574,23 @@ approximations:
     asv_medecins_ajustement
 - version: avantage_social_d_avant_1972
   ecart: >-
-    Les 37,52 points des années d'avant le 1er juillet 1972 ne sont pas portés : la
-    fiche de régime commence en 1972.
+    Les 37,52 points des années d'avant le 1er juillet 1972 ne sont pas portés :
+    l'affiliation était volontaire, et le modèle ne prête à personne un avantage
+    facultatif. La fiche de régime commence en 1972, dont elle ne compte que le second
+    semestre.
   effet: >-
-    aucun sur les générations que le simulateur liquide ; les médecins installés avant
-    1972, nés avant 1945 environ
+    non mesuré ; les médecins affiliés avant juillet 1972, nés avant 1945 environ
+- version: trente_points_seize
+  ecart: >-
+    Le modèle date la pension au premier du mois qui suit l'âge, quand l'allocation de
+    base commence « au premier jour du trimestre civil qui suit la demande » (décret
+    n° 49-456, article 2, LEGIARTI000006764242). Qui a eu soixante-cinq ans en octobre ou
+    en novembre 1980 part donc au modèle avant le 1er janvier 1981, avec 24,12 points par
+    an, et au texte le 1er janvier, avec 30,16. Aucun texte lu ne dit le jour d'effet de
+    la prestation supplémentaire elle-même (note `192/2026-11-12-etape-3`)
+  effet: >-
+    né le 15 novembre 1915, parti à 65 ans : 1 395,45 € par an en 1981, et 1 797,76 € au
+    texte
 - version: [vingt_sept_points]
   ecart: >-
     La valeur de service est celle que le texte fixe au jour de la date d'effet
@@ -613,11 +636,14 @@ approximations:
     ligne, sans période déclarée, compte ses années civiles : l'année d'un changement de
     métier y va entière au métier qui en occupe le plus de mois. Le texte ne dit pas ce
     que deviennent les cotisations du médecin à qui rien n'est attribué : le modèle ne
-    les rembourse pas, et le compte notionnel les garde. Le décompte des trimestres par
-    le modèle n'est confronté ni à l'article 3 (l'affiliation au premier jour du
-    trimestre civil suivant) ni à l'article 2 (« au prorata du nombre de trimestres
-    cotisés ») : relevé le 13 novembre 2026, six mois dans une année civile donnent
-    27 points, trois mois aucun, six mois à cheval sur deux années aucun
+    les rembourse pas, et le compte notionnel les garde. Le décompte des trimestres
+    s'écarte de l'article 3 (LEGIARTI000006765948), qui affilie le médecin au « premier
+    jour du trimestre civil suivant celui » de son installation et le radie au « dernier
+    jour du trimestre civil » où il cesse. Le modèle compte le trimestre de
+    l'installation quand l'exercice commence dans son premier mois, et ne compte pas
+    celui que le départ interrompt : installé en juillet 1995, 13,50 points cette
+    année-là au lieu de 6,75 ; parti le 1er mai 1995, 6,75 au lieu de 13,50. Une année
+    partagée avec un autre métier va entière à celui qui en occupe le plus de mois
   effet: >-
     non mesuré ; une pension d'avant 1985 est servie à tort après moins de dix ans
     d'exercice
@@ -707,8 +733,9 @@ sources:
     reference: >-
       CARMF, rapport du directeur de 2012, p. 66 (« La valeur du point de retraite est égale
       à compter du 1er janvier 1972, à la valeur du "C" au 1er janvier de l'année
-      considérée »), p. 68 (102 F en 1999, « en diminution de 3,9 % par rapport à celle de
-      1998 »), p. 76 (le tarif de la consultation de chaque année, de 1960 à 2012)
+      considérée » ; 24,12 points « à compter du 1er juillet 1972 », portés à 30,16 en
+      1981), p. 68 (102 F en 1999, « en diminution de 3,9 % par rapport à celle de 1998 »),
+      p. 76 (le tarif de la consultation de chaque année, de 1960 à 2012)
     url: https://www.carmf.fr/doc/documents/rapport/rapport-du-directeur-2012.pdf
     date: 2026-12-28
   - type: autre
@@ -803,16 +830,16 @@ textes_sans_effet:
 reformes: [asv_1972, asv_trois_enfants_1981, asv_part_caisses_1993, asv_2012, asv_2017, carmf_temps_choisi_2017, asv_2026]
 code:
   javascript: >-
-    moteur/js/droit/acquerir.js : acquerir ; moteur/js/compte.js :
+    moteur/js/droit/acquerir.js : acquerir, partDepuis ; moteur/js/compte.js :
     ConstructeurCompte._cotisationLigne ; moteur/js/regimes.js :
     PeriodeRegime.priseEnCharge ; moteur/js/droit/liquider.js : liquiderChaqueRegime,
     valeurPointFiche, anneesDExercice
   parametres: >-
     regimes/asv_conventionnes.yaml : cotisation_forfaitaire_euros,
-    points_par_trimestre_valide, points_ajustement_par_forfait,
+    points_par_trimestre_valide, obligatoire_depuis, points_ajustement_par_forfait,
     points_ajustement_maximum, taux_cotisation_retraite, valeur_point_euros,
     valeur_point_annee, part_assurance_maladie_forfait, part_assurance_maladie_taux,
-    exercice_minimum_annees
+    exercice_minimum_annees ; regimes/conversions_points.csv : asv_conventionnes
   tests: >-
     tests/temoins/simulations.json, les carrières du statut medecin_liberal ;
     tests/test_sections_sante.py :
@@ -823,21 +850,32 @@ code:
     test_l_asv_n_est_pas_attribuee_au_medecin_qui_a_exerce_moins_d_un_an,
     test_la_fiche_de_l_asv_porte_la_duree_d_exercice_de_l_article_7 ;
     tests/test_asv_tranches.py :
-    test_le_point_des_medecins_suit_la_consultation_puis_les_pensions ;
+    test_le_point_des_medecins_suit_la_consultation_puis_les_pensions,
+    test_l_annee_ou_le_regime_devient_obligatoire_compte_depuis_le_1er_juillet ;
     tests/test_asv_pension_servie.py :
-    test_la_pension_du_medecin_d_avant_1999_suit_le_point
+    test_la_pension_du_medecin_d_avant_1999_suit_le_point ;
+    tests/test_liberaux_partis_avant_1983.py
   moteur: >-
     Ses données : regimes/asv_conventionnes.yaml, vingt-sept périodes en points, statut
     medecin_liberal ; la part des caisses va au compte par
     ConstructeurCompte._cotisation_ligne.
 historique:
 - >-
+  2026-12-28 — la pension prise avant 1981 compte 24,12 points par an, et non 30,16 :
+  l'arrêté du 11 mars 1981 ne vise que les droits liquidés ensuite. L'année 1972 ne
+  compte que son second semestre (`obligatoire_depuis`), à toute date de départ : à qui
+  exerçait déjà, 15,08 points de moins, 12,06 à une pension d'avant 1981, soit 234,49 € par
+  an pour une pension prise d'avril 1999 à juin 2012. Le taux plein d'avant avril 1983 est
+  à 65 ans, et non 67 (action 193). Né le 15 décembre 1914, parti à 65 ans : 180,90 points
+  × 6,097961 € = 1 103,12 € par an en janvier 1980, au lieu de 1 324,18.
+- >-
   2026-12-28 — la valeur de service d'avant 1999 est lue : le tarif de la consultation au
   1er janvier, que la CARMF publie, puis 100 F et les hausses des pensions du régime
   général, soit 106,14 F en 1998 (action 193). La fiche de régime portait 85 F de 1990 en
-  arrière sur les prix, et interpolait entre 1990, 1994 et 1999. Partie en janvier 1985,
-  née en 1920, 392,08 points : 4 184,05 € par an au lieu de 4 362,72 ; partie en janvier
-  1998, née en 1933, 771,52 points : 12 483,90 € au lieu de 11 949,56.
+  arrière sur les prix, et interpolait entre 1990, 1994 et 1999. L'année 1972 encore comptée
+  entière : partie en janvier 1985, née en 1920, 392,08 points, 4 184,05 € par an au lieu de
+  4 362,72 ; partie en janvier 1998, née en 1933, 771,52 points, 12 483,90 € au lieu de
+  11 949,56.
 - >-
   2026-12-27 — la pension en cours suit le décret, et le départ du premier semestre 2012 a
   15,55 € par point (fiche asv_medecins_valeur_de_service, action 193).

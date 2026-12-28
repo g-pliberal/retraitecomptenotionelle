@@ -57,7 +57,7 @@ liquidation:
     au: 1985-02-15
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
-    age_taux_plein: 67
+    age_taux_plein: 65
     age_taux_plein_par_generation: age_annulation_decote
     duree_requise_trimestres: null
     taux_plein: 1.0
@@ -89,6 +89,15 @@ liquidation:
       jusqu'au 3 décembre 2026, aucune durée n'était posée ; la coupure
       redit les deux valeurs de repli de l'âge d'ouverture et du taux plein
       par génération : le cliquet des valeurs de repli passe de 4 à 6.
+      L'ÂGE SANS MINORATION AVANT LE 1ER AVRIL 1983 est de soixante-cinq ans
+      (`age_taux_plein`), l'âge où le régime de base des professions libérales
+      sert son allocation : « sans pouvoir être antérieure au
+      soixante-cinquième anniversaire [...] » (décret n° 49-456, article 2,
+      LEGIARTI000006764242, du 2 avril 1949 au 13 décembre 1984 ; soixante ans
+      pour l'inapte) ; depuis, la fiche `age_annulation_decote` le donne.
+      Soixante-sept ans, l'âge de la loi du 9 novembre 2010 que la ligne
+      portait jusqu'au 28 décembre 2026, ôtait jusqu'à 10 % à qui partait à
+      soixante-cinq ans sans la durée d'assurance (action 193).
   - du: 1985-02-15
     au: 2006-01-01
     age_ouverture: 62
@@ -328,7 +337,7 @@ servi:
       `asv_chirurgiens_dentistes_valeur_de_service`, que la liquidation
       nomme par `valeur_par_tranche`).
 caisse:
-  relue: {le: 2026-12-23, regle: "b63a2800a5da"}
+  relue: {le: 2026-12-28, regle: "b63a2800a5da"}
   ident: asv_chirurgiens_dentistes
   rang: 432
   famille: independant

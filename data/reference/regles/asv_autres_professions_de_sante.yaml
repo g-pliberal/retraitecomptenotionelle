@@ -331,14 +331,29 @@ versions:
 approximations:
 - version: [regimes_en_lettres_cles, forfaits_en_euros]
   ecart: >-
-    les points d'avant les forfaits en euros, que l'index ne chiffre pas, sont présumés :
-    ceux de la règle de 2010 pour l'auxiliaire médical avant 2008, 24,5 par an, de la
-    règle de 2007 pour le chirurgien-dentiste avant 2007, dix par an, de la règle de 2008
-    pour le directeur de laboratoire avant 2008, 262 par an sans ajustement ; et le
-    forfait de la première année en euros projeté en arrière sur les prix, celui de 2008
-    pour la sage-femme, 229 €, quand le texte d'avant en faisait une fois et demie le
-    forfait d'accouchement simple (D. 645-2)
+    avant les forfaits en euros, les cotisations se fixent en lettres clés dont la série
+    n'est pas lue : le forfait de la première année en euros est projeté en arrière sur
+    les prix, celui de 2008 pour la sage-femme, 229 €, quand le texte d'avant en faisait
+    une fois et demie le forfait d'accouchement simple (D. 645-2). La valeur du point
+    l'est de même pour l'auxiliaire médical et la sage-femme avant 2008, pour le
+    chirurgien-dentiste avant 1995. Les points, eux, sont ceux des textes depuis le
+    3 décembre 2026 : 44 par an pour l'auxiliaire médical, 11,2 pour le
+    chirurgien-dentiste jusqu'en 1994, 131 pour le directeur de laboratoire
   effet: non mesuré
+- version: [regimes_en_lettres_cles, forfaits_en_euros, quatre_forfaits]
+  ecart: >-
+    l'affiliation part du « premier jour du trimestre civil suivant celui » de
+    l'installation, et la radiation prend effet au « dernier jour du trimestre civil » où
+    l'exercice cesse (décret n° 75-891, article 5, LEGIARTI000006765971 ; n° 78-283,
+    article 4, LEGIARTI000006768417 ; n° 81-1046, article 4, LEGIARTI000006768394 ;
+    n° 84-254, article 4, LEGIARTI000006767270). Le modèle compte le trimestre de
+    l'installation quand l'exercice commence dans son premier mois, et ne compte pas
+    celui que le départ interrompt : l'auxiliaire médical installé en juillet 1975 a
+    22 points de 1975 au lieu de 11. Une année partagée avec un autre métier va entière
+    à celui qui en occupe le plus de mois
+  effet: >-
+    un trimestre de points au plus, à l'installation comme au départ ; deux au plus
+    l'année partagée avec un autre métier
 - version: [regimes_en_lettres_cles, forfaits_en_euros, quatre_forfaits]
   ecart: >-
     le partage du forfait et de l'ajustement avec l'assurance maladie, lu pour 2025 au
@@ -434,15 +449,13 @@ sources:
     (JORFTEXT000054435848), et son modificatif du 21 septembre 2026 : l'âge, la
     minoration, la majoration pour enfants et la réversion de chaque régime.
   - >-
-    Lire les rédactions d'origine des décrets de 1975, 1978, 1981 et 1984 — les
-    cotisations en lettres clés, les points d'avant les forfaits en euros — et les
-    forfaits de 2016 et d'après des directeurs de laboratoire.
+    Lire les rédactions d'origine des décrets de 1975, 1978, 1981 et 1984, pour leurs
+    cotisations en lettres clés, et les forfaits de 2016 et d'après des directeurs de
+    laboratoire.
   - >-
-    Les points d'avant les décrets de 2007 et de 2008, que l'index ne chiffre pas : les
-    fiches de régime présument la règle de 2007 (dix points par an) et celle de 2010
-    (24,5 points), et servent ces points à la valeur d'après 2006 quand le texte leur en
-    donne une par tranche d'années. Les chercher au Bulletin officiel, ou dans les
-    statuts des deux sections.
+    Les séries des lettres clés d'avant 2007 et 2008, qui font les cotisations et la
+    valeur du point, que l'index ne chiffre pas : les chercher aux avenants des
+    conventions nationales.
   - >-
     Le partage du forfait et de l'ajustement avec l'assurance maladie, lu pour 2025 au
     guide de la CNAVPL, présumé à toutes les années : le lire aux conventions nationales
@@ -509,9 +522,16 @@ code:
     cotisation_forfaitaire_euros, cotisation_forfaitaire_annee,
     points_par_trimestre_valide, taux_cotisation_retraite, points_ajustement_par_forfait,
     points_ajustement_au_plafond, part_assurance_maladie_forfait,
-    part_assurance_maladie_taux, valeur_point_euros, valeur_point_annee
-  tests: [tests/test_pcv_sante.py, tests/temoins/simulations.json]
+    part_assurance_maladie_taux, valeur_point_euros, valeur_point_annee ;
+    regimes/asv_auxiliaires_medicaux.yaml, regimes/asv_directeurs_laboratoire.yaml :
+    obligatoire_depuis
+  tests: [tests/test_pcv_sante.py, tests/test_asv_tranches.py, tests/temoins/simulations.json]
 historique:
+- >-
+  2026-12-28 — l'année où le régime devient obligatoire, 1975 pour l'auxiliaire médical,
+  1981 pour le directeur de laboratoire, compte les trimestres exercés depuis le 1er
+  juillet (`obligatoire_depuis`), et non plus la moitié de ceux de l'année : l'auxiliaire
+  installé en février 1975 a ses 22 points, et non 16,5 (action 193).
 - >-
   2026-12-27 — deux approximations levées : la valeur des points d'avant 2006 est aux
   fiches asv_auxiliaires_medicaux_valeur_de_service,

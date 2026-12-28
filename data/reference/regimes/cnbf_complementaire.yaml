@@ -34,7 +34,7 @@ liquidation:
     au: 2024-01-01
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
-    age_taux_plein: 67
+    age_taux_plein: 65
     age_taux_plein_par_generation: age_annulation_decote
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
@@ -49,6 +49,14 @@ liquidation:
       de 2016 donne 3,20 % à 8,80 % en classe C1 : ce taux moyen est donc
       celui d'un revenu élevé, et SURESTIME les cotisations d'un revenu
       modeste. La progressivité par tranches n'est pas reproduite ici.
+      L'ÂGE SANS MINORATION AVANT LE 1ER AVRIL 1983 est de soixante-cinq ans
+      (`age_taux_plein`), celui de la pension de base des avocats, que « les
+      conditions d'âge prévues par la réglementation du régime de base »
+      donnent à la complémentaire (règlement annexé au décret n° 79-316,
+      article 11, LEGIARTI000006772063). Soixante-sept ans, l'âge de la loi du
+      9 novembre 2010 que la ligne portait jusqu'au 28 décembre 2026, ôtait
+      jusqu'à 10 % à qui partait à soixante-cinq ans sans la durée d'assurance
+      (action 193).
   - du: 2024-01-01
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
@@ -524,7 +532,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "5707ca195f7c"}
+  relue: {le: 2026-12-28, regle: "5707ca195f7c"}
   ident: cnbf_complementaire
   rang: 110
   famille: independant

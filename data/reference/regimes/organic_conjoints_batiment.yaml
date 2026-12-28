@@ -59,7 +59,7 @@ liquidation:
     au: 2004-01-01
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
-    age_taux_plein: 67
+    age_taux_plein: 65
     age_taux_plein_par_generation: age_annulation_decote
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
@@ -97,6 +97,10 @@ liquidation:
       organic_conjoints_prestations, état `manquante`) ; la cotisation entre
       au compte notionnel, l'assuré l'a versée. Les entrepreneurs du bâtiment
       ont leur fichier (entrepreneurs_batiment).
+      L'ÂGE DU TAUX PLEIN AVANT LE 1ER AVRIL 1983 est de soixante-cinq ans
+      (`age_taux_plein`), et non soixante-sept, l'âge de la loi du 9 novembre
+      2010 que la ligne portait jusqu'au 28 décembre 2026, sans effet : le
+      régime ne sert aucune minoration (action 193).
 cotisation:
   # 1973 et 1974 : un forfait de 50 F par an, rétroactif (décret de 1975).
   - du: 1973-01-01

@@ -8479,20 +8479,20 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
-**Reprise, au 27 décembre 2026.** La page « Les régimes de retraite »
+**Reprise, au 28 décembre 2026.** La page « Les régimes de retraite »
 (`regimes/`) a 107 fiches : 67 ouverts, 23 fermés, 17 annexes. Lire d'abord
-`docs/definitions.md`. Reste : effectifs de la Caisse des dépôts, surcote des
-clercs, rouverts le 28 décembre ; artisans d'avant juin 2009 (décote,
-réversion), d'avant 1973 (appel) ; plafond du minimum contributif (première
-note) ; mines (deuxième) ; minimum garanti (troisième) ; clercs, enfants des
-marins et de l'Opéra (quatrième) ; année d'un changement d'emploi, réforme
-SNCF et RATP (cinquième) ; carrière longue (septième) ; enfants SNCF et RATP,
-exploitants (huitième) ; revalorisation (neuvième et dixième) ; IEG :
+`docs/definitions.md`. Reste : effectifs de la Caisse des dépôts ; surcote des
+clercs ; artisans d'avant juin 2009 (décote, réversion), d'avant 1973 (appel) ;
+plafond du minimum contributif (première note) ; mines (deuxième) ; minimum
+garanti (troisième) ; clercs, enfants des marins et de l'Opéra (quatrième) ;
+année d'un changement d'emploi, réforme SNCF et RATP (cinquième) ; carrière
+longue (septième) ; enfants SNCF et RATP, exploitants (huitième) ;
+revalorisation (neuvième et dixième) ; avocats d'avant 2004 (onzième) ; IEG :
 garantie, chômage, foyer ; invalidité des régimes spéciaux (dernière) ;
 cotisations 2027 ; chômage des maîtres du privé après 1994 ; réforme
 calédonienne ; fiches à une seule année ; pensions moyennes hors DREES ; port
-de Strasbourg ; sénateurs ; points d'un notaire d'Alsace-Moselle ; deux règles
-de la CNRACL ; listes de la Cnav. Notes :
+de Strasbourg ; sénateurs ; notaire d'Alsace-Moselle ; règles de la CNRACL ;
+listes de la Cnav. Notes :
 `193/2026-12-27-le-plafond-du-minimum-contributif.md`,
 `193/2026-12-27-les-services-des-theatres-et-des-mines.md`,
 `193/2026-12-27-le-minimum-garanti-des-theatres.md`,
@@ -8503,6 +8503,7 @@ de la CNRACL ; listes de la Cnav. Notes :
 `193/2026-12-27-le-jour-ou-la-majoration-pour-enfants-commence.md`,
 `193/2026-12-27-la-revalorisation-du-jour-du-depart.md`,
 `193/2026-12-27-la-pension-servie-des-medecins-et-des-sages-femmes.md`,
+`193/2026-12-28-les-liberaux-partis-avant-avril-1983.md`,
 `193/2026-12-27-les-annees-au-foyer-et-la-fin-des-allocations.md`,
 `193/2026-12-27-les-fonctionnaires-malades-ou-au-chomage.md`,
 `193/2026-12-27-l-analyse-de-deepseek.md`,

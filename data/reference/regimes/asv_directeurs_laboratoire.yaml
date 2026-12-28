@@ -200,19 +200,6 @@ liquidation:
       LEGIARTI000006263088), dont le tiers au biologiste.
 cotisation:
   - du: 1981-01-01
-    au: 1982-01-01
-    assiette: plafonnee_5_pass
-    taux_cotisation_retraite: 0.000000
-    part_assurance_maladie_forfait: 0.666667
-    part_assurance_maladie_taux: 0.5
-    cotisation_forfaitaire_euros: 57.60
-    cotisation_forfaitaire_annee: 2007
-    points_par_trimestre_valide: 16.375
-    notes: >-
-      Le régime n'est obligatoire qu'au 1er juillet 1981 (décret
-      n° 81-1046) : le modèle ne sert que le second semestre, la moitié
-      des 131 points et de la cotisation de l'année.
-  - du: 1982-01-01
     au: 2008-01-01
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.000000
@@ -221,7 +208,13 @@ cotisation:
     cotisation_forfaitaire_euros: 115.20
     cotisation_forfaitaire_annee: 2007
     points_par_trimestre_valide: 32.75
+    obligatoire_depuis: 1981-07-01
     notes: >-
+      1981 NE COMPTE QUE SON SECOND SEMESTRE (`obligatoire_depuis`), 65,5
+      points et la moitié de la cotisation : le régime n'est obligatoire qu'au
+      1er juillet 1981 (décret n° 81-1046). Jusqu'au 28 décembre 2026, ces
+      points se répartissaient sur les quatre trimestres de 1981, et qui
+      s'installait en cours d'année n'en avait qu'une part (action 193).
       POINTS : 131 par année cotisée, 4 585 lettres-clés KB après 35 ans
       (décret n° 81-1046, résumé du Journal officiel, JORFTEXT000000507409),
       et « 131 points » pour 2007 (décret n° 2007-597, art. 1er) : 32,75 par

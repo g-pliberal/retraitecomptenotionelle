@@ -24,7 +24,7 @@ import { Fiabilite } from "./serie.js";
 import { REGIME_DE_MAYOTTE } from "./macro.js";
 import { primesSoumises } from "./primes.js";
 import {
-  assietteDeLExercice, assietteDuCollaborateur, dispenseDeDebut, forfaitDeLExercice, exemptionPasseLAge, partAffiliee, sousLeSeuilDAffiliation, partDeLExercice, secondePartDeRco,
+  assietteDeLExercice, assietteDuCollaborateur, dispenseDeDebut, forfaitDeLExercice, exemptionPasseLAge, moisDObligation, partAffiliee, sousLeSeuilDAffiliation, partDeLExercice, secondePartDeRco,
 } from "./droit/acquerir.js";
 
 /** Le seul régime dont la contribution employeur est un taux d'équilibre. */
@@ -700,8 +700,14 @@ export class ConstructeurCompte {
         ? this.affiliations.tranches(regime, annee, ligne.affiliation)
         : regime.deLAnnee(annee);
       for (const periode of tranches) {
-        // L'ANNÉE DE CESSATION DUE ENTIÈRE : voir `partDeLExercice`.
-        const part = partDeLExercice(periode, carriere, ligne, partDeLaLigne);
+        // L'ANNÉE DE CESSATION DUE ENTIÈRE, celle où le régime devient
+        // obligatoire : voir `partDeLExercice`. Sous le taux commun, ce régime
+        // délimite l'assiette de l'année entière.
+        const part = acquisitionCommune && moisDObligation(periode, annee) !== null
+          ? partDeLaLigne : partDeLExercice(periode, carriere, ligne, partDeLaLigne);
+        if (part <= 0) {
+          continue;
+        }
         // LA DISPENSE DE DÉBUT D'EXERCICE : le compte porte ce qui a été
         // versé, et la cotisation dispensée ne l'est pas. Sous le taux
         // commun, le régime ne fait que délimiter l'assiette, et reste.

@@ -54,7 +54,7 @@ liquidation:
     au: 2007-10-11
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
-    age_taux_plein: 67
+    age_taux_plein: 65
     age_taux_plein_par_generation: age_annulation_decote
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
@@ -75,6 +75,15 @@ liquidation:
       Le forfait de 2020 est donc reconduit vers l'amont EN EUROS CONSTANTS —
       le moteur le ramène à chaque exercice par l'indice des prix —, ce qui
       est la convention du dépôt pour un montant sans série publiée.
+      L'ÂGE SANS MINORATION AVANT LE 1ER AVRIL 1983 est de soixante-cinq ans
+      (`age_taux_plein`), l'âge où le régime de base des professions libérales
+      sert son allocation : « sans pouvoir être antérieure au
+      soixante-cinquième anniversaire [...] » (décret n° 49-456, article 2,
+      LEGIARTI000006764242, du 2 avril 1949 au 13 décembre 1984 ; soixante ans
+      pour l'inapte) ; depuis, la fiche `age_annulation_decote` le donne.
+      Soixante-sept ans, l'âge de la loi du 9 novembre 2010 que la ligne
+      portait jusqu'au 28 décembre 2026, ôtait jusqu'à 10 % à qui partait à
+      soixante-cinq ans sans la durée d'assurance (action 193).
   - du: 2007-10-11
     au: 2011-07-01
     age_ouverture: 62
@@ -888,7 +897,7 @@ servi:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "61c3be0d5f80"}
+  relue: {le: 2026-12-28, regle: "61c3be0d5f80"}
   ident: carcdsf
   rang: 160
   famille: independant

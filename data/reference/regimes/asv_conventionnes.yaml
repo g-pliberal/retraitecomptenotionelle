@@ -59,7 +59,7 @@ liquidation:
     au: 1981-01-01
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
-    age_taux_plein: 67
+    age_taux_plein: 65
     age_taux_plein_par_generation: age_annulation_decote
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
@@ -89,17 +89,23 @@ liquidation:
       75 F la consultation de 1985, 1 350 F, 205,81 € de 1985, projetés en
       arrière sur les prix ; les caisses versent le double. Jusqu'au 14
       novembre 2026 la fiche prenait trente consultations pour le total et
-      n'en donnait que le tiers au médecin (action 130). POINTS : « 30,16 points de retraite pour les
-      périodes de cotisation comprises entre le 1er juillet 1972 et le 31
-      décembre 1993 », « au prorata du nombre de trimestres cotisés »
-      (décret n° 72-968, art. 2, LEGIARTI000024871109) — soit 7,54 points
-      par trimestre validé, sans égard au revenu. VALEUR DE SERVICE :
-      celle du jour, à `servi`.
+      n'en donnait que le tiers au médecin (action 130). POINTS : 24,12 par
+      an « à compter du 1er juillet 1972 » (CARMF, rapport du directeur de
+      2012, p. 66), 6,03 par trimestre validé, sans égard au revenu, pour
+      une pension d'avant 1981 ; 1972 ne compte que son second semestre. Un
+      arrêté du 11 mars 1981 (JORFTEXT000000458248) les porte à 30,16
+      pour les « droits [...] liquidés à une date d'effet postérieure au 31
+      décembre 1980 » (même page), années passées comprises : le changement
+      d'échelle de 1981 (`conversions_points.csv`). L'article 2 du décret
+      n° 72-968 n'écrit plus que ces 30,16 points
+      (LEGIARTI000024871109). Jusqu'au 28 décembre 2026, la pension
+      d'avant 1981 comptait aussi 30,16 points par an, un quart de trop
+      (action 193). VALEUR DE SERVICE : celle du jour, à `servi`.
   - du: 1981-01-01
     au: 1985-02-15
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
-    age_taux_plein: 67
+    age_taux_plein: 65
     age_taux_plein_par_generation: age_annulation_decote
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
@@ -130,6 +136,15 @@ liquidation:
       ». L'année 1981, appelée à 60 % jusqu'au 30 juin, est prise à 75 %.
       Jusqu'au 14 novembre 2026 la fiche n'en portait que dix consultations
       (action 130).
+      L'ÂGE SANS MINORATION AVANT LE 1ER AVRIL 1983 est de soixante-cinq ans
+      (`age_taux_plein`), l'âge où le régime de base des professions libérales
+      sert son allocation : « sans pouvoir être antérieure au
+      soixante-cinquième anniversaire [...] » (décret n° 49-456, article 2,
+      LEGIARTI000006764242, du 2 avril 1949 au 13 décembre 1984 ; soixante ans
+      pour l'inapte) ; depuis, la fiche `age_annulation_decote` le donne.
+      Soixante-sept ans, l'âge de la loi du 9 novembre 2010 que la ligne
+      portait jusqu'au 28 décembre 2026, ôtait jusqu'à 10 % à qui partait à
+      soixante-cinq ans sans la durée d'assurance (action 193).
   - du: 1985-02-15
     au: 2017-01-01
     age_ouverture: 62
@@ -303,7 +318,16 @@ cotisation:
     part_assurance_maladie_taux: 0.666667
     cotisation_forfaitaire_euros: 205.81
     cotisation_forfaitaire_annee: 1985
-    points_par_trimestre_valide: 7.54
+    points_par_trimestre_valide: 6.03
+    obligatoire_depuis: 1972-07-01
+    notes: >-
+      1972 NE COMPTE QUE SON SECOND SEMESTRE (`obligatoire_depuis`) : le régime
+      n'est obligatoire qu'« à compter du 1er juillet 1972 », et n'appelle pour
+      1972 qu'un semestre, « 60 % de 90 C/2 = 27 C » (CARMF, rapport du
+      directeur de 2012, p. 65 et 66) : 12,06 points à une pension d'avant
+      1981, 15,08 ensuite. Le premier semestre, où l'affiliation était
+      volontaire, n'est pas compté. Jusqu'au 28 décembre 2026, la fiche
+      comptait l'année entière (action 193).
   - du: 1981-01-01
     au: 1985-01-01
     assiette: plafonnee_5_pass

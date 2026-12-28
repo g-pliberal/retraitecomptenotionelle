@@ -1221,6 +1221,11 @@ class PeriodeRegime:
     #: début d'activité » et « proratisée au nombre de trimestres » (statuts,
     #: article 44). Faux : au prorata des mois. Voir ``acquerir``.
     prorata_au_trimestre_civil: bool = False
+    #: LE JOUR OÙ LE RÉGIME DEVIENT OBLIGATOIRE, « AAAA-MM-JJ », quand il tombe
+    #: en cours d'année : cette année-là ne cotise, et n'ouvre de points, que
+    #: pour les mois d'exercice qui le suivent — l'ASV des médecins, « à compter
+    #: du 1er juillet 1972 ». ``None`` : l'année entière. Voir ``acquerir``.
+    obligatoire_depuis: str | None = None
     #: LES DROITS AU SEUL TAUX DE CALCUL, sur le chemin des cotisations portées
     #: au rendement : la part de la cotisation versée que ``taux_calcul_points``
     #: dit génératrice, la fraction du taux d'appel au-delà de 100 % n'ouvrant
@@ -2846,6 +2851,7 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         in (p.get("cotisation_entiere_l_annee_de_cessation") or {}).items())),
     "prorata_au_trimestre_civil": lambda p, lieu: bool(
         p.get("prorata_au_trimestre_civil") or False),
+    "obligatoire_depuis": lambda p, lieu: _jour_iso(p.get("obligatoire_depuis")),
     "reduction_du_forfait_a_l_accouchement": lambda p, lieu: float(
         p.get("reduction_du_forfait_a_l_accouchement") or 0.0),
     "assiette_de_debut_en_bases_mensuelles": lambda p, lieu: tuple(sorted(

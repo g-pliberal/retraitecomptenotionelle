@@ -2088,6 +2088,18 @@ champs_periode:
       `false` : au prorata des mois.
     defaut: false
 
+  obligatoire_depuis:
+    description: >-
+      Le jour où le régime devient obligatoire, le premier d'un mois, quand il
+      tombe en cours d'année. Cette année-là ne cotise, et n'ouvre de points,
+      que pour les mois d'exercice qui le suivent : l'année où l'exercice
+      commence, ses mois sont les derniers de l'année ; celle où il cesse, les
+      premiers. L'ASV des médecins, « à compter du 1er juillet 1972 » (décret
+      n° 72-968) ; des auxiliaires médicaux, le 1er juillet 1975 (décret
+      n° 75-891) ; des directeurs de laboratoire, le 1er juillet 1981 (décret
+      n° 81-1046). `null` : l'année entière.
+    defaut: null
+
   droits_au_taux_de_calcul:
     description: >-
       Les droits d'un régime dont les cotisations sont portées au rendement
