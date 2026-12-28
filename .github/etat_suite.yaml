@@ -1,24 +1,21 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: bd14d6ebbf7388f0968a63f20782001a5be4c9d1
-date: 2026-12-28T01:18:27Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52198801842
-presomptions: rouge
-presomptions_echecs:
-  - "FAILED tests/test_asv_tranches.py::test_le_medecin_parti_au_premier_semestre_2012_a_15_55_euros[6-13.0] - assert 15.55 == 13.0 ± 1.3e-05"
+sources: 46b942e9bcdf923ff5666e9128da90e857c68878
+date: 2026-12-28T01:33:33Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52201579143
+presomptions: vert
 durees:
-  fabrique: 556
-  suite: 504
-  tranche_1: 276
-  tranche_2: 234
-  tranche_3: 213
-  tranche_4: 293
-  tranche_5: 504
-  tranche_6: 379
-  tranche_7: 270
-  tranche_8: 385
-  garde: 402
+  fabrique: 646
+  suite: 566
+  tranche_1: 318
+  tranche_2: 288
+  tranche_3: 557
+  tranche_4: 336
+  tranche_5: 492
+  tranche_6: 566
+  tranche_7: 411
+  tranche_8: 533
+  garde: 466
 bouge:
-  temoins: 26 sur 1064
-  plus_grand_ecart: "statut_medecin_liberal_secteur_2_1935, scénario 1 : 33 209 € → 33 713 € par an (+1,52 %)"
+  temoins: 0 sur 1064
