@@ -68,7 +68,7 @@ flowchart LR
 
 Le modèle Python lit les données et fabrique le paquet que charge le site,
 `moteur/donnees.json`
-(<!--chiffre:poids(moteur/donnees.json)-->5 643<!--/--> Ko, par
+(<!--chiffre:poids(moteur/donnees.json)-->5 671<!--/--> Ko, par
 `scripts/construire_donnees.py`). Les témoins, dans `tests/temoins/`, le
 moteur JavaScript les simule, par le pont (`scripts/construire_temoins.py`).
 Le moteur d'une carrière n'a plus qu'un exemplaire, en JavaScript : ses
@@ -293,10 +293,10 @@ Quatre endroits, dans cet ordre :
    datée. Les actions closes passent dans `docs/archives/`.
 
 L'inventaire compte
-<!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->139<!--/-->
-régimes : <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=modelise)-->34<!--/-->
-modélisés, <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=partiel)-->56<!--/-->
-partiels, <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=a_modeliser)-->7<!--/-->
+<!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->140<!--/-->
+régimes : <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=modelise)-->30<!--/-->
+modélisés, <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=partiel)-->60<!--/-->
+partiels, <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=a_modeliser)-->8<!--/-->
 à modéliser, <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=hors_champ)-->37<!--/-->
 hors champ et <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=routage)-->3<!--/-->
 routages. Les autres comptes, ceux des fiches de règles et de leurs exemples

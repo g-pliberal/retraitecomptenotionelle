@@ -55,7 +55,7 @@ CAISSES, SECTIONS, CCSS, PROPRES, COMPLEMENTAIRES, SANS_CHIFFRES = (
 FERMES = ("seita", "regies_ferroviaires_outre_mer", "chemin_fer_franco_ethiopien",
           "prefecture_haut_rhin", "chemins_fer_secondaires", "ortf", "polynesie_milieu_rural",
           "assemblee_union_francaise", "personnel_union_francaise", "assemblee_algerienne",
-          "sudac")
+          "sudac", "electricite_gaz_afrique_nord")
 
 #: Un régime en cours où personne ne cotise : l'État paie les ministres des
 #: cultes d'Alsace-Moselle, et leur pension (PAP 2027 du compte « Pensions »,
@@ -69,7 +69,8 @@ SANS_COTISANTS_PUBLIES = ("cssm_mayotte", "deputes", "senateurs", "personnel_sen
 
 #: Les régimes dont une seule année est relevée : pas de courbe à tracer.
 UNE_SEULE_ANNEE = ("carco", "chemins_fer_secondaires", "cese_membres",
-                   "enseignants_prive_additionnel", "deputes", "personnel_assemblee_nationale")
+                   "enseignants_prive_additionnel", "deputes", "personnel_assemblee_nationale",
+                   "electricite_gaz_afrique_nord")
 
 
 @pytest.fixture(scope="module")
@@ -749,18 +750,18 @@ def test_la_carte_dit_que_ses_bulles_sont_les_caisses_qui_ont_une_fiche():
     # retraite supplémentaire, quatre de métier et deux fermées. 107 le 26 : les
     # transports lyonnais, le chemin de fer de La Mure et l'ancien régime local
     # d'Alsace-Moselle entrent ; les cantonniers sortent, dont plus personne ne
-    # verse les pensions. 109 le 28 : le personnel de l'Assemblée de l'Union
+    # verse les pensions. 110 le 28 : le personnel de l'Assemblée de l'Union
     # française et les délégués de l'Assemblée algérienne, que l'Assemblée
-    # nationale paie encore.
-    assert fiches == 109
+    # nationale paie encore, puis l'entraide de la Sacem.
+    assert fiches == 110
     assert 'class="autres-regimes"' not in corps and "autres, sans fiche" not in texte
     # 76 depuis le 7 décembre 2026 : la CANSSM entre, l'Urssaf et la CFE,
     # qui ne servent aucune pension, sortent. 79 depuis le 23 décembre 2026 :
     # chaque assemblée a deux caisses, celle de ses élus et celle de son
     # personnel, au lieu d'un organisme pour toutes. 87 le 25 : la caisse des
     # Journaux officiels, celles des pilotes maritimes, et les six des retraites
-    # supplémentaires.
-    assert "87 organismes" in texte
+    # supplémentaires. 88 le 28 : la Sacem, pour l'entraide de ses membres.
+    assert "88 organismes" in texte
     tete = corps[:corps.index('class="carte-des-caisses"')]
     assert 'toutes-les-caisses-depliant"' in tete
 
@@ -897,8 +898,9 @@ ROLES = {
         # Le 26 décembre 2026 : le régime général sert encore ses pensions, à ses
         # propres règles (code de la sécurité sociale, L. 357-1).
         "regime_local_alsace_moselle"},
-    # Une prestation à côté de la retraite.
-    "prestation": {"sapeurs_pompiers_volontaires", "retrep", "atc_icna"},
+    # Une prestation à côté de la retraite. Le 28 décembre 2026, l'allocation que la
+    # Sacem verse à ses membres : ni la loi ni un accord ne l'imposent au métier.
+    "prestation": {"sapeurs_pompiers_volontaires", "retrep", "atc_icna", "sacem_entraide"},
 }
 
 #: Les fiches dont la famille n'est celle d'aucun de leurs statuts : les cas que
@@ -944,8 +946,8 @@ def test_le_titre_compte_les_fiches_et_dit_ce_qu_elles_sont():
     _, corps = rendre("/regimes")
     titre = _une_ligne(re.sub(r"</?span[^>]*>", "", re.search(
         r"<h1>(.*?)</h1>", corps, re.S).group(1)))
-    assert titre == ("109 fiches : 67 régimes, 25 régimes fermés qui versent leurs "
-                     "dernières pensions et 17 fiches annexes.")
+    assert titre == ("110 fiches : 67 régimes, 25 régimes fermés qui versent leurs "
+                     "dernières pensions et 18 fiches annexes.")
     assert "servent encore des pensions" not in _une_ligne(corps)
 
 
@@ -1457,6 +1459,10 @@ def test_les_regimes_que_comptent_leurs_caisses_ont_leur_fiche(caisses):
             2023: (0, 16), 2024: (0, 13), 2025: (0, 2 + 11)}),
         # Les délégués de l'Assemblée algérienne : « 4 ayants droit » en 2024, 2 en 2025.
         "assemblee_algerienne": ("QUESTEURS", {2024: (0, 4), 2025: (0, 2)}),
+        # L'électricité et le gaz d'Afrique du Nord, aux comptes de la CNIEG pour 2021,
+        # note 6, p. 50 : « un effectif de 1 277 individus, qui se décompose entre 523
+        # ouvrants droit et 754 ayants droit recensés sur l'échéance de décembre 2021 ».
+        "electricite_gaz_afrique_nord": ("CNIEG", {2021: (0, 523 + 754)}),
     }
     # La tête, quand elle n'est pas de la même source que la courbe : les
     # effectifs du 31 décembre 2023 au rapport annuel 2023 de la CPS (p. 113).
@@ -1934,14 +1940,17 @@ SPECIAUX_SANS_CHIFFRE = (
     "elus_locaux_avant_1992", "elus_pacifique", "sapeurs_pompiers_volontaires",
     # Le 25 décembre 2026. Des chemins de fer et des transports d'Afrique du Nord,
     # le budget de l'État ne publie que des prévisions, 2 554 et 50 pensionnés pour
-    # 2023, que la fiche dit telles ; de l'électricité et du gaz, que des euros.
+    # 2023, que la fiche dit telles ; ceux de l'électricité et du gaz sont aux
+    # comptes de la CNIEG, qui les paie (28 décembre 2026).
     "journaux_officiels", "pilotes_maritimes", "chemins_fer_afrique_nord",
-    "transports_urbains_afrique_nord", "electricite_gaz_afrique_nord",
+    "transports_urbains_afrique_nord",
     # Le 26 décembre 2026 : le budget ne compte que les deux ensemble.
     "transports_lyonnais", "chemin_fer_la_mure")
 
 NON_SALARIES_SANS_CHIFFRE = (
-    "micro_entrepreneurs", "cancava_avant_1973", "organic_avant_1973")
+    "micro_entrepreneurs", "cancava_avant_1973", "organic_avant_1973",
+    # Le 28 décembre 2026 : la Sacem en rend compte à l'assemblée de ses membres.
+    "sacem_entraide")
 
 
 def test_le_personnel_de_la_canssm_est_compte_par_la_caisse_des_depots(caisses):

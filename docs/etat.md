@@ -4,54 +4,54 @@
 
 ## 1. Où en est-on
 
-**Les régimes.** L'inventaire en compte 139 : 34 modélisés, 56 partiels, 2 prestations servies à côté de la pension, 37 hors champ, 3 routages.
+**Les régimes.** L'inventaire en compte 140 : 30 modélisés, 60 partiels, 2 prestations servies à côté de la pension, 37 hors champ, 3 routages.
 
 Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, où un polypensionné compte dans chacune de ses caisses) :
 
 | Couverture | Retraités-caisses | Part |
 |---|---|---|
-| régime modélisé | 35 010 992 | 88 % |
-| régime partiel | 4 354 564 | 11 % |
+| régime modélisé | 17 847 343 | 45 % |
+| régime partiel | 21 518 213 | 54 % |
 | sections libérales, couverture mêlée | 424 386 | 1 % |
 
-*Modélisé ne veut pas dire exact* : les 292 règles approchées de la carte touchent aussi des régimes modélisés (section 2).
+*Modélisé ne veut pas dire exact* : les 295 règles approchées de la carte touchent aussi des régimes modélisés (section 2).
 
-**La carte des règles** (`data/reference/regles/`) : 402 fiches, dont 2 relations. La veille en est une vue (`python scripts/veille_droit.py`).
+**La carte des règles** (`data/reference/regles/`) : 405 fiches, dont 2 relations. La veille en est une vue (`python scripts/veille_droit.py`).
 
 | État | Fiches |
 |---|---|
 | conformes | 40 |
 | transcrites | 30 |
-| approchées | 292 |
+| approchées | 295 |
 | pas encore modélisées | 35 |
 | manquantes | 3 |
 | à vérifier | 2 |
 
-- Confrontées à au moins un exemple officiel : **80 sur 402** (276 exemples : 266 reproduits, 10 en écart connu, section 2).
-- Citées dans le code par leur identifiant : **234 sur 402**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
-- Désignées par les interrupteurs des fichiers de régime : **76 sur 402**, par 1 170 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
-- Mûres, sans rien qui manque à leur contrat : **307 sur 402**. Une fiche tirée d'un registre ne sait pas encore son domaine, ses régimes, son étape ni ses versions : ce qui lui manque est à faire (section 3).
-- Découpées en versions : **342 sur 402**, soit 1715 versions, dont 244 supposées ; le partage des versions se contrôle sur chacune.
+- Confrontées à au moins un exemple officiel : **80 sur 405** (276 exemples : 266 reproduits, 10 en écart connu, section 2).
+- Citées dans le code par leur identifiant : **237 sur 405**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
+- Désignées par les interrupteurs des fichiers de régime : **76 sur 405**, par 1 170 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
+- Mûres, sans rien qui manque à leur contrat : **309 sur 405**. Une fiche tirée d'un registre ne sait pas encore son domaine, ses régimes, son étape ni ses versions : ce qui lui manque est à faire (section 3).
+- Découpées en versions : **345 sur 405**, soit 1726 versions, dont 246 supposées ; le partage des versions se contrôle sur chacune.
 - Réformes du calendrier : 139, dont 18 déclarées non appliquées.
 
 **La carte de justesse** (`src/retraite_notionnelle/noyau/justesse.py`, action 194). L'état de la carte des règles, ci-dessus, est un mot que la fiche déclare ; celui-ci se calcule depuis les preuves, et personne ne l'écrit. Une partie est une règle sur une période : une version de fiche, ou la fiche entière tant qu'elle n'est pas découpée. Elle est prouvée quand son texte est lu avec sa trace et qu'une grille indépendante — des valeurs attendues posées depuis le seul texte, sans lire le code, sur chaque seuil de la règle — est verte ; un exemple officiel, un autre moteur ou le simulateur d'une caisse en sont des témoins, qui ne prouvent pas seuls.
 
-**22 parties prouvées sur 1775**, dont 10 avec témoin et 12 au texte seul. 30 fausses (section 2), 1174 approchées, 429 non vérifiées, 120 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
+**22 parties prouvées sur 1786**, dont 10 avec témoin et 12 au texte seul. 30 fausses (section 2), 1185 approchées, 429 non vérifiées, 120 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
 
 | Famille de régimes | Parties | Prouvées | Fausses | Approchées | Non vérifiées | Hors champ | Texte tracé | Témoignées par un exemple officiel |
 |---|---|---|---|---|---|---|---|---|
 | salariés du privé, régimes de base | 460 | 22 | 6 | 256 | 97 | 79 | 336 | 50 |
 | salariés du privé, complémentaires | 229 | 13 | 1 | 156 | 54 | 5 | 149 | 25 |
-| fonction publique | 346 | 13 | 17 | 205 | 93 | 18 | 254 | 37 |
+| fonction publique | 346 | 13 | 17 | 205 | 93 | 18 | 255 | 37 |
 | artisans, commerçants et autres non-salariés | 275 | 20 | 4 | 172 | 59 | 20 | 195 | 46 |
 | régimes agricoles | 296 | 22 | 6 | 187 | 68 | 13 | 210 | 49 |
-| libéraux et avocats | 396 | 13 | 0 | 278 | 82 | 23 | 277 | 35 |
-| régimes spéciaux | 676 | 22 | 3 | 454 | 181 | 16 | 540 | 49 |
+| libéraux et avocats | 405 | 13 | 0 | 287 | 82 | 23 | 284 | 35 |
+| régimes spéciaux | 678 | 22 | 3 | 456 | 181 | 16 | 542 | 49 |
 | retraite additionnelle, en capitalisation | 40 | 5 | 3 | 11 | 10 | 11 | 33 | 13 |
 | sans famille | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| toute la carte | 1775 | 22 | 30 | 1174 | 429 | 120 | 1337 | 112 |
+| toute la carte | 1786 | 22 | 30 | 1185 | 429 | 120 | 1347 | 112 |
 
-Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1775 parties, 244 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 57 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
+Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1786 parties, 246 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 57 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
 
 **Un autre moteur, quantité par quantité.** TRAJECTOiRE (3.3.2) rejoue 85 carrières (`tests/temoins/trajectoire_3/ecarts.json`, `scripts/confronter_trajectoire.py`) : **524 quantités sur 824** concordent. Un écart n'est pas une erreur du dépôt, seul le texte tranche ; il dit où relire. Chaque cas est une carrière entière, que rien ne rattache encore à une règle : ce tableau ne change l'état d'aucune partie.
 
@@ -135,11 +135,11 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 
 | Statut | Rédactions |
 |---|---|
-| rattachées à une version | 2 993 |
-| sans effet | 226 |
-| à rattacher | 603 |
-| à examiner | 6 372 |
-| sans statut | 8 827 |
+| rattachées à une version | 3 006 |
+| sans effet | 228 |
+| à rattacher | 605 |
+| à examiner | 6 371 |
+| sans statut | 8 811 |
 
 **La personne** (§ 5) : une chronologie de faits datés, dans un réseau de personnes — aujourd'hui l'assuré, ses enfants et son conjoint —, que le relevé et le parcours déclarent (`src/retraite_notionnelle/chronologie.py`, et son jumeau). La carrière que le moteur liquide en est la vue. Ce que la saisie ne dit pas est présumé : 35 présomptions au vocabulaire, dont 3 posent leur fait dans la chronologie ; les autres s'appliquent dans le code, jusqu'à l'étape qui posera le leur.
 
@@ -188,7 +188,7 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 | `preparer_la_chronologie` | `droit/preparer.js` | la chronologie, présomptions posées (contrat C.1) | `affiliation_a_dix_huit_ans_sncf_ratp`, `conjoint_collaborateur_independants`, `limite_age_banque_de_france`, `limite_age_chemins_fer_secondaires`, `limite_age_contractuels`, `limite_age_fonction_publique`, `limite_age_ieg`, `limite_age_militaires`, `limite_age_mines`, `limite_age_opera`, `limite_age_ouvriers_etat`, `limite_age_seita`, `limite_age_sncf_ratp`, `maintien_en_fonctions_jusqu_a_70_ans`, `maintiens_en_fonctions_de_certains_corps`, `plafond_limite_age_fonction_publique`, `prolongation_activite_carriere_incomplete`, `prolongation_activite_categorie_active`, `recul_limite_age_enfants` |
 | `coordonner_les_affiliations` | `droit/coordonner.js` | les régimes qui reçoivent chaque ligne, les rétablissements, les groupes | `cci_paris_transfert_2006`, `cci_roubaix_transfert_1998`, `chomage_apres_un_regime_special`, `compagnie_generale_eaux_transfert_1991`, `coordination_des_regimes_speciaux`, `credit_foncier_transfert_1989`, `crfm_mayotte_pension_unique`, `crfom_regime_du_decret_1950`, `disponibilite_pour_elever_un_enfant`, `droit_a_pension_canssm_personnel`, `elus_locaux_affiliation`, `elus_nouvelle_caledonie_cafat`, `interpenetration_fonction_publique`, `liquidation_unique_regimes_alignes`, `maintien_affiliation_crpcen_ieg`, `parlement_europeen_affiliation`, `rafp_beneficiaires`, `ravgdt_duree_d_assurance`, `regies_ferroviaires_pensions_en_extinction`, `retablissement_fonction_publique`, `service_national_regimes_speciaux`, `totalisation_des_periodes_etrangeres`, `un_statut_par_annee` |
 | `compter_les_durees` | `droit/compter.js` | les trimestres de chaque compte, par régime et par année ; ceux des enfants | `accident_du_travail_periodes_assimilees`, `apprentissage`, `assurance_volontaire_indemnite_de_soins_aux_tuberculeux`, `bonification_cinquieme_icna`, `bonification_cinquieme_militaires`, `bonification_cinquieme_police_penitentiaire`, `bonification_cinquieme_sapeurs_pompiers`, `bonification_conduite_sncf`, `bonification_emplois_actifs_ratp`, `bonification_service_national_ieg`, `bonification_services_classes_ieg`, `bonifications_campagne_services_aeriens`, `cci_paris_enfants`, `cnavpl_majoration_duree_assurance`, `cnbf_majoration_duree_assurance`, `conge_supplementaire_naissance`, `crpn_annees_sans_vol`, `cultes_alsace_moselle_services`, `enfants_banque_de_france`, `enfants_comedie_francaise`, `enfants_crpcen`, `enfants_fonction_publique`, `enfants_ieg`, `enfants_mayotte`, `enfants_ratp`, `enfants_sncf`, `fin_indemnisation_chomage`, `majoration_duree_assurance_enfants`, `majoration_duree_elus_locaux`, `majoration_duree_hospitaliers_actifs`, `majoration_duree_sapeurs_pompiers_volontaires`, `mayotte_trimestres_1987_2002`, `priorite_majorations_enfants`, `rachat_des_periodes_d_indemnite_de_soins_aux_tuberculeux`, `rachat_des_periodes_non_salariees_hors_de_france`, `rachat_des_periodes_salariees_hors_de_france`, `service_civique`, `services_et_duree_fonction_publique`, `sportifs_haut_niveau`, `stages_formation_professionnelle`, `trimestres_au_revenu`, `validation_des_periodes_d_indemnite_de_soins_aux_tuberculeux`, `volontariat_civil_et_international` |
-| `acquerir_les_droits` | `droit/acquerir.js` | les points et les cotisations, la durée plafonnée, les points gratuits | `agirc_arrco_valeur_achat`, `assiette_minimale_agricole`, `assiette_minimale_independants`, `assiette_rco_independants`, `assurance_volontaire_categories`, `assurance_volontaire_continuee`, `assurance_volontaire_non_salaries_hors_de_france`, `assurance_volontaire_parent_charge_de_famille`, `assurance_volontaire_parent_charge_de_famille_assiette`, `assurance_volontaire_salaries_hors_de_france`, `assurance_volontaire_tierce_personne`, `assurance_volontaire_volontaires_de_solidarite_internationale`, `asv_autres_professions_de_sante`, `asv_medecins_ajustement`, `asv_medecins_points`, `carpimko_assiette_2026`, `cavom_assiette_2016`, `cavp_capitalisation`, `chomage_retraite_complementaire`, `cipav_seconde_tranche`, `cnavpl_points_d_accouchement`, `cnbf_cotisation_forfaitaire`, `cnbf_cotisation_proportionnelle`, `cnbf_droits_de_plaidoirie`, `cotisation_agricole_de_1952`, `cotisation_chemins_fer_secondaires`, `cotisation_par_classes_liberales`, `cotisation_rco_agricole_2026`, `cotisation_vieillesse_agricole_avant_2003`, `cprn_section_b_classes`, `crpn_cotisation`, `cultes_retraite_complementaire`, `cultes_retraite_complementaire_taux_specifiques`, `cultes_salaire_annuel_moyen`, `droits_apres_la_premiere_pension`, `exoneration_independants_outre_mer`, `financement_chomage_complementaire`, `garantie_minimale_points_agirc`, `igrante_points`, `ipacte_points`, `ircantec_valeurs_point`, `micro_social_abattement`, `organic_conjoints_de_commercants`, `periodes_assimilees_mines`, `points_agricoles_au_revenu_cadastral`, `points_au_prorata_des_cotisations`, `points_invalidite_independants`, `raap_seuil_d_affiliation`, `rachat_des_periodes_de_tierce_personne`, `rafp_assiette_plafond`, `rafp_compte_epargne_temps`, `rafp_cotisation_volontaire_outre_mer`, `rafp_gipa_hors_plafond`, `ravgdt_allocation_viagere`, `rci_seuil_premiere_tranche`, `rco_points_gratuits`, `rco_points_gratuits_66`, `retraite_proportionnelle_msa`, `services_passes_cadres_1974`, `services_passes_generalisation_1973`, `services_passes_outre_mer`, `services_passes_unirs`, `taux_complementaires_des_maitres_du_prive` |
+| `acquerir_les_droits` | `droit/acquerir.js` | les points et les cotisations, la durée plafonnée, les points gratuits | `agirc_arrco_valeur_achat`, `assiette_minimale_agricole`, `assiette_minimale_independants`, `assiette_rco_independants`, `assurance_volontaire_categories`, `assurance_volontaire_continuee`, `assurance_volontaire_non_salaries_hors_de_france`, `assurance_volontaire_parent_charge_de_famille`, `assurance_volontaire_parent_charge_de_famille_assiette`, `assurance_volontaire_salaries_hors_de_france`, `assurance_volontaire_tierce_personne`, `assurance_volontaire_volontaires_de_solidarite_internationale`, `asv_autres_professions_de_sante`, `asv_medecins_ajustement`, `asv_medecins_points`, `carmf_points_d_invalidite`, `carpimko_assiette_2026`, `cavom_assiette_2016`, `cavp_capitalisation`, `chomage_retraite_complementaire`, `cipav_seconde_tranche`, `cnavpl_points_d_accouchement`, `cnavpl_points_d_incapacite`, `cnbf_cotisation_forfaitaire`, `cnbf_cotisation_proportionnelle`, `cnbf_droits_de_plaidoirie`, `cotisation_agricole_de_1952`, `cotisation_chemins_fer_secondaires`, `cotisation_par_classes_liberales`, `cotisation_rco_agricole_2026`, `cotisation_vieillesse_agricole_avant_2003`, `cprn_section_b_classes`, `crpn_cotisation`, `cultes_retraite_complementaire`, `cultes_retraite_complementaire_taux_specifiques`, `cultes_salaire_annuel_moyen`, `droits_apres_la_premiere_pension`, `exoneration_independants_outre_mer`, `financement_chomage_complementaire`, `garantie_minimale_points_agirc`, `igrante_points`, `ipacte_points`, `ircantec_valeurs_point`, `micro_social_abattement`, `organic_conjoints_de_commercants`, `periodes_assimilees_mines`, `points_agricoles_au_revenu_cadastral`, `points_au_prorata_des_cotisations`, `points_invalidite_independants`, `raap_seuil_d_affiliation`, `rachat_des_periodes_de_tierce_personne`, `rafp_assiette_plafond`, `rafp_compte_epargne_temps`, `rafp_cotisation_volontaire_outre_mer`, `rafp_gipa_hors_plafond`, `ravgdt_allocation_viagere`, `rci_seuil_premiere_tranche`, `rco_points_gratuits`, `rco_points_gratuits_66`, `retraite_proportionnelle_msa`, `services_passes_cadres_1974`, `services_passes_generalisation_1973`, `services_passes_outre_mer`, `services_passes_unirs`, `taux_complementaires_des_maitres_du_prive` |
 
 **La liquidation** (§ 7.3, 7.4 et 7.7) : `liquider(demande, état, contexte)`, une fonction pure (`moteur/js/droit/liquidation.js`), enchaîne l'acquisition et trois étapes, et mesure par des liquidations d'essai ce qu'apporte chaque avantage. L'échéancier (`moteur/js/echeancier.js`) l'appelle au départ, applique à l'échéance les deux étapes qui ne liquident rien, et inscrit tout à son journal (`journal.js`) ; le pilote (`pilote.js`) date les départs des cas types sans rien liquider. Les 1064 témoins font chacun de 1 à 12 appels de `liquider`, liquidations d'essai comprises, et au plus 6 par départ ; aucun ne dépasse les 6 par départ que le nombre déclaré accorde (§ 7.8).
 
@@ -205,11 +205,11 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 | Scénario | Univers | Couches posées sur le droit réel | Fiches ajoutées | Fiches du droit réel sans décision |
 |---|---|---|---|---|
 | 1 | `actuel` | aucune : c'est l'étalon | 0 | — |
-| 2 | `notionnel_retroactif` | `comptes_notionnels` | 5 | 153 sur 402 |
-| 3 | `notionnel_prospectif` | `contributif_seul`, `valorisation_des_droits_acquis`, `comptes_notionnels` | 6 | 153 sur 402 |
-| 4 | `notionnel_retroactif_employeur` | `comptes_notionnels`, `part_patronale` | 5 | 153 sur 402 |
-| 5 | `notionnel_prospectif_employeur` | `contributif_seul`, `valorisation_des_droits_acquis`, `comptes_notionnels`, `part_patronale` | 6 | 153 sur 402 |
-| 6 | `notionnel_liberal` | `comptes_notionnels`, `part_patronale`, `taux_unique`, `capitalisation_obligatoire`, `garantie_vieillesse`, `age_legal_de_la_proposition` | 8 | 153 sur 402 |
+| 2 | `notionnel_retroactif` | `comptes_notionnels` | 5 | 156 sur 405 |
+| 3 | `notionnel_prospectif` | `contributif_seul`, `valorisation_des_droits_acquis`, `comptes_notionnels` | 6 | 156 sur 405 |
+| 4 | `notionnel_retroactif_employeur` | `comptes_notionnels`, `part_patronale` | 5 | 156 sur 405 |
+| 5 | `notionnel_prospectif_employeur` | `contributif_seul`, `valorisation_des_droits_acquis`, `comptes_notionnels`, `part_patronale` | 6 | 156 sur 405 |
+| 6 | `notionnel_liberal` | `comptes_notionnels`, `part_patronale`, `taux_unique`, `capitalisation_obligatoire`, `garantie_vieillesse`, `age_legal_de_la_proposition` | 8 | 156 sur 405 |
 
 **La réorganisation** (§ 6.5, § 11). Les registres devenus des vues de la carte : la veille. Restent des registres : la frontière contributive, l'inventaire des régimes.
 
@@ -223,10 +223,14 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 
 | Régime | Retraités | Ce qui manque |
 |---|---|---|
+| Régime général de la Sécurité sociale (Cnav) | 14 744 736 | Les rachats de trimestres et les versements pour la retraite (fiche `rachats_et_versements`) |
 | Pensions civiles et militaires de retraite (Service des retraites de l'État) | 2 018 190 | Les bonifications de SERVICE — dépaysement, campagne, services aériens — ne sont pas servies, faute de connaître le corps et le détail des services |
+| Régime des salariés agricoles (MSA) | 1 678 770 | Les rachats de trimestres et les versements pour la retraite (fiche `rachats_et_versements`) |
 | Régime des non-salariés agricoles (MSA) | 1 023 064 | Le barème en points de 1981 à 1989 se lit sur un revenu cadastral que le modèle n'a pas, et déduit du revenu par convention |
 | Retraite complémentaire obligatoire des non-salariés agricoles | 616 621 | Les points gratuits des chefs d'exploitation pour leurs années d'avant 2003 sont servis |
+| Retraite additionnelle de la fonction publique | 603 362 | Des points que le simulateur ne demande pas : ceux des jours du compte épargne-temps (fiche `rafp_compte_epargne_temps`), ceux de l'indemnité de garantie du pouvoir d'ac… |
 | Régime de base des professions libérales (CNAVPL) | 460 991 | Le libéral non réglementé installé depuis 2019 relève du régime général et du RCI, celui installé avant reste à la CNAVPL et à la Cipav : le statut `liberal_non_reglemen… |
+| Régime des industries électriques et gazières (CNIEG) | 136 781 | Le minimum de pension, sous condition de ressources (annexe 3 du statut national, article 19, II |
 | Régime spécial des mines (CANSSM) | 86 133 | La complémentaire des ouvriers est routée depuis le 3 décembre 2026 : la CARCOM, « caisse de retraites complémentaires des ouvriers mineurs » (protocole du 25 avril 1960… |
 | Régime des clercs et employés de notaires (CRPCEN) | 70 377 | Deux âges avant 2008 — soixante ans, ou cinquante-cinq pour l'assurée justifiant de vingt-cinq années de cotisations — et le moteur n'en porte qu'un : la fiche garde le… |
 | Régime des marins (ENIM) | 62 598 | La grille de 1951, estimée de la plus proche lue par le salaire moyen : le décret de 1951 n'a pas de texte indexé. |
@@ -322,6 +326,7 @@ Et 48 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | `capital_unique_cavamac` | approchee | Le modèle servait la pension de la CAVAMAC quel qu'en soit le nombre de points. |
 | `carcdsf_minoration_age_seul` | approchee | La fiche lisait 62 et 67 ans et la décote du régime de base, que la durée annule : un dentiste parti à 64 ans avec sa durée ne perdait rien… |
 | `carmf_asv_minoration_enfants` | approchee | De 2000 à 2016, la fiche disait l'âge seul sans que le moteur le lise : un médecin parti à 64 ans avec sa durée n'était pas minoré. |
+| `carmf_points_d_invalidite` | approchee | Les médecins libéraux invalides, ou malades plus de six mois, avant leur départ. |
 | `carpimko_ages_2015` | approchee | La fiche lisait 67 ans dès la génération 1955 |
 | `carpimko_assiette_2026` | approchee | La fiche retranchait un demi-plafond de tout revenu et reconduisait le rendement de 2025, 7,36 % : un tiers de points de trop au-dessus d'u… |
 | `carpv_minoration_age_seul` | approchee | La fiche écrivait la règle d'âge en laissant sa durée requise vide |
@@ -345,6 +350,7 @@ Et 48 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | `cnavpl_majoration_duree_assurance` | approchee | La fiche les disait non portés, et le moteur ne cherchait la majoration de durée que dans les régimes en annuités : une libérale qui n'avai… |
 | `cnavpl_montant_allocation` | approchee | Jusqu'au 26 décembre 2026, le modèle servait cent points par trimestre cotisé depuis 1949 à la valeur de 2004 ramenée par les prix. |
 | `cnavpl_points_d_accouchement` | approchee | Le modèle ne servait aucun de ces points : une libérale avait les mêmes points avec ou sans naissance. |
+| `cnavpl_points_d_incapacite` | approchee | Les libéraux invalides, ou malades plus de six mois, avant leur départ. |
 | `cnavpl_valeur_service` | approchee | Le dépôt ne lisait la valeur que dans les recueils, depuis 2021, et ramenait celle de 2021 vers le passé par les prix : les pensions de bas… |
 | `cnbf_cotisation_forfaitaire` | approchee | Corrigé le 2 décembre 2026. |
 | `cnbf_cotisation_proportionnelle` | approchee | Corrigé le 2 décembre 2026. |
@@ -390,6 +396,7 @@ Et 48 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | `cumul_emploi_retraite_et_retraite_progressive` | approchee | Le retraité qui travaille avant le taux plein : la salariée née en 1960, partie à 62 ans en 2022 sans la durée requise, qui reprend un empl… |
 | `cumul_emploi_retraite_fonction_publique` | approchee | Le fonctionnaire retraité qui travaille avant le taux plein : payé par un employeur public, ou par tout employeur s'il est civil et parti d… |
 | `cumul_emploi_retraite_ircantec` | approchee | L'agent contractuel qui reprend un emploi de contractuel public avant le taux plein : de 2004 à 2020, son allocation, que le modèle servait… |
+| `cumul_emploi_retraite_marins` | approchee | Partie à cinquante-cinq ans avec 18 000 € de pension, l'assurée née en 1962 gagne 24 000 € dans l'année de ses cinquante-six ans : salariée… |
 | `cumul_emploi_retraite_rco_agricole` | approchee | L'exploitant qui reprend une activité agricole non salariée : sa complémentaire, comme sa base, est servie entière, le résultat disant que… |
 | `decompte_des_services_fonction_publique` | approchee | Les fonctionnaires dont l'année d'entrée et celle du départ sont entamées : la fraction qu'elles laissent fait un trimestre de plus au déco… |
 | `decompte_des_services_regimes_speciaux` | approchee | Les agents dont l'année d'entrée et celle du départ sont entamées : un trimestre liquidable de plus, et un trimestre de décote de moins ou… |
@@ -571,9 +578,9 @@ Et 48 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | `versement_unique_rci` | approchee | L'artisane de 2020 qui a déclaré 4 000 € : 15,83 points, servis 19,33 € par an |
 | `wallis_et_futuna_pension_des_salaries` | approchee | Les salariés de Wallis-et-Futuna : leur pension est simulée à 60 ans au barème jusqu'à trente ans, et leur cotisation au taux de la retraite |
 
-**Un état peut-être périmé.** Pour 53 des 292 règles approchées, l'effet raconte à l'imparfait l'erreur qui a été corrigée, sans dire ce qui reste. Le tableau ne peut pas savoir si elles sont encore approchées : leur fiche le dira quand elle mûrira, l'écart actuel dans ses approximations, le récit dans son historique.
+**Un état peut-être périmé.** Pour 53 des 295 règles approchées, l'effet raconte à l'imparfait l'erreur qui a été corrigée, sans dire ce qui reste. Le tableau ne peut pas savoir si elles sont encore approchées : leur fiche le dira quand elle mûrira, l'écart actuel dans ses approximations, le récit dans son historique.
 
-**Des approximations non déclarées.** 18 des 292 fiches approchées ne déclarent encore ses approximations, chacune avec son effet ou « non mesuré » : l'effet n'en est dit qu'en mots.
+**Des approximations non déclarées.** 18 des 295 fiches approchées ne déclarent encore ses approximations, chacune avec son effet ou « non mesuré » : l'effet n'en est dit qu'en mots.
 
 **Les exemples officiels que le modèle ne reproduit pas**, entrés en écart connu, avec la règle qui le déclare :
 
@@ -641,17 +648,18 @@ Et 48 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
   - 193. Les caisses de retraite, une par une, sur le site : comment chacune marche
   - 194. La carte de justesse : l'état de chaque partie du simulateur calculé depuis ses preuves, puis prouvé régime par régime
   - 197. Le coût réglé sur chaque année, et non sur une seule
-- **Les sources à exploiter** : 6 à explorer sur 332 (127 explorées, 198 épuisées). 0 d'entre elles visent un régime partiel, et pourraient le compléter :
+- **Les sources à exploiter** : 6 à explorer sur 332 (127 explorées, 198 épuisées). 1 d'entre elles visent un régime partiel, et pourraient le compléter :
+  - Régime général de la Sécurité sociale (Cnav) : 1 source(s) (legifrance_css_vieillesse)
   - et 4 sources sans régime désigné.
 - **Les autres modèles** (§ 3.4) : 71 au registre (`data/reference/referents.yaml`) : 33 au code ouvert, 1 sur demande, 13 documenté(s) sans leur code, 24 non public(s). 29 ont déjà été confrontés au dépôt ou lui donnent des valeurs (Barèmes IPP, OpenFisca-France, OpenFisca-France-Pension, Destinie 2, Ines, TRAJECTOiRE, ANCETRE, legiretraite (paquet R), EDIFIS, Maquette globale de projection du COR, Maquette simplifiée du secrétariat général du COR, PRISME (Projection des Retraites, Simulations, Modélisation et Évaluations), Saphir, modele-ti, modele-social, modele-as, Catala (catala-examples), ir-catala, Calculette de l'impôt sur le revenu (code M), EUROMOD (France), Retraites 2027, Simulateur de dépense publique, volet retraites, « Quand pourrai-je partir à la retraite ? », Simulateur de SUD éducation, devcrafting/retraites, calcul-verification-pension-retraite, Simulateur de cas types de Nos Retraites, Les modèles de pension de l'OCDE, Ageing Report et ses fiches pays) ; le registre compte 244 écarts, dont 212 chez eux. Aucun n'est plus à confronter au scénario 1 en premier : tous ceux dont le code est ouvert et qui ne dépendent d'aucune autre source du registre l'ont été.
-- **Ce que les autres modèles font mieux** (action 138) : 291 points, lus chez 66 modèles : 44 à reprendre, 48 à trancher par le propriétaire (des choix du programme), 150 repris, 10 écartés, 39 coupés (léger ou nul, déclaré sans être fait). Les points à reprendre, par chantier de la feuille de route : 138.2 (1), 138.3 (8), 138.5 (5), 138.7 (2), 138.8 (1), 138.11 (1), 138.12 (1), 138.14 (12), 138.18 (4), 138.19 (2), 155.1 (1), 155.2 (1), 155.3 (3), 156.1 (1), 157.1 (1).
-- **Les fiches sans exemple officiel** : 322.
-- **Les domaines sans décision** (§ 8) : 153 fiches du droit réel qu'aucun des 5 univers de la proposition ne décide. 120 disent leur étape, et c'est une décision qui manque : `affiliation_a_dix_huit_ans_sncf_ratp`, `agirc_arrco_valeur_achat`, `assiette_minimale_independants`, `assiette_rco_independants`, `assiette_sociale_independants`, `assurance_volontaire_categories`, `assurance_volontaire_continuee`, `assurance_volontaire_non_salaries_hors_de_france`, `assurance_volontaire_parent_charge_de_famille`, `assurance_volontaire_parent_charge_de_famille_assiette`, `assurance_volontaire_salaries_hors_de_france`, `assurance_volontaire_tierce_personne`, `assurance_volontaire_volontaires_de_solidarite_internationale`, `asv_autres_professions_de_sante`, `asv_medecins_ajustement`, `asv_medecins_points`, `carpimko_assiette_2026`, `cavp_capitalisation`, `cci_paris_transfert_2006`, `cci_roubaix_transfert_1998`, `chomage_apres_un_regime_special`, `chomage_retraite_complementaire`, `cipav_seconde_tranche`, `clr_nouvelle_caledonie_minoration_des_pensions`, `cnavpl_points_d_accouchement`, `cnbf_cotisation_forfaitaire`, `cnbf_cotisation_proportionnelle`, `cnbf_droits_de_plaidoirie`, `compagnie_generale_eaux_transfert_1991`, `conjoint_collaborateur_independants`, `coordination_des_regimes_speciaux`, `cotisation_agricole_de_1952`, `cotisation_chemins_fer_secondaires`, `cotisation_maladie_des_non_residents`, `cotisation_maladie_pensions_complementaires`, `cotisation_rco_agricole_2026`, `cotisation_vieillesse_agricole_avant_2003`, `cotisation_vieillesse_independants`, `cotisation_vieillesse_independants_mayotte`, `cps_polynesie_cotisation_vieillesse`, `credit_foncier_transfert_1989`, `crfm_mayotte_pension_unique`, `crfom_regime_du_decret_1950`, `crpn_cotisation`, `csg_des_pensions_selon_le_revenu`, `cultes_retraite_complementaire_taux_specifiques`, `cumul_emploi_retraite_complementaire_des_independants`, `cumul_emploi_retraite_complementaires_des_liberaux`, `cumul_emploi_retraite_et_retraite_progressive`, `cumul_emploi_retraite_fonction_publique`, `cumul_emploi_retraite_ircantec`, `cumul_emploi_retraite_rco_agricole`, `disponibilite_pour_elever_un_enfant`, `droit_a_pension_canssm_personnel`, `droits_apres_la_premiere_pension`, `elus_locaux_affiliation`, `elus_nouvelle_caledonie_cafat`, `exoneration_independants_outre_mer`, `financement_chomage_complementaire`, `igrante_points`, `interpenetration_fonction_publique`, `ipacte_points`, `ircantec_valeurs_point`, `limite_age_banque_de_france`, `limite_age_chemins_fer_secondaires`, `limite_age_contractuels`, `limite_age_fonction_publique`, `limite_age_ieg`, `limite_age_militaires`, `limite_age_mines`, `limite_age_opera`, `limite_age_ouvriers_etat`, `limite_age_seita`, `limite_age_sncf_ratp`, `liquidation_regime_par_regime`, `liquidation_unique_regimes_alignes`, `maintien_affiliation_crpcen_ieg`, `maintien_en_fonctions_jusqu_a_70_ans`, `maintiens_en_fonctions_de_certains_corps`, `majoration_exceptionnelle_2023`, `majorations_forfaitaires_1972_1982`, `micro_social_abattement`, `organic_conjoints_de_commercants`, `parlement_europeen_affiliation`, `pension_d_invalidite_substituee`, `periodes_assimilees_mines`, `plafond_limite_age_fonction_publique`, `points_agricoles_au_revenu_cadastral`, `points_au_prorata_des_cotisations`, `points_invalidite_independants`, `prolongation_activite_carriere_incomplete`, `prolongation_activite_categorie_active`, `raap_seuil_d_affiliation`, `rachat_des_periodes_de_tierce_personne`, `rafp_age_d_ouverture`, `rafp_beneficiaires`, `rafp_compte_epargne_temps`, `rafp_cotisation_volontaire_outre_mer`, `rafp_gipa_hors_plafond`, `ravgdt_allocation_viagere`, `ravgdt_cotisation`, `ravgdt_duree_d_assurance`, `rci_seuil_premiere_tranche`, `rco_points_gratuits_66`, `recul_limite_age_enfants`, `regies_ferroviaires_pensions_en_extinction`, `relevement_des_exploitants_2023`, `residence_et_minimum_vieillesse`, `retablissement_fonction_publique`, `retraite_progressive`, `retraite_proportionnelle_msa`, `revalorisation_chemins_fer_secondaires`, `service_national_regimes_speciaux`, `services_passes_cadres_1974`, `services_passes_generalisation_1973`, `services_passes_outre_mer`, `services_passes_unirs`, `taux_complementaires_des_maitres_du_prive`, `totalisation_des_periodes_etrangeres`, `un_statut_par_annee`. Les 33 autres ne disent pas encore leur étape, et une couche ne les atteint que par leur nom : la plupart sont des règles de la liquidation, que le compte notionnel remplace, et leur étape les rangera.
-- **Faire mûrir la carte** : 411 champs obligatoires manquent, à 95 fiches. Par champ :
+- **Ce que les autres modèles font mieux** (action 138) : 291 points, lus chez 66 modèles : 44 à reprendre, 48 à trancher par le propriétaire (des choix du programme), 151 repris, 10 écartés, 38 coupés (léger ou nul, déclaré sans être fait). Les points à reprendre, par chantier de la feuille de route : 138.2 (1), 138.3 (8), 138.5 (5), 138.7 (2), 138.8 (1), 138.11 (1), 138.12 (1), 138.14 (12), 138.18 (4), 138.19 (2), 155.1 (1), 155.2 (1), 155.3 (3), 156.1 (1), 157.1 (1).
+- **Les fiches sans exemple officiel** : 325.
+- **Les domaines sans décision** (§ 8) : 156 fiches du droit réel qu'aucun des 5 univers de la proposition ne décide. 123 disent leur étape, et c'est une décision qui manque : `affiliation_a_dix_huit_ans_sncf_ratp`, `agirc_arrco_valeur_achat`, `assiette_minimale_independants`, `assiette_rco_independants`, `assiette_sociale_independants`, `assurance_volontaire_categories`, `assurance_volontaire_continuee`, `assurance_volontaire_non_salaries_hors_de_france`, `assurance_volontaire_parent_charge_de_famille`, `assurance_volontaire_parent_charge_de_famille_assiette`, `assurance_volontaire_salaries_hors_de_france`, `assurance_volontaire_tierce_personne`, `assurance_volontaire_volontaires_de_solidarite_internationale`, `asv_autres_professions_de_sante`, `asv_medecins_ajustement`, `asv_medecins_points`, `carmf_points_d_invalidite`, `carpimko_assiette_2026`, `cavp_capitalisation`, `cci_paris_transfert_2006`, `cci_roubaix_transfert_1998`, `chomage_apres_un_regime_special`, `chomage_retraite_complementaire`, `cipav_seconde_tranche`, `clr_nouvelle_caledonie_minoration_des_pensions`, `cnavpl_points_d_accouchement`, `cnavpl_points_d_incapacite`, `cnbf_cotisation_forfaitaire`, `cnbf_cotisation_proportionnelle`, `cnbf_droits_de_plaidoirie`, `compagnie_generale_eaux_transfert_1991`, `conjoint_collaborateur_independants`, `coordination_des_regimes_speciaux`, `cotisation_agricole_de_1952`, `cotisation_chemins_fer_secondaires`, `cotisation_maladie_des_non_residents`, `cotisation_maladie_pensions_complementaires`, `cotisation_rco_agricole_2026`, `cotisation_vieillesse_agricole_avant_2003`, `cotisation_vieillesse_independants`, `cotisation_vieillesse_independants_mayotte`, `cps_polynesie_cotisation_vieillesse`, `credit_foncier_transfert_1989`, `crfm_mayotte_pension_unique`, `crfom_regime_du_decret_1950`, `crpn_cotisation`, `csg_des_pensions_selon_le_revenu`, `cultes_retraite_complementaire_taux_specifiques`, `cumul_emploi_retraite_complementaire_des_independants`, `cumul_emploi_retraite_complementaires_des_liberaux`, `cumul_emploi_retraite_et_retraite_progressive`, `cumul_emploi_retraite_fonction_publique`, `cumul_emploi_retraite_ircantec`, `cumul_emploi_retraite_marins`, `cumul_emploi_retraite_rco_agricole`, `disponibilite_pour_elever_un_enfant`, `droit_a_pension_canssm_personnel`, `droits_apres_la_premiere_pension`, `elus_locaux_affiliation`, `elus_nouvelle_caledonie_cafat`, `exoneration_independants_outre_mer`, `financement_chomage_complementaire`, `igrante_points`, `interpenetration_fonction_publique`, `ipacte_points`, `ircantec_valeurs_point`, `limite_age_banque_de_france`, `limite_age_chemins_fer_secondaires`, `limite_age_contractuels`, `limite_age_fonction_publique`, `limite_age_ieg`, `limite_age_militaires`, `limite_age_mines`, `limite_age_opera`, `limite_age_ouvriers_etat`, `limite_age_seita`, `limite_age_sncf_ratp`, `liquidation_regime_par_regime`, `liquidation_unique_regimes_alignes`, `maintien_affiliation_crpcen_ieg`, `maintien_en_fonctions_jusqu_a_70_ans`, `maintiens_en_fonctions_de_certains_corps`, `majoration_exceptionnelle_2023`, `majorations_forfaitaires_1972_1982`, `micro_social_abattement`, `organic_conjoints_de_commercants`, `parlement_europeen_affiliation`, `pension_d_invalidite_substituee`, `periodes_assimilees_mines`, `plafond_limite_age_fonction_publique`, `points_agricoles_au_revenu_cadastral`, `points_au_prorata_des_cotisations`, `points_invalidite_independants`, `prolongation_activite_carriere_incomplete`, `prolongation_activite_categorie_active`, `raap_seuil_d_affiliation`, `rachat_des_periodes_de_tierce_personne`, `rafp_age_d_ouverture`, `rafp_beneficiaires`, `rafp_compte_epargne_temps`, `rafp_cotisation_volontaire_outre_mer`, `rafp_gipa_hors_plafond`, `ravgdt_allocation_viagere`, `ravgdt_cotisation`, `ravgdt_duree_d_assurance`, `rci_seuil_premiere_tranche`, `rco_points_gratuits_66`, `recul_limite_age_enfants`, `regies_ferroviaires_pensions_en_extinction`, `relevement_des_exploitants_2023`, `residence_et_minimum_vieillesse`, `retablissement_fonction_publique`, `retraite_progressive`, `retraite_proportionnelle_msa`, `revalorisation_chemins_fer_secondaires`, `service_national_regimes_speciaux`, `services_passes_cadres_1974`, `services_passes_generalisation_1973`, `services_passes_outre_mer`, `services_passes_unirs`, `taux_complementaires_des_maitres_du_prive`, `totalisation_des_periodes_etrangeres`, `un_statut_par_annee`. Les 33 autres ne disent pas encore leur étape, et une couche ne les atteint que par leur nom : la plupart sont des règles de la liquidation, que le compte notionnel remplace, et leur étape les rangera.
+- **Faire mûrir la carte** : 413 champs obligatoires manquent, à 96 fiches. Par champ :
 
   | Champ | Fiches à qui il manque |
   |---|---|
-  | `versions` | 80 |
+  | `versions` | 82 |
   | `domaine` | 66 |
   | `ecrit` | 65 |
   | `lit` | 65 |
@@ -661,7 +669,7 @@ Et 48 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
   | `code` | 10 |
   | `regimes` | 1 |
 
-- **Les textes** : 603 rédactions à rattacher à une version de la fiche qui les cite, 6 372 à examiner, et 8 827 sans statut, que le cliquet tient à 8 827 au plus. Les textes qui en ont le plus : `css` 4 590, `decret_46_2769` 933, `rural` 817, `cpcmr` 539, `decret_90_1215` 305 (`python scripts/textes.py`).
+- **Les textes** : 605 rédactions à rattacher à une version de la fiche qui les cite, 6 371 à examiner, et 8 811 sans statut, que le cliquet tient à 8 811 au plus. Les textes qui en ont le plus : `css` 4 584, `decret_46_2769` 933, `rural` 817, `cpcmr` 534, `decret_90_1215` 305 (`python scripts/textes.py`).
 - **La loi modifiée** (note de décision 0009, sixième cliquet) : aucune rédaction inscrite depuis la pose n'attend la réponse d'une fiche ; et, d'avant la pose, 0 dont la fiche ne dit rien et 415 qu'elle cite sans y répondre, que le cliquet tient à 0 et 415 au plus (`python scripts/textes.py --sans-reponse`).
 - **Les relectures prévues les plus proches** : 2026-11-30 (`majoration_dix_pour_cent`) ; 2026-12-31 (`age_legal_par_generation`) ; 2026-12-31 (`agirc_arrco_valeur_achat`) ; 2026-12-31 (`carriere_longue`) ; 2026-12-31 (`certification_legi_perimee`).
 - **Les régimes hors champ** : 37, chacun avec sa raison dans l'inventaire.

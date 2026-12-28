@@ -1,0 +1,92 @@
+code: sacem_entraide
+nom: Régime d'allocations d'entraide de la Sacem (RAES)
+famille: liberal
+population: >-
+  Les auteurs, les compositeurs et, de manière limitée, les éditeurs membres de
+  la Sacem, inscrits d'office l'année qui suit celle où leurs droits passent un
+  minimum.
+notes: >-
+  Trouvé le 28 décembre 2026 en cherchant qui paie, et non dans une liste : aucune ne le
+  nomme (action 193). C'est par ses règles ce qui ressemble le plus à une retraite, et ses
+  dirigeants refusent le mot : « le RAES est non pas un régime de retraite, mais un régime
+  d'entraide », dont les réserves, 150 millions d'euros alors, servent « des engagements
+  portant sur les trente ou quarante prochaines années » (Assemblée nationale, 24 novembre
+  2010). Une autre société d'auteurs, la SACD, écrit qu'un système de retraite
+  complémentaire est une activité « interdite » à un organisme de gestion collective
+  (rapport annuel de 2025, p. 26).
+  Ses règles viennent des avis de convocation de l'assemblée du 9 mai 2022 et du 9 mai 2023,
+  qui en citent les articles modifiés, non le règlement entier. Points de l'année = 0,01 ×
+  droits de l'année / coefficient de référence, entre un minimum et un maximum, sur deux
+  comptes, l'exécution publique et la reproduction mécanique ; allocation = points × valeur de
+  service × coefficient multiplicateur ; le conseil d'administration fixe chaque terme. Âge :
+  63 ans ; pour qui était inscrit au 1er janvier 2023, 60 ans s'il est né en 1963, 61 ans en
+  1964 ou 1965, 62 ans en 1966 ou 1967. Dès 55 ans, avec 1 % de moins par trimestre
+  d'avance jusqu'à 59 ans et 0,75 % depuis 60 ans, 29 % au plus ; différée jusqu'à 68 ans,
+  0,75 % de plus par trimestre, 15 % au plus. Payée chaque trimestre, ou en un seul capital
+  sous un nombre de points. Réversion : 60 %, au conjoint survivant dès 63 ans, ou avec un
+  enfant à charge. Ni la date de sa création, ni le nombre de ses allocataires, ni la valeur
+  de son point n'ont été trouvés, et le site de la Sacem refuse nos lectures.
+  Deux autres sociétés d'auteurs versent une aide à leurs membres âgés, sans points ni compte
+  individuel : elles n'ont pas de fiche. La Scam, une « contribution seniors » (des
+  « pensions », dans ses anciens rapports), dès 65 ans, après vingt ans d'adhésion et un
+  minimum de droits : 2 774 218 € à 2 863 personnes en 2021, 3 207 629 € à 3 407 en 2024,
+  3 423 672 € à 3 668 en 2025 (rapport annuel de 2025, p. 36). La SACD, des « allocations
+  complémentaires à la retraite », 2,9 millions d'euros à 1 242 personnes en 2008, remplacées
+  en 2021 par une « Aide Solidarité Retraités » soumise à l'âge et au revenu, 1,6 million en
+  2025 avec l'aide aux veuves et aux veufs.
+creation: null
+fermeture: null
+extinction: null
+succede_a: []
+integre_dans: null
+inventaire:
+  section: prive_complementaires
+  rang: 185
+  gestionnaire: sacem
+  couverture: hors_champ
+  statuts: []
+  textes:
+    - {reference: "statuts de la Sacem, édition de 2026, articles 4 et 33 : une retenue de 10 % au plus sur les droits nets de frais finance les œuvres sociales et culturelles, dans une comptabilité distincte (hors JORF)", id: null, fiche: "statuts de la Sacem de 2026, articles 4 et 33 : une retenue de 10 % au plus sur les droits, et des comptes à part"}
+    - {reference: "règlement du régime d'allocations d'entraide de la Sacem, articles 1, 2, 4, 8, 9 et 11 et article 14 de ses dispositions transitoires, cités à l'avis de convocation de l'assemblée du 9 mai 2022 (hors JORF)", id: null, fiche: "règlement du régime, cité à l'avis de convocation de l'assemblée du 9 mai 2022 : les points, les âges et la réversion"}
+    - {reference: "règlement du même régime, articles 7, 9 et 9 bis, cités à l'avis de convocation de l'assemblée du 9 mai 2023 : des points pour la maternité et l'adoption, la réversion avec un enfant à charge (hors JORF)", id: null}
+    - {reference: "Assemblée nationale, commission des affaires culturelles et de l'éducation, compte rendu n° 16 du 24 novembre 2010, p. 23 à 25 (hors JORF)", id: null, fiche: "Assemblée nationale, 24 novembre 2010 : ses dirigeants y voient « un régime d'entraide »"}
+    - {reference: "commission permanente de contrôle des sociétés de perception et de répartition des droits, rapport annuel de 2013 : de l'ordre de 32 millions d'euros en 2012 (hors JORF)", id: null, fiche: "commission de contrôle des sociétés d'auteurs, rapport de 2013 : ce que l'entraide a coûté en 2012"}
+    - {reference: "commission de contrôle des organismes de gestion des droits d'auteur et des droits voisins, rapport du 1er octobre 2020, p. 122 du fichier : 306 millions d'euros de réserves à la fin de 2018 (hors JORF)", id: null, fiche: "la même commission, rapport de 2020 : les réserves de 2018"}
+  raison_hors_champ: >-
+    Une société d'auteurs la verse à ses membres, sur les droits qu'elle répartit :
+    ni la loi ni un accord ne l'imposent à tout le métier, et ses dirigeants la disent
+    une entraide, non une retraite. La valeur du point n'a pas été trouvée.
+caisse:
+  relue: {le: 2026-12-28, regle: "be4532a2fdb8"}
+  ident: sacem_entraide
+  rang: 405
+  famille: independant
+  role: prestation
+  court: Entraide de la Sacem
+  nom: L'allocation d'entraide de la Sacem (RAES)
+  mode: points
+  droits: >-
+    Des points, gagnés chaque année sur les droits d'auteur que la Sacem répartit,
+    entre un minimum et un maximum que fixe son conseil d'administration.
+  calcul: >-
+    Allocation = points × valeur du point, à 63 ans ; dès 55 ans, avec une réduction
+    définitive. Trop peu de points donnent un seul versement. La veuve ou le veuf
+    en garde 60 %.
+  argent: >-
+    Une retenue de 10 % au plus sur les droits de tous les membres, qui paie aussi
+    l'action culturelle. L'entraide a coûté environ 32 millions d'euros en 2012, le
+    dernier montant trouvé.
+  reserves: 306 millions d'euros de réserves fin 2018.
+  effectifs_manquent: >-
+    Source cherchée : le rapport sur ce régime que la Sacem présente chaque année à
+    l'assemblée de ses membres, et que nous n'avons pas pu lire.
+  decide: >-
+    Le conseil d'administration de la Sacem, qui fixe la valeur du point ;
+    l'assemblée de ses membres vote le règlement.
+  fait: >-
+    Elle s'ajoute à la complémentaire obligatoire des auteurs lyriques, et la Sacem
+    y voit une entraide, non une retraite. Deux autres sociétés d'auteurs aident leurs
+    membres âgés, sous conditions : la Scam, 3 668 personnes en 2025, et la SACD.
+  simulateur: >-
+    C'est l'entraide d'une société d'auteurs, qu'aucune loi n'impose, et la valeur
+    de son point n'a pas été trouvée.

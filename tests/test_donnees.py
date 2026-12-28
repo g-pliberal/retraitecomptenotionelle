@@ -3700,6 +3700,8 @@ def test_l_inventaire_couvre_les_regimes_que_le_code_enumere(inventaire):
                  # Le 28 décembre 2026, trouvés par la liste de la Cnav et par les
                  # comptes de l'Assemblée nationale, qui paie leurs pensions.
                  "personnel_union_francaise", "assemblee_algerienne",
+                 # Le même jour, trouvée dans les comptes des sociétés d'auteurs.
+                 "sacem_entraide",
                  # Le 25 décembre, les caisses de retraite supplémentaire.
                  "kerialis", "carco", "cpcea_retraite_supplementaire",
                  "ccpma_retraite_supplementaire", "caisses_entreprise_fermees",

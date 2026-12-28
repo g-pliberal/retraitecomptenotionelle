@@ -3672,6 +3672,7 @@ const MOTS_DES_EFFECTIFS = {
   PAP: PENSIONNES,
   ASSEMBLEE_NATIONALE: PENSIONNES,
   QUESTEURS: BENEFICIAIRES,
+  CNIEG: BENEFICIAIRES,
   SENAT: PENSIONNES,
   CDC: { retraite: "pension", retraites: "pensions", un: "une" },
   CDC_ICNA: ALLOCATAIRES,
@@ -4016,6 +4017,8 @@ const SOURCE_DES_EFFECTIFS = {
     + "jour, au rapport de la commission des comptes de l'Assemblée nationale.",
   QUESTEURS: "Bénéficiaires, veuves, veufs et orphelins compris, aux rapports des "
     + "Questeurs sur les comptes de l'Assemblée nationale, jusqu'à celui de 2025.",
+  CNIEG: "Bénéficiaires en décembre 2021, veuves, veufs et orphelins compris, aux "
+    + "comptes de la CNIEG pour 2021, qui les paie pour l'État.",
   SENAT: "Pensionnés au 31 décembre, au rapport du Sénat sur ses comptes de 2025.",
 };
 

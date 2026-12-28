@@ -1217,6 +1217,44 @@ inventaire:
       2014 ; avant, le coefficient de 2013 est présumé depuis l'origine du régime, et
       les générations nées avant 1955 jusqu'en 2024 restent approchées (voir `docs/limites.md`).
 
+  - code: sacem_entraide
+    nom: Régime d'allocations d'entraide de la Sacem (RAES)
+    famille: liberal
+    population: >-
+      Les auteurs, les compositeurs et, de manière limitée, les éditeurs membres de
+      la Sacem, inscrits d'office l'année qui suit celle où leurs droits passent un
+      minimum.
+    creation: null
+    fermeture: null
+    extinction: null
+    succede_a: []
+    integre_dans: null
+    gestionnaire: sacem
+    couverture: hors_champ
+    statuts: []
+    textes:
+    - {reference: "statuts de la Sacem, édition de 2026, articles 4 et 33 : une retenue\
+        \ de 10 % au plus sur les droits nets de frais finance les œuvres sociales et\
+        \ culturelles, dans une comptabilité distincte (hors JORF)", id: null}
+    - {reference: "règlement du régime d'allocations d'entraide de la Sacem, articles\
+        \ 1, 2, 4, 8, 9 et 11 et article 14 de ses dispositions transitoires, cités\
+        \ à l'avis de convocation de l'assemblée du 9 mai 2022 (hors JORF)", id: null}
+    - {reference: "règlement du même régime, articles 7, 9 et 9 bis, cités à l'avis\
+        \ de convocation de l'assemblée du 9 mai 2023 : des points pour la maternité\
+        \ et l'adoption, la réversion avec un enfant à charge (hors JORF)", id: null}
+    - {reference: "Assemblée nationale, commission des affaires culturelles et de l'éducation,\
+        \ compte rendu n° 16 du 24 novembre 2010, p. 23 à 25 (hors JORF)", id: null}
+    - {reference: "commission permanente de contrôle des sociétés de perception et de\
+        \ répartition des droits, rapport annuel de 2013 : de l'ordre de 32 millions\
+        \ d'euros en 2012 (hors JORF)", id: null}
+    - {reference: "commission de contrôle des organismes de gestion des droits d'auteur\
+        \ et des droits voisins, rapport du 1er octobre 2020, p. 122 du fichier : 306\
+        \ millions d'euros de réserves à la fin de 2018 (hors JORF)", id: null}
+    raison_hors_champ: >-
+      Une société d'auteurs la verse à ses membres, sur les droits qu'elle répartit
+      : ni la loi ni un accord ne l'imposent à tout le métier, et ses dirigeants la
+      disent une entraide, non une retraite. La valeur du point n'a pas été trouvée.
+
   - code: regimes_professionnels_integres
     nom: Régimes professionnels de salariés intégrés à l'Agirc-Arrco
     famille: complementaire_prive
@@ -3601,6 +3639,11 @@ inventaire:
         \ dépense qui « évolue à la baisse, en rapport avec l'évolution démographique\
         \ de la population concernée (anciens agents et conjoints survivants) » (hors\
         \ JORF)", id: null}
+    - {reference: "Caisse nationale des industries électriques et gazières, rapport\
+        \ comptable et financier de 2021, note 6, p. 49 et 50 : « un effectif de 1 277\
+        \ individus, qui se décompose entre 523 ouvrants droit et 754 ayants droit recensés\
+        \ sur l'échéance de décembre 2021 », et 5 400 854,13 € pour l'année (hors JORF)",
+      id: null}
     - {reference: "projet annuel de performances 2027, programme 195, action 13, p.\
         \ 65 et 75 : 2 900 000 € ; « Chaque année, la CNIEG règle pour le compte de\
         \ l'État les pensions fondées sur les services accomplis par les agents français\

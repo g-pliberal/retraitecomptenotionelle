@@ -560,6 +560,68 @@ listes:
       - {nom: "IRCANTEC institution de retraite complémentaire des agents non titulaires de l'État et des collectivités publiques", regimes: [ircantec]}
       - {nom: "90000 pas de régime complémentaire", hors: "une absence d'affiliation, non un régime"}
 
+  - code: cnav_regimes_verseurs
+    titre: "Déclaration des pensions versées, norme de 2027, table « Régime verseur » de la Cnav : le code du régime sous lequel l'organisme paie"
+    source: https://portail.net-entreprises.fr/nmcl/telechargeFichierCsv/NEORAU27-REG-P27V01.csv
+    empreinte: "SHA-256 3a114f8607153bdf87da998da9ca2e7663ba05592790e38bcd1171e44080af37"
+    note: >-
+      La rubrique S21.G00.47.007 de la déclaration mensuelle de quiconque verse une pension
+      (PASRAU), que la Cnav fait remplir pour savoir sous quel régime chacune est payée.
+      Table du 9 juin 2026, publiée à
+      https://www.net-entreprises.fr/nomenclatures-neorau-p27v01/ et lue le 28 décembre 2026.
+      Celle du 4 novembre 2025 avait quarante-six codes : ceux des maîtres du privé, RETREP et
+      RAEP, sont nouveaux. Elle ne nomme ni les trois régimes fermés que l'Assemblée nationale
+      paie sur son budget, ni ceux des ports : elle n'est pas complète.
+    lignes:
+      - {nom: "18 CNAV : REGIME GENERAL", regimes: [regime_general]}
+      - {nom: "66 CNRACL : AGENTS DES COLLECTIVITES LOCALES", regimes: [cnracl]}
+      - {nom: "68 AGIRC/ARRCO : COMPLEMENTAIRE", regimes: [agirc_arrco]}
+      - {nom: "69 IRCANTEC : AGENTS NON TITULAIRES DE L'ETAT ET DES COLLECTIVITES PUBLIQUES", regimes: [ircantec]}
+      - {nom: "70 CANCAVA : COMPENSATION D'ASSURANCE VIEILLESSE ARTISANALE", regimes: [cancava]}
+      - {nom: "71 ORGANIC : INDUSTRIE ET COMMERCE", regimes: [organic]}
+      - {nom: "73 RATP : REGIE AUTONOME DES TRANSPORTS PARISIENS", regimes: [ratp]}
+      - {nom: "74 SRE : SERVICE DES RETRAITES DE L'ETAT", regimes: [fonction_publique_etat]}
+      - {nom: "78 FSPOEIE/CDC : OUVRIERS DE L'ETAT", regimes: [fspoeie]}
+      - {nom: "83 CAMR : CAISSE AUTONOME MUTUELLE DE RETRAITE", regimes: [chemins_fer_secondaires]}
+      - {nom: "89 CRPCEN : CLERCS ET EMPLOYES DE NOTAIRES", regimes: [crpcen]}
+      - {nom: "90 CRPCF : COMEDIE FRANCAISE", regimes: [comedie_francaise]}
+      - {nom: "95 IMPRIMERIE NATIONALE : IMPRIMERIE NATIONALE", regimes: [imprimerie_nationale]}
+      - {nom: "105 SEITA : PERSONNEL ALTADIS (SEITA)", regimes: [seita]}
+      - {nom: "106 CROP : PERSONNEL DE L'OPERA NATIONAL DE PARIS", regimes: [opera_de_paris]}
+      - {nom: "263 CAVIMAC : CULTES", regimes: [cavimac]}
+      - {nom: "472 PORT/STR : PERSONNEL DU PORT AUTONOME DE STRASBOURG", regimes: [port_strasbourg]}
+      - {nom: "1041 ENIM : INVALIDES DE LA MARINE", regimes: [marins]}
+      - {nom: "1157 CNBF : BARREAUX FRANCAIS", regimes: [cnbf, cnbf_complementaire]}
+      - {nom: "2141 RAFP : RETRAITE ADDITIONNELLE FONCTION PUBLIQUE", regimes: [rafp]}
+      - {nom: "2142 CRPNPAC : PERSONNEL NAVIGANT PROFESSIONNEL DE L'AERONAUTIQUE CIVILE", regimes: [crpnpac]}
+      - {nom: "2223 BFSP : BANQUE DE FRANCE", regimes: [banque_de_france]}
+      - {nom: "2279 CRAMCES : CAISSE DE RETRAITE DES ANCIENS MEMBRES DU CES", regimes: [cese_membres]}
+      - {nom: "2285 AN PERSONNEL : CAISSES DES PENSIONS DU PERSONNEL ASSEMBLEE NATIONALE", regimes: [personnel_assemblee_nationale]}
+      - {nom: "2287 AN DEPUTES : CAISSES DES PENSIONS DES ANCIENS DEPUTES", regimes: [assemblees_parlementaires]}
+      - {nom: "2288 RAVGDT : REGIME D'ALLOCATIONS VIAGERES DES GERANTS DE DEBITS DE TABAC", regimes: [gerants_debits_tabac]}
+      - {nom: "2291 CRPERSSENAT : CAISSE DE RETRAITE DU PERSONNEL DU SENAT", regimes: [personnel_senat]}
+      - {nom: "2292 CRSENATEURS : CAISSE DE RETRAITE DES SENATEURS", regimes: [senateurs]}
+      - {nom: "2294 CCMSA SA : REGIME AGRICOLE DES SALARIES", regimes: [msa_salaries]}
+      - {nom: "2295 CCMSA NSA : REGIME AGRICOLE DES EXPLOITANTS NON SALARIES", regimes: [msa_non_salaries, msa_rco]}
+      - {nom: "3029 RCI : REGIME COMPLEMENTAIRE DES INDEPENDANTS", regimes: [rci]}
+      - {nom: "1033 CAVAMAC : AGENTS GENERAUX ET MANDATAIRES NON SALARIES DE L'ASSURANCE ET DE LA CAPITALISATION", regimes: [cavamac_complementaire]}
+      - {nom: "1034 CAVEC : EXPERTS-COMPTABLES ET COMMISSAIRES AUX COMPTES", regimes: [cavec_complementaire]}
+      - {nom: "1036 CARPIMKO : INFIRMIERS, MASSEURS, KINESITHERAPEUTES ,PODOLOGUES , ORTHOPHONISTES , ORTHOPTISTES", regimes: [carpimko_complementaire, asv_auxiliaires_medicaux]}
+      - {nom: "1037 CARMF : MEDECINS DE FRANCE", regimes: [carmf_complementaire, asv_conventionnes]}
+      - {nom: "1038 CIPAV : INTERPROFESSIONNELLE DE LA PREVOYANCE ET DE L'ASSURANCE VIEILLESSE", regimes: [cipav_complementaire]}
+      - {nom: "1151 CRN : NOTAIRES", regimes: [cprn_complementaire]}
+      - {nom: "1152 CAVOM : OFFICIERS MINISTERIELS, OFFICIERS PUBLICS , COMPAGNIES JUDICIAIRES", regimes: [cavom_complementaire]}
+      - {nom: "1153 CAVP : PHARMACIENS", regimes: [cavp_complementaire, asv_directeurs_laboratoire]}
+      - {nom: "1154 CARSAF : SAGES-FEMMES FRANCAISES", regimes: [asv_sages_femmes, carcdsf_complementaire], ensemble: "la section des sages-femmes s'est fondue dans celle des chirurgiens-dentistes le 1er janvier 2009 (décret n° 2008-1421), et la table garde les deux codes"}
+      - {nom: "1155 CARPV : VETERINAIRES", regimes: [carpv_complementaire]}
+      - {nom: "1158 CARCD : CHIRURGIENS-DENTISTES", regimes: [carcdsf_complementaire, asv_chirurgiens_dentistes]}
+      - {nom: "2139 IRCEC : COMPLEMENTAIRE DE L'ENSEIGNEMENT ET DE LA CREATION", regimes: [ircec_raap, ircec_racd, ircec_racl]}
+      - {nom: "65 CPR/SNCF : PREVOYANCE DES CHEMINS DE FER FRANCAIS", regimes: [sncf]}
+      - {nom: "67 CNIEG : INDUSTRIES ELECTRIQUES ET GAZIERES", regimes: [ieg]}
+      - {nom: "75 CANSSM : MINES", regimes: [mines]}
+      - {nom: "2247 RETREP : REGIME TEMPORAIRE DE RETRAITE DES ENSEIGNANTS DU PRIVE", regimes: [retrep]}
+      - {nom: "2293 RAEP : REGIME ADDITIONNEL DE RETRAITE DES ENSEIGNANTS DU PRIVE", regimes: [enseignants_prive_additionnel]}
+
   - code: coordination_polynesie
     titre: "Décret n° 94-1146 du 26 décembre 1994, article 2 : les régimes de Polynésie française que la métropole coordonne avec les siens"
     source: LEGIARTI000006777962

@@ -20,9 +20,9 @@ appliquées à travers son histoire. Ce document fait la première moitié ; la
 seconde est l'étape suivante, esquissée en fin de page.
 
 <!-- compte:debut -->
-L'inventaire compte **139 lignes** : 30 régimes modélisés,
+L'inventaire compte **140 lignes** : 30 régimes modélisés,
 60 calculés mais incomplets, 2 prestations servies à côté de la pension, 3 affiliations portées par un statut,
-36 hors champ — 8 à modéliser.
+37 hors champ — 8 à modéliser.
 <!-- compte:fin -->
 
 | Couverture | Ce que cela veut dire |
@@ -100,6 +100,7 @@ qui est du droit applicable, et à modéliser.
 | RAAP au taux aménagé des auteurs affiliés au RACD ou au RACL (IRCEC) (`ircec_raap_taux_amenage`) | libéral | depuis 2016 | ◐ partiel | `auteur_dramatique`, `auteur_lyrique` | Un barème du RAAP, non un régime : la moitié du taux pour qui cotise au RACD ou au RACL, dont les points sont ceux du RAAP. Il en partage le seuil d'affiliation de 900 SMIC horaires, qui tient à la personne, et le manque : le minimum de trente points n'est pas appliqué. |
 | Régime des auteurs et compositeurs dramatiques (IRCEC) (`ircec_racd`) | libéral | depuis 1964 | ◐ partiel | `auteur_dramatique` | Le barème du point est celui du seul mémo 2026 de l'IRCEC, appliqué en rendement à toute la carrière ; le plafond de 597 500 € est arrondi à treize plafonds de la Sécurité sociale. La minoration de l'IRCEC est lue depuis 2014 ; avant, le coefficient de 2013 est présumé depuis l'origine du régime, et les générations nées avant 1955 jusqu'en 2024 restent approchées (voir `docs/limites.md`). |
 | Régime des auteurs et compositeurs lyriques (IRCEC) (`ircec_racl`) | libéral | depuis 1962 | ◐ partiel | `auteur_lyrique` | Le barème du point vient du seul mémo 2026 de l'IRCEC, appliqué à toute la carrière ; le seuil d'affiliation (3 170 €) est ignoré et le plafond de 435 938 € arrondi à huit plafonds de la Sécurité sociale. La minoration de l'IRCEC est lue depuis 2014 ; avant, le coefficient de 2013 est présumé depuis l'origine du régime, et les générations nées avant 1955 jusqu'en 2024 restent approchées (voir `docs/limites.md`). |
+| Régime d'allocations d'entraide de la Sacem (RAES) | libéral | — | ⊘ hors champ | — | Une société d'auteurs la verse à ses membres, sur les droits qu'elle répartit : ni la loi ni un accord ne l'imposent à tout le métier, et ses dirigeants la disent une entraide, non une retraite. La valeur du point n'a pas été trouvée. |
 | Régimes professionnels de salariés intégrés à l'Agirc-Arrco (`regimes_professionnels_integres`) | complémentaire, privé | depuis 1947, fermé en 1993 | ◐ partiel | `salarie_regime_professionnel_integre` | La fiche porte le barème bancaire pour toutes les populations : le complément de 35 % du dernier salaire en 42 ans, la Sécurité sociale déduite, et 16 % de cotisation ; les barèmes propres de la CPPOSS, de la CGRCE, des CCI, de l'IRREP, de la CAMARCA et du personnel au sol d'Air France (règlement de 1956, régime différentiel de 1993), les points de la CREPPSA, le complément différentiel de 1994 et son rabot, et l'Agirc du cadre bancaire ne le sont pas. |
 | Régime additionnel de retraite des enseignants du privé sous contrat (`enseignants_prive_additionnel`) | spécial | depuis 2005 | ✅ modélisé | `maitre_enseignement_prive`, `maitre_enseignement_prive_instituteur` |  |
 | Affiliation des représentants français au Parlement européen au régime général et à l'Ircantec | complémentaire, privé | depuis 1979 | ✚ à modéliser | — | Aucun statut ne route le représentant au Parlement européen : le statut `elu_local` porte l'Ircantec des élus locaux, pas cette affiliation au régime général et à l'Ircantec sur l'indemnité parlementaire européenne de 1979 à 2009. Il faudrait un statut qui route les deux régimes sur ce revenu, et dire, pour les mandats postérieurs au 14 juillet 2009, que la pension européenne est hors du modèle. La fiche `parlement_europeen_affiliation` lit l'article 6. |
@@ -234,7 +235,7 @@ qui est du droit applicable, et à modéliser.
 
 Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data/reference/regimes/_gestionnaires.yaml` : l'organisme qui le gère aujourd'hui, ou le dernier qui l'a géré en propre.
 
-**69 gestionnaires** gèrent les 109 lignes de l'inventaire encore en vie, celles qui ont une fiche sur la page « Les régimes de retraite » ; 9 d'entre eux confient leur gestion à un autre organisme (Caisse des dépôts et consignations ; Caisse nationale d'assurance vieillesse (Cnav), l'Assurance retraite). 18 gestionnaires ont disparu avec leurs régimes, ou les ont laissés à un autre. Un code peut nommer un ensemble, les caisses des deux assemblées par exemple. Chaque régime de l'inventaire nomme le sien.
+**70 gestionnaires** gèrent les 110 lignes de l'inventaire encore en vie, celles qui ont une fiche sur la page « Les régimes de retraite » ; 9 d'entre eux confient leur gestion à un autre organisme (Caisse des dépôts et consignations ; Caisse nationale d'assurance vieillesse (Cnav), l'Assurance retraite). 18 gestionnaires ont disparu avec leurs régimes, ou les ont laissés à un autre. Un code peut nommer un ensemble, les caisses des deux assemblées par exemple. Chaque régime de l'inventaire nomme le sien.
 
 ### Ceux des régimes encore en vie
 
@@ -253,6 +254,7 @@ Chaque fichier de régime nomme son gestionnaire, un code du référentiel `data
 | Institution de retraite complémentaire des agents non titulaires de l'État et des collectivités publiques (Ircantec) | Caisse des dépôts et consignations | Retraite complémentaire des agents non titulaires de l'État et des collectivités publiques (Ircantec) ; Affiliation des élus locaux à l'Ircantec ; Affiliation des représentants français au Parlement européen au régime général et à l'Ircantec |
 | Caisse de retraite du personnel navigant professionnel de l'aéronautique civile (CRPN) | — | Retraite complémentaire du personnel navigant de l'aviation civile (CRPN), première tranche de salaire ; Retraite complémentaire du personnel navigant de l'aviation civile (CRPN), seconde tranche de salaire |
 | Institution de retraite complémentaire de l'enseignement et de la création (IRCEC) | — | Régime des artistes-auteurs professionnels (IRCEC) ; RAAP au taux aménagé des auteurs affiliés au RACD ou au RACL (IRCEC) ; Régime des auteurs et compositeurs dramatiques (IRCEC) ; Régime des auteurs et compositeurs lyriques (IRCEC) |
+| Société des auteurs, compositeurs et éditeurs de musique (Sacem) | — | Régime d'allocations d'entraide de la Sacem (RAES) |
 | Kerialis Retraite, l'ancienne caisse de retraite du personnel des avocats (CREPA) | — | Régime de retraite supplémentaire du personnel des cabinets d'avocats (Kerialis, ex-CREPA) |
 | Caisse de retraite des employés des commissaires de justice, autrefois des huissiers (CARCO) | — | Régime de retraite supplémentaire des employés des commissaires de justice (CARCO) |
 | CPCEA Retraite supplémentaire, groupe Agrica | — | Régime de retraite supplémentaire des salariés agricoles (CPCEA, Agrica) |
@@ -1387,6 +1389,98 @@ Ses douze métiers avaient tous leurs régimes chez nous.
 cinq des soignants conventionnés, les quatre retraites supplémentaires obligatoires, les
 notaires d'Alsace-Moselle, les Journaux officiels, les pilotes maritimes et le personnel de la
 caisse des mines.
+
+## Ce qu'une dix-septième passe a trouvé : les comptes de ceux qui paient
+
+Le propriétaire a demandé, le 28 décembre 2026, de fouiller encore de la façon qui avait fait
+trouver, le matin, deux régimes fermés de l'Assemblée nationale : partir des comptes de qui verse
+des pensions, et non des listes de régimes. Aucun régime de plus n'en est sorti, ouvert ou fermé.
+Mais une société d'auteurs verse à ses membres une allocation par points dont aucune liste ne
+parle, et une caisse dit enfin combien de personnes elle paie pour l'État.
+
+**La table des régimes que la Cnav laisse déclarer.** Quiconque verse une pension la déclare
+chaque mois, et inscrit le régime sous lequel il la verse. La Cnav tient la
+[table de ces codes](https://portail.net-entreprises.fr/nmcl/telechargeFichierCsv/NEORAU27-REG-P27V01.csv)
+([publiée ici](https://www.net-entreprises.fr/nomenclatures-neorau-p27v01/)) : quarante-huit, au
+9 juin 2026. Elle entre aux listes officielles, et chacun a sa fiche ou sa ligne d'inventaire. Elle
+ne nomme pas les trois régimes fermés que paie l'Assemblée nationale : elle non plus n'est pas
+complète.
+
+**L'entraide de la Sacem** (`sacem_entraide`, fiche neuve). La Société des auteurs, compositeurs et
+éditeurs de musique retient au plus 10 % de tous les droits qu'elle répartit (statuts de 2026,
+article 33). Avec une partie de cet argent, elle sert à ses membres une allocation par points :
+chacun est « inscrit d'office » quand ses droits passent un minimum, la prend à 63 ans, ou dès 55
+avec une minoration, et la laisse pour 60 % à son conjoint
+([avis de convocation de 2022](https://www.actu-juridique.fr/app/uploads/2022/05/604881-1.pdf)).
+Cela a coûté de l'ordre de 32 millions d'euros en 2012
+([commission de contrôle, page 53 du fichier](https://www.ccomptes.fr/sites/default/files/EzPublish/Rapport_annuel_2013_SPRD.pdf)),
+et 306 millions étaient en réserve fin 2018
+([même commission, page 122](https://www.ccomptes.fr/sites/default/files/2023-10/20201001-rapport-CCOGDADV.pdf)).
+
+Elle a sa fiche, mais ne compte pas parmi les régimes : ni la loi ni un accord ne l'imposent à tout
+le métier, ce que demande `docs/definitions.md`. Ses dirigeants la disaient, à l'Assemblée nationale
+en 2010, « non pas un régime de retraite, mais un régime d'entraide »
+([compte rendu, page 25](https://www.assemblee-nationale.fr/13/pdf/cr-cedu/10-11/c1011016.pdf)).
+Le nombre de personnes qu'elle paie et la valeur de son point n'ont pas été trouvés.
+
+**Deux autres sociétés d'auteurs aident leurs membres âgés, sans fiche.** La Scam verse une
+« contribution seniors » dès 65 ans, après vingt ans d'adhésion : 3 423 672 € à 3 668 personnes en
+2025 ([rapport, page 36](https://www.lascam.fr/uploads/2026/06/RA-2025_LaScamJuin2026.pdf)). La SACD
+verse une « Aide Solidarité Retraités », 1,6 million d'euros en 2025, et précise que ce n'est « en
+aucun cas » une retraite complémentaire, activité « interdite » à une telle société
+([rapport, page 26](https://www.sacd.fr/sites/default/files/2026-06/rapport_annuel_2025.pdf)).
+Il n'y a là ni points ni compte individuel : une aide, non un régime.
+
+**L'électricité et le gaz d'Afrique du Nord** (`electricite_gaz_afrique_nord`). Le nombre de ces
+pensionnés manquait : la caisse des électriciens et gaziers, qui les paie pour l'État, en comptait
+1 277 en décembre 2021, dont 754 veuves, veufs ou orphelins, pour 5,4 millions d'euros dans l'année
+([comptes de 2021, page 50](https://www.cnieg.fr/files/live/sites/portail/files/documents/Institutionnel/I-rapport-cpte-exercice-2021.pdf)).
+
+**Ce qui a été lu sans rien donner de neuf.**
+
+- *L'État* : son compte général et ses rapports de performances de 2025, l'annexe « Pensions » du
+  budget de 2027.
+- *Les établissements publics* : les comptes consolidés de trente-sept d'entre eux (impots.gouv.fr).
+  Trois paient une retraite à eux, les ports de Marseille, du Havre et de Strasbourg, et ils avaient
+  leur fiche.
+- *Les collectivités* : les comptes des communes de 2025, ceux de leurs syndicats et de leurs régies
+  de 2019 à 2025, ceux de la Ville de Paris.
+- *Les trente et un organismes* qui ont versé aux retraités l'aide de 100 euros de 2022 (arrêté du
+  14 janvier 2022).
+- *Le répertoire des entreprises et celui des associations* : 2 383 organismes retenus dans le
+  premier, par leur nom ou leur activité.
+
+**Des caisses d'entreprise que la liste de 2010 n'a pas.** Le répertoire des entreprises garde
+actives celles de la Banque de l'Afrique occidentale, de la SACM à Riedisheim, de la Snecma, de la
+Sogenal, des cadres de Lazard, de Degussa à Limoges, de l'imprimerie Chevillon à Sens, de L'Hirondelle
+à Villetaneuse, de la Caripec au Grand-Quevilly, de l'ATGT à Tigery, de Route et carrière à
+Vaux-le-Pénil, de l'UTPM à Lyon et de la CMEG à Caen. Cela ne prouve pas qu'elles paient : il garde
+actives aussi des caisses que l'Arrco a absorbées depuis longtemps. La fiche
+`caisses_entreprise_fermees` répond pour elles.
+
+**Trois noms en doute, sans fiche.**
+
+- La *caisse de retraite des ministres protestants*, à Paris. Le répertoire la dit active, et le
+  Journal officiel n'en a aucun texte. À la même adresse, une fondation aide les ministres du culte
+  à leur retraite ; elle s'appelait jusqu'en 2009 « Fondation pour les pasteurs retraités des
+  églises réformées de France » (`JORFARTI000020530118`). Rien ne dit que la caisse paie encore.
+- Les *fonctionnaires français de la commission de gouvernement de la Sarre*, de 1920 à 1935 : une
+  ordonnance et une loi relevaient leurs pensions (n° 45-1460 du 3 juillet 1945,
+  `JORFTEXT000000339788` ; n° 55-1060 du 6 août 1955, `JORFTEXT000000684748`). Qui y entrait à
+  vingt ans la dernière année en aurait cent onze : elles sont sans doute éteintes.
+- Des *pensions d'électriciens sans payeur nommé*. La
+  [table des prestations à déclarer](https://www.net-entreprises.fr/media/2020/12/tableau-correspondance-codes-clrev-pasrau.xlsx),
+  lue elle aussi ligne à ligne, cite une « retraite RGE », une pension « ex ECFM », une autre de la
+  « régie d'électricité de la Vienne » et deux complémentaires du « CEA ». La caisse des
+  électriciens et gaziers dit verser des prestations « pour le compte de tiers (SNCF, CEA…) »
+  ([comptes de 2021, page 53](https://www.cnieg.fr/files/live/sites/portail/files/documents/Institutionnel/I-rapport-cpte-exercice-2021.pdf)) :
+  ce sont peut-être celles-là, et des promesses d'entreprise plutôt que des régimes.
+
+**Ce qui n'a pas été fouillé, ou n'a pas pu l'être.** Les comptes des hôpitaux, des chambres de
+commerce et des caisses d'outre-mer n'ont pas été lus un à un. Ceux du CNRS, de Voies navigables de
+France et de l'université Clermont Auvergne sont des images. Les comptes de l'Enim, de la caisse de
+la RATP, de celle de la SNCF, de la Banque de France et de la Sacem n'ont pas pu être ouverts, ni
+ceux de la caisse des électriciens et gaziers après 2021.
 
 ## Les effectifs relus : un second classeur de ChatGPT
 

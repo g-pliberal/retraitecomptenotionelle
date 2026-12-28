@@ -18708,8 +18708,7 @@ true
 "court":"Électricité et gaz d'Afrique du Nord",
 "decide":"Le Parlement, par la loi ; la caisse des électriciens et gaziers (CNIEG) verse pour l'État.",
 "droits":"Des années de service dans ces entreprises, avant les indépendances.",
-"effectifsManquent":"Source cherchée : le budget de l'État et les rapports du Sénat, qui donnent la dépense, mais pas le nombre de pensionnés.",
-"fait":"Une dépense qui s'éteint : 7,6 millions d'euros en 2019, 2,9 millions prévus en 2027.",
+"fait":"Une dépense qui s'éteint : 7,6 millions d'euros en 2019, 2,9 millions prévus en 2027. En décembre 2021, 754 des 1 277 bénéficiaires étaient des veuves, des veufs ou des orphelins.",
 "famille":"special",
 "mode":"annuités",
 "nom":"Les retraites de l'électricité et du gaz d'Algérie, du Maroc et de Tunisie",
@@ -18721,6 +18720,7 @@ true
 "textes":[
 ["arrêté du 6 mars 1964 : la pension que l'État garantit aux agents de Tunisie","JORFTEXT000000482323"],
 ["loi n° 85-1274 du 4 décembre 1985, article 8 : sur demande, la pension des électriciens et gaziers de métropole","LEGIARTI000006757030"],
+["comptes de la CNIEG pour 2021, note 6 : combien de personnes elle paie pour l'État",null],
 ["projet de budget de l'État pour 2027, programme 195, action 13 : 2,9 millions d'euros",null],
 ["Sénat, rapport spécial sur le budget de 2027 : d'où viennent ces pensions",null]
 ]
@@ -19540,6 +19540,31 @@ true
 "role":"prestation",
 "simulateur":"De votre départ à votre pension du régime général, il en donne le montant. Manquent sa réversion, de 1981 à 2006, et la majoration de qui travaille au-delà de la durée requise.",
 "textes":[["décret n° 80-7 du 2 janvier 1980 : la cessation d'activité des maîtres","LEGITEXT000006063310"],["code de l'éducation, R. 914-120 : les conditions du départ","LEGIARTI000020055876"],["code de l'éducation, L. 914-1-1 : le régime temporaire de retraite","LEGIARTI000025058639"]]
+},
+"sacem_entraide":{
+"argent":"Une retenue de 10 % au plus sur les droits de tous les membres, qui paie aussi l'action culturelle. L'entraide a coûté environ 32 millions d'euros en 2012, le dernier montant trouvé.",
+"calcul":"Allocation = points × valeur du point, à 63 ans ; dès 55 ans, avec une réduction définitive. Trop peu de points donnent un seul versement. La veuve ou le veuf en garde 60 %.",
+"court":"Entraide de la Sacem",
+"decide":"Le conseil d'administration de la Sacem, qui fixe la valeur du point ; l'assemblée de ses membres vote le règlement.",
+"droits":"Des points, gagnés chaque année sur les droits d'auteur que la Sacem répartit, entre un minimum et un maximum que fixe son conseil d'administration.",
+"effectifsManquent":"Source cherchée : le rapport sur ce régime que la Sacem présente chaque année à l'assemblée de ses membres, et que nous n'avons pas pu lire.",
+"fait":"Elle s'ajoute à la complémentaire obligatoire des auteurs lyriques, et la Sacem y voit une entraide, non une retraite. Deux autres sociétés d'auteurs aident leurs membres âgés, sous conditions : la Scam, 3 668 personnes en 2025, et la SACD.",
+"famille":"independant",
+"mode":"points",
+"nom":"L'allocation d'entraide de la Sacem (RAES)",
+"pour":"Les auteurs, les compositeurs et, de manière limitée, les éditeurs membres de la Sacem, inscrits d'office l'année qui suit celle où leurs droits passent un minimum.",
+"rang":405,
+"regime":"sacem_entraide",
+"reserves":"306 millions d'euros de réserves fin 2018.",
+"role":"prestation",
+"simulateur":"C'est l'entraide d'une société d'auteurs, qu'aucune loi n'impose, et la valeur de son point n'a pas été trouvée.",
+"textes":[
+["statuts de la Sacem de 2026, articles 4 et 33 : une retenue de 10 % au plus sur les droits, et des comptes à part",null],
+["règlement du régime, cité à l'avis de convocation de l'assemblée du 9 mai 2022 : les points, les âges et la réversion",null],
+["Assemblée nationale, 24 novembre 2010 : ses dirigeants y voient « un régime d'entraide »",null],
+["commission de contrôle des sociétés d'auteurs, rapport de 2013 : ce que l'entraide a coûté en 2012",null],
+["la même commission, rapport de 2020 : les réserves de 2018",null]
+]
 },
 "sapeurs_pompiers_volontaires":{
 "argent":"Les services d'incendie et l'État ; l'État y a mis 17,65 millions d'euros en 2024. Le volontaire n'y cotise pas : ce qu'il avait versé de 2005 à 2015 lui a été remboursé.",
@@ -23048,7 +23073,7 @@ true
 },
 "cultes_alsace_moselle":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2021,2022,2023,2024,2025],"cotisants":[0,0,0,0,0],"retraites":[746,753,757,765,777]},"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":777,"reversions":106,"source":"SRE"},
 "deputes":{"annee":2025,"comptes":null,"cotisants":null,"demographie":{"annees":[2025],"cotisants":[null],"retraites":[1926]},"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":1926,"source":"ASSEMBLEE_NATIONALE"},
-"electricite_gaz_afrique_nord":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"electricite_gaz_afrique_nord":{"annee":2021,"comptes":null,"cotisants":0,"demographie":{"annees":[2021],"cotisants":[0],"retraites":[1277]},"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":1277,"source":"CNIEG"},
 "elus_locaux_avant_1992":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "elus_locaux_ircantec":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "elus_pacifique":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
@@ -26675,6 +26700,7 @@ true
 "regime_local_alsace_moselle":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "regimes_professionnels_integres":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "retrep":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
+"sacem_entraide":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "sapeurs_pompiers_volontaires":{"annee":null,"comptes":null,"cotisants":null,"demographie":null,"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":null,"source":null},
 "seita":{"annee":2025,"comptes":null,"cotisants":0,"demographie":{"annees":[2023,2024,2025],"cotisants":[0,0,0],"retraites":[6955,6102,6131]},"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":6131,"source":"CCSS"},
 "senateurs":{"annee":2025,"comptes":null,"cotisants":null,"demographie":{"annees":[2024,2025],"cotisants":[null,null],"retraites":[757,746]},"financement":null,"historique_reserves":null,"pension_moyenne":null,"point":null,"reserves":null,"retraites":746,"source":"SENAT"},
@@ -48747,6 +48773,7 @@ null
 "operateur":null,
 "retraites":null
 },
+"sacem":{"creation":{"annee":1851,"texte":"Acte passé devant notaire les 30 et 31 janvier et en février 1851, en tête des statuts de 2026"},"dates_de_ses_regimes":null,"fin":null,"nature":"caisse","nom":"Société des auteurs, compositeurs et éditeurs de musique (Sacem)","operateur":null,"retraites":null},
 "unirs":{"creation":{"annee":1957,"texte":"Accord du 15 mai 1957, qui crée l'UNIRS (hors JORF, non lu)"},"dates_de_ses_regimes":null,"fin":null,"nature":"federation","nom":"Union nationale des institutions de retraite des salariés (UNIRS)","operateur":null,"retraites":null}
 },
 "hypotheses":{
@@ -50255,6 +50282,30 @@ null
 {"id":"LEGIARTI000025102783","reference":"décret n° 61-1304, article 3 : 5 % des droits de l'année précédente, 6,5 % depuis le 1er janvier 2012"},
 {"id":"LEGIARTI000006784842","reference":"arrêté du 9 mars 1987 portant approbation des modifications apportées aux régimes complémentaires de retraite"},
 {"id":null,"reference":"mémo des valeurs 2026 de l'IRCEC (6,5 % des droits, prix d'achat 10,304 €, valeur de service 0,618 €)"}
+]
+},
+{
+"code":"sacem_entraide",
+"couverture":"hors_champ",
+"creation":null,
+"extinction":null,
+"famille":"liberal",
+"fermeture":null,
+"gestionnaires":["sacem"],
+"integre_dans":null,
+"manque":"",
+"nom":"Régime d'allocations d'entraide de la Sacem (RAES)",
+"population":"Les auteurs, les compositeurs et, de manière limitée, les éditeurs membres de la Sacem, inscrits d'office l'année qui suit celle où leurs droits passent un minimum.",
+"raison_hors_champ":"Une société d'auteurs la verse à ses membres, sur les droits qu'elle répartit : ni la loi ni un accord ne l'imposent à tout le métier, et ses dirigeants la disent une entraide, non une retraite. La valeur du point n'a pas été trouvée.",
+"statuts":[],
+"succede_a":[],
+"textes":[
+{"id":null,"reference":"statuts de la Sacem, édition de 2026, articles 4 et 33 : une retenue de 10 % au plus sur les droits nets de frais finance les œuvres sociales et culturelles, dans une comptabilité distincte (hors JORF)"},
+{"id":null,"reference":"règlement du régime d'allocations d'entraide de la Sacem, articles 1, 2, 4, 8, 9 et 11 et article 14 de ses dispositions transitoires, cités à l'avis de convocation de l'assemblée du 9 mai 2022 (hors JORF)"},
+{"id":null,"reference":"règlement du même régime, articles 7, 9 et 9 bis, cités à l'avis de convocation de l'assemblée du 9 mai 2023 : des points pour la maternité et l'adoption, la réversion avec un enfant à charge (hors JORF)"},
+{"id":null,"reference":"Assemblée nationale, commission des affaires culturelles et de l'éducation, compte rendu n° 16 du 24 novembre 2010, p. 23 à 25 (hors JORF)"},
+{"id":null,"reference":"commission permanente de contrôle des sociétés de perception et de répartition des droits, rapport annuel de 2013 : de l'ordre de 32 millions d'euros en 2012 (hors JORF)"},
+{"id":null,"reference":"commission de contrôle des organismes de gestion des droits d'auteur et des droits voisins, rapport du 1er octobre 2020, p. 122 du fichier : 306 millions d'euros de réserves à la fin de 2018 (hors JORF)"}
 ]
 },
 {
@@ -51779,6 +51830,10 @@ null
 {
 "id":null,
 "reference":"rapport annuel de performances 2019, programme 174 « Énergie, climat et après-mines », p. 29 et 30 : 7 618 380,33 € remboursés à la CNIEG, une dépense qui « évolue à la baisse, en rapport avec l'évolution démographique de la population concernée (anciens agents et conjoints survivants) » (hors JORF)"
+},
+{
+"id":null,
+"reference":"Caisse nationale des industries électriques et gazières, rapport comptable et financier de 2021, note 6, p. 49 et 50 : « un effectif de 1 277 individus, qui se décompose entre 523 ouvrants droit et 754 ayants droit recensés sur l'échéance de décembre 2021 », et 5 400 854,13 € pour l'année (hors JORF)"
 },
 {
 "id":null,

@@ -1542,6 +1542,53 @@ institutions:
           personnel de l'Assemblée, 10,85 % depuis 2020 (p. 141). Lus le
           28 décembre 2026 (action 193).
 
+      - id: cnieg_comptes_2021
+        titre: >-
+          Caisse nationale des industries électriques et gazières, rapport
+          comptable et financier de 2021 : les pensions d'Afrique du Nord qu'elle
+          paie pour l'État
+        url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Institutionnel/I-rapport-cpte-exercice-2021.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/effectifs_caisses_propres.csv
+        note: >-
+          Note 6, p. 49 et 50 : « un effectif de 1 277 individus, qui se
+          décompose entre 523 ouvrants droit et 754 ayants droit recensés sur
+          l'échéance de décembre 2021 », et 5 400 854,13 € à la charge de l'État
+          pour l'année. Note 13, p. 62 : ce sont ses seules opérations pour le
+          compte de tiers. Un graphique y suit les deux depuis 2005, sans
+          chiffres. Les comptes des années suivantes, à la même adresse, n'ont
+          pas été servis. Lu le 28 décembre 2026 (action 193).
+
+      - id: sacem_regime_entraide
+        titre: >-
+          Régime d'allocations d'entraide de la Sacem (RAES) : statuts, avis de
+          convocation, Assemblée nationale et commission de contrôle des
+          sociétés d'auteurs
+        url: https://www.actu-juridique.fr/app/uploads/2022/05/604881-1.pdf
+        acces: document
+        urls_secondaires:
+          - https://jss.fr/announcement/221177
+          - https://www.sacem.lu/media/031c15fe-b776-4002-a7e4-b10586e246e4/2026-statuts-sacem-fr-bd.pdf
+          - https://www.assemblee-nationale.fr/13/pdf/cr-cedu/10-11/c1011016.pdf
+          - https://www.ccomptes.fr/sites/default/files/EzPublish/Rapport_annuel_2013_SPRD.pdf
+          - https://www.ccomptes.fr/sites/default/files/2023-10/20201001-rapport-CCOGDADV.pdf
+          - https://www.lascam.fr/uploads/2026/06/RA-2025_LaScamJuin2026.pdf
+          - https://www.sacd.fr/sites/default/files/2026-06/rapport_annuel_2025.pdf
+        statut_integration: saisi
+        cible: data/reference/regimes/sacem_entraide.yaml
+        note: >-
+          Les avis de convocation du 9 mai 2022 et du 9 mai 2023 citent les
+          articles modifiés du règlement : inscription d'office, points, âges,
+          minoration, réversion. Statuts de 2026, articles 4 et 33 : 10 % au
+          plus des droits. Assemblée nationale, 24 novembre 2010, p. 23 à 25 :
+          « un régime d'entraide ». Commission de contrôle : de l'ordre de 32
+          millions d'euros en 2012 (rapport de 2013, p. 53 du fichier), 306
+          millions de réserves fin 2018 (rapport de 2020, p. 122). La Scam (rapport
+          de 2025, p. 36) et la SACD (p. 26 et 36) versent une aide à leurs membres
+          âgés. sacem.fr répond 403 : ni le nombre d'allocataires, ni la valeur du
+          point n'ont été trouvés. Lu le 28 décembre 2026 (action 193).
+
       - id: ieom_wallis_et_futuna_2021_2025
         titre: >-
           Rapports annuels économiques de l'IEOM sur Wallis-et-Futuna, 2021 à

@@ -19,6 +19,7 @@
 #            cdc_rapports_chemins_de_fer (régies d'outre-mer, franco-éthiopien),
 #            comptes_assemblees_2025 (députés, sénateurs et personnel des deux assemblées),
 #            questeurs_assemblee_nationale (Assemblée de l'Union française et Assemblée algérienne),
+#            cnieg_comptes_2021 (électricité et gaz d'Afrique du Nord),
 #            pap_2027_pouvoirs_publics (fonctionnaires de l'Assemblée nationale),
 #            carco_notice_retraite_2026 (employés de commissaires de justice),
 #            cnav_etats_financiers_2025 (chemins de fer secondaires),
@@ -288,6 +289,7 @@
 #       https://www2.assemblee-nationale.fr/static/comptes/Rapport_du_college_des_Questeures_commission_speciale_2025.pdf
 #       https://www2.assemblee-nationale.fr/static/comptes/Rapport_execution_comptes_AN_2024-VD.pdf
 #       https://www.assemblee-nationale.fr/dyn/compte-an (les rapports de 2019 à 2023)
+#       https://www.cnieg.fr/files/live/sites/portail/files/documents/Institutionnel/I-rapport-cpte-exercice-2021.pdf
 #       https://www.senat.fr/rap/r25-628/r25-6281.pdf
 #       https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/PLFSS/2027/Tableaux_Annexe_1.xlsx
 #       https://www.statistiques-recherche.lassuranceretraite.fr/app/uploads/2026/02/Les-Principaux-Chiffres-du-Regime-General-au-31-decembre-2025.pdf
@@ -487,3 +489,4 @@ annee,regime,cotisants,beneficiaires,source,reserves_md,reserves_mois,reversions
 2023,chemin_fer_franco_ethiopien,0,3,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
 2024,chemin_fer_franco_ethiopien,0,2,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
 2025,chemin_fer_franco_ethiopien,0,2,CDC_FERROVIAIRE,,,,droit_direct_et_reversion,31_decembre
+2021,electricite_gaz_afrique_nord,0,1277,CNIEG,,,,droit_direct_et_reversion,31_decembre

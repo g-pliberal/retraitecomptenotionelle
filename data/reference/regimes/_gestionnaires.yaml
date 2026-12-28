@@ -151,6 +151,14 @@ gestionnaires:
   ircec:
     creation: {annee: 1962, texte: "Décret n° 62-420 du 11 avril 1962 relatif au régime d'assurance vieillesse complémentaire commun aux artistes graphiques et plastiques et aux professeurs de musique, musiciens, auteurs et compositeurs ; nommée IRCEC par le décret n° 2011-2074 du 30 décembre 2011"}
     nom: Institution de retraite complémentaire de l'enseignement et de la création (IRCEC)
+  sacem:
+    creation: {annee: 1851, texte: "Acte passé devant notaire les 30 et 31 janvier et en février 1851, en tête des statuts de 2026"}
+    nom: Société des auteurs, compositeurs et éditeurs de musique (Sacem)
+    note: >-
+      Une société d'auteurs, non une caisse de retraite : elle perçoit et répartit les droits
+      de la musique. L'allocation d'entraide de ses membres n'est ni la complémentaire
+      obligatoire des auteurs et des compositeurs, que gère l'IRCEC, ni la caisse de retraite
+      de ses propres salariés, fermée avec les autres caisses d'entreprise.
 
   # ---------------------------------------------------------------------------
   # Caisses de retraite supplémentaire, d'un métier ou d'une entreprise

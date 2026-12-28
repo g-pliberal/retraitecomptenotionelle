@@ -14,7 +14,8 @@ notes: >-
   électriciens et gaziers de métropole. La caisse de ces derniers, la CNIEG, verse
   les pensions pour le compte de l'État, qui la rembourse l'année suivante, à part
   de la contribution tarifaire d'acheminement dont elle tire ses recettes : 9,3 M€
-  prévus en 2017, 7,6 M€ payés en 2019, 2,9 M€ prévus en 2027. Le ministère de
+  prévus en 2017, 7,6 M€ payés en 2019, 5,4 M€ en 2021 pour 1 277 personnes, 2,9 M€
+  prévus en 2027. Le ministère de
   l'énergie les payait jusqu'en 2026
   (programme 174) ; le budget de 2027 les range avec les régimes fermés
   (programme 195, action 13), et le rapport du Sénat les compte comme un régime.
@@ -36,6 +37,7 @@ inventaire:
     - {reference: "arrêté du 6 mars 1964, modalités de concession de la pension garantie visée à l'article 2 du décret n° 64-215 du 6 mars 1964, pour les anciens agents français des sociétés concessionnaires de production, de transport et de distribution de gaz et d'électricité en Tunisie (notice JORF)", id: JORFTEXT000000482323, fiche: "arrêté du 6 mars 1964 : la pension que l'État garantit aux agents de Tunisie"}
     - {reference: "loi n° 85-1274 du 4 décembre 1985 portant amélioration des retraites des rapatriés, article 8 (les anciens agents français des sociétés concessionnaires, offices et établissements publics d'Algérie, de Tunisie et du Maroc admis, sur leur demande, aux régimes des établissements métropolitains correspondants)", id: LEGIARTI000006757030, fiche: "loi n° 85-1274 du 4 décembre 1985, article 8 : sur demande, la pension des électriciens et gaziers de métropole"}
     - {reference: "rapport annuel de performances 2019, programme 174 « Énergie, climat et après-mines », p. 29 et 30 : 7 618 380,33 € remboursés à la CNIEG, une dépense qui « évolue à la baisse, en rapport avec l'évolution démographique de la population concernée (anciens agents et conjoints survivants) » (hors JORF)", id: null}
+    - {reference: "Caisse nationale des industries électriques et gazières, rapport comptable et financier de 2021, note 6, p. 49 et 50 : « un effectif de 1 277 individus, qui se décompose entre 523 ouvrants droit et 754 ayants droit recensés sur l'échéance de décembre 2021 », et 5 400 854,13 € pour l'année (hors JORF)", id: null, fiche: "comptes de la CNIEG pour 2021, note 6 : combien de personnes elle paie pour l'État"}
     - {reference: "projet annuel de performances 2027, programme 195, action 13, p. 65 et 75 : 2 900 000 € ; « Chaque année, la CNIEG règle pour le compte de l'État les pensions fondées sur les services accomplis par les agents français des établissements publics, offices d'électricité et du gaz, d'Algérie, du Maroc et de Tunisie » (hors JORF)", id: null, fiche: "projet de budget de l'État pour 2027, programme 195, action 13 : 2,9 millions d'euros"}
     - {reference: "Sénat, rapport spécial sur les pensions et les régimes sociaux au projet de budget de 2027 : « deux nouveaux régimes », celui du CESE et « celui des agents des industries électriques et gazières d'Afrique du Nord » ; 9,3 M€ au budget de 2017, 8 M€ à celui de 2018 (avis de la commission des affaires sociales, hors JORF)", id: null, fiche: "Sénat, rapport spécial sur le budget de 2027 : d'où viennent ces pensions"}
   raison_hors_champ: >-
@@ -60,15 +62,14 @@ caisse:
     Plus aucune cotisation : l'État paie. Il garantit toute la pension prise
     là-bas, ou la part des années de là-bas, et rembourse chaque année la caisse
     qui verse.
-  effectifs_manquent: >-
-    Source cherchée : le budget de l'État et les rapports du Sénat, qui donnent
-    la dépense, mais pas le nombre de pensionnés.
   decide: >-
     Le Parlement, par la loi ; la caisse des électriciens et gaziers (CNIEG)
     verse pour l'État.
   fait: >-
     Une dépense qui s'éteint : 7,6 millions d'euros en 2019, 2,9 millions prévus
-    en 2027.
+    en 2027. En décembre 2021, 754 des 1 277 bénéficiaires étaient des veuves, des
+    veufs ou des orphelins.
   simulateur: >-
     Il ne reste que des retraités et leurs veuves ou veufs : plus de carrière à
     simuler.
+  chiffres: {suivi: caisse}

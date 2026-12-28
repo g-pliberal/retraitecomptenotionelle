@@ -61,6 +61,12 @@ source et non plus aux extraits d'un moteur de recherche, qui en cachaient deux 
 régime en cours y avait sa fiche. Mais l'une d'elles nomme le personnel de l'Assemblée de l'Union
 française, que nous ne connaissions pas : les comptes de l'Assemblée nationale montrent qu'elle
 paie encore les pensions de trois régimes fermés, dont nous n'avions qu'un, mal décrit.
+
+Le propriétaire a demandé, le même jour, de fouiller « encore plus de cette manière » : partir
+de qui paie. La Cnav publie, pour la déclaration que fait chaque mois quiconque verse une
+pension, la table des régimes que son auteur peut y nommer. Ses quarante-huit codes entrent
+ici, et tous avaient leur fiche. Ce que les comptes ont fait trouver n'est dans aucune liste :
+la Sacem verse à ses auteurs et à ses compositeurs une allocation par points.
 """
 
 from __future__ import annotations
@@ -145,6 +151,9 @@ LISTES = {
     "declaration_sociale_2027_base": 22 + 2 + 5,
     # Le même, p. 293 : les codes de la retraite complémentaire.
     "declaration_sociale_2027_complementaire": 9,
+    # Déclaration des pensions versées (PASRAU), norme de 2027 : la table « Régime
+    # verseur » de la Cnav, un code par ligne.
+    "cnav_regimes_verseurs": 48,
     # Annexe 4 du projet de loi d'approbation des comptes de la Sécurité sociale pour
     # 2025, p. 5 : les huit lignes de son tableau 1, sans le total.
     "comptes_2025_complementaires": 8,
@@ -638,6 +647,49 @@ def test_l_assemblee_nationale_paie_encore_trois_regimes_fermes(listes, fiches):
     ligne, = (ligne for ligne in listes["cnav_regimes_de_base"]["lignes"]
               if "Union française" in ligne["nom"])
     assert "personnel_union_francaise" in ligne["regimes"]
+
+
+def test_chaque_regime_que_la_cnav_laisse_declarer_a_sa_fiche(listes, fiches):
+    """La table « Régime verseur » de la déclaration des pensions, 9 juin 2026 : le code
+    que l'organisme payeur inscrit pour dire à la Cnav sous quel régime il verse. Un code
+    sans fiche serait un régime payé aujourd'hui, et que nous n'aurions pas."""
+    lignes = listes["cnav_regimes_verseurs"]["lignes"]
+    codes = [int(ligne["nom"].split()[0]) for ligne in lignes]
+    assert len(set(codes)) == 48
+    assert not [ligne["nom"] for ligne in lignes if "hors" in ligne]
+    # Trois codes nomment un régime que d'autres ont repris, et qui n'a plus de fiche.
+    repris = {ligne["nom"].split()[1] for ligne in lignes
+              if not set(ligne["regimes"]) & set(fiches)}
+    assert repris == {"CANCAVA", "ORGANIC", "IMPRIMERIE"}
+    # Ce que la table ne dit pas : les trois régimes fermés que l'Assemblée nationale
+    # paie sur son budget. Elle non plus n'est pas complète.
+    nommes = {regime for ligne in lignes for regime in ligne["regimes"]}
+    assert not nommes & {"personnel_union_francaise", "assemblee_union_francaise",
+                         "assemblee_algerienne"}
+
+
+def test_la_sacem_verse_a_ses_membres_une_allocation_par_points(fiches, notes):
+    """Aucune liste ne la nomme : on l'a trouvée en cherchant qui paie.
+
+    Statuts de la Sacem de 2026, articles 4 et 33 : une retenue sur les droits, d'un
+    pourcentage « ne pouvant être supérieur à 10 », et une « comptabilité distincte ».
+    Règlement du régime, à l'avis de convocation du 9 mai 2022 : chaque membre y « est
+    inscrit d'office », dès que ses droits passent un minimum, et y gagne des points ;
+    l'allocation se prend à 63 ans, dès 55 ans avec une minoration, et la réversion en
+    est de 60 %. La loi ne l'impose à personne, et ses dirigeants la disaient, à
+    l'Assemblée nationale, le 24 novembre 2010, « non pas un régime de retraite, mais un
+    régime d'entraide » : la fiche la montre, le compte des régimes ne la prend pas
+    (docs/definitions.md)."""
+    fiche = fiches["sacem_entraide"]
+    assert (fiche["role"], fiche["mode"]) == ("prestation", "points")
+    assert "10 %" in fiche["argent"] and "32 millions" in fiche["argent"]
+    assert "306 millions" in fiche["reserves"]
+    assert all(age in fiche["calcul"] for age in ("63 ans", "55 ans", "60 %"))
+    assert "Source cherchée" in fiche["effectifsManquent"]
+    # Deux autres sociétés d'auteurs aident leurs membres âgés, sans points ni compte
+    # individuel : la Scam, 3 668 personnes en 2025, et la SACD.
+    assert "Scam" in fiche["fait"] and "SACD" in fiche["fait"] and "3 668" in fiche["fait"]
+    assert "régime d'entraide" in " ".join(notes["sacem_entraide"]["notes"].split())
 
 
 def test_la_caisse_de_l_union_francaise_est_supprimee_depuis_1962(fiches, notes):

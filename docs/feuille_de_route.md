@@ -24,9 +24,9 @@ avec la raison, et l'action elle-même dans l'archive. Une découverte faite en 
 ici, pas dans un commentaire de code.
 
 **Le constat de septembre 2026, qui fonde ce classement.** La couverture des
-régimes est finie : <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->139<!--/--> lignes d'inventaire,
-<!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=partiel)-->56<!--/--> fiches partielles dont chaque mur est documenté dans `regimes.md` et
-`limites.md` §4, et <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=a_modeliser)-->7<!--/--> lignes « à modéliser » — aucune en
+régimes est finie : <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->140<!--/--> lignes d'inventaire,
+<!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=partiel)-->60<!--/--> fiches partielles dont chaque mur est documenté dans `regimes.md` et
+`limites.md` §4, et <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=a_modeliser)-->8<!--/--> lignes « à modéliser » — aucune en
 septembre, celles-ci rouvertes le 4 octobre par l'action 145 pour des régimes
 que l'inventaire ne nommait pas, documentés et non calculés. Continuer sur cet axe rapporte peu : les manques restants
 portent sur des populations minuscules ou des barèmes que personne ne publie.
@@ -8480,7 +8480,7 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
 **Reprise, au 28 décembre 2026.** La page « Les régimes de retraite »
-(`regimes/`) a 109 fiches : 67 ouverts, 25 fermés, 17 annexes. Lire d'abord
+(`regimes/`) a 110 fiches : 67 ouverts, 25 fermés, 18 annexes. Lire d'abord
 `docs/definitions.md`. Reste : artisans
 d'avant juin 2009 (décote, réversion), d'avant 1973 (appel) ; plafond du
 minimum contributif (première note) ; mines (deuxième) ; minimum garanti
@@ -8514,7 +8514,8 @@ de Strasbourg ; sénateurs ; notaire d'Alsace-Moselle ; règles CNRACL. Notes :
 `193/2026-12-28-l-annee-du-changement-d-emploi.md`,
 `193/2026-12-28-les-allocations-chomage-et-les-annees-d-armee.md`,
 `193/2026-12-28-les-annees-sans-vol-des-navigants.md`,
-`193/2026-12-28-le-militaire-pensionne-devenu-fonctionnaire.md`.
+`193/2026-12-28-le-militaire-pensionne-devenu-fonctionnaire.md`,
+`193/2026-12-28-les-comptes-de-ceux-qui-paient.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur
