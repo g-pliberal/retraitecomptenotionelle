@@ -147,8 +147,6 @@ export class DonneesMacro {
     this.plafond_securite_sociale = this._plafond(serie("pass"), hypotheses);
     this.smic_horaire = this._prolongeParSalaire(serie("smic_horaire"), "smic_horaire",
                                                  paquet.smic_horaire_releve ?? null);
-    /** La dernière année du barème du SMIC, et son dernier relèvement. */
-    this._smicPublie = [serie("smic_horaire").derniereAnnee, paquet.smic_horaire_releve ?? null];
     /**
      * Les relèvements du SMIC en cours d'année, [date d'effet, valeur], dans
      * l'ordre des dates : avec le barème de janvier, le SMIC de chaque mois.
@@ -647,9 +645,8 @@ export class DonneesMacro {
   /**
    * Le salaire minimum brut d'une année ENTIÈRE à temps complet, en euros de
    * cette année : publié par l'INSEE de 1951 à la dernière année complète ;
-   * au-delà, 1 820 heures du barème horaire, celui de janvier puis, l'année du
-   * dernier relèvement connu, celui-ci à compter de son mois ; avant 1951, le
-   * rapport de 1951 au salaire moyen. Voir le Python.
+   * au-delà, 1 820 heures du barème horaire, chaque relèvement à compter de son
+   * mois ; avant 1951, le rapport de 1951 au salaire moyen. Voir le Python.
    */
   smicAnnuel(annee) {
     const publie = this._smicAnnuelPublie;
@@ -660,14 +657,7 @@ export class DonneesMacro {
     if (annee <= publie.derniereAnnee) {
       return publie.valeur(annee);
     }
-    const janvier = this.smic_horaire.valeur(annee);
-    const [derniere, releve] = this._smicPublie;
-    let horaireMoyen = janvier;
-    if (annee === derniere && releve !== null) {
-      const [mois, valeur] = releve;
-      horaireMoyen = (janvier * (mois - 1) + valeur * (13 - mois)) / 12;
-    }
-    return HEURES_ANNUELLES_SMIC * horaireMoyen;
+    return HEURES_ANNUELLES_SMIC * this.smicHoraireDesMois(annee);
   }
 
   /**
@@ -724,16 +714,10 @@ export class DonneesMacro {
   }
 
   /**
-   * Le SMIC horaire en vigueur le 1er juillet de cette année : le barème de
-   * janvier, ou, la dernière année publiée, le relèvement d'avant juillet qui
-   * l'a remplacé. Voir le Python.
+   * Le SMIC horaire en vigueur le 1er juillet de cette année. Voir le Python.
    */
   smicHoraireAu1erJuillet(annee) {
-    const [derniere, releve] = this._smicPublie;
-    if (annee === derniere && releve !== null && releve[0] <= 7) {
-      return releve[1];
-    }
-    return this.smic_horaire.valeur(annee);
+    return this.smicHoraireEnVigueur(annee, 7);
   }
 
   /**

@@ -22,7 +22,7 @@ import { dirname, join } from "node:path";
 import { Saisie } from "../../moteur/js/saisie.js";
 import { Contexte } from "../../moteur/js/contexte.js";
 import { rendre } from "../../moteur/js/pages.js";
-import { Affiliations } from "../../moteur/js/regimes.js";
+import { Affiliations, Reversions } from "../../moteur/js/regimes.js";
 import {
   complementMinimum, majorationOuverte, plancherDuRegime, selonLaRegle,
 } from "../../moteur/js/droit/completer.js";
@@ -1854,7 +1854,13 @@ test("l'assiette de l'AVPF et la colonne de revalorisation sont celles de la Cna
   proche(macro.revenuAvpf(1972), 6 * 667.32 / 6.55957);
   proche(macro.revenuAvpf(2021), 12 * 1715.35);
   proche(macro.revenuAvpf(2026), 12 * 2031.38);
-  proche(macro.revenuAvpf(2027), 2028 * 12.31);
+  proche(macro.revenuAvpf(2027), 12 * 2080.39);
+  proche(macro.revenuAvpf(2028), 2028 * 12.51);
+  // 2026 a trois SMIC : 12,02 € en janvier, 12,31 € en juin, 12,51 € en décembre.
+  proche(macro.smicAnnuel(2026), 1820 * (5 * 12.02 + 6 * 12.31 + 12.51) / 12);
+  proche(macro.smicAnnuel(2027), 1820 * 12.51);
+  assert.equal(macro.smicHoraireAu1erJuillet(2026), 12.31);
+  assert.equal(macro.smicHoraireAu1erJuillet(2022), 10.85);
   const lu = (depart, arrivee, mois) => macro.coefficientRevalorisationPorteeAuCompte(
     depart, arrivee, mois);
   proche(lu(1970, 1990, 1), 5.629);
@@ -2164,4 +2170,11 @@ test("la limite d'âge de l'ICNA quitté avant 2004 est de cinquante-sept ans", 
   // ans, sans possibilité de report » ; le cumul d'avant 2004 la lit sur
   // l'emploi quitté (fiche cumul_emploi_retraite_fonction_publique).
   assert.equal(leCumul.LIMITES_D_AGE_1970.icna, 57.0);
+});
+
+test("sans table publiée, la limite de cumul des réversions est nulle", () => {
+  const limite = Reversions.prototype.limiteCumul.call({
+    _limiteCumul: {}, _enVigueur: () => null, revalorisations: { macro: {} },
+  }, 2027);
+  assert.equal(limite, null);
 });

@@ -1303,7 +1303,8 @@ class Reversions:
                     annee: int) -> tuple[float, Fiabilite] | None:
         """L'ancre de l'année, ou la dernière qui la précède ; ``None`` avant la
         première. Le moteur, lui, mène la dernière parue à l'année d'un départ à
-        venir, comme les pensions (``Reversions._enVigueur``, `regimes.js`)."""
+        venir : comme les pensions (``Reversions._enVigueur``, `regimes.js`), et
+        la limite de cumul comme le plafond (``Reversions.limiteCumul``)."""
         anterieures = [a for a in table if a <= annee]
         return table[max(anterieures)] if anterieures else None
 

@@ -37,6 +37,11 @@
 #               signale un texte manquant, l'article L. 3231-5 imposant un
 #               relèvement au moins annuel.
 #
+# 2027 : 12,51 €, le montant du 1er décembre 2026 (décret n° 2026-1082 du
+# 25 novembre 2026, article 1er, JORFARTI000055144008), qu'aucun texte ne
+# relève au 1er janvier hors de Mayotte : « Ce montant demeure applicable au
+# 1er janvier 2027 » (circulaire Cnav n° 2026/43 du 24 décembre 2026, point 1).
+#
 # Fichier écrit par scripts/verifier_donnees.py --appliquer.
 annee,smic_horaire,fiabilite
 1970,0.498508,haute
@@ -96,3 +101,4 @@ annee,smic_horaire,fiabilite
 2024,11.650000,haute
 2025,11.880000,haute
 2026,12.020000,haute
+2027,12.510000,haute

@@ -366,15 +366,15 @@ CARCDSF_SANS_MINORATION = {
     ("1962-01-01", "62.5", "inaptitude"): (18_635.55, 1.0),
     # Règlement de 2026, article 3, II, mot pour mot. Né le 1er janvier 1965,
     # pension au 1er octobre 2027, à 62 ans et 9 mois, l'âge de L. 161-17-2 :
-    # 20 087,6593 × 0,85 = 17 074,51 € au valide ; 20 087,66 € à l'inapte, au
+    # 20 088,7679 × 0,85 = 17 075,45 € au valide ; 20 088,77 € à l'inapte, au
     # déporté, et à l'ancien combattant de soixante mois, que D. 351-2 sert dès
     # « l'âge prévu à l'article L. 161-17-2 » ; celui de douze mois attend
     # « l'âge prévu au 1° de l'article L. 351-8 minoré d'un an », 66 ans.
-    ("1965-01-01", "62.75", ""): (17_074.51, 0.85),
-    ("1965-01-01", "62.75", "inaptitude"): (20_087.66, 1.0),
-    ("1965-01-01", "62.75", "deporte"): (20_087.66, 1.0),
-    ("1965-01-01", "62.75", "guerre=60"): (20_087.66, 1.0),
-    ("1965-01-01", "62.75", "guerre=12"): (17_074.51, 0.85),
+    ("1965-01-01", "62.75", ""): (17_075.45, 0.85),
+    ("1965-01-01", "62.75", "inaptitude"): (20_088.77, 1.0),
+    ("1965-01-01", "62.75", "deporte"): (20_088.77, 1.0),
+    ("1965-01-01", "62.75", "guerre=60"): (20_088.77, 1.0),
+    ("1965-01-01", "62.75", "guerre=12"): (17_075.45, 0.85),
 }
 
 
@@ -419,7 +419,7 @@ def test_la_carcdsf_sert_sans_minoration_l_inapte_et_les_categories_de_ses_statu
 #: par an et son coefficient. Dentiste au double du salaire moyen depuis ses
 #: 20 ans, euros de 2026. Le décompte ne change pas les points : chaque montant
 #: est celui du taux plein (15 570,8473 €, 13 931,4013 €, 15 225,7709 €,
-#: 18 707,2363 €, 18 640,3229 €, 23 347,4200 €) multiplié à la main par la
+#: 18 707,2363 €, 18 640,3229 €, 23 348,9200 €) multiplié à la main par la
 #: majoration du texte.
 CARCDSF_MAJOREE = {
     # Né le 1er janvier 1948, 65 ans le 1er janvier 2013, pension au 1er janvier
@@ -448,9 +448,9 @@ CARCDSF_MAJOREE = {
     # Né le 1er janvier 1958, 67 ans le 1er janvier 2025, pension au 1er janvier
     # 2028, sous le règlement de 2026 : « 1,25 % par trimestre civil entier
     # d'exercice libéral […] accompli à compter du 1er janvier 2024 », onze,
-    # d'avril 2025 à décembre 2027. 23 347,4200 × 1,1375 = 26 557,69 € ; le
+    # d'avril 2025 à décembre 2027. 23 348,9200 × 1,1375 = 26 559,40 € ; le
     # modèle, 1,15.
-    ("1958-01-01", "70", ""): (26_557.69, 1.1375),
+    ("1958-01-01", "70", ""): (26_559.40, 1.1375),
 }
 
 
@@ -1336,7 +1336,7 @@ def test_la_dispense_de_la_carmf_retire_2_270_euros_a_la_medecin_de_26_ans(
     assert 53_368.40 - pensions["carmf_complementaire"]["montant"] == pytest.approx(
         2_270.09, abs=0.005)
     assert pensions["asv_conventionnes"]["montant"] == pytest.approx(44_078.30, abs=0.005)
-    assert pensions["cnavpl"]["montant"] == pytest.approx(31_726.78, abs=0.005)
+    assert pensions["cnavpl"]["montant"] == pytest.approx(31_730.21, abs=0.005)
 
 
 def _versees_au_compte(naissance: str, debut: str, annee: int,
@@ -1391,25 +1391,28 @@ DEBUTS_A_LA_CARCDSF = {
     # Née le 1er janvier 2001, installée le 1er janvier 2027 : la part
     # proportionnelle de 2027, sur le revenu de 2026, est nulle ; celle de
     # 2028, sur le revenu de 2027, est dispensée, sans droits : 0,1135 ×
-    # (87 370,5656 − 0,65 × 50 443,7880) = 6 195,0687 €, × 2,0016 (les prix de
-    # 2029 à 2068) = 12 400,03 € ; × 0,0595 = 737,80 € de moins que 50 069,81 €.
+    # (87 370,5656 − 0,65 × 50 098,0500) = 6 220,5756 €, × 2,0016 (les prix de
+    # 2029 à 2068) = 12 451,09 € ; × 0,0595 = 740,84 € de moins que 50 209,14 €.
+    # Le plafond de 2028 part de celui de 2027, 48 900 € (arrêté du 18 novembre
+    # 2026), que le modèle estimait à 49 237,47 € : la part au-delà de 0,65
+    # plafond grandit de 2028 à la dernière année.
     # Les années d'après 2026, sans prix d'achat publié, restent au rendement.
-    ("2001-01-01", "26"): 49_332.01,
+    ("2001-01-01", "26"): 49_468.30,
     # Née le 1er janvier 1987, installée le 1er janvier 2027, à 40 ans : la
     # CARCDSF ne pose aucune condition d'âge, à l'inverse de la CARMF. La même
-    # part de 2028, revalorisée jusqu'en 2054 (6 195,0687 × 1,0175^26 =
-    # 9 726,1507), × 0,0595 = 578,71 € de moins que 24 797,99 €.
-    ("1987-01-01", "40"): 24_219.28,
+    # part de 2028, revalorisée jusqu'en 2054 (6 220,5756 × 1,0175^26 =
+    # 9 766,1960), × 0,0595 = 581,09 € de moins que 24 865,57 €.
+    ("1987-01-01", "40"): 24_284.48,
     # Née le 1er janvier 1986, installée le 1er janvier 2012 : les statuts de
     # 2011 écrivent la même dispense (article 11), mais 2012 et 2013 s'asseyent
     # sur les revenus de 2010 et de 2011, qu'elle n'a pas : rien n'est retiré.
-    ("1986-01-01", "26"): 34_179.27,
+    ("1986-01-01", "26"): 34_245.24,
     # Née le 1er janvier 1985, installée le 1er janvier 2011 : 2012, sa
     # deuxième année, s'assied sur 2010, sans revenu ; rien n'est retiré.
-    ("1985-01-01", "26"): 33_332.12,
+    ("1985-01-01", "26"): 33_394.24,
     # Née le 1er janvier 1984, installée le 1er janvier 2010 : ses deux
     # premières années précèdent les statuts de 2011.
-    ("1984-01-01", "26"): 32_504.88,
+    ("1984-01-01", "26"): 32_563.28,
 }
 
 
@@ -1450,20 +1453,20 @@ def test_la_carcdsf_dispense_la_part_proportionnelle_des_deux_premieres_annees(
     assert carcdsf["montant"] == pytest.approx(DEBUTS_A_LA_CARCDSF[cle], abs=0.005)
 
 
-def test_la_dispense_de_la_carcdsf_retire_738_euros_a_la_dentiste_de_26_ans(
+def test_la_dispense_de_la_carcdsf_retire_741_euros_a_la_dentiste_de_26_ans(
         debuts_a_la_carcdsf):
-    """Au cas posé, les cotisations revalorisées tombent de 841 509 € à
-    829 109 € — les 12 400,03 € de la part de 2028 —, et la pension de
-    50 069,81 € à 49 332,01 € : 737,80 € par an. La base et les prestations
+    """Au cas posé, les cotisations revalorisées tombent de 843 851 € à
+    831 400 € — les 12 451,09 € de la part de 2028 —, et la pension de
+    50 209,14 € à 49 468,30 € : 740,84 € par an. La base et les prestations
     complémentaires de vieillesse, que l'article ne vise pas, ne bougent pas."""
     pensions = debuts_a_la_carcdsf["2001-01-01|26"]
-    assert "cotisations revalorisées 829,109 €" in (
+    assert "cotisations revalorisées 831,400 €" in (
         pensions["carcdsf_complementaire"]["detail"])
-    assert 50_069.81 - pensions["carcdsf_complementaire"]["montant"] == pytest.approx(
-        737.80, abs=0.005)
+    assert 50_209.14 - pensions["carcdsf_complementaire"]["montant"] == pytest.approx(
+        740.84, abs=0.005)
     assert pensions["asv_chirurgiens_dentistes"]["montant"] == pytest.approx(
-        26_394.77, abs=0.005)
-    assert pensions["cnavpl"]["montant"] == pytest.approx(31_726.78, abs=0.005)
+        26_406.45, abs=0.005)
+    assert pensions["cnavpl"]["montant"] == pytest.approx(31_730.21, abs=0.005)
 
 
 def test_le_compte_ne_porte_que_le_forfait_des_deux_premieres_annees_de_la_dentiste():
@@ -1473,18 +1476,18 @@ def test_le_compte_ne_porte_que_le_forfait_des_deux_premieres_annees_de_la_denti
     3 210,60 × 1,0175 = 3 266,79 € en 2027 —, sa part proportionnelle n'ayant
     pas de revenu de 2026 où s'asseoir ; de même en 2028 (3 210,60 × 1,0175² =
     3 323,95 €), où la dispense retire les 0,1135 × (87 370,5656 − 0,65 ×
-    50 443,7880) = 6 195,07 € du revenu de 2027. La base et les
+    50 098,0500) = 6 220,58 € du revenu de 2027. La base et les
     prestations complémentaires de vieillesse restent dues ; la troisième
     année, la part proportionnelle l'est : en 2029, sur le revenu de 2028
     (dernière année, depuis les cotisations de 2018), 0,1135 × (89 511,1445 −
-    0,65 × 51 679,6608) + 3 210,60 × 1,0175³ = 9 728,97 €."""
+    0,65 × 51 325,4522) + 3 210,60 × 1,0175³ = 9 755,10 €."""
     for annee, forfait in ((2027, 3_266.79), (2028, 3_323.95)):
         versees = _versees_au_compte("2001-01-01", "26", annee,
                                      requete=REQUETE_DE_DENTISTE)
         assert versees["carcdsf_complementaire"] == pytest.approx(forfait, abs=0.005)
         assert versees["cnavpl"] > 0 and versees["asv_chirurgiens_dentistes"] > 0
     assert _versees_au_compte("2001-01-01", "26", 2029, requete=REQUETE_DE_DENTISTE)[
-        "carcdsf_complementaire"] == pytest.approx(9_728.97, abs=0.005)
+        "carcdsf_complementaire"] == pytest.approx(9_755.10, abs=0.005)
 
 
 # -- la CARMF : l'exemption passé 75 ans (action 130, la file, ligne 7) ------------
@@ -1583,8 +1586,8 @@ def test_l_exemption_de_la_carmf_retire_300_euros_a_la_medecin_de_76_ans(
     # La base date ses vingt-trois trimestres de surcote (R. 643-8, depuis le
     # 23 novembre 2026) : huit, d'octobre 2021 à septembre 2023, à 0,75 %, et
     # quinze à 1,25 %, × 1,2475 et non plus × 1,2875 : 18 281,12 × 1,2475 /
-    # 1,2875 = 17 713,16 €.
-    assert pensions["cnavpl"]["montant"] == pytest.approx(17_713.16, abs=0.005)
+    # 1,2875 = 17 713,16 €, et 17 713,19 € au plafond de 2027, 48 900 €.
+    assert pensions["cnavpl"]["montant"] == pytest.approx(17_713.19, abs=0.005)
 
 
 def test_le_compte_ne_porte_pas_la_cotisation_que_la_carmf_exempte_passe_75_ans():

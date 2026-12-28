@@ -1,12 +1,12 @@
 # Plafond annuel de la Sécurité sociale (PASS)
-# source_id: insee_bdm (2002-2025), jorf_plafond_securite_sociale (1963-2001,
-#            trente et une années), openfisca_plafond (le reste de 1931-2001)
+# source_id: insee_bdm (2002-2026), jorf_plafond_securite_sociale (1963-2001,
+#            trente et une années, et 2027), openfisca_plafond (le reste de 1931-2001)
 # unite: euros courants de l'année. Les valeurs antérieures à 2002 sont les
 #        plafonds en francs convertis au taux officiel 6,55957 FRF/EUR — et,
 #        avant 1960, au passage aux nouveaux francs (÷100). Conversion
 #        arithmétique, sans revalorisation ni déflation.
 # fiabilite:
-#   certifiee (2002-2025) : plafond mensuel publié par l'INSEE (idbank
+#   certifiee (2002-2026) : plafond mensuel publié par l'INSEE (idbank
 #             000822494) multiplié par douze, après vérification que les douze
 #             mois de l'année portent bien la même valeur.
 #   certifiee (1963, 1965-1981, 1984, 1987, 1988, 1990-1993, 1996-2001) : le
@@ -23,7 +23,10 @@
 #             corroborent, refaits à chaque exécution du vérificateur — accord
 #             avec l'INSEE sur 2002-2026, et avec les valeurs anciennement
 #             saisies dans ce dépôt sur 1997-2001.
-#   estimee   (2026) : plafond projeté, non encore publié en série annuelle.
+#   certifiee (2027) : 4 075 € par mois, arrêté du 18 novembre 2026, article 1er
+#             (JORFARTI000055159299, JORF du 28 novembre 2026), lu dans la base
+#             JORF ; l'INSEE prendra la relève quand sa série mensuelle en
+#             portera les premiers mois.
 #
 # POURQUOI TRENTE ET UNE ANNÉES ET NON SOIXANTE ET ONZE. La chaîne des décrets
 # est complète depuis 1963 — un texte par année, aucun ne manque —, mais la base
@@ -151,3 +154,4 @@ annee,pass_eur,fiabilite
 2024,46368,certifiee
 2025,47100,certifiee
 2026,48060,certifiee
+2027,48900,certifiee

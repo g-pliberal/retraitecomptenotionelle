@@ -1311,15 +1311,15 @@
    "verifiee_le": "2026-12-26"
   },
   "limite_cumul_reversion_cnav": {
-   "ajoutees": 0,
+   "ajoutees": 1,
    "colonne": "valeur",
    "corrigees": 0,
-   "empreinte": "8d7652a323eb42bb",
+   "empreinte": "35b2aa04a04bd71e",
    "identiques": 53,
    "niveau": "haute",
    "source": "Cnav, barème « Limite forfaitaire de cumul pour la retraite de réversion »",
-   "valeurs": 53,
-   "verifiee_le": "2026-10-09"
+   "valeurs": 54,
+   "verifiee_le": "2026-12-28"
   },
   "majoration_forfaitaire_enfant_reversion_cnav": {
    "ajoutees": 0,
@@ -1776,12 +1776,12 @@
    "ajoutees": 0,
    "colonne": "pass_eur",
    "corrigees": 0,
-   "empreinte": "70f5ac6a99c4053f",
-   "identiques": 31,
+   "empreinte": "de0f41316c6b9b8b",
+   "identiques": 32,
    "niveau": "certifiee",
    "source": "DILA, base JORF, décrets portant fixation du plafond de la sécurité sociale",
-   "valeurs": 31,
-   "verifiee_le": "2026-09-17"
+   "valeurs": 32,
+   "verifiee_le": "2026-12-28"
   },
   "plafond_majoration_reversion_cnav": {
    "ajoutees": 0,

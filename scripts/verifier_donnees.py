@@ -5480,8 +5480,16 @@ def source_taux_avant_1967() -> dict[tuple, float]:
     return valeurs
 
 
+#: La dernière année du plafond que l'INSEE porte au dépôt. À relever quand sa
+#: série porte la suivante : le Journal officiel la lui laisse alors.
+DERNIERE_ANNEE_DU_PLAFOND_INSEE = 2026
+
+
 def source_plafond_journal_officiel() -> dict[tuple, float]:
     """Plafond de la Sécurité sociale d'avant 2002, dans les décrets qui le fixent.
+
+    Et celui de l'année que l'arrêté fixe avant que l'INSEE n'en publie les
+    premiers mois : 2027, 4 075 € par mois (arrêté du 18 novembre 2026).
 
     Le plafond n'est pas une statistique, c'est un décret : le *Journal
     officiel* en est le producteur, et la base JORF de la DILA le porte. Les
@@ -5496,10 +5504,15 @@ def source_plafond_journal_officiel() -> dict[tuple, float]:
     """
     serie = _serie_json("jorf_plafond_securite_sociale.json",
                         "scripts/fetch/jorf_plafond_securite_sociale.py")
+    derniere = DERNIERE_ANNEE_DU_PLAFOND_INSEE
+    try:
+        derniere = max([derniere, *(int(annee) for annee, in source_plafond())])
+    except SourceAbsente:
+        pass
     return {
         (annee,): round(valeur)
         for annee, valeur in sorted(serie.items())
-        if int(annee) < 2002
+        if int(annee) < 2002 or int(annee) > derniere
     }
 
 

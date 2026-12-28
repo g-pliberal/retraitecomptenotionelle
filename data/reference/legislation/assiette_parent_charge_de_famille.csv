@@ -1,5 +1,5 @@
 # Assiette trimestrielle de l assurance volontaire du parent charge de famille.
-# Source des colonnes date..cotisation : bareme de la Cnav (assurance_volontaire_personne_chargee_famille_bar), copie du 24 novembre 2026.
+# Source des colonnes date..cotisation : bareme de la Cnav (assurance_volontaire_personne_chargee_famille_bar), copie du 24 novembre 2026 ; 2027 : circulaire Cnav 2026/43 du 24 decembre 2026, point 2.6.
 # smic_1er_janvier : data/reference/macro/smic_horaire.csv (en francs avant 2002, x 6,55957) ; heures_cnav = assiette / smic ;
 # heures_texte : 520 (decret 75-467), 13 x duree legale (D. 742-3 de 1988 : 39 h, puis 35 h des 2000), 507 (D. 742-3 de 2002).
 # version : la version de la fiche assurance_volontaire_parent_charge_de_famille_assiette dont la ligne releve (par la date).
@@ -62,3 +62,4 @@ date,assiette_cnav,unite,taux_pct,cotisation_cnav,smic_1er_janvier,heures_cnav,h
 2024-01-01,5907.0,€,17.87,1056.0,11.65,507.04,507,5906.55,cinq_cent_sept_heures
 2025-01-01,6023.0,€,17.87,1076.0,11.88,506.99,507,6023.16,cinq_cent_sept_heures
 2026-01-01,6094.0,€,17.96,1094.0,12.02,506.99,507,6094.14,cinq_cent_sept_heures
+2027-01-01,6343.0,€,17.96,1139.0,12.51,507.03,507,6342.57,cinq_cent_sept_heures

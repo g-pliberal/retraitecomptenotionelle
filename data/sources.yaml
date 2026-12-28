@@ -5582,11 +5582,12 @@ institutions:
           porte chaque relèvement du SMIC qui ne tombe pas un 1er janvier, de
           1998 à 2026 : avec le barème de janvier, le SMIC de chaque mois, sur
           lequel la base forfaitaire des cultes se compte (R. 382-89, R. 382-90 ;
-          circulaire de la CAVIMAC n° 2025/01). Vingt et une lignes, chacune lue
+          circulaire de la CAVIMAC n° 2025/01). Vingt-deux lignes, chacune lue
           dans l'index JORF du dépôt, son identifiant dans l'en-tête du fichier
           et dans `tests/test_cultes_smic_du_mois.py`, qui les recoupe : les
-          décrets de chaque 1er juillet de 1998 à 2009 et de 2012, le décret du
-          1er novembre 2024, les arrêtés de l'article L. 3231-5 du code du
+          décrets de chaque 1er juillet de 1998 à 2009 et de 2012, ceux du
+          1er novembre 2024 et du 1er décembre 2026 (n° 2026-1082, 12,51 €,
+          JORFARTI000055144008), les arrêtés de l'article L. 3231-5 du code du
           travail (2008, 2011, 2021, 2022, 2023, 2026). Les francs, divisés par
           6,55957, à six décimales. Le barème du 1er janvier valide les
           trimestres de l'année ; un relèvement en cours d'année ne le change
@@ -5605,7 +5606,7 @@ institutions:
           `scripts/fetch/dila_legi_smic.py` et confrontés au fichier par
           `scripts/verifier_donnees.py` (treize identiques) — dont celle du
           1er juillet 2002, « 6,83 Euros de l'heure » (décret n° 2002-941,
-          article 1er). Les huit autres, des arrêtés ou des textes postérieurs à
+          article 1er). Les neuf autres, des arrêtés ou des textes postérieurs à
           2017, restent `haute`.
 
       - id: service_public_aspa
@@ -6665,7 +6666,7 @@ institutions:
           coefficients de `cnav_revalorisation_pensions`.
 
       - id: jorf_plafond_securite_sociale
-        titre: Plafond de la Sécurité sociale, décrets de fixation, 1963-2025
+        titre: Plafond de la Sécurité sociale, décrets et arrêtés de fixation, 1963-2027
         url: https://echanges.dila.gouv.fr/OPENDATA/JORF/
         acces: api
         statut_integration: certifie

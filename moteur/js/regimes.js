@@ -2138,9 +2138,21 @@ export class Reversions {
     return this._enVigueur(this._plafondMajoration, annee);
   }
 
-  /** La limite forfaitaire ANNUELLE de cumul de D. 355-1, en euros de `annee`. */
+  /**
+   * La limite forfaitaire ANNUELLE de cumul de D. 355-1, en euros de `annee`.
+   * Après la dernière parue, elle ne suit pas les pensions : 73 % de leur
+   * maximum, la moitié du plafond de la sécurité sociale, elle suit celui-ci.
+   */
   limiteCumul(annee) {
-    return this._enVigueur(this._limiteCumul, annee);
+    const derniere = Math.max(...Object.keys(this._limiteCumul).map(Number));
+    const macro = this.revalorisations.macro;
+    if (macro === null || !Number.isFinite(derniere) || annee <= derniere) {
+      return this._enVigueur(this._limiteCumul, annee);
+    }
+    const [montant, fiabilite] = this._limiteCumul[String(derniere)];
+    const plafond = macro.plafond_securite_sociale;
+    return [montant * plafond.valeur(annee) / plafond.valeur(derniere),
+      Math.min(fiabilite, plafond.fiabilite(annee))];
   }
 
   /** La majoration forfaitaire ANNUELLE par enfant à charge, en euros de `annee`. */

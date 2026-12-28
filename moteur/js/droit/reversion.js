@@ -1285,10 +1285,15 @@ function cumulALaRetraite(moteur, fiche, conjoint, deces, annee, dateEffet, serv
 /**
  * L'année dont le SMIC fait le plafond d'une révision du jour `jour` : la
  * sienne, ou, quand le barème ne la publie pas encore, la dernière qu'il
- * publie, jamais avant l'année des montants. Voir `_annee_du_plafond` du
- * Python.
+ * publie, jamais avant l'année des montants. Une réversion à venir,
+ * aux montants de l'année courante, garde celle-ci : elle prend effet sous ce
+ * plafond-là, et le barème de janvier, publié dès décembre, ferait passer pour
+ * une révision le relèvement du SMIC.
  */
-function anneeDuPlafond(moteur, annee, jour) {
+function anneeDuPlafond(moteur, annee, dateEffet, jour) {
+  if (annee === moteur.parametres.annee_courante && Number(dateEffet.slice(0, 4)) > annee) {
+    return annee;
+  }
   let alors = Number(jour.slice(0, 4));
   while (alors > annee && moteur.macro.smic_horaire.fiabilite(alors) <= Fiabilite.ESTIMEE) {
     alors -= 1;
@@ -1438,7 +1443,7 @@ function revisionsDeLaReversion(moteur, fiche, parametres, conjoint, deces, anne
       [retenues, facteur] = ressourcesDeLaPeriode(regles, conjoint, retraites, jour,
         retraitesEntieres(regles, regime, jour), deces);
     }
-    const an = anneeDuPlafond(moteur, annee, jour);
+    const an = anneeDuPlafond(moteur, annee, dateEffet, jour);
     const [coefficient, fiabiliteCoefficient] = moteur.revalorisationsPensions.generale(
       `${String(annee).padStart(4, "0")}-12-31`, `${String(an).padStart(4, "0")}-12-31`,
       false, 0.0);

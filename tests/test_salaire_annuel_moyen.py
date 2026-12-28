@@ -183,14 +183,29 @@ def test_les_artisans_et_commercants_ont_leur_table(simulateur):
 def test_l_assiette_de_l_avpf_est_celle_de_la_cnav(simulateur):
     """R. 381-3 : 169 heures par mois du SMIC du 1er juillet précédent, que la
     Cnav publie depuis la naissance de l'AVPF, le 1er juillet 1972 — 1 715,35 €
-    par mois en 2021, 2 031,38 € en 2026 (circulaire 2025/33). Au-delà, le texte,
-    sur le SMIC du 1er juillet 2026 (12,31 €)."""
+    par mois en 2021, 2 031,38 € en 2026 (circulaire 2025/33), 2 080,39 € en 2027, 169 fois
+    le SMIC du 1er juillet 2026, 12,31 € (circulaire 2026/43). Au-delà, le texte, sur le
+    SMIC du 1er juillet 2027, celui de janvier (12,51 €) : aucun relèvement n'est publié."""
     macro = simulateur.macro
     assert macro.revenu_avpf(1971) == 0.0
     assert macro.revenu_avpf(1972) == pytest.approx(6 * 667.32 / 6.55957)
     assert macro.revenu_avpf(2021) == pytest.approx(12 * 1_715.35)
     assert macro.revenu_avpf(2026) == pytest.approx(12 * 2_031.38)
-    assert macro.revenu_avpf(2027) == pytest.approx(2_028 * 12.31)
+    assert macro.revenu_avpf(2027) == pytest.approx(12 * 2_080.39)
+    assert macro.revenu_avpf(2028) == pytest.approx(2_028 * 12.51)
+
+
+def test_le_smic_d_une_annee_compte_chaque_relevement_a_son_mois(simulateur):
+    """2026 a trois SMIC : 12,02 € en janvier, 12,31 € au 1er juin, 12,51 € au 1er décembre.
+    L'année entière en fait la moyenne sur ses douze mois, 1 820 heures, et le 1er juillet
+    lit celui de juin, même quand le barème de 2027 est connu."""
+    macro = simulateur.macro
+    assert macro.smic_annuel(2026) == pytest.approx(
+        1_820 * (5 * 12.02 + 6 * 12.31 + 12.51) / 12)
+    assert macro.smic_annuel(2027) == pytest.approx(1_820 * 12.51)
+    assert macro.smic_horaire_au_1er_juillet(2026) == 12.31
+    assert macro.smic_horaire_au_1er_juillet(2022) == 10.85
+    assert macro.smic_horaire_au_1er_juillet(2024) == 11.65
 
 
 def test_l_avpf_compte_avant_avril_1983(simulateur):

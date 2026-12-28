@@ -324,8 +324,8 @@ class DonneesMacro:
         (``smic_annuel.csv``) : le barème moyen de l'année fois la durée légale
         — 40 heures par semaine jusqu'en 1981, 39 ensuite, 35 depuis 2000.
         Au-delà, 1 820 heures du barème horaire du modèle, mois par mois :
-        celui de janvier, puis, l'année du dernier relèvement connu, celui-ci à
-        compter de son mois (``smic_horaire_releves.csv``). Avant le premier
+        celui de janvier, puis chaque relèvement à compter de son mois
+        (``smic_horaire_releves.csv``). Avant le premier
         SMIG, le rapport de 1951 au salaire moyen, faute de minimum légal :
         c'est la seule hypothèse qui n'invente rien.
         """
@@ -335,14 +335,21 @@ class DonneesMacro:
             return publie(premiere) * self.coefficient_salaire_moyen(premiere, annee)
         if annee <= publie.derniere_annee:
             return publie(annee)
-        janvier = self.smic_horaire(annee)
-        derniere, releve = self._smic_publie
-        if annee == derniere and releve is not None:
-            mois, valeur = releve
-            horaire_moyen = (janvier * (mois - 1) + valeur * (13 - mois)) / 12
-        else:
-            horaire_moyen = janvier
-        return HEURES_ANNUELLES_SMIC * horaire_moyen
+        return HEURES_ANNUELLES_SMIC * self._smic_horaire_des_mois(annee)
+
+    def _smic_horaire_des_mois(self, annee: int) -> float:
+        """La moyenne du SMIC horaire en vigueur chaque mois de l'année : celui
+        du 1er janvier, puis chaque relèvement à compter de son mois."""
+        releves = {int(jour[5:7]): valeur for jour, valeur in self.smic_horaire_releves
+                   if int(jour[:4]) == annee}
+        courant = self.smic_horaire(annee)
+        if not releves:
+            return courant
+        somme = 0.0
+        for mois in range(1, 13):
+            courant = releves.get(mois, courant)
+            somme += courant
+        return somme / 12
 
     @cached_property
     def masse_salariale(self) -> SerieAnnuelle:
@@ -481,31 +488,19 @@ class DonneesMacro:
         return lire_smic_releve(self.racine, annee)
 
     @cached_property
-    def _smic_publie(self) -> tuple[int, tuple[int, float] | None]:
-        """La dernière année du barème du SMIC, et son dernier relèvement."""
-        serie = charger_serie_annuelle(
-            self.racine / "reference" / "macro" / "smic_horaire.csv",
-            colonne_valeur="smic_horaire",
-            nom="smic_horaire",
-        )
-        return serie.derniere_annee, self.smic_horaire_releve(serie.derniere_annee)
-
-    @cached_property
     def smic_horaire_releves(self) -> tuple[tuple[str, float], ...]:
         """Les relèvements du SMIC en cours d'année (``smic_horaire_releves.csv``)."""
         return lire_smic_releves(self.racine)
 
     def smic_horaire_au_1er_juillet(self, annee: int) -> float:
-        """Le SMIC horaire en vigueur le 1er juillet de cette année.
-
-        Le barème de janvier, ou, la dernière année publiée, le relèvement
-        d'avant juillet qui l'a remplacé (``smic_horaire_releves.csv``) — le
-        portage n'en connaît pas d'autre, et le Python s'aligne sur lui.
-        """
-        derniere, releve = self._smic_publie
-        if annee == derniere and releve is not None and releve[0] <= 7:
-            return releve[1]
-        return self.smic_horaire(annee)
+        """Le SMIC horaire en vigueur le 1er juillet de cette année : le barème
+        de janvier, ou le dernier relèvement qui l'a remplacé d'ici là
+        (``smic_horaire_releves.csv``)."""
+        courant = self.smic_horaire(annee)
+        for jour, valeur in self.smic_horaire_releves:
+            if int(jour[:4]) == annee and int(jour[5:7]) <= 7:
+                courant = valeur
+        return courant
 
     @cached_property
     def assiette_avpf(self) -> tuple[tuple[str, float], ...]:

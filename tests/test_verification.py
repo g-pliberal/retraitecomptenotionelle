@@ -96,6 +96,21 @@ def test_plafond_ecarte_une_annee_mouvante_ou_entamee(verificateur, monkeypatch)
     }
 
 
+def test_le_journal_officiel_porte_le_plafond_que_l_insee_n_a_pas_encore(
+        verificateur, monkeypatch):
+    """L'arrêté du 18 novembre 2026 fixe le plafond de 2027, 4 075 € par mois ; l'INSEE n'en
+    publiera les mois qu'en 2027. Le Journal officiel le porte d'ici là, puis s'efface."""
+    monkeypatch.setattr(verificateur, "_serie_json", lambda *_: {
+        "2001": 27349.0, "2026": 48060.0, "2027": 48900.0})
+    monkeypatch.setattr(verificateur, "source_plafond", lambda: {("2026",): 48060})
+    assert verificateur.source_plafond_journal_officiel() == {("2001",): 27349, ("2027",): 48900}
+    monkeypatch.setattr(verificateur, "source_plafond",
+                        lambda: {("2026",): 48060, ("2027",): 48900})
+    assert verificateur.source_plafond_journal_officiel() == {("2001",): 27349}
+    monkeypatch.setattr(verificateur, "source_plafond", dict)
+    assert verificateur.source_plafond_journal_officiel() == {("2001",): 27349, ("2027",): 48900}
+
+
 # -- règle de certification --------------------------------------------------
 
 

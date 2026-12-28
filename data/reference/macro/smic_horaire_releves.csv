@@ -7,11 +7,13 @@
 # cours d'année n'y change rien. Ce fichier porte les autres, chacun à sa date
 # d'effet ; avec le barème de janvier, ils font le SMIC de chaque mois.
 #
-# DEUX LECTEURS.
+# TROIS LECTEURS.
+#   - Le SMIC D'UN MOIS et la moyenne de l'année lisent chaque relèvement à sa
+#     date (`smicHoraireEnVigueur`, `smicAnnuel`) ; l'assiette de l'AVPF en part.
 #   - La PROJECTION ne lit que le dernier relèvement de la dernière année du
-#     barème : un SMIC ne baisse pas, et janvier suivant part du dernier
-#     relèvement en vigueur, porté au rythme du salaire moyen au prorata des
-#     mois qui restent (`lire_smic_releve`).
+#     barème (aucun en 2027 au 28 décembre 2026) : un SMIC ne baisse pas, et
+#     janvier suivant part du dernier relèvement en vigueur, porté au rythme du
+#     salaire moyen au prorata des mois qui restent (`lire_smic_releve`).
 #   - La BASE FORFAITAIRE DES CULTES lit tous ceux de l'année : elle « est
 #     égale, par mois, à la valeur horaire du salaire minimum de croissance en
 #     vigueur, multipliée par le nombre légal d'heures de travail mensuel en
@@ -50,9 +52,9 @@
 # 1er juillet 2002 [...] le montant du salaire minimum de croissance est porté à
 # 6,83 Euros de l'heure en métropole » (décret n° 2002-941, article 1er,
 # LEGIARTI000006212887, JORFARTI000002416035). L'index LEGI ne porte ni les
-# arrêtés ni les textes postérieurs à 2017 : les huit autres lignes (2008-05-01,
+# arrêtés ni les textes postérieurs à 2017 : les neuf autres lignes (2008-05-01,
 # 2011-12-01, 2021-10-01, 2022-05-01, 2022-08-01, 2023-05-01, 2024-11-01,
-# 2026-06-01) restent `haute`, et aucun script ne les relit.
+# 2026-06-01, 2026-12-01) restent `haute`, et aucun script ne les relit.
 #
 # 2026-06-01 : 12,31 € de l'heure, relèvement automatique de 2,4 % prévu par
 # l'article L. 3231-5 du code du travail quand l'indice des prix des ménages
@@ -62,6 +64,11 @@
 # son article 1 (JORFARTI000054126607) porte le SMIC « à 12,31 € l'heure » à
 # compter du 1er juin 2026. L'index LEGI ne consolide pas les textes du SMIC
 # postérieurs à 2017, et aucun script ne relit cette ligne : niveau `haute`.
+#
+# 2026-12-01 : « En métropole [...] son montant est porté à 12,51 euros
+# l'heure » (décret n° 2026-1082 du 25 novembre 2026, article 1er,
+# JORFARTI000055144008, JORF du 26 novembre 2026), lu dans l'index JORF le
+# 28 décembre 2026 : niveau `haute`, pour la même raison.
 date_effet,smic_horaire,fiabilite
 1998-07-01,6.131499,certifiee
 1999-07-01,6.207724,certifiee
@@ -84,3 +91,4 @@ date_effet,smic_horaire,fiabilite
 2023-05-01,11.520000,haute
 2024-11-01,11.880000,haute
 2026-06-01,12.310000,haute
+2026-12-01,12.510000,haute

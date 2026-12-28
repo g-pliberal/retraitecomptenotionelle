@@ -3742,9 +3742,11 @@ code:
     coefficient_du_maximum). Le plafond de ressources compte le SMIC horaire du 1er
     janvier ; le minimum, le plafond de la majoration et la limite forfaitaire de cumul
     ont chacun sa série, que la revalorisation des pensions mène après la dernière
-    année parue (Reversions._enVigueur) ; l'âge du taux plein du survivant est celui de
-    l'annulation de la décote ; le maximum des pensions se lit dans les versions de la fiche
-    pension_maximale_regime_general et le plafond de la Sécurité sociale.
+    année parue (Reversions._enVigueur), sauf la limite, 73 % du maximum des pensions
+    (D. 355-1), que le plafond de la sécurité sociale mène (Reversions.limiteCumul) ;
+    l'âge du taux plein du survivant est celui de l'annulation de la décote ; le maximum
+    des pensions se lit dans les versions de la fiche pension_maximale_regime_general et
+    le plafond de la Sécurité sociale.
 referents:
   destinie_2: >-
     confrontée le 5 octobre 2026, Destinie exécuté à part (tests/test_destinie.py) : le

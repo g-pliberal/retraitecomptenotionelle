@@ -266,12 +266,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 79503.88446302716,
+    "pension_annuelle": 79496.26776512717,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "(19,939.87 points × valeur de service 2.940575 € + cotisations revalorisées 18,218 € × rendement 6.10%) × coefficient de majoration 1.0301, la majoration portant sur les seuls points des 30 premières années, de 1981 à 2011",
-      "montant": 61544.62454786467,
+      "detail": "(19,939.87 points × valeur de service 2.940575 € + cotisations revalorisées 18,093 € × rendement 6.10%) × coefficient de majoration 1.0301, la majoration portant sur les seuls points des 30 premières années, de 1981 à 2011",
+      "montant": 61537.00784996467,
       "regime": "cipav_complementaire",
       "type_calcul": "points"
      },
@@ -945,24 +945,24 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 42658.33530610915,
+    "pension_annuelle": 42659.450350096726,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "449.67 points × valeur de service 27.496354 € (moyenne : 112.00 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 227.67 points × 29.583566 €)",
-      "montant": 12364.224714470456,
+      "detail": "449.67 points × valeur de service 27.496376 € (moyenne : 112.00 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 227.67 points × 29.583566 €)",
+      "montant": 12364.36455515792,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
      {
-      "detail": "(607.60 points × valeur de service 32.37685 € + cotisations revalorisées 6,985 € × rendement 5.95%) × coefficient d'anticipation 0.8500",
-      "montant": 17074.510443194562,
+      "detail": "(607.60 points × valeur de service 32.37685 € + cotisations revalorisées 7,004 € × rendement 5.95%) × coefficient d'anticipation 0.8500",
+      "montant": 17075.454811807675,
       "regime": "carcdsf_complementaire",
       "type_calcul": "points"
      },
      {
-      "detail": "19,688.19 points × valeur de service 0.671448 €",
-      "montant": 13219.600148444131,
+      "detail": "19,688.24 points × valeur de service 0.671448 €",
+      "montant": 13219.630983131134,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -1007,7 +1007,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "carriere_longue",
-    "pension_annuelle": 39200.42814191034,
+    "pension_annuelle": 39200.62644453678,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -1017,8 +1017,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "21,410.21 points × valeur de service 0.719698 €",
-      "montant": 15408.882922943525,
+      "detail": "21,410.49 points × valeur de service 0.719698 €",
+      "montant": 15409.081225569958,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -1322,7 +1322,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 43570.07970898296,
+    "pension_annuelle": 43570.085875920355,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -1332,8 +1332,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "18,758.10 points × valeur de service 0.671448 € × coefficient d'anticipation 0.9000",
-      "montant": 11335.582223607418,
+      "detail": "18,758.11 points × valeur de service 0.671448 € × coefficient d'anticipation 0.9000",
+      "montant": 11335.588390544819,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
@@ -1440,7 +1440,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "carriere_longue",
-    "pension_annuelle": 25459.006318689564,
+    "pension_annuelle": 25459.016596918562,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -1450,8 +1450,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "19,705.25 points × valeur de service 0.671448 €",
-      "montant": 13231.057618689561,
+      "detail": "19,705.27 points × valeur de service 0.671448 €",
+      "montant": 13231.067896918561,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -2898,24 +2898,24 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 45671.48420784937,
+    "pension_annuelle": 45672.76590512162,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "449.67 points × valeur de service 27.496354 € (moyenne : 112.00 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 227.67 points × 29.583566 €)",
-      "montant": 12364.224714470456,
+      "detail": "449.67 points × valeur de service 27.496376 € (moyenne : 112.00 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 227.67 points × 29.583566 €)",
+      "montant": 12364.36455515792,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
      {
-      "detail": "607.60 points × valeur de service 32.37685 € + cotisations revalorisées 6,985 € × rendement 5.95%",
-      "montant": 20087.65934493478,
+      "detail": "607.60 points × valeur de service 32.37685 € + cotisations revalorisées 7,004 € × rendement 5.95%",
+      "montant": 20088.77036683256,
       "regime": "carcdsf_complementaire",
       "type_calcul": "points"
      },
      {
-      "detail": "19,688.19 points × valeur de service 0.671448 €",
-      "montant": 13219.600148444131,
+      "detail": "19,688.24 points × valeur de service 0.671448 €",
+      "montant": 13219.630983131134,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -3805,7 +3805,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "inaptitude",
-    "pension_annuelle": 31895.638632251845,
+    "pension_annuelle": 31895.69092274188,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -3815,8 +3815,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "17,471.13 points × valeur de service 0.683199 €",
-      "montant": 11936.248267442184,
+      "detail": "17,471.20 points × valeur de service 0.683199 €",
+      "montant": 11936.300557932222,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -4155,7 +4155,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 35681.65525301828,
+    "pension_annuelle": 35681.68608770528,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -4165,8 +4165,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "18,888.19 points × valeur de service 0.671448 €",
-      "montant": 12682.441548444132,
+      "detail": "18,888.24 points × valeur de service 0.671448 €",
+      "montant": 12682.472383131135,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -5206,7 +5206,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 35681.65525301828,
+    "pension_annuelle": 35681.68608770528,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -5216,8 +5216,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "18,888.19 points × valeur de service 0.671448 €",
-      "montant": 12682.441548444132,
+      "detail": "18,888.24 points × valeur de service 0.671448 €",
+      "montant": 12682.472383131135,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -6637,18 +6637,18 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 55513.41184796711,
+    "pension_annuelle": 55514.46600478128,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "(12,492.51 points × valeur de service 2.940575 € + cotisations revalorisées 6,712 € × rendement 6.10%) × coefficient de majoration 1.0342, la majoration portant sur les seuls points des 30 premières années, de 1981 à 2011",
-      "montant": 38413.95318247622,
+      "detail": "(12,492.51 points × valeur de service 2.940575 € + cotisations revalorisées 6,729 € × rendement 6.10%) × coefficient de majoration 1.0342, la majoration portant sur les seuls points des 30 premières années, de 1981 à 2011",
+      "montant": 38414.982465976216,
       "regime": "cipav_complementaire",
       "type_calcul": "points"
      },
      {
-      "detail": "21,046.72 points × valeur de service 0.671448 € × coefficient de majoration 1.2100",
-      "montant": 17099.458665490885,
+      "detail": "21,046.75 points × valeur de service 0.671448 € × coefficient de majoration 1.2100",
+      "montant": 17099.483538805063,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -7404,7 +7404,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 126903.3949902409,
+    "pension_annuelle": 126906.82798603558,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -7420,8 +7420,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "23,200.77 points × valeur de service 1.367488 €",
-      "montant": 31726.781841177533,
+      "detail": "23,203.28 points × valeur de service 1.367488 €",
+      "montant": 31730.214836972224,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -7559,18 +7559,18 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 26644.98573604814,
+    "pension_annuelle": 26639.45558103729,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "(469.00 points × valeur de service 40.936009 € + cotisations revalorisées 60,126 € × rendement 6.57%) × coefficient d'anticipation 0.7500",
-      "montant": 17361.97408140517,
+      "detail": "(469.00 points × valeur de service 40.936009 € + cotisations revalorisées 60,013 € × rendement 6.57%) × coefficient d'anticipation 0.7500",
+      "montant": 17356.40305266127,
       "regime": "carpv_complementaire",
       "type_calcul": "points"
      },
      {
-      "detail": "16,223.97 points × valeur de service 0.719698 € × coefficient d'anticipation 0.8375 ; servie à partir du 1er décembre 2031, 9,778.95 € de 2031, soit 9,283.01 € de 2028",
-      "montant": 9283.011654642973,
+      "detail": "16,224.04 points × valeur de service 0.719698 € × coefficient d'anticipation 0.8375 ; servie à partir du 1er décembre 2031, 9,778.99 € de 2031, soit 9,283.05 € de 2028",
+      "montant": 9283.052528376022,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -7615,24 +7615,24 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 54240.97848118289,
+    "pension_annuelle": 54313.98315197801,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "288.49 points × valeur de service 47.258485 € (moyenne : 288.49 points × 47.258485 €)",
-      "montant": 13633.768620184992,
+      "detail": "288.62 points × valeur de service 47.258485 € (moyenne : 288.62 points × 47.258485 €)",
+      "montant": 13639.800137760834,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 407,047 € × rendement 5.95%",
-      "montant": 24219.280654373048,
+      "detail": "cotisations revalorisées 408,143 € × rendement 5.95%",
+      "montant": 24284.48055204026,
       "regime": "carcdsf_complementaire",
       "type_calcul": "points"
      },
      {
-      "detail": "15,278.55 points × valeur de service 1.07261 €",
-      "montant": 16387.92920662484,
+      "detail": "15,280.21 points × valeur de service 1.07261 €",
+      "montant": 16389.70246217692,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -9192,24 +9192,24 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 45671.48420784937,
+    "pension_annuelle": 45672.76590512162,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "449.67 points × valeur de service 27.496354 € (moyenne : 112.00 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 227.67 points × 29.583566 €)",
-      "montant": 12364.224714470456,
+      "detail": "449.67 points × valeur de service 27.496376 € (moyenne : 112.00 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 227.67 points × 29.583566 €)",
+      "montant": 12364.36455515792,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
      {
-      "detail": "607.60 points × valeur de service 32.37685 € + cotisations revalorisées 6,985 € × rendement 5.95%",
-      "montant": 20087.65934493478,
+      "detail": "607.60 points × valeur de service 32.37685 € + cotisations revalorisées 7,004 € × rendement 5.95%",
+      "montant": 20088.77036683256,
       "regime": "carcdsf_complementaire",
       "type_calcul": "points"
      },
      {
-      "detail": "19,688.19 points × valeur de service 0.671448 €",
-      "montant": 13219.600148444131,
+      "detail": "19,688.24 points × valeur de service 0.671448 €",
+      "montant": 13219.630983131134,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -10845,7 +10845,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "inaptitude",
-    "pension_annuelle": 32842.32860789174,
+    "pension_annuelle": 32842.469363236734,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -10855,8 +10855,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "17,802.87 points × valeur de service 0.70732 €",
-      "montant": 12592.322041177698,
+      "detail": "17,803.07 points × valeur de service 0.70732 €",
+      "montant": 12592.462796522697,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -11437,7 +11437,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 64278.010056849336,
+    "pension_annuelle": 64278.03570103068,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -11453,8 +11453,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "21,146.72 points × valeur de service 0.671448 € × coefficient de majoration 1.2475",
-      "montant": 17713.163735468395,
+      "detail": "21,146.75 points × valeur de service 0.671448 € × coefficient de majoration 1.2475",
+      "montant": 17713.189379649746,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -12254,24 +12254,24 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 42658.33530610915,
+    "pension_annuelle": 42659.450350096726,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "449.67 points × valeur de service 27.496354 € (moyenne : 112.00 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 227.67 points × 29.583566 €)",
-      "montant": 12364.224714470456,
+      "detail": "449.67 points × valeur de service 27.496376 € (moyenne : 112.00 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 227.67 points × 29.583566 €)",
+      "montant": 12364.36455515792,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
      {
-      "detail": "(607.60 points × valeur de service 32.37685 € + cotisations revalorisées 6,985 € × rendement 5.95%) × coefficient d'anticipation 0.8500",
-      "montant": 17074.510443194562,
+      "detail": "(607.60 points × valeur de service 32.37685 € + cotisations revalorisées 7,004 € × rendement 5.95%) × coefficient d'anticipation 0.8500",
+      "montant": 17075.454811807675,
       "regime": "carcdsf_complementaire",
       "type_calcul": "points"
      },
      {
-      "detail": "19,688.19 points × valeur de service 0.671448 €",
-      "montant": 13219.600148444131,
+      "detail": "19,688.24 points × valeur de service 0.671448 €",
+      "montant": 13219.630983131134,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -12316,7 +12316,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "carriere_longue",
-    "pension_annuelle": 27333.16879762167,
+    "pension_annuelle": 27333.26456765418,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -12326,8 +12326,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "20,037.00 points × valeur de service 0.695155 €",
-      "montant": 13928.81051243292,
+      "detail": "20,037.14 points × valeur de service 0.695155 €",
+      "montant": 13928.906282465427,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -12909,7 +12909,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 63392.32151603333,
+    "pension_annuelle": 63392.34685186781,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -12925,8 +12925,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "20,946.72 points × valeur de service 0.671448 € × coefficient de majoration 1.2325",
-      "montant": 17334.667809152394,
+      "detail": "20,946.75 points × valeur de service 0.671448 € × coefficient de majoration 1.2325",
+      "montant": 17334.693144986875,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -14660,7 +14660,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 65381.72701615325,
+    "pension_annuelle": 65383.50027170533,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -14676,8 +14676,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "15,278.55 points × valeur de service 1.07261 €",
-      "montant": 16387.92920662484,
+      "detail": "15,280.21 points × valeur de service 1.07261 €",
+      "montant": 16389.70246217692,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -14854,12 +14854,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 19525.66679568474,
+    "pension_annuelle": 19525.77938810038,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "7,411.13 points × valeur de service 0.467032 € (moyenne : 360.25 points acquis de 1992 à 1996 × 0.992609 €, 655.00 points acquis de 1997 à 2001 × 0.682486 €, 524.00 points acquis de 2002 à 2005 × 0.434244 €, 5,871.88 points × 0.41368 €) × coefficient d'anticipation 0.7500",
-      "montant": 2595.9269381453223,
+      "detail": "7,411.37 points × valeur de service 0.467031 € (moyenne : 360.25 points acquis de 1992 à 1996 × 0.992609 €, 655.00 points acquis de 1997 à 2001 × 0.682486 €, 524.00 points acquis de 2002 à 2005 × 0.434244 €, 5,872.12 points × 0.41368 €) × coefficient d'anticipation 0.7500",
+      "montant": 2596.002927217939,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -14870,8 +14870,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "16,223.97 points × valeur de service 0.683199 € × coefficient d'anticipation 0.7500",
-      "montant": 8313.144765351917,
+      "detail": "16,224.04 points × valeur de service 0.683199 € × coefficient d'anticipation 0.7500",
+      "montant": 8313.181368694943,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -17111,7 +17111,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 35681.65525301828,
+    "pension_annuelle": 35681.68608770528,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -17121,8 +17121,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "18,888.19 points × valeur de service 0.671448 €",
-      "montant": 12682.441548444132,
+      "detail": "18,888.24 points × valeur de service 0.671448 €",
+      "montant": 12682.472383131135,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -17951,7 +17951,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "inaptitude",
-    "pension_annuelle": 32346.064240008593,
+    "pension_annuelle": 32346.1600100411,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -17961,8 +17961,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "17,637.00 points × valeur de service 0.695155 €",
-      "montant": 12260.439544969173,
+      "detail": "17,637.14 points × valeur de service 0.695155 €",
+      "montant": 12260.53531500168,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -19641,24 +19641,24 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 61307.109215623794,
+    "pension_annuelle": 61309.02115595096,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "530.57 points × valeur de service 27.103312 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 230.17 points × 30.101278 €)",
-      "montant": 14380.144341719082,
+      "detail": "530.57 points × valeur de service 27.103339 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 230.17 points × 30.101278 €)",
+      "montant": 14380.286629618578,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
      {
-      "detail": "(691.60 points × valeur de service 32.943445 € + cotisations revalorisées 9,477 € × rendement 5.95%) × coefficient de majoration 1.1375",
-      "montant": 26557.690227217616,
+      "detail": "(691.60 points × valeur de service 32.943445 € + cotisations revalorisées 9,502 € × rendement 5.95%) × coefficient de majoration 1.1375",
+      "montant": 26559.40476546879,
       "regime": "carcdsf_complementaire",
       "type_calcul": "points"
      },
      {
-      "detail": "22,629.66 points × valeur de service 0.683199 € × coefficient de majoration 1.3175",
-      "montant": 20369.274646687096,
+      "detail": "22,629.72 points × valeur de service 0.683199 € × coefficient de majoration 1.3175",
+      "montant": 20369.329760863595,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -19909,7 +19909,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 29573.92399507443,
+    "pension_annuelle": 29574.02575073397,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -19919,8 +19919,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "20,837.00 points × valeur de service 0.695155 € × coefficient de majoration 1.0625",
-      "montant": 15390.242553770056,
+      "detail": "20,837.14 points × valeur de service 0.695155 € × coefficient de majoration 1.0625",
+      "montant": 15390.344309429594,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -20247,7 +20247,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 21777.523548711888,
+    "pension_annuelle": 21777.531353742037,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -20263,8 +20263,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "20,760.93 points × valeur de service 0.671448 € × coefficient de majoration 1.0125",
-      "montant": 14114.136650797729,
+      "detail": "20,760.94 points × valeur de service 0.671448 € × coefficient de majoration 1.0125",
+      "montant": 14114.144455827876,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -21020,7 +21020,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 44439.884787745556,
+    "pension_annuelle": 44439.90041921882,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -21030,8 +21030,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "18,899.57 points × valeur de service 0.671448 € × coefficient d'anticipation 0.9125",
-      "montant": 11579.69787402124,
+      "detail": "18,899.59 points × valeur de service 0.671448 € × coefficient d'anticipation 0.9125",
+      "montant": 11579.71350549451,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
@@ -21082,7 +21082,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 66242.66810855463,
+    "pension_annuelle": 66244.34631928733,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -21098,8 +21098,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "15,844.39 points × valeur de service 1.054162 €",
-      "montant": 16702.556557266365,
+      "detail": "15,845.98 points × valeur de service 1.054162 €",
+      "montant": 16704.234767999063,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -21307,7 +21307,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 62645.807699806704,
+    "pension_annuelle": 62645.83257312088,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -21323,8 +21323,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "20,746.72 points × valeur de service 0.671448 € × coefficient de majoration 1.2100",
-      "montant": 16855.722950740885,
+      "detail": "20,746.75 points × valeur de service 0.671448 € × coefficient de majoration 1.2100",
+      "montant": 16855.747824055063,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -21447,7 +21447,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "carriere_longue",
-    "pension_annuelle": 36932.73827458732,
+    "pension_annuelle": 36932.914543588595,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -21457,8 +21457,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "20,327.27 points × valeur de service 0.719698 €",
-      "montant": 14629.496058015502,
+      "detail": "20,327.52 points × valeur de service 0.719698 €",
+      "montant": 14629.672327016779,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -21518,18 +21518,18 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 32012.872135044578,
+    "pension_annuelle": 32003.485971745136,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 367,351 € × rendement 8.25% × coefficient d'anticipation 0.7500",
-      "montant": 22729.860480401607,
+      "detail": "cotisations revalorisées 367,199 € × rendement 8.25% × coefficient d'anticipation 0.7500",
+      "montant": 22720.433443369115,
       "regime": "cavec_complementaire",
       "type_calcul": "points"
      },
      {
-      "detail": "16,223.97 points × valeur de service 0.719698 € × coefficient d'anticipation 0.8375 ; servie à partir du 1er décembre 2031, 9,778.95 € de 2031, soit 9,283.01 € de 2028",
-      "montant": 9283.011654642973,
+      "detail": "16,224.04 points × valeur de service 0.719698 € × coefficient d'anticipation 0.8375 ; servie à partir du 1er décembre 2031, 9,778.99 € de 2031, soit 9,283.05 € de 2028",
+      "montant": 9283.052528376022,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -21574,24 +21574,24 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 74848.06527765733,
+    "pension_annuelle": 74913.05323869047,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "435.22 points × valeur de service 44.861785 € (moyenne : 435.22 points × 44.861785 €)",
-      "montant": 19524.67647458396,
+      "detail": "435.33 points × valeur de service 44.861785 € (moyenne : 435.33 points × 44.861785 €)",
+      "montant": 19529.765924225943,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
      {
-      "detail": "229.05 points × valeur de service 49.097641 € + cotisations revalorisées 357,291 € × rendement 5.95%",
-      "montant": 32504.87549232297,
+      "detail": "229.05 points × valeur de service 49.097641 € + cotisations revalorisées 358,273 € × rendement 5.95%",
+      "montant": 32563.27771447658,
       "regime": "carcdsf_complementaire",
       "type_calcul": "points"
      },
      {
-      "detail": "22,410.36 points × valeur de service 1.018213 €",
-      "montant": 22818.513310750397,
+      "detail": "22,411.83 points × valeur de service 1.018213 €",
+      "montant": 22820.00959998794,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -22813,7 +22813,7 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 29694.24809759731,
+    "pension_annuelle": 29694.35366410606,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -22823,8 +22823,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "17,802.87 points × valeur de service 0.70732 € × coefficient d'anticipation 0.7500",
-      "montant": 9444.241530883273,
+      "detail": "17,803.07 points × valeur de service 0.70732 € × coefficient d'anticipation 0.7500",
+      "montant": 9444.347097392023,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -22885,7 +22885,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 45143.00147650639,
+    "pension_annuelle": 45143.01415298882,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -22895,8 +22895,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "18,952.41 points × valeur de service 0.671448 € × coefficient d'anticipation 0.9250",
-      "montant": 11771.144713854173,
+      "detail": "18,952.43 points × valeur de service 0.671448 € × coefficient d'anticipation 0.9250",
+      "montant": 11771.157390336608,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
@@ -23258,24 +23258,24 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 78245.27693922518,
+    "pension_annuelle": 78318.62979794177,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "435.88 points × valeur de service 46.445686 € (moyenne : 435.88 points × 46.445686 €)",
-      "montant": 20244.6369954587,
+      "detail": "436.00 points × valeur de service 46.445686 € (moyenne : 436.00 points × 46.445686 €)",
+      "montant": 20250.34522940072,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
      {
-      "detail": "201.1205 points × valeur de service 50.831094 € + cotisations revalorisées 402,623 € × rendement 5.95%",
-      "montant": 34179.27365490596,
+      "detail": "201.1205 points × valeur de service 50.831094 € + cotisations revalorisées 403,732 € × rendement 5.95%",
+      "montant": 34245.2400689478,
       "regime": "carcdsf_complementaire",
       "type_calcul": "points"
      },
      {
-      "detail": "22,597.44 points × valeur de service 1.054162 €",
-      "montant": 23821.366288860525,
+      "detail": "22,599.03 points × valeur de service 1.054162 €",
+      "montant": 23823.044499593245,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -23375,7 +23375,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "inaptitude",
-    "pension_annuelle": 31454.591154460708,
+    "pension_annuelle": 31454.601432689706,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -23385,8 +23385,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "17,305.25 points × valeur de service 0.671448 €",
-      "montant": 11619.581818689565,
+      "detail": "17,305.27 points × valeur de service 0.671448 €",
+      "montant": 11619.592096918563,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -23930,7 +23930,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "carriere_longue",
-    "pension_annuelle": 32460.858301527533,
+    "pension_annuelle": 32460.900133919564,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -23940,8 +23940,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "20,229.66 points × valeur de service 0.683199 €",
-      "montant": 13820.87338996079,
+      "detail": "20,229.72 points × valeur de service 0.683199 €",
+      "montant": 13820.915222352822,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -24160,7 +24160,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 29684.60870530741,
+    "pension_annuelle": 29684.6368419593,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -24170,8 +24170,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "18,888.19 points × valeur de service 0.671448 € × coefficient d'anticipation 0.9125",
-      "montant": 11572.72791295527,
+      "detail": "18,888.24 points × valeur de service 0.671448 € × coefficient d'anticipation 0.9125",
+      "montant": 11572.75604960716,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -24278,24 +24278,24 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 107453.558371972,
+    "pension_annuelle": 107604.95630939193,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "438.0828 points × valeur de service 60.250638 € (moyenne : 438.08 points × 60.250638 €)",
-      "montant": 26394.76881013377,
+      "detail": "438.2766 points × valeur de service 60.250638 € (moyenne : 438.28 points × 60.250638 €)",
+      "montant": 26406.445736479218,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 829,109 € × rendement 5.95%",
-      "montant": 49332.007720660695,
+      "detail": "cotisations revalorisées 831,400 € × rendement 5.95%",
+      "montant": 49468.29573594048,
       "regime": "carcdsf_complementaire",
       "type_calcul": "points"
      },
      {
-      "detail": "23,200.77 points × valeur de service 1.367488 €",
-      "montant": 31726.781841177533,
+      "detail": "23,203.28 points × valeur de service 1.367488 €",
+      "montant": 31730.214836972224,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -24917,24 +24917,24 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 76528.2525594503,
+    "pension_annuelle": 76597.35154679437,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "435.55 points × valeur de service 45.646866 € (moyenne : 435.55 points × 45.646866 €)",
-      "montant": 19881.3970194628,
+      "detail": "435.67 points × valeur de service 45.646866 € (moyenne : 435.67 points × 45.646866 €)",
+      "montant": 19886.79130593229,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
      {
-      "detail": "215.12 points × valeur de service 49.956849 € + cotisations revalorisées 379,583 € × rendement 5.95%",
-      "montant": 33332.12412742643,
+      "detail": "215.12 points × valeur de service 49.956849 € + cotisations revalorisées 380,627 € × rendement 5.95%",
+      "montant": 33394.24291757268,
       "regime": "carcdsf_complementaire",
       "type_calcul": "points"
      },
      {
-      "detail": "22,503.88 points × valeur de service 1.036032 €",
-      "montant": 23314.731412561065,
+      "detail": "22,505.41 points × valeur de service 1.036032 €",
+      "montant": 23316.3173232894,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -26570,24 +26570,24 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 45671.48420784937,
+    "pension_annuelle": 45672.76590512162,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "449.67 points × valeur de service 27.496354 € (moyenne : 112.00 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 227.67 points × 29.583566 €)",
-      "montant": 12364.224714470456,
+      "detail": "449.67 points × valeur de service 27.496376 € (moyenne : 112.00 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 227.67 points × 29.583566 €)",
+      "montant": 12364.36455515792,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
      {
-      "detail": "607.60 points × valeur de service 32.37685 € + cotisations revalorisées 6,985 € × rendement 5.95%",
-      "montant": 20087.65934493478,
+      "detail": "607.60 points × valeur de service 32.37685 € + cotisations revalorisées 7,004 € × rendement 5.95%",
+      "montant": 20088.77036683256,
       "regime": "carcdsf_complementaire",
       "type_calcul": "points"
      },
      {
-      "detail": "19,688.19 points × valeur de service 0.671448 €",
-      "montant": 13219.600148444131,
+      "detail": "19,688.24 points × valeur de service 0.671448 €",
+      "montant": 13219.630983131134,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -26632,7 +26632,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 29684.60870530741,
+    "pension_annuelle": 29684.6368419593,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -26642,8 +26642,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "18,888.19 points × valeur de service 0.671448 € × coefficient d'anticipation 0.9125",
-      "montant": 11572.72791295527,
+      "detail": "18,888.24 points × valeur de service 0.671448 € × coefficient d'anticipation 0.9125",
+      "montant": 11572.75604960716,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -26885,12 +26885,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 32005.087370709887,
+    "pension_annuelle": 32005.107755864075,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "20,899.57 points × valeur de service 0.671448 € × coefficient de majoration 1.1900",
-      "montant": 16699.241870709888,
+      "detail": "20,899.59 points × valeur de service 0.671448 € × coefficient de majoration 1.1900",
+      "montant": 16699.262255864072,
       "regime": "cnavpl",
       "type_calcul": "points"
      },
@@ -26941,7 +26941,7 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 28549.695699788317,
+    "pension_annuelle": 28549.703408460064,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -26951,8 +26951,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "17,305.25 points × valeur de service 0.671448 € × coefficient d'anticipation 0.7500",
-      "montant": 8714.686364017174,
+      "detail": "17,305.27 points × valeur de service 0.671448 € × coefficient d'anticipation 0.7500",
+      "montant": 8714.694072688922,
       "regime": "cnavpl",
       "type_calcul": "points"
      }

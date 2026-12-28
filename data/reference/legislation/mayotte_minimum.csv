@@ -62,3 +62,5 @@ date,mesure,valeur,fiabilite,source
 2025-01-01,minimum_majore,10723.88,haute,"Cnav, circulaire 2025/8"
 2026-01-01,minimum,9075.50,haute,"Cnav, circulaire 2025/34"
 2026-01-01,minimum_majore,10847.22,haute,"Cnav, circulaire 2025/34"
+2027-01-01,minimum,9445.78,haute,"Cnav, circulaire 2026/42"
+2027-01-01,minimum_majore,11289.78,haute,"Cnav, circulaire 2026/42"

@@ -253,8 +253,7 @@ def test_les_series_du_minimum_et_du_plafond_de_la_majoration(simulateur):
 
 
 @pytest.mark.parametrize("montant, publie", [
-    ("minimum", 4019.13), ("plafond_majoration", 3020.07), ("limite_cumul", 17541.9),
-    ("majoration_enfant", 1363.08)])
+    ("minimum", 4019.13), ("plafond_majoration", 3020.07), ("majoration_enfant", 1363.08)])
 def test_les_montants_de_la_reversion_suivent_les_pensions_apres_le_dernier_paru(
         simulateur, montant, publie):
     """« Ce montant est revalorisé à la date et dans les conditions prévues à
@@ -266,6 +265,19 @@ def test_les_montants_de_la_reversion_suivent_les_pensions_apres_le_dernier_paru
     assert serie(2026)[0] == publie
     assert serie(2027)[0] == pytest.approx(publie * prix(2025, 2026))
     assert serie(2044)[0] == pytest.approx(publie * prix(2025, 2043))
+
+
+def test_la_limite_forfaitaire_du_cumul_suit_le_plafond_apres_la_derniere_parue(simulateur):
+    """Elle « ne peut être inférieure à 73 p. 100 du montant maximum de la pension de
+    vieillesse du régime général » (D. 355-1), la moitié du plafond de la sécurité sociale :
+    17 848,50 € en 2027 (circulaire Cnav n° 2026/40, point 5), puis 36,5 % du plafond de
+    l'année. Elle suivait les prix, comme les pensions."""
+    limite = simulateur.scenario_actuel.reversions.limite_cumul
+    assert limite(2026)[0] == 17_541.90
+    assert limite(2027)[0] == 17_848.50
+    for annee in (2028, 2044):
+        plafond = simulateur.macro.plafond_securite_sociale(annee)
+        assert limite(annee)[0] == pytest.approx(0.73 * 0.5 * plafond), annee
 
 
 def test_la_reversion_d_un_depart_a_venir_est_portee_au_minimum_de_son_annee(simulateur):
@@ -3649,6 +3661,24 @@ def test_une_revision_a_venir_se_mesure_au_dernier_smic_publie(simulateur):
     assert [jour for jour, _ in ligne.revisions] == ["2030-02-01", "2030-04-01"]
     assert (ligne.revision_effet, ligne.derniere_revision) == ("2030-04-01", "2030-04-01")
     assert ligne.reduction_de_la_revision == pytest.approx(5400.0 - (plafond - 20000.0))
+
+
+@pytest.mark.parametrize("deces", ["2030-06-10", "2026-05-10"])
+def test_le_smic_de_l_an_prochain_ne_revise_pas_une_reversion_a_venir(
+        simulateur, deces):
+    """Le SMIC de 2027 paraît en décembre 2026, quand les montants sont encore ceux de
+    2026. La veuve née en mars 1976 a cinquante-cinq ans en 2031 : sa réversion, à venir,
+    est écrêtée au plafond de 2026, 2 080 × 12,02 − 70 % de 33 000 € = 1 901,60 € par an.
+    Son salaire reste le même : aucune révision n'y change rien. Le barème de 2027 y
+    ajoutait 572 € par an, que le décès soit de 2026 ou de 2030."""
+    carriere = _carriere(simulateur, 1955, 62.0, "1976-03-10", deces,
+                         ressources=33000.0, activite=33000.0,
+                         variations=(("2032-01-01", 33000.0),))
+    ligne = _servies(simulateur, carriere, [("regime_general", 10000.0)],
+                     2026)["regime_general"]
+    assert ligne.montant == pytest.approx(1901.60)
+    assert ligne.revisions
+    assert [ecart for _, ecart in ligne.revisions] == pytest.approx([0.0] * len(ligne.revisions))
 
 
 @pytest.mark.parametrize("retraite, derniere", [

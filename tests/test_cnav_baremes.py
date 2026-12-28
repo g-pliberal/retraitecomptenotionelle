@@ -695,6 +695,7 @@ PLAFOND = (
     ("2017-01-01", 12 * 3269), ("2018-01-01", 12 * 3311), ("2019-01-01", 12 * 3377),
     ("2020-01-01", 12 * 3428), ("2023-01-01", 12 * 3666), ("2024-01-01", 12 * 3864),
     ("2025-01-01", 12 * 3925), ("2026-01-01", 12 * 4005),
+    ("2027-01-01", 12 * 4075),
 )
 
 
@@ -714,12 +715,12 @@ def _plafond_de_l_annee(annee: int) -> float:
 
 def test_le_plafond_de_la_serie_est_le_salaire_plafond_de_la_caisse():
     """Le plafond annuel de la série (`plafond_securite_sociale.csv`) est,
-    de 1931 à 2026, ce que fait sur l'année, mois par mois, le salaire plafond
+    de 1931 à 2027, ce que fait sur l'année, mois par mois, le salaire plafond
     que la caisse date relèvement par relèvement — les deux semestres de 1982 à
     1996, les mois de 1945 à 1961 —, à l'euro près : la série arrondit à l'euro
     ses années d'avant 1963."""
     serie = _serie_annuelle(MACRO / "plafond_securite_sociale.csv", "pass_eur")
-    for annee in range(1931, 2027):
+    for annee in range(1931, 2028):
         assert serie[annee] == pytest.approx(_plafond_de_l_annee(annee), abs=0.5), annee
 
 
@@ -832,7 +833,7 @@ SMIC_HORAIRE = (
     ("2022-01-01", 10.57, "€"), ("2022-05-01", 10.85, "€"), ("2022-08-01", 11.07, "€"),
     ("2023-01-01", 11.27, "€"), ("2023-05-01", 11.52, "€"), ("2024-01-01", 11.65, "€"),
     ("2024-11-01", 11.88, "€"), ("2025-01-01", 11.88, "€"), ("2026-01-01", 12.02, "€"),
-    ("2026-06-01", 12.31, "€"),
+    ("2026-06-01", 12.31, "€"), ("2026-12-01", 12.51, "€"), ("2027-01-01", 12.51, "€"),
 )
 
 #: « Smic mensuel » (`smic_smig_smic_mensuel_bar.aspx`, même date), hors
@@ -846,17 +847,18 @@ SMIC_MENSUEL = (
     ("2021-10-01", 1589.47), ("2022-01-01", 1603.12), ("2022-05-01", 1645.58), ("2022-08-01", 1678.95),
     ("2023-01-01", 1709.28), ("2023-05-01", 1747.20), ("2024-01-01", 1766.92), ("2024-11-01", 1801.80),
     ("2025-01-01", 1801.80), ("2026-01-01", 1823.03), ("2026-06-01", 1867.02),
+    ("2026-12-01", 1897.35), ("2027-01-01", 1897.35),
 )
 
 
 def test_le_smic_de_la_serie_est_celui_de_la_caisse():
     """Le Smic horaire de la série (`smic_horaire.csv`), celui du 1er janvier
-    qui valide les trimestres, est celui que la caisse publie, de 1971 à 2026 ;
+    qui valide les trimestres, est celui que la caisse publie, de 1971 à 2027 ;
     le Smic annuel (`smic_annuel.csv`, de l'INSEE) est, de 2006 à 2025, ce que
     font sur l'année les Smic mensuels de la caisse, au centime d'arrondi
     près."""
     horaire = _serie_annuelle(MACRO / "smic_horaire.csv", "smic_horaire")
-    for annee in range(1971, 2027):
+    for annee in range(1971, 2028):
         _, montant, unite = _au_1er_janvier(SMIC_HORAIRE, annee)
         en_euros = montant / FRANCS_PAR_EURO if unite == "F" else montant
         assert horaire[annee] == pytest.approx(en_euros, abs=5e-6), annee
@@ -1240,6 +1242,7 @@ SMIC_MENSUEL_MAYOTTE = (
     ("2021-10-01", 1199.68), ("2022-01-01", 1210.30), ("2022-05-01", 1242.15),
     ("2022-08-01", 1266.42), ("2023-01-01", 1290.68), ("2023-05-01", 1319.50),
     ("2024-01-01", 1334.67), ("2025-01-01", 1361.97), ("2026-01-01", 1415.05),
+    ("2026-12-01", 1472.68), ("2027-01-01", 1521.22),
 )
 
 
@@ -1249,7 +1252,7 @@ def test_le_smic_mensuel_de_mayotte_est_le_smig_de_la_serie_fois_les_heures():
     la Cnav : fois 169 heures jusqu'en 2017, fois 35 × 52 / 12 depuis 2018 —
     la caisse de Mayotte compte 151,67 heures en 2020 et en 2021."""
     smig = _serie_annuelle(LEGISLATION / "mayotte_smig_et_plafond.csv", "smig_horaire")
-    for annee in range(2002, 2027):
+    for annee in range(2002, 2028):
         heures = (169,) if annee < 2018 else (35 * 52 / 12, 151.67)
         assert _au_1er_janvier(SMIC_MENSUEL_MAYOTTE, annee)[1] in {
             round(smig[annee] * h, 2) for h in heures}, annee
@@ -1377,6 +1380,39 @@ def test_le_minimum_contributif_suit_le_smic_de_decembre_2026():
     assert porte.get(("montant_majore", "2027-01-01")) == 11_289.78
     assert porte.get(("plafond_ecretement", "2026-12-01")) == 12 * 1_468.0
     assert porte.get(("plafond_ecretement", "2027-01-01")) == 12 * 1_468.0
+
+
+def test_les_montants_du_1er_janvier_2027_sont_ceux_des_circulaires():
+    """Ce que la Cnav tire du Smic (circulaires n° 2026/43 et, à Mayotte, 2026/42 du 24
+    décembre 2026) et du plafond (n° 2026/40 du 21 décembre et 2026/41 du 22 décembre 2026)
+    de 2027 : 12,51 € et 10,03 € de l'heure, 4 075 € et 3 229 € par mois."""
+    smic = _serie_annuelle(MACRO / "smic_horaire.csv", "smic_horaire").get(2027)
+    plafond = _serie_annuelle(MACRO / "plafond_securite_sociale.csv", "pass_eur").get(2027)
+    assert (smic, plafond) == (12.51, 48_900)
+    assert 150 * smic == pytest.approx(1_876.50)
+    assert 2080 * smic == pytest.approx(26_020.80)
+    assert 1.6 * 2080 * smic == pytest.approx(41_633.28)
+    assert 0.5 * plafond == 24_450
+    assert 0.54 * 0.5 * plafond == pytest.approx(13_203)
+    limite = _serie_annuelle(LEGISLATION / "limite_cumul_reversion.csv", "valeur").get(2027)
+    assert limite == pytest.approx(17_848.50) == 0.73 * 0.5 * plafond
+    avpf = {ligne["date_effet"]: float(ligne["assiette_mensuelle"])
+            for ligne in _csv(LEGISLATION / "assiette_avpf.csv")}
+    assert avpf.get("2027-01-01") == 2_080.39
+    volontaire = {ligne["date"]: ligne
+                  for ligne in _csv(LEGISLATION / "assiette_parent_charge_de_famille.csv")}
+    assert float(volontaire["2027-01-01"]["assiette_cnav"]) == 6_343
+    assert float(volontaire["2027-01-01"]["cotisation_cnav"]) == 1_139
+
+    mayotte = {ligne["annee"]: ligne for ligne in _csv(LEGISLATION / "mayotte_smig_et_plafond.csv")}
+    smig = float(mayotte["2027"]["smig_horaire"])
+    assert (smig, float(mayotte["2027"]["plafond_annuel"])) == (10.03, 38_748)
+    assert 150 * smig == pytest.approx(1_504.50)
+    assert 2080 * smig == pytest.approx(20_862.40)
+    minimum = {(ligne["mesure"], ligne["date"]): float(ligne["valeur"])
+               for ligne in _csv(LEGISLATION / "mayotte_minimum.csv")}
+    assert minimum.get(("minimum", "2027-01-01")) == 9_445.78
+    assert minimum.get(("minimum_majore", "2027-01-01")) == 11_289.78
 
 
 # -- les indépendants des DOM -----------------------------------------------------

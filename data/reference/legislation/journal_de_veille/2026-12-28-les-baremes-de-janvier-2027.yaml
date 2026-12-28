@@ -1,0 +1,18 @@
+date: "2026-12-28"
+session: "action 175 : les barèmes déjà publiés pour le 1er janvier 2027, et le SMIC du 1er décembre 2026"
+consulte: >-
+  `python scripts/veille_droit.py`. Index JORF à jour au 27 décembre 2026 : décrets n° 2026-1082 du 25 novembre 2026
+  (JORFARTI000055144008) et n° 2026-1196 du 17 décembre 2026 (JORFARTI000055279353), arrêté du 18 novembre 2026
+  (JORFARTI000055159299). Circulaires Cnav n° 2026/38, 2026/40, 2026/41, 2026/42 et 2026/43, et les barèmes de la Cnav par son API.
+trouve: >-
+  SMIC : 12,51 € de l'heure au 1er décembre 2026, gardé au 1er janvier 2027 ; à Mayotte, 9,71 € puis 10,03 €. Plafond de la sécurité
+  sociale : 4 075 € par mois, 3 229 € à Mayotte. Limite forfaitaire de cumul de la réversion : 17 848,50 € par an. Assiettes de 2027 :
+  2 080,39 € par mois pour le parent au foyer, 6 343 € par trimestre pour l'assurance volontaire du parent chargé de famille.
+  Minimums de Mayotte : 9 445,78 € et 11 289,78 €. Le SMIC annuel de 2026 ne gardait qu'un relèvement, le dernier : il les compte tous.
+  D. 355-1 : la limite forfaitaire, 73 % du maximum des pensions, suit le plafond après la dernière année parue, non les pensions.
+reste: >-
+  Non publiés à cette date : le coefficient de revalorisation des pensions au 1er janvier 2027, donc le minimum de la réversion, le
+  plafond de sa majoration, sa majoration pour enfant, l'ASPA, l'AVTS et les coefficients des salaires portés au compte ; la loi de
+  financement pour 2027 n'est pas au Journal officiel. Le registre de la base de la Cnav garde ses nouveautés de décembre à lire.
+prochaine_veille: >-
+  à la circulaire de la Cnav sur la revalorisation du 1er janvier 2027 et à la promulgation de la loi de financement pour 2027

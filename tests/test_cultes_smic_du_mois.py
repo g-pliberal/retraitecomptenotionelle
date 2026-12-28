@@ -59,6 +59,7 @@ RELEVEMENTS = [
     ("2023-05-01", 11.52, "JORFARTI000047495827"),  # arrêté du 26 avril 2023
     ("2024-11-01", 11.88, "JORFARTI000050392696"),  # décret n° 2024-951
     ("2026-06-01", 12.31, "JORFARTI000054126607"),  # arrêté du 22 mai 2026
+    ("2026-12-01", 12.51, "JORFARTI000055144008"),  # décret n° 2026-1082
 ]
 
 #: La moyenne des douze mois, posée à la main pour chaque année.
@@ -69,6 +70,7 @@ MOYENNES = {
     2016: 9.67,
     2022: (4 * 10.57 + 3 * 10.85 + 5 * 11.07) / 12,
     2024: (10 * 11.65 + 2 * 11.88) / 12,
+    2026: (5 * 12.02 + 6 * 12.31 + 12.51) / 12,
 }
 
 #: La base d'une année entière, en euros, posée à la main.
