@@ -1,0 +1,6 @@
+_build/
+_targets/
+js/obj/
+js/regle.js
+comparaison/moteur/
+comparaison/*.json

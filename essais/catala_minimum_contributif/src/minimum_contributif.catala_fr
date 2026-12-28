@@ -1,0 +1,490 @@
+# Le minimum contributif du régime général
+
+> Module Minimum_contributif
+
+> Usage de Baremes
+
+Règle écrite à partir des seuls textes — code de la sécurité sociale, décrets,
+circulaires de la Cnav —, pour les pensions prenant effet depuis le 1er avril 1983.
+Chaque article est cité au-dessus du code qui l'applique. N'y sont pas : les
+pensions liquidées par totalisation avec un régime étranger, la majoration
+exceptionnelle des pensions déjà servies au 1er septembre 2023, Mayotte.
+
+## Ce que la règle reçoit et ce qu'elle rend
+
+```catala-metadata
+## Durées d'un assuré, en trimestres, arrêtées à la date d'effet.
+## « Le régime » est le régime général ; pour une pension unique (L. 173-1-2),
+## c'est l'ensemble régime général, salariés agricoles et indépendants.
+déclaration structure Trimestres:
+  donnée validés_au_régime contenu entier
+  ## Tous les régimes de base, sans limite de quatre par an.
+  donnée validés_tous_régimes contenu entier
+  donnée cotisés_au_régime contenu entier
+  donnée cotisés_tous_régimes contenu entier
+  ## Assurance vieillesse des parents au foyer et des aidants
+  ## (L. 381-1 et L. 381-2), non comprise dans les cotisés.
+  donnée parents_et_aidants contenu entier
+
+## Durée cotisée tous régimes, quatre trimestres au plus par année civile :
+## elle ne sert qu'au seuil des 120 trimestres (D. 351-2-2).
+déclaration structure DuréeDuSeuil:
+  donnée cotisés contenu entier
+  donnée parents_et_aidants contenu entier
+  ## Congé parental et assimilés validés par la fonction publique (D. 351-2-2, III).
+  donnée équivalents_fonction_publique contenu entier
+
+déclaration champ d'application MinimumContributif:
+  entrée date_effet contenu date
+  entrée taux_plein contenu booléen
+  entrée trimestres contenu Trimestres
+  entrée durée_du_seuil contenu DuréeDuSeuil
+  ## Durée du taux plein (L. 351-1, 2e alinéa).
+  entrée durée_requise contenu entier
+  ## Durée d'une pension entière au régime (L. 351-1, 3e alinéa ; R. 351-6).
+  entrée durée_maximale contenu entier
+  ## Montants annuels, avant minimum.
+  entrée pension contenu argent
+  entrée surcote contenu argent
+  entrée majoration_handicap contenu argent
+  entrée trois_enfants contenu booléen
+  entrée toutes_pensions_demandées contenu booléen
+  ## Montants mensuels des autres régimes, de base et complémentaires.
+  entrée autres_pensions contenu argent
+  entrée compléments_des_autres_régimes contenu argent
+
+  ## Ceux du barème, sauf si l'appelant en donne d'autres.
+  contexte montants contenu Baremes.MontantsDuMinimum
+
+  interne parents_et_aidants_retenus contenu entier
+  interne équivalents_retenus contenu entier
+  interne durée_au_seuil contenu entier
+  interne cotisés_au_régime contenu entier
+  interne cotisés_tous_régimes contenu entier
+  interne pension_comparée contenu argent
+  interne taux_majoration_enfants contenu décimal
+  interne pension_sans_minimum contenu argent
+  interne total_mensuel contenu argent
+
+  résultat droit_ouvert condition
+  résultat majoration_ouverte condition
+  résultat part_du_minimum contenu décimal
+  résultat part_de_la_majoration contenu décimal
+  ## Minimum annuel dû par le régime.
+  résultat minimum_dû contenu argent
+  ## Ce que la loi appelle « majoration résultant de l'article L. 351-10 ».
+  résultat complément_annuel contenu argent
+  résultat complément_mensuel contenu argent
+    état avant_plafond
+    état servi
+  résultat dépassement contenu argent
+  résultat majoration_enfants contenu argent
+    état avant_plafond
+    état servie
+  résultat pension_mensuelle contenu argent
+```
+
+## Les fractions de montant sont tronquées au centime
+
+La Cnav tronque chaque produit au centime : dans les exemples de la circulaire
+2005/30, 6 641,28 € × 100/154 font 4 312,51 € et non 4 312,52 €. L'opérateur de
+Catala, lui, arrondit au plus proche ; il ne sert donc pas ici.
+
+```catala-metadata
+déclaration fraction contenu argent
+  dépend de
+    montant contenu argent,
+    part contenu décimal
+  égal à
+    argent de
+      ((Décimal.troncature de ((décimal de montant) * part * 100,0)) / 100,0)
+
+## Le montant mensuel d'un montant annuel.
+déclaration au_mois contenu argent
+  dépend de annuel contenu argent
+  égal à fraction de annuel, (1 / 12)
+```
+
+## Le droit
+
+### Article L. 351-10, première phrase | LEGIARTI000048697787
+
+« La pension de vieillesse au taux plein est assortie, le cas échéant, d'une
+majoration permettant de porter cette prestation, lors de sa liquidation, à un
+montant minimum […] »
+
+```catala
+champ d'application MinimumContributif:
+  assertion date_effet >= |1983-04-01|
+
+  étiquette taux_plein_seul
+  règle droit_ouvert sous condition taux_plein conséquence rempli
+```
+
+### Article L. 351-10-1 | LEGIARTI000019959488
+
+« L'assuré ne peut bénéficier des dispositions de l'article L. 351-10 que s'il a
+fait valoir les droits aux pensions personnelles de retraite auxquels il peut
+prétendre au titre des régimes légaux ou rendus légalement obligatoires, de base
+et complémentaires, français et étrangers, ainsi que des régimes des
+organisations internationales. » Applicable aux pensions prenant effet à compter
+du 1er janvier 2012 (décret n° 2011-772, article 3).
+
+```catala
+champ d'application MinimumContributif:
+  exception taux_plein_seul
+  règle droit_ouvert
+    sous condition date_effet >= |2012-01-01| et non toutes_pensions_demandées
+    conséquence non rempli
+```
+
+## Le montant minimum
+
+### Article D. 351-2-1, alinéas 2 et 3 | LEGIARTI000047961314
+
+« Seuls peuvent bénéficier de l'intégralité du montant minimum les titulaires
+d'une pension de vieillesse correspondant à une durée d'assurance accomplie dans
+le régime général […] au moins égale à la limite prévue au troisième alinéa de
+l'article L. 351-1 applicable à l'assuré. Lorsque cette durée est inférieure à la
+limite prévue à l'alinéa précédent, le montant minimum est réduit au prorata du
+nombre de trimestres d'assurance effectivement accomplis rapporté à ladite
+limite. »
+
+La règle est la même depuis 1983 : l'ancien article R. 351-25 (LEGIARTI000006749365)
+réduisait le minimum « à autant de cent cinquantièmes que l'assuré justifie de
+trimestres d'assurance ».
+
+```catala
+champ d'application MinimumContributif:
+  définition montants égal à Baremes.montants_au de date_effet
+
+  étiquette un_seul_régime
+  définition part_du_minimum égal à
+    Décimal.min de 1,0, (trimestres.validés_au_régime / durée_maximale)
+```
+
+### Article L. 351-10, première phrase, depuis le 1er janvier 2004 | LEGIARTI000006742926
+
+« […] un montant minimum tenant compte de la durée d'assurance accomplie par
+l'assuré dans le régime général, le cas échéant rapportée à la durée d'assurance
+accomplie tant dans le régime général que dans un ou plusieurs autres régimes
+obligatoires, lorsque celle-ci dépasse la limite visée au deuxième alinéa de
+l'article L. 351-1 […] »
+
+```catala
+champ d'application MinimumContributif:
+  exception un_seul_régime
+  définition part_du_minimum
+    sous condition
+      date_effet >= |2004-01-01|
+      et trimestres.validés_tous_régimes > durée_requise
+    conséquence égal à
+      trimestres.validés_au_régime / trimestres.validés_tous_régimes
+```
+
+## La majoration pour périodes cotisées
+
+### Article L. 351-10, deuxième phrase, depuis le 1er janvier 2004 | LEGIARTI000006742926
+
+« Ce montant minimum est majoré au titre des périodes ayant donné lieu à
+cotisations à la charge de l'assuré. »
+
+### Article D. 351-2-1, alinéa 4 | LEGIARTI000006736531
+
+« Ce montant minimum est majoré […] de façon à atteindre 6 706,39 Euros par an au
+1er janvier 2004 lorsque le total de ces périodes est supérieur ou égal à la
+limite prévue au troisième alinéa de l'article L. 351-1 applicable à l'assuré. Il
+est éventuellement réduit dans les conditions prévues au troisième alinéa du
+présent article. »
+
+Quand le minimum est réparti entre les régimes, la majoration, mesurée sur la
+durée cotisée dans tous les régimes, l'est dans la même proportion (lettre
+ministérielle du 26 novembre 2004 ; circulaire Cnav 2005/30, § 52).
+
+```catala
+champ d'application MinimumContributif:
+  étiquette depuis_2004
+  règle majoration_ouverte
+    sous condition date_effet >= |2004-01-01|
+    conséquence rempli
+
+  étiquette sans_majoration
+  définition part_de_la_majoration égal à 0,0
+
+  étiquette cotisés_au_seul_régime
+  exception sans_majoration
+  définition part_de_la_majoration
+    sous condition majoration_ouverte
+    conséquence égal à
+      Décimal.min de 1,0, (cotisés_au_régime / durée_maximale)
+
+  exception cotisés_au_seul_régime
+  définition part_de_la_majoration
+    sous condition
+      majoration_ouverte et trimestres.validés_tous_régimes > durée_requise
+    conséquence égal à
+      (Décimal.min de 1,0, (cotisés_tous_régimes / durée_maximale))
+      * part_du_minimum
+```
+
+### Article L. 351-10, deuxième phrase, depuis le 1er avril 2009 | LEGIARTI000019959492
+
+« […] lorsque la durée d'assurance ayant donné lieu à cotisations à la charge de
+l'assuré, accomplie tant dans le régime général que dans un ou plusieurs autres
+régimes obligatoires, est au moins égale à une limite fixée par décret. »
+
+### Article D. 351-2-2 | LEGIARTI000020090096
+
+« La durée d'assurance minimale […] est fixée à 120 trimestres. Pour apprécier la
+durée d'assurance minimale visée au précédent alinéa, le nombre de trimestres
+retenu au titre de chaque année civile ne peut être supérieur à quatre. »
+
+```catala
+champ d'application MinimumContributif:
+  exception depuis_2004
+  règle majoration_ouverte
+    sous condition date_effet >= |2009-04-01| et durée_au_seuil < 120
+    conséquence non rempli
+
+  étiquette cotisés_du_seuil
+  définition durée_au_seuil égal à durée_du_seuil.cotisés
+```
+
+### Article L. 351-10, deuxième phrase, depuis le 1er septembre 2023 | LEGIARTI000048697787
+
+« Ce montant minimum est majoré au titre des périodes ayant donné lieu à
+cotisations à la charge de l'assuré et, dans la limite d'un plafond fixé par
+décret, des périodes validées en application des articles L. 381-1 et L. 381-2
+[…]. Un décret détermine les conditions dans lesquelles des trimestres validés
+dans un autre régime au même titre […] sont pris en compte dans l'appréciation de
+ce seuil. »
+
+### Article D. 351-2-2, I et III | LEGIARTI000053198185
+
+« I. – Le plafond […] est fixé à vingt-quatre trimestres. […] III. – […] Ces
+trimestres sont pris en compte dans la limite d'un plafond égal au plafond
+mentionné au I minoré du nombre de trimestres validés en application des articles
+L. 381-1 et L. 381-2 […]. »
+
+Le III, publié au Journal officiel du 28 décembre 2025, porte sur les pensions
+prenant effet à compter du 1er septembre 2023 : il n'ajoute qu'au seuil, non au
+calcul.
+
+```catala
+champ d'application MinimumContributif:
+  définition parents_et_aidants_retenus égal à
+    Entier.min de 24, trimestres.parents_et_aidants
+
+  définition équivalents_retenus égal à
+    Entier.min de
+      (24 - (Entier.min de 24, durée_du_seuil.parents_et_aidants)),
+      durée_du_seuil.équivalents_fonction_publique
+
+  exception cotisés_du_seuil
+  définition durée_au_seuil
+    sous condition date_effet >= |2023-09-01|
+    conséquence égal à
+      durée_du_seuil.cotisés
+      + (Entier.min de 24, durée_du_seuil.parents_et_aidants)
+      + équivalents_retenus
+
+  étiquette cotisés_de_la_carrière
+  définition cotisés_au_régime égal à trimestres.cotisés_au_régime
+
+  étiquette cotisés_de_la_carrière_tous
+  définition cotisés_tous_régimes égal à trimestres.cotisés_tous_régimes
+
+  exception cotisés_de_la_carrière
+  définition cotisés_au_régime
+    sous condition date_effet >= |2023-09-01|
+    conséquence égal à trimestres.cotisés_au_régime + parents_et_aidants_retenus
+
+  exception cotisés_de_la_carrière_tous
+  définition cotisés_tous_régimes
+    sous condition date_effet >= |2023-09-01|
+    conséquence égal à trimestres.cotisés_tous_régimes + parents_et_aidants_retenus
+```
+
+## Le minimum dû et le complément qui y porte la pension
+
+Le minimum est la somme de ses deux parts, chacune tronquée au centime
+(circulaire Cnav 2005/30, § 51 et 52).
+
+```catala
+champ d'application MinimumContributif:
+  étiquette deux_parts
+  définition minimum_dû égal à
+    (fraction de montants.non_majoré, part_du_minimum)
+    + (fraction de (montants.majoré - montants.non_majoré), part_de_la_majoration)
+
+  étiquette sans_droit
+  définition complément_annuel égal à 0€
+
+  exception sans_droit
+  définition complément_annuel
+    sous condition droit_ouvert
+    conséquence égal à Argent.en_excès de minimum_dû, pension_comparée
+```
+
+### Circulaire Cnav 2004/8, § 2, et lettre ministérielle du 26 novembre 2004
+
+Du 1er janvier 2004 au 30 juin 2005, faute d'outils pour distinguer les périodes
+cotisées dans tous les régimes, les caisses appliquent à tous les assurés « le
+montant afférent aux périodes cotisées ».
+
+```catala
+champ d'application MinimumContributif:
+  exception deux_parts
+  définition minimum_dû
+    sous condition date_effet >= |2004-01-01| et date_effet < |2005-07-01|
+    conséquence égal à fraction de montants.majoré, part_du_minimum
+```
+
+### Article D. 351-2-1, dernier alinéa, depuis le 1er avril 2009 | LEGIARTI000020090091
+
+« La majoration prévue à l'article L. 351-1-2 [la surcote] est calculée sur la
+base du montant de pension avant qu'il ne soit porté au montant minimum. » Elle
+« s'ajoute également à ce montant minimum » (L. 351-10, avant-dernier alinéa).
+Avant cette date, la pension comparée au minimum comprend la surcote (circulaire
+Cnav 2018/4, premier exemple).
+
+```catala
+champ d'application MinimumContributif:
+  étiquette surcote_comprise
+  définition pension_comparée égal à pension + surcote
+
+  exception surcote_comprise
+  définition pension_comparée
+    sous condition date_effet >= |2009-04-01|
+    conséquence égal à pension
+```
+
+## Le plafond de toutes les pensions, depuis le 1er janvier 2012
+
+### Article L. 173-2 | LEGIARTI000036391874
+
+« […] ce minimum de pension lui est versé sous réserve que le montant mensuel
+total de ses pensions personnelles de retraite attribuées au titre d'un ou
+plusieurs régimes légaux ou rendus légalement obligatoires, de base et
+complémentaires, français et étrangers, ainsi que des régimes des organisations
+internationales, portées le cas échéant au minimum de pension, n'excède pas un
+montant fixé par décret. En cas de dépassement de ce montant, la majoration
+résultant de l'article L. 351-10 est réduite à due concurrence du dépassement. »
+
+### Article R. 173-7 | LEGIARTI000023719554
+
+« […] il n'est pas tenu compte des majorations de pensions lorsqu'elles sont
+attribuées au titre des périodes d'assurance validées […] après l'âge mentionné au
+premier alinéa de l'article L. 351-1 et au-delà de la durée d'assurance maximale
+[…] » : la surcote ne compte pas dans le total ; les majorations pour enfants et
+pour handicap y comptent.
+
+```catala
+champ d'application MinimumContributif:
+  étiquette sans_enfants
+  définition taux_majoration_enfants égal à 0%
+
+  exception sans_enfants
+  définition taux_majoration_enfants
+    sous condition trois_enfants
+    conséquence égal à 10%
+
+  ## Par mois, surcote et majoration pour handicap comprises.
+  définition pension_sans_minimum égal à
+    au_mois de (pension + surcote + majoration_handicap)
+
+  définition complément_mensuel
+    état avant_plafond
+    égal à au_mois de complément_annuel
+
+  définition majoration_enfants
+    état avant_plafond
+    égal à
+      fraction de
+        (pension_sans_minimum + (complément_mensuel état avant_plafond)),
+        taux_majoration_enfants
+
+  définition total_mensuel égal à
+    pension_sans_minimum - (au_mois de surcote)
+    + (complément_mensuel état avant_plafond)
+    + (majoration_enfants état avant_plafond)
+    + autres_pensions
+
+  étiquette sans_plafond
+  définition dépassement égal à 0€
+
+  exception sans_plafond
+  définition dépassement
+    sous condition date_effet >= |2012-01-01|
+    conséquence égal à
+      Argent.en_excès de
+        total_mensuel, (Baremes.plafond_au de date_effet)
+```
+
+### Article D. 173-21-5 | LEGIARTI000034624410
+
+« Lorsque l'assuré est susceptible de bénéficier du minimum de pension prévu à
+l'article L. 351-10 dans plusieurs régimes, chaque régime concerné impute le
+dépassement […] sur la majoration résultant de l'article L. 351-10 dont il est
+redevable, à due concurrence du rapport […] entre le montant de cette majoration
+et le total des majorations dues par les régimes en cause. »
+
+La Cnav arrondit ce rapport à la quatrième décimale. Et comme la majoration pour
+enfants suit le minimum réduit, elle ne retranche du minimum que le dépassement
+divisé par 1,10, de sorte que le total servi égale le plafond (circulaire Cnav
+2022/26, § 3.1, exemple).
+
+```catala
+champ d'application MinimumContributif:
+  étiquette dû_en_entier
+  définition complément_mensuel
+    état servi
+    égal à complément_mensuel
+
+  exception dû_en_entier
+  définition complément_mensuel
+    état servi
+    sous condition
+      dépassement > 0€ et complément_mensuel > 0€
+    conséquence égal à
+      soit rapport égal à
+        Décimal.arrondi_à_la_décimale de
+          (complément_mensuel
+            / (complément_mensuel
+              + compléments_des_autres_régimes)),
+          4
+      dans
+      soit à_retrancher égal à
+        fraction de dépassement, (1,0 / (1,0 + taux_majoration_enfants))
+      dans
+      Argent.en_excès de
+        complément_mensuel,
+        (fraction de à_retrancher, rapport)
+```
+
+## La pension servie
+
+### Article L. 351-10, deuxième et troisième alinéas | LEGIARTI000048697787
+
+« La majoration de pension versée au titre de la retraite anticipée des
+travailleurs handicapés, la majoration pour enfants, […] s'ajoutent à ce montant
+minimum. La majoration de pension prévue à l'article L. 351-1-2 [la surcote]
+s'ajoute également à ce montant minimum […]. »
+
+La majoration pour enfants est de 10 % de la pension portée au minimum, surcote
+et majoration pour handicap comprises (circulaire Cnav 2022/26, § 3).
+
+```catala
+champ d'application MinimumContributif:
+  définition majoration_enfants
+    état servie
+    égal à
+      fraction de
+        (pension_sans_minimum + (complément_mensuel état servi)),
+        taux_majoration_enfants
+
+  définition pension_mensuelle égal à
+    pension_sans_minimum
+    + (complément_mensuel état servi)
+    + (majoration_enfants état servie)
+```
