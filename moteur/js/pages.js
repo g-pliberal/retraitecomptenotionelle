@@ -8416,6 +8416,13 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
         ?? `de ${avantage.libelle.charAt(0).toLowerCase()}${avantage.libelle.slice(1)}`);
     return noms.length > 0 ? [...new Set(noms)].join(" et ") : "de minimum contributif";
   };
+  // La réversion reprend ce que la décote du départ retirait de la pension
+  // (complémentaires des indépendants, médecins partis avant 2017), et relève
+  // la majoration du médecin parti depuis, trop faible pour son texte.
+  const reprise = (regime) => ((comparaison.actuel.pensions_par_regime
+    .find((pension) => pension.regime === regime)?.abattement_des_points ?? 0.0) >= 1
+    ? "que la réversion y ajoute, la caisse y comptant une majoration minimale"
+    : "que la décote en retirait, que la réversion reprend");
   const lignes = reversion.regimes.map((ligne) => [
     nomRegime(ligne.regime),
     g.euros(mensuel(ligne.base, ligne.regime)) + (ligne.minimum_contributif > 0
@@ -8428,7 +8435,7 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
         + "que la réversion reprend)</span>"
       : "") + (ligne.abattement_repris > 0
       ? ` <span class="discret">(et ${g.euros(mensuel(ligne.abattement_repris,
-        ligne.regime))} que la décote en retirait, que la réversion reprend)</span>`
+        ligne.regime))} ${reprise(ligne.regime)})</span>`
       : ""),
     ligne.fiche === null ? "—" : g.pourcentage(ligne.taux, false, 0),
     ligne.motif === "servie" ? g.euros(reverse(ligne.montant, ligne)) + dont(ligne)

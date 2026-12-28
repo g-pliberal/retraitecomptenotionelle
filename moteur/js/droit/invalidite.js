@@ -91,11 +91,14 @@ export function incapaciteReconnue(carriere, version, cle) {
  * travaillé depuis : la pension « est supprimé[e] ou suspendu[e] en cas de reprise d'une
  * activité professionnelle » (code de la sécurité sociale, R. 723-55, puis R. 723-56 et
  * R. 653-22, pour l'avocat). La ligne de l'année où elle commence couvre l'année entière :
- * elle ne dit cette reprise que si elle mène au départ.
+ * elle ne dit cette reprise que si elle mène au départ. `professions`, les seules
+ * affiliations dont la reprise l'arrête : « toute profession de santé », pour le médecin
+ * (règlement du régime invalidité-décès de la CARMF, article 2) ; `null`, toutes.
  */
-export function invalideDuRegime(moteur, regime, carriere) {
+export function invalideDuRegime(moteur, regime, carriere, professions = null) {
   const pension = carriere.pensionDInvalidite;
-  const travaille = (ligne) => ligneCotisee(moteur, carriere, ligne)
+  const travaille = (ligne) => (professions === null || professions.includes(ligne.affiliation))
+    && ligneCotisee(moteur, carriere, ligne)
     && carriere.tranchesDeLaLigne(ligne).map(finDeLaTranche).some((fin) => (
       ligne.annee > pension.debut.annee
       || (fin.rang > pension.debut.rang && fin.rang >= carriere.dateLiquidation.rang)));

@@ -916,6 +916,30 @@ champs_periode:
       l'inapte reçoit le coefficient de son âge.
     defaut: null
 
+  invalide_sans_coefficient:
+    description: >-
+      Régimes en points : l'affilié que la caisse pensionne pour invalidité est
+      servi comme l'inapte, dès l'âge de `age_sans_coefficient_de_l_inapte` —
+      « Le médecin bénéficiant de l'allocation d'invalidité prévue par les
+      statuts du régime invalidité-décès est admis au bénéfice de la retraite à
+      partir de l'âge prévu à l'article L. 161-17-2 » (CARMF, article 31 de la
+      complémentaire). La valeur est la liste des affiliations dont la reprise
+      arrête l'allocation — « toute profession de santé » (règlement du régime
+      invalidité-décès, article 2) —, qui lui fait perdre ce titre. `null` :
+      l'invalide reçoit le coefficient de son âge s'il n'est pas reconnu inapte.
+    defaut: null
+
+  majoration_des_dispenses:
+    description: >-
+      Régimes en points : la majoration, en part de la pension, de ceux que la
+      section sert sans coefficient (`age_sans_coefficient_de_l_inapte`,
+      `invalide_sans_coefficient`, `categories_sans_coefficient`), à la place de
+      celle de leur âge quand elle est plus forte — « il est fait application
+      d'un coefficient de majoration de 13 % » (CARMF, article 15 de la
+      complémentaire et 12 de l'ASV, depuis le 1er janvier 2017). `null` : celle
+      de leur âge.
+    defaut: null
+
   minoration_a_la_duree_du_taux_plein:
     description: >-
       Régimes en points : `true` quand la minoration et la majoration lisent la

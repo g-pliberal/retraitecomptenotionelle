@@ -306,6 +306,28 @@ export class ReversionRegime {
   }
 }
 
+/**
+ * Ce que le coefficient de la pension du défunt retirait de `base`, et que la
+ * réversion reprend (`sans_abattement`) : sa minoration, « pas minorée par le
+ * coefficient » de l'anticipation ; et, pour qui a pris cette pension-là depuis
+ * `majoration_minimale_depuis`, ce qui manque à sa majoration pour atteindre
+ * `majoration_minimale_du_defunt`, à laquelle « ce coefficient est porté » (CARMF).
+ * `abattement` dit ce coefficient et la date d'effet, `null` si la pension est
+ * partie avec la première, au jour `depart` ; il manque au défunt mort avant tout
+ * départ. La pension que son `deces` devance n'a pas de majoration à relever ;
+ * supposé (`null`), il suit le départ, et les trouve toutes prises.
+ */
+function repriseDuCoefficient(parametres, depart, deces, base, abattement = null) {
+  if (abattement === null || !parametres.sans_abattement) return 0.0;
+  const effet = abattement.effet ?? depart;
+  const depuis = parametres.majoration_minimale_depuis ?? null;
+  const prise = deces === null || effet <= deces;
+  const plancher = depuis !== null && effet >= String(depuis) && prise
+    ? 1.0 + Number(parametres.majoration_minimale_du_defunt) : 1.0;
+  return abattement.coefficient < plancher
+    ? base * plancher / abattement.coefficient - base : 0.0;
+}
+
 /** Ce que la liquidation d'une réversion écrit : régime par régime. */
 export class Reversion {
   constructor({ personne, defunt, deces, annee, ressources, ressources_presumees, regimes,
@@ -2236,9 +2258,9 @@ function periodeSuivante(moteur, periodicite, carriere, deces, annee, montant) {
  * au lieu de `majorations`. `pensionsAuDepart` donne, régime par régime, la
  * pension du défunt à son départ, en euros de sa date d'effet : la réversion
  * des gérants de débits de tabac en relit les points. `abattements` donne,
- * régime par régime, le coefficient d'abattement de sa pension : la réversion
- * des complémentaires des indépendants se calcule sans lui
- * (`sans_abattement`). Voir `reversion` du Python.
+ * régime par régime, le coefficient de sa pension et sa date d'effet, que la
+ * réversion des complémentaires des indépendants et celle des médecins
+ * reprennent (`repriseDuCoefficient`). Voir `reversion` du Python.
  */
 export function reversion(moteur, pensions, carriere, annee, decesSuppose = null,
   enCapital = new Set(), majorations = null, durees = null, minima = null,
@@ -2453,12 +2475,18 @@ export function reversion(moteur, pensions, carriere, annee, decesSuppose = null
     // La durée du mariage au décès que la version demande, sauf enfant issu du
     // mariage (`mariage_minimum_annees` : la CARCDSF et la CAVAMAC, deux ans).
     const servie = mariageDure(conjoint, deces, enfants, parametres.mariage_minimum_annees);
+    // Ce que le coefficient de la pension du défunt en retirait, que la
+    // réversion reprend, et sa majoration pour enfants avec elle.
+    const repris = servie
+      ? repriseDuCoefficient(parametres, depart, carriere.deces, base, abattements?.[regime])
+      : 0.0;
     const majoration = servie ? Number(parametres.majoration_reversible ?? 0.0)
-      * ((reversibles ?? {})[regime] ?? 0.0) * part : 0.0;
+      * ((reversibles ?? {})[regime] ?? 0.0) * (repris > 0.0 ? 1.0 + repris / base : 1.0)
+      * part : 0.0;
     lignes.set(regime, jusquAuRemariage(ligne(regime, base,
-      servie ? taux * base * part + majoration : 0.0, servie ? "servie" : "mariage",
-      fiche, version, taux, dateEffet, fiabilite, majoration).avec({ part }),
-    parametres, conjoint));
+      servie ? taux * (base + repris) * part + majoration : 0.0, servie ? "servie" : "mariage",
+      fiche, version, taux, dateEffet, fiabilite, majoration)
+      .avec({ part, abattement_repris: repris }), parametres, conjoint));
   }
 
   // Le plafond de ressources est un : les réversions des régimes alignés se
@@ -2795,8 +2823,8 @@ export function reversion(moteur, pensions, carriere, annee, decesSuppose = null
     const part = partDuSurvivant(carriere, conjoint, deces, admis);
     // « Sans qu'il soit tenu compte de l'abattement pratiqué sur la pension de
     // l'assuré » (règlement du RCI, article 20).
-    const repris = version.parametres.sans_abattement
-      ? base / (abattements?.[regime] ?? 1.0) - base : 0.0;
+    const repris = repriseDuCoefficient(version.parametres, depart, carriere.deces, base,
+      abattements?.[regime]);
     if ((version.parametres.ressources ?? null) === null) {
       const taux = Number(version.parametres.taux);
       lignes.set(regime, ligne(regime, base, taux * (base + repris) * part, "servie",

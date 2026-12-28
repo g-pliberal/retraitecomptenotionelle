@@ -12,6 +12,7 @@ moteurs, eux, sont comparés par les témoins ``reversion_*`` des simulations.
 
 from __future__ import annotations
 
+import re
 import shutil
 from datetime import date
 from pathlib import Path
@@ -2499,6 +2500,97 @@ def test_la_majoration_pour_trois_enfants_suit_la_reversion_de_la_carmf(simulate
     ligne, = reversion(simulateur.scenario_actuel, [(regime, base, HAUTE)], carriere, 2026,
                        majorations={regime: base * 0.10}).regimes
     assert round(ligne.montant, 2) == round(taux * base * 1.10, 2)
+
+
+@pytest.mark.parametrize("naissance, age, titre, coefficient, reverse", [
+    # Le 1er juin 2014, à soixante-deux ans : 15 % de minoration, que la veuve ne porte pas.
+    ("1952-05-10", "62", {}, 0.85, 1.0),
+    # Le 1er juin 2016, à soixante-cinq ans : rien à reprendre, ni rien à porter à 15 %.
+    ("1951-05-10", "65", {}, 1.0, 1.0),
+    # Le 1er juin 2020, à soixante-trois ans : trois trimestres civils après le 1er juillet
+    # 2019, 3,75 %, portés à 15 %.
+    ("1957-05-10", "63", {}, 1.0375, 1.15),
+    # Le 1er juin 2018, à soixante-deux ans : aucune majoration, portée à 15 %.
+    ("1956-05-10", "62", {}, 1.0, 1.15),
+    # Inapte, ses 13 % n'atteignent pas non plus les 15 %.
+    ("1956-05-10", "62", {"inaptitude": "oui"}, 1.13, 1.15),
+    # Le 1er juin 2023, à soixante-six ans : plus de 15 %, que la réversion garde.
+    ("1957-05-10", "66", {}, 1.1725, 1.1725),
+])
+@pytest.mark.parametrize("enfants", ["0", "3"])
+def test_la_reversion_du_medecin_ne_porte_pas_la_minoration_de_son_depart(
+        saisies, naissance, age, titre, coefficient, reverse, enfants):
+    """« L'allocation du conjoint survivant d'un médecin retraité n'est pas minorée par le
+    coefficient qui a pu être appliqué à la retraite du médecin ayant liquidé ses droits par
+    anticipation avant le 1 er janvier 2017 […]. Lorsque le coefficient de majoration dont a
+    bénéficié le médecin ayant liquidé ses droits à partir du 1 er janvier 2017 […] est
+    inférieur à 15 %, ce coefficient est porté à 15 % pour le calcul de la pension de
+    réversion. » (règlement de la complémentaire, article 16, et règlement des prestations
+    complémentaires, article 6, JORFARTI000054435859.) La majoration de 10 % du survivant de
+    trois enfants suit sa pension, ainsi reprise (articles 23 et 8)."""
+    comparaison = saisies.simuler({
+        "naissance": naissance, "liquidation": age, "statut": "medecin_liberal", "debut": "30",
+        "salaire": "2", "enfants": enfants, "conjoint": "1955", "mariage": "1985-06",
+        "deces": "2026-09-10", **titre})
+    pensions = {p.regime: p for p in comparaison.actuel.pensions_par_regime}
+    lignes = {l["regime"]: l for l in comparaison.dictionnaire()["reversion"]["regimes"]}
+    for regime, taux in (("carmf_complementaire", 0.60), ("asv_conventionnes", 0.50)):
+        servi = re.search(r"coefficient (?:d'anticipation|de majoration) ([0-9.]+)",
+                          pensions[regime].detail)
+        assert float(servi[1] if servi else 1.0) == pytest.approx(coefficient), regime
+        ligne = lignes[regime]
+        attendu = taux * ligne["base"] / coefficient * reverse
+        assert ligne["montant"] == pytest.approx(
+            attendu * (1.10 if enfants == "3" else 1.0)), regime
+        assert ligne.get("abattement_repris", 0.0) == pytest.approx(
+            ligne["base"] / coefficient * reverse - ligne["base"]), regime
+
+
+@pytest.mark.parametrize("naissance, statut, debut, medecin, age, effet, reverse", [
+    # La pension militaire dès mars 1995, celles du médecin le 1er avril 2017 : ses droits
+    # sont liquidés « à partir du 1 er janvier 2017 ».
+    ("1955-03-15", "militaire", "20", "40", "60", "2017-04-01", 1.15),
+    # La pension de l'hôpital en 2022, celles du médecin attendues en 2028, après sa mort :
+    # « d'un médecin non retraité » (article 17), qui n'a de majoration à porter à 15 %.
+    ("1965-03-15", "fonctionnaire_hospitalier_actif", "22", "45", "57", "2028-01-01", None),
+])
+def test_la_reversion_du_medecin_lit_la_date_de_sa_propre_pension(
+        saisies, naissance, statut, debut, medecin, age, effet, reverse):
+    """Les pensions parties à des dates différentes : le minimum de 15 % est celui du médecin
+    qui a liquidé ses droits de médecin depuis 2017, quand que soit partie la première de ses
+    autres pensions, et non de celui qui meurt avant (relecture du 28 décembre 2026)."""
+    comparaison = saisies.simuler({
+        "naissance": naissance, "statut": statut, "debut": debut, "salaire": "2",
+        "metier2_statut": "medecin_liberal", "metier2_debut": medecin, "liquidation": age,
+        "conjoint": "1955", "mariage": "1985-06", "deces": "2026-09-10"})
+    pensions = {p.regime: p for p in comparaison.actuel.pensions_par_regime}
+    lignes = {l["regime"]: l for l in comparaison.dictionnaire()["reversion"]["regimes"]}
+    for regime, taux in (("carmf_complementaire", 0.60), ("asv_conventionnes", 0.50)):
+        assert pensions[regime].date_effet == effet, regime
+        coefficient = pensions[regime].abattement_des_points
+        ligne = lignes[regime]
+        assert ligne["montant"] == pytest.approx(
+            taux * ligne["base"] * (reverse / coefficient if reverse else 1.0)), regime
+
+
+def test_la_reversion_d_un_deces_suppose_compte_la_majoration_minimale_du_medecin(saisies):
+    """Sans décès déclaré, il est supposé « juste après le départ », et « la pension est celle
+    que la page calcule » (présomption `deces_apres_le_depart`) : partie un mois après l'ASV,
+    au trimestre civil, la complémentaire porte aussi ses 15 % (relecture du 28 décembre
+    2026)."""
+    comparaison = saisies.simuler({
+        "naissance": "1964-04-15", "statut": "medecin_liberal", "debut": "30", "salaire": "2",
+        "liquidation": "2027-03", "conjoint": "1964", "mariage": "1990-06"})
+    pensions = {p.regime: p for p in comparaison.actuel.pensions_par_regime}
+    lignes = {l["regime"]: l for l in comparaison.dictionnaire()["reversion"]["regimes"]}
+    assert pensions["carmf_complementaire"].date_effet == "2027-04-01"
+    # Soixante-deux ans le 15 avril 2026 : du 1er juillet, trois trimestres jusqu'au 1er avril
+    # 2027, deux jusqu'au 1er mars.
+    for regime, taux, coefficient in (("carmf_complementaire", 0.60, 1.0375),
+                                      ("asv_conventionnes", 0.50, 1.025)):
+        assert pensions[regime].abattement_des_points == pytest.approx(coefficient), regime
+        assert lignes[regime]["montant"] == pytest.approx(
+            taux * lignes[regime]["base"] / coefficient * 1.15), regime
 
 
 # -- la caisse de retraites des membres du CESE ---------------------------------------
@@ -5184,6 +5276,26 @@ def test_la_page_dit_le_minimum_contributif_que_la_reversion_ne_compte_pas():
                                   "conjoint": "1962", "deces": "2024-05",
                                   "unite_revenu": "moyen", "salaire": "0.3"})
     assert "de minimum contributif, que la réversion ne compte pas" in page
+
+
+@pytest.mark.parametrize("naissance, liquidation, dit, tait", [
+    ("1952-05-10", "62", "que la décote en retirait, que la réversion reprend",
+     "la caisse y comptant une majoration minimale"),
+    ("1957-05-10", "63",
+     "que la réversion y ajoute, la caisse y comptant une majoration minimale",
+     "que la décote en retirait"),
+])
+def test_la_page_dit_ce_que_la_reversion_du_medecin_reprend_de_son_coefficient(
+        naissance, liquidation, dit, tait):
+    """Parti avant 2017, sa minoration ; depuis, ce qui manque à sa majoration : la
+    pension de la ligne, multipliée par le taux, ne ferait pas le montant sans elle."""
+    from retraite_notionnelle.web.site import rendre
+
+    _, page = rendre("/simuler", {
+        "naissance": naissance, "liquidation": liquidation, "statut": "medecin_liberal",
+        "debut": "30", "conjoint": "1955", "mariage": "1985-06", "deces": "2026-09-10"})
+    assert page.count(dit) == 2, "la complémentaire et l'ASV"
+    assert tait not in page
 
 
 def test_la_page_dit_le_menage_du_conjoint():

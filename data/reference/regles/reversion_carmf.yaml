@@ -81,7 +81,13 @@ versions:
       la durée respective de chaque mariage. » (article 12) ; « Le remariage du conjoint
       survivant, ou de l'ex-conjoint divorcé, entraîne la perte du droit à la pension
       de réversion. » (article 13) ; « Le conjoint survivant du médecin retraité a droit
-      à une retraite égale à 60 % de la retraite complémentaire versée au médecin. »
+      à une retraite égale à 60 % de la retraite complémentaire versée au médecin. «
+      L'allocation du conjoint survivant d'un médecin retraité n'est pas minorée par le
+      coefficient qui a pu être appliqué à la retraite du médecin ayant liquidé ses droits
+      par anticipation avant le 1 er janvier 2017 au titre de l'article 2. « Lorsque le
+      coefficient de majoration dont a bénéficié le médecin ayant liquidé ses droits à
+      partir du 1 er janvier 2017 en vertu du troisième alinéa de l'article 2 est inférieur
+      à 15 %, ce coefficient est porté à 15 % pour le calcul de la pension de réversion. »
       (article 16) ; « Le conjoint survivant d'un médecin non retraité bénéficie d'une
       retraite égale à 60 % de celle à laquelle aurait eu droit le médecin » (article
       17) ; « Le montant total de la pension est majoré de 10 % au profit des
@@ -92,7 +98,9 @@ versions:
   contenu:
     droit: >-
       60 % de la retraite complémentaire versée au médecin, ou de celle à laquelle il
-      aurait eu droit ; la majoration de 10 % pour trois enfants s'y applique
+      aurait eu droit, sans la minoration du médecin parti avant 2017, et sa majoration
+      portée à 15 % au moins s'il est parti depuis ; la majoration de 10 % pour trois
+      enfants s'y applique
     beneficiaire: >-
       le conjoint survivant, et le précédent conjoint divorcé non remarié ; entre
       plusieurs, un partage au prorata de la durée de chaque mariage
@@ -106,6 +114,9 @@ versions:
       ex_conjoints: non_remaries
       perte_au_remariage: [mariage]
       majoration_reversible: 0.60
+      sans_abattement: true
+      majoration_minimale_du_defunt: 0.15
+      majoration_minimale_depuis: "2017-01-01"
       fiabilite: haute
   exemples: aucun trouvé
 approximations:
@@ -128,12 +139,30 @@ approximations:
     réalisation de toutes les conditions », que le modèle ne lit pas pour le survivant
     qui atteint 62 ans après le décès : il suit le guide de la caisse, au mois
   effet: un mois de réversion au plus pour le cotisant ; non mesuré
-- ecart: >-
-    le modèle reverse 60 % de la pension servie au médecin ; le texte ne minore pas la
-    réversion du coefficient de la retraite anticipée liquidée avant 2017, et porte à
-    15 % le coefficient de majoration inférieur du médecin parti depuis 2017 (article
-    16)
-  effet: non mesuré
+- version: [reglement_de_2026]
+  textes: >-
+    article 16, troisième alinéa : « le coefficient de majoration dont a bénéficié le
+    médecin ayant liquidé ses droits à partir du 1 er janvier 2017 en vertu du troisième
+    alinéa de l'article 2 » ; article 2, cinquième alinéa, et article 4 : les 13 % du
+    médecin inapte, ancien combattant ou invalide
+  ecart: >-
+    Le texte ne nomme que le coefficient de l'âge. Le modèle porte aussi à 15 % les 13 %
+    des dispensés, dont la réversion, sans cela, passerait sous celle du médecin valide
+    parti le même jour ; et il tient pour nul, donc porté à 15 %, le coefficient de qui
+    part à 62 ans sans majoration. Pour le médecin mort avant sa retraite, il ne porte ni
+    minoration ni majoration : l'article 17 ne dit pas laquelle il « aurait eu ». Celui qui
+    meurt après une autre pension et avant sa retraite de médecin la laisse, au contraire,
+    avec la majoration du départ qu'il avait déclaré, mais sans le minimum de 15 %.
+  effet: >-
+    si le texte s'entend du seul coefficient de l'âge, 153,01 € par an de trop pour le
+    conjoint d'un inapte (8 797,89 au lieu de 8 644,88 €) ; si l'absence de majoration n'est
+    pas un coefficient inférieur à 15 %, 1 147,55 € de trop pour celui d'un médecin valide
+    parti à 62 ans (8 797,89 au lieu de 7 650,34 €) ; si la majoration du départ déclaré ne
+    compte pas, 1 014,73 € de trop pour celui d'un médecin né le 15 mars 1962, parti le 1er
+    septembre 2026 et mort avant le 1er octobre, où sa complémentaire commençait (9 132,57 au
+    lieu de 8 117,84 €). Essai du 28 décembre 2026, requête du formulaire : médecin né le 10
+    mai 1956, sauf mention, entré à 30 ans, toujours à deux salaires moyens, parti à 62 ans,
+    mort le 10 septembre 2026.
 - ecart: >-
     tout enfant déclaré lève la condition de deux ans de mariage, quand le texte demande
     un enfant « né de l'union » ; le décès par fait subit ou imprévisible, que le
@@ -169,7 +198,7 @@ presomptions:
     la réversion que la page montre sans décès déclaré, pour un décès supposé juste
     après le départ, ou cette année pour qui est déjà parti
 sources:
-  lu_le: 2026-11-22
+  lu_le: 2026-12-28
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
@@ -179,6 +208,14 @@ sources:
     Les statuts d'avant 2026, pour les décès d'avant le 18 juillet 2026 : le passage de
     60 à 62 ans, le taux, que la caisse publie et que le Journal officiel ne porte pas.
   lectures:
+  - type: autre
+    reference: >-
+      CARMF, rapport du directeur pour 2016, p. 106 : « L'allocation du conjoint survivant
+      d'un médecin retraité n'est pas minorée par le coefficient ayant pu être appliqué au
+      médecin qui a liquidé ses droits par anticipation avant le 1er janvier 2017. », la
+      règle des statuts d'alors, que le règlement de 2026 reprend
+    date: 2026-12-28
+    url: https://www.carmf.fr/doc/documents/rapport/rapport-du-directeur-2016.pdf
   - type: jorf
     reference: >-
       index JORF du dépôt, à jour au 16 novembre 2026 : arrêté du 10 juillet 2026,
@@ -208,10 +245,11 @@ sources:
 code:
   javascript: >-
     moteur/js/droit/reversion.js : reversion, mariageDure, partDuSurvivant,
-    admisAilleurs ; moteur/js/regimes.js : Reversions
+    admisAilleurs, repriseDuCoefficient ; moteur/js/regimes.js : Reversions
   parametres: >-
     contenu.parametres de chaque version : portee, fiabilite, taux, age_minimum,
-    mariage_minimum_annees, ex_conjoints, perte_au_remariage, majoration_reversible
+    mariage_minimum_annees, ex_conjoints, perte_au_remariage, majoration_reversible,
+    sans_abattement, majoration_minimale_du_defunt, majoration_minimale_depuis
   tests: tests/test_reversion.py
 historique:
 - >-
@@ -223,3 +261,8 @@ effet: >-
   Tout conjoint, ou conjoint divorcé non remarié, d'un médecin qui décède depuis le
   18 juillet 2026. Veuve née le 15 mars 1960, médecin mort le 15 novembre 2026 avec
   9 600 € par an de complémentaire : 5 760 € par an au lieu de rien.
+  Corrigée le 28 décembre 2026 (action 193) : jusque-là, la réversion reprenait 60 % de
+  la pension servie, minoration du médecin comprise. Conjoint d'un médecin entré à 30
+  ans, toujours au double du salaire moyen, mort le 10 septembre 2026 : né le 10 mai 1952
+  et parti à 62 ans en 2014, 7 820,04 € par an au lieu de 6 647,04 ; né le 10 mai 1957 et
+  parti à 63 ans en 2020, 9 017,10 € au lieu de 8 134,99.

@@ -130,7 +130,10 @@ class PensionRegime:
     #: Le coefficient d'abattement qu'une pension de complémentaire
     #: d'indépendant a reçu, que sa réversion retire : « calculée sans qu'il
     #: soit tenu compte de l'abattement pratiqué sur la pension de l'assuré »
-    #: (règlement du RCI, article 20). ``None`` : aucun.
+    #: (règlement du RCI, article 20) ; ou le coefficient, minoration comme
+    #: majoration, de la complémentaire et de l'ASV d'un médecin, que sa
+    #: réversion relève (règlements de la CARMF de 2026, articles 16 et 6).
+    #: ``None`` : aucun.
     abattement_des_points: float | None = None
 
 
@@ -835,8 +838,9 @@ class ReversionRegime:
     #: ailleurs, et sans orphelin.
     orphelins: tuple[tuple[str, float], ...] = ()
     #: Ce que l'abattement des complémentaires des indépendants avait retiré de
-    #: ``base``, que leur réversion reprend (règlement du RCI, article 20) ;
-    #: 0 sans lui.
+    #: ``base``, que leur réversion reprend (règlement du RCI, article 20) ; ou,
+    #: au médecin, sa minoration d'avant 2017 et ce qui manque à sa majoration
+    #: depuis ; 0 sans eux.
     abattement_repris: float = 0.0
 
     def donnees(self) -> dict:

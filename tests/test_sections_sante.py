@@ -844,28 +844,30 @@ def test_chaque_version_de_la_cavp_est_portee_par_le_modele(simulateur):
                                CAVP_HORS_DU_MODELE, 1949)
 
 
-@pytest.mark.parametrize("regime,fiche,date_qui_decide", [
-    ("carmf_complementaire", "carmf_asv_minoration_enfants", "liquidation.date_effet"),
-    ("asv_conventionnes", "carmf_asv_minoration_enfants", "liquidation.date_effet"),
-    ("asv_conventionnes", "asv_medecins_ajustement", "revenu.annee"),
+@pytest.mark.parametrize("regime,fiche,date_qui_decide,depuis", [
+    ("carmf_complementaire", "carmf_asv_minoration_enfants", "liquidation.date_effet", 1949),
+    ("asv_conventionnes", "carmf_asv_minoration_enfants", "liquidation.date_effet", 1972),
+    ("asv_conventionnes", "asv_medecins_ajustement", "revenu.annee", 1949),
 ])
 def test_chaque_version_de_la_carmf_est_portee_par_le_modele(
-        simulateur, regime, fiche, date_qui_decide):
+        simulateur, regime, fiche, date_qui_decide, depuis):
     """Lue au droit le 6 novembre 2026 (action 130) : l'article 15 des statuts
     du régime complémentaire et l'article 12 de ceux de l'ASV, récrits par les
-    arrêtés des 30 novembre et 1er décembre 2016, puis par celui du 22 mars
-    2017 ; le règlement de 2026, I, articles 2, 23 et 24, et III, articles 2
-    et 8 ; le décret n° 2011-1644, articles 1er à 3 et 9. Avant 2017, des
-    statuts que le Journal officiel ne publie pas. Chaque premier du mois de
-    1949 à 2040, la période qui liquide une pension prenant effet ce jour — ou
-    celle de l'année du revenu — porte les paramètres que chaque version lit.
+    arrêtés des 30 novembre et 1er décembre 2016, puis par ceux du 22 mars
+    2017 et du 21 février 2024 ; le règlement de 2026, I, articles 2, 23 et
+    24, et III, articles 2 et 8 ; le décret n° 2011-1644, articles 1er à 3 et
+    9. Avant 2017, des statuts que le Journal officiel ne publie pas, et la
+    règle que la caisse en donne en 2008 et en 2015. Chaque premier du mois de
+    1949 à 2040, ou de 1972 à l'ASV, qui naît cette année-là, la période qui
+    liquide une pension prenant effet ce jour — ou celle de l'année du revenu —
+    porte les paramètres que chaque version lit.
     L'écart que ces paramètres ne disent pas — le revenu de l'avant-dernière
     année — est déclaré dans la fiche ; l'âge légal de janvier à mars 2017,
     corrigé le 14 novembre 2026, a son paramètre et ses essais
     (`CARMF_AU_TEXTE_DE_JANVIER_A_MARS_2017`), comme la date d'effet au
     trimestre civil de la complémentaire, corrigée le même jour
     (`tests/test_sections_liberales.py`)."""
-    _chaque_version_est_portee(simulateur, regime, fiche, date_qui_decide, set(), 1949)
+    _chaque_version_est_portee(simulateur, regime, fiche, date_qui_decide, set(), depuis)
 
 
 #: Ce que l'article 15 des statuts du régime complémentaire de la CARMF et
@@ -1165,7 +1167,8 @@ def _chaque_version_est_portee(simulateur, regime, fiche, date_qui_decide, hors_
     versions = carte.fiches()[fiche].get("versions") or []
     assert versions
     for version in versions:
-        lus = (version.get("contenu") or {}).get("parametres") or {}
+        lus = {cle: tuple(valeur) if isinstance(valeur, list) else valeur
+               for cle, valeur in ((version.get("contenu") or {}).get("parametres") or {}).items()}
         debut, fin = version["bornes"][date_qui_decide]
         jour = max(debut or date(depuis, 1, 1), date(depuis, 1, 1))
         while jour < (fin or date(2041, 1, 1)):

@@ -223,12 +223,6 @@ A_L_ANNEE_D_EFFET = {
         "ans », dès sa publication le 1er novembre 2006, sans disposition "
         "transitoire ; la fiche coupe au 1er janvier 2007 (lu le 14 octobre "
         "2026)")),
-    ("asv_conventionnes", "duree"): (2003, 2017, (
-        "arrêté du 1er décembre 2016 (JORFARTI000033538061), article 12 des "
-        "statuts : la retraite en temps choisi, à taux plein à l'âge légal "
-        "« sans décote ni durée », pour les pensions de 2017 et après ; avant, "
-        "la durée du régime de base (lu le 14 octobre 2026), et sa bascule de "
-        "2003 (R. 351-45, ci-dessus)")),
     ("carpimko_complementaire", "age"): (2016, 2016, (
         "arrêté du 31 juillet 2015 (JORFARTI000031255547), article 12 quater des "
         "statuts : soixante ans pour les générations 1955 et antérieures, que la "
@@ -311,16 +305,6 @@ A_RELIRE: dict = {}
 #: trouvé ; la règle d'avant est une présomption, déclarée avec ce qu'on a
 #: cherché, et qui revient au propriétaire.
 PRESUMES = {
-    ("carmf_complementaire", "duree"): (2000, 2000, (
-        "générations 1930 à 1939 : la durée de la génération avant 2000, aucune "
-        "après. L'article 15 des statuts, lu dans leur seul état consolidé, sans "
-        "date d'origine, minore par l'âge seul ; la fiche le sert depuis 2000, "
-        "borne de période et non date d'un texte, et lit avant la décote du "
-        "régime de base. Statuts d'avant 2000 cherchés le 14 octobre 2026, sans "
-        "succès : ni LEGI ni JORF (résumés d'arrêtés seulement), ni le site de "
-        "la CARMF, dont la chronologie date de 1979 la retraite à soixante ans "
-        "« avec un coefficient d'abattement », indice d'une minoration par "
-        "l'âge dès cette date")),
     ("fonctionnaires_pacifique", "duree"): (2003, 2004, (
         "générations 1934 à 1936 : décret n° 54-48 du 4 janvier 1954, art. 11, lu, "
         "les services civils aux cinq sixièmes, 37,5 annuités au plus, gardé "

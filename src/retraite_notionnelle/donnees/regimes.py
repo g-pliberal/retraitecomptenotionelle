@@ -1039,6 +1039,21 @@ class PeriodeRegime:
     #: ``age_legal_par_generation`` : l'âge de L. 161-17-2 de sa génération
     #: (CARCDSF, statuts de 2011, article 19, I, a).
     age_sans_coefficient_de_l_inapte: float | str | None = None
+    #: L'INVALIDE DE LA CAISSE SERVI COMME L'INAPTE, dès le même âge : « Le
+    #: médecin bénéficiant de l'allocation d'invalidité prévue par les statuts
+    #: du régime invalidité-décès est admis au bénéfice de la retraite »
+    #: (CARMF, article 31 de la complémentaire). La valeur : les affiliations
+    #: dont la reprise arrête l'allocation, « toute profession de santé »
+    #: (règlement invalidité-décès, article 2). ``None`` : l'invalide reçoit
+    #: le coefficient de son âge s'il n'est pas reconnu inapte.
+    invalide_sans_coefficient: tuple[str, ...] | None = None
+    #: LA MAJORATION DE CEUX QUE LA SECTION SERT SANS COEFFICIENT — l'inapte
+    #: (``age_sans_coefficient_de_l_inapte``), l'invalide
+    #: (``invalide_sans_coefficient``), les ``categories_sans_coefficient`` —,
+    #: à la place de celle de leur âge quand elle est plus forte : « il est
+    #: fait application d'un coefficient de majoration de 13 % » (CARMF, depuis
+    #: 2017). ``None`` : celle de leur âge.
+    majoration_des_dispenses: float | None = None
     #: L'ASSURÉ HANDICAPÉ SERVI SANS COEFFICIENT, dans un régime en points,
     #: quand le départ anticipé des assurés handicapés (L. 351-1-3) ouvre la
     #: liquidation : « à partir de l'âge prévu à l'article L. 351-1-3 […],
@@ -2967,6 +2982,14 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         if p.get("age_sans_coefficient_de_l_inapte") in (
             None, "age_legal_par_generation")
         else float(p["age_sans_coefficient_de_l_inapte"])
+    ),
+    "invalide_sans_coefficient": lambda p, lieu: (
+        None if p.get("invalide_sans_coefficient") is None
+        else tuple(p["invalide_sans_coefficient"])
+    ),
+    "majoration_des_dispenses": lambda p, lieu: (
+        None if p.get("majoration_des_dispenses") is None
+        else float(p["majoration_des_dispenses"])
     ),
     "minoration_a_la_duree_du_taux_plein": lambda p, lieu: bool(
         p.get("minoration_a_la_duree_du_taux_plein", False)),

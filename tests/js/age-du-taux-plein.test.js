@@ -165,9 +165,11 @@ import * as ouvrir from "../../moteur/js/droit/ouvrir.js";
  * Avant l'ordonnance n° 82-270 (« entreront en vigueur le 1er avril 1983 »,
  * article 9), il n'y a pas de règle commune : la version de la fiche ne dit
  * rien, et le régime qui renvoie garde la valeur de sa période (note de
- * décision 0009, « Le fichier de régime garde son droit propre »), 67 ans à la
- * CARMF de 1980. Depuis, l'âge de l'assuré est celui de la version sous
- * laquelle il l'atteint : soixante-cinq ans pour un né en 1915, parti en 1984.
+ * décision 0009, « Le fichier de régime garde son droit propre ») : lue sur la
+ * complémentaire des conjoints du bâtiment, dont la période de 1980 est portée
+ * à soixante-trois ans, que la fiche ne donne jamais. Depuis, l'âge de l'assuré
+ * est celui de la version sous laquelle il l'atteint : soixante-cinq ans pour un
+ * né en 1915, parti en 1984.
  */
 test("une pension d'avant le 1er avril 1983 garde la valeur de la période du régime", () => {
   const contexte = new Contexte(paquet);
@@ -178,9 +180,11 @@ test("une pension d'avant le 1er avril 1983 garde la valeur de la période du r�
     jour_naissance: 10, affiliation: "salarie_prive_non_cadre", age_debut: 25,
     age_liquidation: age,
   });
-  const carmf = scenario.catalogue.obtenir("carmf_complementaire");
-  const avant = carmf.aLaDate("1980-01-01");
-  assert.ok(avant.age_taux_plein_par_generation);
-  assert.equal(ouvrir.ageTauxPlein(scenario, avant, carriere(65)), avant.age_taux_plein);
-  assert.equal(ouvrir.ageTauxPlein(scenario, carmf.aLaDate("1984-01-01"), carriere(69)), 65);
+  const conjoints = scenario.catalogue.obtenir("organic_conjoints_batiment");
+  const lue = conjoints.aLaDate("1980-01-01");
+  assert.ok(lue.age_taux_plein_par_generation);
+  const avant = Object.assign(Object.create(Object.getPrototypeOf(lue)), lue,
+    { age_taux_plein: 63 });
+  assert.equal(ouvrir.ageTauxPlein(scenario, avant, carriere(65)), 63);
+  assert.equal(ouvrir.ageTauxPlein(scenario, conjoints.aLaDate("1984-01-01"), carriere(69)), 65);
 });

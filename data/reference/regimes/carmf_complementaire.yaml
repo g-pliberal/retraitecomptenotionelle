@@ -36,12 +36,22 @@ liquidation:
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
     age_taux_plein: 65
-    age_taux_plein_par_generation: age_annulation_decote
-    duree_requise_trimestres: 172
-    duree_requise_par_generation: duree_requise_par_generation
+    duree_requise_trimestres: null
     taux_plein: 1.0
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
+    abattement_points: carmf_asv_minoration_enfants
+    age_sans_coefficient_de_l_inapte: age_legal_par_generation
+    invalide_sans_coefficient: &professions_de_sante
+      - medecin_liberal
+      - medecin_liberal_secteur_2
+      - chirurgien_dentiste_ou_sage_femme
+      - sage_femme
+      - pharmacien
+      - biologiste_liberal
+      - auxiliaire_medical
+      - aide_soignant
+    categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
@@ -69,12 +79,14 @@ liquidation:
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
     age_taux_plein: 65
-    age_taux_plein_par_generation: age_annulation_decote
-    duree_requise_trimestres: 172
-    duree_requise_par_generation: duree_requise_par_generation
+    duree_requise_trimestres: null
     taux_plein: 1.0
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
+    abattement_points: carmf_asv_minoration_enfants
+    age_sans_coefficient_de_l_inapte: age_legal_par_generation
+    invalide_sans_coefficient: *professions_de_sante
+    categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion, majoration_enfants]
     notes: >-
@@ -87,15 +99,14 @@ liquidation:
       10 % au profit des allocataires ayant eu au moins trois enfants ».
       `majoration_enfants` sur toutes les périodes depuis 1964 ; la fiche
       n'en portait aucune.
-      L'ÂGE SANS MINORATION AVANT LE 1ER AVRIL 1983 est de soixante-cinq ans
-      (`age_taux_plein`), l'âge où le régime de base des professions libérales
-      sert son allocation : « sans pouvoir être antérieure au
-      soixante-cinquième anniversaire [...] » (décret n° 49-456, article 2,
-      LEGIARTI000006764242, du 2 avril 1949 au 13 décembre 1984 ; soixante ans
-      pour l'inapte) ; depuis, la fiche `age_annulation_decote` le donne.
-      Soixante-sept ans, l'âge de la loi du 9 novembre 2010 que la ligne
-      portait jusqu'au 28 décembre 2026, ôtait jusqu'à 10 % à qui partait à
-      soixante-cinq ans sans la durée d'assurance (action 193).
+      LA MINORATION TIENT À L'ÂGE SEUL, avant 2000 comme après : « quelle que
+      soit la durée d'assurance », « Une minoration définitive de 5 % par
+      année d'anticipation avant 65 ans », que ne portent ni l'inapte, ni
+      l'ancien combattant, ni le grand invalide de guerre (CARMF, réunions de
+      mars 2008, diaporama du régime complémentaire, p. 11 ; fiche
+      `carmf_asv_minoration_enfants`). Jusqu'au 28 décembre 2026, la ligne
+      portait la règle du régime de base : la durée d'assurance annulait la
+      minoration, et rien n'en dispensait l'inapte (action 193).
   - du: 2000-01-01
     au: 2017-01-01
     age_ouverture: 62
@@ -106,6 +117,9 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     abattement_points: carmf_asv_minoration_enfants
+    age_sans_coefficient_de_l_inapte: age_legal_par_generation
+    invalide_sans_coefficient: *professions_de_sante
+    categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion, majoration_enfants]
     notes: >-
@@ -138,6 +152,14 @@ liquidation:
       taux plein, l'année entamée comptant entière, et seul l'âge l'annule
       — est cette règle-là. Corrigé le 23 septembre 2026 (action 89, lot
       des professions de santé).
+      QUI NE LA PORTE PAS : l'inapte, l'ancien combattant, l'ancien déporté
+      ou interné (`age_sans_coefficient_de_l_inapte`,
+      `categories_sans_coefficient`) et le médecin pensionné pour invalidité
+      par la caisse (`invalide_sans_coefficient`, qui énumère les professions
+      de santé dont la reprise arrête l'allocation), dès l'âge légal ; depuis
+      2017, dès soixante-deux ans avec 13 % de plus
+      (`majoration_des_dispenses` ; fiche `carmf_asv_minoration_enfants`). La
+      fiche ne les connaissait pas avant le 28 décembre 2026 (action 193).
   - du: 2017-01-01
     au: 2017-03-30
     age_ouverture: 62
@@ -154,6 +176,10 @@ liquidation:
     surcote_palier_age: 65
     surcote_par_trimestre_apres_palier: 0.0075
     surcote_du_trimestre_civil_suivant: surcote_par_age_seul
+    age_sans_coefficient_de_l_inapte: 62
+    invalide_sans_coefficient: *professions_de_sante
+    categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
+    majoration_des_dispenses: 0.13
     avantages_non_contributifs: [reversion, majoration_enfants]
     notes: >-
       Taux de la table « Cotisations proportionnelles » de la chronologie de la CARMF.
@@ -200,6 +226,10 @@ liquidation:
     surcote_palier_age: 65
     surcote_par_trimestre_apres_palier: 0.0075
     surcote_du_trimestre_civil_suivant: surcote_par_age_seul
+    age_sans_coefficient_de_l_inapte: 62
+    invalide_sans_coefficient: *professions_de_sante
+    categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
+    majoration_des_dispenses: 0.13
     avantages_non_contributifs: [reversion, majoration_enfants]
     notes: >-
       Taux de la table « Cotisations proportionnelles » de la chronologie de la CARMF.
@@ -234,6 +264,10 @@ liquidation:
     surcote_palier_age: 65
     surcote_par_trimestre_apres_palier: 0.0075
     surcote_du_trimestre_civil_suivant: surcote_par_age_seul
+    age_sans_coefficient_de_l_inapte: 62
+    invalide_sans_coefficient: *professions_de_sante
+    categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
+    majoration_des_dispenses: 0.13
     effet_au_trimestre_civil: [2026-07-18, null]
     avantages_non_contributifs: [reversion, majoration_enfants]
     notes: >-
@@ -893,7 +927,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-28, regle: "4bad82fbfc6f"}
+  relue: {le: 2026-12-28, regle: "625091de5292"}
   ident: carmf
   rang: 130
   famille: independant

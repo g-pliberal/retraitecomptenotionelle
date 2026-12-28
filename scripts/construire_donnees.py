@@ -1119,6 +1119,12 @@ def _regles_des_sections(p) -> dict:
             for depuis, familles in p.services_des_autres_regimes],
         # L'inapte de la CAVOM de 2016 à 2024, sans coefficient dès 62 ans.
         "age_sans_coefficient_de_l_inapte": p.age_sans_coefficient_de_l_inapte,
+        # L'invalide de la CARMF, servi comme l'inapte tant qu'il n'a repris aucune
+        # de ces professions, et les 13 % de plus que tous deux ont depuis 2017.
+        "invalide_sans_coefficient": (
+            None if p.invalide_sans_coefficient is None
+            else list(p.invalide_sans_coefficient)),
+        "majoration_des_dispenses": p.majoration_des_dispenses,
         "sans_coefficient_du_handicape": p.sans_coefficient_du_handicape,
         "minoration_a_la_duree_du_taux_plein": p.minoration_a_la_duree_du_taux_plein,
         # L'ancien déporté et l'ancien combattant de la CARCDSF, sans coefficient.

@@ -2169,6 +2169,66 @@ exemples:
     carriere: {naissance: "1965-05-15", sexe: H, affiliation: medecin_liberal, liquidation: "2035-07", age_debut: 30}
     attendu: {liquidation_ouverte: true, coefficients_des_regimes: {carmf_complementaire: 1.30, asv_conventionnes: 1.30}}
 
+  # ---- CARMF, avant la « retraite en temps choisi », et l'inaptitude --------
+  # Lus le 28 décembre 2026 (action 193) : les diaporamas de l'assemblée
+  # générale de 2015, d'une réunion de 2018, les Informations de la CARMF de
+  # décembre 2021 et « La CARMF en 2024 ». Jusqu'en 2016, une année
+  # d'anticipation coûtait 5 % à la complémentaire comme à l'ASV, sans égard à
+  # la durée d'assurance ; l'inapte n'y perdait rien, et reçoit 13 % depuis.
+  - id: carmf_2015_minoration_62_ans
+    source: {editeur: "CARMF", reference: "carmf.fr, assemblée générale de 2015, diaporamas du régime complémentaire (p. 11 et 28) et de l'ASV (p. 16), « Régimes complémentaire et ASV - Âge de départ à la retraite »", verifie_le: "2026-12-28"}
+    enonce: >-
+      Sans minoration, « À partir de 65 ans quelle que soit la durée
+      d'assurance » ; sinon, « Une minoration définitive de 5 % par année
+      d'anticipation avant 65 ans est appliquée sur le montant de la
+      retraite » : 0,85 à 62 ans. « Situation actuelle », le point à 78,40 € :
+      166,75 points à 62 ans, 11 113 € ; 185,27 points à 65 ans, 14 525 €.
+    carriere: {naissance: "1953-05-15", sexe: H, affiliation: medecin_liberal, liquidation: "2015-07", age_debut: 30}
+    attendu: {liquidation_ouverte: true, coefficients_des_regimes: {carmf_complementaire: 0.85, asv_conventionnes: 0.85}}
+
+  - id: carmf_2015_inaptitude_62_ans
+    source: {editeur: "CARMF", reference: "carmf.fr, assemblée générale de 2015, diaporamas du régime complémentaire (p. 11) et de l'ASV (p. 16), « Régimes complémentaire et ASV - Âge de départ à la retraite »", verifie_le: "2026-12-28"}
+    enonce: >-
+      Sans minoration, « À partir de l'âge minimum du régime de base dans les
+      cas d'inaptitude, ancien combattant ou grand invalide de guerre. »
+    carriere: {naissance: "1953-05-15", sexe: H, affiliation: medecin_liberal, liquidation: "2015-07", age_debut: 30, inaptitude: true}
+    attendu: {liquidation_ouverte: true, coefficients_des_regimes: {carmf_complementaire: 1.0, asv_conventionnes: 1.0}}
+
+  - id: carmf_2018_inaptitude_62_ans
+    source: {editeur: "CARMF", reference: "carmf.fr, réunion de formation de 2018, diaporamas du régime complémentaire (p. 17) et de l'ASV (p. 9), « Régimes complémentaire et ASV - Âge de départ à la retraite »", verifie_le: "2026-12-28"}
+    enonce: >-
+      « À partir de 62 ans […] Avec majoration de + 13 % pour les cas
+      d'inaptitude, ancien combattant ou grand invalide de guerre. »
+    carriere: {naissance: "1956-05-15", sexe: H, affiliation: medecin_liberal, liquidation: "2018-07", age_debut: 30, inaptitude: true}
+    attendu: {liquidation_ouverte: true, coefficients_des_regimes: {carmf_complementaire: 1.13, asv_conventionnes: 1.13}}
+
+  - id: carmf_2021_temps_choisi_63_ans
+    source: {editeur: "CARMF", reference: "Informations de la CARMF n° 69, décembre 2021, « Âge de départ en retraite », p. 26, exemple de calcul de retraite", verifie_le: "2026-12-28"}
+    enonce: >-
+      Un médecin né en 1960, 155 trimestres en 2021 : « Il prend sa retraite à
+      63 ans », 163 trimestres sur 167 ; « Sa retraite de base subira donc une
+      décote de : 1,25 % × 4 = 5 % », et la complémentaire comme l'ASV « + 5 %
+      de majoration ».
+    carriere: {naissance: "1960-05-15", sexe: H, affiliation: medecin_liberal, liquidation: "2023-07", trimestres_valides: 163}
+    attendu: {liquidation_ouverte: true, coefficients_des_regimes: {carmf_complementaire: 1.05, asv_conventionnes: 1.05, cnavpl: 0.95}}
+
+  - id: carmf_2024_ouverture_62_ans_et_demi
+    source: {editeur: "CARMF", reference: "« La CARMF en 2024 », « Âge de départ en retraite », p. 43, exemple de départ en retraite", verifie_le: "2026-12-28"}
+    enonce: >-
+      « Si vous êtes né le 15 mai 1962 […] Régimes complémentaire et ASV À
+      partir du 1er janvier 2025, avec une majoration de 2,5 %. »
+    carriere: {naissance: "1962-05-15", sexe: H, affiliation: medecin_liberal, liquidation: "2025-01", age_debut: 30}
+    attendu: {liquidation_ouverte: true, coefficients_des_regimes: {carmf_complementaire: 1.025, asv_conventionnes: 1.025}}
+
+  - id: carmf_2024_inaptitude_62_ans
+    source: {editeur: "CARMF", reference: "« La CARMF en 2024 », « Âge de départ en retraite », p. 42 et 44, retraite en temps choisi et cas particuliers", verifie_le: "2026-12-28"}
+    enonce: >-
+      « En cas d'obtention de la retraite pour inaptitude, qui pourra être
+      sollicitée dès 62 ans, la pension de vieillesse des régimes
+      complémentaire et ASV sera majorée de +13 %. » Le même médecin, inapte.
+    carriere: {naissance: "1962-05-15", sexe: H, affiliation: medecin_liberal, liquidation: "2024-07", age_debut: 30, inaptitude: true}
+    attendu: {liquidation_ouverte: true, coefficients_des_regimes: {carmf_complementaire: 1.13, asv_conventionnes: 1.13}}
+
   # ---- Agirc-Arrco : les points d'un salaire ------------------------------
   # Le livret n° 3 de la fédération, « Cotisations et points » (mai 2024),
   # calcule les points de deux salaires au « taux de 6,20 % » et de 17 %, et

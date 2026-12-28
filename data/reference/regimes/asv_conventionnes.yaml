@@ -60,14 +60,15 @@ liquidation:
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
     age_taux_plein: 65
-    age_taux_plein_par_generation: age_annulation_decote
-    duree_requise_trimestres: 172
-    duree_requise_par_generation: duree_requise_par_generation
+    duree_requise_trimestres: null
     taux_plein: 1.0
     exercice_minimum_annees: 10
     exercice_compte_depuis: "1946-07-01"
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
+    abattement_points: carmf_asv_minoration_enfants
+    age_sans_coefficient_de_l_inapte: age_legal_par_generation
+    categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
@@ -106,14 +107,15 @@ liquidation:
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
     age_taux_plein: 65
-    age_taux_plein_par_generation: age_annulation_decote
-    duree_requise_trimestres: 172
-    duree_requise_par_generation: duree_requise_par_generation
+    duree_requise_trimestres: null
     taux_plein: 1.0
     exercice_minimum_annees: 10
     exercice_compte_depuis: "1946-07-01"
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
+    abattement_points: carmf_asv_minoration_enfants
+    age_sans_coefficient_de_l_inapte: age_legal_par_generation
+    categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion, majoration_enfants]
     notes: >-
@@ -136,26 +138,28 @@ liquidation:
       ». L'année 1981, appelée à 60 % jusqu'au 30 juin, est prise à 75 %.
       Jusqu'au 14 novembre 2026 la fiche n'en portait que dix consultations
       (action 130).
-      L'ÂGE SANS MINORATION AVANT LE 1ER AVRIL 1983 est de soixante-cinq ans
-      (`age_taux_plein`), l'âge où le régime de base des professions libérales
-      sert son allocation : « sans pouvoir être antérieure au
-      soixante-cinquième anniversaire [...] » (décret n° 49-456, article 2,
-      LEGIARTI000006764242, du 2 avril 1949 au 13 décembre 1984 ; soixante ans
-      pour l'inapte) ; depuis, la fiche `age_annulation_decote` le donne.
-      Soixante-sept ans, l'âge de la loi du 9 novembre 2010 que la ligne
-      portait jusqu'au 28 décembre 2026, ôtait jusqu'à 10 % à qui partait à
-      soixante-cinq ans sans la durée d'assurance (action 193).
+      LA MINORATION TIENT À L'ÂGE SEUL, comme au régime complémentaire : «
+      quelle que soit la durée d'assurance », « Une minoration définitive de
+      5 % par année d'anticipation avant 65 ans est appliquée sur le montant
+      de la retraite. », que ne portent ni l'inapte, ni l'ancien combattant,
+      ni le grand invalide de guerre (CARMF, assemblée générale de 2015,
+      diaporama de l'ASV, p. 16, « Régimes complémentaire et ASV » ; fiche
+      `carmf_asv_minoration_enfants`). Jusqu'au 28 décembre 2026, la ligne
+      portait la règle du régime de base : la durée d'assurance annulait la
+      minoration, soixante-sept ans la bornait, et rien n'en dispensait
+      l'inapte (action 193).
   - du: 1985-02-15
     au: 2017-01-01
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
-    age_taux_plein: 67
-    age_taux_plein_par_generation: age_annulation_decote
-    duree_requise_trimestres: 172
-    duree_requise_par_generation: duree_requise_par_generation
+    age_taux_plein: 65
+    duree_requise_trimestres: null
     taux_plein: 1.0
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
+    abattement_points: carmf_asv_minoration_enfants
+    age_sans_coefficient_de_l_inapte: age_legal_par_generation
+    categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
     surcote_par_trimestre: null
     exercice_minimum_annees: 1
     exercice_compte_depuis: "1946-07-01"
@@ -209,6 +213,10 @@ liquidation:
       15 février 1985 pouvait redemander la prestation depuis, à un an
       d'exercice ; la lecture retenue le sert depuis mars 1985, et le modèle,
       qui liquide une fois, ne le sert jamais (question posée à la caisse).
+      MINORATION : par année d'âge avant soixante-cinq ans, la durée n'y
+      jouant pas, et que l'inapte, l'ancien combattant et l'ancien déporté ne
+      portent pas (ligne de 1981 ; fiche `carmf_asv_minoration_enfants`) ;
+      depuis 2017, ils ont 13 % de plus (`majoration_des_dispenses`).
   - du: 2017-01-01
     au: 2017-03-30
     age_ouverture: 62
@@ -225,6 +233,9 @@ liquidation:
     surcote_palier_age: 65
     surcote_par_trimestre_apres_palier: 0.0075
     surcote_du_trimestre_civil_suivant: surcote_par_age_seul
+    age_sans_coefficient_de_l_inapte: 62
+    categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
+    majoration_des_dispenses: 0.13
     exercice_minimum_annees: 1
     exercice_compte_depuis: "1946-07-01"
     valeur_par_tranche: asv_medecins_valeur_de_service
@@ -281,6 +292,9 @@ liquidation:
     surcote_palier_age: 65
     surcote_par_trimestre_apres_palier: 0.0075
     surcote_du_trimestre_civil_suivant: surcote_par_age_seul
+    age_sans_coefficient_de_l_inapte: 62
+    categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
+    majoration_des_dispenses: 0.13
     exercice_minimum_annees: 1
     exercice_compte_depuis: "1946-07-01"
     valeur_par_tranche: asv_medecins_valeur_de_service
@@ -1142,7 +1156,7 @@ servi:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-28, regle: "bdb7fc174b6f"}
+  relue: {le: 2026-12-28, regle: "0c66aafef627"}
   ident: asv_conventionnes
   rang: 430
   famille: independant

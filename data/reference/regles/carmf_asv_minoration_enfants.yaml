@@ -1,12 +1,15 @@
 schema_version: 1
 id: carmf_asv_minoration_enfants
 intitule: >-
-  Complémentaire de la CARMF et ASV des médecins : depuis le 1er janvier 2017, la
-  pension s'ouvre sans minoration à l'âge du premier alinéa de L. 351-1, et se majore
-  de 1,25 % par trimestre civil après 62 ans — après l'âge légal jusqu'au 29 mars
-  2017 —, de 0,75 % après 65 ans, rien au-delà de 70 ans ; avant 2017, des statuts que
-  le Journal officiel ne publie pas (le modèle : 0,75 à 60 ans jusqu'à 0,95 à 64 ans,
-  par année d'âge, à la complémentaire de 2000 à 2016) ; 10 % pour trois enfants,
+  Complémentaire de la CARMF et ASV des médecins : jusqu'en 2016, la retraite entière
+  à 65 ans « quelle que soit la durée d'assurance », moins 5 % par année d'anticipation,
+  0,75 à 60 ans jusqu'à 0,95 à 64 ans, et sans minoration dès l'âge minimum du régime
+  de base pour l'inapte et l'ancien combattant (les diaporamas de la CARMF, les statuts
+  n'étant pas au Journal officiel), l'ancien déporté ou interné et, à la complémentaire,
+  l'invalide de la caisse (arrêté du 28 septembre 2011) ; depuis le 1er janvier 2017, la pension s'ouvre sans
+  minoration à l'âge du premier alinéa de L. 351-1, et se majore de 1,25 % par trimestre
+  civil après 62 ans — après l'âge légal jusqu'au 29 mars 2017 —, de 0,75 % après 65 ans,
+  rien au-delà de 70 ans, et de 13 % pour les mêmes dispensés ; 10 % pour trois enfants,
   depuis l'arrêté du 16 janvier 1964 à la complémentaire et sur les prestations
   liquidées depuis le 1er janvier 1981 à l'ASV, lus au règlement de 2026, qui sert
   la complémentaire au premier jour du trimestre civil qui suit les conditions.
@@ -23,6 +26,10 @@ lit:
   — de la date d'effet, comptés à 0,75 % du premier jour du trimestre civil qui suit
   ses 65 ans, et nul au-delà de celui qui suit ses 70 ans
 - >-
+  l'inaptitude au travail reconnue ; la carte de déporté ou d'interné ; la durée de
+  service de l'ancien combattant ou prisonnier de guerre, qui donne l'âge de la loi du
+  21 novembre 1973 ; à la complémentaire, l'allocation d'invalidité de la caisse
+- >-
   le nombre d'enfants : au moins trois, « eu » ou élevés neuf ans avant leur seizième
   anniversaire
 - >-
@@ -32,9 +39,10 @@ lit:
 ecrit:
 - >-
   le coefficient de majoration des points de la complémentaire et de l'ASV, que
-  `surcote_points` (`par_age_seul`) rend à `liquider_chaque_regime`, et, de 2000 à
-  2016, celui de minoration de la complémentaire (`abattement_points`) ; la majoration
-  de 10 % pour trois enfants, que `completer` ajoute
+  `surcote_points` (`par_age_seul`) rend à `liquider_chaque_regime`, et, jusqu'en 2016,
+  celui de minoration des deux (`abattement_points`), ramené à un pour les dispensés,
+  qui reçoivent 1,13 depuis 2017 (`majoration_des_dispenses`) ; la majoration de 10 %
+  pour trois enfants, que `completer` ajoute
 dates_qui_decident:
 - liquidation.date_effet
 versions:
@@ -45,11 +53,20 @@ versions:
     régime complémentaire approuvés par l'arrêté du 27 février 1974, de ceux de l'ASV
     approuvés par l'arrêté du 18 décembre 1972, et des arrêtés qui les modifient ;
     l'index JORF n'en porte que des titres, ou les mots que remplace l'arrêté du 28
-    septembre 2011 ; l'article 12 ter de l'ASV, que l'arrêté du 1er décembre 2016
-    abroge, ne s'y lit que par les mots « dès l'âge de 60 ans » de son premier alinéa
+    septembre 2011. L'âge, le coefficient et les dispensés se lisent donc à la caisse
+    elle-même : son assemblée générale de 2015, sous le titre « Régimes complémentaire et
+    ASV - Âge de départ à la retraite », sert sans minoration « À partir de 65 ans quelle
+    que soit la durée d'assurance » et « À partir de l'âge minimum du régime de base dans
+    les cas d'inaptitude, ancien combattant ou grand invalide de guerre », et sinon « Une
+    minoration définitive de 5 % par année d'anticipation avant 65 ans » ; son diaporama
+    de mars 2008 dit la même règle de la complémentaire, de 0,75 à 60 ans à 0,95 à 64
+    ans ; « La CARMF en 2024 » la date de 1981, pour les deux régimes : « Ouverture des
+    retraites des régimes complémentaires vieillesses et ASV à partir de 60 ans avec un
+    coefficient de minoration ». Avant, le modèle présume la même règle
   fiabilite: >-
-    faible : l'âge, le coefficient, la place de la durée, la date d'effet et le taux des
-    enfants, que nul texte lu ne fixe avant le 1er janvier 2017
+    bonne pour l'âge, le coefficient et les dispensés, que la caisse écrit elle-même, sans
+    qu'aucun texte lu ne les fixe avant le 1er janvier 2017 ; faible pour la date d'effet
+    et le taux des enfants
   textes:
   - id: JORFARTI000024612007
     article: >-
@@ -70,24 +87,39 @@ versions:
       ans » sont remplacés par les mots : « dès l'âge prévu à l'article L. 161-17-2 du
       code de la sécurité sociale » » : les mots que l'arrêté remplace sont tout ce que le
       Journal officiel montre des trois articles (le 15 de la complémentaire, le 12 et le
-      12 ter de l'ASV) ; ni cet article ni les trois autres de l'arrêté ne fixent de date
+      12 ter de l'ASV) ; ni cet article ni les trois autres de l'arrêté ne fixent de date.
+      Des dispensés : « Article 17 A l'article 17, les mots : « à partir de 60 ans » sont
+      remplacés par les mots : « à partir de l'âge prévu à l'article L. 161-17-2 du code de
+      la sécurité sociale ». Article 31 Le premier alinéa de l'article 31 est remplacé par
+      les dispositions suivantes : « Le médecin bénéficiant de l'allocation d'invalidité
+      prévue par les statuts du régime invalidité-décès est admis au bénéfice de la
+      retraite à partir de l'âge prévu à l'article L. 161-17-2 du code de la sécurité
+      sociale. » » : l'article 17 est celui des anciens déportés et internés (arrêté du 21
+      décembre 2016, article 15)
   bornes:
     liquidation.date_effet: [null, 2017-01-01]
   contenu:
+    parametres:
+      abattement_points: cavom
+      age_taux_plein: 65
+      duree_requise_trimestres: null
+      decote_par_trimestre: 0.0125
+      age_sans_coefficient_de_l_inapte: age_legal_par_generation
+      categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
     droit: >-
-      les statuts du régime complémentaire annexés à l'arrêté du 27 février 1974, et ceux
-      de l'ASV annexés à l'arrêté du 18 décembre 1972, avec les arrêtés qui les modifient,
-      que le Journal officiel ne publie pas ou dont l'index n'a que le titre ; de leurs
-      articles 15, 12 et 12 ter (celui-ci abrogé le 1er janvier 2017), seuls se lisent
-      les mots que l'arrêté de 2011 remplace ; de
-      l'article 22 que l'arrêté du 16 janvier 1964 ajoute au règlement, son titre : «
-      allocataires ayant élevé au moins trois enfants jusqu'à l'âge de seize ans » ; le
-      modèle : de 1949 à 1999, la décote du régime de base, que la durée annule ; de
-      2000 à 2016, à la complémentaire, 65 ans et « 0,75 à 60 ans, 0,80 à 61 ans, 0,85 à
-      62 ans, 0,90 à 63 ans, 0,95 à 64 ans », une phrase qu'aucun texte lu ne porte ; à
-      l'ASV, la décote du régime de base jusqu'en 2016 ; 10 % pour trois enfants depuis
-      1964 et depuis 1981
-  exemples: aucun trouvé
+      la retraite entière à 65 ans, sans égard à la durée d'assurance ; avant, 5 % par
+      année d'anticipation, l'année entamée comptant entière : 0,75 à 60 ans, 0,80 à 61
+      ans, 0,85 à 62 ans, 0,90 à 63 ans, 0,95 à 64 ans, à la complémentaire comme à
+      l'ASV ; 10 % pour trois enfants depuis 1964 et depuis 1981 ; de l'article 22 que
+      l'arrêté du 16 janvier 1964 ajoute au règlement se lit le titre : « allocataires
+      ayant élevé au moins trois enfants jusqu'à l'âge de seize ans »
+    conditions: >-
+      sans minoration dès l'âge minimum du régime de base, 60 ans puis l'âge légal de la
+      génération, l'inapte, l'ancien déporté ou interné, l'ancien combattant ou prisonnier
+      de guerre à l'âge que sa durée de service lui donne, et, à la seule complémentaire,
+      le médecin pensionné pour invalidité par la caisse qui n'a repris aucune profession
+      de santé (`invalide_sans_coefficient`)
+  exemples: [carmf_2015_minoration_62_ans, carmf_2015_inaptitude_62_ans]
 - id: statuts_de_2017
   statut: lue
   textes:
@@ -118,6 +150,24 @@ versions:
     en_vigueur: 2017-01-01
     publie_le: 2016-12-04
     citation: « Le présent arrêté entre en vigueur au 1er janvier 2017. »
+  - id: JORFARTI000033702968
+    article: >-
+      annexe de l'arrêté du 21 décembre 2016, articles 15 et 31 de la complémentaire, en
+      vigueur le même jour (article 2)
+    en_vigueur: 2017-01-01
+    publie_le: 2016-12-28
+    citation: >-
+      « Si le médecin est reconnu inapte dans les conditions de l'article 16, ou est
+      titulaire de la carte de grand invalide de guerre, d'ancien déporté et interné dans
+      les conditions fixées à l'article 17, ou est titulaire de la carte d'ancien
+      combattant ou ancien prisonnier de guerre et remplit les conditions de durée d'âge
+      et de durée de service prévues par la loi n° 73-1051 du 21 novembre 1973, il est
+      fait application d'un coefficient de majoration de 13 % » ; 2° A l'article 31, les
+      deuxième, troisième, quatrième et cinquième alinéas sont remplacés par les
+      dispositions suivantes : « Le nombre de points calculé lors de la liquidation de la
+      retraite est affecté d'un coefficient de majoration de 13 % ». » : il remplace,
+      avant leur entrée en vigueur, les « 1,13 s'il est né en 1953 ; « 1,11 s'il est né en
+      1954 ; « 1,09 s'il est né à partir du 1er janvier 1955 » de l'arrêté du 30 novembre
   - id: JORFARTI000033538061
     article: >-
       annexe de l'arrêté du 1er décembre 2016, statuts du régime des prestations
@@ -136,8 +186,16 @@ versions:
       la retraite. « Le coefficient de majoration est le cas échéant réduit à 0,75 % par
       trimestre à partir du premier jour du trimestre civil suivant celui où le médecin
       atteint l'âge de 65 ans sans pouvoir s'appliquer au-delà du premier jour du
-      trimestre civil suivant le soixante dixième anniversaire du médecin. [...] 4°
-      L'article 12 ter est abrogé ; 5° L'article 15 est ainsi modifié : a. Au dernier
+      trimestre civil suivant le soixante dixième anniversaire du médecin. « Si le médecin
+      est reconnu inapte dans les conditions de l'article 14 ; ou « - grand invalide
+      relevant des articles L. 36 et L. 37 du code des pensions militaires d'invalidité et
+      des victimes de la guerre, ainsi que pour les anciens déportés et internés
+      titulaires de la carte de déporté ou interné de la Résistance ou de la carte de
+      déporté ou interné politique ; ou « - est titulaire de la carte d'ancien combattant
+      ou ancien prisonnier de guerre et remplit les conditions de durée d'âge et de durée
+      de service prévues par la loi n° 73-1051 du 21 novembre 1973, « il est fait
+      application d'un coefficient de majoration de 13 %. [...] 4° L'article 12 ter est
+      abrogé ; 5° L'article 15 est ainsi modifié : a. Au dernier
       alinéa, les mots : « au titre de l'article 12 ter » sont remplacés par les mots : «
       avant le 1er janvier 2017 »
   - id: JORFARTI000033538057
@@ -162,11 +220,19 @@ versions:
       surcote_palier_age: 65
       surcote_par_trimestre_apres_palier: 0.0075
       surcote_age_maximum: 70
+      age_sans_coefficient_de_l_inapte: 62
+      categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
+      majoration_des_dispenses: 0.13
     droit: >-
       la retraite en temps choisi : l'ouverture à l'âge de L. 351-1, sans minoration ni
       durée ; la majoration de 1,25 % par trimestre civil après « cet âge », l'âge légal
       de la génération, de 0,75 % après 65 ans, nulle après 70 ans ; à la complémentaire
       comme à l'ASV, mot pour mot
+    conditions: >-
+      13 % de plus à l'inapte, à l'ancien déporté ou interné, à l'ancien combattant ou
+      prisonnier de guerre à l'âge que sa durée de service lui donne et, à la seule
+      complémentaire, au médecin pensionné pour invalidité par la caisse (article 31,
+      `invalide_sans_coefficient`)
   exemples: aucun trouvé
 - id: statuts_de_mars_2017
   statut: lue
@@ -196,7 +262,7 @@ versions:
       publication
   nee_de: JORFARTI000034298521
   bornes:
-    liquidation.date_effet: [2017-03-30, 2026-07-18]
+    liquidation.date_effet: [2017-03-30, 2024-02-29]
   contenu:
     parametres:
       age_ouverture_par_generation: true
@@ -211,18 +277,84 @@ versions:
       surcote_palier_age: 65
       surcote_par_trimestre_apres_palier: 0.0075
       surcote_age_maximum: 70
+      age_sans_coefficient_de_l_inapte: 62
+      categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
+      majoration_des_dispenses: 0.13
     droit: >-
       les statuts de 2017, la majoration courant « après l'âge de 62 ans », quel que soit
       l'âge légal de la génération ; la date d'effet et le taux de la majoration pour
       enfants, dans des articles que le Journal officiel ne publie pas
-  exemples: [carmf_report_62_65_ans]
+    conditions: 13 % de plus aux mêmes dispensés, à l'âge légal de leur génération
+  exemples: [carmf_2018_inaptitude_62_ans, carmf_2021_temps_choisi_63_ans]
+- id: statuts_de_fevrier_2024
+  statut: lue
+  textes:
+  - id: JORFARTI000049205175
+    article: >-
+      annexe de l'arrêté du 21 février 2024, I, articles 15, 17 et 31 des statuts du régime
+      d'assurance vieillesse complémentaire, et III, article 12 de ceux des prestations
+      complémentaires de vieillesse
+    en_vigueur: 2024-02-29
+    publie_le: 2024-02-28
+    citation: >-
+      « b) Au cinquième alinéa, les mots : « dans les conditions fixées à l'article 17 »
+      sont supprimés et les mots : « il est fait application d'un coefficient de majoration
+      de 13 % » sont remplacés par les mots : « il peut bénéficier de sa pension de
+      vieillesse à partir de l'âge mentionné au IV de l'article L. 643-3 du code de la
+      sécurité sociale. Il est fait application d'un coefficient de majoration de 13 %. » ;
+      2° L'article 17 est abrogé ; 3° A l'article 31, la référence à l'article L. 161-17-2
+      du code de la sécurité sociale est remplacée par une référence au IV de l'article L.
+      643-3 du même code. [...] b) Le cinquième alinéa est remplacé par deux alinéas ainsi
+      rédigés : « Par dérogation au premier alinéa du présent 1°, le médecin peut
+      bénéficier de sa pension de prestations de vieillesse à partir de l'âge prévu au IV
+      de l'article L. 643-3 du code de la sécurité sociale, et à laquelle est appliqué un
+      coefficient de majoration de 13 %, s'il est : « - reconnu inapte dans les conditions
+      de l'article 14 »
+  - id: JORFARTI000049205172
+    article: arrêté du 21 février 2024, article 1er
+    en_vigueur: 2024-02-29
+    publie_le: 2024-02-28
+    citation: >-
+      « Sont approuvées, telles qu'elles sont annexées au présent arrêté, les
+      modifications apportées aux statuts des régimes d'assurance vieillesse
+      complémentaire, d'assurance invalidité-décès, et de prestations complémentaires de
+      vieillesse de la caisse autonome de retraite des médecins de France. » : ni cet
+      article ni l'article 2 ne fixent de date ; l'arrêté entre en vigueur le lendemain de
+      sa publication
+  nee_de: JORFARTI000049205175
+  bornes:
+    liquidation.date_effet: [2024-02-29, 2026-07-18]
+  contenu:
+    parametres:
+      age_ouverture_par_generation: true
+      age_taux_plein: 62
+      duree_requise_trimestres: null
+      decote_par_trimestre: null
+      surcote_points: par_age_seul
+      surcote_par_trimestre: 0.0125
+      surcote_age_debut: 62
+      surcote_depuis_l_age_legal: false
+      surcote_du_trimestre_civil_suivant: true
+      surcote_palier_age: 65
+      surcote_par_trimestre_apres_palier: 0.0075
+      surcote_age_maximum: 70
+      age_sans_coefficient_de_l_inapte: 62
+      categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
+      majoration_des_dispenses: 0.13
+    droit: >-
+      les statuts de mars 2017 ; seuls les dispensés de la minoration d'avant 2017
+      changent : leur pension s'ouvre désormais « à partir de l'âge mentionné au IV de
+      l'article L. 643-3 », soixante-deux ans (D. 643-14), avant l'âge légal des nés depuis
+      le 1er septembre 1961, et garde ses 13 %
+    conditions: les mêmes dispensés, à soixante-deux ans
+  exemples: [carmf_2024_ouverture_62_ans_et_demi, carmf_2024_inaptitude_62_ans, carmf_report_62_65_ans]
 - id: reglement_de_2026
   statut: lue
   textes:
   - id: JORFARTI000054435859
     article: >-
       annexe de l'arrêté du 10 juillet 2026, I, règlement du régime d'assurance
-      vieillesse complémentaire, articles 2, 23 et 24, et III, règlement du régime de
+      vieillesse complémentaire, articles 2, 4, 23 et 24, et III, règlement du régime de
       prestations complémentaires de vieillesse, articles 2 et 8
     en_vigueur: 2026-07-18
     publie_le: 2026-07-17
@@ -235,8 +367,19 @@ versions:
       Le coefficient de majoration est le cas échéant réduit à 0,75 % par trimestre à
       partir du premier jour du trimestre civil suivant celui où le médecin atteint l'âge
       de 65 ans, sans pouvoir s'appliquer au-delà du premier jour du trimestre civil
-      suivant le soixante-dixième anniversaire du médecin. [...] « Le montant total de la
-      pension est majoré de 10 % au profit des allocataires ayant eu au moins trois
+      suivant le soixante-dixième anniversaire du médecin. « Si le médecin est reconnu
+      inapte dans les conditions de l'article L. 643-5 du code de la sécurité sociale, ou
+      est titulaire de la carte de grand invalide de guerre, d'ancien déporté et interné,
+      ou est titulaire de la carte d'ancien combattant ou ancien prisonnier de guerre et
+      remplit les conditions de durée d'âge et de durée de service prévues par la loi n°
+      73-1051 du 21 novembre 1973, il peut bénéficier de sa pension de vieillesse à partir
+      de l'âge mentionné au IV de l'article L. 643-3 du code de la sécurité sociale. Il est
+      fait application d'un coefficient de majoration de 13 %. [...] « Le médecin
+      bénéficiant de l'allocation d'invalidité prévue par le règlement du régime
+      invalidité-décès est admis au bénéfice de la retraite à partir de l'âge prévu au IV
+      de l'article L. 643-3 du code de la sécurité sociale. « Le nombre de points calculé
+      lors de la liquidation de la retraite est affecté d'un coefficient de majoration de
+      13 %. [...] « Le montant total de la pension est majoré de 10 % au profit des allocataires ayant eu au moins trois
       enfants. « Sont également considérés comme ouvrant droit à la majoration prévue à
       l'alinéa précédent, les enfants ayant été, pendant au moins neuf ans avant leur
       seizième anniversaire, élevés par le médecin et à sa charge effective. [...] « La
@@ -288,9 +431,12 @@ versions:
       surcote_palier_age: 65
       surcote_par_trimestre_apres_palier: 0.0075
       surcote_age_maximum: 70
+      age_sans_coefficient_de_l_inapte: 62
+      categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
+      majoration_des_dispenses: 0.13
     droit: >-
-      les règles de mars 2017, mot pour mot ; 10 % pour trois enfants, à la
-      complémentaire sur « le montant total de la pension », à l'ASV sur les prestations
+      les règles de février 2024, mot pour mot, dispensés compris ; 10 % pour trois
+      enfants, à la complémentaire sur « le montant total de la pension », à l'ASV sur les prestations
       liquidées depuis le 1er janvier 1981 ; la complémentaire au premier jour du
       trimestre civil qui suit les conditions ; le règlement de l'ASV ne dit pas la date
       d'effet de la pension du médecin
@@ -303,38 +449,132 @@ approximations:
     que le titre : 16 janvier 1964 (article 22, trois enfants), 7 et 25 mars 1977, 11 et
     12 mars 1981, 31 décembre 1982, 28 novembre 1985, 31 mars 1995, 23 mai 1997, 30
     juillet 1999, 12 mai 2000, 27 décembre 2000, 11 septembre 2001, 24 juin 2005, 28 août
-    2006 ; au Bulletin officiel (question 22 du propriétaire) ; l'article 12 ter de
-    l'ASV, que l'arrêté du 28 septembre 2011 nomme et celui du 1er décembre 2016 abroge
-    (4°), avec le dernier alinéa de l'article 15 de l'ASV (5°, a) et l'article 41 de la
-    complémentaire (arrêté du 30 novembre 2016, 4°, a)
+    2006 ; au Bulletin officiel (question 22 du propriétaire)
   ecart: >-
-    Le texte n'est pas lu : rien ne dit l'âge, le coefficient ni le taux des enfants
-    d'avant 2017, que le modèle tient de pages de la caisse et non d'un texte. Deux
-    lectures à l'ASV, qui ne se tranchent pas sans lui. Première, celle du modèle : la
-    décote du régime de base, que la durée annule ; né le 10 mars 1949, parti à 64 ans
-    le 1er avril 2013 avec sa durée, 15 533,26 € par an sans coefficient. Seconde :
-    l'ASV porterait, comme la complémentaire, un coefficient par année d'âge, 0,95 à 64
-    ans : 14 756,60 €, 776,66 € par an de moins. Ce que le texte ajoute, sans trancher.
-    L'arrêté du 28 septembre 2011 récrit à l'ASV deux articles, le 12 (« ou de 60 ans »)
-    et le 12 ter (« dès l'âge de 60 ans »), les deux membres de phrase qu'il récrit à
-    l'article 15 de la complémentaire. L'arrêté du 1er décembre 2016 abroge l'article 12
-    ter et remplace, au dernier alinéa de l'article 15 de l'ASV (la réversion), « au
-    titre de l'article 12 ter » par « avant le 1er janvier 2017 » ; celui du 30 novembre
-    2016 remplace, à l'article 41 de la complémentaire, « demandé la liquidation de ses
-    droits par anticipation au titre de l'article 15 » par « liquidé ses droits par
-    anticipation avant le 1er janvier 2017 au titre de l'article 15 ». Le texte penche
-    donc vers la seconde lecture : l'ASV avait, avant 2017, un article à elle pour une
-    liquidation dès 60 ans, que sa réversion visait comme celle de la complémentaire visait
-    la liquidation par anticipation de l'article 15, ce que la seule décote du régime de
-    base expliquerait mal. Il ne la prouve pas : l'article 12 ter et le dernier alinéa de
-    l'article 15 ne sont pas publiés, « dès l'âge de 60 ans » dit un âge et non un
-    coefficient, rien ne dit si l'article 12 ter visait tout médecin ou une catégorie
-    (l'inapte ou l'ancien combattant, que l'article 12 de 2017 majore de 13 %), et rien ne
-    donne la valeur du coefficient, ni qu'elle fût celle de la complémentaire. La lecture
-    du modèle n'est pas intenable : le point reste non tranché.
+    Le texte n'est pas lu : le modèle sert à toute pension d'avant 2017 la règle que la
+    caisse écrit elle-même en 2008 et en 2015. Quatre points restent présumés. L'année : la
+    minoration est « de 5 % par année d'anticipation », et le tableau ne donne que des âges
+    entiers ; le modèle sert à 62 ans et 11 mois le coefficient de 62 ans, la caisse
+    attendant encore l'approbation d'une minoration au trimestre en 2008 (« Coefficient de
+    minoration au trimestre (et non plus à l'année) ») comme en 2015 (« minoration de
+    1,25 % par trimestre manquant »). La date : « La CARMF en 2024 » fait commencer
+    en 1981 le départ dès 60 ans avec coefficient, le diaporama de 2008 en 1979 ; avant, la
+    retraite n'avait lieu qu'à 65 ans, 60 pour l'inapte. Le modèle ouvre les deux régimes
+    avec la base, que le droit de tous ferme avant 65 ans jusqu'au 12 décembre 1984 (fiche
+    `cnavpl_allocation_avant_2004`) : il ne sert donc pas le médecin qui prenait sa
+    complémentaire et son ASV, sans la base, de 1981 à 1984. Les dispensés : présumés les
+    mêmes avant 2008, et l'ancien déporté ou interné, que l'article 17 de la
+    complémentaire nomme seule (JORFARTI000024612007), présumé l'être aussi à l'ASV.
+    L'ancien combattant : la caisse le sert « à partir de l'âge minimum du régime de base »
+    sans dire de durée de service ; le modèle lui garde les âges de la loi du 21 novembre
+    1973, que nomment les textes depuis 2016 (soixante-trois ans pour dix-huit mois). L'arrêté du 28 septembre 2011 récrit à l'article 15 de la
+    complémentaire « ou de 60 ans » puis « dès l'âge de 60 ans », à l'ASV l'article 12 («
+    ou de 60 ans ») et l'article 12 ter (« dès l'âge de 60 ans »), qui portait aussi « la
+    possibilité de cumul sous réserve de plafond » (rapport du directeur de la caisse pour
+    2016, p. 107).
   effet: >-
-    776,66 € par an à l'ASV, né le 10 mars 1949, parti à 64 ans le 1er avril 2013, si la seconde lecture vaut ; 0 € si la première.
-    Essai du 6 novembre 2026, dans les deux moteurs, requête du formulaire (médecin libéral, entré à 22 ans, deux salaires moyens, né le 10 du mois).
+    0 € pour qui part à un âge que le tableau de la caisse dit, depuis 2008 ; les deux
+    pensions de moins, quatre ans au plus, pour le médecin parti sans sa base de 1981 à
+    1984 : né le 15 mars 1920, entré à 30 ans, 62 ans en 1982, 6 033,58 €
+    et 2 095,76 € par an. Si la durée de service ne comptait pas, 2 600,39 € par an de
+    moins pour qui a huit mois de guerre, né le 15 mars 1940, parti à 63 ans : 10 833,41 et
+    12 570,17 € au lieu de 12 037,12 et 13 966,85. Si l'ASV minorait l'ancien interné,
+    3 403,77 € par an de trop, né le 15 mars 1943, parti à 60 ans : 13 615,11 au lieu de
+    10 211,34 €. Essai du 28 décembre 2026, requête du formulaire (médecin libéral, entré à
+    30 ans, deux salaires moyens).
+- version: [statuts_de_2017, statuts_de_mars_2017, statuts_de_fevrier_2024, reglement_de_2026]
+  textes: >-
+    article 15 des statuts de la complémentaire et article 12 de ceux de l'ASV, puis
+    article 2 des deux règlements de 2026 : « il est fait application d'un coefficient de
+    majoration de 13 % » ; rapport du directeur de la CARMF pour 2016, p. 106 et 107
+  ecart: >-
+    Le texte ne dit pas ce que deviennent les 13 % de l'inapte ou de l'ancien combattant
+    qui part après 62 ans, quand la majoration de l'âge passe les 13 %. Première
+    lecture, celle du modèle : le plus fort des deux, la caisse disant les 13 % donnés «
+    pour les prestations liquidées à l'âge minimum en cas d'inaptitude ». Seconde : 13 % à
+    tout âge, moins que le médecin valide parti le même jour dès 64 ans et trois
+    trimestres.
+  effet: >-
+    0 € si la première lecture vaut ; 1 256,91 € par an de trop si la seconde vaut, né le
+    15 mars 1956, entré à 30 ans, inapte, parti à 66 ans : 1,18 au lieu de 1,13. Essai du
+    28 décembre 2026, requête du formulaire (médecin libéral, deux salaires moyens).
+- version: [statuts_de_mars_2017]
+  textes: >-
+    article 15 de la complémentaire et article 12 de l'ASV, « l'âge prévu au premier
+    alinéa de l'article L. 351-1 » ; L. 643-3, IV, du code de la sécurité sociale, en
+    vigueur le 1er septembre 2023 ; arrêté du 21 février 2024
+  ecart: >-
+    Du 1er septembre 2023 au 28 février 2024, l'inapte prend sa retraite de base dès 62
+    ans quand les statuts des deux régimes attendent encore l'âge légal de sa génération,
+    62 ans et 3 mois ; le modèle les sert avec la base. Ce que la caisse a servi ces
+    mois-là n'est pas lu.
+  effet: >-
+    trois mois de pension de trop au plus, pour les seuls inaptes nés du 1er septembre 1961
+    au 31 janvier 1962 : né le 15 septembre 1961, entré à 30 ans, 26 034,14 € / 12 × 3 =
+    6 508,54 €, une fois ; né le 15 décembre 1961, deux mois, 4 399,97 € ; né le 15 janvier
+    1962, un mois, 2 200,64 €. Essai du 28 décembre 2026, requête du formulaire (médecin
+    libéral, deux salaires moyens).
+- version: [statuts_de_fevrier_2024, reglement_de_2026]
+  textes: >-
+    L. 643-3, IV, du code de la sécurité sociale ; articles 15 et 31 des statuts de la
+    complémentaire, 2 et 4 de son règlement ; article 12 des statuts de l'ASV, 2 de son
+    règlement
+  ecart: >-
+    L'ancien combattant, l'ancien déporté ou interné et, à la complémentaire, le médecin
+    pensionné pour invalidité par la caisse partent aussi « à partir de l'âge mentionné au
+    IV de l'article L. 643-3 », 62 ans. Le modèle ouvre les deux régimes avec la base, et
+    n'ouvre celle-ci à 62 ans qu'à l'inapte : les autres attendent leur âge légal, que nul
+    d'eux n'attend au texte. Le grand invalide de guerre, que le formulaire ne demande
+    pas, et la majoration de points de qui recevait la majoration pour tierce personne
+    (article 4, troisième alinéa) ne sont pas servis.
+  effet: >-
+    neuf mois de complémentaire de moins pour le médecin invalide né le 15 mars 1963, que
+    la caisse admet le 1er avril 2025 et le modèle le 1er janvier 2026 : 11 251,88 € / 12 ×
+    9 = 8 438,91 €, une fois ; davantage aux générations dont l'âge légal monte encore.
+    Essai du 28 décembre 2026, requête du formulaire (médecin libéral, entré à 30 ans, deux
+    salaires moyens, invalidité de 2019 à 2025).
+- version: [statuts_de_fevrier_2024, reglement_de_2026]
+  textes: >-
+    article 15 des statuts de la complémentaire et 12 de ceux de l'ASV, puis article 2 des
+    deux règlements : « remplit les conditions de durée d'âge et de durée de service prévues
+    par la loi n° 73-1051 du 21 novembre 1973 » ; code de la sécurité sociale, L. 351-8, 5°,
+    où cette loi est codifiée, et D. 351-2 (LEGIARTI000049917724), depuis le 8 juillet 2024
+  ecart: >-
+    Le titre de la loi de 1973 dit « entre soixante et soixante-cinq ans », et ses décrets
+    l'âge que donne chaque durée. Première lecture, celle du modèle : les âges que le code,
+    où la loi est codifiée, écrit à la date d'effet, comme pour la base ; depuis le 8 juillet
+    2024, ils se comptent en arrière de l'âge du taux plein, soixante-cinq ans pour dix-huit
+    mois de service, mais soixante-six pour six mois, passé la borne de la loi. Seconde :
+    ceux des décrets de 1974, soixante-trois ans pour ces dix-huit mois, que les deux
+    régimes garderaient sans la base. Le guide de la caisse de juin 2026 dit « à partir de
+    62 ans, sous conditions », sans les écrire (p. 12).
+  effet: >-
+    0 € si la première lecture vaut ; 1 954,72 € par an de moins si la seconde vaut, né le 15
+    mars 1962, entré à 30 ans, vingt-sept mois de service, parti à 63 ans : 1,05 au lieu de
+    1,13, 13 409,77 et 12 245,80 € au lieu de 14 431,47 et 13 178,82. Essai du 28 décembre
+    2026, requête du formulaire (médecin libéral, deux salaires moyens).
+- version: [statuts_d_avant_2017, statuts_de_2017, statuts_de_mars_2017, statuts_de_fevrier_2024, reglement_de_2026]
+  textes: >-
+    règlement du régime invalidité-décès des médecins, article 2 (JORFARTI000054435859, II) :
+    « Le service de l'allocation cesse en cas de reprise par le médecin de toute profession
+    de santé » ; « L'allocation est servie [...] jusqu'à l'âge à partir duquel seront établis
+    ses droits à la retraite [...]. L'allocation d'invalidité est alors transformée en
+    retraite complémentaire vieillesse. »
+  ecart: >-
+    Lu au règlement de 2026 et à « La CARMF en 2024 », p. 59, le premier point est présumé
+    avant. Le modèle reconnaît la profession de santé au métier que la saisie nomme : le
+    médecin qui reprend comme salarié d'une clinique, ou comme agent contractuel d'un hôpital
+    public, garde son titre. Il laisse l'invalide partir après l'âge auquel la caisse
+    transforme son allocation, avec la majoration de l'âge qu'il a alors. Et de deux métiers
+    tenus de front quand l'invalidité commence, il ne lit que le premier saisi.
+  effet: >-
+    1 003,41 € par an de trop si le métier salarié repris est de santé, né le 15 mars 1956,
+    pensionné en 2008, salarié depuis 2011, parti à 62 ans : 8 722,00 au lieu de 7 718,59 € ;
+    469,90 € de trop pour l'invalide de 2012 qui attend 66 ans : 11 089,56 au lieu de
+    10 619,66 € ; 1 011,34 € de moins pour le cadre qui était aussi médecin, invalide en 2008,
+    si la saisie met le cadre en premier : 7 779,56 au lieu de 8 790,90 €. Essai du 28
+    décembre 2026, requête du formulaire (médecin libéral, entré à 30 ans, deux salaires
+    moyens).
 - version: [statuts_de_2017]
   textes: >-
     article 15 de la complémentaire et article 12 de l'ASV, annexés aux arrêtés des 30
@@ -363,16 +603,21 @@ approximations:
   effet: >-
     0 € si la première lecture vaut ; 1 552,68 € par an de trop (679,34 € à la complémentaire, 873,34 € à l'ASV), né le 10 mars 1952, la pension le 1er janvier 2017, si la seconde vaut pour une pension liquidée après le 29 mars 2017.
     Essai du 14 novembre 2026, dans les deux moteurs, requête du formulaire (médecin libéral, entré à 22 ans, deux salaires moyens, né le 10 du mois).
-- version: [statuts_de_2017, statuts_de_mars_2017]
+- version: [statuts_d_avant_2017, statuts_de_2017, statuts_de_mars_2017, statuts_de_fevrier_2024]
   textes: >-
     l'article des statuts qui fixe la date d'effet, que le Journal officiel ne publie
     pas ; le guide de la caisse « Préparez votre retraite en temps choisi », juin 2026,
-    p. 12 (exemple carmf_2026_temps_choisi_63_ans)
+    p. 12 (exemple carmf_2026_temps_choisi_63_ans) ; son diaporama de mars 2008, p. 10 («
+    La retraite est toujours fixée au premier jour du trimestre civil qui suit la demande
+    et la réalisation de toutes les conditions d'obtention de la retraite ») et « La CARMF
+    en 2024 », p. 43 (« Les retraites étant liquidées au trimestre, elles ne peuvent
+    prendre effet qu'au 1er jour du trimestre civil suivant »)
   ecart: >-
     Le modèle sert la pension au premier jour du mois qui suit l'âge. Le texte n'est pas
-    lu ; la caisse, en juin 2026, sous ces statuts, sert à un médecin qui a 63 ans le 15
-    mai 2028 ses pensions « à partir du 1er juillet 2028 », au trimestre civil comme
-    l'article 24 du règlement de 2026. Les deux lectures se chiffrent comme sous le
+    lu ; la caisse la dit due au trimestre civil dès 2008, et, en juin 2026, sert à un
+    médecin qui a 63 ans le 15 mai 2028 ses pensions « à partir du 1er juillet 2028 »,
+    comme l'article 24 du règlement de 2026 ; le modèle date de même la base au mois, que
+    l'action 192, étape 3, portera au trimestre civil avec elles. Les deux lectures se chiffrent comme sous le
     règlement : un ou deux mois de pension, et 1,25 point de majoration quand
     l'anniversaire tombe au premier mois d'un trimestre civil.
   effet: >-
@@ -407,7 +652,7 @@ approximations:
     189,74 € par an de moins. Essai du 6 novembre 2026, dans les deux moteurs, requête
     du formulaire (médecin libéral, entré à 22 ans, deux salaires moyens, né le 10 du
     mois).
-- version: [statuts_d_avant_2017, statuts_de_2017, statuts_de_mars_2017]
+- version: [statuts_d_avant_2017, statuts_de_2017, statuts_de_mars_2017, statuts_de_fevrier_2024]
   textes: >-
     l'article 22 du règlement, ajouté par l'arrêté du 16 janvier 1964, et l'article des
     statuts de l'ASV issu des arrêtés des 11 et 12 mars 1981, que l'index n'a qu'en
@@ -419,22 +664,6 @@ approximations:
   effet: >-
     inconnu avant le 18 juillet 2026 : le modèle sert 10 % sans texte lu.
 textes_sans_effet:
-- id: JORFARTI000033702968
-  article: annexe de l'arrêté du 21 décembre 2016, articles 15 et 31 de la complémentaire
-  publie_le: 2016-12-28
-  motif: >-
-    « il est fait application d'un coefficient de majoration de 13 % » : le seul
-    médecin inapte, ancien combattant ou invalide de guerre, que la fiche renvoie à la
-    question 11
-- id: JORFARTI000049205175
-  article: >-
-    annexe de l'arrêté du 21 février 2024, article 15 de la complémentaire et article
-    12 de l'ASV
-  publie_le: 2024-02-28
-  motif: >-
-    « les mots : « A compter du 1er janvier 2017, » sont supprimés » ; le reste ne
-    touche que l'inapte, servi « à partir de l'âge mentionné au IV de l'article L.
-    643-3 »
 - id: JORFARTI000054888279
   article: arrêté du 21 septembre 2026, article 1er
   publie_le: 2026-09-24
@@ -445,7 +674,8 @@ textes_sans_effet:
   article: annexe de l'arrêté du 9 août 2010, statuts du régime complémentaire
   publie_le: 2010-09-01
   motif: >-
-    articles 3 à 69, dont 16 (l'inaptitude), 18 et 23 (les trimestres rachetables, dont
+    articles 3 à 69, dont 16 (la procédure de reconnaissance de l'inaptitude, celle des
+    statuts du régime invalidité-décès, que le modèle tient pour faite), 18 et 23 (les trimestres rachetables, dont
     ceux de l'enfant handicapé) et 47 (l'enfant infirme) : ni l'âge, ni le
     coefficient, ni la majoration pour trois enfants
 - id: JORFARTI000018605106
@@ -472,6 +702,12 @@ textes_a_rattacher:
     arrêté du 16 janvier 1964 portant adjonction d'un article 22 au règlement du
     régime (JORFTEXT000000482076), titre seul dans l'index
 exemples:
+- carmf_2015_minoration_62_ans
+- carmf_2015_inaptitude_62_ans
+- carmf_2018_inaptitude_62_ans
+- carmf_2021_temps_choisi_63_ans
+- carmf_2024_ouverture_62_ans_et_demi
+- carmf_2024_inaptitude_62_ans
 - carmf_report_62_65_ans
 reformes:
 - carmf_trois_enfants_1964
@@ -507,18 +743,79 @@ effet: >-
   est reportée au premier jour du trimestre civil qui commence ce jour-là ou après, et
   la pension s'y liquide seule, après la base, aux conditions d'ouverture de celle-ci.
   L'ASV reste servie au premier du mois, son règlement ne la datant pas.
+  Corrigée le 28 décembre 2026 (action 193), sur les diaporamas de la caisse : jusque-là,
+  l'ASV d'avant 2017 se minorait comme la base, au trimestre et jusqu'à 67 ans, que la
+  durée complète annulait, comme la complémentaire d'avant 2000 ; et ni l'inapte, ni
+  l'ancien combattant, ni l'ancien déporté, ni l'invalide de la caisse n'étaient servis
+  sans minoration avant 2017, ni avec 13 % depuis. Essais au double du salaire moyen :
+  né le 10 mars 1949, entré à 22 ans, parti à 64 ans en avril 2013 avec sa durée, l'ASV
+  passe de 15 202,94 à 14 442,79 € par an ; né le 15 mars 1954, entré à 30 ans, parti à
+  62 ans en avril 2016, de 9 008,41 à 10 042,16 €, et, inapte, à 11 814,31 €, avec la
+  complémentaire de 11 158,57 à 13 127,73 € ; né le 15 mars 1956, inapte, parti à 62 ans
+  en avril 2018, la complémentaire de 11 292,98 à 12 761,07 €, l'ASV de 10 364,21 à
+  11 711,56 €. La réversion, qui ne porte pas la minoration, suit (`reversion_carmf`,
+  `reversion_asv_medecins`).
 sources:
-  lu_le: 2026-11-14
+  lu_le: 2026-12-28
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
     Lire les statuts d'avant le 1er janvier 2017 : l'article 15 de la complémentaire et
-    les articles 12 et 12 ter de l'ASV (celui-ci abrogé au 1er janvier 2017, avec le
-    dernier alinéa de l'article 15 de l'ASV qui le citait), la date d'effet, l'article
-    22 de 1964 et celui de l'ASV de 1981 (Bulletin officiel), ou les demander à la
-    CARMF. Demander à la caisse une pension prenant effet le 1er janvier 2017 d'un
-    médecin né avant 1955, et la date d'effet qu'elle donne à l'ASV.
+    les articles 12 et 12 ter de l'ASV, pour l'année entamée, la date de 1979 ou de 1981
+    et les dispensés d'avant 2008, la date d'effet, l'article 22 de 1964 et celui de l'ASV
+    de 1981 (Bulletin officiel), ou les demander à la CARMF. Demander à la caisse une
+    pension prenant effet le 1er janvier 2017 d'un médecin né avant 1955, et la date
+    d'effet qu'elle donne à l'ASV.
   lectures:
+  - type: autre
+    reference: >-
+      CARMF, assemblée générale de 2015, diaporama de l'ASV, p. 16, « Régimes
+      complémentaire et ASV - Âge de départ à la retraite » ; et celui du régime
+      complémentaire, p. 11, 23 et 28 (https://www.carmf.fr/focus/slides/2015/ag2015/rcv.pdf)
+    url: https://www.carmf.fr/focus/slides/2015/ag2015/asv.pdf
+    date: 2026-12-28
+  - type: autre
+    reference: >-
+      CARMF, réunions de mars 2008, diaporama du régime complémentaire, p. 2, 10 et 11 (« A
+      partir de 65 ans quelle que soit la durée d'assurance », « A partir de 60 ans dans
+      les cas d'inaptitude ou ancien combattant, grand invalide de guerre », « Une
+      minoration définitive de 5 % par année d'anticipation avant 65 ans », 0,75 à 60 ans
+      jusqu'à 0,95 à 64 ans), et celui de l'ASV, le coefficient au trimestre encore
+      projeté
+    url: https://www.carmf.fr/focus/slides/2008/medec2008/rcv.pdf
+    date: 2026-12-28
+  - type: autre
+    reference: >-
+      CARMF, réunion de formation de 2018, diaporamas du régime complémentaire, p. 17 à 19,
+      et de l'ASV, p. 9 : « Avant réforme », 85 % à 62 ans, 90 % à 63 ans, 95 % à 64 ans, à
+      la complémentaire comme à l'ASV ; depuis, « Avec majoration de + 13 % pour les cas
+      d'inaptitude, ancien combattant ou grand invalide de guerre »
+    url: https://www.carmf.fr/focus/slides/2018/reunionformation/rcv.pdf
+    date: 2026-12-28
+  - type: autre
+    reference: >-
+      CARMF, rapport du directeur pour 2016, p. 61 (« plutôt qu'une minoration de 5 % par
+      an en cas de départ en retraite avant 65 ans comme auparavant »), 106 et 107 («
+      Uniformisation du coefficient de majoration à 13 % pour les prestations liquidées à
+      l'âge minimum en cas d'inaptitude »)
+    url: https://www.carmf.fr/doc/documents/rapport/rapport-du-directeur-2016.pdf
+    date: 2026-12-28
+  - type: autre
+    reference: >-
+      « La CARMF en 2024 », p. 16 (la chronologie : « 1981 Ouverture des retraites des
+      régimes complémentaires vieillesses et ASV à partir de 60 ans avec un coefficient de
+      minoration »), 42 à 44 et 59 ; Informations de la CARMF n° 69, décembre 2021, p. 24 à 26
+    url: https://carmf.fr/doc/documents/la_carmf/la-carmf-en-2024.pdf
+    date: 2026-12-28
+  - type: jorf
+    reference: >-
+      Relus pour l'inapte, l'ancien combattant, l'ancien déporté et l'invalide : arrêtés du
+      28 septembre 2011 (JORFARTI000024612007), des 30 novembre, 1er et 21 décembre 2016
+      (JORFARTI000033521562, JORFARTI000033538061, JORFARTI000033702963 à 968), du 21
+      février 2024 (JORFARTI000049205172 à 175) et du 10 juillet 2026
+      (JORFARTI000054435859, I, articles 2 et 4, II, article 2, et III, article 2), dans
+      l'index JORF du dépôt.
+    date: 2026-12-28
   - type: jorf
     reference: >-
       Relu pour la correction de la date d'effet au trimestre civil : arrêté du 10
@@ -583,25 +880,32 @@ code:
     abattement_points: cavom
   moteur: >-
     `abattement_points: cavom`, le barème par année d'âge manquante que la fiche
-    `cavom_ages_minoration` décrit, et dont la CARMF écrivait les coefficients de 2000 à
-    2016 ; depuis 2017, `surcote_points: par_age_seul`, des trimestres entiers du
+    `cavom_ages_minoration` décrit, et dont la CARMF écrivait les coefficients jusqu'en
+    2016 ; `age_sans_coefficient_de_l_inapte`, `categories_sans_coefficient` et
+    `invalide_sans_coefficient` (la complémentaire seule, et les professions de santé dont
+    la reprise arrête l'allocation) la lèvent pour les dispensés, que `majoration_des_dispenses` majore depuis 2017, au plus fort de ce taux et de la
+    majoration de l'âge ; depuis 2017, `surcote_points: par_age_seul`, des trimestres entiers du
     premier jour du trimestre civil qui suit celui où `surcote_age_debut` est atteint
     jusqu'à la date d'effet (`surcote_du_trimestre_civil_suivant`, depuis le
     14 novembre 2026, action 130, ligne 18 de la file ; du mois où l'âge est atteint
     jusque-là), au taux de `surcote_par_trimestre_apres_palier` du trimestre civil qui
     suit `surcote_palier_age`, jusqu'à celui qui suit `surcote_age_maximum`.
   javascript: >-
-    moteur/js/droit/liquider.js : abattementPoints, abattementIrcec, surcotePoints ;
+    moteur/js/droit/liquider.js : abattementPoints, abattementIrcec, surcotePoints,
+    inapteSansCoefficient, categorieSansCoefficient ;
+    moteur/js/droit/invalidite.js : invalideDuRegime ;
     moteur/js/droit/ouvrir.js : ageTauxPlein ; moteur/js/droit/completer.js : completer,
     tauxMajorationEnfants ; moteur/js/droit/commun.js : auTrimestreCivil ;
     moteur/js/droit/departs.js : departsEtDemandes
   parametres: >-
     contenu.parametres de chaque version : age_ouverture_par_generation, age_taux_plein,
-    duree_requise_trimestres, decote_par_trimestre, surcote_points,
+    duree_requise_trimestres, decote_par_trimestre, abattement_points,
+    age_sans_coefficient_de_l_inapte, categories_sans_coefficient,
+    majoration_des_dispenses, surcote_points,
     surcote_par_trimestre, surcote_age_debut, surcote_depuis_l_age_legal,
     surcote_du_trimestre_civil_suivant, surcote_palier_age,
     surcote_par_trimestre_apres_palier, surcote_age_maximum ;
-    regimes/carmf_complementaire.yaml : age_taux_plein, effet_au_trimestre_civil,
-    du, avantages_non_contributifs ;
+    regimes/carmf_complementaire.yaml : age_taux_plein, invalide_sans_coefficient,
+    effet_au_trimestre_civil, du, avantages_non_contributifs ;
     regimes/asv_conventionnes.yaml : du, avantages_non_contributifs
-  tests: [tests/test_sections_sante.py, tests/test_sections_liberales.py, tests/js/moteur.test.js]
+  tests: [tests/test_minoration_des_sections_liberales.py, tests/test_sections_sante.py, tests/test_sections_liberales.py, tests/js/moteur.test.js]

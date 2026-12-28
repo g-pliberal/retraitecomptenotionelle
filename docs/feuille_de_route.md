@@ -8505,7 +8505,7 @@ listes de la Cnav. Notes :
 `193/2026-12-27-la-pension-servie-des-medecins-et-des-sages-femmes.md`,
 `193/2026-12-28-les-liberaux-partis-avant-avril-1983.md`,
 `193/2026-12-28-les-avocats-partis-avant-2004.md`,
-`193/2026-12-28-sans-reduction-avocats-et-liberaux-depuis-2004.md`,
+`193/2026-12-28-la-minoration-des-medecins.md`,
 `193/2026-12-27-les-annees-au-foyer-et-la-fin-des-allocations.md`,
 `193/2026-12-27-les-fonctionnaires-malades-ou-au-chomage.md`,
 `193/2026-12-27-l-analyse-de-deepseek.md`,

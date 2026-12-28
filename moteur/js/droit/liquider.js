@@ -28,6 +28,7 @@ import * as acquerir from "./acquerir.js";
 import * as categories from "./categories.js";
 import {
   FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC, REVERSIONS_DES_INDEPENDANTS,
+  REVERSIONS_DES_MEDECINS,
   aLAnneeDEffet, ageLegalDeLAssure, dateDEffet, derniereAnnee, moisRevolusAu, periodeDeLiquidation,
   plafonneeAvantUnAge, porteLesParentsAuFoyer,
 } from "./commun.js";
@@ -1138,6 +1139,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         }
         pointsDeLaGrille = [points, [...parAnnee.entries()].sort((a, b) => a[0] - b[0])];
       }
+      const reversionDuRegime = moteur.reversions.ficheDuRegime(code)?.id;
       pensions.push({
         regime: code,
         montant,
@@ -1154,10 +1156,12 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         // Le capital versé en une fois, que la réversion lit : il n'y en a
         // pas après lui (fiche `reversion_rafp`). Absent pour une rente.
         ...(capital === null ? {} : { capital }),
-        // L'abattement des complémentaires des indépendants, que leur
-        // réversion retire (règlement du RCI, article 20).
-        ...(abattement > 0.0 && abattement < 1.0 && REVERSIONS_DES_INDEPENDANTS.includes(
-          moteur.reversions.ficheDuRegime(code)?.id) ? { abattement_des_points: abattement } : {}),
+        // Le coefficient que la réversion du régime reprend : l'abattement des
+        // complémentaires des indépendants (règlement du RCI, article 20), la
+        // minoration ou la majoration du médecin (CARMF et ASV).
+        ...(abattement > 0.0 && (REVERSIONS_DES_MEDECINS.includes(reversionDuRegime)
+          || (abattement < 1.0 && REVERSIONS_DES_INDEPENDANTS.includes(reversionDuRegime)))
+          ? { abattement_des_points: abattement } : {}),
       });
       if (abattement > 0.0 && abattement < 1.0) {
         anticipations.push([code, abattement]);
@@ -6285,11 +6289,16 @@ export function tauxPleinAnticipe(moteur, periode, carriere, ageLiquidation) {
  * L'inapte que la section sert sans coefficient depuis l'âge que la période
  * écrit (`age_sans_coefficient_de_l_inapte`) : « À partir de 62 ans » « En
  * cas d'inaptitude au travail », à la CAVOM du 1er janvier 2016 au
- * 31 décembre 2024. Voir `liquider.inapte_sans_coefficient`.
+ * 31 décembre 2024 ; et l'invalide de la caisse, quand elle l'admet de même à
+ * la retraite (CARMF, article 31), tant qu'il n'a repris aucune des professions
+ * qu'écrit `invalide_sans_coefficient`.
  */
 export function inapteSansCoefficient(moteur, periode, carriere, ageLiquidation) {
   const ecrit = periode.age_sans_coefficient_de_l_inapte ?? null;
-  if (ecrit === null || !carriere.inaptitude) {
+  const professions = periode.invalide_sans_coefficient ?? null;
+  const dispense = carriere.inaptitude || (professions !== null
+    && invalidite.invalideDuRegime(moteur, periode.regime, carriere, professions));
+  if (ecrit === null || !dispense) {
     return false;
   }
   // « à partir de l'âge prévu à l'article L. 161-17-2 » (CARCDSF, statuts de
@@ -6985,10 +6994,19 @@ export function abattementPoints(moteur, periode, carriere, trimestres, requis, 
   if (abattement < 1.0) {
     return abattement;
   }
-  return surcotePoints(
+  const majore = surcotePoints(
     moteur, periode, carriere, trimestres, requis, ageLiquidation, anneeLiquidation,
     trimestresRegime, code, durees,
   );
+  // « Il est fait application d'un coefficient de majoration de 13 % » au
+  // médecin inapte, ancien déporté ou ancien combattant (CARMF, article 15 de
+  // la complémentaire et 12 de l'ASV, depuis 2017), sans dire ce que devient
+  // celle de l'âge, qui la passe à soixante-cinq ans : la plus forte des deux.
+  const desDispenses = periode.majoration_des_dispenses ?? null;
+  return desDispenses !== null && 1.0 + desDispenses > majore
+    && (inapteSansCoefficient(moteur, periode, carriere, ageLiquidation)
+      || categorieSansCoefficient(moteur, periode, carriere, durees, ageLiquidation))
+    ? 1.0 + desDispenses : majore;
 }
 
 /**

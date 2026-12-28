@@ -335,14 +335,24 @@ export function majorationDuRegime(avantages, regime, quand = null) {
 export const REVERSIONS_DES_INDEPENDANTS = Object.freeze(["reversion_rci", "reversion_nrco"]);
 
 /**
- * L'abattement de chaque pension de complémentaire d'indépendant, régime par
- * régime (`abattement_des_points`), que sa réversion retire (règlement du RCI,
- * article 20).
+ * Les fiches de la réversion des médecins, qui ne porte pas la minoration de la
+ * pension du défunt et relève sa majoration (règlements de 2026, article 16 de
+ * la complémentaire et 6 de l'ASV).
+ */
+export const REVERSIONS_DES_MEDECINS = Object.freeze(["reversion_carmf",
+  "reversion_asv_medecins"]);
+
+/**
+ * Le coefficient de chaque pension que sa réversion reprend, régime par régime
+ * (`abattement_des_points`) — l'abattement des complémentaires des indépendants
+ * (règlement du RCI, article 20), la minoration ou la majoration des médecins —,
+ * et la date d'effet de cette pension, `null` si elle part avec la première.
  */
 export function abattementsDesPoints(pensions) {
   return Object.fromEntries(pensions
     .filter((pension) => pension.abattement_des_points !== undefined)
-    .map((pension) => [pension.regime, pension.abattement_des_points]));
+    .map((pension) => [pension.regime,
+      { coefficient: pension.abattement_des_points, effet: pension.date_effet ?? null }]));
 }
 
 /**
