@@ -1,21 +1,28 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: vert
-sources: b5380a26161ae8b726910f71b4bc12e5617c6ef7
-date: 2026-12-28T11:42:40Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52282452748
-presomptions: vert
+etat: rouge
+sources: 8ba18bfc9c30c3f0096a03257468a43f9d94d039
+date: 2026-12-28T12:09:16Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52286311215
+echecs:
+  - "FAILED tests/test_outillage.py::test_aucun_calcul_garde_ne_lit_ce_que_l_empreinte_ignore - AssertionError: lu par un calcul gardé, et pourtant hors de l'empreinte : ['data/reference/macro/credits_ministeres.csv', 'data/sources.yaml']"
+  - "FAILED tests/test_outillage.py::test_le_releve_des_lectures_observe_le_moteur_javascript - AssertionError: assert 'credits_ministeres' in []"
+  - "FAILED tests/test_outillage.py::test_le_pont_releve_les_cles_du_paquet_que_le_moteur_lit - AssertionError: assert 'credits_ministeres' not in ['affiliations', 'abattement_independants_outre_mer', 'accords_internationaux', 'ages_jouissance_militaire', 'ages_regimes', 'ages_surcote_regimes', ...]"
+presomptions: rouge
+presomptions_echecs:
+  - "FAILED tests/test_reversion.py::test_le_capital_du_regime_additionnel_verse_avant_la_mort_ne_laisse_rien_a_reverser - AssertionError: assert '2015-07-01' == '2015-08-01'"
+  - "FAILED tests/test_bonifications_emplois.py::test_les_pensions_suivantes_comptent_ce_que_la_premiere_a_compte[salarie_prive_non_cadre-regime_general-47.500%] - AssertionError: assert '× taux 47.500% ×' in 'SR 44,521.57 € × taux 46.875% × 94/170 ; servie à partir du 1er octobre 2027, 11,539.60 € de 2027, soit 11,539.60 € de 2027'"
 durees:
-  fabrique: 1148
-  suite: 592
-  tranche_1: 592
-  tranche_2: 329
-  tranche_3: 239
-  tranche_4: 451
-  tranche_5: 368
-  tranche_6: 389
-  tranche_7: 471
-  tranche_8: 305
-  garde: 707
+  fabrique: 1138
+  suite: 509
+  tranche_1: 457
+  tranche_2: 365
+  tranche_3: 307
+  tranche_4: 317
+  tranche_5: 399
+  tranche_6: 380
+  tranche_7: 447
+  tranche_8: 509
+  garde: 712
 bouge:
-  temoins: 0 sur 1064
+  temoins: 4 sur 1064
