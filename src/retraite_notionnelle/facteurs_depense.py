@@ -705,15 +705,33 @@ def dates_des_departs(parametres, entree_depuis: int | None = None,
 
     Le portage date et bâtit chaque cohorte (``castypes.departs_au_portage`` ;
     action 161, étape 6), et lui seul : un cas type qu'il ne date pas est
-    refusé (``castypes.exiger_le_portage``)."""
+    refusé (``castypes.exiger_le_portage``). La grille entière en tient quinze
+    secondes : la mémoire la garde (``memoire.py``)."""
     from . import cout as module
+    from . import memoire
+    from .castypes import GRILLE_DU_COUT
+
+    cas_types = GRILLE_DU_COUT if cas_types is None else tuple(cas_types)
+    generations = module.generations() if generations is None else tuple(generations)
+    lues = (None if durees is None else
+            tuple(sorted((qui, tuple(sorted(cumul.items()))) for qui, cumul in durees.items())))
+    return memoire.memoriser_pour(
+        parametres, ("dates_des_departs", parametres, entree_depuis, cas_types, generations,
+                     a_l_ouverture, lues),
+        lambda: _dater_les_departs(parametres, entree_depuis, cas_types, generations,
+                                   a_l_ouverture, durees))
+
+
+def _dater_les_departs(parametres, entree_depuis: int | None, cas_types: tuple,
+                       generations: tuple[int, ...], a_l_ouverture: bool,
+                       durees: Mapping[tuple[str, int], Mapping[int, float]] | None,
+                       ) -> dict[tuple[str, int, int], DateMois]:
+    """Le calcul de :func:`dates_des_departs`, que la mémoire garde."""
     from . import pont
-    from .castypes import GRILLE_DU_COUT, departs_au_portage, exiger_le_portage
+    from .castypes import departs_au_portage, exiger_le_portage
     from .donnees.simulateur import SimulateurDeDonnees
 
     simulateur = SimulateurDeDonnees(parametres).pour_la_projection()
-    cas_types = GRILLE_DU_COUT if cas_types is None else cas_types
-    generations = module.generations() if generations is None else generations
     medianes = (None if entree_depuis is None
                 else ages_medians_du_premier_trimestre(parametres.racine_donnees))
     decalages = range(-_DEMI_TRANCHE, _DEMI_TRANCHE + 1)
