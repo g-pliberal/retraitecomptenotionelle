@@ -50,6 +50,9 @@ colonne nomme la note de ce dossier, ou la fiche, où le défaut est décrit ; l
 | Salariés de 1945 et 1946, départs de 1955 à 1982 | ces deux salaires sont revalorisés une fois de trop | de 5 à 22 % sur ces deux années | fiche `sam_annees_d_avant_1947` |
 | Retraités qui touchent leurs pensions à des dates différentes | le minimum contributif n'est pas recalculé à la seconde ; après 2026, la projection ne l'ajoute pas | non mesuré | « Le plafond du minimum contributif » |
 | Salariés devenus artisans ou commerçants, nés avant 1953 | une seule pension depuis 2018, quand la règle en garde deux | 13 et 161 € sur deux cas | fiche `liquidation_unique_regimes_alignes` |
+| Veuves et veufs d'artisans morts avant 2013 | la réversion de la complémentaire n'est pas servie | 60 % des points du défunt | « La décote de la complémentaire des artisans » |
+| Artisans partis de juillet 1984 à mai 2009, commerçants de 2004 à mai 2009, avant le taux plein et sans leur durée | la table des trimestres manquants de la complémentaire est supposée être celle de 2009 | non mesuré, nul si les taux n'ont pas changé ; 22 % de baisse au plus pour l'artisan | fiches `abattement_rci` et `abattement_nrco` |
+| Artisans et commerçants inaptes, points de base d'avant 1973 | ces points sont réduits depuis juillet 1984 ; la circulaire Cancava n° 2004/15 (1.1) exempte l'inapte, le décret n° 73-937 (article 3) ne le dit pas | jusqu'à 50 % de ces points à 60 ans | « La décote de la complémentaire des artisans » |
 | Mayotte, Saint-Pierre-et-Miquelon | deux baisses de pension que rien n'explique | 2 270 € à 60 ans et 2 061 à 62 ; 3 % par an de 1992 à 1998 | à comprendre d'abord |
 
 **À trancher par le propriétaire**, sans urgence : la surcote des parents entre-t-elle dans le plafond du minimum contributif (la Cnav ne le
@@ -73,6 +76,8 @@ peut-elle dépasser son salaire.
 - avocats : périodes validées, R. 723-40 puis R. 653-4 ; points gratuits de 1979, règlement, articles 15 à 17 (LEGIARTI000006772066) ;
 - points des invalides : décrets n° 50-1318, article 2 *bis* ; n° 53-506, article 4 ; n° 67-1169, article 3 *bis* ; n° 79-262, article 4 ;
   n° 79-265, article 4 ; n° 84-143, article 2-2 ; n° 2003-1273, articles 2-2 et 2-3, dans leur rédaction du 1er juillet 2026 ;
+- réversion des artisans d'avant 2013 : circulaire Cancava n° 1691 du 22 janvier 1979 (partie B : 60 %, sans abattement si l'assuré n'avait
+  pas liquidé) ; arrêtés JORFARTI000017871580, 000020676129 et 000021059798 ; circulaire RSI n° 2009/035 ;
 - jour d'une revalorisation : L. 161-23-1 ; instruction DSS 2023/189 du 28 novembre 2023 ; page de la CNRACL « Revalorisation des pensions,
   accessoires et minimas sociaux » ; R. 31-1 du code des pensions, du 1er janvier 2004 au 31 décembre 2008.
 
@@ -82,6 +87,10 @@ peut-elle dépasser son salaire.
   service national, n° 2017/1 (fiche 3.16), 2018/21 et 2022/25 ; n° 2015/34, 2018/4, 2020/18 et 2020/25 ; chômage non indemnisé,
   n° 39-80 du 10 avril 1980 et celle de 2011 ; n° 2006/51, point 9 ; n° 2026/18, point 4, sur la majoration de l'invalide qui part à
   l'âge légal ;
+- réversion des artisans d'avant 2013, plafond de ressources : à la base de la Cnav,
+  `listes_baremes/rci_plafond_ressource_retraite_reversion_artisan_avant_2013.pdf` ;
+- table des trimestres manquants d'avant juin 2009 : arrêté du 30 novembre 1984 (JORFTEXT000000862877), au fac-similé du Journal officiel
+  du 2 décembre 1984, pour les artisans ; Bulletin officiel n° 2005-1, annonce 44, pour les commerçants ;
 - guide juridique de la CNRACL, fermé du 25 au 27 décembre : services actifs, services militaires, travaux insalubres de l'ouvrier de
   l'État, décote de l'ancien égoutier depuis septembre 2023 ;
 - règles de 2027 de l'Agirc-Arrco, annoncées pour le début de l'année.
