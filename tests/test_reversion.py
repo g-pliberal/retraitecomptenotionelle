@@ -4951,9 +4951,9 @@ def test_le_capital_du_regime_additionnel_verse_avant_la_mort_ne_laisse_rien_a_r
     moins de 5 125 ; mort en juin 2017 dans l'emploi privé qu'il avait pris, il ne laisse à sa
     veuve que la réversion de ses pensions de l'État et du régime général."""
     sortie = saisies.simuler({
-        "naissance": "1948", "statut": "fonctionnaire_etat", "debut": "30", "primes": "0.02",
-        "metier2_statut": "salarie_prive_non_cadre", "metier2_debut": "68", "liquidation": "70",
-        "conjoint": "1950", "deces": "2017-06"}).dictionnaire()
+        "naissance": "1948-01-15", "statut": "fonctionnaire_etat", "debut": "30",
+        "primes": "0.02", "metier2_statut": "salarie_prive_non_cadre", "metier2_debut": "68",
+        "liquidation": "70", "conjoint": "1950", "deces": "2017-06"}).dictionnaire()
     servies = {p["regime"]: p for p in sortie["scenarios"]["actuel"]["par_regime"]}
     assert servies["rafp"]["date_effet"] == "2015-08-01"
     assert "versé en capital" in servies["rafp"]["detail"]

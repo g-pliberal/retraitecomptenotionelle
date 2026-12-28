@@ -105,20 +105,23 @@ function auxDeuxCodes(regles) {
 
 const derives = new WeakMap();
 
-/** Le paquet du site, la pension militaire servie à part ajoutée ; une fois par paquet. */
+/**
+ * Le paquet du site, la pension militaire servie à part ajoutée ; une fois par paquet. Ce qu'elle
+ * ne change pas reste au paquet, d'où le moteur le lit quand il lui sert : le copier ici le ferait
+ * passer pour lu (`sousLeReleve`, `pont.mjs`).
+ */
 export function avecLaPensionMilitaire(paquet) {
   if (Object.hasOwn(paquet.affiliations, statutAPart("militaire"))) {
     return paquet;
   }
   if (!derives.has(paquet)) {
-    derives.set(paquet, {
-      ...paquet,
+    derives.set(paquet, Object.assign(Object.create(paquet), {
       regimes: [...paquet.regimes, regimeAPart(paquet.regimes)],
       affiliations: { ...paquet.affiliations, ...statutsAPart(paquet.affiliations) },
       ...Object.fromEntries(BLOCS_DES_REGLES.filter((bloc) => bloc in paquet)
         .map((bloc) => [bloc, Object.fromEntries(Object.entries(paquet[bloc])
           .map(([nom, regle]) => [nom, REGLES_DU_CIVIL.has(nom) ? regle : auxDeuxCodes(regle)]))])),
-    });
+    }));
   }
   return derives.get(paquet);
 }

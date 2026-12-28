@@ -44,11 +44,11 @@ def simulateur() -> Simulateur:
 
 
 def _calculer(simulateur: Simulateur, metiers: list[Metier], naissance: int,
-              liquidation: float, avantages: bool = True):
+              liquidation: float, avantages: bool = True, jour: int | None = None):
     carriere = Carriere.depuis_parcours(
         annee_naissance=naissance, sexe="H", metiers=metiers,
         age_liquidation=liquidation, macro=simulateur.macro, mois_naissance=1,
-        part_primes=0.15)
+        jour_naissance=jour, part_primes=0.15)
     durees = releve.construire(simulateur.scenario_actuel, carriere,
                                avantages_non_contributifs=avantages).durees
     resultat = simulateur.scenario_actuel.calculer(carriere)
@@ -511,13 +511,13 @@ def test_la_pension_militaire_ne_prend_rien_a_celle_de_l_emploi_civil(
 ])
 def test_les_pensions_suivantes_comptent_ce_que_la_premiere_a_compte(
         simulateur, statut, regime, taux):
-    """Né en janvier 1965, sous l'uniforme de février 1989 à février 2004 : quinze ans et un mois,
-    dont le cinquième, douze trimestres, entre à sa pension de mars 2004, où quinze ans
+    """Né le 15 janvier 1965, sous l'uniforme de février 1989 à février 2004 : quinze ans et un
+    mois, dont le cinquième, douze trimestres, entre à sa pension de mars 2004, où quinze ans
     suffisaient. Il en faut dix-sept depuis juillet 2011, mais cette pension ne se refait pas : ses
     154 trimestres d'octobre 2027 en font 166 sur 170, quatre de décote et non seize."""
     _, _, pensions = _calculer(
         simulateur, [Metier(MILITAIRE, 24 + 1 / 12, 1.0), Metier(statut, 39 + 2 / 12, 1.0)],
-        naissance=1965, liquidation=62 + 8 / 12)
+        naissance=1965, liquidation=62 + 8 / 12, jour=15)
     assert f"× taux {taux} ×" in pensions[regime].detail
 
 
