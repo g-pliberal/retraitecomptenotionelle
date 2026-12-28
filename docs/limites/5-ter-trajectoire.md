@@ -118,7 +118,7 @@ publiée, le coût du système actuel est la masse de pensions des cas types, mi
 à l'échelle par l'ancrage qui la rend égale à la dépense de cette année-là. La
 même formule, appliquée aux années publiées, devrait retrouver ce qui a été
 dépensé (`Avenir.reconstitution`) ; elle s'en écarte de <!--chiffre:mesure(reconstitution?annee=2000)-->−0,5<!--/--> % en 2000, de
-<!--chiffre:mesure(reconstitution?annee=2009)-->−6,7<!--/--> % en 2009 et de <!--chiffre:mesure(reconstitution?annee=2020)-->−0,0<!--/--> % en 2020, et de <!--chiffre:mesure(reconstitution?annee=1990)-->−10,2<!--/--> % en 1990. Jusqu'au
+<!--chiffre:mesure(reconstitution?annee=2009)-->−6,7<!--/--> % en 2009 et de <!--chiffre:mesure(reconstitution?annee=2020)-->−0,0<!--/--> % en 2020, et de <!--chiffre:mesure(reconstitution?annee=1990)-->−10,3<!--/--> % en 1990. Jusqu'au
 26 décembre 2026, la masse du modèle croissait plus vite que la dépense réelle,
 et l'ancrage reportait cette dérive sur l'avenir. Elle la suit désormais à
 quelques pour cent près depuis 1995, sans pente : l'écart se creuse de 2004 à
@@ -185,7 +185,7 @@ chez le COR et de
 dans le modèle ; et sur le passé, de 2005 à 2025, elle a crû de
 <!--chiffre:mesure(decomposition?facteur=pension_relative&de=2005&a=2025&source=cor)-->8,9<!--/--> %
 quand le modèle la fait croître de
-<!--chiffre:mesure(decomposition?facteur=pension_relative&de=2005&a=2025)-->4,4<!--/--> %. Les
+<!--chiffre:mesure(decomposition?facteur=pension_relative&de=2005&a=2025)-->4,5<!--/--> %. Les
 deux écarts n'ont pas la même cause. Celui du passé n'est pas dans la pension,
 qui suit l'enquête de la DREES (ci-dessus), mais dans ce à quoi on la rapporte :
 le revenu d'activité moyen du COR, non-salariés compris, a crû moins vite depuis
@@ -351,7 +351,7 @@ plus courtes, en recule, et la reconstitution avec lui.
 (action 147, étape 17).** Ce qui manque aux complémentaires n'est pas une
 pension par tête : celle que la grille sert à un retraité de l'Agirc-Arrco,
 rapportée au revenu d'activité moyen, recule de
-<!--chiffre:mesure(decomposition?facteur=pension_relative&groupe=agirc_arrco&de=2025&a=2050)-->−17,0<!--/--> % d'ici 2050, moins que chez le COR
+<!--chiffre:mesure(decomposition?facteur=pension_relative&groupe=agirc_arrco&de=2025&a=2050)-->−16,9<!--/--> % d'ici 2050, moins que chez le COR
 (<!--chiffre:mesure(decomposition?facteur=pension_relative&groupe=agirc_arrco&de=2025&a=2050&source=cor)-->−27,1<!--/--> %). Ce sont ses retraités : le classeur par régime du COR de
 juin 2024 les fait croître de <!--chiffre:mesure(decomposition?facteur=retraites&groupe=agirc_arrco&de=2025&a=2050&source=cor)-->44,6<!--/--> % d'ici 2050, bien plus vite que ceux de
 la Cnav (<!--chiffre:mesure(decomposition?facteur=retraites&groupe=cnav&de=2025&a=2050&source=cor)-->27,3<!--/--> %), quand la grille n'en compte que <!--chiffre:mesure(decomposition?facteur=retraites&groupe=agirc_arrco&de=2025&a=2050)-->25,6<!--/--> % de plus.

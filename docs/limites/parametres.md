@@ -5,7 +5,7 @@ Ce qui suit est le recensement complet de ses paramètres et de leur état.
 
 | Paramètre | Valeur retenue | État |
 |---|---|---|
-| Minimum contributif | chaque revalorisation depuis le 1er avril 1983, <!--chiffre:lignes_csv(data/reference/legislation/minimum_contributif.csv?mesure=montant_base)-->54<!--/--> dates | **certifié** aux cinq ancres du code (R. 351-25, D. 351-2-1), transcrit du barème de la Cnav entre elles |
+| Minimum contributif | chaque revalorisation depuis le 1er avril 1983, <!--chiffre:lignes_csv(data/reference/legislation/minimum_contributif.csv?mesure=montant_base)-->55<!--/--> dates | **certifié** aux cinq ancres du code (R. 351-25, D. 351-2-1), transcrit du barème de la Cnav entre elles |
 | Minimum contributif majoré | depuis le 1er janvier 2004, <!--chiffre:cellule(data/reference/legislation/minimum_contributif.csv:valeur?mesure=montant_majore&date=2008-01-01)-->7 603,41<!--/--> € au 1er janvier 2008 → <!--chiffre:cellule(data/reference/legislation/minimum_contributif.csv:valeur?mesure=montant_majore&date=2023-09-01)-->10 170,86<!--/--> € au 1er septembre 2023 | **certifié**, même article, et transcrit |
 | Plafond d'écrêtement du minimum | depuis le 1er janvier 2012, à chaque relèvement du SMIC | **certifié** (D. 173-21-0-0-1, 2012 et 2014) et transcrit |
 | Minimum garanti, barème | montée en charge 2004-2013, indice 216 → 227 | **certifié** (loi de 2003, article 66 V) ; la ligne 1976 décrit le droit antérieur et reste transcrite, comme le plancher à quinze ans de 2006 à 2012 (Bulletin officiel du service des pensions), prêté à 2004 et 2005 |
