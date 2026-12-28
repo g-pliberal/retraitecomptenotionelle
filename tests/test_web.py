@@ -1075,11 +1075,13 @@ def _chemin_de_la_pension(champs: dict[str, str]) -> tuple[str, list[list[str]]]
 
 
 @pytest.mark.parametrize("nom, champs, au_depart, en_2026, ecart", [
-    # 10 641,65 + 1 093,18 € servis au départ, ×1,0090 ; les prix, ×1,0175. Le mois de
-    # janvier 2025, volé avant le départ du 1er février, est le 433e.
+    # 10 480,40 + 126,12 € servis au départ, ×1,0090 ; les prix, ×1,0175. La caisse coupe
+    # le salaire moyen de la carrière, 191 395,91 €, à quatre plafonds de 2025, 188 400 € :
+    # 1,85 % au-dessous et 1,4 % au-dessus (code des transports, R. 6527-43 et R. 6527-44),
+    # sur 433 mois, celui de janvier 2025, volé avant le départ du 1er février, compris.
     ("navigant parti en 2025, son régime général à venir",
      {"naissance": "1965", "statut": "personnel_navigant", "debut": "24",
-      "liquidation": "60", "salaire": "5"}, 11734.83, 11840.45, "-0,8"),
+      "liquidation": "60", "salaire": "5"}, 10606.52, 10701.98, "-0,8"),
     # Une seule pension servie, ×1,0312 ; les prix, ×1,0271.
     ("mineur parti en 2024, sa complémentaire à venir",
      {"naissance": "1968", "statut": "mineur", "debut": "20", "liquidation": "56",
