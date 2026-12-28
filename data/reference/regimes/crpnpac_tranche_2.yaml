@@ -31,7 +31,9 @@ inventaire:
   textes:
     - {reference: "code de l'aviation civile, R. 426-16-1-1", id: null, fiche: "code de l'aviation civile, R. 426-16-1-1 : la seconde tranche"}
   manque: >-
-    Mêmes limites que la tranche 1 : taux d'appel de 2017 à 2021 non publiés, portés à leur minimum, conditions de 2012 à 2021, à l'année d'effet, non portées, salaire moyen sur la carrière entière et non les vingt-cinq meilleures annuités (fiche crpn_pension_des_navigants).
+    Mêmes limites que la tranche 1 : taux d'appel de 2017 à 2021 non publiés, portés à
+    leur minimum, annuités de l'ouverture non opposées de 1995 à 2011, aucun rachat. Le
+    salaire de la tranche se lit dans la fiche crpn_pension_des_navigants.
 structure:
   type_calcul: annuites
 liquidation:
@@ -67,8 +69,11 @@ liquidation:
       42.00% est celui de trente annuités, et le moteur lit la limite dans la fiche
       crpn_pension_des_navigants : « a » vaut vingt-six annuités en 2012, une de
       plus par année d'effet, quarante en 2026, aucune limite depuis 2027
-      (R. 426-5, d, puis R. 6527-40) ; la limite ne descend pas sous trente, en
-      attendant la lecture de la notice de la caisse (voir la fiche). Cotisation de 7,668 % pour l'affilié et 13,632 % pour l'employeur (R. 426-6 et R. 426-7 dans leur rédaction du décret n° 2011-1500).
+      (R. 426-5, d, puis R. 6527-40). Le salaire est la moyenne de la carrière jusqu'à
+      vingt-cinq annuités ; au-delà, les vingt-cinq meilleures comptent en entier et
+      les autres en partie, divisées par les annuités retenues (même fiche).
+      Cotisation de 7,668 % pour l'affilié et 13,632 % pour l'employeur (R. 426-6 et
+      R. 426-7 dans leur rédaction du décret n° 2011-1500).
       Taux d'appel : celui de chaque exercice, dans les périodes de cotisation (fiche crpn_cotisation).
       UNE DÉCOTE EXISTE DEPUIS 2012, et la fiche n'en portait aucune.
       L'article R. 426-11, réécrit au 1er janvier 2012 : « la pension est
@@ -145,8 +150,11 @@ liquidation:
       42.00% est celui de trente annuités, et le moteur lit la limite dans la fiche
       crpn_pension_des_navigants : « a » vaut vingt-six annuités en 2012, une de
       plus par année d'effet, quarante en 2026, aucune limite depuis 2027
-      (R. 426-5, d, puis R. 6527-40) ; la limite ne descend pas sous trente, en
-      attendant la lecture de la notice de la caisse (voir la fiche). Cotisation de 7,668 % pour l'affilié et 13,632 % pour l'employeur (R. 426-6 et R. 426-7 dans leur rédaction du décret n° 2011-1500).
+      (R. 426-5, d, puis R. 6527-40). Le salaire est la moyenne de la carrière jusqu'à
+      vingt-cinq annuités ; au-delà, les vingt-cinq meilleures comptent en entier et
+      les autres en partie, divisées par les annuités retenues (même fiche).
+      Cotisation de 7,668 % pour l'affilié et 13,632 % pour l'employeur (R. 426-6 et
+      R. 426-7 dans leur rédaction du décret n° 2011-1500).
       Taux d'appel : celui de chaque exercice, dans les périodes de cotisation (fiche crpn_cotisation).
       UNE DÉCOTE EXISTE DEPUIS 2012, et la fiche n'en portait aucune.
       L'article R. 426-11, réécrit au 1er janvier 2012 : « la pension est
@@ -236,8 +244,11 @@ cotisation:
       42.00% est celui de trente annuités, et le moteur lit la limite dans la fiche
       crpn_pension_des_navigants : « a » vaut vingt-six annuités en 2012, une de
       plus par année d'effet, quarante en 2026, aucune limite depuis 2027
-      (R. 426-5, d, puis R. 6527-40) ; la limite ne descend pas sous trente, en
-      attendant la lecture de la notice de la caisse (voir la fiche). Cotisation de 7,668 % pour l'affilié et 13,632 % pour l'employeur (R. 426-6 et R. 426-7 dans leur rédaction du décret n° 2011-1500).
+      (R. 426-5, d, puis R. 6527-40). Le salaire est la moyenne de la carrière jusqu'à
+      vingt-cinq annuités ; au-delà, les vingt-cinq meilleures comptent en entier et
+      les autres en partie, divisées par les annuités retenues (même fiche).
+      Cotisation de 7,668 % pour l'affilié et 13,632 % pour l'employeur (R. 426-6 et
+      R. 426-7 dans leur rédaction du décret n° 2011-1500).
       Taux d'appel : celui de chaque exercice, dans les périodes de cotisation (fiche crpn_cotisation).
       UNE DÉCOTE EXISTE DEPUIS 2012, et la fiche n'en portait aucune.
       L'article R. 426-11, réécrit au 1er janvier 2012 : « la pension est
@@ -365,8 +376,11 @@ cotisation:
       42.00% est celui de trente annuités, et le moteur lit la limite dans la fiche
       crpn_pension_des_navigants : « a » vaut vingt-six annuités en 2012, une de
       plus par année d'effet, quarante en 2026, aucune limite depuis 2027
-      (R. 426-5, d, puis R. 6527-40) ; la limite ne descend pas sous trente, en
-      attendant la lecture de la notice de la caisse (voir la fiche). Cotisation de 7,668 % pour l'affilié et 13,632 % pour l'employeur (R. 426-6 et R. 426-7 dans leur rédaction du décret n° 2011-1500).
+      (R. 426-5, d, puis R. 6527-40). Le salaire est la moyenne de la carrière jusqu'à
+      vingt-cinq annuités ; au-delà, les vingt-cinq meilleures comptent en entier et
+      les autres en partie, divisées par les annuités retenues (même fiche).
+      Cotisation de 7,668 % pour l'affilié et 13,632 % pour l'employeur (R. 426-6 et
+      R. 426-7 dans leur rédaction du décret n° 2011-1500).
       Taux d'appel : celui de chaque exercice, dans les périodes de cotisation (fiche crpn_cotisation).
       UNE DÉCOTE EXISTE DEPUIS 2012, et la fiche n'en portait aucune.
       L'article R. 426-11, réécrit au 1er janvier 2012 : « la pension est
@@ -400,7 +414,7 @@ cotisation:
       déduit de ce que la liquidation n'est pas ouverte avant vingt
       annuités et que le taux plein en demande trente.
 caisse:
-  relue: {le: 2026-12-23, regle: "5a3db4c303b4"}
+  relue: {le: 2026-12-28, regle: "55e71abf1b4b"}
   ident: crpnpac_tranche_2
   rang: 480
   famille: special
@@ -422,7 +436,6 @@ caisse:
   decide: Le gouvernement, par décret au code de l'aviation civile.
   fait: Une seconde tranche du même régime, pour les plus hauts salaires.
   simulateur: >-
-    Mêmes limites que pour la première tranche : les conditions de départ de 2012
-    à 2021 n'y sont pas, et le salaire est celui de toute la carrière, non des
-    vingt-cinq meilleures années.
+    Mêmes limites que pour la première tranche : ni les rachats, ni les annuités
+    demandées de 1995 à 2011, n'y sont.
   exemple: {debut: 25, age: 60, salaire: 18000}

@@ -3,10 +3,9 @@ id: crpn_pension_des_navigants
 intitule: >-
   Le navigant professionnel de l'aéronautique civile reçoit de sa caisse, en plus du
   régime général et à la place de l'Agirc-Arrco, une pension de 1,85 % par annuité de son
-  salaire moyen indexé dans la première tranche et de 1,4 % dans la deuxième, sur ses
-  vingt-cinq meilleures annuités ; vingt-cinq annuités au plus jusqu'en 2011, puis une durée « a »
-  qui monte de vingt-six annuités en 2012 à quarante en 2026, et tous les jours cotisés
-  depuis 2027, les annuités au-delà de vingt-cinq comptant en partie.
+  salaire moyen indexé dans la première tranche et de 1,4 % dans la deuxième ; ses
+  vingt-cinq meilleures annuités comptent en entier, les autres en partie, selon son âge et
+  sa durée.
 domaine: salaire_de_reference
 regimes: [crpnpac, crpnpac_tranche_2]
 etape: liquider_chaque_regime
@@ -32,13 +31,15 @@ dates_qui_decident:
 # bonification pour enfants et le minimum ont chacun leur fiche depuis le 24 novembre
 # 2026.
 effet: >-
-  Les navigants de plus de vingt-cinq annuités, dont le modèle compte les annuités
-  au-delà de vingt-cinq au salaire moyen de la carrière, sans le coefficient TV du
-  salaire moyen indexé majoré : trente-cinq annuités à cinquante-cinq ans en 2021,
-  +6 % ; et tous ceux de plus de vingt-cinq annuités, dont
-  le modèle prend la carrière entière plutôt que les vingt-cinq meilleures.
+  Les navigants de plus de vingt-cinq annuités. Né en janvier 1970, navigant depuis janvier
+  1996 et parti à cinquante-six ans en janvier 2026, trente annuités à deux fois le salaire
+  moyen : ses vingt-cinq meilleurs salaires comptent en entier, les cinq autres à 64 %, et la
+  caisse lui sert 42 227,19 € par an, au lieu des 44 145,70 € que donnait la moyenne de ses
+  trente salaires. Avant 2012, le modèle s'arrêtait à vingt-cinq annuités de cette moyenne :
+  parti en 2010 à cinquante-deux ans avec trente-deux annuités, né en 1958, 28 562,35 € au
+  lieu de 23 917,50 €.
 sources:
-  lu_le: 2026-11-24
+  lu_le: 2026-12-28
   prochaine_relecture: 2027-06-30
   lectures:
   - type: legifrance
@@ -65,6 +66,30 @@ sources:
       LEGIARTI000044496248), R. 6527-34, R. 6527-36, R. 6527-40, R. 6527-41, R. 6527-43
       et R. 6527-44 ; index LEGI du dépôt, incréments jusqu'au 23 novembre 2026
     date: 2026-11-24
+  - type: jorf
+    reference: >-
+      décret n° 95-825 du 30 juin 1995, article 3, V, Journal officiel du 1er juillet 1995,
+      pages 9869 et 9870, lu au fac-similé : « SMIM25 = 360[ {SQM25 x (9000 + (NJV x
+      TV))/9000} + {((Σ SIC – 9000 SQM25) x TV)/9000} ] » ; « TV = 0,4 + b. 0,002 (âge - 50)
+      + 0,02 (TT - 9 000)/360, dans lequel TT est le temps total validé en jours et b prend
+      les valeurs suivantes selon l'année considérée », 0 en 1994, 1 en 1995, une de plus
+      chaque année, 10 en 2004
+    date: 2026-12-28
+  - type: jorf
+    reference: >-
+      décret n° 2011-1500 du 10 novembre 2011, article 1er, 3°, Journal officiel du 13
+      novembre 2011, texte 7, lu au fac-similé : « SMIM = 360*[ (SQM25*(9000 + (NJV*TV))/a) +
+      ((∑SIC – 9000*SQM25)*TV/a) ] » ; « TV = 0,4 + 0,02*(Min(55, âge) – 50) + (0,02 +
+      b)*Max(0, âge – 55) + 0,02*(Min(30, TT/360) – 25) + (0,02 + b)*Max(0, (TT –
+      10800)/360) »
+    date: 2026-12-28
+  - type: autre
+    reference: >-
+      Assemblée nationale, question écrite n° 39733 de Michel Meylan (Journal officiel du 10
+      juin 1996, page 3073) et sa réponse (8 juillet 1996, page 3682) : la part des annuités
+      au-delà de vingt-cinq, 0,4 « pour tous » de 1984 à la réforme du 1er juillet 1995
+    url: https://www.assemblee-nationale.fr/dyn/10/questions/QANR5L10QE39733
+    date: 2026-12-28
   - type: autre
     reference: >-
       CRPN, notices « Calcul des pensions CRPN » des droits depuis le 1er janvier 2012
@@ -85,19 +110,24 @@ sources:
     date: 2026-10-28
   lectures_divergentes:
   - >-
-    La formule du salaire moyen indexé majoré, que la caisse publie (notice 3125) :
-    « Smimq = ( Sqm25 x ( 9000 + NJV x TV ) )+ ( ( ΣSIC – 9000 x Sqm25 ) x TV) », divisé
-    par « a », la pension valant « Smimq x 1,85% /12 x a x IVSC » ; « a » s'y simplifie,
-    et la durée « a »/360 de R. 426-16-1 ne borne plus que la carrière de vingt-cinq
-    annuités au plus. Le Journal officiel, que LEGI publie en image, n'a pas été lu : la
-    fiche cite la caisse, et ses écarts mesurés prennent des carrières où « a » vaut le
-    temps validé.
+    La durée « a »/360 borne les annuités de la pension (R. 426-16-1, puis R. 6527-43) et
+    divise le salaire moyen indexé majoré : elle s'y simplifie, et ne change que le partage de
+    ce salaire en deux tranches. La caisse l'écrit de même : « Smimq x 1,85 % /12 x a x
+    IVSC » (notices 3124 et 3125). De 2012 à 2016, où elle retient moins de trente annuités,
+    le modèle en gardait trente jusqu'au 28 décembre 2026.
+  - >-
+    De juillet 1995 à 2004, R. 426-5, d, ne compte à titre gratuit que les services de guerre
+    (« au titre du g de l'article R. 426-13 »), quand la légende de sa formule nomme aussi le
+    service militaire (« NJV, les périodes [...] validées au titre des f et g »). R. 426-14 ne
+    le valide alors que « moyennant le versement par l'intéressé [...] de la double
+    cotisation » : le modèle, qui ne présume aucun rachat, n'en compte rien. S'il comptait
+    gratuitement, une année d'appel vaudrait 2,1 % de pension de plus à trente-trois annuités
+    en 2000.
   a_relire:
   - >-
-    Lire au fac-similé du Journal officiel (décret n° 2011-1500, JORF du 13 novembre 2011,
-    pages 19050 à 19056 ; décret n° 2023-1008) les formules du salaire moyen indexé
-    majoré et du coefficient TV, et le tableau de « a » annexé à R. 6527-40, que LEGI
-    publie en image ; et la formule de 1995 (JORF du 1er juillet 1995, pages 9869 et 9870).
+    Lire au Journal officiel de juin 1984 (décret n° 84-469) la formule du salaire moyen
+    indexé majoré d'avant juillet 1995, que LEGI ne reproduit pas ; et au décret n° 2023-1008
+    le tableau de « a » annexé à R. 6527-40, publié en image.
   - >-
     Relever l'indice corrigé de variation des salaires de chaque année (R. 426-5, b, puis
     R. 6527-35, que l'index ne porte pas) : seul celui de 2026, 39,0668, a été lu.
@@ -112,7 +142,8 @@ versions:
     1967 (R. 426-1, R. 426-4, R. 426-6 et R. 426-7 dans leur rédaction du 9 avril 1967),
     sert avant le 1er juillet 1984 une pension dont l'index ne porte pas les articles de
     calcul ; on lui prête la règle de 1984 — 1,85 % et 1,4 % par annuité, vingt-cinq au
-    plus —, que la fiche de régime applique depuis 1952
+    plus, celles d'au-delà comptant en partie au salaire moyen —, que la fiche de régime
+    applique depuis 1952
   fiabilite: faible pour le montant, haute pour l'existence du régime
   textes:
   - id: LEGIARTI000006845228
@@ -135,6 +166,9 @@ versions:
       taux_premiere_tranche: 0.0185
       taux_deuxieme_tranche: 0.014
       annuites_maximum: 25
+      meilleures_annuites: 25
+      tv_de_base: 0.4
+      service_militaire_majore_annees: 15
   exemples: aucun trouvé
   exemples_cherches: >-
     le 24 novembre 2026, dans les exemples officiels du dépôt, qui n'en ont aucun de la
@@ -157,7 +191,7 @@ versions:
       deuxième tranche. »
     lu_le: 2026-11-24
   - id: LEGIARTI000006845190
-    article: R. 426-5, c et e, rédaction du 1er juillet 1984
+    article: R. 426-5, c, d et e, rédaction du 1er juillet 1984
     en_vigueur: 1984-07-01
     citation: >-
       « c) Salaire moyen indexé de carrière Pour chacune des annuités ou fractions
@@ -168,12 +202,23 @@ versions:
       d'annuités validées à titre onéreux. Toutefois, et sous réserve du d du présent
       article, lorsque l'affilié réunit plus de vingt-cinq annuités constituées de
       services civils, les salaires afférents aux vingt-cinq meilleures annuités sont
-      seuls pris en compte dans ce calcul. [...] e) Tranches de salaires Pour
-      l'application du présent chapitre, le salaire annuel est divisé en deux tranches
-      pour l'année de base 1962. Les limites des tranches de salaires retenues sont les
-      suivantes : Première tranche de 0 à 38 400 F ; Deuxième tranche de 38 400 à 86 400
-      F ; Chaque année, ces limites sont réévaluées au 1er janvier et au 1er juillet des
-      mêmes taux que ceux définis à l'article R. 426-16-2. »
+      seuls pris en compte dans ce calcul. [...] d) Salaire moyen indexé majoré Lorsque
+      l'affilié réunit plus de vingt-cinq annuités validées à titre onéreux, il est tenu
+      compte partiellement, pour le calcul de la pension, des annuités supplémentaires, que
+      celles-ci aient été validées à titre onéreux ou qu'elles l'aient été à titre gratuit
+      au titre des d et e de l'article R. 426-13. Les services ainsi validés à titre gratuit
+      doivent avoir été précédés et suivis de services civils. Le calcul de la pension
+      s'effectue dans les conditions précisées par la formule suivante : dans laquelle :
+      SMIM25, représente le salaire moyen majoré indexé annuel des vingt-cinq meilleures
+      annuités ; SQM25, le salaire quotidien moyen indexé des vingt-cinq meilleures annuités
+      ; NJV, les périodes décomptées en jours, précédées et suivies de services civils et
+      validées au titre des d et e de l'article R. 426-13 ; X SIC, la somme des salaires
+      indexés de carrière. e) Tranches de salaires Pour l'application du présent chapitre,
+      le salaire annuel est divisé en deux tranches pour l'année de base 1962. Les limites
+      des tranches de salaires retenues sont les suivantes : Première tranche de 0 à 38 400
+      F ; Deuxième tranche de 38 400 à 86 400 F ; Chaque année, ces limites sont réévaluées
+      au 1er janvier et au 1er juillet des mêmes taux que ceux définis à l'article
+      R. 426-16-2. »
     lu_le: 2026-11-24
   bornes:
     liquidation.date_effet: [1984-07-01, 1990-07-01]
@@ -183,18 +228,23 @@ versions:
       part du salaire moyen indexé de carrière qui tient dans la première tranche, et de
       1,4 % de la part qui tient dans la deuxième ; le salaire moyen indexé est la moyenne
       des salaires bruts plafonnés, divisés chacun par l'indice de son année, des
-      annuités validées à titre onéreux, réduite aux vingt-cinq meilleures de qui en
-      compte plus
+      annuités validées à titre onéreux ; de qui en compte plus de vingt-cinq, les
+      vingt-cinq meilleures y entrent en entier, les autres, et le service militaire fait
+      entre deux contrats, à une part TV
     conditions: >-
-      l'indice de variation des salaires part de 15,18 en 1981 ; le salaire moyen indexé
-      majoré de R. 426-5, d, compte en partie les annuités au-delà de vingt-cinq, par une
-      formule que l'index ne reproduit pas ; la limite des tranches, posée pour 1962, suit
-      la revalorisation des pensions
+      l'indice de variation des salaires part de 15,18 en 1981 ; l'index ne reproduit pas la
+      formule du salaire moyen indexé majoré, mais sa légende, où ni l'âge ni la durée
+      n'entrent ; la part TV est de 0,4 : « En 1984, [...] les annuites au-dela de vingt-cinq
+      ont ete prises en compte a 0,4 pour tous », la réforme de 1995 étant « l'adoption
+      progressive du coefficient 1 au lieu de 0,4 » (question écrite n° 39733 et sa réponse) ;
+      la limite des tranches, posée pour 1962, suit la revalorisation des pensions
     parametres:
       taux_premiere_tranche: 0.0185
       taux_deuxieme_tranche: 0.014
       annuites_maximum: 25
       meilleures_annuites: 25
+      tv_de_base: 0.4
+      service_militaire_majore_annees: 15
       limite_de_la_premiere_tranche_en_1962: 38400
       limite_de_la_deuxieme_tranche_en_1962: 86400
       indice_de_base: 15.18
@@ -234,16 +284,18 @@ versions:
   contenu:
     droit: >-
       la pension de 1984, 1,85 % et 1,4 % par annuité, vingt-cinq au plus, sur le salaire
-      moyen indexé des vingt-cinq meilleures annuités validées à titre onéreux, est
-      multipliée par l'indice de revalorisation des pensions à la date de liquidation
+      moyen indexé, majoré de qui compte plus de vingt-cinq annuités, est multipliée par
+      l'indice de revalorisation des pensions à la date de liquidation
     conditions: >-
       l'indice suit, depuis le 1er juillet 1990, les salaires des navigants de trente à
-      quarante-neuf ans, sur la base 1989 (24,44)
+      quarante-neuf ans, sur la base 1989 (24,44) ; la part TV reste de 0,4
     parametres:
       taux_premiere_tranche: 0.0185
       taux_deuxieme_tranche: 0.014
       annuites_maximum: 25
       meilleures_annuites: 25
+      tv_de_base: 0.4
+      service_militaire_majore_annees: 15
       limite_de_la_premiere_tranche_en_1962: 38400
       limite_de_la_deuxieme_tranche_en_1962: 86400
       indice_de_base: 24.44
@@ -275,8 +327,12 @@ versions:
       liquider les pensions, ainsi que les limites de tranches de salaires servant aux
       cotisations, cet indice sera corrigé des taux d'évolution du salaire brut moyen
       annuel par tête versé par les entreprises non financières, non agricoles, pour
-      l'année civile considérée et l'exercice précédent. [...] (formule non reproduite
-      voir JORF 1er juillet 1995 p. 9869 et p. 9870). [...] f) Valeur du fonds de
+      l'année civile considérée et l'exercice précédent. [...] d) Salaire moyen indexé
+      majoré Lorsque l'affilié réunit plus de vingt-cinq annuités à titre onéreux, il est
+      tenu compte partiellement, pour le calcul de la pension, des périodes
+      supplémentaires, que celles-ci aient été validées à titre onéreux ou qu'elles
+      l'aient été à titre gratuit au titre du g de l'article R. 426-13. [...] (formule non
+      reproduite voir JORF 1er juillet 1995 p. 9869 et p. 9870). [...] f) Valeur du fonds de
       retraite. La valeur du fonds de retraite est exprimée par N, en nombre d'années. La
       caisse calcule chaque année la valeur N, égale au solde du fonds de retraite au 31
       décembre de l'année précédente [...] divisé par le montant des prestations servies
@@ -286,18 +342,30 @@ versions:
     liquidation.date_effet: [1995-07-01, 2005-01-01]
   contenu:
     droit: >-
-      1,85 % et 1,4 % par annuité, vingt-cinq au plus, sur le salaire moyen indexé des
-      vingt-cinq meilleures annuités, multipliés par l'indice de variation des salaires
-      corrigé, à la date de liquidation, des taux d'évolution du salaire moyen par tête
-      ; la valeur N du fonds, qui naît ici, règle l'ouverture du droit, le taux d'appel et
-      la revalorisation (fiches crpn_ouverture_du_droit, crpn_cotisation)
+      1,85 % et 1,4 % par annuité, vingt-cinq au plus, sur le salaire moyen indexé,
+      multipliés par l'indice de variation des salaires corrigé, à la date de liquidation,
+      des taux d'évolution du salaire moyen par tête ; au-delà de vingt-cinq annuités, le
+      salaire moyen majoré est la somme des vingt-cinq meilleurs salaires et, pour une part
+      TV, des autres, divisée par vingt-cinq ; la valeur N du fonds, qui naît ici, règle
+      l'ouverture du droit, le taux d'appel et la revalorisation (fiches
+      crpn_ouverture_du_droit, crpn_cotisation)
     conditions: >-
-      la formule du salaire moyen indexé majoré est au Journal officiel (sources.a_relire)
+      « TV = 0,4 + b. 0,002 (âge - 50) + 0,02 (TT - 9 000)/360 », b montant de 1 en 1995 à
+      10 en 2004 (Journal officiel du 1er juillet 1995, page 9870) ; sans maximum écrit. Le
+      service militaire n'y ajoute rien, qui ne se valide plus qu'à titre onéreux
+      (sources.lectures_divergentes)
     parametres:
       taux_premiere_tranche: 0.0185
       taux_deuxieme_tranche: 0.014
       annuites_maximum: 25
       meilleures_annuites: 25
+      tv_de_base: 0.4
+      tv_par_annuite: 0.02
+      tv_par_annee_d_age: 0.002
+      tv_age_de_base: 50
+      tv_b_de_1995: [[1995, 1996, 1], [1996, 1997, 2], [1997, 1998, 3], [1998, 1999, 4],
+        [1999, 2000, 5], [2000, 2001, 6], [2001, 2002, 7], [2002, 2003, 8], [2003, 2004, 9],
+        [2004, 2005, 10]]
       limite_de_la_premiere_tranche_en_1962: 38400
       limite_de_la_deuxieme_tranche_en_1962: 86400
   unites:
@@ -311,13 +379,17 @@ versions:
   nee_de: LEGIARTI000006845193
   textes:
   - id: LEGIARTI000006845193
-    article: R. 426-5, b et e, rédaction du 1er janvier 2005
+    article: R. 426-5, b, d et e, rédaction du 1er janvier 2005
     en_vigueur: 2005-01-01
     citation: >-
       « A compter du 1er janvier 2007, l'indice corrigé de variation des salaires est
       celui appliqué en 2006, revalorisé chaque année du taux de revalorisation annuel des
       pensions appliqué au 1er juillet de l'année précédente, conformément aux
-      dispositions de l'article R. 426-16-2. [...] A compter du 1er janvier 2005, pour
+      dispositions de l'article R. 426-16-2. [...] il est tenu compte partiellement, pour le
+      calcul de la pension, des périodes supplémentaires, que celles-ci aient été validées :
+      - à titre onéreux ; - à titre gratuit au titre des services militaires mentionnés au f
+      de l'article R. 426-13 pour les affiliés justifiant, antérieurement au 1er juillet
+      1995, de quinze ans de services civils [...] A compter du 1er janvier 2005, pour
       l'application du présent chapitre, le salaire annuel est divisé en deux tranches :
       - la limite supérieure de la première tranche et inférieure de la deuxième tranche
       est fixée à : 2,6 fois le plafond annuel de calcul des cotisations de sécurité
@@ -340,15 +412,30 @@ versions:
     liquidation.date_effet: [2005-01-01, 2012-01-01]
   contenu:
     droit: >-
-      1,85 % et 1,4 % par annuité, vingt-cinq au plus, multipliés par l'indice corrigé ;
-      la première tranche s'arrête à 2,6 plafonds annuels en 2005, 2,9 en 2006, 3,2 en
-      2007 et 3,5 depuis 2008, la deuxième à huit plafonds ; l'indice corrigé suit, depuis
-      2007, la revalorisation des pensions
+      1,85 % et 1,4 % par annuité, vingt-cinq au plus, multipliés par l'indice corrigé ; le
+      salaire moyen majoré est celui de 1995, b valant 10 : TV vaut 0,4, 0,02 de plus par
+      année d'âge au-delà de cinquante ans et par annuité au-delà de vingt-cinq ; le service
+      militaire fait entre deux contrats y compte à la part TV pour qui avait quinze ans de
+      services au 1er juillet 1995 ; la première tranche s'arrête à 2,6 plafonds annuels en
+      2005, 2,9 en 2006, 3,2 en 2007 et 3,5 depuis 2008, la deuxième à huit plafonds ;
+      l'indice corrigé suit, depuis 2007, la revalorisation des pensions
+    conditions: >-
+      le code renvoie toujours à la formule de 1995, dont le tableau s'arrête à 2004 : b garde
+      sa dernière valeur, dix, que la formule de 2012 reprend (0,02 par année d'âge) ; TT y
+      est « le temps total validé », le service militaire majoré compris, que la rédaction de
+      2011 restreint au temps validé « à titre onéreux »
     parametres:
       taux_premiere_tranche: 0.0185
       taux_deuxieme_tranche: 0.014
       annuites_maximum: 25
       meilleures_annuites: 25
+      tv_de_base: 0.4
+      tv_par_annuite: 0.02
+      tv_par_annee_d_age: 0.02
+      tv_age_de_base: 50
+      tv_compte_le_service_militaire: true
+      service_militaire_majore_annees: 15
+      service_militaire_majore_avant: '1995-07-01'
     table:
       fichier: legislation/crpn_par_version.csv
       lignes:
@@ -442,23 +529,33 @@ versions:
       1,85 % et 1,4 % par annuité validée à titre onéreux, dans la limite de « a »/360
       annuités, « a » valant le temps cotisé ou racheté dans la limite de 9 360 jours en
       2012, 360 de plus chaque année, 12 240 en 2020 ; le salaire moyen indexé majoré
-      compte les annuités au-delà de vingt-cinq au coefficient TV, de 0,4 à 1, qui croît
-      avec l'âge au-delà de cinquante ans et les annuités au-delà de vingt-cinq ; la
+      compte les annuités au-delà des vingt-cinq meilleures au coefficient TV, au plus un, qui
+      croît avec l'âge au-delà de cinquante ans et les annuités au-delà de vingt-cinq, plus
+      vite passé cinquante-cinq ans et trente annuités, et se divise par « a »/360 ; le
+      service militaire fait entre deux contrats y compte à la part TV pour qui avait vingt
+      ans de services au 1er juillet 1995 ; la
       première tranche s'arrête à 3,55 plafonds annuels en 2012, 0,05 de plus chaque
       année, 3,95 en 2020, la deuxième à huit plafonds ; l'indice corrigé suit les prix
       hors tabac depuis 2013
     conditions: >-
-      la formule du salaire moyen indexé majoré et celle de TV sont publiées en image ; la
-      caisse les écrit : « TV = 0,4 + 0,02*[Min(55,âge)-50] + (0,02+b)*Max(0,âge-55) +
-      0,02*[Min(30,TT/360)-25] + (0,02+b)*Max[0,(TT/360-30)] », TT étant le temps total
-      validé à titre onéreux (notice 3125) ; b monte de 0,002 en 2012 à 0,018 en 2020
+      « TV = 0,4 + 0,02*(Min(55, âge) – 50) + (0,02 + b)*Max(0, âge – 55) + 0,02*(Min(30,
+      TT/360) – 25) + (0,02 + b)*Max(0, (TT – 10800)/360) », TT étant le temps total validé à
+      titre onéreux (Journal officiel du 13 novembre 2011, texte 7 ; notices 3124 et 3125) ;
+      b monte de 0,002 en 2012 à 0,018 en 2020
     parametres:
       taux_premiere_tranche: 0.0185
       taux_deuxieme_tranche: 0.014
       meilleures_annuites: 25
       jours_par_annuite: 360
-      tv_minimum: 0.4
+      tv_de_base: 0.4
+      tv_par_annuite: 0.02
+      tv_annuites_du_supplement: 30
+      tv_par_annee_d_age: 0.02
+      tv_age_de_base: 50
+      tv_age_du_supplement: 55
       tv_maximum: 1
+      service_militaire_majore_annees: 20
+      service_militaire_majore_avant: '1995-07-01'
     table:
       fichier: legislation/crpn_par_version.csv
       lignes:
@@ -504,6 +601,20 @@ versions:
       onéreux, les salaires afférents aux vingt-cinq meilleures annuités sont seuls pris
       en compte dans le calcul. »
     lu_le: 2026-11-24
+  - id: LEGIARTI000048325138
+    article: R. 6527-39 du code des transports
+    en_vigueur: 2023-11-01
+    citation: >-
+      « Lorsque l'affilié réunit plus de vingt-cinq annuités validées à titre onéreux, pour
+      le calcul du salaire moyen indexé servant de base de calcul à la pension, il est tenu
+      compte partiellement des périodes supplémentaires, que celles-ci aient été validées :
+      1° Soit à titre onéreux ; 2° Soit à titre gratuit au titre des services militaires
+      mentionnés au 6° de l'article R. 6527-28 pour les affiliés justifiant, antérieurement
+      au 1er juillet 1995, de vingt ans de services civils ou de périodes d'incapacité
+      médicale temporaire mentionnés aux 1° et 3° de l'article R. 6527-28 [...]. Lorsque les
+      services ainsi validés le sont à titre gratuit, ils doivent avoir été précédés et
+      suivis de services civils. »
+    lu_le: 2026-12-28
   - id: LEGIARTI000048325144
     article: R. 6527-41 du code des transports
     en_vigueur: 2023-11-01
@@ -554,8 +665,15 @@ versions:
       taux_deuxieme_tranche: 0.014
       meilleures_annuites: 25
       jours_par_annuite: 360
-      tv_minimum: 0.4
+      tv_de_base: 0.4
+      tv_par_annuite: 0.02
+      tv_annuites_du_supplement: 30
+      tv_par_annee_d_age: 0.02
+      tv_age_de_base: 50
+      tv_age_du_supplement: 55
       tv_maximum: 1
+      service_militaire_majore_annees: 20
+      service_militaire_majore_avant: '1995-07-01'
       multiple_du_smic_reconstitue: 3.15
     table:
       fichier: legislation/crpn_par_version.csv
@@ -604,8 +722,15 @@ versions:
       taux_deuxieme_tranche: 0.014
       meilleures_annuites: 25
       jours_par_annuite: 360
-      tv_minimum: 0.4
+      tv_de_base: 0.4
+      tv_par_annuite: 0.02
+      tv_annuites_du_supplement: 30
+      tv_par_annee_d_age: 0.02
+      tv_age_de_base: 50
+      tv_age_du_supplement: 55
       tv_maximum: 1
+      service_militaire_majore_annees: 20
+      service_militaire_majore_avant: '1995-07-01'
     table:
       fichier: legislation/crpn_par_version.csv
       lignes:
@@ -630,57 +755,39 @@ approximations:
     tranches_en_plafonds_de_2005, salaire_moyen_majore, salaire_brut_reconstitue,
     jours_cotises_2027]
   ecart: >-
-    La fiche de régime calcule sur la carrière entière (`salaire_reference:
-    carriere_entiere`), quand le droit ne retient que les vingt-cinq meilleures annuités
-    de qui en compte plus (R. 426-5, c, puis R. 6527-36), et le revalorise par l'indice
-    du modèle, non par l'indice corrigé de variation des salaires de la caisse, qui
-    suit les prix depuis 2013 et dont seule la valeur de 2026 (39,0668) a été lue.
-  effet: >-
-    non mesuré ; calculé à la main sur une carrière de trente-cinq ans dont le salaire
-    croît de 1 % par an : la moyenne des vingt-cinq meilleures années dépasse celle de la
-    carrière de 4,8 %, et la pension du texte autant sur ses vingt-cinq premières
-    annuités
-- version: [salaire_moyen_majore, salaire_brut_reconstitue, jours_cotises_2027]
+    Les salaires se revalorisent par l'indice du modèle, non par l'indice corrigé de
+    variation des salaires de la caisse, qui suit les prix depuis 2013 et dont seule la
+    valeur de 2026 (39,0668) a été lue.
+  effet: non mesuré
+- version: [avant_le_code_de_1984, vingt_cinq_annuites, indice_de_revalorisation_de_1990]
   ecart: >-
-    Le moteur compte les annuités jusqu'à « a »/360, sans descendre sous trente : trente
-    de 2012 à 2016, puis une de plus par année d'effet, quarante en 2026, sans limite
-    depuis 2027 (le 4 décembre 2026 ; trente à toute date avant), au salaire moyen de la
-    carrière entière, sans le coefficient TV. R. 426-16-1 borne à « a »/360, vingt-six
-    en 2012 ; la notice 3125 de la caisse simplifie « a », compte toute la carrière et
-    pondère par TV les annuités au-delà de vingt-cinq : la lecture des deux, de 2012 à
-    2016 et au-delà de « a »/360, attend le propriétaire.
-  effet: >-
-    Mesuré par le portage le 4 décembre 2026, requête du simulateur au statut
-    personnel_navigant, salaire 2 : né le 1er février 1968, entré à seize ans, parti à
-    cinquante-huit ans en 2026 avec quarante-deux annuités, 53 743,86 € (« SR 72 626,84 €
-    × taux 55,500 % × 160/120 », 40 308 € avant) ; TV vaut 1, la notice compterait 42
-    annuités (−5 %), R. 426-16-1 quarante ; né le 10 février 1966, entré à vingt ans,
-    parti à cinquante-cinq ans en 2021 avec trente-cinq annuités, le modèle compte 35
-    annuités pleines quand TV, 0,80, en fait 33 selon la notice (+6 %) ; de 2012 à 2016,
-    trente annuités quand le texte en retient de vingt-six à vingt-neuf (2012, trente
-    annuités : +15 %) et la notice 25 + TV × (N − 25)
-- version: [tranches_en_plafonds_de_2005, salaire_moyen_majore]
+    La formule du salaire moyen indexé majoré de 1984 n'est pas dans l'index : elle est
+    supposée celle de 1995, dont sa légende définit les mêmes grandeurs, à la part de 0,4 que
+    disent la question écrite n° 39733 et sa réponse.
+  effet: non mesuré ; trente annuités comptent pour vingt-sept
+- version: [valeur_n_du_fonds, tranches_en_plafonds_de_2005, salaire_moyen_majore,
+    salaire_brut_reconstitue, jours_cotises_2027]
   ecart: >-
-    La fiche de régime coupe la première tranche à quatre plafonds à toute date
-    (`assiette: plafonnee_4_pass`, puis `tranche_c`), quand le texte la coupe à 2,6
-    plafonds en 2005, 3,5 de 2008 à 2011 et de 3,55 à 3,95 de 2012 à 2020.
+    L'âge de la part TV se compte au mois ; ni les textes ni les notices ne disent s'il se
+    compte en années révolues.
   effet: >-
-    non mesuré par le portage ; calculé à la main pour un salaire de quatre plafonds :
-    le texte donne, par annuité, 3,5 × 1,85 % + 0,5 × 1,4 % = 7,175 % du plafond en 2010,
-    le modèle 4 × 1,85 % = 7,4 % (+3,1 %) ; en 2005, 6,77 % contre 7,4 % (+9,3 %) ; les
-    salaires sous la limite du texte ne changent pas
-- version: [vingt_cinq_annuites, indice_de_revalorisation_de_1990, valeur_n_du_fonds,
-    tranches_en_plafonds_de_2005, salaire_moyen_majore, salaire_brut_reconstitue,
-    jours_cotises_2027]
+    au plus 0,02 sur TV, et 0,04 passé cinquante-cinq ans : 0,35 % et 0,7 % de la pension à
+    trente annuités
+- version: [avant_le_code_de_1984, vingt_cinq_annuites, indice_de_revalorisation_de_1990,
+    valeur_n_du_fonds, tranches_en_plafonds_de_2005, salaire_moyen_majore,
+    salaire_brut_reconstitue, jours_cotises_2027]
   ecart: >-
-    Les années sans vol comptées sont celles du régime général. Le chômage non indemnisé et
-    l'invalidité y entrent, quand le texte ne nomme que « les périodes de chômage ayant donné
-    lieu à versement des prestations » et celles « d'incapacité médicale temporaire »
-    (R. 426-13, puis R. 6527-28).
+    Avant 2005, le modèle arrête la première tranche à quatre plafonds et la deuxième à
+    huit. Le texte les arrête à 38 400 F et 86 400 F de 1962, quatre et neuf plafonds de
+    cette année-là, revalorisés ensuite comme les pensions de la caisse, à des taux que
+    l'index ne porte pas. La première borne joue sur la pension prise avant 2005 ; la
+    seconde plafonne chaque salaire d'avant 2005, quelle que soit la date d'effet.
   effet: >-
-    mesuré par le portage le 28 décembre 2026 : né en janvier 1970, navigant depuis janvier
-    1996, sans emploi ni indemnité en 2005 et parti en janvier 2025, 29 annuités et
-    63 176,51 € par an avant l'âge du régime général, au lieu de 28 et 57 948,11 €
+    non mesuré ; calculé à la main pour une pension d'avant 2005 au salaire moyen de quatre
+    plafonds, à la limite que le texte écrit pour 2005, 2,6 plafonds : 6,77 % du plafond par
+    annuité, quand quatre plafonds en donnent 7,4 % (+9,3 %) ; au même rapport de 1962, la
+    deuxième tranche s'arrêterait à 5,85 plafonds, et les salaires d'avant 2005 entre 5,85
+    et huit plafonds comptent trop ; ceux d'en dessous ne changent pas
 reformes:
 - navigants_1984
 - navigants_1995
@@ -690,32 +797,43 @@ reformes:
 - navigants_2027
 code:
   moteur: >-
-    les deux tranches sont deux fiches de régime, parce que la liquidation ne retient
-    qu'une période active par régime : la première tranche à 1,85 % par annuité jusqu'à
-    quatre plafonds, la deuxième à 1,4 % de quatre à huit plafonds, vingt-cinq annuités
-    au plus jusqu'en 2011 (taux plein 46,25 % et 35 %), trente au taux plein depuis 2012
-    (55,5 % et 42 %), sur la carrière entière ; le moteur lit dans les versions la
-    limite des annuités (`annuites_maximum`, puis « a » par année d'effet, sans
-    descendre sous trente : limiteDesAnnuitesDesNavigants), non TV, k ni les vingt-cinq
-    meilleures annuités. Les annuités sont les mois de services de l'année, trente jours
-    chacun, jusqu'à celui du départ (`REGIMES_AUX_JOURS_COTISES`), ceux de maladie, de
-    maternité et de chômage compris, et le salaire moyen la somme des salaires divisée par
-    elles (`salaireDeReference`).
+    les deux tranches sont deux fiches de régime, parce que la liquidation ne retient qu'une
+    période active par régime : la première tranche à 1,85 % par annuité jusqu'à quatre
+    plafonds, la deuxième à 1,4 % de quatre à huit plafonds, au plafond de l'année d'effet
+    et aux limites que la table donne de 2005 à 2020 ; leur taux plein est celui de
+    vingt-cinq annuités jusqu'en 2011 (46,25 % et 35 %), de trente depuis 2012 (55,5 % et
+    42 %). Le moteur lit dans les versions la limite des annuités (`annuites_maximum`, puis
+    « a » par année d'effet : limiteDesAnnuites) et les paramètres de la part TV. Le salaire
+    moyen est la moyenne des salaires jusqu'à vingt-cinq annuités ; au-delà, les vingt-cinq
+    meilleures en entier et les autres à la part TV, divisées par les annuités retenues
+    (salaireMoyenIndexe) ; c'est lui que les tranches se partagent
+    (salaireMoyenDeLaTranche). Les annuités sont les mois de services de l'année, trente
+    jours chacun, jusqu'à celui du départ, et les mois sans vol qu'un tiers a cotisés (fiche
+    crpn_annees_sans_vol) ; chaque salaire est à huit plafonds au plus.
   javascript: >-
     moteur/js/regimes.js : CatalogueRegimes ; moteur/js/droit/compter.js : compter,
-    Durees.plafond, REGIMES_AUX_JOURS_COTISES ; moteur/js/droit/liquider.js : liquiderChaqueRegime,
-    limiteDesAnnuitesDesNavigants, salaireDeReference
+    Durees.plafond ; moteur/js/droit/liquider.js : liquiderChaqueRegime,
+    salaireDeReference ; moteur/js/droit/navigants.js : limiteDesAnnuites, salairePlafonne,
+    partDesAutresAnnuites, anneesMilitairesMajorees, salaireMoyenIndexe,
+    salaireMoyenDeLaTranche
   parametres: >-
     contenu.parametres de chaque version : taux_premiere_tranche, taux_deuxieme_tranche,
     annuites_maximum, meilleures_annuites, limite_de_la_premiere_tranche_en_1962,
-    limite_de_la_deuxieme_tranche_en_1962, indice_de_base, jours_par_annuite, tv_minimum,
-    tv_maximum, multiple_du_smic_reconstitue ; legislation/crpn_par_version.csv :
-    parametre, cle, cle_fin, valeur ; regimes/crpnpac.yaml, regimes/crpnpac_tranche_2.yaml
-    : taux_plein, duree_requise_trimestres, salaire_reference, assiette
+    limite_de_la_deuxieme_tranche_en_1962, indice_de_base, jours_par_annuite, tv_de_base,
+    tv_par_annuite, tv_annuites_du_supplement, tv_par_annee_d_age, tv_age_de_base,
+    tv_age_du_supplement, tv_b_de_1995, tv_maximum, tv_compte_le_service_militaire,
+    service_militaire_majore_annees, service_militaire_majore_avant,
+    multiple_du_smic_reconstitue ;
+    legislation/crpn_par_version.csv : parametre, cle, cle_fin, valeur ;
+    regimes/crpnpac.yaml, regimes/crpnpac_tranche_2.yaml : taux_plein,
+    duree_requise_trimestres, salaire_reference, assiette
   tests:
   - tests/test_crpn_par_version.py
   - tests/test_annee_du_changement.py
   - tests/js/crpn-limite-des-annuites.test.js, joué par tests/test_crpn_limite_des_annuites.py
+  - tests/js/crpn-vingt-cinq-meilleures.test.js, joué par tests/test_crpn_vingt_cinq_meilleures.py
+  - tests/js/crpn-tranches-du-salaire.test.js, joué par tests/test_crpn_tranches_du_salaire.py
+  - tests/js/crpn-annees-sans-vol.test.js, joué par tests/test_crpn_annees_sans_vol.py
   - >-
     tests/temoins/simulations.json, les carrières du statut personnel_navigant, que le
     portage rejoue
@@ -750,3 +868,24 @@ historique:
   départ, le modèle n'en gardait que les trimestres civils : né en janvier 1975, navigant
   depuis janvier 1996 et parti en décembre 2025, 29 annuités et onze mois, 27 264,13 € par an
   avant l'âge du régime général, au lieu de 29,75 et 26 885,36 €.
+- >-
+  2026-12-28 — action 193 : de qui compte plus de vingt-cinq annuités, les vingt-cinq
+  meilleures comptent en entier et les autres à la part TV, selon son âge et sa durée
+  (R. 426-5, d, puis R. 6527-39 à R. 6527-41), aux formules lues au Journal officiel du 1er
+  juillet 1995 et du 13 novembre 2011. Le modèle prenait la moyenne de toute la carrière,
+  pour vingt-cinq annuités au plus avant 2012 et, de 2012 à 2016, pour trente quand le texte
+  en retient de vingt-six à trente. Né en janvier 1970, navigant à deux fois le salaire moyen
+  depuis janvier 1996 et parti en janvier 2026 : 42 227,19 € par an au lieu de 44 145,70 €.
+  Né en janvier 1958, navigant depuis janvier 1978 et parti en janvier 2010 : 28 562,35 € au
+  lieu de 23 917,50 €. La question laissée au propriétaire le 4 décembre 2026, entre le texte
+  et la notice, n'en est pas une : « a » se simplifie dans les deux.
+- >-
+  2026-12-28 — action 193 : le salaire moyen se coupe en deux tranches, au plafond de l'année
+  d'effet (R. 6527-43 et R. 6527-44 du code des transports, notice 3124 de la caisse), à 2,6
+  plafonds en 2005 et jusqu'à quatre depuis 2021. Le modèle coupait le salaire de chaque
+  année, et laissait à la première tranche ce qui passait quatre plafonds, que la deuxième
+  comptait de nouveau. Né en janvier 1970, navigant à cinq fois le salaire moyen depuis
+  janvier 2000 et parti en janvier 2025 : 69 708,00 € de première tranche et 4 705,54 € de
+  deuxième, au lieu de 75 926,04 € et 8 467,13 €. La moyenne compte aussi le salaire des
+  mois de l'année du départ, dont seules les annuités entraient au calcul ; et les années
+  sans vol passent à leur fiche, crpn_annees_sans_vol.

@@ -18,7 +18,8 @@ import {
   DateMois, MOIS_PAR_AN, enMois, premierMoisDepuis, trimestresCivils,
 } from "../calendrier.js";
 import {
-  AnneeCarriere, chomageComplementaires, finDeLaTranche, moisDeLaDuree, suitesDeService,
+  AnneeCarriere, chomageComplementaires, dureeServie, finDeLaTranche, moisDeLaDuree,
+  suitesDeService,
 } from "../carriere.js";
 import { DUREES_AVANT_LE_DECRET } from "../regimes.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
@@ -36,6 +37,7 @@ import * as etranger from "./etranger.js";
 import * as ieg from "./ieg.js";
 import * as invalidite from "./invalidite.js";
 import * as limiteAge from "./limite_age.js";
+import { REGIMES_DES_NAVIGANTS, chomeurAuDepart, servicesValables } from "./navigants.js";
 import * as sncfRatp from "./sncf_ratp.js";
 
 export { SANS_DATE_D_EFFET };
@@ -1988,7 +1990,10 @@ export function ouverturePensionSpeciale(moteur, periode, carriere) {
 
 /** L'ouverture du droit de la caisse des navigants, et ses deux tranches. */
 export const FICHE_DE_L_OUVERTURE_DES_NAVIGANTS = "crpn_ouverture_du_droit";
-const REGIMES_DES_NAVIGANTS = new Set(["crpnpac", "crpnpac_tranche_2"]);
+
+/** L'âge où ces tranches de service font tant d'années. */
+const ageALaDuree = (carriere, tranches, annees) => (
+  carriere.ageAu(moisDeLaDuree(tranches, annees).plusMois(1)));
 
 /**
  * L'âge où s'ouvre la pension des navigants depuis 2012 (fiche
@@ -1998,13 +2003,14 @@ const REGIMES_DES_NAVIGANTS = new Set(["crpnpac", "crpnpac_tranche_2"]);
  * services valables, celles de l'année d'effet de 2012 à 2019 (décret
  * n° 2011-1500, article 26, I : seize en 2012, dix-neuf et demie en 2019) ;
  * sans condition de durée à soixante ans (R. 426-12, puis R. 6527-23). Les
- * annuités sont celles de la carrière au départ demandé : qui les a s'ouvre
+ * annuités sont celles de la carrière au départ demandé, le congé de maternité et
+ * les mois sans vol qu'un tiers cotise compris (`servicesValables`) : qui les a s'ouvre
  * au plus tard de cinquante ans et de l'âge où il les atteint ; qui ne les a
  * pas, à soixante ans. Avant 2012, la fiche n'écrit pas d'annuités
  * d'ouverture : l'âge du régime.
  */
 export function ouvertureDesNavigants(moteur, periode, carriere) {
-  if (!REGIMES_DES_NAVIGANTS.has(periode.regime)) {
+  if (!REGIMES_DES_NAVIGANTS.includes(periode.regime)) {
     return null;
   }
   const effet = dateDEffet(carriere);
@@ -2021,8 +2027,9 @@ export function ouvertureDesNavigants(moteur, periode, carriere) {
   const ligne = (regle.par_annee_d_effet?.annuites_ouverture ?? [])
     .find(([debut, fin]) => debut <= annee && annee < fin);
   const requises = Number(ligne === undefined ? regle.annuites_ouverture : ligne[2]);
-  const { statuts, servies } = servicesDansLeRegime(moteur, periode, carriere);
-  const atteint = servies + 1e-9 >= requises ? carriere.ageDeService(statuts, requises) : null;
+  const services = servicesValables(moteur, carriere);
+  const atteint = dureeServie(services) + 1e-9 >= requises
+    ? ageALaDuree(carriere, services, requises) : null;
   return atteint === null ? Number(regle.age_sans_condition_de_duree)
     : Math.max(Number(regle.age_ouverture), atteint);
 }
@@ -2035,9 +2042,11 @@ export function ouvertureDesNavigants(moteur, periode, carriere) {
  * compte vingt-cinq annuités », la pension étant alors minorée (R. 426-18 :
  * `minorationDesNavigants`). R. 426-15-2 : sans quinze ans de services,
  * soixante ans, sauf à l'affilié « en activité de navigant », ici celui dont
- * les services durent jusqu'au départ, à cinquante ans s'il a été affilié
- * pour la première fois quinze ans au moins avant. La cessation est la fin
- * des derniers services dans la caisse.
+ * les services durent jusqu'au départ, et au chômeur indemnisé d'un contrat de
+ * navigant, à cinquante ans s'il a été affilié pour la première fois quinze ans
+ * au moins avant. La cessation est la fin des derniers services dans la caisse.
+ * L'incapacité que l'employeur paie compte parmi les services, le service
+ * militaire parmi les seules annuités (`servicesValables`).
  */
 function ouvertureDesNavigantsDe1984(moteur, periode, carriere, regle) {
   const { statuts, servies } = servicesDansLeRegime(moteur, periode, carriere);
@@ -2046,15 +2055,17 @@ function ouvertureDesNavigantsDe1984(moteur, periode, carriere, regle) {
     return Number(regle.age_sans_condition_de_services);
   }
   const cessation = carriere.ageDeService(statuts, servies);
-  const enActivite = cessation !== null
-    && cessation + 1 / 12 + 1e-6 >= carriere.age_liquidation;
+  const enActivite = (cessation !== null
+    && cessation + 1 / 12 + 1e-6 >= carriere.age_liquidation) || chomeurAuDepart(moteur, carriere);
+  const services = servicesValables(moteur, carriere);
+  const annuites = servicesValables(moteur, carriere, { armee: true });
   const premiere = carriere.dateDeService(statuts, 1 / 12);
   const affiliation = premiere === null ? null : carriere.ageAu(premiere);
   const quinze = Number(regle.annees_de_services);
   const soixante = Number(regle.age_sans_condition_de_services);
   let age = soixante;
-  if (servies + 1e-9 >= quinze) {
-    age = Math.max(cinquante, carriere.ageDeService(statuts, quinze));
+  if (dureeServie(services) + 1e-9 >= quinze) {
+    age = Math.max(cinquante, ageALaDuree(carriere, services, quinze));
   } else if (enActivite && affiliation !== null) {
     age = Math.max(cinquante, affiliation + quinze);
   }
@@ -2062,9 +2073,9 @@ function ouvertureDesNavigantsDe1984(moteur, periode, carriere, regle) {
   age = Math.min(age, soixante);
   const anticipation = Number(regle.annuites_anticipation);
   const quaranteCinq = Number(regle.age_anticipation);
-  if (servies + 1e-9 >= anticipation && cessation !== null
+  if (dureeServie(annuites) + 1e-9 >= anticipation && cessation !== null
       && cessation + 1e-9 >= quaranteCinq) {
-    age = Math.min(age, Math.max(quaranteCinq, carriere.ageDeService(statuts, anticipation)));
+    age = Math.min(age, Math.max(quaranteCinq, ageALaDuree(carriere, annuites, anticipation)));
   }
   return age;
 }

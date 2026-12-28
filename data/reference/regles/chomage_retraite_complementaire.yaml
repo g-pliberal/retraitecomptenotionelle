@@ -375,12 +375,12 @@ approximations:
     saisies. L'Ircantec sert à la solidarité les points de l'assurance ; sans
     cotisations — un employeur public en auto-assurance —, elle donne en droit des points
     gratuits sur le SMIC, après trois mois de carence, un an au plus (art. 11 ter, II).
-    La CNBF, la CRPN et la caisse monégasque valident aussi le chômage par convention
-    avec l'Unédic ; le modèle ne l'admet qu'aux régimes de la famille
-    `complementaire_prive`. La durée de l'allocation d'assurance — 730 jours, 1 095 à
-    cinquante ans ou plus, au règlement de 2009, art. 11, § 1er — n'est bornée que par la
-    fin de l'indemnisation au taux plein (fiche `fin_indemnisation_chomage`) : la saisie
-    dit ce qui a été versé.
+    La CNBF et la caisse monégasque valident aussi le chômage par convention avec
+    l'Unédic ; le modèle ne l'admet qu'aux régimes de la famille `complementaire_prive`,
+    et à la CRPN, sous sa fiche `crpn_annees_sans_vol`. La durée de l'allocation
+    d'assurance — 730 jours, 1 095 à cinquante ans ou plus, au règlement de 2009, art. 11,
+    § 1er — n'est bornée que par la fin de l'indemnisation au taux plein (fiche
+    `fin_indemnisation_chomage`) : la saisie dit ce qui a été versé.
   effet: non mesuré
 sources:
   lu_le: 2026-10-03

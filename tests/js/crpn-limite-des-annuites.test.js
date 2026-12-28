@@ -68,14 +68,13 @@ test("2026, quarante-deux annuités : quarante retenues, « a » de 14 400 jours
   assert.equal(retenus, 160);
 });
 
-test("2012, trente annuités : trente retenues, en attendant la lecture de la caisse", () => {
-  // Le texte borne à vingt-six (« a » de 9 360 jours) ; la caisse, dans sa
-  // notice 3125, simplifie « a » et pondère les annuités au-delà de
-  // vingt-cinq par TV. La limite ne descend pas sous la durée du taux plein.
+test("2012, trente annuités : vingt-six retenues, « a » de 9 360 jours", () => {
+  // Le salaire moyen indexé majoré se divise par les mêmes vingt-six
+  // annuités : « a » s'y simplifie (`crpn-vingt-cinq-meilleures.test.js`).
   const { annuites, retenus, denominateur } = pensionDeLaCaisse(navigant(1961, 21, 51));
   assert.equal(annuites, 30);
   assert.equal(denominateur, 120);
-  assert.equal(retenus, 120);
+  assert.equal(retenus, 104);
 });
 
 test("2016, trente-deux annuités : trente retenues, « a » de 10 800 jours", () => {
@@ -92,8 +91,8 @@ test("2027, quarante-deux annuités : toutes retenues, « a » sans limite", () 
 });
 
 test("2026, quarante-deux annuités : la deuxième tranche suit la même limite", () => {
-  // Au quadruple du salaire moyen, au-delà de la première tranche.
-  const resultat = moteur.calculer(navigant(1968, 16, 58, 4.0));
+  // Au sextuple du salaire moyen, sa moyenne passe les quatre plafonds de la première tranche.
+  const resultat = moteur.calculer(navigant(1968, 16, 58, 6.0));
   const tranche2 = resultat.pensions_par_regime.find((p) => p.regime === "crpnpac_tranche_2");
   assert.ok(tranche2.montant > 0, tranche2.detail);
   assert.match(tranche2.detail, /× 160\/120/);

@@ -30,12 +30,6 @@ effet: >-
 approximations:
 - version: [plafond_mensuel_de_2005, enfants_eleves_de_2013]
   ecart: >-
-    les annuités sont celles que le modèle compte à la caisse, au mois, cotisées ou
-    rachetées ; le texte compte jusqu'au 31 octobre 2023 toute annuité validée, gratuite
-    comprise, que la saisie ne distingue pas
-  effet: non mesuré ; ne joue que sous vingt-cinq annuités
-- version: [plafond_mensuel_de_2005, enfants_eleves_de_2013]
-  ecart: >-
     liquidée avant le 1er novembre 2023, la bonification suit le plafond de chaque année
     jusqu'en 2023, puis celle du 31 octobre 2023 la revalorisation de la pension :
     R. 6527-45 fixe le plafond « à la date d'effet de la liquidation » sans dire ce
@@ -100,7 +94,8 @@ sources:
     De 2005 au 31 octobre 2023, le texte bonifie « toute annuité validée dans la limite de
     25 » ; la caisse ne compte que les annuités « cotisées » (sa page) ou le temps « validé
     à titre onéreux » (notices 3124 et 3125), que le texte n'écrit qu'à compter du 1er
-    novembre 2023 (R. 6527-45). La caisse applique aussi la décote à la bonification, que
+    novembre 2023 (R. 6527-45). Le modèle suit la caisse : l'annuité gratuite n'y entre pas
+    (fiche crpn_annees_sans_vol). La caisse applique aussi la décote à la bonification, que
     le texte, qui majore « la pension », permet de lire ainsi.
   a_relire:
   - >-
@@ -291,8 +286,8 @@ code:
     décote faite, comme la caisse ; liquidée avant le 1er novembre 2023, la
     bonification servie suit, à chaque échéance, le plafond de l'année, jusqu'en 2023,
     dans la pension menée par faireVivre, menerAuMois et la majoration des petites
-    pensions (revalorisation.js, bonificationAuPlafondALEcheance). Approchée (voir approximations) ; retirée quand les
-    avantages non contributifs sont neutralisés.
+    pensions (revalorisation.js, bonificationAuPlafondALEcheance). Approchée (voir
+    approximations) ; retirée quand les avantages non contributifs sont neutralisés.
   javascript: >-
     moteur/js/droit/liquider.js : bonificationDesNavigants, bonifierPourEnfants ;
     moteur/js/revalorisation.js : bonificationAuPlafondALEcheance
@@ -302,7 +297,7 @@ code:
     taux_du_plafond_mensuel_par_annuite, annees_d_education, age_de_l_enfant,
     code_des_transports_depuis
   tests: [tests/test_crpn_par_version.py, tests/js/crpn-bonification-enfants.test.js,
-    tests/test_crpn_bonification_enfants.py]
+    tests/test_crpn_bonification_enfants.py, tests/js/crpn-annees-sans-vol.test.js]
 historique:
 - >-
   2026-11-24 — la fiche naît (note de décision 0009) : la bonification pour trois
@@ -317,3 +312,7 @@ historique:
   servie d'une pension liquidée de 2005 au 31 octobre 2023 suit le plafond de chaque
   année jusqu'en 2023, au lieu de la revalorisation de la pension ; départ de 2016 à
   vingt-cinq annuités : 1 319,76 € en 2023 au lieu de 1 250,06 €.
+- >-
+  2026-12-28 — action 193 : les annuités de la bonification sont les seules annuités
+  cotisées, comme la caisse les compte ; vingt-quatre ans de vol et un congé de maternité en
+  donnent vingt-quatre, et non vingt-cinq : 1 266,97 € par an en 2023 au lieu de 1 319,76 €.

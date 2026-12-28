@@ -35,14 +35,12 @@ inventaire:
   manque: >-
     Le taux d'appel de 1995 à 2011 n'est pas appliqué ; ceux de 2017 à 2021,
     que le conseil a fixés, ne sont pas publiés, et les périodes portent les
-    minimums que R. 426-8 impose avant les 109,5 % de 2022 ; les conditions de 2012 à 2021, qui montent à
-    l'année d'effet (âge, annuités et leur somme, décret n° 2011-1500,
-    article 26, I et II), ne sont pas portées, les vingt-cinq meilleures
-    annuités non plus. Le minimum par annuité, le talon, est lu dans la fiche
-    crpn_talon depuis le 4 décembre 2026 ; la majoration temporaire, servie
-    à part depuis 2005, dans la fiche crpn_majoration_temporaire, et la
-    bonification pour trois enfants, dans la fiche
-    crpn_bonification_enfants, depuis la même date.
+    minimums que R. 426-8 impose avant les 109,5 % de 2022 ; de 1995 à 2011, les
+    annuités de l'ouverture, qui suivent la réserve de la caisse, ne sont pas
+    opposées. Aucun rachat n'est présumé. Le salaire moyen et ses tranches,
+    l'ouverture, la décote, les années sans vol, le talon, la majoration temporaire
+    et la bonification pour trois enfants se lisent dans leurs fiches, `crpn_*` et
+    decote_crpn.
 structure:
   type_calcul: annuites
 liquidation:
@@ -78,8 +76,11 @@ liquidation:
       55.50% est celui de trente annuités, et le moteur lit la limite dans la fiche
       crpn_pension_des_navigants : « a » vaut vingt-six annuités en 2012, une de
       plus par année d'effet, quarante en 2026, aucune limite depuis 2027
-      (R. 426-5, d, puis R. 6527-40) ; la limite ne descend pas sous trente, en
-      attendant la lecture de la notice de la caisse (voir la fiche). Cotisation de 7,668 % pour l'affilié et 13,632 % pour l'employeur (R. 426-6 et R. 426-7 dans leur rédaction du décret n° 2011-1500).
+      (R. 426-5, d, puis R. 6527-40). Le salaire est la moyenne de la carrière jusqu'à
+      vingt-cinq annuités ; au-delà, les vingt-cinq meilleures comptent en entier et
+      les autres en partie, divisées par les annuités retenues (même fiche).
+      Cotisation de 7,668 % pour l'affilié et 13,632 % pour l'employeur (R. 426-6 et
+      R. 426-7 dans leur rédaction du décret n° 2011-1500).
       Taux d'appel : celui de chaque exercice, dans les périodes de cotisation (fiche crpn_cotisation).
       UNE DÉCOTE EXISTE DEPUIS 2012, et la fiche n'en portait aucune.
       L'article R. 426-11, réécrit au 1er janvier 2012 : « la pension est
@@ -156,8 +157,11 @@ liquidation:
       55.50% est celui de trente annuités, et le moteur lit la limite dans la fiche
       crpn_pension_des_navigants : « a » vaut vingt-six annuités en 2012, une de
       plus par année d'effet, quarante en 2026, aucune limite depuis 2027
-      (R. 426-5, d, puis R. 6527-40) ; la limite ne descend pas sous trente, en
-      attendant la lecture de la notice de la caisse (voir la fiche). Cotisation de 7,668 % pour l'affilié et 13,632 % pour l'employeur (R. 426-6 et R. 426-7 dans leur rédaction du décret n° 2011-1500).
+      (R. 426-5, d, puis R. 6527-40). Le salaire est la moyenne de la carrière jusqu'à
+      vingt-cinq annuités ; au-delà, les vingt-cinq meilleures comptent en entier et
+      les autres en partie, divisées par les annuités retenues (même fiche).
+      Cotisation de 7,668 % pour l'affilié et 13,632 % pour l'employeur (R. 426-6 et
+      R. 426-7 dans leur rédaction du décret n° 2011-1500).
       Taux d'appel : celui de chaque exercice, dans les périodes de cotisation (fiche crpn_cotisation).
       UNE DÉCOTE EXISTE DEPUIS 2012, et la fiche n'en portait aucune.
       L'article R. 426-11, réécrit au 1er janvier 2012 : « la pension est
@@ -247,8 +251,11 @@ cotisation:
       55.50% est celui de trente annuités, et le moteur lit la limite dans la fiche
       crpn_pension_des_navigants : « a » vaut vingt-six annuités en 2012, une de
       plus par année d'effet, quarante en 2026, aucune limite depuis 2027
-      (R. 426-5, d, puis R. 6527-40) ; la limite ne descend pas sous trente, en
-      attendant la lecture de la notice de la caisse (voir la fiche). Cotisation de 7,668 % pour l'affilié et 13,632 % pour l'employeur (R. 426-6 et R. 426-7 dans leur rédaction du décret n° 2011-1500).
+      (R. 426-5, d, puis R. 6527-40). Le salaire est la moyenne de la carrière jusqu'à
+      vingt-cinq annuités ; au-delà, les vingt-cinq meilleures comptent en entier et
+      les autres en partie, divisées par les annuités retenues (même fiche).
+      Cotisation de 7,668 % pour l'affilié et 13,632 % pour l'employeur (R. 426-6 et
+      R. 426-7 dans leur rédaction du décret n° 2011-1500).
       Taux d'appel : celui de chaque exercice, dans les périodes de cotisation (fiche crpn_cotisation).
       UNE DÉCOTE EXISTE DEPUIS 2012, et la fiche n'en portait aucune.
       L'article R. 426-11, réécrit au 1er janvier 2012 : « la pension est
@@ -376,8 +383,11 @@ cotisation:
       55.50% est celui de trente annuités, et le moteur lit la limite dans la fiche
       crpn_pension_des_navigants : « a » vaut vingt-six annuités en 2012, une de
       plus par année d'effet, quarante en 2026, aucune limite depuis 2027
-      (R. 426-5, d, puis R. 6527-40) ; la limite ne descend pas sous trente, en
-      attendant la lecture de la notice de la caisse (voir la fiche). Cotisation de 7,668 % pour l'affilié et 13,632 % pour l'employeur (R. 426-6 et R. 426-7 dans leur rédaction du décret n° 2011-1500).
+      (R. 426-5, d, puis R. 6527-40). Le salaire est la moyenne de la carrière jusqu'à
+      vingt-cinq annuités ; au-delà, les vingt-cinq meilleures comptent en entier et
+      les autres en partie, divisées par les annuités retenues (même fiche).
+      Cotisation de 7,668 % pour l'affilié et 13,632 % pour l'employeur (R. 426-6 et
+      R. 426-7 dans leur rédaction du décret n° 2011-1500).
       Taux d'appel : celui de chaque exercice, dans les périodes de cotisation (fiche crpn_cotisation).
       UNE DÉCOTE EXISTE DEPUIS 2012, et la fiche n'en portait aucune.
       L'article R. 426-11, réécrit au 1er janvier 2012 : « la pension est
@@ -415,7 +425,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "8c71c12498ae"}
+  relue: {le: 2026-12-28, regle: "74e15081cf8c"}
   ident: crpn
   rang: 310
   famille: special
@@ -423,7 +433,8 @@ caisse:
   mode: trimestres
   droits: Des annuités de vol.
   calcul: >-
-    Pension = 1,85 % du salaire de la carrière par annuité ; le taux plein,
+    Pension = 1,85 % du salaire moyen par annuité, les vingt-cinq meilleures années
+    comptant en entier, les autres en partie ; le taux plein,
     {regle.liquidation.1.taux_plein} %, demande trente annuités.
   decide: >-
     Le gouvernement, par décret ; un conseil de la profession fixe le taux
@@ -431,8 +442,7 @@ caisse:
   fait: >-
     {reserves_md} milliards de réserves : {ans_de_reserves} ans de pensions.
   simulateur: >-
-    Les conditions de départ plus dures, montées par étapes de 2012 à 2021, n'y
-    sont pas ; le salaire est celui de toute la carrière, non des vingt-cinq
-    meilleures années, et une partie des taux de cotisation est supposée.
+    Les rachats n'y sont pas, ni les annuités que la caisse demandait pour partir de
+    1995 à 2011 ; une partie des taux de cotisation est supposée.
   exemple: {debut: 25, age: 60}
   chiffres: {suivi: cor, tete: [CAISSE, CAISSE], reserves: [crpnpac]}

@@ -1,0 +1,552 @@
+schema_version: 1
+id: crpn_annees_sans_vol
+intitule: >-
+  Navigants de l'aviation civile (CRPN) : des années sans vol, la caisse compte les mois de
+  maladie que l'employeur paie et, depuis 1997, le chômage que l'Unédic indemnise, sur un
+  salaire recomposé d'après ce qu'elle verse ; le congé de maternité depuis 1995 et, avec
+  vingt ans de services, le service militaire allongent la durée sans ajouter d'annuité à la
+  pension ; le reste ne compte qu'à qui le rachète.
+domaine: periodes_assimilees
+regimes: [crpnpac, crpnpac_tranche_2]
+etape: compter_les_durees
+face: droit
+etat: approchee
+lit:
+- >-
+  le motif de l'année sans vol, ses mois, et, pour la maladie et l'accident du travail, les
+  mois d'incapacité des années d'avant, de suite
+- le salaire d'avant l'interruption, et le plafond de la sécurité sociale de l'année
+- >-
+  les taux appelés par l'Arrco et l'Agirc, puis par l'Agirc-Arrco, et le taux de la caisse,
+  l'année du chômage
+- les années de vol, pour le service militaire, et le statut qui le compte dans sa pension
+- liquidation.date_effet
+ecrit:
+- >-
+  les mois de l'année qui comptent à l'ouverture du droit et à la décote, ceux qui comptent
+  au montant de la pension, et le salaire qu'ils portent à la moyenne
+- ce que l'Unédic ou l'employeur a versé à la caisse pour l'année, au compte notionnel
+dates_qui_decident:
+- liquidation.date_effet
+effet: >-
+  Les navigants qui ont cessé de voler avant leur départ. Née en janvier 1972, navigante à deux
+  fois le salaire moyen depuis janvier 1998 et partie en janvier 2027, elle reçoit de la caisse
+  39 958,96 € par an ; en congé de maternité en 2005, 39 044,58 € ; malade, 38 562,07 € ; au
+  chômage indemnisé, 39 417,93 € ; au chômage sans allocation, 36 989,60 €. Le modèle servait
+  41 813,47 € dans les quatre cas.
+# `mois_de_salaire_entier` et `mois_de_demi_salaire` : les mois d'incapacité que l'employeur
+# paie, par motif ; ils comptent sur le salaire versé. `prevoyance_depuis` : la première année
+# où comptent aussi les mois d'après, que la prévoyance obligatoire indemnise, sur la part du
+# salaire `prevoyance_part_du_salaire`. `chomage_indemnise_depuis` : la première année où
+# l'Unédic a cotisé à la caisse. `periodes_gratuites` : les motifs qui ne comptent qu'à
+# l'ouverture du droit et à la décote. `service_militaire_annees_de_services` : les années de
+# vol et d'incapacité payée qu'il demande ; `service_militaire_au_montant`, s'il compte aussi
+# au montant de la pension ; ce qu'il ajoute au salaire moyen au-delà de vingt-cinq annuités
+# est à la fiche crpn_pension_des_navigants (`service_militaire_majore_annees`). Le compte
+# notionnel lit la dernière version à toute date : ses mois et ses années sont ceux de la
+# période, non de la pension.
+versions:
+- id: avant_le_code_de_1984
+  statut: supposee
+  hypothese: >-
+    la règle de 1984 ; le droit d'avant le 1er juillet 1984 n'est pas dans l'index LEGI, dont
+    les articles R. 426 de 1967 disent l'affiliation, l'équilibre de la caisse et les
+    cotisations, non les services valables
+  fiabilite: faible
+  textes:
+  - id: LEGIARTI000006845213
+    article: R. 426-13 du code de l'aviation civile, rédaction du 1er juillet 1984
+    en_vigueur: 1984-07-01
+    lu_le: 2026-12-28
+  bornes:
+    liquidation.date_effet: [null, 1984-07-01]
+  contenu:
+    droit: pas de règle lue ; celle de 1984 est supposée
+    parametres:
+      mois_de_salaire_entier: {maladie: 4, accident_travail: 6}
+      mois_de_demi_salaire: {maladie: 3, accident_travail: 6}
+      service_militaire_annees_de_services: 15
+      service_militaire_au_montant: true
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 28 décembre 2026, tests/temoins/exemples_officiels.yaml, qui n'en a aucun de la caisse,
+    et ses notices, qui ne décrivent que le droit depuis 2012
+- id: mois_payes_et_service_militaire_de_1984
+  statut: lue
+  nee_de: LEGIARTI000006845213
+  textes:
+  - id: LEGIARTI000006845213
+    article: R. 426-13 du code de l'aviation civile, rédaction du 1er juillet 1984
+    en_vigueur: 1984-07-01
+    citation: >-
+      « Sont considérées comme valables pour la retraite : a) Les périodes de services civils
+      effectifs accomplis en qualité de navigant […] ; c) Les périodes d'incapacité médicale
+      temporaire ayant donné lieu au paiement de tout ou partie du salaire dans les cas prévus
+      aux articles L. 424-1 et L. 424-2 ; d) La durée des services militaires obligatoires
+      d'appel, de maintien et de rappel sous les drapeaux effectués en temps de paix dans les
+      armées françaises si les intéressés justifient par ailleurs de quinze ans de services
+      visés aux a, b et c ci-dessus, et si ces services militaires n'ont pas été validés dans
+      un autre régime de retraite visé aux articles L. 3 ou L. 4 du code de la sécurité
+      sociale »
+    lu_le: 2026-12-28
+  - id: LEGIARTI000006845216
+    article: R. 426-14, rédaction du 1er juillet 1984
+    en_vigueur: 1984-07-01
+    citation: >-
+      « Les services mentionnés aux a, c et j de l'article R. 426-13 ne sont pris en compte que
+      si les cotisations prévues aux articles R. 426-6 à R. 426-9 ont été acquittées sur les
+      salaires versés aux intéressés pendant lesdites périodes. Les services mentionnés aux f,
+      g, h, k et l de l'article R. 426-13 ne peuvent être pris en compte que moyennant le
+      versement par l'intéressé, pour chaque année à valider, de la double cotisation »
+    lu_le: 2026-12-28
+  - id: LEGIARTI000006844370
+    article: L. 424-1 du code de l'aviation civile
+    en_vigueur: 1967-04-09
+    citation: >-
+      « Son salaire mensuel garanti pendant le mois au cours duquel est survenue l'incapacité,
+      et pendant les trois mois suivants ; La moitié de ce salaire pendant les trois mois
+      suivant cette première période. »
+    lu_le: 2026-12-28
+  - id: LEGIARTI000006844371
+    article: L. 424-2 du code de l'aviation civile
+    en_vigueur: 1967-04-09
+    citation: >-
+      « Son salaire mensuel garanti pendant les six premiers mois d'incapacité ; La moitié de
+      ce salaire pendant les six mois suivant l'incapacité. »
+    lu_le: 2026-12-28
+  bornes:
+    liquidation.date_effet: [1984-07-01, 1995-07-01]
+  contenu:
+    droit: >-
+      les mois d'incapacité que l'employeur paie comptent sur le salaire versé : quatre mois
+      entiers et trois à demi pour la maladie, six et six pour l'accident du travail ; le
+      service militaire compte sans versement à qui a quinze ans de services, à la durée et
+      au montant (« pour toute annuité validée définie à l'article R. 426-13 »,
+      R. 426-16-1), et au salaire moyen au-delà de vingt-cinq annuités seulement
+      (R. 426-5, d) ; le chômage ne compte qu'à qui paie la double cotisation, le congé de
+      maternité n'est pas nommé
+    parametres:
+      mois_de_salaire_entier: {maladie: 4, accident_travail: 6}
+      mois_de_demi_salaire: {maladie: 3, accident_travail: 6}
+      service_militaire_annees_de_services: 15
+      service_militaire_au_montant: true
+  exemples: aucun trouvé
+  exemples_cherches: voir la version avant_le_code_de_1984
+- id: maternite_de_1995
+  statut: lue
+  nee_de: LEGIARTI000006845218
+  textes:
+  - id: LEGIARTI000006845214
+    article: R. 426-13, rédaction du 1er juillet 1995
+    en_vigueur: 1995-07-01
+    citation: >-
+      « d) Les périodes d'incapacité médicale temporaire, au-delà de celles visées au c, ayant
+      donné lieu au versement de prestations servies par un régime de prévoyance à adhésion
+      obligatoire ; e) Les périodes d'inaptitude temporaire sans solde liées à la maternité
+      dans le cadre de la suspension d'un contrat de travail de navigant ; […] m) Les périodes
+      de chômage ayant donné lieu à versement des prestations […] ; n) Les périodes de
+      préretraite indemnisées par le Fonds national de l'emploi »
+    lu_le: 2026-12-28
+  - id: LEGIARTI000006845218
+    article: R. 426-14, rédaction du 1er juillet 1995
+    en_vigueur: 1995-07-01
+    citation: >-
+      « Les services mentionnés aux e et p de l'article R. 426-13 sont pris en compte pour leur
+      durée pour l'application de l'article R. 426-11. Moyennant le versement par l'intéressé
+      de la double cotisation (affiliés et employeurs) définie aux articles R. 426-6 à
+      R. 426-10 assise sur le dernier salaire annuel brut précédant ces périodes, ils seront
+      pris en compte pour l'application de l'article R. 426-16-1. »
+    lu_le: 2026-12-28
+  bornes:
+    liquidation.date_effet: [1995-07-01, 1998-08-07]
+  contenu:
+    droit: >-
+      le congé de maternité compte à la durée qui ouvre le droit (R. 426-11), non au montant
+      (R. 426-16-1) ; le service militaire, l'incapacité au-delà des mois que l'employeur
+      paie, le chômage et la préretraite ne comptent qu'à qui en verse la double cotisation
+    parametres:
+      mois_de_salaire_entier: {maladie: 4, accident_travail: 6}
+      mois_de_demi_salaire: {maladie: 3, accident_travail: 6}
+      periodes_gratuites: [maternite]
+  exemples: aucun trouvé
+  exemples_cherches: voir la version avant_le_code_de_1984
+- id: chomage_de_l_unedic_de_1998
+  statut: lue
+  nee_de: LEGIARTI000006845219
+  textes:
+  - id: LEGIARTI000006845219
+    article: R. 426-14, rédaction du 7 août 1998
+    en_vigueur: 1998-08-07
+    citation: >-
+      « Toutefois, lorsque l'Union nationale pour l'emploi dans l'industrie et le commerce
+      (UNEDIC) verse des cotisations pour la retraite complémentaire du bénéficiaire des
+      prestations servies par elle, les services mentionnés au m sont pris en compte, pour la
+      durée de versement des prestations, sur la base d'un salaire recomposé, qui est calculé,
+      pour ladite durée, en divisant le montant des cotisations versées par l'UNEDIC par le
+      taux des cotisations (affiliés et employeurs) »
+    lu_le: 2026-12-28
+  - id: LEGIARTI000006845215
+    article: R. 426-13, rédaction du 1er janvier 2005
+    en_vigueur: 2005-01-01
+    lu_le: 2026-12-28
+  - id: LEGIARTI000006845220
+    article: R. 426-14, rédaction du 1er janvier 2005
+    en_vigueur: 2005-01-01
+    lu_le: 2026-12-28
+  - id: LEGIARTI000023077618
+    article: L. 6526-1 du code des transports
+    en_vigueur: 2010-12-01
+    citation: >-
+      « 1° Son salaire mensuel garanti pendant le mois au cours duquel est survenue
+      l'incapacité et pendant les trois mois suivants ; 2° La moitié de ce salaire pendant les
+      trois mois suivant cette première période. »
+    lu_le: 2026-12-28
+  - id: LEGIARTI000023077616
+    article: L. 6526-2 du code des transports
+    en_vigueur: 2010-12-01
+    citation: >-
+      « son salaire mensuel garanti pendant les six premiers mois d'incapacité et la moitié de
+      ce salaire pendant les six mois suivant l'incapacité »
+    lu_le: 2026-12-28
+  bornes:
+    liquidation.date_effet: [1998-08-07, 2012-01-01]
+  contenu:
+    droit: >-
+      le chômage que l'Unédic indemnise compte, depuis le 1er janvier 1997 (notice de la
+      caisse), à la durée et au montant, sur un salaire recomposé : ce que l'Unédic verse,
+      divisé par le taux de la caisse. Elle cotise sur « 60 % du salaire journalier de
+      référence, limité à 4 fois le plafond », au taux appelé de l'Arrco jusqu'à un plafond, à
+      celui de l'Agirc au-delà, sans dépasser celui de la caisse (conventions du 24 mai 2006 et
+      du 4 décembre 2009, articles 3 et 4). De 2005 à 2011, le congé de paternité compte comme
+      celui de maternité, et le service militaire ajoute au salaire moyen au-delà de vingt-cinq
+      annuités, à qui avait quinze ans de services au 1er juillet 1995 (R. 426-5, d)
+    parametres:
+      mois_de_salaire_entier: {maladie: 4, accident_travail: 6}
+      mois_de_demi_salaire: {maladie: 3, accident_travail: 6}
+      periodes_gratuites: [maternite]
+      chomage_indemnise_depuis: 1997
+  exemples: aucun trouvé
+  exemples_cherches: voir la version avant_le_code_de_1984
+- id: services_valables_de_2012
+  statut: lue
+  nee_de: LEGIARTI000024795175
+  textes:
+  - id: LEGIARTI000024795163
+    article: R. 426-13, rédaction du 1er janvier 2012
+    en_vigueur: 2012-01-01
+    citation: >-
+      « f) La durée des services militaires obligatoires d'appel, de maintien et de rappel sous
+      les drapeaux effectués en temps de paix dans les armées françaises si les intéressés
+      justifient par ailleurs de vingt ans de services visés aux a, c et d ci-dessus, et si ces
+      services militaires n'ont pas été validés dans un autre régime de retraite visé aux
+      articles L. 711-1 et L. 921-1 du code de la sécurité sociale ; […] k) Les
+      périodes de congé maternité […] ainsi que les périodes d'inaptitude temporaire liées à la
+      grossesse […] ; o) Les périodes de chômage ayant donné lieu à versement des prestations
+      […], si ces périodes de chômage sont indemnisées au titre de la rupture d'un contrat de
+      travail de navigant ayant fait l'objet de cotisations à la caisse. »
+    lu_le: 2026-12-28
+  - id: LEGIARTI000024795175
+    article: R. 426-14, rédaction du 1er janvier 2012
+    en_vigueur: 2012-01-01
+    lu_le: 2026-12-28
+  - id: LEGIARTI000026911756
+    article: R. 426-14, rédaction du 2 janvier 2013
+    en_vigueur: 2013-01-02
+    citation: >-
+      « b) Les services mentionnés au d de l'article R. 426-13. Ils ne sont pris en compte que
+      s'ils ont donné lieu au versement de cotisations par l'employeur. […] IV. - Pour
+      l'application du présent chapitre, sont considérés comme périodes validées : 1° Les
+      périodes mentionnées aux I et II du présent article ; 2° Les services mentionnés aux e,
+      f, k, l et m de l'article R. 426-13. »
+    lu_le: 2026-12-28
+  bornes:
+    liquidation.date_effet: [2012-01-01, 2023-11-01]
+  contenu:
+    droit: >-
+      l'ouverture du droit et la décote lisent les services valables, le congé de maternité et,
+      avec vingt ans de vol ou d'incapacité indemnisée, le service militaire compris ; le
+      montant et le salaire moyen, les seules annuités « validées à titre onéreux »
+      (R. 426-16-1 et R. 426-5, c), cotisées ou rachetées, le service militaire ajoutant au
+      salaire moyen au-delà de vingt-cinq annuités, à qui avait vingt ans de services au 1er
+      juillet 1995 (R. 426-5, d) ; la bonification des enfants et la
+      majoration temporaire de même, selon la caisse (sources.lectures_divergentes).
+      L'incapacité que la prévoyance obligatoire indemnise après les mois de l'employeur compte
+      pour les périodes depuis le 1er janvier 2012, si l'employeur y cotise
+    conditions: >-
+      à une pension prenant effet en 2012, la rédaction demandait encore à l'intéressé les
+      cotisations de ces mois-là
+    parametres:
+      mois_de_salaire_entier: {maladie: 4, accident_travail: 6}
+      mois_de_demi_salaire: {maladie: 3, accident_travail: 6}
+      prevoyance_depuis: 2012
+      prevoyance_part_du_salaire: 0.5
+      periodes_gratuites: [maternite]
+      chomage_indemnise_depuis: 1997
+      service_militaire_annees_de_services: 20
+      service_militaire_au_montant: false
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 28 décembre 2026, tests/temoins/exemples_officiels.yaml, qui n'en a aucun de la caisse,
+    et ses notices : elles énoncent la règle (« La validation gratuite de périodes n'a, en
+    revanche, aucune incidence sur le montant de vos droits à pension ») sans cas chiffré
+- id: code_des_transports_de_2023
+  statut: lue
+  nee_de: LEGIARTI000048325152
+  textes:
+  - id: LEGIARTI000048325114
+    article: R. 6527-28 du code des transports
+    en_vigueur: 2023-11-01
+    citation: >-
+      « Sont considérées comme valables pour la constitution du droit à pension les périodes et
+      durées de services suivantes, exprimées en jours, dans la limite de 360 jours pour une
+      année complète […] : 1° Les périodes de services civils effectifs accomplis en qualité de
+      navigant ; […] 3° Les périodes d'incapacité médicale temporaire ayant donné lieu au
+      paiement de tout ou partie du salaire dans les cas prévus par les articles L. 6526-1 et
+      L. 6526-2 ; 4° Les périodes d'incapacité médicale temporaire, au-delà de celles
+      mentionnées au 3°, ayant donné lieu au versement de prestations servies par un régime de
+      prévoyance à adhésion obligatoire ; […] 6° La durée des services militaires obligatoires
+      […] si les intéressés justifient par ailleurs de vingt ans au titre des périodes
+      mentionnées aux 1°, 3° et 4° ci-dessus, et si ces services militaires n'ont pas été
+      validés dans un autre régime de retraite mentionné aux articles L. 711-1 et L. 921-1 du
+      code de la sécurité sociale ; […] 11° Les périodes de congé maternité »
+    lu_le: 2026-12-28
+  - id: LEGIARTI000048325116
+    article: R. 6527-29 du code des transports
+    en_vigueur: 2023-11-01
+    citation: >-
+      « 2° Les périodes mentionnées au 4° de l'article R. 6527-28. Elles ne sont prises en
+      compte que si elles ont donné lieu au versement de cotisations par l'employeur »
+    lu_le: 2026-12-28
+  - id: LEGIARTI000048325118
+    article: R. 6527-30 du code des transports
+    en_vigueur: 2023-11-01
+    citation: >-
+      « Toutefois, lorsque l'Union nationale pour l'emploi dans l'industrie et le commerce
+      (UNEDIC) verse des cotisations pour la retraite complémentaire du bénéficiaire des
+      prestations servies par elle, ces services sont pris en compte, pour la durée de
+      versement des prestations, sur la base d'un salaire recomposé »
+    lu_le: 2026-12-28
+  - id: LEGIARTI000048325152
+    article: R. 6527-45 du code des transports
+    en_vigueur: 2023-11-01
+    citation: >-
+      « Si l'affilié a eu ou a adopté au moins trois enfants, la pension est majorée de 0,12 %
+      du montant du plafond mensuel […] pour toute annuité validée à titre onéreux dans la
+      limite de 25. »
+    lu_le: 2026-12-28
+  bornes:
+    liquidation.date_effet: [2023-11-01, null]
+  contenu:
+    droit: >-
+      les mêmes périodes ; le texte écrit que la bonification des enfants et la majoration
+      temporaire ne comptent que les annuités « validées à titre onéreux » (R. 6527-45 et
+      R. 6527-46)
+    parametres:
+      mois_de_salaire_entier: {maladie: 4, accident_travail: 6}
+      mois_de_demi_salaire: {maladie: 3, accident_travail: 6}
+      prevoyance_depuis: 2012
+      prevoyance_part_du_salaire: 0.5
+      periodes_gratuites: [maternite]
+      chomage_indemnise_depuis: 1997
+      service_militaire_annees_de_services: 20
+      service_militaire_au_montant: false
+  exemples: aucun trouvé
+  exemples_cherches: voir la version services_valables_de_2012
+textes_sans_effet:
+- id: LEGIARTI000006845217
+  article: R. 426-14, rédaction du 1er juillet 1990
+  en_vigueur: 1990-07-01
+  motif: ajoute à la double cotisation de l'intéressé celles de l'article R. 426-10
+- id: LEGIARTI000042596468
+  article: R. 426-13, rédaction du 3 décembre 2020
+  en_vigueur: 2020-12-03
+  motif: >-
+    ajoute les périodes d'activité partielle de 2020, que la saisie ne connaît pas
+- id: LEGIARTI000042596485
+  article: R. 426-14, rédaction du 3 décembre 2020
+  en_vigueur: 2020-12-03
+  motif: range ces périodes parmi celles qui sont validées sans cotisation
+- id: LEGIARTI000043495465
+  article: R. 426-14, rédaction du 13 mai 2021
+  en_vigueur: 2021-05-13
+  motif: >-
+    range l'activité partielle parmi les périodes cotisées depuis 2021, et valide les services
+    que l'employeur n'a pas cotisés sur le salaire déclaré
+- id: LEGIARTI000044496202
+  article: R. 426-13, rédaction du 16 décembre 2021
+  en_vigueur: 2021-12-16
+  motif: ajoute le congé d'adoption, le congé de reclassement et le congé de mobilité
+- id: LEGIARTI000044496232
+  article: R. 426-14, rédaction du 16 décembre 2021
+  en_vigueur: 2021-12-16
+  motif: range ces congés parmi les périodes gratuites ou rachetables
+- id: LEGIARTI000048441077
+  article: R. 6527-28, rédaction du 22 novembre 2023
+  en_vigueur: 2023-11-22
+  motif: renvoie à l'article D. 6527-17, au lieu de R. 6527-17
+- id: LEGIARTI000048441050
+  article: R. 6527-29, rédaction du 22 novembre 2023
+  en_vigueur: 2023-11-22
+  motif: renvoie aux articles D. 6527-12 à D. 6527-20, au lieu de R. 6527-12 à R. 6527-20
+- id: LEGIARTI000048441088
+  article: R. 6527-30, rédaction du 22 novembre 2023
+  en_vigueur: 2023-11-22
+  motif: renvoie aux articles D. 6527-12 à D. 6527-20, au lieu de R. 6527-12 à R. 6527-20
+approximations:
+- version: [services_valables_de_2012, code_des_transports_de_2023]
+  ecart: >-
+    l'incapacité au-delà des mois que l'employeur paie est présumée indemnisée par une
+    prévoyance obligatoire où il cotise, sur la moitié du salaire et sans limite de durée :
+    le niveau de ces prestations n'a été lu nulle part
+  effet: >-
+    non mesuré ; une année entière à la moitié du salaire au lieu de rien vaut une annuité, et
+    abaisse le salaire moyen d'un cinquantième sur vingt-cinq ; au-delà, elle ne compte qu'à
+    la part des annuités de trop
+- version: [mois_payes_et_service_militaire_de_1984, maternite_de_1995,
+    chomage_de_l_unedic_de_1998, services_valables_de_2012, code_des_transports_de_2023]
+  ecart: >-
+    le salaire que l'employeur garantit au malade est présumé égal à son salaire d'avant,
+    heures de vol comprises, et les accords d'entreprise qui paient plus de mois ne sont pas
+    portés ; l'incapacité est présumée commencer en janvier de sa première année
+  effet: non mesuré
+- version: [chomage_de_l_unedic_de_1998, services_valables_de_2012,
+    code_des_transports_de_2023]
+  ecart: >-
+    ce que l'Unédic verse se divise par le seul taux de la retraite. Le texte y ajoute les
+    cotisations du fonds de majoration et de l'assurance (R. 426-10, puis D. 6527-19 et
+    D. 6527-20) : de 0,78 à 1,58 point depuis 2012, que fixe chaque année le conseil de la
+    caisse, et avant 2012 un taux que le texte ne borne pas ; et, de 1995 à 2011, le taux
+    d'appel (R. 426-8), qui suit la valeur du fonds de l'avant-dernier exercice. Aucun de ces
+    taux n'a été lu
+  effet: >-
+    à trois points de plus sur quelque vingt-deux, le salaire recomposé baisse d'un huitième :
+    quelque 0,2 % de la pension par année de chômage, moins au-delà de vingt-cinq annuités
+- version: [chomage_de_l_unedic_de_1998, services_valables_de_2012,
+    code_des_transports_de_2023]
+  ecart: >-
+    le salaire de référence du chômeur est son salaire d'avant, borné à quatre plafonds. Les
+    conventions de 2006 et de 2009 appliquent chaque taux à « la fraction de la rémunération »
+    d'en dessous ou d'au-dessus du plafond : le modèle coupe donc le salaire entier, et prend
+    60 % de chaque part. Celle de 2022 les assoit « sur 60 % du salaire journalier de
+    référence », ce qui peut se lire comme une coupe des 60 % ; le modèle garde la première
+    lecture à toute date. Avant 2019, les taux de l'Arrco et de l'Agirc sont ceux que la
+    convention nomme, pour les hôtesses et les stewards comme pour les pilotes
+  effet: >-
+    à deux plafonds de salaire en 2024, l'année de chômage porterait 0,52 plafond au lieu de
+    0,75 dans l'autre lecture : quelque 0,4 % de la pension, moins au-delà de vingt-cinq
+    annuités
+- version: [maternite_de_1995]
+  ecart: >-
+    le salaire recomposé du chômage entre au code par le décret du 7 août 1998, et la caisse
+    valide celui d'après le 1er janvier 1997 : une pension prise entre les deux ne le compte
+    pas, faute d'un texte qui le dise
+  effet: au plus un an et sept mois de chômage, à qui part entre janvier 1997 et août 1998
+- version: [mois_payes_et_service_militaire_de_1984, services_valables_de_2012,
+    code_des_transports_de_2023]
+  ecart: >-
+    le service militaire ne compte pas à la caisse s'il a été « validé » par un régime spécial
+    ou une complémentaire. Le modèle le retire à qui en tire une pension de fonctionnaire ou de
+    régime spécial ; comme il ne donne de points de service national ni à l'Arrco ni à
+    l'Ircantec, il le garde à tous les autres, le fonctionnaire rétabli au régime général
+    compris
+  effet: >-
+    à qui l'a fait valider par une complémentaire, une année valable de plus à l'ouverture du
+    droit et à la décote, et, de 1984 à juin 1995, une annuité de pension ; au-delà de
+    vingt-cinq annuités, sa part du salaire moyen : 2,7 % de la pension d'un navigant depuis
+    1971 parti en 2012
+- version: [mois_payes_et_service_militaire_de_1984, maternite_de_1995,
+    chomage_de_l_unedic_de_1998, services_valables_de_2012, code_des_transports_de_2023]
+  ecart: >-
+    aucun rachat, aucun complément facultatif n'est présumé. La saisie ne connaît ni le congé
+    de paternité, ni le travail à temps alterné, ni l'activité partielle, ni les congés de
+    reclassement et de mobilité, ni les services de guerre ; le service national et le congé de
+    maternité y comptent pour l'année entière
+  effet: >-
+    non mesuré ; un congé de seize semaines vaut moins d'un tiers d'annuité, mais l'inaptitude
+    au vol qu'entraîne la grossesse compte comme lui (R. 6527-28, 11°)
+sources:
+  lu_le: 2026-12-28
+  prochaine_relecture: 2027-06-30
+  lectures:
+  - type: legifrance
+    reference: >-
+      Code de l'aviation civile, R. 426-13, R. 426-14, L. 424-1 et L. 424-2 ; code des
+      transports, L. 6526-1, L. 6526-2, R. 6527-28 à R. 6527-30 et R. 6527-45, dans toutes
+      leurs rédactions : index LEGI du dépôt
+    date: 2026-12-28
+  - type: autre
+    reference: >-
+      Conventions entre l'Unédic et la CRPN sur la retraite complémentaire des navigants au
+      chômage, du 24 mai 2006, du 4 décembre 2009 et du 14 octobre 2022, celle-ci en vigueur au
+      1er janvier 2019 : assiette, taux et limite, articles 3 et 4
+    url: https://www.unedic.org/ged/documents/regulatory_texts/pdf/CnvUnedicCRPN04122009.pdf
+    date: 2026-12-28
+  - type: autre
+    reference: >-
+      CRPN, notice d'information sur les validations gratuites et les rachats, mise à jour de
+      janvier 2026 (téléchargement 3079) : « Lorsque les périodes de chômage à compter du
+      01/01/1997 ont fait l'objet d'une validation, totale en temps et partielle en salaire,
+      sur participation de l'Unedic » ; « La validation gratuite de périodes n'a, en revanche,
+      aucune incidence sur le montant de vos droits à pension »
+    url: https://www.crpn.fr/?crpn_download=3079
+    date: 2026-12-28
+  - type: autre
+    reference: >-
+      SNPNC, foire aux questions « Aborder son départ », août 2024 : la maladie que l'employeur
+      paie est validée sur le salaire versé, l'incapacité de longue durée avec prévoyance
+      l'est depuis 2012 « en temps et en argent »
+    url: https://snpnc.org/wp-content/uploads/2024/08/FAQ-Aout-2024-aborder-son-depart.pdf
+    date: 2026-12-28
+  - type: autre
+    reference: >-
+      CRPN, notice « Calcul des pensions CRPN », droits prenant effet depuis le 1er janvier 2012
+      (téléchargement 3124, mise à jour du 1er décembre 2015) : « TT = temps total en jours
+      validé à titre onéreux », dont elle tire la pension, la bonification et la majoration
+    url: https://www.crpn.fr/?crpn_download=3124
+    date: 2026-12-28
+  lectures_divergentes:
+  - >-
+    De 2012 au 31 octobre 2023, le texte donne la bonification des enfants et la majoration
+    temporaire « pour toute annuité validée » (R. 426-16-1), et range les périodes gratuites
+    parmi les « périodes validées » (R. 426-14, IV) ; la caisse n'y compte que le temps « validé
+    à titre onéreux » (notices 3124 et 3125), et le modèle la suit.
+reformes:
+- navigants_1984
+- navigants_1995
+- navigants_2012
+code:
+  moteur: >-
+    des années sans vol d'un navigant, et du service militaire que nul régime spécial ne
+    compte, le moteur tire à la date d'effet les mois valables, les mois liquidés et le salaire
+    qu'ils portent (`anneesSansVol`) : `compter` range les premiers à la durée d'assurance de la
+    caisse, que lisent l'ouverture du droit (`servicesValables`) et la décote, et les seconds
+    parmi les trimestres cotisés, que lit le montant ; `salaireDeReference` ajoute le salaire à
+    ceux dont `salaireMoyenDeLaTranche` fait la moyenne, le service militaire au-delà de
+    vingt-cinq annuités compris (fiche crpn_pension_des_navigants). Rien ne compte avant le
+    premier contrat de navigant ; d'un relevé qui ne dit pas le salaire d'avant, c'est celui du
+    dernier vol, porté à l'année comme le salaire moyen (`salaireDesMois`). Les taux de
+    l'Arrco, de l'Agirc et de l'Agirc-Arrco que l'Unédic applique sont ceux de leurs fiches de
+    régime (`cotisationsDeLUnedic`). Le compte notionnel porte ce que l'Unédic et l'employeur
+    ont versé pour la même année (`_cotisationSansVol`).
+  javascript: >-
+    moteur/js/droit/navigants.js : anneesSansVol, servicesValables, versementsSansVol,
+    salaireDesMois, cotisationsDeLUnedic, salaireMoyenDeLaTranche ;
+    moteur/js/droit/compter.js : compter ;
+    moteur/js/droit/ouvrir.js : ouvertureDesNavigants ;
+    moteur/js/droit/liquider.js : liquiderChaqueRegime, salaireDeReference ;
+    moteur/js/droit/temporaire.js : majorationNavigants ;
+    moteur/js/compte.js : _cotisationSansVol
+  parametres: >-
+    contenu.parametres de chaque version : mois_de_salaire_entier, mois_de_demi_salaire,
+    prevoyance_depuis, prevoyance_part_du_salaire, periodes_gratuites,
+    chomage_indemnise_depuis, service_militaire_annees_de_services,
+    service_militaire_au_montant ;
+    legislation/chomage_complementaires.yaml : assurance, plafond_salaire_reference ;
+    regimes/crpnpac.yaml : taux_cotisation_retraite
+  tests: [tests/js/crpn-annees-sans-vol.test.js, tests/test_crpn_annees_sans_vol.py,
+    tests/test_annee_du_changement.py]
+historique:
+- >-
+  2026-12-28 — la fiche naît (action 193) : le modèle comptait toute année sans vol que le
+  régime général valide, chômage sans allocation et invalidité compris, comme une annuité
+  entière au salaire moyen de la carrière, et celle du congé de maternité au montant aussi.

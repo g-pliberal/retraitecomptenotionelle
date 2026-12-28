@@ -274,11 +274,13 @@ def test_ses_annuites_vont_jusqu_au_mois_de_son_depart(simulateur, mois):
 @pytest.mark.parametrize("mois", [3, 12])
 @pytest.mark.parametrize("motif", ["maladie", "maternite", "chomage_indemnise"])
 def test_ses_derniers_mois_sans_voler_aussi(simulateur, motif, mois):
-    """Malade, en congé de maternité ou au chômage ses derniers mois : ces périodes sont, comme ses
-    services, « exprimées en jours » (R. 6527-28, 3°, 4°, 11° et 15°)."""
+    """Malade ou au chômage ses derniers mois : ces périodes sont, comme ses services, « exprimées
+    en jours » (R. 6527-28, 3°, 4° et 15°). Le congé de maternité, validé sans cotisation, n'entre
+    pas aux annuités « validées à titre onéreux » que la pension liquide (R. 6527-43)."""
     _, annuites = _navigant(simulateur, (NAVIGANT, (1996, 1), []), naissance=(1975, 1),
                             depart=(2025, mois), interruptions={2025: motif})
-    assert annuites == pytest.approx(29 + (mois - 1) / 12, abs=0.002)
+    cotises = 0 if motif == "maternite" else (mois - 1) / 12
+    assert annuites == pytest.approx(29 + cotises, abs=0.002)
 
 
 @pytest.mark.parametrize("second, regime", [

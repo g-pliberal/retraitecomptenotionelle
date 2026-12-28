@@ -25,6 +25,7 @@ import {
 import * as coordonner from "./coordonner.js";
 import { compterLesPeriodes, familleDesRegimes } from "./etranger.js";
 import * as limiteAge from "./limite_age.js";
+import { REGIMES_DES_NAVIGANTS, anneesSansVol } from "./navigants.js";
 import { dureeRequise } from "./ouvrir.js";
 import { anneesBonifiees } from "./sncf_ratp.js";
 
@@ -729,9 +730,8 @@ export function trimestresQueLaLigneAcheve(carriere) {
  * pour une année complète » (code des transports, R. 6527-28), quand le régime général, dont ils
  * relèvent aussi, valide les trimestres de l'année sur leur salaire.
  */
-const REGIMES_AUX_JOURS_COTISES = new Set(["crpnpac", "crpnpac_tranche_2"]);
 const comptentLesJours = (membres) => membres
-  .some((membre) => REGIMES_AUX_JOURS_COTISES.has(membre));
+  .some((membre) => REGIMES_DES_NAVIGANTS.includes(membre));
 
 /**
  * L'étape : les trimestres de chaque compte, puis ceux des enfants.
@@ -861,10 +861,8 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
     } else if (ailleurs > 0) {
       autresParAnnee.set(ligne.annee, (autresParAnnee.get(ligne.annee) ?? 0) + ailleurs);
     }
-    const auxJours = (code) => comptentLesJours([code])
-      && (ligne.cotise || ligne.familles_cotisantes.length > 0);
     if (retenusLigne <= 0 && !ligne.trimestres_au_mois
-        && !coordination.regimes[i].some(auxJours)) {
+        && !(ligne.cotise && comptentLesJours(coordination.regimes[i]))) {
       return;
     }
     let servicesLigne = ligne.services_fonction_publique
@@ -892,7 +890,9 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
         continue;
       }
       const acheves = acheverLesTrimestres(ligne, code);
-      const retenus = auxJours(code) ? carriere.moisRetenus(ligne) / 3 : retenusLigne + acheves;
+      // De ses années sans vol, la caisse des navigants tient un compte à elle, plus bas.
+      const retenus = !comptentLesJours([code]) ? retenusLigne + acheves
+        : ligne.cotise ? carriere.moisRetenus(ligne) / 3 : 0;
       if (retenus <= 0) {
         continue;
       }
@@ -907,6 +907,14 @@ export function compter(moteur, coordination, avantagesNonContributifs = true) {
       }
     }
   });
+  // Les années sans vol : à la durée d'assurance de la caisse des navigants, tous leurs mois
+  // valables ; à ses trimestres cotisés, qui font le montant, ceux qu'elle liquide.
+  for (const [{ annee }, { valables, liquides }] of anneesSansVol(moteur, carriere)) {
+    for (const code of REGIMES_DES_NAVIGANTS) {
+      crediterTrimestres("assurance", code, annee, valables / 3);
+      crediterTrimestres("cotises", code, annee, liquides / 3);
+    }
+  }
   const ecartAuJour = ecartDesAnneesAuJour(carriere, decompte, joursParAnnee, autresParAnnee);
   let ecartAuJourSpecial = ecartDesAnneesAuJour(
     carriere, decompteSpecial, joursParAnneeSpecial, autresParAnneeSpecial);

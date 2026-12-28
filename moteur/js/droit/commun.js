@@ -116,6 +116,15 @@ export function plafonneeAvantUnAge(periode, age, trimestres) {
 }
 
 /**
+ * La valeur qu'une table `[[première année, année de fin exclue, valeur], ...]` donne à cette
+ * année d'effet ; `null` sans table, ou hors de ses lignes.
+ */
+export function aLAnneeDEffet(lignes, annee) {
+  const ligne = (lignes ?? []).find(([debut, fin]) => debut <= annee && annee < fin);
+  return ligne === undefined ? null : Number(ligne[2]);
+}
+
+/**
  * Le jour (AAAA-MM-JJ) dont `regime` lit les paramètres d'une pension prenant
  * effet le 1er du mois `date` : ce jour-là, et après la dernière année du
  * régime, le 1er décembre de cette année.

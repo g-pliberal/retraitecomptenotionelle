@@ -50,6 +50,11 @@ sources:
       dépôt, dump du 13 juillet 2025 et incréments jusqu'au 23 novembre 2026, chaque
       rédaction avec la disposition d'application qu'elle porte en tête
     date: 2026-11-24
+  - type: jorf
+    reference: >-
+      décret n° 95-825 du 30 juin 1995, article 17, Journal officiel du 1er juillet 1995,
+      page 9872, lu au fac-similé : la formule du coefficient d'anticipation de R. 426-18-1
+    date: 2026-12-28
   - type: autre
     reference: >-
       CRPN, notice « Calcul des pensions CRPN, décret 2011-1500, droits à compter du 1er
@@ -87,9 +92,8 @@ sources:
   - >-
     Les coefficients de R. 426-18 « peuvent être modifiés par décision du conseil
     d'administration en fonction de l'évolution des tables de mortalité » (rédaction de
-    1984) : aucune décision n'a été lue. La formule du coefficient d'anticipation de
-    R. 426-18-1, que LEGI ne reproduit pas (« formule non reproduite »), est à lire au
-    Journal officiel du décret n° 95-825 du 30 juin 1995.
+    1984) : aucune décision n'a été lue. Le coefficient d'anticipation de R. 426-18-1
+    demande la valeur N du fonds de chaque année, de 1995 à 2011.
   - >-
     L'âge « exprimé en jours » de R. 426-11, II, A, b : la caisse compte l'année à 360
     jours et le mois à 30 dans ses notices ; le texte ne dit pas comment l'âge se
@@ -254,10 +258,11 @@ versions:
       ans, la pension proportionnelle est servie sans coefficient
     conditions: >-
       la formule du coefficient d'anticipation n'est pas dans l'index (« formule non
-      reproduite ») ; elle ne s'applique pas aux navigants nés avant 1955, non actifs le
-      1er juillet 1995, qui ont dix ans de services (femmes) ou quinze (hommes) ; ni
-      l'inapte (R. 426-15-2) ni le chômeur en fin de droits (R. 426-15-3) n'ont de
-      coefficient
+      reproduite »), mais au Journal officiel du 1er juillet 1995, page 9872 : « [360 (âge -
+      50) + TT - a x 360 (7 - N)] / 9 000 » ; elle ne s'applique pas aux navigants nés avant
+      1955, non actifs le 1er juillet 1995, qui ont dix ans de services (femmes) ou quinze
+      (hommes) ; ni l'inapte (R. 426-15-2) ni le chômeur en fin de droits (R. 426-15-3)
+      n'ont de coefficient
     parametres:
       age_minoration_debut: 45
       age_sans_minoration: 50
@@ -500,8 +505,8 @@ textes_a_relire:
 - id: LEGIARTI000006845238
   article: R. 426-18-1, la formule du coefficient d'anticipation
   question: >-
-    la formule que LEGI ne reproduit pas, au Journal officiel du décret n° 95-825 du
-    30 juin 1995 ; et la valeur N du fonds chaque année de 1995 à 2011, que la caisse
+    la formule, que LEGI ne reproduit pas, est lue au Journal officiel du 1er juillet 1995,
+    page 9872 ; reste la valeur N du fonds chaque année de 1995 à 2011, que la caisse
     calculait (R. 426-5, f)
 approximations:
 - version: minoration_de_1984
@@ -523,10 +528,9 @@ approximations:
     de 1995 lui ouvre la caisse au coefficient 0,88 s'il a les annuités de R. 426-11-1
 - version: decote_age_et_duree
   ecart: >-
-    Le moteur compte l'âge et ses écarts en années, les annuités en trimestres de la
-    caisse ; le texte compte les écarts en jours, divisés par 360 et arrondis au centième
-    inférieur. La décote reste bornée à quarante trimestres (50 %), que le texte n'écrit
-    pas : l'ouverture, qui demande seize à vingt annuités, n'est pas encore opposée.
+    Le moteur compte l'âge, ses écarts et les annuités au mois près ; le texte compte les
+    écarts en jours, divisés par 360 et arrondis au centième inférieur. La décote reste
+    bornée à quarante trimestres (50 %), que le texte n'écrit pas.
   effet: >-
     au plus quelques centièmes d'année, soit quelques dixièmes de point de décote ; la
     borne ne joue que pour un départ que l'ouverture refuserait. Avant le 4 décembre
@@ -535,10 +539,10 @@ approximations:
     2016 avec vingt-cinq annuités, 20 840,14 € servis au lieu de 27 786,85 € (+33 %)
 - version: trente_annuites_duree_seule
   ecart: >-
-    Le modèle compte les annuités en trimestres (1,25 % par trimestre manquant) ; le
-    texte en jours validés divisés par 360, sans arrondi écrit.
+    Le modèle compte les annuités au mois près, trente jours chacun ; le texte en jours
+    validés divisés par 360, sans arrondi écrit.
   effet: >-
-    au plus 1,25 point de décote ; les deux départs essayés le 24 novembre 2026 rendent la
+    au plus 0,42 point de décote ; les deux départs essayés le 24 novembre 2026 rendent la
     décote du texte : né le 10 mai 1967, vingt-deux annuités et un quart, parti le 1er
     juin 2026, 18,75 % (« [ 26 – 22,25 ] x 5 % ») ; né le 10 avril 1972, vingt-cinq
     annuités et un quart, parti le 1er mai 2027, 23,75 %
@@ -559,8 +563,9 @@ code:
     `crpn_2022` (`legislation/duree_requise_regimes_speciaux.csv`), qui ne répond qu'à qui
     liquide à cinquante-cinq ans ou plus (colonne `age_minimum`). De 2012 à 2021, le
     moteur lit la version decote_age_et_duree (`FichesDatees`, ses lignes de l'article
-    26, II par année d'effet, `par_annee_d_effet`) : `anneesManquantesDesNavigants`, sur
-    les annuités de la caisse. De 1984 à 1995, la version minoration_de_1984
+    26, II par année d'effet, `par_annee_d_effet`) : `anneesManquantesDesNavigants`. Les
+    annuités sont celles des services valables dans la caisse, périodes gratuites comprises
+    (fiche crpn_annees_sans_vol). De 1984 à 1995, la version minoration_de_1984
     (`minorationDesNavigants`) : la pension prise avant cinquante ans est multipliée par
     le coefficient de l'âge atteint, sauf à l'inapte. De 1995 à 2011, la version n'est
     pas lue (`minorationDesNavigants` ne répond qu'à la version qui porte
@@ -584,7 +589,8 @@ code:
     age_minimum
   tests: [tests/test_simulateur.py, tests/test_crpn_par_version.py,
     tests/test_crpn_decote_2012.py, tests/js/crpn-decote-2012.test.js,
-    tests/test_crpn_ouverture_de_1984.py, tests/js/crpn-ouverture-de-1984.test.js]
+    tests/test_crpn_ouverture_de_1984.py, tests/js/crpn-ouverture-de-1984.test.js,
+    tests/test_crpn_annees_sans_vol.py, tests/js/crpn-annees-sans-vol.test.js]
 historique:
 - >-
   2026-11-24 — découpée en versions (note de décision 0009) : les coefficients de 1984 et
@@ -608,3 +614,11 @@ historique:
   prise entre quarante-cinq et cinquante ans est multipliée par le coefficient de l'âge
   atteint, de 0,65 à 0,95 (R. 426-18), que l'ouverture de la fiche
   crpn_ouverture_du_droit permet désormais.
+- >-
+  2026-12-28 — action 193 : la décote lit les annuités de services valables, et non celles que
+  la pension liquide. Née en janvier 1972, navigante à deux fois le salaire moyen depuis
+  janvier 1998, en congé de maternité en 2005 et partie en janvier 2027 : vingt-neuf
+  annuités à la décote, qui en retire 5 %, vingt-huit au montant, 39 044,58 € par an ; au
+  chômage sans allocation cette année-là, vingt-huit et 10 %, 36 989,60 €. Le modèle servait
+  41 813,47 € dans les deux cas, sur la moyenne de toute la carrière (fiche
+  crpn_pension_des_navigants).

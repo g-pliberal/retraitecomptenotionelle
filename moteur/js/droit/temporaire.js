@@ -216,8 +216,8 @@ function aLAnnee(lignes, annee) {
 /**
  * La majoration temporaire des navigants (fiche `crpn_majoration_temporaire`)
  * sous la version `regle` de la date d'effet, pour ces `faits` :
- * `{ effet, anneeEffet, annuites, sansDecote, dateDeLAge(age), ageLegal,
- * dureeDuTauxPlein, carriereLongue, plafondMensuel(annee) }` ; une entrée de
+ * `{ effet, anneeEffet, annuites, annuitesValables, sansDecote, dateDeLAge(age),
+ * ageLegal, dureeDuTauxPlein, carriereLongue, plafondMensuel(annee) }` ; une entrée de
  * prestation sans `code`, `regime` ni `version`, ou `null`.
  *
  * Par annuité, vingt-cinq au plus, une part du plafond mensuel : « en
@@ -240,7 +240,8 @@ export function majorationDesNavigants(regle, faits) {
   const tables = regle.par_annee_d_effet ?? {};
   const ouverture = aLAnnee(tables.annuites_ouverture, faits.anneeEffet)
     ?? regle.annuites_ouverture ?? null;
-  if (ouverture !== null && faits.annuites + 1e-9 < Number(ouverture)) {
+  if (ouverture !== null
+      && (faits.annuitesValables ?? faits.annuites) + 1e-9 < Number(ouverture)) {
     return null;
   }
   if (regle.pension_sans_decote && !faits.sansDecote) {
@@ -294,8 +295,7 @@ export function majorationDesNavigants(regle, faits) {
  * d'effet, les annuités et la décote de sa pension (`navigants` de la pension
  * de la caisse, `liquider.js`), la durée du taux plein et la carrière longue
  * du régime général. Présumés : l'affilié couvert par l'assurance maladie
- * obligatoire, hors de la couverture maladie universelle ; les annuités
- * validées, toutes à titre onéreux.
+ * obligatoire, hors de la couverture maladie universelle.
  */
 export function majorationNavigants(moteur, carriere, sortie) {
   const pension = (sortie.pensions_par_regime ?? []).find(
@@ -308,7 +308,7 @@ export function majorationNavigants(moteur, carriere, sortie) {
   if (version === null) {
     return null;
   }
-  const [trimestres, facteurDecote] = pension.navigants;
+  const [trimestres, facteurDecote, valables] = pension.navigants;
   const ageLegal = categories.ageLegal(moteur, carriere);
   let carriereLongue = false;
   const dureeDuTauxPlein = sortie.trimestres_valides + 1e-9 >= sortie.trimestres_requis;
@@ -319,7 +319,7 @@ export function majorationNavigants(moteur, carriere, sortie) {
       && ouvrir.carriereLongueAcquise(moteur, carriere, [["regime_general", general]]) !== null;
   }
   const servie = majorationDesNavigants({ ...version.parametres }, {
-    effet, anneeEffet: effet.annee, annuites: trimestres / 4,
+    effet, anneeEffet: effet.annee, annuites: trimestres / 4, annuitesValables: valables / 4,
     sansDecote: facteurDecote >= 1.0 - 1e-9,
     dateDeLAge: (age) => carriere.dateDeLAge(age), ageLegal, dureeDuTauxPlein, carriereLongue,
     plafondMensuel: (annee) => moteur.macro.plafond_securite_sociale.valeur(annee) / 12,

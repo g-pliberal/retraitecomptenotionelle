@@ -261,9 +261,9 @@ n'est plus une limite : c'est un paramètre connu du résultat.
   référence calculé sur vingt-quatre mois, ni le taux d'une entreprise qui
   cotisait au-dessus du minimum, ni le premier jour propre aux départements
   d'outre-mer, en 1980 ; la préretraite progressive et l'activité partielle ne se saisissent
-  pas, l'Ircantec sans cotisations et les conventions de la CNBF et de la CRPN
-  avec l'Unédic ne sont pas portées, et la durée de l'allocation d'assurance
-  n'est bornée que par la coupure : la saisie dit ce qui a été versé. Les
+  pas, l'Ircantec sans cotisations et la convention de la CNBF avec l'Unédic ne
+  sont pas portées, et la durée de l'allocation d'assurance n'est bornée que par la
+  coupure : la saisie dit ce qui a été versé. Les
   fiches `chomage_retraite_complementaire`, `financement_chomage_complementaire`
   et `fin_indemnisation_chomage` en tiennent la liste.
 - **Les services passés de l'outre-mer, approchés.** L'Arrco n'est obligatoire

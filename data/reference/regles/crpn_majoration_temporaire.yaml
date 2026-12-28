@@ -511,21 +511,22 @@ reformes:
 - navigants_2023
 code:
   moteur: >-
-    depuis le 4 décembre 2026, le scénario 1 sert la majoration à côté de la pension de
-    la caisse, comme prestation temporaire, de son âge de début à son âge de fin, sous
-    la version de la date d'effet, depuis 2005 ; les versions de 1984 et de 1995 ne
-    servent rien tant que le plafond de 1984 et la limite de la deuxième tranche de 1995
-    ne sont pas lus. Présumés : l'assurance maladie obligatoire hors de la couverture
-    maladie universelle, toutes les annuités à titre onéreux, l'inaptitude jamais
-    saisie ; depuis le 1er novembre 2023, la majoration tenue au plafond de la date
-    d'effet, sans revalorisation, que le texte n'écrit pas ; « sans décote » jugé sur
-    la décote que le moteur calcule, qui suit l'article 26, II de 2012 à 2020 depuis
-    le 4 décembre 2026 (fiche decote_crpn) ; la durée du taux plein et la carrière longue
-    du doublement jugées à la date d'effet, la carrière s'arrêtant au départ ; la
-    version de la date d'effet tenue pour toute la jouissance, y compris d'une
-    pension liquidée avant 2012 (sources.a_relire). La liquidation
-    (liquider.js) écrit sur la pension de la caisse ses annuités et sa décote
-    (navigants), que la majoration lit.
+    depuis le 4 décembre 2026, le scénario 1 sert la majoration à côté de la pension de la
+    caisse, comme prestation temporaire, de son âge de début à son âge de fin, sous la
+    version de la date d'effet, depuis 2005 ; les versions de 1984 et de 1995 ne servent
+    rien tant que le plafond de 1984 et la limite de la deuxième tranche de 1995 ne sont pas
+    lus. Les annuités de l'ouverture sont les services valables, gratuits compris, et celles
+    du montant, le seul temps validé à titre onéreux, comme la caisse les compte (fiche
+    crpn_annees_sans_vol). Présumés : l'assurance maladie obligatoire hors de la couverture
+    maladie universelle, l'inaptitude jamais saisie ; depuis le 1er novembre 2023, la
+    majoration tenue au plafond de la date d'effet, sans revalorisation, que le texte
+    n'écrit pas ; « sans décote » jugé sur la décote que le moteur calcule, qui suit
+    l'article 26, II de 2012 à 2020 depuis le 4 décembre 2026 (fiche decote_crpn) ; la durée
+    du taux plein et la carrière longue du doublement jugées à la date d'effet, la carrière
+    s'arrêtant au départ ; la version de la date d'effet tenue pour toute la jouissance, y
+    compris d'une pension liquidée avant 2012 (sources.a_relire). La liquidation
+    (liquider.js) écrit sur la pension de la caisse ses annuités et sa décote (navigants),
+    que la majoration lit.
   javascript: >-
     moteur/js/droit/temporaire.js : majorationDesNavigants, majorationNavigants
   parametres: >-
@@ -549,3 +550,7 @@ historique:
   2026-12-04 — le moteur la sert, depuis 2005 : né le 1er février 1971, trente annuités,
   parti sans décote en février 2026, 801 € par mois jusqu'à ses soixante-quatre ans,
   86 508 € en tout.
+- >-
+  2026-12-28 — action 193 : les annuités de la majoration sont les seules annuités
+  cotisées, celles de son ouverture les services valables. Vingt-cinq annuités au plus la
+  portent : elle ne change qu'à qui en a cotisé moins.

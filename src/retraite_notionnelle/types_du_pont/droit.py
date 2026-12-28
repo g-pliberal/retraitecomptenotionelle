@@ -99,10 +99,11 @@ class PensionRegime:
     #: article 5 ; ``liquider.liquidationParQuarts``). Vide : aucun.
     paliers: tuple[tuple[str, float], ...] = ()
     #: La pension de la caisse des navigants (première tranche) : les
-    #: trimestres cotisés ou rachetés avant la limite de la pension, et le
-    #: facteur de sa décote, que la majoration temporaire lit
-    #: (``temporaire.majorationDesNavigants``). ``None`` : une autre pension.
-    navigants: tuple[float, float] | None = None
+    #: trimestres cotisés ou rachetés avant la limite de la pension, le facteur
+    #: de sa décote, et les trimestres valables, gratuits compris, que la
+    #: majoration temporaire lit (``temporaire.majorationNavigants``).
+    #: ``None`` : une autre pension.
+    navigants: tuple[float, float, float] | None = None
     #: La bonification pour enfants de cette pension des navigants, liquidée
     #: de 2005 au 31 octobre 2023 : sa part du plafond annuel de la sécurité
     #: sociale, décote faite, et le jour depuis lequel elle ne suit plus le

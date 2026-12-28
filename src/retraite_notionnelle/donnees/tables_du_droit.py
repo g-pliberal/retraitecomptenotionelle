@@ -983,7 +983,7 @@ class FichesDatees:
             "cci_paris_transfert_2006", "ouverture_pension_militaire", "decote_des_militaires",
             "retraite_forfaitaire_du_conjoint_agricole", "crpn_majoration_temporaire",
             "decote_crpn", "crpn_pension_des_navigants", "crpn_ouverture_du_droit",
-            "crpn_bonification_enfants", "cnavpl_points_d_accouchement",
+            "crpn_bonification_enfants", "crpn_annees_sans_vol", "cnavpl_points_d_accouchement",
             "cnavpl_montant_allocation",
             "pension_chemins_fer_secondaires", "minimum_pension_chemins_fer_secondaires",
             "enfants_chemins_fer_secondaires", "revalorisation_chemins_fer_secondaires",

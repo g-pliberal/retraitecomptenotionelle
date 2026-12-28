@@ -40,9 +40,8 @@ approximations:
     du talon, moins de 900 € par an pour vingt-cinq annuités
 - version: [deux_pour_cent_du_plafond, sept_cent_quatre_vingt_quinze_euros]
   ecart: >-
-    les annuités sont celles que le modèle compte à la caisse, au mois ; la caisse
-    compte les jours cotisés ou rachetés, et en écarte les jours validés à titre gratuit,
-    que la saisie ne distingue pas
+    les annuités se comptent au mois, sans les rachats, que la saisie ne connaît pas ; la
+    caisse compte les jours cotisés ou rachetés
   effet: non mesuré ; ne joue qu'autour du seuil des vingt-cinq annuités
 sources:
   lu_le: 2026-11-24
@@ -222,7 +221,7 @@ code:
     taux_du_plafond_annuel_par_annuite, montant_annuel_par_annuite, annee_du_montant,
     valeur_mensuelle_par_jour_cotise, annees_estimees
   tests: [tests/test_crpn_par_version.py, tests/js/crpn-talon.test.js, tests/test_crpn_talon.py,
-    tests/test_oracle.py]
+    tests/test_oracle.py, tests/js/crpn-annees-sans-vol.test.js]
 historique:
 - >-
   2026-11-24 — la fiche naît (note de décision 0009) : le minimum de la caisse, que la
@@ -232,3 +231,7 @@ historique:
   2026-12-04 — le moteur lit la fiche (action 191) : les valeurs publiées de 2021, 2024,
   2025 et 2026, celles de 2020, 2022 et 2023 approchées ; deux exemples de la caisse à
   l'oracle.
+- >-
+  2026-12-28 — action 193 : les annuités du talon sont les seules annuités cotisées (fiche
+  crpn_annees_sans_vol) ; l'année de congé de maternité, de chômage sans allocation ou
+  d'invalidité n'y entre plus.

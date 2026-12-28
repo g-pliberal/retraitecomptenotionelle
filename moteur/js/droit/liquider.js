@@ -27,8 +27,9 @@ import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import * as acquerir from "./acquerir.js";
 import * as categories from "./categories.js";
 import {
-  FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC, REVERSIONS_DES_INDEPENDANTS, ageLegalDeLAssure, dateDEffet,
-  derniereAnnee, moisRevolusAu, periodeDeLiquidation, plafonneeAvantUnAge, porteLesParentsAuFoyer,
+  FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC, REVERSIONS_DES_INDEPENDANTS,
+  aLAnneeDEffet, ageLegalDeLAssure, dateDEffet, derniereAnnee, moisRevolusAu, periodeDeLiquidation,
+  plafonneeAvantUnAge, porteLesParentsAuFoyer,
 } from "./commun.js";
 import {
   FICHE_DE_LA_CONDUITE, FICHE_DU_DECOMPTE, JOURS_PAR_TRIMESTRE, arrondirLesServices, joursDeLaLigne,
@@ -42,6 +43,10 @@ import { familleDuRegime } from "./etranger.js";
 import * as ieg from "./ieg.js";
 import * as invalidite from "./invalidite.js";
 import * as limiteAge from "./limite_age.js";
+import {
+  REGIMES_DES_NAVIGANTS, anneesSansVol, limiteDesAnnuites, salaireMoyenDeLaTranche,
+  salairePlafonne,
+} from "./navigants.js";
 import * as primes from "./primes.js";
 import * as regimesSpeciaux from "./regimes_speciaux.js";
 import * as retrep from "./retrep.js";
@@ -1278,11 +1283,14 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     // bonifications dans la fonction publique (L. 13), durée d'assurance
     // partout ailleurs (R. 351-1). Les membres d'un groupe liquidé ensemble
     // se somment ANNÉE PAR ANNÉE : deux activités cumulées dans deux régimes
-    // alignés ne valident pas huit trimestres la même année.
-    const acquisParRegime = (
-      moteur.catalogue.obtenir(code).famille === "fonction_publique"
-        ? "services" : "assurance"
-    );
+    // alignés ne valident pas huit trimestres la même année. La caisse des
+    // navigants liquide ses annuités « validées à titre onéreux », et oppose à la
+    // décote ses « services valables » (R. 6527-43 et R. 6527-22 du code des
+    // transports).
+    const desNavigants = REGIMES_DES_NAVIGANTS.includes(code);
+    const acquisParRegime = desNavigants ? "cotises"
+      : moteur.catalogue.obtenir(code).famille === "fonction_publique"
+        ? "services" : "assurance";
     // Le plafond est la durée requise, que les BONIFICATIONS seules peuvent
     // dépasser, dans la limite d'un taux : « Le pourcentage maximum fixé à
     // l'article L 13 peut-être augmenté de cinq points du chef des
@@ -1354,15 +1362,10 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         periode.allocation_viagere ?? null);
     }
     // LES NAVIGANTS ont leur limite d'annuités, qui n'est pas la durée du taux
-    // plein depuis 2012 : voir `limiteDesAnnuitesDesNavigants`.
-    const limiteNavigants = REGIMES_DU_TALON.includes(code)
-      ? limiteDesAnnuitesDesNavigants(moteur, carriere) : null;
-    // La caisse, dans sa notice 3125, ne borne pas les annuités par « a »,
-    // qu'elle simplifie, mais pondère celles au-delà de vingt-cinq par TV :
-    // jusqu'à ce que le propriétaire tranche, la limite ne descend pas sous
-    // la durée du taux plein, trente annuités, de 2012 à 2016.
+    // plein depuis 2012 : voir `limiteDesAnnuites`.
+    const limiteNavigants = desNavigants ? 4 * limiteDesAnnuites(moteur, carriere) : null;
     let trimestresRegime = limiteNavigants !== null
-      ? Math.min(numerateur, Math.max(limiteNavigants, proratisation))
+      ? Math.min(numerateur, limiteNavigants)
       : Math.min(pourMoitieAuDela(numerateur, periode.trimestres_pour_moitie_au_dela),
         proratisation + bonifications);
     // Rapport des trimestres liquidables à la durée requise, borné au taux
@@ -1436,7 +1439,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       ageAnnulation = ageAnnulationPeriode;
       trimestresDecote = trimestresDeDecote(
         moteur, periode, carriere, trimestres + majorationsEmplois + ecartAuJour, requis,
-        ageLiquidation, ageAnnulation, numerateur,
+        ageLiquidation, ageAnnulation,
+        desNavigants ? cumulPlafonne("assurance", membresDeLaDuree) : numerateur,
       );
       if (auJour && durees.dureeAuJour(membres) && trimestresRegime >= proratisation
           && durees.decompteDe(membres).parametres.decote_ecartee_au_maximum !== false) {
@@ -2004,13 +2008,14 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       sur_la_duree_maximum: trimestresRegime >= (periode.trimestres_retenus_maximum != null
         ? periode.trimestres_retenus_maximum : proratisation),
     });
-    if (REGIMES_DU_TALON.includes(code)) {
+    if (desNavigants) {
       // Les annuités cotisées ou rachetées, avant la limite de la pension
       // (R. 426-16-1) : le talon n'en écrit aucune.
       navigants.push({ indice: pensions.length - 1, facteurDecote, trimestres: numerateur });
-      if (code === REGIMES_DU_TALON[0]) {
-        // Ce que la majoration temporaire lit (`temporaire.js`).
-        pensions[pensions.length - 1].navigants = [numerateur, facteurDecote];
+      if (code === REGIMES_DES_NAVIGANTS[0]) {
+        // Ce que la majoration temporaire lit (`temporaire.js`), les gratuites comprises.
+        pensions[pensions.length - 1].navigants = [numerateur, facteurDecote,
+          cumulPlafonne("assurance", membresDeLaDuree)];
       }
     }
   }
@@ -2057,7 +2062,6 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
  * date d'effet : il relève la pension de la caisse, ses deux tranches réunies.
  */
 const FICHE_DU_TALON = "crpn_talon";
-const REGIMES_DU_TALON = ["crpnpac", "crpnpac_tranche_2"];
 
 /**
  * Le talon annuel d'une pension des navigants prenant effet en `annee`, pour
@@ -2103,7 +2107,7 @@ function releverAuTalon(moteur, carriere, anneeLiquidation, pensions, navigants)
   if (version === null) {
     return null;
   }
-  const premiere = navigants.find((n) => pensions[n.indice].regime === REGIMES_DU_TALON[0]);
+  const premiere = navigants.find((n) => pensions[n.indice].regime === REGIMES_DES_NAVIGANTS[0]);
   if (premiere === undefined || premiere.facteurDecote <= 0) {
     return null;
   }
@@ -2171,7 +2175,7 @@ export function bonificationDesNavigants(regle, trimestres, enfants, plafondAnnu
  */
 function bonifierPourEnfants(moteur, carriere, anneeLiquidation, pensions, navigants) {
   const regle = moteur.fichesDatees.regle(FICHE_DE_LA_BONIFICATION, dateDEffet(carriere));
-  const premiere = navigants.find((n) => pensions[n.indice].regime === REGIMES_DU_TALON[0]);
+  const premiere = navigants.find((n) => pensions[n.indice].regime === REGIMES_DES_NAVIGANTS[0]);
   if (regle === null || premiere === undefined || premiere.facteurDecote <= 0) {
     return;
   }
@@ -3902,6 +3906,7 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
   // salaires de la liquidation d'avant (`liquideeANouveau`).
   const borneDesLignes = anneeDesLignes ?? anneeLiquidation;
   const codesAdmis = new Set(membres && membres.length > 0 ? membres : [code]);
+  const sansVol = REGIMES_DES_NAVIGANTS.includes(code) ? anneesSansVol(moteur, carriere) : null;
   // LES ANNÉES DES ASSURANCES SOCIALES, de 1930 à 1944 : leur salaire entre
   // au salaire annuel moyen du régime qui reprend leur durée (`regimesRepris`),
   // revalorisé par les coefficients de la caisse sur leurs cotisations
@@ -4004,8 +4009,12 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     // de l'année civile de l'entrée en jouissance (R. 732-60, 1°). Elle y
     // entre, comme toute année où il cesse, pour douze mois, dans le statut du
     // 1er janvier (`partCotiseeLigne`) : son revenu, son plancher, son plafond.
+    // Celle des navigants y entre aussi : leur moyenne compte « chacune des
+    // annuités ou fractions d'annuités validées à titre onéreux » (R. 6527-36 du
+    // code des transports), les mois du départ comme ceux de l'embauche, et ceux
+    // des années sans vol qu'un tiers cotise (`anneesSansVol`).
     const entiere = carriere.anneeEntiereAgricole(ligne);
-    if (ligne.annee >= borneDesLignes && !entiere) {
+    if (ligne.annee >= borneDesLignes && !entiere && sansVol === null) {
       continue;
     }
     // Le statut qu'il prend après le 1er janvier ne cotise rien de l'année
@@ -4016,7 +4025,13 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     // L'exploitant qui prend un autre métier cotise de même, dans son statut du 1er janvier,
     // jusqu'à ce qu'il quitte la terre (`moisAvantLaCessationAgricole`).
     const autresMois = entiere || carriere.moisAvantLaCessationAgricole(ligne) !== null;
-    const fractionLigne = autresMois ? carriere.partCotiseeLigne(ligne) : ligne.fraction_annee;
+    const cotisee = ligne.cotise || sansVol === null ? null : sansVol.get(ligne) ?? null;
+    const fractionLigne = autresMois ? carriere.partCotiseeLigne(ligne)
+      : cotisee !== null ? cotisee.onereux / MOIS_PAR_AN
+        : sansVol !== null ? carriere.partRetenueLigne(ligne) : ligne.fraction_annee;
+    if (fractionLigne <= 0 && sansVol !== null) {
+      continue;
+    }
     if (depuis !== null && ligne.annee < depuis) {
       continue;
     }
@@ -4043,14 +4058,17 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
       // assiette forfaitaire, et ce salaire est PORTÉ AU COMPTE. C'est ce qui
       // la distingue d'une période assimilée, laquelle valide des trimestres
       // sans jamais ajouter de salaire.
-      if (!avpfDeLaLigne) {
+      if (cotisee !== null) {
+        revenu = cotisee.salaire;
+      } else if (avpfDeLaLigne) {
+        revenu = ligne.revenu_avpf;
+      } else {
         continue;
       }
-      revenu = ligne.revenu_avpf;
     } else {
       revenu = Math.max(assietteDeReference(moteur, periode, ligne),
         acquerir.assietteMinimale(moteur, [...codesAdmis], ligne));
-      if (autresMois && ligne.fraction_annee > 0) {
+      if ((autresMois || sansVol !== null) && ligne.fraction_annee > 0) {
         // Le revenu de ses mois, porté à la part qu'elle cotise, comme à `acquerir`.
         revenu *= fractionLigne / ligne.fraction_annee;
       }
@@ -4076,18 +4094,8 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
         revenu = forfait * moteur.macro.smic_horaire.valeur(ligne.annee) * fractionLigne;
       }
     }
-    // TRANCHE DE SALAIRE. Un régime qui liquide tranche par tranche — le
-    // personnel navigant, 1,85 % par annuité sur la première et 1,4 % sur la
-    // seconde (R. 426-16-1) — a besoin du salaire de SA tranche, sans quoi
-    // les deux périodes simultanées calculeraient le même salaire moyen.
-    // N'affecte que les assiettes à borne basse non nulle : celles qui
-    // partent de zéro passent par `plafonner` comme avant.
-    const [borneBasse, borneHaute] = periode.bornesAssietteEnEuros(
-      moteur.macro.plafond_securite_sociale.valeur(ligne.annee)
-        * fractionLigne, ligne.annee,
-    );
-    if (borneBasse > 0) {
-      revenu = Math.max(0.0, Math.min(revenu, borneHaute || revenu) - borneBasse);
+    if (sansVol !== null) {
+      revenu = salairePlafonne(moteur, ligne.annee, revenu, fractionLigne);
     }
     const [somme, , parts] = parAnnee.get(ligne.annee) ?? [0.0, 0.0, new Map()];
     parts.set(ligne, [entiere ? 1.0 : fractionLigne, revenu / ligne.quotite]);
@@ -4208,7 +4216,12 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
   if (reference === "carriere_entiere" && anneesRetenues === null) {
     // « La somme des salaires indexés » se divise « par le nombre d'annuités validées » (navigants,
     // code des transports, R. 6527-36) : une année y pèse les mois qu'elle a cotisés.
-    const annuites = anneesDesRevenus.reduce((total, an) => total + parAnnee.get(an)[1], 0.0);
+    const parts = anneesDesRevenus.map((an) => parAnnee.get(an)[1]);
+    if (sansVol !== null) {
+      return salaireMoyenDeLaTranche(moteur, code, carriere,
+        retenusAuCompte.map((salaire, rang) => [salaire, parts[rang]]), sansVol);
+    }
+    const annuites = parts.reduce((total, part) => total + part, 0.0);
     return retenusAuCompte.reduce((total, valeur) => total + valeur, 0.0)
       / (annuites > 0 ? annuites : retenusAuCompte.length);
   }
@@ -5906,11 +5919,6 @@ export function retrancheDecote(moteur, periode, carriere) {
  */
 const FICHE_DE_LA_DECOTE_DES_NAVIGANTS = "decote_crpn";
 
-function aLAnneeDEffet(lignes, annee) {
-  const ligne = (lignes ?? []).find(([debut, fin]) => debut <= annee && annee < fin);
-  return ligne === undefined ? null : Number(ligne[2]);
-}
-
 export function anneesManquantesDesNavigants(regle, annee, age, annuites) {
   if (regle === null || regle.somme_taux_plein == null) {
     return null;
@@ -5932,7 +5940,7 @@ export function anneesManquantesDesNavigants(regle, annee, age, annuites) {
 }
 
 function decoteDesNavigants(moteur, periode, carriere, ageLiquidation, annuitesPropres) {
-  if (annuitesPropres === null || !REGIMES_DU_TALON.includes(periode.regime)) {
+  if (annuitesPropres === null || !REGIMES_DES_NAVIGANTS.includes(periode.regime)) {
     return null;
   }
   const effet = carriere.dateLiquidation;
@@ -5950,7 +5958,7 @@ function decoteDesNavigants(moteur, periode, carriere, ageLiquidation, annuitesP
  * 0,95 à quarante-neuf. 1 hors de la version, ou à cinquante ans et au-delà.
  */
 export function minorationDesNavigants(moteur, periode, carriere, ageLiquidation) {
-  if (!REGIMES_DU_TALON.includes(periode.regime)) {
+  if (!REGIMES_DES_NAVIGANTS.includes(periode.regime)) {
     return 1.0;
   }
   const regle = moteur.fichesDatees.regle(FICHE_DE_LA_DECOTE_DES_NAVIGANTS, dateDEffet(carriere));
@@ -5964,39 +5972,6 @@ export function minorationDesNavigants(moteur, periode, carriere, ageLiquidation
   }
   const coefficient = aLAnneeDEffet(lignes, Math.floor(ageLiquidation + 1e-9));
   return coefficient ?? 1.0;
-}
-
-/**
- * La limite des annuités de la pension des navigants, en trimestres (fiche
- * `crpn_pension_des_navigants`). Avant 2012, « dans la limite de vingt-cinq »
- * (R. 426-16-1, rédaction de 1984 : `annuites_maximum`). Depuis 2012, « dans
- * la limite d'une durée [...] égale à la valeur "a" [...] divisée par 360 »
- * (R. 426-16-1, rédaction du décret n° 2011-1500, puis R. 6527-43), « a »
- * bornée à 9 360 jours pour les pensions prenant effet en 2012, 360 de plus
- * chaque année, 14 400 en 2026 (R. 426-5, d ; `plafond_a_jours`), puis à
- * tous les jours cotisés depuis 2027 (R. 6527-40) : aucune limite.
- * `null` hors de la fiche.
- */
-const FICHE_DE_LA_PENSION_DES_NAVIGANTS = "crpn_pension_des_navigants";
-
-export function limiteDesAnnuitesDesNavigants(moteur, carriere) {
-  const regle = moteur.fichesDatees.regle(FICHE_DE_LA_PENSION_DES_NAVIGANTS,
-    dateDEffet(carriere));
-  if (regle === null) {
-    return null;
-  }
-  if (regle.annuites_maximum != null) {
-    return 4 * Number(regle.annuites_maximum);
-  }
-  if (regle.jours_par_annuite == null) {
-    return null;
-  }
-  const lignes = (regle.par_annee_d_effet ?? {}).plafond_a_jours;
-  if (lignes === undefined || lignes.length === 0) {
-    return Infinity;
-  }
-  const jours = aLAnneeDEffet(lignes, carriere.dateLiquidation.annee);
-  return jours === null ? null : 4 * jours / Number(regle.jours_par_annuite);
 }
 
 /** La fiche des deux décotes du militaire (L. 14, II). */

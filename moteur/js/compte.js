@@ -12,6 +12,7 @@
  * partage.
  */
 
+import { MOIS_PAR_AN } from "./calendrier.js";
 import { ContributionEtat, SourceCotisations, PartCotisation } from "./config.js";
 import {
   chomageComplementaires, dispenseLesComplementaires, forfaitMicro, salaireMoyenAnnuel,
@@ -26,6 +27,9 @@ import { primesSoumises } from "./primes.js";
 import {
   assietteDeLExercice, assietteDuCollaborateur, dispenseDeDebut, forfaitDeLExercice, exemptionPasseLAge, moisDObligation, partAffiliee, sousLeSeuilDAffiliation, partDeLExercice, secondePartDeRco,
 } from "./droit/acquerir.js";
+import {
+  REGIMES_DES_NAVIGANTS, regleDesAnneesSansVol, salaireDesMois, versementsSansVol,
+} from "./droit/navigants.js";
 
 /** Le seul régime dont la contribution employeur est un taux d'équilibre. */
 const REGIME_ETAT = "fonction_publique_etat";
@@ -375,12 +379,14 @@ export class ConstructeurCompte {
    * répartition salarié/employeur. Une exception : un assuré qui n'avait pas
    * d'employeur n'en gagne pas un en changeant de régime. Sous le barème d'une
    * étude (`bareme_regime_unique`, action 161), les deux taux sont ceux de ses
-   * tranches, sur le revenu de l'année ramené à douze mois (`tauxDuBareme`).
+   * tranches, sur le revenu de l'année ramené à douze mois (`tauxDuBareme`),
+   * `annuel`.
    *
    * @returns {[number, number, string, number]} taux, part employeur, origine,
    *   fiabilité.
    */
-  tauxUnifie(ligne, annee, regimeFusionne) {
+  tauxUnifie(ligne, annee, regimeFusionne,
+    annuel = ligne.revenu / Math.max(ligne.fraction_annee, 1e-9)) {
     // Un taux d'acquisition commun s'applique ici qu'il ait couvert toute la
     // carrière (TAUX_UNIFORME) ou qu'il ne commence qu'à la bascule
     // (TAUX_HISTORIQUES_PUIS_UNIFORME, le scénario 6).
@@ -390,8 +396,7 @@ export class ConstructeurCompte {
     const bareme = this.parametres.bareme_regime_unique ?? null;
     let [unifie, salarie] = bareme === null
       ? [regimeFusionne.taux_cotisation_retraite, regimeFusionne.taux_cotisation_salarie]
-      : tauxDuBareme(bareme, ligne.revenu / Math.max(ligne.fraction_annee, 1e-9),
-        this.macro.plafond_securite_sociale.valeur(annee));
+      : tauxDuBareme(bareme, annuel, this.macro.plafond_securite_sociale.valeur(annee));
     if (!this.aUnEmployeur(ligne, annee)) {
       salarie = unifie;
     }
@@ -558,7 +563,14 @@ export class ConstructeurCompte {
   _cotisationLigne(carriere, ligne, annee, regimeFusionne) {
     // Une année non travaillée ne porte au compte que ce qu'un tiers a VERSÉ
     // pour elle : les cotisations que l'Unédic paie pendant un chômage
-    // indemnisé. Les points gratuits de la maladie n'y entrent pas.
+    // indemnisé, et, à la caisse des navigants, celles de l'employeur du malade.
+    // Les points gratuits de la maladie n'y entrent pas.
+    const sansVol = ligne === null || ligne.cotise ? null
+      : versementsSansVol(this, carriere, ligne, regleDesAnneesSansVol(this));
+    if (sansVol !== null) {
+      return this._cotisationSansVol(carriere, ligne, annee, sansVol,
+        regimeFusionne !== null && annee >= regimeFusionne.annee_bascule ? regimeFusionne : null);
+    }
     if (ligne === null
         || (!ligne.cotise && ligne.familles_financees.length === 0)) {
       return {
@@ -1068,6 +1080,60 @@ export class ConstructeurCompte {
       // ``cotisation``, régime par régime, dans l'ordre où l'année les
       // rencontre ; ``regime_unifie`` et ``taux_commun`` ne sont pas des
       // régimes : voir compte.py.
+      par_regime: [...parRegime].filter(([, montant]) => montant > 0),
+    };
+  }
+
+  /**
+   * Ce qu'un tiers a versé à la caisse des navigants pour une année sans vol
+   * (`versementsSansVol`) : l'Unédic, à la première tranche — ou, sous
+   * `salariale`, la participation de l'allocataire —, l'employeur du malade, aux
+   * taux de chaque tranche sur le salaire qu'il maintient. Ce salaire cotise, après
+   * la bascule, au régime unique (`unique`) ; l'Unédic verse ce qu'elle versait avant.
+   */
+  _cotisationSansVol(carriere, ligne, annee, { mois, salaire, cotisation: versee }, unique) {
+    const parRegime = new Map();
+    const part = mois / MOIS_PAR_AN;
+    let revenu = salaire;
+    let partEmployeur = 0.0;
+    let { fiabilite } = this.catalogue.obtenir(REGIMES_DES_NAVIGANTS[0]);
+    if (versee !== undefined) {
+      revenu = salaireDesMois(this, carriere, ligne, mois);
+      const participation = revenu
+        * chomageComplementaires(this.macro.paquet).tauxParticipation(annee);
+      const salariale = this.parametres.part_cotisation === PartCotisation.SALARIALE;
+      parRegime.set(REGIMES_DES_NAVIGANTS[0], salariale ? participation : versee);
+      partEmployeur = salariale ? 0.0 : Math.max(0.0, versee - participation);
+    } else if (unique !== null) {
+      const [taux, tauxEmployeur] = this.tauxUnifie(ligne, annee, unique, salaire / part);
+      const assiette = this._assiette(salaire, annee, 0.0, null, part);
+      parRegime.set("regime_unifie", assiette * taux);
+      partEmployeur = assiette * tauxEmployeur;
+      fiabilite = unique.fiabilite;
+    } else {
+      for (const code of REGIMES_DES_NAVIGANTS) {
+        for (const periode of this.catalogue.obtenir(code).deLAnnee(annee)) {
+          const assiette = this._assiette(salaire, annee,
+            ...this._bornesProratisees(periode, annee, part), part);
+          const [taux, tauxEmployeur] = this.tauxEffectif(code, periode, annee);
+          parRegime.set(code, assiette * taux);
+          partEmployeur += assiette * tauxEmployeur;
+        }
+      }
+    }
+    const cotisation = [...parRegime.values()].reduce((total, montant) => total + montant, 0.0);
+    return {
+      annee,
+      revenu,
+      assiette_retenue: salaire,
+      cotisation,
+      regimes: [...parRegime.keys()],
+      taux_effectif: revenu ? cotisation / revenu : 0.0,
+      hors_repartition: 0.0,
+      fiabilite,
+      nulle: cotisation <= 0,
+      origine_part_employeur: "",
+      part_employeur: partEmployeur,
       par_regime: [...parRegime].filter(([, montant]) => montant > 0),
     };
   }

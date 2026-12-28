@@ -8488,7 +8488,7 @@ garanti (troisième) ; clercs, enfants des marins et de l'Opéra (quatrième) ;
 réforme SNCF et RATP (cinquième) ; carrière longue (septième) ; enfants SNCF et
 RATP, exploitants (huitième) ; revalorisation (neuvième et dixième) ; avocats
 depuis 2004 (douzième) ; IEG : garantie, chômage, foyer ; invalidité, régimes
-spéciaux (dix-septième) ; navigant chômeur, militaire pensionné (dernière) ;
+spéciaux (dix-septième) ; militaires, navigants (deux dernières) ;
 cotisations 2027 ; chômage des maîtres du privé après 1994 ; réforme
 calédonienne ; fiches d'une seule année ; pensions moyennes hors DREES ; port
 de Strasbourg ; sénateurs ; notaire d'Alsace-Moselle ; règles de la CNRACL ;
@@ -8511,7 +8511,8 @@ listes de la Cnav. Notes :
 `193/2026-12-27-l-analyse-de-muse-ember.md`,
 `193/2026-12-27-le-handicap-et-l-invalidite-des-theatres.md`,
 `193/2026-12-28-l-annee-du-changement-d-emploi.md`,
-`193/2026-12-28-les-allocations-chomage-et-les-annees-d-armee.md`.
+`193/2026-12-28-les-allocations-chomage-et-les-annees-d-armee.md`,
+`193/2026-12-28-les-annees-sans-vol-des-navigants.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

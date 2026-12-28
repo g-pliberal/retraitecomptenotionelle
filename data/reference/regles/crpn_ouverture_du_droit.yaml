@@ -24,8 +24,8 @@ ecrit:
 dates_qui_decident:
 - liquidation.date_effet
 effet: >-
-  Depuis 2012, le moteur oppose les annuités de l'ouverture, comptées sur les seules
-  années de services dans la caisse (voir approximations). De 1984 à 1995, le moteur
+  Depuis 2012, le moteur oppose les annuités de l'ouverture, comptées sur les services
+  valables dans la caisse, sans les rachats (voir approximations). De 1984 à 1995, le moteur
   ouvre la caisse dès quarante-cinq ans avec vingt-cinq annuités, au coefficient de la
   fiche decote_crpn, et oppose les quinze ans de services. De 1995 à 2011, les départs
   entre quarante-cinq et cinquante ans, que le modèle refuse, et les annuités qui
@@ -428,17 +428,16 @@ textes_sans_effet:
 approximations:
 - version: cinquante_ans_de_1984
   ecart: >-
-    Les annuités et les quinze ans de services sont les années de services dans la
-    caisse, au mois près, sans les périodes validées ni les rachats ; l'affilié « en
-    activité de navigant » est celui dont les services durent jusqu'au départ, et la
+    Les annuités et les quinze ans de services se comptent au mois près, sans les
+    rachats ; l'affilié « en activité de navigant » est celui dont les services durent
+    jusqu'au départ, le chômeur, celui que l'Unédic indemnise à cette date, et la
     cessation d'activité, la fin de ses derniers services, au mois près : le navigant
     servi jusqu'au mois qui précède ses quarante-cinq ans part à quarante-cinq ans,
     quand le texte, qui veut une cessation « postérieure » à cet âge, le ferait
-    attendre un mois. Ne sont pas portés : le
-    chômeur indemnisé, l'affilié de R. 426-9 et l'inapte définitif, que la saisie ne
-    connaît pas, ni le navigant professionnel du 1er juillet 1952 qui ouvre à cinquante
-    ans avec dix ans de services, ou six mois de personnel navigant commercial pour les
-    femmes.
+    attendre un mois. Ne sont pas portés : l'affilié de R. 426-9 et l'inapte définitif,
+    que la saisie ne connaît pas, ni le navigant professionnel du 1er juillet 1952 qui
+    ouvre à cinquante ans avec dix ans de services, ou six mois de personnel navigant
+    commercial pour les femmes.
   effet: >-
     Mesuré par le portage le 4 décembre 2026 : né le 1er février 1942, navigant de
     vingt-deux à quarante-huit ans, parti en février 1990 : refusé avant, servi
@@ -463,10 +462,9 @@ approximations:
     services n'est pas mesuré
 - version: vingt_annuites_de_2012
   ecart: >-
-    Les annuités de l'ouverture sont les années de services dans la caisse, au mois
-    près : ni les périodes validées sans cotisation, ni les rachats, que R. 426-13 range
-    parmi les services valables. La pension, la décote et la majoration temporaire comptent
-    les mêmes annuités, au mois depuis le 28 décembre 2026.
+    Les annuités de l'ouverture sont les services valables dans la caisse, au mois près,
+    périodes gratuites comprises (fiche crpn_annees_sans_vol), sans les rachats, que
+    R. 426-13 y range aussi et que la saisie ne connaît pas.
   effet: non mesuré
 reformes:
 - navigants_1984
@@ -477,17 +475,18 @@ code:
     la CRPNPAC, ses deux tranches, se demande à son âge, sans la base (`SANS_LEUR_BASE`).
     Depuis 2012, le moteur lit la version vingt_annuites_de_2012 : à la date d'effet,
     cinquante ans et les annuités de l'année d'effet (seize en 2012 à dix-neuf et demie
-    en 2019, puis vingt), comptées sur les années de services dans la caisse au départ
-    demandé ; sans elles, soixante ans, où la décote est nulle. De 1984 à 1995, la
-    version cinquante_ans_de_1984 : cinquante ans avec quinze ans de services, ou en
-    activité et affilié depuis quinze ans, sans jamais dépasser soixante ans ; sinon
-    soixante ans ; dès quarante-cinq ans
-    avec vingt-cinq annuités et une cessation d'activité après quarante-cinq ans. De
+    en 2019, puis vingt), comptées sur les services valables dans la caisse au départ
+    demandé (`servicesValables`) ; sans elles, soixante ans, où la décote est nulle. De
+    1984 à 1995, la version cinquante_ans_de_1984 : cinquante ans avec quinze ans de
+    services, ou affilié depuis quinze ans et en activité, ou au chômage indemnisé, sans
+    jamais dépasser soixante ans ; sinon soixante ans ; dès quarante-cinq ans avec
+    vingt-cinq annuités et une cessation d'activité après quarante-cinq ans. De
     1995 à 2011, aucune version n'est lue : l'âge est celui de la fiche de régime,
     `age_ouverture: 50`, sans l'anticipation ni les annuités qui suivent la valeur N.
   javascript: >-
     moteur/js/droit/ouvrir.js : ouvrir, ageOuverture, ouvertureDesNavigants,
     ouvertureDesNavigantsDe1984 ;
+    moteur/js/droit/navigants.js : servicesValables, chomeurAuDepart ;
     moteur/js/droit/commun.js : SANS_LEUR_BASE
   parametres: >-
     contenu.parametres de chaque version : age_ouverture, age_anticipation,
@@ -500,7 +499,8 @@ code:
     cle_fin, valeur ; regimes/crpnpac.yaml, regimes/crpnpac_tranche_2.yaml : age_ouverture
   tests: [tests/test_ouverture_des_navigants.py, tests/test_crpn_par_version.py,
     tests/test_crpn_ouverture_du_droit.py, tests/js/crpn-ouverture-du-droit.test.js,
-    tests/test_crpn_ouverture_de_1984.py, tests/js/crpn-ouverture-de-1984.test.js]
+    tests/test_crpn_ouverture_de_1984.py, tests/js/crpn-ouverture-de-1984.test.js,
+    tests/test_crpn_annees_sans_vol.py, tests/js/crpn-annees-sans-vol.test.js]
 historique:
 - >-
   2026-11-24 — la fiche naît (note de décision 0009) : l'ouverture de la caisse, que la
@@ -519,3 +519,11 @@ historique:
   et à soixante ans sans quinze ans de services ; né le 1er février 1942, navigant de
   vingt-deux à quarante-huit ans, parti en 1990, la pension est servie, 6 601 € par an,
   quand le modèle refusait le départ.
+- >-
+  2026-12-28 — action 193 : les annuités de l'ouverture comptent les années sans vol que la
+  caisse valide (fiche crpn_annees_sans_vol), et non les seules années de vol. Née en janvier
+  1974, navigante à deux fois le salaire moyen depuis janvier 2005 et en congé de maternité
+  en 2010, elle part en janvier 2025 : dix-neuf ans de vol et ce congé font vingt annuités,
+  et la caisse lui sert 14 748,60 € par an, quand le modèle refusait le départ. De 1984 à
+  1995, le service militaire compte aux vingt-cinq annuités, et le chômeur indemnisé part à
+  cinquante ans comme le navigant en activité.
