@@ -75,3 +75,13 @@ peut-elle dépasser son salaire.
   n° 79-265, article 4 ; n° 84-143, article 2-2 ; n° 2003-1273, articles 2-2 et 2-3, dans leur rédaction du 1er juillet 2026 ;
 - jour d'une revalorisation : L. 161-23-1 ; instruction DSS 2023/189 du 28 novembre 2023 ; page de la CNRACL « Revalorisation des pensions,
   accessoires et minimas sociaux » ; R. 31-1 du code des pensions, du 1er janvier 2004 au 31 décembre 2008.
+
+**Textes à lire**, quand la recherche reprendra :
+
+- circulaires de la Cnav, dont le site répond de nouveau depuis le 28 décembre (`https://legislation.lassuranceretraite.fr/Pdf/`) :
+  service national, n° 2017/1 (fiche 3.16), 2018/21 et 2022/25 ; n° 2015/34, 2018/4, 2020/18 et 2020/25 ; chômage non indemnisé,
+  n° 39-80 du 10 avril 1980 et celle de 2011 ; n° 2006/51, point 9 ; n° 2026/18, point 4, sur la majoration de l'invalide qui part à
+  l'âge légal ;
+- guide juridique de la CNRACL, fermé du 25 au 27 décembre : services actifs, services militaires, travaux insalubres de l'ouvrier de
+  l'État, décote de l'ancien égoutier depuis septembre 2023 ;
+- règles de 2027 de l'Agirc-Arrco, annoncées pour le début de l'année.
