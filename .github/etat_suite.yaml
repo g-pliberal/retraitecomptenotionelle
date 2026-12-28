@@ -1,21 +1,28 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: vert
-sources: 2eaf82a5df2e134114a16d205824fd22acc4fdf5
-date: 2026-12-28T02:04:07Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52205652277
-presomptions: vert
+etat: rouge
+sources: bacd78e70cd3c015a8a574200e03398efcc3e4e9
+date: 2026-12-28T03:01:03Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52211097769
+echecs:
+  - "FAILED tests/test_fiche_des_liberaux.py::test_la_fiche_preleve_ce_que_le_compte_recoit[auxiliaire_medical] - AssertionError: [(1975, 'asv_auxiliaires_medicaux', 10.808930857556161, 21.617861715112323)]"
+  - "FAILED tests/test_fiche_des_liberaux.py::test_la_fiche_preleve_ce_que_le_compte_recoit[biologiste_liberal] - AssertionError: [(1981, 'asv_directeurs_laboratoire', 26.39118726228629, 52.78237452457258)]"
+presomptions: rouge
+presomptions_echecs:
+  - "FAILED tests/test_fiche_des_liberaux.py::test_la_fiche_preleve_ce_que_le_compte_recoit[auxiliaire_medical] - AssertionError: [(1975, 'asv_auxiliaires_medicaux', 10.808930857556161, 21.617861715112323)]"
+  - "FAILED tests/test_fiche_des_liberaux.py::test_la_fiche_preleve_ce_que_le_compte_recoit[biologiste_liberal] - AssertionError: [(1981, 'asv_directeurs_laboratoire', 26.39118726228629, 52.78237452457258)]"
 durees:
-  fabrique: 447
-  suite: 352
-  tranche_1: 352
-  tranche_2: 235
-  tranche_3: 337
-  tranche_4: 165
-  tranche_5: 224
-  tranche_6: 309
-  tranche_7: 261
-  tranche_8: 279
-  garde: 398
+  fabrique: 671
+  suite: 497
+  tranche_1: 359
+  tranche_2: 402
+  tranche_3: 362
+  tranche_4: 386
+  tranche_5: 464
+  tranche_6: 340
+  tranche_7: 497
+  tranche_8: 377
+  garde: 383
 bouge:
-  temoins: 0 sur 1064
+  temoins: 14 sur 1064
+  plus_grand_ecart: "statut_medecin_liberal_secteur_2_1925, scénario 1 : 24 088 € → 23 892 € par an (−0,81 %)"
