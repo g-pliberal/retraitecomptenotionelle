@@ -1,21 +1,24 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: vert
-sources: fba37d37482d34ca43f873328b667509ed558524
-date: 2026-12-28T06:13:15Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52233642429
+etat: rouge
+sources: 1a3e8c3cf32ac5f8c29074473de693c91015e6a2
+date: 2026-12-28T07:08:52Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52241180973
+echecs:
+  - "FAILED tests/test_web.py::test_le_chemin_de_la_pension_ne_compte_au_depart_que_ce_qui_est_servi[navigant parti en 2025, son r\xe9gime g\xe9n\xe9ral \xe0 venir-champs0-11734.83-11840.45--0,8] - AssertionError: navigant parti en 2025, son régime général à venir"
 presomptions: vert
 durees:
   fabrique: 1035
-  suite: 501
-  tranche_1: 438
-  tranche_2: 239
-  tranche_3: 501
-  tranche_4: 466
-  tranche_5: 254
-  tranche_6: 332
-  tranche_7: 267
-  tranche_8: 284
-  garde: 717
+  suite: 592
+  tranche_1: 592
+  tranche_2: 518
+  tranche_3: 354
+  tranche_4: 380
+  tranche_5: 312
+  tranche_6: 297
+  tranche_7: 456
+  tranche_8: 315
+  garde: 507
 bouge:
-  temoins: 9 sur 1064
+  temoins: 7 sur 1064
+  plus_grand_ecart: "statut_personnel_navigant_1945, scénario 1 : 28 227 € → 37 144 € par an (+31,59 %)"
