@@ -46,6 +46,10 @@ Le médecin de 1980 a 12,06 points de 1972 et 7 × 24,12 de 1973 à 1979, soit 1
 la cotisation de toute l'année 1972, baisse aussi : pour ce médecin de 2010, part des caisses comprise, 17 483,07 € par an au
 lieu de 17 531,62 €. La table du coût bouge de moins d'un millième.
 
+**La fiche de paie de ces années.** Le compte et les points ne prenaient plus qu'un semestre de 1972, de 1975 ou de 1981 ; la
+fiche de paie prélevait encore l'année entière, que GitHub a relevée (`test_la_fiche_preleve_ce_que_le_compte_recoit`). Elle suit
+depuis (`partObligatoire`) : au médecin de secteur 1, 29,05 € de prestation supplémentaire en 1972 au lieu de 58,10 €.
+
 **Ce qui est supposé.** Les statuts des complémentaires d'avant 1983 ne sont pas lus, sauf le règlement des avocats (décret
 n° 79-316) : l'index du Journal officiel n'en a que les titres. Pour les notaires, la pension de coordination entre notaires et
 clercs se sert elle aussi « à partir de soixante-cinq ans au plus tôt » (décret n° 61-1524, article 9, LEGIARTI000006775924).

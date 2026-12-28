@@ -129,8 +129,11 @@ STATUTS = ("avocat", "profession_liberale", "auxiliaire_medical", "pharmacien",
 @pytest.mark.parametrize("statut", STATUTS)
 def test_la_fiche_preleve_ce_que_le_compte_recoit(simulateur, statut):
     """Un revenu constant de 60 000 € par an depuis 1960 : chaque année de
-    1975 à 2029, chaque ligne de retraite de la fiche vaut ce que le compte
-    reçoit de l'assuré pour ce régime. Le revenu ne changeant pas, l'année de
+    1972 à 2029, chaque ligne de retraite de la fiche vaut ce que le compte
+    reçoit de l'assuré pour ce régime, l'année où un régime devient obligatoire
+    comprise — l'ASV des médecins n'appelle pour 1972 que le second semestre,
+    celle des auxiliaires médicaux pour 1975, celle des directeurs de
+    laboratoire pour 1981. Le revenu ne changeant pas, l'année de
     revenu que la classe regarde (N, N-1 ou N-2) n'y change rien, et la classe
     du début d'activité est passée depuis longtemps ; l'entrée dans le
     statut, 1960, range le notaire dans sa classe d'office (la classe de
@@ -148,7 +151,7 @@ def test_la_fiche_preleve_ce_que_le_compte_recoit(simulateur, statut):
         simulateur.macro, simulateur.catalogue, simulateur.affiliations,
         simulateur.indexation, PARAMETRES.avec(part_cotisation=PartCotisation.SALARIALE))
     ecarts = []
-    for annee in range(1975, 2030):
+    for annee in range(1972, 2030):
         recu = dict(compte.cotisation_annuelle(carriere, annee).par_regime)
         preleve = _retraite(simulateur, statut, annee, revenu, annee_entree=1960)
         for code in sorted(set(recu) | set(preleve)):

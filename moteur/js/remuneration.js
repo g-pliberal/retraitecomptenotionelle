@@ -56,7 +56,7 @@ import { Fiabilite } from "./serie.js";
 import { REGIME_DE_MAYOTTE } from "./macro.js";
 import { FAMILLE_PAR_DEFAUT, familleDeLaFiche } from "./prelevements-historiques.js";
 import { pow } from "./libm.js";
-import { forfaitDeLExercice, partAffiliee } from "./droit/acquerir.js";
+import { forfaitDeLExercice, partAffiliee, partObligatoire } from "./droit/acquerir.js";
 
 /** Heures d'un temps plein sur une année : 35 heures sur 52 semaines. */
 export const HEURES_ANNUELLES_TEMPS_PLEIN = 1820.0;
@@ -1119,9 +1119,11 @@ export function blocDroitEnVigueur(catalogue, affiliations, statut, annee,
   // La ligne d'une carrière, quand la fiche en vient (`partAffiliee`, la part
   // de l'année que chaque période du régime fait cotiser, `partDuSalarie`) :
   // l'UNIRS et l'Arrco n'affilient qu'à 21 ans, l'Arrco que jusqu'à 65, et
-  // ne prélèvent rien hors de là ; les services passés, rien. Elle proratise
-  // les taux et les forfaits, non les classes, les taux supplémentaires hors
-  // primes ni l'étage hors répartition, qu'aucune borne d'âge ne touche.
+  // ne prélèvent rien hors de là ; les services passés, rien ; l'ASV des
+  // médecins, un semestre en 1972 (`partObligatoire`, que la fiche sans
+  // carrière lit aussi). Elle proratise les taux et les forfaits, non les
+  // classes, les taux supplémentaires hors primes ni l'étage hors
+  // répartition, qu'aucune borne d'âge ne touche.
   // Elle porte aussi le forfait de la ligne (`partAffiliee.forfait`,
   // `partDuSalarie`) : gradué selon l'ancienneté et remis l'année d'un
   // accouchement (la CNBF, L. 652-7 et L. 652-8), comme le compte le lit ;
@@ -1156,7 +1158,8 @@ export function blocDroitEnVigueur(catalogue, affiliations, statut, annee,
     let classes = [];
     let partDesClasses = 1;
     for (const periode of affiliations.tranches(regime, annee, statut)) {
-      const affiliee = partAffiliee === null ? 1 : partAffiliee(code, periode);
+      const affiliee = partAffiliee === null ? partObligatoire(periode, annee)
+        : partAffiliee(code, periode);
       if (affiliee === 0) {
         continue;
       }
@@ -1757,7 +1760,8 @@ export function ficheDepuisBrut(bareme, macro, catalogue, affiliations, statut, 
  * de la ligne `ligne` de `carriere`, entré dans son statut à `entree` : rien
  * pour un régime dont l'année n'est que services passés, validés sans
  * cotisation (`Affiliations.servicesPasses`, comme le compte), sinon la part
- * affiliée à son âge (`partAffiliee`, `droit/acquerir.js`). Ce que
+ * affiliée à son âge (`partAffiliee`, `droit/acquerir.js`) et, l'année où le
+ * régime devient obligatoire, ses mois depuis ce jour (`partObligatoire`). Ce que
  * `blocDroitEnVigueur` attend. Elle porte, en `forfait`, le forfait de
  * l'année que la ligne doit à une période, en euros de
  * `cotisation_forfaitaire_annee` : `forfaitDeLExercice`, que le compte et les
@@ -1766,7 +1770,8 @@ export function ficheDepuisBrut(bareme, macro, catalogue, affiliations, statut, 
 export function partDuSalarie(affiliations, carriere, ligne, entree) {
   const [services] = affiliations.servicesPasses(ligne.affiliation, ligne.annee, entree);
   const part = (code, periode) => (
-    services.has(code) ? 0 : partAffiliee(periode, carriere, ligne));
+    services.has(code) ? 0 : partAffiliee(periode, carriere, ligne)
+      * partObligatoire(periode, ligne.annee, carriere, ligne));
   part.forfait = (periode) => forfaitDeLExercice(periode, carriere, ligne);
   return part;
 }

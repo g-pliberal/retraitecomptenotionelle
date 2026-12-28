@@ -1831,6 +1831,9 @@ def bloc_droit_en_vigueur(catalogue, affiliations, statut: str, annee: int,
             facteur = (1.0 if periode.assiette_facteur_revenu is None
                        else periode.assiette_facteur_revenu)
             part = 1.0 if sans_employeur else periode.part_salariale
+            # L'année où le régime devient obligatoire, ses seuls mois depuis ce
+            # jour, sur les taux et le forfait, comme au compte.
+            due = _part_obligatoire(periode, annee)
             # LA CLASSE, quand la période en appelle une : ni le taux ni le
             # forfait n'y ont alors de rôle, c'est la grille qui décide.
             if periode.cotisation_par_classes:
@@ -1852,13 +1855,13 @@ def bloc_droit_en_vigueur(catalogue, affiliations, statut: str, annee: int,
                         periode.cotisation_forfaitaire_annee or annee, annee)
                 if paie_seul:
                     forfait += periode.prise_en_charge(forfait, 0.0)
-                forfait_salarie += forfait * part
-                forfait_employeur += forfait * (1.0 - part)
+                forfait_salarie += forfait * part * due
+                forfait_employeur += forfait * (1.0 - part) * due
             traitement = 1.0 - part_primes if periode.assiette == "hors_primes" else 1.0
             # L'artisan et le commerçant, au régime général depuis 2018, paient
             # leur barème propre (D. 633-3), comme le compte le leur porte.
             plafonne, deplafonne = periode.taux_du_cotisant(sans_employeur)
-            taux = (plafonne or 0.0) * traitement
+            taux = (plafonne or 0.0) * traitement * due
             if paie_seul:
                 taux += periode.prise_en_charge(0.0, taux)
             if taux:
@@ -1881,7 +1884,7 @@ def bloc_droit_en_vigueur(catalogue, affiliations, statut: str, annee: int,
                     employeur.append(Segment(0.0, None, sup_employeur))
             # La part déplafonnée porte sur la totalité du salaire, par-dessus
             # la précédente : c'est un segment de plus, non une tranche.
-            taux_deplafonne = (deplafonne or 0.0) * traitement
+            taux_deplafonne = (deplafonne or 0.0) * traitement * due
             if taux_deplafonne:
                 part_deplafonnee = (
                     1.0 if sans_employeur else periode.part_salariale_deplafonnee)
@@ -1903,6 +1906,17 @@ def bloc_droit_en_vigueur(catalogue, affiliations, statut: str, annee: int,
         composantes=tuple(composantes),
         remplace_les_contributions_d_equilibre=False,
     )
+
+
+def _part_obligatoire(periode, annee: int) -> float:
+    """La part de l'année ``annee`` que le régime fait cotiser quand il y devient
+    obligatoire (``obligatoire_depuis`` : l'ASV des médecins, le second semestre
+    de 1972) ; une année entière les autres fois. Jumeau de ``partObligatoire``
+    (``droit/acquerir.js``), qui lit aussi les mois d'une carrière."""
+    if periode.obligatoire_depuis is None:
+        return 1.0
+    an, mois = map(int, periode.obligatoire_depuis.split("-")[:2])
+    return (13 - mois) / 12 if an == annee else 1.0
 
 
 def _exige_la_macro(macro, code: str, periode):

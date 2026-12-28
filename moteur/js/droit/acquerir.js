@@ -241,6 +241,24 @@ export function moisDObligation(periode, annee) {
 }
 
 /**
+ * Ce que l'année `annee` cotise de ses mois quand le régime y devient
+ * obligatoire, 1 les autres années : la fiche de paie, au revenu annualisé, y
+ * proratise ses taux et ses forfaits, comme le compte les siens
+ * (`partDeLExercice`). Les mois de la ligne d'une carrière ; sans elle, douze.
+ */
+export function partObligatoire(periode, annee, carriere = null, ligne = null) {
+  const mois = moisDObligation(periode, annee);
+  if (mois === null) {
+    return 1.0;
+  }
+  if (ligne === null) {
+    return (13 - mois) / 12;
+  }
+  const part = carriere.partCotiseeLigne(ligne);
+  return part > 0.0 ? partDeLExercice(periode, carriere, ligne, part) / part : 0.0;
+}
+
+/**
  * L'ANNÉE OÙ LE RÉGIME DEVIENT OBLIGATOIRE, le premier jour du mois `mois` :
  * la part qu'elle cotise, ses mois d'exercice depuis ce jour. L'ASV des
  * médecins, « à compter du 1er juillet 1972 », n'appelle pour 1972 qu'un
