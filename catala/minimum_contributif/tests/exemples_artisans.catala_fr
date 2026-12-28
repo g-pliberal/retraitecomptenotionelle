@@ -1,0 +1,137 @@
+# Les artisans et les commerçants qui ont des périodes d'avant 1973
+
+> Usage de Baremes
+> Usage de Artisans_avant_1973 en tant que Artisans
+
+Les textes ne donnent pas d'exemple : les attendus sont posés à la main.
+
+```catala
+#[test]
+déclaration champ d'application AvecAvant1973:
+  c1 champ d'application Artisans.TotalAvecAvant1973
+  c2 champ d'application Artisans.TotalAvecAvant1973
+  c3 champ d'application Artisans.TotalAvecAvant1973
+  c4 champ d'application Artisans.TotalAvecAvant1973
+  c5 champ d'application Artisans.TotalAvecAvant1973
+  c6 champ d'application Artisans.TotalAvecAvant1973
+  c7 champ d'application Artisans.TotalAvecAvant1973
+  c8 champ d'application Artisans.TotalAvecAvant1973
+
+champ d'application AvecAvant1973:
+  # Jusqu'en 1989, le total ne passe pas le minimum entier : 5 000 − 1 000 − 3 200 = 800
+  définition c1.date_effet égal à |1985-01-01|
+  définition c1.trimestres_avant_1973 égal à 40
+  définition c1.trimestres_depuis_1973 égal à 48
+  définition c1.cotisés_avant_1973 égal à 40
+  définition c1.cotisés_depuis_1973 égal à 48
+  définition c1.durée_maximale égal à 150
+  définition c1.montants égal à Baremes.MontantsDuMinimum { -- depuis: |1985-01-01| -- non_majoré: 5000,00€ -- majoré: 5000,00€ }
+  définition c1.majoration_ouverte égal à faux
+  définition c1.pension_avant_1973 égal à 1000,00€
+  définition c1.pension_depuis_1973 égal à 3200,00€
+  définition c1.complément égal à 900,00€
+  assertion c1.limite = 5000,00€
+  assertion c1.complément_servi = 800,00€
+
+  # Depuis 1990, le minimum au prorata des 120 trimestres : 5 000 × 120/150 = 4 000
+  définition c2.date_effet égal à |1995-01-01|
+  définition c2.trimestres_avant_1973 égal à 40
+  définition c2.trimestres_depuis_1973 égal à 80
+  définition c2.cotisés_avant_1973 égal à 40
+  définition c2.cotisés_depuis_1973 égal à 80
+  définition c2.durée_maximale égal à 150
+  définition c2.montants égal à Baremes.MontantsDuMinimum { -- depuis: |1995-01-01| -- non_majoré: 5000,00€ -- majoré: 5000,00€ }
+  définition c2.majoration_ouverte égal à faux
+  définition c2.pension_avant_1973 égal à 1000,00€
+  définition c2.pension_depuis_1973 égal à 2500,00€
+  définition c2.complément égal à 900,00€
+  assertion c2.limite = 4000,00€
+  assertion c2.complément_servi = 500,00€
+
+  # En 2016 : 7 831,22 × 130/166 + 726,16 × 110/166
+  définition c3.date_effet égal à |2016-01-01|
+  définition c3.trimestres_avant_1973 égal à 30
+  définition c3.trimestres_depuis_1973 égal à 100
+  définition c3.cotisés_avant_1973 égal à 30
+  définition c3.cotisés_depuis_1973 égal à 80
+  définition c3.durée_maximale égal à 166
+  définition c3.montants égal à Baremes.MontantsDuMinimum { -- depuis: |2016-01-01| -- non_majoré: 7831,22€ -- majoré: 8557,38€ }
+  définition c3.majoration_ouverte égal à vrai
+  définition c3.pension_avant_1973 égal à 1000,00€
+  définition c3.pension_depuis_1973 égal à 3000,00€
+  définition c3.complément égal à 5000,00€
+  assertion c3.limite = 6614,07€
+  assertion c3.complément_servi = 2614,07€
+
+  # De 2004 à 2008, sur 150 trimestres quelle que soit la génération : 6 000 × 120/150
+  définition c4.date_effet égal à |2007-01-01|
+  définition c4.trimestres_avant_1973 égal à 40
+  définition c4.trimestres_depuis_1973 égal à 80
+  définition c4.cotisés_avant_1973 égal à 0
+  définition c4.cotisés_depuis_1973 égal à 0
+  définition c4.durée_maximale égal à 156
+  définition c4.montants égal à Baremes.MontantsDuMinimum { -- depuis: |2007-01-01| -- non_majoré: 6000,00€ -- majoré: 6500,00€ }
+  définition c4.majoration_ouverte égal à faux
+  définition c4.pension_avant_1973 égal à 0,00€
+  définition c4.pension_depuis_1973 égal à 0,00€
+  définition c4.complément égal à 9000,00€
+  assertion c4.limite = 4800,00€
+
+  # De janvier 2004 à juin 2005, le montant majoré pour tous : 6 500 × 120/150
+  définition c5.date_effet égal à |2004-07-01|
+  définition c5.trimestres_avant_1973 égal à 40
+  définition c5.trimestres_depuis_1973 égal à 80
+  définition c5.cotisés_avant_1973 égal à 0
+  définition c5.cotisés_depuis_1973 égal à 0
+  définition c5.durée_maximale égal à 152
+  définition c5.montants égal à Baremes.MontantsDuMinimum { -- depuis: |2004-07-01| -- non_majoré: 6000,00€ -- majoré: 6500,00€ }
+  définition c5.majoration_ouverte égal à faux
+  définition c5.pension_avant_1973 égal à 0,00€
+  définition c5.pension_depuis_1973 égal à 0,00€
+  définition c5.complément égal à 9000,00€
+  assertion c5.limite = 5200,00€
+
+  # Le total des deux pensions passe déjà la limite : rien
+  définition c6.date_effet égal à |2016-01-01|
+  définition c6.trimestres_avant_1973 égal à 60
+  définition c6.trimestres_depuis_1973 égal à 60
+  définition c6.cotisés_avant_1973 égal à 60
+  définition c6.cotisés_depuis_1973 égal à 60
+  définition c6.durée_maximale égal à 166
+  définition c6.montants égal à Baremes.MontantsDuMinimum { -- depuis: |2016-01-01| -- non_majoré: 7831,22€ -- majoré: 8557,38€ }
+  définition c6.majoration_ouverte égal à faux
+  définition c6.pension_avant_1973 égal à 4000,00€
+  définition c6.pension_depuis_1973 égal à 3000,00€
+  définition c6.complément égal à 1000,00€
+  assertion c6.complément_servi = 0,00€
+
+  # Une pension en points sans trimestre compté prouve la période : 4 000 − 3 000 − 21,41
+  définition c7.date_effet égal à |1995-01-01|
+  définition c7.trimestres_avant_1973 égal à 0
+  définition c7.trimestres_depuis_1973 égal à 120
+  définition c7.cotisés_avant_1973 égal à 0
+  définition c7.cotisés_depuis_1973 égal à 120
+  définition c7.durée_maximale égal à 150
+  définition c7.montants égal à Baremes.MontantsDuMinimum { -- depuis: |1995-01-01| -- non_majoré: 5000,00€ -- majoré: 5000,00€ }
+  définition c7.majoration_ouverte égal à faux
+  définition c7.pension_avant_1973 égal à 21,41€
+  définition c7.pension_depuis_1973 égal à 3000,00€
+  définition c7.complément égal à 5000,00€
+  assertion c7.complément_servi = 978,59€
+
+  # Sans période d'avant 1973, rien ne limite
+  définition c8.date_effet égal à |2016-01-01|
+  définition c8.trimestres_avant_1973 égal à 0
+  définition c8.trimestres_depuis_1973 égal à 100
+  définition c8.cotisés_avant_1973 égal à 0
+  définition c8.cotisés_depuis_1973 égal à 100
+  définition c8.durée_maximale égal à 166
+  définition c8.montants égal à Baremes.MontantsDuMinimum { -- depuis: |2016-01-01| -- non_majoré: 7831,22€ -- majoré: 8557,38€ }
+  définition c8.majoration_ouverte égal à faux
+  définition c8.pension_avant_1973 égal à 0,00€
+  définition c8.pension_depuis_1973 égal à 3000,00€
+  définition c8.complément égal à 5000,00€
+  assertion c8.complément_servi = 5000,00€
+
+```
+

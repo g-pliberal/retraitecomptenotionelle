@@ -1,0 +1,122 @@
+# Les artisans et les commerçants qui ont des périodes d'avant 1973
+
+> Module Artisans_avant_1973
+
+> Usage de Minimum_contributif
+
+> Usage de Baremes
+
+Les régimes des artisans et des commerçants servent deux pensions : l'une en points,
+pour les périodes d'avant 1973, l'autre, alignée sur le régime général, pour celles
+d'après. Seule la seconde est portée au minimum, au titre de ses seules périodes
+(Minimum_contributif et Minimum_avant_1983) ; ce module borne alors ce que le minimum
+ajoute.
+
+```catala-metadata
+déclaration champ d'application TotalAvecAvant1973:
+  entrée date_effet contenu date
+  ## Durées d'assurance ou d'activité, en trimestres, et leur part cotisée.
+  entrée trimestres_avant_1973 contenu entier
+  entrée trimestres_depuis_1973 contenu entier
+  entrée cotisés_avant_1973 contenu entier
+  ## Parents au foyer et aidants compris, dans la limite de l'article D. 351-2-2.
+  entrée cotisés_depuis_1973 contenu entier
+  ## Durée d'une pension entière (L. 351-1, 3e alinéa).
+  entrée durée_maximale contenu entier
+  ## Montants annuels entiers ; avant le 1er avril 1983, deux fois la pension minimum.
+  entrée montants contenu Baremes.MontantsDuMinimum
+  ## La majoration des périodes cotisées est-elle due (Minimum_contributif) ?
+  entrée majoration_ouverte contenu booléen
+  ## Montants annuels des deux pensions, avant minimum.
+  entrée pension_avant_1973 contenu argent
+  entrée pension_depuis_1973 contenu argent
+  ## Ce que le minimum ajouterait à la seconde sans cette limite.
+  entrée complément contenu argent
+
+  interne dénominateur contenu entier
+  résultat limite contenu argent
+  résultat complément_servi contenu argent
+```
+
+## Décret n° 73-937, article 7, jusqu'au 31 décembre 1989 | LEGIARTI000006765827
+
+« Toutefois, lorsque l'assuré justifie également de périodes d'assurance ou d'activité
+professionnelle non-salariée antérieures au 1er janvier 1973 […], l'application dudit
+article L. 345 ne peut avoir pour effet de porter à un montant supérieur à celui du
+minimum de base entier le montant cumulé de la pension allouée au titre des périodes
+d'assurance postérieures au 31 décembre 1972 et de l'avantage de vieillesse alloué au
+titre des périodes d'assurance et d'activité non-salariée antérieures au 1er janvier
+1973. »
+
+```catala
+champ d'application TotalAvecAvant1973:
+  étiquette minimum_non_réduit
+  définition limite égal à montants.non_majoré
+```
+
+## Article D. 634-6, depuis le 1er janvier 1990 | LEGIARTI000006738000
+
+« Le montant minimum prévu à l'article L. 351-10 est attribué au titre des périodes
+d'assurance postérieures au 31 décembre 1972 […]. Toutefois, […] l'application dudit
+article L. 351-10 ne peut avoir pour effet de porter le total des pensions allouées au
+titre des périodes d'assurance antérieures et postérieures au 1er janvier 1973 à un
+montant supérieur au minimum de pension calculé au prorata de la durée totale
+d'assurance par rapport à 150 trimestres. »
+
+Depuis le 1er janvier 2009, « par rapport à la durée d'assurance prévue au troisième
+alinéa de l'article L. 351-1 » (LEGIARTI000020090074).
+
+Le minimum « calculé » ainsi est celui de L. 351-10 : les périodes cotisées, d'avant et
+d'après 1973, le majorent depuis 2004, au même dénominateur. De janvier 2004 à juin 2005,
+le montant majoré vaut pour tous (circulaire Cnav 2004/8, § 2).
+
+```catala
+champ d'application TotalAvecAvant1973:
+  définition dénominateur égal à
+    si date_effet >= |2009-01-01| alors durée_maximale sinon 150
+
+  étiquette au_prorata
+  exception minimum_non_réduit
+  définition limite
+    sous condition date_effet >= |1990-01-01|
+    conséquence égal à
+      soit majoration égal à
+        si majoration_ouverte alors montants.majoré - montants.non_majoré sinon 0€
+      dans
+      (Minimum_contributif.fraction de
+        montants.non_majoré,
+        (Décimal.min de
+          1,0, ((trimestres_avant_1973 + trimestres_depuis_1973) / dénominateur)))
+      + (Minimum_contributif.fraction de
+          majoration,
+          (Décimal.min de
+            1,0, ((cotisés_avant_1973 + cotisés_depuis_1973) / dénominateur)))
+
+  exception au_prorata
+  définition limite
+    sous condition date_effet >= |2004-01-01| et date_effet < |2005-07-01|
+    conséquence égal à
+      Minimum_contributif.fraction de
+        montants.majoré,
+        (Décimal.min de
+          1,0, ((trimestres_avant_1973 + trimestres_depuis_1973) / dénominateur))
+```
+
+## Le complément servi
+
+La limite ne vaut que « lorsque l'assuré justifie également » de périodes d'avant 1973,
+et ne retire rien aux deux pensions : elle ne porte que sur « l'application » du minimum.
+
+```catala
+champ d'application TotalAvecAvant1973:
+  étiquette sans_périodes_avant_1973
+  définition complément_servi égal à complément
+
+  exception sans_périodes_avant_1973
+  définition complément_servi
+    sous condition trimestres_avant_1973 > 0 ou pension_avant_1973 > 0€
+    conséquence égal à
+      Argent.min de
+        complément,
+        (Argent.en_excès de limite, (pension_avant_1973 + pension_depuis_1973))
+```

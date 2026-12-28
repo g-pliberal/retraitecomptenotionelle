@@ -1,0 +1,209 @@
+# Les montants publiés
+
+> Module Baremes
+
+Les montants annuels du minimum et le plafond mensuel tous régimes, tels que la
+Cnav les publie (barèmes « Montant minimum à l'attribution de la retraite
+personnelle » et « Montant du plafond des retraites pour l'attribution du minimum
+contributif »). Les montants en francs sont convertis à 6,55957 F pour un euro et
+tronqués au centime.
+Avant 2004 la majoration pour périodes cotisées n'existe pas : les deux montants
+sont égaux.
+
+```catala-metadata
+déclaration structure MontantsDuMinimum:
+  donnée depuis contenu date
+  donnée non_majoré contenu argent
+  donnée majoré contenu argent
+
+déclaration structure PlafondMensuel:
+  donnée depuis contenu date
+  donnée montant contenu argent
+
+```
+
+```catala
+déclaration montants_publiés contenu liste de MontantsDuMinimum égal à [
+  # 26 400,00 F — Décret 83/773 du 30/08/1983
+  MontantsDuMinimum { -- depuis: |1983-04-01| -- non_majoré: 4 024,65€ -- majoré: 4 024,65€ };
+  # 26 875,20 F — Circulaire Cnav 4/84 du 05/01/1984
+  MontantsDuMinimum { -- depuis: |1984-01-01| -- non_majoré: 4 097,09€ -- majoré: 4 097,09€ };
+  # 27 466,44 F — Circulaire Cnav 62/84 du 06/06/1984
+  MontantsDuMinimum { -- depuis: |1984-07-01| -- non_majoré: 4 187,23€ -- majoré: 4 187,23€ };
+  # 28 400,28 F — Circulaire Cnav 130/84 du 27/12/1984
+  MontantsDuMinimum { -- depuis: |1985-01-01| -- non_majoré: 4 329,59€ -- majoré: 4 329,59€ };
+  # 29 195,48 F — Circulaire Cnav 61/85 du 10/06/1985
+  MontantsDuMinimum { -- depuis: |1985-07-01| -- non_majoré: 4 450,82€ -- majoré: 4 450,82€ };
+  # 29 575,04 F — Circulaire Cnav 1/86 du 02/01/1986
+  MontantsDuMinimum { -- depuis: |1986-01-01| -- non_majoré: 4 508,68€ -- majoré: 4 508,68€ };
+  # 29 722,92 F — Circulaire Cnav 68/86 du 23/09/1986
+  MontantsDuMinimum { -- depuis: |1986-10-01| -- non_majoré: 4 531,22€ -- majoré: 4 531,22€ };
+  # 30 257,93 F — Circulaire Cnav 89/86 du 18/12/1986
+  MontantsDuMinimum { -- depuis: |1987-01-01| -- non_majoré: 4 612,79€ -- majoré: 4 612,79€ };
+  # 30 560,50 F — Circulaire Cnav 51/87 du 05/05/1987
+  MontantsDuMinimum { -- depuis: |1987-07-01| -- non_majoré: 4 658,91€ -- majoré: 4 658,91€ };
+  # 31 355,07 F — Circulaire Cnav 121/87 du 23/12/1987
+  MontantsDuMinimum { -- depuis: |1988-01-01| -- non_majoré: 4 780,04€ -- majoré: 4 780,04€ };
+  # 31 762,68 F — Circulaire Cnav 67/88 du 01/06/1988
+  MontantsDuMinimum { -- depuis: |1988-07-01| -- non_majoré: 4 842,18€ -- majoré: 4 842,18€ };
+  # 32 175,59 F — Circulaire Cnav 138/88 du 15/12/1988
+  MontantsDuMinimum { -- depuis: |1989-01-01| -- non_majoré: 4 905,13€ -- majoré: 4 905,13€ };
+  # 32 561,69 F — Circulaire Cnav 36/89 du 17/03/1989
+  MontantsDuMinimum { -- depuis: |1989-07-01| -- non_majoré: 4 963,99€ -- majoré: 4 963,99€ };
+  # 33 261,76 F — Circulaire Cnav 125/89 du 29/12/1989
+  MontantsDuMinimum { -- depuis: |1990-01-01| -- non_majoré: 5 070,72€ -- majoré: 5 070,72€ };
+  # 33 694,16 F — Circulaire Cnav 62/90 du 13/06/1990
+  MontantsDuMinimum { -- depuis: |1990-07-01| -- non_majoré: 5 136,64€ -- majoré: 5 136,64€ };
+  # 34 266,96 F — Circulaire Cnav 2/91 du 04/01/1991
+  MontantsDuMinimum { -- depuis: |1991-01-01| -- non_majoré: 5 223,96€ -- majoré: 5 223,96€ };
+  # 34 541,09 F — Circulaire Cnav 62/91 du 10/07/1991
+  MontantsDuMinimum { -- depuis: |1991-07-01| -- non_majoré: 5 265,75€ -- majoré: 5 265,75€ };
+  # 34 886,50 F — Circulaire Cnav 8/92 du 06/01/1992
+  MontantsDuMinimum { -- depuis: |1992-01-01| -- non_majoré: 5 318,41€ -- majoré: 5 318,41€ };
+  # 35 514,45 F — Circulaire Cnav 56/92 du 01/06/1992
+  MontantsDuMinimum { -- depuis: |1992-07-01| -- non_majoré: 5 414,14€ -- majoré: 5 414,14€ };
+  # 35 976,13 F — Circulaire Cnav 17/93 du 05/02/1993
+  MontantsDuMinimum { -- depuis: |1993-01-01| -- non_majoré: 5 484,52€ -- majoré: 5 484,52€ };
+  # 36 695,65 F — Circulaire Cnav 22/94 du 31/01/1994
+  MontantsDuMinimum { -- depuis: |1994-01-01| -- non_majoré: 5 594,21€ -- majoré: 5 594,21€ };
+  # 37 135,99 F — Circulaire Cnav 20/95 du 08/02/1995
+  MontantsDuMinimum { -- depuis: |1995-01-01| -- non_majoré: 5 661,34€ -- majoré: 5 661,34€ };
+  # 37 321,66 F — Circulaire Cnav 57/95 du 20/07/1995
+  MontantsDuMinimum { -- depuis: |1995-07-01| -- non_majoré: 5 689,65€ -- majoré: 5 689,65€ };
+  # 38 068,09 F — Circulaire Cnav 6/96 du 16/01/1998
+  MontantsDuMinimum { -- depuis: |1996-01-01| -- non_majoré: 5 803,44€ -- majoré: 5 803,44€ };
+  # 38 524,90 F — Circulaire Cnav 90/96 du 30/12/1996
+  MontantsDuMinimum { -- depuis: |1997-01-01| -- non_majoré: 5 873,08€ -- majoré: 5 873,08€ };
+  # 38 948,67 F — Circulaire Cnav 83/97 du 30/12/1997
+  MontantsDuMinimum { -- depuis: |1998-01-01| -- non_majoré: 5 937,68€ -- majoré: 5 937,68€ };
+  # 39 416,05 F — Circulaire Cnav 78/98 du 30/12/1998
+  MontantsDuMinimum { -- depuis: |1999-01-01| -- non_majoré: 6 008,93€ -- majoré: 6 008,93€ };
+  # 39 613,13 F — Circulaire Cnav 78/99 du 20/12/1999
+  MontantsDuMinimum { -- depuis: |2000-01-01| -- non_majoré: 6 038,98€ -- majoré: 6 038,98€ };
+  # 40 484,61 F — Circulaire Cnav 2000/78 du 22/12/2000
+  MontantsDuMinimum { -- depuis: |2001-01-01| -- non_majoré: 6 171,83€ -- majoré: 6 171,83€ };
+  # Arrêté du 25/01/2002
+  MontantsDuMinimum { -- depuis: |2002-01-01| -- non_majoré: 6 307,62€ -- majoré: 6 307,62€ };
+  # Arrêté du 31/12/2002
+  MontantsDuMinimum { -- depuis: |2003-01-01| -- non_majoré: 6 402,23€ -- majoré: 6 402,23€ };
+  # Circulaire Cnav 2003/56 du 30/12/2003
+  MontantsDuMinimum { -- depuis: |2004-01-01| -- non_majoré: 6 511,06€ -- majoré: 6 706,39€ };
+  # Circulaire Cnav 2004/62 du 20/12/2004
+  MontantsDuMinimum { -- depuis: |2005-01-01| -- non_majoré: 6 641,28€ -- majoré: 6 840,51€ };
+  # Décret 2005/1770 du 30/12/2005
+  MontantsDuMinimum { -- depuis: |2006-01-01| -- non_majoré: 6 760,82€ -- majoré: 7 172,54€ };
+  # Circulaire Cnav 2006/75 du 20/12/2006
+  MontantsDuMinimum { -- depuis: |2007-01-01| -- non_majoré: 6 882,51€ -- majoré: 7 301,64€ };
+  # Décret 2007/1899 du 26/12/2007
+  MontantsDuMinimum { -- depuis: |2008-01-01| -- non_majoré: 6 958,21€ -- majoré: 7 603,41€ };
+  # Circulaire Cnav 2008/45 du 12/08/2008
+  MontantsDuMinimum { -- depuis: |2008-09-01| -- non_majoré: 7 013,87€ -- majoré: 7 664,23€ };
+  # Circulaire Cnav 2009/31 du 16/04/2009
+  MontantsDuMinimum { -- depuis: |2009-04-01| -- non_majoré: 7 084,00€ -- majoré: 7 740,87€ };
+  # Circulaire Cnav 2010/43 du 23/04/2010
+  MontantsDuMinimum { -- depuis: |2010-04-01| -- non_majoré: 7 147,75€ -- majoré: 7 810,53€ };
+  # Circulaire Cnav 2011/30 du 14/04/2011
+  MontantsDuMinimum { -- depuis: |2011-04-01| -- non_majoré: 7 297,85€ -- majoré: 7 974,55€ };
+  # Circulaire Cnav 2012/35 du 17/04/2012
+  MontantsDuMinimum { -- depuis: |2012-04-01| -- non_majoré: 7 451,10€ -- majoré: 8 142,01€ };
+  # Circulaire Cnav 2013/29 du 18/04/2013
+  MontantsDuMinimum { -- depuis: |2013-04-01| -- non_majoré: 7 547,96€ -- majoré: 8 247,85€ };
+  # Circulaire Cnav 2015/48 du 19/10/2015
+  MontantsDuMinimum { -- depuis: |2015-10-01| -- non_majoré: 7 555,50€ -- majoré: 8 256,09€ };
+  # Circulaire Cnav 2017/32 du 26/09/2017
+  MontantsDuMinimum { -- depuis: |2017-10-01| -- non_majoré: 7 615,94€ -- majoré: 8 322,13€ };
+  # Circulaire Cnav 2019/4 du 09/01/2019
+  MontantsDuMinimum { -- depuis: |2019-01-01| -- non_majoré: 7 638,78€ -- majoré: 8 347,09€ };
+  # Circulaire Cnav 2020/9 du 04/02/2020
+  MontantsDuMinimum { -- depuis: |2020-01-01| -- non_majoré: 7 715,16€ -- majoré: 8 430,56€ };
+  # Circulaire Cnav 2021/1 du 11/01/2021
+  MontantsDuMinimum { -- depuis: |2021-01-01| -- non_majoré: 7 746,02€ -- majoré: 8 464,28€ };
+  # Circulaire Cnav 2022/3 du 11/01/2022
+  MontantsDuMinimum { -- depuis: |2022-01-01| -- non_majoré: 7 831,22€ -- majoré: 8 557,38€ };
+  # Circulaire Cnav 2022/19 du 18/08/2022
+  MontantsDuMinimum { -- depuis: |2022-07-01| -- non_majoré: 8 144,46€ -- majoré: 8 899,67€ };
+  # Circulaire Cnav 2023/3 du 09/01/2023
+  MontantsDuMinimum { -- depuis: |2023-01-01| -- non_majoré: 8 209,61€ -- majoré: 8 970,86€ };
+  # Circulaire Cnav 2023/16 du 08/09/2023
+  MontantsDuMinimum { -- depuis: |2023-09-01| -- non_majoré: 8 509,61€ -- majoré: 10 170,86€ };
+  # Circulaire Cnav 2024/3 du 09/01/2024
+  MontantsDuMinimum { -- depuis: |2024-01-01| -- non_majoré: 8 796,38€ -- majoré: 10 513,61€ };
+  # Circulaire Cnav 2025/8 du 05/03/2025
+  MontantsDuMinimum { -- depuis: |2025-01-01| -- non_majoré: 8 969,66€ -- majoré: 10 720,72€ };
+  # Circulaire Cnav 2025/33 du 23/12/2025
+  MontantsDuMinimum { -- depuis: |2026-01-01| -- non_majoré: 9 075,50€ -- majoré: 10 847,22€ };
+  # Circulaire Cnav 2026/43 du 24/12/2026
+  MontantsDuMinimum { -- depuis: |2027-01-01| -- non_majoré: 9 445,78€ -- majoré: 11 289,78€ }
+]
+
+déclaration plafonds_publiés contenu liste de PlafondMensuel égal à [
+  # Css art D.173-21-0-0-1
+  PlafondMensuel { -- depuis: |2012-01-01| -- montant: 1 005,00€ };
+  # Décret 2012/828 du 28/06/2012
+  PlafondMensuel { -- depuis: |2012-07-01| -- montant: 1 025,10€ };
+  # Décret 2012/1429 du 19/12/2012
+  PlafondMensuel { -- depuis: |2013-01-01| -- montant: 1 028,17€ };
+  # Décret 2013/1190 du 19/12/2013
+  PlafondMensuel { -- depuis: |2014-01-01| -- montant: 1 039,47€ };
+  # Décret 2014/129 du 14/02/2014
+  PlafondMensuel { -- depuis: |2014-02-01| -- montant: 1 120,00€ };
+  # Circulaire Cnav 2015/4 du 26/01/2015
+  PlafondMensuel { -- depuis: |2015-01-01| -- montant: 1 128,96€ };
+  # Circulaire Cnav 2015/64 du 18/12/2015
+  PlafondMensuel { -- depuis: |2016-01-01| -- montant: 1 135,73€ };
+  # Circulaire Cnav 2016/55 du 30/12/2016
+  PlafondMensuel { -- depuis: |2017-01-01| -- montant: 1 145,95€ };
+  # Circulaire Cnav 2017/44 du 27/12/2017
+  PlafondMensuel { -- depuis: |2018-01-01| -- montant: 1 160,04€ };
+  # Circulaire Cnav 2018/32 du 27/12/2018
+  PlafondMensuel { -- depuis: |2019-01-01| -- montant: 1 177,44€ };
+  # Circulaire Cnav 2019/34 du 30/12/2019
+  PlafondMensuel { -- depuis: |2020-01-01| -- montant: 1 191,56€ };
+  # Circulaire Cnav 2020/40 du 22/12/2020
+  PlafondMensuel { -- depuis: |2021-01-01| -- montant: 1 203,35€ };
+  # Circulaire Cnav 2021/29 du 15/10/2021
+  PlafondMensuel { -- depuis: |2021-10-01| -- montant: 1 229,82€ };
+  # Circulaire Cnav 2022/2 du 10/01/2022
+  PlafondMensuel { -- depuis: |2022-01-01| -- montant: 1 240,88€ };
+  # Circulaire Cnav 2022/13 du 28/04/2022
+  PlafondMensuel { -- depuis: |2022-05-01| -- montant: 1 273,76€ };
+  # Circulaire Cnav 2022/17 du 02/08/2022
+  PlafondMensuel { -- depuis: |2022-08-01| -- montant: 1 299,36€ };
+  # Circulaire Cnav 2022/40 du 30/12/2022
+  PlafondMensuel { -- depuis: |2023-01-01| -- montant: 1 322,87€ };
+  # Circulaire Cnav 2023/11 du 05/05/2023
+  PlafondMensuel { -- depuis: |2023-05-01| -- montant: 1 352,23€ };
+  # Circulaire Cnav 2023/16 du 08/09/2023
+  PlafondMensuel { -- depuis: |2023-09-01| -- montant: 1 352,23€ };
+  # Circulaire Cnav 2024/3 du 09/01/2024
+  PlafondMensuel { -- depuis: |2024-01-01| -- montant: 1 367,51€ };
+  # Circulaire Cnav 2025/8 du 05/03/2025
+  PlafondMensuel { -- depuis: |2024-11-01| -- montant: 1 394,44€ };
+  # Circulaire Cnav 2025/8 du 05/03/2025
+  PlafondMensuel { -- depuis: |2025-01-01| -- montant: 1 394,44€ };
+  # Circulaire Cnav 2025/33 du 23/12/2025
+  PlafondMensuel { -- depuis: |2026-01-01| -- montant: 1 410,89€ };
+  # Circulaire Cnav 2026/16 du 12/06/2026
+  PlafondMensuel { -- depuis: |2026-06-01| -- montant: 1 444,89€ };
+  # Circulaire Cnav 2026/38 du 04/12/2026
+  PlafondMensuel { -- depuis: |2026-12-01| -- montant: 1 468,00€ };
+  # Circulaire Cnav 2026/43 du 24/12/2026
+  PlafondMensuel { -- depuis: |2027-01-01| -- montant: 1 468,00€ }
+]
+```
+
+```catala-metadata
+## Les montants annuels en vigueur un jour donné.
+déclaration montants_au contenu MontantsDuMinimum
+  dépend de le_jour contenu date
+  égal à
+    contenu de m parmi (liste de m parmi montants_publiés tel que m.depuis <= le_jour)
+      tel que m.depuis est maximum
+
+## Le plafond mensuel du total des pensions en vigueur un jour donné.
+déclaration plafond_au contenu argent
+  dépend de le_jour contenu date
+  égal à
+    (contenu de p parmi (liste de p parmi plafonds_publiés tel que p.depuis <= le_jour)
+      tel que p.depuis est maximum).montant
+```

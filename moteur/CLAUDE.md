@@ -20,6 +20,12 @@ décision 0006 et 0007). Le portage ne lit pas le YAML : le paquet qu'il lit, le
 fabrique par ses chargeurs, qui restent en Python au retrait de leur jumeau,
 comme les types que le pont échange.
 
+- **Le minimum contributif s'écrit en Catala** (action 198) : la règle est dans
+  `catala/minimum_contributif/src/`, sous chaque article, et
+  `droit/minimum-compile.js` est fabriqué par
+  `catala/minimum_contributif/js/faire.sh`, à relancer après tout changement
+  de ces sources (`LISEZ-MOI.md` de ce dossier : l'installer) ;
+  `droit/minimum.js` seul l'appelle, et n'écrit aucune règle.
 - **Une adresse par page** (action 174, note de décision 0004) : l'accueil est
   la racine du site, `index.html` ; chaque autre page est un dossier de son
   nom, qui porte son `index.html` (`cout/`, `simuler/`…). Le lecteur, sa

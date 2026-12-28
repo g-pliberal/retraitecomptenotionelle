@@ -1,0 +1,404 @@
+# Les exemples publiés
+
+> Usage de Baremes
+> Usage de Minimum_contributif en tant que M
+
+Chaque exemple chiffré des circulaires est rejoué tel quel. Un assuré type porte
+les valeurs de départ ; chaque exemple n'écrit que ce qui l'en distingue.
+
+```catala
+déclaration structure Assuré:
+  donnée date_effet contenu date
+  donnée montants contenu optionnel de Baremes.MontantsDuMinimum
+  donnée validés contenu (entier, entier)   # au régime, dans tous les régimes
+  donnée cotisés contenu (entier, entier)
+  donnée parents_et_aidants contenu entier
+  donnée équivalents contenu entier
+  donnée requise contenu entier
+  donnée maximale contenu entier
+  donnée pension contenu argent
+  donnée surcote contenu argent
+  donnée handicap contenu argent
+  donnée trois_enfants contenu booléen
+  donnée tout_demandé contenu booléen
+  donnée autres_pensions contenu argent
+  donnée compléments_des_autres contenu argent
+
+déclaration champ d'application Calcul:
+  entrée résultat a contenu Assuré
+  résultat r champ d'application M.MinimumContributif
+
+champ d'application Calcul:
+  définition r.date_effet égal à a.date_effet
+  définition r.montants
+    sous condition a.montants sous forme Présent
+    conséquence égal à
+      selon a.montants sous forme
+      -- Présent contenu m : m
+      -- Absent : impossible
+  définition r.taux_plein égal à vrai
+  définition r.trimestres égal à M.Trimestres {
+    -- validés_au_régime: a.validés.1
+    -- validés_tous_régimes: a.validés.2
+    -- cotisés_au_régime: a.cotisés.1
+    -- cotisés_tous_régimes: a.cotisés.2
+    -- parents_et_aidants: a.parents_et_aidants
+  }
+  définition r.durée_du_seuil égal à M.DuréeDuSeuil {
+    -- cotisés: a.cotisés.2
+    -- parents_et_aidants: a.parents_et_aidants
+    -- équivalents_fonction_publique: a.équivalents
+  }
+  définition r.durée_requise égal à a.requise
+  définition r.durée_maximale égal à a.maximale
+  définition r.pension égal à a.pension
+  définition r.surcote égal à a.surcote
+  définition r.majoration_handicap égal à a.handicap
+  définition r.trois_enfants égal à a.trois_enfants
+  définition r.toutes_pensions_demandées égal à a.tout_demandé
+  définition r.autres_pensions égal à a.autres_pensions
+  définition r.compléments_des_autres_régimes égal à a.compléments_des_autres
+
+## Né en 1945, 160 trimestres requis, pension calculée sur 154.
+déclaration né_en_1945 contenu Assuré égal à Assuré {
+  -- date_effet: |2005-07-01|
+  -- montants: Absent
+  -- validés: (0, 0)
+  -- cotisés: (0, 0)
+  -- parents_et_aidants: 0
+  -- équivalents: 0
+  -- requise: 160
+  -- maximale: 154
+  -- pension: 0€
+  -- surcote: 0€
+  -- handicap: 0€
+  -- trois_enfants: faux
+  -- tout_demandé: vrai
+  -- autres_pensions: 0€
+  -- compléments_des_autres: 0€
+}
+
+## Les exemples en montants mensuels tronquent le mois, non l'année :
+## un centime d'écart y est admis.
+déclaration à_un_centime_près contenu booléen
+  dépend de x contenu argent, y contenu argent
+  égal à x - y <= 0,01€ et y - x <= 0,01€
+```
+
+## Lettre ministérielle du 26 novembre 2004, annexe
+
+« Exemples de calcul du minimum contributif à compter du 1er juillet 2005 »,
+chiffrés avec les montants du 1er janvier 2004.
+
+```catala
+#[test]
+déclaration champ d'application LettreDu26Novembre2004:
+  interne modèle contenu Assuré
+
+  c1 champ d'application Calcul
+  c2 champ d'application Calcul
+  c3 champ d'application Calcul
+  c4 champ d'application Calcul
+  c5_r1 champ d'application Calcul
+  c5_r2 champ d'application Calcul
+  c6_r1 champ d'application Calcul
+  c6_r2 champ d'application Calcul
+  c7_r1 champ d'application Calcul
+  c7_r2 champ d'application Calcul
+  c8_r1 champ d'application Calcul
+  c8_r2 champ d'application Calcul
+
+champ d'application LettreDu26Novembre2004:
+  définition modèle égal à né_en_1945 mais en remplaçant {
+    -- montants: Présent contenu (Baremes.montants_au de |2004-01-01|)
+  }
+  définition c1.a égal à modèle mais en remplaçant { -- validés: (100, 100) -- cotisés: (80, 80) }
+  définition c2.a égal à modèle mais en remplaçant { -- validés: (156, 156) -- cotisés: (110, 110) }
+  définition c3.a égal à modèle mais en remplaçant { -- validés: (170, 170) -- cotisés: (130, 130) }
+  définition c4.a égal à modèle mais en remplaçant { -- validés: (170, 170) -- cotisés: (162, 162) }
+  définition c5_r1.a égal à modèle mais en remplaçant { -- validés: (40, 100) -- cotisés: (30, 80) }
+  définition c5_r2.a égal à modèle mais en remplaçant { -- validés: (60, 100) -- cotisés: (50, 80) }
+  définition c6_r1.a égal à modèle mais en remplaçant { -- validés: (155, 157) -- cotisés: (154, 156) }
+  définition c6_r2.a égal à modèle mais en remplaçant { -- validés: (2, 157) -- cotisés: (2, 156) }
+  définition c7_r1.a égal à modèle mais en remplaçant { -- validés: (120, 180) -- cotisés: (80, 130) }
+  définition c7_r2.a égal à modèle mais en remplaçant { -- validés: (60, 180) -- cotisés: (50, 130) }
+  définition c8_r1.a égal à modèle mais en remplaçant { -- validés: (110, 200) -- cotisés: (90, 170) }
+  définition c8_r2.a égal à modèle mais en remplaçant { -- validés: (90, 200) -- cotisés: (80, 170) }
+
+  assertion c1.r.minimum_dû = 4 329,43€
+  assertion c2.r.minimum_dû = 6 650,58€
+  assertion c3.r.minimum_dû = 6 675,94€
+  assertion c4.r.minimum_dû = 6 706,39€
+  assertion c5_r1.r.minimum_dû = 1 729,23€ et c5_r2.r.minimum_dû = 2 600,18€
+  assertion c6_r1.r.minimum_dû = 6 706,39€ et c6_r2.r.minimum_dû = 87,08€
+  assertion c7_r1.r.minimum_dû = 4 450,62€ et c7_r2.r.minimum_dû = 2 225,31€
+  assertion c8_r1.r.minimum_dû = 3 688,51€ et c8_r2.r.minimum_dû = 3 017,86€
+```
+
+## Circulaire Cnav 2004/8, § 3 : l'année 2004, sans distinguer les cotisés
+
+```catala
+#[test]
+déclaration champ d'application Circulaire2004_8:
+  interne modèle contenu Assuré
+
+  c1 champ d'application Calcul
+  c2 champ d'application Calcul
+  c3 champ d'application Calcul
+  c4 champ d'application Calcul
+  c5 champ d'application Calcul
+  c6 champ d'application Calcul
+
+champ d'application Circulaire2004_8:
+  définition modèle égal à né_en_1945 mais en remplaçant {
+    -- date_effet: |2004-01-01| -- maximale: 152
+  }
+  définition c1.a égal à modèle mais en remplaçant { -- validés: (163, 163) }
+  définition c2.a égal à modèle mais en remplaçant { -- validés: (124, 124) }
+  définition c3.a égal à modèle mais en remplaçant { -- validés: (153, 198) }
+  définition c4.a égal à modèle mais en remplaçant { -- validés: (25, 165) }
+  définition c5.a égal à modèle mais en remplaçant { -- validés: (160, 201) }
+  définition c6.a égal à modèle mais en remplaçant { -- validés: (153, 160) }
+
+  assertion c1.r.minimum_dû = 6 706,39€
+  assertion c2.r.minimum_dû = 5 471,00€
+  assertion c3.r.minimum_dû = 5 182,21€
+  assertion c4.r.minimum_dû = 1 016,11€
+  assertion c5.r.minimum_dû = 5 338,41€
+  assertion c6.r.minimum_dû = 6 706,39€
+```
+
+## Circulaire Cnav 2005/30, § 51
+
+```catala
+#[test]
+déclaration champ d'application Circulaire2005_30:
+  c1 champ d'application Calcul
+  c2 champ d'application Calcul
+  c3 champ d'application Calcul
+  c4 champ d'application Calcul
+  c5 champ d'application Calcul
+  c6 champ d'application Calcul
+
+champ d'application Circulaire2005_30:
+  définition c1.a égal à né_en_1945 mais en remplaçant { -- validés: (162, 162) -- cotisés: (156, 156) }
+  définition c2.a égal à né_en_1945 mais en remplaçant { -- validés: (140, 140) -- cotisés: (140, 140) }
+  définition c3.a égal à né_en_1945 mais en remplaçant { -- validés: (140, 140) -- cotisés: (40, 40) }
+  définition c4.a égal à né_en_1945 mais en remplaçant { -- validés: (100, 156) -- cotisés: (90, 144) }
+  définition c5.a égal à né_en_1945 mais en remplaçant { -- validés: (60, 200) -- cotisés: (50, 180) }
+  définition c6.a égal à né_en_1945 mais en remplaçant { -- validés: (142, 172) -- cotisés: (110, 140) }
+
+  assertion c1.r.minimum_dû = 6 840,51€
+  assertion c2.r.minimum_dû = 6 218,63€
+  assertion c3.r.minimum_dû = 6 089,26€
+  assertion c4.r.minimum_dû = 4 428,94€
+  assertion c5.r.minimum_dû = 2 052,14€
+  assertion c6.r.minimum_dû = 5 632,43€
+```
+
+## Circulaire Cnav 2009/17, § 2 : le seuil de 120 trimestres
+
+Montants mensuels du 1er septembre 2008. L'assuré a 144 trimestres cotisés, puis 118.
+
+```catala
+#[test]
+déclaration champ d'application Circulaire2009_17:
+  c1 champ d'application Calcul
+  c2 champ d'application Calcul
+
+champ d'application Circulaire2009_17:
+  définition c1.a égal à né_en_1945 mais en remplaçant {
+    -- date_effet: |2009-08-01|
+    -- montants: Présent contenu (Baremes.montants_au de |2008-09-01|)
+    -- requise: 161 -- maximale: 161
+    -- validés: (100, 156) -- cotisés: (90, 144) -- pension: 4 680€
+  }
+  définition c2.a égal à né_en_1945 mais en remplaçant {
+    -- date_effet: |2009-08-01|
+    -- montants: Présent contenu (Baremes.montants_au de |2008-09-01|)
+    -- maximale: 152
+    -- validés: (150, 150) -- cotisés: (118, 118) -- pension: 5 760€
+  }
+  assertion c1.r.majoration_ouverte et non c2.r.majoration_ouverte
+  assertion à_un_centime_près de c1.r.pension_mensuelle, 393,32€
+  assertion à_un_centime_près de c2.r.pension_mensuelle, 576,78€
+```
+
+## Circulaire Cnav 2018/4, § 3 : la surcote
+
+```catala
+#[test]
+déclaration champ d'application Circulaire2018_4:
+  interne carrière_complète contenu Assuré
+  c1 champ d'application Calcul
+  c2 champ d'application Calcul
+  c3 champ d'application Calcul
+
+champ d'application Circulaire2018_4:
+  définition carrière_complète égal à né_en_1945 mais en remplaçant {
+    -- validés: (166, 166) -- cotisés: (166, 166) -- requise: 166 -- maximale: 166
+  }
+  # au 1er janvier 2008, la surcote est comparée avec la pension
+  définition c1.a égal à carrière_complète mais en remplaçant {
+    -- date_effet: |2008-01-01| -- pension: 7 452€ -- surcote: 111,78€
+  }
+  # au 1er octobre 2009, elle s'ajoute au minimum
+  définition c2.a égal à carrière_complète mais en remplaçant {
+    -- date_effet: |2009-10-01| -- pension: 7 452€ -- surcote: 186,30€
+  }
+  # avec trois enfants, au montant du 1er octobre 2017
+  définition c3.a égal à carrière_complète mais en remplaçant {
+    -- date_effet: |2018-01-01| -- pension: 7 200€ -- surcote: 270€ -- trois_enfants: vrai
+  }
+  assertion c1.r.pension_mensuelle = 633,61€
+  assertion c2.r.pension_mensuelle = 660,59€
+  assertion c3.r.majoration_enfants = 71,60€
+  assertion c3.r.pension_mensuelle = 787,61€
+```
+
+## Circulaire Cnav 2025/22, annexe 6 : la majoration pour handicap
+
+Né en 1960, 160 trimestres dont 135 cotisés, montants du 1er janvier 2023.
+
+```catala
+#[test]
+déclaration champ d'application Circulaire2025_22:
+  c champ d'application Calcul
+
+champ d'application Circulaire2025_22:
+  définition c.a égal à né_en_1945 mais en remplaçant {
+    -- date_effet: |2023-01-01| -- requise: 167 -- maximale: 167
+    -- validés: (160, 160) -- cotisés: (135, 135)
+    -- pension: 7 185,62€ -- handicap: 314,38€
+  }
+  assertion c.r.minimum_dû = 8 480,87€
+  assertion c.r.complément_annuel = 1 295,25€
+  # 8 795,25 € par an
+  assertion à_un_centime_près de c.r.pension_mensuelle, 732,93€
+```
+
+## Circulaire Cnav 2022/26, § 3.1 : minimum réduit par le plafond, trois enfants
+
+Au 1er mars 2016 : 300 € et 150 € de complément au régime général, 100 € et 200 €
+aux salariés agricoles, 350 € à l'Arrco ; les deux régimes de base majorent de 10 %.
+Le minimum de 450 € par mois est donné par l'exemple, qui n'en dit pas le calcul.
+
+```catala
+#[test]
+déclaration champ d'application Circulaire2022_26:
+  c champ d'application Calcul
+
+champ d'application Circulaire2022_26:
+  définition c.a égal à né_en_1945 mais en remplaçant {
+    -- date_effet: |2016-03-01|
+    -- montants: Présent contenu Baremes.MontantsDuMinimum {
+        -- depuis: |2016-03-01| -- non_majoré: 5 400€ -- majoré: 5 400€
+      }
+    -- validés: (160, 160)
+    -- pension: 3 600€ -- trois_enfants: vrai
+    -- autres_pensions: 680€ -- compléments_des_autres: 200€
+  }
+  assertion c.r.dépassement = 39,27€
+  assertion c.r.complément_mensuel = 134,70€
+  assertion c.r.majoration_enfants = 43,47€
+  assertion c.r.pension_mensuelle = 478,17€
+```
+
+## Brochure « Le minimum contributif » (Carsat, R467)
+
+```catala
+#[test]
+déclaration champ d'application BrochureR467:
+  plafond_dépassé champ d'application Calcul
+  dépassement_total champ d'application Calcul
+  proratisé champ d'application Calcul
+  complet champ d'application Calcul
+
+champ d'application BrochureR467:
+  # 158,45 € et 237,55 € de complément, 1 489,25 € en tout au 1er janvier 2023
+  définition plafond_dépassé.a égal à né_en_1945 mais en remplaçant {
+    -- date_effet: |2023-01-01|
+    -- montants: Présent contenu Baremes.MontantsDuMinimum {
+        -- depuis: |2023-01-01| -- non_majoré: 4 752€ -- majoré: 4 752€
+      }
+    -- validés: (160, 160)
+    -- pension: 1 901,40€ -- autres_pensions: 1 093,25€
+  }
+  définition dépassement_total.a égal à plafond_dépassé.a mais en remplaçant {
+    -- autres_pensions: 1 164,42€
+  }
+  # né en 1960, inapte, 132 trimestres dont 118 cotisés, au 1er janvier 2024
+  définition proratisé.a égal à né_en_1945 mais en remplaçant {
+    -- date_effet: |2024-01-01| -- requise: 167 -- maximale: 167
+    -- validés: (132, 132) -- cotisés: (118, 118) -- pension: 5 160€
+  }
+  définition complet.a égal à proratisé.a mais en remplaçant {
+    -- validés: (167, 167)
+  }
+  assertion plafond_dépassé.r.dépassement = 166,38€
+  assertion plafond_dépassé.r.complément_mensuel = 71,17€
+  assertion dépassement_total.r.dépassement = 237,55€
+  assertion dépassement_total.r.complément_mensuel = 0€
+  assertion proratisé.r.complément_mensuel = 149,40€
+  assertion complet.r.complément_mensuel = 303,03€
+```
+
+## Service-public.gouv.fr, fiche F15522, au 1er janvier 2026
+
+Né en 1964, 170 trimestres requis. La fiche arrondit au plus proche.
+
+```catala
+#[test]
+déclaration champ d'application ServicePublicF15522:
+  complet champ d'application Calcul
+  proratisé champ d'application Calcul
+
+champ d'application ServicePublicF15522:
+  définition complet.a égal à né_en_1945 mais en remplaçant {
+    -- date_effet: |2026-10-01| -- requise: 170 -- maximale: 170
+    -- validés: (170, 170) -- cotisés: (135, 135)
+  }
+  définition proratisé.a égal à complet.a mais en remplaçant {
+    -- validés: (140, 140) -- cotisés: (0, 0)
+  }
+  assertion à_un_centime_près de complet.r.pension_mensuelle, 873,54€
+  assertion à_un_centime_près de proratisé.r.pension_mensuelle, 622,83€
+```
+
+## Deux dates d'entrée en vigueur, sans exemple publié
+
+Attendus posés à la main. En 2008, 6 000 € de pension et 1 000 € de majoration pour
+handicap se comparent ensemble au minimum de 7 603,41 €, soit 633,61 € par mois ; en
+avril 2009, la majoration s'ajoute au minimum. Les vingt-quatre trimestres que la
+fonction publique valide n'ouvrent la majoration qu'aux pensions de 2026.
+
+```catala
+#[test]
+déclaration champ d'application EntréesEnVigueur:
+  handicap_2008 champ d'application Calcul
+  handicap_2009 champ d'application Calcul
+  équivalents_2023 champ d'application Calcul
+  équivalents_2026 champ d'application Calcul
+
+champ d'application EntréesEnVigueur:
+  définition handicap_2008.a égal à né_en_1945 mais en remplaçant {
+    -- date_effet: |2008-01-01|
+    -- validés: (160, 160) -- cotisés: (160, 160) -- pension: 6 000€ -- handicap: 1 000€
+  }
+  définition handicap_2009.a égal à handicap_2008.a mais en remplaçant {
+    -- date_effet: |2009-04-01|
+  }
+  définition équivalents_2023.a égal à né_en_1945 mais en remplaçant {
+    -- date_effet: |2023-10-01| -- validés: (150, 150) -- cotisés: (100, 100)
+    -- équivalents: 24
+  }
+  définition équivalents_2026.a égal à équivalents_2023.a mais en remplaçant {
+    -- date_effet: |2026-01-01|
+  }
+  assertion handicap_2008.r.pension_mensuelle = 633,61€
+  assertion handicap_2008.r.complément_annuel = 603,41€
+  assertion handicap_2009.r.complément_annuel =
+    handicap_2009.r.minimum_dû - 6 000€
+  assertion non équivalents_2023.r.majoration_ouverte
+  assertion équivalents_2026.r.majoration_ouverte
+```

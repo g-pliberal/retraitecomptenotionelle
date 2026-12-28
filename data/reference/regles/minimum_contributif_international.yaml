@@ -204,8 +204,7 @@ approximations:
     la durée totale d'assurance et la durée totale cotisée sont celles du taux : les
     trimestres de toute la carrière française, majorations comprises, et ceux que chaque
     accord fait compter, les périodes d'une organisation internationale et l'activité
-    reconnue équivalente d'avant 1983 comprises ; les durées du régime restent limitées à
-    la durée maximum, l'exposé ne levant la limite que pour la durée totale
+    reconnue équivalente d'avant 1983 comprises
   effet: non mesuré
 - ecart: >-
     la pension nationale et la pension proratisée se comparent, chacune à son minimum,
@@ -269,8 +268,8 @@ sources:
     date: 2026-10-01
 code:
   javascript: >-
-    moteur/js/droit/completer.js : completer, plancherInternational,
-    minimumInternational ; moteur/js/droit/liquider.js : liquiderChaqueRegime ;
+    moteur/js/droit/completer.js : completer ;
+    moteur/js/droit/minimum.js : minimumProratise, reduitAuPlafond, minimumRevise ; moteur/js/droit/liquider.js : liquiderChaqueRegime ;
     moteur/js/droit/etranger.js : pensionsALEcretement ; moteur/js/revalorisation.js :
     reviserLeMinimum, faireVivre
   parametres: >-
@@ -279,11 +278,12 @@ code:
     periodes_etrangeres_cotisees, pensions_hors_ecretement ;
     legislation/accords_internationaux.yaml
   tests: >-
-    tests/test_etranger.py, dans les deux moteurs
+    tests/test_etranger.py, dans les deux moteurs ; tests/js/minimum-catala.test.js : les
+    exemples des circulaires 2004/8 et 2005/36
   moteur: >-
-    EligibleMinimum porte la durée et les trimestres cotisés du régime, sa proratisation
-    et la durée requise (duree_regime, cotisee_regime, proratisation, requis) ; le
-    portage, sans la classe, en bâtit l'objet dans liquiderChaqueRegime. faire_vivre
+    La règle est écrite en Catala, dans catala/minimum_contributif/src/
+    (minimum_international, revision), et compilée. liquiderChaqueRegime
+    donne la durée et les trimestres cotisés du régime, sa proratisation et la durée requise (duree_regime, cotisee_regime, proratisation, requis). faire_vivre
     applique reviser_le_minimum.
 historique:
 - >-
@@ -305,6 +305,10 @@ historique:
 - >-
   2026-12-27 — la révision retire au minimum, et à la majoration pour enfants qui se calcule
   sur lui, ce qui passe le plafond (fiche `minimum_contributif` ; action 193).
+- >-
+  2026-12-28 — écrite en Catala (action 198). Les trimestres du régime français ne sont
+  plus limités à la durée maximum : la circulaire Cnav n° 2004/8 (point 3251) les prend
+  « tels que réellement acquis », et ses exemples comptent 160 trimestres sur 201.
 effet: >-
   Les petites pensions françaises des carrières internationales, au taux plein par la
   totalisation : le minimum de la pension proratisée se réduit à la part française de

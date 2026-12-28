@@ -120,6 +120,7 @@ SANS_LIBM = {
     "pages.js": "le texte des pages, qui met en forme ce que le moteur a calculé",
     "format.js": "l'écriture des nombres, en entiers exacts",
     "releve-lu.js": "la lecture d'un relevé déposé, sans jumeau Python depuis l'étape 3",
+    "droit/minimum-compile.js": "le minimum compilé du Catala, en rationnels exacts",
 }
 
 

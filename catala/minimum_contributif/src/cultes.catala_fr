@@ -1,0 +1,118 @@
+# Les fractions d'avant 1998 de la pension des cultes, portées vers le minimum
+
+> Module Cultes
+
+> Usage de Minimum_contributif
+
+> Usage de Baremes
+
+Avant 1998, la pension des ministres des cultes est un forfait, que L. 351-10 ne relève
+pas. La fraction acquise depuis suit les règles du régime général (L. 382-27) : le module
+Minimum_contributif s'y applique. Pour les années d'avant, un décret rapproche le forfait
+du minimum, par deux majorations.
+
+```catala-metadata
+déclaration champ d'application MajorationDesCultes:
+  entrée date_effet contenu date
+  entrée année_de_naissance contenu entier
+  ## La durée du taux plein, ou l'âge de l'article D. 721-6 de 1997.
+  entrée taux_plein contenu booléen
+  ## Trimestres cotisés dans tous les régimes, quatre par an au plus (D. 351-2-2).
+  entrée cotisés_du_seuil contenu entier
+  entrée durée_maximale contenu entier
+  ## Trimestres d'assurance d'avant 1979 ; trimestres cotisés de 1979 à 1997.
+  entrée trimestres_avant_1979 contenu entier
+  entrée cotisés_1979_1997 contenu entier
+  ## Le maximum annuel du forfait et les montants du minimum : ceux du 1er janvier de
+  ## l'année pour les pensions d'avant le 1er février 2010, de la date d'effet ensuite.
+  entrée forfait_maximal contenu argent
+  entrée montants contenu Baremes.MontantsDuMinimum
+
+  résultat part_de_génération contenu décimal
+  résultat retenus_1979_1997 contenu entier
+  résultat retenus_avant_1979 contenu entier
+  résultat au_minimum_majoré contenu booléen
+  interne minimum_de_1979_à_1997 contenu argent
+
+  ## Majorations annuelles du V et du V bis.
+  résultat majoration_1979_1997 contenu argent
+  résultat majoration_avant_1979 contenu argent
+```
+
+## Décret n° 2006-1325, article 2, V | LEGIARTI000006256155
+
+« Pour les assurés nés postérieurement au 31 décembre 1938 […], la pension […] est […]
+assortie d'une majoration. Cette majoration est calculée à partir d'une fraction de
+l'écart entre, d'une part, le maximum de pension […] et, d'autre part, le montant du
+minimum de pension majoré au titre des périodes ayant donné lieu à cotisations à la
+charge de l'assuré […]. Cette fraction est égale à : a) 20 % […] 1939 ; b) 40 % […]
+1940 ; c) 60 % […] 1941 ; d) 80 % […] 1942 ; e) 100 % de l'écart pour les assurés nés
+après 1942. La majoration est attribuée au prorata du nombre de trimestres cotisés par
+l'assuré entre le 1er janvier 1979 et le 31 décembre 1997 », rapporté à la durée
+maximale de R. 351-6.
+
+« Sont prises en compte les valeurs respectives en vigueur au 1er janvier de chaque
+année » ; depuis le 1er février 2010, celles « en vigueur à la date d'entrée en
+jouissance de la pension » (LEGIARTI000021763033). L'appelant les donne.
+
+Le minimum majoré demande, depuis le 1er avril 2009, cent vingt trimestres cotisés ; à
+moins, c'est au minimum non majoré que la caisse compare.
+
+```catala
+champ d'application MajorationDesCultes:
+  définition part_de_génération égal à
+    Décimal.max de
+      0,0,
+      (Décimal.min de 1,0, ((année_de_naissance - 1938) / 5))
+
+  définition retenus_1979_1997 égal à
+    Entier.min de cotisés_1979_1997, durée_maximale
+
+  définition au_minimum_majoré égal à
+    cotisés_du_seuil >= 120 ou date_effet < |2009-04-01|
+
+  définition minimum_de_1979_à_1997 égal à
+    si au_minimum_majoré
+    alors montants.majoré
+    sinon montants.non_majoré
+
+  étiquette sans_majoration
+  définition majoration_1979_1997 égal à 0€
+
+  exception sans_majoration
+  définition majoration_1979_1997
+    sous condition taux_plein et date_effet >= |2006-11-02|
+    conséquence égal à
+      Minimum_contributif.fraction de
+        (Argent.en_excès de minimum_de_1979_à_1997, forfait_maximal),
+        (part_de_génération * (retenus_1979_1997 / durée_maximale))
+```
+
+## Le même article, V bis, depuis le 1er février 2010 | LEGIARTI000021763033
+
+« Cette majoration est calculée à partir de l'écart entre […] le maximum de pension […]
+et […] le montant du minimum de pension, non majoré […]. La majoration est attribuée au
+prorata du nombre de trimestres d'assurance accomplis par l'assuré antérieurement au 1er
+janvier 1979. » Le V bis ne demande pas d'être né après 1938.
+
+La pension étant entière à la durée maximale (III), les deux majorations se partagent
+cette durée, les trimestres du V d'abord : sans cela, leur somme porterait la pension
+au-dessus du minimum entier, dont elles comblent l'écart. Le décret ne le dit pas : c'est
+une lecture.
+
+```catala
+champ d'application MajorationDesCultes:
+  définition retenus_avant_1979 égal à
+    Entier.min de trimestres_avant_1979, (durée_maximale - retenus_1979_1997)
+
+  étiquette sans_majoration_avant_1979
+  définition majoration_avant_1979 égal à 0€
+
+  exception sans_majoration_avant_1979
+  définition majoration_avant_1979
+    sous condition taux_plein et date_effet >= |2010-02-01|
+    conséquence égal à
+      Minimum_contributif.fraction de
+        (Argent.en_excès de montants.non_majoré, forfait_maximal),
+        (retenus_avant_1979 / durée_maximale)
+```

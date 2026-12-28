@@ -1,0 +1,123 @@
+# Les majorations des fractions d'avant 1998 de la pension des cultes
+
+> Usage de Baremes
+> Usage de Cultes
+
+Les textes ne donnent pas d'exemple : les attendus sont posés à la main.
+
+```catala
+#[test]
+déclaration champ d'application Cultes:
+  c1 champ d'application Cultes.MajorationDesCultes
+  c2 champ d'application Cultes.MajorationDesCultes
+  c3 champ d'application Cultes.MajorationDesCultes
+  c4 champ d'application Cultes.MajorationDesCultes
+  c5 champ d'application Cultes.MajorationDesCultes
+  c6 champ d'application Cultes.MajorationDesCultes
+  c7 champ d'application Cultes.MajorationDesCultes
+  c8 champ d'application Cultes.MajorationDesCultes
+
+champ d'application Cultes:
+  # Né en 1940 : 40 % de l'écart, 3 500 × 40 % × 76/152 = 700 ; le V bis attend 2010
+  définition c1.date_effet égal à |2007-01-01|
+  définition c1.année_de_naissance égal à 1940
+  définition c1.taux_plein égal à vrai
+  définition c1.cotisés_du_seuil égal à 120
+  définition c1.durée_maximale égal à 152
+  définition c1.trimestres_avant_1979 égal à 40
+  définition c1.cotisés_1979_1997 égal à 76
+  définition c1.forfait_maximal égal à 4500,00€
+  définition c1.montants égal à Baremes.MontantsDuMinimum { -- depuis: |2007-01-01| -- non_majoré: 7500,00€ -- majoré: 8000,00€ }
+  assertion c1.majoration_1979_1997 = 700,00€
+  assertion c1.majoration_avant_1979 = 0,00€
+
+  # Né en 1943 : l'écart entier
+  définition c2.date_effet égal à |2008-01-01|
+  définition c2.année_de_naissance égal à 1943
+  définition c2.taux_plein égal à vrai
+  définition c2.cotisés_du_seuil égal à 119
+  définition c2.durée_maximale égal à 152
+  définition c2.trimestres_avant_1979 égal à 0
+  définition c2.cotisés_1979_1997 égal à 76
+  définition c2.forfait_maximal égal à 4500,00€
+  définition c2.montants égal à Baremes.MontantsDuMinimum { -- depuis: |2008-01-01| -- non_majoré: 7500,00€ -- majoré: 8000,00€ }
+  assertion c2.majoration_1979_1997 = 1750,00€
+
+  # Né en 1938 : rien au titre du V, mais le V bis : 3 000 × 38/152
+  définition c3.date_effet égal à |2010-02-01|
+  définition c3.année_de_naissance égal à 1938
+  définition c3.taux_plein égal à vrai
+  définition c3.cotisés_du_seuil égal à 120
+  définition c3.durée_maximale égal à 152
+  définition c3.trimestres_avant_1979 égal à 38
+  définition c3.cotisés_1979_1997 égal à 76
+  définition c3.forfait_maximal égal à 4500,00€
+  définition c3.montants égal à Baremes.MontantsDuMinimum { -- depuis: |2010-02-01| -- non_majoré: 7500,00€ -- majoré: 8000,00€ }
+  assertion c3.majoration_1979_1997 = 0,00€
+  assertion c3.majoration_avant_1979 = 750,00€
+
+  # Depuis avril 2009, sans cent vingt trimestres cotisés : l'écart au minimum non majoré
+  définition c4.date_effet égal à |2012-01-01|
+  définition c4.année_de_naissance égal à 1950
+  définition c4.taux_plein égal à vrai
+  définition c4.cotisés_du_seuil égal à 119
+  définition c4.durée_maximale égal à 152
+  définition c4.trimestres_avant_1979 égal à 38
+  définition c4.cotisés_1979_1997 égal à 76
+  définition c4.forfait_maximal égal à 4500,00€
+  définition c4.montants égal à Baremes.MontantsDuMinimum { -- depuis: |2012-01-01| -- non_majoré: 7500,00€ -- majoré: 8000,00€ }
+  assertion c4.majoration_1979_1997 = 1500,00€
+  assertion c4.majoration_avant_1979 = 750,00€
+
+  # Au taux minoré, aucune majoration
+  définition c5.date_effet égal à |2012-01-01|
+  définition c5.année_de_naissance égal à 1950
+  définition c5.taux_plein égal à faux
+  définition c5.cotisés_du_seuil égal à 120
+  définition c5.durée_maximale égal à 152
+  définition c5.trimestres_avant_1979 égal à 38
+  définition c5.cotisés_1979_1997 égal à 76
+  définition c5.forfait_maximal égal à 4500,00€
+  définition c5.montants égal à Baremes.MontantsDuMinimum { -- depuis: |2012-01-01| -- non_majoré: 7500,00€ -- majoré: 8000,00€ }
+  assertion c5.majoration_1979_1997 = 0,00€
+  assertion c5.majoration_avant_1979 = 0,00€
+
+  # Avant le décret de 2006, aucune majoration
+  définition c6.date_effet égal à |2006-11-01|
+  définition c6.année_de_naissance égal à 1941
+  définition c6.taux_plein égal à vrai
+  définition c6.cotisés_du_seuil égal à 120
+  définition c6.durée_maximale égal à 152
+  définition c6.trimestres_avant_1979 égal à 38
+  définition c6.cotisés_1979_1997 égal à 76
+  définition c6.forfait_maximal égal à 4500,00€
+  définition c6.montants égal à Baremes.MontantsDuMinimum { -- depuis: |2006-11-01| -- non_majoré: 7500,00€ -- majoré: 8000,00€ }
+  assertion c6.majoration_1979_1997 = 0,00€
+
+  # À elles deux, les majorations ne passent pas l'écart entier : 76 + 76 sur 152
+  définition c7.date_effet égal à |2012-01-01|
+  définition c7.année_de_naissance égal à 1945
+  définition c7.taux_plein égal à vrai
+  définition c7.cotisés_du_seuil égal à 119
+  définition c7.durée_maximale égal à 152
+  définition c7.trimestres_avant_1979 égal à 100
+  définition c7.cotisés_1979_1997 égal à 76
+  définition c7.forfait_maximal égal à 4500,00€
+  définition c7.montants égal à Baremes.MontantsDuMinimum { -- depuis: |2012-01-01| -- non_majoré: 7500,00€ -- majoré: 8000,00€ }
+  assertion c7.majoration_1979_1997 + c7.majoration_avant_1979 = 3000,00€
+
+  # Un forfait au-dessus du minimum ne se réduit pas
+  définition c8.date_effet égal à |2012-01-01|
+  définition c8.année_de_naissance égal à 1945
+  définition c8.taux_plein égal à vrai
+  définition c8.cotisés_du_seuil égal à 120
+  définition c8.durée_maximale égal à 152
+  définition c8.trimestres_avant_1979 égal à 38
+  définition c8.cotisés_1979_1997 égal à 76
+  définition c8.forfait_maximal égal à 9000,00€
+  définition c8.montants égal à Baremes.MontantsDuMinimum { -- depuis: |2012-01-01| -- non_majoré: 7500,00€ -- majoré: 8000,00€ }
+  assertion c8.majoration_1979_1997 = 0,00€
+  assertion c8.majoration_avant_1979 = 0,00€
+
+```
+

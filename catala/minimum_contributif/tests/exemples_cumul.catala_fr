@@ -1,0 +1,187 @@
+# Les exemples de la circulaire ministérielle n° 84/22
+
+> Usage de Cumul_avant_2004 en tant que C
+
+Montants mensuels en francs, au 1er juillet 1984 : minimum du régime général
+2 288,87 F, minimum de la fonction publique 4 009,16 F.
+
+```catala
+déclaration régime_aligné contenu C.PensionAuMinimum
+  dépend de
+    années contenu entier,
+    rang contenu entier,
+    calculée contenu argent,
+    au_minimum contenu argent
+  égal à
+    C.PensionAuMinimum {
+      -- durée: années -- rang: rang -- calculée: calculée
+      -- minimum_entier: 2 288,87€ -- portée_au_minimum: au_minimum
+    }
+
+déclaration fonction_publique contenu C.PensionAuMinimum
+  dépend de
+    années contenu entier,
+    rang contenu entier,
+    calculée contenu argent,
+    au_minimum contenu argent
+  égal à
+    C.PensionAuMinimum {
+      -- durée: années -- rang: rang -- calculée: calculée
+      -- minimum_entier: 4 009,16€ -- portée_au_minimum: au_minimum
+    }
+
+#[test]
+déclaration champ d'application LiquidationsSimultanées:
+  cas1 champ d'application C.CumulDesMinimums
+  cas2 champ d'application C.CumulDesMinimums
+  cas3 champ d'application C.CumulDesMinimums
+  cas4 champ d'application C.CumulDesMinimums
+  cas5 champ d'application C.CumulDesMinimums
+  fonctionnaire1 champ d'application C.CumulDesMinimums
+  fonctionnaire2 champ d'application C.CumulDesMinimums
+
+champ d'application LiquidationsSimultanées:
+  définition cas1.antérieures égal à []
+  définition cas1.date_effet égal à |1984-12-01|
+  définition cas1.simultanées égal à [
+    (régime_aligné de 15, 1, 785€, 915,54€);
+    (régime_aligné de 20, 2, 1 040€, 1 220,73€)
+  ]
+  assertion cas1.servies = [915,54€; 1 220,73€]
+
+  définition cas2.antérieures égal à []
+  définition cas2.date_effet égal à |1984-12-01|
+  définition cas2.simultanées égal à [
+    (régime_aligné de 35, 1, 1 832€, 2 136,27€);
+    (régime_aligné de 40, 2, 2 080€, 2 288,87€)
+  ]
+  assertion cas2.servies = [1 832€; 2 288,87€]
+
+  définition cas3.antérieures égal à []
+  définition cas3.date_effet égal à |1984-12-01|
+  définition cas3.simultanées égal à [
+    (régime_aligné de 35, 1, 1 769€, 2 136,27€);
+    (régime_aligné de 5, 2, 261€, 305,18€)
+  ]
+  assertion cas3.servies = [2 136,27€; 261€]
+
+  # la circulaire imprime 1 066,14 F dans son tableau, 1 068,14 F dans son calcul
+  définition cas4.antérieures égal à []
+  définition cas4.date_effet égal à |1984-12-01|
+  définition cas4.simultanées égal à [
+    (régime_aligné de 20, 1, 1 040€, 1 220,73€);
+    (régime_aligné de 18, 2, 832€, 1 098,65€)
+  ]
+  assertion cas4.servies = [1 220,73€; 1 068,14€]
+
+  # elle imprime 472,72 F pour 1 068,14 × 8 / 18, qui font 474,72 F
+  définition cas5.antérieures égal à []
+  définition cas5.date_effet égal à |1984-12-01|
+  définition cas5.simultanées égal à [
+    (régime_aligné de 20, 1, 1 040€, 1 220,73€);
+    (régime_aligné de 10, 2, 462€, 610,36€);
+    (régime_aligné de 8, 3, 370€, 488,29€)
+  ]
+  assertion cas5.servies = [1 220,73€; 593,41€; 474,72€]
+
+  définition fonctionnaire1.antérieures égal à []
+  définition fonctionnaire1.date_effet égal à |1984-12-01|
+  définition fonctionnaire1.simultanées égal à [
+    (régime_aligné de 10, 1, 520€, 610,36€);
+    (fonction_publique de 20, 2, 3 175€, 3 207,32€)
+  ]
+  assertion fonctionnaire1.servies = [610,36€; 3 207,32€]
+
+  définition fonctionnaire2.antérieures égal à []
+  définition fonctionnaire2.date_effet égal à |1984-12-01|
+  définition fonctionnaire2.simultanées égal à [
+    (régime_aligné de 10, 1, 520€, 610,36€);
+    (fonction_publique de 24, 2, 3 810€, 3 848,79€)
+  ]
+  assertion fonctionnaire2.servies = [520€; 3 848,79€]
+
+#[test]
+déclaration champ d'application LiquidationsSuccessives:
+  sncf champ d'application C.CumulDesMinimums
+  cnracl champ d'application C.CumulDesMinimums
+  ratp champ d'application C.CumulDesMinimums
+
+champ d'application LiquidationsSuccessives:
+  définition sncf.antérieures égal à [ (fonction_publique de 25, 1, 4 009,16€, 4 009,16€) ]
+  définition sncf.date_effet égal à |1984-12-01|
+  définition sncf.simultanées égal à [
+    (régime_aligné de 10, 2, 520€, 610,36€);
+    (régime_aligné de 3, 3, 165€, 183,10€)
+  ]
+  assertion sncf.servies = [520€; 165€]
+
+  définition cnracl.antérieures égal à [ (fonction_publique de 15, 1, 2 405,49€, 2 405,49€) ]
+  définition cnracl.date_effet égal à |1984-12-01|
+  définition cnracl.simultanées égal à [
+    (régime_aligné de 15, 2, 780€, 915,54€);
+    (régime_aligné de 10, 3, 520€, 610,36€)
+  ]
+  assertion cnracl.servies = [915,54€; 610,36€]
+
+  définition ratp.antérieures égal à [ (fonction_publique de 15, 1, 2 405,49€, 2 405,49€) ]
+  définition ratp.date_effet égal à |1984-12-01|
+  définition ratp.simultanées égal à [
+    (régime_aligné de 15, 2, 780€, 915,54€);
+    (régime_aligné de 12, 3, 625€, 732,43€)
+  ]
+  assertion ratp.servies = [890,92€; 712,74€]
+```
+
+## Après une première pension, plusieurs le même jour
+
+La circulaire ne chiffre pas ces cas : les attendus sont posés à la main sur ses montants.
+4 009,16 − 610,36 − 3 207,32 = 191,48 ; 2 288,87 − 305,18 − 1 220,73 = 762,96 ;
+(2 288,87 − 1 220,73) × 12 / 20 = 640,88, et × 8 / 20 = 427,256 ; 4 009,16 − 1 831,10 = 2 178,06.
+
+```catala
+#[test]
+déclaration champ d'application LiquidationsUltérieuresSimultanées:
+  favorable champ d'application C.CumulDesMinimums
+  longue champ d'application C.CumulDesMinimums
+  servie champ d'application C.CumulDesMinimums
+  seule champ d'application C.CumulDesMinimums
+  bornée champ d'application C.CumulDesMinimums
+
+champ d'application LiquidationsUltérieuresSimultanées:
+  définition favorable.antérieures égal à [ (régime_aligné de 10, 1, 610,36€, 610,36€) ]
+  définition favorable.date_effet égal à |1984-12-01|
+  définition favorable.simultanées égal à [
+    (régime_aligné de 5, 2, 150€, 305,18€);
+    (fonction_publique de 20, 3, 3 000€, 3 207,32€)
+  ]
+  assertion favorable.servies = [191,48€; 3 207,32€]
+
+  définition longue.antérieures égal à [ (régime_aligné de 5, 1, 305,18€, 305,18€) ]
+  définition longue.date_effet égal à |1984-12-01|
+  définition longue.simultanées égal à [
+    (régime_aligné de 20, 2, 1 040€, 1 220,73€);
+    (régime_aligné de 18, 3, 700€, 1 098,65€)
+  ]
+  assertion longue.servies = [1 220,73€; 762,96€]
+
+  définition servie.antérieures égal à [ (régime_aligné de 20, 1, 1 220,73€, 1 220,73€) ]
+  définition servie.date_effet égal à |1984-12-01|
+  définition servie.simultanées égal à [
+    (régime_aligné de 12, 2, 500€, 732,43€);
+    (régime_aligné de 8, 3, 300€, 488,29€)
+  ]
+  assertion servie.servies = [640,88€; 427,25€]
+
+  définition seule.antérieures égal à [ (régime_aligné de 30, 1, 1 831,10€, 1 831,10€) ]
+  définition seule.date_effet égal à |1984-12-01|
+  définition seule.simultanées égal à [ (fonction_publique de 20, 2, 1 500€, 3 207,32€) ]
+  assertion seule.servies = [2 178,06€]
+
+  définition bornée.antérieures égal à [ (régime_aligné de 30, 1, 1 831,10€, 1 831,10€) ]
+  définition bornée.date_effet égal à |1984-12-01|
+  définition bornée.simultanées égal à [
+    (régime_aligné de 5, 2, 150€, 305,18€);
+    (fonction_publique de 20, 3, 1 500€, 3 207,32€)
+  ]
+  assertion bornée.servies = [150€; 2 178,06€]
+```

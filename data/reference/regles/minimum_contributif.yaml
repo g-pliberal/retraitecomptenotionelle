@@ -1120,9 +1120,10 @@ code:
   javascript: >-
     moteur/js/regimes.js : MinimumContributif.valeurs,
     MinimumContributif.pensionMinimum, MinimumContributif.regle ;
-    moteur/js/droit/completer.js : completer, auPlafond, plancherDAvant1983,
-    complementDesAlignes, borneAvecLesDroitsDAvant1973, avpfRetenue, limitesDuCumul,
-    limiterLeCumul, complementMinimum ;
+    moteur/js/droit/completer.js : completer, auPlafond, avpfRetenue,
+    limitesDuCumul ;
+    moteur/js/droit/minimum.js : minimumContributif, complementAvant1983,
+    complementAvecAvant1973, limiterLeCumul, reduitAuPlafond, minimumRevise ;
     moteur/js/droit/compter.js : trimestresAvpf ;
     moteur/js/droit/departs.js : liquiderLesDeparts ;
     moteur/js/droit/liquider.js : liquiderChaqueRegime, regimesQuiBornentLeMinimum,
@@ -1135,13 +1136,13 @@ code:
     regimes/organic.yaml, regimes/rsi.yaml : pension_bornee_au_minimum_avec,
     pension_bornee_au_minimum_entier_avec
   tests: >-
-    tests/test_simulateur.py et tests/js/moteur.test.js : les exemples des circulaires
-    2005/30 et 2009/17 rejoués dans les deux moteurs ; tests/test_pension_minimum_avant_1983.py :
+    tests/js/minimum-catala.test.js : les exemples des circulaires 2005/30 et 2009/17, et les
+    résultats figés du calcul que le Catala a remplacé ; tests/test_catala.py : le fichier
+    compilé sort des sources du dépôt ; tests/test_pension_minimum_avant_1983.py :
     la pension minimum d'avant avril 1983, dans les deux moteurs, celle des artisans et des
     commerçants comprise ; tests/test_simulateur.py,
     test_les_annees_d_avant_1973_bornent_le_minimum_des_independants : la borne de D. 634-6
-    et du décret n° 73-937, de 1987 à 2022, dans les deux moteurs, et
-    test_sans_annees_d_avant_1973_la_borne_ne_joue_pas : sans elles, aucune ;
+    et du décret n° 73-937, de 1987 à 2022, dans les deux moteurs ;
     tests/test_plafond_du_minimum_contributif.py : ce que le plafond de L. 173-2 compte ;
     tests/js/cumul-des-minimums.test.js : la limite du cumul de 1984 à 2003, les dix
     exemples de la circulaire ministérielle n° 84/22 et des carrières entières ;
@@ -1149,12 +1150,12 @@ code:
     tests/test_cnav_baremes.py : les montants de décembre 2026 et de janvier 2027
   moteur: >-
     MinimumContributif lit les montants (valeurs, pension_minimum) et la règle de la
-    date d'effet (regle). EligibleMinimum porte ce que le minimum lit de chaque
+    date d'effet (regle). La règle elle-même est écrite en Catala, article par article,
+    dans catala/minimum_contributif/src/, et compilée dans minimum-compile.js, que
+    minimum.js seul appelle. liquiderChaqueRegime donne ce que le minimum lit de chaque
     pension : la durée tous régimes, ses trimestres cotisés, l'AVPF, les régimes avec
     lesquels il se borne, la borne au minimum entier (duree_tous_regimes,
-    cotisee_tous_regimes, avpf_du_regime, bornee_avec, bornee_au_minimum_entier) ; le
-    portage, sans la classe, en bâtit l'objet dans liquiderChaqueRegime. Le plancher
-    national est une fonction locale de completer (plancherNational, au portage). Les
+    cotisee_tous_regimes, avpf_du_regime, bornee_avec, bornee_au_minimum_entier). Les
     périodes de la CANCAVA, de l'ORGANIC et du RSI portent
     pension_bornee_au_minimum_avec (depuis 1990), celles de la CANCAVA et de l'ORGANIC
     pension_bornee_au_minimum_entier_avec (de 1983 à 1989).
@@ -1221,6 +1222,12 @@ historique:
   lieu de 11 994,06 €. Né en juin 1959, salarié à petit salaire depuis 1996, exploitant
   agricole et parent au foyer de 1998 à 2003, parti en juillet 2026 : 7 924,32 € par an au
   régime général, au lieu de 7 669,70 €.
+- >-
+  2026-12-28 — la règle s'écrit en Catala, sous chaque article (action 198), et remplace
+  le calcul du moteur, dont les résultats restent comme tests. Le complément se tronque
+  au centime comme à la Cnav ; la majoration de l'assuré handicapé n'est plus servie en
+  plus du minimum avant avril 2009 ; les trimestres ajoutés après soixante-cinq ans
+  comptent dans la durée du régime des polypensionnés.
 exemples:
 - cnav_2005_30_minimum_majore_monopensionne
 - sp_a15703_minimum_contributif_2026

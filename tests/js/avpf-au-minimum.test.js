@@ -61,7 +61,8 @@ function pensionDuGeneral(second, { naissance = 1959, fin = 2003 } = {}) {
     .find((pension) => pension.regime === "regime_general").montant;
 }
 
-const proche = (valeur, attendu) => assert.ok(Math.abs(valeur - attendu) <= 0.01,
+// La caisse tronque au centime le minimum et sa majoration, chacun de son côté : deux centimes.
+const proche = (valeur, attendu) => assert.ok(Math.abs(valeur - attendu) <= 0.02,
   `${valeur} au lieu de ${attendu}`);
 
 // Des 122 trimestres, 24 d'AVPF ; la durée de la génération 1959 est de 167.

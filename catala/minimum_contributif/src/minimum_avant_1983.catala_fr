@@ -1,0 +1,164 @@
+# Le minimum de pension d'avant le 1er avril 1983
+
+> Module Minimum_avant_1983
+
+> Usage de Minimum_contributif
+
+Le minimum contributif naît le 1er avril 1983. Avant lui, la pension liquidée au
+taux de soixante-cinq ans est portée à la « pension minimum de vieillesse », au
+montant de l'allocation aux vieux travailleurs salariés (AVTS), que l'appelant donne.
+Aucun texte lu ne limite alors le cumul de deux pensions portées à ce minimum.
+La rente des assurances sociales, celle des retraites ouvrières et paysannes et les
+majorations pour enfants et pour conjoint s'ajoutent au minimum (articles 70-5 et 70-7) :
+elles n'entrent pas dans la pension comparée, et ne sont pas calculées ici.
+N'est pas écrite : la fraction de minimum de la coordination de 1958 entre salariés et
+non-salariés (décret n° 58-436, article 4), abrogée au régime général le 30 juin 1974.
+
+```catala-metadata
+déclaration énumération Régime:
+  -- RégimeGénéral
+  -- SalariésAgricoles
+  ## Alignés sur le régime général pour leurs périodes d'après 1972.
+  -- ArtisansEtCommerçants
+
+déclaration champ d'application PensionMinimum:
+  entrée date_effet contenu date
+  entrée régime contenu Régime
+  ## Pension au taux de soixante-cinq ans : l'âge, l'inaptitude ou une catégorie assimilée.
+  entrée au_taux_de_65_ans contenu booléen
+  ## Au régime ; aux artisans et aux commerçants, d'après 1972 seulement.
+  entrée trimestres contenu entier
+  ## Pension substituée à une pension d'invalidité.
+  entrée ex_invalide contenu booléen
+  ## Montants annuels.
+  entrée minimum_entier contenu argent
+  entrée pension contenu argent
+
+  interne trimestres_du_minimum_entier contenu entier
+  interne réduit_en_soixantièmes condition
+
+  résultat part_du_minimum contenu décimal
+  résultat minimum_dû contenu argent
+  résultat complément contenu argent
+```
+
+## Ordonnance n° 45-2454 du 19 octobre 1945, articles 63 à 66 et 119
+
+« Les pensions prévues aux articles 63 et 65 sont, lorsque les titulaires desdites
+pensions atteignent l'âge de soixante-cinq ans, ou entre soixante et soixante-cinq ans
+lorsqu'ils sont reconnus inaptes au travail, portées à un taux égal à celui de la
+pension prévue à l'article 13 de l'ordonnance n° 45-170 du 2 février 1945 si elles sont
+d'un montant inférieur à cette pension » (article 119, loi n° 48-1306 du 23 août 1948,
+JORFTEXT000000684490). L'article 65 demande quinze ans d'assurance, soit soixante
+trimestres ; en dessous, l'article 66 sert une rente, que rien ne relève.
+
+```catala
+champ d'application PensionMinimum:
+  assertion date_effet < |1983-04-01|
+
+  étiquette quinze_ans
+  définition trimestres_du_minimum_entier égal à 60
+
+  étiquette tout_ou_rien
+  définition part_du_minimum égal à
+    si trimestres >= trimestres_du_minimum_entier alors 1,0 sinon 0,0
+
+  étiquette soixantièmes
+  exception tout_ou_rien
+  définition part_du_minimum
+    sous condition réduit_en_soixantièmes
+    conséquence égal à
+      Décimal.min de 1,0, (trimestres / trimestres_du_minimum_entier)
+```
+
+## La même ordonnance, article 118
+
+Les quinze ans d'assurance sont abaissés à dix pour une entrée en jouissance avant le
+1er janvier 1947, à onze en 1947 et 1948, douze en 1949 et 1950, treize en 1951 et 1952,
+quatorze en 1953 et 1954.
+
+```catala
+champ d'application PensionMinimum:
+  exception quinze_ans
+  définition trimestres_du_minimum_entier
+    sous condition date_effet < |1955-01-01|
+    conséquence égal à
+      si date_effet < |1947-01-01| alors 40
+      sinon si date_effet < |1949-01-01| alors 44
+      sinon si date_effet < |1951-01-01| alors 48
+      sinon si date_effet < |1953-01-01| alors 52
+      sinon 56
+```
+
+## Décret n° 75-109 du 24 février 1975, articles 8 et 20 | JORFTEXT000000305864
+
+« Seuls peuvent bénéficier de l'intégralité du minimum de base prévu à l'article L. 345
+du code de la sécurité sociale les titulaires d'une pension de vieillesse substituée à
+une pension d'invalidité et les titulaires de pensions correspondant à une durée
+d'assurance d'au moins quinze années (soit 60 trimestres) accomplies dans le régime
+général de la sécurité sociale. Lorsque cette durée est inférieure à quinze années, le
+minimum de base est réduit à autant de soixantièmes que l'assuré justifie de trimestres
+d'assurance. » Aux avantages « prenant effet postérieurement au 30 juin 1974 ». Le texte
+passe à l'article 70-5 du décret n° 45-0179 (LEGIARTI000006760665), puis 70-7
+(LEGIARTI000006760669). La pension substituée à une pension d'invalidité est tenue pour
+servie au minimum entier avant 1974 aussi : L. 341-15 en faisait déjà un plancher.
+
+```catala
+champ d'application PensionMinimum:
+  règle réduit_en_soixantièmes
+    sous condition
+      régime sous forme RégimeGénéral et date_effet >= |1974-07-01|
+    conséquence rempli
+
+  exception soixantièmes
+  définition part_du_minimum
+    sous condition ex_invalide
+    conséquence égal à 1,0
+```
+
+## Décret n° 50-1225, article 55-5, II, aux salariés agricoles | LEGIARTI000006774013
+
+Le même texte, pour une durée d'assurance « d'au moins quinze années (soit 60
+trimestres) accomplies dans le régime des assurances sociales agricoles ». La rédaction
+lue est celle du 30 juin 1976 ; le décret n° 76-404, qui l'aligne sur le régime général,
+vaut pour les pensions « prenant effet postérieurement au 30 juin 1976 » (article 11).
+Avant, le texte n'est pas lu : la règle de 1945 est présumée.
+
+```catala
+champ d'application PensionMinimum:
+  règle réduit_en_soixantièmes
+    sous condition
+      régime sous forme SalariésAgricoles et date_effet >= |1976-07-01|
+    conséquence rempli
+```
+
+## Décret n° 73-937, article 7, aux artisans et aux commerçants | LEGIARTI000006765827
+
+« Le minimum de base prévu à l'article L. 345 du Code de la sécurité sociale est
+attribué, au titre des périodes d'assurance postérieures au 31 décembre 1972, dans les
+conditions fixées par le II de l'article 70-2 du décret du 29 décembre 1945 susvisé. »
+La rédaction lue est du 5 mars 1976 ; elle est présumée depuis l'alignement de 1973.
+La limite du cumul avec l'avantage d'avant 1973 est au module Artisans_avant_1973.
+
+```catala
+champ d'application PensionMinimum:
+  règle réduit_en_soixantièmes
+    sous condition régime sous forme ArtisansEtCommerçants
+    conséquence rempli
+```
+
+## Le complément
+
+```catala
+champ d'application PensionMinimum:
+  définition minimum_dû égal à
+    Minimum_contributif.fraction de minimum_entier, part_du_minimum
+
+  étiquette taux_réduit
+  définition complément égal à 0€
+
+  exception taux_réduit
+  définition complément
+    sous condition au_taux_de_65_ans
+    conséquence égal à Argent.en_excès de minimum_dû, pension
+```

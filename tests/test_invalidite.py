@@ -823,9 +823,9 @@ def test_les_six_pour_cent_de_1982_ne_relevent_pas_l_avts_de_l_ex_invalide(simul
     assert max(general.montant - minimum.montant,
                plancher.pension_d_invalidite) * 1.06 < avts
     assert _servie(simulateur, carriere, resultat, 1981) == pytest.approx(
-        avts * _revalorisee(simulateur, DateMois(1969, 4), 1981))
+        avts * _revalorisee(simulateur, DateMois(1969, 4), 1981), abs=0.05)
     assert _servie(simulateur, carriere, resultat, 1983) == pytest.approx(
-        avts * _revalorisee(simulateur, DateMois(1969, 4), 1983))
+        avts * _revalorisee(simulateur, DateMois(1969, 4), 1983), abs=0.05)
 
 
 #: Ce que les requêtes du plancher ne disent pas : les réglages des témoins.

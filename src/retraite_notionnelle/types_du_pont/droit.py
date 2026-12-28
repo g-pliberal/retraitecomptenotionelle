@@ -1059,58 +1059,6 @@ class PrestationRafp:
 
 
 @dataclass(frozen=True)
-class EligibleMinimum:
-    """Régime de base susceptible d'être porté au minimum contributif.
-
-    Quatre grandeurs, et pas une seule, parce que le droit en demande quatre :
-    la pension à relever, les deux fractions de durée qui proratisent le
-    montant de base et sa majoration, la condition de taux plein qui ouvre le
-    droit, et le coefficient de surcote qu'il faut retirer avant de comparer
-    au plancher puis rendre après.
-    """
-
-    #: Indice de la pension dans :attr:`Pensions.regimes`.
-    indice: int
-    #: Durée d'assurance acquise dans le régime / durée requise, bornée à 1.
-    prorata_assurance: float
-    #: Durée COTISÉE acquise dans le régime / durée requise, bornée à 1.
-    prorata_cotise: float
-    #: La pension est-elle liquidée au taux plein dans ce régime ?
-    taux_plein: bool
-    #: Coefficient de surcote déjà incorporé au montant de la pension.
-    surcote: float = 1.0
-    #: Ce que le minimum d'une pension proratisée lit en plus (fiche
-    #: ``minimum_contributif_international``) : les durées d'assurance et
-    #: cotisée du régime, non bornées, sa durée maximum, qui proratise, et
-    #: la durée requise pour le taux plein.
-    duree_regime: int = 0
-    cotisee_regime: int = 0
-    proratisation: int = 0
-    requis: int = 0
-    #: La part du montant que le minimum ne relève pas : la fraction d'avant
-    #: 1998 des cultes, qui a ses propres majorations (:mod:`.cultes`).
-    hors_minimum: float = 0.0
-    #: Ce que le minimum d'un polypensionné lit depuis 2004 (fiche
-    #: ``minimum_contributif``) : la durée d'assurance et la durée cotisée
-    #: tous régimes de base, celles du régime comprises, sommées régime par
-    #: régime sans limite de quatre trimestres par an.
-    duree_tous_regimes: int = 0
-    cotisee_tous_regimes: int = 0
-    #: Les trimestres d'AVPF et d'AVA que le régime valide, chaque année dans la
-    #: place que ses propres trimestres cotisés laissent, et que la majoration
-    #: compte depuis septembre 2023 : au régime général seul, 0 ailleurs.
-    avpf_du_regime: int = 0
-    #: Les régimes dont la pension s'ajoute à celle-ci, et la durée à sa durée,
-    #: sous le minimum qui borne leur total : les droits d'avant 1973 des
-    #: artisans et des commerçants (D. 634-6), que nomme la période de chacun
-    #: des membres liquidés ensemble ; vide ailleurs.
-    bornee_avec: tuple[str, ...] = ()
-    #: La borne est-elle le minimum entier, et non le minimum au prorata de la
-    #: durée totale ? De 1983 à 1989 (décret n° 73-937, article 7).
-    bornee_au_minimum_entier: bool = False
-
-
-@dataclass(frozen=True)
 class PensionMajoree:
     """Ce que la pension majorée de référence ajoute à la pension de base des
     non-salariés agricoles, et ce qu'elle a lu (:func:`pension_majoree`)."""

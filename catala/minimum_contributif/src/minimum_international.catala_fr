@@ -1,0 +1,251 @@
+# Le minimum d'une pension calculée avec des périodes à l'étranger
+
+> Module Minimum_international
+
+> Usage de Minimum_contributif
+
+> Usage de Baremes
+
+Un règlement européen ou un accord de sécurité sociale fait calculer la pension en deux
+temps : une pension théorique, comme si toute la carrière avait été faite au régime
+général, puis sa part française. Le minimum suit les mêmes deux temps. La pension
+nationale, elle, garde le minimum du module Minimum_contributif sur les seules périodes
+françaises ; « les montants de la pension nationale et de la pension proratisée sont
+comparés et le montant le plus avantageux doit être servi » (circulaire Cnav 2005/36,
+§ 34 et 4423). Un accord qui ne prévoit qu'une liquidation séparée n'appelle pas ce
+module (même circulaire, § 45).
+
+```catala-metadata
+## Trimestres retenus sans superposition, quatre par an au plus (circulaire Cnav
+## 2005/36, § 23 et 41) ; l'assurance volontaire superposée à une période étrangère
+## compte pourtant au régime, non au total (§ 36).
+déclaration structure Carrière:
+  ## La majoration de l'article L. 351-6, après l'âge du taux plein, comprise.
+  donnée au_régime contenu entier
+  donnée cotisés_au_régime contenu entier
+  ## Tous régimes et tous États que vise l'accord.
+  donnée totale contenu entier
+  donnée totale_cotisée contenu entier
+  ## Assurance vieillesse des parents au foyer et des aidants, non comprise ci-dessus :
+  ## toute celle du régime général, puis celle qui tient, avec les trimestres cotisés de
+  ## tous les régimes, dans quatre par an.
+  donnée parents_et_aidants_au_régime contenu entier
+  donnée parents_et_aidants contenu entier
+  ## Périodes d'un autre État de moins d'un an, qui n'y ouvrent aucune pension.
+  donnée étrangères_négligées contenu entier
+
+déclaration champ d'application MinimumProratisé:
+  entrée date_effet contenu date
+  entrée carrière contenu Carrière
+  ## Durée du taux plein, puis d'une pension entière.
+  entrée durée_requise contenu entier
+  entrée durée_maximale contenu entier
+  ## Le règlement européen, ou un accord qui « prévoi[t] la proratisation en fonction
+  ## de la durée maximale » (circulaire Cnav 2005/36, § 4422).
+  entrée total_ramené_à_la_durée_maximale contenu booléen
+  entrée montants contenu Baremes.MontantsDuMinimum
+
+  interne durée_totale contenu entier
+  interne cotisés_au_régime contenu entier
+  interne totale_cotisée contenu entier
+  interne dépasse_la_durée_requise condition
+  interne durée_du_prorata contenu entier
+  interne total_du_prorata contenu entier
+
+  résultat majoration_ouverte condition
+  résultat théorique contenu décimal
+  résultat majoration_théorique contenu décimal
+  résultat part_du_régime contenu décimal
+  résultat part_de_la_majoration contenu décimal
+  ## Montants annuels : de la pension théorique, puis de la pension proratisée.
+  résultat minimum_théorique contenu argent
+  résultat minimum_proratisé contenu argent
+```
+
+## Le minimum théorique | circulaires Cnav 2004/8, § 4223, et 2005/36, § 321
+
+« Le montant du minimum contributif est entier lorsque la durée totale d'assurance
+accomplie dans l'ensemble des régimes, telle qu'elle résulte de la totalisation, est
+égale ou supérieure à la "durée de proratisation" » ; sinon il « est réduit par
+application du rapport entre la durée totale d'assurance validée et la "durée de
+proratisation" ». De même avant 2004 : « La retraite théorique est comparée au minimum
+entier, ou réduit compte tenu de la durée d'assurance de la retraite théorique, par
+rapport à la durée d'assurance maximum » (Cnav, « Anciens règlements » ; circulaire
+ministérielle du 13 juillet 1993, II B 2 a).
+
+```catala
+champ d'application MinimumProratisé:
+  assertion date_effet >= |1983-04-01|
+
+  définition durée_totale égal à
+    Entier.max de carrière.totale, carrière.au_régime
+
+  définition théorique égal à
+    Décimal.min de 1,0, (durée_totale / durée_maximale)
+```
+
+## La part du régime | circulaires Cnav 2004/8, § 423, et 2005/36, § 33
+
+Au-delà de la durée requise, la « limite de déclenchement » de 2004, « le minimum
+contributif entier et la majoration entière sont réduits au prorata du nombre de
+trimestres d'assurance au régime général sur la durée totale d'assurance » (§ 331). En
+deçà, ce prorata se mesure « par rapport à la durée totale d'assurance éventuellement
+ramenée à la "durée de proratisation" » (§ 333). Avant 2004, la durée totale est
+ramenée à la durée maximale quand l'accord le veut ; sinon elle ne l'est pas (circulaire
+Cnav 2004/8, § 412).
+
+L'exposé actuel de la Cnav sur le minimum communautaire écrit pour le minimum « durée
+totale d'assurance non limitée » même en deçà de la durée requise. Ce module suit la
+circulaire 2005/36, qu'il cite et dont l'exemple chiffré tranche : 135/154 (§ 3332).
+
+La majoration de l'article L. 351-6 compte dans la durée du régime, non dans celle de tous
+les régimes (circulaire Cnav 2005/30, annexe). Quand elle porte la première au-dessus de la
+seconde, la durée totale est prise égale à la première, comme pour la pension elle-même :
+les circulaires ne traitent pas ce cas.
+
+La durée au régime général n'y est pas ramenée à la durée maximale : c'est le « nombre
+réel de trimestres », 160 sur 201 quand la pension s'arrête à 152 (circulaire Cnav
+2004/8, § 3251).
+
+Une période étrangère de moins d'un an « doit être prise en compte pour le calcul de la
+pension globale théorique mais négligée pour déterminer le prorata temporis » (§ 35).
+
+```catala
+champ d'application MinimumProratisé:
+  règle dépasse_la_durée_requise
+    sous condition
+      date_effet >= |2004-01-01| et durée_totale > durée_requise
+    conséquence rempli
+
+  définition total_du_prorata égal à
+    durée_totale - carrière.étrangères_négligées
+
+  étiquette durée_ramenée
+  définition durée_du_prorata égal à
+    Entier.min de total_du_prorata, durée_maximale
+
+  exception durée_ramenée
+  définition durée_du_prorata
+    sous condition
+      dépasse_la_durée_requise
+      ou non total_ramené_à_la_durée_maximale
+    conséquence égal à total_du_prorata
+
+  définition part_du_régime égal à
+    Décimal.min de 1,0, (carrière.au_régime / durée_du_prorata)
+```
+
+## La majoration des périodes cotisées | circulaire Cnav 2005/36, § 322 et 33
+
+« Sont prises en compte au titre de la durée cotisée les périodes d'assurance, d'emploi,
+de résidence validées et communiquées par les autres États. » La majoration théorique
+est entière si la durée totale cotisée atteint la durée maximale, réduite sinon au
+rapport des deux (§ 3221 et 3222). Elle demande cent vingt trimestres cotisés depuis le
+1er avril 2009, « les périodes validées par un État membre » comprises (Cnav, « Minimum
+de la retraite communautaire »).
+
+Proratisée, elle suit la part du régime ; sauf quand la durée totale ne passe pas la
+durée requise et que la durée cotisée atteint la durée maximale : elle se rapporte alors
+aux trimestres cotisés du régime, 134/154 dans l'exemple du § 3332.
+
+```catala
+champ d'application MinimumProratisé:
+  étiquette ouverte_depuis_2004
+  règle majoration_ouverte
+    sous condition date_effet >= |2004-01-01|
+    conséquence rempli
+
+  exception ouverte_depuis_2004
+  règle majoration_ouverte
+    sous condition
+      date_effet >= |2009-04-01| et totale_cotisée < 120
+    conséquence non rempli
+
+  étiquette fermée
+  définition majoration_théorique égal à 0,0
+
+  exception fermée
+  définition majoration_théorique
+    sous condition majoration_ouverte
+    conséquence égal à
+      Décimal.min de 1,0, (totale_cotisée / durée_maximale)
+
+  étiquette comme_le_minimum
+  définition part_de_la_majoration égal à majoration_théorique * part_du_régime
+
+  exception comme_le_minimum
+  définition part_de_la_majoration
+    sous condition
+      majoration_ouverte
+      et total_ramené_à_la_durée_maximale
+      et non dépasse_la_durée_requise
+      et totale_cotisée >= durée_maximale
+    conséquence égal à
+      Décimal.min de 1,0, (cotisés_au_régime / durée_maximale)
+```
+
+### Article L. 351-10, depuis le 1er septembre 2023 | LEGIARTI000048697787
+
+La majoration compte aussi, « dans la limite d'un plafond fixé par décret, des périodes
+validées en application des articles L. 381-1 et L. 381-2 » : vingt-quatre trimestres
+(D. 351-2-2, LEGIARTI000053198185). Aucune circulaire lue ne le dit de la pension
+proratisée ; la loi ne l'en écarte pas.
+
+```catala
+champ d'application MinimumProratisé:
+  étiquette cotisés_seuls
+  définition cotisés_au_régime égal à carrière.cotisés_au_régime
+
+  étiquette cotisés_seuls_tous
+  définition totale_cotisée égal à carrière.totale_cotisée
+
+  exception cotisés_seuls
+  définition cotisés_au_régime
+    sous condition date_effet >= |2023-09-01|
+    conséquence égal à
+      carrière.cotisés_au_régime
+      + (Entier.min de 24, carrière.parents_et_aidants_au_régime)
+
+  exception cotisés_seuls_tous
+  définition totale_cotisée
+    sous condition date_effet >= |2023-09-01|
+    conséquence égal à
+      carrière.totale_cotisée + (Entier.min de 24, carrière.parents_et_aidants)
+```
+
+## Les montants
+
+```catala
+champ d'application MinimumProratisé:
+  étiquette deux_parts_théoriques
+  définition minimum_théorique égal à
+    (Minimum_contributif.fraction de montants.non_majoré, théorique)
+    + (Minimum_contributif.fraction de
+        (montants.majoré - montants.non_majoré), majoration_théorique)
+
+  étiquette deux_parts
+  définition minimum_proratisé égal à
+    (Minimum_contributif.fraction de
+      montants.non_majoré, (théorique * part_du_régime))
+    + (Minimum_contributif.fraction de
+        (montants.majoré - montants.non_majoré), part_de_la_majoration)
+```
+
+### Du 1er janvier 2004 au 30 juin 2005 | circulaire Cnav 2004/8, § 42
+
+Le montant majoré vaut pour tous, dans les exemples du § 424 comme en droit interne.
+
+```catala
+champ d'application MinimumProratisé:
+  exception deux_parts_théoriques
+  définition minimum_théorique
+    sous condition date_effet >= |2004-01-01| et date_effet < |2005-07-01|
+    conséquence égal à Minimum_contributif.fraction de montants.majoré, théorique
+
+  exception deux_parts
+  définition minimum_proratisé
+    sous condition date_effet >= |2004-01-01| et date_effet < |2005-07-01|
+    conséquence égal à
+      Minimum_contributif.fraction de
+        montants.majoré, (théorique * part_du_régime)
+```

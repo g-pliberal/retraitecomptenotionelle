@@ -3176,9 +3176,9 @@ TABLES_DES_REGLES: dict[str, frozenset[str]] = {
 #: portage leur donne (:data:`CLASSES_EN_CHAMEAU`) : un éligible au minimum
 #: contributif, que ``droit/completer.js`` lit en chameau ; une pension de
 #: régime, que le portage écrit et lit sous les noms du Python.
-TYPES_DE_LA_FACADE = frozenset({"AvantageApplique", "EligibleMinimum", "EligibleAgricole",
+TYPES_DE_LA_FACADE = frozenset({"AvantageApplique", "EligibleAgricole",
                                 "PensionRegime"})
-CLASSES_EN_CHAMEAU |= {"EligibleMinimum", "DureesDesCultes", "PensionMajoree",
+CLASSES_EN_CHAMEAU |= {"DureesDesCultes", "PensionMajoree",
                        "RevenuDesPoints", "Progressive"}
 
 
@@ -3213,15 +3213,13 @@ REGLES_DE_LA_FACADE: dict[str, tuple[str, ...]] = {
     "compter": ("arrondir_les_services", "bonification_ouverte", "droit_regime_special",
                 "majoration_pour_enfants", "services_a_temps_partiel"),
     # Les deux fractions de la pension des cultes : la durée de chacune, sur
-    # les durées du relevé, et la part de l'écart du V du décret n° 2006-1325.
-    "cultes": ("durees", "part_de_l_ecart"),
-    "completer": ("_seuil_a_la_date", "_taux_majoration_enfants", "avpf_retenue", "borne_avec_les_droits_d_avant_1973", "coefficient_du_versement",
-                  "complement_minimum",
+    # les durées du relevé.
+    "cultes": ("durees",),
+    "completer": ("_seuil_a_la_date", "_taux_majoration_enfants", "avpf_retenue", "coefficient_du_versement",
                   "fins_de_charge",
-                  "majoration_ouverte", "majoration_retraite_proportionnelle",
+                  "majoration_retraite_proportionnelle",
                   "majoration_sous_le_traitement",
-                  "pension_majoree", "plancher_du_regime", "points_rco_de_chef",
-                  "selon_la_regle"),
+                  "pension_majoree", "points_rco_de_chef"),
     # La part du salaire brut que la CSG retient, et le premier jour d'un
     # mois, que le cumul emploi-retraite écrit à son journal.
     "cumul": ("assiette_csg", "jour"),

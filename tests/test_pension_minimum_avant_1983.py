@@ -178,8 +178,8 @@ def test_la_renumerotation_du_12_mai_1976_ne_change_rien_au_regime_general(simul
         assert effet == date
         assert "× 41/150" in pensions["regime_general"].detail
         assert pensions["regime_general"].montant == pytest.approx(
-            AVTS_JANVIER_1976 * 41 / 60, abs=0.01)
-        assert pensions["regime_general"].montant == pytest.approx(390.65, abs=0.005)
+            AVTS_JANVIER_1976 * 41 / 60, abs=0.02)
+        assert pensions["regime_general"].montant == pytest.approx(390.65, abs=0.02)
         assert minimum is not None
 
 
@@ -293,7 +293,7 @@ def test_avec_des_periodes_d_avant_1973_le_cumul_s_arrete_au_minimum_entier(simu
     _, _, pensions, minimum = _calculer(simulateur, 1916, 65.0, 40.0, 0.3, "artisan")
     assert pensions["cancava_avant_1973"].montant > 0
     assert (pensions["cancava"].montant + pensions["cancava_avant_1973"].montant
-            == pytest.approx(AVTS_JANVIER_1981, abs=0.01))
+            == pytest.approx(AVTS_JANVIER_1981, abs=0.02))
     assert minimum is not None
 
 

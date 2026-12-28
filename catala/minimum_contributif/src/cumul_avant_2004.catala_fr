@@ -1,0 +1,161 @@
+# Le cumul des minimums de plusieurs régimes, du 1er décembre 1984 au 31 décembre 2003
+
+> Module Cumul_avant_2004
+
+> Usage de Minimum_contributif
+
+```catala-metadata
+## Une pension portée au minimum de son régime. Un régime sans minimum, ou dont la
+## pension calculée dépasse le minimum, « n'entre à aucun titre » dans la limite de
+## cumul (circulaire ministérielle n° 84/22, § 11) : il ne figure pas dans la liste.
+déclaration structure PensionAuMinimum:
+  donnée durée contenu entier
+  ## Rang d'affiliation : le plus grand est le dernier régime.
+  donnée rang contenu entier
+  donnée calculée contenu argent
+  ## Le minimum du régime pour une carrière entière, puis pour la durée de l'assuré.
+  donnée minimum_entier contenu argent
+  donnée portée_au_minimum contenu argent
+
+déclaration champ d'application CumulDesMinimums:
+  ## Ces règles valent du 1er décembre 1984 au 31 décembre 2003.
+  entrée date_effet contenu date
+  ## Pensions prenant effet le même jour.
+  entrée simultanées contenu liste de PensionAuMinimum
+  ## Pensions portées au minimum et déjà servies.
+  entrée antérieures contenu liste de PensionAuMinimum
+
+  interne limite contenu argent
+  interne total contenu argent
+  interne déjà_servi contenu argent
+  interne favorables contenu liste de PensionAuMinimum
+  interne principale contenu optionnel de PensionAuMinimum
+  interne autres contenu liste de PensionAuMinimum
+  ## Ce que sert la pension principale, si elle prend effet ce jour-là.
+  interne part_principale contenu argent
+  interne à_répartir contenu argent
+  interne durée_des_autres contenu entier
+
+  résultat servies contenu liste de argent
+```
+
+## Article L. 173-2 | LEGIARTI000006740908
+
+« Le bénéficiaire de pensions personnelles de retraite attribuées au titre de
+plusieurs régimes de base et portées au montant minimum prévu éventuellement par
+chacun de ces régimes ne peut percevoir, du fait du cumul de telles pensions, une
+somme supérieure au montant de la pension minimale la plus élevée susceptible
+d'être servie dans le régime le plus favorable. »
+
+## Article R. 173-7 | LEGIARTI000006747874
+
+« Le régime le plus favorable […] est celui qui garantit le montant minimum de
+pension non proratisé le plus élevé. »
+
+```catala
+champ d'application CumulDesMinimums:
+  assertion date_effet >= |1984-12-01| et date_effet < |2004-01-01|
+
+  définition limite égal à
+    maximum de (transforme chaque p parmi (simultanées ++ antérieures) en p.minimum_entier)
+      ou si liste vide alors 0€
+
+  définition total égal à
+    Argent.somme de
+      (transforme chaque p parmi (simultanées ++ antérieures) en p.portée_au_minimum)
+```
+
+## Articles R. 173-11 et R. 173-12 | LEGIARTI000006747879
+
+« […] seule la pension due par le régime le plus favorable […] est portée au
+minimum garanti par ce régime […]. En cas de pluralité de régimes considérés
+comme plus favorables […], le régime qui verse la pension portée au minimum est
+celui auquel l'intéressé a été affilié le plus longtemps ou, en cas de durée égale
+d'affiliation, celui dont il a relevé en dernier lieu. »
+
+## Article R. 173-14 | LEGIARTI000006747881
+
+« Lors des liquidations ultérieures de pension, chacun des régimes attribue
+éventuellement, au titre du minimum de pension, un complément à la pension calculée
+[…], dans les limites du montant le plus favorable […]. Dans le cas où plusieurs
+liquidations ultérieures ont la même date d'effet, les dispositions des articles
+R. 173-11 et R. 173-12 sont applicables. »
+
+La pension principale se cherche donc parmi toutes les pensions portées au minimum,
+celles qui sont déjà servies comprises : dans les trois exemples de la circulaire
+(§ 222), la SNCF, la CNRACL et la RATP, servies les premières, tiennent ce rôle.
+Quand la principale prend effet après une autre, elle sert son minimum dans la limite.
+
+```catala
+champ d'application CumulDesMinimums:
+  définition déjà_servi égal à
+    Argent.somme de (transforme chaque p parmi antérieures en p.portée_au_minimum)
+
+  définition favorables égal à
+    liste de p parmi (simultanées ++ antérieures) tel que p.minimum_entier = limite
+
+  définition principale égal à
+    si nombre de favorables = 0 alors Absent
+    sinon
+      Présent contenu
+        (contenu de p parmi favorables
+          tel que p.durée * 1000 + p.rang est maximum)
+
+  définition autres égal à
+    liste de p parmi simultanées tel que principale != Présent contenu p
+
+  définition part_principale égal à
+    selon principale sous forme
+    -- Absent : 0€
+    -- Présent contenu tête :
+      si existe p parmi simultanées tel que p = tête alors
+        Argent.max de
+          tête.calculée,
+          (Argent.min de
+            tête.portée_au_minimum,
+            (Argent.en_excès de limite, déjà_servi))
+      sinon 0€
+```
+
+« Si le montant de la pension ainsi versée par le régime le plus favorable est
+inférieur au montant du minimum […], la ou les autres pensions […] sont majorées
+jusqu'à concurrence dudit montant, chacun des régimes versant un complément
+proportionnel à la durée d'assurance ou d'affiliation de l'intéressé ; toutefois,
+ce complément ne peut porter la pension due par chaque régime à un montant
+supérieur à celui qui résulterait de l'application des règles relatives au minimum
+de pension propres à ce régime. »
+
+« La pension calculée ne peut faire l'objet d'aucun écrêtement » (circulaire
+ministérielle n° 84/22, § 212). Ses exemples répartissent entre les régimes la
+somme que laisse le régime principal, et non le seul complément.
+
+Une pension calculée qui dépasse sa part « ne peut faire l'objet d'aucun écrêtement »
+(circulaire n° 84/22, § 13) ; les parts des autres n'en sont pas réduites, et le total
+peut alors passer la limite. C'est une lecture : le texte fixe des parts proportionnelles
+aux durées, sans dire qui supporte ce dépassement.
+
+```catala
+champ d'application CumulDesMinimums:
+  définition à_répartir égal à
+    Argent.en_excès de limite, (déjà_servi + part_principale)
+
+  définition durée_des_autres égal à
+    Entier.somme de (transforme chaque p parmi autres en p.durée)
+
+  étiquette sous_la_limite
+  définition servies égal à
+    transforme chaque p parmi simultanées en p.portée_au_minimum
+
+  exception sous_la_limite
+  définition servies
+    sous condition total > limite
+    conséquence égal à
+      transforme chaque p parmi simultanées en
+        si principale = Présent contenu p alors part_principale
+        sinon
+          Argent.max de
+            p.calculée,
+            (Argent.min de
+              p.portée_au_minimum,
+              (Minimum_contributif.fraction de à_répartir, (p.durée / durée_des_autres)))
+```

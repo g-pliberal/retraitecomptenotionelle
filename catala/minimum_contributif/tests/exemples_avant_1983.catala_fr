@@ -1,0 +1,149 @@
+# La pension minimum d'avant le 1er avril 1983
+
+> Usage de Minimum_avant_1983 en tant que Avant1983
+
+Le montant entier est celui de l'allocation aux vieux travailleurs salariés : 3 500 F
+par an au 1er avril 1975, soit 533,57 €. Les attendus sont posés à la main.
+
+```catala
+#[test]
+déclaration champ d'application AvantAvril1983:
+  c1 champ d'application Avant1983.PensionMinimum
+  c2 champ d'application Avant1983.PensionMinimum
+  c3 champ d'application Avant1983.PensionMinimum
+  c4 champ d'application Avant1983.PensionMinimum
+  c5 champ d'application Avant1983.PensionMinimum
+  c6 champ d'application Avant1983.PensionMinimum
+  c7 champ d'application Avant1983.PensionMinimum
+  c8 champ d'application Avant1983.PensionMinimum
+  c9 champ d'application Avant1983.PensionMinimum
+  c10 champ d'application Avant1983.PensionMinimum
+  c11 champ d'application Avant1983.PensionMinimum
+  c12 champ d'application Avant1983.PensionMinimum
+
+champ d'application AvantAvril1983:
+  # Quinze ans ouvrent le minimum entier
+  définition c1.date_effet égal à |1975-10-01|
+  définition c1.régime égal à Avant1983.Régime.RégimeGénéral
+  définition c1.trimestres égal à 60
+  définition c1.pension égal à 100,00€
+  définition c1.au_taux_de_65_ans égal à vrai
+  définition c1.ex_invalide égal à faux
+  définition c1.minimum_entier égal à 533,57€
+  assertion c1.minimum_dû = 533,57€
+  assertion c1.complément = 433,57€
+
+  # Quarante trimestres sur soixante : 533,57 × 40/60 = 355,71 (décret n° 75-109)
+  définition c2.date_effet égal à |1975-10-01|
+  définition c2.régime égal à Avant1983.Régime.RégimeGénéral
+  définition c2.trimestres égal à 40
+  définition c2.pension égal à 100,00€
+  définition c2.au_taux_de_65_ans égal à vrai
+  définition c2.ex_invalide égal à faux
+  définition c2.minimum_entier égal à 533,57€
+  assertion c2.minimum_dû = 355,71€
+  assertion c2.complément = 255,71€
+
+  # Avant le 1er juillet 1974, rien sous quinze ans
+  définition c3.date_effet égal à |1974-06-30|
+  définition c3.régime égal à Avant1983.Régime.RégimeGénéral
+  définition c3.trimestres égal à 59
+  définition c3.pension égal à 100,00€
+  définition c3.au_taux_de_65_ans égal à vrai
+  définition c3.ex_invalide égal à faux
+  définition c3.minimum_entier égal à 533,57€
+  assertion c3.complément = 0,00€
+
+  # La veille et le jour même de la réforme
+  définition c4.date_effet égal à |1974-07-01|
+  définition c4.régime égal à Avant1983.Régime.RégimeGénéral
+  définition c4.trimestres égal à 59
+  définition c4.pension égal à 100,00€
+  définition c4.au_taux_de_65_ans égal à vrai
+  définition c4.ex_invalide égal à faux
+  définition c4.minimum_entier égal à 533,57€
+  assertion c4.minimum_dû = 524,67€
+
+  # Les salariés agricoles attendent le 1er juillet 1976
+  définition c5.date_effet égal à |1976-06-01|
+  définition c5.régime égal à Avant1983.Régime.SalariésAgricoles
+  définition c5.trimestres égal à 40
+  définition c5.pension égal à 100,00€
+  définition c5.au_taux_de_65_ans égal à vrai
+  définition c5.ex_invalide égal à faux
+  définition c5.minimum_entier égal à 533,57€
+  assertion c5.complément = 0,00€
+
+  # et l'ont ensuite
+  définition c6.date_effet égal à |1976-07-01|
+  définition c6.régime égal à Avant1983.Régime.SalariésAgricoles
+  définition c6.trimestres égal à 40
+  définition c6.pension égal à 100,00€
+  définition c6.au_taux_de_65_ans égal à vrai
+  définition c6.ex_invalide égal à faux
+  définition c6.minimum_entier égal à 533,57€
+  assertion c6.complément = 255,71€
+
+  # L'ex-invalide a le minimum entier
+  définition c7.date_effet égal à |1978-04-01|
+  définition c7.régime égal à Avant1983.Régime.RégimeGénéral
+  définition c7.trimestres égal à 20
+  définition c7.pension égal à 100,00€
+  définition c7.au_taux_de_65_ans égal à vrai
+  définition c7.ex_invalide égal à vrai
+  définition c7.minimum_entier égal à 533,57€
+  assertion c7.minimum_dû = 533,57€
+
+  # La pension abattue d'avant soixante-cinq ans n'y a pas droit
+  définition c8.date_effet égal à |1978-04-01|
+  définition c8.régime égal à Avant1983.Régime.RégimeGénéral
+  définition c8.trimestres égal à 60
+  définition c8.pension égal à 100,00€
+  définition c8.au_taux_de_65_ans égal à faux
+  définition c8.ex_invalide égal à faux
+  définition c8.minimum_entier égal à 533,57€
+  assertion c8.complément = 0,00€
+
+  # De 1949 à 1950, douze ans suffisent
+  définition c9.date_effet égal à |1950-04-01|
+  définition c9.régime égal à Avant1983.Régime.RégimeGénéral
+  définition c9.trimestres égal à 48
+  définition c9.pension égal à 100,00€
+  définition c9.au_taux_de_65_ans égal à vrai
+  définition c9.ex_invalide égal à faux
+  définition c9.minimum_entier égal à 533,57€
+  assertion c9.minimum_dû = 533,57€
+
+  # onze ne suffisent pas
+  définition c10.date_effet égal à |1950-04-01|
+  définition c10.régime égal à Avant1983.Régime.RégimeGénéral
+  définition c10.trimestres égal à 44
+  définition c10.pension égal à 100,00€
+  définition c10.au_taux_de_65_ans égal à vrai
+  définition c10.ex_invalide égal à faux
+  définition c10.minimum_entier égal à 533,57€
+  assertion c10.complément = 0,00€
+
+  # Artisans et commerçants, en soixantièmes de leurs trimestres d'après 1972
+  définition c11.date_effet égal à |1975-10-01|
+  définition c11.régime égal à Avant1983.Régime.ArtisansEtCommerçants
+  définition c11.trimestres égal à 11
+  définition c11.pension égal à 50,00€
+  définition c11.au_taux_de_65_ans égal à vrai
+  définition c11.ex_invalide égal à faux
+  définition c11.minimum_entier égal à 533,57€
+  assertion c11.minimum_dû = 97,82€
+  assertion c11.complément = 47,82€
+
+  # Une pension au-dessus du minimum n'y gagne rien
+  définition c12.date_effet égal à |1980-04-01|
+  définition c12.régime égal à Avant1983.Régime.RégimeGénéral
+  définition c12.trimestres égal à 60
+  définition c12.pension égal à 600,00€
+  définition c12.au_taux_de_65_ans égal à vrai
+  définition c12.ex_invalide égal à faux
+  définition c12.minimum_entier égal à 533,57€
+  assertion c12.complément = 0,00€
+
+```
+

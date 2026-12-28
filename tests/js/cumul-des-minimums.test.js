@@ -21,7 +21,7 @@ import { fileURLToPath } from "node:url";
 
 import { Carriere } from "../../moteur/js/carriere.js";
 import { PARAMETRES_DEFAUT } from "../../moteur/js/config.js";
-import { limiterLeCumul } from "../../moteur/js/droit/completer.js";
+import { limiterLeCumul } from "../../moteur/js/droit/minimum.js";
 import { DonneesMacro } from "../../moteur/js/macro.js";
 import { Simulateur } from "../../moteur/js/simulateur.js";
 
@@ -30,7 +30,8 @@ const paquet = JSON.parse(readFileSync(join(RACINE, "moteur", "donnees.json"), "
 const macro = new DonneesMacro(paquet);
 const moteur = new Simulateur(paquet, { ...PARAMETRES_DEFAUT }).scenarioActuel;
 
-const proche = (valeur, attendu, message, tolerance = 0.01) =>
+// La caisse tronque au centime le minimum et sa majoration, chacun de son côté : deux centimes.
+const proche = (valeur, attendu, message, tolerance = 0.02) =>
   assert.ok(Math.abs(valeur - attendu) <= tolerance + 1e-9,
     `${message} : ${valeur} au lieu de ${attendu}`);
 
@@ -110,7 +111,7 @@ for (const [source, exemples] of [["circulaire n° 84/22", EXEMPLES],
     test(`${source}, ${nom}`, () => {
       const dujour = pensions.map(([entier, duree, calculee, portee], indice) => (
         { indice, duree, calculee, complement: portee - calculee, entier }));
-      const limites = limiterLeCumul([...servies.map(([entier, duree, montant]) => (
+      const limites = limiterLeCumul([1984, 12], [...servies.map(([entier, duree, montant]) => (
         { servie: true, duree, calculee: montant, complement: 0, entier })), ...dujour]);
       dujour.forEach(({ indice, calculee, complement }) => proche(
         calculee + (limites.get(indice) ?? complement), attendues[indice],
@@ -123,7 +124,7 @@ test("à durée égale, le dernier régime sert son minimum entier (R. 173-11, 1
   // Vingt ans dans chacun : 1 220,73 F au second, 2 288,87 − 1 220,73 au premier.
   const dujour = [0, 1].map((indice) => (
     { indice, duree: 20, calculee: 1000, complement: 220.73, entier: GENERAL }));
-  const limites = limiterLeCumul(dujour);
+  const limites = limiterLeCumul([1984, 12], dujour);
   assert.equal(limites.has(1), false);
   proche(1000 + limites.get(0), 1068.14, "le premier régime");
 });
@@ -140,7 +141,7 @@ test("à durée égale, une pension déjà servie passe première si son régime
     [[servie, autre, court], [1068.14, 300]],
     [[autre, servie, court], [1000, 305.18]],
   ]) {
-    const limites = limiterLeCumul(ordre);
+    const limites = limiterLeCumul([1984, 12], ordre);
     [autre, court].forEach(({ indice, calculee }) => proche(
       calculee + limites.get(indice), attendues[indice], `pension ${indice + 1}`));
   }

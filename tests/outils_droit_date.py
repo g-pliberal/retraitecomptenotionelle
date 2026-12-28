@@ -46,6 +46,11 @@ MOTEUR = RACINE / "moteur" / "js"
 #: Le site : ses pages, son gabarit, son routeur, ses adresses.
 SITE = ("pages.js", "gabarit.js", "routeur.js", "adresses.js")
 
+#: Ce que le compilateur de Catala écrit : ses chiffres sont ceux de
+#: `catala/minimum_contributif/src/`, où chacun suit l'article qui le porte, et
+#: ses montants viennent des fiches ; le reste est du code du compilateur.
+COMPILES = ("minimum-compile.js",)
+
 #: Les renvois qui gardent une valeur de repli, et le champ qui la porte
 #: (``data/reference/regimes/_schema.yaml`` : « la valeur ci-dessus ne servant
 #: que de repli »).
@@ -206,7 +211,8 @@ def chiffres_d_une_source(source: str) -> dict[str, int]:
 
 
 def fichiers_du_moteur(dossier: Path = MOTEUR) -> list[Path]:
-    return sorted(chemin for chemin in dossier.rglob("*.js") if chemin.name not in SITE)
+    return sorted(chemin for chemin in dossier.rglob("*.js")
+                  if chemin.name not in SITE + COMPILES)
 
 
 def constantes_datees(dossier: Path = MOTEUR) -> dict[str, int]:

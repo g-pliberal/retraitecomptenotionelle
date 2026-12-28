@@ -1,0 +1,71 @@
+# La révision du minimum quand une autre pension change
+
+> Module Revision
+
+> Usage de Minimum_contributif
+
+```catala-metadata
+déclaration champ d'application RévisionDuMinimum:
+  ## Montants mensuels, à la date de la révision.
+  ## Pension portant le minimum, sans lui ni la surcote.
+  entrée pension contenu argent
+  ## Ce que le minimum lui ajouterait sans plafond, revalorisé depuis l'attribution.
+  entrée complément_avant_plafond contenu argent
+  ## Le dixième de la majoration pour trois enfants, ou zéro ; entre plusieurs régimes, sa
+  ## moyenne au prorata de leurs minimums.
+  entrée taux_majoration_enfants contenu décimal
+  ## Les autres pensions, minimums compris, sans les surcotes de l'article R. 173-7.
+  entrée autres_pensions contenu argent
+  entrée compléments_des_autres_régimes contenu argent
+  ## Le plafond du jour où le minimum a été attribué, et sa revalorisation depuis.
+  entrée plafond_à_l_attribution contenu argent
+  entrée coefficient_de_revalorisation contenu décimal
+
+  interne plafond contenu argent
+  résultat dépassement contenu argent
+  résultat complément contenu argent
+```
+
+## Article R. 173-8 | LEGIARTI000023719547
+
+« Elle est révisée lorsque le montant des avantages personnels de retraite a varié […].
+Cette révision prend effet au premier jour du mois au cours duquel la modification de ce
+montant a pris effet. Le montant du plafond auquel le total des pensions mentionné à
+l'article L. 173-2 est comparé est celui en vigueur lors de l'entrée en jouissance de
+cette majoration, revalorisé, le cas échéant, dans les conditions prévues à l'article
+L. 161-23-1. »
+
+« La revalorisation des retraites et du plafond autorisé n'entraînent pas la révision du
+minimum » (Cnav, « Calcul du minimum contributif »). Avant le 1er janvier 2012, aucune
+révision : les comparaisons « sont faites à titre définitif » (R. 173-8 d'alors,
+LEGIARTI000006747875).
+
+```catala
+champ d'application RévisionDuMinimum:
+  définition plafond égal à
+    Minimum_contributif.fraction de
+      plafond_à_l_attribution, coefficient_de_revalorisation
+
+  définition dépassement égal à
+    soit portée égal à pension + complément_avant_plafond dans
+    Argent.en_excès de
+      (portée
+        + (Minimum_contributif.fraction de portée, taux_majoration_enfants)
+        + autres_pensions),
+      plafond
+```
+
+## Articles L. 173-2 et D. 173-21-5
+
+Le complément révisé se réduit comme à l'attribution : la part du dépassement qui revient
+au régime, que la majoration pour enfants partage avec lui.
+
+```catala
+champ d'application RévisionDuMinimum:
+  définition complément égal à
+    Minimum_contributif.réduit_au_plafond de
+      complément_avant_plafond,
+      compléments_des_autres_régimes,
+      dépassement,
+      taux_majoration_enfants
+```

@@ -387,7 +387,8 @@ code:
     auxTrimestresDuReleve ;
     moteur/js/droit/ieg.js : invaliditeServie, anneesDesEnfantsNesAvant ;
     moteur/js/droit/compter.js : Durees ;
-    moteur/js/droit/liquider.js : pensionDeCoordination ; moteur/js/droit/completer.js :
+    moteur/js/droit/liquider.js : pensionDeCoordination ;
+    moteur/js/droit/minimum.js : dureesDesParts ; moteur/js/droit/completer.js :
     completer ; moteur/js/droit/departs.js : departsEtDemandes ; moteur/js/pages.js :
     sansPensionDeSonRegime
   parametres: >-
