@@ -116268,16 +116268,6 @@
        "relevement_des_exploitants": 0.0
       },
       {
-       "au_depart": 736.8332821979025,
-       "aujourd_hui": 785.843186646734,
-       "coefficient": 1.0665142382041155,
-       "fiabilite": "certifiee",
-       "majoration_exceptionnelle": 0.0,
-       "regime": "cnbf_complementaire",
-       "regle": "point",
-       "relevement_des_exploitants": 0.0
-      },
-      {
        "au_depart": 2388.4801161481687,
        "aujourd_hui": 2718.854299334007,
        "coefficient": 1.13831983819008,
@@ -116325,6 +116315,16 @@
        "majoration_exceptionnelle": 0.0,
        "regime": "cnbf",
        "regle": "par_defaut",
+       "relevement_des_exploitants": 0.0
+      },
+      {
+       "au_depart": 736.8332821979025,
+       "aujourd_hui": 785.843186646734,
+       "coefficient": 1.0665142382041155,
+       "fiabilite": "certifiee",
+       "majoration_exceptionnelle": 0.0,
+       "regime": "cnbf_complementaire",
+       "regle": "point",
        "relevement_des_exploitants": 0.0
       }
      ],
@@ -116466,15 +116466,14 @@
      "departs": [
       {
        "date_effet": "2022-02-01",
-       "montant": 21657.74498369961,
-       "montant_a_l_effet": 21657.74498369961,
+       "montant": 20920.911701501707,
+       "montant_a_l_effet": 20920.911701501707,
        "motif": "depart",
        "regimes": [
         "agirc",
         "agirc_arrco",
         "arrco",
         "arrco_tranche_2",
-        "cnbf_complementaire",
         "marins",
         "msa_non_salaries",
         "msa_rco",
@@ -116483,11 +116482,12 @@
       },
       {
        "date_effet": "2022-04-01",
-       "montant": 1205.3497005988024,
-       "montant_a_l_effet": 1205.3497005988024,
+       "montant": 1942.182982796705,
+       "montant_a_l_effet": 1942.182982796705,
        "motif": "trimestre_civil",
        "regimes": [
-        "cnbf"
+        "cnbf",
+        "cnbf_complementaire"
        ]
       }
      ],
@@ -116525,13 +116525,6 @@
       },
       {
        "date_effet": "2022-02-01",
-       "detail": "cotisations revalorisées 9,006 € × rendement 8.50% × coefficient d'anticipation 0.9625",
-       "montant": 736.8332821979025,
-       "montant_a_l_effet": 736.8332821979025,
-       "regime": "cnbf_complementaire"
-      },
-      {
-       "date_effet": "2022-02-01",
        "detail": "SR 39,808.00 € × taux 75.000% × 12/150",
        "montant": 2388.4801161481687,
        "montant_a_l_effet": 2388.4801161481687,
@@ -116564,6 +116557,13 @@
        "montant": 1205.3497005988024,
        "montant_a_l_effet": 1205.3497005988024,
        "regime": "cnbf"
+      },
+      {
+       "date_effet": "2022-04-01",
+       "detail": "cotisations revalorisées 9,006 € × rendement 8.50% × coefficient d'anticipation 0.9625 ; servie à partir du 1er avril 2022, 736.83 € de 2022, soit 736.83 € de 2022",
+       "montant": 736.8332821979025,
+       "montant_a_l_effet": 736.8332821979025,
+       "regime": "cnbf_complementaire"
       }
      ],
      "pension_annuelle": 22863.094684298412,
@@ -188485,7 +188485,7 @@
    },
    "scenarios": {
     "actuel": {
-     "age_ouverture_opposable": null,
+     "age_ouverture_opposable": 60.0,
      "avantages_appliques": [],
      "liquidation_ouverte": true,
      "minimum_applique": false,
@@ -191774,7 +191774,7 @@
    },
    "scenarios": {
     "actuel": {
-     "age_ouverture_opposable": null,
+     "age_ouverture_opposable": 60.0,
      "avantages_appliques": [],
      "liquidation_ouverte": true,
      "minimum_applique": false,
@@ -237816,7 +237816,7 @@
   }
  },
  "statut_avocat": {
-  "appels_liquider": 4,
+  "appels_liquider": 3,
   "requete": {
    "age_reference": "fixe_apres_bascule",
    "bascule": "2026",
@@ -237964,25 +237964,17 @@
    },
    "scenarios": {
     "actuel": {
-     "age_ouverture_opposable": null,
+     "age_ouverture_opposable": 64.0,
      "avantages_appliques": [],
      "departs": [
       {
-       "date_effet": "2039-02-01",
-       "montant": 13625.574146140189,
-       "montant_a_l_effet": 13625.574146140189,
-       "motif": "depart",
-       "regimes": [
-        "cnbf_complementaire"
-       ]
-      },
-      {
        "date_effet": "2039-04-01",
-       "montant": 23999.760939625467,
-       "montant_a_l_effet": 23999.760939625467,
+       "montant": 37625.335085765655,
+       "montant_a_l_effet": 37625.335085765655,
        "motif": "trimestre_civil",
        "regimes": [
-        "cnbf"
+        "cnbf",
+        "cnbf_complementaire"
        ]
       }
      ],
@@ -237991,18 +237983,18 @@
      "motif_ouverture": "age_legal",
      "par_regime": [
       {
-       "date_effet": "2039-02-01",
-       "detail": "1,857.58 points × valeur de service 1.285818 € + cotisations revalorisées 132,201 € × rendement 8.50%",
-       "montant": 13625.574146140189,
-       "montant_a_l_effet": 13625.574146140189,
-       "regime": "cnbf_complementaire"
-      },
-      {
        "date_effet": "2039-04-01",
        "detail": "forfait 23,999.76 € × taux 100.000% × 172/172 ; servie à partir du 1er avril 2039, 23,999.76 € de 2039, soit 23,999.76 € de 2039",
        "montant": 23999.760939625467,
        "montant_a_l_effet": 23999.760939625467,
        "regime": "cnbf"
+      },
+      {
+       "date_effet": "2039-04-01",
+       "detail": "1,857.58 points × valeur de service 1.285818 € + cotisations revalorisées 132,201 € × rendement 8.50% ; servie à partir du 1er avril 2039, 13,625.57 € de 2039, soit 13,625.57 € de 2039",
+       "montant": 13625.574146140189,
+       "montant_a_l_effet": 13625.574146140189,
+       "regime": "cnbf_complementaire"
       }
      ],
      "pension_annuelle": 37625.335085765655,
@@ -238411,11 +238403,11 @@
    },
    "scenarios": {
     "actuel": {
-     "age_ouverture_opposable": 60.0,
+     "age_ouverture_opposable": 65.0,
      "avantages_appliques": [],
-     "liquidation_ouverte": true,
+     "liquidation_ouverte": false,
      "minimum_applique": false,
-     "motif_ouverture": "age_legal",
+     "motif_ouverture": "non_ouverte",
      "par_regime": [
       {
        "detail": "forfait 10,791.59 € × taux 100.000% × 160/160",
@@ -238819,11 +238811,11 @@
    },
    "scenarios": {
     "actuel": {
-     "age_ouverture_opposable": 60.0,
+     "age_ouverture_opposable": 65.0,
      "avantages_appliques": [],
-     "liquidation_ouverte": true,
+     "liquidation_ouverte": false,
      "minimum_applique": false,
-     "motif_ouverture": "age_legal",
+     "motif_ouverture": "non_ouverte",
      "par_regime": [
       {
        "detail": "forfait 13,009.26 € × taux 100.000% × 160/160",
@@ -239026,7 +239018,7 @@
   }
  },
  "statut_avocat_1945": {
-  "appels_liquider": 6,
+  "appels_liquider": 3,
   "requete": {
    "age_reference": "fixe_apres_bascule",
    "bascule": "2026",
@@ -239077,16 +239069,6 @@
      "minimum_vieillesse": 0.0,
      "par_regime": [
       {
-       "au_depart": 5959.5352062178135,
-       "aujourd_hui": 7090.742014229606,
-       "coefficient": 1.1898146027951242,
-       "fiabilite": "moyenne",
-       "majoration_exceptionnelle": 0.0,
-       "regime": "cnbf_complementaire",
-       "regle": "point",
-       "relevement_des_exploitants": 0.0
-      },
-      {
        "au_depart": 16830.291301801102,
        "aujourd_hui": 21242.75063866726,
        "coefficient": 1.2621736758884237,
@@ -239094,6 +239076,16 @@
        "majoration_exceptionnelle": 0.0,
        "regime": "cnbf",
        "regle": "par_defaut",
+       "relevement_des_exploitants": 0.0
+      },
+      {
+       "au_depart": 5959.5352062178135,
+       "aujourd_hui": 7090.742014229606,
+       "coefficient": 1.1898146027951242,
+       "fiabilite": "moyenne",
+       "majoration_exceptionnelle": 0.0,
+       "regime": "cnbf_complementaire",
+       "regle": "point",
        "relevement_des_exploitants": 0.0
       }
      ],
@@ -239227,25 +239219,17 @@
    },
    "scenarios": {
     "actuel": {
-     "age_ouverture_opposable": null,
+     "age_ouverture_opposable": 60.0,
      "avantages_appliques": [],
      "departs": [
       {
-       "date_effet": "2009-02-01",
-       "montant": 5959.5352062178135,
-       "montant_a_l_effet": 5959.5352062178135,
-       "motif": "depart",
-       "regimes": [
-        "cnbf_complementaire"
-       ]
-      },
-      {
        "date_effet": "2009-04-01",
-       "montant": 16830.291301801102,
-       "montant_a_l_effet": 16830.291301801102,
+       "montant": 22789.826508018916,
+       "montant_a_l_effet": 22789.826508018916,
        "motif": "trimestre_civil",
        "regimes": [
-        "cnbf"
+        "cnbf",
+        "cnbf_complementaire"
        ]
       }
      ],
@@ -239254,18 +239238,18 @@
      "motif_ouverture": "age_legal",
      "par_regime": [
       {
-       "date_effet": "2009-02-01",
-       "detail": "cotisations revalorisées 70,112 € × rendement 8.50%",
-       "montant": 5959.5352062178135,
-       "montant_a_l_effet": 5959.5352062178135,
-       "regime": "cnbf_complementaire"
-      },
-      {
        "date_effet": "2009-04-01",
        "detail": "forfait 15,440.63 € × taux 109.000% × 160/160 ; servie à partir du 1er avril 2009, 16,830.29 € de 2009, soit 16,830.29 € de 2009",
        "montant": 16830.291301801102,
        "montant_a_l_effet": 16830.291301801102,
        "regime": "cnbf"
+      },
+      {
+       "date_effet": "2009-04-01",
+       "detail": "cotisations revalorisées 70,112 € × rendement 8.50% ; servie à partir du 1er avril 2009, 5,959.54 € de 2009, soit 5,959.54 € de 2009",
+       "montant": 5959.5352062178135,
+       "montant_a_l_effet": 5959.5352062178135,
+       "regime": "cnbf_complementaire"
       }
      ],
      "pension_annuelle": 22789.826508018916,
@@ -239458,7 +239442,7 @@
   }
  },
  "statut_avocat_1955": {
-  "appels_liquider": 6,
+  "appels_liquider": 3,
   "requete": {
    "age_reference": "fixe_apres_bascule",
    "bascule": "2026",
@@ -239509,16 +239493,6 @@
      "minimum_vieillesse": 0.0,
      "par_regime": [
       {
-       "au_depart": 8423.725265903588,
-       "aujourd_hui": 9146.573767717979,
-       "coefficient": 1.0858110252883293,
-       "fiabilite": "certifiee",
-       "majoration_exceptionnelle": 0.0,
-       "regime": "cnbf_complementaire",
-       "regle": "point",
-       "relevement_des_exploitants": 0.0
-      },
-      {
        "au_depart": 18273.925,
        "aujourd_hui": 21177.853719038892,
        "coefficient": 1.1589110560013185,
@@ -239526,6 +239500,16 @@
        "majoration_exceptionnelle": 0.0,
        "regime": "cnbf",
        "regle": "par_defaut",
+       "relevement_des_exploitants": 0.0
+      },
+      {
+       "au_depart": 8423.725265903588,
+       "aujourd_hui": 9146.573767717979,
+       "coefficient": 1.0858110252883293,
+       "fiabilite": "certifiee",
+       "majoration_exceptionnelle": 0.0,
+       "regime": "cnbf_complementaire",
+       "regle": "point",
        "relevement_des_exploitants": 0.0
       }
      ],
@@ -239659,25 +239643,17 @@
    },
    "scenarios": {
     "actuel": {
-     "age_ouverture_opposable": null,
+     "age_ouverture_opposable": 62.0,
      "avantages_appliques": [],
      "departs": [
       {
-       "date_effet": "2019-02-01",
-       "montant": 8423.725265903588,
-       "montant_a_l_effet": 8423.725265903588,
-       "motif": "depart",
-       "regimes": [
-        "cnbf_complementaire"
-       ]
-      },
-      {
        "date_effet": "2019-04-01",
-       "montant": 18273.925,
-       "montant_a_l_effet": 18273.925,
+       "montant": 26697.650265903587,
+       "montant_a_l_effet": 26697.650265903587,
        "motif": "trimestre_civil",
        "regimes": [
-        "cnbf"
+        "cnbf",
+        "cnbf_complementaire"
        ]
       }
      ],
@@ -239686,18 +239662,18 @@
      "motif_ouverture": "age_legal",
      "par_regime": [
       {
-       "date_effet": "2019-02-01",
-       "detail": "314.14 points × valeur de service 0.9451 € + cotisations revalorisées 95,610 € × rendement 8.50%",
-       "montant": 8423.725265903588,
-       "montant_a_l_effet": 8423.725265903588,
-       "regime": "cnbf_complementaire"
-      },
-      {
        "date_effet": "2019-04-01",
        "detail": "forfait 16,999.00 € × taux 107.500% × 166/166 ; servie à partir du 1er avril 2019, 18,273.92 € de 2019, soit 18,273.92 € de 2019",
        "montant": 18273.925,
        "montant_a_l_effet": 18273.925,
        "regime": "cnbf"
+      },
+      {
+       "date_effet": "2019-04-01",
+       "detail": "314.14 points × valeur de service 0.9451 € + cotisations revalorisées 95,610 € × rendement 8.50% ; servie à partir du 1er avril 2019, 8,423.73 € de 2019, soit 8,423.73 € de 2019",
+       "montant": 8423.725265903588,
+       "montant_a_l_effet": 8423.725265903588,
+       "regime": "cnbf_complementaire"
       }
      ],
      "pension_annuelle": 26697.650265903587,
@@ -239890,7 +239866,7 @@
   }
  },
  "statut_avocat_1965": {
-  "appels_liquider": 4,
+  "appels_liquider": 3,
   "requete": {
    "age_reference": "fixe_apres_bascule",
    "bascule": "2026",
@@ -240038,25 +240014,17 @@
    },
    "scenarios": {
     "actuel": {
-     "age_ouverture_opposable": null,
+     "age_ouverture_opposable": 62.75,
      "avantages_appliques": [],
      "departs": [
       {
-       "date_effet": "2029-02-01",
-       "montant": 10754.965202215448,
-       "montant_a_l_effet": 10754.965202215448,
-       "motif": "depart",
-       "regimes": [
-        "cnbf_complementaire"
-       ]
-      },
-      {
        "date_effet": "2029-04-01",
-       "montant": 20681.717525742966,
-       "montant_a_l_effet": 20681.717525742966,
+       "montant": 31436.682727958414,
+       "montant_a_l_effet": 31436.682727958414,
        "motif": "trimestre_civil",
        "regimes": [
-        "cnbf"
+        "cnbf",
+        "cnbf_complementaire"
        ]
       }
      ],
@@ -240065,18 +240033,18 @@
      "motif_ouverture": "age_legal",
      "par_regime": [
       {
-       "date_effet": "2029-02-01",
-       "detail": "1,928.02 points × valeur de service 1.081024 € + cotisations revalorisées 102,009 € × rendement 8.50%",
-       "montant": 10754.965202215448,
-       "montant_a_l_effet": 10754.965202215448,
-       "regime": "cnbf_complementaire"
-      },
-      {
        "date_effet": "2029-04-01",
        "detail": "forfait 20,177.29 € × taux 102.500% × 170/170 ; servie à partir du 1er avril 2029, 20,681.72 € de 2029, soit 20,681.72 € de 2029",
        "montant": 20681.717525742966,
        "montant_a_l_effet": 20681.717525742966,
        "regime": "cnbf"
+      },
+      {
+       "date_effet": "2029-04-01",
+       "detail": "1,928.02 points × valeur de service 1.081024 € + cotisations revalorisées 102,009 € × rendement 8.50% ; servie à partir du 1er avril 2029, 10,754.97 € de 2029, soit 10,754.97 € de 2029",
+       "montant": 10754.965202215448,
+       "montant_a_l_effet": 10754.965202215448,
+       "regime": "cnbf_complementaire"
       }
      ],
      "pension_annuelle": 31436.682727958414,
