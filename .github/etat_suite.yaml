@@ -1,22 +1,22 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: b24292ae3e1f65874da810578d8f07059a37ebd0
-date: 2026-12-28T20:54:14Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52380816648
+sources: 4c64b5beafe9dc54e7b77784e0dbe14ca3dc410c
+date: 2026-12-28T21:57:24Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52388574962
 presomptions: vert
 durees:
-  fabrique: 761
-  suite: 747
-  tranche_1: 388
-  tranche_2: 307
-  tranche_3: 294
-  tranche_4: 508
-  tranche_5: 747
-  tranche_6: 542
-  tranche_7: 358
-  tranche_8: 442
-  garde: 718
+  fabrique: 1158
+  suite: 607
+  tranche_1: 607
+  tranche_2: 312
+  tranche_3: 368
+  tranche_4: 481
+  tranche_5: 295
+  tranche_6: 430
+  tranche_7: 342
+  tranche_8: 552
+  garde: 753
 bouge:
-  temoins: 9 sur 1064
-  plus_grand_ecart: "statut_membre_congregation_ne_le_20_septembre_1968, scénario 1 : 12 716 € → 12 742 € par an (+0,20 %)"
+  temoins: 282 sur 1064
+  plus_grand_ecart: "statut_salarie_mayotte, scénario 1 : 20 188 € → 20 677 € par an (+2,43 %)"
