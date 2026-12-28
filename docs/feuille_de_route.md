@@ -8482,7 +8482,7 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 **Reprise, au 28 décembre 2026.** La page « Les régimes de retraite »
 (`regimes/`) a 110 fiches : 67 ouverts, 25 fermés, 18 annexes. Lire d'abord
 `docs/definitions.md`. Reste : artisans
-d'avant juin 2009 (décote, réversion), d'avant 1973 (appel) ; plafond du
+morts avant 2013 (réversion), d'avant 1973 (appel, inapte) ; plafond du
 minimum contributif (première note) ; mines (deuxième) ; minimum garanti
 (troisième) ; clercs, enfants des marins et de l'Opéra (quatrième) ;
 réforme SNCF et RATP (cinquième) ; carrière longue (septième) ; enfants SNCF et
@@ -8515,7 +8515,8 @@ de Strasbourg ; sénateurs ; notaire d'Alsace-Moselle ; règles CNRACL. Notes :
 `193/2026-12-28-les-allocations-chomage-et-les-annees-d-armee.md`,
 `193/2026-12-28-les-annees-sans-vol-des-navigants.md`,
 `193/2026-12-28-le-militaire-pensionne-devenu-fonctionnaire.md`,
-`193/2026-12-28-les-comptes-de-ceux-qui-paient.md`.
+`193/2026-12-28-les-comptes-de-ceux-qui-paient.md`,
+`193/2026-12-28-la-decote-complementaire-des-artisans.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

@@ -28,14 +28,14 @@ structure:
   type_calcul: points
 liquidation:
   - du: 1979-01-01
-    au: 2008-01-01
+    au: 1984-07-01
     age_ouverture: 60
     age_taux_plein: 65
-    duree_requise_trimestres: 160
+    # Aucune durée requise : l'âge seul abat les points (fiche `abattement_rci`).
     taux_plein: 1.0
-    age_ouverture_par_generation: age_legal_par_generation
-    age_taux_plein_par_generation: age_annulation_decote
-    decote_par_generation: decote_regime_general
+    abattement_points: abattement_rci
+    age_sans_coefficient_de_l_inapte: 60
+    categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
@@ -57,6 +57,24 @@ liquidation:
       valeur plus basse que les autres — 4,5 % d'écart —, mais son règlement
       ne retient qu'un coefficient pour tous les millésimes, et le dépôt
       applique la règle telle qu'elle est écrite.
+  - du: 1984-07-01
+    au: 2008-01-01
+    age_ouverture: 60
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    taux_plein: 1.0
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein_par_generation: age_annulation_decote
+    decote_par_generation: decote_regime_general
+    abattement_points: abattement_rci
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.0125
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      Depuis le 1er juillet 1984, la durée d'assurance requise donne la pension entière dès
+      soixante ans, et la table des abattements se lit aussi aux trimestres de durée qui manquent :
+      fiche `abattement_rci`.
   - du: 2008-01-01
     au: 2013-01-01
     age_ouverture: 60

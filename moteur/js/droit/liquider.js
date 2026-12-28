@@ -6516,12 +6516,29 @@ export function agentALaLiquidation(moteur, carriere, anneeLiquidation) {
 }
 
 /**
+ * Les taux pleins par catégorie que le RCO des artisans sert sans abattement,
+ * avec l'inapte et l'ancien invalide : « anciens déportés ou internés de la
+ * résistance, [...] anciens prisonniers de guerre et anciens combattants »
+ * (circulaire Cancava n° 1691 du 22 janvier 1979, I, 1°). Le RCO emprunte sa
+ * table à l'Agirc-Arrco, non ses exonérations : la mère de famille ouvrière
+ * n'y est pas (fiche `abattement_rci`).
+ */
+const EXEMPTES_DU_RCO = new Set([
+  "taux_plein_anciens_deportes_internes", "taux_plein_anciens_combattants_prisonniers"]);
+
+/**
  * La version `regle` exonère-t-elle la pension de ce régime pour l'un de ses
  * motifs — la catégorie de L. 351-8 au taux plein du régime général, ou
  * l'inaptitude ? Dans les seuls régimes que l'exonération nomme, dans tous
  * quand elle n'en nomme aucun. Voir `liquider.exonere_par_motif`.
  */
 export function exonereParMotif(moteur, regle, periode, carriere, ageLiquidation, categorie) {
+  // Depuis son extinction, le règlement du RCI sert ses points.
+  if (periode.regime === "rco_artisans" && Number(dateDEffet(carriere).slice(0, 4))
+      < moteur.catalogue.obtenir(periode.regime).extinction) {
+    return EXEMPTES_DU_RCO.has(categorie) || invalidite.tauxPleinDeLInapte(
+      moteur, invalidite.REGIME_DES_SALARIES, carriere, ageLiquidation);
+  }
   for (const exoneration of regle.exonerations) {
     const regimes = exoneration.regimes;
     if (regimes !== null && !regimes.includes(periode.regime)) {

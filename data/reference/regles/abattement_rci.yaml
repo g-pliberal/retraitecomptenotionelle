@@ -6,7 +6,7 @@ intitule: >-
   à vingt trimestres (annexe 2 du règlement du RCI), sur le plus petit des deux
   décomptes, durée et âge, et sur toutes les catégories de points, celles du RCO des
   artisans et du NRIC des commerçants comprises. Le RCO des artisans a la même table
-  depuis le 30 mai 2009 ; le NRIC des commerçants avait la sienne jusqu'à la fusion de
+  depuis sa création : par l'âge seul de 1979 à juin 1984, puis par l'âge ou la durée ; le NRIC des commerçants avait la sienne jusqu'à la fusion de
   2013 (fiche `abattement_nrco`).
 regimes: [rci, rco_artisans]
 etat: approchee
@@ -14,9 +14,10 @@ effet: >-
   Toute retraite du RCI liquidée avant le taux plein du régime de base. Jusqu'au 16
   octobre 2026, le modèle abattait les points de la décote du régime général, 1,25 %
   par trimestre : 0,9125 à sept trimestres manquants quand la caisse sert 0,93, 0,85
-  au lieu de 0,88 à douze, 0,75 au lieu de 0,78 à vingt. Les périodes du RCI, et les
-  dernières du RCO des artisans (2008-2012), qui liquident leurs points après la fusion,
-  renvoient depuis à cette fiche ; celles du NRIC, à la fiche `abattement_nrco`, qui y
+  au lieu de 0,88 à douze, 0,75 au lieu de 0,78 à vingt. Les périodes du RCI et toutes
+  celles du RCO des artisans y renvoient ; jusqu'au 28 décembre 2026, celles du RCO d'avant
+  2008 appliquaient la décote du régime de base, 50 % à vingt trimestres pour les nés avant
+  1944 au lieu de 22 %. Celles du NRIC, à la fiche `abattement_nrco`, qui y
   ramène depuis 2013.
 approximations:
 - ecart: >-
@@ -32,17 +33,34 @@ approximations:
     363,80 € par an, sous un plafond de 22 %, pour l'artisan de cent cinquante trimestres
     qui la demande à soixante ans en février 2027, à 60 % de son activité
 - ecart: >-
-    avant le 30 mai 2009, la dernière période du RCO des artisans (depuis 2008) applique la
-    table que l'arrêté du 23 avril 2009 a mise dans son règlement (annexe I,
-    JORFARTI000020676129, la même que celle du RCI). La table qu'il « met à jour » n'est
-    pas lue, et elle était plus sévère : la circulaire RSI n° 2008/059 du 7 octobre 2008
-    donne 12,25 % au né en 1949 parti en 2009, quand le modèle applique 7 %. C'est sept
-    trimestres à 1,75 %, la décote du régime de base pour cette génération (R. 351-27), que
-    les périodes plus anciennes du modèle appliquent déjà : la dernière devrait sans doute la
-    garder jusqu'au 29 mai 2009. À corriger une fois la circulaire relue.
+    du 1er juillet 1984 au 29 mai 2009, la table des trimestres de DURÉE manquants n'est pas
+    lue : l'arrêté du 30 novembre 1984 l'a mise en annexe du règlement, et l'index n'en a que
+    l'analyse. Le modèle y sert celle de l'âge, écrite depuis 1979, que l'arrêté du 23 avril
+    2009 donne aussi à la durée. La mise à jour de 2009 devait rapporter la table à la durée de
+    chaque génération et non plus à 160 trimestres : les taux d'abattement « devront être revus
+    compte tenu de cet allongement de la durée d'assurance » (circulaire RSI n° 2008/059, 10).
+    Que leurs valeurs soient restées les mêmes est SUPPOSÉ. L'analyse de 1984 parle d'un tableau
+    « applicable aux droits acquis pour la liquidation d'une pension à l'âge de 60 ans »
   effet: >-
-    les seuls artisans partis avant le taux plein jusqu'en mai 2009, dont la complémentaire
-    est servie trop haute : de 5,25 points au cas de la circulaire
+    les artisans partis avant soixante-cinq ans à qui il manquait de la durée, de juillet 1984 à
+    mai 2009, si leur table était autre ; l'âge borne l'abattement à 22 % dans tous les cas
+- ecart: >-
+    le plus petit des deux décomptes, durée et âge, n'est écrit que pour les commerçants
+    (circulaire RSI n° 2011/017, V, 2.1). Pour les artisans (2.2), les taux de l'âge « sont
+    remplacés » par ceux du tableau à qui il manque vingt trimestres de durée ou moins : à la
+    lettre, l'artisan de soixante-quatre ans à qui il en manque quinze perdrait 15,75 % et non
+    4 %. Le modèle garde la lecture favorable, celle du RCI qui succède au régime
+  effet: >-
+    les artisans partis de juillet 1984 à 2012 plus près de soixante-cinq ans que de leur durée
+- ecart: >-
+    la date d'effet : la pension complémentaire prenait effet « au premier jour du trimestre qui
+    suit la réception de la demande » (circulaire Cancava n° 1691, article 22 du règlement), le
+    modèle la sert au mois, avec la base
+  effet: deux mois de complémentaire au plus, la première année
+- ecart: >-
+    le grand invalide de guerre, que la base en points servait dès soixante ans et le RCO
+    « au taux réduit correspondant à [son] âge » (circulaire Cancava n° 1691), n'est pas saisi
+  effet: aucun, la saisie ne le connaissant pas
 exemples:
 - cnav_2026_07_abattement_rci_1962
 sources:
@@ -76,13 +94,10 @@ sources:
     caisse sert alors n'a pas été trouvé : à lui demander, ou à lire dans une circulaire
     de la retraite progressive des indépendants.
   - >-
-    Avant le 30 mai 2009 : la table du RCO des artisans (arrêté du 15 décembre 1978, et son
-    tableau des taux d'abattement de l'arrêté du 30 novembre 1984), que l'index de la DILA ne
-    porte qu'en analyse. Un seul point en est connu, 12,25 % (circulaire RSI n° 2008/059) :
-    la relire pour le nombre de trimestres et la règle qu'elle énonce, avec la n° 2009/035
-    du 2 juillet 2009 ; la base de la Cnav répondait « 503 » le 26 décembre 2026.
-    Cherchée ailleurs le même jour, sans la trouver : Bulletin officiel du ministère, Conseil
-    d'orientation des retraites, Parlement, archives du web (fermées aux sessions).
+    La table des trimestres de durée manquants du RCO du 1er juillet 1984 au 29 mai 2009
+    (arrêté du 30 novembre 1984, JORFTEXT000000862877, en analyse seule) : à lire au
+    fac-similé du Journal officiel du 2 décembre 1984, ou dans une circulaire de la Cancava
+    de 1984 ou 1985.
   lectures:
   - type: legifrance
     reference: >-
@@ -145,6 +160,46 @@ sources:
       arrêté du 17 décembre 2004 (JORFTEXT000000810229, règlement annexé non publié),
       lus dans l'index JORF du dépôt à jour au 11 octobre 2026
     date: 2026-10-16
+  - type: autre
+    reference: >-
+      circulaire Cancava n° 1691 du 22 janvier 1979, « Les pensions du régime complémentaire
+      obligatoire d'assurance vieillesse », I, 1°, et annexe I, lue à l'image des pages : « Cette
+      retraite peut être versée à partir de 60 ans avec abattement, aux assurés qui le demandent
+      et remplissent les conditions. L'abattement est alors de 1 % par trimestre d'âge de 65 ans à
+      62 ans et de 1,25 % par trimestre d'âge de 62 à 60 ans » ; « sans abattement pour les
+      personnes reconnues inaptes au travail (anciens invalides entre autres), anciens déportés ou internés de la résistance,
+      et également à partir de 60 ans et suivant la durée des services, pour les anciens
+      prisonniers de guerre et anciens combattants »
+    url: https://legislation.lassuranceretraite.fr/Pdf/circulaire_cancava_1979_1691_22011979.pdf
+    date: 2026-12-28
+  - type: autre
+    reference: >-
+      Union professionnelle artisanale, note PB/CP/01.39 du 23 janvier 2001 au Conseil
+      d'orientation des retraites, régime complémentaire des artisans : « Depuis le 1er juillet
+      1984, il peut être également ouvert à taux plein dès l'âge de 60 ans : si l'assuré justifie
+      de la durée d'assurance requise dans les régimes de base […] ; ou s'il est inapte au
+      travail ; ou s'il est ancien combattant, prisonnier de guerre, déporté ou interné. Le droit
+      à pension est ouvert avec abattement entre 60 et 65 ans dans les autres cas »
+    url: https://www.cor-retraites.fr/sites/default/files/2021-04/Propositions%20de%20l'UPA%20sur%20le%20financement.doc.pdf
+    date: 2026-12-28
+  - type: autre
+    reference: >-
+      circulaire RSI n° 2011/017 du 14 juin 2011, V, 2.2, article 10-II du règlement du RCO :
+      « 1 % par trimestre d'âge de 62 à 65 ans ; 1,25 % par trimestre d'âge en deçà de 62 ans.
+      Toutefois, les taux d'abattement sont remplacés par l'un de ceux figurant au tableau annexé
+      au règlement pour les assurés auxquels il manque 20 trimestres d'assurance, ou moins de 20
+      trimestres »
+    url: https://legislation.lassuranceretraite.fr/Pdf/circulaire_rsi_2011_017_14062011.pdf
+    date: 2026-12-28
+  - type: autre
+    reference: >-
+      circulaire RSI n° 2008/059 du 7 octobre 2008, 2) et 10), et circulaire Cancava n° 2004/15
+      du 24 mai 2004 : les « 7 trimestres × 1,75 % = 12,25 % » de la première sont la « décote
+      dans le régime en points », que la seconde définit : la base d'avant 1973 (décret
+      n° 73-937, article 3, II), non le RCO. La fiche les a crus du RCO du 16 novembre au 28
+      décembre 2026
+    url: https://legislation.lassuranceretraite.fr/Pdf/circulaire_rsi_2008_059_07102008.pdf
+    date: 2026-12-28
 textes_a_rattacher:
 - reference: arrêté du 9 février 2012, article 12 et annexe 2
 - id: LEGIARTI000054908824
@@ -200,9 +255,13 @@ code:
     points sans abattement dès cet âge (article 12, a, « à partir de la première
     liquidation à taux plein de la retraite de base » ; `categories_sans_coefficient`,
     fiche taux_plein_a_soixante_cinq_ans), depuis le 5 décembre 2026.
+    Le RCO des artisans d'avant 2013 a la table, non les exonérations de l'Agirc-Arrco :
+    l'inapte, l'ancien invalide, le déporté, l'ancien combattant ou prisonnier
+    (`exonereParMotif`, `EXEMPTES_DU_RCO`) ; sa période de 1979 au 30 juin 1984, sans durée
+    requise, ne lit que l'âge.
   javascript: >-
     moteur/js/droit/liquider.js : liquiderChaqueRegime, abattementPoints,
-    coefficientPourAge, coefficientAnticipation, PALIERS_ANTICIPATION ;
+    coefficientPourAge, coefficientAnticipation, exonereParMotif, EXEMPTES_DU_RCO, PALIERS_ANTICIPATION ;
     moteur/js/droit/ouvrir.js : ageTauxPlein
   parametres: >-
     regimes/rci.yaml, regimes/rco_artisans.yaml : age_taux_plein,

@@ -31,17 +31,15 @@ approximations:
     avant le 30 mai 2009, la table est SUPPOSÉE : l'arrêté du 2 avril 2009 « met à jour » une
     annexe I qui existait donc avant lui, dans le règlement approuvé par l'arrêté du 17
     décembre 2004, « annexé » sans être publié au Journal officiel, et qu'aucune source
-    trouvée ne donne. Le modèle y sert la table de 2009, la seule du régime qui soit lue. Un
-    indice la dit trop douce pour ces années : le régime jumeau des artisans, dont la table a
-    été « mise à jour » le même mois, retenait encore 12,25 % au né en 1949 parti en 2009
-    (circulaire RSI n° 2008/059), soit sept trimestres à 1,75 %, la décote du régime de base
-    pour cette génération. Rien ne dit si les commerçants avaient la même règle
+    trouvée ne donne. Le modèle y sert la table de 2009, la seule du régime qui soit lue. La
+    circulaire RSI n° 2011/017 dit pourquoi elle fut mise à jour : « supprimer tout lien direct
+    avec la référence aux 160 trimestres » ; que les taux soient restés les mêmes est supposé
   effet: >-
-    les seuls commerçants partis avant le taux plein du 1er janvier 2004 au 1er mai 2009, dont la
-    complémentaire est peut-être servie trop haute : à sept trimestres, 0,9362, contre 0,8775
-    si la décote du régime de base s'appliquait au né en 1949
+    les seuls commerçants partis avant le taux plein du 1er janvier 2004 au 1er mai 2009, si
+    leur table était autre
 - ecart: >-
-    deux points sont DÉDUITS, faute du règlement du NRCO, dont l'article 4 n'est pas publié :
+    deux points se lisent dans une circulaire (RSI n° 2011/017, V, 2.1), non dans le règlement
+    du NRCO, dont l'article 4 n'est pas publié :
     le plus petit des deux décomptes, durée et âge ; et l'absence de décote pour qui a le
     taux plein de sa retraite de base (durée, inaptitude, carrière longue, handicap). L'arrêté
     de 2009 ne parle que de « l'abattement pratiqué en vertu du b du II de l'article 4 ». Le
@@ -63,14 +61,19 @@ sources:
     titre, « Table des coefficients d'abattement de la pension personnelle du régime
     complémentaire obligatoire (art. 4.II.b du règlement) », sans les valeurs. À lire depuis
     un navigateur, ou aux archives du web, fermées aux sessions. Une circulaire de l'Organic ou du RSI de 2004 à 2008 la
-    donnerait aussi ; la circulaire RSI n° 2009/035 du 2 juillet 2009, qui commente les deux
-    arrêtés de 2009, dirait peut-être ce qu'ils changent.
-  - >-
-    La circulaire RSI n° 2011/017 du 14 juin 2011 donne deux valeurs de la table, 0,9625 à
-    quatre trimestres manquants et 0,8362 à vingt (relevé de la session du 16 novembre 2026).
-    La relire, pour entrer ses exemples aux exemples officiels : la base de législation de la
-    Cnav répondait « 503 » le 26 décembre 2026.
+    donnerait aussi. La circulaire RSI n° 2009/035 du 2 juillet 2009, lue le 28 décembre
+    2026, ne dit rien de la table.
   lectures:
+  - type: autre
+    reference: >-
+      circulaire RSI n° 2011/017 du 14 juin 2011, V, 2.1 : « Le droit au NRCO est liquidé avec
+      un abattement, si la retraite de régime vieillesse de base n'est pas liquidée au taux
+      plein » ; « La mise à jour du tableau de minoration du NRCO en 2009 […] a eu pour but de
+      supprimer tout lien direct avec la référence aux 160 trimestres » ; « 4 trimestres =
+      coefficient de minoration de 0,9625 » ; à vingt trimestres, « un coefficient d'abattement
+      de 0,8362 à appliquer sur le nombre de points acquis »
+    url: https://legislation.lassuranceretraite.fr/Pdf/circulaire_rsi_2011_017_14062011.pdf
+    date: 2026-12-28
   - type: jorf
     reference: >-
       arrêté du 2 avril 2009, articles 1er et 2 et annexe (JORFARTI000020676111,

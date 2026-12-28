@@ -182,6 +182,9 @@ def test_les_regimes_qu_un_texte_coupe_au_jour():
                for jour in (ligne["du"], ligne["au"])
                if jour is not None and not jour.endswith("-01-01")}
     assert coupees == {"regime_general", "msa_salaries", "cavec_complementaire",
+                       # la durée requise y exonère de l'abattement depuis le
+                       # 1er juillet 1984 (loi n° 84-575 du 9 juillet 1984)
+                       "rco_artisans",
                        "ircec_racl", "cps_saint_pierre_et_miquelon", "cssm_mayotte",
                        # arrêté du 17 avril 2024, JO du 2 mai : l'assuré
                        # handicapé sans coefficient au 3 mai 2024
