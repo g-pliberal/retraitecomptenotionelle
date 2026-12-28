@@ -965,10 +965,10 @@ export function cache(nom, valeur) {
  * choisir — SAUF si elle est la sélection : un navigateur n'envoie pas la
  * valeur d'une option choisie mais désactivée, et la saisie repartirait sur
  * le statut par défaut sans que rien ne le dise. Le refus, lui, se fait au
- * calcul.
+ * calcul. `suite` est ce qui se lit sous le menu, déjà en HTML.
  */
 export function liste(nom, libelle, options, selection, aide = "", attributs = {},
-  complement = "") {
+  complement = "", suite = "") {
   const supplement = Object.entries(attributs)
     .map(([cle, val]) => ` ${cle.replace(/_+$/, "").replace(/_/g, "-")}="${echapper(val)}"`)
     .join("");
@@ -995,7 +995,7 @@ export function liste(nom, libelle, options, selection, aide = "", attributs = {
   const aideHtml = aide ? `<span class="aide">${echapper(aide)}</span>` : "";
   const appel = complement ? bulle(`${libelle} : en savoir plus`, complement) : "";
   return `<div><label for="${nom}">${echapper(libelle)}${appel}${aideHtml}</label>`
-    + `<select id="${nom}" name="${nom}"${supplement}>${choix}</select></div>`;
+    + `<select id="${nom}" name="${nom}"${supplement}>${choix}</select>${suite}</div>`;
 }
 
 /** Cellule de tableau portant une teinte de fond proportionnelle à sa valeur. */

@@ -62,4 +62,6 @@ caisse:
   simulateur: >-
     C'est la convention collective qui l'impose, et il ne calcule que les régimes
     que la loi impose.
+  statuts_avertis: [salarie_prive_non_cadre, salarie_prive_cadre, salarie_prive_non_cadre_generalise_en_1973,
+                    salarie_prive_non_cadre_entreprise_recente, salarie_prive_cadre_entreprise_recente]
   chiffres: {suivi: caisse}

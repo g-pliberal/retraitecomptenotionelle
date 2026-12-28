@@ -87,3 +87,4 @@ caisse:
   simulateur: >-
     Celui de la Polynésie est une épargne individuelle, qu'il ne calcule pas. Les
     règles de ceux de la Nouvelle-Calédonie n'ont pas été trouvées.
+  statuts_avertis: [elu_local_affilie_en_1992, elu_local_ayant_cesse_son_activite]

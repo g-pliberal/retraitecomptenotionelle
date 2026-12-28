@@ -1160,7 +1160,7 @@ export function formulaire(saisie, contexte, comparaison = null) {
   <div class="grille">${identite}</div>
   <h3>La carrière, période par période${bulleDesPeriodes()}</h3>
   <p class="discret">Rachats de trimestres non comptés${bulleDesRachats()}</p>
-  ${metiersFormulaire(saisie, affiliations, echelle)}${microFormulaire(saisie, contexte.paquet)}${indiceFormulaire(saisie, echelle)}${banqueFormulaire(saisie)}${iegFormulaire(saisie, contexte.paquet)}${collaborateurFormulaire(saisie)}${reversionAgricoleFormulaire(saisie)}
+  ${metiersFormulaire(saisie, contexte, echelle)}${microFormulaire(saisie, contexte.paquet)}${indiceFormulaire(saisie, echelle)}${banqueFormulaire(saisie)}${iegFormulaire(saisie, contexte.paquet)}${collaborateurFormulaire(saisie)}${reversionAgricoleFormulaire(saisie)}
   ${blocPension(saisie)}
   ${lienAutreSaisie(saisie)}
   ${saisie.parPension ? "" : basculeUnite(saisie, echelle)}
@@ -2622,7 +2622,43 @@ function reversionAgricoleFormulaire(saisie) {
     { min: "0", step: "0.01" })}</div>`;
 }
 
-function metiersFormulaire(saisie, affiliations, echelle) {
+/**
+ * Les régimes que le simulateur ne calcule pas, sous le menu où l'on choisit son
+ * métier : le salarié d'avocat prend « salarié du privé », et rien ne lui disait
+ * que sa retraite Kerialis manque (28 décembre 2026). Chaque régime nomme les
+ * métiers concernés (`statuts_avertis`, au bloc `caisse`) et mène à sa fiche,
+ * qui dit pourquoi ; leur ordre est celui de la page des régimes.
+ *
+ * Toutes les lignes sont écrites, et une seule se voit, celle du métier choisi :
+ * le script de la page la suit à chaque geste (`daterStatuts`, `routeur.js`).
+ * Devant l'exemple, que personne n'a choisi, aucune ne se voit.
+ */
+function regimesNonCalcules(contexte, saisie, menu, statut) {
+  const fiches = Object.entries(textesDesCaisses(contexte.paquet));
+  const parStatut = new Map();
+  for (const famille of Object.keys(FAMILLES_STATUT)) {
+    for (const [ident, fiche] of fiches.filter(([, f]) => f.famille === famille)) {
+      const lien = `<a href="${g.lien("/regimes", `caisse-${ident}`)}">${echapper(fiche.court)}</a>`;
+      for (const code of fiche.statutsAvertis || []) {
+        parStatut.set(code, [...(parStatut.get(code) ?? []), lien]);
+      }
+    }
+  }
+  const parLigne = new Map();
+  for (const [code, liens] of parStatut) {
+    const s = liens.length > 1 ? "s" : "";
+    const ligne = `Régime${s} non calculé${s} : ${liens.join(" ; ")}.`;
+    parLigne.set(ligne, [...(parLigne.get(ligne) ?? []), code]);
+  }
+  const lignes = [...parLigne].map(([ligne, codes]) => (
+    `<div data-statuts="${codes.join(" ")}"`
+      + `${saisie.demandee && codes.includes(statut) ? "" : " hidden"}>`
+      + `<span class="calcul">${g.typographier(ligne)}</span></div>`));
+  return `<div id="${menu}-non-calcules" aria-live="polite">${lignes.join("")}</div>`;
+}
+
+function metiersFormulaire(saisie, contexte, echelle) {
+  const affiliations = contexte.simulateur().affiliations;
   // Le menu des statuts de chaque ligne est daté de l'entrée dans cette
   // période : un statut que le droit ferme avant cette date y est grisé.
   const lignes = [ligneMetier(
@@ -2647,8 +2683,10 @@ function metiersFormulaire(saisie, affiliations, echelle) {
     + g.liste("statut", "Statut d'affiliation",
       optionsStatuts(affiliations, saisie.dateDe(saisie.debut)),
       saisie.statut,
-      "proposé aux seules dates où son régime recrutait", {},
-      g.GLOSSAIRE["statut d'affiliation"])
+      "proposé aux seules dates où son régime recrutait",
+      { "aria-describedby": "statut-non-calcules" },
+      g.GLOSSAIRE["statut d'affiliation"],
+      regimesNonCalcules(contexte, saisie, "statut", saisie.statut))
     + (saisie.parPension
       ? "" : champRevenu("salaire", saisie, echelle, nombreBrut(saisie.salaire),
         false, "", saisie.statut)),
@@ -2662,7 +2700,7 @@ function metiersFormulaire(saisie, affiliations, echelle) {
       rang, saisie.jourDe(metier.debut), saisie.calculDe(metier.debut),
       metier.statut, nombreBrut(metier.salaire),
       optionsStatuts(affiliations, saisie.dateDe(metier.debut), true, periodes),
-      saisie, echelle, metier.cumul,
+      saisie, contexte, echelle, metier.cumul,
       metier.fin === null ? "" : saisie.jourDe(metier.fin),
       metier.fin === null ? "" : saisie.calculDe(metier.fin),
     ), false, metier.sans_emploi, metier.cumul));
@@ -2676,7 +2714,7 @@ function metiersFormulaire(saisie, affiliations, echelle) {
     lignes.push(ligneMetier(
       rang,
       champsMetier(rang, "", "", "", "", optionsStatuts(affiliations, null, true),
-        saisie, echelle),
+        saisie, contexte, echelle),
       true,
     ));
   }
@@ -2691,7 +2729,7 @@ function metiersFormulaire(saisie, affiliations, echelle) {
  * remplacé les âges : il n'en coûte pas un champ de plus, et une carrière qui
  * change de régime en cours d'année se décrit telle qu'elle a eu lieu.
  */
-function champsMetier(rang, debut, calcul, statut, salaire, statuts, saisie, echelle,
+function champsMetier(rang, debut, calcul, statut, salaire, statuts, saisie, contexte, echelle,
   cumul = false, fin = "", calculFin = "") {
   // Une période sans emploi n'a que deux champs : elle ne paie aucun revenu, et
   // celui d'avant lui sert de référence là où le droit lui ouvre des points. Le
@@ -2726,7 +2764,9 @@ function champsMetier(rang, debut, calcul, statut, salaire, statuts, saisie, ech
       data_age_max: String(AGE_LIQUIDATION_MAXIMAL),
     })
     + g.liste(`metier${rang}_statut`, "Métier, ou période sans emploi",
-      [["", "— aucun —"], ...statuts], statut)
+      [["", "— aucun —"], ...statuts], statut, "",
+      { "aria-describedby": `metier${rang}_statut-non-calcules` }, "",
+      regimesNonCalcules(contexte, saisie, `metier${rang}_statut`, statut))
     + revenu
     + ajout;
 }
@@ -17780,9 +17820,12 @@ chacun : les ${vivantes.length} fiches de cette page, et ${lignes.length - vivan
 presque tous disparus. Dans le modèle, ${phrase}.
 Cette liste est fabriquée depuis les fiches du modèle
 (<a href="${g.DEPOT}/tree/main/data/reference/regimes">une par régime</a>), et
-un régime qu'on y ajoute paraît ici de lui-même. « Calculé en partie » : le
-simulateur le calcule, mais un étage, un barème ou une période lui manque, et
-la dernière colonne dit lequel. « Calculé par un autre régime » : une
+un régime qu'on y ajoute paraît ici de lui-même. « Calculé en entier » : à
+toutes ses époques, sans règle à lui qui manque ; quelques droits communs à
+plusieurs régimes, comme les rachats de trimestres, ne sont comptés nulle part.
+« Calculé en partie » : le simulateur le calcule, mais un étage, un barème, une
+période ou une règle lui manque, et la dernière colonne dit lequel. « Calculé
+par un autre régime » : une
 affiliation (l'élu local, le micro-entrepreneur), que le simulateur range dans
 les régimes qui l'accueillent. Chaque ligne cite ses textes, liés à Légifrance
 quand ils y sont. « Géré par » nomme
@@ -18864,7 +18907,9 @@ export function simulateurCourt(contexte, vers = "/simuler") {
     // voisins.
     g.liste("statut", "Statut",
       optionsStatuts(affiliations, saisie.dateDe(saisie.debut)),
-      saisie.statut, "celui du premier emploi"),
+      saisie.statut, "celui du premier emploi",
+      { "aria-describedby": "statut-non-calcules" }, "",
+      regimesNonCalcules(contexte, saisie, "statut", saisie.statut)),
     g.champDate("liquidation", "Départ souhaité",
       saisie.jourDe(saisie.liquidation), "effectif, ou souhaité",
       saisie.calculDe(saisie.liquidation),

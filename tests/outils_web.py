@@ -173,6 +173,11 @@ def _sans_blocs(corps: str, balise: str, ouverture: str) -> str:
     return "".join(morceaux)
 
 
+#: Les régimes que le simulateur ne calcule pas, sous un métier que le lecteur
+#: n'a pas choisi : comme une option de son menu, la ligne ne se lit pas.
+LIGNE_D_UN_AUTRE_METIER = r"<div data-statuts=[^>]*\bhidden>"
+
+
 def _hors_depliants(corps: str) -> str:
     """Ce que la page montre sans qu'on ait rien déplié.
 
@@ -194,7 +199,7 @@ def _hors_depliants(corps: str) -> str:
                           sans_bulles, flags=re.S)
     return _sans_blocs(
         _sans_blocs(sans_options, "details", r"<details\b"),
-        "div", r'<div class="panneau"[^>]*\bhidden>',
+        "div", rf'<div class="panneau"[^>]*\bhidden>|{LIGNE_D_UN_AUTRE_METIER}',
     )
 
 

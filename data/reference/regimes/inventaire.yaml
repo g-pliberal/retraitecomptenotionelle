@@ -178,7 +178,7 @@ inventaire:
     succede_a: [assurances_sociales, avts]
     integre_dans: null
     gestionnaire: cnav
-    couverture: modelise
+    couverture: partiel
     statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_cci_paris, agent_compagnie_generale_eaux,
       salarie_prive_cadre, assure_volontaire_expatrie, contractuel_public, contractuel_public_non_cadre,
       artisan, commercant, conjoint_collaborateur_artisan, conjoint_collaborateur_commercant,
@@ -206,6 +206,14 @@ inventaire:
         \ l'équilibre des régimes fermés", id: LEGIARTI000051289018}
     - {reference: "code de la sécurité sociale, R. 173-3-2, I : 24 ou 23 années pour\
         \ un parent, depuis le 1er septembre 2026", id: LEGIARTI000054589934}
+    manque: >-
+      Les rachats de trimestres et les versements pour la retraite (fiche `rachats_et_versements`)
+      ; l'assurance volontaire du parent au foyer, de l'assuré qui continue à cotiser,
+      de l'aidant d'un proche invalide et du non-salarié hors de France, quand celle
+      du salarié expatrié se calcule (fiches `assurance_volontaire_…`) ; le départ pour
+      incapacité permanente d'origine professionnelle, le compte professionnel de prévention
+      et la préretraite de l'amiante (fiche `inaptitude_invalidite_penibilite_amiante`)
+      ; les trimestres du service civique (fiche `service_civique`).
 
   - code: msa_salaries
     nom: Régime des salariés agricoles (MSA)
@@ -218,7 +226,7 @@ inventaire:
     succede_a: []
     integre_dans: null
     gestionnaire: msa
-    couverture: modelise
+    couverture: partiel
     statuts: [salarie_agricole]
     textes:
     - {reference: 'loi du 30 avril 1930, titre II (assurances sociales agricoles)',
@@ -228,6 +236,10 @@ inventaire:
         \ général", id: LEGIARTI000047453569}
     - {reference: "code de la sécurité sociale, R. 173-3-2, I : 24 ou 23 années pour\
         \ un parent, depuis le 1er septembre 2026", id: LEGIARTI000054589934}
+    manque: >-
+      Les rachats de trimestres et les versements pour la retraite (fiche `rachats_et_versements`)
+      ; le départ pour incapacité permanente d'origine professionnelle, le compte professionnel
+      de prévention et la préretraite de l'amiante (fiche `inaptitude_invalidite_penibilite_amiante`).
 
   - code: cssm_mayotte
     nom: >-
@@ -1350,7 +1362,7 @@ inventaire:
     succede_a: []
     integre_dans: null
     gestionnaire: kerialis
-    couverture: hors_champ
+    couverture: a_modeliser
     statuts: []
     textes:
     - {reference: "loi n° 71-1130 du 31 décembre 1971, article 46-1 (« Le personnel\
@@ -1376,12 +1388,15 @@ inventaire:
     - {reference: "Kerialis, rapport annuel 2025, p. 8 et 9 : 32 039 salariés et 21\
         \ 008 retraités assurés, 88 millions d'euros de cotisations et 69,2 millions\
         \ de prestations, toutes garanties réunies (hors JORF)", id: null}
-    raison_hors_champ: >-
-      Une retraite placée, au-dessus du régime général et de l'Agirc-Arrco : les cotisations
-      de chacun garantissent ses propres points, et les comptes notionnels, qui refont
-      la répartition, n'ont rien à y reprendre. La loi l'impose pourtant à tout le personnel
-      des cabinets : la valeur de ses points et ses taux, année par année, restent à
-      relever pour l'ajouter au droit applicable.
+    manque: >-
+      Rien n'est porté. La loi impose la caisse à tout le personnel des cabinets (article
+      46-1) : elle est du droit applicable. Il faudrait le prix et la valeur de ses
+      points et ses taux de cotisation, année par année, et ce que sont devenus les
+      droits de la répartition, d'avant 1996, à chercher dans les avenants étendus de
+      la convention collective des cabinets d'avocats (base KALI) et les rapports de
+      la caisse ; puis un statut pour ce personnel, que le menu range aujourd'hui avec
+      les salariés du privé. Les comptes notionnels, qui refont la répartition, n'auront
+      rien à reprendre des points que des placements garantissent.
 
   - code: carco
     nom: >-
@@ -1743,7 +1758,7 @@ inventaire:
     succede_a: []
     integre_dans: null
     gestionnaire: erafp
-    couverture: modelise
+    couverture: partiel
     statuts: [fonctionnaire_etat, fonctionnaire_etat_actif, fonctionnaire_etat_super_actif,
       policier, icna, fonctionnaire_territorial_hospitalier, fonctionnaire_territorial_hospitalier_actif,
       fonctionnaire_hospitalier_actif, aide_soignant, fonctionnaire_territorial_hospitalier_super_actif,
@@ -1752,6 +1767,12 @@ inventaire:
     - {reference: 'loi n° 2003-775 du 21 août 2003, article 76', id: null}
     - {reference: "décret n° 2004-569 du 18 juin 2004 relatif à la retraite additionnelle\
         \ de la fonction publique", id: JORFTEXT000000803653}
+    manque: >-
+      Des points que le simulateur ne demande pas : ceux des jours du compte épargne-temps
+      (fiche `rafp_compte_epargne_temps`), ceux de l'indemnité de garantie du pouvoir
+      d'achat au-delà du plafond des primes (fiche `rafp_gipa_hors_plafond`) et, outre-mer,
+      ceux des cotisations volontaires ouvertes en avril 2024 et de la garantie que
+      l'État verse au départ (fiches `rafp_cotisation_volontaire_outre_mer` et `rafp_garantie_outre_mer`).
 
   - code: assemblees_parlementaires
     nom: Pensions des anciens députés
@@ -2303,13 +2324,13 @@ inventaire:
       1/120 au-delà, 45/60 au plus, à l'âge qui présume l'incapacité, 60 ans depuis
       2001. Manquent au modèle l'incapacité reconnue avant cet âge, le temps de service
       de l'ordonnance du 16 mars 1910 (fiche `cultes_alsace_moselle_services`), la grille
-      des cultes de 2007, dont le traitement saisi tient lieu, et la réversion aux veuves
-      et orphelins des ministres protestants et israélites (fiche `cultes_alsace_moselle_reversion`)
-      ; aux fiches, les décrets de 1923, 1926, 1928, 1931 et 1934 et l'arrêté du 6 mars
-      1978, connus par leur seule analyse, et la pratique du bureau des cultes (l'arrondi,
-      la revalorisation, la rédaction du code des pensions qu'il applique aux veuves).
-      Manque aussi la coordination avec le régime général pour qui quitte le ministère
-      sans droit.
+      des cultes de 2007, dont le traitement saisi tient lieu, et la pension des orphelins
+      des ministres protestants et israélites, dont la veuve seule est servie (fiche
+      `cultes_alsace_moselle_reversion`) ; aux fiches, les décrets de 1923, 1926, 1928,
+      1931 et 1934 et l'arrêté du 6 mars 1978, connus par leur seule analyse, et la
+      pratique du bureau des cultes (l'arrondi, la revalorisation, la rédaction du code
+      des pensions qu'il applique aux veuves). Manque aussi la coordination avec le
+      régime général pour qui quitte le ministère sans droit.
 
   - code: atc_icna
     nom: >-
@@ -2606,7 +2627,7 @@ inventaire:
     succede_a: []
     integre_dans: null
     gestionnaire: cnieg
-    couverture: modelise
+    couverture: partiel
     statuts: [agent_ieg]
     textes:
     - {reference: "loi n° 2004-803 du 9 août 2004, articles 16 à 18 : la CNIEG et la\
@@ -2618,6 +2639,11 @@ inventaire:
     - {reference: 'code de la sécurité sociale, R. 711-1 8°', id: LEGIARTI000048031379}
     - {reference: "décret n° 2006-110 du 31 janvier 2006, article 1er : la retenue des\
         \ agents, année par année", id: LEGIARTI000029924593}
+    manque: >-
+      Le minimum de pension, sous condition de ressources (annexe 3 du statut national,
+      article 19, II ; fiche `minimum_pension_ieg`), et les départs anticipés du père
+      qui a interrompu ou réduit son activité pour chaque enfant, ce que la saisie ne
+      demande pas (fiche `depart_anticipe_parents_ieg`).
 
   - code: marins
     nom: Régime des marins (ENIM)

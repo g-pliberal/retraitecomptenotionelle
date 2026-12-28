@@ -18,7 +18,7 @@ inventaire:
   rang: 60
   gestionnaire: erafp
   nom: Retraite additionnelle de la fonction publique
-  couverture: modelise
+  couverture: partiel
   statuts: [fonctionnaire_etat, fonctionnaire_etat_actif, fonctionnaire_etat_super_actif, policier, icna,
             fonctionnaire_territorial_hospitalier,
             fonctionnaire_territorial_hospitalier_actif,
@@ -29,6 +29,13 @@ inventaire:
   textes:
     - {reference: "loi n° 2003-775 du 21 août 2003, article 76", id: null}
     - {reference: "décret n° 2004-569 du 18 juin 2004 relatif à la retraite additionnelle de la fonction publique", id: JORFTEXT000000803653, fiche: "décret n° 2004-569 du 18 juin 2004 relatif à la retraite additionnelle de la fonction publique : l'assiette de 20 % du traitement, le capital sous 5 125 points"}
+  manque: >-
+    Des points que le simulateur ne demande pas : ceux des jours du compte
+    épargne-temps (fiche `rafp_compte_epargne_temps`), ceux de l'indemnité de
+    garantie du pouvoir d'achat au-delà du plafond des primes (fiche
+    `rafp_gipa_hors_plafond`) et, outre-mer, ceux des cotisations volontaires
+    ouvertes en avril 2024 et de la garantie que l'État verse au départ (fiches
+    `rafp_cotisation_volontaire_outre_mer` et `rafp_garantie_outre_mer`).
 structure:
   type_calcul: points
 liquidation:
@@ -134,7 +141,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "4234892587db"}
+  relue: {le: 2026-12-28, regle: "c6a8ccea80e0"}
   ident: rafp
   rang: 60
   famille: public

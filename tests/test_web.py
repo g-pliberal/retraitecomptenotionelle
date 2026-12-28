@@ -42,8 +42,8 @@ from retraite_notionnelle.remuneration import charger_prelevements
 from retraite_notionnelle.web.site import Donnee, disponible, module, rendre, site
 from outils_pont import RefusDuPortage, Saisies, saisie_du_portage
 from outils_web import (
-    FEUILLE_DE_STYLE, SIMULATION_TEMOIN, TITRES, _hors_depliants, _sans_blocs, contexte,
-    g, montants_du_portage, page, page_et_routeur, pages, saisies,
+    FEUILLE_DE_STYLE, LIGNE_D_UN_AUTRE_METIER, SIMULATION_TEMOIN, TITRES, _hors_depliants,
+    _sans_blocs, contexte, g, montants_du_portage, page, page_et_routeur, pages, saisies,
 )
 
 
@@ -3389,7 +3389,8 @@ def _mots_visibles(corps: str) -> int:
     # devant l'exemple, qu'à la première frappe, et c'est alors un contrôle.
     texte = re.sub(r"<button\b[^>]*\bhidden>.*?</button>", " ", texte, flags=re.S)
     texte = re.sub(r"<option\b.*?</option>", " ", texte, flags=re.S)
-    texte = _sans_blocs(texte, "div", r'<div class="panneau"[^>]*\bhidden>')
+    texte = _sans_blocs(texte, "div",
+                        rf'<div class="panneau"[^>]*\bhidden>|{LIGNE_D_UN_AUTRE_METIER}')
 
     def replie(trouve: re.Match) -> str:
         bloc = trouve.group(0)
@@ -4953,7 +4954,9 @@ BUDGETS_DEPLIES: dict[str, int] = {
     # chapeau dit pour toute la saisie.
     # Le 23 décembre 2026, 7 378 mots pour 7 362 : les anciens régimes, un par
     # un, sous le tableau des quatre systèmes, que leur repreneur réunit.
-    "/simuler?" + urlencode(SIMULATION_TEMOIN): 7378,
+    # Le 28 décembre 2026, 7 391 (action 193) : sous le métier, les trois
+    # régimes de salariés du privé que le simulateur ne calcule pas, 13 mots.
+    "/simuler?" + urlencode(SIMULATION_TEMOIN): 7391,
     # Coût tout déplié : 33 549 mots le 24 octobre 2026 (action 173, étape 5),
     # dont près de dix-sept mille dans les tableaux des graphiques, que
     # l'étape laisse tels quels. Ses dépliants redisaient ce que la légende
@@ -5034,6 +5037,7 @@ def test_une_page_depliee_tient_son_budget(adresse):
                          flags=re.S)
     lu = re.sub(r"<select\b[^>]*>.*?</select>", " ", sans_bulles, flags=re.S)
     lu = re.sub(r"<pre\b[^>]*>.*?</pre>", " ", lu, flags=re.S)
+    lu = _sans_blocs(lu, "div", LIGNE_D_UN_AUTRE_METIER)
     for base in re.findall(r'data-cible="([^"]+)"', lu):
         lu = re.sub(rf'<table id="{base}">.*?</table>', " ", lu, flags=re.S)
     mots = _mots(lu)

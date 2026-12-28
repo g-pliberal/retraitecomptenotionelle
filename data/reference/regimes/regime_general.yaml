@@ -27,7 +27,7 @@ inventaire:
   section: prive_base
   rang: 50
   gestionnaire: cnav
-  couverture: modelise
+  couverture: partiel
   statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_cci_paris, agent_compagnie_generale_eaux, salarie_prive_cadre, assure_volontaire_expatrie, contractuel_public, contractuel_public_non_cadre, artisan, commercant, conjoint_collaborateur_artisan, conjoint_collaborateur_commercant,
             artiste_auteur, ecrivain, personnel_navigant, agent_sncf, agent_sncf_conduite,
             agent_ratp, agent_ratp_tableau_a, agent_ratp_sedentaire, agent_ieg, mineur,
@@ -49,6 +49,15 @@ inventaire:
     - {reference: "code de la sécurité sociale, L. 351-8 : le taux plein à l'âge d'annulation de la décote", id: LEGIARTI000051289852, fiche: true}
     - {reference: "code de la sécurité sociale, L. 241-3, 8° : ce que l'État verse pour l'équilibre des régimes fermés", id: LEGIARTI000051289018, fiche: true}
     - {reference: "code de la sécurité sociale, R. 173-3-2, I : 24 ou 23 années pour un parent, depuis le 1er septembre 2026", id: LEGIARTI000054589934, fiche: true}
+  manque: >-
+    Les rachats de trimestres et les versements pour la retraite (fiche
+    `rachats_et_versements`) ; l'assurance volontaire du parent au foyer, de
+    l'assuré qui continue à cotiser, de l'aidant d'un proche invalide et du
+    non-salarié hors de France, quand celle du salarié expatrié se calcule
+    (fiches `assurance_volontaire_…`) ; le départ pour incapacité permanente
+    d'origine professionnelle, le compte professionnel de prévention et la
+    préretraite de l'amiante (fiche `inaptitude_invalidite_penibilite_amiante`) ;
+    les trimestres du service civique (fiche `service_civique`).
 structure:
   type_calcul: annuites
 liquidation:
@@ -535,7 +544,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "34aceed62be7"}
+  relue: {le: 2026-12-28, regle: "b4949663453f"}
   ident: cnav
   rang: 10
   famille: prive
@@ -560,6 +569,7 @@ caisse:
     Depuis 2025, elle paie aussi les déficits des régimes spéciaux fermés
     (SNCF, RATP, mines…), et l'État la rembourse.
   simulateur: >-
-    Les rachats de trimestres, l'assurance volontaire et les départs avancés pour
-    incapacité professionnelle ou pour l'amiante n'y sont pas.
+    Les rachats de trimestres, l'assurance volontaire, sauf celle des salariés
+    expatriés, et les départs avancés pour incapacité professionnelle ou pour
+    l'amiante n'y sont pas.
   chiffres: {suivi: cor, code: cnav, tete: [CAISSE, CAISSE]}

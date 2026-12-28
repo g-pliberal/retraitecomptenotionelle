@@ -248,6 +248,19 @@ def test_chaque_regime_de_l_inventaire_est_sur_la_page_avec_son_statut():
 
 
 @pytest.mark.skipif(not disponible(), reason="node absent")
+def test_la_liste_dit_ce_que_vaut_un_regime_calcule_en_entier():
+    """Aucun régime ne compte les rachats de trimestres, une règle de plusieurs
+    régimes à la fois : « calculé en entier » ne doit pas le laisser croire
+    (28 décembre 2026)."""
+    regle = yaml.safe_load((DONNEES / "reference" / "regles" / "rachats_et_versements.yaml")
+                           .read_text(encoding="utf-8"))
+    assert regle["etat"] == "pas_encore_modelisee" and len(regle["regimes"]) > 1
+    _, corps = rendre("/regimes")
+    assert ("quelques droits communs à plusieurs régimes, comme les rachats de "
+            "trimestres, ne sont comptés nulle part") in _texte(corps)
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
 def test_chaque_regime_que_le_modele_calcule_est_sur_la_page():
     # Le modèle calcule les régimes du catalogue : chacun a sa ligne, marquée
     # calculée, en entier ou en partie. Une fiche qu'on y ajoute paraît sans
@@ -2091,7 +2104,10 @@ def test_chaque_caisse_de_retraite_supplementaire_a_sa_fiche():
             assert f'<span>{rang}</span>' in brut, (ident, rang)
         assert not re.search(r"\b(NaN|null|undefined|Infinity)\b", fiche), ident
         # Au-dessus des régimes obligatoires : le simulateur ne les compte pas.
-        assert "Le simulateur ne le calcule pas." in fiche, ident
+        # Kerialis, que la loi elle-même impose aux cabinets d'avocats (n° 71-1130,
+        # article 46-1), est du droit applicable : il ne le compte pas encore.
+        encore = " encore" if ident == "kerialis" else ""
+        assert f"Le simulateur ne le calcule pas{encore}." in fiche, ident
         if ident != "carco":
             assert "ne sont pas publiés à part" in fiche, ident
             assert "Source cherchée" in fiche, ident

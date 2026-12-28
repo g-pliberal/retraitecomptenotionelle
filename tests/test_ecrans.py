@@ -1204,7 +1204,27 @@ NOTER_LA_CONDUITE = """(() => {
     menu.querySelector('option[value="agent_sncf_conduite"]').disabled];
 })()"""
 
+#: Ce qui se lit sous le menu du métier, une fois choisi.
+SOUS_LE_METIER = ('document.getElementById("statut-non-calcules").innerText.trim()'
+                  '.replace(/\\s/g, " ")')
+
+
+def _changer_de_metier(statut: str) -> list[dict]:
+    """Le lecteur prend un autre métier au menu ; ce qui se lit alors dessous."""
+    return [{"geste": f"""(() => {{
+      const menu = document.querySelector('select[name="statut"]');
+      menu.value = {json.dumps(statut)};
+      menu.dispatchEvent(new Event("input", {{ bubbles: true }}));
+    }})()"""}, {"noter": statut, "valeur": SOUS_LE_METIER}]
+
+
 COURSES = [
+    *({
+        "nom": f"le métier choisi sur {depart}", "depart": depart, "retenir": [],
+        "etapes": [{"jusqua": PRETE}, {"noter": "l'exemple", "valeur": SOUS_LE_METIER},
+                   *_changer_de_metier("marin"), *_changer_de_metier("artisan"),
+                   *_changer_de_metier("salarie_prive_cadre")],
+    } for depart in ("simuler/", "./")),
     _rendus("un rendu", []),
     _rendus("deux rendus", [{"geste": 'location.hash = "naissance=1981"'}]),
     {
@@ -1275,6 +1295,19 @@ def _courses() -> dict:
     """Chaque course jouée, par son nom."""
     rendus = jouer_ensemble(*({"courses": [course]} for course in COURSES))
     return {course["nom"]: course for rendu in rendus for course in rendu["courses"]}
+
+
+@pytest.mark.parametrize("depart", ["simuler/", "./"])
+def test_les_regimes_non_calcules_suivent_le_metier_choisi(depart):
+    """Le simulateur prévient à l'instant du choix : la ligne du métier paraît au
+    premier geste, change avec lui, et s'efface quand rien ne manque. Devant
+    l'exemple, que personne n'a choisi, il ne dit rien."""
+    course = _courses()[f"le métier choisi sur {depart}"]
+    assert not course["fautes"], course["fautes"]
+    notes = course["notes"]
+    assert notes["l'exemple"] == notes["artisan"] == "", notes
+    assert notes["marin"] == "Régime non calculé : Pilotes maritimes.", notes
+    assert notes["salarie_prive_cadre"].startswith("Régimes non calculés : Salariés d'avocats"), notes
 
 
 def test_le_menu_laisse_changer_d_emploi_dans_l_entreprise():

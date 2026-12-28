@@ -609,6 +609,11 @@ function daterStatuts(contenu) {
         revenu.closest("div").hidden = creux;
       }
       if (rang > 1) { montrerAjout(rang, CODES_SANS_EMPLOI.has(menu.value)); }
+      // Les régimes de ce métier que le simulateur ne calcule pas se disent
+      // sous lui (`regimesNonCalcules`, pages.js).
+      for (const ligne of menu.parentElement.querySelectorAll("[data-statuts]")) {
+        ligne.hidden = !ligne.dataset.statuts.split(" ").includes(menu.value);
+      }
       const entree = debutDe(menu);
       for (const option of menu.options) {
         const { fermeture, contrat = "" } = option.dataset;

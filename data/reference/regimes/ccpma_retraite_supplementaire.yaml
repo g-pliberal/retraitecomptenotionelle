@@ -67,3 +67,4 @@ caisse:
   simulateur: >-
     Un accord l'impose, et il ne calcule que les régimes que la loi impose. La
     retraite de base et l'Agirc-Arrco, elles, se calculent.
+  statuts_avertis: [salarie_agricole]

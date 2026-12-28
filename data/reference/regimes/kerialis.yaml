@@ -26,7 +26,7 @@ inventaire:
   section: prive_complementaires
   rang: 220
   gestionnaire: kerialis
-  couverture: hors_champ
+  couverture: a_modeliser
   statuts: []
   textes:
     - {reference: "loi n° 71-1130 du 31 décembre 1971, article 46-1 (« Le personnel salarié non avocat de la nouvelle profession d'avocat relève de la caisse de retraite du personnel des avocats »)", id: LEGIARTI000023480334, fiche: "loi n° 71-1130 du 31 décembre 1971, article 46-1 : le personnel des cabinets relève de cette caisse"}
@@ -37,15 +37,18 @@ inventaire:
     - {reference: "avenant n° 1 du 26 juin 2026 à l'accord du 2 juillet 2025, articles 2, 3 et 5 : plan d'épargne retraite obligatoire dans les cabinets de moins de 50 salariés, 3,65 % du salaire brut sous trois plafonds, moitié à l'employeur (KALIARTI000055101207, hors JORF)", id: null, fiche: "avenant du 26 juin 2026 à l'accord du 2 juillet 2025 : la cotisation d'aujourd'hui (convention collective des cabinets d'avocats)"}
     - {reference: "avis du 15 août 2026 relatif à l'extension de l'accord du 2 juillet 2025 et de son avenant", id: JORFARTI000054683861}
     - {reference: "Kerialis, rapport annuel 2025, p. 8 et 9 : 32 039 salariés et 21 008 retraités assurés, 88 millions d'euros de cotisations et 69,2 millions de prestations, toutes garanties réunies (hors JORF)", id: null}
-  raison_hors_champ: >-
-    Une retraite placée, au-dessus du régime général et de l'Agirc-Arrco :
-    les cotisations de chacun garantissent ses propres points, et les comptes
-    notionnels, qui refont la répartition, n'ont rien à y reprendre. La loi
-    l'impose pourtant à tout le personnel des cabinets : la valeur de ses
-    points et ses taux, année par année, restent à relever pour l'ajouter au
-    droit applicable.
+  manque: >-
+    Rien n'est porté. La loi impose la caisse à tout le personnel des cabinets
+    (article 46-1) : elle est du droit applicable. Il faudrait le prix et la
+    valeur de ses points et ses taux de cotisation, année par année, et ce que
+    sont devenus les droits de la répartition, d'avant 1996, à chercher dans les
+    avenants étendus de la convention collective des cabinets d'avocats (base
+    KALI) et les rapports de la caisse ; puis un statut pour ce personnel, que le
+    menu range aujourd'hui avec les salariés du privé. Les comptes notionnels, qui
+    refont la répartition, n'auront rien à reprendre des points que des
+    placements garantissent.
 caisse:
-  relue: {le: 2026-12-25, regle: "6ae22783bfdc"}
+  relue: {le: 2026-12-28, regle: "180a0f0f30e7"}
   ident: kerialis
   rang: 496
   famille: prive
@@ -76,3 +79,5 @@ caisse:
   simulateur: >-
     La valeur de ses points, année par année, reste à relever. La retraite de
     base et l'Agirc-Arrco, elles, se calculent.
+  statuts_avertis: [salarie_prive_non_cadre, salarie_prive_cadre, salarie_prive_non_cadre_generalise_en_1973,
+                    salarie_prive_non_cadre_entreprise_recente, salarie_prive_cadre_entreprise_recente]

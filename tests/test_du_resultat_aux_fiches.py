@@ -152,17 +152,53 @@ def _fiches_du_site() -> dict[str, tuple[str, dict]]:
 
 
 def test_un_regime_que_le_simulateur_ne_calcule_pas_en_entier_dit_ce_qui_manque():
-    """Sa couverture le dit, ou une règle à lui seul que le dépôt a lue et ne
-    calcule pas encore : l'assurance volontaire du régime général."""
+    """Et lui seul. Le 28 décembre 2026, la liste disait « calculés en entier »
+    le régime général, les salariés agricoles, la RAFP et les électriciens et
+    gaziers, quand leur fiche disait ce que le simulateur n'y compte pas."""
+    fautes = [code for code, fiche in _fiches_du_site().values()
+              if ("simulateur" in fiche["caisse"])
+              != (fiche["inventaire"]["couverture"] != "modelise")]
+    assert not fautes
+
+
+def test_un_regime_calcule_en_entier_n_a_aucune_regle_a_lui_qui_manque():
+    """Une règle d'un seul régime, que le dépôt a lue et ne calcule pas encore :
+    le minimum de pension des électriciens et gaziers."""
     siennes = set()
     for chemin in sorted((DONNEES / "reference" / "regles").glob("*.yaml")):
         regle = yaml.safe_load(chemin.read_text(encoding="utf-8"))
         if regle.get("etat") in ("pas_encore_modelisee", "manquante") and len(regle.get("regimes") or []) == 1:
             siennes.update(regle["regimes"])
-    fautes = [code for code, fiche in _fiches_du_site().values()
-              if "simulateur" not in fiche["caisse"]
-              and (code in siennes or fiche["inventaire"]["couverture"] != "modelise")]
-    assert not fautes
+    assert "ieg" in siennes
+    fiches = _fiches()
+    assert not [code for code in siennes
+                if fiches[code]["inventaire"]["couverture"] == "modelise"]
+
+
+def test_une_fiche_ne_dit_pas_absent_ce_que_le_simulateur_calcule():
+    """Le 28 décembre 2026, deux fiches disaient absentes des règles calculées
+    depuis des semaines : l'assurance volontaire du salarié expatrié, et la
+    pension de la veuve d'un pasteur ou d'un rabbin d'Alsace-Moselle. Les
+    montants sont essayés par ``tests/js/assurance-volontaire.test.js`` et
+    ``tests/test_cultes_alsace_moselle.py``."""
+    def etat(regle: str) -> str:
+        chemin = DONNEES / "reference" / "regles" / f"{regle}.yaml"
+        return yaml.safe_load(chemin.read_text(encoding="utf-8"))["etat"]
+
+    def absent(code: str, bloc: str, champ: str) -> str:
+        return " ".join(_fiches()[code][bloc][champ].split())
+
+    # L. 742-1, 3° : le salarié expatrié ; les autres assurés volontaires, non.
+    assert etat("assurance_volontaire_salaries_hors_de_france") == "approchee"
+    assert etat("assurance_volontaire_parent_charge_de_famille") == "pas_encore_modelisee"
+    assert ("l'assurance volontaire, sauf celle des salariés expatriés,"
+            in absent("regime_general", "caisse", "simulateur"))
+    # Loi locale du 15 novembre 1909, article 11 : la veuve est servie,
+    # l'orphelin ne l'est pas.
+    assert etat("cultes_alsace_moselle_reversion") == "approchee"
+    for bloc, champ in (("caisse", "simulateur"), ("inventaire", "manque")):
+        phrase = absent("cultes_alsace_moselle", bloc, champ)
+        assert "orphelins" in phrase and "réversion" not in phrase, champ
 
 
 @sans_node
@@ -281,3 +317,84 @@ def test_la_saisie_et_la_methode_disent_que_les_rachats_ne_comptent_pas():
     assert "Rachats de trimestres non comptés" in lisible
     assert "versements pour la retraite" in _texte(formulaire)
     assert "rachats de trimestres" in _texte(rendre("/methode")[1])
+
+
+# Un régime que le simulateur ne calcule pas se dit là où l'on choisit son métier.
+#
+# Le 28 décembre 2026, le propriétaire demande si le simulateur et la liste des
+# régimes sont cohérents. La liste disait qu'un régime manque ; le simulateur
+# laissait le salarié d'avocat choisir « salarié du privé » sans lui dire que sa
+# retraite Kerialis n'est pas comptée.
+
+#: Sous chaque métier du menu, les régimes non calculés de ceux qui le
+#: choisiraient, faute d'y trouver le leur ; chacun sous le nom de sa bulle.
+NON_CALCULES = {
+    "salarie_prive_non_cadre": ["Salariés d'avocats", "Employés d'huissiers",
+                                "Journaux officiels"],
+    "salarie_prive_cadre": ["Salariés d'avocats", "Employés d'huissiers",
+                            "Journaux officiels"],
+    "salarie_agricole": ["Salariés agricoles, supplément", "Organismes agricoles, supplément"],
+    "marin": ["Pilotes maritimes"],
+    "fonctionnaire_etat": ["Personnel de l'Assemblée nationale", "Personnel du Sénat"],
+    "elu_local_affilie_en_1992": ["Élus du Pacifique"],
+    "parlementaire": ["Parlement européen"],
+    "artisan": [],
+}
+
+
+def _avertissement(corps: str, menu: str = "statut") -> tuple[str, list[str]]:
+    """Ce qu'on lit sous le menu d'un métier, et les fiches où ses liens mènent."""
+    debut = corps.index(f'<div id="{menu}-non-calcules"')
+    bloc = corps[debut:corps.index("</div></div>", debut)] + "</div>"
+    vus = "".join(re.findall(r'<div data-statuts="[^"]*">(.*?)</div>', bloc, re.S))
+    texte = re.sub(r"\s", " ", html.unescape(re.sub(r"<[^>]+>", "", vus)))
+    return texte, re.findall(r"#caisse-(\w+)", vus)
+
+
+@sans_node
+def test_tout_regime_ouvert_que_le_simulateur_ne_calcule_pas_avertit_sous_un_metier():
+    """Ni un régime fermé, ni une part d'un autre, ni une prestation ; et jamais
+    un régime que le simulateur calcule."""
+    menu = re.search(r'<select id="statut".*?</select>', rendre("/simuler")[1], re.S).group(0)
+    metiers = set(re.findall(r'<option value="([^"]+)"', menu))
+    for code, fiche in _fiches_du_site().values():
+        avertis = fiche["caisse"].get("statuts_avertis", [])
+        ouvert = fiche["caisse"].get("role") in (None, "renvoi")
+        manque = fiche["inventaire"]["couverture"] in ("a_modeliser", "hors_champ")
+        assert bool(avertis) == (ouvert and manque), code
+        assert set(avertis) <= metiers, code
+
+
+@sans_node
+@pytest.mark.parametrize("statut, manquants", NON_CALCULES.items())
+def test_le_simulateur_avertit_sous_le_metier_dont_un_regime_manque(statut, manquants):
+    texte, _ = _avertissement(rendre("/simuler", {**SALARIEE, "statut": statut})[1])
+    s = "s" if len(manquants) > 1 else ""
+    assert texte == (f"Régime{s} non calculé{s} : {' ; '.join(manquants)}." if manquants else "")
+
+
+@sans_node
+def test_l_avertissement_mene_a_la_fiche_de_chaque_regime():
+    _, liens = _avertissement(rendre("/simuler", SALARIEE)[1])
+    assert liens == ["kerialis", "carco", "journaux_officiels"]
+    _, regimes = rendre("/regimes")
+    assert all(f'id="caisse-{ident}"' in regimes for ident in liens)
+
+
+@sans_node
+def test_chaque_periode_de_la_carriere_a_son_avertissement():
+    corps = rendre("/simuler", {**SALARIEE, "statut": "artisan", "metier2_debut": "2005-01",
+                                "metier2_statut": "marin", "metier2_salaire": "1"})[1]
+    assert _avertissement(corps) == ("", [])
+    assert _avertissement(corps, "metier2_statut") == (
+        "Régime non calculé : Pilotes maritimes.", ["pilotes_maritimes"])
+
+
+@sans_node
+@pytest.mark.parametrize("page", ["/simuler", "/"])
+def test_l_exemple_que_personne_n_a_choisi_n_avertit_de_rien(page):
+    """Les lignes y sont, masquées : le script de la page montre celle du métier
+    choisi au premier geste (``tests/test_ecrans.py``)."""
+    corps = rendre(page)[1]
+    assert _avertissement(corps) == ("", [])
+    assert '<div data-statuts="marin" hidden>' in corps

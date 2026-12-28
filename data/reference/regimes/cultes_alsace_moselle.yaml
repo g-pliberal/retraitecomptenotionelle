@@ -51,8 +51,8 @@ inventaire:
     depuis 2001. Manquent au modèle l'incapacité reconnue avant cet âge, le
     temps de service de l'ordonnance du 16 mars 1910 (fiche
     `cultes_alsace_moselle_services`), la grille des cultes de 2007, dont
-    le traitement saisi tient lieu, et la réversion aux veuves et orphelins
-    des ministres protestants et israélites (fiche
+    le traitement saisi tient lieu, et la pension des orphelins des ministres
+    protestants et israélites, dont la veuve seule est servie (fiche
     `cultes_alsace_moselle_reversion`) ; aux fiches, les décrets de 1923,
     1926, 1928, 1931 et 1934 et l'arrêté du 6 mars 1978, connus par leur
     seule analyse, et la pratique du bureau des cultes (l'arrondi, la
@@ -124,7 +124,7 @@ cotisation:
     taux_cotisation_retraite: 0.0
     perimetre_taux: agent_seul
 caisse:
-  relue: {le: 2026-12-23, regle: "61225efab782"}
+  relue: {le: 2026-12-28, regle: "af70350acc7d"}
   ident: cultes_alsace_moselle
   rang: 72
   famille: special
@@ -150,5 +150,4 @@ caisse:
     cultes étaient en fonction fin 2022 (réponse à la question écrite n° 7183,
     JO du 31 octobre 2023).
   simulateur: >-
-    Le départ pour incapacité avant l'âge et la réversion des veuves et des
-    orphelins manquent.
+    Le départ pour incapacité avant l'âge et la pension des orphelins manquent.

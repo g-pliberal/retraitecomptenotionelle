@@ -69,3 +69,4 @@ caisse:
   simulateur: >-
     Les règlements des caisses n'ont pas été trouvés publiés. La pension de marin
     de l'Enim, elle, se calcule.
+  statuts_avertis: [marin]

@@ -25,7 +25,7 @@ inventaire:
   section: speciaux
   rang: 30
   gestionnaire: cnieg
-  couverture: modelise
+  couverture: partiel
   statuts: [agent_ieg]
   textes:
     - {reference: "loi n° 2004-803 du 9 août 2004, articles 16 à 18 : la CNIEG et la contribution tarifaire d'acheminement", id: JORFTEXT000000787077, fiche: true}
@@ -33,6 +33,11 @@ inventaire:
     - {reference: "loi n° 46-628 du 8 avril 1946, article 47, et décret n° 46-1541 du 22 juin 1946 (statut national), annexe 3", id: LEGIARTI000052046924, fiche: "décret n° 46-1541 du 22 juin 1946, annexe 3 : le statut national, ses pensions"}
     - {reference: "code de la sécurité sociale, R. 711-1 8°", id: LEGIARTI000048031379}
     - {reference: "décret n° 2006-110 du 31 janvier 2006, article 1er : la retenue des agents, année par année", id: LEGIARTI000029924593}
+  manque: >-
+    Le minimum de pension, sous condition de ressources (annexe 3 du statut
+    national, article 19, II ; fiche `minimum_pension_ieg`), et les départs
+    anticipés du père qui a interrompu ou réduit son activité pour chaque enfant,
+    ce que la saisie ne demande pas (fiche `depart_anticipe_parents_ieg`).
 # MAJORATION POUR ENFANTS, lue le 23 septembre 2026 dans l'index LEGI
 # — statut national, annexe 3, article 21 (LEGIARTI000052046924), et
 # déjà la version de 1946 (LEGIARTI000006632496) : « 10 % pour trois
@@ -395,7 +400,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-27, regle: "c21fe00379f0"}
+  relue: {le: 2026-12-28, regle: "04e14316f167"}
   ident: cnieg
   rang: 260
   famille: special

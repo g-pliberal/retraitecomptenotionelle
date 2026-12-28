@@ -82,3 +82,5 @@ caisse:
   simulateur: >-
     Il ne connaît pas le salaire journalier de la presse, année par année, qui
     fait la pension. La retraite de base, elle, est celle du régime général.
+  statuts_avertis: [salarie_prive_non_cadre, salarie_prive_cadre, salarie_prive_non_cadre_generalise_en_1973,
+                    salarie_prive_non_cadre_entreprise_recente, salarie_prive_cadre_entreprise_recente]

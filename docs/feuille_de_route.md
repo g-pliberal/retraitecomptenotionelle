@@ -8488,7 +8488,7 @@ minimum contributif (première note) ; mines (deuxième) ; minimum garanti
 réforme SNCF et RATP (cinquième) ; carrière longue (septième) ; enfants SNCF et
 RATP, exploitants (huitième) ; revalorisation (neuvième et dixième) ; écarts
 connus, recherche en pause (treizième) ; IEG : garantie, chômage, foyer ; invalidité, régimes
-spéciaux (dix-huitième) ; navigants (avant-dernière) ;
+spéciaux (dix-huitième) ; Kerialis (dix-neuvième) ; navigants (avant-dernière) ;
 cotisations 2027 ; chômage des maîtres du privé après 1994 ; réforme
 calédonienne ; fiches d'une seule année ; pensions moyennes hors DREES ; port
 de Strasbourg ; sénateurs ; notaire d'Alsace-Moselle ; règles CNRACL. Notes :
@@ -8510,6 +8510,7 @@ de Strasbourg ; sénateurs ; notaire d'Alsace-Moselle ; règles CNRACL. Notes :
 `193/2026-12-27-l-analyse-de-deepseek.md`,
 `193/2026-12-27-l-analyse-de-muse-ember.md`,
 `193/2026-12-27-le-handicap-et-l-invalidite-des-theatres.md`,
+`193/2026-12-28-le-simulateur-et-la-liste.md`,
 `193/2026-12-28-l-annee-du-changement-d-emploi.md`,
 `193/2026-12-28-les-allocations-chomage-et-les-annees-d-armee.md`,
 `193/2026-12-28-les-annees-sans-vol-des-navigants.md`,

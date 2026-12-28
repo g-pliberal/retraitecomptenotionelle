@@ -51,4 +51,5 @@ caisse:
     {retraites} pensionnés fin {annee} ; ses placements paient plus des deux
     tiers de leurs pensions.
   simulateur: Aucun métier du simulateur n'y mène, et son règlement n'est pas publié.
+  statuts_avertis: [fonctionnaire_etat]
   chiffres: {suivi: caisse}

@@ -709,7 +709,7 @@ def retraites_des_organismes(racine: Path) -> dict[str, dict]:
 #: Les champs du bloc ``caisse`` que le portage nomme autrement.
 NOMS_DU_PORTAGE = {"gere_par": "gerePar", "cotisants_manquent": "cotisantsManquent",
                    "effectifs_manquent": "effectifsManquent",
-                   "sans_rapport": "sansRapport"}
+                   "sans_rapport": "sansRapport", "statuts_avertis": "statutsAvertis"}
 
 
 #: Un nombre qu'une phrase lit dans la règle de son régime, et l'unité qui suit.

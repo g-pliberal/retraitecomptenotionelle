@@ -18004,6 +18004,7 @@ true
 "regime":"carco",
 "reserves":"Ses placements couvraient 132 % de ses engagements en 2024.",
 "simulateur":"C'est la convention collective qui l'impose, et il ne calcule que les régimes que la loi impose.",
+"statutsAvertis":["salarie_prive_non_cadre","salarie_prive_cadre","salarie_prive_non_cadre_generalise_en_1973","salarie_prive_non_cadre_entreprise_recente","salarie_prive_cadre_entreprise_recente"],
 "textes":[["convention collective des commissaires de justice, article 3.4.1 : l'affiliation obligatoire",null],["décision n° 2023-C-52 du 8 décembre 2023 : l'agrément du fonds","JORFARTI000048595621"],["notice d'information 2026 de la CARCO : la cotisation, le point et les effectifs",null]]
 },
 "carcom":{
@@ -18164,6 +18165,7 @@ true
 "rang":246,
 "regime":"ccpma_retraite_supplementaire",
 "simulateur":"Un accord l'impose, et il ne calcule que les régimes que la loi impose. La retraite de base et l'Agirc-Arrco, elles, se calculent.",
+"statutsAvertis":["salarie_agricole"],
 "textes":[
 ["protocole d'accord du 31 janvier 1996, article 2 : la cotisation obligatoire de 1,24 %",null],
 ["arrêté du 1er avril 1997 : le protocole étendu au Crédit agricole, aux coopératives et à la Mutualité sociale agricole","JORFARTI000002482029"],
@@ -18298,7 +18300,7 @@ true
 "pour":"Salariés du privé, contractuels du public, artisans et commerçants : la retraite de base de presque tout le monde.",
 "rang":10,
 "regime":"regime_general",
-"simulateur":"Les rachats de trimestres, l'assurance volontaire et les départs avancés pour incapacité professionnelle ou pour l'amiante n'y sont pas.",
+"simulateur":"Les rachats de trimestres, l'assurance volontaire, sauf celle des salariés expatriés, et les départs avancés pour incapacité professionnelle ou pour l'amiante n'y sont pas.",
 "textes":[
 ["code de la sécurité sociale, L. 351-1 : le taux et la durée","LEGIARTI000023035688"],
 ["code de la sécurité sociale, R. 351-9 : un trimestre par 150 heures au Smic","LEGIARTI000053335598"],
@@ -18421,6 +18423,7 @@ true
 "rang":245,
 "regime":"cpcea_retraite_supplementaire",
 "simulateur":"Des accords l'imposent, et il ne calcule que les régimes que la loi impose. La MSA et l'Agirc-Arrco, elles, se calculent.",
+"statutsAvertis":["salarie_agricole"],
 "textes":[["accord national du 15 septembre 2020 : la retraite supplémentaire des salariés agricoles non cadres",null],["arrêté du 2 décembre 2020 : l'accord étendu à toute la branche","JORFTEXT000042953314"],["décision n° 2021-C-64 du 16 décembre 2021 : l'agrément du fonds","JORFARTI000044518811"]]
 },
 "cprn":{
@@ -18678,7 +18681,7 @@ true
 "pour":"Les prêtres, pasteurs et rabbins des cultes reconnus d'Alsace-Moselle, et les employés des secrétariats de leurs autorités, que l'État rémunère, avec leurs veuves et orphelins.",
 "rang":72,
 "regime":"cultes_alsace_moselle",
-"simulateur":"Le départ pour incapacité avant l'âge et la réversion des veuves et des orphelins manquent.",
+"simulateur":"Le départ pour incapacité avant l'âge et la pension des orphelins manquent.",
 "textes":[["loi locale du 15 novembre 1909 : traitements et pensions des ministres des cultes","JORFTEXT000000315082"],["arrêté du 29 mai 2001 : 60 ans au lieu de 65","JORFTEXT000000590423"],["décret n° 2007-1341 du 11 septembre 2007 : des pensions de l'État","JORFTEXT000000279682"]]
 },
 "deputes":{
@@ -18778,6 +18781,7 @@ true
 "regime":"elus_pacifique",
 "reunit":"ceux de l'assemblée de la Polynésie française, du congrès et des provinces de la Nouvelle-Calédonie",
 "simulateur":"Celui de la Polynésie est une épargne individuelle, qu'il ne calcule pas. Les règles de ceux de la Nouvelle-Calédonie n'ont pas été trouvées.",
+"statutsAvertis":["elu_local_affilie_en_1992","elu_local_ayant_cesse_son_activite"],
 "textes":[
 ["loi organique n° 99-209 du 19 mars 1999, article 78 : le congrès fixe la retraite de ses membres","LEGIARTI000028213954"],
 ["délibération n° 90-95 AT du 13 septembre 1990 : l'épargne retraite des élus polynésiens (Journal officiel de la Polynésie française)",null],
@@ -19006,6 +19010,7 @@ true
 "regime":"journaux_officiels",
 "reunit":"celui de tout le personnel, créé en 1905, et celui des cadres, créé en 1981",
 "simulateur":"Il ne connaît pas le salaire journalier de la presse, année par année, qui fait la pension. La retraite de base, elle, est celle du régime général.",
+"statutsAvertis":["salarie_prive_non_cadre","salarie_prive_cadre","salarie_prive_non_cadre_generalise_en_1973","salarie_prive_non_cadre_entreprise_recente","salarie_prive_cadre_entreprise_recente"],
 "textes":[
 ["statuts de la caisse de tout le personnel, approuvés par l'arrêté du 18 août 2025","LEGIARTI000054806698"],
 ["règlement du régime des cadres, approuvé par l'arrêté du 18 août 2025","LEGIARTI000054806249"],
@@ -19028,6 +19033,7 @@ true
 "rang":496,
 "regime":"kerialis",
 "simulateur":"La valeur de ses points, année par année, reste à relever. La retraite de base et l'Agirc-Arrco, elles, se calculent.",
+"statutsAvertis":["salarie_prive_non_cadre","salarie_prive_cadre","salarie_prive_non_cadre_generalise_en_1973","salarie_prive_non_cadre_entreprise_recente","salarie_prive_cadre_entreprise_recente"],
 "textes":[
 ["loi n° 71-1130 du 31 décembre 1971, article 46-1 : le personnel des cabinets relève de cette caisse","LEGIARTI000023480334"],
 ["décision n° 2022-C-69 du 14 décembre 2022 : l'agrément du fonds","JORFARTI000046838051"],
@@ -19221,6 +19227,7 @@ true
 "reserves":"Les réserves de l'Ircantec, communes à tous ses affiliés.",
 "role":"renvoi",
 "simulateur":"Aucun métier du simulateur n'y correspond.",
+"statutsAvertis":["parlementaire"],
 "textes":[["loi n° 79-563 du 6 juillet 1979, article 6 : l'affiliation au régime général et à l'Ircantec","LEGIARTI000022405517"]]
 },
 "personnel_assemblee_nationale":{
@@ -19238,6 +19245,7 @@ true
 "rang":493,
 "regime":"personnel_assemblee_nationale",
 "simulateur":"Aucun métier du simulateur n'y mène : son règlement n'est publié que par morceaux, sans la valeur de l'annuité.",
+"statutsAvertis":["fonctionnaire_etat"],
 "textes":[
 ["arrêté du Bureau n° 35/XVI du 19 juillet 2023, qui modifie le règlement de la caisse du personnel","JORFARTI000047879565"],
 ["arrêté du Bureau n° 50/XVII du 13 mai 2026, qui suspend la réforme de 2023","JORFARTI000054113947"],
@@ -19261,6 +19269,7 @@ true
 "regime":"personnel_senat",
 "reserves":"726 millions d'euros de placements fin 2025, face à 1 676 d'engagements de retraite, au rapport du Sénat sur ses comptes.",
 "simulateur":"Aucun métier du simulateur n'y mène, et son règlement n'est pas publié.",
+"statutsAvertis":["fonctionnaire_etat"],
 "textes":[["Bureau du Sénat du 12 juillet 2023, ordre du jour au Journal officiel","JORFARTI000047782526"]]
 },
 "personnel_union_francaise":{
@@ -19298,6 +19307,7 @@ true
 "regime":"pilotes_maritimes",
 "reunit":"un par station de pilotage, sauf exception, pour une trentaine de stations",
 "simulateur":"Les règlements des caisses n'ont pas été trouvés publiés. La pension de marin de l'Enim, elle, se calcule.",
+"statutsAvertis":["marin"],
 "textes":[
 ["code des transports, L. 5341-8 : une caisse de retraite complémentaire dans chaque station","LEGIARTI000023080412"],
 ["code des transports, D. 5341-63 : le règlement de chaque caisse, arrêté par le préfet de région","LEGIARTI000030031742"],
@@ -49488,14 +49498,14 @@ null
 },
 {
 "code":"regime_general",
-"couverture":"modelise",
+"couverture":"partiel",
 "creation":1945,
 "extinction":null,
 "famille":"base_prive",
 "fermeture":null,
 "gestionnaires":["cnav"],
 "integre_dans":null,
-"manque":"",
+"manque":"Les rachats de trimestres et les versements pour la retraite (fiche `rachats_et_versements`) ; l'assurance volontaire du parent au foyer, de l'assuré qui continue à cotiser, de l'aidant d'un proche invalide et du non-salarié hors de France, quand celle du salarié expatrié se calcule (fiches `assurance_volontaire_…`) ; le départ pour incapacité permanente d'origine professionnelle, le compte professionnel de prévention et la préretraite de l'amiante (fiche `inaptitude_invalidite_penibilite_amiante`) ; les trimestres du service civique (fiche `service_civique`).",
 "nom":"Régime général de la Sécurité sociale (Cnav)",
 "population":"Salariés du privé, contractuels du public, artisans et commerçants : la retraite de base de presque tout le monde.",
 "raison_hors_champ":"",
@@ -49559,14 +49569,14 @@ null
 },
 {
 "code":"msa_salaries",
-"couverture":"modelise",
+"couverture":"partiel",
 "creation":1930,
 "extinction":null,
 "famille":"agricole",
 "fermeture":null,
 "gestionnaires":["msa"],
 "integre_dans":null,
-"manque":"",
+"manque":"Les rachats de trimestres et les versements pour la retraite (fiche `rachats_et_versements`) ; le départ pour incapacité permanente d'origine professionnelle, le compte professionnel de prévention et la préretraite de l'amiante (fiche `inaptitude_invalidite_penibilite_amiante`).",
 "nom":"Régime des salariés agricoles (MSA)",
 "population":"Ouvriers agricoles, salariés des coopératives et du Crédit agricole.",
 "raison_hors_champ":"",
@@ -50331,17 +50341,17 @@ null
 },
 {
 "code":"kerialis",
-"couverture":"hors_champ",
+"couverture":"a_modeliser",
 "creation":1960,
 "extinction":null,
 "famille":"additionnel_capitalise",
 "fermeture":null,
 "gestionnaires":["kerialis"],
 "integre_dans":null,
-"manque":"",
+"manque":"Rien n'est porté. La loi impose la caisse à tout le personnel des cabinets (article 46-1) : elle est du droit applicable. Il faudrait le prix et la valeur de ses points et ses taux de cotisation, année par année, et ce que sont devenus les droits de la répartition, d'avant 1996, à chercher dans les avenants étendus de la convention collective des cabinets d'avocats (base KALI) et les rapports de la caisse ; puis un statut pour ce personnel, que le menu range aujourd'hui avec les salariés du privé. Les comptes notionnels, qui refont la répartition, n'auront rien à reprendre des points que des placements garantissent.",
 "nom":"Régime de retraite supplémentaire du personnel des cabinets d'avocats (Kerialis, ex-CREPA)",
 "population":"Les salariés des cabinets d'avocats qui ne sont pas avocats eux-mêmes ; les avocats relèvent de la CNBF.",
-"raison_hors_champ":"Une retraite placée, au-dessus du régime général et de l'Agirc-Arrco : les cotisations de chacun garantissent ses propres points, et les comptes notionnels, qui refont la répartition, n'ont rien à y reprendre. La loi l'impose pourtant à tout le personnel des cabinets : la valeur de ses points et ses taux, année par année, restent à relever pour l'ajouter au droit applicable.",
+"raison_hors_champ":"",
 "statuts":[],
 "succede_a":[],
 "textes":[
@@ -50589,14 +50599,14 @@ null
 },
 {
 "code":"rafp",
-"couverture":"modelise",
+"couverture":"partiel",
 "creation":2005,
 "extinction":null,
 "famille":"additionnel_capitalise",
 "fermeture":null,
 "gestionnaires":["erafp"],
 "integre_dans":null,
-"manque":"",
+"manque":"Des points que le simulateur ne demande pas : ceux des jours du compte épargne-temps (fiche `rafp_compte_epargne_temps`), ceux de l'indemnité de garantie du pouvoir d'achat au-delà du plafond des primes (fiche `rafp_gipa_hors_plafond`) et, outre-mer, ceux des cotisations volontaires ouvertes en avril 2024 et de la garantie que l'État verse au départ (fiches `rafp_cotisation_volontaire_outre_mer` et `rafp_garantie_outre_mer`).",
 "nom":"Retraite additionnelle de la fonction publique",
 "population":"Tous les fonctionnaires : une petite retraite en plus, sur leurs primes.",
 "raison_hors_champ":"",
@@ -50946,7 +50956,7 @@ null
 "fermeture":null,
 "gestionnaires":["etat"],
 "integre_dans":null,
-"manque":"Le statut `ministre_culte_concordataire` route le ministre du culte concordataire au régime, et le modèle sert sa pension d'État au barème de 1873 (fiche `cultes_alsace_moselle_pension`) : dix années de services, puis 20/60 du traitement, 1/60 par année jusqu'à trente, 1/120 au-delà, 45/60 au plus, à l'âge qui présume l'incapacité, 60 ans depuis 2001. Manquent au modèle l'incapacité reconnue avant cet âge, le temps de service de l'ordonnance du 16 mars 1910 (fiche `cultes_alsace_moselle_services`), la grille des cultes de 2007, dont le traitement saisi tient lieu, et la réversion aux veuves et orphelins des ministres protestants et israélites (fiche `cultes_alsace_moselle_reversion`) ; aux fiches, les décrets de 1923, 1926, 1928, 1931 et 1934 et l'arrêté du 6 mars 1978, connus par leur seule analyse, et la pratique du bureau des cultes (l'arrondi, la revalorisation, la rédaction du code des pensions qu'il applique aux veuves). Manque aussi la coordination avec le régime général pour qui quitte le ministère sans droit.",
+"manque":"Le statut `ministre_culte_concordataire` route le ministre du culte concordataire au régime, et le modèle sert sa pension d'État au barème de 1873 (fiche `cultes_alsace_moselle_pension`) : dix années de services, puis 20/60 du traitement, 1/60 par année jusqu'à trente, 1/120 au-delà, 45/60 au plus, à l'âge qui présume l'incapacité, 60 ans depuis 2001. Manquent au modèle l'incapacité reconnue avant cet âge, le temps de service de l'ordonnance du 16 mars 1910 (fiche `cultes_alsace_moselle_services`), la grille des cultes de 2007, dont le traitement saisi tient lieu, et la pension des orphelins des ministres protestants et israélites, dont la veuve seule est servie (fiche `cultes_alsace_moselle_reversion`) ; aux fiches, les décrets de 1923, 1926, 1928, 1931 et 1934 et l'arrêté du 6 mars 1978, connus par leur seule analyse, et la pratique du bureau des cultes (l'arrondi, la revalorisation, la rédaction du code des pensions qu'il applique aux veuves). Manque aussi la coordination avec le régime général pour qui quitte le ministère sans droit.",
 "nom":"Pensions des ministres des cultes rétribués par l'État en Alsace-Moselle",
 "population":"Les prêtres, pasteurs et rabbins des cultes reconnus d'Alsace-Moselle, et les employés des secrétariats de leurs autorités, que l'État rémunère, avec leurs veuves et orphelins.",
 "raison_hors_champ":"",
@@ -51158,14 +51168,14 @@ null
 },
 {
 "code":"ieg",
-"couverture":"modelise",
+"couverture":"partiel",
 "creation":1946,
 "extinction":null,
 "famille":"special",
 "fermeture":2023,
 "gestionnaires":["cnieg"],
 "integre_dans":null,
-"manque":"",
+"manque":"Le minimum de pension, sous condition de ressources (annexe 3 du statut national, article 19, II ; fiche `minimum_pension_ieg`), et les départs anticipés du père qui a interrompu ou réduit son activité pour chaque enfant, ce que la saisie ne demande pas (fiche `depart_anticipe_parents_ieg`).",
 "nom":"Régime des industries électriques et gazières (CNIEG)",
 "population":"Les agents d'EDF, d'Engie, d'Enedis, de GRDF… embauchés avant septembre 2023.",
 "raison_hors_champ":"",
