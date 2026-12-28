@@ -5508,7 +5508,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 14922.720601007632,
+    "pension_annuelle": 14740.17780899412,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -5530,8 +5530,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "301.60 points × valeur de service 10.514434 €",
-      "montant": 3171.1532896135122,
+      "detail": "301.60 points × valeur de service 9.909186 €",
+      "montant": 2988.6104976,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -11232,7 +11232,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 16126.21682392893,
+    "pension_annuelle": 15907.165473512714,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -11254,8 +11254,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "361.92 points × valeur de service 10.514434 €",
-      "montant": 3805.383947536215,
+      "detail": "361.92 points × valeur de service 9.909186 €",
+      "montant": 3586.3325971200006,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
@@ -22988,7 +22988,7 @@
     "regimes": [
      {
       "date_effet": "2026-09-01",
-      "montant": 8419.677707244695,
+      "montant": 7509.979787029528,
       "regime": "asv_conventionnes"
      },
      {
@@ -25660,7 +25660,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13453.5456595722,
+    "pension_annuelle": 13384.829258472555,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -25682,8 +25682,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "150.80 points × valeur de service 11.12711 €",
-      "montant": 1677.968195899645,
+      "detail": "150.80 points × valeur de service 10.671431 €",
+      "montant": 1609.2517948000002,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
      },
