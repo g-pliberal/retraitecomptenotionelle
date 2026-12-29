@@ -1531,12 +1531,24 @@ function carriereBatieUneFois(simulateur, options) {
   return baties.get(cle);
 }
 
+/** La dernière carrière portée à un départ. */
+let portee = { carriere: null, age: null, rendue: null };
+
 /**
  * La même carrière, ses lignes gardées, partie à `age` : ce que
  * `dataclasses.replace(carriere, age_liquidation=age)` fait en Python
- * (`CarriereSimple.depart`, `pont.py`).
+ * (`CarriereSimple.depart`, `pont.py`). Un balayage demande de suite, pour un
+ * même départ, l'âge et la durée de chaque régime : la dernière se garde, avec
+ * ce que le droit a déjà lu d'elle.
  */
 function auDepart(carriere, age) {
+  if (portee.carriere !== carriere || portee.age !== age) {
+    portee = { carriere, age, rendue: partieA(carriere, age) };
+  }
+  return portee.rendue;
+}
+
+function partieA(carriere, age) {
   return new carriere.constructor({
     annee_naissance: carriere.annee_naissance,
     sexe: carriere.sexe,

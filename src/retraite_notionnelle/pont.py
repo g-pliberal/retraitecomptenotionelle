@@ -182,6 +182,12 @@ def _signature_du_paquet() -> tuple[int, int, bool]:
     return etat.st_mtime_ns, etat.st_size, bool(os.environ.get(PRESOMPTIONS_DECALEES))
 
 
+#: La jeune mémoire de node, en mégaoctets : une demande lourde bâtit des
+#: carrières par dizaines de milliers, qui ne servent qu'un instant, et node en
+#: passe le quart de son temps à les ramasser dans les 16 qu'il se donne seul.
+JEUNE_MEMOIRE = "--max-semi-space-size=64"
+
+
 class _PontOuvert:
     """``pont.mjs --servir`` : node lancé une fois, sur le paquet du dépôt lu
     une fois, une demande par ligne et sa réponse."""
@@ -190,9 +196,9 @@ class _PontOuvert:
         self.signature = _signature_du_paquet()
         self._journal = tempfile.TemporaryFile()
         self._processus = subprocess.Popen(
-            ["node", str(PROGRAMME), "--servir"], cwd=RACINE_PROJET, stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE, stderr=self._journal, text=True, encoding="utf-8",
-            bufsize=1)
+            ["node", JEUNE_MEMOIRE, str(PROGRAMME), "--servir"], cwd=RACINE_PROJET,
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self._journal, text=True,
+            encoding="utf-8", bufsize=1)
         atexit.register(self.fermer)
 
     def vivant(self) -> bool:
