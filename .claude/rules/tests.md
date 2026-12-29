@@ -12,9 +12,15 @@ de `tests/`, en plus de `CLAUDE.md`, qui dit le test d'abord.
   (règle du propriétaire, 25 décembre 2026, action 163) : la session jouait
   dix à quinze minutes de tests que GitHub rejouait aussitôt. Un envoi qui
   change deux choses prend les deux lignes.
-  - Une règle du calcul, une étape, un barème, une date : `-m rapide`, quatre
-    minutes, et les confrontations légères de `src/CLAUDE.md`, une
-    demi-minute.
+  - Une règle du calcul, une étape, un barème, une date : les tests de la
+    règle, et les confrontations légères de `src/CLAUDE.md`, une demi-minute.
+    `pousser.sh` joue le reste : dès que `src/`, `data/` ou `moteur/` change,
+    tous les tests courts, pages comprises (`-m court`,
+    `scripts/tests_courts.py`), de front avec son filet, en trois à quatre
+    minutes. Il refuse l'envoi sur un échec, hors de ceux qui comparent un
+    fichier que GitHub refait et de ceux que `main` porte déjà. Le script,
+    lancé pendant que la note s'écrit, le calcul commité, ne se rejoue pas à
+    l'envoi.
   - Une fiche ou une donnée : `test_donnees.py` ; la ligne du dessus si le
     calcul la lit, celle du dessous si une page la montre.
   - Une page, la saisie, ce qu'une page montre : `-m site`, deux minutes.

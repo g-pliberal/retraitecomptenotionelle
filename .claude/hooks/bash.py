@@ -14,6 +14,9 @@ fichiers texte est refusé, à la règle et au seuil du hook de `Read`
 `python scripts/resumer_temoins.py` lancé nu est récrit pour ne rendre que
 ses trente dernières lignes, avec son code de sortie.
 
+`envoi` : un `bash scripts/pousser.sh` reçoit les dix minutes que Bash donne au
+plus, au lieu de deux.
+
 Jamais de blocage sur un doute : une commande que le hook ne sait pas lire,
 un chemin qu'il ne sait pas résoudre laissent passer.
 """
@@ -202,7 +205,25 @@ def queue_des_sorties(appel: dict) -> dict | None:
     }
 
 
-COMPORTEMENTS = {"cat": refus_du_cat, "queue": queue_des_sorties}
+#: `scripts/pousser.sh` rejoue le filet et, si le calcul change, tous les tests
+#: courts : trois à quatre minutes, quand Bash coupe à deux par défaut.
+ENVOI = re.compile(r"(?:^|[\s;&|(])bash scripts/pousser\.sh(?! --retenir)(?![\w.])")
+DIX_MINUTES = 600_000
+
+
+def temps_de_l_envoi(appel: dict) -> dict | None:
+    """L'appel récrit pour laisser à un envoi le temps de finir, ou None."""
+    entree = appel.get("tool_input") or {}
+    commande = entree.get("command")
+    if (appel.get("tool_name") != "Bash" or not isinstance(commande, str)
+            or not ENVOI.search(commande) or entree.get("run_in_background")
+            or (entree.get("timeout") or 0) >= DIX_MINUTES):
+        return None
+    return {"hookSpecificOutput": {"hookEventName": "PreToolUse",
+                                   "updatedInput": {**entree, "timeout": DIX_MINUTES}}}
+
+
+COMPORTEMENTS = {"cat": refus_du_cat, "queue": queue_des_sorties, "envoi": temps_de_l_envoi}
 
 
 def decision(appel: dict, comportements=tuple(COMPORTEMENTS)) -> dict | None:

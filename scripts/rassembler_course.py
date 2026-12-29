@@ -20,7 +20,8 @@ script en tire ce que `scripts/publier_fabrique.sh` attend :
   (`scripts/durees_suite.py`), écrit quand chaque tranche a rendu les siennes.
   La vague partie de front dit ce que la suite dure sans mémoire des calculs,
   ou avec, si la course en a repris une ; la suite qui rejoue après la
-  fabrique, dont elle a les calculs, avec ;
+  fabrique, dont elle a les calculs, avec ; une vague qui en avait une dit aussi
+  quels tests sont longs ;
 - `<dossier>/suite.txt` et `<dossier>/garde.txt` : les sorties, bout à bout.
 
 Entrées, par l'environnement : TRANCHES et TRANCHES_DE_LA_GARDE, les nombres de
@@ -114,9 +115,12 @@ def rassembler(dossier: Path, tranches: int, tranches_de_la_garde: int, fabricat
         if de_front := _releves(dossier.parent / "front", "front-tranche", tranches):
             avant = durees_suite.tableau(durees_suite.par_fichier(de_front), avant,
                                          avec_memoire=bool(memoire))
-        Path(tableau).write_text(durees_suite.tableau(durees_suite.par_fichier(releves), avant,
-                                                      avec_memoire=bool(memoire) or rejouee),
-                                 encoding="utf-8")
+        avec_memoire = bool(memoire) or rejouee
+        Path(tableau).write_text(
+            durees_suite.tableau(durees_suite.par_fichier(releves), avant, avec_memoire,
+                                 durees_suite.tests_longs(releves, avant) if avec_memoire
+                                 else None),
+            encoding="utf-8")
     return {
         "suite": "success" if suite else "failure",
         "garde": "success" if garde else "failure",

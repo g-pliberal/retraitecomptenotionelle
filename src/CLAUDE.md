@@ -102,10 +102,11 @@ de la proposition, qui s'écrit en couche (`data/CLAUDE.md`).
   paquet et les témoins, une fois chacun (`python scripts/construire_donnees.py`,
   `python scripts/construire_temoins.py`), et
   `python scripts/resumer_temoins.py`,
-  pour voir ce qu'il déplace ; `-m rapide` et les confrontations légères, puis
-  le commit. Le reste de la fabrique — l'accueil, le chiffrage, les tableaux,
-  les pages, le tableau de bord, les chiffres ancrés — est à GitHub :
-  `regenerer.py` ne se lance pas avant l'envoi.
+  pour voir ce qu'il déplace ; les tests de la règle et les confrontations
+  légères, puis le commit : `pousser.sh` joue tous les tests courts, pages
+  comprises (`.claude/rules/tests.md`). Le reste de la fabrique — l'accueil,
+  le chiffrage, les tableaux, les pages, le tableau de bord, les chiffres
+  ancrés — est à GitHub : `regenerer.py` ne se lance pas avant l'envoi.
   Les confrontations légères, une demi-minute sans mémoire :
   `python -m pytest tests/test_oracle*.py tests/test_trajectoire.py
   tests/test_destinie.py tests/test_estimation_officielle.py

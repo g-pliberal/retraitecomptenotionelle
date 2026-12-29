@@ -11,9 +11,14 @@ from __future__ import annotations
 
 import ast
 import builtins
+import os
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 import conftest
+from retraite_notionnelle import memoire
 
 TESTS = Path(__file__).resolve().parent
 
@@ -151,6 +156,63 @@ def test_un_fichier_que_rien_ne_nomme_est_rapide():
     assert conftest.niveau("test_web.py", "test_quelconque") == "complet"
     assert conftest.niveau("test_oracle.py",
                            "test_les_exemples_publies_par_les_caisses_sont_reproduits") == "rapide"
+
+
+# -- les tests courts, que l'envoi rejoue ----------------------------------------
+
+
+def test_un_test_est_court_tant_que_la_course_ne_l_a_pas_releve_long():
+    """Un test neuf, que la course n'a pas encore mesuré, est court ; un test
+    long l'est pour tous ses cas ; le navigateur et l'outillage, qu'un
+    changement du calcul ne casse guère, n'en sont pas."""
+    longs = {"tests/test_web.py::test_long"}
+    assert conftest.est_court("tests/test_web.py::test_neuf[1-a::b]", longs)
+    assert not conftest.est_court("tests/test_web.py::test_long[1-a::b]", longs)
+    assert not conftest.est_court("tests/test_ecrans.py::test_neuf", longs)
+
+
+def test_chaque_fichier_hors_des_courts_existe():
+    assert sorted(f for f in conftest.HORS_DES_COURTS if not (TESTS / f).is_file()) == []
+
+
+def test_les_tests_courts_passent_un_calcul_lourd_que_la_memoire_n_a_pas(tmp_path):
+    """Un changement du calcul vide la mémoire des calculs lourds : les refaire
+    prendrait à la session le quart d'heure qu'ils prennent à GitHub. Sous
+    ``-m court``, et là seulement, le test qui en demande un se passe, que ce
+    soit lui ou sa fixture, et les comparaisons aux fichiers que la fabrique
+    refait lui restent."""
+    (tmp_path / "tests").mkdir()
+    (tmp_path / ".github").mkdir()
+    shutil.copy(TESTS / "conftest.py", tmp_path / "tests" / "conftest.py")
+    (tmp_path / ".github" / "durees_suite.tsv").write_text(
+        "tests/test_essai.py\t3\t2\ntests/test_essai.py::test_long\n", encoding="utf-8")
+    (tmp_path / "tests" / "test_essai.py").write_text(
+        "import pytest\n"
+        "from retraite_notionnelle import fabrique, memoire\n\n"
+        "def lourd():\n"
+        "    return memoire.memoriser((\"essai_des_courts\",), lambda: object)\n\n"
+        "@pytest.fixture(scope=\"module\")\n"
+        "def le_sien():\n"
+        "    return lourd()\n\n"
+        "def test_lourd():\n    assert lourd()\n\n"
+        "def test_sa_fixture(le_sien):\n    assert le_sien\n\n"
+        "def test_leger():\n    assert fabrique.compare_ailleurs(\"pages\")\n\n"
+        "def test_long():\n    pass\n", encoding="utf-8")
+
+    def jouer(*choix: str) -> str:
+        return subprocess.run(
+            [sys.executable, "-m", "pytest", "-q", "-rs", "-p", "no:cacheprovider", *choix],
+            cwd=tmp_path, capture_output=True, text=True, encoding="utf-8",
+            env={**{k: v for k, v in os.environ.items()
+                    if not k.startswith(("FABRIQUE_", "PYTEST_"))},
+                 # Rien de cet essai n'entre dans la mémoire du dépôt.
+                 memoire.SANS_MEMOIRE: "1"}).stdout
+
+    courts = jouer("-m", "court")
+    assert "1 passed, 2 skipped, 1 deselected" in courts, courts
+    assert "un calcul lourd que la mémoire n'a pas" in courts
+    tous = jouer("-k", "lourd or fixture or long")
+    assert "3 passed, 1 deselected" in tous, tous
 
 
 # -- les fichiers isolés -------------------------------------------------------

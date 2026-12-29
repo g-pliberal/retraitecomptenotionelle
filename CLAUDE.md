@@ -29,7 +29,8 @@ grave), un commit signé d'une adresse nominative, un commit qui change le
 code sans toucher aux tests, s'il ne le déclare pas (« Le test d'abord »),
 une feuille de route dont le bloc « Reprise » ou les notes enfreignent leurs
 règles, quand un commit à publier la touche, le filet des fichiers communs
-(`tests/filet_avant_envoi.txt`) rouge, hors envoi de seule documentation, un
+(`tests/filet_avant_envoi.txt`) ou, le calcul, les données ou le site changés, un
+test court (`scripts/tests_courts.py`) rouge, hors envoi de seule documentation, un
 commit qui touche une garde — les workflows de GitHub, les hooks, leurs
 réglages, `pousser.sh`, `publier_fabrique.sh`, `publier_inscription.sh` — sans
 ligne `Garde-modifiée: <raison>`, qu'une session n'écrit qu'avec l'accord du
@@ -156,11 +157,10 @@ qu'elle dure. D'où sept règles.
   bougé, non ce qui devait bouger. Test et code se commitent ensemble, au
   vert : un test rouge sur `main` mettrait toutes les sessions à le réparer.
   Un remaniement garde verts les tests qui sont là, sans en ajouter.
-- **Les tests**, avant un envoi : ceux de ce qui vient de changer, et rien de
-  plus « par précaution » (règle du propriétaire, 25 décembre 2026). Pour le
-  calcul, `python -m pytest -m rapide` ; pour une page ou la saisie,
-  `-m site` ; la table du reste ouvre `.claude/rules/tests.md`. La suite
-  complète, GitHub la joue, et le site ne change que si tout y passe.
+- **Les tests**, avant un envoi : ceux de ce qui vient de changer, sans rien
+  « par précaution » (règle du propriétaire, 25 décembre 2026) : l'envoi joue les
+  tests courts, GitHub la suite complète, et le site ne change que si tout passe.
+  Une page ou la saisie : `-m site` ; la table du reste, `.claude/rules/tests.md`.
 - **Les dépendances** : PyYAML seul hors bibliothèque standard ; le portage
   JavaScript n'en a aucune ; pytest et pytest-xdist ne servent qu'aux tests,
   et xlrd qu'aux récupérateurs qui lisent un classeur `.xls` (action 176),

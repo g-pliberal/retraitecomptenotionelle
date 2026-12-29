@@ -417,6 +417,29 @@ def test_le_filet_ne_se_joue_pas_pour_la_seule_documentation(atelier, tmp_path):
     assert git(distant, "show", "main:docs/note.md") == "Une note."
 
 
+def test_les_tests_courts_se_jouent_avec_le_filet(atelier):
+    """Un changement du calcul casse des tests de pages que la session n'a pas
+    joués (action 135) : ``scripts/tests_courts.py``, que ``test_tests_courts.py``
+    éprouve, dit ce qui arrête l'envoi, et le script refuse. Un envoi de seule
+    documentation ne le lance pas."""
+    distant, session = atelier
+    _poser_le_filet(session)
+    _envoyer(session, "les tests courts", {"tests/test_x.py": "", "scripts/tests_courts.py": (
+        "import pathlib, sys\n"
+        "casse = pathlib.Path('casse.txt').exists()\n"
+        "print('FAILED tests/test_web.py::test_la_page - AssertionError' if casse else '')\n"
+        "sys.exit(casse)\n")})
+    acheve = pousser(session)
+    assert acheve.returncode == 0, acheve.stderr
+    avant = tete_distante(distant, "main")
+
+    _envoyer(session, "la page ne suit plus", {"casse.txt": "x", "tests/test_x.py": "# x\n"})
+    acheve = pousser(session)
+    assert acheve.returncode != 0
+    assert "FAILED tests/test_web.py::test_la_page - AssertionError" in acheve.stderr
+    assert tete_distante(distant, "main") == avant, "rien poussé"
+
+
 def _autre_session_pousse(distant: Path, tmp_path: Path, nom: str, texte: str = "x") -> str:
     autre = tmp_path / "autre"
     subprocess.run(["git", "clone", "--quiet", str(distant), str(autre)], check=True)

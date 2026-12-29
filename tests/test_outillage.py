@@ -438,6 +438,42 @@ def test_une_tranche_qui_ne_rend_rien_rougit_la_suite(tmp_path):
     assert not (dossier / "durees.tsv").exists()
 
 
+def test_les_tests_longs_se_relevent_avec_les_durees(tmp_path):
+    """Avant un envoi, une session joue tous les tests courts, ceux des pages
+    compris (``-m court``, action 135) : la course dit lesquels sont longs, au
+    bas du tableau des durées. Un test l'est dès qu'un de ses cas passe une
+    seconde, et ne cesse de l'être que sous six dixièmes, d'une machine à
+    l'autre les durées variant de moitié ; passé, il reste ce qu'il était.
+    Une vague sans mémoire des calculs, où un test paie celui des autres, n'en
+    dit rien."""
+    import durees_suite
+    from retraite_notionnelle import pytest_parallele
+
+    (tmp_path / "1.xml").write_text(
+        '<testsuites><testsuite name="pytest">'
+        '<testcase classname="tests.test_a" name="test_court" time="0.9"/>'
+        '<testcase classname="tests.test_a" name="test_entre[1/2]" time="0.1"/>'
+        '<testcase classname="tests.test_a" name="test_entre[a::b]" time="1.1"/>'
+        '<testcase classname="tests.test_a" name="test_reste" time="0.7"/>'
+        '<testcase classname="tests.test_a" name="test_sort" time="0.5"/>'
+        '<testcase classname="tests.test_a" name="test_passe" time="0.0"><skipped/></testcase>'
+        '<testcase classname="tests.sous.test_d.TestE" name="test_v" time="61.5"/>'
+        '</testsuite></testsuites>', encoding="utf-8")
+    avant = "tests/test_a.py\t9\t9\n" + "".join(
+        f"tests/test_a.py::{test}\n" for test in
+        ("test_reste", "test_sort", "test_passe", "test_parti"))
+    longs = durees_suite.tests_longs([tmp_path / "1.xml"], avant)
+    assert longs == ["tests/sous/test_d.py::TestE::test_v", "tests/test_a.py::test_entre",
+                     "tests/test_a.py::test_passe", "tests/test_a.py::test_reste"]
+    durees = durees_suite.par_fichier([tmp_path / "1.xml"])
+    texte = durees_suite.tableau(durees, avant, avec_memoire=True, longs=longs)
+    assert pytest_parallele.lire_longs(texte) == set(longs)
+    assert pytest_parallele.lire_durees(texte) == {"tests/sous/test_d.py": (62.0, 62.0),
+                                                   "tests/test_a.py": (9.0, 3.0)}
+    sans_memoire = durees_suite.tableau(durees, texte)
+    assert pytest_parallele.lire_longs(sans_memoire) == set(longs)
+
+
 def test_une_tranche_qui_n_a_pas_joue_l_arbre_publie_rougit_la_suite(tmp_path):
     """Chaque tranche partie de front refait les petits chiffres de son côté :
     l'arbre qu'elle a joué doit être, à l'octet, celui que la fabrique rend et
@@ -480,7 +516,9 @@ def test_une_course_partie_avec_sa_memoire_garde_les_durees_sans_elle(tmp_path):
     assert rendu["suite"] == "success"
     assert [l for l in Path(rendu["durees_suite"]).read_text(encoding="utf-8").splitlines()
             if not l.startswith("#")] == [
-        "tests/test_1.py\t50\t1", "tests/test_2.py\t2\t2", "tests/test_commun.py\t3\t3"]
+        "tests/test_1.py\t50\t1", "tests/test_2.py\t2\t2", "tests/test_commun.py\t3\t3",
+        "tests/test_1.py::t", "tests/test_2.py::t", "tests/test_commun.py::t1",
+        "tests/test_commun.py::t2"]
     rendu = rassembler_course.rassembler(tmp_path / "b", tranches=2, tranches_de_la_garde=2,
                                          fabrication="failure", duree_fabrique="12", memoire="")
     assert rendu == {"suite": "skipped", "garde": "skipped", "durees": "fabrique=12",
@@ -492,7 +530,9 @@ def test_seule_la_vague_partie_de_front_dit_ce_que_dure_la_suite_sans_calculs(tm
     partie de front : ses durées sont celles d'une suite qui a sa mémoire. Le
     28 décembre 2026, écrites dans l'autre colonne, elles donnaient 142 secondes
     à ``test_cout.py``, qui en tient 1 290 sans aucun calcul, et une machine sur
-    huit a joué quinze minutes quand les autres finissaient en trois à neuf."""
+    huit a joué quinze minutes quand les autres finissaient en trois à neuf. Elle
+    seule aussi dit quels tests sont longs : partie sans calculs, une vague fait
+    payer à un test ceux de tous."""
     import rassembler_course
 
     course = _course(tmp_path / "course", {1: ("0 30", "a\n"), 2: ("0 20", "b\n")},
@@ -512,12 +552,19 @@ def test_seule_la_vague_partie_de_front_dit_ce_que_dure_la_suite_sans_calculs(tm
                 if not l.startswith("#")]
 
     # 101,4 et 102,4 s de front, et le fichier commun, 101,5 + 101,5 s.
+    longs = ["tests/test_1.py::t", "tests/test_2.py::t", "tests/test_commun.py::t1",
+             "tests/test_commun.py::t2"]
     assert tableau(rejouee=True) == [
-        "tests/test_1.py\t101\t1", "tests/test_2.py\t102\t2", "tests/test_commun.py\t203\t3"]
+        "tests/test_1.py\t101\t1", "tests/test_2.py\t102\t2",
+        "tests/test_commun.py\t203\t3", *longs]
     # La nuit, rien n'est parti de front, et la suite a les calculs de la fabrique.
     shutil.rmtree(tmp_path / "front")
     assert tableau(rejouee=True, avant="tests/test_1.py\t50\t9\n") == [
-        "tests/test_1.py\t50\t1", "tests/test_2.py\t2\t2", "tests/test_commun.py\t3\t3"]
+        "tests/test_1.py\t50\t1", "tests/test_2.py\t2\t2", "tests/test_commun.py\t3\t3",
+        *longs]
+    # Partie sans calculs et seule à jouer, elle garde les tests longs d'avant.
+    assert tableau(rejouee=False, avant="tests/test_a.py::t\n")[-2:] == [
+        "tests/test_commun.py\t3\t3", "tests/test_a.py::t"]
 
 
 # -- l'inscription des rédactions, chaque lundi (action 184, étape 4) -------------

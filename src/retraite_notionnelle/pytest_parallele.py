@@ -65,13 +65,21 @@ def lire_tranche(choix: str) -> tuple[int, int]:
 def lire_durees(texte: str) -> dict[str, tuple[float, float]]:
     """Le tableau des durées : un fichier, ses secondes sans mémoire des calculs
     et ses secondes avec, séparés d'une tabulation ; une seule mesure vaut pour
-    les deux ; une ligne vide ou de commentaire (``#``) ne compte pas."""
+    les deux ; une ligne vide, de commentaire (``#``) ou de test long
+    (:func:`lire_longs`) ne compte pas."""
     durees = {}
     for ligne in texte.splitlines():
-        if ligne.strip() and not ligne.startswith("#"):
+        if ligne.strip() and not ligne.startswith("#") and "::" not in ligne:
             fichier, sans, *avec = ligne.split("\t")
             durees[fichier] = (float(sans), float(avec[0] if avec else sans))
     return durees
+
+
+def lire_longs(texte: str) -> set[str]:
+    """Les tests longs que le même tableau nomme, ``fichier::test``, sans leurs
+    paramètres : ``-m court`` les passe (``tests/conftest.py``)."""
+    return {ligne for ligne in texte.splitlines()
+            if "::" in ligne and not ligne.startswith("#")}
 
 
 def repartir(fichiers, durees, tranches: int) -> dict[str, int]:

@@ -8,7 +8,7 @@
 ``rapide``
     Les règles — exemples officiels et cas de bascule — et les étapes, chacune
     seule. C'est la suite qu'on relance en travaillant sur le calcul ; elle
-    vise deux minutes (§ 9.1).
+    vise deux minutes (§ 9.1). L'envoi, lui, joue les tests courts (plus bas).
 ``complet``
     Les témoins, joués par les deux moteurs, le site et ses pages, et les
     agrégats de la page Coût, avec les scripts qui les déplacent.
@@ -30,7 +30,10 @@ de changer, dont ``.claude/rules/tests.md`` donne la table.
 
 Une marque de plus ne dit pas un niveau mais un moment : ``site``, le filet
 qu'on rejoue en deux minutes après une retouche des pages, du formulaire ou
-d'un champ de saisie (``python -m pytest -m site``).
+d'un champ de saisie (``python -m pytest -m site``). Une autre dit une durée :
+``court``, tous les tests que la course de GitHub n'a pas relevés longs, pages
+comprises, que ``scripts/pousser.sh`` joue avant d'envoyer un changement du
+calcul, des données ou du site (``scripts/tests_courts.py``).
 
 Un fichier isolé — qui ne lit rien du modèle, seulement ce qu'il déclare dans
 ``ISOLES`` — ne rejoue pas un cas qui a réussi tant que rien de ce qu'il lit
@@ -57,7 +60,7 @@ import pytest
 os.environ["POUSSER_RELEVE"] = os.path.join(
     __import__("tempfile").mkdtemp(prefix="releve-des-envois-"), "releve")
 
-from retraite_notionnelle import memoire
+from retraite_notionnelle import fabrique, memoire, pytest_parallele
 
 NIVEAUX = {
     "rapide": "les règles et les étapes, chacune seule : la suite rapide",
@@ -410,6 +413,37 @@ SITE = {
 }
 
 
+#: Ce qui n'est jamais un test court : le navigateur, dont le premier test paie
+#: l'ouverture, et l'outillage, que le calcul ne casse pas.
+HORS_DES_COURTS = {
+    "test_ecrans.py", "test_adresses_navigateur.py",
+    "test_outillage.py", "test_pousser.py", "test_tests_courts.py", "test_jumeaux.py",
+    "test_syntaxe_ancien_python.py",
+}
+
+
+def est_court(nodeid: str, longs: set[str]) -> bool:
+    """Un test que la dernière course n'a pas relevé long, ou qu'elle ne
+    connaît pas encore (``.github/durees_suite.tsv``)."""
+    test = nodeid.split("[")[0]
+    return test not in longs and Path(test.split("::")[0]).name not in HORS_DES_COURTS
+
+
+def _tests_longs(racine: Path) -> set[str]:
+    try:
+        texte = (racine / pytest_parallele.DUREES).read_text(encoding="utf-8")
+    except OSError:
+        return set()
+    return pytest_parallele.lire_longs(texte)
+
+
+def _les_courts_seuls(config) -> bool:
+    """``-m court``, et rien d'autre : ce que l'envoi rejoue. Un calcul lourd que
+    la mémoire n'a pas y passe le test qui le demande, et la fabrique garde pour
+    elle les comparaisons à ce qu'elle refait : GitHub joue les deux."""
+    return config.getoption("markexpr", "") == "court"
+
+
 def niveau(fichier: str, test: str) -> str:
     """Le niveau d'un test, par son fichier et, au besoin, par son nom."""
     if (fichier, test) in EXCEPTIONS:
@@ -426,6 +460,10 @@ def pytest_configure(config):
         config.addinivalue_line("markers", f"{nom}: {sens}")
     config.addinivalue_line(
         "markers", "site: le filet du site, après une retouche des pages ou de la saisie")
+    config.addinivalue_line(
+        "markers", "court: ce qui tient sous la seconde, pages comprises, avant un envoi")
+    if _les_courts_seuls(config):
+        os.environ.setdefault(fabrique.DE_FRONT, "1")
     if os.environ.get(PRESOMPTIONS_DECALEES):
         _decaler_les_presomptions()
 
@@ -495,11 +533,14 @@ def pytest_collection_modifyitems(config, items):
     vises |= {f"{Path(argument.split('::')[0]).name}::{argument.split('::')[1].split('[')[0]}"
               for argument in map(str, config.args) if "::" in argument}
     decalees = os.environ.get(PRESOMPTIONS_DECALEES)
+    longs = _tests_longs(Path(config.rootpath))
     for item in items:
         nom = getattr(item, "originalname", None) or item.name
         item.add_marker(niveau(item.path.name, nom))
         if (item.path.name, nom) in SITE:
             item.add_marker("site")
+        if est_court(item.nodeid, longs):
+            item.add_marker("court")
         if decalees and _confronte_au_portage(item):
             item.add_marker(pytest.mark.skip(
                 reason="le portage lit ses présomptions dans le paquet, que la mesure ne décale pas"))
@@ -640,11 +681,28 @@ AVERTISSEMENT = "avertissement : "
 
 
 @pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_protocol(item):
+    """Sous ``-m court``, la mémoire des calculs ne rend que ce qu'elle a."""
+    if _les_courts_seuls(item.config):
+        with memoire.lecture_seule():
+            yield
+    else:
+        yield
+
+
+@pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
     """L'assertion d'un test de :data:`AVERTISSENT` qui ne tient pas devient un
     échec attendu, que le résumé répète. Une autre exception bloque toujours :
-    un test qui ne tourne plus ne vérifie plus rien."""
+    un test qui ne tourne plus ne vérifie plus rien. Sous ``-m court``, un
+    calcul lourd absent de la mémoire passe le test."""
     rapport = (yield).get_result()
+    if (call.excinfo is not None and call.excinfo.errisinstance(memoire.Absent)
+            and _les_courts_seuls(item.config)):
+        rapport.outcome = "skipped"
+        rapport.longrepr = (str(item.path), item.location[1],
+                            f"Skipped: un calcul lourd que la mémoire n'a pas ({call.excinfo.value})")
+        return
     nom = getattr(item, "originalname", None) or item.name
     if (rapport.when == "call" and rapport.failed
             and (item.path.name, nom) in AVERTISSENT

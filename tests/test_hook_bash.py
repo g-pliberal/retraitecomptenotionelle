@@ -290,3 +290,36 @@ def test_la_queue_est_declaree_pour_bash():
     commande `python`, et choisit."""
     [declare] = [h for h in _declares() if h.get("if") == "Bash(python *)"]
     assert declare["command"].endswith('bash.py" queue')
+
+
+# -- le temps que prend un envoi ------------------------------------------------
+
+
+@pytest.mark.parametrize("commande, entree", [
+    ("bash scripts/pousser.sh", {}),
+    ("git commit -qm 'x' && bash scripts/pousser.sh --lever 2>&1 | tail -n 5", {"timeout": 120000}),
+])
+def test_un_envoi_a_les_dix_minutes_de_bash(commande, entree):
+    """Bash coupe une commande à deux minutes, et un envoi qui change le calcul
+    rejoue les tests courts, trois à quatre minutes (action 135) : coupé, il n'a
+    rien envoyé, et se rejoue en entier à la fin du tour."""
+    reponse = json.loads(_lancer(json.dumps(_appel(commande, description="Envoie", **entree)),
+                                 "envoi"))["hookSpecificOutput"]
+    assert reponse["updatedInput"] == {"command": commande, "description": "Envoie",
+                                       "timeout": 600000}
+
+
+@pytest.mark.parametrize("commande, entree", [
+    ("bash scripts/pousser.sh", {"timeout": 600000}),
+    ("bash scripts/pousser.sh", {"run_in_background": True}),     # son délai est d'une demi-heure
+    ("bash scripts/pousser.sh --retenir 'j attends'", {}),        # n'envoie rien
+    ("bash scripts/publier_fabrique.sh", {}),
+    ("sed -n 1,40p scripts/pousser.sh", {}),
+])
+def test_une_autre_commande_garde_son_delai(commande, entree):
+    assert _lancer(json.dumps(_appel(commande, **entree)), "envoi") == ""
+
+
+def test_le_temps_de_l_envoi_est_declare_pour_bash():
+    [declare] = [h for h in _declares() if h.get("if") == "Bash(bash *)"]
+    assert declare["command"].endswith('bash.py" envoi')

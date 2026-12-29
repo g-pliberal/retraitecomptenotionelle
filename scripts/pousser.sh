@@ -456,10 +456,16 @@ fi
 # décale —, et la suite rapide de la session, jouée avant de rattraper main,
 # ne le voit pas. Les tests que nomme `tests/filet_avant_envoi.txt` se jouent
 # donc ici, le travail des autres rattrapé, juste avant l'envoi : un lot par
-# ligne, les lots de front, sous la minute, le hook `Stop` n'en laissant que
-# deux. Rouges, rien ne part. Un envoi qui ne touche que la documentation ne
-# les joue pas. Ils lisent le répertoire de travail. Sans Python qui ait
-# pytest, rien ne se vérifie.
+# ligne, les lots de front. Rouges, rien ne part. Un envoi qui ne touche que la
+# documentation ne les joue pas. Ils lisent le répertoire de travail. Sans
+# Python qui ait pytest, rien ne se vérifie.
+#
+# De front avec eux, `scripts/tests_courts.py` joue tous les tests courts, pages
+# comprises, si l'envoi touche au calcul, aux données ou au site (29 décembre
+# 2026, accord du propriétaire, action 135) : un barème changé casse des tests
+# de pages que la session n'a pas joués, et main reste rouge le temps d'une
+# course et d'une réparation. L'ensemble tient en moins de quatre minutes, sur
+# quatre cœurs et sans mémoire des calculs, quand le hook `Stop` en laisse dix.
 filet=tests/filet_avant_envoi.txt
 if [ "$avance" -gt 0 ] && [ -f "$filet" ] \
     && [ -n "$(git diff --name-only origin/main..HEAD -- . ':(exclude)docs' ':(exclude)*.md')" ]; then
@@ -476,20 +482,26 @@ if [ "$avance" -gt 0 ] && [ -f "$filet" ] \
             "$python" -m pytest -q -p no:cacheprovider $ligne >"$sorties/$lot" 2>&1 &
             lots+=($!)
         done < "$filet"
+        if [ -f scripts/tests_courts.py ]; then
+            "$python" scripts/tests_courts.py >"$sorties/courts" 2>&1 &
+            lots+=($!)
+        fi
         rouge=0
         for lot in ${lots[@]+"${lots[@]}"}; do
             wait "$lot" || rouge=1
         done
         if [ "$rouge" = 1 ]; then
             {
-                echo "pousser: le filet des fichiers communs est rouge, rien poussé ($filet) :"
+                echo "pousser: le filet d'avant l'envoi est rouge, rien poussé ($filet, scripts/tests_courts.py) :"
                 cat "$sorties"/* | grep -E '^(FAILED|ERROR)' | head -n 12 | cut -c1-400 | sed 's/^/    /'
                 cat <<'FIN'
-Ces tests gardent ce que tous les chantiers écrivent : le travail de la session
-et celui que main a reçu entre-temps ne tiennent pas ensemble. Les relancer
-(`python -m pytest <le test>`), corriger — un compteur à suivre, des sorties à
-refiger —, commiter, puis relancer. Si main est rouge sans la session
-(`.github/etat_suite.yaml`), c'est lui qui se répare d'abord.
+Ces tests gardent ce que tous les chantiers écrivent, que le travail de la
+session et celui de main ne tiennent pas ensemble, et ce que le calcul, les
+données ou le site changés ici déplacent ailleurs, une page le plus souvent. Les
+relancer (`python -m pytest <le test>`), corriger — la règle, la page ou le test
+qui doit la suivre, un compteur, des sorties à refiger —, commiter, puis
+relancer. Si main est rouge sans la session (`.github/etat_suite.yaml`), c'est
+lui qui se répare d'abord.
 FIN
             } >&2
             rm -rf "$sorties"

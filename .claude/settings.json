@@ -120,6 +120,12 @@
             "if": "Bash(python *)",
             "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bash.py\" queue",
             "timeout": 5
+          },
+          {
+            "type": "command",
+            "if": "Bash(bash *)",
+            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/bash.py\" envoi",
+            "timeout": 5
           }
         ]
       },
