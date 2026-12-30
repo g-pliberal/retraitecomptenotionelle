@@ -190,13 +190,14 @@ def test_le_temoin_se_refait_a_neuf_en_relancant_les_tests_qui_figent():
 
     def lancer(commande, cwd, env, **_):
         lancees.append(commande)
-        assert env["FIGER_VALEURS"] == "1" and cwd == racine
+        assert env["FIGER_VALEURS"] == "1" and cwd == racine and "FIGER_DROIT" not in env
         temoin = outils_valeurs.Path(env["TEMOIN_DES_VALEURS"])
         assert json.loads(temoin.read_text(encoding="utf-8")) == {}
         temoin.write_text(json.dumps({"test_pont.py::essai": {"valeur": "1" * 16}}),
                           encoding="utf-8")
 
-    assert construire_temoins.valeurs(lancer) == {"test_pont.py::essai": {"valeur": "1" * 16}}
+    assert construire_temoins.relances([construire_temoins.VALEURS], lancer) == {
+        construire_temoins.VALEURS: {"test_pont.py::essai": {"valeur": "1" * 16}}}
     [commande] = lancees
     assert commande[1:3] == ["-m", "pytest"]
     assert commande[commande.index("-n"):][:4] == ["-n", "auto", "--dist", "worksteal"], (

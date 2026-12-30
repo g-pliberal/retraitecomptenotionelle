@@ -23,6 +23,7 @@ import importlib.util
 import json
 
 import outils_pont
+import outils_valeurs
 import pytest
 from outils_pont import droit_et_fige, empreinte_de_la_demande
 from outils_valeurs import empreinte_de_la_valeur
@@ -163,35 +164,80 @@ def test_sous_un_fichier_a_figer_les_demandes_s_y_ecrivent_a_la_suite(temoin_vid
     assert temoin_vide.read_text(encoding="utf-8") == "illisible"
 
 
+def _construire_temoins():
+    """Le module de ``scripts/construire_temoins.py``, et la racine du dépôt."""
+    racine = outils_pont.TEMOIN_DU_DROIT.parents[2]
+    chemin = racine / "scripts" / "construire_temoins.py"
+    specification = importlib.util.spec_from_file_location("construire_temoins", chemin)
+    construire_temoins = importlib.util.module_from_spec(specification)
+    specification.loader.exec_module(construire_temoins)
+    return construire_temoins, racine
+
+
 def test_chaque_test_qui_appelle_le_droit_se_relance_pour_refaire_le_temoin():
     """``scripts/construire_temoins.py --droit`` refait le témoin du droit en
     relançant, sur tous les cœurs, chaque test qui appelle
     :func:`droit_et_fige`, et non son fichier entier : leurs demandes
     s'écrivent à part, une demande qu'aucun test ne fait plus sort du témoin,
     et celui du dépôt n'est pas touché tant que le script ne l'écrit pas."""
-    racine = outils_pont.TEMOIN_DU_DROIT.parents[2]
-    chemin = racine / "scripts" / "construire_temoins.py"
-    specification = importlib.util.spec_from_file_location("construire_temoins", chemin)
-    construire_temoins = importlib.util.module_from_spec(specification)
-    specification.loader.exec_module(construire_temoins)
+    construire_temoins, racine = _construire_temoins()
     lancees = []
 
     def lancer(commande, cwd, env, **_):
         lancees.append(commande)
-        assert cwd == racine and "TEMOIN_DU_DROIT" not in env
+        assert cwd == racine and "TEMOIN_DU_DROIT" not in env and "FIGER_VALEURS" not in env
         with open(env["FIGER_DROIT"], "a", encoding="utf-8") as a_la_suite:
             for empreinte, rendu in (("0" * 16, "1" * 16), ("2" * 16, "3" * 16),
                                      ("0" * 16, "1" * 16)):
                 a_la_suite.write(json.dumps([empreinte, {"fonctions": [], "rendu": rendu}]) + "\n")
 
-    assert construire_temoins.droit(lancer) == {
-        "0" * 16: {"fonctions": [], "rendu": "1" * 16},
-        "2" * 16: {"fonctions": [], "rendu": "3" * 16}}
+    assert construire_temoins.relances([construire_temoins.DROIT], lancer) == {
+        construire_temoins.DROIT: {
+            "0" * 16: {"fonctions": [], "rendu": "1" * 16},
+            "2" * 16: {"fonctions": [], "rendu": "3" * 16}}}
     [commande] = lancees
     assert commande[1:3] == ["-m", "pytest"]
     assert commande[commande.index("-n"):][:4] == ["-n", "auto", "--dist", "worksteal"]
     tests = outils_pont.tests_qui_appellent_le_droit()
     assert commande[-len(tests):] == [f"tests/{test}" for test in tests]
+
+
+def test_les_valeurs_et_le_droit_se_refont_d_un_seul_lancement(monkeypatch):
+    """Chacun des deux témoins relançait ses tests par un pytest à lui, les
+    deux à la fois sur les mêmes cœurs : deux fois les processus et les
+    moteurs à ouvrir (mesure du 30 décembre 2026, action 135). Un seul
+    lancement joue les deux listes et refait les deux témoins ; qui n'en
+    demande qu'un ne relance que ses tests."""
+    construire_temoins, _ = _construire_temoins()
+    valeurs, droit = construire_temoins.VALEURS, construire_temoins.DROIT
+    lancees = []
+
+    def lancer(commande, env, **_):
+        lancees.append(commande)
+        outils_pont.Path(env["TEMOIN_DES_VALEURS"]).write_text(
+            json.dumps({"test_pont.py::essai": {"valeur": "1" * 16}}), encoding="utf-8")
+        outils_pont.Path(env["FIGER_DROIT"]).write_text(
+            json.dumps(["0" * 16, {"fonctions": [], "rendu": "2" * 16}]) + "\n", encoding="utf-8")
+
+    refaits = {valeurs: {"test_pont.py::essai": {"valeur": "1" * 16}},
+               droit: {"0" * 16: {"fonctions": [], "rendu": "2" * 16}}}
+    assert construire_temoins.relances([valeurs, droit], lancer) == refaits
+    [commande] = lancees
+    assert {f"tests/{test}" for test in (*outils_valeurs.tests_qui_figent(),
+                                         *outils_pont.tests_qui_appellent_le_droit())} == {
+        morceau for morceau in commande if morceau.startswith("tests/")}
+
+    demandes = []
+    monkeypatch.setattr(construire_temoins, "relances", lambda temoins: (
+        demandes.append(list(temoins)) or {temoin: refaits[temoin] for temoin in temoins}))
+    for nom in ("servis", "sorties", "_simulations", "_pages"):
+        monkeypatch.setattr(construire_temoins, nom, lambda *_: {})
+    assert set(construire_temoins.construire()) > {valeurs, droit}
+    assert list(construire_temoins.construire(seulement_les_valeurs=True)) == [valeurs]
+    assert list(construire_temoins.construire(seulement_le_droit=True)) == [droit]
+    assert list(construire_temoins.construire(seulement_les_servis=True)) == [
+        construire_temoins.SERVIS]
+    assert demandes == [[valeurs, droit], [valeurs], [droit]]
 
 
 def test_seuls_les_tests_qui_appellent_le_droit_se_relancent():
@@ -214,8 +260,8 @@ def test_seuls_les_tests_qui_appellent_le_droit_se_relancent():
 
 
 def test_les_temoins_se_refont_tous_a_la_fois(monkeypatch):
-    """Les témoins des valeurs et du droit relancent chacun des tests, dans
-    leurs processus à eux (diagnostic de la suite du 2 décembre, geste 5) ;
+    """Les témoins des valeurs et du droit relancent des tests, dans des
+    processus à eux (diagnostic de la suite du 2 décembre, geste 5) ;
     les pages se rendent dans le leur, comme les scripts de comparaison. Faits
     à la suite, ces deux-là laissaient plus de deux cœurs sur quatre sans
     travail pendant la dernière minute (mesuré le 30 décembre 2026, action
@@ -224,13 +270,8 @@ def test_les_temoins_se_refont_tous_a_la_fois(monkeypatch):
     seul processus node, se fait l'un après l'autre."""
     import threading
 
-    racine = outils_pont.TEMOIN_DU_DROIT.parents[2]
-    chemin = racine / "scripts" / "construire_temoins.py"
-    specification = importlib.util.spec_from_file_location("construire_temoins", chemin)
-    construire_temoins = importlib.util.module_from_spec(specification)
-    specification.loader.exec_module(construire_temoins)
-    partis = {nom: threading.Event()
-              for nom in ("valeurs", "droit", "sorties", "_pages", "servis")}
+    construire_temoins, _ = _construire_temoins()
+    partis = {nom: threading.Event() for nom in ("relances", "sorties", "_pages", "servis")}
     au_pont = []
 
     def rejoindre(nom):
@@ -249,8 +290,8 @@ def test_les_temoins_se_refont_tous_a_la_fois(monkeypatch):
         au_pont.append("les simulations")
         return {"_simulations": {}}
 
-    monkeypatch.setattr(construire_temoins, "valeurs", lambda: rejoindre("valeurs"))
-    monkeypatch.setattr(construire_temoins, "droit", lambda: rejoindre("droit"))
+    monkeypatch.setattr(construire_temoins, "relances", lambda temoins: {
+        temoin: rejoindre("relances") for temoin in temoins})
     monkeypatch.setattr(construire_temoins, "sorties", lambda figes: rejoindre("sorties"))
     monkeypatch.setattr(construire_temoins, "_pages", lambda: rejoindre("_pages"))
     monkeypatch.setattr(construire_temoins, "servis", servis)
@@ -258,7 +299,7 @@ def test_les_temoins_se_refont_tous_a_la_fois(monkeypatch):
     fichiers = construire_temoins.construire()
     assert {chemin.name: json.loads(contenu) for chemin, contenu in fichiers.items()} == {
         "servis.json": {"servis": {}}, "sorties.json": {"sorties": {}},
-        "valeurs.json": {"valeurs": {}}, "droit.json": {"droit": {}},
+        "valeurs.json": {"relances": {}}, "droit.json": {"relances": {}},
         "simulations.json": {"_simulations": {}}, "pages.json": {"_pages": {}}}
     assert au_pont == ["les servis commencent", "les servis finissent", "les simulations"]
 

@@ -2958,45 +2958,45 @@ def sorties(figes: dict[str, dict]) -> dict[str, dict]:
 
 
 #: Pytest sur tous les cœurs : des tests visés un à un tourneraient sinon en
-#: série (``retraite_notionnelle/pytest_parallele.py``).
+#: série (``retraite_notionnelle/pytest_parallele.py``). Relancés pour figer,
+#: et non pour juger, ces tests gardent leurs assertions telles qu'écrites :
+#: pytest les récrirait à la lecture, ce qui la double.
 PYTEST_REPARTI = (sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
-                  "-n", "auto", "--dist", "worksteal")
+                  "--assert=plain", "-n", "auto", "--dist", "worksteal")
 
 
-def valeurs(lancer=subprocess.run) -> dict[str, dict]:
-    """Le témoin des valeurs refait à neuf : chaque test qui fige une valeur
-    (``outils_valeurs.tests_qui_figent``), relancé sous
-    ``FIGER_VALEURS=1`` sur un témoin vide, à part (action 161, étape 8d). Un
-    test qui échoue avant de figer laisse sa valeur absente : la suite le dit."""
-    sys.path.insert(0, str(RACINE / "tests"))
-    from outils_valeurs import tests_qui_figent
-
-    with tempfile.TemporaryDirectory() as dossier:
-        temoin = Path(dossier) / "valeurs.json"
-        temoin.write_text("{}\n", encoding="utf-8")
-        lancer([*PYTEST_REPARTI, *(f"tests/{test}" for test in tests_qui_figent())],
-               cwd=RACINE, check=False, capture_output=True,
-               env={**os.environ, "FIGER_VALEURS": "1", "TEMOIN_DES_VALEURS": str(temoin)})
-        return json.loads(temoin.read_text(encoding="utf-8"))
-
-
-def droit(lancer=subprocess.run) -> dict[str, dict]:
-    """Le témoin du droit refait à neuf : chaque test qui appelle le droit
-    (``outils_pont.tests_qui_appellent_le_droit``), relancé, ``FIGER_DROIT``
-    nommant le fichier où leurs demandes s'écrivent, à part (action 161,
-    étape 8e). Un test qui échoue avant de figer laisse sa demande absente :
-    la suite le dit."""
+def relances(temoins=(VALEURS, DROIT), lancer=subprocess.run) -> dict[Path, dict]:
+    """Les témoins que des tests refont, refaits à neuf d'un seul lancement :
+    celui des valeurs par chaque test qui en fige une
+    (``outils_valeurs.tests_qui_figent``), sous ``FIGER_VALEURS=1``, sur un
+    témoin vide, à part (action 161, étape 8d) ; celui du droit par chaque
+    test qui l'appelle (``outils_pont.tests_qui_appellent_le_droit``),
+    ``FIGER_DROIT`` nommant le fichier où leurs demandes s'écrivent, à part
+    (étape 8e). Un test qui échoue avant de figer laisse sa valeur, ou sa
+    demande, absente : la suite le dit."""
     sys.path.insert(0, str(RACINE / "tests"))
     from outils_pont import tests_qui_appellent_le_droit
+    from outils_valeurs import tests_qui_figent
 
+    refaits, tests, figer = {}, [], {}
     with tempfile.TemporaryDirectory() as dossier:
-        demandes = Path(dossier) / "demandes.jsonl"
-        demandes.touch()
-        lancer([*PYTEST_REPARTI, *(f"tests/{test}" for test in tests_qui_appellent_le_droit())],
-               cwd=RACINE, check=False, capture_output=True,
-               env={**os.environ, "FIGER_DROIT": str(demandes)})
-        return dict(json.loads(ligne)
-                    for ligne in demandes.read_text(encoding="utf-8").splitlines())
+        valeurs, demandes = Path(dossier) / "valeurs.json", Path(dossier) / "demandes.jsonl"
+        if VALEURS in temoins:
+            valeurs.write_text("{}\n", encoding="utf-8")
+            tests += tests_qui_figent()
+            figer |= {"FIGER_VALEURS": "1", "TEMOIN_DES_VALEURS": str(valeurs)}
+        if DROIT in temoins:
+            demandes.touch()
+            tests += tests_qui_appellent_le_droit()
+            figer |= {"FIGER_DROIT": str(demandes)}
+        lancer([*PYTEST_REPARTI, *(f"tests/{test}" for test in tests)],
+               cwd=RACINE, check=False, capture_output=True, env={**os.environ, **figer})
+        if VALEURS in temoins:
+            refaits[VALEURS] = json.loads(valeurs.read_text(encoding="utf-8"))
+        if DROIT in temoins:
+            refaits[DROIT] = dict(json.loads(ligne) for ligne in
+                                  demandes.read_text(encoding="utf-8").splitlines())
+    return refaits
 
 
 def construire(seulement_les_servis: bool = False,
@@ -3014,12 +3014,12 @@ def construire(seulement_les_servis: bool = False,
     # relancés, le site — et partent d'abord, tous à la fois. Les deux autres se
     # demandent au pont, un seul processus, et se font ici, l'un après l'autre
     # (geste 5 du diagnostic du 2 décembre ; action 135).
-    with ThreadPoolExecutor(max_workers=4) as fils:
+    a_relancer = [temoin for temoin, demande in ((VALEURS, seulement_les_valeurs),
+                                                 (DROIT, seulement_le_droit))
+                  if demande or not seul]
+    with ThreadPoolExecutor(max_workers=3) as fils:
         a_part = {}
-        if seulement_les_valeurs or not seul:
-            a_part[VALEURS] = fils.submit(valeurs)
-        if seulement_le_droit or not seul:
-            a_part[DROIT] = fils.submit(droit)
+        relancees = fils.submit(relances, a_relancer) if a_relancer else None
         if seulement_les_sorties or not seul:
             a_part[SORTIES] = fils.submit(sorties, figes(SORTIES))
         if not seul:
@@ -3030,6 +3030,8 @@ def construire(seulement_les_servis: bool = False,
             fichiers[SIMULATIONS] = _simulations()
         for chemin, futur in a_part.items():
             fichiers[chemin] = futur.result()
+        if relancees is not None:
+            fichiers |= relancees.result()
     return {
         chemin: (json.dumps(contenu, ensure_ascii=False, sort_keys=True, indent=1) + "\n")
         .encode("utf-8")
