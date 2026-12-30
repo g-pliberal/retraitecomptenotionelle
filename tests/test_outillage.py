@@ -1095,10 +1095,11 @@ def test_chaque_tranche_recupere_les_textes_et_les_fichiers_de_la_drees():
 def test_les_documents_se_gardent_d_une_course_a_l_autre():
     """Le 29 décembre 2026, un miroir lent a fait attendre jusqu'à deux minutes
     quatre tranches sur huit, dont la plus longue, que la mise en ligne attend.
-    Un envoi reprend les documents d'une course précédente, quarante
+    Un envoi reprend les documents des courses précédentes, quarante
     mégaoctets : ``source_locale.py`` contrôle l'empreinte de chacun, et ne
-    télécharge que ce qui manque. Une seule tranche les garde, quand ils y sont
-    tous. La nuit, tout se télécharge : un miroir qui ne répond plus s'y voit."""
+    télécharge que ce qui manque. Une seule tranche les garde, quand elle en a
+    téléchargé un, sous un nom à sa course : gardé, un cache ne se réécrit pas.
+    La nuit, tout se télécharge : un miroir qui ne répond plus s'y voit."""
     etapes = _flux_des_tests()["jobs"]["suite_de_front"]["steps"]
     reprendre, garder = [e for e in etapes if e.get("uses", "").startswith("actions/cache/")
                          and "data/brut" in e["with"]["path"]]
@@ -1107,14 +1108,51 @@ def test_les_documents_se_gardent_d_une_course_a_l_autre():
     # Les fichiers de data/brut, et non son dossier `dila`, l'index.
     assert reprendre["with"]["path"] == garder["with"]["path"] == "data/brut/*.*"
     assert reprendre["with"]["key"] == garder["with"]["key"]
-    assert reprendre["with"]["key"].startswith(reprendre["with"]["restore-keys"])
+    assert reprendre["with"]["key"].endswith("-${{ github.run_id }}")
+    # À ces sources d'abord, puis à d'autres : le manifeste contrôle chacun.
+    manifeste, autres = reprendre["with"]["restore-keys"].splitlines()
+    assert reprendre["with"]["key"].startswith(manifeste)
+    assert "hashFiles('data/sources.yaml')" in manifeste and manifeste.startswith(autres)
     assert reprendre["if"] == "github.event_name == 'push'"
-    conditions = garder["if"].split(" && ")
-    assert {"github.event_name == 'push'", "matrix.tranche == 1",
-            f"steps.{reprendre['id']}.outputs.cache-hit != 'true'",
-            f"steps.{recuperer['id']}.outputs.documents == 'complets'"} == set(conditions)
-    assert ('python scripts/fetch/source_locale.py --recuperer '
-            '&& echo "documents=complets" >> "$GITHUB_OUTPUT"') in recuperer["run"]
+    assert set(garder["if"].split(" && ")) == {
+        "github.event_name == 'push'", "matrix.tranche == 1",
+        f"steps.{recuperer['id']}.outputs.documents == 'nouveaux'"}
+
+
+@pytest.mark.parametrize("arrive, issue, attendu", [
+    ("neuf.pdf", 1, "documents=nouveaux\n"), ("neuf.pdf", 0, "documents=nouveaux\n"),
+    ("", 1, ""), ("", 0, "")])
+def test_un_document_que_son_site_refuse_n_empeche_pas_de_garder_les_autres(
+        tmp_path, arrive, issue, attendu):
+    """Le 30 décembre 2026, le site de l'Assemblée, en maintenance, refusait
+    trois documents sur treize : gardés seulement tous ensemble, les dix autres
+    se retéléchargeaient sur huit machines, à chaque envoi. L'étape se joue ici
+    sous des commandes de poche : un document repris d'une course précédente,
+    et un autre qui arrive, ou non, un troisième manquant (``issue`` 1) ou non.
+    L'index de la DILA, que chaque course télécharge, ne compte pas."""
+    brut, outils = tmp_path / "data" / "brut", tmp_path / "outils"
+    brut.mkdir(parents=True)
+    outils.mkdir()
+    (brut / "repris.pdf").write_text("a", encoding="utf-8")
+    os.utime(brut / "repris.pdf", (1, 1))
+    (outils / "sudo").write_text("#!/bin/sh\n", encoding="utf-8")
+    (outils / "python").write_text(
+        "#!/bin/sh\ncase \"$*\" in\n"
+        "*dila_index.py*) mkdir -p data/brut/dila; echo i > data/brut/dila/index;;\n"
+        "*source_locale.py*)\n"
+        + (f"  echo b > data/brut/{arrive}\n" if arrive else "")
+        + f"  exit {issue};;\nesac\n", encoding="utf-8")
+    for outil in outils.iterdir():
+        outil.chmod(0o755)
+    (etape,) = [e for e in _flux_des_tests()["jobs"]["suite_de_front"]["steps"]
+                if "source_locale.py --recuperer" in e.get("run", "")]
+    (tmp_path / "sortie").touch()
+    rendu = subprocess.run(
+        [*_shell(etape), etape["run"]], cwd=tmp_path, check=True, capture_output=True, text=True,
+        env={**os.environ, "PATH": f"{outils}:{os.environ['PATH']}", "PREFIXE": "",
+             "RUNNER_TEMP": str(tmp_path), "GITHUB_OUTPUT": str(tmp_path / "sortie")}).stdout
+    assert (tmp_path / "sortie").read_text(encoding="utf-8") == attendu
+    assert ("des fichiers de data/brut manquent" in rendu) == bool(issue)
 
 
 def test_la_fabrique_passe_son_arbre_et_ses_calculs_aux_travaux_suivants(tmp_path):

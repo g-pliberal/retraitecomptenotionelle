@@ -275,7 +275,8 @@ jobs:
       # quarante mégaoctets que d'autres sites servent, si : un miroir lent a
       # retenu quatre tranches jusqu'à deux minutes, le 29 décembre 2026.
       # `source_locale.py` contrôle l'empreinte de chacun, et ne télécharge que ce
-      # qui manque ; la nuit, tout. `tests/test_outillage.py` le tient.
+      # qui manque ; la nuit, tout. Qu'un site en refuse un n'empêche pas de garder
+      # les autres. `tests/test_outillage.py` le tient.
       # Pendant ce temps, de front, les petits chiffres, comme la fabrique.
       - name: Les documents d'une course précédente
         id: documents
@@ -283,12 +284,16 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: data/brut/*.*
-          key: documents-${{ hashFiles('data/sources.yaml') }}
-          restore-keys: documents-
+          key: documents-${{ hashFiles('data/sources.yaml') }}-${{ github.run_id }}
+          restore-keys: |
+            documents-${{ hashFiles('data/sources.yaml') }}-
+            documents-
 
       - name: Les textes officiels, les fichiers de la DREES et les petits chiffres
         id: textes
         run: |
+          documents() { find data/brut -maxdepth 1 -type f -printf '%f %s %T@\n' | sort; }
+          repris=$(documents)
           # Tout à la fois : les quatre premiers n'attendent que le réseau.
           { sudo apt-get update -q \
               && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends poppler-utils; } \
@@ -297,21 +302,24 @@ jobs:
             || echo "::warning::l'index LEGI n'est pas récupéré : ses tests se sautent" &
           python scripts/fetch/dila_index.py jorf --recuperer \
             || echo "::warning::l'index JORF n'est pas récupéré : ses tests se sautent" &
-          { python scripts/fetch/source_locale.py --recuperer && echo "documents=complets" >> "$GITHUB_OUTPUT"; } \
+          python scripts/fetch/source_locale.py --recuperer \
             || echo "::warning::des fichiers de data/brut manquent : leurs tests se sautent" &
           if [ -n "$PREFIXE" ]; then
             python scripts/regenerer.py --legers || echo "::warning::les petits chiffres ne se refont pas : la fabrique dira pourquoi" &
           fi
           wait
+          if [ "$(documents)" != "$repris" ]; then
+            echo "documents=nouveaux" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Garder les documents
         if: >-
           github.event_name == 'push' && matrix.tranche == 1
-          && steps.documents.outputs.cache-hit != 'true' && steps.textes.outputs.documents == 'complets'
+          && steps.textes.outputs.documents == 'nouveaux'
         uses: actions/cache/save@v6
         with:
           path: data/brut/*.*
-          key: documents-${{ hashFiles('data/sources.yaml') }}
+          key: documents-${{ hashFiles('data/sources.yaml') }}-${{ github.run_id }}
 
       # De front, la fabrique n'a rien à passer : la mémoire des calculs vient de
       # la dernière course sur le même modèle.
