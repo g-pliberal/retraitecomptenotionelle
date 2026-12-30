@@ -17,7 +17,9 @@ La course de GitHub la découpe en plus en tranches, une par travail
 trente-six minutes sur les quatre cœurs d'une seule machine, le 14 novembre
 2026. Une tranche joue des fichiers entiers — les tests d'un fichier partagent
 des calculs lourds, que deux machines feraient deux fois —, répartis selon ce
-que chacun a duré aux dernières courses, sans mémoire et avec (:data:`DUREES`).
+que chacun a duré aux dernières courses, sans mémoire et avec (:data:`DUREES`),
+et ne lit que les siens : sur une machine neuve, les lire tous en tenait
+quarante à soixante secondes.
 """
 
 from __future__ import annotations
@@ -71,17 +73,18 @@ def lire_durees(texte: str, garde: bool = False) -> dict[str, tuple[float, float
     """Le tableau des durées : un fichier, ses secondes sans mémoire des calculs
     et ses secondes avec, séparés d'une tabulation ; une seule mesure vaut pour
     les deux ; une ligne vide, de commentaire (``#``) ou de test long
-    (:func:`lire_longs`) ne compte pas. Pour la ``garde`` des présomptions, qui
-    n'a jamais de mémoire, la troisième mesure, la sienne, si elle y est."""
-    durees = {}
+    (:func:`lire_longs`) ne compte pas. La ``garde`` des présomptions, qui n'a
+    jamais de mémoire, se lit à la troisième mesure, la sienne, et à elle seule
+    dès qu'un fichier la porte."""
+    durees, siennes = {}, {}
     for ligne in texte.splitlines():
         if ligne.strip() and not ligne.startswith("#") and "::" not in ligne:
             fichier, *mesures = ligne.split("\t")
-            sans, avec, *sienne = mesures if mesures[1:] else mesures * 2
-            if garde and sienne:
-                sans = avec = sienne[0]
-            durees[fichier] = (float(sans), float(avec))
-    return durees
+            sans, avec, *sienne = map(float, mesures if mesures[1:] else mesures * 2)
+            durees[fichier] = (sans, avec)
+            if sienne:
+                siennes[fichier] = (sienne[0], sienne[0])
+    return siennes if garde and siennes else durees
 
 
 def lire_longs(texte: str) -> set[str]:
@@ -114,25 +117,48 @@ def repartir(fichiers, durees, tranches: int) -> dict[str, int]:
     return partage
 
 
-@pytest.hookimpl(trylast=True)
-def pytest_collection_modifyitems(config, items):
-    """Sous ``--tranche``, n'en garde que les tests ; les autres sont écartés,
-    et comptés comme tels. En dernier, pour partager ce que ``-m`` a choisi :
-    les tranches de la garde des présomptions, qui joue ``-m rapide``."""
+#: La tranche de chaque fichier de tests, une fois faite pour une session.
+_PARTAGE = pytest.StashKey[dict[str, int]]()
+
+
+def _d_une_autre_tranche(config, fichier: str) -> bool:
+    """Sous ``--tranche``, ce fichier, en chemin du dépôt, se joue-t-il ailleurs ?
+    Le partage se fait sur les noms des fichiers de tests, avant d'en lire un ;
+    un fichier qu'il ne connaît pas se joue partout, plutôt que nulle part."""
     choix = config.getoption("tranche", None)
     if not choix:
-        return
+        return False
     rang, nombre = lire_tranche(choix)
-    tableau = Path(config.rootpath) / DUREES
-    garde = bool(os.environ.get(PRESOMPTIONS_DECALEES))
-    durees = lire_durees(tableau.read_text(encoding="utf-8"), garde) if tableau.is_file() else {}
-    fichier = {item: item.nodeid.split("::")[0] for item in items}
-    partage = repartir(sorted(set(fichier.values())), durees, nombre)
-    gardes = [item for item in items if partage[fichier[item]] == rang]
-    ecartes = [item for item in items if partage[fichier[item]] != rang]
+    if _PARTAGE not in config.stash:
+        racine = Path(config.rootpath)
+        tableau = racine / DUREES
+        garde = bool(os.environ.get(PRESOMPTIONS_DECALEES))
+        durees = lire_durees(tableau.read_text(encoding="utf-8"), garde) if tableau.is_file() else {}
+        fichiers = {chemin.relative_to(racine).as_posix()
+                    for dossier in config.getini("testpaths") or ["."]
+                    for motif in config.getini("python_files")
+                    for chemin in (racine / dossier).rglob(motif)}
+        config.stash[_PARTAGE] = repartir(sorted(fichiers), durees, nombre)
+    return config.stash[_PARTAGE].get(fichier, rang) != rang
+
+
+def pytest_ignore_collect(collection_path, config):
+    """Le fichier d'une autre tranche ne se lit pas : à huit machines, chacune
+    en compilait et en important huit fois trop, avant de jouer les siens."""
+    chemin = os.path.relpath(collection_path, config.rootpath).replace(os.sep, "/")
+    return _d_une_autre_tranche(config, chemin) or None
+
+
+@pytest.hookimpl(trylast=True)
+def pytest_collection_modifyitems(config, items):
+    """Sous ``--tranche``, n'en garde que les tests ; ceux d'un fichier visé par
+    son nom, qui se lit toujours, sont écartés, et comptés comme tels."""
+    ecartes = [item for item in items
+               if _d_une_autre_tranche(config, item.nodeid.split("::")[0])]
     if ecartes:
         config.hook.pytest_deselected(items=ecartes)
-        items[:] = gardes
+        items[:] = [item for item in items
+                    if not _d_une_autre_tranche(config, item.nodeid.split("::")[0])]
 
 
 def pytest_load_initial_conftests(early_config, parser, args):

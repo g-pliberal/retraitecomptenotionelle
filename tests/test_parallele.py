@@ -10,6 +10,7 @@ import os
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -78,12 +79,14 @@ def test_la_garde_se_partage_sur_ce_que_durent_ses_propres_tests():
     """La garde des présomptions ne joue que les tests rapides, sans aucune
     mémoire : pesée sur ce que chaque fichier entier tient dans la suite, une
     de ses deux machines a joué 352 secondes et l'autre 224, le 30 décembre
-    2026. Elle a sa mesure, la troisième ; un fichier qu'elle n'a pas encore
-    mesuré se pèse comme dans la suite."""
-    texte = "tests/a.py\t12\t4\t7\ntests/b.py\t3\t2\n"
-    assert greffon.lire_durees(texte) == {"tests/a.py": (12.0, 4.0), "tests/b.py": (3.0, 2.0)}
-    assert greffon.lire_durees(texte, garde=True) == {
-        "tests/a.py": (7.0, 7.0), "tests/b.py": (3.0, 2.0)}
+    2026. Elle a sa mesure, la troisième ; un fichier qui n'y est pas, qu'elle
+    ne joue pas ou qui vient de naître, reste inconnu. Un tableau d'avant, où
+    aucun n'y est, vaut encore."""
+    texte = "tests/a.py\t12\t4\t7\ntests/b.py\t30\t20\n"
+    assert greffon.lire_durees(texte) == {"tests/a.py": (12.0, 4.0), "tests/b.py": (30.0, 20.0)}
+    assert greffon.lire_durees(texte, garde=True) == {"tests/a.py": (7.0, 7.0)}
+    assert greffon.lire_durees("tests/b.py\t30\t20\n", garde=True) == {
+        "tests/b.py": (30.0, 20.0)}
 
 
 @pytest.mark.parametrize("choix", ["0/2", "3/2", "1", "a/b", "1/0"])
@@ -93,74 +96,67 @@ def test_une_tranche_mal_dite_arrete_la_suite(choix):
         greffon.lire_tranche(choix)
 
 
-class _Config:
-    def __init__(self, racine, tranche):
-        self.rootpath, self._tranche, self.ecartes = racine, tranche, []
-        self.hook = self
-
-    def getoption(self, nom, defaut=None):
-        return self._tranche if nom == "tranche" else defaut
-
-    def pytest_deselected(self, items):
-        self.ecartes += items
-
-
-class _Test:
-    def __init__(self, nodeid):
-        self.nodeid = nodeid
+def _jouer(dossier: Path, *options: str, **env: str) -> list[str]:
+    """Les tests qu'un vrai pytest joue dans ce dossier, sous le greffon."""
+    sortie = subprocess.run(
+        [sys.executable, "-m", "pytest", "-p", "retraite_notionnelle.pytest_parallele",
+         "-p", "no:cacheprovider", "-n0", "-v", *options],
+        cwd=dossier, capture_output=True, text=True, check=True,
+        env=os.environ | {greffon.PRESOMPTIONS_DECALEES: ""} | env).stdout
+    return re.findall(r"^(\S+::\S+) PASSED", sortie, re.MULTILINE)
 
 
 def test_chaque_test_se_joue_dans_une_tranche_et_une_seule(tmp_path):
     """Les tranches d'une course jouent ensemble toute la suite, chaque test
     une fois, et tous les tests d'un fichier dans la même, pour que les
     calculs qu'ils partagent ne se fassent qu'une fois. Les durées se lisent
-    dans ``.github/durees_suite.tsv``, que la course écrit."""
+    dans ``.github/durees_suite.tsv``, que la course écrit. Une tranche ne lit
+    que ses fichiers : le 30 décembre 2026, chacune des onze machines passait
+    de 36 à 59 secondes à les lire tous, pour en jouer un sur huit."""
     (tmp_path / ".github").mkdir()
     (tmp_path / greffon.DUREES).write_text(
         "tests/test_a.py\t10\ntests/test_b.py\t7\ntests/test_c.py\t5\n", encoding="utf-8")
-    noms = ["tests/test_a.py::test_1", "tests/test_b.py::test_1", "tests/test_b.py::T::test_2",
-            "tests/test_c.py::test_1[x]", "tests/test_d.py::test_1"]
-    joues = {}
-    for rang in (1, 2):
-        tests = [_Test(nom) for nom in noms]
-        config = _Config(tmp_path, f"{rang}/2")
-        greffon.pytest_collection_modifyitems(config, tests)
-        joues[rang] = [t.nodeid for t in tests]
-        assert sorted(joues[rang] + [t.nodeid for t in config.ecartes]) == sorted(noms)
+    (tmp_path / "pytest.ini").write_text("[pytest]\ntestpaths = tests\n", encoding="utf-8")
+    (tmp_path / "tests").mkdir()
+    lus = tmp_path / "lus"
+    for nom, tests in {
+            "a": "def test_1(): pass\n",
+            "b": "def test_1(): pass\nclass TestT:\n    def test_2(self): pass\n",
+            "c": "import pytest\n@pytest.mark.parametrize('x', ['x'])\ndef test_1(x): pass\n",
+            "d": "def test_1(): pass\n"}.items():
+        (tmp_path / "tests" / f"test_{nom}.py").write_text(
+            f"with open({str(lus)!r}, 'a') as lus:\n    lus.write('{nom}')\n{tests}",
+            encoding="utf-8")
+    a, b, b2, c, d = noms = [
+        "tests/test_a.py::test_1", "tests/test_b.py::test_1", "tests/test_b.py::TestT::test_2",
+        "tests/test_c.py::test_1[x]", "tests/test_d.py::test_1"]
+
+    def jouer(*options: str) -> tuple[list[str], str]:
+        lus.write_text("", encoding="utf-8")
+        return _jouer(tmp_path, *options), lus.read_text(encoding="utf-8")
+
     # a (10), puis b (7), c avec b (12), et d, inconnu (1), avec a (11).
-    assert joues == {1: [noms[0], noms[4]], 2: noms[1:4]}
-    # Sans tranche, rien ne s'écarte.
-    tests = [_Test(nom) for nom in noms]
-    config = _Config(tmp_path, None)
-    greffon.pytest_collection_modifyitems(config, tests)
-    assert len(tests) == len(noms) and not config.ecartes
+    assert jouer("--tranche", "1/2") == ([a, d], "ad")
+    assert jouer("--tranche", "2/2") == ([b, b2, c], "bc")
+    assert jouer() == (noms, "abcd")
+    # Des fichiers visés se partagent de même, lus tous.
+    assert jouer("--tranche", "2/2", "tests/test_a.py", "tests/test_b.py")[0] == [b, b2]
 
 
-@pytest.mark.parametrize("decalees, attendu", [
-    ("", [["test_b.py::test_b"], ["test_c.py::test_c", "test_d.py::test_d"]]),
-    ("1", [["test_c.py::test_c"], ["test_b.py::test_b", "test_d.py::test_d"]])])
-def test_les_tranches_de_la_garde_se_partagent_les_seuls_tests_rapides(
-        tmp_path, decalees, attendu):
-    """La garde des présomptions joue ``-m rapide`` en tranches : le partage se
-    fait entre les tests que ``-m`` a choisis. Fait avant ce choix, il
-    donnerait ici les trois fichiers rapides à la même machine : a, lent, vaut
-    10 secondes, et b, c et d, rapides, 5, 4 et 1. Sous ses présomptions, ils
-    se pèsent à sa mesure à elle : 2, 6 et 3."""
+def test_les_tranches_de_la_garde_se_partagent_a_leur_mesure(tmp_path):
+    """La garde des présomptions joue ``-m rapide`` en tranches, partagées avant
+    qu'un fichier ne se lise, à sa mesure à elle. À celle de la suite, a, lent,
+    10 secondes, aurait une machine, et b, c et d, rapides, 5, 4 et 1, l'autre.
+    À la sienne, 2, 6 et 3, et a, qu'elle ne joue pas, inconnu, c est seul."""
     (tmp_path / ".github").mkdir()
     (tmp_path / greffon.DUREES).write_text(
         "test_a.py\t10\t10\ntest_b.py\t5\t5\t2\ntest_c.py\t4\t4\t6\n"
         "test_d.py\t1\t1\t3\n", encoding="utf-8")
     (tmp_path / "pytest.ini").write_text("[pytest]\nmarkers =\n    rapide\n", encoding="utf-8")
-    for nom, marque in {"a": "", "b": "@pytest.mark.rapide\n",
-                        "c": "@pytest.mark.rapide\n", "d": "@pytest.mark.rapide\n"}.items():
+    for nom in "abcd":
+        marque = "" if nom == "a" else "@pytest.mark.rapide\n"
         (tmp_path / f"test_{nom}.py").write_text(
             f"import pytest\n\n{marque}def test_{nom}():\n    pass\n", encoding="utf-8")
-    joues = []
-    for rang in (1, 2):
-        sortie = subprocess.run(
-            [sys.executable, "-m", "pytest", "-p", "retraite_notionnelle.pytest_parallele",
-             "-p", "no:cacheprovider", "-n0", "-m", "rapide", "--tranche", f"{rang}/2", "-v"],
-            cwd=tmp_path, capture_output=True, text=True, check=True,
-            env=os.environ | {greffon.PRESOMPTIONS_DECALEES: decalees}).stdout
-        joues.append(re.findall(r"test_\w\.py::test_\w", sortie))
-    assert joues == attendu
+    assert [_jouer(tmp_path, "-m", "rapide", "--tranche", f"{rang}/2",
+                   **{greffon.PRESOMPTIONS_DECALEES: "1"}) for rang in (1, 2)] == [
+        ["test_c.py::test_c"], ["test_b.py::test_b", "test_d.py::test_d"]]
