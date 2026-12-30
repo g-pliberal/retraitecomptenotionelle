@@ -1205,12 +1205,17 @@ affirmations:
 
   - id: cout.vigilance_cor
     page: /cout
-    extrait: "Point de vigilance : le modèle ne refait la projection du COR qu'à quelques points près."
+    extrait: "Point de vigilance : le modèle et le COR partent de dépenses différentes."
     porte: >-
-      la part de PIB que le modèle donne lui-même au système actuel, sa masse à
-      l'échelle de la dernière année publiée, croît d'ici l'horizon comme celle
-      du COR à six points et demi près, et passe sous elle entre les deux ; l'écart
-      tient à la pension moyenne relative, non aux effectifs
+      après prise en compte des durées validées, des coefficients de salaire
+      projetés, du calendrier Agirc-Arrco, des mois dus par caisse, des
+      poids corrigés après alignement des survies, de l’étalement des
+      naissances, des choix de liquidation et du minimum vieillesse,
+      la dépense estimée se situe 0,003 point de PIB sous celle du COR
+      en 2025 et la dépasse en 2040 et 2070. L’écart absolu atteint
+      son maximum de 0,288 point en 2039. Les effectifs et la pension
+      relative portent sur ces mêmes versements. La dérive du bilan
+      reste calculée sur la grille annuelle.
     etat: verifiee
     controle: projection_s_ecarte_du_cor
 
@@ -1233,18 +1238,17 @@ affirmations:
     etat: verifiee
     controle: fourchette_haute_derive
 
+  # Identifiant historique. La première lecture ne donne plus la borne
+  # basse de la dette depuis le calage sur le PIB en volume du COR.
   - id: cout.borne_basse
     page: /cout
-    extrait: "Les chiffres de la proposition sont la plus favorable de deux lectures."
+    extrait: "La dette dépend du solde de chaque année."
     porte: >-
-      sur les quatre chiffres que le dépliant des quatre systèmes donne de la
-      proposition — sa dépense de l'horizon, son solde moyen des années
-      projetées, son coefficient d'équilibre et sa dette de l'horizon —, la
-      seconde lecture, où l'écart du modèle au COR tient tout entier au système
-      actuel, lui est moins favorable que celle de la page : plus de dépense, un
-      solde et un coefficient plus bas, plus de dette
+      attribuer tout l'écart au système actuel réduit légèrement la dépense
+      finale de la proposition. Sur la période son solde moyen augmente
+      et sa dette finale diminue.
     etat: verifiee
-    controle: fourchette_favorable
+    controle: fourchette_deux_lectures
 
   - id: cout.depense_officielle
     page: /cout
@@ -1556,7 +1560,7 @@ affirmations:
 
   - id: cout.deux_ponderations
     page: /cout
-    extrait: "Deux pondérations se composent."
+    extrait: "Chaque cas type a deux poids."
     porte: les cas types sont pesés par les retraités de leur caisse et par leurs cotisants
     etat: verifiee
     controle: ponderation_par_les_effectifs

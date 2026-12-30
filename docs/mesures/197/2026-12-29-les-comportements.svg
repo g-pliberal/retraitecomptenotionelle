@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="692" viewBox="0 0 1060 692" role="img" aria-labelledby="titre texte">
+<title id="titre">Les choix de liquidation rapprochent le modèle des départs observés</title>
+<desc id="texte">Pour les profils du régime général en 2024, les parts en carrière longue, avec décote et avec surcote se rapprochent des observations DREES. Le pic de dépense relative en 2039 diminue, l’écart en 2070 augmente.</desc>
+<rect width="1060" height="692" rx="14" fill="#fafaf8"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="34" y="44" font-size="28" fill="#18334e" text-anchor="start" font-weight="700">Les choix de liquidation et la dépense de retraite</text>
+<text x="34" y="78" font-size="18" fill="#18334e" text-anchor="start" font-weight="700">Régime général en 2024, en % des départs</text>
+<rect x="595.00" y="65.00" width="21.00" height="12.00" rx="2" fill="#aa4b1f"/>
+<text x="625" y="78" font-size="16" fill="#aa4b1f" text-anchor="start" font-weight="400">Avant</text>
+<rect x="712.00" y="65.00" width="21.00" height="12.00" rx="2" fill="#006e6a"/>
+<text x="742" y="78" font-size="16" fill="#006e6a" text-anchor="start" font-weight="400">Après</text>
+<rect x="833.00" y="65.00" width="21.00" height="12.00" rx="2" fill="#18334e"/>
+<text x="863" y="78" font-size="16" fill="#18334e" text-anchor="start" font-weight="400">DREES</text>
+<path d="M78.00 278.00 L1014.00 278.00" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="283" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">0</text>
+<path d="M78.00 238.00 L1014.00 238.00" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="243" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">5</text>
+<path d="M78.00 198.00 L1014.00 198.00" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="203" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">10</text>
+<path d="M78.00 158.00 L1014.00 158.00" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="163" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">15</text>
+<path d="M78.00 118.00 L1014.00 118.00" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="63" y="123" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">20</text>
+<rect x="129.00" y="230.33" width="64.00" height="47.67" rx="2" fill="#aa4b1f"/>
+<text x="161" y="222.328" font-size="15" fill="#aa4b1f" text-anchor="middle" font-weight="700">5,96</text>
+<rect x="204.00" y="151.21" width="64.00" height="126.79" rx="2" fill="#006e6a"/>
+<text x="236" y="143.208" font-size="15" fill="#006e6a" text-anchor="middle" font-weight="700">15,85</text>
+<rect x="279.00" y="138.45" width="64.00" height="139.55" rx="2" fill="#18334e"/>
+<text x="311" y="130.448" font-size="15" fill="#18334e" text-anchor="middle" font-weight="700">17,44</text>
+<text x="236" y="303" font-size="17" fill="#18334e" text-anchor="middle" font-weight="700">Carrière longue</text>
+<rect x="439.00" y="278.00" width="64.00" height="0.00" rx="2" fill="#aa4b1f"/>
+<text x="471" y="270" font-size="15" fill="#aa4b1f" text-anchor="middle" font-weight="700">0,00</text>
+<rect x="514.00" y="194.02" width="64.00" height="83.98" rx="2" fill="#006e6a"/>
+<text x="546" y="186.024" font-size="15" fill="#006e6a" text-anchor="middle" font-weight="700">10,50</text>
+<rect x="589.00" y="170.93" width="64.00" height="107.07" rx="2" fill="#18334e"/>
+<text x="621" y="162.928" font-size="15" fill="#18334e" text-anchor="middle" font-weight="700">13,38</text>
+<text x="546" y="303" font-size="17" fill="#18334e" text-anchor="middle" font-weight="700">Décote</text>
+<rect x="749.00" y="278.00" width="64.00" height="0.00" rx="2" fill="#aa4b1f"/>
+<text x="781" y="270" font-size="15" fill="#aa4b1f" text-anchor="middle" font-weight="700">0,00</text>
+<rect x="824.00" y="146.94" width="64.00" height="131.06" rx="2" fill="#006e6a"/>
+<text x="856" y="138.936" font-size="15" fill="#006e6a" text-anchor="middle" font-weight="700">16,38</text>
+<rect x="899.00" y="127.01" width="64.00" height="150.99" rx="2" fill="#18334e"/>
+<text x="931" y="119.008" font-size="15" fill="#18334e" text-anchor="middle" font-weight="700">18,87</text>
+<text x="856" y="303" font-size="17" fill="#18334e" text-anchor="middle" font-weight="700">Surcote</text>
+<text x="34" y="335" font-size="15" fill="#435a70" text-anchor="start" font-weight="400">La grille représente des résidents par métier principal. Les données DREES par caisse incluent l’étranger.</text>
+<path d="M33.00 356.00 L1027.00 356.00" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="395" font-size="19" fill="#18334e" text-anchor="start" font-weight="700">Dépenses du modèle moins celles du COR, en points de PIB</text>
+<path d="M95.00 613.10 L995.00 613.10" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="618.1" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">−0,10</text>
+<path d="M95.00 570.00 L995.00 570.00" fill="none" stroke="#9aaab6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="575" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">0,00</text>
+<path d="M95.00 526.90 L995.00 526.90" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="531.9" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">0,10</text>
+<path d="M95.00 483.80 L995.00 483.80" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="488.8" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">0,20</text>
+<path d="M95.00 440.70 L995.00 440.70" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="445.7" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">0,30</text>
+<text x="95" y="652" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2025</text>
+<text x="195" y="652" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2030</text>
+<text x="295" y="652" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2035</text>
+<text x="395" y="652" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2040</text>
+<text x="495" y="652" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2045</text>
+<text x="595" y="652" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2050</text>
+<text x="695" y="652" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2055</text>
+<text x="795" y="652" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2060</text>
+<text x="895" y="652" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2065</text>
+<text x="995" y="652" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2070</text>
+<path d="M95.00 577.36 L115.00 627.61 L135.00 629.50 L155.00 606.21 L175.00 551.32 L195.00 556.36 L215.00 539.61 L235.00 529.60 L255.00 530.46 L275.00 509.02 L295.00 484.43 L315.00 465.58 L335.00 450.52 L355.00 441.99 L375.00 439.97 L395.00 446.89 L415.00 460.89 L435.00 481.71 L455.00 505.41 L475.00 529.97 L495.00 546.57 L515.00 552.86 L535.00 557.44 L555.00 562.91 L575.00 570.14 L595.00 575.98 L615.00 582.01 L635.00 584.88 L655.00 588.21 L675.00 593.23 L695.00 591.77 L715.00 587.54 L735.00 584.09 L755.00 582.25 L775.00 577.05 L795.00 574.17 L815.00 573.78 L835.00 573.35 L855.00 580.51 L875.00 594.78 L895.00 606.40 L915.00 602.68 L935.00 589.84 L955.00 574.35 L975.00 550.63 L995.00 520.34" fill="none" stroke="#aa4b1f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<path d="M95.00 571.31 L115.00 621.65 L135.00 622.17 L155.00 599.77 L175.00 546.38 L195.00 551.32 L215.00 541.93 L235.00 533.15 L255.00 530.84 L275.00 515.89 L295.00 494.43 L315.00 472.46 L335.00 457.92 L355.00 449.40 L375.00 445.96 L395.00 450.79 L415.00 463.17 L435.00 482.12 L455.00 504.54 L475.00 528.49 L495.00 545.05 L515.00 551.61 L535.00 556.04 L555.00 562.44 L575.00 570.74 L595.00 576.65 L615.00 582.03 L635.00 584.63 L655.00 588.39 L675.00 594.31 L695.00 593.52 L715.00 589.67 L735.00 585.45 L755.00 582.51 L775.00 576.55 L795.00 572.70 L815.00 571.27 L835.00 570.26 L855.00 577.74 L875.00 593.27 L895.00 605.44 L915.00 601.19 L935.00 587.15 L955.00 570.14 L975.00 544.82 L995.00 513.37" fill="none" stroke="#006e6a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="375.00" cy="445.96" r="5.1" fill="#006e6a" stroke="#fafaf8" stroke-width="1.5"/>
+<text x="375" y="423.957" font-size="15" fill="#006e6a" text-anchor="middle" font-weight="700">2039 · +0,288</text>
+<circle cx="995.00" cy="513.37" r="5.1" fill="#006e6a" stroke="#fafaf8" stroke-width="1.5"/>
+<text x="953" y="499.367" font-size="15" fill="#006e6a" text-anchor="middle" font-weight="700">2070 · +0,131</text>
+</g>
+</svg>

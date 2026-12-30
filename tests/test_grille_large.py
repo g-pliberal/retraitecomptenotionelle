@@ -1854,14 +1854,54 @@ def test_chaque_caisse_reelle_se_divise_par_les_tetes_de_ses_variantes():
 
 
 def test_la_grille_du_depot_reecrite_redonne_la_page(parametres):
-    """Les pseudo-caisses et la grille simulée à part donnent la page au
-    millième : la mesure ne mesure rien d'autre que la grille. Depuis que la
-    page divise chaque caisse par les têtes de ses cas types (action 138,
-    étape 3), la grille divise les siennes par celles de ses caisses réelles
-    (``tetes_des_caisses_reelles``)."""
-    page = G.indicateurs(memoire.cout(parametres))
-    en_parts = G.indicateurs(G.calculer(parametres, G.reference()))
+    """Les lots reproduisent le bilan entier, y compris les scénarios
+    prospectifs et la série indépendante du compte affiché du COR."""
+    national = memoire.cout(parametres)
+    variantes = G.reference()
+    cas, _, _ = G.pseudo(variantes)
+    assert G.simuler(parametres, cas, 1) == memoire.grille_du_cout(parametres)
+    lots = G.calculer(parametres, variantes)
+    page, en_parts = G.indicateurs(national), G.indicateurs(lots)
     assert G.ecart_maximal(en_parts, page) < 1e-6
+    assert lots.poids == national.poids
+    assert lots.poids_cotisants == national.poids_cotisants
+    assert lots.avenir.service == national.avenir.service
+    assert lots == national
+
+
+def test_la_population_constante_depend_des_carrieres_et_des_deux_repartitions():
+    variantes = G.reference()
+    assert G._population_constante(variantes[::-1]) == variantes
+    assert G._population_constante(variantes[:-1]) is None
+    with pytest.raises(ValueError, match="même code"):
+        G._population_constante(variantes[:-1] + variantes[:1])
+    v = variantes[0]
+    for autre in (replace(v, retraites=v.fois(0.9).retraites),
+                  replace(v, cotisants=v.fois(0.9).cotisants),
+                  replace(v, cas=replace(v.cas, age_debut=v.cas.age_debut + 1)),
+                  replace(v, parts_des_generations=((1974, 0.9),))):
+        assert G._population_constante([autre, *variantes[1:]]) is None
+
+
+def test_la_grille_modifiee_garde_ses_effectifs_et_ses_dossiers(parametres, monkeypatch):
+    variantes = G.reference()
+    variantes[0] = variantes[0].fois(0.7)
+    dossiers = ([], {"absence": 1})
+    appels = []
+
+    def simuler(p, cas, processus, alleges):
+        appels.append((cas, processus, alleges))
+        return dossiers
+
+    monkeypatch.setattr(G, "simuler", simuler)
+    s, cas, calcul, tetes = G._preparer_grille(parametres, variantes, 3, True)
+    assert calcul is dossiers
+    assert appels == [(G.pseudo(variantes)[0], 3, True)]
+    assert cas == appels[0][0]
+    assert tetes is not C._tetes_par_poids
+    for donnees in (s.effectifs, s.cotisants):
+        assert donnees.effectif(cas[0].caisses[0], 2024) == pytest.approx(
+            donnees.base.effectif("cnav", 2024) * variantes[0].retraites[0][1])
 
 
 # -- la distribution de l'année de l'enquête (action 138, étape 14) -------------
@@ -1911,6 +1951,8 @@ def test_la_distribution_compte_les_tetes_et_les_euros_de_la_page(parametres):
     from dataclasses import replace
 
     grille = G.en_tetes(parametres, G.reference())
+    national = memoire.cout(parametres)
+    assert grille.poids(national.derniere_annee) == national.poids
     annee = 2020
     lignes = grille.pensions(annee)
     entieres = [replace(p, completudes=()) for p in grille.pensionnes]

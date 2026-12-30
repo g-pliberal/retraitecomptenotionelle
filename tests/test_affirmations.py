@@ -2220,26 +2220,8 @@ def _(m: Modele):
 
 @controle("projection_s_ecarte_du_cor")
 def _(m: Modele):
-    # Le repère du COR est LU dans son compte, comme la page le lit : une
-    # constante de juin 2025 tenait ce contrôle quand le dépôt portait le
-    # rapport de juin 2026. Depuis le 5 octobre 2026, la trajectoire affichée
-    # est celle du COR ; l'écart se lit dans celle que le modèle se donne
-    # lui-même, et sa décomposition le met dans la pension, non dans les têtes.
-    # Les deux parts se rejoignent à l'horizon depuis l'étape 10 de l'action
-    # 147 : la masse du modèle part d'une dépense plus étroite. C'est la
-    # croissance que la page compare, et son rapport est la dérive de la
-    # seconde lecture ; depuis l'étape 11, elle ne s'écarte plus de celle du
-    # COR que de trois points, et passe sous elle entre les deux. L'étape 19,
-    # le système actuel servant les revalorisations de son droit, la porte à
-    # 3,3 points à l'horizon, et ne la laisse sous elle qu'en 2027. Le 18
-    # octobre 2026, chaque cohorte de la grille partant l'année que le droit de
-    # sa génération lui donne (action 138, étape 3), la masse de 2025, d'où la
-    # croissance se compte, perd les retraités que la grille faisait partir un
-    # an trop tôt : 5,1 points à l'horizon, et sous elle en 2026 seulement.
-    # Le 24 octobre, 5,7 points, le militaire compté dès ses 48 ans, puis 6,0,
-    # chaque caisse divisée par les têtes de ses cas types (action 138, étape
-    # 3) : les régimes spéciaux suivent les retraités que le COR leur projette,
-    # et la borne passe de six points à six et demi.
+    # Le contrôle de la page suit les cohortes qui servent à sa part de PIB.
+    # Les ratios annuels du bilan restent vérifiés séparément.
     avenir = m.cout.avenir
     debut, fin = avenir.premiere_annee_projetee, avenir.derniere_annee
     comptes = m.contexte.comptes()
@@ -2249,11 +2231,29 @@ def _(m: Modele):
 
     ecart = (part(avenir.annee(fin)) / part(avenir.annee(debut))
              / (comptes.depense(fin) / comptes.depense(debut)))
-    assert abs(ecart - 1.0) < 0.065
+    comparees = avenir.parts_pib_champ_cor(comptes)
+    facteur = avenir.facteur_perimetre_cor(comptes)
+    assert facteur * part(avenir.annee(debut)) < comptes.depense(debut)
+    assert round(100 * (comparees[debut] - comptes.depense(debut)), 3) == -0.003
+    assert comparees[2040] > comptes.depense(2040)
+    assert comparees[fin] > comptes.depense(fin)
+    pic = max(comparees, key=lambda a: abs(comparees[a] - comptes.depense(a)))
+    assert pic == 2039
+    assert round(100 * (comparees[pic] - comptes.depense(pic)), 3) == 0.288
+    service = avenir.rapport_service
+    assert _proche(comparees[fin] / comparees[debut],
+                   part(avenir.annee(fin)) * service[fin]
+                   / (part(avenir.annee(debut)) * service[debut]))
+    # Le bilan et sa borne haute utilisent toujours la convention annuelle.
+    assert abs(ecart - 1.0) < 0.005
     assert _proche(ecart, avenir.annee(fin).derive)
     assert min(ligne.derive for ligne in avenir.projetees()) < 1.0
-    tetes, pension = avenir.decomposition(avenir.premiere_annee_projetee)[avenir.derniere_annee]
-    decomposition = m.contexte.comptes().decomposition
+    tetes, pension = avenir.decomposition_service(debut)[fin]
+    ligne, origine = avenir.annee(fin), avenir.annee(debut)
+    assert _proche(tetes * pension * ligne.salaire_reel / origine.salaire_reel,
+                   (ligne.base_modele * service[fin] / ligne.facteur_reversion)
+                   / (origine.base_modele * service[debut] / origine.facteur_reversion))
+    decomposition = comptes.decomposition
     assert abs(tetes / decomposition.indice_croissance(
         "retraites", avenir.premiere_annee_projetee, avenir.derniere_annee) - 1) < 0.03
     assert pension > 0.01 + decomposition.indice(
@@ -2277,26 +2277,19 @@ def _(m: Modele):
         assert _proche(ligne.solde("actuel"), basse.solde("actuel"))
 
 
-@controle("fourchette_favorable")
+@controle("fourchette_deux_lectures")
 def _(m: Modele):
-    # Les quatre lignes du tableau de la fourchette : la seconde lecture y
-    # alourdit la proposition, la page en donne le côté favorable. Elle l'a
-    # été jusqu'à l'étape 11 de l'action 147, ne l'était plus de l'étape 14 à
-    # l'étape 18, la dérive passant sous un au milieu de la période — la page
-    # disait alors la fourchette étroite —, et l'est redevenue : depuis le 18
-    # octobre 2026, la dérive ne passe plus sous un qu'en 2026, d'un millième,
-    # et la fourchette s'est élargie à seize points de dette (action 138,
-    # étape 3). Une dérive qui repasserait sous un ferait tomber la phrase.
+    # La dépense finale varie peu, le cumul porte sur tous les exercices.
     scenario = "notionnel_liberal"
     haut = m.cout.solde_derive
     debut, fin = m.solde.premiere_annee_projetee, m.solde.derniere_annee
     horizon = m.cout.avenir.annee(fin)
-    assert horizon.part_pib_derive(scenario) > horizon.part_pib(scenario)
+    assert horizon.part_pib_derive(scenario) < horizon.part_pib(scenario)
     assert (haut.solde_moyen(scenario, debut, haut.derniere_annee)
-            < m.solde.solde_moyen(scenario, debut, fin))
+            > m.solde.solde_moyen(scenario, debut, fin))
     assert (haut.annee(haut.derniere_annee).coefficient(scenario)
-            < m.horizon.coefficient(scenario))
-    assert m.cout.dette_derive.horizon(scenario) > m.cout.dette.horizon(scenario)
+            > m.horizon.coefficient(scenario))
+    assert m.cout.dette_derive.horizon(scenario) < m.cout.dette.horizon(scenario)
 
 
 @controle("leviers_du_cor")

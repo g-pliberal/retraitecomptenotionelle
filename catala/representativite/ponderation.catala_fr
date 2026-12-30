@@ -1,0 +1,90 @@
+# Le poids de chaque profil dans sa génération
+
+> Module Ponderation
+
+La masse est exprimée en points de PIB avant pondération. Le poids comprend
+la survie relative du profil dans sa génération. Chaque couple profil et
+génération est présent aux trois dates, avec une masse nulle quand il ne
+touche aucune pension.
+
+```catala-metadata
+déclaration structure Situation:
+  donnée poids contenu décimal
+  donnée masse contenu décimal
+
+déclaration structure Cohorte:
+  donnée depart contenu entier
+  donnée debut contenu Situation
+  donnée milieu contenu Situation
+  donnée fin contenu Situation
+
+déclaration structure Effets:
+  donnée renouvellement contenu décimal
+  donnée ponderation contenu décimal
+  donnée interaction contenu décimal
+  donnée total contenu décimal
+
+déclaration structure Controle:
+  donnée sans_anticipation contenu booléen
+  donnée debut contenu Effets
+  donnée milieu contenu Effets
+  donnée fin contenu Effets
+  donnée courbure contenu Effets
+
+déclaration champ d'application Ponderation:
+  entrée cohortes contenu liste de Cohorte
+  résultat controles contenu liste de Controle
+```
+
+Le renouvellement modifie seulement la masse de 2035. La pondération
+modifie seulement le poids de 2035. L'interaction mesure en quoi l'effet
+de changer la masse diffère selon que l'on retient le poids de 2035 ou
+celui de la date étudiée. Le total est le niveau de la dépense à cette date.
+
+```catala
+déclaration ventiler contenu Effets
+  dépend de origine contenu Situation, actuelle contenu Situation
+  égal à
+    soit initial égal à origine.poids * origine.masse dans
+    soit masse_seule égal à origine.poids * actuelle.masse dans
+    soit poids_seul égal à actuelle.poids * origine.masse dans
+    soit ensemble égal à actuelle.poids * actuelle.masse dans
+    Effets {
+      -- renouvellement: masse_seule - initial
+      -- ponderation: poids_seul - initial
+      -- interaction: (ensemble - poids_seul) - (masse_seule - initial)
+      -- total: ensemble
+    }
+```
+
+La courbure est la distance signée en 2038 à la droite joignant 2035 à
+2045. Le niveau de départ disparaît de cette différence. Les trois effets
+de variation suffisent donc à décomposer la courbure du niveau.
+
+```catala
+déclaration ecart contenu décimal
+  dépend de a contenu décimal, b contenu décimal, c contenu décimal
+  égal à b - (a + (c - a) * ((2038 - 2035) / (2045 - 2035)))
+
+champ d'application Ponderation:
+  définition controles égal à
+    transforme chaque c parmi cohortes en
+      soit origine égal à ventiler de c.debut, c.debut dans
+      soit pic égal à ventiler de c.debut, c.milieu dans
+      soit terme égal à ventiler de c.debut, c.fin dans
+      Controle {
+        -- sans_anticipation:
+          (c.depart <= 2035 ou c.debut.masse = 0,0)
+          et (c.depart <= 2038 ou c.milieu.masse = 0,0)
+          et (c.depart <= 2045 ou c.fin.masse = 0,0)
+        -- debut: origine
+        -- milieu: pic
+        -- fin: terme
+        -- courbure: Effets {
+          -- renouvellement: ecart de origine.renouvellement, pic.renouvellement, terme.renouvellement
+          -- ponderation: ecart de origine.ponderation, pic.ponderation, terme.ponderation
+          -- interaction: ecart de origine.interaction, pic.interaction, terme.interaction
+          -- total: ecart de origine.total, pic.total, terme.total
+        }
+      }
+```

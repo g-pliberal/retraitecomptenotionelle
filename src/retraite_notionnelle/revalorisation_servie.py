@@ -100,6 +100,7 @@ class RevalorisationServie:
         #: Les prix, pour ce qui n'est revalorisé sur RIEN : voir
         #: :meth:`coefficient_nominal`.
         self._macro = simulateur.macro
+        self._annee_euros = simulateur.parametres.annee_euros_constants
         #: L'année à partir de laquelle une réforme PROSPECTIVE revalorise ce
         #: qu'elle sert : voir :data:`CLES_PROSPECTIVES`.
         self.annee_bascule = simulateur.parametres.annee_bascule
@@ -131,6 +132,7 @@ class RevalorisationServie:
         self._nominaux: dict[object, tuple[dict[int, float], int | None]] = {}
         #: Le changement d'unité des points de chaque barème lu, entre deux
         #: années de son histoire : voir :meth:`_nominal`.
+        self._mensualites: dict[str, dict[int, tuple[float, ...]]] = {}
         self._echelles: dict[str, dict[tuple[int, int], float]] = {}
         self._regles: dict[tuple[str, int], object] = {}
         self._historiques: dict[tuple[str, int, int], float] = {}
@@ -285,6 +287,12 @@ class RevalorisationServie:
             publiee = self._derniere_valeur_publiee(bareme)
             jours = self._jours(publiee)
             annees = [jour.year for jour in jours[::12]]
+            # Pour les droits datés de la famille Agirc-Arrco, le portage
+            # connaît aussi le mois du relèvement projeté. Garder les douze
+            # valeurs sans prolonger la série historique des moyennes.
+            datees = self.regime_convenu(bareme) == "agirc_arrco"
+            if datees:
+                jours = self._jours(self.derniere_annee)
             lus = self._lot({
                 **{jour.isoformat(): (self.VALEUR_DU_POINT, pont.MOTEUR, bareme,
                                       DateMois(jour.year, jour.month)) for jour in jours},
@@ -298,6 +306,10 @@ class RevalorisationServie:
             self._echelles[bareme] = {
                 (depart, arrivee): lus[f"{depart} {arrivee}"][0]
                 for depart in annees for arrivee in annees if arrivee > depart}
+            if datees:
+                self._mensualites[bareme] = {
+                    an: tuple(point(date(an, mois, 1)) for mois in range(1, 13))
+                    for an in range(self.HISTOIRE_DEPUIS, self.derniere_annee + 1)}
             resultat = (self._moyennes(point, publiee), publiee)
         self._nominaux[regle] = resultat
         return resultat
@@ -373,11 +385,52 @@ class RevalorisationServie:
             nominal *= self._echelles[regle[1]][depart, arrivee]
         return nominal * self._prix(depart) / self._prix(arrivee)
 
+    def service_agirc_arrco(self, regime: str, depart: int, mois: int,
+                            annee: int, etale: bool) -> float | None:
+        """Versements de l'année pour un euro annuel à l'ouverture du droit.
+
+        Le montant liquidé contient le point du mois d'effet. Chaque mois
+        servi le remplace par celui du mois du paiement. Les anciens points
+        suivent leur lignée et leur changement d'unité. Si les naissances
+        sont étalées, on décale l'exposition sur douze mois à points acquis
+        constants. Hors du calendrier connu, laisser le calcul annuel.
+        """
+        regle = self._regle_historique(regime, depart)
+        if regle in (REGLE_GENERALE, REGLE_FONCTION_PUBLIQUE):
+            return None
+        _, fin = self._nominal(regle)
+        bareme = regle[1]
+        valeurs = self._mensualites.get(bareme, {})
+        if depart not in valeurs or annee not in valeurs or fin is None:
+            return None
+        initial = valeurs[depart][mois - 1]
+        cibles = valeurs[annee]
+        if not initial or not all(cibles):
+            return None
+        # Le point après fusion est déjà converti par valeur_du_point.
+        # Reste le changement d'unité à l'intérieur d'une même caisse.
+        echelle = self._echelles[bareme].get((depart, min(annee, fin)), 1.0)
+        if etale and annee < depart + 2:
+            ecart = 12 * (annee - depart) - mois + 1
+            total = somme_ordonnee(v * min(12, max(0, ecart + m)) / 12
+                                   for m, v in enumerate(cibles, 1))
+        else:
+            total = somme_ordonnee(cibles[mois - 1:] if annee == depart else cibles)
+        return total / (12 * initial) * echelle * self._prix(depart) / self._prix(annee)
+
     def regime_convenu(self, regime: str) -> str | None:
         """Le régime qui sert, au bout de ses fusions, les points de
         ``regime``, s'il a une valeur de service convenue ; ``None`` sinon.
         Lu dans la table que le portage en a rendue."""
         return self._convenus.get(regime)
+
+    def stock_agirc_arrco(self, annee: int) -> float | None:
+        """La moyenne nationale en euros constants, à compter de 2018."""
+        return self._macro.stock_agirc_arrco(annee, self._annee_euros)
+
+    def stock_ircantec(self, annee: int) -> tuple[float, float]:
+        """Le stock national dans les mêmes euros constants que les cohortes."""
+        return self._macro.stock_ircantec(annee, self._annee_euros)
 
     def regime_de_tete(self, regime: str) -> str:
         """Le régime qui sert, au bout de ses fusions, les droits de

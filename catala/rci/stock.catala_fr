@@ -1,0 +1,44 @@
+# La pension moyenne de la complémentaire des indépendants
+
+> Module Stock
+
+La grille représente des retraités de droit direct, toutes durées confondues.
+L'enquête annuelle auprès des caisses de la DREES (A-Cadrage, ddir, m1)
+donne leur pension mensuelle de fin 2013, année de création du RCI.
+
+```catala-metadata
+déclaration champ d'application Stock:
+  entrée pension_centimes contenu entier
+  ## Les valeurs annuelles du point ordinaire, en millièmes d'euro.
+  entrée point_initial contenu entier
+  entrée point_servi contenu entier
+  résultat points contenu décimal
+  résultat mensuel_centimes contenu décimal
+```
+
+## Une hypothèse sur le stock
+
+On exprime la pension moyenne en équivalents de points ordinaires, à raison
+de douze mois par an et dix millièmes d'euro par centime. On suppose cette
+moyenne de points stable sur la période de comparaison. Aucun droit individuel
+ne s'en déduit. Les anciens points des artisans ont plusieurs valeurs de service
+(articles 49 et 50 du règlement du RCI annexé à l'arrêté du 9 février 2012).
+
+```catala
+champ d'application Stock:
+  assertion pension_centimes >= 0
+  assertion point_initial > 0
+  assertion point_servi > 0
+  définition points égal à (pension_centimes * 120) / point_initial
+```
+
+## Service au point ordinaire
+
+Le barème de la Cnav (« Valeur du point RCI », fichier valeurs_point.csv)
+donne la valeur annuelle à servir pour un point. Conserver la fraction
+jusqu'au calcul de l'écart, sans arrondir un nombre moyen de points.
+
+```catala
+champ d'application Stock:
+  définition mensuel_centimes égal à points * (point_servi / 120)
+```

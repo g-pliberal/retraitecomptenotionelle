@@ -1,0 +1,129 @@
+# Caler les transitions d’activité et contrôler les dépenses de retraite
+
+> Module Calage_activite
+
+L’emploi total se répartit au prorata des affiliations. Le taux de chômage
+porte sur la somme des personnes en emploi et des chômeurs.
+
+Chaque ligne rassemble les destinations accessibles depuis une même
+situation de départ. Le multiplicateur d’une destination s’applique à
+toutes les origines. La division par le total propre à chaque ligne
+conserve sa population et laisse nulles les transitions impossibles.
+
+```catala-metadata
+déclaration structure Marge:
+  donnée emploi contenu décimal
+  donnée taux_chomage contenu décimal
+  donnée affiliations contenu liste de décimal
+
+déclaration structure Population:
+  donnée actifs contenu décimal
+  donnée chomeurs contenu décimal
+  donnée cotisants contenu liste de décimal
+
+déclaration structure Destination:
+  donnée probabilite contenu décimal
+  donnée multiplicateur contenu décimal
+
+déclaration structure Origine:
+  donnée effectif contenu décimal
+  donnée destinations contenu liste de Destination
+
+déclaration structure Flux:
+  donnée probabilite contenu décimal
+  donnée effectif contenu décimal
+
+déclaration structure Ligne:
+  donnée transitions contenu liste de Flux
+
+déclaration structure Compte:
+  donnée service contenu décimal
+  donnée service_2024 contenu décimal
+  donnée prix contenu décimal
+  donnée ancrage_meur contenu décimal
+  donnée pib_meur contenu décimal
+  donnée cor_pct_pib contenu décimal
+  donnée ancien_pct_pib contenu décimal
+  donnée reversion_fixe_pct_pib contenu décimal
+  donnée sans_cible_rci_pct_pib contenu décimal
+  donnée sans_groupes_pct_pib contenu décimal
+  donnée profils_fixes_pct_pib contenu décimal
+  donnée chomage_fixe_pct_pib contenu décimal
+
+déclaration structure Comparaison:
+  donnée modele_pct_pib contenu décimal
+  donnée ecart_avant_pt contenu décimal
+  donnée ecart_apres_pt contenu décimal
+  donnée effet_pt contenu décimal
+  donnée effet_reversion_pt contenu décimal
+  donnée effet_poids_retraites_pt contenu décimal
+  donnée effet_retrait_cible_rci_pt contenu décimal
+  donnée effet_retrait_groupes_pt contenu décimal
+  donnée effet_gel_effectifs_pt contenu décimal
+  donnée effet_cotisants_pt contenu décimal
+  donnée effet_chomage_pt contenu décimal
+  donnée effet_activite_pt contenu décimal
+
+déclaration champ d'application Activite:
+  entrée marges contenu liste de Marge
+  entrée origines contenu liste de Origine
+  entrée comptes contenu liste de Compte
+  résultat populations contenu liste de Population
+  résultat lignes contenu liste de Ligne
+  résultat comparaisons contenu liste de Comparaison
+```
+
+La variation du service s’applique au montant de départ. Le coefficient des
+prix porte la dépense dans la même unité que le PIB de l’année. La référence
+future du COR intervient après calcul du ratio pour mesurer l’écart en points.
+Chaque variante est comparée à la précédente. L’effet des cotisants se mesure
+à chômage fixe, puis l’effet du chômage à emploi donné.
+
+```catala
+champ d'application Activite:
+  définition populations égal à
+    transforme chaque m parmi marges en
+      soit total égal à
+        combine tout a parmi m.affiliations dans cumul initialement 0,0 avec cumul + a
+      dans
+      soit actifs égal à m.emploi / (1,0 - m.taux_chomage) dans
+      Population {
+        -- actifs: actifs
+        -- chomeurs: actifs - m.emploi
+        -- cotisants:
+          transforme chaque a parmi m.affiliations en m.emploi * a / total
+      }
+  définition lignes égal à
+    transforme chaque o parmi origines en
+      soit masse égal à
+        combine tout d parmi o.destinations dans total initialement 0,0
+          avec total + d.probabilite * d.multiplicateur
+      dans
+      Ligne {
+        -- transitions:
+          transforme chaque d parmi o.destinations en
+            soit q égal à d.probabilite * d.multiplicateur / masse dans
+            Flux {
+              -- probabilite: q
+              -- effectif: o.effectif * q
+            }
+      }
+  définition comparaisons égal à
+    transforme chaque c parmi comptes en
+      soit depense égal à c.ancrage_meur * c.service / c.service_2024 * c.prix dans
+      soit part égal à 100,0 * depense / c.pib_meur dans
+      Comparaison {
+        -- modele_pct_pib: part
+        -- ecart_avant_pt: c.ancien_pct_pib - c.cor_pct_pib
+        -- ecart_apres_pt: part - c.cor_pct_pib
+        -- effet_pt: part - c.ancien_pct_pib
+        -- effet_reversion_pt: c.reversion_fixe_pct_pib - c.ancien_pct_pib
+        -- effet_poids_retraites_pt: c.profils_fixes_pct_pib - c.reversion_fixe_pct_pib
+        -- effet_retrait_cible_rci_pt: c.sans_cible_rci_pct_pib - c.reversion_fixe_pct_pib
+        -- effet_retrait_groupes_pt: c.sans_groupes_pct_pib - c.sans_cible_rci_pct_pib
+        -- effet_gel_effectifs_pt: c.profils_fixes_pct_pib - c.sans_groupes_pct_pib
+        -- effet_cotisants_pt: c.chomage_fixe_pct_pib - c.profils_fixes_pct_pib
+        -- effet_chomage_pt: part - c.chomage_fixe_pct_pib
+        -- effet_activite_pt: part - c.profils_fixes_pct_pib
+      }
+```

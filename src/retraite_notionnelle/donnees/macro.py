@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import sys
 from bisect import bisect_right
 from dataclasses import dataclass
 from functools import cached_property
@@ -234,22 +235,59 @@ class DonneesMacro:
                                                  Fiabilite.ESTIMEE))
         return SerieAnnuelle(valeurs, "croissance_emploi", "escalier")
 
+    @cached_property
+    def facteurs_pib_cor(self) -> dict[int, float]:
+        """Correction du PIB nominal par emploi, commune aux variantes du COR.
+
+        Le tableau 2.1 de juin 2026 donne des taux moyens en volume, emploi
+        compris. On en retire la croissance géométrique de l'emploi central
+        avant de composer avec l'emploi de chaque année. L'inflation sert de
+        déflateur, comme pour les dépenses. Le facteur multiplie le coefficient
+        nominal hors emploi et laisse aux variantes leurs écarts relatifs.
+        """
+        reglage = self._hypotheses["calage_pib"]
+        reference = self._hypotheses["scenarios"][reglage["scenario"]]
+        emploi = self.emploi if self.trajectoire["code"] == reglage["emploi"] else (
+            DonneesMacro(self.racine, trajectoire_emploi=reglage["emploi"]).emploi)
+        taux, _ = charger_table_csv(
+            self.racine / "reference" / "macro" / "croissance_depense_retraite.csv",
+            ("periode", "grandeur"), "taux")
+        debut_projection = self.annee_derniere_observation_declaree
+        facteurs = {}
+        for (periode, grandeur), croissance in taux.items():
+            debut, fin = map(int, periode.split("-"))
+            if grandeur != "pib_volume" or fin <= debut_projection:
+                continue
+            annees = range(debut + 1, fin + 1)
+            if debut < debut_projection or fin <= debut or any(a in facteurs for a in annees):
+                raise ValueError(f"Période de PIB en volume incompatible : {periode}")
+            cumul = math.prod(1 + emploi(a) for a in annees)
+            hors_emploi = (1 + croissance) / cumul ** (1 / len(annees))
+            ajustement = hors_emploi * (1 + reference["inflation"]) / (1 + reference["pib_nominal"])
+            facteurs.update(dict.fromkeys(annees, ajustement))
+        if set(facteurs) != set(range(debut_projection + 1, reglage["fin"] + 1)):
+            raise ValueError("Série incomplète du PIB en volume du COR")
+        return facteurs
+
     def _prolonger_avec_emploi(self, serie: SerieAnnuelle, cle: str) -> SerieAnnuelle:
         """Prolonge une assiette : le taux du scénario COMPOSÉ avec l'emploi.
 
         ``(1 + taux) × (1 + emploi de l'année) − 1``, année par année. Le taux
-        du fichier d'hypothèses est celui du salaire moyen, à emploi constant ;
-        c'est ici que l'emploi entre, et nulle part ailleurs.
+        du fichier d'hypothèses est donné à emploi constant. Pour le PIB des
+        scénarios COR, on corrige d'abord le rythme par emploi.
         """
         from .chargement import ValeurAnnuelle
 
         valeurs = {annee: serie.brut(annee) for annee in serie.annees()}
-        base = float(self.projection[cle])
+        base = 1 + float(self.projection[cle])
+        ajustements = (self.facteurs_pib_cor if cle == "pib_nominal"
+                       and self.projection["code"] in self._hypotheses["scenarios"] else {})
         premiere_projetee = self.annee_derniere_observation_declaree + 1
         for annee in range(serie.derniere_annee + 1, self.projection["fin"] + 1):
             emploi = self.emploi(annee) if annee >= premiere_projetee else 0.0
             valeurs[annee] = ValeurAnnuelle(
-                annee, (1 + base) * (1 + emploi) - 1, Fiabilite.ESTIMEE)
+                annee, base * ajustements.get(annee, 1.0) * (1 + emploi) - 1,
+                Fiabilite.ESTIMEE)
         return SerieAnnuelle(valeurs, serie.nom, serie.interpolation)
 
     @cached_property
@@ -830,6 +868,96 @@ class DonneesMacro:
 
     # -- grandeurs dérivées --------------------------------------------------
 
+    @cached_property
+    def _stock_agirc_arrco(self) -> tuple[dict[int, float], int]:
+        """Pensions annuelles par bénéficiaire, en euros de l'année jusqu'au
+        dernier barème, puis en euros de cette dernière année.
+
+        On ne lit qu'un montant de l'EACR. En 2018, l'enquête compte déjà
+        les deux caisses ensemble et le point Arrco devient à la fusion un
+        point unifié. Après le dernier barème, seule l'évolution des charges
+        par retraité du COR 2024 prolonge la moyenne. Les charges ne sont
+        pas elles-mêmes une masse de pensions de droit direct.
+        """
+        dossier = self.racine / "reference" / "regimes"
+        ancrage = self._hypotheses["stock_agirc_arrco"]["ancrage"]
+        pensions, _ = charger_table_csv(dossier / "pensions_moyennes.csv",
+                                        ("caisse", "annee"), "pension")
+        valeurs, _ = charger_table_csv(dossier / "valeurs_point.csv",
+                                       ("regime", "mesure", "annee"), "valeur")
+        tarifs = {int(a): valeur for (regime, mesure, a), valeur in valeurs.items()
+                  if regime == "agirc_arrco" and mesure == "valeur_service"}
+        tarifs[2018] = valeurs["arrco", "valeur_service", "2018"]
+        dernier = max(tarifs)
+        points = 12 * pensions["agirc_arrco", str(ancrage)] / tarifs[ancrage]
+        annuelles = {a: points * tarifs[a] for a in range(2018, dernier + 1)}
+        comptes, _ = charger_table_csv(dossier / "comptes_regimes.csv",
+                                       ("regime", "poste", "annee"), "montant_md")
+        retraites, _ = charger_table_csv(dossier / "retraites_projetes.csv",
+                                         ("caisse", "annee"), "retraites")
+
+        def par_retraite(annee: int) -> float:
+            charge = comptes["agirc_arrco", "depenses", str(annee)]
+            effectif = retraites["agirc_arrco", str(annee)]
+            if charge <= 0 or effectif <= 0:
+                raise ValueError(f"{annee} : compte ou effectif Agirc-Arrco invalide")
+            return charge / effectif
+
+        reference = par_retraite(dernier)
+        horizon = max(int(a) for caisse, a in retraites if caisse == "agirc_arrco")
+        for annee in range(dernier + 1, horizon + 1):
+            annuelles[annee] = annuelles[dernier] * par_retraite(annee) / reference
+        return annuelles, dernier
+
+    def stock_agirc_arrco(self, annee: int, euros: int) -> float | None:
+        """Pension annuelle moyenne en euros constants sur le champ unifié."""
+        if annee < 2018:
+            return None
+        pensions, dernier = self._stock_agirc_arrco
+        if annee not in pensions:
+            return None
+        return pensions[annee] / self.coefficient_prix(euros, min(annee, dernier))
+
+    @cached_property
+    def _stock_ircantec(self) -> tuple[dict[int, float], float]:
+        """Pension annuelle moyenne en euros courants, jusqu'au dernier point.
+
+        Les deux observations de la DREES donnent des équivalents de points
+        du stock, pas les points acquis pendant une carrière individuelle.
+        Les années intermédiaires restent disponibles pour le contrôle.
+        """
+        reglage = self._hypotheses["stock_ircantec"]
+        debut, fin = reglage["debut"], reglage["fin"]
+        part = reglage["part_carrieres_entieres"]
+        if not (debut < fin and 0 <= part <= 1):
+            raise ValueError("Hypothèses du stock Ircantec incohérentes")
+        dossier = self.racine / "reference" / "regimes"
+        pensions, _ = charger_table_csv(dossier / "pensions_moyennes.csv",
+                                        ("caisse", "annee"), "pension")
+        valeurs, _ = charger_table_csv(dossier / "valeurs_point.csv",
+                                       ("regime", "mesure", "annee"), "valeur")
+        tarifs = {int(a): valeur for (regime, mesure, a), valeur in valeurs.items()
+                  if regime == "ircantec" and mesure == "valeur_service"}
+
+        def points(annee: int) -> float:
+            return 12 * pensions["ircantec", str(annee)] / tarifs[annee]
+
+        initial, final = points(debut), points(fin)
+        annuelles = {}
+        for annee in range(debut, max(tarifs) + 1):
+            progression = (min(annee, fin) - debut) / (fin - debut)
+            annuelles[annee] = (initial + progression * (final - initial)) * tarifs[annee]
+        return annuelles, part
+
+    def stock_ircantec(self, annee: int, euros: int) -> tuple[float, float]:
+        """Pension annuelle en euros constants et part des contrats entiers.
+
+        Après le dernier barème, le point conserve son pouvoir d'achat.
+        """
+        pensions, part = self._stock_ircantec
+        reference = min(annee, max(pensions))
+        return pensions[reference] / self.coefficient_prix(euros, reference), part
+
     def coefficient_prix(self, annee_depart: int, annee_arrivee: int) -> float:
         """Coefficient de passage d'euros de ``annee_depart`` en euros de ``annee_arrivee``.
 
@@ -999,11 +1127,10 @@ class DonneesMacro:
         return self.delai_entree("entree_fonction_publique", generation)
 
     def delai_entree(self, serie: str, generation: int) -> float:
-        """Les années qu'un fonctionnaire civil né en ``generation`` passe
+        """Les années qu'un assuré né en ``generation`` passe
         sous un autre statut avant d'entrer dans son régime, lues dans la
-        série ``serie`` de ``macro/hypotheses_projection.yaml`` : celle de
-        l'État (:meth:`delai_entree_fonction_publique`), ou celle de la CNRACL,
-        ``entree_cnracl`` (action 159, étape 5). En ligne droite entre les
+        série ``serie`` de ``macro/hypotheses_projection.yaml`` (État, CNRACL
+        ou indépendants). En ligne droite entre les
         points de la série, la valeur du bord au-delà, zéro sans elle. Seuls
         les cas types la lisent, sous les conventions du COR
         (:meth:`~retraite_notionnelle.castypes.CasType.construire`).
@@ -1154,8 +1281,9 @@ class DonneesMacro:
         Un salaire plus récent que la colonne n'a encore reçu aucune
         revalorisation : coefficient 1.
 
-        Sinon — un salaire d'avant 1947, que les colonnes anciennes ne portent
-        pas, ou une liquidation postérieure à la dernière colonne —, le rapport
+        Au-delà de la dernière colonne, on prolonge chaque coefficient au
+        millième inférieur après chaque hausse de prix, comme lors des neuf
+        passages observés de 2017 à 2026. Pour les salaires sans ancre, le rapport
         de deux valeurs de la colonne récente la plus proche
         (:meth:`coefficient_revalorisation_par_rapport`). ``docs/limites.md``
         dit ce que chacun coûte.
@@ -1166,6 +1294,18 @@ class DonneesMacro:
             return 1.0 / self.coefficient_revalorisation_portee_au_compte(
                 annee_arrivee, annee_depart
             )
+        fin = self.derniere_liquidation_revalorisee
+        if fin is not None and annee_arrivee > fin:
+            table = self.revalorisation_portee_au_compte[-1][2]
+            initial = 1.0 if annee_depart >= fin else table.get(annee_depart)
+            if initial is not None:
+                # Comme dans macro.js, garder des millièmes entiers. Tolérer
+                # l'erreur binaire du produit à la frontière de deux entiers.
+                milliemes = round(initial * 1000)
+                for annee in range(max(fin, annee_depart) + 1, annee_arrivee + 1):
+                    produit = milliemes * (1 + self.inflation(annee))
+                    milliemes = int(produit + sys.float_info.epsilon * produit)
+                return milliemes / 1000
         en_vigueur = self.colonne_de_revalorisation_en_vigueur(annee_arrivee, mois_arrivee)
         if en_vigueur is not None:
             table, derniere = en_vigueur

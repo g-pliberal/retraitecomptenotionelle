@@ -266,7 +266,14 @@ def test_le_passe_et_l_avenir_figes_sont_ceux_que_le_modele_calcule(table, cout,
     assert fige.avenir.cumul_reprises() == avenir.cumul_reprises()
     for scenario in montres[1:]:
         assert fige.avenir.ecart_cumule(scenario) == avenir.ecart_cumule(scenario)
+    from retraite_notionnelle.donnees.equilibre import ComptesRetraite
+
+    for a, part in avenir.parts_pib_champ_cor(ComptesRetraite(RACINE_DONNEES)).items():
+        assert fige.avenir.part_pib_champ_cor(a) == part
     depuis = avenir.premiere_annee_projetee
+    for an, indices in avenir.decomposition_service(depuis).items():
+        if an >= depuis:
+            assert tuple(fige.avenir.decomposition_service(an)) == indices
     assert {annee: tuple(valeurs) for annee, valeurs in fige.avenir.decomposition(
         depuis).items()} == {annee: tuple(valeurs) for annee, valeurs in avenir.decomposition(
             depuis).items()}

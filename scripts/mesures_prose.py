@@ -526,7 +526,7 @@ def cout_annee(**reglages: str) -> float:
 
 def part_pib(**reglages: str) -> float:
     """Coût d'un système une année, en % du PIB de cette année ; ``borne=haute``
-    pour la borne haute de la fourchette."""
+    pour la seconde lecture de la fourchette."""
     ligne = _avenir(reglages)
     scenario = _scenario(reglages["scenario"])
     if _borne_haute(reglages):
@@ -546,8 +546,19 @@ def trajectoire_propre(**reglages: str) -> float:
     l'échelle de la dernière année publiée (``AvenirAnnuel.base_modele``) :
     en % du PIB, ou en Md€ constants avec ``en=milliards``. Ce n'est plus la
     trajectoire affichée, qui est celle du COR depuis le 5 octobre 2026 ; c'est
-    le contrôle que le COR lui oppose."""
+    le contrôle que le COR lui oppose. Avec champ=cor, le rapprochement utilise
+    l'ancrage commun, les effectifs moyens de chaque génération, les mois dus
+    et le minimum vieillesse estimé."""
     ligne = _avenir(reglages)
+    if reglages.get("champ") == "cor":
+        from retraite_notionnelle.donnees.equilibre import ComptesRetraite
+
+        avenir = _cout_de(reglages).avenir
+        comptes = ComptesRetraite(_parametres().racine_donnees)
+        part = avenir.parts_pib_champ_cor(comptes)[ligne.annee]
+        if reglages.get("en") == "milliards":
+            return part * ligne.coefficient_constants * ligne.pib / 1000
+        return part * 100
     if reglages.get("en") == "milliards":
         return ligne.base_modele / 1000
     return ligne.base_modele / ligne.coefficient_constants / ligne.pib * 100
@@ -684,7 +695,9 @@ def decomposition(**reglages: str) -> float:
     têtes dans le modèle, et, chez le COR, ceux de son classeur par régime de
     juin 2024 (``CAISSES_DES_REGIMES_COR``), que le rapport de juin 2026 ne
     publie pas : un polypensionné compte dans chacun des siens, chez l'un
-    comme chez l'autre (action 147, étape 17)."""
+    comme chez l'autre (action 147, étape 17). Pour l'ensemble du modèle,
+    ``champ=cor`` suit les bénéficiaires et les mois de pension de la
+    trajectoire comparable (``Avenir.decomposition_service``)."""
     from retraite_notionnelle.donnees.effectifs import _lire_projetes
     from retraite_notionnelle.donnees.equilibre import REGIMES_DU_MODELE, ComptesRetraite
 
@@ -721,7 +734,9 @@ def decomposition(**reglages: str) -> float:
         if a not in par_groupe:
             raise ValueError(f"l'année {a} n'est pas dans la trajectoire")
         return (par_groupe[a][0 if facteur == "retraites" else 1] - 1) * 100
-    decompose = _cout_de(reglages).avenir.decomposition(de)
+    avenir = _cout_de(reglages).avenir
+    decompose = (avenir.decomposition_service(de) if reglages.get("champ") == "cor"
+                 else avenir.decomposition(de))
     if a not in decompose:
         raise ValueError(f"l'année {a} n'est pas dans la trajectoire")
     return (decompose[a][0 if facteur == "retraites" else 1] - 1) * 100
@@ -1453,7 +1468,7 @@ def solde(**reglages: str) -> float:
 
 
 def _borne_haute(reglages: dict[str, str]) -> bool:
-    """``borne=haute`` : la borne haute de la fourchette, si l'écart de la masse
+    """``borne=haute`` : la seconde lecture de la fourchette, si l'écart de la masse
     du modèle à la dépense du COR tenait tout entier au système actuel."""
     borne = reglages.get("borne", "")
     if borne not in ("", "haute"):
@@ -1471,7 +1486,7 @@ def solde_moyen(**reglages: str) -> float:
 
     La fenêtre de la page Coût : de la première année projetée à l'horizon.
     ``en=milliards`` : la même moyenne, au PIB de la dernière année publiée.
-    ``borne=haute`` : la borne haute de la fourchette.
+    ``borne=haute`` : la seconde lecture de la fourchette.
     """
     solde = _solde_de(reglages)
     moyen = solde.solde_moyen(_scenario(reglages["scenario"]),
@@ -1545,7 +1560,7 @@ def dette(**reglages: str) -> float:
     """Le stock que les soldes accumulent, en % du PIB, une année — l'horizon si on l'omet.
 
     ``en=milliards`` : le même stock en Md€, à la règle de ``_milliards_de_part``.
-    ``borne=haute`` : la borne haute de la fourchette.
+    ``borne=haute`` : la seconde lecture de la fourchette.
     """
     cout = _cout_de(reglages)
     dette = cout.dette_derive if _borne_haute(reglages) else cout.dette

@@ -1,0 +1,76 @@
+# Décomposer l'écart de dépenses entre la grille et le COR
+
+> Module Ecart
+
+Les parts de PIB sont des fractions. Les indices d'effectifs et de
+pension valent un en 2025. De chaque côté, le troisième indice est la
+croissance de la part de PIB divisée par celle du produit des effectifs
+et de la pension. Il regroupe les autres évolutions.
+
+```catala-metadata
+déclaration structure Indices:
+  donnée part_modele contenu décimal
+  donnée part_cor contenu décimal
+  donnée tetes_modele contenu décimal
+  donnée tetes_cor contenu décimal
+  donnée pension_modele contenu décimal
+  donnée pension_cor contenu décimal
+
+déclaration structure Effets:
+  donnée initial contenu décimal
+  donnée effectifs contenu décimal
+  donnée pension contenu décimal
+  donnée reste contenu décimal
+
+déclaration champ d'application Decomposition:
+  entrée modele_2025 contenu décimal
+  entrée cor_2025 contenu décimal
+  entrée lignes contenu liste de Indices
+  résultat effets contenu liste de Effets
+```
+
+On commence par remplacer le niveau de 2025 en gardant la croissance
+du COR. Puis, à niveau initial de la grille, on remplace successivement
+les trois facteurs. Chacune des huit parts intermédiaires est nommée
+par trois lettres, dans l'ordre effectifs, pension et reste. Un c
+retient le facteur du COR, un m celui du modèle.
+
+La contribution de Shapley d'un facteur est la moyenne des variations
+au moment de son remplacement. Dans chacune des trois sommes ci-dessous,
+les six termes suivent les mêmes chemins, dans cet ordre.
+
+| Chemin | Premier | Deuxième | Troisième |
+|---|---|---|---|
+| ccc → mcc → mmc → mmm | Effectifs | Pension | Reste |
+| ccc → mcc → mcm → mmm | Effectifs | Reste | Pension |
+| ccc → cmc → mmc → mmm | Pension | Effectifs | Reste |
+| ccc → cmc → cmm → mmm | Pension | Reste | Effectifs |
+| ccc → ccm → mcm → mmm | Reste | Effectifs | Pension |
+| ccc → ccm → cmm → mmm | Reste | Pension | Effectifs |
+
+```catala
+champ d'application Decomposition:
+  assertion modele_2025 > 0,0
+  assertion cor_2025 > 0,0
+  définition effets égal à
+    transforme chaque l parmi lignes en
+      soit zc égal à (l.part_cor / cor_2025) / (l.tetes_cor * l.pension_cor) dans
+      soit zm égal à (l.part_modele / modele_2025) / (l.tetes_modele * l.pension_modele) dans
+      soit ccc égal à modele_2025 * l.tetes_cor * l.pension_cor * zc dans
+      soit mcc égal à modele_2025 * l.tetes_modele * l.pension_cor * zc dans
+      soit cmc égal à modele_2025 * l.tetes_cor * l.pension_modele * zc dans
+      soit ccm égal à modele_2025 * l.tetes_cor * l.pension_cor * zm dans
+      soit mmc égal à modele_2025 * l.tetes_modele * l.pension_modele * zc dans
+      soit mcm égal à modele_2025 * l.tetes_modele * l.pension_cor * zm dans
+      soit cmm égal à modele_2025 * l.tetes_cor * l.pension_modele * zm dans
+      soit mmm égal à modele_2025 * l.tetes_modele * l.pension_modele * zm dans
+      Effets {
+        -- initial: ccc - l.part_cor
+        -- effectifs: ((mcc - ccc) + (mcc - ccc) + (mmc - cmc)
+                       + (mmm - cmm) + (mcm - ccm) + (mmm - cmm)) / 6,0
+        -- pension: ((mmc - mcc) + (mmm - mcm) + (cmc - ccc)
+                     + (cmc - ccc) + (mmm - mcm) + (cmm - ccm)) / 6,0
+        -- reste: ((mmm - mmc) + (mcm - mcc) + (mmm - mmc)
+                   + (cmm - cmc) + (ccm - ccc) + (ccm - ccc)) / 6,0
+      }
+```

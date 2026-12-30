@@ -142,7 +142,11 @@ export class DonneesMacro {
     this._smicAnnuelPublie = serie("smic_annuel");
     this.masse_salariale = this._prolongeAvecEmploi(
       serie("masse_salariale"), "masse_salariale_nominale");
-    this.pib_nominal = this._prolongeAvecEmploi(serie("pib_nominal"), "pib_nominal");
+    // Le paquet donne la correction du PIB par emploi tirée du tableau
+    // 2.1. Les variantes gardent leurs propres taux et leur emploi annuel.
+    this.pib_nominal = this._prolongeAvecEmploi(
+      serie("pib_nominal"), "pib_nominal",
+      nom in hypotheses.scenarios ? hypotheses.facteurs_pib_cor : {});
     this.productivite = prolonger(serie("productivite"), "productivite_reelle");
     this.plafond_securite_sociale = this._plafond(serie("pass"), hypotheses);
     this.smic_horaire = this._prolongeParSalaire(serie("smic_horaire"), "smic_horaire",
@@ -240,6 +244,7 @@ export class DonneesMacro {
 
     this._coefficientsPrix = new Map();
     this._coefficientsSalaires = new Map();
+    this._reportsProjetes = new Map();
     /**
      * Colonnes de revalorisation publiées par la Cnav, triées par année de date
      * d'effet : `{ annee, mois, coefficients }`, où `coefficients`
@@ -321,11 +326,10 @@ export class DonneesMacro {
 
   /**
    * Prolonge une assiette : le taux du scénario COMPOSÉ avec l'emploi,
-   * `(1 + taux) × (1 + emploi de l'année) − 1`, année par année. Le taux du
-   * fichier d'hypothèses est celui du salaire moyen, à emploi constant ; c'est
-   * ici que l'emploi entre, et nulle part ailleurs.
+   * `(1 + taux) × ajustement × (1 + emploi de l'année) − 1`.
+   * Le salaire conserve son taux à emploi constant.
    */
-  _prolongeAvecEmploi(serie, cle) {
+  _prolongeAvecEmploi(serie, cle, ajustements = {}) {
     const annees = serie.annees.slice();
     const valeurs = serie.valeurs.slice();
     const fiabilites = serie.fiabilites.slice();
@@ -334,7 +338,7 @@ export class DonneesMacro {
     for (let annee = serie.derniereAnnee + 1; annee <= this.projection.fin; annee += 1) {
       const emploi = annee >= premiereProjetee ? this.emploi.valeur(annee) : 0.0;
       annees.push(annee);
-      valeurs.push((1 + base) * (1 + emploi) - 1);
+      valeurs.push((1 + base) * (ajustements[annee] ?? 1) * (1 + emploi) - 1);
       fiabilites.push(Fiabilite.ESTIMEE);
     }
     return new SerieAnnuelle(annees, valeurs, fiabilites, serie.nom, serie.interpolation);
@@ -845,6 +849,30 @@ export class DonneesMacro {
     }
     if (arrivee < depart) {
       return 1.0 / this.coefficientRevalorisationPorteeAuCompte(arrivee, depart);
+    }
+    // Après le dernier barème, prolonger ses colonnes une à une. Les
+    // coefficients CNAV sont tronqués au millième À CHAQUE relèvement
+    // (scripts/verifier_salaires.py). Ne pas tronquer l'inflation ni le salaire.
+    const fin = this.derniereLiquidationRevalorisee;
+    if (fin !== null && arrivee > fin) {
+      const origine = Math.max(fin, depart);
+      let suite = this._reportsProjetes.get(depart);
+      if (!suite) {
+        const colonnes = this.revalorisationPorteeAuCompte;
+        const initial = depart >= fin ? 1 : colonnes[colonnes.length - 1].coefficients.get(depart);
+        if (initial === undefined) {
+          return this.coefficientRevalorisationParRapport(depart, arrivee, moisArrivee);
+        }
+        suite = [Math.round(initial * 1000)];
+        this._reportsProjetes.set(depart, suite);
+      }
+      while (origine + suite.length <= arrivee) {
+        const taux = this.inflation.valeur(origine + suite.length);
+        const produit = suite[suite.length - 1] * (1 + taux);
+        // Une erreur de représentation binaire ne doit pas ôter un millième entier.
+        suite.push(Math.floor(produit + Number.EPSILON * produit));
+      }
+      return suite[arrivee - origine] / 1000;
     }
     const enVigueur = this.colonneDeRevalorisationEnVigueur(arrivee, moisArrivee);
     if (enVigueur !== null) {

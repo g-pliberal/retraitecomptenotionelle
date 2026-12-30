@@ -52,8 +52,8 @@ le 19 septembre 2026 :
    fixerait » la pondération. C'était faux : l'enquête annuelle auprès des
    caisses de retraite dénombre les retraités caisse par caisse et année par
    année depuis 2004. Chaque cas type porte désormais l'effectif de sa caisse ;
-   l'agent de conduite pèse <!--chiffre:mesure(poids?cas=agent_sncf_conduite)-->1,1<!--/--> % et non <!--chiffre:mesure(poids?cas=agent_sncf_conduite&ponderation=egale)-->5,3<!--/--> %, et les quatre carrières du
-   privé <!--chiffre:mesure(poids?cas=smic_carriere_complete|salaire_moyen|cadre|carriere_interrompue)-->45<!--/--> % à elles quatre.
+   l'agent de conduite pèse <!--chiffre:mesure(poids?cas=agent_sncf_conduite)-->1,2<!--/--> % et non <!--chiffre:mesure(poids?cas=agent_sncf_conduite&ponderation=egale)-->5,3<!--/--> %, et les quatre carrières du
+   privé <!--chiffre:mesure(poids?cas=smic_carriere_complete|salaire_moyen|cadre|carriere_interrompue)-->44<!--/--> % à elles quatre.
 
    Cet effectif se divise par les têtes que la pyramide donne aux cas types
    de la caisse : le poids vaut pour chaque génération, et un cas type qui part
@@ -62,26 +62,82 @@ le 19 septembre 2026 :
    plutôt qu'argumenté, et **le sens du biais annoncé était le bon**. On disait le rapport
    affiché « plutôt un plancher », les départs très précoces que le notionnel
    pénalise le plus étant surreprésentés. C'est vrai des scénarios qui portent
-   la part patronale — le scénario 4 passe de <!--chiffre:mesure(ecart_passe?scenario=4&ponderation=egale)-->−61,1<!--/--> % à <!--chiffre:mesure(ecart_passe?scenario=4)-->−55,7<!--/--> % — et, de peu,
-   du scénario 2, qui passe de <!--chiffre:mesure(ecart_passe?scenario=2&ponderation=egale)-->−83,0<!--/--> % à <!--chiffre:mesure(ecart_passe?scenario=2)-->−81,5<!--/--> % : la pondération donne aux
+   la part patronale — le scénario 4 passe de <!--chiffre:mesure(ecart_passe?scenario=4&ponderation=egale)-->−61,0<!--/--> % à <!--chiffre:mesure(ecart_passe?scenario=4)-->−55,6<!--/--> % — et, de peu,
+   du scénario 2, qui passe de <!--chiffre:mesure(ecart_passe?scenario=2&ponderation=egale)-->−83,2<!--/--> % à <!--chiffre:mesure(ecart_passe?scenario=2)-->−81,6<!--/--> % : la pondération donne aux
    carrières du privé, que le compte salarial seul pénalise davantage encore,
    les deux tiers du poids.
 
    Trois réserves subsistent, et elles sont de nature différente de la
    précédente. **Un effectif de caisse n'est pas un effectif de personnes** :
    un polypensionné compte dans chacune des siennes, et la somme des caisses
-   dépasse d'un tiers la ligne « tous régimes » ; le poids des régimes dont les
-   affiliés ont typiquement aussi une carrière au régime général — Ircantec,
-   MSA salariés — en est gonflé. **Une caisse réclamée par plusieurs cas types
+   dépasse d'un tiers la ligne « tous régimes ». Cela gonfle le poids initial
+   des caisses dont les affiliés ont souvent aussi une carrière au régime
+   général. Le partage décrit plus bas corrige les effectifs de l'Ircantec
+   dans la décomposition par caisse. **Une caisse réclamée par plusieurs cas types
    se partage également entre eux** : la Cnav est celle des quatre carrières du
    privé, et aucune source ne dit combien de ses retraités ont été cadres ;
    c'est la seule part de convention égalitaire qui subsiste, et elle ne joue
-   plus qu'à l'intérieur du salariat privé. **Hors de 2004-2024, la répartition
-   du bord est reconduite** : la France de 1960 comptait plus d'exploitants
+   plus qu'à l'intérieur du salariat privé. **En dehors des années mesurées
+   ou projetées, la répartition du bord est reconduite.** La France de 1960
+   comptait plus d'exploitants
    agricoles que ces poids ne le disent, et la série tombe au niveau `estimee`
    pour le dire. Depuis le 26 décembre 2026, les comptes de la DREES y
    pourvoient en partie : de 1990 à 2024, chaque groupe de régimes pèse ce qu'il
    a coûté cette année-là (action 197, § 5 ter).
+
+   **La complémentaire des indépendants.** L'artisan de la page Coût
+   représente aussi les commerçants et les retraités qui n'ont été
+   indépendants que quelques années. La grille lui prête un premier métier
+   dans le commerce si cette activité finit avant 2004, année de création
+   du régime complémentaire obligatoire des commerçants, et dans le salariat
+   sinon. Sa durée dépend de la génération. Elle est choisie pour que la
+   pension moyenne de la caisse suive la valeur du point ordinaire depuis la
+   fusion. La moyenne de la première année vient de la DREES. La caisse
+   applique plusieurs valeurs aux anciens points des artisans. Le nombre de
+   points équivalents et les durées qui en découlent sont donc des
+   conventions. Après la dernière génération de la grille qui contribue
+   à la moyenne observée, le délai d'installation reste le même. Le cas type
+   porte le poids des cotisants du régime des indépendants même aux âges
+   où il est salarié. Ce choix touche aussi les cotisations,
+   la retraite de base et la complémentaire du privé dans les scénarios
+   comparés. La simulation individuelle garde les métiers déclarés.
+
+   La grille complète règle aussi le nombre de bénéficiaires de droit
+   direct du RCI sur l'enquête annuelle de la DREES de 2013 à 2024. Après
+   2024, elle lui applique la croissance du COR de juin 2024, seul rapport
+   qui donne cette série par caisse. [L'écart de niveau avec le COR](../feuille_de_route/197/2026-12-29-les-beneficiaires-du-rci.md)
+   de 2024 se retrouve donc en 2070. Ce choix vaut aussi sous les variantes
+   démographiques. Une personne peut toucher plusieurs complémentaires.
+   Relever le poids de l'artisan change celui des autres carrières,
+   notamment des contractuels. Les effectifs ainsi obtenus ne permettent
+   pas de vérifier indépendamment la projection.
+
+   **L'Ircantec et l'Agirc-Arrco.** Le cas type du fonctionnaire représente
+   ses années hors du régime des titulaires par un contrat public. Ce délai
+   peut aussi correspondre à un emploi privé, à du temps partiel ou à une
+   disponibilité. Compter une pension Ircantec pour chacun de ces parcours
+   surestimait le nombre de bénéficiaires. La grille complète répartit les
+   personnes entre les deux complémentaires des salariés en autorisant le
+   cumul. L'Ircantec suit la DREES depuis 2004 puis la croissance du COR
+   après 2024. La grille estime les [points moyens de l'Ircantec](../feuille_de_route/197/2026-12-29-la-pension-moyenne-de-l-ircantec.md)
+   entre les enquêtes de 2004 et de 2024. Elle les maintient ensuite au
+   niveau de 2024, au barème publié puis à pouvoir d'achat constant. Le
+   niveau des deux enquêtes ne permet donc pas de contrôler le calcul.
+   La [pension moyenne de l'Agirc-Arrco](../feuille_de_route/197/2026-12-29-la-pension-moyenne-de-l-agirc-arrco.md)
+   suit le point de 2018 à 2026 à partir de la pension de 2024. Ensuite,
+   elle suit en euros constants la dépense par retraité du COR de juin 2024.
+   On suppose donc stable la part des droits directs dans les charges de
+   cette caisse. La [ventilation de la dépense commune](../feuille_de_route/197/2026-12-29-la-ventilation-agirc-arrco-ircantec.md)
+   reprend les parts de chaque caisse dans les comptes de la protection
+   sociale de 2018 à 2024. Après 2024, on prolonge chaque montant au
+   rythme des charges de la caisse au COR de juin 2024, puis on calcule
+   les nouvelles parts. La dépense totale de la grille est conservée.
+   Seuls les droits directs servent à calculer les pensions moyennes.
+   Quand l'effectif Agirc-Arrco est publié, seules les carrières entières
+   estimées parmi les contractuels sont réservées à l'Ircantec. On ignore le [nombre de personnes qui
+   cumulent les deux](../feuille_de_route/197/2026-12-29-les-beneficiaires-de-l-ircantec.md).
+   Les poids des cotisants et les droits des personnes
+   qui utilisent le simulateur restent inchangés.
 
    **Les polypensionnés de la fonction publique, au jaune pensions annexé au
    PLF 2027 (13 octobre 2026).** Le jaune publie, d'après le même échantillon

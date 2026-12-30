@@ -124,8 +124,10 @@ def test_la_trajectoire_d_emploi_du_cor_compose_les_assiettes():
     assert cor.emploi(2071) == 0.0
     assert cor.masse_salariale(2040) == pytest.approx(
         1.0245 * (1 + cor.emploi(2040)) - 1)
+    # Le TCAM de PIB en volume 2045–2070 inclut déjà la variation d'emploi.
+    emploi_moyen = math.prod(1 + cor.emploi(a) for a in range(2046, 2071)) ** (1 / 25)
     assert cor.pib_nominal(2050) == pytest.approx(
-        1.0245 * (1 + cor.emploi(2050)) - 1)
+        1.0028638 * 1.0175 * (1 + cor.emploi(2050)) / emploi_moyen - 1)
     assert cor.masse_salariale(2100) == pytest.approx(0.0245)
     for annee in (2030, 2050, 2080):
         assert cor.salaire_moyen(annee) == constant.salaire_moyen(annee)

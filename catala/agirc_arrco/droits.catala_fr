@@ -1,0 +1,91 @@
+# Les droits à points des trois carrières privées
+
+> Module Droits
+
+Les salaires, plafonds annuels et prix d'achat sont en euros courants.
+Les taux contractuels moyens de la DREES sont hors appel. Pour les cadres,
+la garantie minimale éventuelle est exprimée en cotisation contractuelle,
+compte tenu du taux de l'entreprise et des mois travaillés. Les salaires de
+ces profils ne dépassent jamais quatre plafonds avant 2019 chez les cadres,
+ni trois chez les non-cadres.
+
+```catala-metadata
+déclaration structure Cotisation:
+  donnée annee contenu entier
+  donnée revenu contenu décimal
+  donnée plafond contenu décimal
+  donnée fraction contenu décimal
+  donnée cotisee contenu booléen
+  donnée taux_bas contenu décimal
+  donnée taux_haut contenu décimal
+  donnée achat_bas contenu décimal
+  donnée achat_haut contenu décimal
+  donnée garantie contenu décimal
+
+déclaration structure Carriere:
+  donnée cadre contenu booléen
+  donnée lignes contenu liste de Cotisation
+  donnée mois_depart contenu entier
+  donnée janvier contenu décimal
+  donnée novembre contenu décimal
+
+déclaration structure Credit:
+  donnée bas contenu décimal
+  donnée haut contenu décimal
+
+déclaration structure Controle:
+  donnée credits contenu liste de Credit
+  donnée annuel contenu décimal
+  donnée verse contenu décimal
+
+déclaration champ d'application DroitsPoints:
+  entrée carrieres contenu liste de Carriere
+  résultat controles contenu liste de Controle
+```
+
+Le point Arrco antérieur à 1999 vaut 0,387464 point Arrco à l'unification.
+À la fusion de 2019, un point Arrco vaut un point du nouveau régime et un
+point Agirc en vaut 0,347791548. La tranche haute des non-cadres était à
+l'Arrco. L'AVPF ne fait acquérir aucun point ici.
+
+```catala
+champ d'application DroitsPoints:
+  définition controles égal à
+    transforme chaque c parmi carrieres en
+      soit acquisitions égal à
+        transforme chaque l parmi c.lignes en
+          soit plafond égal à l.plafond * l.fraction dans
+          soit bas égal à (si l.revenu < plafond alors l.revenu sinon plafond) dans
+          soit haut égal à (l.revenu - bas) * l.taux_haut dans
+          soit arrco égal à (si l.annee < 1999 alors 0,387464 sinon 1,0) dans
+          soit agirc égal à c.cadre et l.annee < 2019 dans
+          soit cotisation égal à
+            (si agirc et haut < l.garantie alors l.garantie sinon haut)
+          dans
+          Credit {
+            -- bas: si l.cotisee alors bas * l.taux_bas * arrco / l.achat_bas sinon 0,0
+            -- haut: si l.cotisee alors cotisation *
+                         (si agirc alors 0,347791548 sinon arrco) / l.achat_haut
+                     sinon 0,0
+          }
+      dans
+      soit points égal à
+        combine tout ligne parmi acquisitions dans total initialement 0,0
+          avec total + ligne.bas + ligne.haut
+      dans
+      soit service égal à
+        combine tout m parmi [1; 2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12]
+          dans total initialement 0,0
+          avec total + (si m < c.mois_depart alors 0,0 sinon si m < 11 alors c.janvier sinon c.novembre)
+      dans
+      Controle {
+        -- credits: acquisitions
+        -- annuel: points * (si c.mois_depart < 11 alors c.janvier sinon c.novembre)
+        -- verse: points * service / 12,0
+      }
+```
+
+Ces départs sont à taux plein sans majoration pour enfants au titre de
+la complémentaire. La pension annuelle à l'ouverture et le versement de
+l'année du départ sont en euros courants. Seuls les mois à compter de
+novembre touchent le relèvement de l'année.

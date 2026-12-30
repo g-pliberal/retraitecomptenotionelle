@@ -1,0 +1,62 @@
+# La pension moyenne de droit direct de l'Ircantec
+
+> Module Pension
+
+La DREES donne la pension mensuelle de fin d'année (enquête annuelle
+auprès des caisses de retraite, A-Cadrage, ddir, m1). On ne retient que
+les deux extrémités de la série, 2004 et 2024. Les montants intermédiaires
+servent à contrôler l'hypothèse sur le nombre moyen de points.
+
+```catala-metadata
+déclaration structure Bareme:
+  donnée millesime contenu entier
+  donnée point_microeuros contenu entier
+
+déclaration champ d'application Pension:
+  entrée debut contenu entier
+  entrée fin contenu entier
+  entrée pension_initiale_centimes contenu entier
+  entrée pension_finale_centimes contenu entier
+  entrée point_initial_microeuros contenu entier
+  entrée point_final_microeuros contenu entier
+  entrée baremes contenu liste de Bareme
+  interne points_initiaux contenu décimal
+  interne points_finaux contenu décimal
+  résultat mensuels_euros contenu liste de décimal
+```
+
+## Les deux stocks de points
+
+Le barème de la Caisse des dépôts donne la valeur de service annuelle
+d'un point. Un centime vaut dix mille millionièmes d'euro. On exprime
+douze mensualités en équivalents de points, sans arrondir.
+
+```catala
+champ d'application Pension:
+  assertion fin > debut
+  assertion pension_initiale_centimes > 0
+  assertion pension_finale_centimes > 0
+  assertion point_initial_microeuros > 0
+  assertion point_final_microeuros > 0
+  définition points_initiaux égal à
+    (pension_initiale_centimes * 120000) / point_initial_microeuros
+  définition points_finaux égal à
+    (pension_finale_centimes * 120000) / point_final_microeuros
+```
+
+## La moyenne du stock de retraités
+
+On interpole le nombre moyen de points entre les deux années de référence.
+Ensuite il garde son niveau final. Le montant mensuel suit le barème de
+chaque année jusqu'en 2026. La projection conserve ensuite le pouvoir
+d'achat de cette moyenne. Cette hypothèse ne règle aucun droit individuel.
+
+```catala
+champ d'application Pension:
+  définition mensuels_euros égal à
+    transforme chaque b parmi baremes en
+      (si b.millesime >= fin alors points_finaux
+       sinon points_initiaux + (points_finaux - points_initiaux)
+         * ((b.millesime - debut) / (fin - debut)))
+      * (b.point_microeuros / 12000000)
+```

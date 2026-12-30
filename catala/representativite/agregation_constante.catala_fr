@@ -1,0 +1,81 @@
+# Vérifier le changement de grille à population constante
+
+> Module Agregation_constante
+
+Les affiliations viennent de la grille nationale. Chaque profil reçoit ses
+parts des effectifs des caisses réelles avant normalisation des poids.
+
+```catala-metadata
+déclaration structure Affiliation:
+  donnée part contenu décimal
+  donnée retraites contenu décimal
+  donnée cotisants contenu décimal
+
+déclaration structure Profil:
+  donnée caisses contenu liste de Affiliation
+
+déclaration structure Effectifs:
+  donnée retraites contenu décimal
+  donnée cotisants contenu décimal
+
+déclaration structure Compte:
+  donnée pib contenu décimal
+  donnée depense_nationale contenu décimal
+  donnée depense_avant contenu décimal
+  donnée depense_apres contenu décimal
+  donnée solde_national contenu décimal
+  donnée solde_avant contenu décimal
+  donnée solde_apres contenu décimal
+  donnée cor_pct_pib contenu décimal
+  donnée modele_national_pct_pib contenu décimal
+  donnée modele_avant_pct_pib contenu décimal
+  donnée modele_apres_pct_pib contenu décimal
+
+déclaration structure Comparaison:
+  donnée depense_pct contenu décimal
+  donnée depense_avant_pt contenu décimal
+  donnée depense_apres_pt contenu décimal
+  donnée solde_pct contenu décimal
+  donnée solde_avant_pt contenu décimal
+  donnée solde_apres_pt contenu décimal
+  donnée cor_national_pt contenu décimal
+  donnée cor_avant_pt contenu décimal
+  donnée cor_apres_pt contenu décimal
+
+déclaration champ d'application Agregation:
+  entrée profils contenu liste de Profil
+  entrée comptes contenu liste de Compte
+  résultat effectifs contenu liste de Effectifs
+  résultat comparaisons contenu liste de Comparaison
+```
+
+Dépense et PIB sont en millions d’euros courants. Le solde est une fraction
+du PIB. Les écarts des six systèmes comparent les deux calculs à la grille
+nationale. La comparaison au COR porte uniquement sur la trajectoire propre
+du système actuel, fournie séparément en pourcentage du PIB.
+
+```catala
+champ d'application Agregation:
+  définition effectifs égal à
+    transforme chaque p parmi profils en
+      combine tout c parmi p.caisses dans total initialement
+        Effectifs { -- retraites: 0,0 -- cotisants: 0,0 }
+      avec
+        Effectifs {
+          -- retraites: total.retraites + c.retraites * c.part
+          -- cotisants: total.cotisants + c.cotisants * c.part
+        }
+  définition comparaisons égal à
+    transforme chaque c parmi comptes en
+      Comparaison {
+        -- depense_pct: 100,0 * c.depense_nationale / c.pib
+        -- depense_avant_pt: 100,0 * (c.depense_avant - c.depense_nationale) / c.pib
+        -- depense_apres_pt: 100,0 * (c.depense_apres - c.depense_nationale) / c.pib
+        -- solde_pct: 100,0 * c.solde_national
+        -- solde_avant_pt: 100,0 * (c.solde_avant - c.solde_national)
+        -- solde_apres_pt: 100,0 * (c.solde_apres - c.solde_national)
+        -- cor_national_pt: c.modele_national_pct_pib - c.cor_pct_pib
+        -- cor_avant_pt: c.modele_avant_pct_pib - c.cor_pct_pib
+        -- cor_apres_pt: c.modele_apres_pct_pib - c.cor_pct_pib
+      }
+```

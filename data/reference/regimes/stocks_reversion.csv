@@ -1,0 +1,35 @@
+# Bénéficiaires d'un droit dérivé par régime au 31 décembre 2024
+# source_id: drees_panorama_retraites_2026_classeurs
+# unite: personnes et évolutions cumulées du stock en pour cent
+# fiabilite:
+#   haute : Panorama DREES 2026, fiche 3, tableau 2 complémentaire, EACR et ANCETRE.
+#
+# Résidents en France et à l'étranger, vivants au 31 décembre, hors
+# versements forfaitaires uniques. Une personne peut figurer dans plusieurs
+# régimes. Chaque effectif est arrondi séparément à la dizaine.
+# seules compte les bénéficiaires sans droit direct dans la même caisse.
+# Les variations vont de la fin de l'année indiquée à fin 2024.
+# Une cellule vide indique un taux non publié. À la MSA non-salariés,
+# les données antérieures à 2015 excluent les résidents des DROM.
+#
+# Refaire avec scripts/extraire_stocks_reversion.py sur l'archive du manifeste.
+caisse,femmes,hommes,ensemble,seules,evolution_2023_pct,evolution_2019_pct,evolution_2014_pct,fiabilite
+cnav,2603830,242920,2846750,696500,0.1,-0.6,-0.7,haute
+agirc_arrco,2658600,338880,2997480,1102390,-0.6,-0.5,0.8,haute
+msa_salaries,601390,32670,634060,506140,-2.4,-10.8,-15.2,haute
+msa_exploitants,276990,34070,311060,89230,-4.4,-19.1,-30.8,haute
+msa_exploitants_complementaire,99670,18980,118650,26920,0.0,3.1,20.4,haute
+rci_complementaire,355250,19460,374710,334100,1.3,6.0,23.2,haute
+fonction_publique_etat_civile,255510,62030,317540,211240,0.7,3.3,5.5,haute
+fonction_publique_etat_militaire,133900,1240,135140,132260,-2.2,-10.2,-16.0,haute
+cnracl,144850,51460,196310,147200,1.6,9.3,23.0,haute
+ircantec,206380,43150,249530,209100,-1.0,-6.8,-15.5,haute
+erafp,1630,400,2030,1690,28.6,444.8,7715.4,haute
+fspoeie,26020,1190,27210,25580,-1.5,-11.4,-20.6,haute
+cnieg,36430,2070,38500,34910,-0.3,-2.6,-3.9,haute
+sncf,64790,1940,66730,63710,-2.6,-15.6,-28.4,haute
+ratp,9680,370,10050,8780,-1.3,-6.3,-7.6,haute
+crpcen,6340,2860,9200,7830,0.4,3.0,2.2,haute
+banque_de_france,2280,560,2840,2220,-2.7,-7.6,,haute
+canssm,85940,680,86620,85070,-4.8,-23.5,,haute
+enim,38980,590,39560,39200,-1.6,,,haute

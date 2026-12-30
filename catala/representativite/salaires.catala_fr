@@ -1,0 +1,110 @@
+# Les meilleures années au régime général
+
+> Module Salaires
+
+Le calcul porte sur les trois profils de salariés du privé de la grille,
+pour leurs départs de 2035 à 2045. Chacun a au plus un revenu par année.
+Le salaire inscrit en cas d'interruption est l'assiette de l'AVPF. Le
+plafond est celui de l'année du salaire, avant revalorisation.
+
+```catala-metadata
+déclaration structure Salaire:
+  donnée annee contenu entier
+  donnée revenu contenu décimal
+  donnée avpf contenu décimal
+  donnée plafond contenu décimal
+  donnée part contenu décimal
+  donnée trimestres contenu entier
+  donnée base contenu décimal
+
+déclaration structure Hausse:
+  donnée exercice contenu entier
+  donnée facteur contenu décimal
+
+déclaration structure Carriere:
+  donnée depart contenu entier
+  donnée enfants contenu entier
+  donnée salaires contenu liste de Salaire
+  donnée hausses contenu liste de Hausse
+
+déclaration structure Revenu:
+  donnée annee contenu entier
+  donnée avant contenu décimal
+  donnée apres contenu décimal
+
+déclaration structure Controle:
+  donnée comptes contenu liste de Revenu
+  donnée retenues_avant contenu liste de entier
+  donnée retenues_apres contenu liste de entier
+  donnée sam_avant contenu décimal
+  donnée sam_apres contenu décimal
+
+déclaration champ d'application Salaires:
+  entrée carrieres contenu liste de Carriere
+  résultat controles contenu liste de Controle
+```
+
+Le coefficient de départ est celui de la dernière colonne Cnav, ou un
+pour un salaire plus récent. La projection initiale multiplie les hausses
+depuis cette colonne, après l'année de perception. La projection corrigée
+conserve à chaque étape les millièmes entiers du nouveau coefficient,
+comme dans les colonnes publiées de 2017 à 2026.
+
+On exclut l'année de la liquidation et les années sans trimestre validé
+par le salaire. Pour ces carrières, le nombre d'enfants bénéficiant d'une
+majoration est connu. Les articles R. 351-29 et R. 173-3-2 du code de la
+sécurité sociale donnent respectivement 25, 24 ou 23 années à retenir
+pour zéro, un ou au moins deux enfants. Le rang se calcule en comptant
+les salaires supérieurs. À égalité on prend d'abord l'année la plus ancienne.
+
+```catala
+champ d'application Salaires:
+  définition controles égal à
+    transforme chaque c parmi carrieres en
+      soit limite égal à (si c.enfants = 0 alors 25 sinon si c.enfants = 1 alors 24 sinon 23) dans
+      soit valides égal à
+        liste de s parmi c.salaires tel que (s.annee < c.depart et s.trimestres > 0)
+      dans
+      soit revenus égal à
+        transforme chaque s parmi valides en
+          soit plafond égal à s.plafond * s.part dans
+          soit brut égal à s.revenu + s.avpf dans
+          soit compte égal à (si brut < plafond alors brut sinon plafond) dans
+          soit suite égal à
+            liste de h parmi c.hausses tel que (s.annee < h.exercice et h.exercice <= c.depart)
+          dans
+          soit ancien égal à
+            combine tout h parmi suite dans cumul initialement s.base
+              avec cumul * h.facteur
+          dans
+          soit nouveau égal à
+            combine tout h parmi suite dans cumul initialement s.base
+              avec (entier de (1000,0 * cumul * h.facteur)) / 1000
+          dans
+          Revenu {
+            -- annee: s.annee
+            -- avant: compte * ancien
+            -- apres: compte * nouveau
+          }
+      dans
+      soit anciennes égal à
+        liste de r parmi revenus tel que
+          (combine tout q parmi revenus dans rang initialement 0 avec
+            rang + (si q.avant > r.avant ou (q.avant = r.avant et q.annee < r.annee)
+                    alors 1 sinon 0)) < limite
+      dans
+      soit nouvelles égal à
+        liste de r parmi revenus tel que
+          (combine tout q parmi revenus dans rang initialement 0 avec
+            rang + (si q.apres > r.apres ou (q.apres = r.apres et q.annee < r.annee)
+                    alors 1 sinon 0)) < limite
+      dans
+      soit taille égal à (nombre de anciennes) / 1 dans
+      Controle {
+        -- comptes: revenus
+        -- retenues_avant: transforme chaque r parmi anciennes en r.annee
+        -- retenues_apres: transforme chaque r parmi nouvelles en r.annee
+        -- sam_avant: (combine tout r parmi anciennes dans total initialement 0,0 avec total + r.avant) / taille
+        -- sam_apres: (combine tout r parmi nouvelles dans total initialement 0,0 avec total + r.apres) / taille
+      }
+```

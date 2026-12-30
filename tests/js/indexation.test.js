@@ -134,8 +134,35 @@ test("la revalorisation portée au compte sert les coefficients des arrêtés", 
   assert.equal(macro.coefficientRevalorisationPorteeAuCompte(1954, 1955), 1.0);
 });
 
+test("les reports de salaire projetés sont tronqués à chaque relèvement", () => {
+  // Le salaire de 2023 vaut 1,085 en janvier 2026. À 1,75 % par an, les
+  // colonnes suivantes valent 1,103, 1,122, 1,141 puis 1,160. Consulter dans
+  // le désordre pour vérifier qu'allonger la série conserve ses débuts.
+  const lu = (depart, arrivee) => macro.coefficientRevalorisationPorteeAuCompte(depart, arrivee);
+  assert.equal(lu(2023, 2038), 1.329);
+  assert.equal(lu(2023, 2026), 1.085);
+  assert.equal(lu(2023, 2027), 1.103);
+  assert.equal(lu(2023, 2030), 1.160);
+  assert.equal(lu(2023, 2045), 1.497);
+  assert.equal(lu(2026, 2027), 1.017);
+  assert.equal(lu(2030, 2030), 1);
+  assert.equal(lu(2030, 2034), 1.070);
+  assert.equal(lu(2034, 2030), 1 / 1.070);
+  assert.equal(macro.coefficientRevalorisationParRapport(2026, 2027), 1.0175);
+  assert.equal(macro.coefficientRevalorisationSalaires(2026, 2027), 1.0175);
+});
+
+test("une hausse d'un millième entier survit à la représentation binaire", () => {
+  const essai = new DonneesMacro(paquet);
+  const taux = { 2027: 0.001, 2028: 0, 2029: 0.009 };
+  essai.inflation = { valeur: (annee) => taux[annee] };
+  assert.equal(essai.coefficientRevalorisationPorteeAuCompte(2026, 2027), 1.001);
+  assert.equal(essai.coefficientRevalorisationPorteeAuCompte(2026, 2028), 1.001);
+  assert.equal(essai.coefficientRevalorisationPorteeAuCompte(2026, 2029), 1.010);
+});
+
 test("la composition annuelle ne dérive pas des colonnes publiées", () => {
-  // La caisse arrondit à trois décimales, le moteur compose année par année :
+  // La caisse tronque à trois décimales, le moteur compose année par année :
   // 0,04 % sur quatre-vingt-quatre ans.
   proche(cumul(ModeIndexation.REVALORISATION_PORTEE_AU_COMPTE),
     macro.coefficientRevalorisationPorteeAuCompte(1941, 2025), { relatif: 0.001 });
@@ -282,4 +309,23 @@ test("le SMIC annuel suit la durée légale", () => {
   // Avant le SMIG, le rapport de 1951 au salaire moyen.
   proche(macro.smicAnnuel(1945) / macro.smicAnnuel(1951),
     1 / macro.coefficientSalaireMoyen(1945, 1951));
+});
+
+test("le PIB déflaté suit les trois périodes du tableau 2.1 du COR de juin 2026", () => {
+  const constant = new DonneesMacro(paquet, "cor_reference", "constant");
+  const haute = new DonneesMacro(paquet, "cor_productivite_haute");
+  for (const [debut, fin, taux] of [
+    [2025, 2030, 0.0113386], [2030, 2045, 0.0090501], [2045, 2070, 0.0028638],
+  ]) {
+    let volume = 1;
+    for (const a of annees(debut + 1, fin)) {
+      const pib = 1 + macro.pib_nominal.valeur(a);
+      volume *= pib / (1 + macro.inflation.valeur(a));
+      proche(pib / (1 + constant.pib_nominal.valeur(a)), 1 + macro.emploi.valeur(a),
+        { relatif: 1e-13 });
+      proche((1 + haute.pib_nominal.valeur(a)) / pib, 1.0275 / 1.0245, { relatif: 1e-13 });
+    }
+    proche(volume, (1 + taux) ** (fin - debut), { relatif: 1e-12 });
+  }
+  assert.equal(macro.pib_nominal.valeur(2071), macro.masse_salariale.valeur(2071));
 });

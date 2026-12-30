@@ -1,0 +1,66 @@
+# La pension moyenne de droit direct de l'Agirc-Arrco
+
+> Module Pension
+
+La seule pension de référence est celle de décembre 2024, dans l'enquête
+annuelle de la DREES auprès des caisses de retraite (A-Cadrage, ddir, m1).
+La première année commune aux deux régimes est 2018. Un point Arrco y
+vaut un point du régime unifié à la fusion du 1er janvier 2019.
+
+```catala-metadata
+déclaration structure Projection:
+  donnée depenses_milliers contenu entier
+  donnée retraites contenu entier
+
+déclaration champ d'application Pension:
+  entrée pension_centimes contenu entier
+  entrée point_reference_microeuros contenu entier
+  entrée tarifs_microeuros contenu liste de entier
+  entrée dernier_point_microeuros contenu entier
+  entrée depenses_reference_milliers contenu entier
+  entrée retraites_reference contenu entier
+  entrée projections contenu liste de Projection
+  interne points_moyens contenu décimal
+  interne dernier_mensuel contenu décimal
+  résultat mensuels_euros contenu liste de décimal
+  résultat projetes_euros_constants contenu liste de décimal
+```
+
+## Les barèmes publiés
+
+Douze mois de pension donnent le stock moyen en équivalents de points.
+La valeur de service annuelle est en millionièmes d'euro. On garde le
+même nombre moyen de points de 2018 jusqu'au dernier barème, sans arrondi.
+
+```catala
+champ d'application Pension:
+  assertion pension_centimes > 0
+  assertion point_reference_microeuros > 0
+  assertion dernier_point_microeuros > 0
+  définition points_moyens égal à
+    (pension_centimes * 120000) / point_reference_microeuros
+  définition mensuels_euros égal à
+    transforme chaque tarif parmi tarifs_microeuros en
+      points_moyens * (tarif / 12000000)
+  définition dernier_mensuel égal à
+    points_moyens * (dernier_point_microeuros / 12000000)
+```
+
+## Le prolongement en euros du dernier barème
+
+Après le dernier barème, on suppose constante la part des droits directs
+dans les dépenses de la caisse. Seule la variation des dépenses totales
+par retraité du COR de juin 2024 sert à prolonger le dernier montant.
+Le rapport des deux dépenses en euros constants de 2023 est sans unité.
+La première projection reprend l'année du dernier barème pour contrôler
+le raccord. Cette convention sur le stock ne règle aucun droit individuel.
+
+```catala
+champ d'application Pension:
+  assertion depenses_reference_milliers > 0
+  assertion retraites_reference > 0
+  définition projetes_euros_constants égal à
+    transforme chaque p parmi projections en
+      dernier_mensuel * ((p.depenses_milliers * retraites_reference)
+                         / (depenses_reference_milliers * p.retraites))
+```

@@ -11,7 +11,8 @@
 # ------------------------
 # À la page « Les régimes de retraite » (action 193) : ce que chaque caisse
 # encaisse et dépense, d'année en année. comptes_complementaires.csv
-# en porte la part de PIB, pour les complémentaires seules.
+# en porte la part de PIB. Coût prolonge la pension Agirc-Arrco
+# au rythme de la dépense par retraité après le dernier barème.
 #
 # CE QU'IL FAUT SAVOIR AVANT DE S'EN SERVIR
 # ------------------------------------------

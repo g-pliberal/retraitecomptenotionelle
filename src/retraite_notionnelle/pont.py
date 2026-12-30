@@ -711,6 +711,16 @@ def _capitaux_du_compte(lus: dict) -> dict[str, dict[str, float]]:
             for scenario, capitaux in lus.items()}
 
 
+def _conditions_de_depart(lu: dict) -> tuple[str, float, float]:
+    c = lu["conditions"]
+    return c["motif"], _flottant(c["taux"]), _flottant(c["surcote"])
+
+
+def _droits_par_caisse(lu: dict) -> tuple[tuple[str, int, int, float], ...]:
+    return tuple((regime, _entier(an, "annee"), _entier(mois, "mois"), _flottant(montant))
+                 for regime, an, mois, montant in lu["droits"])
+
+
 def grille_du_cout(cas: list[dict], scenarios, parametres, paquet: bytes | None = None,
                    univers: dict[str, dict] | None = None, comptes=(), capitaux=(),
                    ) -> tuple[dict[str, dict], dict[str, str]]:
@@ -747,6 +757,9 @@ def grille_du_cout(cas: list[dict], scenarios, parametres, paquet: bytes | None 
             "coefficient_liberal": _flottant(lu["coefficient_liberal"]),
             "prelevement": _serie(lu["prelevement"]),
             "pension_actuelle": _flottant(lu["pension_actuelle"]),
+            "droits": _droits_par_caisse(lu),
+            "conditions": _conditions_de_depart(lu),
+            "trimestres_valides": _entier(lu["trimestres_valides"], "trimestres_valides"),
             "pensions_par_regime": [(regime, _flottant(montant))
                                     for regime, montant in lu["pensions_par_regime"]],
             "population": lu["population"],
@@ -791,7 +804,8 @@ def carrieres_de_la_grille(cas: list[dict], parametres, primes: TraitementsRelat
     portage sous ``parametres`` (``carrieresDeLaGrille`` de ``pont.mjs``) :
     sous sa clé, l'âge de son départ (:func:`ages_de_depart`) et, selon
     ``rendre`` — ``"depart"``, l'année et le mois du départ (``annee``,
-    ``mois``) ; ``"carriere"``, la carrière, relue sous les types du Python
+    ``mois``) ; ``"droits"`` ajoute jusqu'à l'horizon la pension de chaque
+    caisse et sa date d'effet ; ``"carriere"``, la carrière, relue sous les types du Python
     (:func:`carriere_des_donnees`), et les deux que l'âge légal de la
     proposition en dérive, poursuivie jusqu'à lui (``reportee``) ou attendue
     sans activité (``attente``), ``None`` quand il ne la reporte pas. Puis,
@@ -808,6 +822,10 @@ def carrieres_de_la_grille(cas: list[dict], parametres, primes: TraitementsRelat
                                  for nom in ("carriere", "reportee", "attente")}}
         else:
             resultats[cle] = {"age": _flottant(lu["age"]), "annee": lu["annee"], "mois": lu["mois"]}
+        if "droits" in lu:
+            resultats[cle]["droits"] = _droits_par_caisse(lu)
+            resultats[cle]["trimestres_valides"] = _entier(lu["trimestres_valides"], "trimestres_valides")
+            resultats[cle]["conditions"] = _conditions_de_depart(lu)
         # L'âge que l'attente d'un cas type de la grille élargie fixe
         # (``castypes.age_lu``, étape 7).
         if lu.get("attendu"):

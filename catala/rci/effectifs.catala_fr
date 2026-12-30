@@ -1,0 +1,41 @@
+# Les bénéficiaires de droit direct du RCI et de l'Ircantec
+
+> Module Effectifs
+
+La DREES compte les bénéficiaires de la caisse dans son enquête annuelle
+(A-Cadrage, champ ddir). Une personne qui touche aussi une pension de la
+Cnav compte dans chaque caisse et une seule fois dans le total tous régimes.
+On applique le calcul séparément à chaque caisse, depuis sa première
+observation en 2004 pour l'Ircantec et en 2013 pour le RCI.
+
+```catala-metadata
+déclaration structure Releve:
+  donnée millesime contenu entier
+  donnée eacr contenu entier
+  donnée cor contenu entier
+
+déclaration champ d'application Effectifs:
+  entrée derniere_enquete contenu entier
+  entrée eacr_reference contenu entier
+  entrée cor_reference contenu entier
+  entrée releves contenu liste de Releve
+  résultat cibles contenu liste de décimal
+```
+
+## Raccord à la dernière enquête
+
+On conserve les observations de la DREES jusqu'à la dernière enquête.
+Ensuite on applique à son dernier effectif l'évolution du nombre de
+bénéficiaires de la même caisse dans le classeur par régime du COR de juin 2024.
+Cette convention de projection garde le niveau de l'enquête et conserve
+la fraction exacte jusqu'au contrôle des effectifs de la grille.
+
+```catala
+champ d'application Effectifs:
+  assertion eacr_reference > 0
+  assertion cor_reference > 0
+  définition cibles égal à
+    transforme chaque r parmi releves en
+      si r.millesime <= derniere_enquete alors r.eacr / 1
+      sinon (eacr_reference * r.cor) / cor_reference
+```

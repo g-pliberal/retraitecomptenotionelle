@@ -5208,6 +5208,14 @@ def test_la_page_cout_dit_que_chaque_caisse_se_divise_par_les_tetes_de_ses_cas_t
     section = re.search(r'<details class="section" id="cout-poids">.*?</details>', corps, re.S)
     assert section, "la page Coût n'a pas la table des poids"
     texte = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", section.group(0))))
+    assert "début de carrière salarié" in texte and "RCI" in texte
+    assert "dans le commerce s'il finit avant 2004" in texte
+    assert ("effectifs du RCI et de l'Ircantec suivent la DREES jusqu'en 2024, "
+            "puis la croissance du COR") in texte
+    assert "cumuler Ircantec et Agirc-Arrco" in texte
+    assert "points moyens de l'Ircantec" in texte
+    assert "pension moyenne de l'Agirc-Arrco" in texte
+    assert "dépense commune" in texte and "parts de la DREES" in texte
     assert ("il pèse sa part des départs : les retraités de sa caisse, publiés par la "
             "DREES, divisés par les têtes que la pyramide donne aux cas types de la "
             "caisse, puis réglés chaque année pour que chaque groupe de régimes pèse "

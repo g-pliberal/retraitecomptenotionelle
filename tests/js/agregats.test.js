@@ -141,3 +141,22 @@ test("la table ne rend de zéro que celui qu'elle porte", () => {
   delete brut.dette.dette_publique_observee[String(brut.dette.annee_dette_publique)];
   assert.throws(() => new CoutFige(brut).dette.dettePubliqueDepart, ABSENT);
 });
+
+test("la comparaison au COR restitue chaque part après prise en compte des mois dus", () => {
+  const avenir = TABLE.cout.avenir;
+  const parts = BRUT.cout.avenir.parts_pib_champ_cor;
+  assert.equal(Object.keys(parts).length, 46);
+  for (const ligne of avenir.projetees()) {
+    assert.equal(avenir.partPibChampCor(ligne.annee), parts[ligne.annee]);
+  }
+  assert.deepEqual(avenir.decompositionService(2025), [1, 1]);
+  assert.throws(() => avenir.decompositionService(2024), ABSENT);
+  const [effectifs, pension] = avenir.decompositionService(2070);
+  assert.equal((100 * (effectifs - 1)).toFixed(1), "29.5");
+  assert.equal((100 * (1 - pension)).toFixed(1), "15.2");
+  assert.equal((100 * avenir.partPibChampCor(2025)).toFixed(2), "14.11");
+  assert.equal((100 * avenir.partPibChampCor(2040)).toFixed(2), "14.32");
+  assert.equal((100 * avenir.partPibChampCor(2070)).toFixed(2), "15.43");
+  assert.throws(() => avenir.partPibChampCor(2024), ABSENT);
+  assert.throws(() => avenir.partPibChampCor("2025"), ABSENT);
+});

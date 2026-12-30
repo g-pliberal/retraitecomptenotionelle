@@ -22,7 +22,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from .chargement import Fiabilite, SerieAnnuelle, charger_serie_annuelle
+from .chargement import Fiabilite, SerieAnnuelle, charger_serie_annuelle, charger_table_csv
 from ..depense_nette import taux_effectifs
 from ..somme import somme_ordonnee
 
@@ -184,6 +184,7 @@ class DepensesRetraite:
 
     def __init__(self, racine: Path) -> None:
         macro = racine / "reference" / "macro"
+        self._comptes_regimes = racine / "reference" / "regimes" / "comptes_regimes.csv"
         self.total = charger_serie_annuelle(
             macro / "depenses_retraite.csv", "depenses_meur", nom="depenses_retraite"
         )
@@ -266,6 +267,38 @@ class DepensesRetraite:
 
     def depense_systeme(self, code: str, annee: int) -> float:
         return self.systemes[code](annee)
+
+    def ventiler_complementaires(self, annee: int, enveloppe: float) -> dict[str, float]:
+        """Ventiler la dépense des salariés, à total et unité de la grille constants.
+
+        Les comptes de la protection sociale donnent les proportions annuelles.
+        Passé la dernière observation, on prolonge chaque caisse au rythme de
+        ses propres charges du COR de juin 2024. Le rapport des deux charges
+        en euros de 2023 est sans dimension. Leur niveau, qui comprend d'autres
+        charges que les prestations, ne remplace jamais celui des comptes.
+        """
+        if enveloppe < 0:
+            raise ValueError("Dépense négative des complémentaires des salariés")
+        reference = min(annee, self.derniere_annee)
+        agirc = self.depense_systeme("agirc_arrco", reference)
+        ircantec = self.depense_systeme("ircantec", reference)
+        if annee > reference:
+            comptes, _ = charger_table_csv(self._comptes_regimes,
+                                           ("regime", "poste", "annee"), "montant_md")
+
+            def croissance(caisse: str) -> float:
+                depart = comptes[caisse, "depenses", str(reference)]
+                arrivee = comptes[caisse, "depenses", str(annee)]
+                if depart <= 0 or arrivee <= 0:
+                    raise ValueError(f"{annee} : charges non positives pour {caisse}")
+                return arrivee / depart
+
+            agirc *= croissance("agirc_arrco")
+            ircantec *= croissance("ircantec")
+        if agirc <= 0 or ircantec <= 0:
+            raise ValueError(f"{annee} : prestations non positives des complémentaires")
+        prive = enveloppe * (agirc / (agirc + ircantec))
+        return {"agirc_arrco": prive, "ircantec": enveloppe - prive}
 
     def reversion(self, annee: int) -> float | None:
         """Masse des pensions de réversion de l'année, en millions d'euros courants.

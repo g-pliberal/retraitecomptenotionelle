@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="925" viewBox="0 0 1180 925" role="img" aria-labelledby="titre texte">
+<title id="titre">Réversion par âge et par régime</title>
+<desc id="texte">En 2025, le modèle prévoit 254 071 entrées et 205 857 sorties. Les départs se concentrent après 85 ans. La dépense totale en 2070 passe de 0,630 à 0,794 point de PIB au-dessus du COR.</desc>
+<rect width="1180" height="925" rx="14" fill="#fcfbf7"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36.0" y="47.0" text-anchor="start" font-size="29" font-weight="700" fill="#173751">Réversion en 2025</text>
+<text x="36.0" y="82.0" text-anchor="start" font-size="17" font-weight="400" fill="#415972">Le modèle prévoit 254 071 entrées et 205 857 sorties. Les personnes sont comptées une seule fois au niveau national.</text>
+<circle cx="42.0" cy="124.0" r="7" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="58.0" y="130.0" text-anchor="start" font-size="17" font-weight="700" fill="#05736b">Entrées estimées</text>
+<circle cx="299.0" cy="124.0" r="7" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="315.0" y="130.0" text-anchor="start" font-size="17" font-weight="700" fill="#a24819">Sorties estimées</text>
+<path d="M36.0 151.0 L1144.0 151.0" stroke="#d4dde2" stroke-width="1" fill="none"/>
+<text x="36.0" y="188.0" text-anchor="start" font-size="22" font-weight="700" fill="#173751">Par âge</text>
+<text x="36.0" y="216.0" text-anchor="start" font-size="16" font-weight="400" fill="#415972">En milliers de personnes, tous régimes confondus</text>
+<text x="617.0" y="188.0" text-anchor="start" font-size="22" font-weight="700" fill="#173751">Par régime</text>
+<text x="617.0" y="216.0" text-anchor="start" font-size="16" font-weight="400" fill="#415972">Pour 100 bénéficiaires du régime en début d’année</text>
+<path d="M588.0 175.0 L588.0 544.0" stroke="#d4dde2" stroke-width="1" fill="none"/>
+<path d="M142.0 239.0 L142.0 515.0" stroke="#d4dde2" stroke-width="1" fill="none"/>
+<text x="142.0" y="537.0" text-anchor="middle" font-size="14" font-weight="400" fill="#415972">0</text>
+<path d="M220.0 239.0 L220.0 515.0" stroke="#d4dde2" stroke-width="1" fill="none"/>
+<text x="220.0" y="537.0" text-anchor="middle" font-size="14" font-weight="400" fill="#415972">20</text>
+<path d="M298.0 239.0 L298.0 515.0" stroke="#d4dde2" stroke-width="1" fill="none"/>
+<text x="298.0" y="537.0" text-anchor="middle" font-size="14" font-weight="400" fill="#415972">40</text>
+<path d="M376.0 239.0 L376.0 515.0" stroke="#d4dde2" stroke-width="1" fill="none"/>
+<text x="376.0" y="537.0" text-anchor="middle" font-size="14" font-weight="400" fill="#415972">60</text>
+<path d="M454.0 239.0 L454.0 515.0" stroke="#d4dde2" stroke-width="1" fill="none"/>
+<text x="454.0" y="537.0" text-anchor="middle" font-size="14" font-weight="400" fill="#415972">80</text>
+<path d="M532.0 239.0 L532.0 515.0" stroke="#d4dde2" stroke-width="1" fill="none"/>
+<text x="532.0" y="537.0" text-anchor="middle" font-size="14" font-weight="400" fill="#415972">100</text>
+<text x="125.0" y="257.0" text-anchor="end" font-size="15" font-weight="400" fill="#173751">&lt; 50 ans</text>
+<path d="M158.9 252.0 L142.1 252.0" stroke="#b4c0c6" stroke-width="3" fill="none"/>
+<circle cx="158.9" cy="252.0" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="142.1" cy="252.0" r="6" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="125.0" y="285.0" text-anchor="end" font-size="15" font-weight="400" fill="#173751">50–54</text>
+<path d="M160.1 280.0 L142.1 280.0" stroke="#b4c0c6" stroke-width="3" fill="none"/>
+<circle cx="160.1" cy="280.0" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="142.1" cy="280.0" r="6" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="125.0" y="313.0" text-anchor="end" font-size="15" font-weight="400" fill="#173751">55–59</text>
+<path d="M237.4 308.0 L143.5 308.0" stroke="#b4c0c6" stroke-width="3" fill="none"/>
+<circle cx="237.4" cy="308.0" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="143.5" cy="308.0" r="6" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="125.0" y="341.0" text-anchor="end" font-size="15" font-weight="400" fill="#173751">60–64</text>
+<path d="M210.3 336.0 L147.6 336.0" stroke="#b4c0c6" stroke-width="3" fill="none"/>
+<circle cx="210.3" cy="336.0" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="147.6" cy="336.0" r="6" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="125.0" y="369.0" text-anchor="end" font-size="15" font-weight="400" fill="#173751">65–69</text>
+<path d="M250.6 364.0 L157.4 364.0" stroke="#b4c0c6" stroke-width="3" fill="none"/>
+<circle cx="250.6" cy="364.0" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="157.4" cy="364.0" r="6" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="125.0" y="397.0" text-anchor="end" font-size="15" font-weight="400" fill="#173751">70–74</text>
+<path d="M298.1 392.0 L179.5 392.0" stroke="#b4c0c6" stroke-width="3" fill="none"/>
+<circle cx="298.1" cy="392.0" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="179.5" cy="392.0" r="6" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="125.0" y="425.0" text-anchor="end" font-size="15" font-weight="400" fill="#173751">75–79</text>
+<path d="M327.8 420.0 L217.8 420.0" stroke="#b4c0c6" stroke-width="3" fill="none"/>
+<circle cx="327.8" cy="420.0" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="217.8" cy="420.0" r="6" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="125.0" y="453.0" text-anchor="end" font-size="15" font-weight="400" fill="#173751">80–84</text>
+<path d="M293.1 448.0 L253.2 448.0" stroke="#b4c0c6" stroke-width="3" fill="none"/>
+<circle cx="293.1" cy="448.0" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="253.2" cy="448.0" r="6" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="125.0" y="481.0" text-anchor="end" font-size="15" font-weight="400" fill="#173751">85–89</text>
+<path d="M262.1 476.0 L330.1 476.0" stroke="#b4c0c6" stroke-width="3" fill="none"/>
+<circle cx="262.1" cy="476.0" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="330.1" cy="476.0" r="6" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="125.0" y="509.0" text-anchor="end" font-size="15" font-weight="400" fill="#173751">≥ 90 ans</text>
+<path d="M212.6 504.0 L509.4 504.0" stroke="#b4c0c6" stroke-width="3" fill="none"/>
+<circle cx="212.6" cy="504.0" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="509.4" cy="504.0" r="6" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<path d="M772.0 239.0 L772.0 515.0" stroke="#d4dde2" stroke-width="1" fill="none"/>
+<text x="772.0" y="537.0" text-anchor="middle" font-size="14" font-weight="400" fill="#415972">0</text>
+<path d="M854.0 239.0 L854.0 515.0" stroke="#d4dde2" stroke-width="1" fill="none"/>
+<text x="854.0" y="537.0" text-anchor="middle" font-size="14" font-weight="400" fill="#415972">2</text>
+<path d="M936.0 239.0 L936.0 515.0" stroke="#d4dde2" stroke-width="1" fill="none"/>
+<text x="936.0" y="537.0" text-anchor="middle" font-size="14" font-weight="400" fill="#415972">4</text>
+<path d="M1018.0 239.0 L1018.0 515.0" stroke="#d4dde2" stroke-width="1" fill="none"/>
+<text x="1018.0" y="537.0" text-anchor="middle" font-size="14" font-weight="400" fill="#415972">6</text>
+<path d="M1100.0 239.0 L1100.0 515.0" stroke="#d4dde2" stroke-width="1" fill="none"/>
+<text x="1100.0" y="537.0" text-anchor="middle" font-size="14" font-weight="400" fill="#415972">8</text>
+<text x="755.0" y="257.0" text-anchor="end" font-size="15" font-weight="400" fill="#173751">CNAV</text>
+<path d="M998.9 252.0 L962.6 252.0" stroke="#b4c0c6" stroke-width="3" fill="none"/>
+<circle cx="998.9" cy="252.0" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="962.6" cy="252.0" r="6" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="755.0" y="287.0" text-anchor="end" font-size="15" font-weight="400" fill="#173751">Agirc-Arrco</text>
+<path d="M1001.9 282.0 L963.8 282.0" stroke="#b4c0c6" stroke-width="3" fill="none"/>
+<circle cx="1001.9" cy="282.0" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="963.8" cy="282.0" r="6" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="755.0" y="317.0" text-anchor="end" font-size="15" font-weight="400" fill="#173751">Ircantec</text>
+<path d="M960.6 312.0 L966.0 312.0" stroke="#b4c0c6" stroke-width="3" fill="none"/>
+<circle cx="960.6" cy="312.0" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="966.0" cy="312.0" r="6" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="755.0" y="347.0" text-anchor="end" font-size="15" font-weight="400" fill="#173751">RCI</text>
+<path d="M1037.2 342.0 L959.0 342.0" stroke="#b4c0c6" stroke-width="3" fill="none"/>
+<circle cx="1037.2" cy="342.0" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="959.0" cy="342.0" r="6" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="755.0" y="377.0" text-anchor="end" font-size="15" font-weight="400" fill="#173751">FPE civils</text>
+<path d="M1025.6 372.0 L961.0 372.0" stroke="#b4c0c6" stroke-width="3" fill="none"/>
+<circle cx="1025.6" cy="372.0" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="961.0" cy="372.0" r="6" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="755.0" y="407.0" text-anchor="end" font-size="15" font-weight="400" fill="#173751">CNRACL</text>
+<path d="M1064.9 402.0 L962.8 402.0" stroke="#b4c0c6" stroke-width="3" fill="none"/>
+<circle cx="1064.9" cy="402.0" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="962.8" cy="402.0" r="6" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="755.0" y="437.0" text-anchor="end" font-size="15" font-weight="400" fill="#173751">MSA salariés</text>
+<path d="M920.7 432.0 L965.0 432.0" stroke="#b4c0c6" stroke-width="3" fill="none"/>
+<circle cx="920.7" cy="432.0" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="965.0" cy="432.0" r="6" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="755.0" y="467.0" text-anchor="end" font-size="15" font-weight="400" fill="#173751">MSA exploitants</text>
+<path d="M849.7 462.0 L970.9 462.0" stroke="#b4c0c6" stroke-width="3" fill="none"/>
+<circle cx="849.7" cy="462.0" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="970.9" cy="462.0" r="6" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="755.0" y="497.0" text-anchor="end" font-size="15" font-weight="400" fill="#173751">Mines</text>
+<path d="M795.6 492.0 L969.9 492.0" stroke="#b4c0c6" stroke-width="3" fill="none"/>
+<circle cx="795.6" cy="492.0" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="969.9" cy="492.0" r="6" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<path d="M36.0 567.0 L1144.0 567.0" stroke="#d4dde2" stroke-width="1" fill="none"/>
+<text x="36.0" y="607.0" text-anchor="start" font-size="22" font-weight="700" fill="#173751">Écart de dépense totale au COR</text>
+<text x="36.0" y="635.0" text-anchor="start" font-size="16" font-weight="400" fill="#415972">En points de PIB, ensemble des dépenses de retraite</text>
+<path d="M640.0 620.0 L674.0 620.0" stroke="#415972" stroke-width="4" fill="none"/>
+<text x="685.0" y="626.0" text-anchor="start" font-size="16" font-weight="700" fill="#415972">Avant</text>
+<path d="M803.0 620.0 L837.0 620.0" stroke="#05736b" stroke-width="4" fill="none"/>
+<text x="848.0" y="626.0" text-anchor="start" font-size="16" font-weight="700" fill="#05736b">Après correction</text>
+<path d="M100.0 836.0 L1014.0 836.0" stroke="#415972" stroke-width="1" fill="none"/>
+<text x="80.0" y="841.0" text-anchor="end" font-size="14" font-weight="400" fill="#415972">0</text>
+<path d="M100.0 793.8 L1014.0 793.8" stroke="#d4dde2" stroke-width="1" fill="none"/>
+<text x="80.0" y="798.8" text-anchor="end" font-size="14" font-weight="400" fill="#415972">+0,2</text>
+<path d="M100.0 751.6 L1014.0 751.6" stroke="#d4dde2" stroke-width="1" fill="none"/>
+<text x="80.0" y="756.6" text-anchor="end" font-size="14" font-weight="400" fill="#415972">+0,4</text>
+<path d="M100.0 709.4 L1014.0 709.4" stroke="#d4dde2" stroke-width="1" fill="none"/>
+<text x="80.0" y="714.4" text-anchor="end" font-size="14" font-weight="400" fill="#415972">+0,6</text>
+<path d="M100.0 667.2 L1014.0 667.2" stroke="#d4dde2" stroke-width="1" fill="none"/>
+<text x="80.0" y="672.2" text-anchor="end" font-size="14" font-weight="400" fill="#415972">+0,8</text>
+<text x="100.0" y="874.0" text-anchor="middle" font-size="15" font-weight="400" fill="#415972">2025</text>
+<text x="201.5" y="874.0" text-anchor="middle" font-size="15" font-weight="400" fill="#415972">2030</text>
+<text x="363.9" y="874.0" text-anchor="middle" font-size="15" font-weight="400" fill="#415972">2038</text>
+<text x="506.0" y="874.0" text-anchor="middle" font-size="15" font-weight="400" fill="#415972">2045</text>
+<text x="607.5" y="874.0" text-anchor="middle" font-size="15" font-weight="400" fill="#415972">2050</text>
+<text x="810.5" y="874.0" text-anchor="middle" font-size="15" font-weight="400" fill="#415972">2060</text>
+<text x="1013.5" y="874.0" text-anchor="middle" font-size="15" font-weight="400" fill="#415972">2070</text>
+<polyline points="100.0,834.6 120.3,841.3 140.6,842.5 160.9,833.9 181.2,810.1 201.5,808.3 221.8,803.7 242.1,803.1 262.4,798.3 282.7,790.5 303.0,780.8 323.3,769.7 343.6,763.5 363.9,758.6 384.2,755.9 404.5,755.8 424.8,759.2 445.1,764.9 465.4,772.2 485.7,779.1 506.0,783.4 526.3,784.2 546.6,783.8 566.9,786.3 587.2,790.6 607.5,792.9 627.8,794.5 648.1,793.9 668.4,793.8 688.7,793.4 709.0,791.1 729.3,788.3 749.6,784.8 769.9,781.2 790.2,776.4 810.5,772.1 830.8,768.3 851.1,763.6 871.4,760.0 891.7,758.9 912.0,756.8 932.3,750.4 952.6,741.4 972.9,731.7 993.2,719.0 1013.5,703.1" fill="none" stroke="#415972" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="1013.5" cy="703.1" r="5" fill="#415972" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="1034.0" y="708.1" text-anchor="start" font-size="17" font-weight="700" fill="#415972">+0,630</text>
+<polyline points="100.0,834.6 120.3,841.2 140.6,842.3 160.9,833.3 181.2,809.1 201.5,806.7 221.8,801.5 242.1,800.3 262.4,794.8 282.7,786.3 303.0,775.8 323.3,763.7 343.6,756.6 363.9,750.7 384.2,747.0 404.5,745.8 424.8,748.0 445.1,752.6 465.4,758.7 485.7,764.4 506.0,767.5 526.3,767.1 546.6,765.5 566.9,766.8 587.2,769.9 607.5,771.2 627.8,771.6 648.1,769.9 668.4,768.8 688.7,767.5 709.0,764.3 729.3,760.7 749.6,756.2 769.9,751.9 790.2,746.3 810.5,741.4 830.8,736.9 851.1,731.7 871.4,727.6 891.7,726.0 912.0,723.6 932.3,716.8 952.6,707.6 972.9,697.7 993.2,685.0 1013.5,668.9" fill="none" stroke="#05736b" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="1013.5" cy="668.9" r="5" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="1034.0" y="673.9" text-anchor="start" font-size="17" font-weight="700" fill="#05736b">+0,792</text>
+<text x="36.0" y="907.0" text-anchor="start" font-size="14" font-weight="400" fill="#415972">Sources  •  Modèle calé à fin 2024, Panorama DREES 2026 et rapport du COR de juin 2026. Neuf des dix-neuf régimes sont présentés.</text>
+</g></svg>

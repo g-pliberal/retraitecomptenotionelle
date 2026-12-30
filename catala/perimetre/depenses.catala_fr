@@ -1,0 +1,244 @@
+# Les dépenses de répartition au périmètre du COR
+
+> Module Depenses
+
+## Les dix secteurs des comptes de la protection sociale en 2024
+
+On laisse de côté la solidarité de l'État, l'aide sociale locale et la
+retraite supplémentaire. Les dix montants et le PIB courant de l'Insee
+sont exprimés en dixièmes de million d'euros. Les parts de PIB des
+comptes du COR de juin 2026 sont données en millionièmes.
+
+```catala-metadata
+déclaration structure Repartition:
+  donnée regime_general contenu entier
+  donnée agirc_arrco contenu entier
+  donnée fonction_publique_etat contenu entier
+  donnée regimes_speciaux contenu entier
+  donnée exploitants_agricoles contenu entier
+  donnée professions_liberales contenu entier
+  donnée salaries_agricoles contenu entier
+  donnée ircantec contenu entier
+  donnée non_salaries_autres contenu entier
+  donnée repartition_autres contenu entier
+
+déclaration champ d'application Ancrage:
+  entrée cps contenu Repartition
+  entrée pib_2024 contenu entier
+  entrée cor_2024_millioniemes contenu entier
+  résultat total_cps contenu entier
+  résultat part_cps contenu décimal
+  résultat facteur contenu décimal
+```
+
+Le facteur de passage est estimé sur la seule année 2024. Les projections
+de la grille et les observations ultérieures du COR n'y entrent pas.
+
+```catala
+champ d'application Ancrage:
+  définition total_cps égal à
+    cps.regime_general + cps.agirc_arrco + cps.fonction_publique_etat
+    + cps.regimes_speciaux + cps.exploitants_agricoles + cps.professions_liberales
+    + cps.salaries_agricoles + cps.ircantec + cps.non_salaries_autres
+    + cps.repartition_autres
+  assertion pib_2024 > 0
+  assertion total_cps > 0
+  assertion cor_2024_millioniemes > 0
+  définition part_cps égal à total_cps / pib_2024
+  définition facteur égal à (cor_2024_millioniemes / 1000000) / part_cps
+```
+
+## Les mois servis dès la liquidation
+
+La grille conserve la convention des naissances en janvier. Une pension
+est versée dès le mois de sa liquidation. Pour vérifier le prorata, on
+compte un à un les mois de l'année où elle est en paiement.
+
+```catala-metadata
+déclaration structure Depart:
+  donnée mois_depart contenu entier
+  donnée decalage_annuel contenu entier
+
+déclaration champ d'application Service:
+  entrée departs contenu liste de Depart
+  résultat fractions contenu liste de décimal
+```
+
+```catala
+champ d'application Service:
+  définition fractions égal à
+    transforme chaque d parmi departs en
+      soit mois_payes égal à
+        combine tout m parmi [1; 2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12]
+          dans total initialement 0
+          avec
+            total + (si 12 * d.decalage_annuel + m >= d.mois_depart alors 1 sinon 0)
+      dans mois_payes / 12
+```
+
+## Les deux relevés du 1er janvier pour une même génération
+
+La génération née en t − a atteint l'âge a dans l'année t. Elle a
+a − 1 ans révolus au début de l'année et a ans au début de la suivante.
+Les têtes sont celles de la fin de l'année, la masse se calcule sur
+l'effectif moyen. Le premier calcul donne les cases de la pyramide
+de l'Insee à lire.
+
+La série commence à 48 ans. À cet âge on utilise le dernier des deux
+relevés pour les deux bornes. En 2070, le relevé suivant manque aussi.
+À 48 ans uniquement, on reprend deux fois les 48 ans de 2070.
+À partir de 49 ans, on prolonge d'un an la tendance des deux derniers
+rapports de passage de l'âge a − 1 à l'âge a. Ces rapports comprennent
+les migrations et peuvent dépasser un. Si un dénominateur est nul ou
+négatif ou si la tendance donne un rapport nul ou négatif, on applique
+la survie à un an.
+
+```catala-metadata
+déclaration structure Cohorte:
+  donnée age contenu entier
+  donnée annee contenu entier
+
+déclaration structure Reperes:
+  donnée age_debut contenu entier
+  donnée annee_debut contenu entier
+  donnée age_fin contenu entier
+  donnée annee_fin contenu entier
+  donnée prolonger contenu booléen
+
+déclaration champ d'application Pyramide:
+  entrée cohortes contenu liste de Cohorte
+  résultat reperes contenu liste de Reperes
+
+déclaration structure Passage:
+  donnée depart_2068 contenu entier
+  donnée arrivee_2069 contenu entier
+  donnée depart_2069 contenu entier
+  donnée arrivee_2070 contenu entier
+  donnée survie contenu décimal
+
+déclaration champ d'application Prolongement:
+  entrée passages contenu liste de Passage
+  résultat rapports contenu liste de décimal
+
+déclaration structure Releves:
+  donnée debut contenu entier
+  donnée dernier contenu entier
+  donnée rapport contenu décimal
+
+déclaration structure Effectif:
+  donnée fin contenu décimal
+  donnée moyen contenu décimal
+
+déclaration champ d'application Effectifs:
+  entrée releves contenu liste de Releves
+  résultat effectifs contenu liste de Effectif
+```
+
+```catala
+champ d'application Pyramide:
+  définition reperes égal à
+    transforme chaque c parmi cohortes en
+      soit initial égal à (si c.age = 48 alors 48 sinon c.age - 1) dans
+      soit suivant égal à (si c.annee = 2070 alors 2070 sinon c.annee + 1) dans
+      Reperes {
+        -- age_debut: initial
+        -- annee_debut: si c.age = 48 alors suivant sinon c.annee
+        -- age_fin: si c.annee = 2070 alors initial sinon c.age
+        -- annee_fin: suivant
+        -- prolonger: c.annee = 2070 et c.age > 48
+      }
+
+champ d'application Prolongement:
+  définition rapports égal à
+    transforme chaque p parmi passages en
+      si p.depart_2068 > 0 et p.depart_2069 > 0 alors
+        soit precedent égal à p.arrivee_2069 / p.depart_2068 dans
+        soit recent égal à p.arrivee_2070 / p.depart_2069 dans
+        soit tendance égal à recent + (recent - precedent) dans
+        si tendance > 0,0 alors tendance sinon p.survie
+      sinon p.survie
+
+champ d'application Effectifs:
+  définition effectifs égal à
+    transforme chaque r parmi releves en
+      soit stock égal à (r.dernier / 1) * r.rapport dans
+      Effectif {
+        -- fin: stock
+        -- moyen: ((r.debut / 1) + stock) / 2,0
+      }
+```
+
+## Les parts de PIB de la grille à partir de 2025
+
+Le rapport entre masse servie au mois sur les effectifs moyens et masse
+de la grille est normalisé en 2024 pour conserver l'ancrage. On isole le minimum
+vieillesse des CPS de 2024. On estime son évolution en 2025 par la
+variation des prises en charge de prestations du FSV. Les trois
+montants sont en centièmes de million d'euros courants.
+
+```catala-metadata
+déclaration structure Projection:
+  donnée annee contenu entier
+  donnée brute contenu décimal
+  donnée service contenu décimal
+  donnée cor_millioniemes contenu entier
+
+déclaration structure Comparaison:
+  donnée avant contenu décimal
+  donnée calendrier contenu décimal
+  donnée minimum_vieillesse contenu décimal
+  donnée corrigee contenu décimal
+  donnée solde contenu décimal
+
+déclaration champ d'application Perimetre:
+  entrée cps contenu Repartition
+  entrée pib_2024 contenu entier
+  entrée cor_2024_millioniemes contenu entier
+  ancrage champ d'application Ancrage
+  entrée minimum_2024 contenu entier
+  entrée fsv_2024 contenu entier
+  entrée fsv_2025 contenu entier
+  entrée pib_2025 contenu entier
+  entrée service_2024 contenu décimal
+  entrée projections contenu liste de Projection
+  résultat part_cps contenu décimal
+  résultat facteur contenu décimal
+  interne masse_2025 contenu décimal
+  résultat facteur_projete contenu décimal
+  résultat comparaisons contenu liste de Comparaison
+```
+
+La masse de 2025 entre dans le raccord à travers la seule grille.
+Le nouveau facteur remplace la progression implicite du minimum par
+celle estimée en 2025. Il reste constant pour les années suivantes.
+Le solde est positif si l'estimation au même champ dépasse le COR.
+
+```catala
+champ d'application Perimetre:
+  définition ancrage.cps égal à cps
+  définition ancrage.pib_2024 égal à pib_2024
+  définition ancrage.cor_2024_millioniemes égal à cor_2024_millioniemes
+  définition part_cps égal à ancrage.part_cps
+  définition facteur égal à ancrage.facteur
+  assertion service_2024 > 0,0
+  définition masse_2025 égal à
+    combine tout p parmi projections dans montant initialement 0,0 avec
+      si p.annee = 2025 alors
+        p.brute * p.service / service_2024 * (pib_2025 / 10)
+      sinon montant
+  assertion masse_2025 > 0,0
+  définition facteur_projete égal à
+    (facteur - minimum_2024 / (10 * ancrage.total_cps))
+    + ((minimum_2024 + fsv_2025 - fsv_2024) / 100) / masse_2025
+  définition comparaisons égal à
+    transforme chaque p parmi projections en
+      soit servie égal à p.brute * p.service / service_2024 dans
+      soit comparable égal à servie * facteur_projete dans
+      Comparaison {
+        -- avant: p.brute * facteur
+        -- calendrier: (servie - p.brute) * facteur
+        -- minimum_vieillesse: servie * (facteur_projete - facteur)
+        -- corrigee: comparable
+        -- solde: comparable - (p.cor_millioniemes / 1000000)
+      }
+```

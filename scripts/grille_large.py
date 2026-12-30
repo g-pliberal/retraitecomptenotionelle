@@ -5078,24 +5078,68 @@ def simuler(parametres: Parametres, cas_types: tuple[CasType, ...], processus: i
     return pensionnes, motifs
 
 
-def calculer(parametres: Parametres, variantes: list[Variante], processus: int = 1):
-    """La page Coût sur cette grille : ``cout.calculer_cout`` tel quel, la grille
-    simulée et les effectifs remplacés par ceux des pseudo-caisses."""
-    racine = parametres.racine_donnees
+def _population_constante(variantes: list[Variante]) -> list[Variante] | None:
+    """Retrouver les affiliations nationales avant de les remplacer par des clés de lot.
+
+    Même code ne signifie ni même carrière ni même poids. Les parts de chaque
+    caisse sont celles normalisées par la page, des deux côtés du bilan.
+    L'ordre de la page garantit aussi le même ordre de sommation par cohorte.
+    """
+    par_code = {v.cas.code: v for v in variantes}
+    if len(par_code) != len(variantes):
+        raise ValueError("Plusieurs variantes portent le même code de carrière")
+    if len(variantes) != len(GRILLE_DU_COUT):
+        return None
+    parts = parts_des_caisses(GRILLE_DU_COUT)
+    ordonnees = []
+    for cas in GRILLE_DU_COUT:
+        v = par_code.get(cas.code)
+        if v is None or v.cas != cas or v.parts_des_generations:
+            return None
+        attendues = tuple((caisse, parts[cas.code, caisse]) for caisse in cas.caisses)
+        if v.retraites != attendues or v.cotisants != attendues:
+            return None
+        ordonnees.append(v)
+    return ordonnees
+
+
+def _preparer_grille(parametres, variantes, processus, alleges=False):
+    """Simuler par lots et choisir la pondération commune au bilan et aux têtes.
+
+    Les pseudo-caisses indexent les lots. Si les parts n'ont pas changé,
+    l'agrégation conserve les affiliations et les effectifs réels, y compris
+    les têtes propres à chaque profil dont le calage du RCI a besoin.
+    """
+    constantes = _population_constante(variantes)
+    if constantes is not None:
+        variantes = constantes
     cas_types, retraites, cotisants = pseudo(variantes)
-    simulee = simuler(parametres, cas_types, processus)
+    simulee = simuler(parametres, cas_types, processus, alleges)
     simulateur = SimulateurDeDonnees(parametres)
+    if constantes is not None:
+        return simulateur, tuple(v.cas for v in variantes), simulee, C._tetes_par_poids
+
     diviser = tetes_des_caisses_reelles(variantes, simulateur.effectifs)
     simulateur.effectifs = EffectifsRepartis(simulateur.effectifs, retraites)
     simulateur.cotisants = EffectifsRepartis(simulateur.cotisants, cotisants)
+
+    def tetes_par_poids(pensionnes, population):
+        return diviser(C._tetes_par_poids(pensionnes, population))
+
+    return simulateur, cas_types, simulee, tetes_par_poids
+
+
+def calculer(parametres: Parametres, variantes: list[Variante], processus: int = 1):
+    """Recalculer les six systèmes à partir des dossiers simulés par lots."""
+    simulateur, cas_types, simulee, tetes = _preparer_grille(parametres, variantes, processus)
+    racine = parametres.racine_donnees
     variante = variante_du_scenario(parametres.scenario_projection,
                                     racine / "reference" / "macro")
     return C.calculer_cout(
         simulateur, DepensesRetraite(racine), Population(racine),
         ComptesRetraite(racine, variante=variante), cas_types=cas_types,
         assiette=AssietteActivite(racine), grille_simulee=simulee,
-        tetes_par_poids=lambda pensionnes, population: diviser(
-            C._tetes_par_poids(pensionnes, population)))
+        tetes_par_poids=tetes)
 
 
 def indicateurs(cout) -> dict:
@@ -5392,21 +5436,19 @@ def en_tetes(parametres: Parametres, variantes: list[Variante],
     demande, sans quoi la population de la vingt-sixième version ne tient pas
     dans la mémoire du conteneur."""
     racine = parametres.racine_donnees
-    cas_types, retraites, _ = pseudo(variantes)
-    pensionnes, echecs = simuler(parametres, cas_types, processus, alleges)
-    simulateur = SimulateurDeDonnees(parametres)
-    simulateur.effectifs = EffectifsRepartis(simulateur.effectifs, retraites)
+    simulateur, cas_types, (pensionnes, echecs), tetes_par_poids = _preparer_grille(
+        parametres, variantes, processus, alleges)
     population = Population(racine)
     revalorisation = RevalorisationServie(
         simulateur.pour_la_projection(),
         min(p.annee_liquidation for p in pensionnes) - C._DEMI_TRANCHE, C.HORIZON)
-    tetes = tetes_des_caisses_reelles(variantes, simulateur.effectifs.base)(
-        C._tetes_par_poids(pensionnes, population))
+    tetes = tetes_par_poids(pensionnes, population)
     poids = C._poids_par_groupe(
         C._ponderation(simulateur, "effectifs", cas_types, tetes=tetes),
         pensionnes, population,
         revalorisation, DecompositionDepense(racine / "reference" / "macro"),
-        DepensesRetraite(racine))
+        DepensesRetraite(racine),
+        simulateur.effectifs if cas_types == GRILLE_DU_COUT else None, tetes)
     return GrilleEnTetes(pensionnes, cas_types, poids, population, revalorisation,
                          simulateur.macro, parametres.annee_euros_constants, echecs,
                          {v.cas.code: v.parts_des_generations for v in variantes

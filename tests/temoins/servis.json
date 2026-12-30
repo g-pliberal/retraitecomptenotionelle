@@ -1126,7 +1126,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « regime_general »",
-      "montant": 1246.408683555681,
+      "montant": 1243.450187608698,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -1134,7 +1134,7 @@
       "a_charge": [],
       "code": "surcote_parentale",
       "detail": "5.00% pour 4 trimestres dans l'année qui précède l'âge légal",
-      "montant": 892.6324654622148,
+      "montant": 890.3605652173915,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -1142,7 +1142,7 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 2725.5234023420185,
+      "montant": 2719.9572467422013,
       "par_regime": [
        [
         "agirc_arrco",
@@ -1154,7 +1154,7 @@
        ],
        [
         "regime_general",
-        2186.949540382426
+        2181.383384782609
        ]
       ],
       "par_regime_sans_anticipation": [
@@ -1168,7 +1168,7 @@
        ],
        [
         "regime_general",
-        2186.949540382426
+        2181.383384782609
        ]
       ]
      }
@@ -1176,7 +1176,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 30934.939802715446,
+    "pension_annuelle": 30873.712091117453,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -1198,8 +1198,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 35,705.30 € × taux 58.750% × 172/172, surcote parentale 5.00% de 17,852.65 €",
-      "montant": 21869.49540382426,
+      "detail": "SR 35,614.42 € × taux 58.750% × 172/172, surcote parentale 5.00% de 17,807.21 €",
+      "montant": 21813.83384782609,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -2023,7 +2023,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « regime_general »",
-      "montant": 2206.479960617442,
+      "montant": 2199.8045588675413,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -2031,7 +2031,7 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 2185.6105132512444,
+      "montant": 2180.6403065430463,
       "par_regime": [
        [
         "agirc_arrco",
@@ -2043,7 +2043,7 @@
        ],
        [
         "regime_general",
-        1755.2428936647198
+        1750.2726869565217
        ]
       ],
       "par_regime_sans_anticipation": [
@@ -2057,7 +2057,7 @@
        ],
        [
         "regime_general",
-        1755.2428936647198
+        1750.2726869565217
        ]
       ]
      }
@@ -2065,7 +2065,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 24995.898022716927,
+    "pension_annuelle": 24941.225748926747,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -2087,8 +2087,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 35,104.86 € × taux 50.000% × 172/172",
-      "montant": 17552.428936647197,
+      "detail": "SR 35,005.45 € × taux 50.000% × 172/172",
+      "montant": 17502.726869565216,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -2250,7 +2250,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « regime_general »",
-      "montant": 1396.4225279181555,
+      "montant": 1393.1055203152137,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -2258,7 +2258,7 @@
       "a_charge": [],
       "code": "surcote_parentale",
       "detail": "5.00% pour 4 trimestres dans l'année qui précède l'âge légal",
-      "montant": 942.141985053791,
+      "montant": 939.7517641304348,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -2266,7 +2266,7 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 2867.472061529933,
+      "montant": 2861.61602026771,
       "par_regime": [
        [
         "agirc_arrco",
@@ -2278,7 +2278,7 @@
        ],
        [
         "regime_general",
-        2308.2478633817877
+        2302.391822119565
        ]
       ],
       "par_regime_sans_anticipation": [
@@ -2292,7 +2292,7 @@
        ],
        [
         "regime_general",
-        2308.2478633817877
+        2302.391822119565
        ]
       ]
      }
@@ -2300,7 +2300,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 32496.375053782504,
+    "pension_annuelle": 32431.95859989805,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -2322,8 +2322,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 37,685.68 € × taux 58.750% × 172/172, surcote parentale 5.00% de 18,842.84 €",
-      "montant": 23082.47863381788,
+      "detail": "SR 37,590.07 € × taux 58.750% × 172/172, surcote parentale 5.00% de 18,795.04 €",
+      "montant": 23023.91822119565,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -2564,7 +2564,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « regime_general »",
-      "montant": 1754.603212947717,
+      "montant": 1752.1006137859658,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -2572,7 +2572,7 @@
       "a_charge": [],
       "code": "surcote_parentale",
       "detail": "5.00% pour 4 trimestres dans l'année qui précède l'âge légal",
-      "montant": 876.2413646371181,
+      "montant": 874.7946315217391,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -2580,7 +2580,7 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 2380.5622796819766,
+      "montant": 2377.451803483912,
       "par_regime": [
        [
         "agirc_arrco",
@@ -2592,7 +2592,7 @@
        ],
        [
         "regime_general",
-        1883.9189339698034
+        1880.8084577717386
        ]
       ],
       "par_regime_sans_anticipation": [
@@ -2606,7 +2606,7 @@
        ],
        [
         "regime_general",
-        1883.9189339698034
+        1880.8084577717386
        ]
       ]
      }
@@ -2614,7 +2614,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 27091.976360811117,
+    "pension_annuelle": 27057.761122632404,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -2636,8 +2636,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 35,049.65 € × taux 51.250% × 172/172, surcote parentale 5.00% de 17,524.83 €",
-      "montant": 18839.189339698034,
+      "detail": "SR 34,991.79 € × taux 51.250% × 172/172, surcote parentale 5.00% de 17,495.89 €",
+      "montant": 18808.084577717385,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -8479,7 +8479,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « regime_general »",
-      "montant": 1699.6367374170768,
+      "montant": 1697.1126630889485,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -8487,7 +8487,7 @@
       "a_charge": [],
       "code": "surcote_parentale",
       "detail": "5.00% pour 4 trimestres dans l'année qui précède l'âge légal",
-      "montant": 857.1976825102583,
+      "montant": 855.7718010869565,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -8495,7 +8495,7 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 2319.071012977267,
+      "montant": 2316.0053679171683,
       "par_regime": [
        [
         "agirc_arrco",
@@ -8507,7 +8507,7 @@
        ],
        [
         "regime_general",
-        1842.9750173970551
+        1839.9093723369563
        ]
       ],
       "par_regime_sans_anticipation": [
@@ -8521,7 +8521,7 @@
        ],
        [
         "regime_general",
-        1842.9750173970551
+        1839.9093723369563
        ]
       ]
      }
@@ -8529,7 +8529,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 26405.65159798296,
+    "pension_annuelle": 26371.929502321873,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -8551,8 +8551,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 34,287.91 € × taux 51.250% × 172/172, surcote parentale 5.00% de 17,143.95 €",
-      "montant": 18429.75017397055,
+      "detail": "SR 34,230.87 € × taux 51.250% × 172/172, surcote parentale 5.00% de 17,115.44 €",
+      "montant": 18399.093723369562,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -9820,7 +9820,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « regime_general »",
-      "montant": 1350.3964159086427,
+      "montant": 1347.2659973478294,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -9828,7 +9828,7 @@
       "a_charge": [],
       "code": "surcote_parentale",
       "detail": "5.00% pour 4 trimestres dans l'année qui précède l'âge légal",
-      "montant": 926.9518490770548,
+      "montant": 924.6232086956524,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -9836,7 +9836,7 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 2824.253733408953,
+      "montant": 2818.5485644745177,
       "par_regime": [
        [
         "agirc_arrco",
@@ -9848,7 +9848,7 @@
        ],
        [
         "regime_general",
-        2271.032030238784
+        2265.3268613043483
        ]
       ],
       "par_regime_sans_anticipation": [
@@ -9862,7 +9862,7 @@
        ],
        [
         "regime_general",
-        2271.032030238784
+        2265.3268613043483
        ]
       ]
      }
@@ -9870,7 +9870,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 32020.973444451727,
+    "pension_annuelle": 31958.21658617293,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -9892,8 +9892,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 37,078.07 € × taux 58.750% × 172/172, surcote parentale 5.00% de 18,539.04 €",
-      "montant": 22710.32030238784,
+      "detail": "SR 36,984.93 € × taux 58.750% × 172/172, surcote parentale 5.00% de 18,492.46 €",
+      "montant": 22653.26861304348,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -10094,7 +10094,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « regime_general »",
-      "montant": 1750.9011845422283,
+      "montant": 1748.398585380477,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -10102,7 +10102,7 @@
       "a_charge": [],
       "code": "surcote_parentale",
       "detail": "5.00% pour 4 trimestres dans l'année qui précède l'âge légal",
-      "montant": 876.2413646371181,
+      "montant": 874.7946315217391,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -10110,7 +10110,7 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 2368.2221849970156,
+      "montant": 2365.1117087989505,
       "par_regime": [
        [
         "agirc_arrco",
@@ -10122,7 +10122,7 @@
        ],
        [
         "regime_general",
-        1883.9189339698034
+        1880.8084577717386
        ]
       ],
       "par_regime_sans_anticipation": [
@@ -10136,7 +10136,7 @@
        ],
        [
         "regime_general",
-        1883.9189339698034
+        1880.8084577717386
        ]
       ]
      }
@@ -10144,7 +10144,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 26956.235319276544,
+    "pension_annuelle": 26922.02008109783,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -10166,8 +10166,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 35,049.65 € × taux 51.250% × 172/172, surcote parentale 5.00% de 17,524.83 €",
-      "montant": 18839.189339698034,
+      "detail": "SR 34,991.79 € × taux 51.250% × 172/172, surcote parentale 5.00% de 17,495.89 €",
+      "montant": 18808.084577717385,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -12665,7 +12665,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « regime_general »",
-      "montant": 2993.966994150527,
+      "montant": 2992.5211921337886,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -12673,7 +12673,7 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 1349.3466307159083,
+      "montant": 1348.8345758349806,
       "par_regime": [
        [
         "agirc_arrco",
@@ -12685,7 +12685,7 @@
        ],
        [
         "regime_general",
-        1060.363310428311
+        1059.851255547383
        ]
       ],
       "par_regime_sans_anticipation": [
@@ -12699,7 +12699,7 @@
        ],
        [
         "regime_general",
-        1060.363310428311
+        1059.851255547383
        ]
       ]
      }
@@ -12707,7 +12707,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 14842.812937874993,
+    "pension_annuelle": 14837.180334184784,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -12729,8 +12729,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 41,666.04 € × taux 50.000% × 85/167",
-      "montant": 10603.63310428311,
+      "detail": "SR 41,645.92 € × taux 50.000% × 85/167",
+      "montant": 10598.51255547383,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -13282,7 +13282,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « regime_general »",
-      "montant": 1691.0463790054055,
+      "montant": 1688.6505601127974,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -13290,7 +13290,7 @@
       "a_charge": [],
       "code": "surcote_parentale",
       "detail": "5.00% pour 4 trimestres dans l'année qui précède l'âge légal",
-      "montant": 857.6587995017495,
+      "montant": 856.2465239130436,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -13298,7 +13298,7 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 2320.705067058097,
+      "montant": 2317.668674542379,
       "par_regime": [
        [
         "agirc_arrco",
@@ -13310,7 +13310,7 @@
        ],
        [
         "regime_general",
-        1843.9664189287614
+        1840.9300264130434
        ]
       ],
       "par_regime_sans_anticipation": [
@@ -13324,7 +13324,7 @@
        ],
        [
         "regime_general",
-        1843.9664189287614
+        1840.9300264130434
        ]
       ]
      }
@@ -13332,7 +13332,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 26433.54702194844,
+    "pension_annuelle": 26400.146704275543,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -13354,8 +13354,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 34,306.35 € × taux 51.250% × 172/172, surcote parentale 5.00% de 17,153.18 €",
-      "montant": 18439.664189287614,
+      "detail": "SR 34,249.86 € × taux 51.250% × 172/172, surcote parentale 5.00% de 17,124.93 €",
+      "montant": 18409.300264130434,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -14374,7 +14374,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « regime_general »",
-      "montant": 1315.6989775788097,
+      "montant": 1312.617354521739,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -14382,7 +14382,7 @@
       "a_charge": [],
       "code": "surcote_parentale",
       "detail": "5.00% pour 4 trimestres dans l'année qui précède l'âge légal",
-      "montant": 915.5005492982315,
+      "montant": 913.1880130434783,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -14390,7 +14390,7 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 2791.1509414310894,
+      "montant": 2785.485227606944,
       "par_regime": [
        [
         "agirc_arrco",
@@ -14402,7 +14402,7 @@
        ],
        [
         "regime_general",
-        2242.976345780667
+        2237.310631956522
        ]
       ],
       "par_regime_sans_anticipation": [
@@ -14416,7 +14416,7 @@
        ],
        [
         "regime_general",
-        2242.976345780667
+        2237.310631956522
        ]
       ]
      }
@@ -14424,7 +14424,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 31656.842732695226,
+    "pension_annuelle": 31594.519880629625,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -14446,8 +14446,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 36,620.02 € × taux 58.750% × 172/172, surcote parentale 5.00% de 18,310.01 €",
-      "montant": 22429.76345780667,
+      "detail": "SR 36,527.52 € × taux 58.750% × 172/172, surcote parentale 5.00% de 18,263.76 €",
+      "montant": 22373.106319565217,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -15305,7 +15305,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « regime_general »",
-      "montant": 2206.479960617442,
+      "montant": 2199.8045588675413,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -15313,7 +15313,7 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 2185.6105132512444,
+      "montant": 2180.6403065430463,
       "par_regime": [
        [
         "agirc_arrco",
@@ -15325,7 +15325,7 @@
        ],
        [
         "regime_general",
-        1755.2428936647198
+        1750.2726869565217
        ]
       ],
       "par_regime_sans_anticipation": [
@@ -15339,7 +15339,7 @@
        ],
        [
         "regime_general",
-        1755.2428936647198
+        1750.2726869565217
        ]
       ]
      }
@@ -15347,7 +15347,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 24995.898022716927,
+    "pension_annuelle": 24941.225748926747,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -15369,8 +15369,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 35,104.86 € × taux 50.000% × 172/172",
-      "montant": 17552.428936647197,
+      "detail": "SR 35,005.45 € × taux 50.000% × 172/172",
+      "montant": 17502.726869565216,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -18307,7 +18307,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « regime_general »",
-      "montant": 1358.610906945185,
+      "montant": 1355.5393999673906,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -18315,7 +18315,7 @@
       "a_charge": [],
       "code": "surcote_parentale",
       "detail": "5.00% pour 4 trimestres dans l'année qui précède l'âge légal",
-      "montant": 923.3287138714309,
+      "montant": 921.0051554347828,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -18323,7 +18323,7 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 2812.733826373481,
+      "montant": 2807.0411082036935,
       "par_regime": [
        [
         "agirc_arrco",
@@ -18335,7 +18335,7 @@
        ],
        [
         "regime_general",
-        2262.1553489850053
+        2256.462630815218
        ]
       ],
       "par_regime_sans_anticipation": [
@@ -18349,7 +18349,7 @@
        ],
        [
         "regime_general",
-        2262.1553489850053
+        2256.462630815218
        ]
       ]
      }
@@ -18357,7 +18357,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 31883.80362652752,
+    "pension_annuelle": 31821.183726659852,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -18379,8 +18379,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 36,933.15 € × taux 58.750% × 172/172, surcote parentale 5.00% de 18,466.57 €",
-      "montant": 22621.553489850052,
+      "detail": "SR 36,840.21 € × taux 58.750% × 172/172, surcote parentale 5.00% de 18,420.10 €",
+      "montant": 22564.626308152176,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -19522,7 +19522,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « regime_general »",
-      "montant": 895.6753274165312,
+      "montant": 904.8725242638611,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -19530,7 +19530,7 @@
       "a_charge": [],
       "code": "surcote_parentale",
       "detail": "5.00% pour 4 trimestres dans l'année qui précède l'âge légal",
-      "montant": 1605.2628610178674,
+      "montant": 1597.9051565217392,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -19538,7 +19538,7 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 4438.254945556218,
+      "montant": 4422.80376611435,
       "par_regime": [
        [
         "agirc_arrco",
@@ -19550,7 +19550,7 @@
        ],
        [
         "regime_general",
-        3371.0520081375216
+        3355.6008286956526
        ]
       ],
       "par_regime_sans_anticipation": [
@@ -19564,7 +19564,7 @@
        ],
        [
         "regime_general",
-        3371.0520081375216
+        3355.6008286956526
        ]
       ]
      }
@@ -19572,7 +19572,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 48820.8044011184,
+    "pension_annuelle": 48650.84142725784,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -19594,8 +19594,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 64,210.51 € × taux 50.000% × 172/172, surcote parentale 5.00% de 32,105.26 €",
-      "montant": 33710.520081375216,
+      "detail": "SR 63,916.21 € × taux 50.000% × 172/172, surcote parentale 5.00% de 31,958.10 €",
+      "montant": 33556.00828695652,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -20886,7 +20886,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « regime_general »",
-      "montant": 895.6753274165312,
+      "montant": 904.8725242638611,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -20894,7 +20894,7 @@
       "a_charge": [],
       "code": "surcote_parentale",
       "detail": "5.00% pour 4 trimestres dans l'année qui précède l'âge légal",
-      "montant": 1605.2628610178674,
+      "montant": 1597.9051565217392,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -20902,7 +20902,7 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 4438.254945556218,
+      "montant": 4422.80376611435,
       "par_regime": [
        [
         "agirc_arrco",
@@ -20914,7 +20914,7 @@
        ],
        [
         "regime_general",
-        3371.0520081375216
+        3355.6008286956526
        ]
       ],
       "par_regime_sans_anticipation": [
@@ -20928,7 +20928,7 @@
        ],
        [
         "regime_general",
-        3371.0520081375216
+        3355.6008286956526
        ]
       ]
      }
@@ -20936,7 +20936,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 48820.8044011184,
+    "pension_annuelle": 48650.84142725784,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -20958,8 +20958,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 64,210.51 € × taux 50.000% × 172/172, surcote parentale 5.00% de 32,105.26 €",
-      "montant": 33710.520081375216,
+      "detail": "SR 63,916.21 € × taux 50.000% × 172/172, surcote parentale 5.00% de 31,958.10 €",
+      "montant": 33556.00828695652,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -22203,7 +22203,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « regime_general »",
-      "montant": 1693.3929606121237,
+      "montant": 1690.9948632063824,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -22211,7 +22211,7 @@
       "a_charge": [],
       "code": "surcote_parentale",
       "detail": "5.00% pour 4 trimestres dans l'année qui précède l'âge légal",
-      "montant": 858.3822032462493,
+      "montant": 856.9691923913042,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -22219,7 +22219,7 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 2322.6098154672827,
+      "montant": 2319.5718421291513,
       "par_regime": [
        [
         "agirc_arrco",
@@ -22231,7 +22231,7 @@
        ],
        [
         "regime_general",
-        1845.521736979436
+        1842.483763641304
        ]
       ],
       "par_regime_sans_anticipation": [
@@ -22245,7 +22245,7 @@
        ],
        [
         "regime_general",
-        1845.521736979436
+        1842.483763641304
        ]
       ]
      }
@@ -22253,7 +22253,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 26454.499254449485,
+    "pension_annuelle": 26421.081547730035,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -22275,8 +22275,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 34,335.29 € × taux 51.250% × 172/172, surcote parentale 5.00% de 17,167.64 €",
-      "montant": 18455.217369794358,
+      "detail": "SR 34,278.77 € × taux 51.250% × 172/172, surcote parentale 5.00% de 17,139.38 €",
+      "montant": 18424.837636413038,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -23140,7 +23140,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « regime_general »",
-      "montant": 1339.4183162356057,
+      "montant": 1336.3032959673947,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -23148,7 +23148,7 @@
       "a_charge": [],
       "code": "surcote_parentale",
       "detail": "5.00% pour 4 trimestres dans l'année qui précède l'âge légal",
-      "montant": 923.3287138714309,
+      "montant": 921.0051554347828,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -23156,7 +23156,7 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 2813.7789104268827,
+      "montant": 2808.0861922570953,
       "par_regime": [
        [
         "agirc_arrco",
@@ -23168,7 +23168,7 @@
        ],
        [
         "regime_general",
-        2262.1553489850053
+        2256.462630815218
        ]
       ],
       "par_regime_sans_anticipation": [
@@ -23182,7 +23182,7 @@
        ],
        [
         "regime_general",
-        2262.1553489850053
+        2256.462630815218
        ]
       ]
      }
@@ -23190,7 +23190,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 31905.75039164895,
+    "pension_annuelle": 31843.130491781285,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -23212,8 +23212,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 36,933.15 € × taux 58.750% × 172/172, surcote parentale 5.00% de 18,466.57 €",
-      "montant": 22621.553489850052,
+      "detail": "SR 36,840.21 € × taux 58.750% × 172/172, surcote parentale 5.00% de 18,420.10 €",
+      "montant": 22564.626308152176,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -24041,7 +24041,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « regime_general »",
-      "montant": 1644.7604857629049,
+      "montant": 1642.4172038999714,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -24049,7 +24049,7 @@
       "a_charge": [],
       "code": "surcote_parentale",
       "detail": "5.00% pour 4 trimestres dans l'année qui précède l'âge légal",
-      "montant": 843.3425253794657,
+      "montant": 841.9472032608696,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -24057,7 +24057,7 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 2283.520884520943,
+      "montant": 2280.5209419659614,
       "par_regime": [
        [
         "agirc_arrco",
@@ -24069,7 +24069,7 @@
        ],
        [
         "regime_general",
-        1813.186429565851
+        1810.1864870108693
        ]
       ],
       "par_regime_sans_anticipation": [
@@ -24083,7 +24083,7 @@
        ],
        [
         "regime_general",
-        1813.186429565851
+        1810.1864870108693
        ]
       ]
      }
@@ -24091,7 +24091,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 26024.521014039743,
+    "pension_annuelle": 25991.52164593495,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -24113,8 +24113,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 33,733.70 € × taux 51.250% × 172/172, surcote parentale 5.00% de 16,866.85 €",
-      "montant": 18131.86429565851,
+      "detail": "SR 33,677.89 € × taux 51.250% × 172/172, surcote parentale 5.00% de 16,838.94 €",
+      "montant": 18101.864870108693,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -24216,12 +24216,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 77087.54094570139,
+    "pension_annuelle": 77055.51649472825,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "SR 74,687.10 € × taux 55.500% × 164.3333/120",
-      "montant": 56765.31150712373,
+      "detail": "SR 74,656.69 € × taux 55.500% × 164.3333/120",
+      "montant": 56742.19374329296,
       "regime": "crpnpac",
       "type_calcul": "annuites"
      },
@@ -24232,8 +24232,8 @@
       "type_calcul": "annuites"
      },
      {
-      "detail": "SR 45,547.51 € × taux 46.250% × 164/170",
-      "montant": 20322.22943857765,
+      "detail": "SR 45,527.55 € × taux 46.250% × 164/170",
+      "montant": 20313.32275143529,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -24728,7 +24728,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « regime_general »",
-      "montant": 1332.8764234687114,
+      "montant": 1329.770596206523,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -24736,7 +24736,7 @@
       "a_charge": [],
       "code": "surcote_parentale",
       "detail": "5.00% pour 4 trimestres dans l'année qui précède l'âge légal",
-      "montant": 921.1696733543045,
+      "montant": 918.8491489130437,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -24744,7 +24744,7 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 2807.537274315013,
+      "montant": 2801.8519894339242,
       "par_regime": [
        [
         "agirc_arrco",
@@ -24756,7 +24756,7 @@
        ],
        [
         "regime_general",
-        2256.8656997180456
+        2251.180414836957
        ]
       ],
       "par_regime_sans_anticipation": [
@@ -24770,7 +24770,7 @@
        ],
        [
         "regime_general",
-        2256.8656997180456
+        2251.180414836957
        ]
       ]
      }
@@ -24778,7 +24778,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 31837.09239441838,
+    "pension_annuelle": 31774.5542607264,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -24800,8 +24800,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 36,846.79 € × taux 58.750% × 172/172, surcote parentale 5.00% de 18,423.39 €",
-      "montant": 22568.656997180457,
+      "detail": "SR 36,753.97 € × taux 58.750% × 172/172, surcote parentale 5.00% de 18,376.98 €",
+      "montant": 22511.804148369567,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -26332,7 +26332,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « regime_general »",
-      "montant": 1396.4225279181555,
+      "montant": 1393.1055203152137,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -26340,7 +26340,7 @@
       "a_charge": [],
       "code": "surcote_parentale",
       "detail": "5.00% pour 4 trimestres dans l'année qui précède l'âge légal",
-      "montant": 942.141985053791,
+      "montant": 939.7517641304348,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -26348,7 +26348,7 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 2880.4714147830414,
+      "montant": 2874.6153735208186,
       "par_regime": [
        [
         "agirc_arrco",
@@ -26360,7 +26360,7 @@
        ],
        [
         "regime_general",
-        2308.2478633817877
+        2302.391822119565
        ]
       ],
       "par_regime_sans_anticipation": [
@@ -26374,7 +26374,7 @@
        ],
        [
         "regime_general",
-        2308.2478633817877
+        2302.391822119565
        ]
       ]
      }
@@ -26382,7 +26382,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 32639.367939566695,
+    "pension_annuelle": 32574.951485682246,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -26404,8 +26404,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 37,685.68 € × taux 58.750% × 172/172, surcote parentale 5.00% de 18,842.84 €",
-      "montant": 23082.47863381788,
+      "detail": "SR 37,590.07 € × taux 58.750% × 172/172, surcote parentale 5.00% de 18,795.04 €",
+      "montant": 23023.91822119565,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }

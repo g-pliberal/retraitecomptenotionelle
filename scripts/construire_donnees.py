@@ -2411,12 +2411,15 @@ def _surcote_baremes() -> list:
 
 
 def _hypotheses() -> dict:
+    from retraite_notionnelle.donnees.macro import DonneesMacro
+
     contenu = charger_yaml(DONNEES / "reference" / "macro" / "hypotheses_projection.yaml")
     return {
         "annee_fin_projection": int(contenu.get("annee_fin_projection", 2100)),
         # La première année projetée en dépend : c'est là que l'emploi entre.
         "annee_derniere_observation": int(contenu["annee_derniere_observation"]),
         "scenario_par_defaut": contenu.get("scenario_par_defaut"),
+        "facteurs_pib_cor": DonneesMacro(DONNEES).facteurs_pib_cor,
         "plafond_suit_salaire_moyen": bool(contenu.get("plafond_suit_salaire_moyen", True)),
         "scenarios": contenu.get("scenarios", {}),
         # Les hypothèses d'autres institutions, que le site ne propose pas,
@@ -2971,7 +2974,8 @@ def _agregats(contexte=None, paquet: bytes | None = None) -> dict:
         # entier, la cascade de chaque année que son sélecteur offre comprise.
         "cout": figer_cout(cout, list(pages.SCENARIOS_MONTRES), list(pages.SYSTEMES_BILAN),
                            COMPOSANTE_GARANTIE, masse_du_scenario, decalees,
-                           taux_tva_requis(cout.solde, contexte.base, AssietteTva(DONNEES))),
+                           taux_tva_requis(cout.solde, contexte.base, AssietteTva(DONNEES)),
+                           comptes=contexte.comptes()),
         # LA GRILLE DE CARRIÈRES TYPES : treize cas, sept générations, et
         # l'âge où chacun part. La page la montre telle quelle.
         "cas_types": figer_cas_types(grille, echecs,

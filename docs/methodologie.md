@@ -432,7 +432,7 @@ prend un diviseur plus élevé, donc un capital d'ouverture plus gros, et le
 cadeau va tout entier aux générations de transition. Le défaut suit l'âge légal
 de départ de la proposition, <!--chiffre:mesure(parametre?nom=age_reference_fixe)-->65<!--/--> ans : moins que les <!--chiffre:maximum(data/reference/legislation/ages_reference.csv:age_reference)-->67<!--/--> ans du
 cliquet, et les deux scénarios prospectifs dépensent donc davantage qu'avec
-lui. Leurs soldes moyens sont, sous le défaut, de <!--chiffre:mesure(solde_moyen?scenario=3)-->+1,59<!--/--> et <!--chiffre:mesure(solde_moyen?scenario=5)-->−0,02<!--/--> % du
+lui. Leurs soldes moyens sont, sous le défaut, de <!--chiffre:mesure(solde_moyen?scenario=3)-->+1,51<!--/--> et <!--chiffre:mesure(solde_moyen?scenario=5)-->−0,09<!--/--> % du
 PIB, contre <!--chiffre:mesure(solde_moyen?scenario=1)-->−1,13<!--/--> pour le système actuel.
 
 ### Variantes
@@ -2074,19 +2074,25 @@ pension moyenne de la grille ne reculait pas comme la sienne ; le lecteur qui
 refaisait le calcul ne retrouvait pas le chiffre officiel. Elle est gardée pour
 ce qu'elle contrôle — la reconstitution du passé et la décomposition de
 l'écart (`docs/limites.md`, § 5 ter) — et n'est plus affichée comme une
-projection : elle donne aujourd'hui <!--chiffre:mesure(trajectoire_propre?annee=2070)-->15,4<!--/--> % du PIB en 2070, quand le COR
+projection : elle donne aujourd'hui <!--chiffre:mesure(trajectoire_propre?annee=2070)-->14,9<!--/--> % du PIB en 2070, quand le COR
 en projette <!--chiffre:cellule(data/reference/macro/comptes_retraite.csv:part_pib*100?annee=2070&poste=depenses)-->15,3<!--/-->.
 
-Deux précisions d'unité, parce qu'elles sont la source d'erreur la plus facile.
-La série projetée est tenue en euros **constants** — les pensions du modèle le
-sont déjà, et mêler les deux unités déflaterait deux fois, ce qui fait fondre la
-projection d'un tiers. Et le PIB qui sert de dénominateur suit les hypothèses du
-COR **composées avec sa trajectoire d'emploi** : une part de PIB met en rapport
-deux grandeurs de la même année, dont le numérateur suit une démographie qui
-vieillit ; laisser le dénominateur croître comme si l'emploi était constant
-mettrait de la démographie d'un côté et pas de l'autre. C'est la même série que
-lit l'indexation des comptes : la page se fabriquait auparavant son propre PIB,
-corrigé par la population des 20-64 ans, et le dépôt en portait trois.
+**Comment calculer la part du PIB.** Le modèle tient les pensions en euros
+constants. Il ramène donc le PIB nominal de l'année aux mêmes prix avant de
+diviser la dépense par ce PIB. La règle d'indexation sur le PIB nominal
+utilise la même série, en euros courants.
+
+Après 2025, le modèle reprend la croissance annuelle moyenne du PIB en volume
+que le COR publie pour 2025-2030, 2030-2045 et 2045-2070 (rapport de juin
+2026, tableau 2.1, `croissance_depense_retraite.csv`). Pour obtenir le
+facteur annuel de croissance du PIB réel par emploi, il divise le facteur
+annuel moyen du PIB réel par la moyenne géométrique des facteurs annuels
+de croissance de l'emploi sur la période. Il multiplie ensuite le résultat
+par le facteur d'emploi de chaque année, puis par celui des prix pour
+retrouver le PIB nominal. Cette méthode conserve le profil annuel de
+l'emploi et retrouve la croissance cumulée du PIB réel du COR à chaque
+échéance dans le scénario de référence. Elle laisse inchangées les séries
+de salaire moyen et de masse salariale.
 
 Ce que la projection suppose, et ce qu'elle vaut face au COR, est écrit dans
 `limites.md` §5 ter.
@@ -2197,7 +2203,7 @@ quater le dit.
 un système notionnel réel relèverait ses pensions jusqu'à l'équilibre, ou les
 abaisserait, par un facteur commun à toutes les pensions de l'année. Un
 coefficient supérieur à un n'est donc pas une économie mais une MARGE, et lire
-les <!--chiffre:mesure(coefficient?scenario=3&annee=2070)-->1,68<!--/--> du scénario 3 en 2070 comme une économie de <!--chiffre:mesure(coefficient?scenario=3&annee=2070&quoi=economie)-->40<!--/--> % est un contresens : à
+les <!--chiffre:mesure(coefficient?scenario=3&annee=2070)-->1,66<!--/--> du scénario 3 en 2070 comme une économie de <!--chiffre:mesure(coefficient?scenario=3&annee=2070&quoi=economie)-->40<!--/--> % est un contresens : à
 prélèvement inchangé, ce système servirait autant que le nôtre, autrement
 réparti entre les carrières. Le facteur étant commun, l'appliquer déplacerait
 les niveaux sans toucher aux écarts, qui sont l'objet du modèle.

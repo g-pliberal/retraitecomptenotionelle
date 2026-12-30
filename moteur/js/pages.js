@@ -12789,11 +12789,8 @@ export function plagesDAnnees(annees) {
  * toutes les règles laisse le rapport juste, et ce sont les chiffres de la
  * page ; un écart PROPRE au système actuel laisse juste la masse des systèmes
  * notionnels, et leur rapport doit être multiplié par la dérive
- * (`rapportDerive`). Depuis l'étape 19, la dérive ne passe sous un que
- * quelques années : la seconde lecture est presque partout la borne haute, et
- * le texte dit les années où elle allège la proposition, et de combien elle
- * s'en écarte. Le tableau donne les deux lectures pour la proposition, le seul
- * système qu'un lecteur vienne chercher.
+ * (`rapportDerive`).
+ * Selon l'année la dérive peut être inférieure ou supérieure à un.
  */
 function coutFourchette(contexte) {
   const c = contexte.cout();
@@ -12805,24 +12802,15 @@ function coutFourchette(contexte) {
   const horizon = avenir.annee(fin);
   const plusBasse = avenir.projetees().reduce(
     (bas, ligne) => (ligne.derive < bas.derive ? ligne : bas), horizon);
-  // Les années où la dérive passe sous un, les seules où la seconde lecture
-  // allège la proposition. Elles ne se suivent pas toujours : 2026 à 2028, puis
-  // 2032, depuis que la grille se règle sur chaque année (action 197).
+  const plusHaute = avenir.projetees().reduce(
+    (max, ligne) => (ligne.derive > max.derive ? ligne : max), horizon);
   const sous = avenir.projetees().filter((ligne) => ligne.derive < 1)
     .map((ligne) => ligne.annee);
-  const plages = plagesDAnnees(sous);
-  const allege = `${plages.startsWith("en") ? "qu'" : "que "}${plages}, de
-${g.pourcentage(1 - plusBasse.derive, false, 1)}${
-  sous.length > 1 ? ` au plus en ${plusBasse.annee}` : ""}`;
-  const dUnTrait = sous[sous.length - 1] === debut + sous.length - 1;
   const phraseSecondeLecture = sous.length === 0
-    ? `La seconde lecture borne donc la proposition par le haut : elle
-l'alourdit chaque année, de ${g.pourcentage(horizon.derive - 1, false, 1)} en
-${fin}.`
-    : `La seconde lecture est donc, à peu de chose près, la borne haute de la
-proposition : elle ne l'allège ${allege}, et l'alourdit
-${dUnTrait ? "ensuite" : "les autres années"}, de
-${g.pourcentage(horizon.derive - 1, false, 1)} en ${fin}.`;
+    ? "La seconde lecture donne une dépense au moins égale à la première chaque année."
+    : `La seconde lecture allège la dépense ${plagesDAnnees(sous)}, de
+${g.pourcentage(1 - plusBasse.derive, false, 1)} au plus en ${plusBasse.annee}.
+Les autres années, la dépense est au moins aussi élevée.`;
   const scenario = "notionnel_liberal";
   const moyenne = (bilan) => bilan.soldeMoyen(scenario, debut, bilan.derniereAnnee);
   const lignes = [
@@ -12850,15 +12838,14 @@ droit en vigueur est servie par la grille autrement que par le COR, la masse
 des systèmes notionnels est juste et celle du système actuel fausse : le
 rapport doit être multiplié par la dérive de l'année, qui va de
 ${g.nombre(plusBasse.derive, 3)} en ${plusBasse.annee} à
-${g.nombre(horizon.derive, 3)} en ${fin}. Le COR attribue la baisse de sa
+${g.nombre(plusHaute.derive, 3)} en ${plusHaute.annee}. Le COR attribue la baisse de sa
 pension moyenne relative à des règles du droit en vigueur, qui tirent vers la
 seconde lecture, et à des effets de population, l'âge des retraités ou des
 carrières françaises courtes, qui tirent vers la première. La page suit trois
 de ses hypothèses, sur l'Agirc-Arrco, les primes et l'entrée tardive des
 fonctionnaires dans leur régime, et la masse de chaque génération porte les
 carrières courtes de ceux qui sont arrivés en France adultes : l'écart qui
-reste est de quelques points. ${phraseSecondeLecture} La vérité est entre les
-deux colonnes.</p>
+reste varie selon l'année. ${phraseSecondeLecture}</p>
 ${g.tableau(
     ["La proposition libérale", "Si l'écart est partagé (cette page)",
       "Si l'écart est propre au système actuel"],
@@ -13170,23 +13157,20 @@ function coutDetailScenarios(contexte) {
   // euros constants comme la trajectoire les tient.
   const garantieFin = horizon.coutConstants(COMPOSANTE_GARANTIE);
   const totalFin = horizon.coutConstants("notionnel_liberal") + garantieFin;
-  // Ce que le modèle donnerait LUI-MÊME au système actuel — sa masse, à
-  // l'échelle de la dernière année publiée —, et que la page ne prend plus
-  // pour une projection : le contrôle que le COR lui oppose. La masse du
-  // modèle part d'une dépense plus étroite que celle du COR, sans gestion ni
-  // minimum vieillesse : c'est la croissance qui se compare, et son rapport
-  // est la dérive. Depuis le 6 octobre 2026, les deux croissances se
-  // rejoignent à l'horizon, et celle du modèle passe sous celle du COR entre
-  // les deux, au plus bas l'année de la plus petite dérive.
+  // L'estimation au champ du COR suit les générations entre deux 1ers janvier.
+  // Les bénéficiaires et les droits directs sont ceux de cette même estimation.
   const premiereProjetee = avenir.premiereAnneeProjetee;
-  const plusBasse = avenir.projetees().reduce(
-    (bas, ligne) => (ligne.derive < bas.derive ? ligne : bas), horizon);
-  const partModele = (ligne) => ligne.baseModele / ligne.coefficientConstants / ligne.pib;
-  const croissanceModele = partModele(horizon) / partModele(avenir.annee(premiereProjetee));
+  const debutGrille = avenir.annee(premiereProjetee);
+  const brute = debutGrille.baseModele / (debutGrille.coefficientConstants * debutGrille.pib);
+  const debutComparable = avenir.partPibChampCor(premiereProjetee);
+  const finComparable = avenir.partPibChampCor(avenir.derniereAnnee);
+  const croissanceModele = finComparable / debutComparable;
   const croissanceCor = corHorizon / comptes.depense(premiereProjetee);
   const corFin = corHorizon * horizon.pib * horizon.coefficientConstants;
-  const decomposee = avenir.decomposition(avenir.premiereAnneeProjetee);
-  const [tetesModele, pensionModele] = decomposee.get(avenir.derniereAnnee) ?? [1, 1];
+  const [tetesModele, pensionModele] = avenir.decompositionService(avenir.derniereAnnee);
+  const ecartCor = an => avenir.partPibChampCor(an) - comptes.depense(an);
+  const pic = avenir.projetees().reduce((an, ligne) =>
+    Math.abs(ecartCor(ligne.annee)) > Math.abs(ecartCor(an)) ? ligne.annee : an, premiereProjetee);
   const decomposition = comptes.decomposition;
   const tetesCor = decomposition.indiceCroissance("retraites", premiereProjetee,
                                                   avenir.derniereAnnee);
@@ -13264,31 +13248,31 @@ Méthode montre qu'elle domine tout le reste.</p>
 <h3 class="intertitre">Ce qu'ils coûteraient d'ici ${avenir.derniereAnnee}</h3>
 <p>Le système actuel de ce tableau est <strong>celui du Conseil d'orientation
 des retraites</strong>, année par année : ${g.pourcentage(corHorizon, false, 1)}
-du PIB en ${avenir.derniereAnnee}, ${g.milliards(corFin)} en euros constants de
-${euros}, le chiffre de son rapport. Les trois autres en sont tirés par le
-<strong>rapport</strong> de masses du modèle, sans dimension, comme dans les
-cartes du haut : la page ne porte qu'une dépense pour le système actuel, et
-c'est la dépense officielle.</p>
-<div class="note vigilance"><strong>Point de vigilance : le modèle ne refait
-la projection du COR qu'à quelques points près.</strong> Mise à l'échelle de la
-dépense de ${derniere}, sa propre masse de pensions ferait croître la part du
-système actuel dans le PIB de ${g.pourcentage(croissanceModele - 1, false, 0)}
-de ${premiereProjetee} à ${avenir.derniereAnnee}, quand le COR la fait croître
-de ${g.pourcentage(croissanceCor - 1, false, 0)} ; entre les deux, elle passe
-sous la sienne, de ${g.pourcentage(1 - plusBasse.derive, false, 1)} au plus en
-${plusBasse.annee}. Le nombre de retraités, le modèle le suit : sur ces années,
-il en compte ${g.pourcentage(tetesModele - 1, false, 0)} de plus, le COR
-${tetesCor === null ? "—" : g.pourcentage(tetesCor - 1, false, 0)}. La pension
-moyenne rapportée au revenu d'activité moyen, il la suit moins bien : elle
-recule de ${pensionCor === null ? "—" : g.pourcentage(1 - pensionCor, false, 0)}
-chez le COR et de ${g.pourcentage(1 - pensionModele, false, 0)} dans le modèle,
-dont les treize carrières types, commencées au même âge à chaque génération,
-gardent un ${g.terme("taux de remplacement")} que le COR fait reculer
-davantage. C'est pourquoi
-aucune dépense du système actuel n'est prise au modèle sur cette page ; le
-rapport qu'on lui prend, lui, porte encore cet écart, et
-<a href="${g.DEPOT}/blob/main/docs/limites.md">le § 5 ter des limites</a> dit
-ce qu'il déplace.</div>
+du PIB en ${avenir.derniereAnnee}, soit ${g.milliards(corFin)} en euros constants de
+${euros}. Pour les trois autres systèmes, on multiplie cette dépense officielle
+par le <strong>rapport</strong> des masses de pensions calculées par le modèle.</p>
+<div class="note vigilance"><strong>Point de vigilance : le modèle et le COR
+partent de dépenses différentes.</strong> Depuis ${derniere}, on tient compte des
+trimestres validés par génération. On répartit les naissances sur les douze mois.
+Pour le régime général et les fonctionnaires civils, la grille distingue les
+carrières longues et les départs avec décote ou surcote à partir des données
+de la DREES. On compte chaque pension dès son mois
+d'ouverture et on estime la hausse du minimum vieillesse d'après son financement.
+En ${premiereProjetee}, la grille passe ainsi de
+${g.pourcentage(brute, false, 2)} à ${g.pourcentage(debutComparable, false, 2)}
+du PIB, contre ${g.pourcentage(comptes.depense(premiereProjetee), false, 2)} au COR.
+En 2040, elle donne ${g.pourcentage(avenir.partPibChampCor(2040), false, 2)}
+contre ${g.pourcentage(comptes.depense(2040), false, 2)} au COR.
+En ${avenir.derniereAnnee}, elle donne ${g.pourcentage(finComparable, false, 2)}
+contre ${g.pourcentage(corHorizon, false, 2)} au COR.
+Sur la période, la part augmente de ${g.pourcentage(croissanceModele - 1, false, 1)}
+dans le modèle et de ${g.pourcentage(croissanceCor - 1, false, 1)} chez le COR.
+La grille compte ${g.pourcentage(tetesModele - 1, false, 1)} de retraités en plus,
+contre ${tetesCor === null ? "—" : g.pourcentage(tetesCor - 1, false, 1)} au COR.
+La pension moyenne relative recule de ${g.pourcentage(1 - pensionModele, false, 1)}
+contre ${pensionCor === null ? "—" : g.pourcentage(1 - pensionCor, false, 1)} au COR.
+<a href="${g.DEPOT}/blob/main/docs/feuille_de_route/197/2026-12-29-les-comportements.md">L'écart maximal</a>
+atteint ${g.nombre(100 * Math.abs(ecartCor(pic)), 3)} point de PIB en ${pic}.</div>
 
 ${g.tableau(
     ["Système", `Coût ${avenir.derniereAnnee}`,
@@ -14852,12 +14836,11 @@ les intérêts, et une fois le tout rapporté à un PIB qui grandit, la dette
 atteint ${g.pourcentage(dette.horizon("actuel"), false, 0)} du PIB en ${fin},
 ${g.milliards(dette.horizon("actuel") * pibFin)}, et ses seuls intérêts coûtent
 cette année-là ${g.pourcentage(derniere.interet("actuel"), false, 1)}
-du PIB, ${g.milliards(derniere.interet("actuel") * pibFin)}. La proposition,
-qui fixe le taux à 18 % et ne fixe pas les pensions,
-en accumule ${g.pourcentage(dette.horizon("notionnel_liberal"), false, 0)} du
+du PIB, ${g.milliards(derniere.interet("actuel") * pibFin)}. Pour la proposition
+au taux de 18 %, la dette atteint ${g.pourcentage(dette.horizon("notionnel_liberal"), false, 0)} du
 PIB au même horizon,
 ${g.milliards(dette.horizon("notionnel_liberal") * pibFin)}. Si l'écart du
-modèle au COR tenait tout entier au système actuel, elle en accumulerait
+modèle au COR tenait tout entier au système actuel, elle atteindrait
 ${g.pourcentage(c.detteDerive.horizon("notionnel_liberal"), false, 0)},
 ${g.milliards(c.detteDerive.horizon("notionnel_liberal") * pibFin)} : le
 dépliant des quatre systèmes dit pourquoi les deux lectures se tiennent de si
@@ -15854,15 +15837,13 @@ function coutDetailPoids(contexte) {
       g.pourcentage(1 / casTypesDeLaGrille.length, false, 1),
     ]);
   return g.depliant("Ce que chaque carrière type pèse dans ces chiffres", `
-<p><strong>Deux pondérations se composent.</strong> Celle de la génération
-vient de l'INSEE. Le <strong>cas type</strong> a deux poids. Dans les
-<strong>dépenses</strong>, il pèse sa part des départs :
+<p>Chaque <strong>cas type</strong> a deux poids. Dans les <strong>dépenses</strong>, il pèse sa part des départs :
 les retraités de sa caisse, publiés par la DREES, divisés par les têtes que la
 pyramide donne aux cas types de la caisse, puis réglés chaque année pour que
 chaque groupe de régimes pèse ce qu'il coûte cette année-là, selon les comptes
 de la DREES jusqu'en ${derniere}, selon le COR ensuite. Dans les
 <strong>recettes</strong>, il pèse ses cotisants, publiés et projetés par le
-COR. À droite, la convention antérieure, qui les pesait à égalité.</p>
+COR. L'ancienne convention les pondérait à égalité.</p>
 
 ${g.tableau(
     ["Cas type", "Caisse dont il porte les effectifs",
@@ -15872,15 +15853,20 @@ ${g.tableau(
     `Ce que chaque cas type pèse dans les agrégats de cette page, en ${derniere}`,
     true,
   )}
-<p class="discret">Une caisse réclamée par plusieurs cas types se partage
-également entre eux : la Cnav est celle des quatre carrières du privé, et aucune
-source ne dit combien de ses retraités ont été cadres. Hors de la fenêtre que la
-DREES publie (2004 à 2024), la répartition du bord est reconduite : la France
-de 1960 comptait plus d'exploitants agricoles que ces poids ne le disent. Les
-cotisants, eux, sont projetés jusqu'en 2070, et les régimes fermés s'y
-éteignent : la SNCF n'en a plus aucun à cette date. La fonction publique d'État
-n'y est publiée que d'un seul tenant, et se partage entre civils et militaires
-à la clé du jaune budgétaire « Pensions », tenue constante.</p>
+<p>Pour le RCI, on suppose un début de carrière salarié, ou dans le commerce s'il finit avant 2004.
+Sa durée dépend de la pension de 2013 et du point. Le simulateur garde vos métiers.</p>
+<p>Les effectifs du RCI et de l'Ircantec suivent la DREES jusqu'en 2024,
+puis la croissance du COR. Un retraité peut cumuler Ircantec et Agirc-Arrco.
+Les points moyens de l'Ircantec progressent linéairement de 2004 à 2024,
+puis restent constants.</p>
+<p>Calée sur 2024, la pension moyenne de l'Agirc-Arrco suit le point de 2018
+à 2026, puis les dépenses par retraité du COR. Depuis 2018, les deux caisses
+se partagent la dépense commune selon les parts de la DREES, prolongées
+après 2024 par les charges que le COR projette pour chacune.</p>
+<p class="discret">La part des cadres à la Cnav reste inconnue.
+Les poids de 2004 sous-estiment les exploitants agricoles de 1960.
+En 2070, le COR ne prévoit aucun cotisant à la SNCF.
+Le rapport « Pensions » distingue civils et militaires.</p>
 `, "cout-poids");
 }
 
@@ -15938,10 +15924,9 @@ function coutDetailSources(contexte) {
   const engagement = contexte.bilan().engagements;
   const ecartPublie = engagement ? engagement.ecartPour(engagement.publie) : null;
   return g.depliant("D'où viennent ces chiffres", `
-<p>Cette page croise deux producteurs de comptes, et ils ne comptent pas la
-même chose. Rien n'est mélangé pour autant : du modèle, les deux premières
-cartes n'empruntent qu'un <strong>rapport</strong> entre systèmes, qui est sans
-dimension.</p>
+<p>La DREES et le COR couvrent des périmètres différents. Les deux premières
+cartes empruntent au modèle le seul <strong>rapport</strong> entre systèmes,
+sans unité.</p>
 
 <h3 class="intertitre">Le compte du système de retraite — Conseil d'orientation des retraites</h3>
 <p>Dépenses, ressources et solde du même ensemble de régimes, sous la même
@@ -15950,13 +15935,10 @@ légalement obligatoires, FSV compris, RAFP exclu — ni dépendance, ni
 capitalisation. ${g.pourcentage(comptes.depense(derniere), false, 2)} du PIB
 en ${derniere}, ${enMilliards(comptes, comptes.depense(derniere), derniere)}.
 C'est la source des trois cartes.</p>
-<p class="discret">On lui prend les DEUX colonnes, jamais une seule : un solde
-ne se fabrique pas en soustrayant deux périmètres. On aurait voulu les
-ressources du même producteur que la dépense ci-dessous ; elles n'existent
-pas. <strong>Les comptes de la protection sociale ne ventilent pas leurs
-ressources par risque</strong> — une « recette du risque vieillesse » est une
-donnée sans définition comptable, les cotisations d'un régime polyvalent
-n'étant affectées à aucun risque.</p>
+<p class="discret">Le solde utilise les recettes et dépenses du COR sur un même périmètre.
+<strong>Les comptes de la protection sociale ne ventilent pas leurs
+ressources par risque</strong>. Un régime polyvalent perçoit des cotisations
+pour plusieurs risques sans les répartir entre eux.</p>
 <p class="discret"><strong>Et sous une convention, qui est une hypothèse.</strong>
 Le compte est tenu en « équilibre permanent des régimes » : ce que l'État verse
 au régime de ses fonctionnaires et aux régimes spéciaux y suit, année par
@@ -16109,16 +16091,14 @@ peut ni changer ni lire ailleurs.</p>
   qui ne s'écartent du central que par une composante, sous « Si l'on vit plus
   ou moins longtemps » et « Naissances et migrations » ; les dix qui en
   croisent plusieurs n'y sont pas.</li>
-  <li><strong>Les chiffres de la proposition sont la plus favorable de deux
-  lectures.</strong> Le rapport de masses que la page prend au modèle porte
-  l'écart de sa propre trajectoire à celle du COR, qui atteint
-  ${g.pourcentage(avenir.annee(avenir.derniereAnnee).derive - 1, false, 0)} en
-  ${avenir.derniereAnnee} : si cet écart tenait tout entier au système actuel,
-  la dette de la proposition en ${c.dette.derniereAnnee} serait de
-  ${g.pourcentage(c.detteDerive.horizon("notionnel_liberal"), false, 0)} du PIB
-  et non de ${g.pourcentage(c.dette.horizon("notionnel_liberal"), false, 0)}. La
-  vérité est entre les deux, que le dépliant des quatre systèmes donne côte à
-  côte.</li>
+  <li><strong>La dette dépend du solde de chaque année.</strong>
+  À même point de départ, l'écart de la part de PIB du modèle au COR atteint
+  ${g.pourcentage(avenir.annee(avenir.derniereAnnee).derive - 1, true, 2)}
+  en ${avenir.derniereAnnee}. Si l'écart tenait tout entier au système actuel,
+  la dette de la proposition en ${c.dette.derniereAnnee} passerait de
+  ${g.pourcentage(c.dette.horizon("notionnel_liberal"), false, 1)} à
+  ${g.pourcentage(c.detteDerive.horizon("notionnel_liberal"), false, 1)} du PIB.
+  Une dette négative représente des réserves.</li>
   <li><strong>Les réserves d'aujourd'hui ne sont pas comptées.</strong> Le
   système de retraite détient des réserves financières que le COR chiffre à
   part ; un solde annuel négatif peut être couvert par elles pendant des
@@ -19358,13 +19338,13 @@ export const MESURES_BLOCAGES = {
   // jour, les civils de l'État pesés sur leurs départs actifs, super-actifs
   // et sédentaires (même étape) ont porté sa dette à 73 %, et le coût des
   // 18 % à 2,2 points.
-  solde_moyen_proposition: 0.3,
+  solde_moyen_proposition: 0.2,
   solde_moyen_actuel: -1.1,
-  dette_2070_proposition: -10,
+  dette_2070_proposition: -5,
   dette_2070_actuel: 66,
-  coefficient_minimum: 0.96,
+  coefficient_minimum: 0.95,
   decennie_coefficient_minimum: 2020,
-  coefficient_2070: 1.22,
+  coefficient_2070: 1.20,
   // donnees/tva.py : ce que la TVA à taux unique rapporte de plus que les
   // quatre taux d'aujourd'hui, en points de PIB ; zéro, la TVA n'étant pas
   // réformée.
