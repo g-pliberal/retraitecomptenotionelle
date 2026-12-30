@@ -213,14 +213,15 @@ def test_seuls_les_tests_qui_appellent_le_droit_se_relancent():
         outils_pont.fichiers_qui_appellent_le_droit())
 
 
-def test_les_temoins_des_valeurs_et_du_droit_se_refont_en_meme_temps_que_le_reste(
-        monkeypatch):
+def test_les_temoins_se_refont_tous_a_la_fois(monkeypatch):
     """Les témoins des valeurs et du droit relancent chacun des tests, dans
-    leur processus à eux : deux minutes et demie sur quatre minutes de
-    témoins, mesurées le 3 décembre 2026. Ils tournent donc en même temps,
-    l'un avec l'autre et avec ce que le pont calcule (diagnostic de la suite
-    du 2 décembre, geste 5) : chacun attend ici que l'autre ait commencé, ce
-    qu'une construction en série ne permettrait jamais."""
+    leurs processus à eux (diagnostic de la suite du 2 décembre, geste 5) ;
+    les pages se rendent dans le leur, comme les scripts de comparaison. Faits
+    à la suite, ces deux-là laissaient plus de deux cœurs sur quatre sans
+    travail pendant la dernière minute (mesuré le 30 décembre 2026, action
+    135). Chacun attend ici que tous les autres aient commencé, ce qu'une
+    construction en série ne permettrait jamais. Ce que le pont calcule, un
+    seul processus node, se fait l'un après l'autre."""
     import threading
 
     racine = outils_pont.TEMOIN_DU_DROIT.parents[2]
@@ -228,30 +229,38 @@ def test_les_temoins_des_valeurs_et_du_droit_se_refont_en_meme_temps_que_le_rest
     specification = importlib.util.spec_from_file_location("construire_temoins", chemin)
     construire_temoins = importlib.util.module_from_spec(specification)
     specification.loader.exec_module(construire_temoins)
-    partis = {"valeurs": threading.Event(), "droit": threading.Event(),
-              "pont": threading.Event()}
+    partis = {nom: threading.Event()
+              for nom in ("valeurs", "droit", "sorties", "_pages", "servis")}
+    au_pont = []
 
-    def rejoindre(nom, autres):
+    def rejoindre(nom):
         partis[nom].set()
-        for autre in autres:
-            assert partis[autre].wait(10), f"{nom} attend {autre}, qui n'est pas parti"
+        for autre, parti in partis.items():
+            assert parti.wait(10), f"{nom} attend {autre}, qui n'est pas parti"
         return {nom: {}}
 
-    monkeypatch.setattr(construire_temoins, "valeurs",
-                        lambda: rejoindre("valeurs", ("droit", "pont")))
-    monkeypatch.setattr(construire_temoins, "droit",
-                        lambda: rejoindre("droit", ("valeurs", "pont")))
-    monkeypatch.setattr(construire_temoins, "servis",
-                        lambda figes: rejoindre("pont", ("valeurs", "droit")))
-    monkeypatch.setattr(construire_temoins, "sorties", lambda figes: {})
-    monkeypatch.setattr(construire_temoins, "_simulations", lambda: {})
-    monkeypatch.setattr(construire_temoins, "_pages", lambda: {})
+    def servis(figes):
+        au_pont.append("les servis commencent")
+        refaits = rejoindre("servis")
+        au_pont.append("les servis finissent")
+        return refaits
+
+    def simulations():
+        au_pont.append("les simulations")
+        return {"_simulations": {}}
+
+    monkeypatch.setattr(construire_temoins, "valeurs", lambda: rejoindre("valeurs"))
+    monkeypatch.setattr(construire_temoins, "droit", lambda: rejoindre("droit"))
+    monkeypatch.setattr(construire_temoins, "sorties", lambda figes: rejoindre("sorties"))
+    monkeypatch.setattr(construire_temoins, "_pages", lambda: rejoindre("_pages"))
+    monkeypatch.setattr(construire_temoins, "servis", servis)
+    monkeypatch.setattr(construire_temoins, "_simulations", simulations)
     fichiers = construire_temoins.construire()
-    assert list(fichiers) == [construire_temoins.SERVIS, construire_temoins.SORTIES,
-                              construire_temoins.VALEURS, construire_temoins.DROIT,
-                              construire_temoins.SIMULATIONS, construire_temoins.PAGES]
-    assert json.loads(fichiers[construire_temoins.VALEURS]) == {"valeurs": {}}
-    assert json.loads(fichiers[construire_temoins.DROIT]) == {"droit": {}}
+    assert {chemin.name: json.loads(contenu) for chemin, contenu in fichiers.items()} == {
+        "servis.json": {"servis": {}}, "sorties.json": {"sorties": {}},
+        "valeurs.json": {"valeurs": {}}, "droit.json": {"droit": {}},
+        "simulations.json": {"_simulations": {}}, "pages.json": {"_pages": {}}}
+    assert au_pont == ["les servis commencent", "les servis finissent", "les simulations"]
 
 
 def test_le_temoin_du_depot_est_ecrit_et_trie():

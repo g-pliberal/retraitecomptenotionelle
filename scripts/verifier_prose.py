@@ -90,7 +90,7 @@ import re
 import subprocess
 import sys
 import unicodedata
-from contextlib import nullcontext
+from contextlib import nullcontext, suppress
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -522,6 +522,16 @@ def sonde_tests(_: str = "") -> float:
 
 
 _PORTAGE: dict[str, float] = {}
+#: Le compte parti d'avance (:func:`controler`), que la sonde n'a pas encore lu.
+_COMPTE: subprocess.Popen | None = None
+
+
+def _compter_le_portage() -> subprocess.Popen:
+    """``comparer.mjs`` sur le témoin des simulations, dans son processus."""
+    return subprocess.Popen(
+        ["node", str(RACINE / "tests" / "js" / "comparer.mjs"),
+         str(RACINE / "tests" / "temoins" / "simulations.json")],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", cwd=RACINE)
 
 
 def sonde_portage(quoi: str) -> float:
@@ -537,17 +547,14 @@ def sonde_portage(quoi: str) -> float:
     plateforme où ``node`` calcule : seule la CI, sous Linux, les tient
     (``test_aucun_chiffre_ancre_n_a_derive``).
     """
+    global _COMPTE
     if not _PORTAGE:
-        compte = subprocess.run(
-            ["node", str(RACINE / "tests" / "js" / "comparer.mjs"),
-             str(RACINE / "tests" / "temoins" / "simulations.json")],
-            capture_output=True, text=True, encoding="utf-8", cwd=RACINE,
-        )
-        valeurs = re.search(r"(\d+) valeurs numériques, (\d+) identiques", compte.stdout)
-        pire = re.search(r"écart relatif maximal : ([\d.]+e[+-]\d+)", compte.stdout)
+        compte, _COMPTE = _COMPTE or _compter_le_portage(), None
+        sortie, erreurs = compte.communicate()
+        valeurs = re.search(r"(\d+) valeurs numériques, (\d+) identiques", sortie)
+        pire = re.search(r"écart relatif maximal : ([\d.]+e[+-]\d+)", sortie)
         if not (valeurs and pire):
-            raise ValueError(f"compte rendu illisible : {compte.stdout[-300:]}"
-                             f"{compte.stderr[-300:]}")
+            raise ValueError(f"compte rendu illisible : {sortie[-300:]}{erreurs[-300:]}")
         total, exactes = int(valeurs.group(1)), int(valeurs.group(2))
         _PORTAGE.update(valeurs=float(total), identiques=100 * exactes / total,
                         pire=float(pire.group(1)) * 1e15)
@@ -1231,8 +1238,10 @@ def controler(zonage: Zonage, corriger: bool) -> tuple[list[Anomalie], list[str]
     Les mesures que les documents citent se calculent dans une même campagne
     (``mesures_prose.campagne``) : leurs calculs lourds, le coût agrégé et ses
     variantes, se font d'avance et ensemble, ou se relisent de la mémoire du
-    disque quand ni le modèle ni ses données n'ont bougé.
+    disque quand ni le modèle ni ses données n'ont bougé. Le compte que
+    ``portage(…)`` cite tourne pendant ce temps, dans son processus.
     """
+    global _COMPTE
     anomalies: list[Anomalie] = []
     reecrits: list[str] = []
     textes: dict[str, str] = {}
@@ -1244,15 +1253,36 @@ def controler(zonage: Zonage, corriger: bool) -> tuple[list[Anomalie], list[str]
             continue
         textes[fichier] = chemin.read_text(encoding="utf-8")
     mesures = [argument for texte in textes.values() for argument in mesures_citees(texte)]
-    with _mesures().campagne(mesures) if mesures else nullcontext():
-        for fichier, texte in textes.items():
-            corrige, ecarts = verifier_ancres(fichier, texte)
-            anomalies += ecarts
-            anomalies += verifier_zones(fichier, texte, zonage)
-            if corriger and corrige != texte:
-                (RACINE / fichier).write_text(corrige, encoding="utf-8", newline="\n")
-                reecrits.append(fichier)
+    du_portage = [fichier for fichier, texte in textes.items() if "chiffre:portage(" in texte]
+    if du_portage and not _PORTAGE:
+        with suppress(OSError):          # sans node, la sonde le dira
+            _COMPTE = _compter_le_portage()
+    try:
+        with _mesures().campagne(mesures) if mesures else nullcontext():
+            # Ceux qui lisent le compte en dernier : ils l'attendent moins.
+            for fichier in sorted(textes, key=du_portage.__contains__):
+                texte = textes[fichier]
+                corrige, ecarts = verifier_ancres(fichier, texte)
+                anomalies += ecarts
+                anomalies += verifier_zones(fichier, texte, zonage)
+                if corriger and corrige != texte:
+                    (RACINE / fichier).write_text(corrige, encoding="utf-8", newline="\n")
+                    reecrits.append(fichier)
+    finally:
+        if _COMPTE is not None:          # que rien n'a lu : il s'arrête avec le contrôle
+            _COMPTE.kill()
+            _COMPTE.communicate()
+            _COMPTE = None
     return anomalies, reecrits
+
+
+def faire_les_calculs(zonage: Zonage) -> None:
+    """Les calculs lourds que les mesures des documents attendent, que la mémoire
+    garde, sans rien confronter : la fabrique les joue dès son début."""
+    textes = [(RACINE / fichier).read_text(encoding="utf-8")
+              for fichier in documents(zonage) if (RACINE / fichier).exists()]
+    with _mesures().campagne([m for texte in textes for m in mesures_citees(texte)]):
+        pass
 
 
 def compter_dettes() -> int:
@@ -1342,6 +1372,9 @@ def main() -> int:
     analyseur.add_argument("--legers", action="store_true",
                            help="ne réécrire que les chiffres ancrés qui se lisent, "
                                 "sans rien calculer, ni rien contrôler d'autre")
+    analyseur.add_argument("--calculs", action="store_true",
+                           help="ne faire que les calculs lourds que les mesures attendent, "
+                                "que la mémoire garde, sans rien contrôler")
     analyseur.add_argument("--inventaire", action="store_true",
                            help="lister les sections qui ne sont pas déclarées")
     analyseur.add_argument("--sondes", action="store_true",
@@ -1359,6 +1392,10 @@ def main() -> int:
     if arguments.legers:
         for fichier in corriger_les_legers(zonage):
             print(f"{fichier} réécrit")
+        return 0
+
+    if arguments.calculs:
+        faire_les_calculs(zonage)
         return 0
 
     if arguments.inventaire:

@@ -1693,8 +1693,8 @@ def test_tout_va_bien(monkeypatch, capsys):
 
 
 @pytest.mark.parametrize("arguments, vide, lancees", [
-    ([], True, ["mesures_accueil.py --verifier", "verifier_prose.py"]),
-    (["--verifier"], True, ["mesures_accueil.py --verifier", "verifier_prose.py"]),
+    ([], True, ["mesures_accueil.py --verifier", "verifier_prose.py --calculs"]),
+    (["--verifier"], True, ["mesures_accueil.py --verifier", "verifier_prose.py --calculs"]),
     ([], False, []), (["--sequentiel"], True, []), (["--prose"], True, []),
     (["--etapes"], True, [])])
 def test_a_memoire_vide_les_calculs_des_dernieres_etapes_partent_au_debut(
@@ -2716,6 +2716,125 @@ def test_le_controle_de_la_prose_ouvre_une_campagne_de_ses_mesures(monkeypatch, 
     assert reecrits == ["doc.md"]
     assert "-->12<!--/--> %" in (tmp_path / "doc.md").read_text(encoding="utf-8")
     assert [a.genre for a in anomalies] == ["derive"]
+
+
+class _Campagne:
+    """Un double de ``mesures_prose``, qui note quand sa campagne s'ouvre."""
+
+    def __init__(self, notes: list) -> None:
+        self.notes = notes
+
+    @contextmanager
+    def campagne(self, arguments):
+        self.notes.append(list(arguments))
+        yield
+
+    def mesurer(self, argument):
+        return 12.0
+
+
+@pytest.mark.parametrize("ancre, comptes", [
+    ("portage(valeurs)-->3", 1), ("lignes(doc.md)-->4", 0)])
+def test_le_compte_du_portage_part_avant_les_autres_calculs(
+        monkeypatch, tmp_path, ancre, comptes):
+    """``portage(…)`` fait simuler de nouveau chaque témoin à un processus node :
+    dix-neuf secondes, que le contrôle attendait, tout le reste calculé (mesuré
+    le 30 décembre 2026, action 135). Il part maintenant avant les mesures du
+    modèle, qui se font pendant ce temps, et la sonde le relit. Un contrôle
+    qu'aucun document n'y mène ne lance rien, et rien n'en reste à la fin."""
+    notes, lances = [], []
+
+    class Compte:
+        def __init__(self, commande, **_):
+            assert commande[0] == "node" and commande[1].endswith("comparer.mjs")
+            notes.append("le compte part")
+            lances.append(self)
+            self.lu = False
+
+        def communicate(self):
+            self.lu = True
+            return ("3 valeurs numériques, 3 identiques\n"
+                    "écart relatif maximal : 0.0e+0\n", "")
+
+        def poll(self):
+            return 0 if self.lu else None
+
+        def kill(self):
+            pytest.fail("un compte lu n'a pas à s'arrêter")
+
+    monkeypatch.setattr(verifier_prose, "_mesures", lambda: _Campagne(notes))
+    monkeypatch.setattr(verifier_prose, "RACINE", tmp_path)
+    monkeypatch.setattr(verifier_prose, "_PORTAGE", {})
+    monkeypatch.setattr(verifier_prose.subprocess, "Popen", Compte)
+    (tmp_path / "doc.md").write_text(
+        "# Doc\n\nIl en reste <!--chiffre:mesure(reste?n=1)-->12<!--/--> %, et\n"
+        f"<!--chiffre:{ancre}<!--/--> nombres.\n", encoding="utf-8")
+    (tmp_path / "suite.md").write_text("# Suite\n", encoding="utf-8")
+    zones = verifier_prose.verifier_zones
+    monkeypatch.setattr(verifier_prose, "verifier_zones", lambda fichier, *reste: (
+        notes.append(fichier), zones(fichier, *reste))[1])
+    zonage = verifier_prose.Zonage({"fichiers": {
+        "doc.md": {"defaut": "recit"}, "suite.md": {"defaut": "recit"}}})
+    assert verifier_prose.controler(zonage, corriger=False) == ([], [])
+    # Le document qui lit le compte passe le dernier : il l'attend moins.
+    ordre = ["suite.md", "doc.md"] if comptes else ["doc.md", "suite.md"]
+    assert notes == ["le compte part"] * comptes + [["reste?n=1"], *ordre]
+    assert [compte.lu for compte in lances] == [True] * comptes
+
+
+def test_un_compte_du_portage_que_rien_n_a_lu_s_arrete_avec_le_controle(monkeypatch, tmp_path):
+    """Le contrôle qui s'interrompt n'en laisse pas un processus derrière lui."""
+    arretes = []
+
+    class Compte:
+        def __init__(self, *_, **__):
+            pass
+
+        def kill(self):
+            arretes.append("arrêté")
+
+        def communicate(self):
+            assert arretes, "lu sans avoir été arrêté"
+            return "", ""
+
+    @contextmanager
+    def campagne(arguments):
+        raise RuntimeError("le modèle casse")
+        yield
+
+    monkeypatch.setattr(verifier_prose, "_mesures",
+                        lambda: type("Mesures", (), {"campagne": staticmethod(campagne)}))
+    monkeypatch.setattr(verifier_prose, "RACINE", tmp_path)
+    monkeypatch.setattr(verifier_prose, "_PORTAGE", {})
+    monkeypatch.setattr(verifier_prose.subprocess, "Popen", Compte)
+    (tmp_path / "doc.md").write_text(
+        "# Doc\n\n<!--chiffre:mesure(reste)-->12<!--/--> % et "
+        "<!--chiffre:portage(valeurs)-->3<!--/-->.\n", encoding="utf-8")
+    zonage = verifier_prose.Zonage({"fichiers": {"doc.md": {"defaut": "recit"}}})
+    with pytest.raises(RuntimeError, match="le modèle casse"):
+        verifier_prose.controler(zonage, corriger=False)
+    assert arretes == ["arrêté"]
+
+
+def test_les_calculs_lourds_de_la_prose_se_font_seuls(monkeypatch, tmp_path):
+    """``--calculs`` : les calculs que les mesures attendent, et que la mémoire
+    garde, sans rien confronter ni écrire. C'est ce que la fabrique joue à
+    blanc dès son début ; le contrôle entier y simulait pour rien, sur des
+    témoins à refaire, ceux que ``portage(…)`` compte."""
+    notes = []
+    monkeypatch.setattr(verifier_prose, "_mesures", lambda: _Campagne(notes))
+    monkeypatch.setattr(verifier_prose, "RACINE", tmp_path)
+    monkeypatch.setattr(verifier_prose, "controler", lambda *_: pytest.fail("un contrôle"))
+    monkeypatch.setattr(verifier_prose.subprocess, "Popen", lambda *_, **__: pytest.fail("node"))
+    texte = ("# Doc\n\n<!--chiffre:mesure(reste?n=1)-->11<!--/--> % et "
+             "<!--chiffre:portage(valeurs)-->7<!--/-->.\n")
+    (tmp_path / "doc.md").write_text(texte, encoding="utf-8")
+    monkeypatch.setattr(verifier_prose, "charger_zonage", lambda: verifier_prose.Zonage(
+        {"fichiers": {"doc.md": {"defaut": "etat"}, "absent.md": {"defaut": "etat"}}}))
+    monkeypatch.setattr(sys, "argv", ["verifier_prose.py", "--calculs"])
+    assert verifier_prose.main() == 0
+    assert notes == [["reste?n=1"]]
+    assert (tmp_path / "doc.md").read_text(encoding="utf-8") == texte
 
 
 def test_les_petits_chiffres_se_corrigent_sans_rien_calculer(monkeypatch, tmp_path):

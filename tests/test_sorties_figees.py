@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import threading
 
 import outils_sorties
 from retraite_notionnelle import fabrique
@@ -96,6 +97,29 @@ def test_une_sortie_qui_bouge_arrete_le_test(temoin_vide):
         "script": SCRIPT, "entree": REQUETE, "sortie": "0" * 16}}), encoding="utf-8")
     with pytest.raises(AssertionError, match="construire_temoins.py --sorties"):
         sortie_figee(SCRIPT, [REQUETE])
+
+
+def test_les_scripts_se_relancent_tous_a_la_fois(monkeypatch):
+    """Chaque script de comparaison a son processus : attendre l'un pour lancer
+    le suivant laissait trois cœurs sur quatre sans rien faire, quarante-cinq
+    secondes à chaque fabrication (mesuré le 30 décembre 2026, action 135).
+    Chacun attend ici que l'autre soit parti, ce qu'une relance en série ne
+    permettrait jamais, et chaque entrée reçoit l'empreinte de sa sortie à
+    elle."""
+    partis = {"un.mjs": threading.Event(), "deux.mjs": threading.Event()}
+
+    def lancer(script, entrees):
+        partis[script].set()
+        for autre, parti in partis.items():
+            assert parti.wait(10), f"{script} attend {autre}, qui n'est pas parti"
+        return [[script, entree] for entree in entrees]
+
+    monkeypatch.setattr(outils_sorties, "lancer", lancer)
+    figes = {f"{script}-{rang}": {"script": script, "entree": rang, "sortie": "périmée"}
+             for script in partis for rang in range(3)}
+    assert outils_sorties.refaire(figes) == {
+        cle: {**fige, "sortie": empreinte_de_la_sortie([fige["script"], fige["entree"]])}
+        for cle, fige in figes.items()}
 
 
 def test_le_temoin_refait_revient_a_l_octet():

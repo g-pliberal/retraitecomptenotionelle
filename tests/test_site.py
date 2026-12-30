@@ -7,12 +7,19 @@ lisent par ce pont : ce fichier tient ce qu'ils en supposent.
 
 from __future__ import annotations
 
+import json
+import queue
+import threading
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import suppress
+
 import pytest
 
 from retraite_notionnelle.web.site import (
     Donnee,
     ErreurSite,
     ObjetJS,
+    Site,
     disponible,
     module,
     nom_js,
@@ -95,3 +102,38 @@ def test_un_objet_du_modele_ne_part_pas_dans_le_portage():
 
     with pytest.raises(TypeError):
         module("pages").champs_modelisation(Parametres())
+
+
+def test_deux_fils_demandent_au_site_sans_se_voler_leurs_reponses():
+    """Le site n'a qu'un processus node, qui répond dans l'ordre où on lui
+    demande. Deux fils qui lui écrivaient à la fois lisaient chacun la réponse
+    de l'autre : les témoins refaits tous ensemble y ont pris un âge pour une
+    page (action 135). Une demande attend donc que la précédente soit lue."""
+    gestes, reponses, ensemble = [], queue.Queue(), threading.Barrier(2)
+
+    class Node:
+        """Rend à chaque demande son nom ; entre l'écriture et la lecture, il
+        laisse à l'autre fil le temps d'écrire."""
+
+        def write(self, ligne):
+            gestes.append("écrit")
+            reponses.put(json.loads(ligne)["nom"])
+
+        def flush(self):
+            with suppress(threading.BrokenBarrierError):
+                ensemble.wait(0.2)
+
+        def readline(self):
+            gestes.append("lu")
+            return json.dumps({"resultat": reponses.get(timeout=5)})
+
+        def poll(self):
+            return None
+
+    partage = Site()
+    partage._processus, partage._selecteur = Node(), None
+    partage._processus.stdin = partage._processus.stdout = partage._processus
+    with ThreadPoolExecutor(2) as fils:
+        rendus = list(fils.map(lambda nom: partage._demander({"nom": nom}), ("a", "b")))
+    assert gestes == ["écrit", "lu", "écrit", "lu"]
+    assert rendus == ["a", "b"]

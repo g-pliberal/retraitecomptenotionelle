@@ -20,6 +20,7 @@ import json
 import os
 import subprocess
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -141,13 +142,20 @@ def sortie_figee(script: str, entrees: list) -> list:
 
 def refaire(figes: dict[str, dict]) -> dict[str, dict]:
     """Chaque entrée du témoin, son script relancé : l'empreinte de ce qu'il
-    en écrit aujourd'hui."""
+    en écrit aujourd'hui. Les scripts tournent tous à la fois, chacun dans son
+    processus."""
     par_script: dict[str, list[str]] = {}
     for cle, entree in figes.items():
         par_script.setdefault(entree["script"], []).append(cle)
-    refaits = {}
-    for script, cles in sorted(par_script.items()):
+
+    def relancer(script: str) -> dict[str, dict]:
+        cles = par_script[script]
         sorties = lancer(script, [figes[cle]["entree"] for cle in cles])
-        for cle, sortie in zip(cles, sorties):
-            refaits[cle] = {**figes[cle], "sortie": empreinte_de_la_sortie(sortie)}
+        return {cle: {**figes[cle], "sortie": empreinte_de_la_sortie(sortie)}
+                for cle, sortie in zip(cles, sorties)}
+
+    refaits = {}
+    with ThreadPoolExecutor(max_workers=max(1, len(par_script))) as fils:
+        for morceau in fils.map(relancer, sorted(par_script)):
+            refaits |= morceau
     return refaits

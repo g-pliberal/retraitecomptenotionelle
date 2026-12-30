@@ -37,6 +37,7 @@ import selectors
 import shutil
 import subprocess
 import tempfile
+import threading
 from functools import lru_cache
 from pathlib import Path
 
@@ -170,6 +171,9 @@ class Site:
         # ses constantes à la collecte ne le lance que s'il en lit une.
         self._processus: subprocess.Popen | None = None
         self._modules: dict[str, Module] = {}
+        # Node répond dans l'ordre des demandes : un fil garde le tuyau de sa
+        # demande à sa réponse, qu'un autre lirait sinon à sa place.
+        self._tuyau = threading.Lock()
 
     def _demarrer(self) -> None:
         if not disponible():
@@ -224,22 +228,29 @@ class Site:
     # -- le fil ----------------------------------------------------------------
 
     def _demander(self, demande: dict):
+        ecrite = json.dumps(_vers_json(demande), ensure_ascii=False)
+        with self._tuyau:
+            ligne = self._repondre(ecrite)
+        reponse = json.loads(ligne)
+        if "erreur" in reponse:
+            erreur = reponse["erreur"]
+            raise ErreurSite(f"{erreur['nom']} : {erreur['message']}\n{erreur['pile']}")
+        return self._depuis_json(reponse["resultat"])
+
+    def _repondre(self, demande: str) -> str:
+        """La ligne que node répond à cette ligne."""
         if self._processus is None:
             self._demarrer()
         if self._processus.poll() is not None:
             raise ErreurSite("node s'est arrêté : " + self._lire_journal())
-        self._processus.stdin.write(json.dumps(_vers_json(demande), ensure_ascii=False) + "\n")
+        self._processus.stdin.write(demande + "\n")
         self._processus.stdin.flush()
         if self._selecteur is not None and not self._selecteur.select(timeout=DELAI):
             raise ErreurSite(f"node n'a pas répondu en {DELAI:.0f} s")
         ligne = self._processus.stdout.readline()
         if not ligne:
             raise ErreurSite("node s'est arrêté : " + self._lire_journal())
-        reponse = json.loads(ligne)
-        if "erreur" in reponse:
-            erreur = reponse["erreur"]
-            raise ErreurSite(f"{erreur['nom']} : {erreur['message']}\n{erreur['pile']}")
-        return self._depuis_json(reponse["resultat"])
+        return ligne
 
     def _lire_journal(self) -> str:
         self._journal.seek(0)

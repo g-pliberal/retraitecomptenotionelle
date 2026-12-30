@@ -3006,25 +3006,30 @@ def construire(seulement_les_servis: bool = False,
     fichiers = {}
     seul = (seulement_les_servis or seulement_les_sorties or seulement_les_valeurs
             or seulement_le_droit)
-    # Les valeurs et le droit relancent des tests, chacun dans son processus :
-    # ils partent d'abord, et tournent pendant que le pont calcule le reste,
-    # qui ne se partage pas entre fils (geste 5 du diagnostic du 2 décembre).
-    with ThreadPoolExecutor(max_workers=2) as fils:
+
+    def figes(temoin: Path) -> dict[str, dict]:
+        return json.loads(temoin.read_text(encoding="utf-8")) if temoin.exists() else {}
+
+    # Quatre témoins ont leurs processus à eux — des tests et des scripts
+    # relancés, le site — et partent d'abord, tous à la fois. Les deux autres se
+    # demandent au pont, un seul processus, et se font ici, l'un après l'autre
+    # (geste 5 du diagnostic du 2 décembre ; action 135).
+    with ThreadPoolExecutor(max_workers=4) as fils:
         a_part = {}
         if seulement_les_valeurs or not seul:
             a_part[VALEURS] = fils.submit(valeurs)
         if seulement_le_droit or not seul:
             a_part[DROIT] = fils.submit(droit)
-        if seulement_les_servis or not seul:
-            figes = json.loads(SERVIS.read_text(encoding="utf-8")) if SERVIS.exists() else {}
-            fichiers[SERVIS] = servis(figes)
         if seulement_les_sorties or not seul:
-            figes = json.loads(SORTIES.read_text(encoding="utf-8")) if SORTIES.exists() else {}
-            fichiers[SORTIES] = sorties(figes)
-        derniers = {SIMULATIONS: _simulations(), PAGES: _pages()} if not seul else {}
+            a_part[SORTIES] = fils.submit(sorties, figes(SORTIES))
+        if not seul:
+            a_part[PAGES] = fils.submit(_pages)
+        if seulement_les_servis or not seul:
+            fichiers[SERVIS] = servis(figes(SERVIS))
+        if not seul:
+            fichiers[SIMULATIONS] = _simulations()
         for chemin, futur in a_part.items():
             fichiers[chemin] = futur.result()
-    fichiers |= derniers
     return {
         chemin: (json.dumps(contenu, ensure_ascii=False, sort_keys=True, indent=1) + "\n")
         .encode("utf-8")

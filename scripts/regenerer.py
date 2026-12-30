@@ -36,9 +36,9 @@ LES CALCULS LOURDS N'ATTENDENT PAS LEUR ÉTAPE. Un changement du modèle vide la
 mémoire des calculs (``retraite_notionnelle/memoire.py``), et une vingtaine de
 coûts et d'études se refont, sept minutes d'un cœur, dont aucun ne lit ce que
 les étapes écrivent. Le paquet et l'accueil font les leurs ensemble
-(``memoire.d_avance``) ; l'accueil et la prose se jouent d'abord à blanc, dès le
-début, à basse priorité (:func:`calculs_d_avance`), sur les cœurs que les
-étapes laissent, et chacune, à son tour, relit ce qui est fait.
+(``memoire.d_avance``) ; dès le début, à basse priorité, sur les cœurs que les
+étapes laissent, l'accueil se joue à blanc, et la prose fait ses seuls calculs
+(:func:`calculs_d_avance`) : chacun, à son tour, relit ce qui est fait.
 
 UNE ÉTAPE INCHANGÉE NE SE RELANCE PAS. Le paquet, les témoins, le chiffrage
 et les chiffres ancrés gardent, à la fin d'une régénération, l'empreinte de ce
@@ -153,9 +153,10 @@ TEMPS_PROSE: tuple[tuple[tuple[Etape, ...], ...], ...] = (
 
 
 #: Les étapes qui se jouent à blanc dès le début quand la mémoire des calculs
-#: est vide, et leur priorité (``nice``) : l'accueil, que les témoins attendent,
-#: avant la prose, qui vient la dernière.
-A_BLANC = ((ACCUEIL, 5), (PROSE, 10))
+#: est vide, leur priorité (``nice``) et leurs arguments : l'accueil, que les
+#: témoins attendent, avant la prose, qui vient la dernière, et n'y fait que ses
+#: calculs lourds.
+A_BLANC = ((ACCUEIL, 5, ACCUEIL.verifier), (PROSE, 10, ("--calculs",)))
 
 
 def etapes(temps=TEMPS) -> list[Etape]:
@@ -254,10 +255,10 @@ def calculs_d_avance():
     reste à la fin s'arrête."""
     lancees = []
     if os.name == "posix" and memoire.vide():
-        for etape, priorite in A_BLANC:
+        for etape, priorite, arguments in A_BLANC:
             lancees.append(subprocess.Popen(
                 ["nice", "-n", str(priorite), sys.executable,
-                 str(RACINE / "scripts" / etape.script), *etape.verifier],
+                 str(RACINE / "scripts" / etape.script), *arguments],
                 cwd=RACINE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                 # Un groupe à lui, que l'on arrête avec ses calculs, et non une
                 # session : Linux partage les cœurs entre sessions sans lire
