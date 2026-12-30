@@ -1821,7 +1821,7 @@ Le verdict porte ce que chaque travail a duré, et se publie même si une
 session a envoyé pendant la course : seul alors, sur la nouvelle tête, les
 fichiers refaits attendant la course suivante ; le hook d'ouverture compte
 les envois venus depuis ses sources. La course d'un envoi écrit ce que chaque
-fichier de tests a duré, sans mémoire des calculs et avec
+fichier de tests a duré, sans mémoire des calculs, avec, et sous la garde
 (`.github/durees_suite.tsv`, `scripts/durees_suite.py`), et quels tests passent
 la seconde : les tranches de la suivante s'y pèsent, `-m court` passe ceux-là, et
 une session y lit où passe le temps de la suite. Le site ne part en ligne

@@ -100,8 +100,9 @@ def test_la_garde_rejoue_les_tests_rapides_sous_d_autres_presomptions():
     """La garde de l'action 135, levier 2 : à côté de la suite complète, sur
     des machines à elle, les tests rapides sous les présomptions décalées, et
     son issue passée au script qui écrit le verdict. Sur une seule machine,
-    elle finissait la dernière, le 28 décembre 2026, dix minutes : elle se
-    joue en tranches, comme la suite."""
+    elle finissait la dernière, le 28 décembre 2026, dix minutes, et sur deux,
+    encore, le 30 : elle se joue en trois tranches, comme la suite, partagées
+    sur ce que chacune relève."""
     import yaml
 
     from conftest import PRESOMPTIONS_DECALEES
@@ -112,10 +113,11 @@ def test_la_garde_rejoue_les_tests_rapides_sous_d_autres_presomptions():
     garde = next(e for e in travaux["garde"]["steps"] if e.get("id") == "garde")
     assert (f'{PRESOMPTIONS_DECALEES}=1 python -m pytest -m rapide '
             '--tranche "$TRANCHE/$TRANCHES_DE_LA_GARDE"') in garde["run"]
+    assert '--junitxml="$RUNNER_TEMP/garde/durees.xml"' in garde["run"]
     assert garde["env"] == {"TRANCHE": "${{ matrix.tranche }}"}
     assert travaux["garde_de_front"]["steps"] == travaux["garde"]["steps"]
     tranches = int(flux["env"]["TRANCHES_DE_LA_GARDE"])
-    assert tranches >= 2
+    assert tranches >= 3
     assert travaux["garde"]["strategy"] == {
         "fail-fast": False, "matrix": {"tranche": list(range(1, tranches + 1))}}
     assert next(e for e in travaux["garde"]["steps"]
@@ -342,6 +344,15 @@ def test_les_durees_de_la_suite_se_relevent_par_fichier(tmp_path):
                                  avant, avec_memoire=True)
     assert [l for l in apres.splitlines() if not l.startswith("#")] == [
         "tests/sous/test_d.py\t62\t0", "tests/test_a.py\t4\t1"]
+    # La garde des présomptions a sa mesure, la troisième ; une course qui ne
+    # l'a pas prise la garde, et un fichier qu'elle ne joue plus la perd.
+    mesuree = durees_suite.tableau({"tests/test_a.py": 1.2, "tests/sous/test_d.py": 0.2},
+                                   avant, avec_memoire=True, garde={"tests/test_a.py": 2.6})
+    assert [l for l in mesuree.splitlines() if not l.startswith("#")] == [
+        "tests/sous/test_d.py\t62\t0", "tests/test_a.py\t4\t1\t3"]
+    for garde, attendu in ((None, "tests/test_a.py\t5\t1\t3"), ({}, "tests/test_a.py\t5\t1")):
+        assert durees_suite.tableau({"tests/test_a.py": 5.1}, mesuree,
+                                    garde=garde).splitlines()[-1] == attendu
 
 
 @pytest.mark.parametrize("bouge", [False, True, "verdict"])
@@ -367,8 +378,8 @@ def test_les_durees_de_la_suite_se_publient_avec_le_verdict(tmp_path, bouge):
 def _course(dossier: Path, tranches: dict[int, tuple[str, str]], garde: dict[int, str]) -> Path:
     """Ce que les travaux d'une course laissent au dernier : par tranche, son
     issue et sa durée (``issue.txt``), sa sortie et ses durées, test par test ;
-    de même chaque tranche de la garde, son issue et sa sortie ; et chacune,
-    l'arbre qu'elle a joué, celui de la fabrique."""
+    de même chaque tranche de la garde ; et chacune, l'arbre qu'elle a joué,
+    celui de la fabrique."""
     (dossier.parent / "fabrique").mkdir(exist_ok=True)
     (dossier.parent / "fabrique" / "arbre").write_text("a1\n", encoding="utf-8")
     for rang, (issue, sortie) in tranches.items():
@@ -387,6 +398,9 @@ def _course(dossier: Path, tranches: dict[int, tuple[str, str]], garde: dict[int
         (tranche / "arbre").write_text("a1\n", encoding="utf-8")
         (tranche / "issue.txt").write_text(issue + "\n", encoding="utf-8")
         (tranche / "garde.txt").write_text(f"{rang} passed\n", encoding="utf-8")
+        (tranche / "durees.xml").write_text(
+            f'<testsuites><testsuite><testcase classname="tests.test_{rang}" name="t" '
+            f'time="{rang}0.4"/></testsuite></testsuites>', encoding="utf-8")
     return dossier
 
 
@@ -409,10 +423,20 @@ def test_la_course_se_rassemble_de_ses_tranches(tmp_path):
     assert (dossier / "suite.txt").read_text(encoding="utf-8") == (
         "1 passed\nFAILED tests/x.py::y - z\n")
     assert (dossier / "garde.txt").read_text(encoding="utf-8") == "1 passed\n2 passed\n"
-    # 1,4 s et 2,4 s, et le fichier commun aux deux tranches, 1,5 + 1,5 s.
-    assert [l for l in (dossier / "durees.tsv").read_text(encoding="utf-8").splitlines()
-            if not l.startswith("#")] == [
-        "tests/test_1.py\t1\t1", "tests/test_2.py\t2\t2", "tests/test_commun.py\t3\t3"]
+    # 1,4 s et 2,4 s, et le fichier commun aux deux tranches, 1,5 + 1,5 s ; sous
+    # les présomptions décalées, 10,4 et 20,4 s, si chaque tranche les a rendues.
+    def lignes() -> list[str]:
+        return [l for l in (dossier / "durees.tsv").read_text(encoding="utf-8").splitlines()
+                if not l.startswith("#")]
+
+    assert lignes() == ["tests/test_1.py\t1\t1\t10", "tests/test_2.py\t2\t2\t20",
+                        "tests/test_commun.py\t3\t3"]
+    (dossier / "garde-2" / "durees.xml").unlink()
+    rassembler_course.rassembler(dossier, tranches=2, tranches_de_la_garde=2,
+                                 fabrication="success", duree_fabrique="470", memoire="",
+                                 avant="tests/test_1.py\t9\t9\t8\n")
+    assert lignes() == ["tests/test_1.py\t1\t9\t8", "tests/test_2.py\t2\t2",
+                        "tests/test_commun.py\t3\t3"]
     verte = _course(tmp_path / "verte", {1: ("0 300", "a\n"), 2: ("0 200", "b\n")},
                     {1: "0 80", 2: "1 90"})
     rendu = rassembler_course.rassembler(verte, tranches=2, tranches_de_la_garde=2,
@@ -516,9 +540,9 @@ def test_une_course_partie_avec_sa_memoire_garde_les_durees_sans_elle(tmp_path):
     assert rendu["suite"] == "success"
     assert [l for l in Path(rendu["durees_suite"]).read_text(encoding="utf-8").splitlines()
             if not l.startswith("#")] == [
-        "tests/test_1.py\t50\t1", "tests/test_2.py\t2\t2", "tests/test_commun.py\t3\t3",
-        "tests/test_1.py::t", "tests/test_2.py::t", "tests/test_commun.py::t1",
-        "tests/test_commun.py::t2"]
+        "tests/test_1.py\t50\t1\t10", "tests/test_2.py\t2\t2\t20",
+        "tests/test_commun.py\t3\t3", "tests/test_1.py::t", "tests/test_2.py::t",
+        "tests/test_commun.py::t1", "tests/test_commun.py::t2"]
     rendu = rassembler_course.rassembler(tmp_path / "b", tranches=2, tranches_de_la_garde=2,
                                          fabrication="failure", duree_fabrique="12", memoire="")
     assert rendu == {"suite": "skipped", "garde": "skipped", "durees": "fabrique=12",
@@ -560,7 +584,7 @@ def test_seule_la_vague_partie_de_front_dit_ce_que_dure_la_suite_sans_calculs(tm
     longs = ["tests/test_1.py::t", "tests/test_2.py::t", "tests/test_commun.py::t1",
              "tests/test_commun.py::t2"]
     assert tableau(rejouee=True) == [
-        "tests/test_1.py\t101\t1", "tests/test_2.py\t102\t2",
+        "tests/test_1.py\t101\t1\t10", "tests/test_2.py\t102\t2\t20",
         "tests/test_commun.py\t203\t3", *longs]
     # La nuit, rien n'est parti de front : le tableau publié reste.
     shutil.rmtree(tmp_path / "front")

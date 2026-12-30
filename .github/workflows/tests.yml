@@ -44,8 +44,8 @@
 # neuf. Que le modèle bouge, et elle part sans mémoire ; ce que la suite partie
 # de front calcule alors, celle qui rejoue le reprend. La course d'un envoi écrit
 # ce que chaque fichier de tests a duré (`.github/durees_suite.tsv`), sans mémoire
-# ou avec, où les tranches de la suivante se pèsent (`--tranche`,
-# `pytest_parallele.py`).
+# ou avec, et sous la garde des présomptions, où les tranches de la suivante se
+# pèsent (`--tranche`, `pytest_parallele.py`).
 #
 # Il se lance aussi à la main, sur n'importe quelle branche (onglet Actions,
 # « Run workflow ») : il y fabrique et pousse de même, sur cette branche, et
@@ -72,7 +72,7 @@ permissions:
 # celui de la garde.
 env:
   TRANCHES: 8
-  TRANCHES_DE_LA_GARDE: 2
+  TRANCHES_DE_LA_GARDE: 3
 
 jobs:
   # Le commit de la course, celui de l'envoi, que chaque travail reprend. Si une
@@ -439,7 +439,7 @@ jobs:
     strategy: &tranches_de_la_garde
       fail-fast: false
       matrix:
-        tranche: [1, 2]
+        tranche: [1, 2, 3]
     steps: &garde
       - uses: actions/checkout@v7
         with:
@@ -494,7 +494,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/garde"
           trap 'echo "$? $SECONDS" > "$RUNNER_TEMP/garde/issue.txt"' EXIT
           cp "$RUNNER_TEMP/arbre" "$RUNNER_TEMP/garde/arbre"
-          PRESOMPTIONS_DECALEES=1 python -m pytest -m rapide --tranche "$TRANCHE/$TRANCHES_DE_LA_GARDE" -rfE --durations=25 2>&1 | tee "$RUNNER_TEMP/garde/garde.txt"
+          PRESOMPTIONS_DECALEES=1 python -m pytest -m rapide --tranche "$TRANCHE/$TRANCHES_DE_LA_GARDE" -rfE --durations=25 --junitxml="$RUNNER_TEMP/garde/durees.xml" 2>&1 | tee "$RUNNER_TEMP/garde/garde.txt"
 
       # Les calculs faits ici en plus de ceux de la fabrique : le travail qui
       # publie les réunit, pour la mémoire de la course suivante.

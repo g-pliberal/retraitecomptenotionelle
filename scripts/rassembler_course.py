@@ -5,8 +5,8 @@ sur sa machine, et la garde des présomptions de même (action 135). Le
 dernier travail reçoit de chacun un dossier — `tranche-1`, `tranche-2`…,
 `garde-1`… — où il a écrit son issue et sa durée (`issue.txt` : le code de
 sortie de pytest, puis les secondes), sa sortie (`suite.txt`, `garde.txt`)
-et, pour une tranche de la suite, ses durées test par test (`durees.xml`). Ce
-script en tire ce que `scripts/publier_fabrique.sh` attend :
+et ses durées, test par test (`durees.xml`). Ce script en tire ce que
+`scripts/publier_fabrique.sh` attend :
 
     python3 scripts/rassembler_course.py <dossier> >> "$GITHUB_OUTPUT"
 
@@ -22,7 +22,8 @@ script en tire ce que `scripts/publier_fabrique.sh` attend :
   ou avec, si la course en a repris une ; la suite qui rejoue après elle et la
   fabrique, dont elle a les calculs, avec ; une vague qui en avait une dit aussi
   quels tests sont longs. La nuit, la suite n'a que les calculs de la fabrique :
-  elle n'en mesure aucune ;
+  elle n'en mesure aucune. La garde y a sa colonne, quand chacune de ses
+  tranches a rendu ses durées ;
 - `<dossier>/suite.txt` et `<dossier>/garde.txt` : les sorties, bout à bout.
 
 Entrées, par l'environnement : TRANCHES et TRANCHES_DE_LA_GARDE, les nombres de
@@ -119,10 +120,12 @@ def rassembler(dossier: Path, tranches: int, tranches_de_la_garde: int, fabricat
             avant = durees_suite.tableau(durees_suite.par_fichier(de_front), avant,
                                          avec_memoire=bool(memoire))
         avec_memoire = bool(memoire) or rejouee
+        presomptions = _releves(dossier, "garde", tranches_de_la_garde)
         Path(tableau).write_text(
-            durees_suite.tableau(durees_suite.par_fichier(releves), avant, avec_memoire,
-                                 durees_suite.tests_longs(releves, avant) if avec_memoire
-                                 else None),
+            durees_suite.tableau(
+                durees_suite.par_fichier(releves), avant, avec_memoire,
+                durees_suite.tests_longs(releves, avant) if avec_memoire else None,
+                durees_suite.par_fichier(presomptions) if presomptions else None),
             encoding="utf-8")
     return {
         "suite": "success" if suite else "failure",

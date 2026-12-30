@@ -477,7 +477,7 @@ def pytest_configure(config):
 #: siennes dans le paquet, n'est pas décalé : ses confrontations au Python
 #: échouent sans rien dire des tests. Les mémoires se taisent le temps de la
 #: mesure : rien de ce qui s'y calcule ne se garde.
-PRESOMPTIONS_DECALEES = "PRESOMPTIONS_DECALEES"
+PRESOMPTIONS_DECALEES = pytest_parallele.PRESOMPTIONS_DECALEES
 #: Les valeurs de la mesure : le 1er du mois, l'autre branche de R. 351-37 ;
 #: les enfants et le mariage trois ans plus tôt et plus tard.
 DECALAGES = {"jour_de_naissance": 1, "naissance_des_enfants": 27, "mariage_des_conjoints": 30}

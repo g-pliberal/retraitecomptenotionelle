@@ -5,11 +5,12 @@ et chaque tranche écrit ses durées, test par test (`pytest --junitxml`). Ce
 script les somme par fichier de tests, sur toutes les tranches, et en écrit le
 tableau : `python scripts/durees_suite.py tranche-1.xml tranche-2.xml`.
 `scripts/publier_fabrique.sh` le publie avec le verdict, dans
-`.github/durees_suite.tsv`, en deux colonnes : la dernière vague partie sans
-mémoire des calculs, et la dernière qui en avait une, reprise d'une autre
-course ou de la fabrique ; le greffon `pytest_parallele` s'y pèse pour partager
-les fichiers entre les tranches de la course suivante, et une session y lit,
-sans API GitHub, où passe le temps de la suite (action 135).
+`.github/durees_suite.tsv`, en trois colonnes : la dernière vague partie sans
+mémoire des calculs, la dernière qui en avait une, reprise d'une autre course
+ou de la fabrique, et la garde des présomptions, qui ne joue que les tests
+rapides ; le greffon `pytest_parallele` s'y pèse pour partager les fichiers
+entre les tranches de la course suivante, et une session y lit, sans API
+GitHub, où passe le temps de la suite (action 135).
 
 Les secondes sont celles des processus : la préparation, le test et son
 rangement, sommés sur tous les processus de toutes les machines. Un calcul
@@ -80,27 +81,32 @@ def tests_longs(sorties: list[Path], avant: str = "") -> list[str]:
 
 
 def tableau(durees: dict[str, float], avant: str = "", avec_memoire: bool = False,
-            longs: list[str] | None = None) -> str:
+            longs: list[str] | None = None, garde: dict[str, float] | None = None) -> str:
     """Un fichier par ligne, dans l'ordre des noms, et ses secondes entières,
     sans mémoire des calculs puis avec. La course n'a mesuré que l'une : l'autre
-    se reprend du tableau d'``avant``, et, faute d'y être, vaut la nouvelle. Ce
-    qui pèse moins d'une seconde des deux côtés ne s'écrit pas. Puis les tests
-    ``longs`` : sans eux, ceux d'``avant``."""
+    se reprend du tableau d'``avant``, et, faute d'y être, vaut la nouvelle. En
+    troisième, pour un fichier qu'elle joue, ce que la ``garde`` des
+    présomptions en a tenu ; sans elle, ce qu'``avant`` en dit. Ce qui pèse
+    moins d'une seconde partout ne s'écrit pas. Puis les tests ``longs`` : sans
+    eux, ceux d'``avant``."""
     longs = _longs(avant) if longs is None else longs
     anciennes = {}
     for ligne in avant.splitlines():
         if ligne.strip() and not ligne.startswith("#") and "::" not in ligne:
-            fichier, sans, *avec = ligne.split("\t")
-            anciennes[fichier] = [int(sans), int(avec[0] if avec else sans)]
+            fichier, sans, *autres = ligne.split("\t")
+            anciennes[fichier] = [int(sans), *map(int, autres or [sans])]
     lignes = ["# Ce que chaque fichier de tests a duré, en secondes de processus, à la",
               "# dernière vague de tests.yml partie sans mémoire des calculs, puis à la",
-              "# dernière qui en avait une : écrit par GitHub (scripts/durees_suite.py),",
-              "# jamais à la main. Action 135."]
+              "# dernière qui en avait une, et sous la garde des présomptions, ses tests",
+              "# rapides seuls : écrit par GitHub (scripts/durees_suite.py), jamais à la",
+              "# main. Action 135."]
     for fichier, secondes in sorted(durees.items()):
         mesures = anciennes.get(fichier, [round(secondes)] * 2)
         mesures[avec_memoire] = round(secondes)
+        if garde is not None:
+            mesures[2:] = [round(garde[fichier])] if fichier in garde else []
         if max(mesures) >= 1:
-            lignes.append(f"{fichier}\t{mesures[0]}\t{mesures[1]}")
+            lignes.append("\t".join([fichier, *map(str, mesures)]))
     if longs:
         lignes += ["# Les tests dont un cas passe la seconde : `-m court` joue tous les autres",
                    "# (tests/conftest.py).", *longs]

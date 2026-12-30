@@ -37,9 +37,14 @@ POIDS_REPARTI = 60_000
 
 #: Ce que chaque fichier de tests a duré, en secondes de processus, à la
 #: dernière course de GitHub partie sans mémoire des calculs, puis à la
-#: dernière qui l'avait reprise : la course l'écrit (``scripts/durees_suite.py``, ``scripts/publier_fabrique.sh``), les
-#: tranches s'y pèsent.
+#: dernière qui l'avait reprise, et, pour ses tests rapides, sous la garde des
+#: présomptions : la course l'écrit (``scripts/durees_suite.py``,
+#: ``scripts/publier_fabrique.sh``), les tranches s'y pèsent.
 DUREES = Path(".github") / "durees_suite.tsv"
+
+#: La variable qui fait de la suite la garde des présomptions
+#: (``tests/conftest.py``) : ses tranches se pèsent à sa mesure.
+PRESOMPTIONS_DECALEES = "PRESOMPTIONS_DECALEES"
 
 #: Ce que pèse, en secondes, un fichier que la dernière mesure ne connaît pas.
 DUREE_INCONNUE = 1.0
@@ -62,16 +67,20 @@ def lire_tranche(choix: str) -> tuple[int, int]:
     return rang, nombre
 
 
-def lire_durees(texte: str) -> dict[str, tuple[float, float]]:
+def lire_durees(texte: str, garde: bool = False) -> dict[str, tuple[float, float]]:
     """Le tableau des durées : un fichier, ses secondes sans mémoire des calculs
     et ses secondes avec, séparés d'une tabulation ; une seule mesure vaut pour
     les deux ; une ligne vide, de commentaire (``#``) ou de test long
-    (:func:`lire_longs`) ne compte pas."""
+    (:func:`lire_longs`) ne compte pas. Pour la ``garde`` des présomptions, qui
+    n'a jamais de mémoire, la troisième mesure, la sienne, si elle y est."""
     durees = {}
     for ligne in texte.splitlines():
         if ligne.strip() and not ligne.startswith("#") and "::" not in ligne:
-            fichier, sans, *avec = ligne.split("\t")
-            durees[fichier] = (float(sans), float(avec[0] if avec else sans))
+            fichier, *mesures = ligne.split("\t")
+            sans, avec, *sienne = mesures if mesures[1:] else mesures * 2
+            if garde and sienne:
+                sans = avec = sienne[0]
+            durees[fichier] = (float(sans), float(avec))
     return durees
 
 
@@ -115,7 +124,8 @@ def pytest_collection_modifyitems(config, items):
         return
     rang, nombre = lire_tranche(choix)
     tableau = Path(config.rootpath) / DUREES
-    durees = lire_durees(tableau.read_text(encoding="utf-8")) if tableau.is_file() else {}
+    garde = bool(os.environ.get(PRESOMPTIONS_DECALEES))
+    durees = lire_durees(tableau.read_text(encoding="utf-8"), garde) if tableau.is_file() else {}
     fichier = {item: item.nodeid.split("::")[0] for item in items}
     partage = repartir(sorted(set(fichier.values())), durees, nombre)
     gardes = [item for item in items if partage[fichier[item]] == rang]
