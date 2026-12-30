@@ -56,11 +56,10 @@ page, garantie vieillesse à part.
   n'ont donc pas de niveau qui se lise, seulement des variations, les seules
   que l'effet regarde. L'intensité du travail et l'allongement des carrières
   au-delà de 64 ans, que l'AWG sépare, sont nuls par construction.
-* Dans la projection, le PIB croît comme la masse salariale — « partage de la
-  valeur ajoutée stable » (``hypotheses_projection.yaml``) — : le PIB par
-  emploi y suit le salaire moyen, et la prestation du système actuel y suit la
-  pension moyenne relative du modèle (:meth:`~.cout.Avenir.decomposition`),
-  réversion comprise.
+* En projection, le PIB par emploi suit les taux de croissance en volume
+  du COR corrigés de la croissance moyenne de l'emploi de chaque période.
+  La prestation rapporte la pension moyenne au PIB par emploi et peut donc
+  évoluer différemment de la pension rapportée au salaire moyen.
 
 LA COUVERTURE PARTAGÉE PAR ÂGE (:func:`retraites_par_age`,
 :func:`partager_couverture`). Les retraités de 65 ans et plus et les plus
@@ -848,12 +847,12 @@ def grille_ponderee(parametres) -> tuple[list, object, Callable[[int], dict[str,
     )
     variante = variante_du_scenario(parametres.scenario_projection,
                                     racine / "reference" / "macro")
+    tetes = module._tetes_par_poids(pensionnes, population)
     poids = module._poids_par_groupe(
-        module._ponderation(simulateur, "effectifs", grille,
-                            tetes=module._tetes_par_poids(pensionnes, population)),
+        module._ponderation(simulateur, "effectifs", grille, tetes=tetes),
         pensionnes, population,
         revalorisation, ComptesRetraite(racine, variante=variante).decomposition,
-        DepensesRetraite(racine))
+        DepensesRetraite(racine), simulateur.effectifs, tetes)
     return pensionnes, population, poids
 
 

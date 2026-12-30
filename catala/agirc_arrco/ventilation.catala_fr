@@ -1,0 +1,70 @@
+# La dépense des deux complémentaires des salariés
+
+> Module Ventilation
+
+De 2018 à 2024, les comptes de la protection sociale (CPS) de la DREES
+donnent la dépense de chaque caisse en euros courants. Le classeur par
+régime du COR de juin 2024 donne les charges en euros constants de 2023.
+Pour chaque caisse, seule la croissance des charges depuis 2024 intervient
+dans la projection. Tous les montants de ces deux séries sont ici convertis
+en milliers d'euros.
+
+```catala-metadata
+déclaration structure Depenses:
+  donnée agirc_arrco contenu entier
+  donnée ircantec contenu entier
+
+déclaration structure Pont:
+  donnée depense_milliers contenu entier
+  donnée retraites contenu entier
+  donnée mensuel_centimes contenu entier
+  donnée reversions_milliers contenu entier
+
+déclaration champ d'application Ventilation:
+  entrée observations contenu liste de Depenses
+  entrée cps_reference contenu Depenses
+  entrée cor_reference contenu Depenses
+  entrée projections contenu liste de Depenses
+  entrée ponts_reference contenu liste de Pont
+  résultat parts_observees contenu liste de décimal
+  résultat parts_projetees contenu liste de décimal
+  résultat autres_ecarts_centimes contenu liste de entier
+```
+
+## La part de l'Agirc-Arrco
+
+Pour la projection, on multiplie chacun des deux montants des CPS de 2024
+par le rapport des charges de l'année à celles de 2024 dans la même caisse.
+La part de l'Ircantec est le complément à un. On reprend 2024 des deux côtés
+pour vérifier le raccord exact.
+
+```catala
+champ d'application Ventilation:
+  assertion cps_reference.agirc_arrco > 0
+  assertion cps_reference.ircantec > 0
+  assertion cor_reference.agirc_arrco > 0
+  assertion cor_reference.ircantec > 0
+  définition parts_observees égal à
+    transforme chaque c parmi observations en
+      c.agirc_arrco / (c.agirc_arrco + c.ircantec)
+  définition parts_projetees égal à
+    transforme chaque p parmi projections en
+      soit a égal à (cps_reference.agirc_arrco * p.agirc_arrco) / cor_reference.agirc_arrco dans
+      soit i égal à (cps_reference.ircantec * p.ircantec) / cor_reference.ircantec dans
+      a / (a + i)
+```
+
+## Le rapprochement des sources de 2024
+
+Pour chaque caisse, on retire de la dépense des CPS les droits directs
+de décembre annualisés et les réversions de l'enquête de la DREES. Le
+reste signé mesure notamment les différences de champ et de date. Il
+ne s'ajoute à la pension d'aucun retraité.
+
+```catala
+champ d'application Ventilation:
+  définition autres_ecarts_centimes égal à
+    transforme chaque b parmi ponts_reference en
+      (b.depense_milliers - b.reversions_milliers) * 100000
+        - 12 * b.retraites * b.mensuel_centimes
+```

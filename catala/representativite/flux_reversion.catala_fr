@@ -1,0 +1,89 @@
+# Suivre les bénéficiaires de réversion et leurs pensions par tranche d’âge
+
+> Module Flux_reversion
+
+Un poste couvre un régime ou l’ensemble des personnes, tous régimes
+confondus. Chaque tranche porte ses décès à l’âge de début d’année.
+Seuls les survivants peuvent rejoindre la tranche d’âge suivante.
+Les premières attributions rejoignent leur tranche à l’âge atteint.
+Les montants sont des rentes annualisées en millions d’euros constants.
+L’année de base est 2020 pour le contrôle rétrospectif et 2024 pour la projection.
+
+```catala-metadata
+déclaration structure Flux:
+  donnée stock_debut contenu décimal
+  donnée sorties contenu décimal
+  donnée age_entrant contenu décimal
+  donnée age_sortant contenu décimal
+  donnée entrees contenu décimal
+  donnée masse_debut_meur contenu décimal
+  donnée masse_sorties_meur contenu décimal
+  donnée masse_age_entrant_meur contenu décimal
+  donnée masse_age_sortant_meur contenu décimal
+  donnée masse_entrees_meur contenu décimal
+
+déclaration structure Poste:
+  donnée ages contenu liste de Flux
+
+déclaration structure Cloture:
+  donnée stock_fin contenu décimal
+  donnée masse_fin_meur contenu décimal
+
+déclaration structure Bilan:
+  donnée stock_debut contenu décimal
+  donnée survivants contenu décimal
+  donnée entrees contenu décimal
+  donnée stock_fin contenu décimal
+  donnée masse_debut_meur contenu décimal
+  donnée masse_survivante_meur contenu décimal
+  donnée masse_entrees_meur contenu décimal
+  donnée masse_fin_meur contenu décimal
+  donnée reversion_meur contenu décimal
+
+déclaration champ d'application FluxReversion:
+  entrée postes contenu liste de Poste
+  résultat clotures contenu liste de liste de Cloture
+  résultat bilans contenu liste de Bilan
+```
+
+Le bilan annuel du poste doit retrouver la somme des clôtures par âge.
+Les transferts entre tranches ne changent ni l’effectif ni la masse du
+poste. Le service de l’année est la moyenne des deux stocks de rentes.
+
+```catala
+champ d'application FluxReversion:
+  définition clotures égal à
+    transforme chaque p parmi postes en
+      transforme chaque f parmi p.ages en
+        Cloture {
+          -- stock_fin: f.stock_debut - f.sorties - f.age_sortant + f.age_entrant + f.entrees
+          -- masse_fin_meur: f.masse_debut_meur - f.masse_sorties_meur - f.masse_age_sortant_meur
+                             + f.masse_age_entrant_meur + f.masse_entrees_meur
+        }
+  définition bilans égal à
+    transforme chaque p parmi postes en
+      soit debut égal à
+        combine tout f parmi p.ages dans n initialement 0,0 avec n + f.stock_debut dans
+      soit survivants égal à
+        combine tout f parmi p.ages dans n initialement 0,0 avec n + f.stock_debut - f.sorties dans
+      soit entrees égal à
+        combine tout f parmi p.ages dans n initialement 0,0 avec n + f.entrees dans
+      soit masse égal à
+        combine tout f parmi p.ages dans m initialement 0,0 avec m + f.masse_debut_meur dans
+      soit conservee égal à
+        combine tout f parmi p.ages dans m initialement 0,0
+          avec m + f.masse_debut_meur - f.masse_sorties_meur dans
+      soit nouvelles égal à
+        combine tout f parmi p.ages dans m initialement 0,0 avec m + f.masse_entrees_meur dans
+      Bilan {
+        -- stock_debut: debut
+        -- survivants: survivants
+        -- entrees: entrees
+        -- stock_fin: survivants + entrees
+        -- masse_debut_meur: masse
+        -- masse_survivante_meur: conservee
+        -- masse_entrees_meur: nouvelles
+        -- masse_fin_meur: conservee + nouvelles
+        -- reversion_meur: (masse + conservee + nouvelles) / 2,0
+      }
+```

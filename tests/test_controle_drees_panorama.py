@@ -297,6 +297,7 @@ def stock(simulateur) -> dict:
     return {
         "pensionnes": pensionnes,
         "poids": memoire.cout(parametres).poids,
+        "effectifs": simulateur.effectifs,
         "revalorisation": cout.RevalorisationServie(
             simulateur.pour_la_projection(),
             min(p.annee_liquidation for p in pensionnes) - cout._DEMI_TRANCHE, cout.HORIZON),
@@ -316,9 +317,12 @@ def _servie_par_regime(stock: dict, annee: int, garder=lambda cas: True,
     from retraite_notionnelle import cout
 
     poids = {cas.code: stock["poids"].get(cas.code, 0.0) for cas in GRILLE_DU_COUT if garder(cas)}
-    masses, tetes = cout._masses_regimes(stock["pensionnes"], stock["population"], annee, poids,
-                                         stock["revalorisation"],
-                                         poids_alignement=stock["poids"])
+    # La fixture garde les poids de 2024. Seule la grille entière de cette
+    # année peut être ventilée selon les effectifs nationaux de la page.
+    nationale = annee == 2024 and len(poids) == len(GRILLE_DU_COUT)
+    masses, tetes = cout._masses_regimes(
+        stock["pensionnes"], stock["population"], annee, poids, stock["revalorisation"],
+        poids_alignement=stock["poids"], effectifs=stock["effectifs"] if nationale else None)
     if regimes is not None:
         masses = {"reunis": sum(masses.get(r, 0.0) for r in regimes)}
         tetes = {"reunis": sum(tetes.get(r, 0.0) for r in regimes)}
@@ -363,11 +367,11 @@ def _moyenne_de_la_grille(stock: dict, annee: int) -> float:
 #: (``docs/feuille_de_route/178/2026-11-05-etape-5-fiches-5-et-8.md``).
 TABLEAU_2_DE_LA_FICHE_5 = {
     "regime_general": (("regime_general",), +1),
-    "agirc_arrco": (("agirc_arrco",), +1),
+    "agirc_arrco": (("agirc_arrco",), 0),
     "msa_non_salaries_base": (("msa_non_salaries",), +1),
     "msa_non_salaries_complementaire": (("msa_rco",), +1),
     "fpe_civils": (("fonction_publique_etat",), 0),
-    "ircantec": (("ircantec",), +1),
+    "ircantec": (("ircantec",), 0),
     "cnracl": (("cnracl",), -1),
     "regimes_speciaux": (("sncf", "ieg"), +1),
 }
@@ -380,8 +384,9 @@ def test_la_grille_sert_trop_a_chaque_regime_sauf_aux_fonctionnaires(stock, temo
     général, 542 à l'Agirc-Arrco, 1 647 tous régimes —, son évolution en euros
     constants depuis 2023, 2020 et 2014, et l'écart entre femmes et hommes.
 
-    ÉCART DÉCLARÉ. La grille sert à chaque régime de 22 à 78 % de plus, sauf à
-    la complémentaire agricole (+1 %), à l'État civil (+1 %) et à la CNRACL
+    ÉCART DÉCLARÉ. La grille sert de 20 à 78 % de plus, sauf à l'Ircantec
+    et à l'Agirc-Arrco (calées sur l'enquête de 2024), à la complémentaire
+    agricole (+1 %), à l'État civil (+1 %) et à la CNRACL
     (−7 %, et −21 % jusqu'au 27 décembre 2026 :
     ``test_la_pension_de_la_cnracl_suit_celle_de_chaque_annee``) ; tous régimes, 18 % de plus. Elle compte
     des têtes de caisse à carrière complète, quand le régime moyenne aussi les
@@ -397,17 +402,24 @@ def test_la_grille_sert_trop_a_chaque_regime_sauf_aux_fonctionnaires(stock, temo
     compte de complémentaire, la source ne le dit pas : la publiée passe la
     base de la grille et reste sous sa base et sa complémentaire.
 
-    Les chiffres de l'écart sont ceux du 27 décembre 2026. La pension de
+    Les écarts datent du 27 décembre 2026, sauf pour les complémentaires
+    des salariés, mises à jour le 29 décembre. La pension de
     l'État civil était de 5 % trop basse tant que son traitement, avant 2019,
     se tenait à la valeur de 2019 ; suivi chaque année depuis 2000 (action
     197), il rend la publiée. Les valeurs attendues sont les cellules du
-    classeur : le test asserte la pension de l'État civil à 3 % près, le sens
+    classeur : le test asserte les pensions de l'État et des deux complémentaires
+    des salariés à 3 % près, le sens
     de chaque autre écart, et que l'évolution de la grille, de même sens que
     la publiée, s'en écarte de moins que celle-ci."""
     publie = temoin["valeurs"]["05_tableau_2"]
     civils = _servie_par_regime(
         stock, 2024, lambda cas: cas.caisses == ("fonction_publique_etat_civile",))
     servie = _servie_par_regime(stock, 2024)
+    # L'Ircantec est réglée sur la valeur non arrondie de 2024 (149,50 €).
+    # Le panorama donne 149 €. Les années intermédiaires sont contrôlées
+    # séparément dans test_pension_ircantec.py.
+    assert servie["ircantec"] == pytest.approx(149.50, abs=0.005)
+    assert servie["agirc_arrco"] == pytest.approx(542.20, abs=0.005)
     for ligne, (regimes, sens) in TABLEAU_2_DE_LA_FICHE_5.items():
         if ligne == "fpe_civils":
             pension = civils[regimes[0]]
@@ -1984,8 +1996,15 @@ def test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l
         # services de leurs agents entrés avant 2009 (action 193) : leurs pensions du
         # système actuel montent, et la garantie de 37 562 à 37 686 ; avant : 6 639,14
         # et 30 922,45 au 15, 6 645,40 et 30 839,03 au 1er.
-        15: ((6_588, 6_688), (31_019, 31_079)),   # mesuré : 6 637,25 et 31 048,69
-        1: ((6_594, 6_694), (30_937, 30_997)),    # mesuré : 6 643,51 et 30 967,28
+        # Remesuré le 29 décembre 2026 avec la carrière mixte des indépendants
+        # dans le coût (action 197). Au 15, la garantie passe de 37 686 à
+        # 37 740. Avant, 6 637,25 et 31 048,69 au 15, 6 643,51 et 30 967,28
+        # au 1er. Les deux jeux sont mesurés à marge inchangée.
+        # Le calage des bénéficiaires du RCI, le même jour, garde les
+        # minima et ramène la garantie à 37 591 au 15 et 37 495 au 1er.
+        # Nets précédents à marge identique, 31 108,91 et 31 006,51.
+        15: ((6_581, 6_681), (30_931, 30_991)),   # mesuré : 6 630,87 et 30 960,57
+        1: ((6_587, 6_687), (30_828, 30_888)),    # mesuré : 6 637,18 et 30 858,29
     }[jour]
     assert bas_minima < minima < haut_minima
     assert bas_net < en_courants - minima < haut_net

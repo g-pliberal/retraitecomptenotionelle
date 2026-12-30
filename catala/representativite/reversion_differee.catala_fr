@@ -1,0 +1,124 @@
+# Contrôler les entrées en réversion des conjoints et des ex-conjoints
+
+> Module Reversion_differee
+
+Seuls les droits en attente à l’ouverture de l’exercice subissent les décès
+et les liquidations différées de l’année. Les nouveaux droits différés sont
+déjà nets des décès de l’année de mise en attente. Seules les liquidations
+entrent dans la masse des pensions servies.
+
+```catala-metadata
+déclaration structure Mariages:
+  donnée droit_eur contenu décimal
+  donnée duree_conjoint contenu décimal
+  donnée duree_ex contenu décimal
+
+déclaration structure Partage:
+  donnée conjoint_eur contenu décimal
+  donnée ex_eur contenu décimal
+
+déclaration structure Flux:
+  donnée immediates_conjoints contenu décimal
+  donnée immediates_ex contenu décimal
+  donnée differees_conjoints contenu décimal
+  donnée differees_ex contenu décimal
+  donnée attente_debut contenu décimal
+  donnée mises_en_attente contenu décimal
+  donnée deces_attente contenu décimal
+  donnée pension_conjoints_eur contenu décimal
+  donnée pension_ex_eur contenu décimal
+
+déclaration structure Bilan:
+  donnée attente_fin contenu décimal
+  donnée entrees contenu décimal
+  donnée masse_conjoints_meur contenu décimal
+  donnée masse_ex_meur contenu décimal
+  donnée masse_entrees_meur contenu décimal
+  donnée pension_entree_eur contenu décimal
+
+déclaration structure Compte:
+  donnée service contenu décimal
+  donnée service_2024 contenu décimal
+  donnée prix contenu décimal
+  donnée pib_meur contenu décimal
+  donnée part_2024 contenu décimal
+  donnée ancrage_precedent_meur contenu décimal
+  donnée part_precedente contenu décimal
+  donnée ancrage_meur contenu décimal
+  donnée part_reversion contenu décimal
+  donnée cor_pct_pib contenu décimal
+
+déclaration structure Comparaison:
+  donnée ancien_pct_pib contenu décimal
+  donnée modele_pct_pib contenu décimal
+  donnée ecart_avant_pt contenu décimal
+  donnée ecart_apres_pt contenu décimal
+  donnée effet_pt contenu décimal
+
+déclaration champ d'application Differe:
+  entrée mariages contenu liste de Mariages
+  entrée flux contenu liste de Flux
+  entrée comptes contenu liste de Compte
+  résultat partages contenu liste de Partage
+  résultat bilans contenu liste de Bilan
+  résultat comparaisons contenu liste de Comparaison
+```
+
+Dans les cas de contrôle, on partage le droit selon les durées des mariages.
+Une durée nulle signifie que la catégorie ne compte aucun ayant droit.
+Un ex-conjoint unique reçoit alors la totalité. Pour les agrégats annuels,
+les pensions moyennes de chaque groupe tiennent déjà compte du partage.
+On calcule d’abord la masse de chaque groupe en euros annuels, puis la
+pension moyenne de l’ensemble des entrants, pondérée par leurs effectifs.
+
+```catala
+champ d'application Differe:
+  définition partages égal à
+    transforme chaque m parmi mariages en
+      soit duree_totale égal à m.duree_conjoint + m.duree_ex dans
+      Partage {
+        -- conjoint_eur: m.droit_eur * m.duree_conjoint / duree_totale
+        -- ex_eur: m.droit_eur * m.duree_ex / duree_totale
+      }
+  définition bilans égal à
+    transforme chaque f parmi flux en
+      soit restants égal à
+        f.attente_debut - f.deces_attente - f.differees_conjoints - f.differees_ex
+      dans
+      soit conjoints égal à f.immediates_conjoints + f.differees_conjoints dans
+      soit anciens égal à f.immediates_ex + f.differees_ex dans
+      soit nombre_total égal à conjoints + anciens dans
+      soit droits_conjoints égal à conjoints * f.pension_conjoints_eur dans
+      soit droits_ex égal à anciens * f.pension_ex_eur dans
+      soit droits égal à droits_conjoints + droits_ex dans
+      Bilan {
+        -- attente_fin: restants + f.mises_en_attente
+        -- entrees: nombre_total
+        -- masse_conjoints_meur: droits_conjoints / 1000000,0
+        -- masse_ex_meur: droits_ex / 1000000,0
+        -- masse_entrees_meur: droits / 1000000,0
+        -- pension_entree_eur: si nombre_total = 0,0 alors 0,0 sinon droits / nombre_total
+      }
+```
+
+Les deux calculs ont les mêmes droits directs. Chacun a sa propre part
+de droits dérivés et son propre raccord du minimum vieillesse en 2025.
+La division par la fraction des droits directs restitue le ratio total.
+
+```catala
+champ d'application Differe:
+  définition comparaisons égal à
+    transforme chaque c parmi comptes en
+      soit direct égal à
+        100,0 * (1,0 - c.part_2024) * c.service / c.service_2024 * c.prix / c.pib_meur
+      dans
+      soit avant égal à direct * c.ancrage_precedent_meur / (1,0 - c.part_precedente) dans
+      soit apres égal à direct * c.ancrage_meur / (1,0 - c.part_reversion) dans
+      Comparaison {
+        -- ancien_pct_pib: avant
+        -- modele_pct_pib: apres
+        -- ecart_avant_pt: avant - c.cor_pct_pib
+        -- ecart_apres_pt: apres - c.cor_pct_pib
+        -- effet_pt: apres - avant
+      }
+```

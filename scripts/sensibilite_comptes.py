@@ -11,11 +11,10 @@ recettes. » La phrase contient trois affirmations, et le tableau ci-dessous
 les départage une par une.
 
 1. **Plus de croissance ne donne pas plus de recettes en part de PIB, et c'est
-   correct.** L'assiette et le PIB montent du même pas —
-   ``hypotheses_projection.yaml`` s'interdit explicitement de déformer le
-   partage de la valeur ajoutée —, si bien qu'une recette proportionnelle à
-   l'assiette garde sa part. En euros elle monte ; en part de PIB, non. Tout le
-   bilan étant en part de PIB, l'immobilité est la bonne réponse. Le COR trouve
+   correct.** Entre variantes de productivité, l'assiette et le PIB varient dans
+   les mêmes proportions. Le facteur de calage du PIB de chaque période est
+   commun à toutes les variantes. Une recette proportionnelle à l'assiette
+   garde donc la même part de PIB d'une variante à l'autre. Le COR trouve
    même un recul de 0,10 point en 2070, parce que sous sa convention EPR
    l'État verse ce qu'il faut pour équilibrer les régimes de fonctionnaires, et
    qu'il leur faut moins.

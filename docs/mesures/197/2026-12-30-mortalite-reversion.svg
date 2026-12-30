@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="910" viewBox="0 0 1160 910" role="img" aria-labelledby="titre texte">
+<title id="titre">Réversions des 90 ans et plus</title>
+<desc id="texte">Le nombre de bénéficiaires prévu pour 2024 passe de 887 567 à 792 706 face à 704 275 selon la DREES. La correction augmente les sorties en 2025 et rapproche la dépense totale du COR de 0,021 point de PIB en 2070.</desc>
+<rect width="1160" height="910" rx="14" fill="#fcfbf7"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36.0" y="48.0" text-anchor="start" font-size="29" font-weight="700" fill="#173751">Réversion des 90 ans et plus</text>
+<text x="36.0" y="84.0" text-anchor="start" font-size="19" font-weight="400" fill="#415972">La correction réduit de 52 % l’excès estimé fin 2024. Il reste environ 88 400 bénéficiaires de trop.</text>
+<path d="M36.0 110.0 L1124.0 110.0" stroke="#d4dde2" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="36.0" y="150.0" text-anchor="start" font-size="22" font-weight="700" fill="#173751">Prévision à partir de fin 2020</text>
+<text x="36.0" y="182.0" text-anchor="start" font-size="16" font-weight="400" fill="#415972">Bénéficiaires de 90 ans et plus fin 2024</text>
+<text x="611.0" y="150.0" text-anchor="start" font-size="22" font-weight="700" fill="#173751">Projection à partir de fin 2024</text>
+<text x="611.0" y="182.0" text-anchor="start" font-size="16" font-weight="400" fill="#415972">Sorties annuelles des 90 ans et plus, en milliers</text>
+<path d="M573.0 136.0 L573.0 509.0" stroke="#d4dde2" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="36.0" y="225.0" text-anchor="start" font-size="16" font-weight="700" fill="#a24819">Avant correction</text>
+<rect x="36" y="237" width="389.54" height="15" rx="3" fill="#a24819"/>
+<text x="437.5" y="250.0" text-anchor="start" font-size="16" font-weight="700" fill="#a24819">887 567</text>
+<text x="36.0" y="294.0" text-anchor="start" font-size="16" font-weight="400" fill="#415972">Avec la seule correction de mortalité et d’âge¹</text>
+<rect x="36" y="306" width="382.56" height="15" rx="3" fill="#415972"/>
+<text x="430.6" y="319.0" text-anchor="start" font-size="16" font-weight="700" fill="#415972">871 644</text>
+<text x="36.0" y="363.0" text-anchor="start" font-size="16" font-weight="700" fill="#05736b">Avec les ex-conjoints dans le stock initial</text>
+<rect x="36" y="375" width="347.91" height="15" rx="3" fill="#05736b"/>
+<text x="395.9" y="388.0" text-anchor="start" font-size="16" font-weight="700" fill="#05736b">792 706</text>
+<text x="36.0" y="432.0" text-anchor="start" font-size="16" font-weight="700" fill="#173751">DREES, pyramide reconstituée</text>
+<rect x="36" y="444" width="309.10" height="15" rx="3" fill="#173751"/>
+<text x="357.1" y="457.0" text-anchor="start" font-size="16" font-weight="700" fill="#173751">704 275</text>
+<text x="36.0" y="504.0" text-anchor="start" font-size="14" font-weight="400" fill="#415972">¹ Y compris le détail des générations à partir de 90 ans.</text>
+<path d="M670.0 438.0 L1095.0 438.0" stroke="#d4dde2" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="656.0" y="443.0" text-anchor="end" font-size="15" font-weight="400" fill="#415972">90</text>
+<path d="M670.0 394.0 L1095.0 394.0" stroke="#d4dde2" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="656.0" y="399.0" text-anchor="end" font-size="15" font-weight="400" fill="#415972">100</text>
+<path d="M670.0 350.0 L1095.0 350.0" stroke="#d4dde2" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="656.0" y="355.0" text-anchor="end" font-size="15" font-weight="400" fill="#415972">110</text>
+<path d="M670.0 306.0 L1095.0 306.0" stroke="#d4dde2" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="656.0" y="311.0" text-anchor="end" font-size="15" font-weight="400" fill="#415972">120</text>
+<path d="M670.0 262.0 L1095.0 262.0" stroke="#d4dde2" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="656.0" y="267.0" text-anchor="end" font-size="15" font-weight="400" fill="#415972">130</text>
+<path d="M670.0 218.0 L1095.0 218.0" stroke="#d4dde2" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="656.0" y="223.0" text-anchor="end" font-size="15" font-weight="400" fill="#415972">140</text>
+<text x="670.0" y="468.0" text-anchor="middle" font-size="14" font-weight="400" fill="#415972">2025</text>
+<text x="755.0" y="468.0" text-anchor="middle" font-size="14" font-weight="400" fill="#415972">2026</text>
+<text x="840.0" y="468.0" text-anchor="middle" font-size="14" font-weight="400" fill="#415972">2027</text>
+<text x="925.0" y="468.0" text-anchor="middle" font-size="14" font-weight="400" fill="#415972">2028</text>
+<text x="1010.0" y="468.0" text-anchor="middle" font-size="14" font-weight="400" fill="#415972">2029</text>
+<text x="1095.0" y="468.0" text-anchor="middle" font-size="14" font-weight="400" fill="#415972">2030</text>
+<polyline points="670.0,419.5 755.0,248.5 840.0,240.5 925.0,233.2 1010.0,226.5 1095.0,219.6" fill="none" stroke="#a24819" stroke-width="3"/>
+<circle cx="670.0" cy="419.5" r="5" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="755.0" cy="248.5" r="5" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="840.0" cy="240.5" r="5" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="925.0" cy="233.2" r="5" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="1010.0" cy="226.5" r="5" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="1095.0" cy="219.6" r="5" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="683.0" y="428.5" text-anchor="start" font-size="16" font-weight="700" fill="#a24819">94,2</text>
+<circle cx="752.0" cy="498.0" r="6" fill="#a24819" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="766.0" y="503.0" text-anchor="start" font-size="16" font-weight="700" fill="#a24819">Avant</text>
+<polyline points="670.0,290.4 755.0,267.7 840.0,250.7 925.0,237.0 1010.0,226.0 1095.0,216.6" fill="none" stroke="#05736b" stroke-width="3"/>
+<circle cx="670.0" cy="290.4" r="5" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="755.0" cy="267.7" r="5" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="840.0" cy="250.7" r="5" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="925.0" cy="237.0" r="5" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="1010.0" cy="226.0" r="5" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<circle cx="1095.0" cy="216.6" r="5" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="658.0" y="282.4" text-anchor="end" font-size="16" font-weight="700" fill="#05736b">123,6</text>
+<circle cx="918.0" cy="498.0" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="932.0" y="503.0" text-anchor="start" font-size="16" font-weight="700" fill="#05736b">Après</text>
+<path d="M36.0 535.0 L1124.0 535.0" stroke="#d4dde2" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="36.0" y="578.0" text-anchor="start" font-size="22" font-weight="700" fill="#173751">Effet sur l’écart de dépense totale au COR</text>
+<text x="36.0" y="610.0" text-anchor="start" font-size="17" font-weight="400" fill="#415972">Écart signé après correction moins écart signé avant correction, en points de PIB</text>
+<path d="M120.0 641.0 L1065.0 641.0" stroke="#415972" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="100.0" y="646.0" text-anchor="end" font-size="15" font-weight="400" fill="#415972">0</text>
+<path d="M120.0 682.0 L1065.0 682.0" stroke="#d4dde2" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="100.0" y="687.0" text-anchor="end" font-size="15" font-weight="400" fill="#415972">−0,005</text>
+<path d="M120.0 723.0 L1065.0 723.0" stroke="#d4dde2" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="100.0" y="728.0" text-anchor="end" font-size="15" font-weight="400" fill="#415972">−0,010</text>
+<path d="M120.0 764.0 L1065.0 764.0" stroke="#d4dde2" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="100.0" y="769.0" text-anchor="end" font-size="15" font-weight="400" fill="#415972">−0,015</text>
+<path d="M120.0 805.0 L1065.0 805.0" stroke="#d4dde2" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="100.0" y="810.0" text-anchor="end" font-size="15" font-weight="400" fill="#415972">−0,020</text>
+<text x="120.0" y="855.0" text-anchor="middle" font-size="15" font-weight="400" fill="#415972">2025</text>
+<text x="225.0" y="855.0" text-anchor="middle" font-size="15" font-weight="400" fill="#415972">2030</text>
+<text x="393.0" y="855.0" text-anchor="middle" font-size="15" font-weight="400" fill="#415972">2038</text>
+<text x="540.0" y="855.0" text-anchor="middle" font-size="15" font-weight="400" fill="#415972">2045</text>
+<text x="645.0" y="855.0" text-anchor="middle" font-size="15" font-weight="400" fill="#415972">2050</text>
+<text x="855.0" y="855.0" text-anchor="middle" font-size="15" font-weight="400" fill="#415972">2060</text>
+<text x="1065.0" y="855.0" text-anchor="middle" font-size="15" font-weight="400" fill="#415972">2070</text>
+<polyline points="120.0,681.3 141.0,719.4 162.0,716.4 183.0,716.5 204.0,719.0 225.0,722.7 246.0,726.8 267.0,730.7 288.0,734.3 309.0,737.5 330.0,740.2 351.0,742.8 372.0,745.5 393.0,748.5 414.0,751.8 435.0,755.7 456.0,760.0 477.0,764.6 498.0,769.4 519.0,774.2 540.0,778.8 561.0,783.0 582.0,786.7 603.0,789.8 624.0,792.3 645.0,794.4 666.0,796.0 687.0,797.3 708.0,798.3 729.0,799.1 750.0,799.9 771.0,800.7 792.0,801.5 813.0,802.4 834.0,803.3 855.0,804.4 876.0,805.4 897.0,806.5 918.0,807.6 939.0,808.8 960.0,810.0 981.0,811.2 1002.0,812.3 1023.0,813.3 1044.0,814.2 1065.0,814.8" fill="none" stroke="#05736b" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="120.0" cy="681.3" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="125.0" y="666.3" text-anchor="start" font-size="16" font-weight="700" fill="#05736b">−0,0049</text>
+<circle cx="393.0" cy="748.5" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="398.0" y="733.5" text-anchor="middle" font-size="16" font-weight="700" fill="#05736b">−0,0131</text>
+<circle cx="1065.0" cy="814.8" r="6" fill="#05736b" stroke="#fcfbf7" stroke-width="1.5"/>
+<text x="1070.0" y="799.8" text-anchor="middle" font-size="16" font-weight="700" fill="#05736b">−0,0212</text>
+<text x="36.0" y="891.0" text-anchor="start" font-size="14" font-weight="400" fill="#415972">Sources  •  INSEE, Eurostat, Panorama DREES 2026 et COR de juin 2026. Les sorties par âge sont estimées.</text>
+</g></svg>

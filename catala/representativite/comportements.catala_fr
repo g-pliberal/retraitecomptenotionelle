@@ -1,0 +1,81 @@
+# Choix de la date de liquidation autour du taux plein
+
+> Module Comportements
+
+Chaque ligne partage les personnes d’un profil entre deux dates de première
+liquidation. Le moteur individuel fournit les dates et les pensions annuelles
+correspondantes. Pour chaque branche, un douzième des personnes naît chaque
+mois. La date d’effet est comptée en mois depuis janvier de l’an zéro, pour
+une naissance de référence en janvier.
+
+```catala-metadata
+déclaration structure Choix:
+  donnée annee contenu entier
+  donnée date_base contenu entier
+  donnée date_option contenu entier
+  donnée part contenu décimal
+  donnée pension_base contenu décimal
+  donnée pension_option contenu décimal
+
+déclaration structure Branche:
+  donnée stock contenu décimal
+  donnée flux contenu décimal
+  donnée mois_servis contenu décimal
+
+déclaration structure Mesure:
+  donnée date_moyenne contenu décimal
+  donnée stock contenu décimal
+  donnée flux contenu décimal
+  donnée mois_servis contenu décimal
+  donnée droits_annuels contenu décimal
+  donnée versements contenu décimal
+
+déclaration champ d'application Comportements:
+  entrée choix contenu liste de Choix
+  résultat mesures contenu liste de Mesure
+```
+
+Le stock compte les personnes parties au 31 décembre. Le flux ne compte
+que celles dont la première ouverture tombe dans l’exercice. La première
+mensualité est due le mois de l’ouverture.
+
+```catala
+déclaration calendrier contenu Branche
+  dépend de annee contenu entier, ouverture contenu entier
+  égal à
+    soit janvier égal à 12 * annee dans
+    soit suivant égal à janvier + 12 dans
+    soit dates égal à
+      transforme chaque decalage parmi [0; 1; 2; 3; 4; 5; 6; 7; 8; 9; 10; 11]
+        en ouverture + decalage
+    dans
+    Branche {
+      -- stock: (nombre de (liste de d parmi dates tel que d < suivant)) / 12
+      -- flux: (nombre de (liste de d parmi dates tel que janvier <= d et d < suivant)) / 12
+      -- mois_servis:
+        (combine tout d parmi dates dans cumul initialement 0
+           avec cumul + (si d < janvier alors 12 sinon si d < suivant alors suivant - d sinon 0)) / 12
+    }
+```
+
+Le droit moyen à la liquidation porte sur la pension annuelle. Pour les
+versements de l’exercice, on applique les mensualités propres à chaque
+branche avant d’additionner les montants, hors revalorisations.
+
+```catala
+champ d'application Comportements:
+  définition mesures égal à
+    transforme chaque c parmi choix en
+      soit initial égal à calendrier de c.annee, c.date_base dans
+      soit variante égal à calendrier de c.annee, c.date_option dans
+      soit reste égal à 1,0 - c.part dans
+      Mesure {
+        -- date_moyenne: reste * (c.date_base / 1) + c.part * (c.date_option / 1)
+        -- stock: reste * initial.stock + c.part * variante.stock
+        -- flux: reste * initial.flux + c.part * variante.flux
+        -- mois_servis: reste * initial.mois_servis + c.part * variante.mois_servis
+        -- droits_annuels: reste * c.pension_base + c.part * c.pension_option
+        -- versements: (reste * initial.mois_servis * c.pension_base
+                        + c.part * variante.mois_servis * c.pension_option) / 12,0
+      }
+```

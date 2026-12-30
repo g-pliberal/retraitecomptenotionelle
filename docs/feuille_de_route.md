@@ -765,6 +765,12 @@ pour 16,6 sur la page. Depuis l'action 150, la page n'a plus de réglages :
 elle lit une référence que le Python fabrique d'avance, et la bascule n'est
 plus que celle de sa grille.
 
+Le [témoin du 30 décembre](feuille_de_route/197/2026-12-30-trajectoire-population.md)
+a révélé une divergence entre les deux modes d’agrégation sur les 19 profils.
+La [correction à population constante](feuille_de_route/197/2026-12-30-agregation-constante.md)
+rétablit l’égalité sur les six systèmes. Il reste à transmettre les
+coefficients de chaque génération pour mesurer l’effet de la grille élargie.
+
 **Ce qui est à faire**, après l'action 152, dont la population hérite les cas
 types :
 
@@ -8580,18 +8586,90 @@ F. le panel des simulateurs de caisses, une trentaine de cas saisis à la main
 
 ### 197. Le coût réglé sur chaque année, et non sur une seule — `en cours`
 
-**Reprise, au 27 décembre 2026.** Le calcul du coût ne s'appuie plus sur la seule
-année 2025. Chaque année, de 1990 à 2070, chaque groupe de régimes y pèse ce
-qu'il coûte cette année-là, et la pension d'un fonctionnaire y suit le
-traitement de l'année de son départ. La pension des agents hospitaliers et
-territoriaux, que le modèle servait un cinquième trop bas toutes les années, est
-corrigée : il en manque encore de 7 à 11 %. Reste à reprendre, un par un, les
-chiffres dont l'évolution est fausse. Commencer par la retraite complémentaire
-des indépendants, qui monte de moitié dans le modèle quand elle baisse en vrai.
-Lire `197/2026-12-26-chaque-annee-dans-le-modele.md`, qui donne la méthode et la
-liste de ce qui reste, puis
-`197/2026-12-27-la-pension-des-hospitaliers-et-territoriaux.md`, pour ce qu'une
-correction de ce genre déplace.
+**Reprise, au 30 décembre 2026.** La projection autonome cale les cotisants
+et le chômage puis calcule les réversions par âge et par régime. Elle réserve
+les dépenses futures du COR à la validation. Le contrôle de la mortalité
+ramène l’écart absolu moyen à 0,3388 point de PIB de 2025 à 2070. En 2024,
+il reste 88 431 bénéficiaires de trop à partir de 90 ans. Vérifier les
+sorties par sexe et la pyramide de départ en lisant la note
+`197/2026-12-30-mortalite-reversion.md`. Les six scénarios de la page Coût
+gardent leur calcul. Restent aussi à étudier les dépenses hors pensions,
+le cumul avec l’Agirc-Arrco et la complémentaire des exploitants agricoles.
+
+**Résultats des contrôles.** La grille pèse chaque groupe de régimes
+année par année de 1990 à 2070. La carrière mixte des indépendants corrige
+la hausse de leur complémentaire. Les effectifs du RCI et de l'Ircantec
+suivent la DREES, puis la croissance du COR. Les points moyens de
+l'Ircantec suivent les enquêtes de 2004 et de 2024, puis restent constants.
+Depuis 2018, la pension moyenne de l'Agirc-Arrco se calcule sur les
+droits directs, séparément de la dépense commune aux deux caisses.
+Cette dépense se partage selon leurs parts dans les comptes de la DREES,
+prolongées par la croissance des charges de chacune au COR.
+Lire `197/2026-12-29-la-complementaire-des-independants.md`,
+`197/2026-12-29-les-beneficiaires-du-rci.md`,
+`197/2026-12-29-les-beneficiaires-de-l-ircantec.md`,
+`197/2026-12-29-la-pension-moyenne-de-l-ircantec.md`,
+`197/2026-12-29-la-pension-moyenne-de-l-agirc-arrco.md` et
+`197/2026-12-29-la-ventilation-agirc-arrco-ircantec.md`. Le PIB réel de la
+projection suit maintenant les trois périodes du COR de juin 2026. Le
+[contrôle des parts de PIB](feuille_de_route/197/2026-12-29-le-pib-reel-et-les-parts-de-pib.md)
+distingue la trajectoire nationale des comptes par caisse de juin 2024.
+Le [rapprochement des dépenses](feuille_de_route/197/2026-12-29-le-perimetre-des-depenses.md)
+s'appuie sur les comptes de 2024. Le [décompte des mois de pension](feuille_de_route/197/2026-12-29-les-mois-de-pension.md)
+et l'estimation du minimum vieillesse rapprochent la grille du COR en
+2025. Le [suivi des générations](feuille_de_route/197/2026-12-29-les-generations-et-la-depense.md)
+réduit la surestimation de la croissance des dépenses en 2040 et en 2070.
+La [décomposition de l’écart](feuille_de_route/197/2026-12-29-le-pic-de-2038.md)
+mesure les contributions des effectifs et de la pension relative au pic de 2038.
+Le [contrôle des pensions à la liquidation](feuille_de_route/197/2026-12-29-les-pensions-a-la-liquidation.md)
+compare les 19 profils de 2035 à 2045. La dépense comparable suit désormais
+les montants de chaque génération et les dates d'effet propres à chaque caisse.
+Le [contrôle des durées et des interruptions](feuille_de_route/197/2026-12-29-les-durees-et-les-interruptions.md)
+mesure la durée de la grille avant de la rapprocher des durées du COR.
+Le [contrôle des salaires et des points](feuille_de_route/197/2026-12-29-les-salaires-et-les-points.md)
+reconstitue les salaires de référence et les droits des trois profils
+qui contribuent le plus au pic de 2038.
+Le [contrôle des poids et des générations](feuille_de_route/197/2026-12-29-les-poids-et-les-generations.md)
+sépare le renouvellement des retraités, la pondération annuelle et la
+survie relative. Il corrige les écarts de calage des pensions datées.
+Le [contrôle des premières liquidations](feuille_de_route/197/2026-12-29-les-premiers-departs.md)
+compare les générations au COR et les départs par âge à la DREES. La
+comparaison au mois répartit désormais les naissances sur toute l’année.
+Les profils au taux plein partent encore trop tôt en moyenne pour les
+générations du début des années 1970.
+Le [contrôle des choix autour du taux plein](feuille_de_route/197/2026-12-29-les-comportements.md)
+compare les carrières longues, les décotes et les surcotes aux données
+de la DREES. La correction réduit l’écart moyen absolu de dépense au COR
+de 3,77 % sur 2025–2070. L’âge de départ reste sous-estimé.
+L’[audit comparatif de TRAJECTOiRE](feuille_de_route/197/2026-12-30-audit-trajectoire.md)
+a repéré une différence d’agrégation à dossiers identiques.
+Le [calcul par lots](feuille_de_route/197/2026-12-30-agregation-constante.md)
+retrouve désormais les 46 années du calcul national.
+La [projection sur les actifs](feuille_de_route/197/2026-12-30-calage-activite.md)
+cale les cotisants et le chômage avant la liquidation et réserve les dépenses
+du COR après 2024 au contrôle. La [projection des réversions](feuille_de_route/197/2026-12-30-reversion-autonome.md)
+remplace la part figée en 2024 par la survie des pensions déjà servies
+et les nouveaux veuvages. L’écart moyen absolu des dépenses au COR passe
+de 0,7075 à 0,2167 point de PIB sur 2025–2070.
+Avec les [liquidations différées et les ex-conjoints](feuille_de_route/197/2026-12-30-reversion-differee.md),
+l’erreur moyenne sur les entrées de 2021 à 2024 baisse de 8,12 à 5,16 %.
+L’écart absolu moyen de la dépense totale remonte à 0,2689 point de PIB,
+tandis que la part de la réversion se rapproche de la série du COR.
+Le [suivi des entrées et sorties par âge et par régime](feuille_de_route/197/2026-12-30-reversion-regimes.md)
+ramène les erreurs nationales moyennes de 5,16 à 4,01 % sur les entrées
+et de 6,42 à 5,87 % sur les sorties. Les flux détaillés des 19 caisses
+sont estimés. L’écart absolu moyen de la dépense totale atteint 0,3541 point
+de PIB, en particulier parce que les droits précoces durent plus longtemps.
+Le [contrôle de la mortalité des bénéficiaires de réversion](feuille_de_route/197/2026-12-30-mortalite-reversion.md)
+ramène l’excédent prévu chez les 90 ans et plus de 183 292 à 88 431 fin
+2024. La répartition initiale des âges explique l’essentiel du changement.
+L’erreur relative moyenne sur les sorties nationales passe de 5,87 à 5,90 %.
+L’écart absolu moyen au COR redescend à 0,3388 point de PIB sur 2025–2070.
+Il reste à ventiler le solde de 2024 hors pensions et minimum et à vérifier
+le cumul avec l'Agirc-Arrco. Le prochain écart à
+étudier est celui de la complémentaire des exploitants agricoles, dont la
+hausse est sous-estimée. Les autres écarts sont dans
+`197/2026-12-26-chaque-annee-dans-le-modele.md`.
 
 **D'où elle vient.** Le 26 décembre 2026, le propriétaire : « j'ai l'impression
 qu'on s'accroche un peu trop aux données d'une année précise alors qu'il

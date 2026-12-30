@@ -466,6 +466,16 @@ class AvenirFige {
 
   cumulReprises() { return lire(this._brut, "cumul_reprises", "champ de l'avenir"); }
 
+  /** Dépense projetée de la grille estimée au champ du COR. */
+  partPibChampCor(annee) {
+    return lireAnnee(this._brut.parts_pib_champ_cor, annee, "part de PIB au champ du COR");
+  }
+
+  /** Indices de bénéficiaires et de pension relative de la grille au champ du COR. */
+  decompositionService(annee) {
+    return lireAnnee(this._brut.decomposition_service, annee, "décomposition des pensions servies");
+  }
+
   /** Par année, les têtes et la pension relatives à `depuis`, en `Map`. */
   decomposition(depuis) {
     const table = lireAnnee(this._brut.decompositions, depuis, "décomposition depuis");

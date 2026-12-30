@@ -1649,6 +1649,23 @@ def test_le_cumul_integral_ouvre_une_nouvelle_pension(simulateur):
     assert complementaire.montant == pytest.approx(complementaire.points * valeur)
 
 
+def test_la_seconde_pension_revalorise_chaque_salaire_au_millieme(simulateur):
+    """Les 36 mois de cumul d'août 2025 à juillet 2028 sont sous le plafond.
+
+    Le salaire de 2025 a déjà reçu le coefficient publié de 1,009 en 2026.
+    Avec une hausse annuelle de 1,75 %, il passe à 1,026 puis à 1,043.
+    Les autres salaires partent de 1, chacun en son année.
+    """
+    carriere = _carriere(simulateur, _emploi(65.5, 68.5, niveau=0.5))
+    droits = simulateur.echeancier(carriere).au_depart.droits_apres_depart
+    base = next(p for p in droits.pensions if p.regime == "regime_general")
+    assert base.date_effet == DateMois(2028, 8)
+    salaires = {ligne.annee: ligne.revenu for ligne in carriere.lignes_apres_depart}
+    attendu = (salaires[2025] * 1.043 + salaires[2026] * 1.034
+               + salaires[2027] * 1.017 + salaires[2028]) / 36
+    assert base.salaire_mensuel == pytest.approx(attendu, rel=1e-12)
+
+
 def test_la_seconde_retraite_agirc_arrco_attend_le_1er_janvier_2024(simulateur):
     """Un cumul achevé en 2023 : la nouvelle pension du régime général part au
     1er septembre 2023 au plus tôt, la seconde retraite de l'Agirc-Arrco au

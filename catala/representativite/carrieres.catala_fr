@@ -1,0 +1,62 @@
+# La durée validée moyenne de chaque génération
+
+> Module Carrieres
+
+La cible du COR et les durées des profils sont en trimestres tous régimes.
+Chaque profil apporte sa durée validée brute, y compris les majorations et
+les périodes assimilées. Une carrière peut dépasser la durée requise.
+
+```catala-metadata
+déclaration structure Carriere:
+  donnée poids contenu décimal
+  donnée valides contenu entier
+
+déclaration structure Cohorte:
+  donnée generation contenu entier
+  donnée requis contenu entier
+  donnée cible contenu décimal
+  donnée profils contenu liste de Carriere
+
+déclaration structure Controle:
+  donnée generation contenu entier
+  donnée moyenne contenu décimal
+  donnée ancien contenu décimal
+  donnée corrige contenu décimal
+  donnée reconstituee contenu décimal
+
+déclaration champ d'application Carrieres:
+  entrée cohortes contenu liste de Cohorte
+  résultat controles contenu liste de Controle
+```
+
+Le rapport à la durée requise donne l'ancien coefficient. Pour le corriger,
+on compare le total de trimestres correspondant à la cible au total validé
+par la grille. On vérifie ensuite la moyenne obtenue en appliquant ce même
+coefficient à chaque profil. Cette opération sert à contrôler la correction
+de la masse de pensions. Les droits individuels restent inchangés.
+
+```catala
+champ d'application Carrieres:
+  définition controles égal à
+    transforme chaque c parmi cohortes en
+      soit effectif égal à
+        combine tout p parmi c.profils dans total initialement 0,0
+          avec total + p.poids
+      dans
+      soit trimestres égal à
+        combine tout p parmi c.profils dans total initialement 0,0
+          avec total + p.poids * (p.valides / 1)
+      dans
+      soit facteur égal à c.cible * effectif / trimestres dans
+      soit controles_ponderes égal à
+        combine tout p parmi c.profils dans total initialement 0,0
+          avec total + (p.poids / effectif) * ((p.valides / 1) * facteur)
+      dans
+      Controle {
+        -- generation: c.generation
+        -- moyenne: trimestres / effectif
+        -- ancien: c.cible / (c.requis / 1)
+        -- corrige: facteur
+        -- reconstituee: controles_ponderes
+      }
+```

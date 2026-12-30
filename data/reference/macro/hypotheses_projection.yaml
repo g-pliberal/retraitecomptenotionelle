@@ -31,7 +31,7 @@
 #    certifie de 1950 à 2025. Les deux ne coïncident qu'à durée du travail
 #    constante.
 # 2. Le COR atteint sa cible PROGRESSIVEMENT — 0,7 % à partir de 2040, chômage
-#    à 7 % en 2040 ; le modèle applique le taux dès 2026, sans trajectoire de
+#    à 7 % en 2040. Pour les salaires, le taux vaut dès 2026, sans phase de
 #    convergence. Le raccord est donc brutal : 1,77 % de croissance du salaire
 #    moyen observée en 2025, 2,45 % l'année suivante dans le scénario de
 #    référence.
@@ -71,21 +71,27 @@
 # point de croissance annuelle : ni l'une ni l'autre trajectoire ne le
 # reconduit.
 #
-# Le PIB nominal suit la même convention que la masse salariale : au-delà de
-# 2025, il croît au rythme du salaire moyen nominal composé avec l'emploi.
-# Supposer autre chose reviendrait à projeter une déformation du partage de la
-# valeur ajoutée, ce qu'aucun des scénarios retenus ne fait.
+# PIB. Le taux nominal hors emploi est le point de départ. Sur les périodes
+# projetées du tableau 2.1 de juin 2026 (croissance_depense_retraite.csv),
+# le PIB en volume de référence suit le taux annuel moyen publié. On en
+# retire la moyenne géométrique de l'emploi de référence, puis on applique
+# l'emploi de chaque année. L'inflation sert de déflateur. Les variantes COR
+# gardent les mêmes facteurs correctifs, donc leurs écarts de productivité
+# et d'emploi. Après 2070, retour aux taux du scénario. Aucun ajustement
+# du salaire ni de la masse salariale, ni des jeux d'autres institutions.
 #
-# QUI LIT QUOI. Le salaire moyen, l'inflation et la productivité sont lus par
-# tous les systèmes. La masse salariale et le PIB ne sont lus que par
-# l'INDEXATION DES COMPTES NOTIONNELS, donc par les systèmes 2 à 6 : le
-# système 1, droit en vigueur, revalorise sur les prix et ne lit ni l'une ni
-# l'autre. La trajectoire d'emploi ne déplace donc que les systèmes réformés,
-# et c'est voulu : elle est l'hypothèse du programme, pas celle du droit
-# constant — voir docs/limites.md, « Ce que l'emploi projeté déplace ».
+# Pour calculer les droits, seuls les comptes notionnels peuvent s'indexer
+# sur la masse salariale ou le PIB. Le droit en vigueur revalorise sur les
+# prix. Le PIB sert aussi à rapporter les dépenses à la production et à
+# calculer la dynamique de la dette, y compris pour le système actuel.
 
 annee_derniere_observation: 2025
 annee_fin_projection: 2100
+
+calage_pib:
+  scenario: cor_reference
+  emploi: cor_2026
+  fin: 2070
 
 scenario_par_defaut: cor_reference
 
@@ -97,7 +103,7 @@ scenarios:
     productivite_reelle: 0.007
     salaire_moyen_nominal: 0.0245
     masse_salariale_nominale: 0.0245   # à emploi constant, composé ensuite
-    pib_nominal: 0.0245               # partage de la valeur ajoutée stable
+    pib_nominal: 0.0245               # avant calage du PIB en volume
 
   cor_productivite_basse:
     libelle: COR variante basse — productivité 0,4 % par an
@@ -105,7 +111,7 @@ scenarios:
     productivite_reelle: 0.004
     salaire_moyen_nominal: 0.0215
     masse_salariale_nominale: 0.0215   # à emploi constant, composé ensuite
-    pib_nominal: 0.0215               # partage de la valeur ajoutée stable
+    pib_nominal: 0.0215               # avant calage du PIB en volume
 
   cor_productivite_haute:
     libelle: COR variante haute — productivité 1,0 % par an
@@ -113,7 +119,7 @@ scenarios:
     productivite_reelle: 0.010
     salaire_moyen_nominal: 0.0275
     masse_salariale_nominale: 0.0275   # à emploi constant, composé ensuite
-    pib_nominal: 0.0275               # partage de la valeur ajoutée stable
+    pib_nominal: 0.0275               # avant calage du PIB en volume
 
 # LES HYPOTHÈSES D'UNE AUTRE INSTITUTION, POUR SE CONFRONTER À SES RÉSULTATS
 # --------------------------------------------------------------------------
@@ -291,6 +297,47 @@ conventions_points:
 # des civils se publie des deux façons, et ce rapport mène de l'une à l'autre
 # à 0,2 % près (612 et 636 en 2010, 599 et 621 en 2011, 633 et 654 en 2012).
 # La CNRACL compte toutes ses pensions, toutes les années.
+
+# Agirc-Arrco, grille nationale (action 197). L'enquête de 2024 donne les
+# points moyens de droit direct, conservés de 2018 au dernier tarif publié.
+# Après, la part des droits directs dans les dépenses de la caisse est
+# supposée stable. La croissance des dépenses par retraité vient du COR
+# de juin 2024. La pension relative de juin 2026 sert au contrôle.
+stock_agirc_arrco:
+  ancrage: 2024
+
+# Ircantec, grille nationale (action 197). Entre ces deux enquêtes, le
+# nombre moyen de points de droit direct évolue linéairement, puis reste
+# constant. En 2024, la pension moyenne des contrats longs (585,02 €)
+# et celle des passages courts (68,84 €) donnent 329 545 carrières
+# entières équivalentes pour retrouver les 149,50 € observés. Cela fait
+# 28 % du poids du cas type contractuel (1 170 709). Cette fraction est
+# réservée à l'Ircantec seule quand l'Agirc-Arrco publie ses effectifs.
+stock_ircantec:
+  debut: 2004
+  fin: 2024
+  part_carrieres_entieres: 0.28
+
+# Années avant l'artisanat, pour le coût uniquement. Quand ce premier
+# métier s'achève avant 2004, le cas type l'exerce dans le commerce (avant
+# la création du NRIC). Sinon, on suppose un emploi salarié.
+# Hypothèse de carrière équivalente, pas une série d'âges observés. Le RCI
+# sert aussi les passages courts. La moyenne de ses rentes en 2013 (EACR,
+# droit direct, 131,40 €/mois) représente environ 1 340 points ordinaires.
+# scripts/calibrer_rci.py cherche les durées qui maintiennent cette moyenne
+# en points jusqu'en 2024, sans lire les pensions de ces onze autres années.
+# Jusqu'à la génération 1930, la carrière artisanale entière est déjà en
+# dessous de la cible. Après 1960, dernière génération de la grille qui
+# contribue au stock de 2024, on reconduit le dernier délai.
+entree_independants:
+  - {generation: 1930, annees: 0}
+  - {generation: 1935, annees: 18}
+  - {generation: 1940, annees: 22}
+  - {generation: 1945, annees: 27}
+  - {generation: 1950, annees: 31}
+  - {generation: 1955, annees: 32}
+  - {generation: 1960, annees: 33}
+
 # L'entrée tardive dans la fonction publique (action 147, étape 11 ; action
 # 159, étape 5). Trois sources. L'annexe méthodologique en ligne du rapport du
 # COR de juin 2026 (§ 2.1, cas types de fonctionnaires de l'État), d'après

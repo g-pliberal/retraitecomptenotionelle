@@ -14,8 +14,8 @@ Ce module tient trois choses :
   et chaque système, à l'arrondi près.
 * LA CONFRONTATION, qui se lit dans la note du 13 octobre 2026
   (``docs/feuille_de_route/138/``). Le modèle fait monter la dépense de 2022 à
-  2070, l'AWG la fait baisser. Sous une productivité proche de la sienne, la
-  prestation du modèle recule autant que la sienne ; le reste tient à la
+  2070, l'AWG la fait baisser. L'effet de la prestation de l'AWG se situe
+  entre ceux de la référence et de la variante haute du COR. Le reste tient à la
   démographie de l'INSEE de 2026, plus vieille que celle d'Eurostat de 2023, à
   l'emploi du COR, et à la couverture, qui recule moins de 2022 à 2030. L'AWG
   compte deux fois plus de pensionnés de moins de 65 ans, mais près de la
@@ -228,19 +228,32 @@ def test_la_trajectoire_du_modele_se_decompose_comme_celle_de_l_awg(awg):
     assert insee > eurostat + 0.1
 
 
-def test_a_productivite_proche_la_prestation_recule_comme_chez_l_awg(awg):
-    """L'AWG projette une productivité horaire de 1,03 % par an en moyenne, le
-    COR de 0,7 % dans sa référence et de 1,0 % dans sa variante haute. Sous
-    celle-ci, l'effet de la prestation du système actuel est celui de l'AWG à
-    un demi-point près : la mécanique du modèle — pensions sur les prix,
-    pilotage de l'Agirc-Arrco que le COR projette — retient la dépense comme
-    Destinie. Sous la référence, il retient moins : la productivité seule
-    déplace l'effet de plus de quatre dixièmes de point."""
+def test_la_prestation_de_l_awg_se_situe_entre_les_deux_scenarios_du_cor(awg):
+    """Le PIB par emploi sert de dénominateur à la prestation. Son calage
+    rapproche la référence de l'AWG et en éloigne la variante haute. Le
+    contrôle historique à un demi-point vaut avec le PIB suivant la masse
+    salariale. On le refait à pensions identiques pour isoler cet effet."""
+    from dataclasses import replace
+
+    from retraite_notionnelle.config import RACINE_DONNEES
+    from retraite_notionnelle.donnees.macro import DonneesMacro
+
     publiee = awg["decomposition"]["prestation"][2070]
-    _annees, haute = _decomposition("cor_productivite_haute", "actuel")
-    _annees, reference = _decomposition("cor_reference", "actuel")
-    assert abs(haute.effets["prestation"][2070] - publiee) < 0.5
-    assert reference.effets["prestation"][2070] > haute.effets["prestation"][2070] + 0.4
+    annees, haute = _decomposition("cor_productivite_haute", "actuel")
+    _, reference = _decomposition("cor_reference", "actuel")
+    macro = DonneesMacro(RACINE_DONNEES, "cor_productivite_haute")
+    ancien = dict(annees)
+    for a in range(2026, 2071):
+        pib = ancien[a - 1].pib * (1 + macro.masse_salariale(a))
+        ancien[a] = replace(annees[a], pib=pib)
+    avant = decomposer(ancien).effets["prestation"][2070]
+    assert abs(avant - publiee) < 0.5
+    effet_haut = haute.effets["prestation"][2070]
+    effet_central = reference.effets["prestation"][2070]
+    assert effet_haut < avant < publiee < effet_central
+    assert 0 < avant - effet_haut < 0.20
+    assert effet_central - publiee < 0.30
+    assert effet_central > effet_haut + 0.4
 
 
 def _couverture_de_l_awg(awg) -> tuple[dict, dict, dict, dict]:

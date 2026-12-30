@@ -113,9 +113,23 @@ class EffectifsRetraites:
                 )
         if not valeurs:
             raise ValueError(f"aucune ligne exploitable dans {chemin}")
+        cor = _lire_projetes(chemin.with_name("retraites_projetes.csv"))
+        # Les nombres de bénéficiaires se lisent AVANT le partage entre
+        # caisses et la normalisation des poids (action 197).
+        self._beneficiaires: dict[str, dict[int, float]] = {}
+        for caisse in ("rci_complementaire", "ircantec", "agirc_arrco"):
+            serie = {a: v.valeur for a, v in valeurs.get(caisse, {}).items()}
+            projection = cor.get(caisse, {})
+            if serie:
+                bord = max(serie)
+                if projection.get(bord, 0) > 0:
+                    serie.update({a: serie[bord] * n / projection[bord]
+                                  for a, n in projection.items() if a > bord})
+            self._beneficiaires[caisse] = serie
+
         #: Les caisses que le COR prolonge vraiment, celles de ``projetees``
         #: dont il publie les retraités.
-        self.projetees: tuple[str, ...] = _prolonger(valeurs, racine, projetees)
+        self.projetees: tuple[str, ...] = _prolonger(valeurs, racine, projetees, cor)
         _partager(valeurs, self.CAISSES_DE_LA_GRILLE, self.projetees)
         # PONCTUELLE, et non escalier : c'est une ENQUÊTE annuelle, où une
         # année absente est une année non mesurée et non une année sans
@@ -143,6 +157,20 @@ class EffectifsRetraites:
     def effectif(self, caisse: str, annee: int) -> float:
         return self.serie(caisse)(annee)
 
+    def beneficiaires_rci(self, annee: int) -> float | None:
+        """Bénéficiaires de droit direct de l'enquête, prolongés au rythme
+        de la caisse au COR, sans arrondi. Aucune cible avant le RCI ni
+        hors des années publiées. Voir catala/rci/effectifs.catala_fr."""
+        return self._beneficiaires["rci_complementaire"].get(annee)
+
+    def beneficiaires_ircantec(self, annee: int) -> float | None:
+        """Les personnes de l'enquête puis la croissance du COR, comme au RCI."""
+        return self._beneficiaires["ircantec"].get(annee)
+
+    def beneficiaires_agirc_arrco(self, annee: int) -> float | None:
+        """Même raccord pour l'autre complémentaire, observée à partir de 2018."""
+        return self._beneficiaires["agirc_arrco"].get(annee)
+
     def fiabilite(self, caisse: str, annee: int) -> Fiabilite:
         return self.serie(caisse).fiabilite(annee)
 
@@ -156,7 +184,8 @@ class EffectifsRetraites:
 
 
 def _prolonger(valeurs: dict[str, dict[int, ValeurAnnuelle]], racine: Path,
-               caisses: tuple[str, ...]) -> tuple[str, ...]:
+               caisses: tuple[str, ...], projetes: dict[str, dict[int, float]],
+               ) -> tuple[str, ...]:
     """Prolonge chaque caisse de ``caisses`` au-delà de sa dernière enquête,
     par la croissance que le COR donne à ses retraités, RAPPORTÉE à celle de
     tous les retraités.
@@ -172,7 +201,6 @@ def _prolonger(valeurs: dict[str, dict[int, ValeurAnnuelle]], racine: Path,
     la reconduction donnait ; au-delà du classeur, la dernière est reconduite.
     Rend les caisses prolongées.
     """
-    projetes = _lire_projetes(racine / "reference" / "regimes" / "retraites_projetes.csv")
     personnes = _taux_personnes(racine / "reference" / "macro"
                                 / "croissance_depense_retraite.csv")
     if not projetes or not personnes:

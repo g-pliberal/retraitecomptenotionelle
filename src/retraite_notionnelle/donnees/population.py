@@ -44,10 +44,14 @@ from __future__ import annotations
 
 import csv
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from .chargement import (Fiabilite, SerieAnnuelle, charger_serie_annuelle,
                          charger_table_par_generation, valeur_par_generation)
 from ..somme import somme_ordonnee
+
+if TYPE_CHECKING:
+    from .mortalite import DonneesMortalite
 
 #: Âge plancher de la série, et donc âge en deçà duquel ``effectif`` rend zéro.
 #: Le cas type qui liquide le plus tôt, le militaire radié à 48 ans et demi
@@ -276,6 +280,75 @@ class Population:
         return list(self._annees)
 
 
+def rapport_de_passage(population: Population, age: int, annee: int) -> float | None:
+    """Prolonger d'un an la tendance des deux derniers passages au même âge.
+
+    Le rapport entre deux stocks successifs d'une génération inclut aussi
+    les migrations. Il peut dépasser un. À défaut d'une tendance exploitable,
+    le calcul des effectifs se replie sur la seule survie.
+    """
+    lire = population.effectif
+    avant = lire(age - 1, annee - 2)
+    dernier = lire(age - 1, annee - 1)
+    if avant <= 0 or dernier <= 0:
+        return None
+    precedent = lire(age, annee - 1) / avant
+    recent = lire(age, annee) / dernier
+    rapport = 2 * recent - precedent
+    return rapport if rapport > 0 else None
+
+
+class CohortesServies:
+    """Lire la pyramide par âge atteint dans l'année de versement.
+
+    Pour une génération née en g et atteignant a = t − g ans dans l'année t,
+    l'Insee compte les a − 1 ans au 1er janvier t et les a ans au 1er janvier
+    t + 1. Les deux dates encadrent la même cohorte, comme dans le calcul
+    des arrivées tardives. Les effectifs de caisse sont des stocks de fin
+    d'année. L'exposition aux versements utilise la moyenne des deux stocks
+    avant application des mois dus à chaque liquidation.
+    """
+
+    def __init__(self, population: Population, mortalite: DonneesMortalite) -> None:
+        self.derniere_annee = population.derniere_annee
+        self._population = population
+        self._mortalite = mortalite
+        self._effectifs: dict[tuple[int, int], tuple[float, float]] = {}
+
+    def _mesures(self, age: int, annee: int) -> tuple[float, float]:
+        if annee > self.derniere_annee:
+            raise ValueError(f"Année de service hors de la pyramide : {annee}")
+        if age < AGE_MINIMAL or age > self._population.age_maximal:
+            return 0.0, 0.0
+        cle = age, annee
+        if cle not in self._effectifs:
+            lire = self._population.effectif
+            if age == AGE_MINIMAL:
+                # L'âge précédent manque. Pour ces seuls entrants, retenir
+                # l'effectif de clôture. Au dernier millésime les deux bornes
+                # manquent : seule cette case utilise la génération voisine.
+                debut = fin = lire(age, min(annee + 1, self.derniere_annee))
+            else:
+                debut = lire(age - 1, annee)
+                if annee < self.derniere_annee:
+                    fin = lire(age, annee + 1)
+                else:
+                    rapport = rapport_de_passage(self._population, age, annee)
+                    if rapport is None:
+                        rapport = self._mortalite.courbe(float(age - 1), float(annee), None)[1]
+                    fin = debut * rapport
+            self._effectifs[cle] = fin, (debut + fin) / 2
+        return self._effectifs[cle]
+
+    def effectif(self, age: int, annee: int) -> float:
+        """Stock au 31 décembre de l'année où la cohorte atteint cet âge."""
+        return self._mesures(age, annee)[0]
+
+    def moyen(self, age: int, annee: int) -> float:
+        """Effectif moyen de cette même cohorte pendant l'année."""
+        return self._mesures(age, annee)[1]
+
+
 class ArriveesTardives:
     """Ce que les arrivées après 21 ans retirent à la pension d'une génération.
 
@@ -328,8 +401,10 @@ class CarrieresIncompletes:
     moyenne, une génération : ses arrivées tardives et les carrières
     incomplètes de ses natifs (action 147, étapes 11 et 14).
 
-    La grille fait partir chacune de ses carrières au taux plein, avec la durée
-    requise de sa génération (``duree_assurance_requise.csv``). Les retraités
+    Le bilan rapporte les durées à la durée requise de chaque génération
+    (``duree_assurance_requise.csv``). Pour comparer la dépense au COR,
+    ``cout._ajuster_durees`` remplace cette référence par la durée que la
+    grille valide réellement, assimilations et majorations comprises. Les retraités
     de droit direct d'une génération résidant en France en ont validé, en
     moyenne, ce que publie le COR (figure 3.22 du rapport de juin 2026,
     ``duree_assurance_generations.csv``, moyenne des deux sexes, une
@@ -373,11 +448,13 @@ class CarrieresIncompletes:
         #: Le facteur des natifs, génération par génération, sur celles que
         #: le COR publie.
         self._natifs: dict[int, float] = {}
+        self.requises: dict[int, int] = {}
         for generation in range(premiere, derniere + 1):
             duree = somme_ordonnee(_interpolee(serie, generation) for serie in par_sexe.values()) / 2
             requise = valeur_par_generation(requises, generations_requises, generation)
             if requise is None:
                 raise ValueError(f"aucune durée requise pour la génération {generation}")
+            self.requises[generation] = int(requise[0])
             self._natifs[generation] = (
                 duree / requise[0] / centrales.completude(generation))
         self.premiere_generation = min(premiere, self.arrivees.premiere_generation)

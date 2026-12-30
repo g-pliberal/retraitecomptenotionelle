@@ -1,0 +1,69 @@
+# Le PIB en volume des deux exercices de projection du COR
+
+> Module Projection
+
+## Les trois taux du rapport de juin 2026
+
+Le tableau 2.1 donne trois taux de croissance annuels moyens du PIB en
+volume. Ils sont exprimés ci-dessous en dix-millionièmes. En base 1 en
+2025, chaque période commence au niveau atteint à la fin de la précédente.
+Le taux du PIB en volume comprend déjà l'évolution de l'emploi.
+
+```catala-metadata
+déclaration structure Ressources:
+  donnée montant_milliers contenu entier
+  donnée part_milliardiemes contenu entier
+
+déclaration champ d'application Projection:
+  entrée taux_2025_2030 contenu entier
+  entrée taux_2030_2045 contenu entier
+  entrée taux_2045_2070 contenu entier
+  entrée base_2025 contenu Ressources
+  entrée releves contenu liste de Ressources
+  interne cinq_ans_milieu contenu décimal
+  interne cinq_ans_fin contenu décimal
+  résultat indice_2030 contenu décimal
+  résultat indice_2045 contenu décimal
+  résultat indice_2070 contenu décimal
+  résultat indices_cor_2024 contenu liste de décimal
+```
+
+On compose les facteurs annuels sur cinq, quinze et vingt-cinq ans.
+Les produits de cinq années permettent de conserver les fractions exactes.
+
+```catala
+champ d'application Projection:
+  assertion taux_2025_2030 > -10000000
+  assertion taux_2030_2045 > -10000000
+  assertion taux_2045_2070 > -10000000
+  définition indice_2030 égal à
+    soit t égal à (10000000 + taux_2025_2030) / 10000000 dans
+    t * t * t * t * t
+  définition cinq_ans_milieu égal à
+    soit t égal à (10000000 + taux_2030_2045) / 10000000 dans
+    t * t * t * t * t
+  définition indice_2045 égal à
+    indice_2030 * cinq_ans_milieu * cinq_ans_milieu * cinq_ans_milieu
+  définition cinq_ans_fin égal à
+    soit t égal à (10000000 + taux_2045_2070) / 10000000 dans
+    t * t * t * t * t
+  définition indice_2070 égal à
+    indice_2045 * cinq_ans_fin * cinq_ans_fin * cinq_ans_fin * cinq_ans_fin * cinq_ans_fin
+```
+
+## Les comptes par régime de juin 2024
+
+Pour une même caisse, le COR publie ses ressources en euros constants de
+2023 et leur part de PIB. Le quotient donne le PIB implicite de l'année.
+Dans le rapport à 2025, les unités de montant et de part se simplifient.
+Ce calcul reste soumis aux arrondis des deux séries publiées.
+
+```catala
+champ d'application Projection:
+  assertion base_2025.montant_milliers > 0
+  assertion base_2025.part_milliardiemes > 0
+  définition indices_cor_2024 égal à
+    transforme chaque r parmi releves en
+      (r.montant_milliers * base_2025.part_milliardiemes)
+      / (r.part_milliardiemes * base_2025.montant_milliers)
+```

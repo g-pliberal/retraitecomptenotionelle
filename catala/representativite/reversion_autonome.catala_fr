@@ -1,0 +1,124 @@
+# Des pensions de réversion servies aux dépenses en part de PIB
+
+> Module Reversion_autonome
+
+Les effectifs comptent des personnes et la pension annuelle des nouveaux
+bénéficiaires est en euros de 2024. Les masses de réversion sont en millions
+d’euros de 2024. On prend la moyenne des deux stocks de droits de fin d’année
+pour estimer le service annuel, y compris dans l’année de référence.
+L’IPC de décembre exprime le stock du 31 décembre 2023 en euros du
+31 décembre 2024. Les projections du service utilisent les prix annuels.
+
+```catala-metadata
+déclaration structure Reference:
+  donnée masse_2023_meur contenu décimal
+  donnée prix_2023_2024 contenu décimal
+  donnée masse_2024_meur contenu décimal
+  donnée part_2024 contenu décimal
+  donnée service_2024 contenu décimal
+  donnée depense_2024_meur contenu décimal
+  donnée minimum_2024_meur contenu décimal
+  donnée variation_fsv_meur contenu décimal
+
+déclaration structure Exercice:
+  donnée annee contenu entier
+  donnée survivants contenu décimal
+  donnée entrees contenu décimal
+  donnée masse_debut_meur contenu décimal
+  donnée masse_survivante_meur contenu décimal
+  donnée pension_entree_eur contenu décimal
+  donnée service contenu décimal
+  donnée prix contenu décimal
+  donnée pib_meur contenu décimal
+  donnée cor_pct_pib contenu décimal
+
+déclaration structure Service:
+  donnée exercice contenu Exercice
+  donnée stock_fin contenu décimal
+  donnée masse_entrees_meur contenu décimal
+  donnée masse_fin_meur contenu décimal
+  donnée reversion_meur contenu décimal
+  donnée part_reversion contenu décimal
+  donnée indice_fixe contenu décimal
+  donnée indice_autonome contenu décimal
+
+déclaration structure Comparaison:
+  donnée ancien_pct_pib contenu décimal
+  donnée modele_pct_pib contenu décimal
+  donnée ecart_avant_pt contenu décimal
+  donnée ecart_apres_pt contenu décimal
+  donnée effet_pt contenu décimal
+
+déclaration champ d'application Reversion:
+  entrée base contenu Reference
+  entrée exercices contenu liste de Exercice
+  résultat reversion_2024_meur contenu décimal
+  résultat services contenu liste de Service
+  interne minimum_2025_meur contenu décimal
+  interne ancrage_fixe_meur contenu décimal
+  résultat ancrage_meur contenu décimal
+  résultat comparaisons contenu liste de Comparaison
+```
+
+La part de réversion de 2024 pondère la progression de la réversion. Le
+complément à un pondère celle des droits directs. Les deux indices, à
+part fixe et à réversion autonome, passent en euros courants avec le même
+coefficient de prix.
+
+```catala
+champ d'application Reversion:
+  assertion base.service_2024 > 0,0
+  assertion base.part_2024 >= 0,0 et base.part_2024 < 1,0
+  définition reversion_2024_meur égal à
+    (base.masse_2023_meur * base.prix_2023_2024 + base.masse_2024_meur) / 2,0
+  assertion reversion_2024_meur > 0,0
+  définition services égal à
+    transforme chaque e parmi exercices en
+      soit attributions égal à e.entrees * e.pension_entree_eur / 1000000,0 dans
+      soit cloture égal à e.masse_survivante_meur + attributions dans
+      soit moyenne égal à (e.masse_debut_meur + cloture) / 2,0 dans
+      soit direct égal à e.service / base.service_2024 dans
+      soit derive égal à base.part_2024 * moyenne / reversion_2024_meur dans
+      soit ensemble égal à (1,0 - base.part_2024) * direct + derive dans
+      Service {
+        -- exercice: e
+        -- stock_fin: e.survivants + e.entrees
+        -- masse_entrees_meur: attributions
+        -- masse_fin_meur: cloture
+        -- reversion_meur: moyenne
+        -- part_reversion: derive / ensemble
+        -- indice_fixe: direct * e.prix
+        -- indice_autonome: ensemble * e.prix
+      }
+```
+
+Le raccord remplace en 2025 le minimum vieillesse implicite par une
+estimation fondée sur le transfert observé du FSV. Les dépenses du COR
+après 2024 interviennent dans les deux écarts seulement.
+
+```catala
+champ d'application Reversion:
+  assertion (nombre de (liste de e parmi exercices tel que e.annee = 2025)) = 1
+  définition minimum_2025_meur égal à base.minimum_2024_meur + base.variation_fsv_meur
+  définition ancrage_fixe_meur égal à
+    combine tout s parmi services dans cumul initialement 0,0 avec
+      si s.exercice.annee = 2025 alors
+        base.depense_2024_meur - base.minimum_2024_meur + minimum_2025_meur / s.indice_fixe
+      sinon cumul
+  définition ancrage_meur égal à
+    combine tout s parmi services dans cumul initialement 0,0 avec
+      si s.exercice.annee = 2025 alors
+        base.depense_2024_meur - base.minimum_2024_meur + minimum_2025_meur / s.indice_autonome
+      sinon cumul
+  définition comparaisons égal à
+    transforme chaque s parmi services en
+      soit avant égal à 100,0 * ancrage_fixe_meur * s.indice_fixe / s.exercice.pib_meur dans
+      soit apres égal à 100,0 * ancrage_meur * s.indice_autonome / s.exercice.pib_meur dans
+      Comparaison {
+        -- ancien_pct_pib: avant
+        -- modele_pct_pib: apres
+        -- ecart_avant_pt: avant - s.exercice.cor_pct_pib
+        -- ecart_apres_pt: apres - s.exercice.cor_pct_pib
+        -- effet_pt: apres - avant
+      }
+```

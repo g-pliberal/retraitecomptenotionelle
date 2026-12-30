@@ -1,0 +1,77 @@
+# Vérifier le calendrier des premières liquidations et les écarts au COR
+
+> Module Audit_trajectoire
+
+La probabilité de départ d’un trimestre s’applique aux personnes qui
+attendent encore. La normalisation finale conditionne la moyenne aux départs
+observés dans la fenêtre. La pension est celle de la date retenue, calculée
+en amont par le moteur de droits.
+
+```catala-metadata
+déclaration structure DatePossible:
+  donnée instant contenu entier
+  donnée probabilite contenu décimal
+  donnée pension contenu décimal
+
+déclaration structure Calendrier:
+  donnée dates contenu liste de DatePossible
+
+déclaration structure Cumul:
+  donnée restant contenu décimal
+  donnée instant contenu décimal
+  donnée pensions contenu décimal
+
+déclaration structure Moyenne:
+  donnée couverts contenu décimal
+  donnée date_moyenne contenu décimal
+  donnée pension_moyenne contenu décimal
+
+déclaration structure Depenses:
+  donnée cible contenu décimal
+  donnée modele contenu décimal
+  donnée variante contenu décimal
+
+déclaration structure Ecart:
+  donnée initial contenu décimal
+  donnée final contenu décimal
+  donnée effet contenu décimal
+
+déclaration champ d'application Audit:
+  entrée calendriers contenu liste de Calendrier
+  entrée depenses contenu liste de Depenses
+  résultat moyennes contenu liste de Moyenne
+  résultat ecarts contenu liste de Ecart
+```
+
+Les dépenses sont exprimées en pourcentage du PIB, les différences en
+points de PIB.
+
+```catala
+champ d'application Audit:
+  définition moyennes égal à
+    transforme chaque c parmi calendriers en
+      soit total égal à
+        combine tout d parmi c.dates dans etat initialement
+          Cumul { -- restant: 1,0 -- instant: 0,0 -- pensions: 0,0 }
+        avec
+          soit sortie égal à etat.restant * d.probabilite dans
+          Cumul {
+            -- restant: etat.restant - sortie
+            -- instant: etat.instant + sortie * (d.instant / 1)
+            -- pensions: etat.pensions + sortie * d.pension
+          }
+      dans
+      soit masse égal à 1,0 - total.restant dans
+      Moyenne {
+        -- couverts: masse
+        -- date_moyenne: total.instant / masse
+        -- pension_moyenne: total.pensions / masse
+      }
+  définition ecarts égal à
+    transforme chaque l parmi depenses en
+      Ecart {
+        -- initial: l.modele - l.cible
+        -- final: l.variante - l.cible
+        -- effet: l.variante - l.modele
+      }
+```

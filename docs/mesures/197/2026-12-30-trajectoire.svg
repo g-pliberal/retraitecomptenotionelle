@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="758" viewBox="0 0 1060 758" role="img" aria-labelledby="titre texte">
+<title id="titre">Sensibilité de la dépense de retraite aux poids et aux départs</title>
+<desc id="texte">Le gel des parts de dépenses creuse l’écart au COR de 1,097 point en 2070. Les trois changements de dates le déplacent au maximum de 0,016 point en valeur absolue entre 2025 et 2070. Le second panneau change d’échelle.</desc>
+<rect width="1060" height="758" rx="14" fill="#fafaf8"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="34" y="43" font-size="28" fill="#18334e" text-anchor="start" font-weight="700">La dépense réagit surtout aux poids des régimes</text>
+<text x="34" y="79" font-size="18" fill="#18334e" text-anchor="start" font-weight="700">Dépenses du modèle moins celles du COR, en points de PIB</text>
+<path d="M95.00 110.00 L129.00 110.00" fill="none" stroke="#006e6a" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="115" font-size="16" fill="#006e6a" text-anchor="start" font-weight="700">Référence</text>
+<path d="M302.00 110.00 L336.00 110.00" fill="none" stroke="#aa4b1f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="346" y="115" font-size="16" fill="#aa4b1f" text-anchor="start" font-weight="700">Répartition entre les six groupes maintenue à celle de 2025</text>
+<path d="M95.00 357.80 L995.00 357.80" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="362.8" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">−0,2</text>
+<path d="M95.00 329.00 L995.00 329.00" fill="none" stroke="#9aaab6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="334" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">0,0</text>
+<path d="M95.00 300.20 L995.00 300.20" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="305.2" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">0,2</text>
+<path d="M95.00 271.40 L995.00 271.40" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="276.4" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">0,4</text>
+<path d="M95.00 242.60 L995.00 242.60" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="247.6" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">0,6</text>
+<path d="M95.00 213.80 L995.00 213.80" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="218.8" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">0,8</text>
+<path d="M95.00 185.00 L995.00 185.00" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="190" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">1,0</text>
+<path d="M95.00 156.20 L995.00 156.20" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="161.2" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">1,2</text>
+<text x="95" y="383" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2025</text>
+<text x="195" y="383" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2030</text>
+<text x="295" y="383" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2035</text>
+<text x="395" y="383" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2040</text>
+<text x="495" y="383" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2045</text>
+<text x="595" y="383" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2050</text>
+<text x="695" y="383" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2055</text>
+<text x="795" y="383" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2060</text>
+<text x="895" y="383" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2065</text>
+<text x="995" y="383" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2070</text>
+<path d="M95.00 329.44 L115.00 346.26 L135.00 346.43 L155.00 338.95 L175.00 321.11 L195.00 322.76 L215.00 319.62 L235.00 316.69 L255.00 315.92 L275.00 310.92 L295.00 303.75 L315.00 296.41 L335.00 291.55 L355.00 288.71 L375.00 287.56 L395.00 289.17 L415.00 293.31 L435.00 299.64 L455.00 307.13 L475.00 315.13 L495.00 320.66 L515.00 322.86 L535.00 324.34 L555.00 326.48 L575.00 329.25 L595.00 331.22 L615.00 333.02 L635.00 333.89 L655.00 335.14 L675.00 337.12 L695.00 336.86 L715.00 335.57 L735.00 334.16 L755.00 333.18 L775.00 331.19 L795.00 329.90 L815.00 329.42 L835.00 329.09 L855.00 331.58 L875.00 336.78 L895.00 340.84 L915.00 339.42 L935.00 334.73 L955.00 329.05 L975.00 320.59 L995.00 310.08" fill="none" stroke="#006e6a" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M95.00 329.44 L115.00 331.58 L135.00 328.84 L155.00 318.18 L175.00 297.31 L195.00 292.42 L215.00 286.52 L235.00 280.50 L255.00 275.43 L275.00 265.81 L295.00 255.29 L315.00 243.51 L335.00 235.48 L355.00 228.48 L375.00 224.98 L395.00 223.23 L415.00 224.04 L435.00 226.91 L455.00 230.88 L475.00 234.94 L495.00 236.83 L515.00 235.85 L535.00 233.96 L555.00 234.01 L575.00 235.71 L595.00 236.22 L615.00 236.04 L635.00 234.53 L655.00 233.22 L675.00 232.08 L695.00 229.34 L715.00 225.87 L735.00 221.48 L755.00 217.01 L775.00 211.36 L795.00 206.09 L815.00 200.81 L835.00 196.69 L855.00 195.81 L875.00 196.00 L895.00 195.73 L915.00 192.28 L935.00 185.08 L955.00 175.96 L975.00 165.10 L995.00 152.09" fill="none" stroke="#aa4b1f" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<circle cx="375.00" cy="287.56" r="5.1" fill="#006e6a" stroke="#fafaf8" stroke-width="1.5"/>
+<text x="375" y="269.556" font-size="15" fill="#006e6a" text-anchor="middle" font-weight="700">2039 · +0,288</text>
+<circle cx="995.00" cy="310.08" r="5.1" fill="#006e6a" stroke="#fafaf8" stroke-width="1.5"/>
+<text x="995" y="293.078" font-size="15" fill="#006e6a" text-anchor="end" font-weight="700">2070 · +0,131</text>
+<circle cx="995.00" cy="152.09" r="5.1" fill="#aa4b1f" stroke="#fafaf8" stroke-width="1.5"/>
+<text x="995" y="135.092" font-size="15" fill="#aa4b1f" text-anchor="end" font-weight="700">2070 · +1,229</text>
+<path d="M33.00 406.00 L1027.00 406.00" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="444" font-size="18" fill="#18334e" text-anchor="start" font-weight="700">Effet des choix de départ par rapport à la référence, en points de PIB</text>
+<path d="M95.00 475.00 L129.00 475.00" fill="none" stroke="#aa4b1f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="139" y="480" font-size="16" fill="#aa4b1f" text-anchor="start" font-weight="700">Taux plein dans le public</text>
+<path d="M403.00 475.00 L437.00 475.00" fill="none" stroke="#5f4b99" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="447" y="480" font-size="16" fill="#5f4b99" text-anchor="start" font-weight="700">Décote par trimestre</text>
+<path d="M695.00 475.00 L729.00 475.00" fill="none" stroke="#006e6a" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="739" y="480" font-size="16" fill="#006e6a" text-anchor="start" font-weight="700">Décote selon le sexe</text>
+<path d="M95.00 670.00 L995.00 670.00" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="675" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">−0,010</text>
+<path d="M95.00 638.00 L995.00 638.00" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="643" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">−0,005</text>
+<path d="M95.00 606.00 L995.00 606.00" fill="none" stroke="#9aaab6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="611" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">0,000</text>
+<path d="M95.00 574.00 L995.00 574.00" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="579" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">0,005</text>
+<path d="M95.00 542.00 L995.00 542.00" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="547" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">0,010</text>
+<path d="M95.00 510.00 L995.00 510.00" fill="none" stroke="#d4dde2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="515" font-size="14" fill="#435a70" text-anchor="end" font-weight="400">0,015</text>
+<text x="95" y="696" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2025</text>
+<text x="195" y="696" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2030</text>
+<text x="295" y="696" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2035</text>
+<text x="395" y="696" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2040</text>
+<text x="495" y="696" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2045</text>
+<text x="595" y="696" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2050</text>
+<text x="695" y="696" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2055</text>
+<text x="795" y="696" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2060</text>
+<text x="895" y="696" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2065</text>
+<text x="995" y="696" font-size="15" fill="#435a70" text-anchor="middle" font-weight="400">2070</text>
+<path d="M95.00 651.38 L115.00 663.48 L135.00 651.67 L155.00 634.11 L175.00 593.07 L195.00 581.89 L215.00 631.94 L235.00 606.91 L255.00 530.70 L275.00 521.22 L295.00 508.21 L315.00 509.52 L335.00 514.49 L355.00 524.96 L375.00 538.72 L395.00 553.82 L415.00 564.60 L435.00 564.61 L455.00 555.80 L475.00 546.69 L495.00 538.95 L515.00 532.83 L535.00 535.28 L555.00 541.52 L575.00 549.26 L595.00 553.43 L615.00 554.16 L635.00 558.22 L655.00 564.62 L675.00 572.04 L695.00 581.19 L715.00 591.54 L735.00 602.94 L755.00 614.03 L775.00 625.25 L795.00 633.26 L815.00 636.59 L835.00 638.44 L855.00 638.32 L875.00 637.29 L895.00 637.46 L915.00 639.47 L935.00 646.24 L955.00 654.41 L975.00 659.20 L995.00 660.33" fill="none" stroke="#aa4b1f" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M95.00 604.70 L115.00 606.21 L135.00 611.84 L155.00 609.47 L175.00 590.91 L195.00 592.61 L215.00 595.39 L235.00 591.33 L255.00 591.79 L275.00 608.28 L295.00 611.18 L315.00 610.36 L335.00 608.61 L355.00 605.80 L375.00 602.54 L395.00 600.23 L415.00 599.72 L435.00 600.33 L455.00 600.65 L475.00 602.32 L495.00 603.27 L515.00 602.30 L535.00 600.85 L555.00 599.26 L575.00 599.78 L595.00 600.26 L615.00 600.03 L635.00 599.74 L655.00 599.32 L675.00 598.95 L695.00 598.48 L715.00 597.66 L735.00 596.95 L755.00 596.03 L775.00 596.63 L795.00 597.44 L815.00 597.41 L835.00 597.35 L855.00 597.85 L875.00 598.70 L895.00 599.06 L915.00 597.55 L935.00 596.31 L955.00 595.97 L975.00 596.24 L995.00 596.99" fill="none" stroke="#006e6a" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M95.00 606.38 L115.00 608.83 L135.00 603.55 L155.00 611.56 L175.00 622.79 L195.00 607.79 L215.00 578.36 L235.00 580.83 L255.00 590.78 L275.00 559.64 L295.00 565.04 L315.00 569.01 L335.00 570.97 L355.00 573.06 L375.00 574.93 L395.00 575.11 L415.00 574.39 L435.00 573.61 L455.00 575.27 L475.00 575.22 L495.00 576.08 L515.00 580.07 L535.00 581.73 L555.00 583.82 L575.00 582.45 L595.00 583.20 L615.00 585.35 L635.00 586.79 L655.00 587.94 L675.00 589.21 L695.00 590.04 L715.00 591.90 L735.00 592.54 L755.00 594.23 L775.00 593.27 L795.00 593.41 L815.00 594.89 L835.00 596.04 L855.00 595.81 L875.00 596.11 L895.00 596.25 L915.00 598.92 L935.00 599.26 L955.00 598.52 L975.00 597.63 L995.00 597.27" fill="none" stroke="#5f4b99" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="34" y="736" font-size="15" fill="#435a70" text-anchor="start" font-weight="400">Les échelles diffèrent entre les graphiques. Chaque essai modifie une seule hypothèse de notre modèle.</text>
+</g>
+</svg>

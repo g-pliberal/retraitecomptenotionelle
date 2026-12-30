@@ -38,7 +38,7 @@
 # d'outre-mer avant 2016. Le fichier diffusé n'a aucun montant pour la
 # CNAVPL, ni pour ses complémentaires.
 #
-# Sert à la page des caisses ; aucun calcul ne le lit. Ne pas modifier
+# Coût lit 2004 et 2024 pour l’Ircantec, 2024 pour l’Agirc-Arrco. Ne pas modifier
 # ces valeurs à la main : elles seraient écrasées au prochain
 # scripts/verifier_donnees.py --appliquer.
 annee,caisse,pension,fiabilite

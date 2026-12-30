@@ -124,7 +124,7 @@ class CasType:
     #: La série de ``macro/hypotheses_projection.yaml`` qui donne ce délai,
     #: génération par génération (:meth:`~retraite_notionnelle.donnees.macro.DonneesMacro.delai_entree`) :
     #: celle de l'État, que le COR fait croître de six ans d'ici la génération
-    #: 2000, ou celle de la CNRACL, que rien ne fait varier.
+    #: 2000, celle de la CNRACL ou celle des indépendants.
     serie_entree: str = "entree_fonction_publique"
     #: L'inaptitude au travail, reconnue à la demande de la pension (fiche
     #: ``inaptitude_au_travail``) : le taux plein dès l'âge légal, quelle que
@@ -170,7 +170,7 @@ class CasType:
 
     def _carriere_entree_tardive(self, simulateur: Simulateur, generation: int,
                                  age_liquidation: float, delai: float) -> Carriere:
-        """La carrière d'un fonctionnaire entré tard dans son régime : ses
+        """La carrière d'un assuré entré tard dans son régime : ses
         ``delai`` premières années sous :attr:`affiliation_avant_entree`, au
         même niveau de salaire, le reste dans le régime.
 
@@ -189,16 +189,23 @@ class CasType:
 
     def _options_d_entree_tardive(self, generation: int, age_liquidation: float,
                                   delai: float) -> dict:
-        """Les options de la carrière d'un fonctionnaire entré tard dans son
+        """Les options de la carrière d'un assuré entré tard dans son
         régime (:meth:`_carriere_entree_tardive`), celles de
         ``carriere_parcours`` : ses deux métiers, l'un après l'autre."""
+        age_entree = self.age_debut + delai
+        avant = self.affiliation_avant_entree
+        # Le cas type du RCI représente aussi les commerçants. Pour les
+        # années sans droits à cette complémentaire, on garde une activité
+        # indépendante quand le premier métier finit avant la création du
+        # NRIC (janvier 2004, décret 2004-848). Sinon, on suppose un emploi
+        # salarié pour toute cette première période (action 197).
+        if self.affiliation == "artisan" and generation + age_entree <= 2004:
+            avant = "commercant"
         return {
             "annee_naissance": generation,
             "sexe": self.sexe,
-            "metiers": [Metier(self.affiliation_avant_entree, self.age_debut,
-                               self.niveau_salaire),
-                        Metier(self.affiliation, self.age_debut + delai,
-                               self.niveau_salaire)],
+            "metiers": [Metier(avant, self.age_debut, self.niveau_salaire),
+                        Metier(self.affiliation, age_entree, self.niveau_salaire)],
             "age_liquidation": age_liquidation,
             "profil_carriere": self.profil_carriere,
             "interruptions": {
@@ -815,9 +822,16 @@ EX_INVALIDE_CNAV = replace(
     ),
 )
 
-#: La grille de la page Coût : les cas types de la page Cas types, et les
-#: variantes qui partagent leur caisse avec eux.
-GRILLE_DU_COUT: tuple[CasType, ...] = CAS_TYPES + (
+#: La grille de la page Coût. L'artisan y représente tous les titulaires
+#: d'une rente RCI, même après un bref passage chez les indépendants.
+#: La carrière mixte ne vaut que pour cette grille, sous les conventions
+#: de projection. Le cas individuel et la grille des avantages restent
+#: ceux d'un artisan sur toute la carrière.
+GRILLE_DU_COUT: tuple[CasType, ...] = tuple(
+    replace(cas, affiliation_avant_entree="salarie_prive_non_cadre",
+            serie_entree="entree_independants") if cas.code == "artisan" else cas
+    for cas in CAS_TYPES
+) + (
     AGENT_SEDENTAIRE_CNRACL, AGENT_AU_MINIMUM_CNRACL, FONCTIONNAIRE_ACTIF_ETAT,
     FONCTIONNAIRE_SUPER_ACTIF_ETAT, INAPTE_CNAV, EX_INVALIDE_CNAV)
 

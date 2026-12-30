@@ -192,6 +192,8 @@ La règle vaut pour les phrases et les graphiques comme pour le grand chiffre :
 | cotisants d'un régime de base | Comptes de la Sécurité sociale, chaque octobre | `data/reference/regimes/effectifs_ccss.csv` |
 | retraités d'un régime | DREES, enquête annuelle auprès des caisses, chaque printemps | `data/reference/regimes/effectifs_retraites.csv` |
 | veuves et veufs qui n'ont que la réversion | la même enquête de la DREES | `data/reference/regimes/effectifs_reversions.csv` |
+| bénéficiaires de réversion par régime, cumul avec une pension propre compris | DREES, Panorama 2026, fiche 3, tableau 2 complémentaire | `data/reference/regimes/stocks_reversion.csv` |
+| ensemble des bénéficiaires de réversion, entrées et répartition par âge | DREES, Panorama 2026, fiches 3 et 5 | `data/reference/macro/reversion_drees.csv` |
 | pension moyenne d'un régime, chaque année | la même enquête de la DREES, de 2004 à 2024 selon la caisse | `data/reference/regimes/pensions_moyennes.csv` |
 | prix entre deux 31 décembre | INSEE, indice mensuel des prix à la consommation | `data/reference/macro/ipc_decembre.csv` |
 | ce que ni l'une ni l'autre ne compte, ou compte depuis trop peu d'années | rapport de la caisse | `data/reference/regimes/effectifs_caisses_propres.csv`, `data/reference/regimes/effectifs_sections_cnavpl.csv` |

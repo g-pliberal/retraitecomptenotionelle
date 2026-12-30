@@ -446,9 +446,10 @@ class DecompositionDepense:
     rythme les effectifs de retraités et la pension moyenne réelle progressent
     sous-période par sous-période. C'est le CONTRÔLE de la trajectoire que le
     modèle refait de ses cas types (``Avenir.decomposition``), et la mesure de
-    son écart (action 147). Une seule grandeur entre dans un calcul : la
-    dépense par groupe, chaque année où le COR publie les six, sur laquelle les
-    poids des cas types se règlent (``cout._poids_par_groupe``, action 197).
+    son écart (action 147). Le PIB en volume sert au calage dans
+    ``Macro.facteurs_pib_cor``. La dépense par groupe est la cible
+    des poids des cas types, chaque année où le COR publie les six
+    (``cout._poids_par_groupe``, action 197).
     """
 
     def __init__(self, macro: Path) -> None:

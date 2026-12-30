@@ -1,0 +1,83 @@
+# La pension à la liquidation de chaque génération
+
+> Module Cohortes
+
+Chaque ligne désigne la part d'un régime dans la pension d'un profil.
+Les montants annuels en euros constants proviennent du calcul des droits.
+On compare la pension de la génération centrale autrefois retenue pour
+cinq générations à celle calculée pour la génération de l'assuré.
+
+```catala-metadata
+déclaration structure Liquidation:
+  donnée generation contenu entier
+  donnée annee contenu entier
+  donnée mois_depart contenu entier
+  donnée annee_effet contenu entier
+  donnée mois_effet contenu entier
+  donnée ancien contenu décimal
+  donnée annuel contenu décimal
+  donnée completude contenu décimal
+  donnée effectif contenu décimal
+
+déclaration structure Controle:
+  donnée centre contenu entier
+  donnée centre_inchange contenu booléen
+  donnée age_mois contenu entier
+  donnée mois_dus contenu entier
+  donnée mois_dus_apres contenu entier
+  donnée ouverte contenu décimal
+  donnée surestimation contenu décimal
+  donnée sous_estimation contenu décimal
+  donnée effet contenu décimal
+
+déclaration champ d'application Cohortes:
+  entrée liquidations contenu liste de Liquidation
+  résultat controles contenu liste de Controle
+```
+
+La génération centrale est le multiple de cinq le plus proche. L'âge
+en mois se compte depuis janvier de l'année de naissance. On compare
+les pensions annuelles ouvertes au mois du départ. Pour un droit
+différé, le montant alors ouvert est nul. Au centre, les montants
+annuels à date d'effet identique doivent coïncider à un cent-millionième
+d'euro près pour tenir compte de l'arrondi des calculs en flottants.
+
+Pour la dépense, on dénombre les mensualités dues dans l'année du départ,
+d'abord en supposant une ouverture immédiate, puis à la date d'effet
+de chaque régime. Un droit ouvert plus tard dans l'année contribue
+dès son mois d'ouverture. L'effet est positif si la dépense augmente.
+
+```catala
+champ d'application Cohortes:
+  définition controles égal à
+    transforme chaque l parmi liquidations en
+      soit depart égal à 12 * l.annee + l.mois_depart dans
+      soit ouverture égal à 12 * l.annee_effet + l.mois_effet dans
+      soit montant_ouvert égal à (si ouverture = depart alors l.annuel sinon 0,0) dans
+      soit duree égal à
+        combine tout m parmi [1; 2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12]
+          dans total initialement 0
+          avec total + (si m >= l.mois_depart alors 1 sinon 0)
+      dans
+      soit duree_apres égal à
+        combine tout m parmi [1; 2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12]
+          dans total initialement 0
+          avec total + (si 12 * l.annee + m >= ouverture alors 1 sinon 0)
+      dans
+      soit mediane égal à 5 * (entier de (arrondi de (l.generation / 5))) dans
+      soit poids égal à l.effectif * l.completude dans
+      Controle {
+        -- centre: mediane
+        -- centre_inchange: si l.generation = mediane et ouverture = depart alors
+                              (l.annuel - l.ancien <= 1 / 100000000
+                               et l.ancien - l.annuel <= 1 / 100000000)
+                            sinon vrai
+        -- age_mois: 12 * (l.annee - l.generation) + l.mois_depart - 1
+        -- mois_dus: duree
+        -- mois_dus_apres: duree_apres
+        -- ouverte: montant_ouvert
+        -- surestimation: si l.ancien > montant_ouvert alors l.ancien - montant_ouvert sinon 0,0
+        -- sous_estimation: si montant_ouvert > l.ancien alors montant_ouvert - l.ancien sinon 0,0
+        -- effet: l.annuel * poids * (duree_apres / 12) - l.ancien * poids * (duree / 12)
+      }
+```

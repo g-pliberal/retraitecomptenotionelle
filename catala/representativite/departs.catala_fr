@@ -1,0 +1,165 @@
+# La première pension de chaque profil d'une génération
+
+> Module Departs
+
+Les régimes d'un assuré peuvent ouvrir ses droits à des dates différentes.
+La première date d'effet détermine son entrée en retraite. Plusieurs
+pensions ouvertes ce mois-là ne donnent qu'un départ.
+
+```catala-metadata
+déclaration structure Ouverture:
+  donnée annee contenu entier
+  donnée mois_effet contenu entier
+
+déclaration structure Profil:
+  donnée dates contenu liste de Ouverture
+  donnée population contenu décimal
+  donnée poids contenu décimal
+  donnée survie contenu décimal
+  donnée poids_65 contenu décimal
+  donnée poids_67 contenu décimal
+
+déclaration structure Generation:
+  donnée naissance contenu entier
+  donnée profils contenu liste de Profil
+
+déclaration structure Depart:
+  donnée annee contenu entier
+  donnée mois_effet contenu entier
+  donnée age_mois contenu entier
+  donnée age_atteint contenu entier
+  donnée effectif contenu décimal
+  donnée poids_65 contenu décimal
+  donnée poids_67 contenu décimal
+
+déclaration structure Bilan:
+  donnée departs contenu liste de Depart
+  donnée total contenu décimal
+  donnée age_moyen contenu décimal
+  donnée age_65 contenu décimal
+  donnée classes_67 contenu liste de décimal
+
+déclaration champ d'application Departs:
+  entrée generations contenu liste de Generation
+  résultat bilans contenu liste de Bilan
+```
+
+La naissance de référence de la grille est en janvier. Janvier de
+l'année de naissance est le mois zéro. L'âge atteint ne compte que
+les années entières. Pour calculer la moyenne en années, on conserve
+les mois de chaque départ jusqu'à la division finale. Les poids portent
+sur les personnes présentes dans la génération.
+
+Deux comparaisons utilisent des poids à âge fixe. Pour le COR, on prend
+la composition des profils à 65 ans. Pour la DREES, on classe les
+survivants à 67 ans par âge de première liquidation. Les trois dernières
+classes changent pour la génération 1953. Les profils synthétiques sans
+ces poids de référence ont leurs contrôles de comparaison désactivés.
+
+```catala
+déclaration classe contenu entier
+  dépend de naissance contenu entier, age contenu entier
+  égal à
+    soit seuil égal à (si naissance = 1953 alors 66 sinon 65) dans
+    si age < 55 alors 1
+    sinon si age = 55 alors 2
+    sinon si age < 60 alors 3
+    sinon si age <= 62 alors age - 56
+    sinon si age < seuil alors 7
+    sinon si age = seuil alors 8
+    sinon 9
+
+champ d'application Departs:
+  définition bilans égal à
+    transforme chaque g parmi generations en
+      soit retraites égal à
+        transforme chaque p parmi g.profils en
+          soit premier égal à
+            minimum de (transforme chaque d parmi p.dates en 12 * d.annee + d.mois_effet - 1)
+              ou si liste vide alors -1
+          dans
+          soit annee_effet égal à entier de (premier / 12) dans
+          Depart {
+            -- annee: annee_effet
+            -- mois_effet: premier - 12 * annee_effet + 1
+            -- age_mois: premier - 12 * g.naissance
+            -- age_atteint: annee_effet - g.naissance
+            -- effectif: p.population * p.poids * p.survie
+            -- poids_65: p.poids_65
+            -- poids_67: p.poids_67
+          }
+      dans
+      soit personnes égal à
+        combine tout r parmi retraites dans cumul initialement 0,0
+          avec cumul + r.effectif
+      dans
+      soit ages égal à
+        combine tout r parmi retraites dans cumul initialement 0,0
+          avec cumul + r.effectif * (r.age_mois / 1)
+      dans
+      soit total_65 égal à
+        combine tout r parmi retraites dans cumul initialement 0,0 avec cumul + r.poids_65
+      dans
+      soit total_67 égal à
+        combine tout r parmi retraites dans cumul initialement 0,0 avec cumul + r.poids_67
+      dans
+      Bilan {
+        -- departs: retraites
+        -- total: personnes
+        -- age_moyen: ages / (12,0 * personnes)
+        -- age_65: si total_65 = 0,0 alors 0,0 sinon
+          combine tout r parmi retraites dans cumul initialement 0,0
+            avec cumul + (r.age_mois / 12) * (r.poids_65 / total_65)
+        -- classes_67:
+          transforme chaque rang parmi [1; 2; 3; 4; 5; 6; 7; 8; 9] en
+            combine tout r parmi retraites dans cumul initialement 0,0
+              avec cumul + (si total_67 > 0,0 et (classe de g.naissance, r.age_atteint) = rang
+                            alors 100,0 * r.poids_67 / total_67 sinon 0,0)
+      }
+```
+
+## Les naissances uniformément réparties dans l'année
+
+La comparaison des flux annuels donne le même poids à chacun des douze
+mois de naissance. Pour chaque départ de référence, on décale l'ouverture
+d'autant de mois que la naissance. On compte une personne à son entrée
+et une mensualité dès le mois de son départ, puis chaque mois suivant.
+
+```catala-metadata
+déclaration structure Calendrier:
+  donnée flux_initial contenu décimal
+  donnée flux_suivant contenu décimal
+  donnée service_initial contenu décimal
+  donnée service_suivant contenu décimal
+
+déclaration champ d'application Etalement:
+  entrée departs_janvier contenu liste de entier
+  résultat calendriers contenu liste de Calendrier
+```
+
+```catala
+déclaration douze contenu liste de entier égal à [1; 2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12]
+
+déclaration mensualites contenu entier
+  dépend de ouverture contenu entier, decalage contenu entier
+  égal à
+    combine tout m parmi douze dans servies initialement 0
+      avec servies + (si m + decalage >= ouverture alors 1 sinon 0)
+
+champ d'application Etalement:
+  définition calendriers égal à
+    transforme chaque reference parmi departs_janvier en
+      soit dates_ouverture égal à
+        transforme chaque naissance parmi douze en reference + naissance - 1
+      dans
+      Calendrier {
+        -- flux_initial: (nombre de (liste de d parmi dates_ouverture tel que d <= 12)) / 12
+        -- flux_suivant: (nombre de (liste de d parmi dates_ouverture tel que d > 12)) / 12
+        -- service_initial:
+          (combine tout d parmi dates_ouverture dans cumul initialement 0
+            avec cumul + (mensualites de d, 0)) / 144
+        -- service_suivant:
+          (combine tout d parmi dates_ouverture dans cumul initialement 0
+            avec cumul + (mensualites de d, 12)) / 144
+      }
+```

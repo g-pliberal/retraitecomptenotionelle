@@ -495,28 +495,25 @@ def test_des_annees_s_ecrivent_en_plages_qui_se_suivent(annees, attendu):
 
 
 def test_la_page_cout_nomme_les_annees_ou_la_seconde_lecture_allege(contexte):
-    """Les années où la masse du modèle passe sous la dépense du COR sont les
-    seules où la seconde lecture allège la proposition ; ailleurs elle
-    l'alourdit, et la page ne dit « ensuite » que si ces années-là ouvrent la
-    projection d'un seul trait. Lues ici sur la trajectoire, sans passer par la
-    page ; la première année projetée, d'où la dérive se compte, ne penche
-    d'aucun côté."""
+    """La page nomme toutes les années de dérive sous un et les deux
+    extrêmes du rapport, même lorsqu'ils précèdent la dernière année."""
     avenir = contexte.cout().avenir
     derives = {ligne.annee: ligne.derive for ligne in avenir.projetees()
                if ligne.annee > avenir.premiere_annee_projetee}
-    debut, fin = min(derives), max(derives)
+    fin = max(derives)
     sous = sorted(annee for annee, derive in derives.items() if derive < 1.0)
-    assert sous and derives[fin] > 1.0, "la phrase a changé de forme : la relire"
+    assert sous and derives[fin] < 1.0, "la phrase a changé de forme : la relire"
     phrase = _lu(rendre("/cout", {})[1])
-    phrase = re.search(r"elle ne l'allège [^.]*\.", phrase).group(0)
-    for annee in range(debut, fin + 1):
-        nommee = any(int(de) <= annee <= int(a or de) for de, a in re.findall(
-            r"(?:de|en) (\d{4})(?: à (\d{4}))?",
-            phrase.split(" %")[0].rsplit(", ", 1)[0]))
-        assert nommee == (annee in sous), f"{annee} : {phrase}"
-    d_un_trait = sous == list(range(debut, debut + len(sous)))
-    assert ("ensuite" in phrase) == d_un_trait, phrase
-    assert ("les autres années" in phrase) == (not d_un_trait), phrase
+    for fonction in (min, max):
+        annee = fonction(derives, key=derives.get)
+        valeur = f"{derives[annee]:.3f}".replace(".", ",")
+        assert f"{valeur} en {annee}" in phrase
+    plages = re.search(r"La seconde lecture allège la dépense (.*?), de [0-9],", phrase)
+    assert plages
+    annees = [annee for de, a in re.findall(
+        r"(?:de|en) (\d{4})(?: à (\d{4}))?", plages.group(1))
+        for annee in range(int(de), int(a or de) + 1)]
+    assert annees == sous
 
 
 @pytest.mark.parametrize("coefficient, manque, attendu", [
@@ -766,11 +763,23 @@ def test_l_autocritique_de_la_page_cout_est_un_encart_de_vigilance():
     marquée comme un point de vigilance, non noyée dans un paragraphe."""
     corps = rendre("/cout", {})[1]
     encart = re.search(r'<div class="note vigilance"><strong>Point de vigilance : le '
-                       r"modèle ne refait\nla projection du COR qu'à quelques points "
-                       r"près\.</strong>(.*?)</div>", corps, re.S)
+                       r"modèle et le COR\s+partent de dépenses différentes\.</strong>(.*?)</div>", corps, re.S)
     assert encart, "le point de vigilance a disparu"
-    texte = re.sub(r"\s+", " ", encart.group(1))
+    texte = _lu(encart.group(1))
+    assert "naissances sur les douze mois" in texte
+    assert "dès son mois d'ouverture" in texte
+    assert "on estime la hausse du minimum vieillesse" in texte
+    assert "En 2025, la grille passe ainsi de 13,75 % à 14,11 % du PIB" in texte
+    assert "contre 14,12 % au COR" in texte
+    assert "En 2040, elle donne 14,32 % contre 14,04 % au COR" in texte
+    assert "En 2070, elle donne 15,43 %" in texte
+    assert "contre 15,30 % au COR" in texte
     assert "chez le COR" in texte and "dans le modèle" in texte
+    assert "29,5 % de retraités en plus" in texte
+    assert "pension moyenne relative recule de 15,2 %" in texte
+    assert "0,288 point de PIB en 2039" in texte
+    assert "carrières longues et les départs avec décote ou surcote" in texte
+    assert "les-comportements.md" in encart.group(1)
     assert ".note.vigilance" in FEUILLE_DE_STYLE
 
 

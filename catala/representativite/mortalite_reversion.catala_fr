@@ -1,0 +1,163 @@
+# Rapprocher les deux comptes de réversion des personnes de 90 ans et plus
+
+> Module Mortalite_reversion
+
+La tranche des 90 ans ou plus est ouverte. Les passages concernent les
+bénéficiaires déjà présents à 89 ans qui survivent à l’exercice. Les
+entrées sont des premières attributions. Les sorties portent sur le stock
+présent à l’ouverture. Il n’y a aucun transfert vers une tranche supérieure.
+
+```catala-metadata
+déclaration structure Flux:
+  donnée initial contenu décimal
+  donnée passages contenu décimal
+  donnée entrees contenu décimal
+  donnée sorties contenu décimal
+
+déclaration structure Paire:
+  donnée avant contenu Flux
+  donnée apres contenu Flux
+
+déclaration structure Ecart:
+  donnée initial contenu décimal
+  donnée passages contenu décimal
+  donnée entrees contenu décimal
+  donnée sorties contenu décimal
+  donnée variation contenu décimal
+  donnée fin_avant contenu décimal
+  donnée fin_apres contenu décimal
+
+déclaration champ d'application MortaliteReversion:
+  entrée paires contenu liste de Paire
+  résultat ecarts contenu liste de Ecart
+```
+
+On donne un signe positif à ce qui augmente la clôture du nouveau calcul
+par rapport au témoin. Une sortie supplémentaire contribue donc pour −1.
+L’identité s’applique aux personnes et aux millions d’euros constants. Le
+calcul annuel part de l’ouverture de l’exercice. Le calcul cumulé garde
+l’ouverture de la période et additionne seulement les mouvements. La
+projection repart du stock observé fin 2024, indépendamment de la clôture
+simulée pour cette même année.
+
+```catala
+champ d'application MortaliteReversion:
+  définition ecarts égal à
+    transforme chaque p parmi paires en
+      soit a égal à p.avant dans
+      soit b égal à p.apres dans
+      soit origine égal à b.initial - a.initial dans
+      soit ages égal à b.passages - a.passages dans
+      soit nouveaux égal à b.entrees - a.entrees dans
+      soit pertes égal à a.sorties - b.sorties dans
+      Ecart {
+        -- initial: origine
+        -- passages: ages
+        -- entrees: nouveaux
+        -- sorties: pertes
+        -- variation: origine + ages + nouveaux + pertes
+        -- fin_avant: a.initial + a.passages + a.entrees - a.sorties
+        -- fin_apres: b.initial + b.passages + b.entrees - b.sorties
+      }
+```
+
+## Sorties implicites des veufs et veuves, puis calage des bénéficiaires
+
+On compare les 89 ans et plus au 1er janvier aux 90 ans et plus un an
+plus tard. Le rapport de la population survivante à la population de fin
+porte sur les quatre états matrimoniaux. Il ajuste la clôture des veufs
+pour calculer le solde de sorties compte tenu des nouveaux veuvages.
+Les personnes de 89 ans à l’ouverture ne relèvent pas encore du facteur
+différentiel. On retranche donc leurs décès attendus des deux termes du
+rapport, les pertes implicites et les décès de référence.
+
+```catala-metadata
+déclaration structure Transition:
+  donnée survivants_population contenu décimal
+  donnée fin_population contenu décimal
+  donnée debut_89 contenu décimal
+  donnée fin_90 contenu décimal
+  donnée nouveaux_veufs contenu décimal
+  donnée attendues contenu décimal
+  donnée attendues_89 contenu décimal
+
+déclaration structure BilanVeuvage:
+  donnée ajustement contenu décimal
+  donnée pertes contenu décimal
+  donnée pertes_90 contenu décimal
+  donnée attendues_90 contenu décimal
+
+déclaration structure Exposition:
+  donnée age contenu entier
+  donnée stock contenu décimal
+  donnée survie_population contenu décimal
+  donnée rapport contenu décimal
+  donnée coefficient contenu décimal
+
+déclaration structure BilanSorties:
+  donnée survie contenu décimal
+  donnée sorties contenu décimal
+
+déclaration champ d'application CalageMortalite:
+  entrée transitions contenu liste de Transition
+  entrée expositions contenu liste de Exposition
+  résultat veuvages contenu liste de BilanVeuvage
+  résultat bilans contenu liste de BilanSorties
+```
+
+Le rapport entre les pertes implicites et les décès attendus de chaque
+sexe porte sur les titulaires de 90 ans et plus à l’ouverture. Le facteur
+global de calage s’applique à tous les âges. Les sorties ne peuvent
+excéder le stock initial. Aucune personne n’atteint 120 ans dans la table.
+
+```catala
+champ d'application CalageMortalite:
+  définition veuvages égal à
+    transforme chaque t parmi transitions en
+      soit facteur égal à t.survivants_population / t.fin_population dans
+      soit solde égal à t.debut_89 + t.nouveaux_veufs - facteur * t.fin_90 dans
+      BilanVeuvage {
+        -- ajustement: facteur
+        -- pertes: solde
+        -- pertes_90: solde - t.attendues_89
+        -- attendues_90: t.attendues - t.attendues_89
+      }
+  définition bilans égal à
+    transforme chaque e parmi expositions en
+      soit facteur égal à si e.age >= 90 alors e.rapport sinon 1,0 dans
+      soit brut égal à e.coefficient * facteur * (1,0 - e.survie_population) dans
+      soit risque égal à si e.age + 1 >= 120 ou brut >= 1,0 alors 1,0 sinon brut dans
+      BilanSorties {
+        -- survie: 1,0 - risque
+        -- sorties: e.stock * risque
+      }
+```
+
+## Espérance de vie à 60 ans en 2025
+
+Le raccord de la population est vérifié à âge exact, avant toute
+différenciation liée au veuvage. Pour une personne vivante à 60 ans,
+l’espérance de vie s’obtient par intégration trapézoïdale de la survie
+cumulée. Chaque année contribue pour la moyenne des probabilités d’être
+encore en vie à l’un et à l’autre des deux anniversaires successifs.
+
+```catala-metadata
+déclaration structure Cumul:
+  donnée vivants contenu décimal
+  donnée annees contenu décimal
+
+déclaration champ d'application Esperance:
+  entrée survies contenu liste de décimal
+  résultat cumul contenu Cumul
+```
+
+```catala
+champ d'application Esperance:
+  définition cumul égal à
+    combine tout p parmi survies dans c
+      initialement Cumul { -- vivants: 1,0 -- annees: 0,0 }
+      avec Cumul {
+        -- vivants: c.vivants * p
+        -- annees: c.annees + (c.vivants + c.vivants * p) / 2,0
+      }
+```

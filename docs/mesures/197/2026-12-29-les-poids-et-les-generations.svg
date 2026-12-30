@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="535" viewBox="0 0 1040 535" role="img" aria-labelledby="titre desc">
+<title id="titre">Écart de dépenses au COR avant et après correction des poids</title>
+<desc id="desc">En points de PIB, le maximum passe de 0,285 à 0,304 en 2038. Entre 2049 et 2068, la correction rapproche les dépenses du COR. En 2070, l’écart remonte à 0,100 point.</desc>
+<rect width="1040" height="535" rx="14" fill="#fafaf8"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="43" font-size="27" fill="#1b3049" text-anchor="start" font-weight="700">L’écart se creuse en 2038 et se réduit de 2049 à 2068</text>
+<text x="37" y="76" font-size="17" fill="#475b71" text-anchor="start" font-weight="400">Dépenses du modèle moins celles du COR, en points de PIB</text>
+<path d="M644.00 70.00 L675.00 70.00" fill="none" stroke="#a94f20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="685" y="76" font-size="16" fill="#a94f20" text-anchor="start" font-weight="400">Avant correction</text>
+<path d="M836.00 70.00 L867.00 70.00" fill="none" stroke="#006e6d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="877" y="76" font-size="16" fill="#006e6d" text-anchor="start" font-weight="400">Après correction</text>
+<path d="M90.00 137.00 L990.00 137.00" fill="none" stroke="#d3dcdf" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="142" font-size="16" fill="#475b71" text-anchor="end" font-weight="400">+0,3</text>
+<path d="M90.00 201.00 L990.00 201.00" fill="none" stroke="#d3dcdf" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="206" font-size="16" fill="#475b71" text-anchor="end" font-weight="400">+0,2</text>
+<path d="M90.00 265.00 L990.00 265.00" fill="none" stroke="#d3dcdf" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="270" font-size="16" fill="#475b71" text-anchor="end" font-weight="400">+0,1</text>
+<path d="M90.00 329.00 L990.00 329.00" fill="none" stroke="#8398a4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="334" font-size="16" fill="#475b71" text-anchor="end" font-weight="400">0</text>
+<path d="M90.00 393.00 L990.00 393.00" fill="none" stroke="#d3dcdf" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="398" font-size="16" fill="#475b71" text-anchor="end" font-weight="400">−0,1</text>
+<path d="M90.00 429.00 L90.00 435.00" fill="none" stroke="#9bacb4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="90" y="458" font-size="16" fill="#475b71" text-anchor="middle" font-weight="400">2025</text>
+<path d="M190.00 429.00 L190.00 435.00" fill="none" stroke="#9bacb4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="190" y="458" font-size="16" fill="#475b71" text-anchor="middle" font-weight="400">2030</text>
+<path d="M290.00 429.00 L290.00 435.00" fill="none" stroke="#9bacb4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="290" y="458" font-size="16" fill="#475b71" text-anchor="middle" font-weight="400">2035</text>
+<path d="M390.00 429.00 L390.00 435.00" fill="none" stroke="#9bacb4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="390" y="458" font-size="16" fill="#475b71" text-anchor="middle" font-weight="400">2040</text>
+<path d="M490.00 429.00 L490.00 435.00" fill="none" stroke="#9bacb4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="490" y="458" font-size="16" fill="#475b71" text-anchor="middle" font-weight="400">2045</text>
+<path d="M590.00 429.00 L590.00 435.00" fill="none" stroke="#9bacb4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="590" y="458" font-size="16" fill="#475b71" text-anchor="middle" font-weight="400">2050</text>
+<path d="M690.00 429.00 L690.00 435.00" fill="none" stroke="#9bacb4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="690" y="458" font-size="16" fill="#475b71" text-anchor="middle" font-weight="400">2055</text>
+<path d="M790.00 429.00 L790.00 435.00" fill="none" stroke="#9bacb4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="790" y="458" font-size="16" fill="#475b71" text-anchor="middle" font-weight="400">2060</text>
+<path d="M890.00 429.00 L890.00 435.00" fill="none" stroke="#9bacb4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="890" y="458" font-size="16" fill="#475b71" text-anchor="middle" font-weight="400">2065</text>
+<path d="M990.00 429.00 L990.00 435.00" fill="none" stroke="#9bacb4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="990" y="458" font-size="16" fill="#475b71" text-anchor="middle" font-weight="400">2070</text>
+<path d="M90.00 325.18 L110.00 389.64 L130.00 379.80 L150.00 370.36 L170.00 312.99 L190.00 317.11 L210.00 305.66 L230.00 301.52 L250.00 262.92 L270.00 232.74 L290.00 198.33 L310.00 173.37 L330.00 154.38 L350.00 146.87 L370.00 149.20 L390.00 165.63 L410.00 188.93 L430.00 220.94 L450.00 256.81 L470.00 288.75 L490.00 314.35 L510.00 321.90 L530.00 330.20 L550.00 340.38 L570.00 352.13 L590.00 362.67 L610.00 371.95 L630.00 375.70 L650.00 382.45 L670.00 390.94 L690.00 391.42 L710.00 385.38 L730.00 381.85 L750.00 379.87 L770.00 371.61 L790.00 366.71 L810.00 365.01 L830.00 364.21 L850.00 376.35 L870.00 397.68 L890.00 416.85 L910.00 413.35 L930.00 393.62 L950.00 372.17 L970.00 338.97 L990.00 292.66" fill="none" stroke="#a94f20" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<circle cx="350.00" cy="146.87" r="5.2" fill="#a94f20" stroke="#fafaf8" stroke-width="1.5"/>
+<text x="350" y="191.865" font-size="16" fill="#a94f20" text-anchor="middle" font-weight="700">+0,285</text>
+<circle cx="890.00" cy="416.85" r="5.2" fill="#a94f20" stroke="#fafaf8" stroke-width="1.5"/>
+<text x="867" y="421.85" font-size="16" fill="#a94f20" text-anchor="end" font-weight="700">−0,137</text>
+<circle cx="990.00" cy="292.66" r="5.2" fill="#a94f20" stroke="#fafaf8" stroke-width="1.5"/>
+<path d="M90.00 323.75 L110.00 387.46 L130.00 377.49 L150.00 364.78 L170.00 305.62 L190.00 311.88 L210.00 298.99 L230.00 290.86 L250.00 251.48 L270.00 220.65 L290.00 185.74 L310.00 160.69 L330.00 141.86 L350.00 134.52 L370.00 136.43 L390.00 152.24 L410.00 175.11 L430.00 205.80 L450.00 240.84 L470.00 272.50 L490.00 297.74 L510.00 305.02 L530.00 312.17 L550.00 321.67 L570.00 332.62 L590.00 342.36 L610.00 350.82 L630.00 353.93 L650.00 360.07 L670.00 367.95 L690.00 367.98 L710.00 361.96 L730.00 358.15 L750.00 356.37 L770.00 348.64 L790.00 344.08 L810.00 342.81 L830.00 341.80 L850.00 352.33 L870.00 372.85 L890.00 390.94 L910.00 386.58 L930.00 366.54 L950.00 344.87 L970.00 311.33 L990.00 264.93" fill="none" stroke="#006e6d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="350.00" cy="134.52" r="5.2" fill="#006e6d" stroke="#fafaf8" stroke-width="1.5"/>
+<text x="350" y="118.522" font-size="16" fill="#006e6d" text-anchor="middle" font-weight="700">2038   +0,304</text>
+<circle cx="890.00" cy="390.94" r="5.2" fill="#006e6d" stroke="#fafaf8" stroke-width="1.5"/>
+<text x="890" y="343.94" font-size="16" fill="#006e6d" text-anchor="middle" font-weight="700">−0,097</text>
+<circle cx="990.00" cy="264.93" r="5.2" fill="#006e6d" stroke="#fafaf8" stroke-width="1.5"/>
+<text x="1000" y="250.926" font-size="16" fill="#006e6d" text-anchor="end" font-weight="700">+0,100</text>
+<path d="M36.00 478.00 L1004.00 478.00" fill="none" stroke="#d3dcdf" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="511" font-size="17" fill="#1b3049" text-anchor="start" font-weight="700">Erreur absolue moyenne de 2025 à 2070</text>
+<text x="456" y="511" font-size="17" fill="#a94f20" text-anchor="start" font-weight="400">0,0970 point avant</text>
+<text x="670" y="511" font-size="17" fill="#006e6d" text-anchor="start" font-weight="400">0,0901 point après</text>
+<text x="1004" y="511" font-size="18" fill="#1b3049" text-anchor="end" font-weight="700">−7,2 %</text>
+</g>
+</svg>

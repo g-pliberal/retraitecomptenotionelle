@@ -2769,10 +2769,8 @@ def test_les_coefficients_de_revalorisation_reproduisent_les_circulaires(simulat
     revalorisation exceptionnelle de 4 % du 1er juillet 2022) et de −17 % à
     +10 % sur les années 1950.
 
-    Les colonnes dont la date d'effet n'est pas le 1er janvier sont comparées
-    hors de leur propre année : le modèle raisonne à l'année et retient l'état
-    au 1er janvier, quand ces colonnes portent déjà la revalorisation de leur
-    millésime.
+    La comparaison se place au mois d'effet de chaque circulaire, y compris
+    en octobre 2017 et en juillet 2022.
     """
     import json
 
@@ -2787,13 +2785,12 @@ def test_les_coefficients_de_revalorisation_reproduisent_les_circulaires(simulat
     pire = (0.0, None, None)
     for effet, publiee in colonnes.items():
         annee = int(effet[:4])
-        if not effet.endswith("-01-01"):
-            continue
+        mois = int(effet[5:7])
         for perception, publie in publiee.items():
             perception = int(perception)
             if perception >= annee:
                 continue
-            nous = macro.coefficient_revalorisation_portee_au_compte(perception, annee)
+            nous = macro.coefficient_revalorisation_portee_au_compte(perception, annee, mois)
             ecart = abs(nous - publie) / publie
             if ecart > pire[0]:
                 pire = (ecart, effet, perception)
@@ -2821,8 +2818,8 @@ def test_la_reconstruction_entre_colonnes_reste_dans_sa_derive(simulateur):
     années dont on a justement la colonne — le seul endroit où l'erreur est
     observable.
 
-    La dérive vient de la caisse elle-même : elle arrondit sa table à trois
-    décimales et repart chaque année de la précédente, si bien que les arrondis
+    La dérive vient de la caisse elle-même : elle tronque sa table à trois
+    décimales et repart chaque année de la précédente, si bien que les écarts
     s'accumulent. Ce test en prend le PIRE, toutes colonnes et toutes années de
     perception confondues, et exige deux choses : qu'il reste sous deux
     millièmes depuis la colonne voisine, et sous ce qu'il vaut depuis la plus
@@ -2939,29 +2936,47 @@ def test_les_coefficients_lus_corrigent_l_ancienne_approximation(simulateur):
 
 def test_le_coefficient_de_revalorisation_s_ancre_sur_la_derniere_circulaire(
         simulateur):
-    """Une liquidation postérieure aux circulaires lit quand même les arrêtés.
-
-    Les circulaires publiées s'arrêtent à une année ; au-delà, tout approcher
-    rendrait la table inutile là où le site simule le plus. Le modèle ancre donc
-    sur la dernière colonne et n'approche que le bout du chemin.
-    """
+    """La projection des salaires anciens part de la dernière colonne publiée."""
     macro = simulateur.macro
     colonnes = macro.revalorisation_portee_au_compte
     derniere, _, table = colonnes[-1]
 
-    attendu = table[1970] * macro.coefficient_revalorisation_salaires(
-        derniere, derniere + 4
-    )
-    assert macro.coefficient_revalorisation_portee_au_compte(
-        1970, derniere + 4
-    ) == pytest.approx(attendu)
+    lu = macro.coefficient_revalorisation_portee_au_compte
+    # Avec 1,75 % de hausse, chaque nouvelle colonne repart du nombre
+    # entier de millièmes de la précédente. Vérifier en arithmétique entière
+    # chaque année publiée puis chaque nouvelle perception jusqu'en 2070.
+    for perception in (*table, *range(derniere, 2070)):
+        milliemes = round(1000 * table.get(perception, 1))
+        for annee in range(max(derniere, perception) + 1, 2071):
+            milliemes = milliemes * 10175 // 10000
+            assert lu(perception, annee) == milliemes / 1000, (perception, annee)
 
     # En deçà de la première année publiée, il n'y a rien sur quoi ancrer :
     # l'approximation reprend toute la main, et le modèle ne fait pas semblant.
     avant = min(min(t) for _, _, t in colonnes) - 5
-    assert macro.coefficient_revalorisation_portee_au_compte(avant, derniere) == (
-        pytest.approx(macro.coefficient_revalorisation_salaires(avant, derniere))
-    )
+    for arrivee in (derniere, derniere + 4):
+        assert lu(avant, arrivee) == macro.coefficient_revalorisation_salaires(avant, arrivee)
+
+
+def test_le_report_du_salaire_projete_tronque_chaque_colonne(simulateur, monkeypatch):
+    """Un nouveau salaire part de 1. Seul le report au compte perd ses fractions."""
+    macro = simulateur.macro
+    lu = macro.coefficient_revalorisation_portee_au_compte
+    fin = macro.derniere_liquidation_revalorisee
+    assert lu(fin, fin) == 1
+    assert lu(fin, fin + 1) == 1.017
+    assert lu(fin + 4, fin + 8) == 1.070
+    assert lu(fin + 8, fin + 4) == 1 / 1.070
+    assert macro.coefficient_revalorisation_par_rapport(fin, fin + 1) == 1.0175
+    assert macro.coefficient_revalorisation_salaires(fin, fin + 1) == 1.0175
+
+    # En binaire 1 000 × 1,001 tombe juste sous 1 001. Un millième entier
+    # ne doit pas être perdu à cause de cette erreur de représentation.
+    taux = {fin + 2: 0.001, fin + 3: 0.0, fin + 4: 0.009}
+    monkeypatch.setattr(macro, "inflation", taux.__getitem__)
+    assert lu(fin + 1, fin + 2) == 1.001
+    assert lu(fin + 1, fin + 3) == 1.001
+    assert lu(fin + 1, fin + 4) == 1.010
 
 
 def test_le_dernier_traitement_ne_recoit_pas_les_coefficients_du_regime_general(
@@ -5747,11 +5762,13 @@ def test_la_reforme_agricole_rend_l_exemple_de_la_msa(simulateur):
     assert "forfait 2,075.49 € (88/170)" in pension.detail
     # Et le salarié agricole n'a plus que ses six meilleures années sur dix :
     # la part que la première répartition laisse aux régimes alignés.
+    # De 1988 à 1993, après la hausse de 1,75 % de 2027, les coefficients de
+    # report tronqués sont 1,847, 1,781, 1,733, 1,706, 1,651 et 1,651.
     salarie = next(
         p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
         if p.regime == "msa_salaries")
     assert salarie.detail == (
-        "SR 27,923.66 € × taux 51.250% × 40/170, "
+        "SR 27,914.75 € × taux 51.250% × 40/170, "
         "6 années au plus au salaire annuel moyen (R. 173-3-2)")
     # Avant 2026, rien ne se partage : ses dix années.
     avant = simulateur.carriere_parcours(

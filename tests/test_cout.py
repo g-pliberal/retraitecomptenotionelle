@@ -780,8 +780,10 @@ RECONSTITUTION_DEPUIS = 2000
 #: retraités de la CNRACL, servie d'un cinquième trop bas, est corrigée ; sur
 #: la dépense de la caisse, réglée chaque année, elle fait moins de têtes, et
 #: ce surcroît de têtes compensait une part de celles qui manquent ailleurs.
-#: Chaque déplacement d'avant est à l'historique de ce commentaire.
-RECONSTITUTION_CLIQUET = 0.07
+#: La carrière mixte des indépendants (action 197, 29 décembre) ramène
+#: le pire écart, celui de 2009, à -5,66 %, puis le calage du nombre de
+#: bénéficiaires du RCI le porte à -5,88 %.
+RECONSTITUTION_CLIQUET = 0.06
 #: Ce que vise le cliquet : quelques pour cent, chaque année.
 RECONSTITUTION_CIBLE = 0.05
 
@@ -847,8 +849,8 @@ def test_la_reconstitution_se_decompose_en_tetes_pension_et_reversion(avenir, de
     reconstitution est, au produit près, celui des têtes, celui de la pension
     de droit direct par tête et celui de la réversion.
 
-    En 2009, le pire depuis 2000 : -6,0 % de têtes, -0,3 % de pension par tête,
-    -0,1 % de réversion. Les têtes suivent l'enquête en 2004 (-0,7 %), s'en
+    En 2009, le pire depuis 2000 : -6,0 % de têtes, +0,5 % de pension par tête,
+    -0,1 % de réversion. Les têtes suivent l'enquête en 2004 (-0,8 %), s'en
     écartent jusqu'en 2009 et y reviennent ensuite : c'est le dessin des
     départs anticipés pour carrière longue, de 2004 à 2008, que la grille ne
     connaît pas (ses cas types partent à l'âge du taux plein) — l'âge
@@ -861,7 +863,9 @@ def test_la_reconstitution_se_decompose_en_tetes_pension_et_reversion(avenir, de
     décomposition du COR situait déjà dans l'avenir. Depuis le 26 (action 197),
     chaque groupe de régimes pesant chaque année ce qu'il a coûté et la pension
     d'un fonctionnaire suivant le traitement de son année, elle suit la vraie à
-    2 % près, chaque année de 2004 à 2024.
+    2,5 % près, chaque année de 2004 à 2024. Avec la carrière mixte des
+    indépendants puis le calage des bénéficiaires du RCI, l'écart maximal
+    passe de +2,37 % en 2004 à +2,20 % en 2019.
     """
     effectifs = EffectifsRetraites(RACINE_DONNEES)
     decompose = avenir.reconstitution_decomposee(
@@ -915,14 +919,16 @@ def test_le_scenario_1_sert_les_revalorisations_de_son_droit(avenir):
 #: -0,8 % en 2070.
 DECOMPOSITION_TETES = 0.03
 #: Le cliquet de la PENSION MOYENNE RELATIVE à l'horizon : le modèle la fait
-#: reculer de 14,8 % de 2025 à 2070, le COR de 17,2 % ; 2,9 % de trop depuis le
+#: reculer de 15,7 % de 2025 à 2070, le COR de 17,2 %. Le calage des effectifs
+#: du RCI (action 197) ramène le 29 décembre 2026 la surestimation de la
+#: pension relative de 2,95 % à 1,77 %. Elle était de 2,9 % le
 #: 27 décembre 2026 (action 193), les agents de la SNCF et de la RATP entrés
 #: avant 2009 touchant les années que leur emploi ajoute, que ceux de 2070
 #: n'auront pas. L'écart était de 3,2 % la veille, chaque groupe de régimes
 #: pesant chaque année ce que le COR lui projette (action 197), de 4,2 %
 #: l'avant-veille, de 16,8 % le 5 octobre ; chaque déplacement est à
 #: l'historique de ce commentaire. Il ne doit que descendre.
-DECOMPOSITION_PENSION_CLIQUET = 0.03
+DECOMPOSITION_PENSION_CLIQUET = 0.02
 DECOMPOSITION_PENSION_CIBLE = 0.03
 
 
@@ -957,10 +963,10 @@ def test_la_pension_moyenne_relative_s_ecarte_de_celle_du_cor(avenir, comptes):
     Le COR la fait reculer de 17 % de 2025 à 2070 — l'indexation des droits sur
     les prix, la baisse du rendement de l'Agirc-Arrco, la part croissante des
     primes des fonctionnaires, que sa figure 2.7 lit régime par régime ; le
-    modèle, de 14,5 %, quand il ne la faisait reculer que de 3,3 % le 5 octobre
+    modèle, de 15,7 %, quand il ne la faisait reculer que de 3,3 % le 5 octobre
     2026. C'est l'essentiel de l'écart : les effectifs, eux, se suivent
     (``test_la_projection_compte_les_retraites_du_cor``). De 2005 à 2025, elle
-    croît de 4,0 % dans le modèle (11,4 % avant le 26 décembre 2026), de 8,9 %
+    croît de 3,3 % dans le modèle (11,4 % avant le 26 décembre 2026), de 8,9 %
     au COR, dont la pension moyenne compte la réversion.
 
     Le seuil est un CLIQUET, comme celui de la reconstitution : il ne doit que
@@ -985,7 +991,7 @@ def test_la_pension_moyenne_relative_s_ecarte_de_celle_du_cor(avenir, comptes):
 #: l'horizon, depuis la dernière année observée : l'écart toléré, dans les deux
 #: sens. Depuis le 26 décembre 2026 (action 197), les poids de la grille se
 #: règlent chaque année sur la dépense que le COR projette à chaque groupe : les
-#: six s'écartent de la sienne du même pas, +3,4 à +3,6 % en 2070, la dérive de
+#: six s'écartent de la sienne du même pas, +2,0 à +2,1 % en 2070, la dérive de
 #: l'ensemble (``tests/test_poids_par_groupe.py``). Réglés sur la seule année
 #: 2025, ils s'en écartaient chacun du sien, la veille : +20,4 % pour l'État,
 #: +8,3 pour la CNRACL, +7,6 pour les non-salariés, +2,9 pour LURA, +2,8 pour
@@ -996,23 +1002,29 @@ def test_la_pension_moyenne_relative_s_ecarte_de_celle_du_cor(avenir, comptes):
 #: sa pension suit celle que la DREES relève (27 décembre ; +5,2 avant) ; celle de la
 #: Cnav passe de +0,8 à +1,3 %. Chaque déplacement d'avant, du 5 octobre au
 #: 26 décembre 2026, est à l'historique de ce commentaire.
+#: Le calage du PIB en volume du 29 décembre ramène les six écarts
+#: relatifs d'évolution entre +0,25 % et +0,41 % en 2070.
 DECOMPOSITION_GROUPES_SUIVIS = {
     ("pension_relative", "cnav"): 0.02,
     ("pension_relative", "fpe"): 0.02,
     ("pension_relative", "cnracl"): 0.02,
-    ("depense_part_pib", "lura"): 0.045,
-    ("depense_part_pib", "fpe"): 0.045,
-    ("depense_part_pib", "cnracl"): 0.045,
-    ("depense_part_pib", "non_salaries_base"): 0.045,
-    ("depense_part_pib", "regimes_speciaux"): 0.045,
-    ("depense_part_pib", "complementaires"): 0.045,
+    ("depense_part_pib", "lura"): 0.005,
+    ("depense_part_pib", "fpe"): 0.005,
+    ("depense_part_pib", "cnracl"): 0.005,
+    ("depense_part_pib", "non_salaries_base"): 0.005,
+    ("depense_part_pib", "regimes_speciaux"): 0.005,
+    ("depense_part_pib", "complementaires"): 0.005,
 }
 #: Et ce qu'elle ne suit pas encore : un CLIQUET, qui ne doit que descendre,
 #: comme celui de la pension moyenne relative de l'ensemble. La pension relative
-#: de l'Agirc-Arrco, +25,2 %, est pour l'essentiel un écart de têtes, que sa
-#: dépense n'a pas (``test_l_ecart_au_cor_groupe_par_groupe``).
+#: de l'Agirc-Arrco passe de +25,3 % à +19,1 % avec les bénéficiaires du RCI,
+#: puis à +18,1 % avec le partage entre l'Ircantec et l'Agirc-Arrco et à
+#: +17,01 % après estimation des points moyens et des contrats entiers.
+#: À +1,91 % depuis que sa moyenne ne porte plus le solde de la dépense
+#: commune et suit la dépense par retraité du COR 2024 après 2026.
+#: La dépense des deux caisses ensemble reste la même (action 197).
 DECOMPOSITION_GROUPES_CLIQUETS = {
-    ("pension_relative", "agirc_arrco"): 0.26,
+    ("pension_relative", "agirc_arrco"): 0.02,
 }
 
 
@@ -1551,6 +1563,8 @@ def test_la_masse_se_decompose_regime_par_regime(avenir):
             ligne.annee, sorted(set(ligne.masses_regimes) - dans_un_groupe))
         somme = sum(masse for regime, masse in ligne.masses_regimes.items()
                     if regime in dans_un_groupe)
+        # Le solde des deux complémentaires ne porte aucun droit individuel.
+        somme += ligne.ecart_complementaires
         # Au cent-millième : les non-salariés des premières générations ont
         # une part de pension servie par des régimes disparus que la grille ne
         # détaille pas — 3 millionièmes de la masse en 2025, rien après. La
@@ -1583,9 +1597,10 @@ def test_l_ecart_au_cor_groupe_par_groupe(avenir, comptes):
     Deux mesures, qui ne disent pas la même chose. La PENSION MOYENNE RELATIVE
     d'un régime (figure 2.7 du COR) divise sa masse par ses retraités, et un
     retraité de régime n'est pas une personne : le COR fait croître ceux de
-    l'Agirc-Arrco d'un tiers de plus que ceux de la Cnav, ce que la grille,
-    dont chaque carrière du privé a les deux, ne peut pas faire ; l'écart de
-    sa pension moyenne est donc pour l'essentiel un écart de têtes. La DÉPENSE
+    l'Agirc-Arrco bien plus vite que ceux de la Cnav. Même après partage
+    avec l'Ircantec, il manque des bénéficiaires de l'Agirc-Arrco à la
+    grille. La pension moyenne suit le point puis la dépense par retraité
+    du COR 2024. On compare son évolution à celle du COR 2026. La DÉPENSE
     EN PART DE PIB (figure 2.6) ne dépend pas de ce compte, et la grille s'y
     règle chaque année (``test_la_projection_suit_le_cor_groupe_par_groupe``).
 
@@ -1646,18 +1661,12 @@ def test_la_derive_mesure_l_ecart_de_la_masse_du_modele_au_cor(avenir, comptes):
     # le premier défaut compensait les seconds. Puis 1,036, de 1,046 la veille,
     # le 26 décembre (action 197) : chaque groupe pèse chaque année ce que le COR lui projette,
     # et le traitement des fonctionnaires est mesuré depuis 2000. Un écart à un
-    # de plus de quatre points et demi dirait qu'un défaut est revenu.
-    assert 0.99 < horizon.derive < 1.045, horizon.derive
-    # Les arrivées tardives et les carrières incomplètes des natifs pèsent dès
-    # 2035 : la dérive passe sous un, au plus bas à 0,975 en 2054 (0,977 avant
-    # l'étape 13, quand les régimes qui se ferment privaient le privé de leur
-    # part, et 0,985 en 2034 avant l'étape 14). Depuis l'étape 19, elle reste
-    # au-dessus de 0,99 et monte à 1,033 à l'horizon, 1,050 depuis le 18
-    # octobre 2026, 1,060 depuis le 24, 1,036 depuis le 26 décembre. Une dérive
-    # qui s'écarterait d'un de plus de 4,5 % dirait un défaut, non un écart
-    # d'hypothèses.
+    # de 2,08 % subsistait en 2070 avant le calage du PIB réel. Après
+    # calage et projection au millième des coefficients de salaire, −0,02 %
+    # à l'horizon et entre −1,42 et +0,99 % chaque année.
+    assert 0.995 < horizon.derive < 1.005, horizon.derive
     for ligne in avenir.projetees():
-        assert 0.98 < ligne.derive < 1.045, (ligne.annee, ligne.derive)
+        assert 0.985 < ligne.derive < 1.015, (ligne.annee, ligne.derive)
 
 
 def test_la_borne_haute_ne_touche_que_les_systemes_notionnels(cout):
@@ -1695,17 +1704,18 @@ def test_la_borne_haute_ne_touche_que_les_systemes_notionnels(cout):
     # groupe de régimes pèse chaque année ce que le COR lui projette, et que le
     # traitement des fonctionnaires est mesuré depuis 2000 (action 197, 26
     # décembre 2026) : la dérive de 2070 passe de 1,046 à 1,036, et la fourchette
-    # se resserre de quatorze points et demi à neuf. Les deux lectures encadrent
-    # encore la vérité.
+    # se resserre de quatorze points et demi à neuf. Avec le PIB réel du COR,
+    # la dérive reste sous un 34 années sur 45 après correction des SAM.
+    # L’écart de dette passe de −1,76 à −2,81 points de PIB.
     ecart = cout.dette_derive.horizon("notionnel_liberal") - cout.dette.horizon(
         "notionnel_liberal")
-    assert 0.05 < ecart < 0.14, ecart
+    assert -0.029 < ecart < -0.027, ecart
 
 
 def test_le_pib_projete_croit_moins_vite_que_l_hypothese_nominale(avenir):
-    """Le PIB suit le rythme nominal du COR CORRIGÉ de la population d'âge
-    actif, qui recule. Il doit donc croître moins vite que l'hypothèse brute —
-    faute de quoi la correction n'aurait pas été appliquée."""
+    """Le PIB en volume projeté par le COR comprend le recul de l'emploi.
+    Avec l'inflation du modèle sa croissance nominale moyenne reste en deçà
+    de celle du salaire moyen."""
     depart = avenir.annee(avenir.premiere_annee_projetee - 1)
     fin = avenir.annee(avenir.derniere_annee)
     annees = fin.annee - depart.annee
@@ -3502,8 +3512,7 @@ def test_l_assiette_projetee_garde_sa_part_de_pib(
     le quotient de ces ressources par le taux de prélèvement, et tout ce que le
     taux ne porte pas, l'assiette le porte. En gelant le taux au bord, le dépôt
     faisait tomber son assiette de 42,5 % du PIB à 39,3 % — une déformation du
-    partage de la valeur ajoutée que `hypotheses_projection.yaml` s'interdit
-    explicitement par ailleurs, et que le COR ne projette pas.
+    partage de la valeur ajoutée que le COR ne projette pas.
 
     Le taux lu chez le producteur la rend stable. La borne est large — un point
     et demi de PIB — parce que ce test n'a pas à reproduire la trajectoire du
@@ -4781,8 +4790,8 @@ def test_la_recette_ne_gagne_presque_rien_a_la_croissance(comptes):
 
     On attend d'une croissance plus forte qu'elle apporte plus de recettes.
     En euros, oui. En PART DE PIB — l'unité de tout le bilan —, non : l'assiette
-    et le PIB montent du même pas, et le fichier d'hypothèses s'interdit de
-    déformer le partage de la valeur ajoutée. Le COR trouve même un léger
+    et le PIB varient dans les mêmes proportions entre scénarios, le facteur
+    de calage du PIB étant commun aux variantes de productivité. Le COR trouve même un léger
     RECUL, parce que sous sa convention EPR l'État verse ce qu'il faut pour
     équilibrer les régimes de fonctionnaires, et qu'il leur en faut moins.
 

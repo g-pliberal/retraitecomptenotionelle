@@ -490,6 +490,38 @@ function capitauxDuCompte(resultat) {
   };
 }
 
+// Le motif d'ouverture distingue la carrière longue de l'inaptitude.
+// Une prolongation n'est une surcote que si la pension en porte le montant.
+function conditionsDeDepart(depart) {
+  return {
+    motif: depart.motif_ouverture, taux: depart.taux_liquidation,
+    surcote: depart.pensions_par_regime.reduce(
+      (total, pension) => total + (pension.surcote ?? 0), 0),
+  };
+}
+
+/**
+ * Les pensions directes du scénario 1 dans les euros constants de la grille.
+ * Un départ déclaré peut précéder la liquidation d'une autre caisse. Conserver
+ * alors le montant à sa date d'effet, avant toute revalorisation de service.
+ */
+function droitsParCaisse(simulateur, carriere, actuel) {
+  const { annee_euros_constants: euros, isoler_capitalisation: isoler } = simulateur.parametres;
+  const droits = [];
+  for (const p of actuel.pensions_par_regime) {
+    if (p.montant <= 0 || (isoler && simulateur.catalogue.obtenir(p.regime).hors_repartition)) {
+      continue;
+    }
+    const [annee, mois] = p.date_effet
+      ? p.date_effet.split("-").map(Number)
+      : [carriere.anneeLiquidation, carriere.moisLiquidation];
+    const montant = (p.montant_a_l_effet ?? p.montant)
+      * simulateur.macro.coefficientPrix(annee, euros);
+    droits.push([p.regime, annee, mois, montant]);
+  }
+  return droits;
+}
+
 /**
  * Chaque case de la grille du coût : ce que `cout.py` lit de la comparaison
  * (`_simulations`), la proposition seule sur
@@ -528,6 +560,9 @@ function grilleDuCout({
         carriere, carriere.anneeLiquidation, carriere.premiereAnnee,
       ).cotisations.map((ligne) => [ligne.annee, ligne.cotisation]),
       pension_actuelle: actuel.pension_annuelle,
+      droits: droitsParCaisse(simulateur, carriere, actuel),
+      conditions: conditionsDeDepart(actuel),
+      trimestres_valides: actuel.trimestres_valides,
       pensions_par_regime: actuel.pensions_par_regime
         .map((pension) => [pension.regime, pension.montant]),
       population: simulateur.convertisseur.populationPourPension(
@@ -870,8 +905,19 @@ function carrieresDeLaGrille({ parametres, variante, primes, cas }) {
     verifierLaCase(simulateur, carriere, options.affiliation);
     // L'âge que l'attente d'un cas type de la grille élargie fixe (étape 7).
     const marque = attendu ? { attendu } : {};
-    if (rendre === "depart") {
-      return { age, annee: carriere.anneeLiquidation, mois: carriere.moisLiquidation, ...marque };
+    if (rendre === "depart" || rendre === "droits") {
+      const annee = carriere.anneeLiquidation;
+      const date = { age, annee, mois: carriere.moisLiquidation, ...marque };
+      // La carrière existe déjà. Seule la répartition doit être liquidée
+      // sur les cohortes voisines, sans rejouer les cinq autres scénarios.
+      if (rendre === "droits" && annee <= un.horizon) {
+        const echeancier = new Echeancier(simulateur);
+        echeancier.parcourir(carriere);
+        date.droits = droitsParCaisse(simulateur, carriere, echeancier.auDepart);
+        date.trimestres_valides = echeancier.auDepart.trimestres_valides;
+        date.conditions = conditionsDeDepart(echeancier.auDepart);
+      }
+      return date;
     }
     if (rendre !== "carriere") {
       throw new RangeError(`lecture d'une case inconnue : ${rendre}`);

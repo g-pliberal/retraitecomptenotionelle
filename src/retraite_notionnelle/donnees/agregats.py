@@ -269,7 +269,7 @@ def _par_cas_type_affiche(poids: dict[str, float]) -> dict[str, float]:
 
 
 def figer_cout(cout, scenarios, bilan, garantie: str, masse_du_scenario,
-               dettes_decalees: dict, taux_tva_requis: tuple[float, int]) -> dict:
+               dettes_decalees: dict, taux_tva_requis: tuple[float, int], comptes) -> dict:
     """Le coût agrégé de ``cout.calculer_cout``.
 
     ``scenarios`` sont les systèmes que le site compare, ``bilan`` ceux du
@@ -278,7 +278,8 @@ def figer_cout(cout, scenarios, bilan, garantie: str, masse_du_scenario,
     modèle, qui dit la part de PIB de chaque système une année passée
     (``CoutAnnuel.part_pib_de``) ; ``dettes_decalees``, la dette recalculée
     sous un taux décalé, par écart ; ``taux_tva_requis``, ce que
-    ``cout.taux_tva_requis`` rend sous la référence.
+    ``cout.taux_tva_requis`` rend sous la référence. Les comptes donnent la
+    dernière observation commune au COR et à la grille pour leur comparaison.
     """
     avec_garantie = (*scenarios, garantie)
     avenir = cout.avenir
@@ -324,7 +325,12 @@ def figer_cout(cout, scenarios, bilan, garantie: str, masse_du_scenario,
             "ecarts_cumules": {scenario: avenir.ecart_cumule(scenario)
                                for scenario in notionnels},
             "cumul_reprises": avenir.cumul_reprises(),
-            # La seule que la page demande : depuis la première année projetée.
+            "parts_pib_champ_cor": avenir.parts_pib_champ_cor(comptes),
+            "decomposition_service": {
+                annee: list(valeurs) for annee, valeurs
+                in avenir.decomposition_service(avenir.premiere_annee_projetee).items()
+                if annee >= avenir.premiere_annee_projetee},
+            # La décomposition du bilan conserve sa convention annuelle.
             "decompositions": {
                 avenir.premiere_annee_projetee: {
                     annee: list(valeurs) for annee, valeurs

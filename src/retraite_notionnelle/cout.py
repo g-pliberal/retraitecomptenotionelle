@@ -135,7 +135,7 @@ from __future__ import annotations
 import functools
 import math
 from dataclasses import dataclass, field, replace
-from typing import TYPE_CHECKING, Callable, Iterable, Mapping, Sequence
+from typing import TYPE_CHECKING, Callable, Collection, Iterable, Mapping, Sequence
 
 from . import pont
 from .config import ModeIndexation
@@ -156,6 +156,7 @@ from .donnees.distribution import (
     part_femmes as part_femmes_distribution,
 )
 from .donnees.taux import CourbeTauxSansRisque
+from .donnees.effectifs import EffectifsRetraites
 from .donnees.equilibre import (
     GROUPES_DU_MODELE,
     ORGANISMES,
@@ -166,7 +167,7 @@ from .donnees.equilibre import (
 from .donnees.lvt import TaxeTerrain
 from .donnees.tva import AssietteTva, TvaGardee
 from .effet_retour import EffetRetour, EffetRetourAnnuel
-from .donnees.population import CarrieresIncompletes, Population
+from .donnees.population import CarrieresIncompletes, CohortesServies, Population
 from .noyau import univers as univers_de_droit
 from .revalorisation_servie import RevalorisationServie
 from .reversion_gardee import StockDeReversion
@@ -175,6 +176,7 @@ from .donnees.simulateur import SimulateurDeDonnees
 from .somme import somme_ordonnee
 
 if TYPE_CHECKING:
+    from .comportements import Depart
     from .indexation_programme import IndexationLiberale
 
 #: Les six systèmes, dans l'ordre du tableau de comparaison. Ce sont les
@@ -411,6 +413,43 @@ NAISSANCES: tuple[str, ...] = (NAISSANCES_EN_JANVIER, NAISSANCES_TOUTE_L_ANNEE)
 
 
 @dataclass(frozen=True)
+class DroitLiquide:
+    """Pension annuelle de répartition en euros constants à sa date d'effet."""
+
+    regime: str
+    annee: int
+    mois: int
+    montant: float
+
+    def versement(self, annee: int, etale: bool, coefficient=None) -> float:
+        """Montant servi cette année, aux dates d'effet de cette caisse."""
+        if annee < self.annee:
+            return 0.0
+        if coefficient is not None:
+            return self.montant * coefficient(self.regime, self.annee, self.mois, etale)
+        return self.montant * (_servie(annee, self.annee, self.mois) if etale else
+                               _prorata_liquidation(annee, self.annee, self.mois))
+
+
+def _coefficients_verses(revalorisation: RevalorisationServie, annee: int):
+    """Un même coefficient par calendrier pour les masses et leur ventilation."""
+    @functools.cache
+    def coefficient(regime: str, depart: int, mois: int | None = None,
+                    etale: bool = False) -> float:
+        if mois is None:
+            return coefficient_servi({regime: 1.0}, revalorisation, depart, annee)
+        if revalorisation.regime_convenu(regime) == "agirc_arrco":
+            mensualites = revalorisation.service_agirc_arrco(regime, depart, mois, annee, etale)
+            if mensualites is not None:
+                return mensualites
+        duree = (_servie(annee, depart, mois) if etale else
+                 _prorata_liquidation(annee, depart, mois))
+        return duree * coefficient(regime, depart)
+
+    return coefficient
+
+
+@dataclass(frozen=True)
 class Pensionne:
     """Un couple (cas type, génération), et la pension qu'il perçoit."""
 
@@ -475,6 +514,31 @@ class Pensionne:
     mois: tuple[int, ...] = ()
     mois_age_legal: int = 0
     mois_65_ans: int = 0
+    #: Dates du droit pour les cinq cohortes de la grille, nées en janvier.
+    #: Sert à mesurer les mois dus, sans étaler les naissances (champ mois).
+    calendrier: tuple[int, ...] = ()
+    #: Droits directs par génération et caisse pour le rapprochement avec
+    #: le COR. Un emplacement absent conserve la convention de la grille.
+    liquidations: tuple[tuple[DroitLiquide, ...] | None, ...] = ()
+    #: Trimestres validés par les mêmes cohortes, avant toute correction de masse.
+    validations: tuple[int | None, ...] = ()
+    #: Motif d’ouverture, taux et supplément de surcote du départ de référence.
+    conditions: tuple[tuple[str, float, float] | None, ...] = ()
+    #: Choix mutuellement exclusifs au sein du profil pour le comparatif.
+    choix: tuple[tuple[Depart, ...], ...] = ()
+
+    def options(self, decalage: int) -> tuple[Depart, ...]:
+        return self.choix[decalage + _DEMI_TRANCHE] if self.choix else ()
+
+    def part_partie(self, decalage: int, annee: int) -> float:
+        options = self.options(decalage)
+        if options:
+            return somme_ordonnee(d.part * _partie(annee, d.annee, d.mois) for d in options)
+        return _partie(annee, self.liquidation(decalage), self.mois_de_depart(decalage))
+
+
+    def droits(self, decalage: int) -> tuple[DroitLiquide, ...] | None:
+        return self.liquidations[decalage + _DEMI_TRANCHE] if self.liquidations else None
 
     def liquidation(self, decalage: int) -> int:
         """L'année où part, sous le droit en vigueur, la cohorte née
@@ -979,10 +1043,27 @@ class AvenirAnnuel:
     #: groupe (action 147, étape 5).
     masses_regimes: dict[str, float] = field(default_factory=dict)
     tetes_regimes: dict[str, float] = field(default_factory=dict)
+    #: Dépense des deux complémentaires depuis 2018, ancrée et avant le
+    #: facteur de réversion annuel, dans la même unité que masses_regimes.
+    #: La pension moyenne reste calculée sur les seuls droits directs.
+    depenses_complementaires: dict[str, float] = field(default_factory=dict)
     #: L'effet retour de l'année (action 138, étape 5) : ce que chaque euro
     #: d'économie des régimes des scénarios 2 à 5 coûte en ASPA et fait perdre
     #: en prélèvements sur les pensions. ``None`` sans distribution.
     effet_retour: EffetRetourAnnuel | None = None
+
+    def depense_regime(self, regime: str) -> float:
+        """Masse de la caisse avant le facteur de réversion commun à l'année."""
+        if regime in self.depenses_complementaires:
+            return self.depenses_complementaires[regime]
+        return self.masses_regimes.get(regime, 0.0)
+
+    @property
+    def ecart_complementaires(self) -> float:
+        """Écart signé aux droits directs annualisés, déjà ventilé entre les caisses."""
+        return somme_ordonnee(
+            depense - self.masses_regimes[caisse]
+            for caisse, depense in self.depenses_complementaires.items())
 
     def cout_constants(self, scenario: str) -> float:
         """Coût du système, en millions d'euros constants de référence."""
@@ -1051,6 +1132,15 @@ class AvenirAnnuel:
         return self.cout_constants(COMPOSANTE_GARANTIE) - self.reprises_constants()
 
 
+@dataclass(frozen=True)
+class ServiceAnnuel:
+    """Droits directs avant ancrage, personnes au 31 décembre et mois dus / 12."""
+
+    masse: float
+    beneficiaires: float
+    annees_servies: float
+
+
 @dataclass
 class Avenir:
     """La trajectoire de la répartition, de 1990 à l'horizon des projections."""
@@ -1066,6 +1156,13 @@ class Avenir:
     #: modèle — la dépense de la dernière année publiée sur la masse que le
     #: modèle donne cette année-là au système actuel. Zéro sans trajectoire.
     ancrage: float = 0.0
+    #: Masse des cohortes de l'année, au prorata des mois dus, rapportée
+    #: à la grille du bilan. Vide si les dates sont indisponibles.
+    rapport_service: dict[int, float] = field(default_factory=dict)
+    #: Prestation des CPS en millions courants à la dernière année ventilée.
+    minimum_ancrage: float | None = None
+    #: Issu du même passage que rapport_service, avec les mêmes poids.
+    service: dict[int, ServiceAnnuel] = field(default_factory=dict)
 
     @property
     def premiere_annee(self) -> int:
@@ -1077,6 +1174,69 @@ class Avenir:
 
     def projetees(self) -> list[AvenirAnnuel]:
         return [ligne for ligne in self.annees if ligne.projete]
+
+    def facteur_perimetre_cor(self, comptes: ComptesRetraite | None) -> float | None:
+        """Rapport des deux dépenses à la dernière observation commune.
+
+        La base observée porte les secteurs de répartition de la DREES,
+        en euros constants. Le COR publie une part du PIB courant, sur un
+        champ plus large. Le rapport capte aussi les différences de mesure.
+        C'est le rapport avant isolation du minimum. Aucune dépense de la grille
+        et aucune valeur ultérieure du COR ne sert à le calculer.
+        """
+        if comptes is None:
+            return None
+        fin = min(self.premiere_annee_projetee - 1, comptes.derniere_annee_observee)
+        reference = self.annee(fin)
+        if reference is None or reference.projete or fin < comptes.premiere_annee:
+            return None
+        if reference.base <= 0 or reference.pib <= 0 or reference.coefficient_constants <= 0:
+            raise ValueError(f"Dépense ou PIB non positif pour le raccord au COR en {fin}")
+        pib_constant = reference.pib * reference.coefficient_constants
+        return comptes.depense(fin) * pib_constant / reference.base
+
+    def parts_pib_champ_cor(self, comptes: ComptesRetraite | None) -> dict[int, float]:
+        """Estimer les dépenses comparables au COR en fraction du PIB.
+
+        L'ancrage et la projection suivent chaque génération entre deux
+        1ers janvier, en comptant les seuls mois de service.
+        Pour la première année qui suit les CPS, on estime la variation du
+        minimum vieillesse par celle de son financement par le FSV. Le
+        minimum remplace sa valeur implicite dans le raccord. Les années
+        suivantes conservent sa part estimée des dépenses. La série
+        officielle et le bilan des réformes restent ceux de part_pib.
+        """
+        facteur = self.facteur_perimetre_cor(comptes)
+        if facteur is None or comptes is None:
+            return {}
+        debut = self.premiere_annee_projetee
+        fin = min(debut - 1, comptes.derniere_annee_observee)
+        reference = self.annee(fin)
+        service = self.rapport_service
+        ancrage = service[fin] if service else 1.0
+        if ancrage <= 0:
+            raise ValueError(f"Masse de pensions nulle au raccord de {fin}")
+
+        def courants(ligne):
+            montant = ligne.base_modele / ligne.coefficient_constants
+            return montant * service[ligne.annee] / ancrage if service else montant
+
+        minimum = self.minimum_ancrage
+        fsv = comptes.transferts.get("fsv_prestations")
+        premiere = self.annee(debut)
+        # Utiliser deux transferts effectivement observés, sans interpolation
+        # ni extrapolation de la recette. La variation de 2022 présente une rupture.
+        if (minimum is not None and fin == debut - 1 and fin >= 2022
+                and fsv is not None and {fin, debut}.issubset(fsv.annees())
+                and premiere is not None and debut <= comptes.derniere_annee_observee):
+            prestation = minimum + (fsv(debut) - fsv(fin))
+            montant = courants(premiere)
+            if montant <= 0 or prestation < 0:
+                raise ValueError(f"Montants incohérents au raccord du minimum en {debut}")
+            facteur -= minimum / (reference.base / reference.coefficient_constants)
+            facteur += prestation / montant
+        return {ligne.annee: facteur * courants(ligne) / ligne.pib
+                for ligne in self.projetees()}
 
     def cumul(self, scenario: str) -> float:
         """Cumul sur les seules années PROJETÉES, en millions d'euros constants.
@@ -1146,6 +1306,29 @@ class Avenir:
             if ligne.tetes > 0.0 and ligne.salaire_reel > 0.0
         }
 
+    def decomposition_service(self, depuis: int, *, par_annee_servie: bool = False
+                              ) -> dict[int, tuple[float, float]]:
+        """Effectifs et pension relative de la grille comparable au COR.
+
+        Un bénéficiaire de plusieurs régimes compte une fois. Par défaut,
+        le dénominateur est le stock de clôture. Le rapport entre mois servis
+        et personnes joue alors dans la pension par personne. Pour isoler le
+        calendrier, compter à la place les mois servis divisés par douze.
+        Les deux décompositions restituent la même masse de droits directs.
+        """
+        mesures = {}
+        for ligne in self.annees:
+            service = self.service.get(ligne.annee)
+            if service is None or service.masse <= 0 or ligne.salaire_reel <= 0:
+                continue
+            nombre = service.annees_servies if par_annee_servie else service.beneficiaires
+            if nombre > 0:
+                mesures[ligne.annee] = nombre, service.masse / nombre / ligne.salaire_reel
+        if depuis not in mesures:
+            return {}
+        n0, p0 = mesures[depuis]
+        return {an: (n / n0, p / p0) for an, (n, p) in mesures.items()}
+
     def decomposition_groupes(self, depuis: int,
                               groupes: dict[str, tuple[str, ...]]
                               ) -> dict[str, dict[int, tuple[float, float, float]]]:
@@ -1163,7 +1346,9 @@ class Avenir:
         Un groupe sans tête l'année ``depuis`` est absent.
 
         La dépense d'un groupe du COR compte sa réversion, et les masses par
-        régime n'ont que les droits directs : le troisième indice porte la
+        régime n'ont que les droits directs. Depuis 2018, l'Agirc-Arrco et
+        l'Ircantec portent chacune leur part de la dépense commune, même
+        quand on les examine séparément. Le troisième indice porte cette
         masse à la part de réversion que le COR projette pour l'ensemble
         (:attr:`AvenirAnnuel.facteur_reversion`), comme la base du modèle. La
         réversion reculant de 10,3 à 5,7 % de la dépense d'ici 2070, la
@@ -1181,7 +1366,8 @@ class Avenir:
             masse = somme_ordonnee(ligne.masses_regimes.get(regime, 0.0) for regime in regimes)
             tetes = somme_ordonnee(ligne.tetes_regimes.get(regime, 0.0) for regime in regimes)
             relative = masse / tetes / ligne.salaire_reel if tetes > 0.0 else 0.0
-            return tetes, relative, (masse * ligne.facteur_reversion
+            depense = somme_ordonnee(ligne.depense_regime(regime) for regime in regimes)
+            return tetes, relative, (depense * ligne.facteur_reversion
                                      / (ligne.pib * ligne.coefficient_constants))
 
         for groupe, regimes in groupes.items():
@@ -2458,8 +2644,8 @@ def _propositions(parametres, carriere, prolongations: tuple, departs: tuple[int
 
 @dans_un_instantane
 def _grille_batie(simulateur: SimulateurDeDonnees, cas_types: tuple[CasType, ...],
-                  liquidation: str) -> tuple[dict, dict, dict, dict]:
-    """La grille du coût bâtie, avant que rien ne se simule : la carrière de
+                  liquidation: str, *, droits: dict | None = None) -> tuple[dict, dict, dict, dict]:
+    """La grille du coût bâtie, avant la comparaison des scénarios : la carrière de
     chaque case, sous ``(code, génération)``, partie à l'âge que le pilote lui
     fixe et déformée, sous les conventions du COR, comme le COR projette ses
     cas types ; les motifs des cases que
@@ -2467,7 +2653,9 @@ def _grille_batie(simulateur: SimulateurDeDonnees, cas_types: tuple[CasType, ...
     cohortes sous le droit de sa génération, ``(année, mois)``, ou ``None``
     pour celle de la grille et pour une cohorte que la grille ne sait pas
     simuler ; et les deux carrières que l'âge légal de la proposition en
-    dérive.
+    dérive. Quand ``droits`` est fourni, conserver aussi les pensions
+    des cohortes voisines à leur date d'effet. La comparaison fournira
+    celles de la génération centrale.
 
     Le portage la date et la bâtit, d'une seule demande
     (``pont.carrieres_de_la_grille``, action 161, étape 6) : le Python ne lui
@@ -2488,7 +2676,8 @@ def _grille_batie(simulateur: SimulateurDeDonnees, cas_types: tuple[CasType, ...
     lus, refus = pont.carrieres_de_la_grille(
         [{"cle": cle(cas, generation, decalage),
           **cas.pour_le_portage(simulateur, generation + decalage),
-          "rendre": "depart" if decalage else "carriere"}
+          "rendre": ("droits" if droits is not None else "depart") if decalage else "carriere",
+          "horizon": HORIZON}
          for cas in cas_types for generation in generations() for decalage in decalages],
         simulateur.parametres, primes_projetees_en_donnees(simulateur), liquidation,
         pont.paquet_des_donnees(simulateur.parametres.racine_donnees))
@@ -2500,6 +2689,11 @@ def _grille_batie(simulateur: SimulateurDeDonnees, cas_types: tuple[CasType, ...
                 ecartees[(cas.code, generation)] = refus[case]
                 continue
             lu = lus[case]
+            if droits is not None:
+                for decalage in decalages:
+                    voisine = lus.get(cle(cas, generation, decalage))
+                    if voisine is not None and "droits" in voisine:
+                        droits[cas.code, generation + decalage] = voisine
             carrieres[(cas.code, generation)] = lu["carriere"]
             prolongations[(cas.code, generation)] = (lu["reportee"], lu["attente"])
             voisines[(cas.code, generation)] = tuple(
@@ -2512,19 +2706,21 @@ def _grille_batie(simulateur: SimulateurDeDonnees, cas_types: tuple[CasType, ...
 
 @dans_un_instantane
 def _carrieres_du_cout(simulateur: SimulateurDeDonnees, cas_types: tuple[CasType, ...],
-                       liquidation: str) -> tuple[list[dict], dict, dict]:
+                       liquidation: str, *, droits: dict | None = None
+                       ) -> tuple[list[dict], dict, dict]:
     """Ce que le coût tire de sa grille bâtie (:func:`_grille_batie`), avant
     que rien ne se simule : chaque case, sa carrière et celles de ses
     propositions (:func:`_propositions`), sous sa clé et ses ``code`` et
     ``generation``, et si l'âge légal de la proposition reporte son départ
     (``reporte``) ; les années où partent ses cinq cohortes (:func:`_departs`) ;
     puis les motifs des cases que le droit écarte."""
-    carrieres, ecartees, voisines, prolongations = _grille_batie(simulateur, cas_types,
-                                                                 liquidation)
+    carrieres, ecartees, voisines, prolongations = _grille_batie(
+        simulateur, cas_types, liquidation, droits=droits)
     departs = {cle: _departs(carriere.annee_liquidation, voisines[cle])
                for cle, carriere in carrieres.items()}
     cas = [{"cle": f"{code}|{generation}", "code": code, "generation": generation,
             "carriere": carriere,
+            "calendrier": _mois_de_liquidation(carriere, voisines[(code, generation)]),
             "propositions": _propositions(simulateur.parametres, carriere,
                                           prolongations[(code, generation)],
                                           departs[(code, generation)]),
@@ -2552,7 +2748,8 @@ def _pensionnes(simulateur: SimulateurDeDonnees, cas_types: tuple[CasType, ...],
     # l'exploitant agricole de 1890 à 1920, au libéral de 1885 à 1900, et
     # l'économie des années observées en était grossie (action 136).
     simulateur = simulateur.pour_la_projection()
-    cas, departs, ecartees = _carrieres_du_cout(simulateur, cas_types, liquidation)
+    droits = {}
+    cas, departs, ecartees = _carrieres_du_cout(simulateur, cas_types, liquidation, droits=droits)
     simulees, refusees = _simulations(simulateur, cas)
     macro = simulateur.macro
     annee_euros = simulateur.parametres.annee_euros_constants
@@ -2583,6 +2780,9 @@ def _pensionnes(simulateur: SimulateurDeDonnees, cas_types: tuple[CasType, ...],
         autre = _autre_volet(simulateur, carriere, propre, macro, annee_euros, bascule,
                              simulee["pensions"][depart_avant],
                              departs[(code, generation)], propositions, un["reporte"])
+        droits[code, generation] = simulee
+        cohortes = [droits.get((code, generation + i))
+                    for i in range(-_DEMI_TRANCHE, _DEMI_TRANCHE + 1)]
         pensionnes.append(Pensionne(
             code=code,
             generation=generation,
@@ -2613,6 +2813,11 @@ def _pensionnes(simulateur: SimulateurDeDonnees, cas_types: tuple[CasType, ...],
             survies=_survies(simulateur, simulee["population"], generation,
                              departs[(code, generation)], cas_de[code].mortalite),
             departs=departs[(code, generation)],
+            calendrier=un["calendrier"],
+            liquidations=tuple(None if c is None else tuple(DroitLiquide(*d) for d in c["droits"])
+                               for c in cohortes),
+            validations=tuple(None if c is None else c["trimestres_valides"] for c in cohortes),
+            conditions=tuple(None if c is None else c["conditions"] for c in cohortes),
             cotisations={
                 # Ce que le droit en vigueur prélève sur la carrière, année par
                 # année et sans bascule : le dénominateur du rapport de
@@ -2658,11 +2863,18 @@ def _departs(annee_liquidation: int, voisines: tuple) -> tuple[int, ...]:
     faisait partir un an trop tôt, et comptait 0,28 million de retraités de
     trop en 2030 ; d'autres, que le droit de leur génération fait partir plus
     tôt, l'étaient trop tard (action 138, étape 3, note « la grille »). La
-    pension reste celle de la génération de la grille. Une cohorte que la
+    pension du bilan reste celle de la génération de la grille. La
+    comparaison au COR liquide les droits de chacune. Une cohorte que la
     grille ne sait pas simuler garde la date de la grille."""
     return tuple(annee_liquidation + decalage if voisine is None else voisine[0]
                  for decalage, voisine in zip(range(-_DEMI_TRANCHE, _DEMI_TRANCHE + 1),
                                               voisines, strict=True))
+
+
+def _mois_de_liquidation(carriere, voisines: tuple) -> tuple[int, ...]:
+    """Les mois associés aux années de départ de :func:`_departs`."""
+    return tuple(carriere.mois_liquidation if voisine is None else voisine[1]
+                 for voisine in voisines)
 
 
 def _nees_toute_l_annee(simulateur: SimulateurDeDonnees, cas_types: tuple[CasType, ...],
@@ -2687,8 +2899,7 @@ def _nees_toute_l_annee(simulateur: SimulateurDeDonnees, cas_types: tuple[CasTyp
         carriere = carrieres[cle]
         nees.append(replace(
             pensionne,
-            mois=tuple(carriere.mois_liquidation if voisine is None else voisine[1]
-                       for voisine in voisines[cle]),
+            mois=_mois_de_liquidation(carriere, voisines[cle]),
             mois_age_legal=0 if age_legal is None else carriere.date_de_l_age(age_legal).mois,
             mois_65_ans=carriere.date_de_l_age(MinimumVieillesse.AGE_OUVERTURE).mois))
     return nees
@@ -2996,6 +3207,7 @@ def regle_revalorisation(cle: str) -> str:
 #: la garantie. Ils ne pèsent pas des euros mais des personnes — c'est par eux
 #: que la distribution des pensions reçoit son effectif et sa pension moyenne.
 TETES_TOUTES = "toutes"
+ANNEES_SERVIES = "annees_servies"
 TETES_GARANTIE = "garantie"
 
 #: La masse que les scénarios 3 et 5 servent encore selon le DROIT ACTUEL : les
@@ -3005,6 +3217,15 @@ TETES_GARANTIE = "garantie"
 #: masse du système actuel, elle dit quelle part des majorations la branche
 #: famille leur rembourse encore après la bascule.
 MASSE_STOCK = "stock_avant_bascule"
+
+
+def _prorata_liquidation(annee: int, depart: int, mois: int) -> float:
+    """Fraction de pension due dès le mois de liquidation, mois inclus."""
+    if not 1 <= mois <= 12:
+        raise ValueError(f"Mois de liquidation hors calendrier : {mois}")
+    if annee != depart:
+        return float(annee > depart)
+    return (13 - mois) / 12
 
 
 def _partie(annee: int, depart: int, mois: int | None) -> float:
@@ -3032,9 +3253,24 @@ def _servie(annee: int, depart: int, mois: int | None) -> float:
         return 0.0
     if mois is None:
         return 1.0
-    servis = somme_ordonnee(min(12, max(0, 12 * (annee - depart) + 14 - mois - naissance))
-                            for naissance in range(1, 13))
-    return servis / 144
+    # Pour les douze mois de naissance, les durées décroissent de n à n − 11,
+    # chacune bornée à [0, 12]. Dès n = 23, toutes valent douze. Sinon la
+    # somme triangulaire perd les termes en trop en bas et en haut de la
+    # fenêtre, deux fois la même somme de 1 à n − 12 quand n dépasse douze.
+    n = 12 * (annee - depart) + 13 - mois
+    if n >= 23:
+        return 1.0
+    if n <= 0:
+        return 0.0
+    excedent = max(0, n - 12)
+    return (n * (n + 1) // 2 - excedent * (excedent + 1)) / 144
+
+
+def _par_generation(pensionnes: list[Pensionne]) -> dict[int, list[Pensionne]]:
+    groupes: dict[int, list[Pensionne]] = {}
+    for p in pensionnes:
+        groupes.setdefault(p.generation, []).append(p)
+    return groupes
 
 
 def _survies_alignees(pensionnes: list[Pensionne], poids_cas: dict[str, float],
@@ -3057,29 +3293,37 @@ def _survies_alignees(pensionnes: list[Pensionne], poids_cas: dict[str, float],
     commune."""
     if not any(pensionne.survies for pensionne in pensionnes):
         return {}
-    moyennes: dict[tuple[int, int], list[float]] = {}
-    for pensionne in pensionnes:
-        part = poids_cas.get(pensionne.code, 0.0)
-        if part <= 0.0:
+    # La part des cas types est la même pour les cinq années de naissance.
+    # Parcourir chaque génération ensemble garde l'ordre des sommes et ne
+    # demande qu'une fois la survie de chaque couple de la grille.
+    alignees: dict[tuple[str, int, int], float] = {}
+    for generation, couples in _par_generation(pensionnes).items():
+        parts = [max(0.0, poids_cas.get(p.code, 0.0)) for p in couples]
+        total = somme_ordonnee(parts)
+        if total == 0.0:
             continue
         for decalage in range(-_DEMI_TRANCHE, _DEMI_TRANCHE + 1):
-            somme = moyennes.setdefault((pensionne.generation, decalage), [0.0, 0.0])
-            somme[0] += part * pensionne.survie(decalage, annee)
-            somme[1] += part
-    alignees: dict[tuple[str, int, int], float] = {}
-    for pensionne in pensionnes:
-        for decalage in range(-_DEMI_TRANCHE, _DEMI_TRANCHE + 1):
-            survies, parts = moyennes.get((pensionne.generation, decalage), (0.0, 0.0))
-            if survies > 0.0:
-                alignees[pensionne.code, pensionne.generation, decalage] = (
-                    pensionne.survie(decalage, annee) * parts / survies)
+            survies = [p.survie(decalage, annee) for p in couples]
+            survivants = somme_ordonnee(w * s for w, s in zip(parts, survies))
+            if survivants > 0.0:
+                for p, survie in zip(couples, survies):
+                    alignees[p.code, generation, decalage] = survie * total / survivants
     return alignees
 
 
-def _masses(pensionnes: list[Pensionne], population: Population, annee: int,
+def _masses(pensionnes: list[Pensionne], population: Population | CohortesServies, annee: int,
             poids_cas: dict[str, float],
-            revalorisation: RevalorisationServie) -> tuple[dict[str, float], int]:
+            revalorisation: RevalorisationServie, *,
+            alignees: dict[tuple[str, int, int], float] | None = None,
+            actuel_seul_au_prorata: bool = False,
+            ) -> tuple[dict[str, float], int, dict[str, float]]:
     """Masse de pensions par système, une année donnée, et le nombre de couples.
+
+    Avec actuel_seul_au_prorata, la seule masse du système actuel est
+    calculée, en comptant les mois dus sur les effectifs moyens de chaque
+    génération quand la pyramide est lue par cohorte. On compte aussi les
+    personnes au 31 décembre et les années de pension versées. Le bilan conserve
+    sa convention commune aux six systèmes.
 
     DEUX pondérations se composent ici, et elles ne disent pas la même chose.
     Celle de la GÉNÉRATION est démographique : chaque génération de la grille en
@@ -3118,6 +3362,8 @@ def _masses(pensionnes: list[Pensionne], population: Population, annee: int,
     masses = {cle: 0.0 for cle in CLES_CAS_TYPES}
     masses[MASSE_STOCK] = 0.0
     tetes = {TETES_TOUTES: 0.0, TETES_GARANTIE: 0.0}
+    if actuel_seul_au_prorata:
+        tetes[ANNEES_SERVIES] = 0.0
     vivants = 0
     # La règle du scénario 6 est celle que `regle_revalorisation` lui donne,
     # la même fonction décidant pour la masse et pour l'engagement : celle du
@@ -3129,7 +3375,13 @@ def _masses(pensionnes: list[Pensionne], population: Population, annee: int,
     servie = revalorisation.proposition
     # Les survivants de chaque cohorte : ceux de la pyramide, répartis entre
     # ses cas types au rythme de leur population (:func:`_survies_alignees`).
-    alignees = _survies_alignees(pensionnes, poids_cas, annee)
+    if alignees is None:
+        alignees = _survies_alignees(pensionnes, poids_cas, annee)
+
+    coefficient = _coefficients_verses(revalorisation, annee)
+
+    effectif_servi = (population.moyen if isinstance(population, CohortesServies)
+                      else population.effectif)
     for pensionne in pensionnes:
         part = poids_cas.get(pensionne.code, 0.0)
         if part <= 0.0:
@@ -3147,25 +3399,53 @@ def _masses(pensionnes: list[Pensionne], population: Population, annee: int,
         masse_garantie = 0.0
         poids_garantie = 0.0
         for decalage in range(-_DEMI_TRANCHE, _DEMI_TRANCHE + 1):
-            effectif = population.effectif(
-                annee - pensionne.generation - decalage, annee
-            ) * alignees.get((pensionne.code, pensionne.generation, decalage), 1.0)
+            age = annee - pensionne.generation - decalage
+            survie = alignees.get((pensionne.code, pensionne.generation, decalage), 1.0)
+            effectif = effectif_servi(age, annee) * survie
             # Ce que la cohorte touche de la pension d'une carrière complète
             # (:meth:`Pensionne.completude`) : il pèse ses MASSES, et non ses
             # têtes.
             pese = effectif * pensionne.completude(decalage)
+            if actuel_seul_au_prorata and pensionne.choix and (options := pensionne.options(decalage)):
+                stock = part * population.effectif(age, annee) * survie
+                for d in options:
+                    if d.annee > annee:
+                        continue
+                    tetes[TETES_TOUTES] += stock * d.part * _partie(annee, d.annee, d.mois)
+                    tetes[ANNEES_SERVIES] += part * effectif * d.part * _servie(annee, d.annee, d.mois)
+                    for droit in d.droits:
+                        masses["actuel"] += part * pese * d.part * droit.versement(annee, True, coefficient)
+                continue
             liquidation = pensionne.liquidation(decalage)
             # Née toute l'année, la cohorte ne compte de têtes que sa part
             # partie au 31 décembre, et de masses que les mois qu'elle touche
             # (:func:`_partie`, :func:`_servie`) ; la grille, toute l'année.
             mois = pensionne.mois_de_depart(decalage)
             partie = _partie(annee, liquidation, mois)
+            if actuel_seul_au_prorata and partie <= 0.0:
+                continue
             if partie > 0.0:
                 part_servie = _servie(annee, liquidation, mois)
+                if actuel_seul_au_prorata and mois is None and annee == liquidation:
+                    part_servie = _prorata_liquidation(
+                        annee, liquidation, pensionne.calendrier[decalage + _DEMI_TRANCHE])
                 poids += effectif * partie
+                if actuel_seul_au_prorata:
+                    # Une personne au premier départ, même si d'autres
+                    # pensions de la carrière s'ouvrent plusieurs années après.
+                    tetes[TETES_TOUTES] += part * population.effectif(age, annee) * survie * partie
+                    tetes[ANNEES_SERVIES] += part * effectif * part_servie
+                    droits = pensionne.droits(decalage)
+                    if droits is not None:
+                        for droit in droits:
+                            masses["actuel"] += part * pese * droit.versement(
+                                annee, mois is not None, coefficient)
+                        continue
                 poids_masse += pese * part_servie
                 poids_actuel += pese * part_servie * coefficient_servi(
                     pensionne.parts_regimes, revalorisation, liquidation, annee)
+                if actuel_seul_au_prorata:
+                    continue
                 # Le poids revalorisé porte la revalorisation des pensions
                 # SERVIES, et il faut qu'il soit à part : le coefficient
                 # dépend de l'année de liquidation, qui n'est pas la même pour
@@ -3219,6 +3499,9 @@ def _masses(pensionnes: list[Pensionne], population: Population, annee: int,
                     * volet.rente_garantie
                 )
         if poids <= 0.0:
+            continue
+        if actuel_seul_au_prorata:
+            masses["actuel"] += part * poids_actuel * pensionne.pensions["actuel"]
             continue
         vivants += 1
         tetes[TETES_TOUTES] += part * poids
@@ -3640,68 +3923,222 @@ def _garantie_distribution(simulateur: SimulateurDeDonnees, pensionnes: list[Pen
     )
 
 
-def _servies_par_regime(pensionnes: list[Pensionne], population: Population, annee: int,
+@dataclass
+class _ComplementairesSalaries:
+    """Les personnes que servent ensemble l'Ircantec et l'Agirc-Arrco.
+
+    Les années avant titularisation comprennent aussi du temps partiel ou
+    une disponibilité. Les assimiler toutes à un contrat public attribue
+    presque systématiquement l'Ircantec aux titulaires. Sur la grille
+    complète on estime la répartition des affiliations dans le groupe,
+    après fusion des droits, sans toucher aux carrières individuelles.
+    """
+
+    personnes: float = 0.0
+    contractuels: float = 0.0
+
+    def compter(self, code: str, regimes: Collection[str], effectif: float) -> None:
+        """Une cohorte ne compte qu'une fois, même si elle touche les deux."""
+        if "ircantec" in regimes or "agirc_arrco" in regimes:
+            self.personnes += effectif
+            if code == "contractuel_public" and "agirc_arrco" not in regimes:
+                self.contractuels += effectif
+
+    def repartir(self, tetes: dict[str, float], masses: dict[str, float],
+                 ircantec: float, agirc_arrco: float | None, *,
+                 pension_annuelle: float, part_carrieres_entieres: float,
+                 pension_agirc_arrco: float | None = None) -> float:
+        """Répartir le stock à dépense constante, en euros avant ancrage.
+
+        Le cas type contractuel représente aussi des passages courts. Seules
+        les carrières entières équivalentes sont réservées à l'Ircantec.
+        Sans observation Agirc-Arrco, on garde la convention antérieure,
+        aucun contrat public de ce cas type ne cumule les deux pensions.
+
+        Dès que les deux moyennes sont connues, on rend séparément le
+        solde entre l'enveloppe des deux caisses et leurs droits directs.
+        Lui attribuer des bénéficiaires gonflerait leur pension moyenne.
+        """
+        reserves = self.contractuels
+        if agirc_arrco is not None:
+            reserves *= part_carrieres_entieres
+        if not 0 <= reserves <= ircantec <= self.personnes:
+            raise ValueError("Effectif Ircantec incompatible avec les carrières de la grille")
+        maximum = self.personnes - reserves
+        minimum = self.personnes - ircantec
+        prive = maximum if agirc_arrco is None else min(maximum, max(minimum, agirc_arrco))
+        if min(tetes.get("ircantec", 0.0), tetes.get("agirc_arrco", 0.0)) <= 0.0:
+            raise ValueError("La grille doit servir les deux complémentaires des salariés")
+        total = masses["ircantec"] + masses["agirc_arrco"]
+        public = ircantec * pension_annuelle
+        if not 0 < public < total:
+            raise ValueError("Pension Ircantec incompatible avec la dépense des complémentaires")
+        reste = total - public
+        if pension_agirc_arrco is not None and pension_agirc_arrco <= 0:
+            raise ValueError("Pension Agirc-Arrco non positive")
+        masses["ircantec"] = public
+        masses["agirc_arrco"] = reste if pension_agirc_arrco is None else prive * pension_agirc_arrco
+        tetes["ircantec"], tetes["agirc_arrco"] = ircantec, prive
+        return reste - masses["agirc_arrco"]
+
+
+def _servies_par_regime(pensionnes: list[Pensionne], population: Population | CohortesServies, annee: int,
                         poids_cas: dict[str, float], revalorisation: RevalorisationServie,
                         alignees: dict[tuple[str, int, int], float],
+                        complementaires: _ComplementairesSalaries | None = None,
+                        *, prorata: bool = False,
                         ) -> Iterable[tuple[str, str, float, float]]:
     """Chaque cohorte servie une année, régime par régime : son cas type, le
     régime au bout de ses fusions, ses têtes et sa masse du scénario 1, aux
     survivants que ``alignees`` lui laisse (:func:`_survies_alignees`)."""
+    for _, code, regime, n, masse in _servies_par_cohorte(
+            pensionnes, population, annee, poids_cas, revalorisation, alignees,
+            complementaires, prorata=prorata):
+        yield code, regime, n, masse
+
+
+def _servies_par_cohorte(pensionnes: list[Pensionne], population: Population | CohortesServies, annee: int,
+                         poids_cas: dict[str, float], revalorisation: RevalorisationServie,
+                         alignees: dict[tuple[str, int, int], float],
+                         complementaires: _ComplementairesSalaries | None = None,
+                         *, prorata: bool = False,
+                         ) -> Iterable[tuple[int, str, str, float, float]]:
+    """Conserver l'année de naissance jusqu'au dernier calage des survies."""
+    # Le barème est commun aux carrières du régime liquidées la même
+    # année. Cette table ne vit que le temps du calcul annuel.
+    coefficient = _coefficients_verses(revalorisation, annee)
+
+    regime_de_tete = functools.cache(revalorisation.regime_de_tete)
     for pensionne in pensionnes:
         part = poids_cas.get(pensionne.code, 0.0)
         if part <= 0.0 or not pensionne.parts_regimes:
             continue
+        # Tant qu'aucune cohorte du cas type n'a liquidé, on peut éviter
+        # de regrouper ses caisses et de parcourir ses cinq départs.
+        premier = (min(pensionne.departs) if pensionne.departs
+                   else pensionne.annee_liquidation - _DEMI_TRANCHE)
+        if premier > annee and not (prorata and pensionne.choix):
+            continue
         regroupees: dict[str, list[tuple[str, float]]] = {}
         for regime, part_regime in pensionne.parts_regimes.items():
-            regroupees.setdefault(revalorisation.regime_de_tete(regime), []).append(
+            regroupees.setdefault(regime_de_tete(regime), []).append(
                 (regime, part_regime))
         for decalage in range(-_DEMI_TRANCHE, _DEMI_TRANCHE + 1):
             liquidation = pensionne.liquidation(decalage)
-            # Née toute l'année, comme dans :func:`_masses`.
-            mois = pensionne.mois_de_depart(decalage)
-            partie = _partie(annee, liquidation, mois)
-            if partie <= 0.0:
+            options = pensionne.options(decalage) if prorata and pensionne.choix else ()
+            if options:
+                # Ne pas écarter une décote antérieure au taux plein.
+                liquidation = min(d.annee for d in options)
+            if liquidation > annee:
                 continue
-            part_servie = _servie(annee, liquidation, mois)
-            effectif = part * population.effectif(
-                annee - pensionne.generation - decalage, annee
-            ) * alignees.get((pensionne.code, pensionne.generation, decalage), 1.0)
-            # La complétude de la cohorte pèse sa masse, non ses têtes, comme
-            # dans :func:`_masses`.
+            # Même née en décembre, la cohorte touche l'année entière
+            # dès la deuxième année civile qui suit celle du départ.
+            if options or annee >= liquidation + 2:
+                partie = part_servie = 1.0
+            else:
+                mois = pensionne.mois_de_depart(decalage)
+                partie = _partie(annee, liquidation, mois)
+                if partie <= 0.0:
+                    continue
+                part_servie = _servie(annee, liquidation, mois)
+                if prorata and mois is None and annee == liquidation:
+                    part_servie = _prorata_liquidation(
+                        annee, liquidation, pensionne.calendrier[decalage + _DEMI_TRANCHE])
+            age = annee - pensionne.generation - decalage
+            survie = alignees.get((pensionne.code, pensionne.generation, decalage), 1.0)
+            effectif = part * population.effectif(age, annee) * survie
+            servis = effectif * partie
+            # Le nombre de bénéficiaires est un stock de fin d'année. Le
+            # calage des masses suit la même exposition que _masses.
+            if isinstance(population, CohortesServies):
+                effectif = part * population.moyen(age, annee) * survie
             pese = effectif * pensionne.completude(decalage)
+            droits = pensionne.droits(decalage) if prorata else None
+            if options or droits is not None:
+                # Une tête par caisse et par personne. Deux dates alternatives
+                # appartiennent à deux fractions distinctes de la cohorte.
+                stock = part * population.effectif(age, annee) * survie
+                etale = bool(pensionne.mois)
+                issues = ((d.part, d.droits) for d in options) if options else ((1.0, droits),)
+                for proportion, lignes in issues:
+                    par_caisse = {}
+                    for droit in lignes:
+                        montant = droit.versement(annee, etale, coefficient)
+                        if montant <= 0.0:
+                            continue
+                        tete = regime_de_tete(droit.regime)
+                        fraction = _partie(annee, droit.annee, droit.mois if etale else None)
+                        n, m = par_caisse.get(tete, (0.0, 0.0))
+                        par_caisse[tete] = max(n, fraction), m + montant
+                    for tete, (fraction, montant) in par_caisse.items():
+                        yield (pensionne.generation + decalage, pensionne.code, tete,
+                               stock * proportion * fraction, pese * proportion * montant)
+                continue
+            if complementaires is not None:
+                complementaires.compter(pensionne.code, regroupees, servis)
+            pension_servie = pese * part_servie * pensionne.pensions["actuel"]
             for tete, parts in regroupees.items():
-                yield (pensionne.code, tete, effectif * partie,
-                       pese * part_servie * pensionne.pensions["actuel"] * somme_ordonnee(
-                           part_regime * coefficient_servi(
-                               {regime: 1.0}, revalorisation, liquidation, annee)
-                           for regime, part_regime in parts))
+                valeur = 0.0
+                for regime, fraction in parts:
+                    valeur += fraction * coefficient(regime, liquidation)
+                yield pensionne.generation + decalage, pensionne.code, tete, servis, pension_servie * valeur
 
 
 def _masses_regimes(pensionnes: list[Pensionne], population: Population, annee: int,
                     poids_cas: dict[str, float], revalorisation: RevalorisationServie,
-                    poids_alignement: dict[str, float] | None = None,
+                    poids_alignement: dict[str, float] | None = None, *,
+                    effectifs: EffectifsRetraites | None = None,
                     ) -> tuple[dict[str, float], dict[str, float]]:
     """La masse du scénario 1 et ses têtes, régime par régime, une année.
 
     Le régime est pris au bout de ses fusions, comme le COR le compte ; la
     masse de chacun est sa part de la pension (:attr:`Pensionne.parts_regimes`),
-    revalorisée comme la masse la revalorise (:func:`coefficient_servi`) : leur
-    somme est la masse ``actuel`` de :func:`_masses`. Une tête compte dans
-    chacun des régimes qui la servent.
+    revalorisée par :func:`coefficient_servi`. Une tête compte dans
+    chacun des régimes qui la servent. Pour reconstituer la dépense sur
+    la grille nationale, :func:`_ventilation_regimes` rend aussi la dépense
+    des deux complémentaires avant le calcul des droits directs.
 
     ``poids_alignement`` pèse la grille entière quand ``poids_cas`` n'en garde
     que quelques cas types : leurs survivants sont alors ceux que la grille leur
-    laisse (:func:`_survies_alignees`).
+    laisse (:func:`_survies_alignees`). Sur la seule grille nationale, ``effectifs``
+    permet de répartir le groupe des complémentaires des salariés à dépense
+    constante (:class:`_ComplementairesSalaries`).
     """
-    masses: dict[str, float] = {}
-    tetes: dict[str, float] = {}
     alignees = _survies_alignees(
         pensionnes, poids_cas if poids_alignement is None else poids_alignement, annee)
+    masses, tetes, _ = _ventilation_regimes(
+        pensionnes, population, annee, poids_cas, revalorisation, alignees, effectifs)
+    return masses, tetes
+
+
+def _ventilation_regimes(pensionnes: list[Pensionne], population: Population, annee: int,
+                         poids_cas: dict[str, float], revalorisation: RevalorisationServie,
+                         alignees: dict[tuple[str, int, int], float],
+                         effectifs: EffectifsRetraites | None,
+                         ) -> tuple[dict[str, float], dict[str, float], float | None]:
+    """Droits directs, bénéficiaires et enveloppe des deux caisses à ventiler."""
+    groupe = _ComplementairesSalaries() if effectifs is not None else None
+    masses: dict[str, float] = {}
+    tetes: dict[str, float] = {}
+    enveloppe = None
     for _, regime, effectif, masse in _servies_par_regime(
-            pensionnes, population, annee, poids_cas, revalorisation, alignees):
+            pensionnes, population, annee, poids_cas, revalorisation, alignees, groupe):
         tetes[regime] = tetes.get(regime, 0.0) + effectif
         masses[regime] = masses.get(regime, 0.0) + masse
-    return masses, tetes
+    if groupe is not None and effectifs is not None:
+        cible = effectifs.beneficiaires_ircantec(annee)
+        if cible is not None:
+            pension, part = revalorisation.stock_ircantec(annee)
+            prive = revalorisation.stock_agirc_arrco(annee)
+            if prive is not None:
+                # Conserver le total avant de remplacer les deux masses
+                # par les droits directs. Même un écart nul doit être ventilé.
+                enveloppe = masses.get("agirc_arrco", 0.0) + masses.get("ircantec", 0.0)
+            groupe.repartir(
+                tetes, masses, cible, effectifs.beneficiaires_agirc_arrco(annee),
+                pension_annuelle=pension, part_carrieres_entieres=part,
+                pension_agirc_arrco=prive)
+    return masses, tetes, enveloppe
 
 
 #: L'âge en deçà duquel la recette ne compte aucun cotisant : 50 ans, l'ancien
@@ -3903,7 +4340,7 @@ def _facteur_assiette(masses: dict[str, float], annee: int, bascule: int) -> flo
     return masses.get(ASSIETTE_LIBERALE, 0.0) / reference
 
 
-def _tetes_par_poids(pensionnes, population: Population) -> Callable[[int], dict[str, float]]:
+def _tetes_par_poids(pensionnes, population: Population | CohortesServies) -> Callable[[int], dict[str, float]]:
     """Fonction qui rend les têtes que la pyramide donne à chaque cas type pour
     un poids d'un, une année donnée : l'effectif de chacune de ses cohortes
     déjà parties, comme :func:`_masses` les compte. L'alignement des survies,
@@ -3933,7 +4370,8 @@ def _tetes_par_poids(pensionnes, population: Population) -> Callable[[int], dict
                 # départ : ils comptent l'année entière, comme la grille.
                 mois = getattr(pensionne, "mois_de_depart", lambda decalage: None)
                 for decalage in range(-_DEMI_TRANCHE, _DEMI_TRANCHE + 1):
-                    partie = _partie(annee, pensionne.liquidation(decalage), mois(decalage))
+                    partie = (pensionne.part_partie(decalage, annee) if getattr(pensionne, "choix", ())
+                              else _partie(annee, pensionne.liquidation(decalage), mois(decalage)))
                     if partie > 0.0:
                         cohortes.append(population.effectif(
                             annee - pensionne.generation - decalage, annee) * partie)
@@ -4027,32 +4465,198 @@ def _caler(masses: dict[str, dict[str, float]], cibles: dict[str, float],
     servis = [groupe for groupe in cibles
               if cibles[groupe] > 0.0
               and any(groupes[groupe] > 0.0 for groupes in masses.values())]
-    coefficients = {code: depart.get(code, 1.0) for code in masses}
-    totaux = {code: somme_ordonnee(groupes[groupe] for groupe in servis)
-              for code, groupes in masses.items()}
-    total_cible = somme_ordonnee(cibles[groupe] for groupe in servis)
+    # Chaque cas type ne sert qu'une partie des groupes. On écarte les
+    # zéros une fois, avant les passes, en gardant les deux ordres d'addition :
+    # celui des cas types pour les masses, celui des cibles pour les corrections.
+    lignes = []
+    for groupes in masses.values():
+        ligne = [(i, groupes[g]) for i, g in enumerate(servis) if groupes[g] != 0.0]
+        lignes.append((ligne, somme_ordonnee(masse for _, masse in ligne)))
+    coefficients = [depart.get(code, 1.0) for code in masses]
+    total_cible = somme_ordonnee(cibles[g] for g in servis)
+    parts = [cibles[g] / total_cible for g in servis]
     for _ in range(PASSES_CALAGE):
-        par_groupe = {groupe: somme_ordonnee(coefficients[code] * groupes[groupe]
-                                             for code, groupes in masses.items())
-                      for groupe in servis}
-        total = somme_ordonnee(par_groupe.values())
-        corrections = {groupe: (cibles[groupe] / total_cible) / (par_groupe[groupe] / total)
-                       for groupe in servis}
-        if all(abs(correction - 1.0) < TOLERANCE_CALAGE
-               for correction in corrections.values()):
+        par_groupe = [0.0] * len(servis)
+        for coefficient, (ligne, _) in zip(coefficients, lignes):
+            for i, masse in ligne:
+                par_groupe[i] += coefficient * masse
+        total = somme_ordonnee(par_groupe)
+        corrections = [part / (masse / total) for part, masse in zip(parts, par_groupe)]
+        if all(abs(correction - 1.0) < TOLERANCE_CALAGE for correction in corrections):
             break
-        for code, groupes in masses.items():
-            if totaux[code] > 0.0:
-                coefficients[code] *= somme_ordonnee(
-                    groupes[groupe] * corrections[groupe] for groupe in servis) / totaux[code]
-    return coefficients
+        for rang, (ligne, montant) in enumerate(lignes):
+            if montant > 0.0:
+                corrige = 0.0
+                for i, masse in ligne:
+                    corrige += masse * corrections[i]
+                coefficients[rang] *= corrige / montant
+    return dict(zip(masses, coefficients))
+
+
+def _direction_rci(poids: dict[str, float], bruts: dict[str, float],
+                   masses: dict[str, dict[str, float]], tetes: dict[str, float],
+                   cnav: dict[str, float]) -> dict[str, float]:
+    """Déplacer une unité de poids vers l'artisan au moindre changement
+    relatif des autres carrières (distance du chi-deux).
+
+    On garde la somme, les personnes de la pyramide et les droits du régime
+    général, car l'indépendant en touche aussi une pension. On garde les
+    parts de dépense des groupes, dans la même matrice que le premier calage.
+    Pour un groupe de part p, la ligne à conserver est sa masse moins p fois
+    la masse totale. La dernière équation est la somme opposée des autres.
+
+    En coordonnées relatives aux poids, projeter l'indicatrice de l'artisan
+    perpendiculairement aux lignes à conserver (Gram-Schmidt pondéré).
+    """
+    codes = [c for c in poids if poids[c] > 0 and c in masses]
+    if "artisan" not in codes:
+        raise ValueError("Grille sans pension d’artisan pour le calage du RCI")
+    parts = [poids[c] for c in codes]
+
+    def produit(u, v):
+        return somme_ordonnee(p * x * y for p, x, y in zip(parts, u, v))
+
+    un = [1.] * len(codes)
+    lignes = [un, [tetes[c] for c in codes],
+              [cnav.get(c, 0.) / bruts[c] for c in codes]]
+    totaux = [somme_ordonnee(masses[c].values()) / bruts[c] for c in codes]
+    total = produit(totaux, un)
+    for groupe in list(masses["artisan"])[:-1]:
+        ligne = [masses[c][groupe] / bruts[c] for c in codes]
+        fraction = produit(ligne, un) / total
+        lignes.append([x - fraction * t for x, t in zip(ligne, totaux)])
+
+    base = []
+
+    def residu(ligne):
+        for axe in base:
+            projection = produit(ligne, axe)
+            ligne = [x - projection * y for x, y in zip(ligne, axe)]
+        return ligne
+
+    for ligne in lignes:
+        axe = residu(ligne)
+        norme = math.sqrt(produit(axe, axe))
+        if norme > 1e-12 * math.sqrt(produit(ligne, ligne)):
+            base.append([x / norme for x in axe])
+    direction = residu([float(c == "artisan") for c in codes])
+    diviseur = poids["artisan"] * direction[codes.index("artisan")]
+    if diviseur <= 1e-12:
+        raise ValueError("Grille sans degré de liberté pour les bénéficiaires du RCI")
+    return {c: poids[c] * x / diviseur for c, x in zip(codes, direction)}
+
+
+def _caler_rci(poids: dict[str, float], direction: dict[str, float], cible: float,
+               generations: dict[int, list[Pensionne]], population: Population | CohortesServies,
+               annee: int, revalorisation: RevalorisationServie, *,
+               prorata: bool = False) -> dict[str, float]:
+    """Compter une fois les droits du RCI par cohorte, après les fusions.
+
+    L'artisan est seul à les servir sur cette grille. Pour chaque déplacement
+    x de son poids, la survie alignée de la cohorte est sa survie propre fois
+    (parts + x × variation des parts) / (survivants + x × variation des
+    survivants). Ce sont les deux sommes de :func:`_survies_alignees`,
+    linéaires en x. Les préparer une seule fois évite de refaire les masses
+    et les survies de la grille entière à chaque itération.
+    """
+    cohortes = []
+    for generation, couples in generations.items():
+        artisan = next((p for p in couples if p.code == "artisan"), None)
+        if artisan is None:
+            continue
+        central = any(revalorisation.regime_de_tete(r) == "rci" for r in artisan.parts_regimes)
+        if not central and not (prorata and artisan.liquidations):
+            continue
+        parts = [poids.get(p.code, 0.0) for p in couples]
+        variations = [direction.get(p.code, 0.0) for p in couples]
+        total, variation = somme_ordonnee(parts), somme_ordonnee(variations)
+        for dec in range(-_DEMI_TRANCHE, _DEMI_TRANCHE + 1):
+            droits = artisan.droits(dec) if prorata else None
+            if prorata and artisan.choix and (options := artisan.options(dec)):
+                fraction = somme_ordonnee(
+                    o.part * max((_partie(annee, d.annee, d.mois) for d in o.droits
+                                  if revalorisation.regime_de_tete(d.regime) == "rci"), default=0.0)
+                    for o in options)
+            elif droits is not None:
+                fraction = max((_partie(annee, d.annee, d.mois if artisan.mois else None)
+                                for d in droits if revalorisation.regime_de_tete(d.regime) == "rci"),
+                               default=0.0)
+            elif central:
+                fraction = _partie(annee, artisan.liquidation(dec), artisan.mois_de_depart(dec))
+            else:
+                continue
+            if fraction <= 0.0:
+                continue
+            n = population.effectif(annee - generation - dec, annee) * fraction
+            survies = [p.survie(dec, annee) for p in couples]
+            vivants = somme_ordonnee(w * s for w, s in zip(parts, survies))
+            delta = somme_ordonnee(d * s for d, s in zip(variations, survies))
+            cohortes.append((n * artisan.survie(dec, annee), total, variation, vivants, delta))
+
+    x = 0.0
+    for _ in range(10):
+        servis = somme_ordonnee(n * (p + x * dp) / (v + x * dv)
+                                 for n, p, dp, v, dv in cohortes)
+        if servis <= 0.0:
+            raise ValueError(f"{annee} : la grille ne sert aucun bénéficiaire du RCI")
+        if abs((poids["artisan"] + x) * servis - cible) < 0.001:
+            return {c: p + x * direction.get(c, 0.0) for c, p in poids.items()}
+        x = cible / servis - poids["artisan"]
+        if any(p + x * direction.get(c, 0.0) < 0 for c, p in poids.items()):
+            raise ValueError(f"{annee} : la cible du RCI rend un poids négatif")
+    raise ValueError(f"{annee} : le calage des bénéficiaires du RCI ne converge pas")
+
+
+def _poids_servis(pensionnes, population, annee, revalorisation, initial, premier,
+                  cible_rci, groupes, cibles):
+    """Préparer une fois les effectifs et montants avant pondération."""
+    from . import calage_cohortes as calage
+
+    indices = {code: i for i, code in enumerate(initial)}
+    groupe = {regime: calage.GROUPES + i for i, membres in enumerate(groupes.values())
+              for regime in membres}
+    cohortes = {}
+    for p in pensionnes:
+        j = indices[p.code]
+        for dec in range(-_DEMI_TRANCHE, _DEMI_TRANCHE + 1):
+            g = p.generation + dec
+            if g not in cohortes:
+                cohortes[g] = calage.Cohorte([], [])
+            cohorte = cohortes[g]
+            cohorte.survies.append((j, p.survie(dec, annee)))
+            fraction = p.part_partie(dec, annee)
+            if fraction:
+                n = population.effectif(annee - g, annee) * fraction
+                cohorte.droits.append((calage.PERSONNES, j, n))
+    for g, code, regime, n, montant in _servies_par_cohorte(
+            pensionnes, population, annee, dict.fromkeys(indices, 1.0), revalorisation, {},
+            prorata=True):
+        droits = cohortes[g].droits
+        j = indices[code]
+        if regime in groupe:
+            droits.append((groupe[regime], j, montant))
+        if regime == "regime_general":
+            droits.append((calage.CNAV, j, n))
+        if regime == "rci":
+            droits.append((calage.RCI, j, n))
+
+    try:
+        corrections = calage.ajuster(
+            [c for c in cohortes.values() if c.droits], list(initial.values()),
+            [premier[code] for code in indices], cible_rci, [cibles[g] for g in groupes])
+    except ValueError as exc:
+        raise ValueError(f"{annee} : {exc}") from exc
+    return dict(zip(indices, corrections))
 
 
 def _poids_par_groupe(poids: Callable[[int], dict[str, float]],
-                      pensionnes: list[Pensionne], population: Population,
+                      pensionnes: list[Pensionne], population: Population | CohortesServies,
                       revalorisation: RevalorisationServie,
                       decomposition: DecompositionDepense,
                       depenses: DepensesRetraite,
+                      effectifs: EffectifsRetraites | None = None,
+                      tetes: Callable[[int], dict[str, float]] | None = None,
+                      *, prorata: bool = False,
                       ) -> Callable[[int], dict[str, float]]:
     """Les poids des cas types, réglés chaque année sur ce que chaque groupe de
     régimes coûte cette année-là (action 147, étape 8 ; action 197).
@@ -4082,6 +4686,13 @@ def _poids_par_groupe(poids: Callable[[int], dict[str, float]],
       part de ses coefficients, si bien que ce que les comptes réunissent — la
       CNRACL et les régimes spéciaux — garde le partage qu'il leur donne.
 
+    Sur la grille complète, à partir de 2013, on règle ensuite le nombre de
+    bénéficiaires du RCI en conservant les parts de cette matrice. La
+    jointure reste celle des dépenses seules, pour ne pas déplacer les
+    années antérieures à la création du RCI. Pour le comparatif au mois
+    de service, corriger aussi les écarts dus au réalignement des survies
+    dans chaque génération. Le bilan en années entières garde sa matrice.
+
     Hors des deux publications, avant 1990 et après l'horizon du COR, les
     coefficients de l'année la plus proche, sur les poids de l'année.
 
@@ -4100,20 +4711,32 @@ def _poids_par_groupe(poids: Callable[[int], dict[str, float]],
     derniers_comptes = min(depenses.derniere_annee, premiere_cor)
     des_comptes = {groupe: regimes for groupe, (_, regimes) in GROUPES_DES_COMPTES.items()}
 
-    def masses(annee: int, groupes: Mapping[str, tuple[str, ...]],
-               ) -> dict[str, dict[str, float]]:
+    # La grille complète est la seule où l'artisan représente à lui seul
+    # les titulaires du RCI. Les études sur des sous-grilles, notamment,
+    # ne portent pas à elles seules l'effectif national de la caisse.
+    if tetes is None:
+        tetes = _tetes_par_poids(pensionnes, population)
+    generations = _par_generation(pensionnes) if effectifs is not None else {}
+
+    @functools.cache
+    def masses(annee: int, au_cor: bool,
+               ) -> tuple[dict[str, dict[str, float]], dict[str, float]]:
         """Ce que chaque cas type sert à chaque groupe, à ses poids d'effectifs."""
+        groupes = GROUPES_DU_MODELE if au_cor else des_comptes
         bruts = poids(annee)
         servies: dict[str, dict[str, float]] = {}
-        for code, regime, _, masse in _servies_par_regime(
+        cnav = {}
+        for code, regime, n, masse in _servies_par_regime(
                 pensionnes, population, annee, bruts, revalorisation,
-                _survies_alignees(pensionnes, bruts, annee)):
+                _survies_alignees(pensionnes, bruts, annee), prorata=prorata):
+            if regime == "regime_general":
+                cnav[code] = cnav.get(code, 0.) + n
             par_regime = servies.setdefault(code, {})
             par_regime[regime] = par_regime.get(regime, 0.0) + masse
         return {code: {groupe: somme_ordonnee(par_regime.get(regime, 0.0)
                                               for regime in membres)
                        for groupe, membres in groupes.items()}
-                for code, par_regime in servies.items()}
+                for code, par_regime in servies.items()}, cnav
 
     def comptes(groupe: str, annee: int) -> float:
         """Les prestations d'un groupe des comptes, une année."""
@@ -4125,7 +4748,7 @@ def _poids_par_groupe(poids: Callable[[int], dict[str, float]],
         """Ce que chaque groupe des comptes pèse la première année du COR, sous
         ses coefficients ; sans ceux que la grille ne sert pas."""
         regles = coefficients(premiere_cor)
-        servies = masses(premiere_cor, des_comptes)
+        servies, _ = masses(premiere_cor, False)
         niveaux = {groupe: somme_ordonnee(regles[code] * groupes[groupe]
                                           for code, groupes in servies.items())
                    for groupe in des_comptes}
@@ -4135,10 +4758,10 @@ def _poids_par_groupe(poids: Callable[[int], dict[str, float]],
     def coefficients(annee: int) -> dict[str, float]:
         """Le coefficient de chaque cas type, une année des deux publications."""
         if annee >= premiere_cor:
-            return _caler(masses(annee, GROUPES_DU_MODELE),
+            return _caler(masses(annee, True)[0],
                           {groupe: decomposition.valeur("depense_part_pib", groupe, annee)
                            for groupe in GROUPES_DU_MODELE}, {})
-        return _caler(masses(annee, des_comptes),
+        return _caler(masses(annee, False)[0],
                       {groupe: niveau * comptes(groupe, annee) / comptes(groupe, derniers_comptes)
                        for groupe, niveau in a_la_jointure().items()},
                       coefficients(premiere_cor))
@@ -4146,12 +4769,35 @@ def _poids_par_groupe(poids: Callable[[int], dict[str, float]],
     @functools.cache
     def cales(millesime: int) -> dict[str, float]:
         bruts = poids(millesime)
-        regles = coefficients(min(max(millesime, depenses.premiere_annee_ventilee),
-                                  derniere_cor))
+        if (millesime > derniere_cor and effectifs is not None
+                and effectifs.beneficiaires_rci(derniere_cor) is not None):
+            # L'engagement dépasse le COR. Reconduire les coefficients du
+            # bord, y compris le RCI, sans inventer de cible après le bord.
+            bord = cales(derniere_cor)
+            regles = {c: bord[c] / p for c, p in poids(derniere_cor).items() if p > 0.0}
+        else:
+            regles = coefficients(min(max(millesime, depenses.premiere_annee_ventilee),
+                                      derniere_cor))
         recales = {code: part * regles.get(code, 1.0) for code, part in bruts.items()}
         somme = somme_ordonnee(recales.values())
         echelle = somme_ordonnee(bruts.values()) / somme if somme > 0.0 else 1.0
-        return {code: part * echelle for code, part in recales.items()}
+        resultat = {code: part * echelle for code, part in recales.items()}
+        cible = effectifs.beneficiaires_rci(millesime) if effectifs is not None else None
+        if cible is not None and resultat.get("artisan", 0.0) > 0.0:
+            matrice, cnav = masses(millesime, millesime >= premiere_cor)
+            direction = _direction_rci(resultat, bruts, matrice, tetes(millesime), cnav)
+            premier = _caler_rci(resultat, direction, cible, generations, population,
+                                 millesime, revalorisation, prorata=prorata)
+            if not prorata:
+                return premier
+            # Reprendre les parts du premier réglage, avant le déplacement
+            # vers l'artisan, avec les mêmes regroupements de caisses.
+            groupes = GROUPES_DU_MODELE if millesime >= premiere_cor else des_comptes
+            cibles = {g: somme_ordonnee(resultat[c] * ligne[g] / bruts[c]
+                                        for c, ligne in matrice.items()) for g in groupes}
+            return _poids_servis(pensionnes, population, millesime, revalorisation,
+                                 resultat, premier, cible, groupes, cibles)
+        return resultat
 
     return cales
 
@@ -4653,6 +5299,122 @@ def _reprises_successions(lignes: list[AvenirAnnuel], simulateur: SimulateurDeDo
         )
 
 
+@dataclass(frozen=True)
+class DureeGrille:
+    """Trimestres tous régimes, y compris assimilations et majorations."""
+
+    requis: int
+    moyenne: float
+    profils: dict[str, tuple[float, float]]
+
+
+def _durees_de_la_grille(pensionnes: list[Pensionne], poids, carrieres: CarrieresIncompletes
+                          ) -> dict[int, DureeGrille]:
+    """Mesurer la durée déjà représentée avant le calage sur les dépenses.
+
+    Les poids à 67 ans fixent la composition, y compris pour les assurés
+    qui prolongent leur activité. Au sein d'une génération, le même effectif de la
+    pyramide et le même diviseur de survie s'annulent dans la moyenne.
+    Les durées de la figure 3.22 du COR ne sont pas plafonnées au taux plein.
+    """
+    groupes: dict[int, dict[str, tuple[float, float]]] = {}
+    for p in pensionnes:
+        for i, valides in enumerate(p.validations, -_DEMI_TRANCHE):
+            g = p.generation + i
+            if p.choix and (options := p.options(i)):
+                valides = somme_ordonnee(d.part * d.valides for d in options)
+            if g not in carrieres.requises or valides is None:
+                continue
+            an = g + 67
+            part = poids(an).get(p.code, 0.0) * p.survie(i, an)
+            if part > 0.0:
+                groupes.setdefault(g, {})[p.code] = part, valides
+    durees = {}
+    for g, profils in groupes.items():
+        total = somme_ordonnee(part for part, _ in profils.values())
+        moyenne = somme_ordonnee(part * n for part, n in profils.values()) / total
+        if moyenne <= 0.0:
+            raise ValueError(f"Durée validée nulle pour la génération {g}")
+        durees[g] = DureeGrille(carrieres.requises[g], moyenne, profils)
+    return durees
+
+
+def _ajuster_durees(pensionnes: list[Pensionne], durees: dict[int, DureeGrille]
+                    ) -> list[Pensionne]:
+    """Remplacer le dénominateur légal du facteur de durée une seule fois.
+
+    La durée de la génération inclut déjà ses interruptions validées. Le
+    facteur commun conserve le poids relatif des carrières courtes et longues,
+    y compris les majorations. Les variantes migratoires conservent leur
+    écart au central. Comme pour les natifs, prolonger le rapport aux bords.
+    """
+    if not durees:
+        return pensionnes
+    debut, fin = min(durees), max(durees)
+    rapports = {g: d.requis / d.moyenne for g, d in durees.items()}
+
+    def ajuster(p):
+        return tuple(f * rapports[min(fin, max(debut, p.generation + i))]
+                     for i, f in enumerate(p.completudes, -_DEMI_TRANCHE))
+
+    return [replace(p, completudes=ajuster(p)) for p in pensionnes]
+
+
+def _grille_de_service(pensionnes: list[Pensionne]) -> list[Pensionne]:
+    """Répartir les naissances sur douze mois pour le seul comparatif.
+
+    Les dates de droit ont été calculées pour une naissance en janvier.
+    Le calendrier suffit à étaler chaque départ et les droits de ses caisses
+    sur deux exercices, sans simuler douze carrières ni modifier le bilan.
+    Les variantes déjà étalées gardent leurs propres dates.
+    """
+    return [replace(p, mois=p.calendrier) if p.calendrier and not p.mois else p
+            for p in pensionnes]
+
+
+def _service_comparable(simulateur: SimulateurDeDonnees, pensionnes: list[Pensionne],
+                        population: Population | CohortesServies,
+                        revalorisation: RevalorisationServie, decomposition: DecompositionDepense,
+                        depenses: DepensesRetraite, *, cas_types: tuple[CasType, ...],
+                        ponderation: str, effectifs: EffectifsRetraites | None,
+                        tetes_par_poids=_tetes_par_poids,
+                        ajuster_durees: bool = True,
+                        etaler_naissances: bool = True,
+                        comportements: bool = False) -> Callable[[int], ServiceAnnuel]:
+    """Masse de droit direct pour la comparaison, avant ancrage et réversion.
+
+    Recalculer les poids avec les stocks de clôture et les montants versés
+    préserve les parts des groupes et la contrainte de bénéficiaires du RCI.
+    Une pyramide brute et les naissances de janvier restent disponibles
+    pour isoler chacun des changements en diagnostic.
+    """
+    if etaler_naissances:
+        pensionnes = _grille_de_service(pensionnes)
+    tetes = tetes_par_poids(pensionnes, population)
+    poids = _ponderation(simulateur, ponderation, cas_types, tetes=tetes)
+    if comportements:
+        from .comportements import grille
+        pensionnes = grille(simulateur, pensionnes, poids)
+        tetes = tetes_par_poids(pensionnes, population)
+        poids = _ponderation(simulateur, ponderation, cas_types, tetes=tetes)
+    if ponderation == "effectifs":
+        # Une cible nationale ne peut pas servir à redresser un sous-groupe.
+        if (ajuster_durees and cas_types == GRILLE_DU_COUT
+                and any(p.validations and p.completudes for p in pensionnes)):
+            carrieres = CarrieresIncompletes(simulateur.parametres.racine_donnees)
+            durees = _durees_de_la_grille(pensionnes, poids, carrieres)
+            pensionnes = _ajuster_durees(pensionnes, durees)
+        poids = _poids_par_groupe(poids, pensionnes, population, revalorisation,
+                                  decomposition, depenses, effectifs, tetes, prorata=True)
+
+    def service(annee: int) -> ServiceAnnuel:
+        masses, _, nombres = _masses(pensionnes, population, annee, poids(annee),
+                                     revalorisation, actuel_seul_au_prorata=True)
+        return ServiceAnnuel(masses["actuel"], nombres[TETES_TOUTES], nombres[ANNEES_SERVIES])
+
+    return service
+
+
 def _avenir(pensionnes: list[Pensionne], depenses: DepensesRetraite,
             population: Population, simulateur: SimulateurDeDonnees,
             poids: Callable[[int], dict[str, float]],
@@ -4661,7 +5423,9 @@ def _avenir(pensionnes: list[Pensionne], depenses: DepensesRetraite,
             poids_cotisants: Callable[[int], dict[str, float]] | None = None,
             garantie: GarantieDistribution | None = None,
             comptes: ComptesRetraite | None = None,
-            pensionnes_centraux: list[Pensionne] | None = None) -> Avenir:
+            pensionnes_centraux: list[Pensionne] | None = None,
+            effectifs: EffectifsRetraites | None = None,
+            service_comparable: Callable[[int], ServiceAnnuel] | None = None) -> Avenir:
     """La trajectoire de la répartition, de la première année ventilée à l'horizon.
 
     Jusqu'à la dernière année publiée par la DREES, la base est la dépense de
@@ -4748,20 +5512,11 @@ def _avenir(pensionnes: list[Pensionne], depenses: DepensesRetraite,
     # porte à la part que le COR projette (:attr:`AvenirAnnuel.facteur_reversion`).
     part_ancrage = depenses.part_droits_derives(derniere_publiee)
 
-    # Le PIB est publié jusqu'en 2025 ; au-delà il croît au rythme nominal des
-    # hypothèses de projection, TRAJECTOIRE D'EMPLOI COMPRISE — c'est-à-dire
-    # ``macro.pib_nominal``, la même série que lit l'indexation des comptes, et
-    # la convention que le fichier d'hypothèses énonce : « le PIB nominal suit
-    # la même convention que la masse salariale ».
-    #
-    # LA PAGE SE FABRIQUAIT SON PROPRE PIB JUSQU'AU 20 SEPTEMBRE 2026, et le
-    # dépôt en portait donc trois : celui-ci, celui de l'indexation, et celui
-    # qu'implique le compte du COR. La correction d'ici était la population des
-    # 20-64 ans, qui recule de 10 % d'ici 2070 là où l'emploi du scénario de
-    # référence du COR recule de 6 % : un proxy inventé par le dépôt, là où la
-    # projection existe et qu'il la lit déjà ailleurs. Une part de PIB dont le
-    # dénominateur n'est pas celui du reste du dépôt ne se compare à rien — et
-    # `limites.md` § 5 ter appelait cette substitution depuis l'action 46.
+    # Le PIB publié est prolongé par la même série nominale que
+    # l'indexation des comptes. La référence suit le PIB en volume du
+    # COR de juin 2026 par période et le profil annuel de son emploi.
+    # Les variantes démographiques ne modifient ensuite que le rapport
+    # des effectifs d'âge actif à ceux de la pyramide centrale.
     derniere_pib = depenses.pib.derniere_annee
     pib_projete: dict[int, float] = {}
     courant = depenses.pib(derniere_pib)
@@ -4770,15 +5525,22 @@ def _avenir(pensionnes: list[Pensionne], depenses: DepensesRetraite,
         pib_projete[annee] = courant
 
     lignes: list[AvenirAnnuel] = []
+    rapport_service = {}
+    service = {}
     # Le rapport de la masse du modèle à la base, la première année projetée :
     # la dérive de chaque année suivante se mesure contre lui.
     jonction: float | None = None
     for annee in range(depenses.premiere_annee_ventilee, HORIZON + 1):
         poids_annee = poids(annee)
+        # Les masses par système et par caisse pèsent les mêmes survivants.
+        alignees = _survies_alignees(pensionnes, poids_annee, annee)
         masses, _, tetes = _masses(pensionnes, population, annee, poids_annee,
-                                   revalorisation)
+                                   revalorisation, alignees=alignees)
         if masses["actuel"] <= 0.0:
             continue
+        if service_comparable is not None:
+            service[annee] = service_comparable(annee)
+            rapport_service[annee] = service[annee].masse / masses["actuel"]
         cotisations = _masses_cotisations(pensionnes, population, annee,
                                           poids_cotisants(annee))
         projete = annee > derniere_publiee
@@ -4795,8 +5557,8 @@ def _avenir(pensionnes: list[Pensionne], depenses: DepensesRetraite,
                 })
         # La base du modèle est calculée chaque année, publiée ou non : la même
         # formule, appliquée au passé, est ce qui la contrôle.
-        masses_regimes, tetes_regimes = _masses_regimes(
-            pensionnes, population, annee, poids_annee, revalorisation)
+        masses_regimes, tetes_regimes, enveloppe = _ventilation_regimes(
+            pensionnes, population, annee, poids_annee, revalorisation, alignees, effectifs)
         part_derives = depenses.part_droits_derives(annee)
         facteur_pyramide = 1.0
         reversion = (1.0 - part_ancrage) / (1.0 - part_derives)
@@ -4855,6 +5617,9 @@ def _avenir(pensionnes: list[Pensionne], depenses: DepensesRetraite,
             masses_regimes={regime: ancrage * masse
                             for regime, masse in masses_regimes.items()},
             tetes_regimes=tetes_regimes,
+            depenses_complementaires=(
+                depenses.ventiler_complementaires(annee, ancrage * enveloppe)
+                if enveloppe is not None else {}),
             effet_retour=effet_retour.chiffrer(
                 annee, masses, tetes[TETES_TOUTES],
                 tetes[TETES_GARANTIE] / tetes[TETES_TOUTES] if tetes[TETES_TOUTES] else 0.0,
@@ -4873,6 +5638,8 @@ def _avenir(pensionnes: list[Pensionne], depenses: DepensesRetraite,
         # n'a jamais existé.
         fiabilite=Fiabilite.ESTIMEE,
         ancrage=ancrage,
+        rapport_service=rapport_service, service=service,
+        minimum_ancrage=depenses.prestation("minimum_vieillesse", derniere_publiee),
     )
 
 
@@ -5155,8 +5922,8 @@ def calculer_engagements(simulateur: SimulateurDeDonnees, depenses: DepensesRetr
     """
     pensionnes, _ = (grille_simulee if grille_simulee is not None
                      else _pensionnes(simulateur, cas_types, liquidation))
-    poids = _ponderation(simulateur, ponderation, cas_types,
-                         tetes=_tetes_par_poids(pensionnes, population))
+    tetes_grille = _tetes_par_poids(pensionnes, population)
+    poids = _ponderation(simulateur, ponderation, cas_types, tetes=tetes_grille)
     macro = simulateur.macro
     annee_euros = simulateur.parametres.annee_euros_constants
     horizon = HORIZON_ENGAGEMENTS
@@ -5171,7 +5938,7 @@ def calculer_engagements(simulateur: SimulateurDeDonnees, depenses: DepensesRetr
         poids = _poids_par_groupe(
             poids, pensionnes, population, revalorisation,
             DecompositionDepense(simulateur.parametres.racine_donnees / "reference" / "macro"),
-            depenses)
+            depenses, simulateur.effectifs if cas_types == GRILLE_DU_COUT else None, tetes_grille)
 
     derniere_publiee = depenses.derniere_annee
     masses_ancrage, _, _ = _masses(pensionnes, population, derniere_publiee,
@@ -5544,8 +6311,8 @@ def calculer_cout(simulateur: SimulateurDeDonnees, depenses: DepensesRetraite,
         pensionnes = _nees_toute_l_annee(simulateur, cas_types, pensionnes, liquidation)
     pensionnes_centraux = pensionnes
     pensionnes = _sous_la_demographie(simulateur, pensionnes, population)
-    poids = _ponderation(simulateur, ponderation, cas_types,
-                         tetes=tetes_par_poids(pensionnes, population))
+    tetes_grille = tetes_par_poids(pensionnes, population)
+    poids = _ponderation(simulateur, ponderation, cas_types, tetes=tetes_grille)
     poids_cotisants = _ponderation(simulateur, ponderation, cas_types, COTE_COTISANTS)
     macro = simulateur.macro
     annee_euros = simulateur.parametres.annee_euros_constants
@@ -5574,12 +6341,25 @@ def calculer_cout(simulateur: SimulateurDeDonnees, depenses: DepensesRetraite,
     # disque sans compte, la décomposition : les ressources restent un ajout,
     # qui ne corrige rien de ce qui précède. L'ancienne convention, qui
     # n'existe que pour mesurer, reste telle quelle.
+    # Seule la grille nationale porte les effectifs entiers des caisses.
+    effectifs = (simulateur.effectifs if ponderation == "effectifs"
+                 and cas_types == GRILLE_DU_COUT else None)
+    # Le bilan conserve ses conventions communes aux six systèmes. Pour
+    # la comparaison, suivre chaque cohorte dans sa propre année de service.
+    service_comparable = None
+    decomposition = comptes.decomposition if comptes is not None else DecompositionDepense(
+        simulateur.parametres.racine_donnees / "reference" / "macro")
+    if pensionnes and all(p.calendrier or p.mois for p in pensionnes):
+        service_comparable = _service_comparable(
+            simulateur, pensionnes, CohortesServies(population, simulateur.mortalite),
+            revalorisation, decomposition, depenses, cas_types=cas_types,
+            ponderation=ponderation, effectifs=effectifs, tetes_par_poids=tetes_par_poids,
+            comportements=(cas_types == GRILLE_DU_COUT and ponderation == "effectifs"
+                            and liquidation == "droit"))
     if ponderation == "effectifs":
         poids = _poids_par_groupe(
-            poids, pensionnes, population, revalorisation,
-            comptes.decomposition if comptes is not None else DecompositionDepense(
-                simulateur.parametres.racine_donnees / "reference" / "macro"),
-            depenses)
+            poids, pensionnes, population, revalorisation, decomposition,
+            depenses, effectifs, tetes_grille)
 
     # La garantie vieillesse ne se lit pas sur la grille mais sur la
     # distribution des pensions ; la grille dit seulement de combien cette
@@ -5619,7 +6399,7 @@ def calculer_cout(simulateur: SimulateurDeDonnees, depenses: DepensesRetraite,
     )
     avenir = _avenir(pensionnes, depenses, population, simulateur, poids,
                      revalorisation, reversion_servie, poids_cotisants, garantie,
-                     comptes, pensionnes_centraux)
+                     comptes, pensionnes_centraux, effectifs, service_comparable)
     # Les années observées gardent la réversion comme la trajectoire ; celles
     # qu'elle ne couvre pas, d'avant ses ventilations, la servent entière
     # avant la bascule (:func:`_garder_les_reversions`).
@@ -5650,7 +6430,7 @@ def calculer_cout(simulateur: SimulateurDeDonnees, depenses: DepensesRetraite,
         ) if comptes is not None and avenir.annees else Solde()
 
     solde = bilan(derive=False)
-    # La borne haute de la fourchette : le même bilan, si l'écart au COR tenait
+    # Seconde lecture de la fourchette : le bilan, si l'écart au COR tenait
     # tout entier au système actuel. Gratuite : aucune pension n'est resimulée.
     solde_derive = bilan(derive=True)
     dette_publique = comptes.dette_publique if comptes is not None else None
