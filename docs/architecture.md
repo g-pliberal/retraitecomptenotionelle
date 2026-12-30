@@ -1820,11 +1820,11 @@ tranches parties de front. Le dernier travail publie
 Le verdict porte ce que chaque travail a duré, et se publie même si une
 session a envoyé pendant la course : seul alors, sur la nouvelle tête, les
 fichiers refaits attendant la course suivante ; le hook d'ouverture compte
-les envois venus depuis ses sources. La course écrit ce que chaque fichier de
-tests a duré, sans mémoire des calculs et avec (`.github/durees_suite.tsv`,
-`scripts/durees_suite.py`), et quels tests passent la seconde : les tranches de
-la suivante s'y pèsent, `-m court` passe ceux-là, et une
-session y lit où passe le temps de la suite. Le site ne part en ligne
+les envois venus depuis ses sources. La course d'un envoi écrit ce que chaque
+fichier de tests a duré, sans mémoire des calculs et avec
+(`.github/durees_suite.tsv`, `scripts/durees_suite.py`), et quels tests passent
+la seconde : les tranches de la suivante s'y pèsent, `-m court` passe ceux-là, et
+une session y lit où passe le temps de la suite. Le site ne part en ligne
 que de là : une suite verte sur `main`, son verdict poussé, `tests.yml` déploie
 sur GitHub Pages l'arbre de ce commit, et aucun autre (action 163).
 `tests/conftest.py` range chaque fichier de tests dans son niveau ; un fichier

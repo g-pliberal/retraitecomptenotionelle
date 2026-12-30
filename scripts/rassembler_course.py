@@ -19,9 +19,10 @@ script en tire ce que `scripts/publier_fabrique.sh` attend :
 - `durees_suite` : le tableau des durées par fichier de tests
   (`scripts/durees_suite.py`), écrit quand chaque tranche a rendu les siennes.
   La vague partie de front dit ce que la suite dure sans mémoire des calculs,
-  ou avec, si la course en a repris une ; la suite qui rejoue après la
+  ou avec, si la course en a repris une ; la suite qui rejoue après elle et la
   fabrique, dont elle a les calculs, avec ; une vague qui en avait une dit aussi
-  quels tests sont longs ;
+  quels tests sont longs. La nuit, la suite n'a que les calculs de la fabrique :
+  elle n'en mesure aucune ;
 - `<dossier>/suite.txt` et `<dossier>/garde.txt` : les sorties, bout à bout.
 
 Entrées, par l'environnement : TRANCHES et TRANCHES_DE_LA_GARDE, les nombres de
@@ -110,9 +111,11 @@ def rassembler(dossier: Path, tranches: int, tranches_de_la_garde: int, fabricat
     if de_la_garde:
         durees.append(f"garde={max(map(int, de_la_garde.values()))}")
     tableau = ""
-    if releves := _releves(dossier, "tranche", tranches):
+    releves = _releves(dossier, "tranche", tranches)
+    de_front = _releves(dossier.parent / "front", "front-tranche", tranches)
+    if releves and (de_front or not rejouee):
         tableau = str(dossier / "durees.tsv")
-        if de_front := _releves(dossier.parent / "front", "front-tranche", tranches):
+        if de_front:
             avant = durees_suite.tableau(durees_suite.par_fichier(de_front), avant,
                                          avec_memoire=bool(memoire))
         avec_memoire = bool(memoire) or rejouee

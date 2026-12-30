@@ -42,9 +42,9 @@
 # (`.cache/calculs`) de la dernière course faite sur le même modèle, verte ou
 # rouge (action 135) : la fabrique et la suite y passent de dix-neuf minutes à
 # neuf. Que le modèle bouge, et elle part sans mémoire ; ce que la suite partie
-# de front calcule alors, celle qui rejoue le reprend. Chaque course écrit ce que
-# chaque fichier de tests a duré (`.github/durees_suite.tsv`), sans mémoire ou
-# avec, où les tranches de la suivante se pèsent (`--tranche`,
+# de front calcule alors, celle qui rejoue le reprend. La course d'un envoi écrit
+# ce que chaque fichier de tests a duré (`.github/durees_suite.tsv`), sans mémoire
+# ou avec, où les tranches de la suivante se pèsent (`--tranche`,
 # `pytest_parallele.py`).
 #
 # Il se lance aussi à la main, sur n'importe quelle branche (onglet Actions,
@@ -270,10 +270,24 @@ jobs:
       # `pdftotext` lit : faute d'eux, ils se sautaient ici (tri des tests du
       # 21 novembre 2026, accord du propriétaire). Ce qui manque ne fait pas
       # tomber la tranche : ses tests se sautent comme avant, et un
-      # avertissement le dit. Pas de cache : près de quatre gigaoctets en
-      # chasseraient la mémoire des calculs. `tests/test_outillage.py` le tient.
+      # avertissement le dit. L'index ne se garde pas d'une course à l'autre :
+      # ses quatre gigaoctets chasseraient la mémoire des calculs. Les documents,
+      # quarante mégaoctets que d'autres sites servent, si : un miroir lent a
+      # retenu quatre tranches jusqu'à deux minutes, le 29 décembre 2026.
+      # `source_locale.py` contrôle l'empreinte de chacun, et ne télécharge que ce
+      # qui manque ; la nuit, tout. `tests/test_outillage.py` le tient.
       # Pendant ce temps, de front, les petits chiffres, comme la fabrique.
+      - name: Les documents d'une course précédente
+        id: documents
+        if: github.event_name == 'push'
+        uses: actions/cache/restore@v6
+        with:
+          path: data/brut/*.*
+          key: documents-${{ hashFiles('data/sources.yaml') }}
+          restore-keys: documents-
+
       - name: Les textes officiels, les fichiers de la DREES et les petits chiffres
+        id: textes
         run: |
           # Tout à la fois : les quatre premiers n'attendent que le réseau.
           { sudo apt-get update -q \
@@ -283,12 +297,21 @@ jobs:
             || echo "::warning::l'index LEGI n'est pas récupéré : ses tests se sautent" &
           python scripts/fetch/dila_index.py jorf --recuperer \
             || echo "::warning::l'index JORF n'est pas récupéré : ses tests se sautent" &
-          python scripts/fetch/source_locale.py --recuperer \
+          { python scripts/fetch/source_locale.py --recuperer && echo "documents=complets" >> "$GITHUB_OUTPUT"; } \
             || echo "::warning::des fichiers de data/brut manquent : leurs tests se sautent" &
           if [ -n "$PREFIXE" ]; then
             python scripts/regenerer.py --legers || echo "::warning::les petits chiffres ne se refont pas : la fabrique dira pourquoi" &
           fi
           wait
+
+      - name: Garder les documents
+        if: >-
+          github.event_name == 'push' && matrix.tranche == 1
+          && steps.documents.outputs.cache-hit != 'true' && steps.textes.outputs.documents == 'complets'
+        uses: actions/cache/save@v6
+        with:
+          path: data/brut/*.*
+          key: documents-${{ hashFiles('data/sources.yaml') }}
 
       # De front, la fabrique n'a rien à passer : la mémoire des calculs vient de
       # la dernière course sur le même modèle.

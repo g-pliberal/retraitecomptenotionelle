@@ -532,7 +532,10 @@ def test_seule_la_vague_partie_de_front_dit_ce_que_dure_la_suite_sans_calculs(tm
     à ``test_cout.py``, qui en tient 1 290 sans aucun calcul, et une machine sur
     huit a joué quinze minutes quand les autres finissaient en trois à neuf. Elle
     seule aussi dit quels tests sont longs : partie sans calculs, une vague fait
-    payer à un test ceux de tous."""
+    payer à un test ceux de tous. La nuit, la suite n'a que ceux de la fabrique, et
+    ne mesure ni l'un ni l'autre cas : en deux nuits, écrites « avec », ses durées
+    ont porté ``test_web.py`` de 288 secondes à 1 048, et les tests longs, qu'un
+    envoi ne joue pas, de 568 à 746."""
     import rassembler_course
 
     course = _course(tmp_path / "course", {1: ("0 30", "a\n"), 2: ("0 20", "b\n")},
@@ -544,11 +547,13 @@ def test_seule_la_vague_partie_de_front_dit_ce_que_dure_la_suite_sans_calculs(tm
                           encoding="utf-8")
         tranche.rename(tranche.with_name(f"front-{tranche.name}"))
 
-    def tableau(rejouee: bool, avant: str = "") -> list[str]:
-        rendu = rassembler_course.rassembler(
+    def rassembler(rejouee: bool, avant: str = "") -> str:
+        return rassembler_course.rassembler(
             course, tranches=2, tranches_de_la_garde=2, fabrication="success",
-            duree_fabrique="80", memoire="", avant=avant, rejouee=rejouee)
-        return [l for l in Path(rendu["durees_suite"]).read_text(encoding="utf-8").splitlines()
+            duree_fabrique="80", memoire="", avant=avant, rejouee=rejouee)["durees_suite"]
+
+    def tableau(rejouee: bool, avant: str = "") -> list[str]:
+        return [l for l in Path(rassembler(rejouee, avant)).read_text(encoding="utf-8").splitlines()
                 if not l.startswith("#")]
 
     # 101,4 et 102,4 s de front, et le fichier commun, 101,5 + 101,5 s.
@@ -557,11 +562,9 @@ def test_seule_la_vague_partie_de_front_dit_ce_que_dure_la_suite_sans_calculs(tm
     assert tableau(rejouee=True) == [
         "tests/test_1.py\t101\t1", "tests/test_2.py\t102\t2",
         "tests/test_commun.py\t203\t3", *longs]
-    # La nuit, rien n'est parti de front, et la suite a les calculs de la fabrique.
+    # La nuit, rien n'est parti de front : le tableau publié reste.
     shutil.rmtree(tmp_path / "front")
-    assert tableau(rejouee=True, avant="tests/test_1.py\t50\t9\n") == [
-        "tests/test_1.py\t50\t1", "tests/test_2.py\t2\t2", "tests/test_commun.py\t3\t3",
-        *longs]
+    assert rassembler(rejouee=True, avant="tests/test_1.py\t50\t9\n") == ""
     # Partie sans calculs et seule à jouer, elle garde les tests longs d'avant.
     assert tableau(rejouee=False, avant="tests/test_a.py::t\n")[-2:] == [
         "tests/test_commun.py\t3\t3", "tests/test_a.py::t"]
@@ -822,7 +825,8 @@ def test_une_course_lancee_a_la_main_part_sans_memoire():
     for nom in ("suite_de_front", "garde_de_front"):
         assert flux["jobs"][nom]["if"].startswith("github.event_name == 'push' && ")
         (reprise,) = [e for e in _etapes_de_la_course(nom)
-                      if e.get("uses", "").startswith("actions/cache")]
+                      if e.get("uses", "").startswith("actions/cache")
+                      and e["with"]["path"] == ".cache/calculs"]
         assert reprise["if"] == "env.PREFIXE != ''"
         assert reprise["with"] == _memoire_de_la_course()["with"]
 
@@ -1051,8 +1055,8 @@ def test_chaque_tranche_recupere_les_textes_et_les_fichiers_de_la_drees():
     qui les avaient récupérés les jouaient (tri des tests du 21 novembre 2026,
     accord du propriétaire). Chaque tranche les récupère avant la suite, des
     releases publiques du dépôt. Ce qui manque ne fait pas tomber la course :
-    ses tests se sautent alors comme avant, et un avertissement le dit. Pas de
-    cache : près de quatre gigaoctets en chasseraient la mémoire des calculs."""
+    ses tests se sautent alors comme avant, et un avertissement le dit. L'index
+    ne se garde pas : ses quatre gigaoctets chasseraient la mémoire des calculs."""
     etapes = _flux_des_tests()["jobs"]["suite"]["steps"]
     rang = next(i for i, e in enumerate(etapes) if e.get("id") == "suite")
     (recuperer,) = [e for e in etapes[:rang] if "--recuperer" in e.get("run", "")]
@@ -1062,8 +1066,31 @@ def test_chaque_tranche_recupere_les_textes_et_les_fichiers_de_la_drees():
                      "scripts/fetch/source_locale.py --recuperer"):
         assert commande in recuperer["run"], commande
     assert recuperer["run"].count("|| echo \"::warning::") == 4 + 1  # les petits chiffres
-    assert not any("data/brut" in str(e.get("with", {}).get("path", ""))
-                   for e in etapes if e.get("uses", "").startswith("actions/cache"))
+
+
+def test_les_documents_se_gardent_d_une_course_a_l_autre():
+    """Le 29 décembre 2026, un miroir lent a fait attendre jusqu'à deux minutes
+    quatre tranches sur huit, dont la plus longue, que la mise en ligne attend.
+    Un envoi reprend les documents d'une course précédente, quarante
+    mégaoctets : ``source_locale.py`` contrôle l'empreinte de chacun, et ne
+    télécharge que ce qui manque. Une seule tranche les garde, quand ils y sont
+    tous. La nuit, tout se télécharge : un miroir qui ne répond plus s'y voit."""
+    etapes = _flux_des_tests()["jobs"]["suite_de_front"]["steps"]
+    reprendre, garder = [e for e in etapes if e.get("uses", "").startswith("actions/cache/")
+                         and "data/brut" in e["with"]["path"]]
+    (recuperer,) = [e for e in etapes if "source_locale.py --recuperer" in e.get("run", "")]
+    assert etapes.index(reprendre) < etapes.index(recuperer) < etapes.index(garder)
+    # Les fichiers de data/brut, et non son dossier `dila`, l'index.
+    assert reprendre["with"]["path"] == garder["with"]["path"] == "data/brut/*.*"
+    assert reprendre["with"]["key"] == garder["with"]["key"]
+    assert reprendre["with"]["key"].startswith(reprendre["with"]["restore-keys"])
+    assert reprendre["if"] == "github.event_name == 'push'"
+    conditions = garder["if"].split(" && ")
+    assert {"github.event_name == 'push'", "matrix.tranche == 1",
+            f"steps.{reprendre['id']}.outputs.cache-hit != 'true'",
+            f"steps.{recuperer['id']}.outputs.documents == 'complets'"} == set(conditions)
+    assert ('python scripts/fetch/source_locale.py --recuperer '
+            '&& echo "documents=complets" >> "$GITHUB_OUTPUT"') in recuperer["run"]
 
 
 def test_la_fabrique_passe_son_arbre_et_ses_calculs_aux_travaux_suivants(tmp_path):
