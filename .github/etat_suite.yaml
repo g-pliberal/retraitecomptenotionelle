@@ -1,24 +1,24 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: 59c312f242ece70f8b54cbfc5bda11698bf1ee44
-date: 2026-12-31T17:05:31Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53002987039
+sources: 5068d227d2564dd757e1c723ee6a55774fc12b83
+date: 2026-12-31T17:17:50Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53003827558
 echecs:
   - "FAILED tests/test_web.py::test_toute_formule_affichee_retrouve_le_montant_de_sa_ligne - AssertionError: fonctionnaire_pacifique/1975/67 fonctionnaires_pacifique : « SR 31,175.35 € × taux 80.000% × 160/160, moins 6% que la caisse retien » donne 24,940.28 €, la ligne affiche 23,443.86 €"
 presomptions: vert
 durees:
-  fabrique: 788
-  suite: 460
-  tranche_1: 255
-  tranche_2: 353
-  tranche_3: 384
-  tranche_4: 453
-  tranche_5: 367
-  tranche_6: 293
-  tranche_7: 384
-  tranche_8: 460
-  garde: 236
+  fabrique: 699
+  suite: 245
+  tranche_1: 210
+  tranche_2: 202
+  tranche_3: 245
+  tranche_4: 159
+  tranche_5: 131
+  tranche_6: 185
+  tranche_7: 166
+  tranche_8: 177
+  garde: 283
 bouge:
   temoins: 7 sur 1064
   plus_grand_ecart: "statut_fonctionnaire_pacifique_ne_le_20_septembre_1968, scénario 1 : 45 022 € → 42 320 € par an (−6,00 %)"
