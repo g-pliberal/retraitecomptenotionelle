@@ -5383,15 +5383,18 @@ def test_sans_deces_declare_le_deces_est_suppose_au_depart(saisies, requete, dec
 
 def test_la_page_montre_la_reversion_du_conjoint_declare():
     """Le bloc « Conjoint » rempli, la page dit ce que le conjoint recevrait du
-    système actuel, et qu'aucun des trois autres systèmes ne verse de
-    réversion ; sans conjoint, ni la section ni le montant."""
+    système actuel, que les systèmes 2 et 3 n'en servent aucune et que la
+    proposition n'en ouvre plus à un décès d'après la bascule ; sans conjoint,
+    ni la section ni le montant."""
     from retraite_notionnelle.web.site import rendre
 
     _, page = rendre("/simuler", {"naissance": "1962-03-15", "liquidation": "2026-10",
                                   "conjoint": "1964", "ressources_conjoint": "14000"})
     assert 'id="resultats-reversion"' in page
     assert "Si vous décédiez juste après votre départ, en octobre 2026" in page
-    assert "aucune réversion" in page
+    dit = " ".join(re.sub(r"<[^>]+>", "", page).split())
+    assert "Les systèmes 2 et 3 n'en servent aucune" in dit
+    assert "Notre proposition n'en ouvre plus" in dit
     assert 'name="conjoint" value="1964"' in page
     assert "que la réversion ne compte pas" not in page
     _, sans = rendre("/simuler", {"naissance": "1962-03-15", "liquidation": "2026-10"})
