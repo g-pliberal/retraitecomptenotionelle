@@ -1,27 +1,25 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: rouge
-sources: 8612f07a54aaf6d9ab4571b319d69c3dc10fc65a
-date: 2026-12-31T22:09:51Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53042947984
-echecs:
-  - "FAILED tests/test_leviers.py::test_la_proposition_finit_en_excedent_avec_ses_deux_recettes - assert 0.022383707539760822 < 0.01"
+etat: vert
+sources: dd2daccf07c4cb0755d8fb86796a9bdfb865e8ad
+date: 2026-12-31T22:14:41Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53043659072
 presomptions: rouge
 presomptions_echecs:
   - "FAILED tests/test_reversion.py::test_l_invalide_marie_avant_sa_radiation[2014-08-servie-parti] - outils_pont.RefusDuPortage: Métier n° 2 : il doit commencer avant le départ à la retraite, fixé en janvier 2015."
   - "FAILED tests/test_reversion.py::test_l_invalide_marie_avant_sa_radiation[2015-06-mariage-parti] - outils_pont.RefusDuPortage: Métier n° 2 : il doit commencer avant le départ à la retraite, fixé en janvier 2015."
 durees:
-  fabrique: 731
-  suite: 234
-  tranche_1: 234
-  tranche_2: 167
-  tranche_3: 168
-  tranche_4: 224
-  tranche_5: 146
-  tranche_6: 226
-  tranche_7: 230
-  tranche_8: 222
-  garde: 259
+  fabrique: 790
+  suite: 294
+  tranche_1: 274
+  tranche_2: 134
+  tranche_3: 259
+  tranche_4: 294
+  tranche_5: 135
+  tranche_6: 219
+  tranche_7: 161
+  tranche_8: 138
+  garde: 210
 bouge:
   temoins: 15 sur 1064
   plus_grand_ecart: "retraite_majoree_en_1982, scénario 2 : 72 € → 73 € par an (+0,73 %)"
