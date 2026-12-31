@@ -31,7 +31,8 @@ dates_qui_decident:
 # minorations de Lp. 232-4 (par l'âge, à la liquidation) et de Lp. 232-5 (toutes les
 # pensions, à l'échéance) « sont cumulables », sans porter la pension sous les
 # minima de Lp. 232-3 (Lp. 232-6) ; la première est dans la fiche
-# clr_nouvelle_caledonie_pension_des_fonctionnaires.
+# clr_nouvelle_caledonie_pension_des_fonctionnaires, ces minima dans
+# clr_nouvelle_caledonie_minimum_de_pension.
 versions:
 - id: sans_minoration
   statut: supposee
@@ -443,13 +444,14 @@ versions:
     n° 06-368 du 20 mars 2007, n° 09124 et n° 09205 du 17 novembre 2009 (Juridoc), qui
     citent les taux sans montant ; aucune page d'exemple de la caisse n'a été trouvée
 approximations:
-- version: [deliberation_de_2006, code_de_2013, reforme_de_2014, reforme_de_2014_pensions_d_avant_2006, mesures_d_urgence_de_2023, mesures_exceptionnelles_de_2024, minoration_de_2026_et_2027]
+- version: [reforme_de_2014_pensions_d_avant_2006, mesures_d_urgence_de_2023, mesures_exceptionnelles_de_2024, minoration_de_2026_et_2027]
   ecart: >-
     La pension minorée ne peut descendre sous les minima de Lp. 232-3 (Lp. 232-6) : le moteur
-    ne calcule pas ces minima pour la caisse, et minore sans ce plancher.
+    s'y arrête, sauf pour une pension prise avant juillet 2003, dont il ne connaît pas le
+    minimum (fiche clr_nouvelle_caledonie_minimum_de_pension).
   effet: >-
-    non mesuré ; une pension au minimum, ou à peine au-dessus, perd dans le modèle jusqu'au
-    taux entier, 8 % en 2026, quand la caisse s'arrête au minimum
+    non mesuré ; une pension d'avant juillet 2003 au minimum, ou à peine au-dessus, perd dans
+    le modèle jusqu'au taux entier, 8 % en 2026, quand la caisse s'arrête au minimum
 - version: [deliberation_de_2006, code_de_2013, reforme_de_2014, reforme_de_2014_pensions_d_avant_2006, mesures_d_urgence_de_2023, mesures_exceptionnelles_de_2024, minoration_de_2026_et_2027]
   ecart: >-
     La loi minore aussi la majoration pour enfants, l'indemnité de résidence (Lp. 232-5) et la
@@ -549,9 +551,10 @@ sources:
 code:
   moteur: >-
     la liquidation retient de la pension le taux du jour de sa date d'effet ; faire_vivre la
-    mène ensuite au taux de chaque échéance, à part de la revalorisation ; la projection
-    d'une vie suit les taux déjà votés, retour à 6 % en 2028 compris ; les droits acquis d'un
-    système en comptes notionnels portent le dernier de ces taux
+    mène ensuite au taux de chaque échéance, à part de la revalorisation ; ni l'une ni l'autre
+    ne la porte sous le minimum de la caisse ; la projection d'une vie suit les taux déjà
+    votés, retour à 6 % en 2028 compris ; les droits acquis d'un système en comptes notionnels
+    portent le dernier de ces taux
   javascript: >-
     moteur/js/droit/commun.js : minorationServie, minorationSuivante, passageDeMinoration ;
     moteur/js/droit/liquider.js : retenirLaMinorationServie ;
@@ -577,10 +580,11 @@ historique:
   janvier 1958, au salaire moyen, parti en janvier 2018 à 60 ans : 2 872,59 € bruts par mois
   en 2026 au lieu de 3 122,38. Relue par un second Opus 5.6, la règle est juste ; la relecture
   a apporté les droits acquis au taux durable, l'annonce du prochain taux sur la page et les
-  lectures retenues ci-dessus.
+  lectures retenues ci-dessus. Les deux montants comptent encore les hausses du régime
+  général ; au point d'indice de la Nouvelle-Calédonie, 2 482,34 € (fiche
+  clr_nouvelle_caledonie_revalorisation_des_pensions).
 effet: >-
   Toutes les pensions que la caisse sert : 6 % de moins depuis octobre 2023, 9 % d'août 2024 à
   décembre 2025, 8 % en 2026 et 2027, puis de nouveau 6 %. Avant octobre 2023, de 1 % en avril
   2006 à 5 % en avril 2010 pour celles concédées depuis avril 2006, de 1,6 % en mars 2014 à
-  5 % en mars 2016 pour les autres. Reste la pension au minimum, que la caisse ne réduit pas et
-  que le modèle réduit du taux entier.
+  5 % en mars 2016 pour les autres. Une pension au minimum de la caisse n'en supporte rien.

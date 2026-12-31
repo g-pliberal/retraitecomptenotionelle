@@ -4170,6 +4170,18 @@ exemples:
     carriere: {naissance: "1996-01", sexe: H, affiliation: notaire, liquidation: "2063-01", age_debut: 30}
     attendu: {point_section_b: {annee: 2026, valeur_service: 17.7710, cout_acquisition: 279.12, cout_a_115: 320.99}}
 
+  - id: clr_minimum_vital_avec_indemnite_de_residence
+    source: {editeur: "Caisse locale de retraites de Nouvelle-Calédonie", reference: "clr.nc, « Les retraites versées aux fonctionnaires retraités », le minimum vital, lu par les extraits d'un moteur de recherche", verifie_le: "2026-12-31"}
+    enonce: >-
+      « Le minimum vital correspond à 80% de l'indice INM 230, soit la somme de 102.891 XPF.
+      Avec l'application de l'indemnité temporaire de résidence, le minimum vital est porté à
+      la somme de 179.782 FCP indexé », dû dès trente-trois annuités. Mille francs font
+      8,38 euros : 179 782 F par mois font 18 078,88 € par an. La carrière construite : un
+      fonctionnaire de trente-neuf ans de services aux deux cinquièmes du salaire moyen, assez
+      peu pour que ce minimum le relève, parti en janvier 2026 à soixante et un ans.
+    carriere: {naissance: "1965-01-01", sexe: H, affiliation: fonctionnaire_pacifique, liquidation: "2026-01", debut: "1987-01", niveau_salaire: 0.4}
+    attendu: {pensions_annuelles_des_regimes: {fonctionnaires_pacifique: 18078.88}}
+
   - id: gnc_2018_minoration_depart_a_50_ans
     source: {editeur: "Gouvernement de la Nouvelle-Calédonie", reference: "communiqué du gouvernement de la Nouvelle-Calédonie du 10 juillet 2018 sur l'arrêté n° 2018-1591/GNC (taux de minoration de R. 232-6, II)", verifie_le: "2026-11-24"}
     enonce: >-

@@ -1332,11 +1332,15 @@ def test_le_chemin_de_la_pension_dit_le_plancher_que_les_majorations_ne_relevent
     assert "(moins " not in a_l_invalidite
 
 
+POINT_CALEDONIEN = "valeur du point d'indice de la Nouvelle-Calédonie, hausse après hausse"
+
+
 @pytest.mark.parametrize("naissance, a_la_retraite, au_depart, taux_du_depart, change", [
     # Délibération n° 169 de 2006, article 12 : 5 % depuis le 1er avril 2010.
     ("1958-01-01", "janvier 2018", ", au lieu de 5 % à votre départ", 0.05, "la hausse"),
     # Avant le 1er avril 2006, rien : l'exemption a duré jusqu'en mars 2014.
     ("1945-01-01", "janvier 2005", ", et rien à votre départ", 0.0, "la hausse"),
+    ("1943-01-01", "janvier 2003", ", et rien à votre départ", 0.0, "la hausse"),
     # Délibération n° 422 : 9 % d'août 2024 à décembre 2025.
     ("1965-01-01", "janvier 2025", ", au lieu de 9 % à votre départ", 0.09, "la baisse"),
 ])
@@ -1345,9 +1349,10 @@ def test_le_chemin_de_la_pension_caledonienne_dit_ce_que_la_caisse_retient(
     """La caisse de Nouvelle-Calédonie retient de toutes ses pensions une part
     que l'échéance choisit (Lp. 232-5) : « 8% pour la période comprise entre le
     1er janvier 2026 et le 31 décembre 2027 » (délibération n° 534 du
-    23 décembre 2025), puis de nouveau 6 % (R. 232-7). La revalorisation ne la
-    dit pas : la règle de la ligne en écrit les taux, et la comparaison avec les
-    prix donne l'écart de ce qui est versé, puis ce qu'il serait sans elle."""
+    23 décembre 2025), puis de nouveau 6 % (R. 232-7). La revalorisation, celle
+    du point d'indice calédonien, ne la dit pas : la règle de la ligne en écrit
+    les taux, et la comparaison avec les prix donne l'écart de ce qui est versé,
+    puis ce qu'il serait sans elle."""
     corps = rendre("/simuler", {"naissance": naissance, "debut": "22", "liquidation": "60",
                                 "statut": "fonctionnaire_pacifique", "salaire": "1"})[1]
     debut = corps.index('id="resultats-aujourdhui"')
@@ -1356,7 +1361,7 @@ def test_le_chemin_de_la_pension_caledonienne_dit_ce_que_la_caisse_retient(
                           ).replace("\u202f", " ")
     assert f"Votre pension a pris effet en {a_la_retraite}." in texte
     montant = r"([\d ]+,\d\d) €"
-    lue = re.search(rf"{montant} ×([\d,]+) {montant} règle du régime général[^(]* "
+    lue = re.search(rf"{montant} ×([\d,]+) {montant} {POINT_CALEDONIEN} "
                     rf"\(la caisse retient 8 % de toutes ses pensions{au_depart} ; "
                     rf"6 % dès janvier 2028\)", texte)
     assert lue, texte[:900]
@@ -1372,16 +1377,45 @@ def test_le_chemin_de_la_pension_caledonienne_dit_ce_que_la_caisse_retient(
     assert touchee == servi
     assert ecart == pytest.approx(100 * (servi / aux_prix - 1), abs=0.06)
     assert sans_elle == pytest.approx(100 * (parti * coefficient / aux_prix - 1), abs=0.06)
+    # Les tranches de janvier 2020 sont celles du régime général, que cette pension ne suit pas.
+    assert "En 2020, la revalorisation" not in texte
+    assert ("lues comme celles du point de l'État" in texte) == (int(a_la_retraite[-4:]) < 2010)
+    # L'indice minimum de l'échelle locale n'est connu que depuis juillet 2003.
+    assert ("Le minimum de pension de la caisse n'est pas connu à la date de votre départ"
+            in texte) == (a_la_retraite == "janvier 2003")
+
+
+@pytest.mark.parametrize("salaire, dit", [
+    # Sa pension entière, 1 602,89 € au point de 2018, passe le minimum, 1 491,66 €, de moins
+    # de 8 % : la caisse ne peut lui en prendre que 6,9.
+    ("0.6", "la caisse en retient 6,9 %, au lieu de 5 % à votre départ, et non 8 % comme des "
+            "autres pensions : elle s'arrête à son minimum ; 6 % dès janvier 2028"),
+    # Celle-ci n'y arrive pas : la caisse l'y porte, et n'en retient rien.
+    ("0.4", "au minimum de la caisse, qui n'en retient rien"),
+])
+def test_la_retenue_de_la_caisse_caledonienne_s_arrete_au_minimum(salaire, dit):
+    """« En aucun cas, le montant de la pension, minorée [...] ne peut être
+    inférieur aux minima prévus à l'article Lp. 232-3 » (Lp. 232-6). La caisse en
+    publie le montant pour une pension complète : 179 782 francs par mois,
+    indemnité de résidence comprise (clr.nc), soit 1 506,57 €."""
+    corps = rendre("/simuler", {"naissance": "1958-01-01", "debut": "22", "liquidation": "60",
+                                "statut": "fonctionnaire_pacifique", "salaire": salaire})[1]
+    debut = corps.index('id="resultats-aujourdhui"')
+    texte = html.unescape(re.sub(r"[ \t\n]+", " ", re.sub(
+        r"<[^>]+>", " ", corps[debut:corps.index("</details>", debut)]))).replace("\u202f", " ")
+    assert f"×1,0100 1 506,57 € {POINT_CALEDONIEN} ({dit})" in texte, texte[:900]
 
 
 def test_un_depart_a_venir_annonce_le_taux_que_la_caisse_a_deja_vote():
     """Parti en janvier 2027 de la caisse de Nouvelle-Calédonie, à 8 %, il n'en
     perdra plus que 6 dès 2028 (délibération n° 534 : 8 % jusqu'au 31 décembre
     2027) ; parti en 2028, le taux ne change plus. Un départ passé lit la suite
-    dans sa pension d'aujourd'hui, non dans le calcul de celle du départ."""
-    def calcul(naissance):
+    dans sa pension d'aujourd'hui, non dans le calcul de celle du départ. Les
+    8 % portent une pension modeste sous son minimum, les 6 % non : le taux à
+    venir se dit après le premier, et le minimum ensuite."""
+    def calcul(naissance, salaire="1"):
         corps = rendre("/simuler", {"naissance": naissance, "debut": "22", "liquidation": "60",
-                                    "statut": "fonctionnaire_pacifique", "salaire": "1"})[1]
+                                    "statut": "fonctionnaire_pacifique", "salaire": salaire})[1]
         texte = html.unescape(re.sub(r"[ \t\n]+", " ", re.sub(r"<[^>]+>", " ", corps))
                               ).replace("\u202f", " ")
         return re.search(r"× \d+/160, (moins .*?) Pension du système actuel", texte)[1]
@@ -1389,6 +1423,14 @@ def test_un_depart_a_venir_annonce_le_taux_que_la_caisse_a_deja_vote():
     assert calcul("1967-01-01") == f"moins 8 % {retenue}, 6 % dès janvier 2028"
     assert calcul("1968-01-01") == f"moins 6 % {retenue}"
     assert calcul("1958-01-01") == f"moins 5 % {retenue}"
+    modeste = calcul("1967-01-01", "0.57")
+    porte = re.match(
+        rf"moins 8 % {retenue}, 6 % dès janvier 2028 = 18 [\d ,]+ €, porté au minimum de pension "
+        r"par \+ ([\d,]+) € \(80 % de l'indice 230, indemnité de résidence comprise = 18 [\d ,]+ €\)",
+        modeste)
+    assert porte, modeste
+    assert (f"+ Minimum de pension des fonctionnaires de Nouvelle-Calédonie {porte[1]} €"
+            in modeste)
 
 
 def test_aucun_lien_ne_remplace_le_lecteur_par_une_ancre():

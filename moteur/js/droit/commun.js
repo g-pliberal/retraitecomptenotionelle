@@ -7,6 +7,7 @@
  */
 
 import { DateMois, MOIS_PAR_AN, origineDesAges } from "../calendrier.js";
+import { Fiabilite } from "../serie.js";
 
 /**
  * Les complémentaires que leurs statuts font demander à leur âge, sans la
@@ -234,12 +235,14 @@ export function minoreSesPensions(regime) {
 }
 
 /**
- * La part, de 0 à 1, que la caisse retient à l'échéance `echeance` d'une pension prenant
+ * La part, de 0 à 1, que la caisse retient à l'échéance `echeance` de cette pension prenant
  * effet à `effet` (deux dates AAAA-MM-JJ) : le taux suit l'échéance, et la date d'effet ne
- * décide que pour les pensions d'avant la première délibération. Zéro pour les autres
- * régimes.
+ * décide que pour les pensions d'avant la première délibération. Jamais de quoi la porter
+ * sous le minimum de la caisse (Lp. 232-6), que `minoration_au_plus` retient, quand il lui
+ * a été comparé. Zéro pour les autres régimes.
  */
-export function minorationServie(moteur, regime, echeance, effet) {
+export function minorationServie(moteur, pension, echeance, effet) {
+  const { regime, minoration_au_plus: auPlus = null } = pension;
   if (!minoreSesPensions(regime)) {
     return 0.0;
   }
@@ -248,17 +251,18 @@ export function minorationServie(moteur, regime, echeance, effet) {
   });
   const ligne = (version?.parametres.par_echeance ?? []).find(([du, au]) =>
     (du === null || du <= echeance) && (au === null || echeance < au));
-  return ligne === undefined ? 0.0 : ligne[2] / 100.0;
+  const taux = ligne === undefined ? 0.0 : ligne[2] / 100.0;
+  return auPlus === null ? taux : Math.min(taux, auPlus);
 }
 
 /**
  * Le premier changement déjà fixé, après l'échéance `echeance`, de ce que la caisse retient
- * d'une pension prenant effet à `effet` : son jour, et la part qu'elle retiendra. `null` sans
- * changement.
+ * de cette pension prenant effet à `effet` : son jour, et la part qu'elle retiendra. `null`
+ * sans changement.
  */
-export function minorationSuivante(moteur, regime, echeance, effet) {
-  const fiche = moteur.fichesDatees.fiches()[FICHES_DE_LA_MINORATION_SERVIE[regime]];
-  const taux = (jour) => minorationServie(moteur, regime, jour, effet);
+export function minorationSuivante(moteur, pension, echeance, effet) {
+  const fiche = moteur.fichesDatees.fiches()[FICHES_DE_LA_MINORATION_SERVIE[pension.regime]];
+  const taux = (jour) => minorationServie(moteur, pension, jour, effet);
   const jour = (fiche?.versions ?? []).flatMap(({ parametres }) => parametres.par_echeance)
     .flatMap(([du, au]) => [du, au]).filter((borne) => borne !== null && borne > echeance).sort()
     .find((borne) => taux(borne) !== taux(echeance));
@@ -271,6 +275,54 @@ export function minorationSuivante(moteur, regime, echeance, effet) {
  */
 export function passageDeMinoration(avant, apres) {
   return avant === apres ? 1.0 : (1.0 - apres) / (1.0 - avant);
+}
+
+/**
+ * Les régimes dont le point d'indice n'est pas celui de l'État, et la fiche de ses valeurs : en
+ * Nouvelle-Calédonie, « toutes les revalorisations appliquées à ce point d'indice concernent
+ * aussi bien le traitement des actifs que les pensions servies par la caisse locale de
+ * retraites » (clr.nc).
+ */
+const FICHES_DU_POINT_LOCAL = Object.freeze({
+  fonctionnaires_pacifique: "clr_nouvelle_caledonie_revalorisation_des_pensions",
+});
+
+/**
+ * La valeur du point d'indice propre à ce régime le jour `jour` (AAAA-MM-JJ), en euros par an,
+ * et sa fiabilité ; `null` pour les régimes qui n'en ont pas. Avant la première valeur que la
+ * fiche relève, le point de l'État ce jour-là, et, avant 1960, où commence sa série, le salaire
+ * moyen ; après la dernière année relevée, les prix de l'année écoulée, chaque 1er janvier,
+ * comme les autres pensions.
+ */
+export function pointLocal(moteur, regime, jour) {
+  const releve = moteur.fichesDatees.fiches()[FICHES_DU_POINT_LOCAL[regime]]?.versions
+    .find(({ parametres }) => parametres.valeurs_du_point)?.parametres;
+  if (releve === undefined) {
+    return null;
+  }
+  const { valeurs_du_point: valeurs, relevees_jusqu_en: derniere } = releve;
+  const jours = Object.keys(valeurs).sort();
+  const { macro, minimumGaranti } = moteur;
+  const [annee, mois] = jour.split("-").map(Number);
+  if (jour < jours[0]) {
+    const lue = Math.max(annee, minimumGaranti.premiereAnneeDuPoint);
+    const [valeur] = minimumGaranti.pointDuMois(lue, mois);
+    return [valeur / macro.coefficientRevalorisationSalaires(annee, lue), Fiabilite.MOYENNE];
+  }
+  const valeur = valeurs[jours.findLast((du) => du <= jour)];
+  return annee <= derniere ? [valeur, Fiabilite.HAUTE]
+    : [valeur * macro.coefficientPrix(derniere - 1, annee - 1), Fiabilite.MOYENNE];
+}
+
+/**
+ * Le point propre à ce régime en moyenne sur une année, mois par mois : celui auquel l'agent a
+ * touché son traitement de l'année.
+ */
+export function pointLocalMoyen(moteur, regime, annee) {
+  const premiers = Array.from({ length: MOIS_PAR_AN },
+    (_, rang) => `${annee}-${String(rang + 1).padStart(2, "0")}-01`);
+  return premiers.reduce((somme, jour) => somme + pointLocal(moteur, regime, jour)[0], 0.0)
+    / MOIS_PAR_AN;
 }
 
 /**

@@ -2436,13 +2436,14 @@ def _refaire_la_formule(detail: str) -> float | None:
         # (R. 6527-47, `releverAuTalon`).
         talon = re.search(r"relevée au talon de [^:]*: \+ ([\d,]+\.\d+) €", detail)
         # Ce que la caisse retient de toutes ses pensions, en Nouvelle-Calédonie,
-        # se prend sur la pension entière (Lp. 232-5) : la formule le dit en dernier.
+        # se prend sur la pension de ses services (Lp. 232-5), avant que le minimum
+        # de la caisse ne la relève.
         retenue = re.search(r", moins ([\d.]+)% que la caisse retient", detail)
         return ((montant + fraction_des_cultes()
-                 + (sans_virgules(talon.group(1)) if talon else 0.0)
-                 + (sans_virgules(plancher.group(1)) if plancher else 0.0)
-                 + sum(sans_virgules(supplement) for supplement in supplements))
-                * (1 - float(retenue.group(1)) / 100 if retenue else 1.0))
+                 + (sans_virgules(talon.group(1)) if talon else 0.0))
+                * (1 - float(retenue.group(1)) / 100 if retenue else 1.0)
+                + (sans_virgules(plancher.group(1)) if plancher else 0.0)
+                + sum(sans_virgules(supplement) for supplement in supplements))
 
     # La pension agricole que borne la moitié du plafond (L. 732-24, III) :
     # le plafond, et la surcote qui le majore.

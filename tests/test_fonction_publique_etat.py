@@ -331,8 +331,10 @@ def test_chaque_valeur_du_point_se_relit_dans_sa_redaction_de_l_article_3(ligne)
     """« La valeur annuelle du traitement […] afférents à l'indice 100 majoré […] est fixée
     à 31 799 F à compter du 1er mars 1995 » (décret n° 85-1148, article 3). Les trois
     premières rédactions n'écrivent pas la date ; celles de 1994 fixent, au second alinéa,
-    une valeur plus haute aux indices de 275 et moins."""
-    texte = re.sub(r"(?<=\d) (?=\d{3}\b)", "", _texte(ligne["legi"]))
+    une valeur plus haute aux indices de 275 et moins. Depuis 2007, l'unité s'écrit « € » ou
+    « euros », et deux rédactions laissent une espace après la virgule (« 5 512, 17 € »)."""
+    texte = re.sub(r"(?<=\d) (?=\d{3}\b)|(?<=\d,) (?=\d)", "", _texte(ligne["legi"]))
+    texte = re.sub(r"(?<=\d) (?:€|euros)", " Euros", texte)
     general, _, derogation = texte.partition("Par dérogation à l'alinéa précédent")
     annee, mois = map(int, ligne["date_effet"].split("-")[:2])
     attendu = ligne["valeur"].replace(".", ",") + (" F" if ligne["unite"] == "F" else " Euros")
@@ -346,7 +348,7 @@ def test_chaque_valeur_du_point_se_relit_dans_sa_redaction_de_l_article_3(ligne)
         assert attendu in general, ligne
 
 
-@pytest.mark.parametrize("annee", range(1976, 2004))
+@pytest.mark.parametrize("annee", range(1976, 2028))
 def test_le_point_de_chaque_date_est_au_1er_janvier_celui_de_la_serie_annuelle(annee):
     """Deux séries, une même valeur chaque 1er janvier ; en 1994, où l'article 3 en fixe
     deux, la série annuelle porte leur moyenne."""

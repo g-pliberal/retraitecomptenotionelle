@@ -16284,6 +16284,21 @@ true
 "servi_en_partie":""
 },
 {
+"base_legale":["décret n° 54-48 article 13","Lp. 232-3 du code des pensions de Nouvelle-Calédonie"],
+"code":"minimum_de_pension_clr",
+"creation":1954,
+"etat_modele":"chiffre",
+"famille":"minima_de_pension",
+"fin":null,
+"libelle":"Minimum de pension des fonctionnaires de Nouvelle-Calédonie",
+"ligne_cascade":"minimum_de_pension_clr",
+"mesurable_par":"modele",
+"quoi":"Le plancher de la pension de la caisse locale de retraites : 80 % du traitement de l'indice minimum dès trente-trois annuités et demie, 3 % de ce montant par annuité en deçà. Ce que la caisse retient de toutes ses pensions s'y arrête aussi.",
+"regimes":"fonctionnaires de Nouvelle-Calédonie",
+"sans_chiffre":"Aucune carrière calédonienne de la grille sous le minimum.",
+"servi_en_partie":""
+},
+{
 "base_legale":["L. 815-1 CSS et suivants","L. 816-2 CSS","L. 161-25 CSS"],
 "code":"minimum_vieillesse",
 "creation":1956,
@@ -18958,7 +18973,7 @@ true
 },
 "fonctionnaires_pacifique":{
 "argent":"Les cotisations des fonctionnaires et de leurs employeurs, relevées à plusieurs reprises ; déficitaire, la caisse a reçu des mesures d'urgence en 2023 et 2024 (avis n° 06/2024 du CESE de Nouvelle-Calédonie).",
-"calcul":"Pension = traitement × 2 % par annuité, quarante au plus ; depuis 2006, la caisse retient une part de toutes les pensions qu'elle verse, 8 % en 2026 et 2027.",
+"calcul":"Pension = traitement × 2 % par annuité, quarante au plus, sans descendre sous un minimum ; servie, elle suit le point d'indice calédonien. Depuis 2006, la caisse retient une part de toutes les pensions qu'elle verse, 8 % en 2026 et 2027.",
 "court":"Fonctionnaires de Nouvelle-Calédonie",
 "decide":"Le congrès de la Nouvelle-Calédonie, par loi du pays et par délibération.",
 "droits":"Des années de services ; la pension d'ancienneté en demandait trente, six mois de plus chaque année depuis 2023, jusqu'à trente-cinq.",
@@ -18970,7 +18985,7 @@ true
 "pour":"Les fonctionnaires de la Nouvelle-Calédonie, de ses provinces et de ses communes : ils ont leur propre caisse, à la place de la CNRACL.",
 "rang":71,
 "regime":"fonctionnaires_pacifique",
-"simulateur":"Les règles d'entre 1954 et 2003 et la réforme de 2003 sont supposées. L'indemnité de résidence, les bonifications locales et la pension minimale manquent.",
+"simulateur":"Les règles d'entre 1954 et 2003 et la réforme de 2003 sont supposées. Le calcul vaut pour qui réside sur place, indemnité de résidence comprise. Les bonifications locales manquent, et le minimum des pensions prises avant juillet 2003.",
 "textes":[["code des pensions de retraites des fonctionnaires de Nouvelle-Calédonie, loi du pays n° 2013-1 du 30 mai 2013 (hors JORF)",null],["décret n° 54-48 du 4 janvier 1954 : la caisse locale de retraites","JORFTEXT000000486473"]]
 },
 "fpe":{
@@ -38846,6 +38861,41 @@ null
 }
 ]
 },
+"clr_nouvelle_caledonie_minimum_de_pension":{
+"dates_qui_decident":["liquidation.date_effet"],
+"id":"clr_nouvelle_caledonie_minimum_de_pension",
+"versions":[
+{"bornes":{"liquidation.date_effet":[null,"2003-07-01"]},"exception_de":null,"id":"avant_juillet_2003","parametres":{},"texte":"JORFTEXT000000486473"},
+{
+"bornes":{"liquidation.date_effet":["2003-07-01","2006-01-01"]},
+"exception_de":null,
+"id":"indice_de_2005",
+"parametres":{"age_sans_condition_de_duree":65,"annuites_du_minimum_entier":25,"fiabilite":"moyenne","indemnite_de_residence":0.73,"indice_minimum":218,"part_du_traitement":0.8,"part_par_annuite":0.04,"trimestres_minimum":60},
+"texte":"JORFTEXT000000486473"
+},
+{
+"bornes":{"liquidation.date_effet":["2006-01-01","2013-07-01"]},
+"exception_de":null,
+"id":"indice_de_2006",
+"parametres":{"age_sans_condition_de_duree":65,"annuites_du_minimum_entier":25,"fiabilite":"moyenne","indemnite_de_residence":0.73,"indice_minimum":230,"part_du_traitement":0.8,"part_par_annuite":0.04,"trimestres_minimum":60},
+"texte":"Chambre territoriale des comptes de la Nouvelle-Calédonie, rapport d'observations définitives du 9 mars 2011 sur la caisse locale de retraites, annexe 2"
+},
+{
+"bornes":{"liquidation.date_effet":["2013-07-01","2014-03-01"]},
+"exception_de":null,
+"id":"code_de_2013",
+"parametres":{"age_sans_condition_de_duree":65,"annuites_du_minimum_entier":25,"fiabilite":"moyenne","indemnite_de_residence":0.73,"indice_minimum":230,"part_du_traitement":0.8,"part_par_annuite":0.04,"trimestres_minimum":60},
+"texte":"loi du pays n° 2013-1 du 30 mai 2013 relative au code des pensions de retraites des fonctionnaires relevant des fonctions publiques de Nouvelle-Calédonie (JONC n° 8913 du 31 mai 2013, p. 4362)"
+},
+{
+"bornes":{"liquidation.date_effet":["2014-03-01",null]},
+"exception_de":null,
+"id":"loi_du_pays_de_2014",
+"parametres":{"age_sans_condition_de_duree":65,"annuites_du_minimum_entier":33.5,"fiabilite":"moyenne","indemnite_de_residence":0.73,"indice_minimum":230,"part_du_traitement":0.8,"part_par_annuite":0.03,"trimestres_minimum":60},
+"texte":"loi du pays n° 2014-5 du 12 février 2014 portant modification du code des pensions de retraite des fonctionnaires (JONC du 25 février 2014, p. 2002)"
+}
+]
+},
 "clr_nouvelle_caledonie_minoration_des_pensions":{
 "dates_qui_decident":["pension.echeance","liquidation.date_effet"],
 "id":"clr_nouvelle_caledonie_minoration_des_pensions",
@@ -38912,6 +38962,20 @@ null
 "id":"minoration_de_2026_et_2027",
 "parametres":{"par_echeance":[["2026-01-01","2028-01-01",8.0]]},
 "texte":"délibération n° 534 du 23 décembre 2025 portant modification du taux de minoration des pensions de retraites (JONC n° 11020 du 31 décembre 2025, p. 28819)"
+}
+]
+},
+"clr_nouvelle_caledonie_revalorisation_des_pensions":{
+"dates_qui_decident":["pension.echeance"],
+"id":"clr_nouvelle_caledonie_revalorisation_des_pensions",
+"versions":[
+{"bornes":{"pension.echeance":[null,"2010-01-01"]},"exception_de":null,"id":"point_de_l_etat","parametres":{},"texte":"Caisse locale de retraites de Nouvelle-Calédonie, « Les retraites versées aux fonctionnaires retraités », clr.nc, lue par les extraits d'un moteur de recherche"},
+{
+"bornes":{"pension.echeance":["2010-01-01",null]},
+"exception_de":null,
+"id":"point_caledonien",
+"parametres":{"relevees_jusqu_en":2026,"valeurs_du_point":{"2010-01-01":55.2871,"2010-07-01":55.5635,"2016-07-01":55.8969,"2017-02-01":56.2323,"2023-07-01":56.7946}},
+"texte":"Caisse locale de retraites de Nouvelle-Calédonie, « Les retraites versées aux fonctionnaires retraités », clr.nc, lue par les extraits d'un moteur de recherche"
 }
 ]
 },
@@ -54000,7 +54064,22 @@ null
 [2001,11,1,51.81742095899578,null,2],
 [2002,1,1,51.8175,null,2],
 [2002,3,1,52.1284,null,2],
-[2002,12,1,52.4933,null,2]
+[2002,12,1,52.4933,null,2],
+[2004,1,1,52.7558,null,2],
+[2005,2,1,53.0196,null,2],
+[2005,7,1,53.2847,null,2],
+[2005,11,1,53.711000000000006,null,2],
+[2006,7,1,53.9795,null,2],
+[2007,2,1,54.411300000000004,null,2],
+[2008,3,1,54.6834,null,2],
+[2008,10,1,54.8475,null,2],
+[2009,7,1,55.121700000000004,null,2],
+[2009,10,1,55.2871,null,2],
+[2010,7,1,55.563500000000005,null,2],
+[2016,7,1,55.896899999999995,null,2],
+[2017,2,1,56.232299999999995,null,2],
+[2022,7,1,58.2004,null,2],
+[2023,7,1,59.0734,null,2]
 ]
 },
 "minimum_pension_sncf":{"2008":[13517.52,2],"2014":[14587.68,2]},
@@ -185891,7 +185970,7 @@ null
 "age_taux_plein":60.0,
 "age_taux_plein_par_generation":false,
 "au":"2014-03-01",
-"avantages_non_contributifs":["bonifications","reversion"],
+"avantages_non_contributifs":["bonifications","minimum_de_pension_clr","reversion"],
 "bareme_de_1873":false,
 "bareme_decote":"regime_aligne",
 "bareme_trimestre":null,
@@ -185952,7 +186031,7 @@ null
 "age_taux_plein":60.0,
 "age_taux_plein_par_generation":false,
 "au":"2016-05-01",
-"avantages_non_contributifs":["bonifications","reversion"],
+"avantages_non_contributifs":["bonifications","minimum_de_pension_clr","reversion"],
 "bareme_de_1873":false,
 "bareme_decote":"regime_aligne",
 "bareme_trimestre":null,
@@ -186013,7 +186092,7 @@ null
 "age_taux_plein":60.0,
 "age_taux_plein_par_generation":false,
 "au":"2018-10-01",
-"avantages_non_contributifs":["bonifications","reversion"],
+"avantages_non_contributifs":["bonifications","minimum_de_pension_clr","reversion"],
 "bareme_de_1873":false,
 "bareme_decote":"regime_aligne",
 "bareme_trimestre":null,
@@ -186074,7 +186153,7 @@ null
 "age_taux_plein":60.0,
 "age_taux_plein_par_generation":false,
 "au":"2024-01-01",
-"avantages_non_contributifs":["bonifications","reversion"],
+"avantages_non_contributifs":["bonifications","minimum_de_pension_clr","reversion"],
 "bareme_de_1873":false,
 "bareme_decote":"regime_aligne",
 "bareme_trimestre":null,
@@ -186135,7 +186214,7 @@ null
 "age_taux_plein":60.0,
 "age_taux_plein_par_generation":false,
 "au":"2025-01-01",
-"avantages_non_contributifs":["bonifications","reversion"],
+"avantages_non_contributifs":["bonifications","minimum_de_pension_clr","reversion"],
 "bareme_de_1873":false,
 "bareme_decote":"regime_aligne",
 "bareme_trimestre":null,
@@ -186196,7 +186275,7 @@ null
 "age_taux_plein":60.5,
 "age_taux_plein_par_generation":false,
 "au":"2026-01-01",
-"avantages_non_contributifs":["bonifications","reversion"],
+"avantages_non_contributifs":["bonifications","minimum_de_pension_clr","reversion"],
 "bareme_de_1873":false,
 "bareme_decote":"regime_aligne",
 "bareme_trimestre":null,
@@ -186257,7 +186336,7 @@ null
 "age_taux_plein":61.0,
 "age_taux_plein_par_generation":false,
 "au":"2027-01-01",
-"avantages_non_contributifs":["bonifications","reversion"],
+"avantages_non_contributifs":["bonifications","minimum_de_pension_clr","reversion"],
 "bareme_de_1873":false,
 "bareme_decote":"regime_aligne",
 "bareme_trimestre":null,
@@ -186318,7 +186397,7 @@ null
 "age_taux_plein":61.5,
 "age_taux_plein_par_generation":false,
 "au":"2028-01-01",
-"avantages_non_contributifs":["bonifications","reversion"],
+"avantages_non_contributifs":["bonifications","minimum_de_pension_clr","reversion"],
 "bareme_de_1873":false,
 "bareme_decote":"regime_aligne",
 "bareme_trimestre":null,
@@ -186379,7 +186458,7 @@ null
 "age_taux_plein":62.0,
 "age_taux_plein_par_generation":false,
 "au":null,
-"avantages_non_contributifs":["bonifications","reversion"],
+"avantages_non_contributifs":["bonifications","minimum_de_pension_clr","reversion"],
 "bareme_de_1873":false,
 "bareme_decote":"regime_aligne",
 "bareme_trimestre":null,

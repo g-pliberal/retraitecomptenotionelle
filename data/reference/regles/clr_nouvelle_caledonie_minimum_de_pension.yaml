@@ -1,0 +1,356 @@
+schema_version: 1
+id: clr_nouvelle_caledonie_minimum_de_pension
+intitule: >-
+  La pension de la caisse locale de retraites de Nouvelle-Calédonie ne descend pas sous un
+  minimum : le « minimum vital », 80 % du traitement de l'indice minimum de l'échelle locale,
+  dès trente-trois annuités et demie de services pour les pensions concédées depuis le 1er
+  mars 2014, vingt-cinq avant, et une part de ce minimum par annuité en deçà, 3 % depuis cette
+  date, 4 % avant ; ce que la caisse retient de ses pensions s'y arrête. Avec l'indemnité de
+  résidence, il fait 179 782 F CFP par mois depuis juillet 2023, 1 506,57 €.
+domaine: minima
+regimes: [fonctionnaires_pacifique]
+etape: completer_tous_regimes
+face: droit
+etat: approchee
+lit:
+- la pension de la caisse, une fois retenue la minoration de sa première échéance
+- les trimestres de services à la caisse, et les annuités qu'ils font à la liquidation
+- l'âge à la fin des services, quand l'agent en a moins de quinze ans
+- la valeur du point d'indice de la Nouvelle-Calédonie à la date d'effet
+ecrit:
+- le complément qui porte la pension au minimum
+- ce que la caisse peut retenir de la pension, à chaque échéance, sans la porter sous lui
+dates_qui_decident:
+- liquidation.date_effet
+# Le décret de 1954 est lu au fac-similé du Journal officiel. Le code de 2013 et la loi du
+# pays de 2014 l'ont été sur Juridoc le 24 novembre 2026 ; le 31 décembre, Juridoc ne
+# répondait plus. La page de la caisse, clr.nc, qui ne répondait pas non plus, n'a été lue
+# que par les extraits d'un moteur de recherche (sources.a_relire). Ses montants se refont au
+# franc près : 80 % × 230 × 56,2323 € font 102 891 F par mois ; au point de juillet 2023,
+# majorés de 73 %, 179 782 F.
+versions:
+- id: avant_juillet_2003
+  statut: supposee
+  hypothese: >-
+    le minimum existe depuis 1954, mais l'indice minimum d'avant 2005 n'est pas lu, et celui
+    de 2005 ne vaut pas pour les décennies précédentes : au point de 1980, il ferait un
+    minimum de 75 % du salaire moyen. Le modèle n'en sert aucun
+  fiabilite: haute pour la règle, lue au texte ; le montant manque
+  textes:
+  - id: JORFTEXT000000486473
+    article: décret n° 54-48 du 4 janvier 1954, articles 13, II, et 43
+    en_vigueur: 1954-01-01
+    publie_le: 1954-01-16
+    citation: >-
+      « La rémunération de l'ensemble des annuités liquidées conformément aux dispositions du
+      paragraphe I ci-dessus ne peut être inférieure : a) Dans une pension basée sur vingt-cinq
+      annuités liquidables au moins de services effectifs ou de bonifications considérées comme
+      tels, au minimum vital ; b) Dans une pension basée sur moins de vingt-cinq annuités [...],
+      au montant de la pension calculée à raison de 4 p. 100 du minimum vital, par annuité
+      liquidable de ces seuls services ou bonifications. » ; « Le minimum vital à envisager pour
+      l'application du présent règlement est fixé à 80 p. 100 du traitement brut afférent à
+      l'indice minimum dans l'échelle locale des traitements. »
+    lu_le: 2026-12-05
+  bornes:
+    liquidation.date_effet: [null, 2003-07-01]
+  contenu:
+    droit: >-
+      le minimum vital dès vingt-cinq annuités liquidables, 4 % de ce minimum par annuité en
+      deçà ; aucun montant au modèle
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : la page de la caisse, les rapports de la chambre territoriale des
+    comptes de 2011, 2022 et 2023, Juridoc par un moteur de recherche
+- id: indice_de_2005
+  statut: supposee
+  hypothese: >-
+    l'indice minimum est 218 : le montant de 159 871 F CFP par mois que porte le Journal
+    officiel de la Nouvelle-Calédonie du 4 octobre 2006 est, au franc près, 80 % de l'indice 218
+    au point de juillet 2005 (53,2847 €), majorés de 73 %. Supposé : qu'il vaut de juillet 2003
+    au 31 décembre 2005, veille du nouveau barème de conversion des indices (arrêté
+    n° 2005-3483/GNC du 15 novembre 2005) ; et que le décret de 1954 n'a pas changé sur ce
+    point, ce que la chambre territoriale des comptes confirme en 2011. L'âge qui dispense de
+    la durée de services est celui qu'elle lit alors, soixante-cinq ans (version suivante)
+  fiabilite: moyenne
+  textes:
+  - id: JORFTEXT000000486473
+    article: décret n° 54-48 du 4 janvier 1954, articles 13, II, et 43
+    en_vigueur: 1954-01-01
+    publie_le: 1954-01-16
+    citation: >-
+      « a) Dans une pension basée sur vingt-cinq annuités liquidables au moins de services
+      effectifs ou de bonifications considérées comme tels, au minimum vital ; b) Dans une
+      pension basée sur moins de vingt-cinq annuités [...], au montant de la pension calculée à
+      raison de 4 p. 100 du minimum vital, par annuité liquidable de ces seuls services ou
+      bonifications. »
+    lu_le: 2026-12-05
+  bornes:
+    liquidation.date_effet: [2003-07-01, 2006-01-01]
+  contenu:
+    droit: >-
+      le minimum vital, 80 % du traitement de l'indice 218, dès vingt-cinq annuités, 4 % de ce
+      minimum par annuité en deçà ; l'indemnité de résidence de 73 % en sus ; sous quinze ans
+      de services, à qui a servi jusqu'à soixante-cinq ans seulement
+    parametres:
+      part_du_traitement: 0.80
+      indice_minimum: 218
+      indemnite_de_residence: 0.73
+      annuites_du_minimum_entier: 25
+      part_par_annuite: 0.04
+      trimestres_minimum: 60
+      age_sans_condition_de_duree: 65
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : la page de la caisse, les rapports de la chambre territoriale des
+    comptes de 2011, 2022 et 2023, Juridoc par un moteur de recherche ; le montant du Journal
+    officiel calédonien, qui a servi à retrouver l'indice, ne le vérifie pas
+- id: indice_de_2006
+  statut: supposee
+  hypothese: >-
+    l'indice minimum est 230 dès le barème de conversion du 1er janvier 2006 (arrêté
+    n° 2005-3483/GNC du 15 novembre 2005, dont l'annexe n'est pas lue) : la caisse publie 230 à
+    un point qui court de février 2017 à juin 2023, et 218 est celui de 2005. Le décret de
+    1954, inchangé sur ce point, comme la chambre territoriale des comptes le confirme en 2011.
+    La minoration d'avril 2006 s'arrête déjà à ce minimum, comme le code de 2013 l'écrit et
+    comme la délibération n° 169 l'écrivait des réversions
+  fiabilite: moyenne
+  textes:
+  - reference: >-
+      Chambre territoriale des comptes de la Nouvelle-Calédonie, rapport d'observations
+      définitives du 9 mars 2011 sur la caisse locale de retraites, annexe 2
+    article: le minimum de pension du décret n° 54-48 modifié
+    citation: >-
+      « au minimum vital pour une pension calculée sur au moins 25 années liquidables » ; « au
+      montant d'une pension égale à 4 % du minimum vital par année liquidable » ; « Le minimum
+      vital est fixé à 80 % du traitement brut afférent à l'indice minimum dans l'échelle locale
+      des traitements »
+    publie_le: 2011-03-09
+    lu_le: 2026-12-31
+  - reference: même rapport, page 10, note 5
+    article: la pension proportionnelle
+    citation: >-
+      « sans condition de durée de service aux agents qui ont atteints l'âge limite de leur
+      emploi ou l'âge de 65 ans sans pouvoir prétendre à une pension d'ancienneté, aux
+      fonctionnaires qui ont effectivement accompli 15 ans de service »
+    publie_le: 2011-03-09
+    lu_le: 2026-12-31
+  bornes:
+    liquidation.date_effet: [2006-01-01, 2013-07-01]
+  contenu:
+    droit: >-
+      le minimum vital, 80 % du traitement de l'indice 230, dès vingt-cinq annuités, 4 % de ce
+      minimum par annuité en deçà ; l'indemnité de résidence de 73 % en sus ; sous quinze ans
+      de services, à qui a servi jusqu'à soixante-cinq ans seulement
+    parametres:
+      part_du_traitement: 0.80
+      indice_minimum: 230
+      indemnite_de_residence: 0.73
+      annuites_du_minimum_entier: 25
+      part_par_annuite: 0.04
+      trimestres_minimum: 60
+      age_sans_condition_de_duree: 65
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : la page de la caisse, les rapports de la chambre territoriale des
+    comptes de 2011, 2022 et 2023, Juridoc par un moteur de recherche
+- id: code_de_2013
+  statut: lue
+  textes:
+  - reference: >-
+      loi du pays n° 2013-1 du 30 mai 2013 relative au code des pensions de retraites des
+      fonctionnaires relevant des fonctions publiques de Nouvelle-Calédonie (JONC n° 8913 du 31
+      mai 2013, p. 4362)
+    article: Lp. 232-3, Lp. 232-6 et Lp. 232-7
+    en_vigueur: 2013-07-01
+    publie_le: 2013-05-31
+    citation: >-
+      « En aucun cas, le montant de la pension, minorée [...] ne peut être inférieur aux minima
+      prévus à l'article Lp. 232-3. » (Lp. 232-6)
+    lu_le: 2026-11-24
+  - reference: >-
+      Caisse locale de retraites de Nouvelle-Calédonie, « Les retraites versées aux
+      fonctionnaires retraités », clr.nc, lue par les extraits d'un moteur de recherche
+    article: le minimum de pension
+    citation: >-
+      « Le minimum vital correspond à 80% de l'indice INM 230, soit la somme de 102.891 XPF.
+      Avec l'application de l'indemnité temporaire de résidence, le minimum vital est porté à la
+      somme de 179.782 FCP indexé »
+    lu_le: 2026-12-31
+  bornes:
+    liquidation.date_effet: [2013-07-01, 2014-03-01]
+  contenu:
+    droit: >-
+      le minimum vital, 80 % du traitement de l'indice minimum (Lp. 232-7), dès vingt-cinq
+      annuités, 4 % de ce minimum par annuité en deçà (Lp. 232-3) ; les deux minorations, par
+      l'âge et de toutes les pensions, « cumulables », ne portent pas la pension sous ce minimum
+      (Lp. 232-6)
+    parametres:
+      part_du_traitement: 0.80
+      indice_minimum: 230
+      indemnite_de_residence: 0.73
+      annuites_du_minimum_entier: 25
+      part_par_annuite: 0.04
+      trimestres_minimum: 60
+      age_sans_condition_de_duree: 65
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : le montant publié par la caisse est celui des pensions d'aujourd'hui,
+    au point de juillet 2023 (version loi_du_pays_de_2014)
+- id: loi_du_pays_de_2014
+  statut: lue
+  textes:
+  - reference: >-
+      loi du pays n° 2014-5 du 12 février 2014 portant modification du code des pensions de
+      retraite des fonctionnaires (JONC du 25 février 2014, p. 2002)
+    article: article 14 (Lp. 232-3, II)
+    en_vigueur: 2014-03-01
+    publie_le: 2014-02-25
+    lu_le: 2026-11-24
+  - reference: >-
+      Caisse locale de retraites de Nouvelle-Calédonie, « Les retraites versées aux
+      fonctionnaires retraités », clr.nc, lue par les extraits d'un moteur de recherche
+    article: le minimum des pensions concédées depuis le 1er mars 2014
+    citation: >-
+      « Dans une pension basée sur moins de 33 annuités de services comme tels, au montant de la
+      pension calculée à raison de 3% du minimum vital par annuité liquidable ; Dans une pension
+      basée sur 33 annuités de services au moins, au minimum vital » ; « Le minimum vital
+      correspond à 80% de l'indice INM 230, soit la somme de 102.891 XPF. Avec l'application de
+      l'indemnité temporaire de résidence, le minimum vital est porté à la somme de 179.782 FCP
+      indexé »
+    lu_le: 2026-12-31
+  bornes:
+    liquidation.date_effet: [2014-03-01, null]
+  contenu:
+    droit: >-
+      le minimum vital, 80 % du traitement de l'indice 230, dès trente-trois annuités et demie,
+      3 % de ce minimum par annuité en deçà ; l'indemnité de résidence de 73 % en sus. La lettre
+      de la loi met les deux seuils à l'envers — le minimum entier sous trente-trois annuités et
+      demie, 3 % par annuité au-delà —, et la caisse les applique dans l'ordre où 3 % × 33,5
+      annuités rejoignent le minimum entier
+    parametres:
+      part_du_traitement: 0.80
+      indice_minimum: 230
+      indemnite_de_residence: 0.73
+      annuites_du_minimum_entier: 33.5
+      part_par_annuite: 0.03
+      trimestres_minimum: 60
+      age_sans_condition_de_duree: 65
+      fiabilite: moyenne
+  exemples:
+  - clr_minimum_vital_avec_indemnite_de_residence
+approximations:
+- version: [avant_juillet_2003]
+  ecart: >-
+    Aucun minimum n'est servi aux pensions prises avant juillet 2003, au départ ni depuis, et
+    la caisse leur retient sa minoration entière, faute de l'indice minimum de l'époque.
+  effet: non mesuré
+- version: [indice_de_2005, indice_de_2006, code_de_2013, loi_du_pays_de_2014]
+  ecart: >-
+    L'indice minimum n'est lu que depuis février 2017 ; il est supposé avant, 218 jusqu'en
+    2005, 230 depuis 2006. La pension servie au minimum de 2005 ne suit que le point, non le
+    relèvement de l'indice.
+  effet: au plus 5,5 % du minimum, l'écart des deux indices, pour un départ d'avant 2017
+- version: [indice_de_2006]
+  ecart: >-
+    D'avril 2006 à juin 2013, l'arrêt de la minoration au minimum n'est écrit que pour les
+    réversions (délibération n° 169, article 14) : le modèle l'étend aux pensions
+    personnelles, comme le code l'écrit ensuite (Lp. 232-6).
+  effet: >-
+    de 1 % du minimum en avril 2006 à 5 % depuis avril 2010, sur les seules échéances d'avant
+    juillet 2013
+- version: [loi_du_pays_de_2014]
+  ecart: >-
+    Le seuil est celui de la loi, trente-trois annuités et demie ; la page de la caisse écrit
+    trente-trois.
+  effet: 1 % du minimum au plus, de trente-trois annuités à trente-trois et demie
+- version: [indice_de_2005, indice_de_2006, code_de_2013, loi_du_pays_de_2014]
+  ecart: >-
+    Deux lectures retenues. La pension du modèle étant calculée sur le traitement perçu,
+    majoré de 73 %, elle se compare au minimum avec l'indemnité de résidence, que la caisse ne
+    sert qu'aux résidents. Les annuités sont celles que le modèle liquide, sans les
+    bonifications qu'il ne porte pas.
+  effet: >-
+    le minimum du non-résident est 42 % plus bas, et celui de qui a des bonifications sous
+    trente-trois annuités et demie, trop bas d'autant
+- version: [indice_de_2005, indice_de_2006, code_de_2013, loi_du_pays_de_2014]
+  ecart: >-
+    Sous quinze ans de services, où la caisse rembourse les retenues et ne sert rien, le modèle
+    sert encore une pension, mais ne la relève pas. La dispense de qui a servi jusqu'à
+    soixante-cinq ans est supposée passée au code de 2013, dont le dépôt ne cite que le 3° de
+    Lp. 221-2, la durée de services ; la limite d'âge propre à un emploi, plus basse, n'est pas
+    lue. L'invalide, sans condition de durée non plus, n'est pas calculé pour cette caisse : le
+    site refuse sa radiation.
+  effet: non mesuré
+- version: [indice_de_2005, indice_de_2006, code_de_2013, loi_du_pays_de_2014]
+  ecart: >-
+    La réversion n'est pas calculée pour cette caisse, ni le minimum qu'elle a en propre.
+  effet: non mesuré
+sources:
+  lu_le: 2026-12-31
+  prochaine_relecture: 2027-01-15
+  a_relire:
+  - >-
+    Lp. 232-3, Lp. 232-6 et Lp. 232-7 dans le code à jour, Lp. 221-2, qui dit à qui la pension
+    est due sans condition de durée, et la page de la caisse elle-même : Juridoc et clr.nc ne
+    répondaient pas le 31 décembre 2026.
+  - >-
+    L'indice minimum avant 2017 : l'annexe de l'arrêté n° 2005-3483/GNC du 15 novembre 2005
+    (JONC n° 7915), les barèmes suivants, et le montant de 159 871 F du JONC n° 8017 du 4 octobre
+    2006, connu par un extrait de moteur de recherche.
+  - >-
+    La loi du pays n° 2014-5 a-t-elle été corrigée depuis, ou la caisse a-t-elle une instruction
+    qui remet ses deux seuils dans l'ordre ?
+  lectures_divergentes:
+  - >-
+    Lp. 232-3, II, dans la rédaction de la loi du pays n° 2014-5 : à la lettre, le minimum
+    entier va aux pensions de « moins de trente-trois annuités et demi », et 3 % de ce minimum
+    par annuité aux plus longues. La caisse écrit l'inverse sur sa page, dans l'ordre du décret
+    de 1954 et du code de 2013, 4 % par annuité sous vingt-cinq ; la fiche suit la caisse. Pour
+    vingt annuités, en 2026, la lettre donnerait 1 506,57 € par mois, la caisse 903,94 €.
+  lectures:
+  - type: jorf
+    reference: >-
+      décret n° 54-48 du 4 janvier 1954 portant création et organisation de la caisse locale de
+      retraites de la Nouvelle-Calédonie et dépendances, fac-similé du Journal officiel du 16
+      janvier 1954, p. 639 à 646 : articles 4, 12, 13 et 43
+    date: 1954-01-16
+  - type: autre
+    reference: >-
+      Caisse locale de retraites, « Les retraites versées aux fonctionnaires retraités »
+    date: 2026-12-31
+    url: https://www.clr.nc/retraites-votre-retraite/77-les-retraites-versees-aux-fonctionnaires-retraites
+  - type: autre
+    reference: >-
+      Chambre territoriale des comptes de la Nouvelle-Calédonie, rapport d'observations
+      définitives du 9 mars 2011 sur la caisse locale de retraites, p. 10, et annexe 2, p. 50
+      et 51
+    date: 2011-03-09
+    url: https://www.ccomptes.fr/sites/default/files/EzPublish/NCR201101.pdf
+code:
+  moteur: >-
+    la liquidation dit le minimum de la pension (minimumDePensionClr) ; l'étape qui complète y
+    porte la pension, minoration de la première échéance comprise, et écrit ce que la caisse
+    peut en retenir ensuite (minoration_au_plus), que chaque échéance lit
+  javascript: >-
+    moteur/js/droit/liquider.js : minimumDePensionClr ; moteur/js/droit/completer.js :
+    completerAvecLeMinimum ; moteur/js/droit/commun.js : pointLocal, minorationServie
+  parametres: >-
+    contenu.parametres de chaque version : part_du_traitement, indice_minimum,
+    indemnite_de_residence, annuites_du_minimum_entier, part_par_annuite, trimestres_minimum,
+    age_sans_condition_de_duree, fiabilite
+  tests: >-
+    tests/js/minimum-clr.test.js, la pension au départ et chaque année, que
+    tests/test_minoration_clr.py lance ; tests/test_web_revues.py, ce que la page en dit
+historique:
+- >-
+  2026-12-31 — écrite avec le moteur : la fiche clr_nouvelle_caledonie_pension_des_fonctionnaires
+  portait la règle dans ses versions de 2013 et de 2014, sans que le modèle la calcule, la
+  seconde dans la lettre de la loi, ses deux seuils à l'envers.
+effet: >-
+  Les pensions des bas traitements et, sous le taux plein, des départs anticipés : en 2026, un
+  fonctionnaire de trente-quatre ans de services et plus ne touche pas moins de 1 506,57 € bruts
+  par mois, 903,94 € après vingt ans. Au salaire moyen, qui sert jusqu'à son départ est bien
+  au-dessus ; qui a quitté le service vingt ans avant sa pension y est porté.

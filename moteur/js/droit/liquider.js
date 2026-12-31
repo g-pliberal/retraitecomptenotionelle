@@ -30,7 +30,7 @@ import {
   FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC, REVERSIONS_DES_INDEPENDANTS,
   REVERSIONS_DES_MEDECINS,
   aLAnneeDEffet, ageLegalDeLAssure, dateDEffet, derniereAnnee, minorationServie, moisRevolusAu,
-  periodeDeLiquidation, plafonneeAvantUnAge, porteLesParentsAuFoyer,
+  periodeDeLiquidation, plafonneeAvantUnAge, pointLocal, pointLocalMoyen, porteLesParentsAuFoyer,
 } from "./commun.js";
 import {
   FICHE_DE_LA_CONDUITE, FICHE_DU_DECOMPTE, JOURS_PAR_TRIMESTRE, arrondirLesServices, joursDeLaLigne,
@@ -357,7 +357,7 @@ export const COTISATIONS_DE_BASE_DU_CHEF = [[800, 0.0332, 0.0332], [600, 0.1155,
 export class Pensions {
   constructor({ personne, regimes, minimum, garanti, requis, taux, fiabilite,
     agricole = null, plafonds = [], allocationsViageres = [], anticipations = [], surcotesDesPoints = [],
-    surcotes = [], supplements = [], minimaDePension = [], minimaDeMayotte = [], pensionsDe1922 = [],
+    surcotes = [], supplements = [], minimaDePension = [], minimaDesCaisses = [], pensionsDe1922 = [],
     majorationsDuHandicap = [] }) {
     this.personne = personne;
     this.regimes = regimes;
@@ -422,10 +422,11 @@ export class Pensions {
      */
     this.minimaDePension = minimaDePension;
     /**
-     * Les pensions de Mayotte que leur minimum relève : `{indice, minimum}`
-     * (`minimumDeMayotte`).
+     * Les pensions que leur caisse porte à un minimum à elle : `{indice, code, minimum}`,
+     * `code` l'avantage qu'il est — celui de Mayotte (`minimumDeMayotte`), celui de la caisse
+     * locale de retraites de Nouvelle-Calédonie (`minimumDePensionClr`).
      */
-    this.minimaDeMayotte = minimaDeMayotte;
+    this.minimaDesCaisses = minimaDesCaisses;
   }
 
   /** Les pensions, telles que le schéma de l'étape les décrit. */
@@ -483,8 +484,8 @@ export class Pensions {
     for (const eligible of this.minimaDePension) {
       regimes[eligible.indice].minimum_de_pension = { ouvert: eligible.ouvert };
     }
-    for (const eligible of this.minimaDeMayotte) {
-      regimes[eligible.indice].minimum_de_mayotte = {
+    for (const eligible of this.minimaDesCaisses) {
+      regimes[eligible.indice][eligible.code] = {
         montant: eligible.minimum.montant, detail: eligible.minimum.detail,
       };
     }
@@ -553,8 +554,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
   const eligiblesGaranti = [];
   // Les pensions de la SNCF que le minimum de pension peut relever.
   const eligiblesMinimumDePension = [];
-  // Les pensions de Mayotte que leur minimum relève : `{indice, minimum}`.
-  const eligiblesMinimumDeMayotte = [];
+  // Les pensions que leur caisse porte à un minimum à elle : `{indice, code, minimum}`.
+  const eligiblesMinimumDesCaisses = [];
   // Les pensions du code des pensions, que le plafond de L. 18 borne, et celles des
   // régimes spéciaux que leurs fiches nomment.
   const eligiblesPlafond = [];
@@ -1916,7 +1917,17 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       const minimum = minimumDeMayotte(moteur, regleDeMayotte, anneeLiquidation,
         carriere.moisLiquidation, trimestresRegime, proratisation);
       if (minimum !== null) {
-        eligiblesMinimumDeMayotte.push({ indice: indicePension, minimum });
+        eligiblesMinimumDesCaisses.push({
+          indice: indicePension, code: "minimum_de_mayotte", minimum });
+      }
+    }
+    if (periode.avantages_non_contributifs.includes("minimum_de_pension_clr")) {
+      // LE MINIMUM DE LA CAISSE CALÉDONIENNE : l'étape qui complète y porte la pension.
+      const minimum = minimumDePensionClr(
+        moteur, code, carriere, trimestresRegime, proratisation);
+      if (minimum !== null) {
+        eligiblesMinimumDesCaisses.push({
+          indice: indicePension, code: "minimum_de_pension_clr", minimum });
       }
     }
     if ((REGIMES_CODE_DES_PENSIONS.has(code) || auPlafond.includes(code)) && !forfaitaire) {
@@ -2063,7 +2074,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     surcotes,
     supplements: eligiblesSupplement,
     minimaDePension: eligiblesMinimumDePension,
-    minimaDeMayotte: eligiblesMinimumDeMayotte,
+    minimaDesCaisses: eligiblesMinimumDesCaisses,
     pensionsDe1922,
   });
 }
@@ -2229,13 +2240,62 @@ function bonifierPourEnfants(moteur, carriere, anneeLiquidation, pensions, navig
 function retenirLaMinorationServie(moteur, carriere, pensions) {
   const effet = dateDEffet(carriere);
   for (const pension of pensions) {
-    const taux = effet === null ? 0.0 : minorationServie(moteur, pension.regime, effet, effet);
+    const taux = effet === null ? 0.0 : minorationServie(moteur, pension, effet, effet);
     if (taux > 0) {
       pension.montant *= 1.0 - taux;
       pension.detail += `, moins ${sansZerosInutiles(taux * 100, 1)}% que la caisse retient `
         + "de toutes ses pensions";
     }
   }
+}
+
+/** La fiche du minimum de pension de la caisse calédonienne. */
+const FICHE_DU_MINIMUM_CLR = "clr_nouvelle_caledonie_minimum_de_pension";
+
+/**
+ * Le minimum de pension de la caisse locale de retraites de Nouvelle-Calédonie, pour
+ * `trimestres` liquidés de la pension que cette carrière y prend, en euros par an :
+ * `{montant, fiabilite, detail}`, ou null quand la fiche n'en sert aucun à cette date ou à
+ * cette durée. Le minimum vital, « 80 p. 100 du traitement brut afférent à l'indice minimum
+ * dans l'échelle locale des traitements » (décret n° 54-48 du 4 janvier 1954, article 43),
+ * depuis les annuités que la version demande ; en deçà, sa part par annuité (article 13, II ;
+ * Lp. 232-3). Avec l'indemnité de résidence, comme la pension, liquidée sur le traitement
+ * majoré. Les annuités sont celles que la liquidation paie, quatre trimestres chacune.
+ */
+export function minimumDePensionClr(moteur, code, carriere, trimestres, proratisation) {
+  const effet = dateDEffet(carriere);
+  const regle = effet === null ? null : moteur.fichesDatees.regle(FICHE_DU_MINIMUM_CLR, effet);
+  if (!regle?.indice_minimum) {
+    return null;
+  }
+  if (trimestres < regle.trimestres_minimum) {
+    // Sous quinze ans de services, la caisse rembourse les retenues, sauf à qui a servi, ses
+    // congés compris, jusqu'au mois de l'âge qui l'en dispense.
+    const age = regle.age_sans_condition_de_duree;
+    const statuts = coordonner.statutsRoutesVers(moteur, [code]);
+    const fin = carriere.lignes.filter((ligne) => statuts.includes(ligne.affiliation)
+      && (ligne.cotise || coordonner.CONGES_EN_ACTIVITE.has(ligne.type_periode)))
+      .reduce((dernier, ligne) => Math.max(dernier, finDeLaLigne(ligne)), 0);
+    if (carriere.age_liquidation < age || fin + 1 < carriere.moisDeLAnniversaire(age).rang) {
+      return null;
+    }
+  }
+  const point = pointLocal(moteur, code, effet);
+  const entier = regle.part_du_traitement * regle.indice_minimum * point[0]
+    * (1.0 + regle.indemnite_de_residence);
+  const annuites = Math.min(trimestres, proratisation) / 4;
+  const fiabilite = Math.min(point[1], fiabiliteDepuisTexte(regle.fiabilite));
+  const vital = `${sansZerosInutiles(regle.part_du_traitement * 100, 1)} % de l'indice `
+    + `${regle.indice_minimum}, indemnité de résidence comprise`;
+  if (annuites >= regle.annuites_du_minimum_entier) {
+    return { montant: entier, fiabilite, detail: vital };
+  }
+  return {
+    montant: entier * regle.part_par_annuite * annuites, fiabilite,
+    detail: `${vital}, ${formatFixe(entier, 2, true)} € × `
+      + `${sansZerosInutiles(regle.part_par_annuite * 100, 1)} % × `
+      + `${sansZerosInutiles(annuites, 2)} annuités`,
+  };
 }
 
 /**
@@ -3972,13 +4032,21 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
       depart, arrivee, moisLiquidation)
     : (depart, arrivee) => moteur.macro.coefficientRevalorisationPorteeAuCompte(
       depart, arrivee, moisLiquidation);
+  // LE POINT QUE LE RÉGIME A EN PROPRE se lit au jour de la pension, d'où il la mène ensuite : le
+  // traitement d'une année, touché au point moyen de ses mois, porte déjà une part de ses
+  // hausses. `null` aux autres régimes.
+  const auPointLocal = (annee) => {
+    const local = pointLocal(moteur, code, dateIso(anneeLiquidation, moisLiquidation, 1));
+    return local === null ? null : local[0] / pointLocalMoyen(moteur, code, annee);
+  };
   const revaloriser = porteAuCompte
     ? (depart, arrivee) => (anneesDesAssurancesSociales.has(depart)
       ? coefficientDesCotisations(moteur, depart, arrivee, moisLiquidation)
       : null) ?? auCompte(depart, arrivee)
     : (depart, arrivee) => {
       if (suitLePoint) {
-        const ratio = moteur.minimumGaranti.ratioPointIndice(depart, arrivee);
+        const ratio = auPointLocal(depart)
+          ?? moteur.minimumGaranti.ratioPointIndice(depart, arrivee);
         if (ratio !== null) {
           return ratio;
         }
@@ -4299,7 +4367,7 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
           moteur.macro.plafond_securite_sociale.valeur(anneeLiquidation),
         );
       }
-      return traitement;
+      return traitement * (auPointLocal(anneeLiquidation) ?? 1.0);
     }
     // SANS LIGNE L'ANNÉE DU DÉPART, LE TRAITEMENT RESTE À TEMPS PLEIN : celui
     // de la dernière année, rendu à sa quotité et à l'année pleine — le

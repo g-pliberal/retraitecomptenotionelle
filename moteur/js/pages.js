@@ -51,7 +51,7 @@ import {
   groupeDeLaPension,
 } from "./droit/cumul.js";
 import {
-  dateDEffet, minorationSuivante, partsDeLaMajoration, periodeDeLiquidation,
+  dateDEffet, minorationServie, minorationSuivante, partsDeLaMajoration, periodeDeLiquidation,
 } from "./droit/commun.js";
 import { partDuPlafond } from "./droit/acquerir.js";
 import { supposeAuxAteliers } from "./droit/compter.js";
@@ -89,8 +89,8 @@ import { echapper, formatFixe, formatG } from "./format.js";
 import * as g from "./gabarit.js";
 import { Fiabilite, nomFiabilite } from "./serie.js";
 import {
-  REGLE_FONCTION_PUBLIQUE, REGLE_GENERALE, REGLE_POINT, REGLE_REGIME_SPECIAL, coefficientServi,
-  coefficientsPropres,
+  REGLE_FONCTION_PUBLIQUE, REGLE_GENERALE, REGLE_POINT, REGLE_POINT_CALEDONIEN,
+  REGLE_REGIME_SPECIAL, coefficientServi, coefficientsPropres,
 } from "./revalorisation.js";
 import { Incidence, salaireBrutDepuisNet, salaireNetDepuisBrut } from "./remuneration.js";
 import { Simulateur, niveauPourPension } from "./simulateur.js";
@@ -8047,6 +8047,7 @@ const REGLES_DE_REVALORISATION = {
   [REGLE_FONCTION_PUBLIQUE]: "coefficients de l'article L. 16 du code des "
     + "pensions, date après date",
   [REGLE_REGIME_SPECIAL]: "taux des fonctionnaires depuis 2009",
+  [REGLE_POINT_CALEDONIEN]: "valeur du point d'indice de la Nouvelle-Calédonie, hausse après hausse",
 };
 
 /** Ce qu'un régime sans règle propre dans le modèle reçoit à la place. */
@@ -8068,6 +8069,12 @@ const PLANCHERS_NON_MAJORES = {
 
 /** Fin de la péréquation des pensions civiles et militaires, en année. */
 const ANNEE_FIN_PEREQUATION = 2004;
+
+/**
+ * La première année dont la valeur du point calédonien est lue
+ * (fiche `clr_nouvelle_caledonie_revalorisation_des_pensions`).
+ */
+const ANNEE_DU_POINT_CALEDONIEN = 2010;
 
 /**
  * Ce que le départ ouvrait des seules pensions servies aujourd'hui, en euros du
@@ -8107,12 +8114,12 @@ function partRetenue(part) {
 }
 
 /**
- * Le prochain taux, déjà voté, de ce que la caisse retient d'une pension prenant effet à
+ * Le prochain taux, déjà voté, de ce que la caisse retient de cette pension prenant effet à
  * `effet`, après l'échéance `depuis` : « 6 % dès janvier 2028 ». Vide sans changement.
  */
-function retenueDejaVotee(contexte, regime, depuis, effet) {
+function retenueDejaVotee(contexte, pension, depuis, effet) {
   const suivante = minorationSuivante(
-    contexte.simulateur().scenarioActuel, regime, depuis, effet);
+    contexte.simulateur().scenarioActuel, pension, depuis, effet);
   if (suivante === null) return "";
   const [annee, mois] = suivante[0].split("-").map(Number);
   return `${partRetenue(suivante[1])} dès ${new DateMois(annee, mois)}`;
@@ -8222,17 +8229,28 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
       hors: `la pension majorée de référence ${refaite} depuis` };
   };
   // Ce que la caisse retient de toutes ses pensions suit sa délibération, non la
-  // revalorisation (`minoration`, `revalorisation.js`) : la règle en dit les taux.
+  // revalorisation (`minoration`, `revalorisation.js`) : la règle en dit les taux, et où le
+  // minimum de la caisse l'arrête.
   const retenue = ({ regime, minoration, minoration_au_depart: auDepart }) => {
+    const [jour, effet] = [`${courante}-12-31`, dateDEffet(carriere)];
+    const desAutres = minorationServie(
+      contexte.simulateur().scenarioActuel, { regime }, jour, effet);
+    if (desAutres === 0.0) return "";
+    if (minoration === 0.0) return "au minimum de la caisse, qui n'en retient rien";
     const avant = auDepart > 0 ? `, au lieu de ${partRetenue(auDepart)} à votre départ`
       : ", et rien à votre départ";
-    const ensuite = retenueDejaVotee(contexte, regime, `${courante}-12-31`, dateDEffet(carriere));
-    return `la caisse retient ${partRetenue(minoration)} de toutes ses pensions`
-      + `${auDepart === minoration ? "" : avant}${ensuite && ` ; ${ensuite}`}`;
+    const ensuite = retenueDejaVotee(contexte, comparaison.actuel.pensions_par_regime
+      .find((pension) => pension.regime === regime), jour, effet);
+    const arretee = minoration < desAutres;
+    return `la caisse ${arretee ? "en " : ""}retient ${partRetenue(minoration)}`
+      + `${arretee ? "" : " de toutes ses pensions"}${auDepart === minoration ? "" : avant}`
+      + `${arretee ? `, et non ${partRetenue(desAutres)} comme des autres pensions : elle s'arrête `
+        + "à son minimum" : ""}${ensuite && ` ; ${ensuite}`}`;
   };
   const regleSuivie = (regime) => {
-    if (regime.minoration > 0) {
-      return `${regleEnClair(regime)} <span class="discret">(${retenue(regime)})</span>`;
+    const retenu = retenue(regime);
+    if (retenu) {
+      return `${regleEnClair(regime)} <span class="discret">(${retenu})</span>`;
     }
     const garantie = garantieRefaite(regime, true);
     if (garantie !== null) {
@@ -8355,9 +8373,10 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
   }
 
   // Seul qui touchait déjà sa retraite en décembre 2019 a vu la tranche
-  // choisie sur ce montant.
+  // choisie sur ce montant ; le point d'indice calédonien n'en a pas.
   let tranche = "";
-  if (actuel.mensuel_decembre_2019) {
+  if (actuel.mensuel_decembre_2019
+      && actuel.regimes.some(({ regle }) => regle !== REGLE_POINT_CALEDONIEN)) {
     const [hausse] = contexte.simulateur().revalorisations.generale(
       "2020-01-01", "2020-01-01", true, actuel.mensuel_decembre_2019,
     );
@@ -8408,10 +8427,23 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
     reserves.push("les valeurs de point que les séries du dépôt ne portent pas, "
       + "prolongées par la règle du régime général");
   }
-  const reserve = reserves.length > 0
+  const caledonien = actuel.regimes.find((r) => r.regle === REGLE_POINT_CALEDONIEN);
+  if (caledonien !== undefined && annee < ANNEE_DU_POINT_CALEDONIEN) {
+    reserves.push("les hausses du point d'indice de la Nouvelle-Calédonie d'avant "
+      + `${ANNEE_DU_POINT_CALEDONIEN}, lues comme celles du point de l'État`);
+  }
+  const sansMinimum = caledonien !== undefined && !periodeDeLiquidation(
+    catalogue.obtenir(caledonien.regime), carriere.dateLiquidation)
+    .avantages_non_contributifs.includes("minimum_de_pension_clr");
+  const reserve = (reserves.length > 0
     ? '<p class="discret">Une partie de ce chemin est reconstituée plutôt '
       + `que lue : ${reserves.join(" ; ")}.</p>`
-    : "";
+    : "")
+    + (sansMinimum
+      ? '<p class="discret">Le minimum de pension de la caisse n\'est pas connu à la date de '
+        + "votre départ : ce calcul n'en compte aucun, et une petite pension peut être plus "
+        + "haute que celle-ci.</p>"
+      : "");
 
   const aVenir = depart.aVenir
     ? ` Vos pensions qui n'ont pas encore commencé n'y sont pas, ni au départ ni
@@ -10555,8 +10587,10 @@ function detail(contexte, comparaison) {
   const calcul = (pension) => {
     const effet = pension.date_effet ?? dateDEffet(comparaison.carriere);
     const suite = Number(effet.slice(0, 4)) < comparaison.parametres.annee_courante ? ""
-      : retenueDejaVotee(contexte, pension.regime, effet, effet);
-    return `${g.franciser(echapper(pension.detail))}${suite && `, ${suite}`}`;
+      : retenueDejaVotee(contexte, pension, effet, effet);
+    // Avant le minimum de la caisse, s'il relève ensuite la pension.
+    return g.franciser(echapper(pension.detail)).replace(
+      /que la caisse retient de toutes ses pensions/, `$&${suite && `, ${suite}`}`);
   };
   // Les régimes PROVISIONNÉS sont sortis du tableau principal : leur rente ne
   // fait pas partie du total, et une ligne posée au-dessus d'un total qui

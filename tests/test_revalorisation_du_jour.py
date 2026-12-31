@@ -172,14 +172,17 @@ def test_une_hausse_que_les_coefficients_publies_n_ont_pas_reste_servie(simulate
     assert jour.aujourd_hui == pytest.approx(veille.aujourd_hui * 91 / 90, rel=1e-5)
 
 
-@pytest.mark.parametrize("statut, regime", [
-    ("fonctionnaire_pacifique", "fonctionnaires_pacifique"),
-    ("ministre_culte_concordataire", "cultes_alsace_moselle"),
+@pytest.mark.parametrize("statut, regime, en_2023", [
+    ("fonctionnaire_pacifique", "fonctionnaires_pacifique", 56.7946 / 56.2323),
+    ("ministre_culte_concordataire", "cultes_alsace_moselle", 1.008),
 ])
-def test_un_dernier_traitement_ne_recoit_rien_d_avant_le_depart(simulateur, statut, regime):
+def test_un_dernier_traitement_ne_recoit_rien_d_avant_le_depart(
+        simulateur, statut, regime, en_2023):
     """Parti en octobre 2022, sur son dernier traitement, il n'était pas pensionné le 1er
     juillet : les 4 % de ce jour-là, que reçoivent les pensions déjà servies, ne sont pas pour
-    lui. Janvier 2023 lui apporte 0,8 %."""
+    lui. Janvier 2023 lui apporte 0,8 % ; au fonctionnaire calédonien, dont la pension suit le
+    point d'indice de son territoire, c'est juillet 2023, de 56,2323 à 56,7946 €."""
     depart = _partir(simulateur, statut, 2022, 10)
     assert _servie(simulateur, depart, regime, 2022).coefficient == pytest.approx(1.0, rel=1e-12)
-    assert _servie(simulateur, depart, regime, 2023).coefficient == pytest.approx(1.008, rel=1e-12)
+    assert _servie(simulateur, depart, regime, 2023).coefficient == pytest.approx(
+        en_2023, rel=1e-12)

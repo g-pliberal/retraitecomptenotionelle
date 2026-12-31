@@ -1,11 +1,14 @@
-"""La minoration que la caisse locale de retraites de Nouvelle-Calédonie (CLR)
-retient sur toutes ses pensions servies (Lp. 232-5 ; fiche
-``clr_nouvelle_caledonie_minoration_des_pensions``).
+"""Les pensions que sert la caisse locale de retraites de Nouvelle-Calédonie
+(CLR) : la minoration qu'elle retient de toutes (Lp. 232-5), le minimum où elle
+s'arrête (Lp. 232-3 et Lp. 232-6), et le point d'indice qu'elles suivent ; fiches
+``clr_nouvelle_caledonie_minoration_des_pensions``,
+``clr_nouvelle_caledonie_minimum_de_pension`` et
+``clr_nouvelle_caledonie_revalorisation_des_pensions``.
 
-Les essais du calcul sont écrits sur le portage, dans
-``tests/js/minoration-clr.test.js``, leurs taux tirés des délibérations ; ce
-fichier les joue seuls dans la suite rapide, et tient ce que la fabrique en
-fait : les taux que le paquet porte, et la pension servie que le Python relit.
+Les essais du calcul sont écrits sur le portage, dans ``tests/js/``, leurs
+montants tirés des textes et de la caisse ; ce fichier les joue seuls dans la
+suite rapide, et tient ce que la fabrique en fait : les valeurs que le paquet
+porte, et la pension servie que le Python relit.
 """
 
 from __future__ import annotations
@@ -25,11 +28,12 @@ RACINE = Path(__file__).resolve().parents[1]
 FICHE = "clr_nouvelle_caledonie_minoration_des_pensions"
 
 
-def test_la_minoration_des_pensions_de_la_clr_suit_ses_deliberations():
+@pytest.mark.parametrize("essais", ["minoration", "minimum", "revalorisation"])
+def test_les_pensions_de_la_clr_suivent_ses_textes(essais):
     if shutil.which("node") is None:
         pytest.skip("node absent : le portage n'est pas vérifiable ici")
     execution = subprocess.run(
-        ["node", "--test", "tests/js/minoration-clr.test.js"],
+        ["node", "--test", f"tests/js/{essais}-clr.test.js"],
         cwd=RACINE, capture_output=True, text=True, encoding="utf-8", check=False)
     assert execution.returncode == 0, execution.stdout[-6000:] + execution.stderr[-2000:]
 
@@ -80,3 +84,48 @@ def test_la_pension_servie_se_relit_minoree():
     (sortie,) = simulateur.simuler(carriere).dictionnaire()[
         "aujourd_hui"]["actuel"]["par_regime"]
     assert (sortie["minoration_au_depart"], sortie["minoration"]) == (0.05, 0.08)
+
+
+@pytest.mark.parametrize("effet, attendu", [
+    # Le Journal officiel de la Nouvelle-Calédonie du 4 octobre 2006 porte 159 871 F par
+    # mois, 80 % de l'indice 218 au point de juillet 2005 (53,2847 €), majorés de 73 % ;
+    ("2003-06-30", None), ("2003-07-01", (218, 25, 0.04)), ("2005-12-31", (218, 25, 0.04)),
+    # la caisse publie l'indice 230, et 3 % par annuité depuis la loi du pays n° 2014-5.
+    ("2006-01-01", (230, 25, 0.04)), ("2014-02-28", (230, 25, 0.04)),
+    ("2014-03-01", (230, 33.5, 0.03)), ("2026-12-31", (230, 33.5, 0.03)),
+])
+def test_le_minimum_se_lit_a_la_date_d_effet(effet, attendu):
+    parametres = FichesDatees(RACINE_DONNEES).version_aux_dates(
+        "clr_nouvelle_caledonie_minimum_de_pension",
+        {"liquidation.date_effet": effet})["parametres"]
+    if attendu is None:
+        assert not parametres
+        return
+    assert tuple(parametres[nom] for nom in (
+        "indice_minimum", "annuites_du_minimum_entier", "part_par_annuite")) == attendu
+    # 159 871 F, 102 891 F et 179 782 F par mois, à un franc près, mille francs à 8,38 euros.
+    publies = {218: [(53.2847, 1.73, 159871)],
+               230: [(56.2323, 1.0, 102891), (56.7946, 1.73, 179782)]}
+    for point, majoration, francs in publies[parametres["indice_minimum"]]:
+        assert (parametres["part_du_traitement"] * parametres["indice_minimum"] * point
+                * majoration / 12 / 0.00838) == pytest.approx(francs, abs=1.0)
+    assert 1 + parametres["indemnite_de_residence"] == 1.73
+
+
+def test_la_pension_au_minimum_se_relit_avec_ce_que_la_caisse_peut_en_retenir():
+    """Parti en janvier 2018 à trois cinquièmes du salaire moyen : 5 % au départ, puis
+    6,9 au lieu de 8, parce que la pension entière, 1 602,89 € par mois, ne passe le
+    minimum, 1 491,66 € au point de 2018, que d'autant."""
+    simulateur = Simulateur()
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1958, mois_naissance=1, jour_naissance=1, sexe="H",
+        metiers=[Metier("fonctionnaire_pacifique", 22.0, 0.6)], interruptions={},
+        age_liquidation=60.0, macro=simulateur.macro, nombre_enfants=0)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    (pension,) = resultat.pensions_par_regime
+    minimum = 0.80 * 230 * 56.2323 * 1.73
+    assert pension.minoration_au_plus == pytest.approx(
+        1 - minimum / (pension.montant / 0.95), rel=1e-12)
+    (servie,) = faire_vivre(simulateur, carriere, resultat, 2026).regimes
+    assert (servie.minoration_au_depart, servie.minoration) == (0.05, pension.minoration_au_plus)
+    assert servie.aujourd_hui == pytest.approx(minimum * 56.7946 / 56.2323, rel=1e-12)

@@ -1868,7 +1868,9 @@ autre correction de ces écarts depuis les notes.
     du code calédonien d'avant 2025 (`:71-72`). Fiche
     `clr_nouvelle_caledonie_pension_des_fonctionnaires`.
     La minoration de toutes les pensions est au calcul depuis le 31 décembre 2026
-    (`185/2026-12-31-la-retenue-des-pensions-caledoniennes.md`) ; le reste demeure.
+    (`185/2026-12-31-la-retenue-des-pensions-caledoniennes.md`), avec leur minimum et
+    leur revalorisation au point d'indice calédonien
+    (`185/2026-12-31-le-minimum-des-pensions-caledoniennes.md`) ; le reste demeure.
 
 **Note du 16 octobre, trois hors champ.**
 

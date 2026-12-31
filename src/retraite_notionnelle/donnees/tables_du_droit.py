@@ -905,7 +905,9 @@ class FichesDatees:
     et ce que la coordination fait des années d'un régime spécial qui ne pensionne pas son agent,
     que ``coordonner.retablir`` et ``liquider.pensionDeCoordination`` lisent à la même date,
     et la minoration que la caisse de Nouvelle-Calédonie retient sur ses pensions servies, que
-    ``commun.minorationServie`` lit à l'échéance et à la date d'effet.
+    ``commun.minorationServie`` lit à l'échéance et à la date d'effet,
+    et le point d'indice que ces pensions suivent, que ``commun.pointLocal`` lit au jour dit, et
+    leur minimum, que ``liquider.minimumDePensionClr`` lit à la date d'effet.
     """
 
     NOMS = ("salaire_annuel_moyen", "sam_indemnites_de_maternite", "sam_annees_d_avant_1947",
@@ -995,7 +997,9 @@ class FichesDatees:
             "carcdsf_minoration_age_seul", "abattement_nrco", "ravgdt_rente_ou_capital",
             "organic_conjoints_prestations", "taux_complementaires_des_maitres_du_prive",
             "clr_nouvelle_caledonie_minoration_des_pensions",
-            "plafond_partage_entre_employeurs")
+            "plafond_partage_entre_employeurs",
+            "clr_nouvelle_caledonie_revalorisation_des_pensions",
+            "clr_nouvelle_caledonie_minimum_de_pension")
 
     def __init__(self, racine: Path) -> None:
         self._fiches: dict[str, dict] = {}
@@ -1991,7 +1995,7 @@ class MinimumGaranti:
             dossier / "indice_100_fonction_publique.csv")
         self._indice_100_du_minimum = self._serie_de_l_article_7(
             dossier / "indice_100_minimum_garanti.csv")
-        # Le point à chaque relèvement, de 1976 à 2003 : (année, mois, jour, euros
+        # Le point à chaque relèvement, depuis 1976 : (année, mois, jour, euros
         # par an, plus haut indice qu'il paie ou ``None``, fiabilité).
         self._point_releves = self._releves_du_point(dossier / "point_indice_releves.csv")
 
@@ -2066,7 +2070,7 @@ class MinimumGaranti:
     def _point_au_premier(self, annee: int, mois: int, indice: int
                           ) -> tuple[float, Fiabilite] | None:
         """Le traitement annuel d'un point pour cet indice majoré au premier jour
-        de ``mois``, de 1976 à 2003, et sa fiabilité (``point_indice_releves.csv``)."""
+        de ``mois``, depuis 1976, et sa fiabilité (``point_indice_releves.csv``)."""
         applicable = None
         for debut_annee, debut_mois, debut_jour, valeur, maximum, fiabilite in self._point_releves:
             if (debut_annee, debut_mois, debut_jour) <= (annee, mois, 1) \

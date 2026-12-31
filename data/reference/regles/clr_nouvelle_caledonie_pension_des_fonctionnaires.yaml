@@ -33,8 +33,10 @@ dates_qui_decident:
 # de minoration par l'âge sont dans legislation/abattements_clr_par_version.csv, les
 # calendriers année par année dans legislation/calendriers_clr_par_version.csv : chaque
 # version y désigne ses lignes. La minoration de toutes les pensions servies (Lp. 232-5)
-# est dans la fiche clr_nouvelle_caledonie_minoration_des_pensions ; les cotisations, au
-# bloc de cotisation de la fiche de régime et dans cotisations_au_jour.csv.
+# est dans la fiche clr_nouvelle_caledonie_minoration_des_pensions, le minimum de pension
+# (Lp. 232-3) dans clr_nouvelle_caledonie_minimum_de_pension, la revalorisation dans
+# clr_nouvelle_caledonie_revalorisation_des_pensions ; les cotisations, au bloc de
+# cotisation de la fiche de régime et dans cotisations_au_jour.csv.
 versions:
 - id: avant_2003
   statut: supposee
@@ -236,10 +238,9 @@ versions:
       222-1) ; la proportionnelle dès quinze ans, différée à soixante ans (R. 221-1, Lp.
       240-2) ; 2 % des émoluments par annuité, quarante au plus, la part des émoluments
       au-delà de six minimums vitaux comptée pour moitié ; la minoration par l'âge du
-      barème I, réduite de moitié pour 35 années de services effectifs ; un minimum : le
-      minimum vital dès vingt-cinq annuités, 4 % de ce minimum par annuité en deçà (Lp.
-      232-3) ; l'indemnité temporaire de résidence de 73 % du principal aux résidents (R.
-      232-8) ; la pension arrondie au multiple de quatre francs supérieur
+      barème I, réduite de moitié pour 35 années de services effectifs ; un minimum (Lp.
+      232-3), dans sa fiche ; l'indemnité temporaire de résidence de 73 % du principal aux
+      résidents (R. 232-8) ; la pension arrondie au multiple de quatre francs supérieur
     parametres:
       age_ans: 60
       duree_services_ans: 30
@@ -249,7 +250,6 @@ versions:
       ecretement_au_dela_de_minimums_vitaux: 6
       indemnite_de_residence: 0.73
       reduction_du_bareme: moitie_35
-      minimum: {annuites_pour_le_minimum_vital: 25, part_du_minimum_vital_par_annuite: 0.04}
     conditions: >-
       en vigueur le 1er juillet 2013 : la loi du pays « en même temps que la partie
       réglementaire » (article 5), la délibération « le premier jour du mois qui suit sa
@@ -311,9 +311,8 @@ versions:
       de moitié pour 40 années de services effectifs ; qui remplissait avant le 1er mars
       2014 les conditions d'âge et de durée garde le barème I ; une majoration de 1 % par
       année d'âge révolue au-delà de 60 ans, 5 % au plus, à qui a l'âge et quarante
-      annuités (R. 232-7-1) ; le minimum : le minimum vital sous trente-trois annuités et
-      demie, 3 % de ce minimum par annuité au-delà (Lp. 232-3, II) ; les services accomplis
-      depuis le 1er mars 2014 ne réduisent plus l'âge (R. 222-1, 2°, c)
+      annuités (R. 232-7-1) ; le minimum (Lp. 232-3, II), dans sa fiche ; les services
+      accomplis depuis le 1er mars 2014 ne réduisent plus l'âge (R. 222-1, 2°, c)
     parametres:
       age_ans: 60
       duree_services_ans: 30
@@ -325,7 +324,6 @@ versions:
       reduction_du_bareme: moitie_40
       bareme_i_si_conditions_reunies_avant: 2014-03-01
       majoration: {par_annee_d_age_revolue_au_dela_de_60_ans: 0.01, plafond: 0.05, annuites: 40}
-      minimum: {annuites_sous_lesquelles_le_minimum_vital: 33.5, part_du_minimum_vital_par_annuite_au_dela: 0.03}
     conditions: >-
       l'âge du barème est l'âge de départ : la loi dit « l'âge du pensionné à la date de
       l'ouverture de ses droits à pension », et la délibération titre sa table « Age de
@@ -646,14 +644,14 @@ approximations:
 - version: [avant_2003, reforme_de_2003, code_de_2013, reforme_de_2014, bareme_de_2016, bareme_de_2018, loi_du_pays_de_2019, reforme_de_2022, mesures_d_urgence_de_2023, loi_du_pays_de_2024]
   ecart: >-
     Le moteur ne porte ni l'indemnité de résidence de 73 % du principal, ni l'écrêtement
-    des émoluments au-delà de six minimums vitaux, ni le minimum vital, ni la majoration
-    au-delà de quarante ans de services ; il calcule 2 % par annuité du traitement saisi.
+    des émoluments au-delà de six minimums vitaux, ni la majoration au-delà de quarante ans
+    de services ; il calcule 2 % par annuité du traitement saisi.
   effet: >-
     l'indemnité de résidence est sans écart pour un résident si le traitement saisi est
     le traitement perçu, majoré de 73 % (R. 212-1) : 2 % par annuité de ce traitement
     valent le principal et l'indemnité ; un non-résident reçoit alors 1,73 fois sa
-    pension (lecture retenue, à confirmer). L'écrêtement, le minimum et la majoration ne
-    touchent aucune des carrières sondées : non mesurés
+    pension (lecture retenue, à confirmer). L'écrêtement et la majoration ne touchent
+    aucune des carrières sondées : non mesurés
 sources:
   lu_le: 2026-11-24
   prochaine_relecture: 2027-01-15
@@ -709,7 +707,7 @@ code:
     la montée de 2025 à 2032, au dernier traitement ; PROPOSÉ, ligne par ligne, en
     commentaire : la durée de services, les réductions d'âge, les bonifications, le barème
     de minoration (bareme_anticipation, qui renvoie à cette fiche), l'échelon tenu,
-    l'écrêtement, l'indemnité de résidence, le minimum et la majoration
+    l'écrêtement, l'indemnité de résidence et la majoration
   javascript: >-
     moteur/js/regimes.js : CatalogueRegimes ; moteur/js/droit/liquider.js :
     liquiderChaqueRegime
@@ -717,7 +715,7 @@ code:
     contenu.parametres de chaque version : age_ans, annuites_max,
     annuites_max_avec_bonifications, bareme, bareme_i_si_conditions_reunies_avant,
     duree_services_ans, echelon_tenu_mois, ecretement_au_dela_de_minimums_vitaux,
-    indemnite_de_residence, majoration, minimum, reduction_du_bareme,
+    indemnite_de_residence, majoration, reduction_du_bareme,
     services_civils_comptes, taux_par_annuite ; regimes/fonctionnaires_pacifique.yaml : du,
     age_ouverture, age_taux_plein, taux_plein, duree_requise_trimestres,
     decote_par_trimestre, decote_trimestres_maximum, taux_cotisation_retraite,
@@ -740,7 +738,11 @@ historique:
   JONC ; les barèmes et les calendriers en tables ; la minoration de toutes les pensions
   passe à sa fiche ; un exemple officiel, le départ à 50 ans du communiqué du 10 juillet
   2018.
+- >-
+  2026-12-31 — le minimum passe à sa fiche, clr_nouvelle_caledonie_minimum_de_pension, avec
+  le moteur : les deux seuils de la loi du pays de 2014 y sont dans l'ordre que la caisse
+  publie, et non dans celui de la lettre, que cette fiche suivait.
 effet: >-
   Les fonctionnaires de Nouvelle-Calédonie : leur pension est simulée à l'âge de la date
-  d'effet et à 2 % par annuité, sans condition de durée ni réduction d'âge, sans
-  minoration par l'âge de départ, sans indemnité de résidence ni minimum.
+  d'effet et à 2 % par annuité, sans condition de durée ni réduction d'âge, avec une décote au
+  trimestre pour la minoration par l'âge de départ, sans indemnité de résidence.

@@ -2215,7 +2215,8 @@ def _minimum_garanti() -> dict:
         "point_indice": {str(annee): [valeur, int(fiabilite)]
                          for annee, (valeur, fiabilite)
                          in sorted(minimum._point.items())},
-        # Le point à chaque relèvement, de 1976 à 2003, pour les minimums d'avant 2004.
+        # Le point à chaque relèvement, depuis 1976 : les minimums d'avant 2004, et le point
+        # calédonien d'avant 2010.
         "point_releves": [[*ligne[:5], int(ligne[5])] for ligne in minimum._point_releves],
         "montants": {str(annee): [valeur, int(fiabilite)]
                      for annee, (valeur, fiabilite)

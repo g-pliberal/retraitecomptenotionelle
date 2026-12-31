@@ -623,6 +623,28 @@ avantages:
       note: >-
         Un plancher.
 
+  - code: minimum_de_pension_clr
+    libelle: Minimum de pension des fonctionnaires de Nouvelle-Calédonie
+    famille: minima_de_pension
+    quoi: >-
+      Le plancher de la pension de la caisse locale de retraites : 80 % du
+      traitement de l'indice minimum dès trente-trois annuités et demie, 3 % de
+      ce montant par annuité en deçà. Ce que la caisse retient de toutes ses
+      pensions s'y arrête aussi.
+    base_legale: [décret n° 54-48 article 13, Lp. 232-3 du code des pensions de Nouvelle-Calédonie]
+    fiches: [clr_nouvelle_caledonie_minimum_de_pension]
+    creation: 1954
+    fin: null
+    regimes: fonctionnaires de Nouvelle-Calédonie
+    etat_modele: chiffre
+    ligne_cascade: minimum_de_pension_clr
+    sans_chiffre: >-
+      Aucune carrière calédonienne de la grille sous le minimum.
+    cout:
+      mesurable_par: modele
+      note: >-
+        Un plancher.
+
   - code: minimum_vieillesse
     libelle: Minimum vieillesse (ASPA)
     famille: minima_de_pension

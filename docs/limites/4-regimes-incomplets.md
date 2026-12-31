@@ -185,9 +185,13 @@ de liquidation a été lu à la source et décrit, sans que rien n'en soit calcu
   les fonctionnaires calédoniens ont des règles que la fiche de régime ne
   porte pas : salaire de référence, abattements, anticipation, minimum. Ce que
   la caisse des fonctionnaires calédoniens retient de toutes ses pensions est
-  retiré au départ, puis au taux de chaque année, sans le minimum que cette
-  retenue ne peut entamer (fiche
-  `clr_nouvelle_caledonie_minoration_des_pensions`). Le rendement de la CAFAT
+  retiré au départ, puis au taux de chaque année, jusqu'à son minimum de
+  pension ; celui d'avant juillet 2003 n'est pas connu, et le modèle n'en sert
+  aucun aux pensions prises alors. Ces pensions suivent le point d'indice
+  calédonien : supposé celui de l'État avant 2010, il est supposé suivre les
+  prix après 2026 (fiches `clr_nouvelle_caledonie_minoration_des_pensions`,
+  `clr_nouvelle_caledonie_minimum_de_pension` et
+  `clr_nouvelle_caledonie_revalorisation_des_pensions`). Le rendement de la CAFAT
   est celui que la caisse fixe chaque année, servi à l'année du départ aux
   cotisations revalorisées sur les prix, quand la caisse achète les points de
   chaque année à sa valeur de référence ; avant 2001, rien ne le publie. Le

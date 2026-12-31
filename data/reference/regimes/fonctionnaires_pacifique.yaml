@@ -57,11 +57,10 @@ inventaire:
     30,5 en 2023 et six mois de plus par an jusqu'à 35), les réductions d'âge et
     les bonifications pour services calédoniens, le barème de minoration par
     l'âge (R. 232-6), approché par une décote au trimestre, l'indemnité de
-    résidence de 73 %, le minimum vital,
-    l'écrêtement au-delà de six minimums ni la majoration au-delà de 40 ans :
-    champs proposés en commentaire, ligne par ligne. La minoration de toutes
-    les pensions servies (8 % en 2026 et 2027) est au calcul, sans le minimum
-    qui l'arrête.
+    résidence de 73 %, l'écrêtement au-delà de six minimums ni la majoration
+    au-delà de 40 ans : champs proposés en commentaire, ligne par ligne. Le
+    minimum de pension est au calcul depuis juillet 2003 ; avant, l'indice
+    minimum n'est pas lu.
 structure:
   type_calcul: annuites
 liquidation:
@@ -104,11 +103,9 @@ liquidation:
     #   au-delà de six minimums vitaux comptée pour moitié (art. 12, III).
     # PROPOSÉ : l'indemnité temporaire de résidence (art. 13-VII, ajouté après 1955, 73
     #   % en 2007) n'est pas dans le texte de 1954 ; sa date n'est pas lue.
-    # PROPOSÉ, à créer : minimum de pension : le minimum vital dès vingt-cinq annuités
-    #   liquidables « de services effectifs ou de bonifications considérées comme tels »,
-    #   4 % de ce minimum par annuité de ces seuls services ou bonifications en deçà (art.
-    #   13, II) ; le minimum vital vaut 80 % du traitement brut de l'indice minimum (art.
-    #   43).
+    # PROPOSÉ, à créer : le minimum de pension (art. 13, II, et 43), que le moteur sert
+    #   depuis juillet 2003 : l'indice minimum d'avant n'est pas lu (fiche
+    #   clr_nouvelle_caledonie_minimum_de_pension).
     # PROPOSÉ, à créer : majoration pour enfants : la pension d'ancienneté, non la
     #   proportionnelle, majorée de 10 % pour trois enfants élevés jusqu'à seize ans, 5 %
     #   par enfant au-delà, dans la limite des émoluments de base, sans cumul avec les
@@ -167,7 +164,7 @@ liquidation:
     decote_par_trimestre: 0.00375
     decote_trimestres_maximum: 53
     surcote_par_trimestre: null
-    avantages_non_contributifs: [bonifications, reversion]
+    avantages_non_contributifs: [bonifications, minimum_de_pension_clr, reversion]
     textes:
       age_ouverture: {id: null, reference: "supposé : Lp. 221-1 et Lp. 240-2, code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
       age_taux_plein: {id: null, reference: "supposé : R. 232-6 : aucune minoration dès 60 ans, code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
@@ -175,7 +172,7 @@ liquidation:
       taux_plein: {id: null, reference: "supposé : Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus, code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
       salaire_reference: {id: null, reference: "supposé : Lp. 232-2 : le traitement de l’échelon tenu depuis 6 mois au moins, code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
       decote_par_trimestre: {id: null, reference: "supposé : R. 232-6, approché au trimestre : 1,5 % par année avant 60 ans, le barème I des droits ouverts depuis 2011 de 55 à 60 ans, 20 % au plus ; le barème exact est PROPOSÉ (bareme_anticipation), code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
-      avantages_non_contributifs: {id: null, reference: "supposé : Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion), code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
+      avantages_non_contributifs: {id: null, reference: "supposé : Lp. 222-4 (bonifications), Lp. 232-3 (minimum), Lp. 232-8 (enfants), Lp. 261-1 (réversion), code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
       decote_trimestres_maximum: {id: null, reference: "supposé : R. 232-6 : le plafond du barème, 1,5 % par année avant 60 ans, le barème I des droits ouverts depuis 2011 de 55 à 60 ans, 20 % au plus, code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 30 ans
     #   (supposé), bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1,
@@ -197,8 +194,6 @@ liquidation:
     # PROPOSÉ, à créer : `indemnite_de_residence: 0.73` du principal, aux pensionnés
     #   résidant en Nouvelle-Calédonie (Lp. 232-12, R. 232-8) ; les émoluments sont le
     #   traitement de base, non majoré (lecture retenue, à confirmer).
-    # PROPOSÉ, à créer : minimum de pension : minimum vital dès vingt-cinq annuités, 4 %
-    #   de ce minimum par annuité en deçà (Lp. 232-3).
     notes: >-
       DROIT DE LA RÉFORME DE 2003, supposé d'après le code de 2013, qui l'écrit
       pour les pensions concédées depuis le 1er juillet 2003 : le barème I de R.
@@ -219,7 +214,7 @@ liquidation:
     decote_par_trimestre: 0.00375
     decote_trimestres_maximum: 53
     surcote_par_trimestre: null
-    avantages_non_contributifs: [bonifications, reversion]
+    avantages_non_contributifs: [bonifications, minimum_de_pension_clr, reversion]
     textes:
       age_ouverture: {id: null, reference: "Lp. 221-1 : « à la date de cessation d'activité, la double condition de soixante ans d'âge et de trente ans de services effectifs » — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2013-07-01"}
       age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 60 ans — délibération n° 101/CP, JONC du 13 juin 2013", depuis: "2013-07-01"}
@@ -227,7 +222,7 @@ liquidation:
       taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2013-07-01"}
       salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 6 mois au moins — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2013-07-01"}
       decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 1,5 % par année avant 60 ans, le barème I des droits ouverts depuis 2011 de 55 à 60 ans, 20 % au plus ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 101/CP, JONC du 13 juin 2013", depuis: "2013-07-01"}
-      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2013-07-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-3 (minimum), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2013-07-01"}
       decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 1,5 % par année avant 60 ans, le barème I des droits ouverts depuis 2011 de 55 à 60 ans, 20 % au plus — délibération n° 101/CP, JONC du 13 juin 2013", depuis: "2013-07-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 30 ans,
     #   bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp. 222-6) ;
@@ -249,9 +244,6 @@ liquidation:
     # PROPOSÉ, à créer : `indemnite_de_residence: 0.73` du principal, aux pensionnés
     #   résidant en Nouvelle-Calédonie (Lp. 232-12, R. 232-8) ; les émoluments sont le
     #   traitement de base, non majoré (lecture retenue, à confirmer).
-    # PROPOSÉ, à créer : minimum de pension : Lp. 232-3 : minimum vital (80 % du
-    #   traitement de l'indice minimum, Lp. 232-7) dès vingt-cinq annuités, 4 % de ce
-    #   minimum par annuité en deçà.
     notes: >-
       CODE DE 2013 : loi du pays n° 2013-1 et délibération n° 101/CP, en vigueur
       le 1er juillet 2013 (LP, art. 5 : « en même temps que la partie
@@ -274,7 +266,7 @@ liquidation:
     decote_par_trimestre: 0.005
     decote_trimestres_maximum: 40
     surcote_par_trimestre: null
-    avantages_non_contributifs: [bonifications, reversion]
+    avantages_non_contributifs: [bonifications, minimum_de_pension_clr, reversion]
     textes:
       age_ouverture: {id: null, reference: "Lp. 221-1 (inchangé) et Lp. 240-2 : soixante ans — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2014-03-01"}
       age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 60 ans — délibération n° 116, JONC du 27 février 2014", depuis: "2014-03-01"}
@@ -282,7 +274,7 @@ liquidation:
       taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2014-03-01"}
       salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 6 mois au moins — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2014-03-01"}
       decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 2 % par année d'âge de départ avant 60 ans, 20 % au plus (barème II) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 116, JONC du 27 février 2014", depuis: "2014-03-01"}
-      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2014-03-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-3 (minimum), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2014-03-01"}
       decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 2 % par année d'âge de départ avant 60 ans, 20 % au plus (barème II) — délibération n° 116, JONC du 27 février 2014", depuis: "2014-03-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 30 ans,
     #   bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp. 222-6) ;
@@ -302,8 +294,6 @@ liquidation:
     # PROPOSÉ, à créer : `indemnite_de_residence: 0.73` du principal, aux pensionnés
     #   résidant en Nouvelle-Calédonie (Lp. 232-12, R. 232-8) ; les émoluments sont le
     #   traitement de base, non majoré (lecture retenue, à confirmer).
-    # PROPOSÉ, à créer : minimum de pension : Lp. 232-3, II : « moins de trente-trois
-    #   annuités et demi » : le minimum vital ; au-delà, 3 % de ce minimum par annuité.
     # PROPOSÉ, à créer : majoration au-delà : R. 232-7-1 : 1 % par année d'âge révolue
     #   au-delà de 60 ans en activité, 5 % au plus, à qui a l'âge et 40 annuités (Lp.
     #   232-5-1).
@@ -328,7 +318,7 @@ liquidation:
     decote_par_trimestre: 0.005
     decote_trimestres_maximum: 60
     surcote_par_trimestre: null
-    avantages_non_contributifs: [bonifications, reversion]
+    avantages_non_contributifs: [bonifications, minimum_de_pension_clr, reversion]
     textes:
       age_ouverture: {id: null, reference: "Lp. 221-1 (inchangé) et Lp. 240-2 : soixante ans — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2016-05-01"}
       age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 60 ans — arrêté n° 2016-859/GNC, JONC du 28 avril 2016", depuis: "2016-05-01"}
@@ -336,7 +326,7 @@ liquidation:
       taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2016-05-01"}
       salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 6 mois au moins — loi du pays n° 2016-4, JONC du 18 février 2016", depuis: "2016-05-01"}
       decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 2 % par année avant 60 ans, 30 % au plus ; le barème exact est PROPOSÉ (bareme_anticipation) — arrêté n° 2016-859/GNC, JONC du 28 avril 2016", depuis: "2016-05-01"}
-      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2016-05-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-3 (minimum), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2016-05-01"}
       decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 2 % par année avant 60 ans, 30 % au plus — arrêté n° 2016-859/GNC, JONC du 28 avril 2016", depuis: "2016-05-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 30 ans,
     #   bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp. 222-6) ;
@@ -355,7 +345,6 @@ liquidation:
     # PROPOSÉ, à créer : `indemnite_de_residence: 0.73` du principal, aux pensionnés
     #   résidant en Nouvelle-Calédonie (Lp. 232-12, R. 232-8) ; les émoluments sont le
     #   traitement de base, non majoré (lecture retenue, à confirmer).
-    # PROPOSÉ, à créer : minimum de pension : Lp. 232-3, II (inchangé).
     # PROPOSÉ, à créer : majoration au-delà : R. 232-7-1 (inchangé).
     notes: >-
       BARÈME DE 2016 : l'âge moyen de départ de mars 2014 à 2015 n'ayant pas
@@ -373,7 +362,7 @@ liquidation:
     decote_par_trimestre: 0.0075
     decote_trimestres_maximum: 49
     surcote_par_trimestre: null
-    avantages_non_contributifs: [bonifications, reversion]
+    avantages_non_contributifs: [bonifications, minimum_de_pension_clr, reversion]
     textes:
       age_ouverture: {id: null, reference: "Lp. 221-1 (inchangé) et Lp. 240-2 : soixante ans — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2018-10-01"}
       age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 60 ans — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2018-10-01"}
@@ -381,7 +370,7 @@ liquidation:
       taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2018-10-01"}
       salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 6 mois au moins — loi du pays n° 2016-4, JONC du 18 février 2016", depuis: "2018-10-01"}
       decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 3 % par année de 56 à 60 ans, 37 % au plus (2,5 % par année de 50 à 55 ans, 2 % avant : approché) ; le barème exact est PROPOSÉ (bareme_anticipation) — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2018-10-01"}
-      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2018-10-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-3 (minimum), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2018-10-01"}
       decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 3 % par année de 56 à 60 ans, 37 % au plus (2,5 % par année de 50 à 55 ans, 2 % avant : approché) — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2018-10-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 30 ans,
     #   bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp. 222-6) ;
@@ -399,7 +388,6 @@ liquidation:
     # PROPOSÉ, à créer : `indemnite_de_residence: 0.73` du principal, aux pensionnés
     #   résidant en Nouvelle-Calédonie (Lp. 232-12, R. 232-8) ; les émoluments sont le
     #   traitement de base, non majoré (lecture retenue, à confirmer).
-    # PROPOSÉ, à créer : minimum de pension : Lp. 232-3, II (inchangé).
     # PROPOSÉ, à créer : majoration au-delà : R. 232-7-1 (inchangé).
     notes: >-
       BARÈME DE 2018 : sur proposition du conseil d'administration du 13 avril
@@ -416,7 +404,7 @@ liquidation:
     decote_par_trimestre: 0.0075
     decote_trimestres_maximum: 49
     surcote_par_trimestre: null
-    avantages_non_contributifs: [bonifications, reversion]
+    avantages_non_contributifs: [bonifications, minimum_de_pension_clr, reversion]
     textes:
       age_ouverture: {id: null, reference: "Lp. 221-1 : les mots « , à la date de cessation d'activité, » supprimés (art. 1er, 1°) — loi du pays n° 2019-11, JONC du 18 avril 2019", depuis: "2019-05-01"}
       age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 60 ans — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2019-05-01"}
@@ -424,7 +412,7 @@ liquidation:
       taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2019-05-01"}
       salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 6 mois au moins — loi du pays n° 2016-4, JONC du 18 février 2016", depuis: "2019-05-01"}
       decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : le barème de 2018 : 3 % par année de 56 à 60 ans, 37 % au plus ; le barème exact est PROPOSÉ (bareme_anticipation) — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2019-05-01"}
-      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2019-05-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-3 (minimum), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2019-05-01"}
       decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, le barème de 2018 : 3 % par année de 56 à 60 ans, 37 % au plus — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2019-05-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 30 ans,
     #   bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp. 222-6) ;
@@ -442,7 +430,6 @@ liquidation:
     # PROPOSÉ, à créer : `indemnite_de_residence: 0.73` du principal, aux pensionnés
     #   résidant en Nouvelle-Calédonie (Lp. 232-12, R. 232-8) ; les émoluments sont le
     #   traitement de base, non majoré (lecture retenue, à confirmer).
-    # PROPOSÉ, à créer : minimum de pension : Lp. 232-3, II (inchangé).
     # PROPOSÉ, à créer : majoration au-delà : R. 232-7-1 (inchangé).
     notes: >-
       LOI DU PAYS DE 2019, en vigueur « le premier jour du mois qui suit sa
@@ -461,7 +448,7 @@ liquidation:
     decote_par_trimestre: 0.0075
     decote_trimestres_maximum: 49
     surcote_par_trimestre: null
-    avantages_non_contributifs: [bonifications, reversion]
+    avantages_non_contributifs: [bonifications, minimum_de_pension_clr, reversion]
     textes:
       age_ouverture: {id: null, reference: "Lp. 221-1 : « à la date d'admission à la retraite, [...] soixante ans d'âge et de trente-cinq ans de services effectifs », 30,5 ans en 2023 — loi du pays n° 2022-5, JONC du 5 mai 2022", depuis: "2023-01-01"}
       age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 60 ans — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2023-01-01"}
@@ -469,7 +456,7 @@ liquidation:
       taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2023-01-01"}
       salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 8 mois au moins — loi du pays n° 2022-5, JONC du 5 mai 2022", depuis: "2023-01-01"}
       decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : le barème de 2018 : 3 % par année de 56 à 60 ans, 37 % au plus ; le barème exact est PROPOSÉ (bareme_anticipation) — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2023-01-01"}
-      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2023-01-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-3 (minimum), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2023-01-01"}
       decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, le barème de 2018 : 3 % par année de 56 à 60 ans, 37 % au plus — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2023-01-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 30,5
     #   ans, bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp.
@@ -489,7 +476,6 @@ liquidation:
     # PROPOSÉ, à créer : `indemnite_de_residence: 0.73` du principal, aux pensionnés
     #   résidant en Nouvelle-Calédonie (Lp. 232-12, R. 232-8) ; les émoluments sont le
     #   traitement de base, non majoré (lecture retenue, à confirmer).
-    # PROPOSÉ, à créer : minimum de pension : Lp. 232-3, II (inchangé).
     # PROPOSÉ, à créer : majoration au-delà : R. 232-7-1 (inchangé).
     notes: >-
       RÉFORME DE 2022 : loi du pays n° 2022-5, « applicables aux pensions prenant
@@ -507,7 +493,7 @@ liquidation:
     decote_par_trimestre: 0.02
     decote_trimestres_maximum: 17
     surcote_par_trimestre: null
-    avantages_non_contributifs: [bonifications, reversion]
+    avantages_non_contributifs: [bonifications, minimum_de_pension_clr, reversion]
     textes:
       age_ouverture: {id: null, reference: "Lp. 221-1 : « soixante ans d'âge » ; 31 ans de services en 2024 — loi du pays n° 2022-5, JONC du 5 mai 2022", depuis: "2024-01-01"}
       age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 60 ans — délibération n° 346, JONC du 29 septembre 2023", depuis: "2024-01-01"}
@@ -515,7 +501,7 @@ liquidation:
       taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2024-01-01"}
       salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 10 mois au moins — loi du pays n° 2022-5, JONC du 5 mai 2022", depuis: "2024-01-01"}
       decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 16 % deux ans avant 60 ans, 24 % trois ans avant, 34 % au plus pour 35 % (10 % la dernière année : approché) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 346, JONC du 29 septembre 2023", depuis: "2024-01-01"}
-      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2024-01-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-3 (minimum), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2024-01-01"}
       decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant 60 ans, 24 % trois ans avant, 34 % au plus pour 35 % (10 % la dernière année : approché) — délibération n° 346, JONC du 29 septembre 2023", depuis: "2024-01-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 31 ans,
     #   bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp. 222-6) ;
@@ -533,7 +519,6 @@ liquidation:
     # PROPOSÉ, à créer : `indemnite_de_residence: 0.73` du principal, aux pensionnés
     #   résidant en Nouvelle-Calédonie (Lp. 232-12, R. 232-8) ; les émoluments sont le
     #   traitement de base, non majoré (lecture retenue, à confirmer).
-    # PROPOSÉ, à créer : minimum de pension : Lp. 232-3, II (inchangé).
     # PROPOSÉ, à créer : majoration au-delà : R. 232-7-1 (inchangé).
     notes: >-
       MESURES D'URGENCE DE 2023 : délibération n° 346, art. 1er, 4°, « aux
@@ -554,7 +539,7 @@ liquidation:
     decote_par_trimestre: 0.02
     decote_trimestres_maximum: 20
     surcote_par_trimestre: null
-    avantages_non_contributifs: [bonifications, reversion]
+    avantages_non_contributifs: [bonifications, minimum_de_pension_clr, reversion]
     textes:
       age_ouverture: {id: null, reference: "Lp. 221-1 : « à compter du 1er janvier 2025 : 60 ans et 6 mois » ; Lp. 240-2 : jouissance de la proportionnelle à 60 ans et 6 mois — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2025-01-01"}
       age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 60 ans et 6 mois — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2025-01-01"}
@@ -562,7 +547,7 @@ liquidation:
       taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2025-01-01"}
       salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 12 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2025-01-01"}
       decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2025-01-01"}
-      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2025-01-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-3 (minimum), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2025-01-01"}
       decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2025-01-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 31,5
     #   ans, bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp.
@@ -581,7 +566,6 @@ liquidation:
     # PROPOSÉ, à créer : `indemnite_de_residence: 0.73` du principal, aux pensionnés
     #   résidant en Nouvelle-Calédonie (Lp. 232-12, R. 232-8) ; les émoluments sont le
     #   traitement de base, non majoré (lecture retenue, à confirmer).
-    # PROPOSÉ, à créer : minimum de pension : Lp. 232-3, II (inchangé).
     # PROPOSÉ, à créer : majoration au-delà : Lp. 232-5-1, II : 1 % par année révolue
     #   au-delà de 40 années de services effectifs (45 avec les bonifications), 5 % au
     #   plus ; la majoration acquise est gardée (art. 7, VI).
@@ -603,7 +587,7 @@ liquidation:
     decote_par_trimestre: 0.02
     decote_trimestres_maximum: 20
     surcote_par_trimestre: null
-    avantages_non_contributifs: [bonifications, reversion]
+    avantages_non_contributifs: [bonifications, minimum_de_pension_clr, reversion]
     textes:
       age_ouverture: {id: null, reference: "Lp. 221-1 et Lp. 240-2 : « 61 ans » — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2026-01-01"}
       age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 61 ans — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2026-01-01"}
@@ -611,7 +595,7 @@ liquidation:
       taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2026-01-01"}
       salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 14 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2026-01-01"}
       decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2026-01-01"}
-      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2026-01-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-3 (minimum), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2026-01-01"}
       decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2026-01-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 32 ans,
     #   bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp. 222-6) ;
@@ -629,7 +613,6 @@ liquidation:
     # PROPOSÉ, à créer : `indemnite_de_residence: 0.73` du principal, aux pensionnés
     #   résidant en Nouvelle-Calédonie (Lp. 232-12, R. 232-8) ; les émoluments sont le
     #   traitement de base, non majoré (lecture retenue, à confirmer).
-    # PROPOSÉ, à créer : minimum de pension : Lp. 232-3, II (inchangé).
     # PROPOSÉ, à créer : majoration au-delà : Lp. 232-5-1, II : 1 %, 5 % au plus.
     notes: >-
       LOI DU PAYS DE 2024, année 2026 : 61 ans ; barème III de 2026, 40 % avant 57
@@ -644,7 +627,7 @@ liquidation:
     decote_par_trimestre: 0.02
     decote_trimestres_maximum: 20
     surcote_par_trimestre: null
-    avantages_non_contributifs: [bonifications, reversion]
+    avantages_non_contributifs: [bonifications, minimum_de_pension_clr, reversion]
     textes:
       age_ouverture: {id: null, reference: "Lp. 221-1 et Lp. 240-2 : « 61 ans et 6 mois » — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2027-01-01"}
       age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 61 ans et 6 mois — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2027-01-01"}
@@ -652,7 +635,7 @@ liquidation:
       taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2027-01-01"}
       salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 16 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2027-01-01"}
       decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2027-01-01"}
-      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2027-01-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-3 (minimum), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2027-01-01"}
       decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2027-01-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 32,5
     #   ans, bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp.
@@ -670,7 +653,6 @@ liquidation:
     # PROPOSÉ, à créer : `indemnite_de_residence: 0.73` du principal, aux pensionnés
     #   résidant en Nouvelle-Calédonie (Lp. 232-12, R. 232-8) ; les émoluments sont le
     #   traitement de base, non majoré (lecture retenue, à confirmer).
-    # PROPOSÉ, à créer : minimum de pension : Lp. 232-3, II (inchangé).
     # PROPOSÉ, à créer : majoration au-delà : Lp. 232-5-1, II : 1,5 %, 7,5 % au plus.
     notes: >-
       LOI DU PAYS DE 2024, année 2027 : 61 ans et 6 mois ; barème III de 2027, 0 %
@@ -685,7 +667,7 @@ liquidation:
     decote_par_trimestre: 0.02
     decote_trimestres_maximum: 20
     surcote_par_trimestre: null
-    avantages_non_contributifs: [bonifications, reversion]
+    avantages_non_contributifs: [bonifications, minimum_de_pension_clr, reversion]
     textes:
       age_ouverture: {id: null, reference: "Lp. 221-1, 1er alinéa, et Lp. 240-2 : « 62 ans » — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2028-01-01"}
       age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 62 ans — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2028-01-01"}
@@ -693,7 +675,7 @@ liquidation:
       taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2028-01-01"}
       salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 16 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2028-01-01"}
       decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2028-01-01"}
-      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2028-01-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-3 (minimum), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2028-01-01"}
       decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2028-01-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 33 ans,
     #   bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp. 222-6) ;
@@ -711,7 +693,6 @@ liquidation:
     # PROPOSÉ, à créer : `indemnite_de_residence: 0.73` du principal, aux pensionnés
     #   résidant en Nouvelle-Calédonie (Lp. 232-12, R. 232-8) ; les émoluments sont le
     #   traitement de base, non majoré (lecture retenue, à confirmer).
-    # PROPOSÉ, à créer : minimum de pension : Lp. 232-3, II (inchangé).
     # PROPOSÉ, à créer : majoration au-delà : Lp. 232-5-1, II : 1,5 %, 7,5 % au plus.
     notes: >-
       LOI DU PAYS DE 2024, année 2028 : 62 ans ; barème II, 40 % avant 58 ans à 10
@@ -726,7 +707,7 @@ liquidation:
     decote_par_trimestre: 0.02
     decote_trimestres_maximum: 20
     surcote_par_trimestre: null
-    avantages_non_contributifs: [bonifications, reversion]
+    avantages_non_contributifs: [bonifications, minimum_de_pension_clr, reversion]
     textes:
       age_ouverture: {id: null, reference: "Lp. 221-1, 1er alinéa, et Lp. 240-2 : « 62 ans » — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2029-01-01"}
       age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 62 ans — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2029-01-01"}
@@ -734,7 +715,7 @@ liquidation:
       taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2029-01-01"}
       salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 16 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2029-01-01"}
       decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2029-01-01"}
-      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2029-01-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-3 (minimum), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2029-01-01"}
       decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2029-01-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 33,5
     #   ans, bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp.
@@ -752,7 +733,6 @@ liquidation:
     # PROPOSÉ, à créer : `indemnite_de_residence: 0.73` du principal, aux pensionnés
     #   résidant en Nouvelle-Calédonie (Lp. 232-12, R. 232-8) ; les émoluments sont le
     #   traitement de base, non majoré (lecture retenue, à confirmer).
-    # PROPOSÉ, à créer : minimum de pension : Lp. 232-3, II (inchangé).
     # PROPOSÉ, à créer : majoration au-delà : Lp. 232-5-1, II : 1,5 %, 7,5 % au plus.
     notes: >-
       LOI DU PAYS DE 2024, année 2029 : 62 ans ; barème II, 40 % avant 58 ans à 10
@@ -767,7 +747,7 @@ liquidation:
     decote_par_trimestre: 0.02
     decote_trimestres_maximum: 20
     surcote_par_trimestre: null
-    avantages_non_contributifs: [bonifications, reversion]
+    avantages_non_contributifs: [bonifications, minimum_de_pension_clr, reversion]
     textes:
       age_ouverture: {id: null, reference: "Lp. 221-1, 1er alinéa, et Lp. 240-2 : « 62 ans » — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2030-01-01"}
       age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 62 ans — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2030-01-01"}
@@ -775,7 +755,7 @@ liquidation:
       taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2030-01-01"}
       salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 16 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2030-01-01"}
       decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2030-01-01"}
-      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2030-01-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-3 (minimum), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2030-01-01"}
       decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2030-01-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 34 ans,
     #   bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp. 222-6) ;
@@ -793,7 +773,6 @@ liquidation:
     # PROPOSÉ, à créer : `indemnite_de_residence: 0.73` du principal, aux pensionnés
     #   résidant en Nouvelle-Calédonie (Lp. 232-12, R. 232-8) ; les émoluments sont le
     #   traitement de base, non majoré (lecture retenue, à confirmer).
-    # PROPOSÉ, à créer : minimum de pension : Lp. 232-3, II (inchangé).
     # PROPOSÉ, à créer : majoration au-delà : Lp. 232-5-1, I : 2 % par année révolue, 10
     #   % au plus.
     notes: >-
@@ -809,7 +788,7 @@ liquidation:
     decote_par_trimestre: 0.02
     decote_trimestres_maximum: 20
     surcote_par_trimestre: null
-    avantages_non_contributifs: [bonifications, reversion]
+    avantages_non_contributifs: [bonifications, minimum_de_pension_clr, reversion]
     textes:
       age_ouverture: {id: null, reference: "Lp. 221-1, 1er alinéa, et Lp. 240-2 : « 62 ans » — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2031-01-01"}
       age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 62 ans — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2031-01-01"}
@@ -817,7 +796,7 @@ liquidation:
       taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2031-01-01"}
       salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 16 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2031-01-01"}
       decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2031-01-01"}
-      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2031-01-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-3 (minimum), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2031-01-01"}
       decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2031-01-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 34,5
     #   ans, bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp.
@@ -835,7 +814,6 @@ liquidation:
     # PROPOSÉ, à créer : `indemnite_de_residence: 0.73` du principal, aux pensionnés
     #   résidant en Nouvelle-Calédonie (Lp. 232-12, R. 232-8) ; les émoluments sont le
     #   traitement de base, non majoré (lecture retenue, à confirmer).
-    # PROPOSÉ, à créer : minimum de pension : Lp. 232-3, II (inchangé).
     # PROPOSÉ, à créer : majoration au-delà : Lp. 232-5-1, I : 2 %, 10 % au plus.
     notes: >-
       LOI DU PAYS DE 2024, année 2031 : 62 ans ; barème II, 40 % avant 58 ans à 10
@@ -850,7 +828,7 @@ liquidation:
     decote_par_trimestre: 0.02
     decote_trimestres_maximum: 20
     surcote_par_trimestre: null
-    avantages_non_contributifs: [bonifications, reversion]
+    avantages_non_contributifs: [bonifications, minimum_de_pension_clr, reversion]
     textes:
       age_ouverture: {id: null, reference: "Lp. 221-1, 1er alinéa, et Lp. 240-2 : « 62 ans » — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2032-01-01"}
       age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 62 ans — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2032-01-01"}
@@ -858,7 +836,7 @@ liquidation:
       taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2032-01-01"}
       salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 16 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2032-01-01"}
       decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2032-01-01"}
-      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2032-01-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-3 (minimum), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2032-01-01"}
       decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2032-01-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 35 ans,
     #   bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp. 222-6) ;
@@ -876,7 +854,6 @@ liquidation:
     # PROPOSÉ, à créer : `indemnite_de_residence: 0.73` du principal, aux pensionnés
     #   résidant en Nouvelle-Calédonie (Lp. 232-12, R. 232-8) ; les émoluments sont le
     #   traitement de base, non majoré (lecture retenue, à confirmer).
-    # PROPOSÉ, à créer : minimum de pension : Lp. 232-3, II (inchangé).
     # PROPOSÉ, à créer : majoration au-delà : Lp. 232-5-1, I : 2 %, 10 % au plus.
     notes: >-
       LOI DU PAYS DE 2024, année 2032 et suivantes : 62 ans ; barème II, 40 %
@@ -981,7 +958,7 @@ cotisation:
       taux_cotisation_retraite: {id: null, reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 2027-01-01 : retenue 13,1 %, contribution 28,5 % — délibération n° 346 : contribution « A partir du 1er janvier 2027 », sans terme", depuis: "2027-01-01"}
       assiette: {id: null, reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2027-01-01"}
 caisse:
-  relue: {le: 2026-12-31, regle: "1c13287b9e25"}
+  relue: {le: 2026-12-31, regle: "93faa99b9f01"}
   ident: fonctionnaires_pacifique
   rang: 71
   famille: public
@@ -995,9 +972,10 @@ caisse:
     Des années de services ; la pension d'ancienneté en demandait trente,
     six mois de plus chaque année depuis 2023, jusqu'à trente-cinq.
   calcul: >-
-    Pension = traitement × 2 % par annuité, quarante au plus ; depuis 2006, la
-    caisse retient une part de toutes les pensions qu'elle verse, 8 % en 2026
-    et 2027.
+    Pension = traitement × 2 % par annuité, quarante au plus, sans descendre
+    sous un minimum ; servie, elle suit le point d'indice calédonien. Depuis
+    2006, la caisse retient une part de toutes les pensions qu'elle verse, 8 %
+    en 2026 et 2027.
   argent: >-
     Les cotisations des fonctionnaires et de leurs employeurs, relevées à
     plusieurs reprises ; déficitaire, la caisse a reçu des mesures d'urgence
@@ -1008,7 +986,8 @@ caisse:
     {cotisants} cotisants pour {retraites} pensionnés en {annee} :
     {cotisants_par_retraite} pour un, quand ils étaient huit pour un en 1986.
   simulateur: >-
-    Les règles d'entre 1954 et 2003 et la réforme de 2003 sont supposées.
-    L'indemnité de résidence, les bonifications locales et la pension minimale
-    manquent.
+    Les règles d'entre 1954 et 2003 et la réforme de 2003 sont supposées. Le
+    calcul vaut pour qui réside sur place, indemnité de résidence comprise.
+    Les bonifications locales manquent, et le minimum des pensions prises
+    avant juillet 2003.
   chiffres: {suivi: caisse}

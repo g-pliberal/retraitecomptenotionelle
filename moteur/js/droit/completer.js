@@ -22,7 +22,8 @@ import { formatFixe, formatG, formatPourcentage } from "../format.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import {
   MAJORATION_ENFANTS, dateDEffet, derniereAnnee, etapeAu, ligneCotisee, majorationDuConjoint,
-  majorationDuRegime, partsDeLaMajoration, periodeDeLiquidation,
+  majorationDuRegime, minorationServie, minoreSesPensions, partsDeLaMajoration,
+  periodeDeLiquidation,
 } from "./commun.js";
 import { pointsGratuits } from "./acquerir.js";
 import { dernieresAnnees, titreDeLaCciParis, trimestresAvpf } from "./compter.js";
@@ -43,6 +44,7 @@ export const FICHES = {
   minimum_pension_sncf: "minimum_pension_sncf",
   minimum_pension_ieg: "minimum_pension_ieg",
   minimum_de_mayotte: "mayotte_pension_de_base",
+  minimum_de_pension_clr: "clr_nouvelle_caledonie_minimum_de_pension",
   surcote_parentale: "surcote_parentale",
   majoration_enfants: "majoration_dix_pour_cent",
   pension_majoree_reference: "pension_majoree_reference",
@@ -50,6 +52,23 @@ export const FICHES = {
   majoration_conjoint_a_charge: "majoration_conjoint_a_charge",
   majoration_retraite_proportionnelle: "majoration_retraite_proportionnelle",
 };
+
+/**
+ * Les minimums de pension que des caisses fixent elles-mêmes (`minimaDesCaisses`) : leur nom dans
+ * la formule, et l'avantage que l'étape déclare.
+ */
+const MINIMUMS_DES_CAISSES = Object.freeze([{
+  code: "minimum_de_mayotte",
+  nom: "minimum de Mayotte",
+  libelle: "Minimum de pension de Mayotte",
+  detail: "article 15 du décret n° 2003-589, aux conditions du taux plein",
+}, {
+  code: "minimum_de_pension_clr",
+  nom: "minimum de pension",
+  libelle: "Minimum de pension des fonctionnaires de Nouvelle-Calédonie",
+  detail: "code des pensions de retraite des fonctionnaires de Nouvelle-Calédonie, "
+    + "Lp. 232-3 et Lp. 232-7",
+}]);
 
 /** Le régime de la retraite complémentaire des non-salariés agricoles. */
 export const RCO = "msa_rco";
@@ -2019,37 +2038,33 @@ function completerAvecLeMinimum(reduits, { mesure = false, planchers = true }, m
     }
   }
 
-  const deMayotte = liquidees.minimaDeMayotte ?? [];
-  if (avantagesNonContributifs && deMayotte.length > 0) {
-    // LE MINIMUM DE MAYOTTE (décret n° 2003-589, article 15) : la pension de
-    // vieillesse « ne peut être inférieure » au minimum, qui la remplace ; la
-    // majoration pour enfants vient après. Voir `minimumDeMayotte`.
-    let releveMayotte = 0.0;
-    for (const eligible of deMayotte) {
-      const pension = pensions[eligible.indice];
-      const { montant: minimum, fiabilite, detail } = eligible.minimum;
-      if (pension.montant < minimum) {
-        const complement = minimum - pension.montant;
-        releveMayotte += complement;
-        fiabiliteGlobale = Math.min(fiabiliteGlobale, fiabilite);
-        pensions[eligible.indice] = {
-          ...pension,
-          montant: minimum,
-          hors_ecretement: 0.0,
-          detail: `${pension.detail} = ${formatFixe(pension.montant, 2, true)} €, porté au `
-            + `minimum de Mayotte par + ${formatFixe(complement, 2, true)} € (${detail} = `
-            + `${formatFixe(minimum, 2, true)} €)`,
-        };
-      }
+  const desCaisses = avantagesNonContributifs ? liquidees.minimaDesCaisses ?? [] : [];
+  for (const { indice, code, minimum } of desCaisses) {
+    // LES MINIMUMS DE MAYOTTE (décret n° 2003-589, article 15) ET DE LA CAISSE CALÉDONIENNE
+    // (décret n° 54-48, article 13, II ; Lp. 232-3) : la pension « ne peut être inférieure »
+    // au minimum, qui la remplace ; la majoration pour enfants vient après. Voir
+    // `minimumDeMayotte` et `minimumDePensionClr`.
+    const pension = { ...pensions[indice] };
+    pensions[indice] = pension;
+    if (minoreSesPensions(pension.regime)) {
+      // Ce que la caisse en retient ne la porte jamais sous lui : « en aucun cas, le montant de
+      // la pension, minorée [...] ne peut être inférieur aux minima prévus à l'article
+      // Lp. 232-3 » (Lp. 232-6), à cette échéance comme aux suivantes.
+      const effet = dateDEffet(carriere);
+      const entiere = pension.montant / (1.0 - minorationServie(moteur, pension, effet, effet));
+      pension.minoration_au_plus = Math.max(0.0, 1.0 - minimum.montant / entiere);
     }
-    if (releveMayotte > 0) {
-      total += releveMayotte;
-      avantages.push({
-        code: "minimum_de_mayotte",
-        libelle: "Minimum de pension de Mayotte",
-        montant: releveMayotte,
-        detail: "article 15 du décret n° 2003-589, aux conditions du taux plein",
-      });
+    const complement = minimum.montant - pension.montant;
+    if (complement > 0) {
+      const { nom, libelle, detail } = MINIMUMS_DES_CAISSES.find((leur) => leur.code === code);
+      fiabiliteGlobale = Math.min(fiabiliteGlobale, minimum.fiabilite);
+      pension.detail += ` = ${formatFixe(pension.montant, 2, true)} €, porté au ${nom} `
+        + `par + ${formatFixe(complement, 2, true)} € (${minimum.detail} = `
+        + `${formatFixe(minimum.montant, 2, true)} €)`;
+      pension.montant = minimum.montant;
+      pension.hors_ecretement = 0.0;
+      total += complement;
+      avantages.push({ code, libelle, montant: complement, detail });
     }
   }
 

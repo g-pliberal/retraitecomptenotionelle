@@ -2089,7 +2089,7 @@ CHAMPS_SANS_OBJET = {
         "avant_les_planchers", "liquidee_a_nouveau", "navigants", "paliers",
         "bonification_au_plafond", "majoration_des_conjoints", "minimum_ieg",
         "annees_du_minimum", "minimum_a_l_effet", "points_de_la_grille",
-        "abattement_des_points"}),
+        "abattement_des_points", "minoration_au_plus"}),
     "AvantageApplique": frozenset({"par_regime", "par_regime_sans_anticipation", "a_charge",
                                    "a_venir", "lue_au"}),
     "Revalorisee": frozenset({"majoration_commencee"}),

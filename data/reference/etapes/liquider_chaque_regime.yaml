@@ -46,6 +46,7 @@ objets:
       supplement: {porte: "le supplément de pension qu'une prime soumise à retenue ouvre, que l'étape suivante ajoute après le minimum garanti et les majorations", type: objet, objet: supplement, defaut: null}
       minimum_de_pension: {porte: "ce que le minimum de pension de la SNCF lit de ce régime, quand la version de la date d'effet en sert un", type: objet, objet: minimum_de_pension, defaut: null}
       minimum_de_mayotte: {porte: "le minimum de pension des salariés de Mayotte que la pension au taux plein ouvre, que l'étape suivante lui oppose", type: objet, objet: minimum_de_mayotte, defaut: null}
+      minimum_de_pension_clr: {porte: "le minimum de pension de la caisse locale de retraites de Nouvelle-Calédonie, que l'étape suivante lui oppose", type: objet, objet: minimum_de_pension_clr, defaut: null}
       allocation_viagere: {porte: "la pension est-elle l'allocation viagère du CESE, moins de cinq années de mandat, que l'article 18 de son règlement ne majore pas pour enfants", type: booleen, defaut: false}
 
   minimum:
@@ -77,6 +78,11 @@ objets:
   minimum_de_mayotte:
     champs:
       montant: {porte: "le minimum, en euros par an à la date d'effet, au prorata ou par paliers de la durée (décret n° 2003-589, article 15)", type: nombre, obligatoire: true}
+      detail: {porte: "la formule, telle que la page l'écrit", type: texte, obligatoire: true}
+
+  minimum_de_pension_clr:
+    champs:
+      montant: {porte: "le minimum, en euros par an à la date d'effet, entier ou par annuité liquidée, indemnité de résidence comprise (décret n° 54-48, article 13, II ; Lp. 232-3)", type: nombre, obligatoire: true}
       detail: {porte: "la formule, telle que la page l'écrit", type: texte, obligatoire: true}
 
   minimum_de_pension:

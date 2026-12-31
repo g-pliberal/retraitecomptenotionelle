@@ -1461,7 +1461,7 @@ export class MinimumGaranti {
     // dérogation pour le minimum garanti, jusqu'en 2003.
     this._indice100 = contenu.indice_100 ?? [];
     this._indice100DuMinimum = contenu.indice_100_du_minimum ?? [];
-    // Le point à chaque relèvement, de 1976 à 2003 : [année, mois, jour, euros par an, plus
+    // Le point à chaque relèvement, depuis 1976 : [année, mois, jour, euros par an, plus
     // haut indice qu'il paie ou null, fiabilité].
     this._pointReleves = contenu.point_releves ?? [];
   }
@@ -1533,15 +1533,23 @@ export class MinimumGaranti {
   }
 
   /**
-   * Le traitement annuel d'un point pour cet indice majoré au premier jour de `mois`, de
-   * 1976 à 2003, et sa fiabilité, ou `null`. En 1994, l'article 3 du décret n° 85-1148 en
-   * fixe un plus haut jusqu'à l'indice majoré 275.
+   * Le traitement annuel d'un point pour cet indice majoré au premier jour de `mois`, et sa
+   * fiabilité, ou `null` avant 1976. En 1994, l'article 3 du décret n° 85-1148 en fixe un
+   * plus haut jusqu'à l'indice majoré 275.
    */
   _pointAuPremier(annee, mois, indice) {
     const ouvert = ([a, m, j, , maximum]) => (a < annee || (a === annee
       && (m < mois || (m === mois && j <= 1)))) && (maximum === null || indice <= maximum);
     const applicable = this._pointReleves.findLast(ouvert);
     return applicable === undefined ? null : [applicable[3], applicable[5]];
+  }
+
+  /**
+   * Le point au premier jour de `mois`, en 1994 celui des indices au-dessus de 275, et sa
+   * fiabilité : daté depuis 1976, celui du 1er janvier avant, `null` avant 1960.
+   */
+  pointDuMois(annee, mois) {
+    return this._pointAuPremier(annee, mois, Infinity) ?? this._pointIndice(annee);
   }
 
   /** L'année où commence la série du point. */

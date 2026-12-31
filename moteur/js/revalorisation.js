@@ -26,7 +26,7 @@ import {
 import {
   MAJORATION_ENFANTS, dateDEffet, derniereAnnee, majorationDuConjoint, minorationServie,
   minoreSesPensions, partsCommencees, partsDeLaMajoration, partsDesEnfantsDuDepart, partsReunies,
-  passageDeMinoration,
+  passageDeMinoration, pointLocal,
 } from "./droit/commun.js";
 import * as liquider from "./droit/liquider.js";
 import { pensionsALEcretement, pensionsEtrangeresServies } from "./droit/etranger.js";
@@ -58,6 +58,7 @@ export const REGLE_POINT = "point";
 export const REGLE_GENERALE = "regime_general";
 export const REGLE_FONCTION_PUBLIQUE = "fonction_publique";
 export const REGLE_REGIME_SPECIAL = "regime_special";
+export const REGLE_POINT_CALEDONIEN = "point_caledonien";
 export const REGLE_PAR_DEFAUT = "par_defaut";
 
 /** La caisse des chemins de fer secondaires, qui revalorise ses pensions par ses arrêtés. */
@@ -403,7 +404,7 @@ export class PensionServie {
   minorations(pension, depart, jusqua) {
     const effet = pension.date_effet ?? depart;
     return [depart, jusqua].map((echeance) => minorationServie(
-      this.actuel, pension.regime, plusGrande(echeance, effet), effet));
+      this.actuel, pension, plusGrande(echeance, effet), effet));
   }
 
   /** La seule revalorisation d'une pension de régime, de `depart` à `jusqua`. */
@@ -469,6 +470,13 @@ export class PensionServie {
       : null;
     if (propre !== null) {
       return propre;
+    }
+    // LE POINT D'INDICE CALÉDONIEN, que suivent les pensions de sa caisse comme les traitements.
+    const [auDepart, aLEcheance] = [depart, jusqua]
+      .map((jour) => pointLocal(this.actuel, code, jour));
+    if (auDepart !== null) {
+      return [aLEcheance[0] / auDepart[0], REGLE_POINT_CALEDONIEN,
+        Math.min(auDepart[1], aLEcheance[1])];
     }
     // Ce que le montant du départ contient déjà ne s'y ajoute plus : la hausse du jour même est
     // dans les salaires que ce jour a revalorisés (`departDesRevalorisations`).

@@ -1,0 +1,191 @@
+schema_version: 1
+id: clr_nouvelle_caledonie_revalorisation_des_pensions
+intitule: >-
+  Les pensions de la caisse locale de retraites de Nouvelle-Calédonie suivent le point
+  d'indice des fonctionnaires calédoniens en activité : le même que celui de l'État
+  jusqu'en juin 2022, il n'a gagné depuis que 1 %, en juillet 2023, quand celui de l'État
+  gagnait 3,5 % en juillet 2022 et 1,5 % en juillet 2023.
+domaine: revalorisation
+regimes: [fonctionnaires_pacifique]
+etape: faire_vivre
+face: droit
+etat: approchee
+lit:
+- la pension servie et sa date d'effet
+- l'échéance de la pension
+- la valeur du point d'indice de la Nouvelle-Calédonie
+ecrit:
+- la pension servie à l'échéance, au point de ce jour
+- le dernier traitement, mené du point moyen de son année à celui de la date d'effet
+- le point auquel se compte le minimum de pension de la caisse
+dates_qui_decident:
+- pension.echeance
+# La page de la caisse n'a été lue que par les extraits d'un moteur de recherche, le 31
+# décembre 2026 : clr.nc ne répondait pas, et Juridoc non plus, où se lit l'article du code
+# des pensions qui le dit (sources.a_relire). Les valeurs du point ne viennent pas de ces
+# extraits, sauf la dernière, que les deux donnent : elles sont relevées dans le simulateur
+# de salaire de la direction des ressources humaines de la fonction publique de
+# Nouvelle-Calédonie, mois par mois.
+versions:
+- id: point_de_l_etat
+  statut: supposee
+  vise: pensions_servies
+  hypothese: >-
+    avant 2010, le point de la Nouvelle-Calédonie est celui de l'État : les valeurs relevées
+    de janvier 2010 à juin 2022 sont les siennes, au dix-millième d'euro et au même jour, et le
+    minimum de pension du Journal officiel calédonien du 4 octobre 2006, 159 871 F par mois,
+    connu par un extrait de moteur de recherche, se refait au franc près au point de l'État de
+    juillet 2005 (fiche clr_nouvelle_caledonie_minimum_de_pension) ; avant 1960, où commence la
+    série du point, le salaire moyen, comme pour les pensions de l'État
+  fiabilite: moyenne
+  textes:
+  - reference: >-
+      Caisse locale de retraites de Nouvelle-Calédonie, « Les retraites versées aux
+      fonctionnaires retraités », clr.nc, lue par les extraits d'un moteur de recherche
+    article: les pensions et le point d'indice
+    citation: >-
+      « Toutes les revalorisations appliquées à ce point d'indice concernent aussi bien le
+      traitement des actifs que les pensions servies par la caisse locale de retraites. »
+    lu_le: 2026-12-31
+  bornes:
+    pension.echeance: [null, 2010-01-01]
+  contenu:
+    droit: >-
+      la pension suit le point d'indice des fonctionnaires en activité, ici celui de l'État, à
+      chacun de ses relèvements depuis 1976 (décret n° 85-1148, article 3), chaque 1er janvier
+      avant
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : la page de la caisse, les rapports de la chambre territoriale des
+    comptes de 2011, 2022 et 2023, les communiqués du gouvernement de juillet 2023 ; aucun ne
+    suit une pension d'une année à l'autre
+- id: point_caledonien
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - reference: >-
+      Caisse locale de retraites de Nouvelle-Calédonie, « Les retraites versées aux
+      fonctionnaires retraités », clr.nc, lue par les extraits d'un moteur de recherche
+    article: les pensions et le point d'indice
+    citation: >-
+      « Les pensions sont calculées à l'aide du point d'indice des fonctionnaires en activité » ;
+      « Toutes les revalorisations appliquées à ce point d'indice concernent aussi bien le
+      traitement des actifs que les pensions servies par la caisse locale de retraites. »
+    lu_le: 2026-12-31
+  - reference: >-
+      Caisse locale de retraites de Nouvelle-Calédonie, « Les agents en position d'activité :
+      les cotisations ordinaires », clr.nc, lue par les extraits d'un moteur de recherche
+    article: l'assiette des cotisations
+    citation: « Valeur annuelle du point au 1er Juillet 2023 = 56,7946 euro »
+    lu_le: 2026-12-31
+  - reference: >-
+      Gouvernement de la Nouvelle-Calédonie, « Un accord avec l'intersyndicale de la fonction
+      publique signé », gouv.nc, 6 juillet 2023, que l'arrêté n° 2023-1725/GNC du 12 juillet
+      2023 (JONC du 18 juillet 2023, p. 14639) met en œuvre
+    article: la valeur du point
+    citation: « 1 % à compter du 1er juillet 2023 »
+    publie_le: 2023-07-06
+    lu_le: 2026-12-31
+  bornes:
+    pension.echeance: [2010-01-01, null]
+  contenu:
+    droit: >-
+      la pension suit le point d'indice des fonctionnaires en activité, en euros par point et
+      par an : 55,2871 en janvier 2010, 55,5635 dès juillet 2010, 55,8969 dès juillet 2016,
+      56,2323 dès février 2017, 56,7946 dès juillet 2023, encore en décembre 2026
+    parametres:
+      valeurs_du_point: {"2010-01-01": 55.2871, "2010-07-01": 55.5635, "2016-07-01": 55.8969,
+        "2017-02-01": 56.2323, "2023-07-01": 56.7946}
+      relevees_jusqu_en: 2026
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : la page de la caisse, les rapports de la chambre territoriale des
+    comptes de 2011, 2022 et 2023, les communiqués du gouvernement de juillet 2023 ; aucun ne
+    suit une pension d'une année à l'autre
+approximations:
+- version: [point_de_l_etat]
+  ecart: >-
+    Le point d'une année d'avant 1976 est celui du 1er janvier : une pension prise après une
+    hausse de cette année-là la reçoit une seconde fois.
+  effet: au plus la hausse d'une année, 30 % en 1961, pour un départ d'avant 1976
+- version: [point_caledonien]
+  ecart: >-
+    Aucune valeur n'est connue après décembre 2026 : le point y suit les prix, chaque 1er
+    janvier ceux de l'année écoulée, comme le modèle projette les autres pensions. Il ne les a
+    pas suivis depuis 2010 : 2,7 % en seize ans.
+  effet: >-
+    la pension d'un départ à venir et celle des années à venir ; un point gelé leur retirerait
+    ce que les prix prennent chaque année
+- version: [point_de_l_etat, point_caledonien]
+  ecart: >-
+    L'indemnité de résidence est supposée constante, 73 % du principal. La chambre
+    territoriale des comptes la dit à 75 % jusqu'à la délibération n° 378 du 11 juin 2003.
+  effet: 1,2 % de trop, au plus, depuis juillet 2003 sur une pension prise avant
+sources:
+  lu_le: 2026-12-31
+  prochaine_relecture: 2027-01-15
+  a_relire:
+  - >-
+    L'article du code des pensions de retraite des fonctionnaires qui attache la pension au
+    point, à lire sur Juridoc, qui ne répondait pas le 31 décembre 2026 ; et la page de la
+    caisse, qui n'a pas été ouverte elle-même.
+  - >-
+    Un arrêté du gouvernement a-t-il relevé la valeur du point pour 2027 ? À relire au JONC
+    dès janvier 2027.
+  lectures:
+  - type: autre
+    reference: >-
+      Direction des ressources humaines de la fonction publique de Nouvelle-Calédonie,
+      simulateur de salaire, interrogé le 31 décembre 2026 à l'indice 821 : le traitement
+      annuel de chaque mois, en euros, divisé par l'indice, en janvier et juillet 2010, janvier
+      2011, juin et juillet 2016, janvier, février et juin 2017, juillet 2022, juin et juillet
+      2023, décembre 2024, 2025 et 2026
+    date: 2026-12-31
+    url: https://drhfpnc.gouv.nc/remuneration/simulation-de-salaire
+  - type: autre
+    reference: >-
+      Caisse locale de retraites, « Les agents en position d'activité : les cotisations
+      ordinaires » : la valeur du point au 1er juillet 2023, celle du simulateur
+    date: 2026-12-31
+    url: https://www.clr.nc/actifs-vos-cotisations/72-les-agents-en-position-d-activite-les-cotisations-ordinaires
+  - type: autre
+    reference: >-
+      Caisse locale de retraites, « Les retraites versées aux fonctionnaires retraités »
+    date: 2026-12-31
+    url: https://www.clr.nc/retraites-votre-retraite/77-les-retraites-versees-aux-fonctionnaires-retraites
+  - type: autre
+    reference: >-
+      Chambre territoriale des comptes de la Nouvelle-Calédonie, rapport d'observations
+      définitives sur la caisse locale de retraites : l'indemnité temporaire de résidence, 75 %
+      à la création du régime, 73 % depuis la délibération n° 378 du 11 juin 2003
+    date: 2022-04-01
+    url: https://www.ccomptes.fr/sites/default/files/2022-04/ROD-NC---CLR--format-revu.pdf
+code:
+  moteur: >-
+    pointLocal donne la valeur d'un jour, que lisent la revalorisation de la pension servie, le
+    dernier traitement, porté à la date d'effet, et le minimum de pension ; pointLocalMoyen,
+    celle d'une année, à laquelle ce traitement a été touché
+  javascript: >-
+    moteur/js/droit/commun.js : pointLocal, pointLocalMoyen ; moteur/js/revalorisation.js :
+    PensionServie.revalorisation, REGLE_POINT_CALEDONIEN ; moteur/js/droit/liquider.js :
+    salaireDeReference
+  parametres: >-
+    contenu.parametres de chaque version : valeurs_du_point, relevees_jusqu_en ;
+    legislation/point_indice_releves.csv : date_effet, valeur ;
+    legislation/point_indice_fonction_publique.csv : annee, valeur
+  tests: >-
+    tests/js/revalorisation-clr.test.js, la pension que rend le moteur chaque année, que
+    tests/test_minoration_clr.py lance ; tests/test_fonction_publique_etat.py, chaque valeur du
+    point de l'État dans sa rédaction ; tests/test_web_revues.py, ce que la page en dit
+historique:
+- >-
+  2026-12-31 — écrite avec le minimum de pension : le modèle revalorisait ces pensions comme
+  celles du régime général, « faute de série propre à ce régime ». Né en janvier 1958, au
+  salaire moyen, parti en janvier 2018 à 60 ans : 2 482,34 € bruts par mois en 2026 au lieu de
+  2 872,59, la pension n'ayant gagné que 1 % depuis 2018, quand le régime général en gagnait 16,
+  et son traitement de 2017 ne comptant plus deux fois la hausse de février 2017.
+effet: >-
+  Toutes les pensions de la caisse, d'autant plus que le départ est ancien : en 2026, 13 % de
+  moins que la série du régime général pour un départ de janvier 2018. Un traitement porté à
+  une date d'effet plus tardive n'a plus les hausses de l'État de 2022 et 2023 : 3,9 % de moins
+  pour qui a quitté le service avant juillet 2022 et prend sa pension depuis 2024.

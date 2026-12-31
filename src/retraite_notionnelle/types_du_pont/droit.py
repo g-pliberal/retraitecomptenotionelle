@@ -145,6 +145,11 @@ class PensionRegime:
     #: réversion relève (règlements de la CARMF de 2026, articles 16 et 6).
     #: ``None`` : aucun.
     abattement_des_points: float | None = None
+    #: La part, de 0 à 1, que la caisse de Nouvelle-Calédonie peut retenir de
+    #: cette pension sans la porter sous son minimum (Lp. 232-6), que chaque
+    #: échéance lit (``commun.minorationServie``). ``None`` : une autre pension,
+    #: ou un calcul sans ce minimum.
+    minoration_au_plus: float | None = None
 
 
 @dataclass(frozen=True)

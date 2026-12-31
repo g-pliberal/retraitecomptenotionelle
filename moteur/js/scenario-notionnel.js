@@ -550,18 +550,21 @@ export class ScenarioNotionnel {
     const sansPenalite = neutralisations.has("decote_surcote");
     const droits = liquider(sansPenalite);
     const duDroit = sansPenalite && carriereTronquee.age_liquidation >= AGE_DES_SURCOTES
-      ? new Map(liquider(false).pensions_par_regime.map(({ regime, montant }) => [regime, montant]))
+      ? new Map(liquider(false).pensions_par_regime.map((sienne) => [sienne.regime, sienne]))
       : new Map();
     const fictif = dateDEffet(carriereTronquee);
     const effet = dateDEffet(carriere);
     let pension = droits.pension_annuelle;
-    for (const { regime, montant } of droits.pensions_par_regime) {
+    for (const auTauxPlein of droits.pensions_par_regime) {
+      const { regime, montant } = auTauxPlein;
       if (dejaServis.has(regime)) {
         pension -= montant;
       } else if (!this._isole(regime)) {
-        pension += Math.max(montant, duDroit.get(regime) ?? 0.0) * passageDeMinoration(
-          minorationServie(moteur, regime, fictif, fictif),
-          minorationServie(moteur, regime, SANS_DATE_D_EFFET, effet)) - montant;
+        const sienne = duDroit.get(regime);
+        const retenue = sienne?.montant > montant ? sienne : auTauxPlein;
+        pension += retenue.montant * passageDeMinoration(
+          minorationServie(moteur, retenue, fictif, fictif),
+          minorationServie(moteur, retenue, SANS_DATE_D_EFFET, effet)) - montant;
       }
     }
     return pension;

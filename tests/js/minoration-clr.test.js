@@ -219,10 +219,11 @@ test("les droits acquis à la bascule portent le taux durable, non les 9 puis 8 
 
 test("demandée après les autres, elle suit les taux depuis sa propre date", () => {
   // Fonctionnaire de vingt à quarante-deux ans, puis salarié : parti du privé en janvier 2027,
-  // sous les 8 %, il ne demande la pension de la caisse qu'en janvier 2029, à 6 %.
+  // sous les 8 %, il ne demande la pension de la caisse qu'en janvier 2029, à 6 %. Au double
+  // du salaire moyen, elle reste au-dessus du minimum de la caisse.
   const carriere = Carriere.depuisParcours({
     annee_naissance: 1963, mois_naissance: 1, jour_naissance: 1, sexe: "H",
-    metiers: [{ affiliation: "fonctionnaire_pacifique", age_debut: 20, niveau_salaire: 1.0 },
+    metiers: [{ affiliation: "fonctionnaire_pacifique", age_debut: 20, niveau_salaire: 2.0 },
       { affiliation: "salarie_prive_non_cadre", age_debut: 42, niveau_salaire: 1.0 }],
     age_liquidation: 64, demandes_de_pension: { [REGIME]: 66 }, macro: simulateur.macro,
   });
@@ -292,7 +293,7 @@ test("le prochain taux déjà voté se dit avec son jour", () => {
     [REGIME, "2014-12-31", "2005-01-01", ["2015-03-01", 0.033]],
     ["regime_general", "2026-12-31", "2018-01-01", null],
   ]) {
-    assert.deepEqual(minorationSuivante(moteur, regime, echeance, effet), attendu,
+    assert.deepEqual(minorationSuivante(moteur, { regime }, echeance, effet), attendu,
       `${regime}, ${echeance}`);
   }
 });
