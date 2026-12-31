@@ -5281,12 +5281,12 @@ def test_au_conjoint_du_militaire_mort_en_activite_aussi(
 @pytest.mark.parametrize("depart", ["50", "62"], ids=["parti", "avant_son_depart"])
 @pytest.mark.parametrize("mariage, motif", [("2014-08", "servie"), ("2015-06", "mariage")])
 def test_l_invalide_marie_avant_sa_radiation(saisies, mariage, motif, depart):
-    """Le même b : radié des cadres pour invalidité en janvier 2015, mort en mai 2016, l'agent
-    laisse la moitié de sa pension à qui il avait épousé cinq mois avant sa radiation, et rien à
-    qui il a épousé après elle, sans enfant ni quatre ans de mariage ; que son départ saisi,
-    celui de ses autres régimes, soit la radiation ou bien plus tard."""
+    """Le même b : né le 15 janvier 1965, radié des cadres pour invalidité en janvier 2015, mort en
+    mai 2016, l'agent laisse la moitié de sa pension à qui il avait épousé cinq mois avant sa
+    radiation, et rien à qui il a épousé après elle, sans enfant ni quatre ans de mariage ; que son
+    départ saisi, celui de ses autres régimes, suive la radiation ou vienne bien plus tard."""
     lignes = saisies.simuler({
-        "naissance": "1965", "statut": "fonctionnaire_etat", "liquidation": depart,
+        "naissance": "1965-01-15", "statut": "fonctionnaire_etat", "liquidation": depart,
         "conjoint": "1967", "radiation_invalidite": "2015-01", "taux_invalidite": "50",
         "metier2_debut": "2015-01", "metier2_statut": "sans_activite", "mariage": mariage,
         "deces": "2016-05"}).dictionnaire()["reversion"]["regimes"]
