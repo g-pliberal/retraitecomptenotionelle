@@ -61,7 +61,10 @@ pensions nouvelles et de la présentation ; la TVA comptée une fois ; 810 et
   modèle : 91, 65, 42 et 20 Md€ de dépenses en plus de 2026 à 2029, 218 en
   tout, 143 si la garantie vieillesse recule d'autant.
 - *Leur revalorisation sur les salaires, caisse par caisse* (142, 153) : le
-  modèle les tient toutes sur les prix.
+  modèle les tient toutes sur les prix. Le réglage qui le dit,
+  `revalorisation_stock`, sert aussi aux scénarios 3 et 5 : en changer le défaut
+  y déplacerait 546 carrières témoins sur 1 057. Il en faut un à la proposition
+  seule (décision 150).
 - *Le fonds de 1 %* (147), et *l'assurance vieillesse des parents au foyer*
   (57).
 - *L'Agirc-Arrco laissée à ses règles jusqu'en 2030* (43) : le modèle fait
@@ -89,8 +92,9 @@ même. Ce qui était faux ou dépassé :
   et non à leur début.
 - *15, 19, 20, 23* : 18 % dès le premier jour pour le salarié du privé (111,
   139), et non 25,83 % d'abord.
-- *16* : 60 Md€ par an si l'on ne touche pas aux pensions actuelles, et non 108
-  (`scripts/proposition_prospective.py`, − 2,00 points).
+- *16* : environ 60 Md€ par an si l'on ne touche pas aux pensions actuelles, et
+  non 108 (`scripts/proposition_prospective.py` : − 2,00 points, puis − 2,11 une
+  fois le compte corrigé par l'action 199).
 - *17* : une baisse d'un quart rattrapée la 28ᵉ année et non la 22ᵉ, avec les
   séries du modèle (`cor_productivite_haute`) ; 8ᵉ et 13ᵉ années confirmées
   pour 10 % et 15 %. Au scénario central, 10ᵉ, 18ᵉ et 52ᵉ.
@@ -121,8 +125,8 @@ central pour les parts de PIB, et ses notes le disent.
 | 7 | Ne retirer que les droits non contributifs des choix de vie | choix |  |
 | 8 | Pas de critère de pénibilité | fait | Fraude constatée, pas mesurée comme massive : 18 % des contrats à deux risques incompatibles (Cour des comptes, mai 2026), et de la sous-déclaration. |
 | 9 | Des recettes hors du travail | fait | Contredit jusque vers 2040 : le nombre d'actifs monte de 30,1 M (2021) à 30,5 M (2040), puis baisse (Insee). Vrai par retraité. Les recettes hors du travail restent un choix. |
-| 10 | L'indexation sur la masse salariale | calcul | Donné au fil du compte notionnel. |
-| 11 | Quand l'âge de départ des actifs recule, les pensions des retraités baissent | calcul | « Le calcul est à revoir », disait la décision ; donné au fil du compte notionnel. |
+| 10 | L'indexation sur la masse salariale | calcul | Tient : c'est ce qu'un compte peut servir à taux de cotisation constant, et l'indice du COR (note `199/2026-12-31-le-compte-notionnel-verifie.md`). |
+| 11 | Quand l'âge de départ des actifs recule, les pensions des retraités baissent | calcul | Contredite par le calcul : des actifs qui partent plus tard sont plus nombreux à cotiser, la masse salariale monte, et les pensions servies avec elle. Partager l'effort demanderait une règle de plus, que 146 et 153 excluent (note `199/2026-12-31-le-compte-notionnel-verifie.md`). |
 | 12 | Les complémentaires ne vivent que de leurs cotisations | fait | Contredit par les décisions 47, 79 et 105, qui laissent la TVA à l'Agirc-Arrco. |
 | 13 | Mettre en avant que le compte notionnel garantit la retraite | fait | Contredit : un compte notionnel garantit une règle, pas un montant ; en Suède, les pensions ont baissé en 2010, 2011 et 2014. |
 | 14 | Le simulateur reste, réorienté | travail |  |
