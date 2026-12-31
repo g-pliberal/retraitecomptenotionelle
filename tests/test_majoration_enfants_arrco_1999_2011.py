@@ -66,12 +66,12 @@ def simulateur() -> Simulateur:
 
 def _calculer(simulateur, naissance: int, enfants: tuple[str, ...], statut: str,
               debut: float = 26, depart: float = 60, mois: int = 6):
-    """Une carrière d'un trait, de l'âge ``debut`` au départ, né en juin : la pension
+    """Une carrière d'un trait, de l'âge ``debut`` au départ, né le 15 juin : la pension
     prend effet au 1er juillet, après la revalorisation du 1er avril."""
     carriere = simulateur.carriere_simple(
-        annee_naissance=naissance, mois_naissance=mois, sexe="H", affiliation=statut,
-        age_debut=debut, age_liquidation=depart, nombre_enfants=len(enfants),
-        naissances_enfants=enfants)
+        annee_naissance=naissance, mois_naissance=mois, jour_naissance=15, sexe="H",
+        affiliation=statut, age_debut=debut, age_liquidation=depart,
+        nombre_enfants=len(enfants), naissances_enfants=enfants)
     return carriere, simulateur.scenario_actuel.calculer(carriere)
 
 
