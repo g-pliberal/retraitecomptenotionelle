@@ -163,13 +163,15 @@ def test_un_regime_que_le_simulateur_ne_calcule_pas_en_entier_dit_ce_qui_manque(
 
 def test_un_regime_calcule_en_entier_n_a_aucune_regle_a_lui_qui_manque():
     """Une règle d'un seul régime, que le dépôt a lue et ne calcule pas encore :
-    l'assiette minimale de la pension des électriciens et gaziers."""
+    ainsi du compte épargne-temps que le fonctionnaire verse à la RAFP. Aucun
+    nom n'est exigé : la règle qu'on nommait, le salaire minimal des
+    électriciens et gaziers, se calcule depuis le 31 décembre 2026."""
     siennes = set()
     for chemin in sorted((DONNEES / "reference" / "regles").glob("*.yaml")):
         regle = yaml.safe_load(chemin.read_text(encoding="utf-8"))
         if regle.get("etat") in ("pas_encore_modelisee", "manquante") and len(regle.get("regimes") or []) == 1:
             siennes.update(regle["regimes"])
-    assert "ieg" in siennes
+    assert siennes
     fiches = _fiches()
     assert not [code for code in siennes
                 if fiches[code]["inventaire"]["couverture"] == "modelise"]
