@@ -21,6 +21,7 @@ import {
   ClassesCotisation, ContributionsEmployeurPubliques, PartRetraiteSeuleEtat,
   CotisationsDesCultes, FichesDatees, SalairesForfaitaires, ValeursPoint,
 } from "./regimes.js";
+import { contributionsDUneLigne } from "./contributions-equilibre.js";
 import { Fiabilite } from "./serie.js";
 import { REGIME_DE_MAYOTTE } from "./macro.js";
 import { primesSoumises } from "./primes.js";
@@ -560,8 +561,44 @@ export class ConstructeurCompte {
     };
   }
 
-  /** Les cotisations d'UNE activité de l'année. */
+  /**
+   * Les cotisations d'UNE activité de l'année, et LES CONTRIBUTIONS
+   * D'ÉQUILIBRE de l'Agirc-Arrco, prélevées sur la même paie sans ouvrir de
+   * points. Un compte porte ce qui a été VERSÉ : elles y entrent comme la
+   * cotisation déplafonnée et le taux d'appel, qui n'ouvrent pas de droit non
+   * plus. Le compte de la proposition ne les reçoit pas : sa couche les retire
+   * (`contributions_equilibre`).
+   */
   _cotisationLigne(carriere, ligne, annee, regimeFusionne) {
+    const detail = this._cotisationDesRegimes(carriere, ligne, annee, regimeFusionne);
+    if (ligne === null || !this.parametres.contributions_equilibre
+        || this.parametres.source_cotisations === SourceCotisations.TAUX_UNIFORME) {
+      return detail;
+    }
+    const contributions = contributionsDUneLigne(this, carriere, ligne,
+      this.parametres.part_cotisation === PartCotisation.SALARIALE);
+    if (contributions.length === 0) {
+      return detail;
+    }
+    let { cotisation, part_employeur: partEmployeur } = detail;
+    const parRegime = new Map(detail.par_regime);
+    for (const [code, montant, patronale] of contributions) {
+      cotisation += montant;
+      partEmployeur += patronale;
+      parRegime.set(code, (parRegime.get(code) ?? 0.0) + montant);
+    }
+    return {
+      ...detail,
+      cotisation,
+      part_employeur: partEmployeur,
+      taux_effectif: detail.revenu ? cotisation / detail.revenu : 0.0,
+      nulle: cotisation <= 0,
+      par_regime: [...parRegime],
+    };
+  }
+
+  /** Ce que les régimes d'UNE activité de l'année prélèvent, contributions d'équilibre à part. */
+  _cotisationDesRegimes(carriere, ligne, annee, regimeFusionne) {
     // Une année non travaillée ne porte au compte que ce qu'un tiers a VERSÉ
     // pour elle : les cotisations que l'Unédic paie pendant un chômage
     // indemnisé, et, à la caisse des navigants, celles de l'employeur du malade.

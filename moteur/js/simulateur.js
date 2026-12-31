@@ -782,6 +782,20 @@ export class Simulateur {
   }
 
   /**
+   * Ce que la proposition sert à qui est parti avant la bascule, sur cette
+   * carrière : son compte, aux taux réels de bout en bout, sans régime unique,
+   * ni pilier, ni garantie. La page « Coût » le prête aux cohortes parties
+   * avant une génération de la grille qui part après.
+   */
+  propositionDAvant(carriere) {
+    const calcul = this.calculs.notionnel_liberal;
+    const scenario = this.scenarioDe(calcul);
+    return calcul.prospectif
+      ? scenario.prospectif(carriere, null, calcul.libelle, calcul.neutralisations)
+      : scenario.retroactif(carriere, null, calcul.libelle);
+  }
+
+  /**
    * La règle que les systèmes notionnels prêtent aux pensions servies — celle
    * de la page Coût —, de la première année de la répartition à l'année
    * courante.

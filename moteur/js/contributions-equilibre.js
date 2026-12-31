@@ -4,11 +4,12 @@
  * foi et dit le détail.
  *
  * L'ASF jusqu'au 31 mars 2001, l'AGFF jusqu'en 2018, la CET de l'Agirc de
- * 1997 à 2018, la CEG et la CET depuis 2019. Le compte notionnel ne les porte
- * pas (décision du 2 octobre 2026) ; les indicateurs de cycle de vie
- * (`cycle-de-vie.js`) les ajoutent à ce que la paie supporte pour la
- * retraite. Le paquet les porte telles que le Python les lit
- * (`contributions_equilibre`, `scripts/construire_donnees.py`).
+ * 1997 à 2018, la CEG et la CET depuis 2019. Le compte des scénarios
+ * théoriques les porte (`contributions_equilibre`, `compte.js`) ; celui de la
+ * proposition, non, et les indicateurs de cycle de vie (`cycle-de-vie.js`) les
+ * ajoutent alors à ce que la paie supporte pour la retraite. Le paquet les
+ * porte telles que le Python les lit (`contributions_equilibre`,
+ * `scripts/construire_donnees.py`).
  */
 
 import { partDuPlafond } from "./droit/acquerir.js";
@@ -116,37 +117,49 @@ function communs(codes, contribution) {
 }
 
 /**
+ * Les contributions d'équilibre que verse une ligne de `carriere`, en euros
+ * courants : `[régime, montant, part de l'employeur]`, un triplet par
+ * contribution, au régime de la ligne qui la prélève. Avec `salarie`, la seule
+ * part du salarié. `moteur` est le constructeur du compte : ses séries, son
+ * catalogue, ses affiliations et ses fiches datées.
+ */
+export function contributionsDUneLigne(moteur, carriere, ligne, salarie = false) {
+  const { macro } = moteur;
+  const lues = chargerContributionsEquilibre(macro.paquet);
+  if (lues.contributions.length === 0 || !ligne.cotise) return [];
+  const part = carriere.partRetenueLigne(ligne);
+  if (part <= 0 || ligne.fraction_annee <= 0) return [];
+  const trouvees = dues(lues, moteur, carriere, ligne);
+  if (trouvees === null) return [];
+  const [codes, contributions, cadre] = trouvees;
+  const annee = ligne.annee;
+  // Comme au compte : l'année du départ ne porte que les mois qui le
+  // précèdent, et le plafond se proratise sur les mêmes mois, et entre les
+  // employeurs qui se le partagent (`partDuPlafond`).
+  const assiette = ligne.revenu * Math.min(1.0, part / ligne.fraction_annee);
+  const plafond = macro.plafond_securite_sociale.valeur(annee) * part;
+  return contributions.map((contribution) => {
+    const siens = communs(codes, contribution);
+    const [code] = siens;
+    const f = forfait(moteur.catalogue, siens, annee, macro, part);
+    const plafonnee = plafond * partDuPlafond(moteur, carriere, code, ligne);
+    const verse = (salariale) => montantDeLaContribution(
+      contribution, annee, f === null ? assiette : f, plafonnee, cadre, salariale);
+    const montant = verse(salarie);
+    return [code, montant, salarie ? 0.0 : montant - verse(true)];
+  }).filter(([, montant]) => montant > 0.0);
+}
+
+/**
  * Les contributions d'équilibre que verse `carriere`, année par année, en
  * euros courants, salariale et patronale réunies : `Map` année → montant.
  */
 export function contributionsDUneCarriere(simulateur, carriere) {
-  const lues = chargerContributionsEquilibre(simulateur.paquet);
   const sommes = new Map();
-  if (lues.contributions.length === 0) return sommes;
-  const macro = simulateur.macro;
   for (const ligne of carriere.lignes) {
-    if (!ligne.cotise) continue;
-    const part = carriere.partRetenueLigne(ligne);
-    if (part <= 0 || ligne.fraction_annee <= 0) continue;
-    const trouvees = dues(lues, simulateur, carriere, ligne);
-    if (trouvees === null) continue;
-    const [codes, contributions, cadre] = trouvees;
-    const annee = ligne.annee;
-    // Comme au compte : l'année du départ ne porte que les mois qui le
-    // précèdent, et le plafond se proratise sur les mêmes mois, et entre les
-    // employeurs qui se le partagent (`partDuPlafond`).
-    const assiette = ligne.revenu * Math.min(1.0, part / ligne.fraction_annee);
-    const plafond = macro.plafond_securite_sociale.valeur(annee) * part;
-    let montant = 0.0;
-    for (const contribution of contributions) {
-      const siens = communs(codes, contribution);
-      const [code] = siens;
-      const partage = partDuPlafond(simulateur.constructeur, carriere, code, ligne);
-      const f = forfait(simulateur.catalogue, siens, annee, macro, part);
-      montant += montantDeLaContribution(contribution, annee, f === null ? assiette : f,
-        plafond * partage, cadre);
-    }
-    if (montant > 0.0) sommes.set(annee, (sommes.get(annee) ?? 0.0) + montant);
+    const montant = contributionsDUneLigne(simulateur.constructeur, carriere, ligne)
+      .reduce((total, [, un]) => total + un, 0.0);
+    if (montant > 0.0) sommes.set(ligne.annee, (sommes.get(ligne.annee) ?? 0.0) + montant);
   }
   return sommes;
 }

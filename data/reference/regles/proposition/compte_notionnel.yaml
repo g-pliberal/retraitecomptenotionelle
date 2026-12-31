@@ -46,10 +46,13 @@ versions:
     régimes de l'année prélèvent, sur leurs assiettes et à leurs taux. Une année
     sans cotisation n'y ajoute rien, sauf ce qu'un tiers a versé pour elle : les
     cotisations complémentaires de l'Unédic pendant un chômage indemnisé. Ce qui
-    est porté au compte tient à trois paramètres, que les couches changent : la
+    est porté au compte tient à quatre paramètres, que les couches changent : la
     part de la cotisation (`part_cotisation` : salariale, ou salariale et
-    patronale), la source des taux (`source_cotisations`) et le taux commun
-    (`taux_cotisation_uniforme`). Le compte s'ouvre à l'entrée dans la vie
+    patronale), la source des taux (`source_cotisations`), le taux commun
+    (`taux_cotisation_uniforme`) et les contributions d'équilibre de
+    l'Agirc-Arrco (`contributions_equilibre`), prélevées sans ouvrir de points,
+    que les scénarios 2 à 5 reçoivent et que la proposition écarte. Le compte
+    s'ouvre à l'entrée dans la vie
     active, ou à l'origine de la répartition si elle est postérieure ; sous une
     transition, à la bascule. Les régimes provisionnés, le RAFP, n'y entrent
     pas : leur cotisation va au compartiment hors répartition, que les six
@@ -66,5 +69,5 @@ code:
   javascript:
     moteur/js/compte.js: [ConstructeurCompte, construire, cotisationAnnuelle, tauxUnifie]
     moteur/js/scenario-notionnel.js: [ScenarioNotionnel, retroactif]
-  parametres: [part_cotisation, source_cotisations, taux_cotisation_uniforme, contribution_etat, annee_debut_repartition, plafond_assiette_en_pass, statut_pivot_cotisations]
+  parametres: [part_cotisation, source_cotisations, taux_cotisation_uniforme, contributions_equilibre, contribution_etat, annee_debut_repartition, plafond_assiette_en_pass, statut_pivot_cotisations]
   tests: [tests/test_moteur.py, tests/test_simulateur.py]

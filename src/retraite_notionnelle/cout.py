@@ -2834,15 +2834,8 @@ def _pensionnes(simulateur: SimulateurDeDonnees, cas_types: tuple[CasType, ...],
         propre = _volet(simulee["liberal"], simulee["coefficient_liberal"])
         if simulee["depart_reporte"]:
             propre = _reporte(simulateur, propre, propositions, annee_euros)
-        # Ce que la proposition sert à une cohorte partie avant la bascule :
-        # la pension du scénario dont elle part, le 4, ou le 5 quand on la
-        # range parmi les réformes prospectives — ce que fait
-        # `scripts/proposition_prospective.py`. Lu à l'appel, comme la liste.
-        depart_avant = ("notionnel_prospectif_employeur"
-                        if "notionnel_liberal" in CLES_PROSPECTIVES
-                        else "notionnel_retroactif_employeur")
         autre = _autre_volet(simulateur, carriere, propre, macro, annee_euros, bascule,
-                             simulee["pensions"][depart_avant],
+                             simulee["proposition_d_avant"],
                              departs[(code, generation)], propositions, un["reporte"])
         droits[code, generation] = simulee
         cohortes = [droits.get((code, generation + i))
@@ -2883,16 +2876,12 @@ def _pensionnes(simulateur: SimulateurDeDonnees, cas_types: tuple[CasType, ...],
             validations=tuple(None if c is None else c["trimestres_valides"] for c in cohortes),
             conditions=tuple(None if c is None else c["conditions"] for c in cohortes),
             cotisations={
-                # Ce que le droit en vigueur prélève sur la carrière, année par
-                # année et sans bascule : le dénominateur du rapport de
-                # recettes. Il ne peut pas être le compte du scénario 4.
-                # Celui-là fusionne les régimes à la bascule et prélève ensuite
-                # le taux du statut pivot privé pour TOUT LE MONDE : c'est déjà
-                # une réforme, et la comparer au scénario 6 reviendrait à
-                # comparer deux réformes. Ce qu'il faut est ce que le DROIT EN
-                # VIGUEUR prélèverait, régime par régime, sur les mêmes
-                # carrières et jusqu'en 2070 — c'est-à-dire le même compte
-                # SANS régime fusionné.
+                # Ce que le droit en vigueur prélève sur la carrière, régime par
+                # régime, année par année et jusqu'en 2070 : le dénominateur du
+                # rapport de recettes. C'est le compte du scénario 4, à la
+                # contribution de l'État près : la recette compte son taux
+                # entier, le compte la seule part que la Cour des comptes
+                # rattache à la retraite de l'agent (``contribution_etat``).
                 TAUX_REELS: dict(simulee["prelevement"]),
                 # Les revenus d'activité aux âges du droit en vigueur ; ceux
                 # de la proposition sont dans ses volets.
@@ -3221,15 +3210,14 @@ def _autre_volet(simulateur: SimulateurDeDonnees, carriere, propre: VoletLiberal
     carrière, reportée à l'âge légal ; il n'existe que si l'âge légal reporte
     ce départ-là.
 
-    Celui d'AVANT est ``pension_d_avant``, la pension du scénario dont la
-    proposition part — le 4, ou le 5 pour sa variante prospective
-    (:func:`_avant_la_bascule`) : qui a liquidé avant la bascule n'a aucun
-    mois au taux unique ni de pilier, et seule la garantie sépare sa
-    proposition de ce scénario-là. La génération de la grille, partie après,
-    en a. Jusqu'au 28 septembre 2026, la cohorte partie avant les héritait
-    d'elle, report excepté : la dépense du scénario 6 s'écartait de celle du
-    scénario 4 dès 2024, et la marche du taux unique ne valait plus rien
-    l'année observée qu'à l'arrondi près.
+    Celui d'AVANT est ``pension_d_avant``, ce que le compte de la proposition
+    sert aux taux réels de bout en bout (``propositionDAvant``,
+    ``moteur/js/simulateur.js`` ; :func:`_avant_la_bascule`) : qui a liquidé
+    avant la bascule n'a aucun mois au taux unique ni de pilier. La génération
+    de la grille, partie après, en a. Jusqu'au 28 septembre 2026, la cohorte
+    partie avant les héritait d'elle, report excepté ; jusqu'au 31 décembre,
+    elle prenait la pension du scénario 4, dont le compte reçoit aussi les
+    contributions d'équilibre de l'Agirc-Arrco, que la proposition écarte.
 
     La proposition de l'autre côté est simulée avec la grille, sur la carrière
     que :func:`_propositions` a nommée pour ce couple. ``reporte`` dit si l'âge
@@ -3261,12 +3249,12 @@ def _avant_la_bascule(volet: VoletLiberal, pension: float) -> VoletLiberal:
     """Le volet d'une cohorte partie avant la bascule, tiré de celui de la
     génération de la grille, partie après.
 
-    Sa pension est ``pension``, celle du scénario dont la proposition part —
-    son compte est celui-là, au centime —, et ce que la garantie regarde est
-    cette pension seule : ni mois au taux unique, ni pilier, ni rente du
-    pilier. Le reste est celui de la grille : l'année de liquidation, que la
-    cohorte décale, l'ouverture de la garantie, et ce qu'elle cotise, que la
-    recette ne lit pas avant la bascule (:func:`_rapports_recettes`).
+    Sa pension est ``pension``, celle de son compte aux taux réels, et ce que
+    la garantie regarde est cette pension seule : ni mois au taux unique, ni
+    pilier, ni rente du pilier. Le reste est celui de la grille : l'année de
+    liquidation, que la cohorte décale, l'ouverture de la garantie, et ce
+    qu'elle cotise, que la recette ne lit pas avant la bascule
+    (:func:`_rapports_recettes`).
     """
     return replace(volet, pension=pension, ressources_garantie=pension, pilier={},
                    rente_pilier=(0.0, 0.0), rente_garantie=0.0)

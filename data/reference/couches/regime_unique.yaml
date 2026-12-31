@@ -7,3 +7,11 @@ nom: Un régime unique à compter de la bascule
 operations:
 - operation: ajouter
   vise: fusion_des_regimes
+- operation: changer_un_parametre
+  vise: compte_notionnel
+  parametre: contributions_equilibre
+  valeur: false
+  motif: >-
+    pour les années d'avant la bascule, le compte de la proposition ne reçoit pas
+    ce que l'Agirc-Arrco prélève sans ouvrir de points (décision du 2 octobre
+    2026, action 140) ; ensuite, il n'y a plus d'Agirc-Arrco

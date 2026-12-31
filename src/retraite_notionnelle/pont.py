@@ -752,6 +752,7 @@ def grille_du_cout(cas: list[dict], scenarios, parametres, paquet: bytes | None 
     resultats = {
         cle: {
             "pensions": _par_scenario(lu["pensions"]),
+            "proposition_d_avant": _flottant(lu["proposition_d_avant"]),
             "depart_reporte": lu["depart_reporte"],
             "liberal": _volet_du_cout(lu["liberal"]),
             "coefficient_liberal": _flottant(lu["coefficient_liberal"]),

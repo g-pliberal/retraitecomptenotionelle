@@ -259,12 +259,16 @@ export const PARAMETRES_DEFAUT = Object.freeze({
 
   // --- Cotisations ----------------------------------------------------------
   source_cotisations: SourceCotisations.TAUX_HISTORIQUES,
-  taux_cotisation_uniforme: 0.2574,
+  taux_cotisation_uniforme: 0.2789,
   // Il n'y a pas non plus de paramètre « le taux d'appel ouvre-t-il des
   // droits » : le compte porte ce qui a été PRÉLEVÉ, taux d'appel compris.
   //: Part de la cotisation portée au compte : celle de l'assuré seul, ou celle
   //: de l'assuré et de son employeur.
   part_cotisation: PartCotisation.SALARIALE,
+  //: Les contributions d'équilibre de l'Agirc-Arrco, prélevées sans ouvrir de
+  //: points, vont-elles au compte ? Oui : il porte ce qui a été PRÉLEVÉ. La
+  //: proposition les en retire (couche `taux_unique`).
+  contributions_equilibre: true,
   contribution_etat: ContributionEtat.RETRAITE_SEULE,
   statut_pivot_cotisations: "salarie_prive_non_cadre",
   //: Plafonnement de l'assiette notionnelle, en multiples du plafond annuel de

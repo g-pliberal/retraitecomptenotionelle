@@ -53,7 +53,8 @@ FICHES_DU_MOTEUR: dict[str, object] = {
 COMPTE = "compte_notionnel"
 TRANSITION = "valorisation_des_droits_acquis"
 #: Les paramètres du compte qu'une couche sait changer : ce qui l'alimente.
-PARAMETRES_DU_COMPTE = ("part_cotisation", "source_cotisations", "taux_cotisation_uniforme")
+PARAMETRES_DU_COMPTE = ("part_cotisation", "source_cotisations", "taux_cotisation_uniforme",
+                        "contributions_equilibre")
 #: Ce qu'une couche d'un seul calcul sait neutraliser, et la neutralisation du
 #: contexte de la liquidation qui l'applique (liste ``neutralisations``).
 NEUTRALISATIONS_DU_CALCUL: dict[tuple[str, str], str] = {

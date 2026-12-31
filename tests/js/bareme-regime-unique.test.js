@@ -41,13 +41,30 @@ const TROIS_TRANCHES = [[1.0, 0.25, 0.125], [8.0, 0.125, 0.0625], [null, 0.0625,
 const DEPLAFONNE = [[null, 0.25, 0.125]];
 const ANNEE = 2030;
 
+/** Le calcul d'un univers, la couche `regime_unique` empilée. */
+function fusionne(calcul) {
+  return {
+    ...calcul,
+    fusion: true,
+    modifications: { ...calcul.modifications, contributions_equilibre: false },
+  };
+}
+
+//: Le paquet de l'étude `scripts/solde_fusion.py` : les régimes y fusionnent à la
+//: bascule sous les scénarios 2 à 5 aussi. Livré, le paquet ne les fusionne qu'à la
+//: proposition, au taux uniforme, que le barème ne touche pas.
+const PAQUET_FUSIONNE = {
+  ...paquet,
+  univers: paquet.univers.map((u) => (u.calcul ? { ...u, calcul: fusionne(u.calcul) } : u)),
+};
 const simulateurs = new Map();
 
-/** Le simulateur sous le barème `bareme` ; `null`, celui du modèle. */
+/** Le simulateur de l'étude sous le barème `bareme` ; `null`, le taux du régime fusionné. */
 function sous(bareme) {
   const cle = JSON.stringify(bareme);
   if (!simulateurs.has(cle)) {
-    simulateurs.set(cle, new Simulateur(paquet, { ...PARAMETRES_DEFAUT, bareme_regime_unique: bareme }));
+    simulateurs.set(cle, new Simulateur(PAQUET_FUSIONNE,
+      { ...PARAMETRES_DEFAUT, bareme_regime_unique: bareme }));
   }
   return simulateurs.get(cle);
 }

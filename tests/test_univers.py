@@ -120,6 +120,7 @@ def test_chaque_univers_se_calcule_comme_sa_pile_le_dit(calculs):
         "notionnel_retroactif_employeur": (False, totale, False, frozenset()),
         "notionnel_prospectif_employeur": (True, totale, False, CONTRIBUTIF_SEUL),
         "notionnel_liberal": (False, (
+            ("contributions_equilibre", False),
             ("part_cotisation", PartCotisation.TOTALE),
             ("source_cotisations", SourceCotisations.TAUX_HISTORIQUES_PUIS_UNIFORME),
             ("taux_cotisation_uniforme", Parametres().taux_cotisation_liberal),

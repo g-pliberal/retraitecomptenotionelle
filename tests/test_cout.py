@@ -602,9 +602,11 @@ def test_l_ecart_des_scenarios_prospectifs_se_creuse_sans_retour(avenir):
         # pas plus de dix pour cent de plus que le système qu'elle remplace.
         sommet = max(lignes, key=lambda l: l.rapports[scenario])
         assert sommet.rapports[scenario] < 1.10, scenario
-        # Et il est borné dans le temps : au plus trois pas de grille — la
-        # bosse d'emploi du COR s'achève en 2040, et le sommet avec elle.
-        assert sommet.annee <= avenir.annee_bascule + 3 * PAS_GENERATIONS, scenario
+        # Et il est borné dans le temps : au plus quatre pas de grille — la
+        # bosse d'emploi du COR s'achève en 2040, et le sommet avec elle ou peu
+        # après : le compte du scénario 5, qui reçoit tout ce que chaque régime
+        # prélève, culmine à 3 % au-dessus du système actuel en 2044.
+        assert sommet.annee <= avenir.annee_bascule + 4 * PAS_GENERATIONS, scenario
         # La décroissance se lit d'un PAS DE GRILLE à l'autre, et non d'une
         # année à l'autre : la grille échantillonne une génération sur cinq,
         # et la courbe ondule d'un ou deux dixièmes de point à l'intérieur du
@@ -624,7 +626,7 @@ def test_l_ecart_des_scenarios_prospectifs_se_creuse_sans_retour(avenir):
             assert ligne.rapports[scenario] <= (
                 par_annee[ligne.annee - PAS_GENERATIONS] + 1e-12
             ), (scenario, ligne.annee)
-        assert lignes[-1].rapports[scenario] < 0.85, scenario
+        assert lignes[-1].rapports[scenario] < 0.90, scenario
 
 
 def test_le_stock_sur_les_prix_efface_la_bosse_sans_toucher_l_horizon(avenir):
@@ -2066,8 +2068,9 @@ def test_la_recette_pese_les_cotisants_et_la_depense_les_retraites(cout: Cout):
 
     Peser la recette par les retraités surreprésentait les régimes qui
     s'éteignent, dont les taux sont les plus élevés, et poussait le rapport
-    vers le bas — d'où un taux moyen implicite de 29,5 % là où le COR publie
-    27,9 % pour un salarié du privé. Les cotisants le ramènent à 28 %.
+    vers le bas. Le COR publie 27,9 % pour un salarié du privé, contributions
+    d'équilibre comprises ; la contribution de l'État, comptée entière, relève
+    la moyenne.
     """
     assert sum(cout.poids_cotisants.values()) == pytest.approx(1.0)
     assert cout.poids_cotisants != cout.poids
@@ -2101,8 +2104,10 @@ def test_la_recette_pese_les_cotisants_et_la_depense_les_retraites(cout: Cout):
         assert nouveau > vieux
         # Le taux implicite du droit en vigueur, à assiette égale : le rapport
         # de recettes porte aussi l'emploi que l'âge légal de la proposition
-        # ajoute, et le facteur d'assiette le lui retire.
-        assert 0.27 < 0.18 * ligne.facteur_assiette_liberal / nouveau < 0.29
+        # ajoute, et le facteur d'assiette le lui retire. Trente et demi pour
+        # cent, la contribution de l'État comptée entière et les contributions
+        # d'équilibre de l'Agirc-Arrco comprises.
+        assert 0.29 < 0.18 * ligne.facteur_assiette_liberal / nouveau < 0.31
     # Sous la convention `rapport`, le solde du scénario 6 en profite ; les
     # autres scénarios, dont le rapport vaut un, ne bougent pas.
     assert (cout.solde.solde_moyen("notionnel_liberal", 2026, 2070)
@@ -3636,8 +3641,10 @@ def test_les_deux_conventions_de_recette_se_mesurent(cout: Cout, cout_assiette: 
 
     L'ancienne convention reste calculable, comme la pondération égale des cas
     types : c'est ce qui permet de dire de combien elle se trompait plutôt que
-    d'en discuter. Elle est désormais la PLUS FAVORABLE au scénario 6, et
-    l'écart ne vient pas de son taux. Deux effets s'y opposent :
+    d'en discuter. Les deux se tiennent à deux dixièmes de point de PIB depuis
+    que le prélèvement du droit en vigueur compte les contributions d'équilibre
+    de l'Agirc-Arrco ; sans elles, l'ancienne paraissait plus favorable au
+    scénario 6 d'un quart de point. Deux effets s'y opposent :
 
     * le TAUX. Le taux plein prélevé sur l'assiette mesurée rapporte plus que
       le rapport de taux légaux appliqué à la part cotisée, parce que ce
@@ -3660,10 +3667,10 @@ def test_les_deux_conventions_de_recette_se_mesurent(cout: Cout, cout_assiette: 
     fin = cout.solde.derniere_annee
     ancien = cout.solde.solde_moyen("notionnel_liberal", bascule, fin)
     nouveau = cout_assiette.solde.solde_moyen("notionnel_liberal", bascule, fin)
-    # La convention du programme est la plus sévère, de près d'un point de PIB
-    # jusqu'au 9 novembre 2026 ; d'un quart de point depuis qu'elle garde la
-    # part de TVA des retraites, que l'ancienne n'a jamais retirée.
-    assert ancien - nouveau > 0.002, (ancien, nouveau)
+    # La convention du programme était la plus sévère, de près d'un point de PIB
+    # jusqu'au 9 novembre 2026 ; elle garde depuis la part de TVA des
+    # retraites, que l'ancienne n'a jamais retirée.
+    assert abs(ancien - nouveau) < 0.003, (ancien, nouveau)
     # Et ce n'est pas son taux qui la rend sévère : à postes reconduits égaux,
     # le taux plein sur l'assiette rapporterait PLUS. On le vérifie année par
     # année en redonnant au scénario les trois postes qu'il ne reconduit pas.
@@ -5230,10 +5237,11 @@ def test_une_convention_de_naissance_inconnue_est_refusee(depenses, population):
                       naissances="en_mars")
 
 
-def test_une_cohorte_partie_avant_la_bascule_recoit_le_scenario_4():
+def test_une_cohorte_partie_avant_la_bascule_n_a_ni_taux_unique_ni_pilier():
     """La génération de la grille part au 1er février 2026, la cohorte née un
-    an plus tôt en février 2025 : sa proposition est le scénario 4 — ni mois
-    au taux unique, ni pilier —, et la garantie ne regarde que cette pension.
+    an plus tôt en février 2025 : sa proposition est son compte aux taux réels
+    — ni mois au taux unique, ni pilier —, et la garantie ne regarde que cette
+    pension.
     Jusqu'au 28 septembre 2026, elle héritait de la grille son mois de 2026
     au taux unique et son pilier."""
     from retraite_notionnelle.cout import VoletLiberal, _avant_la_bascule
@@ -5251,16 +5259,42 @@ def test_une_cohorte_partie_avant_la_bascule_recoit_le_scenario_4():
     assert avant.cotisations == grille.cotisations
 
 
-def test_avant_la_bascule_la_proposition_depense_ce_que_depense_le_scenario_4(
-        cout_assiette):
-    """Aucun retraité d'avant la bascule n'a de droit au taux unique : la
-    dépense contributive des deux scénarios est la même, au centime, chaque
-    année qui la précède. La garantie, financée par l'impôt, est à part. La
-    réversion aussi : le scénario 6 la sert entière avant la bascule, puisqu'il
-    garde celles qu'elle trouve servies (décision 16 du programme), et le
-    scénario 4 n'en sert aucune."""
+def test_une_cohorte_partie_avant_la_bascule_garde_le_compte_de_la_proposition(monkeypatch):
+    """Le salarié moyen né en 1963 part en 2026, ses aînés avant : la
+    proposition leur sert son propre compte, aux taux réels jusqu'au départ, et
+    non la pension du scénario 4, qui compte de plus les contributions
+    d'équilibre de l'Agirc-Arrco. Sans elles, les deux ne font qu'un ; l'agent
+    de l'État, qui n'en paie pas, ne les distingue pas."""
+    from retraite_notionnelle import cout
+
+    monkeypatch.setattr(cout, "generations", lambda: (1963,))
+    cas_types = tuple(cas for cas in CAS_TYPES
+                      if cas.code in ("salaire_moyen", "fonctionnaire_sedentaire"))
+    avec, sans = ({p.code: p for p in cout._pensionnes(Simulateur(parametres), cas_types)[0]}
+                  for parametres in (Parametres(), Parametres(contributions_equilibre=False)))
+    for code in ("salaire_moyen", "fonctionnaire_sedentaire"):
+        assert avec[code].annee_liquidation >= Parametres().annee_bascule > min(avec[code].departs)
+        assert avec[code].autre.pension == pytest.approx(
+            sans[code].pensions["notionnel_retroactif_employeur"], rel=1e-12), code
+        assert avec[code].autre.pension == sans[code].autre.pension, code
+    comptees = avec["salaire_moyen"].pensions["notionnel_retroactif_employeur"]
+    assert comptees > 1.05 * avec["salaire_moyen"].autre.pension
+
+
+def test_avant_la_bascule_la_proposition_depense_ce_que_depense_le_scenario_4():
+    """Aucun retraité d'avant la bascule n'a de droit au taux unique : sans les
+    contributions d'équilibre de l'Agirc-Arrco, que le compte de la proposition
+    ne reçoit pas, la dépense contributive des deux scénarios est la même, au
+    centime, chaque année qui la précède ; avec elles, le scénario 4 dépense
+    davantage, et la proposition ne bouge pas. La garantie, financée par
+    l'impôt, est à part. La réversion aussi : le scénario 6 la sert entière
+    avant la bascule, puisqu'il garde celles qu'elle trouve servies (décision
+    16 du programme), et le scénario 4 n'en sert aucune."""
     bascule = Parametres().annee_bascule
-    avant = [ligne for ligne in cout_assiette.solde.annees if ligne.annee < bascule]
+    sans = memoire.cout(Parametres(contributions_equilibre=False),
+                        convention_recette=CONVENTION_ASSIETTE)
+    avec = memoire.cout(Parametres(), convention_recette=CONVENTION_ASSIETTE)
+    avant = [ligne for ligne in sans.solde.annees if ligne.annee < bascule]
     assert avant
     for ligne in avant:
         reversion = ligne.postes_depenses("notionnel_liberal")["droits_derives"]
@@ -5270,6 +5304,12 @@ def test_avant_la_bascule_la_proposition_depense_ce_que_depense_le_scenario_4(
         assert ligne.depense_meur("notionnel_liberal") == pytest.approx(
             ligne.depense_meur("notionnel_retroactif_employeur")
             + ligne.depense_meur("actuel") * ligne.part_derives, rel=1e-12), ligne.annee
+    for ligne in sans.solde.annees:
+        comptee = avec.solde.annee(ligne.annee)
+        assert comptee.depense("notionnel_liberal") == pytest.approx(
+            ligne.depense("notionnel_liberal"), rel=1e-12), ligne.annee
+        assert (comptee.depense("notionnel_retroactif_employeur")
+                > ligne.depense("notionnel_retroactif_employeur")), ligne.annee
 
 
 # -- la part des reportés en emploi ------------------------------------------

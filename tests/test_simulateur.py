@@ -900,14 +900,17 @@ def test_a_salaire_egal_le_statut_est_compare_a_la_meme_grandeur(simulateur):
 
     public = pension("fonctionnaire_etat", "notionnel_retroactif")
     prive = pension("salarie_prive_non_cadre", "notionnel_retroactif")
-    # Quelques points d'écart, là où le périmètre comptable en faisait 37.
-    assert 0.90 < public / prive < 1.10
+    # Une dizaine de points d'écart, là où le périmètre comptable en faisait 37 :
+    # l'agent verse 7,85 % de son traitement jusqu'en 2010, puis 11,10 %, quand
+    # le salarié du privé verse 10 à 11,3 %, contributions d'équilibre comprises.
+    assert 0.85 < public / prive < 1.0
 
 
 def test_l_ancienne_convention_egalise_les_statuts(simulateur):
-    """`TOTALE_ALIGNEE` prête au public le taux du privé : les deux se rejoignent."""
+    """`TOTALE_ALIGNEE` prête au public le taux du privé : les deux se rejoignent,
+    contributions d'équilibre de l'Agirc-Arrco à part."""
     aligne = Simulateur(Parametres().avec(
-        part_cotisation=PartCotisation.TOTALE_ALIGNEE
+        part_cotisation=PartCotisation.TOTALE_ALIGNEE, contributions_equilibre=False,
     ))
     # Profil nommé, et plat : ce que ce test veut voir se rejoindre est le
     # TAUX, et deux profils différents feraient diverger les deux carrières
@@ -1066,12 +1069,12 @@ def test_le_scenario_5_reste_inferieur_au_scenario_4(entiere):
             < comparaison.notionnel_retroactif_employeur.pension_annuelle)
 
 
-def test_le_regime_unique_herite_de_la_repartition_de_ses_pivots(simulateur):
-    """Après la bascule, plus de fonction publique : un seul régime, un seul taux.
-
-    Son taux est celui du statut pivot privé, et il en hérite la répartition.
-    C'est elle, et non une contribution publique retrouvée décret par décret,
-    qui sépare le scénario 5 du scénario 3 après la bascule.
+def test_apres_la_bascule_l_agent_de_l_etat_garde_la_retenue_de_son_regime(simulateur):
+    """Après la bascule, la fonction publique existe encore dans les scénarios
+    théoriques : l'agent verse 11,10 % de son traitement — les trois quarts de sa
+    paie ici —, et la contribution de l'État sépare le scénario 5 du scénario 3.
+    Le régime unique, dont le taux est celui du privé, est une mesure de la
+    proposition.
     """
     fusionne = simulateur.regime_fusionne
     carriere = simulateur.carriere_simple(
@@ -1084,9 +1087,8 @@ def test_le_regime_unique_herite_de_la_repartition_de_ses_pivots(simulateur):
                      if c.annee == 2030)
     totale = next(c for c in comparaison.notionnel_prospectif_employeur.compte.cotisations
                   if c.annee == 2030)
-    assert salariale.taux_effectif == pytest.approx(fusionne.taux_cotisation_salarie)
-    assert totale.taux_effectif == pytest.approx(fusionne.taux_cotisation_retraite)
-    assert totale.taux_effectif > salariale.taux_effectif
+    assert salariale.taux_effectif == pytest.approx(0.75 * 0.1110)
+    assert totale.taux_effectif > fusionne.taux_cotisation_retraite
 
 
 def test_le_repli_est_compte_quand_aucune_serie_n_existe(simulateur):
@@ -1371,15 +1373,17 @@ def _carriere_modeste(simulateur, age_liquidation: float, **kwargs) -> Carriere:
     )
 
 
-def test_le_scenario_6_preleve_18_pour_cent_pour_tous_a_compter_de_la_bascule(simulateur):
+def test_le_scenario_6_preleve_18_pour_cent_pour_tous_a_compter_de_la_bascule():
     """Les taux réels avant la bascule, 18 % pour tous à compter d'elle.
 
     Une personne née en 1975 a cotisé sous le système actuel de 1996 à 2025 :
     ces années sont portées au compte telles qu'elles ont été prélevées, à
-    l'euro près celles du scénario 4. De 2026 à son départ, un seul taux,
-    salariale et patronale confondues, prélevé une fois sur la rémunération —
-    le même pour le salarié et pour le fonctionnaire.
+    l'euro près celles du scénario 4, contributions d'équilibre de
+    l'Agirc-Arrco à part, que la proposition ne compte pas. De 2026 à son
+    départ, un seul taux, salariale et patronale confondues, prélevé une fois
+    sur la rémunération — le même pour le salarié et pour le fonctionnaire.
     """
+    simulateur = Simulateur(Parametres(contributions_equilibre=False))
     bascule = simulateur.parametres.annee_bascule
     for affiliation in ("salarie_prive_non_cadre", "fonctionnaire_etat"):
         comparaison = simulateur.simuler(simulateur.carriere_simple(
@@ -1410,9 +1414,12 @@ def test_le_scenario_6_preleve_18_pour_cent_pour_tous_a_compter_de_la_bascule(si
                 0.18 * liberal[annee].assiette_retenue)
 
 
-def test_avant_la_bascule_le_scenario_6_est_le_scenario_4(simulateur):
-    """Qui a liquidé avant la bascule n'a aucune année à 18 % : son compte est
-    exactement celui du scénario 4, et seule la garantie peut l'en séparer."""
+def test_avant_la_bascule_le_scenario_6_est_le_scenario_4():
+    """Qui a liquidé avant la bascule n'a aucune année à 18 % : sans les
+    contributions d'équilibre de l'Agirc-Arrco, que le compte de la proposition
+    ne reçoit pas, son compte est exactement celui du scénario 4, et seule la
+    garantie peut l'en séparer."""
+    simulateur = Simulateur(Parametres(contributions_equilibre=False))
     comparaison = simulateur.simuler(_carriere_modeste(simulateur, 62))
     assert comparaison.carriere.annee_liquidation < simulateur.parametres.annee_bascule
     liberal = comparaison.notionnel_liberal
@@ -1617,9 +1624,9 @@ def test_le_taux_uniforme_ne_compte_pas_deux_fois_la_meme_tranche():
 def test_le_taux_uniforme_par_defaut_est_l_effort_du_prive_en_2025():
     """Le taux uniforme par défaut dit ce qu'il est : l'effort contributif
     retraite d'un salarié du privé non cadre sous le plafond en 2025, salarié et
-    employeur. Il est donc égal à ce que le compte d'un tel salarié porte cette
-    année-là, part patronale comprise — et le dépôt écrivait 25,31 % quand le
-    compte en portait 25,74."""
+    employeur, les 27,9 % que publie le COR. Il est donc égal à ce que le compte
+    d'un tel salarié porte cette année-là, part patronale comprise — et le dépôt
+    écrivait 25,31 % quand le compte en portait 25,74."""
     simulateur = Simulateur(Parametres())
     carriere = simulateur.carriere_simple(
         annee_naissance=1975, sexe="H", affiliation="salarie_prive_non_cadre",
@@ -1628,6 +1635,7 @@ def test_le_taux_uniforme_par_defaut_est_l_effort_du_prive_en_2025():
     compte = simulateur.simuler(carriere).notionnel_retroactif_employeur.compte
     annee = next(c for c in compte.cotisations if c.annee == 2025)
     assert annee.revenu < simulateur.macro.plafond_securite_sociale(2025)
+    assert Parametres().taux_cotisation_uniforme == pytest.approx(0.1787 + 0.0787 + 0.0215)
     assert Parametres().taux_cotisation_uniforme == pytest.approx(
         annee.cotisation / annee.revenu, abs=5e-5)
 
@@ -7678,12 +7686,14 @@ def test_la_garantie_se_fixait_avant_le_salaire_de_reference(simulateur):
 
 
 def _cotisation_agirc(simulateur, carriere, annee, part):
-    """Ce que le compte notionnel reçoit de l'Agirc une année, et la ligne."""
+    """Ce que le compte notionnel reçoit de l'Agirc une année pour ses points,
+    contributions d'équilibre à part, et la ligne."""
     from facade import ConstructeurCompte
 
     constructeur = ConstructeurCompte(
         simulateur.macro, simulateur.catalogue, simulateur.affiliations,
-        simulateur.indexation, simulateur.parametres.avec(part_cotisation=part))
+        simulateur.indexation, simulateur.parametres.avec(
+            part_cotisation=part, contributions_equilibre=False))
     ligne = constructeur.cotisation_annuelle(carriere, annee)
     return dict(ligne.par_regime).get("agirc", 0.0), ligne
 

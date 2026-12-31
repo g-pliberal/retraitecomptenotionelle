@@ -17,6 +17,12 @@
  *   contribution de l'employeur de 34,65 % en 2025, relevée de trois points
  *   par an jusqu'en 2028 (décret n° 2025-86 du 30 janvier 2025). Un régime
  *   unique après 2026 est une mesure de la proposition, à 18 % ;
+ * - LES CONTRIBUTIONS D'ÉQUILIBRE de l'Agirc-Arrco, prélevées sans ouvrir de
+ *   points (accord du 17 novembre 2017, articles 37 et 38) : la CEG, 2,15 % du
+ *   salaire sous le plafond (0,86 au salarié, 1,29 à l'employeur) et 2,70 %
+ *   au-dessus (1,08 et 1,62) ; la CET, 0,35 % (0,14 et 0,21) du salaire entier
+ *   de qui passe le plafond, 47 100 € en 2025. Avant elles, l'AGFF : 2 % sous
+ *   le plafond (0,80 et 1,20) ;
  * - soixante-quatre ans, l'âge légal du droit en vigueur pour les assurés nés à
  *   compter de 1969 (L. 161-17-2 du code de la sécurité sociale), et
  *   soixante-cinq, celui de la proposition, qui ne vaut que pour elle ;
@@ -247,6 +253,52 @@ test("après la bascule, le compte d'un scénario pur reçoit ce que le régime 
     }
     proche(taux(PROPOSITION, annee), 0.18, `la proposition, ${annee}`);
   }
+});
+
+test("le compte d'un scénario pur porte aussi ce que l'Agirc-Arrco prélève sans points ; la proposition, non", () => {
+  const PLAFOND_2025 = 47100;
+  const comparer = (affiliation, niveau) => simulateur.simuler(simulateur.carriereSimple({
+    sexe: "H", annee_naissance: 1975, affiliation, age_debut: 21, age_liquidation: 64,
+    niveau_salaire: niveau,
+  }));
+  const verse = (comparaison, scenario, annee) => comparaison[scenario].compte.cotisations
+    .find((ligne) => ligne.annee === annee).cotisation;
+  const revenu = (comparaison, annee) => comparaison.carriere.lignes
+    .find((ligne) => ligne.annee === annee).revenu;
+  const [salarial, entier] = RETROACTIFS;
+
+  // Jusqu'à la bascule, la proposition porte les taux réels du scénario 4, sans elles.
+  const modeste = comparer("salarie_prive_non_cadre", 0.8);
+  assert.ok(revenu(modeste, 2025) < PLAFOND_2025);
+  for (const [annee, taux] of [[2025, 0.0215], [2005, 0.0200]]) {
+    proche(verse(modeste, entier, annee) - verse(modeste, PROPOSITION, annee),
+      taux * revenu(modeste, annee), `sous le plafond, ${annee}`);
+  }
+  // 6,90 % et 0,40 % au régime général, 3,15 % à l'Agirc-Arrco, 0,86 % de CEG ;
+  // la part du salarié à l'Agirc-Arrco est au fichier un quotient arrondi.
+  const salariale = verse(modeste, salarial, 2025) / revenu(modeste, 2025);
+  assert.ok(Math.abs(salariale - 0.1131) < 1e-7, `la part du salarié : ${salariale}`);
+  // Et chacun paie la sienne : à l'employeur, 8,55 % et 2,02 % au régime
+  // général, 4,72 % à l'Agirc-Arrco, 1,29 % de CEG. Le détail du compte de qui
+  // verse quoi le dit comme la paie.
+  const detail = modeste[entier].compte.cotisations.find((ligne) => ligne.annee === 2025);
+  const patronale = detail.part_employeur / revenu(modeste, 2025);
+  assert.ok(Math.abs(patronale - 0.1658) < 1e-7, `la part de l'employeur : ${patronale}`);
+  for (const ligne of modeste[entier].compte.cotisations) {
+    proche(ligne.cotisation - ligne.part_employeur, verse(modeste, salarial, ligne.annee),
+      `la part du salarié au détail des deux parts, ${ligne.annee}`);
+  }
+
+  const cadre = comparer("salarie_prive_cadre", 2.0);
+  const paie = revenu(cadre, 2025);
+  assert.ok(paie > PLAFOND_2025);
+  proche(verse(cadre, entier, 2025) - verse(cadre, PROPOSITION, 2025),
+    0.0215 * PLAFOND_2025 + 0.0270 * (paie - PLAFOND_2025) + 0.0035 * paie, "au-dessus");
+
+  // Un agent public n'en paie pas, et la proposition garde 18 % après la bascule.
+  const agent = comparer("fonctionnaire_territorial_hospitalier", 1.0);
+  proche(verse(agent, entier, 2025), verse(agent, PROPOSITION, 2025), "l'agent territorial");
+  proche(verse(modeste, PROPOSITION, 2030), 0.18 * revenu(modeste, 2030), "la proposition, 2030");
 });
 
 test("l'âge légal de la proposition ne déplace aucun scénario pur", () => {

@@ -70,7 +70,10 @@ import { RevalorisationServie } from "../../moteur/js/revalorisation.js";
 import { Saisie } from "../../moteur/js/saisie.js";
 
 const { paquet, demande } = JSON.parse(readFileSync(0, "utf8"));
-const contexte = new Contexte(paquet);
+// Le compte sans les contributions d'équilibre de l'Agirc-Arrco : les lectures
+// d'ici les rangent à part, comme les références le font. Le scénario 1, le seul
+// qu'elles regardent, les verse de toute façon (`cotisationsVersees`).
+const contexte = new Contexte(paquet, { ...PARAMETRES_DEFAUT, contributions_equilibre: false });
 
 /** Ce que `calculer` rend de chaque cas, sous sa clé. */
 function parCle(cas, calculer) {

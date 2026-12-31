@@ -555,6 +555,8 @@ function grilleDuCout({
     resultats[cle] = {
       pensions: parScenario(scenarios, (scenario) => comparaison.enEurosConstants(
         comparaison[scenario].pension_annuelle, scenario)),
+      proposition_d_avant: comparaison.enEurosConstants(
+        simulateur.propositionDAvant(carriere).pension_annuelle),
       depart_reporte: comparaison.departReporte,
       liberal: voletDuCout(comparaison.notionnel_liberal,
         comparaison.carriereDe("notionnel_liberal")),

@@ -1,0 +1,11 @@
+# Le scénario 2 sous un régime unique après la bascule, l'étude de
+# scripts/solde_fusion.py : la pile du scénario, et la couche de la proposition
+# qui fond les régimes. Elle n'est pas un scénario du site et n'entre pas au
+# paquet : l'étude la fait calculer à la place du scénario, dont elle porte le
+# numéro.
+schema_version: 1
+id: notionnel_retroactif_regime_unique
+nom: Notionnel rétroactif, part salariale, sous un régime unique
+numero: 2
+libelle: Comptes notionnels rétroactifs, sous un régime unique
+couches: [droit_reel, comptes_notionnels, regime_unique]

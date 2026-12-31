@@ -117,7 +117,7 @@ def test_la_grille_se_simule_par_le_portage(hypotheses):
     lire = solde_fusion.RegimeUniqueVariante._pensionnes(C._pensionnes)
     lus = {}
     for lettre in "BC":
-        simulateur = Simulateur(solde_fusion.parametres_de(toutes[lettre], PARAMETRES))
+        simulateur = solde_fusion.simulateur_de(toutes[lettre], PARAMETRES)
         lus[lettre] = valeur_figee(f"grille sous l'hypothèse {lettre}",
                                    lire(simulateur, grille, "droit"))
         assert {pensionne.code for pensionne in lus[lettre][0]} == {
@@ -164,13 +164,20 @@ def test_les_scenarios_1_et_6_ne_bougent_pas(resultat_a, reference):
                     convention, scenario, ligne.annee)
 
 
-def test_avant_la_bascule_rien_ne_change(resultat_a, reference):
+def test_avant_la_bascule_rien_ne_change(resultat_a):
+    """Le régime unique commence à la bascule. Avant elle, l'étude compare des
+    comptes tenus comme celui de la proposition, sans les contributions
+    d'équilibre de l'Agirc-Arrco : l'écart entre deux taux ne porte que sur eux.
+    À deux cent-millièmes de PIB près : la cohorte partie en 2025 prend la pension
+    de la génération de la grille, partie après, que le régime unique touche."""
+    reference = memoire.cout(Parametres(contributions_equilibre=False))
     for ligne in reference.solde.annees:
         if ligne.annee >= 2026:
             continue
         variante = resultat_a.cout.solde.annee(ligne.annee)
         for scenario, _ in C.SCENARIOS:
-            assert variante.solde(scenario) == pytest.approx(ligne.solde(scenario), abs=1e-12)
+            assert variante.solde(scenario) == pytest.approx(
+                ligne.solde(scenario), abs=2e-5), (ligne.annee, scenario)
 
 
 def test_la_recette_suit_la_regle_du_programme(resultat_a, reference):
