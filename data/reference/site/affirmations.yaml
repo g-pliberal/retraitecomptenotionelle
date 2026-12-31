@@ -1190,7 +1190,7 @@ affirmations:
 
   - id: cout.recettes_droits_supprimes
     page: /cout
-    extrait: "Deux de ces recettes financent des droits que les scénarios notionnels ne servent pas."
+    extrait: "Deux de ces recettes financent des droits que les systèmes notionnels ne servent pas."
     porte: le régime unique ne sert ni l'AVPF, ni les majorations, ni ce que le fonds de solidarité finance, et ces recettes sont retirées
     etat: verifiee
     controle: retrait_des_transferts
@@ -1974,7 +1974,7 @@ affirmations:
 
   - id: methode.essentiel_de_l_ecart
     page: /methode
-    extrait: "C'est de là que vient l'essentiel de l'écart affiché par les scénarios rétroactifs"
+    extrait: "C'est de là que vient l'essentiel de l'écart affiché par les systèmes notionnels"
     porte: l'écart entre règles d'indexation dépasse de loin l'effet propre des comptes
     etat: verifiee
     controle: indexation_domine_l_ecart

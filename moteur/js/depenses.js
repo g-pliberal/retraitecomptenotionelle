@@ -107,7 +107,7 @@ export const SYSTEMES = [
     libelle: "Solidarité de l'État",
     glose: "Minimum vieillesse et crédits d'impôt liés à l'âge. Non "
       + "contributif : aucun compte notionnel ne le porterait, et c'est "
-      + "précisément ce que les scénarios notionnels retirent.",
+      + "précisément ce que les systèmes notionnels retirent.",
     repartition: false,
   },
   {

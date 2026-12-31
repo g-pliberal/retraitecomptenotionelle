@@ -2607,9 +2607,13 @@ par tête refait celle du COR (feuille de route, action 147, étape 12).
 Il commande en revanche la traduction d'un salaire en multiple, et donc les
 repères que le site affiche sous le champ — SMIC, salaire moyen, plafond de la
 Sécurité sociale — pour que l'échelle soit visible au lieu d'être supposée. Le
-SMIC mensuel y est calculé sur <!--chiffre:mesure(constante?de=moteur/js/saisie.js&nom=HEURES_SMIC_PAR_MOIS)-->151,67<!--/--> heures, la durée légale actuelle ; l'année
-de référence étant celle du modèle, aucune durée du travail passée n'a à être
-supposée.
+SMIC mensuel y est le douzième de celui de l'année entière, <!--chiffre:mesure(constante?de=moteur/js/macro.js&nom=HEURES_ANNUELLES_SMIC)-->1 820<!--/--> heures à la
+durée légale actuelle, chaque relèvement compté à partir de son mois : c'est
+celui du cas type au SMIC et de la page « Pourquoi changer ». Le repère
+prenait jusqu'au 31 décembre 2026 le taux du 1er janvier, et ces trois SMIC
+n'étaient pas le même. La réduction générale de la fiche de paie garde, elle,
+celui du 1er janvier : l'article D. 241-7 du code de la sécurité sociale le
+retient pour toute l'année 2026 (décret n° 2026-509 du 12 juin 2026).
 
 ### Une carrière, plusieurs métiers
 

@@ -173,15 +173,19 @@ def test_la_page_cas_types_ouvre_sur_la_proposition():
 
 def decomptes_perimes(texte: str) -> list[str]:
     """Les passages du texte qui comptent plus de quatre systèmes, par TROIS
-    FORMES : un numéro de système au-delà de quatre ; un décompte en toutes
-    lettres suivi d'un mot qui désigne les systèmes ; « calculée N fois » ou
-    « calculée de N façons », quel que soit N. « N fois » seul n'en est pas
+    FORMES : un numéro de système au-delà de quatre, seul ou au bout d'une
+    suite (« 2 à 6 », « 3 et 5 ») ; un décompte en toutes lettres suivi d'un
+    mot qui désigne les systèmes, « autres » entre les deux ou non ;
+    « calculée N fois » ou « calculée de N façons », quel que soit N. Et le
+    numéro d'un « scénario » : ce mot est celui du modèle, qui numérote
+    autrement, et le site dit « système ». « N fois » seul n'en est pas
     une : c'est un multiplicateur (« cinq fois la cotisation de référence »,
     « près de cinq fois les prix »), sur lequel le contrôle a sonné à tort le
     2 décembre 2026 (geste 8 du diagnostic de la suite)."""
     motifs = (
-        r"\b(?:systèmes?|scénarios?) [5-9]\b",
-        r"\b(?:cinq|six|sept|huit|neuf) "
+        r"\b(?:systèmes?|scénarios?) (?:[1-4] (?:à|et) )?[5-9]\b",
+        r"\bscénarios? [1-4]\b",
+        r"\b(?:cinq|six|sept|huit|neuf) (?:autres )?"
         r"(?:systèmes?|scénarios?|calculs?|montants?|courbes?|barres?|façons?)\b",
         r"calculées? (?:de )?(?!quatre)\w+ (?:fois|façons)",
     )
@@ -195,6 +199,15 @@ def decomptes_perimes(texte: str) -> list[str]:
     ("les six systèmes comparés", True),
     ("le système 5", True),
     ("calculée de cinq façons", True),
+    # Trois restes que les formes d'avant laissaient passer, lus sur les pages
+    # le 31 décembre 2026 : « les cinq autres systèmes » de la page Coût, les
+    # « systèmes 2 à 6 » du formulaire, les « scénarios 3 et 5 » du glossaire.
+    ("Les cinq autres systèmes les encaissent tous", True),
+    ("systèmes 2 à 6 seulement", True),
+    ("dans les scénarios 3 et 5", True),
+    ("La cascade du scénario 1", True),
+    ("les systèmes 2 et 3", False),
+    ("son scénario de référence", False),
     # Un multiplicateur ne compte pas les systèmes : le détecteur a sonné le
     # 2 décembre 2026 sur une citation de la CAVP (geste 8 du diagnostic).
     ("cinq fois la référence", False),
@@ -715,7 +728,7 @@ def test_les_comparaisons_rappellent_que_le_systeme_actuel_derive(contexte):
     assert rappel.start() > cas_types.index('<div class="panneaux">')
 
     cout = rendre("/cout", {})[1]
-    assert "comparer un scénario à lui, c'est le\ncomparer à un système qui dérive" in cout
+    assert "comparer un autre système à lui, c'est le\ncomparer à un système qui dérive" in cout
     assert f"{attendu_obs}\ndu PIB en {obs}" in cout
 
 
@@ -1903,25 +1916,31 @@ def test_la_page_risque_chiffre_le_prelevement_depuis_le_modele(contexte, saisie
     change, un compte du COR mis à jour, et c'est ici que la phrase périmée
     apparaît.
     """
+    from retraite_notionnelle import pont
     from retraite_notionnelle.calendrier import MOIS_PAR_AN
 
     corps = rendre("/risque", {})[1]
-    # La carrière de référence de la page, à ses trois niveaux de salaire,
-    # simulée par le modèle, sur la carrière que le portage en bâtit : la
-    # requête date la naissance au 1er janvier, le jour de la saisie en champs
-    # de la page (``saisieRisque``), que l'adresse présumerait sinon.
-    exemples = [saisies.simuler({
+    # Les trois lignes du tableau des salaires, au centime : les saisies de la
+    # page, que le portage simule. Celle du SMIC n'a pas d'adresse, le
+    # formulaire n'offrant pas son profil.
+    lus, refus = pont.saisies(
+        [{"cle": libelle, "saisie": dict(pages.saisie_risque(niveau, profil))}
+         for libelle, niveau, profil in pages.NIVEAUX_RISQUE], [])
+    assert not refus
+    fiches = [lus[libelle]["fiche"] for libelle, *_ in pages.NIVEAUX_RISQUE]
+    for fiche in fiches:
+        assert g.euros(fiche["retraite_totale"] / MOIS_PAR_AN) in corps
+        assert g.euros(fiche["brut"] / MOIS_PAR_AN) in corps
+    # Celle du salaire moyen, simulée par le modèle sur la carrière que le
+    # portage bâtit de l'adresse : la requête date la naissance au 1er janvier,
+    # le jour de la saisie en champs de la page (``saisieRisque``), que
+    # l'adresse présumerait sinon.
+    _, niveau, profil = pages.NIVEAUX_RISQUE[1]
+    moyen = saisies.simuler({
         "naissance": f"{pages.NAISSANCE_RISQUE}-01-01", "statut": "salarie_prive_non_cadre",
         "debut": str(pages.DEBUT_RISQUE), "liquidation": str(pages.LIQUIDATION_RISQUE),
-        "salaire": str(niveau), "unite_revenu": "moyen",
-    }) for _, niveau in pages.NIVEAUX_RISQUE]
-
-    # Les trois lignes du tableau des salaires, au centime.
-    for comparaison in exemples:
-        fiche = comparaison.remuneration.reference.droit_en_vigueur
-        assert g.euros(fiche.retraite_totale / MOIS_PAR_AN) in corps
-        assert g.euros(fiche.brut / MOIS_PAR_AN) in corps
-    moyen = exemples[1]
+        "salaire": str(niveau), "unite_revenu": "moyen", "profil": profil,
+    })
     fiche_moyen = moyen.remuneration.reference.droit_en_vigueur
     verse = g.euros(fiche_moyen.retraite_totale / MOIS_PAR_AN)
     # Le chiffre de tête est celui du salaire moyen, et il est aussi dans le
@@ -1929,8 +1948,7 @@ def test_la_page_risque_chiffre_le_prelevement_depuis_le_modele(contexte, saisie
     assert corps.count(verse) >= 3, verse
     # Au SMIC, la part du brut est plus faible qu'au salaire moyen : ce sont
     # les allègements généraux, et la page l'explique.
-    parts = [c.remuneration.reference.droit_en_vigueur.retraite_totale
-             / c.remuneration.reference.droit_en_vigueur.brut for c in exemples]
+    parts = [fiche["retraite_totale"] / fiche["brut"] for fiche in fiches]
     assert parts[0] < parts[1] < parts[2]
     assert "allègements généraux compris" in corps
 
@@ -3038,3 +3056,154 @@ def test_la_page_cout_dit_la_garantie_degressive(page):
     assert "La garantie du système 4 est dégressive" in texte
     assert "La garantie du système 4 est différentielle" not in texte
     assert "Sous le plancher" not in texte and "Ayants droit" in texte
+
+
+# -- une même chose dite à deux endroits (action 189, 31 décembre 2026) -------
+#
+# Chaque page avait ses tests, qui la confrontent au modèle ; aucun ne
+# confrontait deux pages, ni une phrase au tableau qu'elle commente.
+
+
+def _rangee(corps: str, entete: str) -> list[str]:
+    """Les cellules d'une ligne de tableau, telles qu'on les lit."""
+    trouvee = re.search(rf'scope="row">{re.escape(entete)}</th>(.*?)</tr>', corps, re.S)
+    assert trouvee, entete
+    return [_sans_balises(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", trouvee.group(1), re.S)]
+
+
+def test_le_smic_et_le_salaire_moyen_sont_les_memes_au_simulateur_et_a_la_page_risque():
+    """« Au SMIC » : 2 052 € bruts par mois, disait la page « Pourquoi
+    changer », quand le salaire minimum de 2026 en vaut 1 851 — 12,02 € de
+    l'heure cinq mois, 12,31 six mois (décret du 1er juin) et 12,51 en
+    décembre, 1 820 heures par an. Elle prenait 0,55 fois le salaire moyen,
+    que le cas type au SMIC a quitté (action 147, étape 16), et le poussait
+    encore du profil d'âge, comme son « salaire moyen », de 5 % au-dessus de
+    celui que le simulateur donne pour repère."""
+    corps = rendre("/risque", {})[1]
+    smic = (5 * 12.02 + 6 * 12.31 + 12.51) / 12 * 1820 / 12
+    au_smic, au_moyen, au_double = (_rangee(corps, n) for n in (
+        "Au SMIC", "Au salaire moyen", "À deux fois le salaire moyen"))
+    assert au_smic[0] == _sans_balises(g.euros(smic)) == "1 851 €"
+    # Le double du salaire moyen est le double du salaire moyen, à l'euro.
+    bruts = [int(re.sub(r"\D", "", ligne[0])) for ligne in (au_moyen, au_double)]
+    assert abs(bruts[1] - 2 * bruts[0]) <= 1, bruts
+    # Et les deux repères du formulaire, en net, sont le net des deux lignes.
+    reperes = re.search(r"Repères : SMIC ([\d ]+ €), salaire moyen ([\d ]+ €)",
+                        _sans_balises(rendre("/simuler", {})[1]))
+    assert reperes and list(reperes.groups()) == [au_smic[-1], au_moyen[-1]]
+
+
+@pytest.mark.parametrize("proposition, actuel, phrase", [
+    (0.1, -1.1, "son compte dégage en moyenne un excédent de 0,1 point de PIB par an, quand "
+                "le système actuel accuse un déficit de 1,1 point"),
+    (-0.9, -1.1, "son compte garde en moyenne un déficit de 0,9 point de PIB par an, moins que "
+                 "le système actuel, qui en accuse un de 1,1 point"),
+    (-1.1, -1.1, "son compte garde en moyenne un déficit de 1,1 point de PIB par an, autant que "
+                 "le système actuel, qui en accuse un de 1,1 point"),
+    (-2.3, -1.1, "son compte garde en moyenne un déficit de 2,3 points de PIB par an, plus que "
+                 "le système actuel, qui en accuse un de 1,1 point"),
+])
+def test_le_solde_de_la_proposition_se_dit_selon_son_signe(proposition, actuel, phrase):
+    assert _sans_balises(pages.solde_moyen_compare(proposition, actuel)) == phrase
+
+
+def test_l_accueil_dit_du_solde_ce_que_ses_points_de_blocage_en_disent():
+    """« Son déficit moyen reste inférieur à celui du système actuel », disait
+    la réponse, au-dessus d'un tableau qui donne un excédent de 0,1 point. Elle
+    disait aussi le compte « garantie vieillesse comprise », quand la garantie,
+    payée par l'impôt, est hors de ce compte."""
+    accueil = _sans_balises(rendre("/", {})[1])
+    reponse = accueil[accueil.index("Combien cela coûte-t-il, et qui paie"):]
+    mesures = pages.MESURES_BLOCAGES
+    assert mesures["solde_moyen_proposition"] > 0 > mesures["solde_moyen_actuel"]
+    excedent = _sans_balises(g.nombre(mesures["solde_moyen_proposition"], 1))
+    assert reponse.count(f"un excédent de {excedent} point") == 2, reponse[:900]
+    assert "déficit moyen" not in reponse
+    assert "La garantie vieillesse, payée par l'impôt, est hors de ce compte" in reponse
+
+
+def test_la_phrase_sur_les_femmes_dit_ce_que_son_tableau_montre():
+    """« Deux femmes sur cinq » sous un tableau qui en compte 45 %, « moins d'un
+    homme sur cinq » quand ils sont 12 %, et l'homme sous le plancher « en
+    général plus bas » quand il lui manque 365 €, contre 456 € à une femme."""
+    corps = rendre("/", {})[1]
+    (part_f, manque_f), (part_h, manque_h) = (_rangee(corps, n) for n in ("Femmes", "Hommes"))
+    texte = _sans_balises(corps)
+    assert (f"{part_f} des femmes retraitées touchent aujourd'hui, de leur propre carrière, "
+            f"moins que ce plancher, contre {part_h} des hommes") in texte
+    euros = [int(re.sub(r"\D", "", m)) for m in (manque_f, manque_h)]
+    assert euros[0] > euros[1], euros
+    assert (f"Et celles qui sont dessous tombent plus bas : il leur manque {manque_f}, "
+            f"contre {manque_h} aux hommes") in texte
+    assert "tombe en général plus bas" not in texte
+
+
+def test_la_methode_dit_du_regime_unique_ce_que_le_compte_en_lit(contexte, saisies):
+    """« Chaque paramètre est le plus défavorable de l'ensemble », cotisation
+    comprise : elle ne l'est pas, c'est celle d'un salarié du privé, régime
+    général et Agirc-Arrco additionnés, et la proposition prend la sienne. Et
+    aucun compte notionnel ne lit les trimestres requis ni l'âge du taux plein
+    que la phrase donnait."""
+    texte = _sans_balises(rendre("/methode", {})[1])
+    debut = texte.index("La fusion des régimes")
+    fusion = texte[debut:texte.index("Une carrière, plusieurs métiers", debut)]
+    taux = _sans_balises(g.pourcentage(
+        saisies.simulateur().regime_fusionne.taux_cotisation_retraite, False, 2))
+    liberal = _sans_balises(g.pourcentage(contexte.base.taux_cotisation_liberal, False, 0))
+    assert taux == "25,83 %" and liberal == "18 %"
+    assert f"{taux} aux systèmes 2 et 3" in fusion and f"{liberal} à la proposition" in fusion
+    assert "plus défavorable" not in fusion
+    assert "ni trimestres requis ni âge du taux plein" in fusion
+
+
+def test_le_tableau_de_l_accueil_dit_ce_que_devient_l_argent_d_un_mort():
+    """« Vos cotisations restent au système », quand il peut en servir une
+    réversion au conjoint ; « votre capital revient à vos héritiers », quand
+    seule l'épargne leur revient, et que le compte par répartition s'éteint,
+    comme la réponse « Et si je meurs ? » le dit plus bas."""
+    actuel, proposition = _rangee(rendre("/", {})[1], "Décès avant la retraite")
+    assert "réversion" in actuel
+    assert "votre épargne retraite revient à vos héritiers" in proposition
+    assert "le reste s'éteint" in proposition
+
+
+def test_le_tableau_des_droits_lit_au_modele_l_ecart_des_deux_regles(contexte):
+    """« Que le scénario 2 mesure tout entier : 307,5 milliards en part
+    salariale », tapé à la main dans l'inventaire : le modèle a bougé, la
+    phrase non, et le site appelle ce scénario « système 2 »."""
+    annee = contexte.cout().annees[-1]
+    ecart = (annee.cout("actuel") - annee.cout("notionnel_retroactif")) / 1000
+    texte = _sans_balises(rendre("/avantages", {})[1])
+    assert f"Coût en {annee.annee}" in texte
+    assert ("le système 2, qui ne rend que la part salariale des cotisations, coûterait "
+            f"{_sans_balises(g.nombre(ecart, 1))} Md € de moins") in texte
+    assert "307,5" not in texte and "ecart_systeme_2" not in texte
+    assert "du document le chiffre" not in texte
+
+
+def test_la_grille_dit_qu_elle_compte_aussi_l_epargne_volontaire():
+    """La grille et l'accueil chiffrent la même baisse à deux hauteurs : la
+    grille suppose placés les 5 % que la proposition rend sur le salaire, et
+    l'accueil donne la médiane sans eux d'abord. Rien ne le disait."""
+    ecarts = site().contexte.bilan().ecarts
+    sans, avec = (_sans_balises(g.pourcentage(-v, False, 0))
+                  for v in (ecarts.a_venir, ecarts.a_venir_volontaire))
+    legende = _sans_balises(rendre("/cas-types", {})[1])
+    assert "une cotisation obligatoire de 5 % capitalisée par-dessus" in legende
+    assert ("La grille suppose placés aussi les 5 % que la proposition rend sur le salaire : "
+            f"la baisse médiane d'une pension à venir est de {avec} avec eux, de {sans} "
+            "sans.") in legende
+    accueil = _sans_balises(rendre("/", {})[1])
+    assert f"la baisse médiane est de {sans} pour qui n'est pas encore à la retraite" in accueil
+    assert f"de {avec} s'il place aussi" in accueil
+
+
+def test_le_taux_d_aujourd_hui_des_points_de_blocage_dit_de_qui_il_est():
+    """Trois « taux d'aujourd'hui » sur la même page : 28 % du salaire d'un
+    salarié du privé, 26,4 % du régime unique que les points de blocage
+    étudient. Le second dit qu'il est celui d'un régime unique sans plafond."""
+    texte = _sans_balises(rendre("/", {})[1])
+    taux = _sans_balises(g.nombre(pages.MESURES_BLOCAGES["taux_regime_unique"], 1))
+    assert f"Face au taux d'aujourd'hui, {taux} %" not in texte
+    assert (f"Face à un régime unique au taux des salariés du privé, {taux} % du salaire entier"
+            in texte)

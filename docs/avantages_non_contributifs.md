@@ -361,6 +361,13 @@ dépense. La seconde est la comparaison honnête avec « ce qui a été cotisé 
 première avec « ce que l'assuré a lui-même supporté ». Ne jamais l'additionner
 aux lignes de dispositifs : celles-ci sont comprises dedans.
 
+*Précisé le 31 décembre 2026.* Le modèle a bougé depuis, et l'inventaire
+recopiait à la main les 307,5 milliards, que la page « Avantages » affichait
+encore. En 2024, la masse du scénario 2 vaut 24,8 % de celle du scénario 1,
+soit 299,8 Md€ de moins sur 398,8 de répartition, et l'écart tombe à 147,2 Md€,
+36,9 %, avec la part patronale (scénario 4). La page lit désormais l'écart au
+modèle, l'année de son tableau.
+
 **Une part du financement n'est pas contributive.** En 2025, les cotisations ne
 font que 65,6 % des ressources du système. Le reste : impôts et taxes affectés
 15,3 %, contribution d'équilibre de l'État employeur 11,7 %, transferts 3,9 %,

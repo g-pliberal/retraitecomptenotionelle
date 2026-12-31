@@ -1206,12 +1206,13 @@ def _(m: Modele):
 @controle("prelevement_mensuel_du_salaire_moyen")
 def _(m: Modele):
     """Ce que la retraite prélève chaque mois : les deux parts de la fiche."""
-    _, niveau = pages.NIVEAUX_RISQUE[1]
+    _, niveau, profil = pages.NIVEAUX_RISQUE[1]
     comparaison = m.simuler_requete(naissance=f"{pages.NAISSANCE_RISQUE}-01-01",
                                     statut="salarie_prive_non_cadre",
                                     debut=str(pages.DEBUT_RISQUE),
                                     liquidation=str(pages.LIQUIDATION_RISQUE),
-                                    salaire=str(niveau), unite_revenu="moyen")
+                                    salaire=str(niveau), unite_revenu="moyen",
+                                    profil=profil)
     fiche = comparaison.remuneration.reference.droit_en_vigueur
     prelevement = fiche.retraite_totale / 12.0
     assert prelevement > 0

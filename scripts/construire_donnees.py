@@ -2811,7 +2811,8 @@ def _bilan(contexte=None, paquet: bytes | None = None) -> dict:
     from retraite_notionnelle.donnees.bilan import SCENARIO_FINANCE, exemple_de
 
     pages = module("pages")
-    saisies = [dict(pages.saisie_risque(niveau)) for _, niveau in pages.NIVEAUX_RISQUE]
+    saisies = [dict(pages.saisie_risque(niveau, profil))
+               for _, niveau, profil in pages.NIVEAUX_RISQUE]
     lus, refus = pont.saisies([{"cle": str(rang), "saisie": saisie}
                                for rang, saisie in enumerate(saisies)],
                               [SCENARIO_FINANCE], paquet)

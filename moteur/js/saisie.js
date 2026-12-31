@@ -296,12 +296,6 @@ export const MODES_MONTANT = [
   ["brut", "brut — avant CSG et cotisations"],
 ];
 
-// Durée mensuelle de référence du SMIC : 35 heures par semaine pendant 52
-// semaines, ramenées au mois. Le barème l'écrit « 151,67 heures » et calcule sur
-// 151,666… : 11,88 € de l'heure font 1 801,80 € par mois, non 1 801,84. Elle ne
-// sert qu'à écrire un repère à l'échelle d'un salaire mensuel.
-export const HEURES_SMIC_PAR_MOIS = (35 * 52) / 12;
-
 /**
  * Nombre maximal de métiers d'une carrière, le premier compris. Le formulaire
  * affiche toujours une ligne vide de plus que les métiers saisis : c'est ainsi

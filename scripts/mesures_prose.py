@@ -146,7 +146,7 @@ EXEMPLES = {
                          "depart": "64", "niveau": "1.0", "profil": "ascendant"},
     "smic": {"generation": "1980", "sexe": "H",
              "affiliation": "salarie_prive_non_cadre", "debut": "22",
-             "depart": "64", "niveau": "0.55", "profil": "plat"},
+             "depart": "64", "niveau": "1.0", "profil": "smic"},
 }
 
 

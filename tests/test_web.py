@@ -4748,7 +4748,11 @@ BUDGETS_DE_LECTURE: dict[str, tuple[int, int, int]] = {
     # plancher que son tableau donne à la ligne suivante, le mécanisme que les
     # trois gestes détaillent, la répartition des 18 % que le chiffre de la
     # carte porte déjà.
-    "/": (390, 0, 2, 230),
+    # Les tableaux passent de 230 à 236 mots le 31 décembre 2026 (action 189) :
+    # la ligne du décès avant la retraite disait que les cotisations « restent
+    # au système », qui peut en servir une réversion, et que tout le capital
+    # revient aux héritiers, quand seule l'épargne leur revient.
+    "/": (390, 0, 2, 236),
     # Serrée le 23 octobre 2026 (action 173, étape 4), de 1 500 mots à 1 020 :
     # les résultats de la simulation témoin en montraient 1 091, dont ce que la
     # page redisait — le report de l'âge légal compté deux fois, la rente
@@ -5014,7 +5018,10 @@ def test_aucune_page_ne_depasse_son_budget_de_lecture(contexte, chemin):
 #: fait payer à la prose (action 173, étape 10). Une page dont on resserre les
 #: mots y prend sa ligne, à son adresse.
 BUDGETS_DEPLIES: dict[str, int] = {
-    "/": 4500,
+    # 4 565 mots le 31 décembre 2026 (actions 186 et 189), pour 4 500 : l'accueil
+    # dit que la proposition garde les réversions déjà versées, et les phrases
+    # sur le solde et sur les femmes citent les chiffres de leurs tableaux.
+    "/": 4565,
     # Simuler tout déplié : le formulaire et les résultats de la simulation
     # témoin, 7 092 mots le 23 octobre 2026 (action 173, étape 4). Ils disaient
     # cinq fois que les cinq points volontaires se placent ou se gardent.
@@ -5036,7 +5043,9 @@ BUDGETS_DEPLIES: dict[str, int] = {
     # un, sous le tableau des quatre systèmes, que leur repreneur réunit.
     # Le 28 décembre 2026, 7 391 (action 193) : sous le métier, les trois
     # régimes de salariés du privé que le simulateur ne calcule pas, 13 mots.
-    "/simuler?" + urlencode(SIMULATION_TEMOIN): 7391,
+    # Le 31 décembre 2026, 7 393 (action 189) : les « systèmes 2, 3 et 4 » de
+    # deux champs, qui en comptaient six.
+    "/simuler?" + urlencode(SIMULATION_TEMOIN): 7393,
     # Coût tout déplié : 33 549 mots le 24 octobre 2026 (action 173, étape 5),
     # dont près de dix-sept mille dans les tableaux des graphiques, que
     # l'étape laisse tels quels. Ses dépliants redisaient ce que la légende
@@ -5201,7 +5210,7 @@ def test_la_page_cout_ventile_ce_que_d_autres_caisses_versent():
     assert "Ce que d'autres caisses versent" in texte
     assert "Assurance vieillesse des parents au foyer" in texte
     assert "Points Agirc-Arrco des chômeurs" in texte
-    assert "Deux de ces recettes financent des droits que les scénarios" in texte
+    assert "Deux de ces recettes financent des droits que les systèmes" in texte
     # L'assurance chômage paie ce que le compte porte : sa recette reste.
     assert "L'assurance chômage, elle, paie ce que le compte notionnel porte" in texte
     # Le dépliant dit que le coefficient retire les deux autres, et ce qu'on

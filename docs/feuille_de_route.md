@@ -8320,16 +8320,19 @@ dans un module du calcul, avec son test, et la page le lit ; le site
 
 ### 189. Le site à la charte du parti, puis lisible par l'électeur — `en cours`
 
-**Reprise, au 16 novembre 2026.** Deux fils, une seule session sur les pages à
-la fois. L'aspect du parti (étapes 4 à 8) est fait. Le texte (étape 2) l'est
-pour les neuf pages : l'accueil et Partager le 9 novembre, les sept autres le
-16, au texte approuvé par le propriétaire. Reste ce qui attend le modèle ou une
-décision, par quoi commencer : la réversion gardée, la décision 89, les
-pensions qui montent, « En bref », la carte « Le taux », que la décision 48
-dément, et le nom du site, « Retraite à comptes notionnels ». Puis l'étape 3,
-au mainteneur de la copie du parti. Notes, sous `189/` :
-`etape-2-le-texte-pour-l-electeur`, `etape-2-les-autres-pages`,
-`etape-4-la-coquille` à `etape-8-trois-gestes-natifs`.
+**Reprise, au 31 décembre 2026.** Une seule session sur les pages à la fois.
+L'aspect du parti (étapes 4 à 8) est fait, et le texte (étape 2) des neuf
+pages. Le 31 décembre, les pages relues côte à côte : la réversion gardée est
+dite partout, et ce qu'elles se contredisaient (SMIC, solde, femmes et hommes,
+régime unique) est corrigé et tenu par des tests, « une même chose dite à deux
+endroits » de `test_web_revues.py`. Reste ce qui attend le modèle ou une
+décision, par quoi commencer : la décision 89, les pensions qui montent, « En
+bref », la carte « Le taux », que la décision 48 dément, et le nom du site,
+« Retraite à comptes notionnels ». L'étape 3, la copie du parti, n'est pas
+transmise pour l'instant. Notes, sous `189/` :
+`une-meme-chose-a-deux-endroits`, `etape-2-le-texte-pour-l-electeur`,
+`etape-2-les-autres-pages`, `etape-4-la-coquille` à
+`etape-8-trois-gestes-natifs`.
 
 **D'où elle vient.** Le 8 novembre 2026, le propriétaire : « J'aimerais
 changer le style du site. C'est beaucoup mieux sur cet autre site que j'ai

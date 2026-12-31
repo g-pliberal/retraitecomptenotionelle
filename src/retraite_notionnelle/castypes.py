@@ -620,7 +620,7 @@ CAS_TYPES: tuple[CasType, ...] = (
         caisses=("msa_exploitants",),
         commentaire=(
             "Retraite majoritairement forfaitaire aujourd'hui : la part non "
-            "contributive disparaît intégralement dans les scénarios notionnels."
+            "contributive disparaît intégralement dans les systèmes notionnels."
         ),
     ),
     CasType(

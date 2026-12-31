@@ -135,9 +135,9 @@ familles:
       actuariel, un rendement supérieur à ce que l'assiette peut porter, un
       régime dont l'équilibre est payé par l'impôt. Ils sont ici parce qu'on ne
       peut pas dire sans eux pourquoi les pensions actuelles dépassent ce qui a
-      été cotisé, et ce sont eux que le scénario 2 mesure. Ils ne s'ADDITIONNENT PAS aux six familles ci-dessus : ils
-      portent sur la même pension, et les compter ensemble serait un double
-      compte.
+      été cotisé, et ce sont eux que le système 2 mesure. Ils ne s'additionnent
+      pas aux six familles ci-dessus : ils portent sur la même pension, et les
+      compter ensemble serait un double compte.
 
 avantages:
 
@@ -2097,7 +2097,7 @@ avantages:
       construction.
     sans_chiffre: >-
       un barème ne se retire pas, il se remplace : ce n'est pas un montant
-      mais un écart de règle, et le §4 ter du document le chiffre
+      mais un écart de règle
     cout:
       mesurable_par: modele
       note: >-
@@ -2140,23 +2140,27 @@ avantages:
       Ce n'est pas un dispositif : c'est la différence entre deux règles de
       calcul. Il ne se retire pas, il se remplace — et le remplacement EST le
       scénario 2.
+    # {ecart_systeme_2} : le site y écrit l'écart de l'année du tableau, lu au
+    # coût des deux systèmes (`avantagesTableComplete`, pages.js). Tapé à la
+    # main, il disait encore 307,5 milliards deux mois après que le modèle eut
+    # bougé.
     sans_chiffre: >-
-      c'est l'écart entre deux règles de calcul, que le scénario 2 mesure tout
-      entier : 307,5 milliards en part salariale
+      ce n'est pas un dispositif mais l'écart entre deux règles de calcul : le
+      système 2, qui ne rend que la part salariale des cotisations, coûterait
+      {ecart_systeme_2} de moins
     cout:
       mesurable_par: modele
       note: >-
         CHIFFRÉ, et c'est de très loin le plus gros de toute la liste — mais ce
         n'est pas un retrait, c'est un REMPLACEMENT de règle, et le remplacement
-        EST le scénario 2. `cout.py` en donne le rapport : la masse du scénario 2
-        vaut 27,9 % de celle du scénario 1 en 2024, soit un écart de 72,1 %, ou
-        307,5 Md€ sur une dépense de 426,7.
+        EST le scénario 2. `cout.py` en donne le rapport, et le site l'écart de
+        l'année de son tableau (`sans_chiffre`).
         DEUX LECTURES, et il faut donner les deux. Le scénario 2 ne porte au
-        compte que la part SALARIALE : l'écart de 307,5 Md€ mesure donc ce que
-        les pensions dépassent la cotisation de l'assuré lui-même. Le scénario 4
-        y ajoute la part patronale, et l'écart tombe à 133,7 Md€ — 31,3 % de la
-        dépense. La seconde est la comparaison honnête avec « ce qui a été
-        cotisé », la première avec « ce que l'assuré a lui-même supporté ».
+        compte que la part SALARIALE : l'écart mesure donc ce dont les pensions
+        dépassent la cotisation de l'assuré lui-même. Le scénario 4 y ajoute la
+        part patronale, et l'écart tombe de moitié. La seconde est la
+        comparaison honnête avec « ce qui a été cotisé », la première avec « ce
+        que l'assuré a lui-même supporté ».
         NE PAS L'ADDITIONNER aux lignes de dispositifs : celles-ci sont
         comprises dedans, puisqu'un compte notionnel les supprime aussi.
 

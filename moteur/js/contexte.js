@@ -32,7 +32,7 @@ import { euros } from "./format.js";
 import { DEPARTS_DE_L_ESTIMATION, agesDeLEstimation } from "./pilote.js";
 import { agesBalayes, depart as departDuCycle } from "./cycle-de-vie.js";
 import {
-  AUTRE_ETAT, Echelle, ErreurSaisie, HEURES_SMIC_PAR_MOIS, NIVEAU_MAXIMAL, NIVEAU_MINIMAL,
+  AUTRE_ETAT, Echelle, ErreurSaisie, NIVEAU_MAXIMAL, NIVEAU_MINIMAL,
   Saisie, refus,
 } from "./saisie.js";
 
@@ -316,7 +316,7 @@ export class Contexte {
     ) / MOIS_PAR_AN;
     return new Echelle({
       moyen: salaireMoyenAnnuel(macro, annee),
-      smic: HEURES_SMIC_PAR_MOIS * macro.smic_horaire.valeur(annee),
+      smic: macro.smicAnnuel(annee) / MOIS_PAR_AN,
       plafond: macro.plafond_securite_sociale.valeur(annee) / MOIS_PAR_AN,
       versBrut: saisie.saisieEnNet ? versBrut : null,
       versNet,

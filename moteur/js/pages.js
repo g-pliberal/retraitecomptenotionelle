@@ -870,7 +870,7 @@ export function champsModelisation(saisie) {
     g.liste("projection", "Scénario macroéconomique", PROJECTIONS, saisie.projection,
       "au-delà de la dernière observation"),
     g.liste("esperance_vie", "Espérance de vie", HYPOTHESES_ESPERANCE_VIE,
-      saisie.esperance_vie, "systèmes 2 à 6 seulement", {},
+      saisie.esperance_vie, "systèmes 2, 3 et 4 seulement", {},
       "Les quotients de mortalité au-delà des derniers observés sont ceux "
       + "des projections de population 2026 de l'INSEE : l'hypothèse centrale "
       + "par défaut, ou l'une des deux variantes qui ôtent ou ajoutent trois "
@@ -878,7 +878,7 @@ export function champsModelisation(saisie) {
       + "diviseur, donc de la pension des comptes notionnels : qui vivra plus "
       + "longtemps touchera moins chaque mois. Le système 1 n'en lit rien."),
     g.liste("emploi", "Emploi projeté", TRAJECTOIRES_EMPLOI, saisie.emploi,
-      "systèmes 2 à 6 seulement", {},
+      "systèmes 2, 3 et 4 seulement", {},
       "Au-delà de la dernière observation, la masse des salaires, qui est le "
       + "rendement des comptes notionnels, est le salaire moyen composé avec "
       + "l'emploi. Par défaut, l'emploi suit le scénario de référence du COR "
@@ -9622,7 +9622,7 @@ Cour des comptes rattache à la retraite de l'agent lui-même. Elle ne l'a
 mesurée que pour une année ; les autres en reçoivent la même proportion.</p>`;
     } else {
       public_ += `
-<p class="discret">Et c'est la limite de ces deux scénarios pour un agent
+<p class="discret">Et c'est la limite de ces deux systèmes pour un agent
 public. Un taux de 82,28 % — 126,07 % pour un militaire — ne signifie pas qu'un
 fonctionnaire acquiert 82 % de son traitement en droits nouveaux : il est fixé pour que le compte
 d'affectation spéciale « Pensions » soit à l'équilibre, donc pour payer les
@@ -9635,7 +9635,7 @@ actifs ? » — et à elle seule.</p>`;
   return g.depliant("Qui verse la cotisation", `
 <p>Une cotisation retraite a deux parts : ce que l'assuré supporte, et ce que
 son employeur verse.${g.bulle(
-    "Ce que les scénarios portent au compte",
+    "Ce que les systèmes portent au compte",
     "Le système 2 ne porte au compte que la première ; le système 3 "
     + "y ajoute la seconde, et ne change rien d'autre.",
   )}</p>
@@ -10511,7 +10511,7 @@ function detail(contexte, comparaison) {
       .reduce((somme, a) => somme + a.montant, 0.0);
     part = `<p>Les avantages non contributifs pèsent ${g.eurosCentimes(gratuit)} par an, `
       + `soit ${g.pourcentage(gratuit / actuel.pension_annuelle)} de la `
-      + "pension. C'est exactement ce que les deux scénarios notionnels "
+      + "pension. C'est exactement ce que les systèmes notionnels "
       + "retirent : ils ne conservent que le sous-total contributif, et le "
       + "recalculent sur les cotisations réellement versées.</p>";
   }
@@ -10598,8 +10598,8 @@ const GRILLES_CAS_TYPES = [
     "La proposition libérale",
     "Le même compte rétroactif que le système 3 jusqu'à la bascule, puis "
     + "un taux unique de 18 % (parts salariale et patronale confondues), une "
-    + "cotisation de 5 % capitalisée par-dessus et une garantie vieillesse "
-    + "individualisée, financée par l'impôt. Les lignes qui cotisaient "
+    + "cotisation obligatoire de 5 % capitalisée par-dessus et une garantie "
+    + "vieillesse individualisée, financée par l'impôt. Les lignes qui cotisaient "
     + "au-delà de 18 % descendent sous le système 3, celles qui cotisaient en "
     + "deçà remontent. L'écart comprend la rente capitalisée, qui ne joue que "
     + "pour qui cotise après la bascule, d'autant plus qu'il lui reste "
@@ -10940,9 +10940,19 @@ function casTypes(contexte, regards = null) {
   // y travaille jusque-là. Le tableau des âges, replié, est celui des trois
   // autres systèmes.
   const ageLegal = contexte.base.age_legal_liberal ?? null;
-  const departs = ageLegal === null ? {} : {
-    notionnel_liberal: ` Nul n'y part avant ${age(ageLegal)} après la `
-      + "bascule : qui partait plus tôt travaille jusque-là.",
+  // Et elle compte plus que l'accueil : l'épargne volontaire y est, que
+  // l'accueil met à part. Les deux médianes sont celles qu'il cite.
+  const medianes = contexte.bilan().ecarts;
+  const volontaire = medianes === null ? ""
+    : ` La grille suppose placés aussi les ${g.pourcentage(
+      tauxCapitalisationVolontaireApplique(contexte.base), false, 0)} que la proposition `
+      + "rend sur le salaire : la baisse médiane d'une pension à venir est de "
+      + `${g.pourcentage(-medianes.aVenirVolontaire, false, 0)} avec eux, de `
+      + `${g.pourcentage(-medianes.aVenir, false, 0)} sans.`;
+  const departs = {
+    notionnel_liberal: volontaire + (ageLegal === null ? ""
+      : ` Nul n'y part avant ${age(ageLegal)} après la `
+        + "bascule : qui partait plus tôt travaille jusque-là."),
   };
   const panneaux = GRILLES_CAS_TYPES.map(([scenario, , titre, alt, lecture], rang) => (
     `<div class="panneau" data-onglet="${scenario}"`
@@ -11872,7 +11882,7 @@ déclare son incapacité, aucun cas type ne les porte.</p>`,
     `Sources : pour les lignes lues, les comptes de la protection
 sociale de la DREES, sous-postes du risque vieillesse-survie, et son enquête
 annuelle auprès des caisses de retraite ; pour les lignes calculées,
-décomposition du scénario 1 sur la grille de carrières types, rapportée à la
+décomposition du système actuel sur la grille de carrières types, rapportée à la
 dépense observée, dont seule la part est modélisée. Toutes certifiées, année
 par année.`,
     "avantages-cout",
@@ -12113,6 +12123,14 @@ function avantagesTableComplete(contexte) {
   const c = contexte.avantages();
   const derniere = c.derniere;
   const montants = derniere === null ? {} : derniere.lignes;
+  // Ce que le système 2 coûte de moins, l'année du tableau : l'écart entre deux
+  // règles de calcul n'a pas de ligne dans la cascade, et une fiche le cite.
+  const cout = derniere === null ? undefined
+    : contexte.cout().annees.find((annee) => annee.annee === derniere.annee);
+  const pourquoi = (texte) => (cout === undefined ? texte : texte.replace(
+    "{ecart_systeme_2}",
+    milliards(cout.cout("actuel") - cout.cout("notionnel_retroactif"), 1),
+  ));
 
   // PLUSIEURS DISPOSITIFS PEUVENT PARTAGER UNE LIGNE, et le montant ne doit
   // alors paraître qu'une fois. La MDA du privé, la bonification pour enfants
@@ -12149,7 +12167,7 @@ function avantagesTableComplete(contexte) {
           `<span class="discret">${origine}</span>`,
         ]);
       } else {
-        lignes.push([avantage.libelle, "—", echapper(avantage.sans_chiffre || "")]);
+        lignes.push([avantage.libelle, "—", echapper(pourquoi(avantage.sans_chiffre || ""))]);
       }
     }
     if (lignes.length === 0) continue;
@@ -12231,17 +12249,17 @@ function avantagesDetailEtats(contexte) {
     (ligne) => (ligne.avantages_non_contributifs || []).includes("reversion"))).length;
   const lignes = [
     [LIBELLES_ETATS.chiffre, String(inventaire.compte("chiffre")),
-      "La cascade du scénario 1 en isole le montant en euros. La somme de "
+      "La cascade du système actuel en isole le montant en euros. La somme de "
       + "ces lignes vaut exactement la pension moins sa part cotisée."],
     [LIBELLES_ETATS.integre, String(inventaire.compte("integre")),
-      "Le scénario 1 les sert, mais l'effet passe par un trimestre, un âge "
+      "Le système actuel les sert, mais l'effet passe par un trimestre, un âge "
       + `ou une assiette. ${c.neutralisations.length} sont mesurés par retrait : on `
       + `refait la pension sans l'avantage, et l'écart est le chiffre. ${lues}${pasEncore}Les `
       + `${inventaire.compte("integre") - c.neutralisations.length - integreesLues.length
         - nonMesurees.length} `
       + "derniers ne sont pas des dispositifs, et se lisent ailleurs."],
     [LIBELLES_ETATS.declare, String(inventaire.compte("declare")),
-      "Une fiche de régime les déclare, et le scénario 1 ne les sert pas à "
+      "Une fiche de régime les déclare, et le calcul ne les sert pas à "
       + `tous. La réversion est de ceux-là : ${declarations} des ${catalogue.length} régimes `
       + "en cours que le simulateur calcule l'annoncent, et le modèle ne la liquide que pour le conjoint qu'on lui "
       + "déclare, pas pour tous les ménages. Son coût est donc LU dans "
@@ -12738,8 +12756,8 @@ la branche famille déclare verser, consolidé du côté des régimes qui
 reçoivent.</p>
 
 <div class="note"><strong>Deux de ces recettes financent des droits que les
-scénarios notionnels ne servent pas.</strong> Les systèmes notionnels suppriment
-l'assurance vieillesse des parents au foyer et les majorations pour enfants. Ils
+systèmes notionnels ne servent pas.</strong> Ils suppriment l'assurance
+vieillesse des parents au foyer et les majorations pour enfants. Ils
 comptent pourtant, dans les ressources qu'ils supposent inchangées, les
 ${milliards(comptes.transfertOrganisme("famille", derniere), 1)} de la branche
 famille de ${derniere}, soit
@@ -13028,7 +13046,7 @@ function coutDetailScenarios(contexte) {
   const numeros = SCENARIOS_COMPARES.filter(([scenario]) => confondus.includes(scenario))
     .map(([, libelle]) => libelle.split(".")[0]);
   const gloseActuel = numeros.length
-    ? `et les scénarios ${numeros.join(" et ")}, qui lui sont confondus`
+    ? `et les systèmes ${numeros.join(" et ")}, qui lui sont confondus`
     : "";
   const courbes = SCENARIOS_COMPARES
     .filter(([scenario]) => !confondus.includes(scenario))
@@ -13194,7 +13212,7 @@ ${enMilliards(comptes, manqueObs, soldeActuel.derniereAnneeObservee)}, et de
 ${g.pourcentage(manqueFin, false, 2)}
 en ${soldeActuel.derniereAnnee},
 ${enMilliards(comptes, manqueFin, soldeActuel.derniereAnnee)}${auPib(comptes, soldeActuel.derniereAnnee)}
-— comparer un scénario à lui, c'est le
+— comparer un autre système à lui, c'est le
 comparer à un système qui dérive.</p>
 
 <h3 class="intertitre">Ce qu'ils auraient coûté depuis ${c.premiereAnnee}</h3>
@@ -13246,7 +13264,7 @@ ligne donne le total.</p>
 <p>Le système 2 aurait coûté ${milliards(c.cumul("notionnel_retroactif"), 0)}
 au lieu de ${milliards(reference, 0)}. Cet écart mesure tout autre chose que l'effet des
 comptes notionnels. Il mesure deux choses qui n'ont rien à voir avec eux : ce
-scénario ne porte au compte que la <strong>part salariale</strong> de la
+système ne porte au compte que la <strong>part salariale</strong> de la
 cotisation, là où le système 3 y ajoute la part patronale et coûte
 ${milliards(c.cumul("notionnel_retroactif_employeur"), 0)}, et il applique une
 <a href="${g.lien("/methode", "indexation")}">règle d'indexation</a> dont la page
@@ -14799,7 +14817,7 @@ d'activité, et ce système ne reconduit donc aucune des trois ressources qui
 n'acquièrent de droits à personne, celles que la note du dessus nomme. Trois
 postes : ${g.pourcentage(nonReconduits, false, 0)} des ressources en
 ${derniereVentilee}, dernière année que le COR ventile, et autant ensuite, le
-compte reconduisant cette structure. Les cinq autres systèmes
+compte reconduisant cette structure. Les trois autres systèmes
 les encaissent tous, faute qu'aucun programme dise ce qu'il en ferait.${suitLEmploi}</div>
 
 ${coutNoteTva(contexte, annee, ligne, pib, anneePib)}
@@ -15591,8 +15609,8 @@ ${g.tableau(
 huit distributions publiées qui soit dans la même grandeur que celles du modèle.
 Les pensions d'une tranche de cent euros sont supposées y être réparties
 uniformément, et la tranche ouverte du haut est traitée comme une masse
-ponctuelle. Le déplacement est <em>proportionnel et uniforme</em>, alors que le
-scénario ne déplace pas toutes les carrières du même rapport ; la forme de la
+ponctuelle. Le déplacement est <em>proportionnel et uniforme</em>, alors que la
+proposition ne déplace pas toutes les carrières du même rapport ; la forme de la
 distribution est celle de ${millesime}, tenue constante sur toute la série, le
 passé comme l'avenir. Ce tableau applique le barème à tous les retraités de
 ${millesime} ; la trajectoire ne l'applique qu'à ceux de 65 ans et plus, d'où un
@@ -16278,11 +16296,17 @@ export function cumulsIndexation(contexte) {
  * Ce n'est pas un cas type de la page Coût — elle ne pèse dans aucun
  * agrégat —, c'est un EXEMPLE, et la page le dit. Qui veut le sien a le
  * simulateur.
+ *
+ * Chaque ligne porte son nom : le SMIC de chaque année, et le salaire moyen de
+ * chaque année, sans la courbe des âges (`plat`), qui mettait celui d'un
+ * salarié de trente-six ans 5 % au-dessus du salaire moyen que le simulateur
+ * donne pour repère. Le SMIC était 0,55 fois ce salaire, que le cas type au
+ * SMIC a quitté (action 147, étape 16) : 11 % de trop en 2026.
  */
 export const NIVEAUX_RISQUE = [
-  ["Au SMIC", 0.55],
-  ["Au salaire moyen", 1.0],
-  ["À deux fois le salaire moyen", 2.0],
+  ["Au SMIC", 1.0, "smic"],
+  ["Au salaire moyen", 1.0, "plat"],
+  ["À deux fois le salaire moyen", 2.0, "plat"],
 ];
 
 export const NAISSANCE_RISQUE = 1990;
@@ -16295,7 +16319,7 @@ export const STATUT_RISQUE = "salarie_prive_non_cadre";
  * `scripts/construire_donnees.py` simule une fois, sous les réglages de
  * référence, pour le bilan figé du paquet.
  */
-export function saisieRisque(niveau) {
+export function saisieRisque(niveau, profil) {
   return {
     naissance: NAISSANCE_RISQUE,
     statut: STATUT_RISQUE,
@@ -16303,6 +16327,7 @@ export function saisieRisque(niveau) {
     liquidation: LIQUIDATION_RISQUE,
     salaire: niveau,
     unite_revenu: "moyen",
+    profil,
     demandee: true,
   };
 }
@@ -16314,8 +16339,8 @@ export function saisieRisque(niveau) {
  * version que la sienne (`VERSION_PAQUET`), et un bilan qui ne la porte pas est
  * à refaire — la page le dit plutôt que de simuler.
  */
-function risqueExemple(contexte, niveau) {
-  const saisie = saisieRisque(niveau);
+function risqueExemple(contexte, [, niveau, profil]) {
+  const saisie = saisieRisque(niveau, profil);
   const exemple = contexte.bilan().exemple(saisie);
   if (exemple === null) {
     throw new Error("le bilan figé ne porte pas cette carrière d'exemple : refaire le "
@@ -16365,9 +16390,7 @@ function risque(contexte) {
   const manque = -observe.soldeMeur("actuel");
 
   // -- ce qu'un salarié verse, à trois niveaux de salaire -------------------
-  const exemples = NIVEAUX_RISQUE.map(
-    ([libelle, niveau]) => [libelle, risqueExemple(contexte, niveau)],
-  );
+  const exemples = NIVEAUX_RISQUE.map((ligne) => [ligne[0], risqueExemple(contexte, ligne)]);
   const moyen = exemples[1][1];
   const ficheMoyen = moyen.fiche;
   const verseMensuel = ficheMoyen.retraiteTotale / MOIS_PAR_AN;
@@ -16543,7 +16566,7 @@ ${detail}`, true)}
  * intégralement prise sur le salaire.
  */
 function risqueSalaire(contexte) {
-  const moyen = risqueExemple(contexte, 1.0);
+  const moyen = risqueExemple(contexte, NIVEAUX_RISQUE[1]);
   const fiche = moyen.fiche;
   const employeur = fiche.retraiteEmployeur / MOIS_PAR_AN;
   return g.depliant(
@@ -17127,7 +17150,7 @@ function methode(contexte) {
     `La règle de revalorisation, et de très loin. Selon celle qu'on
 retient, une cotisation de ${ANNEE_VERSEMENT_COMPARE} conserve ${conserveLitteral} de sa valeur, ou
 onze fois plus. <strong>C'est de là que vient l'essentiel de l'écart affiché par
-les scénarios rétroactifs</strong>, bien plus que du passage aux comptes notionnels.`,
+les systèmes notionnels</strong>, bien plus que du passage aux comptes notionnels.`,
     tableauIndexation,
     `Le simulateur applique par défaut la masse salariale, et les huit autres à
 un clic, dans ses options.`,
@@ -17559,16 +17582,20 @@ plus.</p>`);
 
 /** La fusion des régimes, et comment une carrière se décrit. */
 function methodeCarriere(contexte) {
+  const base = contexte.base;
   const fusionne = contexte.simulateur().regimeFusionne;
+  const ouverture = base.age_legal_liberal === null || base.age_legal_liberal === undefined
+    ? "" : `, qui n'ouvre la pension qu'à ${age(base.age_legal_liberal)}`;
   return g.depliant("Comment une carrière est décrite", `
 <h3 class="intertitre">La fusion des régimes</h3>
-<p>À compter de l'année de bascule, les régimes par répartition en vigueur
-sont remplacés par un régime unique dont chaque paramètre est le plus
-défavorable de l'ensemble : ouverture à ${age(fusionne.age_ouverture)}, taux
-plein à ${age(fusionne.age_taux_plein)},
-${fusionne.duree_requise_trimestres} trimestres requis, cotisation de
-${g.pourcentage(fusionne.taux_cotisation_retraite, false, 2)} sur assiette
-déplafonnée.</p>
+<p>À compter de ${base.annee_bascule}, un régime unique remplace les régimes par
+répartition en vigueur. Le compte n'en lit que la cotisation, prise sur le
+salaire entier, sans plafond :
+${g.pourcentage(fusionne.taux_cotisation_retraite, false, 2)} aux systèmes 2 et 3,
+ce que le régime général et l'Agirc-Arrco réunis prélèvent sur un salarié du
+privé, et ${g.pourcentage(base.taux_cotisation_liberal, false, 0)} à la
+proposition${ouverture}. Il n'a ni trimestres requis ni âge du taux plein :
+l'espérance de vie au départ fait seule la pension.</p>
 
 <h3 class="intertitre">Une carrière, plusieurs métiers</h3>
 <p>Une carrière se décrit comme une <strong>suite de métiers</strong> : chacun
@@ -17666,7 +17693,7 @@ intérieur. Le modèle en cumule les
 source — <strong>${g.euros(niveauAncrage)} bruts annuels en ${anneeAncrage}</strong>.
 Ce niveau déplace proportionnellement tous les revenus reconstitués, donc
 toutes les pensions, mais presque pas les <strong>rapports</strong> entre
-scénarios, qui sont l'objet du modèle : seuls le plafond de la Sécurité sociale
+systèmes, qui sont l'objet du modèle : seuls le plafond de la Sécurité sociale
 et les minima, qui ne le suivent pas, en tirent de petits écarts.</p>
 
 <h3 class="intertitre">Périmètre</h3>
@@ -18099,7 +18126,7 @@ réellement observées depuis 1986, et le plafond de la Sécurité sociale remon
 1931 daté décret par décret. Ce qui précède 1950 et les
 paramètres propres à chaque régime restent saisis à la main : les
 <em>niveaux</em> de pension des carrières les plus anciennes gardent une marge,
-les <em>écarts entre scénarios</em>, qui sont l'objet du modèle, sont plus
+les <em>écarts entre systèmes</em>, qui sont l'objet du modèle, sont plus
 robustes encore.</div>`;
   } else {
     reperes = g.fiche(
@@ -18290,8 +18317,8 @@ function programme(contexte) {
       // lègue. Le dire ici, et non dans un dépliant, parce que c'est ce que la
       // part capitalisée ajoute et qu'aucune autre ligne du tableau ne porte.
       ["Décès avant la retraite",
-        "vos cotisations restent au système",
-        "votre capital revient à vos héritiers"],
+        "une réversion pour votre conjoint, sous conditions",
+        "votre épargne retraite revient à vos héritiers, le reste s'éteint"],
     ],
     ["", "texte", "texte"],
     "Le système actuel et notre programme, terme à terme",
@@ -18587,21 +18614,17 @@ function programmeQuestions(contexte) {
       + `système, garantie comprise, jusqu'à son pic des années 2040. ${cout} `
       + "le chiffre année par année.";
   } else {
-    const mesures = MESURES_BLOCAGES;
     // Les soldes cités, au dixième de point : égaux à cette précision, ni
     // l'un ni l'autre ne dépasse (−1,1 contre −1,1 depuis le 16 octobre 2026).
-    const rapport = mesures.solde_moyen_proposition > mesures.solde_moyen_actuel
-      ? "reste inférieur à"
-      : mesures.solde_moyen_proposition < mesures.solde_moyen_actuel
-        ? "dépasse" : "égale, au dixième de point près,";
-    const deficit = `déficit moyen ${rapport} celui du système actuel.`;
-    const consequence = base.age_legal_liberal === null || base.age_legal_liberal === undefined
-      ? ` Son ${deficit}`
-      : ` L'âge légal de ${formaterAge(base.age_legal_liberal)} en rend une `
-        + `part : son ${deficit}`;
+    const mesures = MESURES_BLOCAGES;
+    const age65 = base.age_legal_liberal === null || base.age_legal_liberal === undefined
+      ? "" : ` L'âge légal de ${formaterAge(base.age_legal_liberal)} en rend une part.`;
     quiPaie = `Baisser la cotisation à ${taux} a un prix : pendant la transition, la `
-      + `proposition encaisse moins qu'elle ne verse.${consequence} ${cout} le `
-      + "chiffre année par année, garantie vieillesse comprise.";
+      + `proposition encaisse moins qu'elle ne verse.${age65} De ${base.annee_bascule} à `
+      + `${contexte.bilan().derniereAnnee}, ${soldeMoyenCompare(
+        mesures.solde_moyen_proposition, mesures.solde_moyen_actuel)}. La garantie `
+      + `vieillesse, payée par l'impôt, est hors de ce compte. ${cout} la chiffre `
+      + "aussi, année par année.";
   }
   const sources = `<a href="${g.lien("/methode", "sources")}" data-vers="sources">`
     + "D'où viennent les chiffres</a>";
@@ -19035,6 +19058,17 @@ function programmeGarantie(contexte) {
     );
   }
   const couple = simulateur.vieEnCouple;
+  // La phrase lit les deux colonnes du tableau qu'elle commente : écrite à la
+  // main, elle disait « deux femmes sur cinq » de 45 %, et que l'homme sous le
+  // plancher tombe plus bas, quand c'est l'inverse.
+  const partSous = (sexe) => g.pourcentage(sousPlancher[sexe].partBeneficiaires, false, 0);
+  const manque = (sexe) => sousPlancher[sexe].complementMoyenMensuel / versEnquete;
+  const manqueSous = (sexe) => `${g.euros(manque(sexe))} par mois`;
+  const lequelTombePlusBas = manque("F") > manque("H")
+    ? `Et celles qui sont dessous tombent plus bas : il leur manque ${manqueSous("F")}, contre `
+      + `${manqueSous("H")} aux hommes.`
+    : `Les hommes qui sont dessous tombent plus bas : il leur manque ${manqueSous("H")}, contre `
+      + `${manqueSous("F")} aux femmes.`;
   return `
 <h3>Le plancher, et ce qu'il change pour les petites pensions</h3>
 <p>Le système actuel superpose l'ASPA, le minimum contributif, le minimum
@@ -19085,20 +19119,16 @@ héritiers.</strong></p>
 pensions de droit direct de ${millesime} :</p>
 ${g.tableau(
     ["Retraités", "Pension sous le plancher", "Ce qui leur manque, en moyenne"],
-    [["Femmes", g.pourcentage(sousPlancher.F.partBeneficiaires, false, 0),
-      `${g.euros(sousPlancher.F.complementMoyenMensuel / versEnquete)} par mois`],
-    ["Hommes", g.pourcentage(sousPlancher.H.partBeneficiaires, false, 0),
-      `${g.euros(sousPlancher.H.complementMoyenMensuel / versEnquete)} par mois`]],
+    [["Femmes", partSous("F"), manqueSous("F")],
+      ["Hommes", partSous("H"), manqueSous("H")]],
     ["", "nombre", "nombre"],
     `Pensions de droit direct sous ${g.euros(plancherSeul)} par mois, `
       + `retraités de ${millesime}`,
     true,
   )}
-<p>Deux femmes retraitées sur cinq touchent aujourd'hui moins que ce plancher,
-contre moins d'un homme sur cinq : carrières interrompues, temps partiels,
-salaires plus bas. La dernière colonne se lit aussi : l'homme qui tombe sous
-le plancher tombe en général plus bas, mais ce sont de rares carrières très
-courtes ; chez les femmes, c'est la règle plutôt que l'accident. La même
+<p>${partSous("F")} des femmes retraitées touchent aujourd'hui, de leur propre
+carrière, moins que ce plancher, contre ${partSous("H")} des hommes : carrières
+interrompues, temps partiels, salaires plus bas. ${lequelTombePlusBas} La même
 inégalité se retrouve à la fin de la vie : au recensement de ${couple.annee},
 ${g.pourcentage(couple.part(65, "F"), false, 0)} des femmes de 65 ans vivent en
 couple, ${g.pourcentage(couple.part(85, "F"), false, 0)} à 85 ans, quand
@@ -19422,6 +19452,28 @@ export const MESURES_BLOCAGES = {
 };
 
 /**
+ * Le solde moyen de la proposition en face de celui du système actuel, en
+ * points de PIB par an, dit selon son signe.
+ *
+ * La réponse « Combien cela coûte-t-il ? » écrivait « déficit moyen » quel que
+ * soit le solde : depuis les recettes hors du travail du 9 novembre 2026, elle
+ * disait un déficit au-dessus de points de blocage qui disaient un excédent.
+ */
+export function soldeMoyenCompare(proposition, actuel) {
+  const points = (valeur) => {
+    const nombre = g.nombre(Math.abs(valeur), 1);
+    return `${nombre} ${Math.abs(valeur) < 2 ? "point" : "points"}`;
+  };
+  if (proposition >= 0) {
+    return `son compte dégage en moyenne un excédent de ${points(proposition)} de PIB par an, `
+      + `quand le système actuel accuse un déficit de ${points(actuel)}`;
+  }
+  const rang = proposition > actuel ? "moins" : proposition < actuel ? "plus" : "autant";
+  return `son compte garde en moyenne un déficit de ${points(proposition)} de PIB par an, `
+    + `${rang} que le système actuel, qui en accuse un de ${points(actuel)}`;
+}
+
+/**
  * Les points de blocage regardés avant de choisir, et ce qu'on en a fait.
  *
  * Les chiffres sont CITÉS, et la page le dit : ils viennent de trois scripts du
@@ -19469,8 +19521,8 @@ function programmeBlocages(contexte) {
     + "de PIB par an en moyenne "
     + `jusqu'en 2070, un besoin de ${md(m.solde_moyen_prospectif)} par an `
     + `${auPibDe} : elle n'est pas finançable.`;
-  const cout18 = `Face au taux d'aujourd'hui, ${pt(m.taux_regime_unique)} % part `
-    + "patronale comprise, les 18 % coûtent "
+  const cout18 = "Face à un régime unique au taux des salariés du privé, "
+    + `${pt(m.taux_regime_unique)} % du salaire entier, les 18 % coûtent `
     + `${pt(m.cout_18_pour_cent)} ${accordPoint(m.cout_18_pour_cent)} `
     + "de PIB par an sur 2026-2070, "
     + `${md(m.cout_18_pour_cent)} ${auPibDe}, sous les mêmes règles de `

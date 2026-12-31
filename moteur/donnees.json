@@ -3432,7 +3432,7 @@
 "libelle":"Agent des industries électriques et gazières"
 },
 {"ages":[64,64.5,65.75,67.0,67.0,67.0,67.0],"caisses":["rci_complementaire"],"code":"artisan","commentaire":"Assiette de cotisation plus faible que celle d'un salarié.","libelle":"Artisan"},
-{"ages":[60.0,60.0,61.0,62.0,62.0,62.0,62.0],"caisses":["msa_exploitants"],"code":"exploitant_agricole","commentaire":"Retraite majoritairement forfaitaire aujourd'hui : la part non contributive disparaît intégralement dans les scénarios notionnels.","libelle":"Chef d'exploitation agricole"},
+{"ages":[60.0,60.0,61.0,62.0,62.0,62.0,62.0],"caisses":["msa_exploitants"],"code":"exploitant_agricole","commentaire":"Retraite majoritairement forfaitaire aujourd'hui : la part non contributive disparaît intégralement dans les systèmes notionnels.","libelle":"Chef d'exploitation agricole"},
 {
 "ages":[65.0,65.0,67.0,67.0,67.0,67.0,67.0],
 "caisses":["cnavpl"],
@@ -16910,7 +16910,7 @@ true
 "mesurable_par":"modele",
 "quoi":"Un barème actuariel ferait payer au départ anticipé exactement ce qu'il coûte : moins d'années de cotisation, et une rente à servir plus longtemps. La décote française, 1,25 % par trimestre manquant, est inférieure à ce coût ; la surcote, au même taux, est inférieure à ce que l'année de plus rapporte. Partir tôt est donc subventionné par ceux qui partent tard, et cette subvention n'a aucun nom dans le droit.",
 "regimes":"tous",
-"sans_chiffre":"un barème ne se retire pas, il se remplace : ce n'est pas un montant mais un écart de règle, et le §4 ter du document le chiffre",
+"sans_chiffre":"un barème ne se retire pas, il se remplace : ce n'est pas un montant mais un écart de règle",
 "servi_en_partie":""
 },
 {
@@ -16925,7 +16925,7 @@ true
 "mesurable_par":"modele",
 "quoi":"C'est le plus gros des trois, et le moins visible : même sans aucun droit gratuit, même avec un barème d'âge actuariel, une pension en annuités n'est pas bornée par la cotisation versée. Elle est calculée sur un salaire de référence et une durée, non sur un compte. Un compte notionnel, lui, ne peut servir que ce que l'assiette porte.",
 "regimes":"tous",
-"sans_chiffre":"c'est l'écart entre deux règles de calcul, que le scénario 2 mesure tout entier : 307,5 milliards en part salariale",
+"sans_chiffre":"ce n'est pas un dispositif mais l'écart entre deux règles de calcul : le système 2, qui ne rend que la part salariale des cotisations, coûterait {ecart_systeme_2} de moins",
 "servi_en_partie":""
 },
 {
@@ -16962,7 +16962,7 @@ true
 {
 "code":"ecarts_structurels",
 "libelle":"Écarts structurels au principe contributif",
-"quoi":"Ce ne sont pas des DISPOSITIFS, et aucune caisse ne les liquide sous un nom. Ce sont les trois façons dont une pension excède la cotisation sans qu'aucun droit gratuit ne soit en cause : un barème d'âge qui n'est pas actuariel, un rendement supérieur à ce que l'assiette peut porter, un régime dont l'équilibre est payé par l'impôt. Ils sont ici parce qu'on ne peut pas dire sans eux pourquoi les pensions actuelles dépassent ce qui a été cotisé, et ce sont eux que le scénario 2 mesure. Ils ne s'ADDITIONNENT PAS aux six familles ci-dessus : ils portent sur la même pension, et les compter ensemble serait un double compte."
+"quoi":"Ce ne sont pas des DISPOSITIFS, et aucune caisse ne les liquide sous un nom. Ce sont les trois façons dont une pension excède la cotisation sans qu'aucun droit gratuit ne soit en cause : un barème d'âge qui n'est pas actuariel, un rendement supérieur à ce que l'assiette peut porter, un régime dont l'équilibre est payé par l'impôt. Ils sont ici parce qu'on ne peut pas dire sans eux pourquoi les pensions actuelles dépassent ce qui a été cotisé, et ce sont eux que le système 2 mesure. Ils ne s'additionnent pas aux six familles ci-dessus : ils portent sur la même pension, et les compter ensemble serait un double compte."
 }
 ]
 },
@@ -17723,24 +17723,24 @@ true
 "exemples_risque":[
 {
 "coefficient_euros_constants":0.6152282921122655,
-"fiche":{"annee":2026,"brut":24628.223117094454,"net":19232.35934898125,"retraite_employeur":4105.524293666716,"retraite_totale":3856.5031109843053},
-"pension_actuel":28466.033467046967,
-"pension_financee":21097.757549716363,
-"saisie":{"debut":22,"demandee":true,"liquidation":64,"naissance":1990,"salaire":0.55,"statut":"salarie_prive_non_cadre","unite_revenu":"moyen"}
+"fiche":{"annee":2026,"brut":22214.616666666665,"net":17321.754565834948,"retraite_employeur":3703.1761473766146,"retraite_totale":2651.5382253372773},
+"pension_actuel":24908.803362270723,
+"pension_financee":19903.290338748175,
+"saisie":{"debut":22,"demandee":true,"liquidation":64,"naissance":1990,"profil":"smic","salaire":1,"statut":"salarie_prive_non_cadre","unite_revenu":"moyen"}
 },
 {
 "coefficient_euros_constants":0.6152282921122655,
-"fiche":{"annee":2026,"brut":44778.587485626274,"net":35183.336998147715,"retraite_employeur":7464.589624848575,"retraite_totale":11604.560884709113},
-"pension_actuel":51674.67856689861,
-"pension_financee":34745.207769388224,
-"saisie":{"debut":22,"demandee":true,"liquidation":64,"naissance":1990,"salaire":1,"statut":"salarie_prive_non_cadre","unite_revenu":"moyen"}
+"fiche":{"annee":2026,"brut":42640.58838405,"net":33490.90229773908,"retraite_employeur":7108.185218017192,"retraite_totale":10896.693739414251},
+"pension_actuel":47773.839409237364,
+"pension_financee":33986.28879904795,
+"saisie":{"debut":22,"demandee":true,"liquidation":64,"naissance":1990,"profil":"plat","salaire":1,"statut":"salarie_prive_non_cadre","unite_revenu":"moyen"}
 },
 {
 "coefficient_euros_constants":0.6152282921122655,
-"fiche":{"annee":2026,"brut":89557.17497125255,"net":70998.39070696817,"retraite_employeur":15121.399408108478,"retraite_totale":24881.881004695068},
-"pension_actuel":85064.29498799564,
-"pension_financee":65579.0178603988,
-"saisie":{"debut":22,"demandee":true,"liquidation":64,"naissance":1990,"salaire":2,"statut":"salarie_prive_non_cadre","unite_revenu":"moyen"}
+"fiche":{"annee":2026,"brut":85281.1767681,"net":67568.6232865338,"retraite_employeur":14399.183359914796,"retraite_totale":23720.947492539155},
+"pension_actuel":82767.34717482791,
+"pension_financee":63469.30895837898,
+"saisie":{"debut":22,"demandee":true,"liquidation":64,"naissance":1990,"profil":"plat","salaire":2,"statut":"salarie_prive_non_cadre","unite_revenu":"moyen"}
 }
 ],
 "part_pib_assiette":0.42468355657667395,
