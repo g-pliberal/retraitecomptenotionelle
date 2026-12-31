@@ -84,21 +84,23 @@ def avant_correction(p, profils):
     s.effectifs = grille.EffectifsRepartis(s.effectifs, retraites)
     s.cotisants = grille.EffectifsRepartis(s.cotisants, cotisants)
     variante = grille.variante_du_scenario(p.scenario_projection, racine / "reference" / "macro")
-    return grille.C.calculer_cout(
-        s, grille.DepensesRetraite(racine), grille.Population(racine),
-        grille.ComptesRetraite(racine, variante=variante), cas_types=cas,
-        assiette=grille.AssietteActivite(racine), grille_simulee=dossiers,
-        tetes_par_poids=lambda pensionnes, population: diviser(
-            grille.C._tetes_par_poids(pensionnes, population)))
+    donnees = (s, grille.DepensesRetraite(racine), grille.Population(racine),
+               grille.ComptesRetraite(racine, variante=variante))
+    lots = dict(cas_types=cas, grille_simulee=dossiers,
+                tetes_par_poids=lambda pensionnes, population: diviser(
+                    grille.C._tetes_par_poids(pensionnes, population)))
+    cout = grille.C.calculer_cout(*donnees, assiette=grille.AssietteActivite(racine), **lots)
+    return grille.C.comparer_au_cor(cout, *donnees, **lots)
 
 
 def temoin(avant=False):
     p = grille.Parametres()
     cor = grille.ComptesRetraite(p.racine_donnees)
-    national = grille.memoire.cout(p)
+    national = grille.memoire.cout(p, comparaison=True)
     profils = grille.reference()
     cas, _, _ = grille.pseudo(profils)
-    pseudo = avant_correction(p, profils) if avant else grille.calculer(p, profils)
+    pseudo = (avant_correction(p, profils) if avant
+              else grille.calculer(p, profils, comparaison=True))
     # Les deux entrées sont ici en cache. Vérifier les droits et les refus.
     reference = grille.memoire.grille_du_cout(p)
     if grille.simuler(p, cas, 1) != reference:

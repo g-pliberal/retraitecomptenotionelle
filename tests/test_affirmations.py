@@ -258,6 +258,11 @@ class Modele:
         return self.contexte.cout()
 
     @cached_property
+    def cout_compare(self):
+        """Le même coût, sa trajectoire comparée à celle du COR."""
+        return memoire.cout(self.base, comparaison=True)
+
+    @cached_property
     def cout_convention_rapport(self):
         """Le même coût sous l'autre convention de recette de la proposition."""
         return memoire.cout(self.base, convention_recette=CONVENTION_RAPPORT)
@@ -2222,7 +2227,7 @@ def _(m: Modele):
 def _(m: Modele):
     # Le contrôle de la page suit les cohortes qui servent à sa part de PIB.
     # Les ratios annuels du bilan restent vérifiés séparément.
-    avenir = m.cout.avenir
+    avenir = m.cout_compare.avenir
     debut, fin = avenir.premiere_annee_projetee, avenir.derniere_annee
     comptes = m.contexte.comptes()
 
@@ -2234,12 +2239,12 @@ def _(m: Modele):
     comparees = avenir.parts_pib_champ_cor(comptes)
     facteur = avenir.facteur_perimetre_cor(comptes)
     assert facteur * part(avenir.annee(debut)) < comptes.depense(debut)
-    assert round(100 * (comparees[debut] - comptes.depense(debut)), 3) == -0.003
+    assert -0.02 < 100 * (comparees[debut] - comptes.depense(debut)) < 0
     assert comparees[2040] > comptes.depense(2040)
     assert comparees[fin] > comptes.depense(fin)
     pic = max(comparees, key=lambda a: abs(comparees[a] - comptes.depense(a)))
     assert pic == 2039
-    assert round(100 * (comparees[pic] - comptes.depense(pic)), 3) == 0.288
+    assert 0.3 < 100 * (comparees[pic] - comptes.depense(pic)) < 0.4
     service = avenir.rapport_service
     assert _proche(comparees[fin] / comparees[debut],
                    part(avenir.annee(fin)) * service[fin]

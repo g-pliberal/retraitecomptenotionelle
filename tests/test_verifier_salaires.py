@@ -33,6 +33,21 @@ def test_les_colonnes_cnav_distinguent_la_troncature_de_l_arrondi(audit):
                for _, _, ancien, hausse, publie in passages) == 369
 
 
+def test_une_colonne_parue_en_cours_d_annee_porte_deja_sa_propre_hausse():
+    """La colonne de juillet 2022 relève de 4 % jusqu'au salaire de 2022.
+    Tenue pour la dernière, avec les 0,8 % de janvier 2023, elle rend celle
+    que la Cnav a publiée : 1,048 pour 2022, 1,059 pour 2021."""
+    macro = DonneesMacro(RACINE_DONNEES)
+    colonnes = [c for c in macro.revalorisation_portee_au_compte if c[0] <= 2022]
+    assert colonnes[-1][:2] == (2022, 7)
+    macro.__dict__["revalorisation_portee_au_compte"] = colonnes
+    macro.__dict__["derniere_liquidation_revalorisee"] = 2022
+    macro.__dict__["inflation"] = lambda annee: 0.008
+    lu = macro.coefficient_revalorisation_portee_au_compte
+    assert [lu(annee, 2023) for annee in (2020, 2021, 2022)] == [1.063, 1.059, 1.048]
+    assert lu(2023, 2024) == 1.008
+
+
 def test_les_33_pensions_retrouvent_le_demi_sam_hors_surcote(audit, carrieres):
     assert len(carrieres) == 33
     audit.verifier_moteur(carrieres)

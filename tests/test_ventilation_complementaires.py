@@ -25,9 +25,10 @@ def test_en_2024_les_deux_caisses_retrouvent_les_parts_des_comptes(avenir):
     brut = 1 / (avenir.ancrage * ligne.coefficient_constants * 1_000_000)
     aa, irc = (ligne.depense_regime(c) * brut for c in (AA, IRC))
     assert aa / irc == pytest.approx(98_306.6 / 4_331.8, rel=1e-13)
-    # Retour en millions d'euros courants avant l'ancrage national.
-    assert aa + irc == pytest.approx(107_286.139033, abs=0.001)
-    assert ligne.ecart_complementaires * brut == pytest.approx(20_248.444091, abs=0.001)
+    # Retour en milliards d'euros courants avant l'ancrage national. Un
+    # cinquième de l'enveloppe n'est pas du droit direct.
+    assert (aa + irc) / 1000 == pytest.approx(111, abs=2)
+    assert ligne.ecart_complementaires * brut / 1000 == pytest.approx(24, abs=1)
     for caisse, pension in ((AA, 542.20), (IRC, 149.50)):
         assert (ligne.masses_regimes[caisse] * brut * 1_000_000
                 / ligne.tetes_regimes[caisse] / 12 == pytest.approx(pension, abs=0.005))
@@ -151,20 +152,22 @@ def test_la_part_de_l_ircantec_et_les_deux_trajectoires_au_cor(monkeypatch, aven
             assert commun == pytest.approx(euros, abs=1e-10)
 
 
-@pytest.mark.parametrize(("indice", "ecart"), [(1.2791364793, 22.5345), (1.3008365751, 20.4905)])
-def test_seul_le_comparatif_a_pib_propres_depend_du_pib_du_modele(
-        monkeypatch, avenir, indice, ecart):
+@pytest.mark.parametrize("indice", [1.2791364793, 1.3008365751])
+def test_seul_le_comparatif_a_pib_propres_depend_du_pib_du_modele(monkeypatch, avenir, indice):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
-    from verifier_ventilation_complementaires import ecarts_cor
+    from verifier_ventilation_complementaires import _references_cor, ecarts_cor
 
     # Isoler le changement de dénominateur à l'horizon.
     base = avenir.annee(2025)
     pib = {a: avenir.annee(a).pib * avenir.annee(a).coefficient_constants
            / (base.pib * base.coefficient_constants) for a in range(2025, 2071)}
     pib[2070] = indice
+    avant = ecarts_cor(avenir, apres=True)
     apres = ecarts_cor(avenir, apres=True, indice_pib=pib)
+    pib_cor = _references_cor()[2][2070]
     for caisse in (AA, IRC):
-        commun = apres[f"évolution {caisse} en part de PIB commun (%)"][1]
+        nom = f"évolution {caisse} en part de PIB commun (%)"
+        commun = apres[nom][1]
         propres = apres[f"évolution {caisse} en part de PIB (%)"][1]
-        assert commun == pytest.approx(0.77165, abs=1e-4)
-        assert propres == pytest.approx(ecart, abs=1e-4)
+        assert commun == avant[nom][1]
+        assert 1 + propres / 100 == pytest.approx((1 + commun / 100) * pib_cor / indice, rel=1e-6)

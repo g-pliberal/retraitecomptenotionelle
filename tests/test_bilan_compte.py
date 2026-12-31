@@ -14,7 +14,7 @@ from retraite_notionnelle.bilan_compte import (
 )
 from retraite_notionnelle.castypes import CAS_TYPES
 from retraite_notionnelle.config import RACINE_DONNEES
-from retraite_notionnelle.donnees.population import Population
+from retraite_notionnelle.donnees.population import CohortesServies, Population
 from retraite_notionnelle.web.site import disponible, site
 
 
@@ -100,6 +100,17 @@ def test_un_cotisant_plus_jeune_que_la_pyramide_est_compte_a_son_plancher():
     assert population.effectif(30, 2025) == 0.0
     assert effectif_cotisant(population, 30, 2025) == population.effectif(48, 2043)
     assert effectif_cotisant(population, -1, 2025) == 0.0
+
+
+def test_chaque_generation_du_bilan_garde_ses_propres_effectifs():
+    """Lue par génération, comme par la page Coût, la pyramide donne aux
+    personnes nées en 1946 leur moyenne de 2025, 622 803 au 1er janvier et
+    605 982 un an après. Le cotisant de 30 ans, né en 1995, a 48 ans révolus
+    le 1er janvier 2044."""
+    population = Population(RACINE_DONNEES)
+    cohortes = CohortesServies(population, None)
+    assert effectif_cotisant(cohortes, 79, 2025) == (622_803 + 605_982) / 2
+    assert effectif_cotisant(cohortes, 30, 2025) == population.effectif(48, 2044)
 
 
 def test_la_grille_donne_une_duree_de_rotation_a_la_suedoise():

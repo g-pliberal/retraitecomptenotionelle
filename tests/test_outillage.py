@@ -2193,9 +2193,10 @@ def calculs_lances(monkeypatch):
 
 
 def test_le_paquet_fait_d_avance_les_couts_qu_il_compare(monkeypatch, calculs_lances):
-    """Le coût central, puis les deux variantes d'espérance de vie, celles de
-    fécondité et de migrations, et les avantages : huit calculs que le bilan et
-    les agrégats lisent, et qui ne se lisent pas."""
+    """Le coût central, les avantages, la comparaison du coût au COR, puis les
+    deux variantes d'espérance de vie, celles de fécondité et de migrations :
+    neuf calculs que le bilan et les agrégats lisent. Seule la comparaison en
+    lit un autre, le coût, une fois ses propres départs simulés."""
     import construire_donnees
 
     monkeypatch.setattr(construire_donnees, "sorties", lambda: {})
@@ -2203,6 +2204,7 @@ def test_le_paquet_fait_d_avance_les_couts_qu_il_compare(monkeypatch, calculs_la
     assert [(calcul.func, calcul.args[0].hypothese_esperance_vie, calcul.keywords)
             for calcul in calculs_lances] == [
         (memoire.cout, "centrale", {}), (memoire.avantages, "centrale", {}),
+        (memoire.cout, "centrale", {"comparaison": True}),
         (memoire.cout, "basse", {}), (memoire.cout, "haute", {}),
         *((memoire.cout, "centrale", {"demographie": variante}) for variante in (
             "fecondite_basse", "fecondite_haute", "migrations_basse", "migrations_haute"))]

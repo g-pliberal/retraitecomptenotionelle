@@ -218,7 +218,7 @@ def main():
     grille = reference()
     dossiers = c.dossiers(s, brut)
     immediat = parts_immediates(s.parametres.racine_donnees)
-    publie = memoire.cout().avenir
+    publie = memoire.cout(comparaison=True).avenir
     print("Parts de départ immédiat", immediat, file=sys.stderr)
     print("Temps du calcul des seules pensions supplémentaires, hors calage", file=sys.stderr)
     debut = time.perf_counter()

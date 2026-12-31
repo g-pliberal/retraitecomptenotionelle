@@ -459,7 +459,7 @@ def repere(**reglages: str) -> float:
 
 
 def _cout(ponderation: str = "effectifs", age_legal: str = "", emploi_reportes: str = "",
-          contribution_etat: str = ""):
+          contribution_etat: str = "", champ: str = ""):
     """Le coût agrégé, sous les règles par défaut — celui de la page Coût.
 
     ``age_legal=aucun`` retire l'âge légal de la proposition : elle part alors
@@ -467,7 +467,8 @@ def _cout(ponderation: str = "effectifs", age_legal: str = "", emploi_reportes: 
     ``emploi_reportes=1`` règle la part des reportés en emploi
     (``Parametres.part_reportes_en_emploi``), la moitié par défaut.
     ``contribution_etat=entiere`` porte au compte le taux de l'État entier, et
-    non sa seule part « retraite ».
+    non sa seule part « retraite ». ``champ=cor`` compare la trajectoire à celle
+    du COR (``cout.comparer_au_cor``).
 
     Vingt secondes chacun : c'est un calcul lourd (``_lourd``), gardé sur le
     disque et fait d'avance, en parallèle, quand la prose se contrôle. Les
@@ -478,11 +479,12 @@ def _cout(ponderation: str = "effectifs", age_legal: str = "", emploi_reportes: 
     if emploi_reportes and not 0.0 <= float(emploi_reportes) <= 1.0:
         raise ValueError(f"emploi_reportes attend une part entre 0 et 1, reçu « {emploi_reportes} »")
     _parametres(contribution_etat=contribution_etat)
-    return _lourd("_calculer_cout", ponderation, age_legal, emploi_reportes, contribution_etat)
+    return _lourd("_calculer_cout", ponderation, age_legal, emploi_reportes,
+                  contribution_etat, champ == "cor")
 
 
 def _calculer_cout(ponderation: str, age_legal: str, emploi_reportes: str,
-                   contribution_etat: str):
+                   contribution_etat: str, comparaison: bool):
     from retraite_notionnelle import memoire
 
     parametres = _parametres(contribution_etat=contribution_etat)
@@ -490,12 +492,13 @@ def _calculer_cout(ponderation: str, age_legal: str, emploi_reportes: str,
         parametres = replace(parametres, age_legal_liberal=None)
     if emploi_reportes:
         parametres = replace(parametres, part_reportes_en_emploi=float(emploi_reportes))
-    return memoire.cout(parametres, ponderation=ponderation)
+    return memoire.cout(parametres, ponderation=ponderation, comparaison=comparaison)
 
 
 def _cout_de(reglages: dict[str, str]):
     return _cout(reglages.get("ponderation", "effectifs"), reglages.get("age_legal", ""),
-                 reglages.get("emploi_reportes", ""), reglages.get("contribution_etat", ""))
+                 reglages.get("emploi_reportes", ""), reglages.get("contribution_etat", ""),
+                 reglages.get("champ", ""))
 
 
 def cumul_passe(**reglages: str) -> float:

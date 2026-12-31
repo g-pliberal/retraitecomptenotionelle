@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import functools
 import sys
 from statistics import median
 from time import perf_counter, process_time
@@ -48,13 +49,14 @@ def exporter(sortie, cor, national, avant, apres):
 def mesurer(tours):
     p = grille.Parametres()
     profils = grille.reference()
-    national = grille.memoire.cout(p)
+    national = grille.memoire.cout(p, comparaison=True)
     dossiers, refus = grille.memoire.grille_du_cout(p)
     cas, _, _ = grille.pseudo(profils)
     if grille.simuler(p, cas, 1) != (dossiers, refus):
         raise AssertionError("Dossiers individuels ou refus différents entre les deux simulations")
     print(f"{len(dossiers)} dossiers, refus {refus}", file=sys.stderr)
-    calculs = (("avant", avant_correction), ("apres", grille.calculer))
+    calculs = (("avant", avant_correction),
+               ("apres", functools.partial(grille.calculer, comparaison=True)))
     resultats = {}
     mesures = {nom: [] for nom, _ in calculs}
     for i in range(tours):

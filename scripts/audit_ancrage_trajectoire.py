@@ -118,7 +118,7 @@ def calculer(chrono=0):
         # Chaque passage reconstruit le calage. Seuls les éléments communs
         # (les droits, la population et les poids bruts) restent en mémoire.
         poids = cout._poids_par_groupe(bruts, grille, pop, revalo, cibles, depenses,
-                                       s.effectifs, tetes, prorata=True)
+                                       s.effectifs, prorata=True)
         service = {}
         for an in exercices:
             masses, _, n = cout._masses(grille, pop, an, poids(an), revalo,

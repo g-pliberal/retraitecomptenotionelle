@@ -737,7 +737,8 @@ def grille_du_cout(parametres: Parametres | None = None, cas_types: tuple | None
 
 def cout(parametres: Parametres | None = None, *, comptes: bool = True,
          assiette: bool = True, cas_types: tuple | None = None,
-         demographie: str = "centrale", indexation_liberale=None, **options):
+         demographie: str = "centrale", indexation_liberale=None,
+         comparaison: bool = False, **options):
     """``calculer_cout`` sous ces paramètres, sur les données du dépôt.
 
     ``comptes`` et ``assiette`` : avec les comptes du COR et l'assiette des
@@ -748,13 +749,15 @@ def cout(parametres: Parametres | None = None, *, comptes: bool = True,
     simulateur ne lit pas — la grille simulée est celle du central.
     ``indexation_liberale`` : une voie de l'indexation du programme pour le
     scénario 6 (:mod:`.indexation_programme`), sous sa trajectoire, dont la
-    crise de l'emploi, s'il y en a une, fait la population. Les
+    crise de l'emploi, s'il y en a une, fait la population.
+    ``comparaison`` : le même coût, sa trajectoire comparée au COR au mois de
+    service (``cout.comparer_au_cor``), un calcul de plus, gardé à part. Les
     autres options sont celles de
     ``calculer_cout``, et la clé les porte toutes, défaut compris :
     ``convention_recette`` écrite ou non, c'est le même calcul.
     """
     from .castypes import GRILLE_DU_COUT
-    from .cout import calculer_cout
+    from .cout import calculer_cout, comparer_au_cor
 
     choc = (indexation_liberale.trajectoire
             if indexation_liberale is not None
@@ -766,8 +769,9 @@ def cout(parametres: Parametres | None = None, *, comptes: bool = True,
     reglages = _reglages(calculer_cout, OPTIONS_DU_COUT, options)
     grille = tuple(cas_types) if cas_types is not None else GRILLE_DU_COUT
 
-    def calcul():
-        from .donnees.assiette import AssietteActivite
+    def lectures():
+        """Les données de ces paramètres, dans l'ordre où le coût les reçoit,
+        et la grille simulée."""
         from .donnees.depenses import DepensesRetraite
         from .donnees.equilibre import ComptesRetraite, variante_du_scenario
         from .donnees.population import Population
@@ -787,11 +791,33 @@ def cout(parametres: Parametres | None = None, *, comptes: bool = True,
             population = PopulationSousChoc(racine, choc, parametres.hypothese_esperance_vie)
         else:
             population = Population(racine, parametres.hypothese_esperance_vie, demographie)
+        return (simulateur, DepensesRetraite(racine), population,
+                ComptesRetraite(racine, variante=variante) if comptes else None), simulee
+
+    def calcul():
+        from .donnees.assiette import AssietteActivite
+
+        donnees, simulee = lectures()
         return calculer_cout(
-            simulateur, DepensesRetraite(racine), population,
-            ComptesRetraite(racine, variante=variante) if comptes else None,
-            cas_types=grille, assiette=AssietteActivite(racine) if assiette else None,
+            *donnees, cas_types=grille,
+            assiette=AssietteActivite(parametres.racine_donnees) if assiette else None,
             grille_simulee=simulee, indexation_liberale=indexation_liberale, **reglages)
+
+    def comparer():
+        from .comportements import dossiers
+
+        donnees, simulee = lectures()
+        # Les départs que la comparaison ajoute n'attendent que la grille :
+        # demandés d'abord, ils se font pendant qu'un autre processus fait le
+        # coût (:func:`d_avance`).
+        if (grille == GRILLE_DU_COUT and reglages["ponderation"] == "effectifs"
+                and reglages["liquidation"] == "droit"):
+            dossiers(donnees[0], simulee[0])
+        return comparer_au_cor(
+            cout(parametres, comptes=comptes, assiette=assiette, cas_types=cas_types,
+                 demographie=demographie, indexation_liberale=indexation_liberale, **options),
+            *donnees, cas_types=grille, grille_simulee=simulee,
+            indexation_liberale=indexation_liberale)
 
     # La clé du central reste celle d'avant la variante : ses calculs gardés
     # servent encore.
@@ -800,6 +826,8 @@ def cout(parametres: Parametres | None = None, *, comptes: bool = True,
         cle += (("demographie", demographie),)
     if indexation_liberale is not None:
         cle += (("indexation_liberale", indexation_liberale),)
+    if comparaison:
+        return memoriser_pour(parametres, (*cle, ("comparaison", True)), comparer)
     return memoriser_pour(parametres, cle, calcul)
 
 

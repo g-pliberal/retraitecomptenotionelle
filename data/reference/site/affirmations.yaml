@@ -1211,11 +1211,12 @@ affirmations:
       projetés, du calendrier Agirc-Arrco, des mois dus par caisse, des
       poids corrigés après alignement des survies, de l’étalement des
       naissances, des choix de liquidation et du minimum vieillesse,
-      la dépense estimée se situe 0,003 point de PIB sous celle du COR
-      en 2025 et la dépasse en 2040 et 2070. L’écart absolu atteint
-      son maximum de 0,288 point en 2039. Les effectifs et la pension
-      relative portent sur ces mêmes versements. La dérive du bilan
-      reste calculée sur la grille annuelle.
+      la dépense estimée part en 2025 à moins de deux centièmes de point
+      de PIB sous celle du COR et la dépasse en 2040 et 2070. L’écart
+      absolu reste sous quatre dixièmes de point, et il est le plus
+      grand en 2039. Les effectifs et la pension relative portent sur
+      ces mêmes versements. La dérive du bilan reste calculée sur la
+      grille annuelle.
     etat: verifiee
     controle: projection_s_ecarte_du_cor
 

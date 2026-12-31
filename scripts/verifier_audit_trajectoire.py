@@ -60,27 +60,29 @@ def cas(grilles):
 
 
 def depenses():
-    publie = json.loads((RACINE / "data/derive/agregats.json").read_text(encoding="utf-8"))
-    parts = publie["cout"]["avenir"]["parts_pib_champ_cor"]
-    cor = audit.dc._donnees()[4]
+    """Les cinq essais de l'audit, sur une même référence : celle du 30
+    décembre 2026, que ses fichiers portent. La projection du jour bouge à
+    chaque correction du modèle, et ne se compare pas à eux."""
+    tables = {}
+    for nom in ("departs", "ancrage"):
+        with NOTE.with_name(NOTE.name + nom + ".csv").open(encoding="utf-8") as f:
+            tables[nom] = {l["annee"]: l for l in csv.DictReader(f)}
+        if list(tables[nom]) != list(map(str, range(2025, 2071))):
+            raise ValueError("Projection incomplète")
+    reference = {an: (float(l["cor_pct_pib"]), float(l["modele_pct_pib"]))
+                 for an, l in tables["ancrage"].items()}
     population = json.loads(NOTE.with_name(NOTE.name + "population.json").read_text(encoding="utf-8"))
     avant = population["national"]["ecarts_pt"]
     apres = population["pseudo_caisses"]["ecarts_pt"]
     if set(avant) != set(map(str, range(2025, 2071))) or avant.keys() != apres.keys():
         raise ValueError("Témoin de population incomplet")
     for an in avant:
-        cible, modele = 100 * cor.depense(int(an)), 100 * parts[an]
+        cible, modele = reference[an]
         yield cible, modele, cible + apres[an], avant[an], apres[an], apres[an] - avant[an]
-    for nom in ("departs", "ancrage"):
-        fichier = NOTE.with_name(NOTE.name + nom + ".csv")
-        with fichier.open(encoding="utf-8") as f:
-            lignes = list(csv.DictReader(f))
-        if [int(l["annee"]) for l in lignes] != list(range(2025, 2071)):
-            raise ValueError("Projection incomplète")
-        for l in lignes:
-            an = int(l["annee"])
-            cible, modele = 100 * cor.depense(an), 100 * parts[str(an)]
-            if max(abs(float(l["cor_pct_pib"]) - cible), abs(float(l["modele_pct_pib"]) - modele)) > 1e-8:
+    for nom, lignes in tables.items():
+        for an, l in lignes.items():
+            cible, modele = reference[an]
+            if (float(l["cor_pct_pib"]), float(l["modele_pct_pib"])) != (cible, modele):
                 raise ValueError(f"Témoin incorrect pour {an}")
             if nom == "ancrage":
                 yield cible, modele, float(l["gel_pct_pib"]), float(l["ecart_modele_pt"]), \

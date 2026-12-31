@@ -75,7 +75,8 @@ from .cout import (
     coefficient_servi,
     regle_revalorisation,
 )
-from .donnees.population import AGE_MINIMAL, Population
+from .donnees.population import (AGE_MINIMAL, CohortesServies, Population,
+                                 effectif_de_l_annee)
 from .revalorisation_servie import RevalorisationServie
 from .somme import somme_ordonnee
 
@@ -124,7 +125,7 @@ def age_moyen(masses: dict[int, float]) -> float:
                           for age, masse in sorted(masses.items())) / total
 
 
-def effectif_cotisant(population: Population, age: int, annee: int) -> float:
+def effectif_cotisant(population: Population | CohortesServies, age: int, annee: int) -> float:
     """L'effectif d'une classe d'âge, y compris sous la pyramide.
 
     La pyramide du dépôt commence à 48 ans, où part le militaire : elle ne
@@ -135,7 +136,7 @@ def effectif_cotisant(population: Population, age: int, annee: int) -> float:
     que la forme.
     """
     if age >= AGE_MINIMAL:
-        return population.effectif(age, annee)
+        return effectif_de_l_annee(population)(age, annee)
     if age < 0:
         return 0.0
     plus_tard = annee + AGE_MINIMAL - age
@@ -144,7 +145,7 @@ def effectif_cotisant(population: Population, age: int, annee: int) -> float:
     return population.effectif(AGE_MINIMAL, plus_tard)
 
 
-def profils_par_age(pensionnes: Sequence[Pensionne], population: Population,
+def profils_par_age(pensionnes: Sequence[Pensionne], population: Population | CohortesServies,
                     annee: int, scenarios: Sequence[str],
                     poids_retraites: dict[str, float],
                     poids_cotisants: dict[str, float],
@@ -406,11 +407,13 @@ def calculer_bilans(contexte, annee: int, scenarios: Sequence[str],
         min((p.annee_liquidation for p in pensionnes), default=annee) - _DEMI_TRANCHE,
         annee,
     )
+    # Chaque génération pèse ses propres effectifs, comme dans le coût.
+    cohortes = CohortesServies(population, simulateur.mortalite)
     poids_retraites = _ponderation(simulateur, "effectifs", cas_types,
-                                   tetes=_tetes_par_poids(pensionnes, population))(annee)
+                                   tetes=_tetes_par_poids(pensionnes, cohortes))(annee)
     poids_cotisants = _ponderation(simulateur, "effectifs", cas_types,
                                    COTE_COTISANTS)(annee)
-    profils = profils_par_age(pensionnes, population, annee, scenarios,
+    profils = profils_par_age(pensionnes, cohortes, annee, scenarios,
                               poids_retraites, poids_cotisants, revalorisation)
     reserves = Reserves.charger(simulateur.parametres.racine_donnees)
     stock = reserves.part_pib(annee)

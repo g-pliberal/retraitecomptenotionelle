@@ -63,8 +63,8 @@ def recalculer(grille, *, service_connu=False):
     durees = cout._durees_de_la_grille(grille, bruts, CarrieresIncompletes(s.parametres.racine_donnees))
     grille = cout._ajuster_durees(grille, durees)
     poids = cout._poids_par_groupe(bruts, grille, pop, revalo, cor.decomposition, depenses,
-                                  s.effectifs, tetes, prorata=True)
-    avenir = memoire.cout().avenir
+                                  s.effectifs, prorata=True)
+    avenir = memoire.cout(comparaison=True).avenir
     if not service_connu:
         service = {}
         for an in avenir.service:

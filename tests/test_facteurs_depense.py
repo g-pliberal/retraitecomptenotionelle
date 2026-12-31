@@ -229,10 +229,12 @@ def test_la_trajectoire_du_modele_se_decompose_comme_celle_de_l_awg(awg):
 
 
 def test_la_prestation_de_l_awg_se_situe_entre_les_deux_scenarios_du_cor(awg):
-    """Le PIB par emploi sert de dénominateur à la prestation. Son calage
-    rapproche la référence de l'AWG et en éloigne la variante haute. Le
-    contrôle historique à un demi-point vaut avec le PIB suivant la masse
-    salariale. On le refait à pensions identiques pour isoler cet effet."""
+    """L'AWG tombe entre la référence du COR et sa variante haute, à moins
+    d'un demi-point de chacune. Le PIB par emploi sert de dénominateur à la
+    prestation. Son calage rapproche la référence de l'AWG et en éloigne la
+    variante haute : sous l'ancien PIB, qui suivait la masse salariale, elle
+    en était plus près. On le refait à pensions identiques pour isoler cet
+    effet."""
     from dataclasses import replace
 
     from retraite_notionnelle.config import RACINE_DONNEES
@@ -252,7 +254,7 @@ def test_la_prestation_de_l_awg_se_situe_entre_les_deux_scenarios_du_cor(awg):
     effet_central = reference.effets["prestation"][2070]
     assert effet_haut < avant < publiee < effet_central
     assert 0 < avant - effet_haut < 0.20
-    assert effet_central - publiee < 0.30
+    assert publiee - effet_haut < 0.50 and effet_central - publiee < 0.50
     assert effet_central > effet_haut + 0.4
 
 
@@ -322,7 +324,8 @@ def test_chaque_cohorte_se_compte_des_l_annee_de_son_depart():
     (``Pensionne.liquidation``) : les deux plus jeunes, ici, un an plus tard
     que la génération du milieu, décalée d'autant. L'année de son départ,
     2030, la plus jeune n'est pas comptée, ni les deux plus jeunes en 2029.
-    Les 65 ans et plus se comptent à leur âge de l'année ; un cas type sans
+    Parmi les 65 ans et plus, la cohorte qui atteint 65 ans dans l'année ne
+    les a en moyenne que six mois, et compte pour moitié ; un cas type sans
     poids ne compte pas."""
     from types import SimpleNamespace
 
@@ -342,7 +345,7 @@ def test_chaque_cohorte_se_compte_des_l_annee_de_son_depart():
     # En 2030, les cohortes de 1963 à 1967 ont de 67 à 63 ans.
     assert compte(2030) == 0.75 * (1067 + 1066 + 1065 + 1064)
     assert compte(2029) == 0.75 * (1066 + 1065 + 1064)
-    assert compte(2030, 65) == 0.75 * (1067 + 1066 + 1065)
+    assert compte(2030, 65) == 0.75 * (1067 + 1066 + 1065 / 2)
     assert compte(2025) == 0.0
 
 
@@ -370,7 +373,7 @@ def test_nee_toute_l_annee_une_cohorte_n_a_que_ses_partis_l_annee_de_son_depart(
     # en février 2031, à 64 ans.
     assert compte(2030) == pytest.approx(1067 + 1066 + 1065 + 1064 * 3 / 12)
     assert compte(2031) == pytest.approx(1068 + 1067 + 1066 + 1065 + 1064 * 11 / 12)
-    assert compte(2031, 65) == pytest.approx(1068 + 1067 + 1066 + 1065)
+    assert compte(2031, 65) == pytest.approx(1068 + 1067 + 1066 + 1065 / 2)
     assert compte(2028) == pytest.approx(1065 + 1064 + 1063)
 
 
@@ -400,7 +403,7 @@ def test_une_part_de_la_cohorte_part_avant_son_taux_plein_avec_une_decote():
     assert compte(2029) == pytest.approx(1066 + 1065 + 1064 + 0.2 * 1062)
     assert compte(2030) == pytest.approx(1067 + 1066 + 1065 + 1064 + 0.2 * 1063)
     assert compte(2031) == pytest.approx(1068 + 1067 + 1066 + 1065 + 1064)
-    assert compte(2029, 65) == pytest.approx(1066 + 1065)
+    assert compte(2029, 65) == pytest.approx(1066 + 1065 / 2)
     nes = {("a", 1965, 2): 2}
     assert compte(2029, mois=nes) == pytest.approx(1066 + 1065 + 1064 + 0.2 * 1062 * 3 / 12)
     assert compte(2031, mois=nes) == pytest.approx(
@@ -1058,8 +1061,9 @@ def test_partis_a_l_age_legal_avec_une_decote_les_65_ans_et_plus_reculent_moins(
     65 ans et plus, portés au périmètre de l'AWG, reculent de 0,02 point de
     PIB de moins au moins, de 2022 à 2030 comme de 2030 à 2070, mais toujours
     de plus de 0,1 point de plus que ceux de l'AWG après 2030 ; leurs moins de
-    65 ans bougent de moins de 0,03 point (note du 19 octobre 2026, « les
-    départs hors du taux plein »)."""
+    65 ans, où la cohorte qui atteint 65 ans dans l'année compte pour moitié,
+    bougent de moins de 0,04 point (note du 19 octobre 2026, « les départs
+    hors du taux plein »)."""
     from retraite_notionnelle import Parametres
     from retraite_notionnelle.facteurs_depense import JEUNES, STABLES, pensionnes_de_2022
 
@@ -1099,7 +1103,7 @@ def test_partis_a_l_age_legal_avec_une_decote_les_65_ans_et_plus_reculent_moins(
         assert (entre(decotes["vieillesse"], debut, fin)
                 > entre(entres["vieillesse"], debut, fin) + 0.02), (debut, fin)
         assert abs(entre(decotes["precoce"], debut, fin)
-                   - entre(entres["precoce"], debut, fin)) < 0.03, (debut, fin)
+                   - entre(entres["precoce"], debut, fin)) < 0.04, (debut, fin)
     assert (entre(decotes["vieillesse"], 2030, 2070)
             < entre(publie["vieillesse"], 2030, 2070) - 0.1)
 
@@ -1253,15 +1257,21 @@ def test_pesee_a_ses_poids_la_grille_part_avant_le_cor_et_entree_selon_sa_genera
     droit en vigueur, la suspension comprise (note du 24 octobre 2026, « l'âge
     de départ de chaque génération »). Telle que ``cout.py`` la fait partir,
     chaque génération entrée au même âge, la grille fait partir celles de 1975
-    à 2000 à 64,0 ans en moyenne, un demi-an avant le COR, et chacune avant
+    à 2000 à 64,3 ans en moyenne, un quart d'an avant le COR, et chacune avant
     lui : ses militaires, ses agents de conduite et des IEG, ses actifs, ses
     inaptes, ses ex-invalides et son salarié au SMIC, en carrière longue, près
     d'un tiers de ses poids, partent avant 63 ans. Entrées dans l'emploi selon
-    leur génération, elles partent deux dixièmes d'an après lui, à 64,7 ans ;
-    selon leur durée validée, partie pour une part avec une décote, avec lui,
-    à deux centièmes près. Le cadre, l'artisan, le contractuel et le libéral,
-    qui partent alors à 67 ans, ne font pas partir la grille plus tard que la
-    France.
+    leur génération, elles partent près de quatre dixièmes d'an après lui, à
+    64,9 ans ; selon leur durée validée, partie pour une part avec une décote,
+    un dixième d'an après lui. Le cadre, l'artisan, le contractuel et le
+    libéral, qui partent alors à 67 ans, ne font pas partir la grille plus
+    tard que la France.
+
+    Jusqu'au 31 décembre 2026, ces trois écarts étaient d'un demi-an avant le
+    COR, de deux dixièmes après et de zéro : l'artisan ne pesait pas les
+    bénéficiaires de la complémentaire des indépendants, qu'il est seul à
+    représenter. Calé sur eux, il pèse 12,4 % des départs de 2045, et part à
+    67 ans (action 197).
 
     Jusqu'au 24 octobre 2026, elle les faisait partir à 63,8 ans, sept
     dixièmes d'an avant le COR, avec lui l'entrée selon la génération, à deux
@@ -1282,11 +1292,11 @@ def test_pesee_a_ses_poids_la_grille_part_avant_le_cor_et_entree_selon_sa_genera
         return sum(ages[nom][generation] - publie[generation]
                    for generation in projetees) / len(projetees)
 
-    assert -0.7 < ecart(script.GRILLE_DE_COUT) < -0.35
+    assert -0.4 < ecart(script.GRILLE_DE_COUT) < -0.1
     assert all(ages[script.GRILLE_DE_COUT][generation] < publie[generation]
                for generation in projetees)
-    assert 0.1 < ecart(script.ENTREE_SELON_LA_GENERATION) < 0.3
-    assert abs(ecart(script.ENTREE_PAR_LA_DUREE)) < 0.1
+    assert 0.2 < ecart(script.ENTREE_SELON_LA_GENERATION) < 0.5
+    assert 0.0 < ecart(script.ENTREE_PAR_LA_DUREE) < 0.25
 
 
 def test_la_grille_fait_partir_moins_que_la_france_avant_l_age_legal_et_tous_a_67_ans():

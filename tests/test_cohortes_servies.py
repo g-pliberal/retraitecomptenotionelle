@@ -94,3 +94,83 @@ def test_les_migrations_peuvent_accroitre_le_stock_et_une_tendance_non_positive_
                                  effectif=lambda age, annee: stocks[age, annee])
     c = CohortesServies(population, SimpleNamespace(courbe=lambda *args: (1, 0.8)))
     assert c.effectif(64, 2070) == pytest.approx(attendu)
+
+
+# -- le bilan des six systèmes, sur trois carrières posées ---------------------
+
+
+@pytest.fixture(scope="module")
+def bilan():
+    """Le bilan de trois couples posés à la main, tous du même cas type : un
+    retraité de 1945, parti en 2007 ; un cotisant de 1965, dont la proposition
+    double les revenus et porte un pilier ; un cotisant de 1970 qu'elle ne
+    change pas. Tout y vaut un euro par an : il n'y reste que les effectifs."""
+    from retraite_notionnelle import Parametres, cout
+    from retraite_notionnelle.castypes import GRILLE_DU_COUT
+    from retraite_notionnelle.donnees.depenses import DepensesRetraite
+    from retraite_notionnelle.donnees.simulateur import SimulateurDeDonnees
+
+    un_euro = {annee: 1.0 for annee in range(1985, 2045)}
+
+    def couple(generation, depart, assiette=0.0, pilier=0.0):
+        actif = un_euro if assiette else {}
+        volet = cout.VoletLiberal(
+            annee_liquidation=depart, annee_ouverture_garantie=generation + 65,
+            pension=1.0, ressources_garantie=1.0, cotisations=actif,
+            assiette={annee: assiette for annee in actif},
+            pilier={annee: (1.0, 0.0, 0.0, pilier) for annee in un_euro} if pilier else {})
+        return cout.Pensionne(
+            code="salaire_moyen", generation=generation, annee_liquidation=depart,
+            pensions={cle: 1.0 for cle in cout.CLES_CAS_TYPES}, propre=volet,
+            parts_regimes={"regime_general": 1.0},
+            cotisations={cle: actif for cle in (cout.TAUX_REELS, cout.ASSIETTE_ACTUELLE)})
+
+    cas = tuple(c for c in GRILLE_DU_COUT if c.code == "salaire_moyen")
+    grille = [couple(1945, 2007), couple(1965, 2040, 2.0, pilier=10.0), couple(1970, 2042, 1.0)]
+    population = Population(RACINE_DONNEES)
+    donnees = SimulateurDeDonnees(Parametres()), DepensesRetraite(RACINE_DONNEES), population
+    options = dict(cas_types=cas, ponderation="egale", grille_simulee=(grille, {}))
+    return SimpleNamespace(
+        cout=cout.calculer_cout(*donnees, **options).avenir,
+        engagement=lambda annee: cout.calculer_engagements(
+            *donnees, annee, ["actuel"], **options | dict(grille_simulee=(grille[:1], {}))),
+        effectif=population.effectif)
+
+
+def _moyenne(effectif, generation, annee):
+    """Les personnes nées de ``generation - 2`` à ``generation + 2``, en
+    moyenne sur l'année : nées en 1946, elles ont 78 ans révolus le 1er janvier
+    2025 et 79 ans le 1er janvier 2026."""
+    return sum(effectif(annee - nee - 1, annee) + effectif(annee - nee, annee + 1)
+               for nee in range(generation - 2, generation + 3)) / 2
+
+
+def test_le_bilan_compte_les_personnes_nees_l_annee_de_la_grille(bilan):
+    """La grille de 1945 représente les personnes nées de 1943 à 1947. Lire la
+    pyramide du 1er janvier 2025 à l'âge atteint dans l'année rendait celles
+    nées de 1942 à 1946 : une génération de la guerre pour une du baby-boom."""
+    attendu = _moyenne(bilan.effectif, 1945, 2025)
+    voisines = sum(bilan.effectif(2025 - nee, 2025) for nee in range(1943, 1948))
+    assert attendu > 1.09 * voisines
+    assert bilan.cout.annee(2025).tetes == pytest.approx(attendu, rel=1e-12)
+
+
+def test_la_recette_et_le_pilier_comptent_les_memes_generations(bilan):
+    """Les cotisants se comptent comme les retraités : la proposition double
+    les revenus de la grille de 1965 et laisse ceux de 1970. Le pilier encaisse
+    sur l'année, et détient au 31 décembre."""
+    ligne = bilan.cout.annee(2030)
+    double, simple = (_moyenne(bilan.effectif, nee, 2030) for nee in (1965, 1970))
+    assert ligne.facteur_assiette_liberal == pytest.approx(
+        (2 * double + simple) / (double + simple), rel=1e-12)
+    au_31_decembre = sum(bilan.effectif(2030 - nee, 2031) for nee in range(1963, 1968))
+    assert ligne.pilier.encours == pytest.approx(10 * au_31_decembre / double, rel=1e-12)
+
+
+def test_l_engagement_somme_les_depenses_des_memes_generations(bilan):
+    """D'une année à la suivante, l'engagement acquis envers des retraités perd
+    ce que le bilan leur a servi dans l'année, aux mêmes personnes."""
+    ligne = bilan.cout.annee(2021)
+    servie = ligne.base_modele / ligne.coefficient_constants / ligne.pib
+    assert (bilan.engagement(2021).part_pib() - bilan.engagement(2022).part_pib()
+            == pytest.approx(servie, rel=1e-9))

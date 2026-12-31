@@ -8586,15 +8586,18 @@ F. le panel des simulateurs de caisses, une trentaine de cas saisis à la main
 
 ### 197. Le coût réglé sur chaque année, et non sur une seule — `en cours`
 
-**Reprise, au 30 décembre 2026.** La projection autonome cale les cotisants
-et le chômage puis calcule les réversions par âge et par régime. Elle réserve
-les dépenses futures du COR à la validation. Le contrôle de la mortalité
-ramène l’écart absolu moyen à 0,3388 point de PIB de 2025 à 2070. En 2024,
-il reste 88 431 bénéficiaires de trop à partir de 90 ans. Vérifier les
-sorties par sexe et la pyramide de départ en lisant la note
-`197/2026-12-30-mortalite-reversion.md`. Les six scénarios de la page Coût
-gardent leur calcul. Restent aussi à étudier les dépenses hors pensions,
-le cumul avec l’Agirc-Arrco et la complémentaire des exploitants agricoles.
+**Reprise, au 31 décembre 2026.** Le travail de Codex sur les dépenses futures
+est sur le site, corrigé. La dépense du système actuel s'écarte de celle du
+Conseil d'orientation des retraites (COR) de 0,16 point de PIB en moyenne
+jusqu'en 2070, et de 0,36 au plus, en 2039. Commencer par cet écart : les
+durées de carrière et les départs autour du taux plein l'augmentent. La note
+`197/2026-12-31-la-reprise-des-projections.md` dit ce qui a été corrigé et ce
+qui reste. Une seconde projection ne lit aucune dépense du COR après 2024. Elle
+ne sert pas encore au site. Elle s'écarte du COR de 0,34 point en moyenne, et
+compte 88 431 bénéficiaires de réversion de trop en 2024 à partir de 90 ans
+(`197/2026-12-30-mortalite-reversion.md`). Restent aussi les dépenses hors
+pensions, le cumul avec l'Agirc-Arrco et la complémentaire des exploitants
+agricoles.
 
 **Résultats des contrôles.** La grille pèse chaque groupe de régimes
 année par année de 1990 à 2070. La carrière mixte des indépendants corrige

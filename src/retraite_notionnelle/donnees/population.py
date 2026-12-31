@@ -43,6 +43,7 @@ centrale est refusée.
 from __future__ import annotations
 
 import csv
+from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -347,6 +348,14 @@ class CohortesServies:
     def moyen(self, age: int, annee: int) -> float:
         """Effectif moyen de cette même cohorte pendant l'année."""
         return self._mesures(age, annee)[1]
+
+
+def effectif_de_l_annee(population: Population | CohortesServies
+                        ) -> Callable[[int, int], float]:
+    """Ce qui pèse un flux de l'année, pension versée ou cotisation : la
+    moyenne de la génération quand la pyramide se lit par génération, comme le
+    fait la page Coût, et sinon l'effectif que la pyramide rend."""
+    return getattr(population, "moyen", population.effectif)
 
 
 class ArriveesTardives:

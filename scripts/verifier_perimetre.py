@@ -332,7 +332,7 @@ def main() -> None:
     from retraite_notionnelle import memoire
 
     prouver_perimetre()
-    avenir = memoire.cout().avenir
+    avenir = memoire.cout(comparaison=True).avenir
     cps, facteur, ecarts = _catala(avenir)
     _comparer(avenir, facteur, ecarts)
     # Les deux séries appliquent les mêmes mois de liquidation et la même

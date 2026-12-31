@@ -83,7 +83,7 @@ from retraite_notionnelle.castypes import (  # noqa: E402
 from retraite_notionnelle.config import RACINE_DONNEES  # noqa: E402
 from retraite_notionnelle.cout import _ponderation, _tetes_par_poids  # noqa: E402
 from retraite_notionnelle.donnees.depenses import DepensesRetraite  # noqa: E402
-from retraite_notionnelle.donnees.population import Population  # noqa: E402
+from retraite_notionnelle.donnees.population import CohortesServies, Population  # noqa: E402
 from retraite_notionnelle.donnees.simulateur import SimulateurDeDonnees  # noqa: E402
 
 #: La dose d'interruption appliquée par ``--par-carriere`` à des carrières qui
@@ -305,8 +305,9 @@ def main() -> int:
     depenses = DepensesRetraite(parametres.racine_donnees)
     population = Population(parametres.racine_donnees)
     pensionnes, refus = decomposer(simulateur, options.liquidation)
+    cohortes = CohortesServies(population, simulateur.mortalite)
     poids = _ponderation(simulateur, options.ponderation, CAS_TYPES,
-                         tetes=_tetes_par_poids(pensionnes, population))
+                         tetes=_tetes_par_poids(pensionnes, cohortes))
     noms = libelles()
 
     if options.duree:
@@ -325,7 +326,7 @@ def main() -> int:
             if annee % options.pas and annee != depenses.derniere_annee:
                 continue
             totale, par_motif = masses_anticipees(
-                pensionnes, simulateur, population, annee, poids(annee))
+                pensionnes, simulateur, cohortes, annee, poids(annee))
             if totale <= 0.0:
                 continue
             observee = depenses.depense(annee)

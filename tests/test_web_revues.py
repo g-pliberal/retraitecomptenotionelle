@@ -20,12 +20,15 @@ from urllib.parse import parse_qsl
 
 import pytest
 
+from retraite_notionnelle import memoire
+from retraite_notionnelle.config import Parametres, RACINE_DONNEES
 from retraite_notionnelle.cout import COMPOSANTE_GARANTIE
 from retraite_notionnelle.donnees.bilan import EcartsFiges
 from retraite_notionnelle.donnees.chargement import (
     DonneeInsuffisante,
     charger_periodes_non_travaillees,
 )
+from retraite_notionnelle.donnees.equilibre import ComptesRetraite
 from retraite_notionnelle.web.site import disponible, module, rendre, site
 from outils_pont import saisie_du_portage
 from outils_web import (
@@ -516,6 +519,19 @@ def test_la_page_cout_nomme_les_annees_ou_la_seconde_lecture_allege(contexte):
     assert annees == sous
 
 
+def test_la_page_cout_dit_l_annee_ou_la_dette_se_lit_le_moins_bien(contexte):
+    """L'écart qui fait les deux lectures de la dette se dit l'année où il est le
+    plus grand : à l'horizon il peut être nul, et la page écrivait « −0,00 % »."""
+    cout = contexte.cout()
+    derives = {ligne.annee: ligne.derive - 1 for ligne in cout.avenir.projetees()}
+    annee = max(derives, key=lambda a: abs(derives[a]))
+    signe = "+" if derives[annee] > 0 else "−"
+    texte = _lu(rendre("/cout", {})[1])
+    ecart = f"{signe}{abs(100 * derives[annee]):.1f} %".replace(".", ",")
+    phrase = re.search(r"À même point de départ, .*? réserves\.", texte)
+    assert phrase and f"{ecart} en {annee}" in phrase.group(0).replace("-", "−"), (ecart, annee)
+
+
 @pytest.mark.parametrize("coefficient, manque, attendu", [
     (0.91, 220, "n'en paient que 91 %"),
     (0.9966, 6, "n'en paient que 99,7 %"),
@@ -760,7 +776,19 @@ def test_les_pages_techniques_s_ouvrent_en_langage_courant():
 
 def test_l_autocritique_de_la_page_cout_est_un_encart_de_vigilance():
     """La comparaison à la projection du COR est un gage de sérieux : elle est
-    marquée comme un point de vigilance, non noyée dans un paragraphe."""
+    marquée comme un point de vigilance, non noyée dans un paragraphe. Ses
+    nombres sont ceux du calcul, et l'écart reste sous quatre dixièmes de
+    point de PIB : 0,355 au plus, en 2039, le 31 décembre 2026."""
+    comptes = ComptesRetraite(RACINE_DONNEES)
+    avenir = memoire.cout(Parametres(), comparaison=True).avenir
+    parts = avenir.parts_pib_champ_cor(comptes)
+    tetes, pension = avenir.decomposition_service(2025)[2070]
+    ecarts = {annee: 100 * abs(parts[annee] - comptes.depense(annee)) for annee in parts}
+    pic = max(ecarts, key=ecarts.get)
+
+    def pourcent(part: float, decimales: int = 2) -> str:
+        return f"{100 * part:.{decimales}f} %".replace(".", ",")
+
     corps = rendre("/cout", {})[1]
     encart = re.search(r'<div class="note vigilance"><strong>Point de vigilance : le '
                        r"modèle et le COR\s+partent de dépenses différentes\.</strong>(.*?)</div>", corps, re.S)
@@ -769,17 +797,19 @@ def test_l_autocritique_de_la_page_cout_est_un_encart_de_vigilance():
     assert "naissances sur les douze mois" in texte
     assert "dès son mois d'ouverture" in texte
     assert "on estime la hausse du minimum vieillesse" in texte
-    assert "En 2025, la grille passe ainsi de 13,75 % à 14,11 % du PIB" in texte
-    assert "contre 14,12 % au COR" in texte
-    assert "En 2040, elle donne 14,32 % contre 14,04 % au COR" in texte
-    assert "En 2070, elle donne 15,43 %" in texte
-    assert "contre 15,30 % au COR" in texte
+    assert (f"à {pourcent(parts[2025])} du PIB, contre {pourcent(comptes.depense(2025))} "
+            "au COR") in texte
+    for annee in (2040, 2070):
+        assert (f"En {annee}, elle donne {pourcent(parts[annee])} contre "
+                f"{pourcent(comptes.depense(annee))} au COR") in texte
     assert "chez le COR" in texte and "dans le modèle" in texte
-    assert "29,5 % de retraités en plus" in texte
-    assert "pension moyenne relative recule de 15,2 %" in texte
-    assert "0,288 point de PIB en 2039" in texte
+    assert f"{pourcent(tetes - 1, 1)} de retraités en plus" in texte
+    assert f"recule de {pourcent(1 - pension, 1)}" in texte
+    assert ecarts[pic] < 0.4
+    assert f"{ecarts[pic]:.3f} point de PIB en {pic}".replace(".", ",") in texte
     assert "carrières longues et les départs avec décote ou surcote" in texte
-    assert "les-comportements.md" in encart.group(1)
+    note = re.search(r"docs/feuille_de_route/197/[\w-]+\.md", encart.group(1))
+    assert note and (RACINE_DONNEES.parent / note.group(0)).is_file(), note
     assert ".note.vigilance" in FEUILLE_DE_STYLE
 
 

@@ -57,7 +57,7 @@ from .castypes import CAS_TYPES, CasType, departs_au_portage, exiger_le_portage
 from .cout import _DEMI_TRANCHE, _ponderation, _tetes_par_poids, generations
 from .donnees.chargement import Fiabilite, charger_yaml
 from .donnees.depenses import DepensesRetraite
-from .donnees.population import Population
+from .donnees.population import CohortesServies, Population, effectif_de_l_annee
 from .donnees.simulateur import SimulateurDeDonnees
 from .somme import somme_ordonnee
 
@@ -880,7 +880,7 @@ def _departs_au_portage(simulateur: SimulateurDeDonnees, cas_types: tuple[CasTyp
     return ages, voisines
 
 
-def masses(pensionnes: list[Pensionne], population: Population, annee: int,
+def masses(pensionnes: list[Pensionne], population: Population | CohortesServies, annee: int,
            poids_cas: dict[str, float]) -> dict[str, float]:
     """La masse de chaque part une année donnée.
 
@@ -892,6 +892,7 @@ def masses(pensionnes: list[Pensionne], population: Population, annee: int,
     bien qu'un seul poids suffit, celui des têtes.
     """
     total: dict[str, float] = {}
+    effectif = effectif_de_l_annee(population)
     for pensionne in pensionnes:
         part_cas = poids_cas.get(pensionne.code, 0.0)
         if part_cas <= 0.0:
@@ -900,7 +901,7 @@ def masses(pensionnes: list[Pensionne], population: Population, annee: int,
         for decalage in range(-_DEMI_TRANCHE, _DEMI_TRANCHE + 1):
             if annee < pensionne.liquidation(decalage):
                 continue
-            poids += population.effectif(annee - pensionne.generation - decalage, annee)
+            poids += effectif(annee - pensionne.generation - decalage, annee)
         if poids <= 0.0:
             continue
         for cle, montant in pensionne.parts.items():
@@ -930,7 +931,7 @@ def ages_legaux(simulateur: SimulateurDeDonnees, pensionnes: list[Pensionne]
 
 
 def masses_anticipees(pensionnes: list[Pensionne], simulateur: SimulateurDeDonnees,
-                      population: Population, annee: int,
+                      population: Population | CohortesServies, annee: int,
                       poids_cas: dict[str, float],
                       ages: Callable[[int], tuple[float, Fiabilite] | None] | None = None,
                       ) -> tuple[float, dict[str, float]]:
@@ -951,6 +952,7 @@ def masses_anticipees(pensionnes: list[Pensionne], simulateur: SimulateurDeDonne
     age_legal = simulateur.scenario_actuel.ages_ouverture.age if ages is None else ages
     totale = 0.0
     par_motif = {motif: 0.0 for motif in MOTIFS}
+    effectif_servi = effectif_de_l_annee(population)
     for pensionne in pensionnes:
         part_cas = poids_cas.get(pensionne.code, 0.0)
         if part_cas <= 0.0:
@@ -961,7 +963,7 @@ def masses_anticipees(pensionnes: list[Pensionne], simulateur: SimulateurDeDonne
             if annee < pensionne.liquidation(decalage):
                 continue
             age_atteint = annee - cohorte
-            effectif = population.effectif(age_atteint, annee)
+            effectif = effectif_servi(age_atteint, annee)
             if effectif <= 0.0:
                 continue
             masse = part_cas * effectif * pension
@@ -1014,18 +1016,20 @@ def calculer_avantages(simulateur: SimulateurDeDonnees, depenses: DepensesRetrai
     population.verifier_hypothese(simulateur.parametres.hypothese_esperance_vie)
     pensionnes, refus = decomposer(simulateur, liquidation)
     age_legal = ages_legaux(simulateur, pensionnes)
+    # Chaque génération pèse ses propres effectifs, comme dans le coût.
+    cohortes = CohortesServies(population, simulateur.mortalite)
     poids = _ponderation(simulateur, ponderation, CAS_TYPES,
-                         tetes=_tetes_par_poids(pensionnes, population))
+                         tetes=_tetes_par_poids(pensionnes, cohortes))
     annees: list[AnneeAvantages] = []
     for annee in depenses.annees():
         poids_annee = poids(annee)
-        parts = masses(pensionnes, population, annee, poids_annee)
+        parts = masses(pensionnes, cohortes, annee, poids_annee)
         totale = somme_ordonnee(parts.values())
         if totale <= 0.0:
             continue
         observee = depenses.depense(annee)
         masse, par_motif = masses_anticipees(
-            pensionnes, simulateur, population, annee, poids_annee, age_legal)
+            pensionnes, simulateur, cohortes, annee, poids_annee, age_legal)
         # UNE LIGNE NE MÉLANGE JAMAIS DEUX PÉRIMÈTRES. Les lignes que le modèle
         # calcule et celles qu'un producteur publie ne se suivent pas : elles
         # comptent deux choses différentes, sur deux populations différentes.

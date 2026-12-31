@@ -244,21 +244,26 @@ def croiser_poids_survies():
 
 @dataclass(frozen=True)
 class Controle:
-    """Écarts en personnes, puis en points de pourcentage de la dépense."""
+    """Bénéficiaires du RCI hors de leur cible, puis plus grands écarts, en
+    points de pourcentage : des parts de la dépense par groupe, et des
+    proportions entre les profils des groupes sans indépendant. Enfin ce que
+    le réglage du RCI déplace sans le tenir, en % : les retraités de l'année
+    et les bénéficiaires de la Cnav."""
 
     annee: int
-    personnes: float
-    cnav: float
     rci: float
     ecart_groupes: float
+    ecart_profils: float
+    retraites: float
+    cnav: float
 
 
 def controler_calage(*, comportements=False):
     """Relire les contraintes à partir de la ventilation réellement servie.
 
-    Les effectifs de référence précèdent le calage du RCI, à survies
-    réalignées. Les parts des groupes viennent du COR ou, avant 2025, de
-    la matrice du premier réglage sur les comptes de la DREES.
+    Les effectifs et les proportions de référence précèdent le calage du RCI,
+    à survies réalignées. Les parts des groupes viennent du COR ou, avant
+    2025, de la matrice du premier réglage sur les comptes de la DREES.
     Avec les comportements, une partie de la cohorte peut déjà percevoir
     une pension avant l'année de son premier taux plein.
     """
@@ -268,23 +273,24 @@ def controler_calage(*, comportements=False):
     tetes = cout._tetes_par_poids(grille, population)
     bruts = cout._ponderation(s, "effectifs", GRILLE_DU_COUT, tetes=tetes)
     initial = cout._poids_par_groupe(bruts, grille, population, revalo, cor,
-                                     DepensesRetraite(RACINE_DONNEES), tetes=tetes, prorata=True)
+                                     DepensesRetraite(RACINE_DONNEES), prorata=True)
     premier, dernier = cout._annees_du_cor(cor)
     comptes = {g: regimes for g, (_, regimes) in GROUPES_DES_COMPTES.items()}
 
     def mesurer(an, w, aligner):
         survies = cout._survies_alignees(grille, aligner, an)
-        stocks, masses = defaultdict(float), defaultdict(float)
-        for _, regime, n, montant in cout._servies_par_regime(
+        stocks, masses, profils = defaultdict(float), defaultdict(float), defaultdict(set)
+        for code, regime, n, montant in cout._servies_par_regime(
                 grille, population, an, w, revalo, survies, prorata=True):
             stocks[regime] += n
             masses[regime] += montant
+            profils[regime].add(code)
         personnes = somme_ordonnee(
             w[p.code] * survies.get((p.code, p.generation, i), 1.0)
             * population.effectif(an - p.generation - i, an) * partie
             for p in grille for i in range(-cout._DEMI_TRANCHE, cout._DEMI_TRANCHE + 1)
             if (partie := p.part_partie(i, an)) > 0)
-        return personnes, stocks, masses
+        return personnes, stocks, masses, profils
 
     for an in sorted(avenir.service):
         cible = s.effectifs.beneficiaires_rci(an)
@@ -294,8 +300,8 @@ def controler_calage(*, comportements=False):
         w = poids(an)
         if min(w.values()) < 0 or not isclose(somme_ordonnee(w.values()), 1, rel_tol=0, abs_tol=1e-12):
             raise AssertionError(f"Poids invalides en {an}")
-        n0, avant, _ = mesurer(an, sans, sans)
-        n, apres, masses = mesurer(an, w, w)
+        n0, avant, _, _ = mesurer(an, sans, sans)
+        n, apres, masses, profils = mesurer(an, w, w)
         if not isclose(n, avenir.service[an].beneficiaires, rel_tol=1e-12):
             raise AssertionError(f"Le nombre de retraités diverge en {an}")
         if an >= premier:
@@ -303,7 +309,7 @@ def controler_calage(*, comportements=False):
             cibles = {g: cor.valeur("depense_part_pib", g, an) for g in groupes}
         else:
             groupes = comptes
-            _, _, depart = mesurer(an, sans, bruts(an))
+            _, _, depart, _ = mesurer(an, sans, bruts(an))
             cibles = {g: somme_ordonnee(depart[r] for r in membres)
                       for g, membres in groupes.items()}
         depenses = {g: somme_ordonnee(masses[r] for r in membres)
@@ -311,8 +317,16 @@ def controler_calage(*, comportements=False):
         base = somme_ordonnee(cibles.values())
         total = somme_ordonnee(depenses.values())
         ecart = max(abs(depenses[g] / total - cibles[g] / base) for g in groupes)
-        yield Controle(an, n - n0, apres["regime_general"] - avant["regime_general"],
-                       apres["rci"] - cible, 100 * ecart)
+        ecarts = []
+        for groupe, membres in groupes.items():
+            codes = sorted(set().union(*(profils[r] for r in membres)))
+            # Les complémentaires suivent les salariés, elles ne figent personne.
+            if groupe != "complementaires" and not profils["rci"].intersection(codes):
+                avant_rci, apres_rci = (somme_ordonnee(p[c] for c in codes) for p in (sans, w))
+                ecarts.extend(abs(w[c] / apres_rci - sans[c] / avant_rci) for c in codes)
+        yield Controle(an, apres["rci"] - cible, 100 * ecart, 100 * max(ecarts),
+                       100 * (n / n0 - 1),
+                       100 * (apres["regime_general"] / avant["regime_general"] - 1))
 
 
 def ecrire_ecarts(flux):

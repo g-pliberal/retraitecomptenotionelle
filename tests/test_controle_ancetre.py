@@ -120,6 +120,18 @@ def test_un_regime_principal_moyenne_ses_cas_types_a_leur_poids():
                                       ENSEMBLE: 1600.0})
 
 
+def test_la_confrontation_pese_les_retraites_du_31_decembre_2024(monkeypatch):
+    """Ancetre compte les retraités de fin 2024 : nés en 1946, ils ont 78 ans,
+    et l'INSEE en compte 622 803 le lendemain."""
+    from retraite_notionnelle import controle_ancetre
+
+    vues = []
+    monkeypatch.setattr(controle_ancetre, "pensions_mensuelles",
+                        lambda grille, population, *a: vues.append(population) or {})
+    controle_ancetre.controle()
+    assert vues[0].effectif(78, 2024) == 622_803
+
+
 @pytest.fixture(scope="module")
 def confrontation(ancetre):
     _, regimes = controle()

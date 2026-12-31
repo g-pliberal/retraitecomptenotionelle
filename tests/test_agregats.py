@@ -15,6 +15,7 @@ import json
 
 import pytest
 
+from retraite_notionnelle import memoire
 from retraite_notionnelle.avantages import _options_de_la_variante
 from retraite_notionnelle.castypes import CAS_TYPES, GENERATIONS
 from retraite_notionnelle.config import RACINE_DONNEES
@@ -167,7 +168,7 @@ def test_les_departs_compares_sont_ceux_que_le_modele_simule(table, simulateur):
 
 @pytest.fixture(scope="module")
 def cout(contexte):
-    return contexte.cout()
+    return memoire.cout(contexte.base, comparaison=True)
 
 
 @pytest.fixture(scope="module")

@@ -130,7 +130,7 @@ def _sonder() -> dict[str, list[str]]:
            for statut in SimulateurDeDonnees(Parametres()).affiliations.codes
            for naissance in ("1950", "1975")]
     pont.simulations(cas, pont.paquet_des_donnees())
-    memoire.cout(Parametres())
+    memoire.cout(Parametres(), comparaison=True)
     memoire.avantages(Parametres())
     src = (racine / "src").resolve()
     modules = {Path(module.__file__).resolve().relative_to(racine).as_posix()

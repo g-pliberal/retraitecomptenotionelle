@@ -1,0 +1,19 @@
+date: "2026-12-31"
+session: "action 197 : le travail de la branche revue/projections-retraites-2026-12-30 repris sur main ; les coefficients de revalorisation des salaires projetés après 2026"
+consulte: >-
+  Les dix colonnes de coefficients de revalorisation des salaires portés au compte que la Cnav a publiées d'octobre 2017 à janvier 2026
+  (data/reference/legislation/revalorisation_salaires.csv), confrontées deux à deux par scripts/verifier_salaires.py. La veille du jour
+  (python scripts/veille_droit.py --sans-cnav) : vingt-cinq fiches à relire, aucune sur ces coefficients.
+trouve: >-
+  La Cnav tronque chaque coefficient au millième à chaque hausse : les 769 coefficients communs à deux colonnes successives se
+  retrouvent tous, quand l'arrondi au plus proche en manque 369. Les colonnes anciennes disent la même chose de chaque passage depuis
+  le 1er janvier 1993. Le modèle tenait les colonnes publiées, mais prolongeait les suivantes
+  sans arrondi : la pension de base des départs d'après 2026 était un peu trop haute. Il tronque désormais aussi les coefficients
+  projetés (fiche salaire_annuel_moyen). Né en 1975, salarié au salaire moyen, parti à 64 ans en 2039 : une pension de base de
+  2 451,90 euros de 2039 par mois au lieu de 2 461,37, et 3 303,47 au lieu de 3 312,95 avec l'Agirc-Arrco. Les pensions qui prennent
+  effet avant 2027 ne changent pas. Relue par une seconde lecture, la règle est juste ; elle y a gagné le cas d'une dernière colonne
+  parue en cours d'année, comme celle de juillet 2022, qui porte déjà le salaire de cette année-là.
+reste: >-
+  Aucun texte lu n'écrit cette troncature : elle se déduit des colonnes publiées. La caisse arrête aussi le taux de chaque hausse au
+  dixième de pour cent ; le modèle garde l'inflation du scénario telle quelle. La colonne du 1er janvier 2027 est à lire dès sa
+  parution, comme la fiche le prévoit.

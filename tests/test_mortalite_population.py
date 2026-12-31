@@ -81,6 +81,14 @@ class _Population:
         return float(age)
 
 
+class _Cohortes(_Population):
+    """La pyramide lue par génération, comme la page : son stock du 31
+    décembre, et sa moyenne de l'année, une demi-tête de plus ici."""
+
+    def moyen(self, age, annee):
+        return age + 0.5
+
+
 #: Le report de la proposition, que le déficit ne lit pas.
 _REPORTE = VoletLiberal(annee_liquidation=2030, annee_ouverture_garantie=2030,
                         pension=1.0, ressources_garantie=1.0)
@@ -122,6 +130,10 @@ def test_chaque_cohorte_part_l_annee_que_lui_donne_le_droit_de_sa_generation():
         for survie in ("generale", "vrai"):
             assert masses[cle][f"{survie}_commun"] == pytest.approx(generale, rel=1e-12)
             assert masses[cle][f"{survie}_propre"] == pytest.approx(0.5 * generale, rel=1e-12)
+
+    # La pension de l'année se paie à l'effectif moyen de chaque génération.
+    moyennes = M._masses([(datee, rapports)], poids, _Cohortes(), 2030, cles)
+    assert moyennes["actuel"]["vrai_commun"] == pytest.approx(0.5 * (262 + 4 * 0.5), rel=1e-12)
 
     # Le flux de 2030 : la seule cohorte de 1966.
     flux = M._masses([(datee, rapports)], poids, _Population(), 2030, cles, depuis=2030)

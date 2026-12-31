@@ -13269,9 +13269,11 @@ Sur la période, la part augmente de ${g.pourcentage(croissanceModele - 1, false
 dans le modèle et de ${g.pourcentage(croissanceCor - 1, false, 1)} chez le COR.
 La grille compte ${g.pourcentage(tetesModele - 1, false, 1)} de retraités en plus,
 contre ${tetesCor === null ? "—" : g.pourcentage(tetesCor - 1, false, 1)} au COR.
-La pension moyenne relative recule de ${g.pourcentage(1 - pensionModele, false, 1)}
+La pension moyenne rapportée au revenu d'activité, qui suit le
+${g.terme("taux de remplacement")} des générations qui partent, recule de
+${g.pourcentage(1 - pensionModele, false, 1)},
 contre ${pensionCor === null ? "—" : g.pourcentage(1 - pensionCor, false, 1)} au COR.
-<a href="${g.DEPOT}/blob/main/docs/feuille_de_route/197/2026-12-29-les-comportements.md">L'écart maximal</a>
+<a href="${g.DEPOT}/blob/main/docs/feuille_de_route/197/2026-12-31-la-reprise-des-projections.md">L'écart maximal</a>
 atteint ${g.nombre(100 * Math.abs(ecartCor(pic)), 3)} point de PIB en ${pic}.</div>
 
 ${g.tableau(
@@ -14839,12 +14841,12 @@ cette année-là ${g.pourcentage(derniere.interet("actuel"), false, 1)}
 du PIB, ${g.milliards(derniere.interet("actuel") * pibFin)}. Pour la proposition
 au taux de 18 %, la dette atteint ${g.pourcentage(dette.horizon("notionnel_liberal"), false, 0)} du
 PIB au même horizon,
-${g.milliards(dette.horizon("notionnel_liberal") * pibFin)}. Si l'écart du
+${g.milliards(dette.horizon("notionnel_liberal") * pibFin)}. Une dette
+négative est une réserve. Si l'écart du
 modèle au COR tenait tout entier au système actuel, elle atteindrait
 ${g.pourcentage(c.detteDerive.horizon("notionnel_liberal"), false, 0)},
 ${g.milliards(c.detteDerive.horizon("notionnel_liberal") * pibFin)} : le
-dépliant des quatre systèmes dit pourquoi les deux lectures se tiennent de si
-près.</p>
+dépliant des quatre systèmes compare les deux lectures.</p>
 
 ${g.tableau(
     ["Système", `Dette en ${fin}`, `Intérêts de l'année ${fin}`,
@@ -16067,6 +16069,10 @@ function coutDetailLimites(contexte) {
   const comptes = contexte.comptes();
   const obs = solde.derniereAnneeObservee;
   const observe = solde.annee(obs);
+  // L'année où le modèle s'écarte le plus du COR : à l'horizon il peut le
+  // rejoindre, sans que les soldes d'avant soient les mêmes.
+  const plusEcartee = avenir.projetees().reduce((pire, ligne) =>
+    Math.abs(ligne.derive - 1) > Math.abs(pire.derive - 1) ? ligne : pire);
   return g.depliant("À lire avant de citer ces chiffres", `
 <p>Une page de chiffres vaut par ce qu'elle laisse de côté. Rien de ce qui
 suit n'est certifié, et ne peut l'être : une projection est une hypothèse,
@@ -16092,10 +16098,11 @@ peut ni changer ni lire ailleurs.</p>
   ou moins longtemps » et « Naissances et migrations » ; les dix qui en
   croisent plusieurs n'y sont pas.</li>
   <li><strong>La dette dépend du solde de chaque année.</strong>
-  À même point de départ, l'écart de la part de PIB du modèle au COR atteint
-  ${g.pourcentage(avenir.annee(avenir.derniereAnnee).derive - 1, true, 2)}
-  en ${avenir.derniereAnnee}. Si l'écart tenait tout entier au système actuel,
-  la dette de la proposition en ${c.dette.derniereAnnee} passerait de
+  À même point de départ, la part de PIB du modèle s'écarte de celle du COR
+  de ${g.pourcentage(plusEcartee.derive - 1, true, 1)} en ${plusEcartee.annee},
+  l'année où elle s'en écarte le plus. Si l'écart de chaque année tenait tout
+  entier au système actuel, la dette de la proposition en
+  ${c.dette.derniereAnnee} passerait de
   ${g.pourcentage(c.dette.horizon("notionnel_liberal"), false, 1)} à
   ${g.pourcentage(c.detteDerive.horizon("notionnel_liberal"), false, 1)} du PIB.
   Une dette négative représente des réserves.</li>
@@ -19338,13 +19345,13 @@ export const MESURES_BLOCAGES = {
   // jour, les civils de l'État pesés sur leurs départs actifs, super-actifs
   // et sédentaires (même étape) ont porté sa dette à 73 %, et le coût des
   // 18 % à 2,2 points.
-  solde_moyen_proposition: 0.2,
+  solde_moyen_proposition: 0.1,
   solde_moyen_actuel: -1.1,
-  dette_2070_proposition: -5,
+  dette_2070_proposition: -3,
   dette_2070_actuel: 66,
   coefficient_minimum: 0.95,
   decennie_coefficient_minimum: 2020,
-  coefficient_2070: 1.20,
+  coefficient_2070: 1.19,
   // donnees/tva.py : ce que la TVA à taux unique rapporte de plus que les
   // quatre taux d'aujourd'hui, en points de PIB ; zéro, la TVA n'étant pas
   // réformée.
@@ -19361,7 +19368,7 @@ export const MESURES_BLOCAGES = {
   // du 12 octobre (action 152, étape 1), −3,1 depuis les fonctionnaires
   // civils recalés le 14 (action 159, étape 5), −3,2 depuis la CNRACL pesée
   // sur ses départs actifs et sédentaires le 16 (action 138, étape 3).
-  solde_moyen_prospectif: -1.9,
+  solde_moyen_prospectif: -2.0,
   // stock_age_legal.py : ce que coûte le diviseur de l'âge de l'assuré au lieu
   // de celui de 65 ans, en points de PIB par an.
   cout_diviseur_age_legal: 0.2,

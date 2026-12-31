@@ -899,8 +899,9 @@ Ce que cela ne referme pas, et les trois bornes sont différentes.
   le rapport de la colonne récente la plus proche ; et deux cellules de la
   colonne de juillet 1990, qui s'écartent de la chaîne des autres, gardées
   telles que la caisse les publie.
-- **Après 2026**, le coefficient est ancré sur la dernière colonne et
-  l'approximation ne couvre que les dernières années ; avant 1930, il n'y a rien
+- **Après 2026**, le coefficient part de la dernière colonne, suit les prix du
+  scénario et se tronque au millième à chaque hausse, comme la caisse le fait
+  depuis janvier 1993 ; ses taux à venir restent inconnus. Avant 1930, il n'y a rien
   sur quoi ancrer et elle reprend toute la main, à la hausse.
 - **Le mois existe désormais, et il désigne la colonne applicable.** Le modèle
   retenait l'état au 1<sup>er</sup> janvier : la revalorisation s'étant

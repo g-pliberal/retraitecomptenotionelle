@@ -1176,7 +1176,7 @@ class DonneesMacro:
 
         Le coefficient entre deux années se lit dans UNE colonne, par rapport de
         deux de ses valeurs. Une seule colonne suffirait donc en théorie ; en
-        pratique la caisse arrondit sa table à trois décimales et repart chaque
+        pratique la caisse tronque sa table à trois décimales et repart chaque
         année de la précédente, si bien que reconstruire une colonne depuis une
         autre dérive avec la distance — 0,02 % à deux ans, 0,16 % à sept.
         """
@@ -1282,8 +1282,8 @@ class DonneesMacro:
         revalorisation : coefficient 1.
 
         Au-delà de la dernière colonne, on prolonge chaque coefficient au
-        millième inférieur après chaque hausse de prix, comme lors des neuf
-        passages observés de 2017 à 2026. Pour les salaires sans ancre, le rapport
+        millième inférieur après chaque hausse de prix, comme la caisse le
+        fait à chacun de ses passages depuis 1993. Pour les salaires sans ancre, le rapport
         de deux valeurs de la colonne récente la plus proche
         (:meth:`coefficient_revalorisation_par_rapport`). ``docs/limites.md``
         dit ce que chacun coûte.
@@ -1297,7 +1297,8 @@ class DonneesMacro:
         fin = self.derniere_liquidation_revalorisee
         if fin is not None and annee_arrivee > fin:
             table = self.revalorisation_portee_au_compte[-1][2]
-            initial = 1.0 if annee_depart >= fin else table.get(annee_depart)
+            # Parue en cours d'année, la colonne porte déjà le salaire de l'année.
+            initial = table.get(annee_depart, 1.0 if annee_depart >= fin else None)
             if initial is not None:
                 # Comme dans macro.js, garder des millièmes entiers. Tolérer
                 # l'erreur binaire du produit à la frontière de deux entiers.

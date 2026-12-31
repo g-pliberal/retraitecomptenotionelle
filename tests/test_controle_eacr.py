@@ -194,6 +194,18 @@ def grille():
     return M.controle()
 
 
+def test_la_grille_compte_ses_retraites_au_31_decembre(grille):
+    """L'EACR compte au 31 décembre 2024 des retraités de cet âge révolu : nés
+    en 1946, ils ont 78 ans, et l'INSEE en compte 622 803 le lendemain. Les 78
+    ans du 1er janvier 2024 sont nés en 1945."""
+    from retraite_notionnelle import memoire
+
+    poids = memoire.cout().poids
+    for code in ("salaire_moyen", "fonctionnaire_sedentaire", "artisan"):
+        [nee_en_1946] = [c for c in grille if c.code == code and c.age == 78]
+        assert nee_en_1946.tetes == pytest.approx(poids[code] * 622_803, rel=1e-12), code
+
+
 def test_la_grille_compte_ses_retraites_aux_ages_de_l_eacr(grille, eacr):
     """La part de chaque tranche d'âge dans le stock de 2024 à moins de deux
     points et demi de celle de l'EACR (1,6 point au plus le 16 octobre

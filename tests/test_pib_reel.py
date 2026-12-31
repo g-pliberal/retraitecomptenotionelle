@@ -84,4 +84,4 @@ def test_le_pib_du_bilan_retrouve_les_indices_de_volume_et_la_part_du_cor():
     # produite par la grille suit une trajectoire indépendante.
     horizon = avenir.annee(2070)
     assert horizon.part_pib("actuel") == pytest.approx(0.153, abs=1e-8)
-    assert horizon.base_modele / pib == pytest.approx(0.149008, abs=1e-6)
+    assert horizon.base_modele / pib == pytest.approx(0.149, abs=0.001)

@@ -99,7 +99,7 @@ def calculer_lignes():
     bruts = cout._ponderation(s, "effectifs", GRILLE_DU_COUT, tetes=tetes)
     poids = cout._poids_par_groupe(
         bruts, ancienne, population, revalo, ComptesRetraite(parametres.racine_donnees).decomposition,
-        DepensesRetraite(parametres.racine_donnees), s.effectifs, tetes, prorata=True)
+        DepensesRetraite(parametres.racine_donnees), s.effectifs, prorata=True)
     for an in ANNEES:
         parts = poids(an)
         survies = cout._survies_alignees(ancienne, parts, an)

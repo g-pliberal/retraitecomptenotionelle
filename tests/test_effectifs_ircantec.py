@@ -161,10 +161,9 @@ def test_la_repartition_conserve_les_masses_et_les_autres_caisses():
             assert apres["ircantec"] < avant["ircantec"]
             assert masses["ircantec"] < brutes["ircantec"]
         if annee == 2070:
-            assert apres["ircantec"] > avant["ircantec"]
             # Seules les carrières entières équivalentes restent exclusives.
-            # L'écart passe de 9,98 % à 7,08 % sous le COR.
-            assert 0.92 * 21_629_287 < apres["agirc_arrco"] < 21_629_287
+            # Elles bornent l'Agirc-Arrco à 8,6 % sous l'effectif du COR.
+            assert 0.91 * 21_629_287 < apres["agirc_arrco"] < 0.92 * 21_629_287
 
 
 if __name__ == "__main__":

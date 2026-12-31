@@ -178,7 +178,7 @@ précédente. Le facteur cinq est celui de l'indice cumulé sur 1941-2025, pas
 celui du résultat.
 
 Une réserve de composition : le modèle compose ce mode année par année, comme
-tous les autres, alors que la caisse arrondit ses colonnes à trois décimales. Le
+tous les autres, alors que la caisse tronque ses colonnes à trois décimales. Le
 produit des taux annuels s'écarte de <!--chiffre:mesure(composition_revalorisation?de=1940&a=2025)-->0,04<!--/--> % du coefficient lu directement de
 bout en bout sur 1941-2025. C'est le prix de l'uniformité du moteur, et c'est
 deux ordres de grandeur sous les écarts que ce mode sert à mesurer.
@@ -432,7 +432,7 @@ prend un diviseur plus élevé, donc un capital d'ouverture plus gros, et le
 cadeau va tout entier aux générations de transition. Le défaut suit l'âge légal
 de départ de la proposition, <!--chiffre:mesure(parametre?nom=age_reference_fixe)-->65<!--/--> ans : moins que les <!--chiffre:maximum(data/reference/legislation/ages_reference.csv:age_reference)-->67<!--/--> ans du
 cliquet, et les deux scénarios prospectifs dépensent donc davantage qu'avec
-lui. Leurs soldes moyens sont, sous le défaut, de <!--chiffre:mesure(solde_moyen?scenario=3)-->+1,51<!--/--> et <!--chiffre:mesure(solde_moyen?scenario=5)-->−0,09<!--/--> % du
+lui. Leurs soldes moyens sont, sous le défaut, de <!--chiffre:mesure(solde_moyen?scenario=3)-->+1,48<!--/--> et <!--chiffre:mesure(solde_moyen?scenario=5)-->−0,14<!--/--> % du
 PIB, contre <!--chiffre:mesure(solde_moyen?scenario=1)-->−1,13<!--/--> pour le système actuel.
 
 ### Variantes
@@ -847,13 +847,15 @@ contre-expertise, pas une source.
 **Le coefficient se lit dans une colonne**, par rapport de deux de ses valeurs :
 l'arrêté annuel applique un coefficient unique à tous les salaires déjà portés au
 compte, quelle que soit leur année de perception. Une colonne suffirait donc en
-théorie à reconstruire toutes les autres — en pratique la caisse arrondit sa
+théorie à reconstruire toutes les autres — en pratique la caisse tronque sa
 table à trois décimales et repart chaque année de la précédente, si bien que la
 reconstruction dérive avec la distance — `limites.md` en donne la mesure. Le
 dépôt garde donc les **<!--chiffre:distinctes(data/reference/legislation/revalorisation_salaires.csv:date_effet)-->10<!--/--> colonnes publiées** d'octobre 2017 à janvier 2026. Le
 modèle sert la colonne EN VIGUEUR À LA DATE DE LIQUIDATION — la plus récente
 dont la date d'effet ne lui est pas postérieure, dans son année — et l'écart est
-alors nul ; il ancre sinon sur la plus proche, ce qui réduit la dérive.
+alors nul ; il ancre sinon sur la plus proche, ce qui réduit la dérive. Après la
+dernière, il mène chaque coefficient par les prix du scénario et le tronque au
+millième à chaque hausse, comme la caisse.
 C'est le mois qui désigne la colonne, et il faut qu'il le fasse : deux
 circulaires portent l'année 2022, celle du 1<sup>er</sup> juillet dépassant
 celle du 1<sup>er</sup> janvier de <!--chiffre:mesure(ecart_colonnes?de=2022-01-01&a=2022-07-01)-->3,9<!--/--> % au moins.
@@ -2203,7 +2205,7 @@ quater le dit.
 un système notionnel réel relèverait ses pensions jusqu'à l'équilibre, ou les
 abaisserait, par un facteur commun à toutes les pensions de l'année. Un
 coefficient supérieur à un n'est donc pas une économie mais une MARGE, et lire
-les <!--chiffre:mesure(coefficient?scenario=3&annee=2070)-->1,66<!--/--> du scénario 3 en 2070 comme une économie de <!--chiffre:mesure(coefficient?scenario=3&annee=2070&quoi=economie)-->40<!--/--> % est un contresens : à
+les <!--chiffre:mesure(coefficient?scenario=3&annee=2070)-->1,65<!--/--> du scénario 3 en 2070 comme une économie de <!--chiffre:mesure(coefficient?scenario=3&annee=2070&quoi=economie)-->40<!--/--> % est un contresens : à
 prélèvement inchangé, ce système servirait autant que le nôtre, autrement
 réparti entre les carrières. Le facteur étant commun, l'appliquer déplacerait
 les niveaux sans toucher aux écarts, qui sont l'objet du modèle.

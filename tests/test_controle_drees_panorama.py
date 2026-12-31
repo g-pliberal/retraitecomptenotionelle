@@ -288,7 +288,7 @@ def stock(simulateur) -> dict:
     ses pensionnés, ses poids, sa revalorisation, sa population ; et le
     passage de ses euros constants aux euros de chaque année."""
     from retraite_notionnelle import cout, memoire
-    from retraite_notionnelle.donnees.population import Population
+    from retraite_notionnelle.donnees.population import CohortesServies, Population
 
     parametres = Parametres()
     pensionnes, _ = memoire.memoriser_pour(
@@ -301,7 +301,9 @@ def stock(simulateur) -> dict:
         "revalorisation": cout.RevalorisationServie(
             simulateur.pour_la_projection(),
             min(p.annee_liquidation for p in pensionnes) - cout._DEMI_TRANCHE, cout.HORIZON),
-        "population": Population(parametres.racine_donnees, parametres.hypothese_esperance_vie),
+        "population": CohortesServies(
+            Population(parametres.racine_donnees, parametres.hypothese_esperance_vie),
+            simulateur.mortalite),
         "en_euros_de": lambda annee: simulateur.macro.coefficient_prix(
             parametres.annee_euros_constants, annee),
     }
@@ -334,12 +336,14 @@ def test_la_pension_de_la_cnracl_suit_celle_de_chaque_annee(stock):
     """La pension que la DREES relève à la CNRACL chaque année, de 2011 à 2024
     (``regimes/pensions_moyennes.csv``), majoration pour enfants exclue.
 
-    ÉCART DÉCLARÉ. La grille la sert de 7 à 10 % trop basse, chaque année ; elle
+    ÉCART DÉCLARÉ. La grille la sert de 5 à 9 % trop basse, chaque année ; elle
     l'était de 21 à 24 % jusqu'au 27 décembre 2026, quand un seul agent
     sédentaire portait les quatre cinquièmes de la caisse, un dixième de
     services en moins et jamais le minimum garanti (action 197). Reste ce que
     trois agents ne portent pas : la surcote, que touche un départ sur quatre,
-    et les plus longues carrières, qui ont aussi les plus hauts indices."""
+    et les plus longues carrières, qui ont aussi les plus hauts indices.
+    REMESURÉ LE 31 DÉCEMBRE 2026 : chaque génération pèse ses propres
+    effectifs, et non ceux de la précédente ; de 7 à 10 % avant."""
     with (RACINE / "data/reference/regimes/pensions_moyennes.csv").open(encoding="utf-8") as f:
         publiees = {int(l["annee"]): float(l["pension"])
                     for l in csv.DictReader(x for x in f if not x.startswith("#"))
@@ -348,7 +352,7 @@ def test_la_pension_de_la_cnracl_suit_celle_de_chaque_annee(stock):
     vers = {annee: stock["en_euros_de"](annee) / stock["en_euros_de"](2024) for annee in publiees}
     for annee, publiee in publiees.items():
         servie = _servie_par_regime(stock, annee)["cnracl"] * vers[annee]
-        assert -0.115 < servie / publiee - 1 < -0.055, (annee, servie)
+        assert -0.1 < servie / publiee - 1 < -0.045, (annee, servie)
 
 
 def _moyenne_de_la_grille(stock: dict, annee: int) -> float:
@@ -1137,14 +1141,17 @@ def test_la_grille_met_chaque_regime_de_2024_a_un_ou_deux_ages_quand_la_source_l
     de leurs 61 ans, 29,3 % de leurs 62 ans, 25,1 % de leurs 63 ou 64 ans, 6,6 %
     de leurs 65 ans, 5,0 % de leurs 66 ans et 14,9 % après 66 ans.
 
-    ÉCART DÉCLARÉ, mesuré le 6 novembre 2026. Les nouveaux retraités de 2024 de
+    ÉCART DÉCLARÉ, mesuré le 6 novembre 2026 et remesuré le 31 décembre. Les
+    nouveaux retraités de 2024 de
     la grille (``Cohorte.nouvelle``, têtes de 2024) ne partent à aucun des
     âges de 61 et de 66 ans, quand la source en compte 9,3 et 5,0 % ; ils
-    partent deux fois et demie trop souvent à 60 ans (14,0 % pour 5,8) et à 65
-    ans (16,1 pour 6,6), et six fois trop peu après 66 ans (2,5 pour 14,9, le
+    partent deux fois et demie trop souvent à 60 ans (14,7 % pour 5,8), trois
+    fois à 65 ans (20,2 pour 6,6 ; 16,1 tant que l'artisan, qui part à cet âge,
+    ne portait pas tous les bénéficiaires du RCI), et six fois trop peu après
+    66 ans (2,6 pour 14,9, le
     seul libéral, à 67 ans). La distance entre les deux répartitions — la
     moitié de la somme des écarts, en points, par tranche — est de 27,0 points
-    pour tous régimes, 31,1 au régime général (17,4 % à 60 ans pour 5,5 ; rien
+    pour tous régimes, 31,1 au régime général (16,9 % à 60 ans pour 5,5 ; rien
     après 66 ans pour 16,7). Chacun des autres régimes n'a, en 2024, qu'un âge de
     départ : tous ses nouveaux retraités sont dans une seule tranche, et la
     distance est alors 100 moins la part que la source donne à cette tranche
@@ -1201,8 +1208,8 @@ def test_la_grille_met_chaque_regime_de_2024_a_un_ou_deux_ages_quand_la_source_l
     tous, source = parts["tous_regimes"], publie["tous_regimes"]
     assert tous["61_ans"] == 0.0 < _nombre(source["61_ans"])
     assert tous["66_ans"] == 0.0 < _nombre(source["66_ans"])
-    for tranche in ("60_ans", "65_ans"):
-        assert 2.2 < tous[tranche] / _nombre(source[tranche]) < 2.7, tranche
+    assert 2.2 < tous["60_ans"] / _nombre(source["60_ans"]) < 2.7
+    assert 2.8 < tous["65_ans"] / _nombre(source["65_ans"]) < 3.3
     assert tous["plus_de_66"] < _nombre(source["plus_de_66"]) / 4
     assert 25 < distance["tous_regimes"] < 29
 
@@ -1893,7 +1900,9 @@ def test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l
     # (fiche bonification_services_classes_ieg) relève les pensions des
     # électriciens et des gaziers dans le système actuel ; facteur, 0,7157.
     assert 11.0 < garantie.beneficiaires / allocataires < 11.8
-    assert 9.3 < garantie.beneficiaires / personnes < 9.9
+    # 9,90 le 31 décembre 2026 : chaque génération pèse ses propres effectifs,
+    # et la page compte plus de retraités, 14,54 millions en 2024.
+    assert 9.4 < garantie.beneficiaires / personnes < 10.0
     # 8,15 le 4 décembre 2026 : le cadre affilié à l'Arrco en 1974 seulement
     # (fiche services_passes_cadres_1974) a un compte notionnel plus maigre,
     # que la garantie complète davantage.
@@ -2003,8 +2012,12 @@ def test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l
         # Le calage des bénéficiaires du RCI, le même jour, garde les
         # minima et ramène la garantie à 37 591 au 15 et 37 495 au 1er.
         # Nets précédents à marge identique, 31 108,91 et 31 006,51.
-        15: ((6_581, 6_681), (30_931, 30_991)),   # mesuré : 6 630,87 et 30 960,57
-        1: ((6_587, 6_687), (30_828, 30_888)),    # mesuré : 6 637,18 et 30 858,29
+        # Remesuré le 31 décembre 2026, chaque génération pesée à ses propres
+        # effectifs et le RCI calé sans déformer les autres caisses : la garantie
+        # passe de 37 591 à 37 985 au 15 ; avant, 6 630,87 et 30 960,57 au 15,
+        # 6 637,18 et 30 858,29 au 1er.
+        15: ((6_581, 6_681), (31_324, 31_384)),   # mesuré : 6 631,12 et 31 354,25
+        1: ((6_587, 6_687), (31_220, 31_280)),    # mesuré : 6 637,41 et 31 249,66
     }[jour]
     assert bas_minima < minima < haut_minima
     assert bas_net < en_courants - minima < haut_net

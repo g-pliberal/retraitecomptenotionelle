@@ -364,7 +364,11 @@ from retraite_notionnelle.donnees.equilibre import (  # noqa: E402
     ComptesRetraite, DecompositionDepense, variante_du_scenario,
 )
 from retraite_notionnelle.donnees.macro import ANNEE_CREATION_AVPF, DonneesMacro  # noqa: E402
-from retraite_notionnelle.donnees.population import Population  # noqa: E402
+from retraite_notionnelle.donnees.population import (  # noqa: E402
+    CohortesServies,
+    Population,
+    effectif_de_l_annee,
+)
 from retraite_notionnelle.facteurs_depense import (  # noqa: E402
     ANNEE_DU_FLUX, CAISSE_DU_FLUX, GENERATION_DES_DECOTES, GENERATION_DU_FLUX,
     part_decotee_de_la_generation,
@@ -974,7 +978,7 @@ DEPARTS_AVEC_DECOTE = True
 #: que la grille du coût prête à la génération 1960
 #: (``facteurs_depense.part_decotee_de_la_generation``). Chaque génération a la
 #: sienne, en droite ligne entre ces trois-là ; celles d'avant 1950, celle qui
-#: garde au stock de 2020 la part que l'EIR mesure aux résidents, 8,3 et 3,6 %.
+#: garde au stock de 2020 la part que l'EIR mesure aux résidents, 8,4 et 3,6 %.
 #: Les deux jumelles de chaque carrière incomplète gardent le poids de la
 #: quinzième version ; chacune porte ce que chaque génération y change
 #: (:func:`parts_des_jumelles`), et la mesure pèse chaque cohorte de la part de
@@ -1019,7 +1023,7 @@ DECOTE_DES_CARRIERES_QUI_LE_PEUVENT = True
 #: 8,8 % des femmes nées en 1935 et avant, 6,3 % de celles nées de 1936 à
 #: 1940, 4,6 % de 1941 à 1945, 7,3 % de 1946 à 1949 ; 1,8, 1,5, 1,9 et 3,7 %
 #: des hommes (:func:`decotes_des_tranches`). La vingt-neuvième version leur
-#: prêtait à toutes une part, 8,3 et 3,6 %, celle qui gardait au stock de 2020
+#: prêtait à toutes une part, 8,4 et 3,6 %, celle qui gardait au stock de 2020
 #: la part de ses résidents aux seules générations qu'il voit toutes parties,
 #: jusqu'à celle de 1953, quand celles de 1954 à 1960, qu'il voit partir, y
 #: décotent plus : 12,1 % des résidentes de 65 à 69 ans, 11,5 % de celles de
@@ -3585,20 +3589,22 @@ def decotes_des_generations(racine: Path) -> dict[str, tuple[tuple[int, float], 
     celle de la tranche d'âge du stock des résidents de 2020 où elle tombe
     (:func:`decotes_des_tranches`). Sans, avant 1950, celle qui donne aux
     générations que l'enquête de 2020 voit toutes parties, jusqu'à celle de
-    1953, chacune pesée de son effectif INSEE de 2020, la part que l'EIR
+    1953, chacune pesée de son effectif INSEE de fin 2020, la part que l'EIR
     mesure aux résidents (``part_decote`` de ``quintiles_eqcc_residents.csv``)."""
     publies = departs_publies(racine)
     premiere, derniere = min(ENQUETES_DES_DEPARTS), GENERATION_DES_DECOTES
     annee = ENQUETES_DES_DEPARTS[derniere]
+    # Le stock du 31 décembre se lit au 1er janvier suivant : l'âge y donne
+    # l'année de naissance.
     pyramide = Population(racine)
     if DECOTE_DES_RESIDENTS:
         annee_du_stock, tranches = decotes_selon_l_age(racine)
     else:
         residents = quintiles_eqcc(racine, residents=True)
-        recentes = {generation: pyramide.effectif(annee - generation, annee)
+        recentes = {generation: pyramide.effectif(annee - generation, annee + 1)
                     for generation in range(premiere, derniere + 1)}
         anciennes = pyramide.effectif_tranche(annee - premiere + 1, pyramide.age_maximal,
-                                              annee)
+                                              annee + 1)
     sortie = {}
     for sexe in ("F", "H"):
         de_la_premiere, de_la_derniere = (
@@ -3617,7 +3623,7 @@ def decotes_des_generations(racine: Path) -> dict[str, tuple[tuple[int, float], 
         if DECOTE_DES_RESIDENTS:
             avant = decotes_des_tranches(
                 tranches[sexe], annee_du_stock, premiere, part,
-                lambda n: pyramide.effectif(annee_du_stock - n, annee_du_stock))
+                lambda n: pyramide.effectif(annee_du_stock - n, annee_du_stock + 1))
         else:
             stock = residents[("ensemble", "part_decote", sexe)] / 100.0
             avant = ((premiere - 1, (stock * (anciennes + somme_ordonnee(recentes.values()))
@@ -5129,17 +5135,19 @@ def _preparer_grille(parametres, variantes, processus, alleges=False):
     return simulateur, cas_types, simulee, tetes_par_poids
 
 
-def calculer(parametres: Parametres, variantes: list[Variante], processus: int = 1):
-    """Recalculer les six systèmes à partir des dossiers simulés par lots."""
+def calculer(parametres: Parametres, variantes: list[Variante], processus: int = 1,
+             *, comparaison: bool = False):
+    """Recalculer les six systèmes à partir des dossiers simulés par lots, et
+    ``comparaison`` faite de leur trajectoire à celle du COR si on la demande."""
     simulateur, cas_types, simulee, tetes = _preparer_grille(parametres, variantes, processus)
     racine = parametres.racine_donnees
     variante = variante_du_scenario(parametres.scenario_projection,
                                     racine / "reference" / "macro")
-    return C.calculer_cout(
-        simulateur, DepensesRetraite(racine), Population(racine),
-        ComptesRetraite(racine, variante=variante), cas_types=cas_types,
-        assiette=AssietteActivite(racine), grille_simulee=simulee,
-        tetes_par_poids=tetes)
+    donnees = (simulateur, DepensesRetraite(racine), Population(racine),
+               ComptesRetraite(racine, variante=variante))
+    grille = dict(cas_types=cas_types, grille_simulee=simulee, tetes_par_poids=tetes)
+    cout = C.calculer_cout(*donnees, assiette=AssietteActivite(racine), **grille)
+    return C.comparer_au_cor(cout, *donnees, **grille) if comparaison else cout
 
 
 def indicateurs(cout) -> dict:
@@ -5212,7 +5220,7 @@ INTITULES_SEXES = {"ensemble": "Ensemble", "F": "Femmes", "H": "Hommes"}
 
 
 def pensions_de_l_annee(pensionnes: list, cas_types: tuple[CasType, ...],
-                        poids: dict[str, float], population: Population,
+                        poids: dict[str, float], population: Population | CohortesServies,
                         revalorisation: RevalorisationServie, macro: DonneesMacro,
                         annee_euros: int, annee: int,
                         parts: dict[str, tuple[tuple[int, float], ...]] | None = None,
@@ -5242,13 +5250,15 @@ def pensions_de_l_annee(pensionnes: list, cas_types: tuple[CasType, ...],
                 parts)]
 
 
-def cohortes_de_l_annee(pensionnes: list, poids: dict[str, float], population: Population,
+def cohortes_de_l_annee(pensionnes: list, poids: dict[str, float],
+                        population: Population | CohortesServies,
                         revalorisation: RevalorisationServie, macro: DonneesMacro,
                         annee_euros: int, annee: int,
                         parts: dict[str, tuple[tuple[int, float], ...]] | None = None):
     """Les cohortes de :func:`pensions_de_l_annee`, chacune avec son couple :
     ``(couple, pension mensuelle, poids en têtes)``."""
     parts = parts or {}
+    effectif_moyen = effectif_de_l_annee(population)
     vers_l_annee = macro.coefficient_prix(annee_euros, annee) / 12.0
     alignees = C._survies_alignees(pensionnes, poids, annee)
     for pensionne in pensionnes:
@@ -5260,7 +5270,7 @@ def cohortes_de_l_annee(pensionnes: list, poids: dict[str, float], population: P
             liquidation = pensionne.liquidation(decalage)
             if annee < liquidation:
                 continue
-            effectif = (population.effectif(annee - pensionne.generation - decalage, annee)
+            effectif = (effectif_moyen(annee - pensionne.generation - decalage, annee)
                         * alignees.get((pensionne.code, pensionne.generation, decalage), 1.0)
                         * _par_generation(siennes, pensionne.generation + decalage, 1.0))
             if effectif <= 0.0:
@@ -5393,7 +5403,7 @@ class GrilleEnTetes:
     pensionnes: list
     cas_types: tuple[CasType, ...]
     poids: Callable[[int], dict[str, float]]
-    population: Population
+    population: CohortesServies
     revalorisation: RevalorisationServie
     macro: DonneesMacro
     annee_euros: int
@@ -5438,7 +5448,7 @@ def en_tetes(parametres: Parametres, variantes: list[Variante],
     racine = parametres.racine_donnees
     simulateur, cas_types, (pensionnes, echecs), tetes_par_poids = _preparer_grille(
         parametres, variantes, processus, alleges)
-    population = Population(racine)
+    population = CohortesServies(Population(racine), simulateur.mortalite)
     revalorisation = RevalorisationServie(
         simulateur.pour_la_projection(),
         min(p.annee_liquidation for p in pensionnes) - C._DEMI_TRANCHE, C.HORIZON)
@@ -5448,7 +5458,7 @@ def en_tetes(parametres: Parametres, variantes: list[Variante],
         pensionnes, population,
         revalorisation, DecompositionDepense(racine / "reference" / "macro"),
         DepensesRetraite(racine),
-        simulateur.effectifs if cas_types == GRILLE_DU_COUT else None, tetes)
+        simulateur.effectifs if cas_types == GRILLE_DU_COUT else None)
     return GrilleEnTetes(pensionnes, cas_types, poids, population, revalorisation,
                          simulateur.macro, parametres.annee_euros_constants, echecs,
                          {v.cas.code: v.parts_des_generations for v in variantes

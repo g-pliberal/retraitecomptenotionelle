@@ -26,7 +26,7 @@ import z3
 from retraite_notionnelle import cout
 from retraite_notionnelle.castypes import GRILLE_DU_COUT
 from retraite_notionnelle.config import Parametres, RACINE_DONNEES
-from retraite_notionnelle.donnees.population import Population
+from retraite_notionnelle.donnees.population import CohortesServies, Population
 from retraite_notionnelle.donnees.simulateur import SimulateurDeDonnees
 from retraite_notionnelle.somme import somme_ordonnee
 
@@ -67,7 +67,8 @@ def ecarts_par_generation(cibles):
     têtes du RCI sur cette plage de durées, ce que l'on contrôle ici."""
     p = Parametres()
     simulation = SimulateurDeDonnees(p).pour_la_projection()
-    population = Population(p.racine_donnees, p.hypothese_esperance_vie)
+    population = CohortesServies(Population(p.racine_donnees, p.hypothese_esperance_vie),
+                                 simulation.mortalite)
     revalo = cout.RevalorisationServie(simulation, 1945, cout.HORIZON)
     artisan = next(c for c in GRILLE_DU_COUT if c.code == "artisan")
     totaux = {}

@@ -438,7 +438,9 @@ def _masses(couples, poids: dict[str, float], population, annee: int, cles: list
     clés ``page_`` disaient la page à la mortalité générale (action 138,
     étape 7)."""
     from retraite_notionnelle.cout import _DEMI_TRANCHE, _survies_alignees
+    from retraite_notionnelle.donnees.population import effectif_de_l_annee
 
+    lire = effectif_de_l_annee(population)
     total = {s: {"generale_commun": 0.0, "generale_propre": 0.0,
                  "vrai_commun": 0.0, "vrai_propre": 0.0} for s in cles}
     alignees = _survies_alignees([pensionne for pensionne, _ in couples], poids, annee)
@@ -451,7 +453,7 @@ def _masses(couples, poids: dict[str, float], population, annee: int, cles: list
             liquidation = pensionne.liquidation(decalage)
             if annee < liquidation:
                 continue
-            effectif = population.effectif(annee - pensionne.generation - decalage, annee)
+            effectif = lire(annee - pensionne.generation - decalage, annee)
             survie = alignees.get((pensionne.code, pensionne.generation, decalage), 1.0)
             flux = depuis is None or liquidation >= depuis
             for s in cles:
@@ -478,7 +480,7 @@ def _deficit(depuis: int | None = None) -> int:
     from retraite_notionnelle.donnees.assiette import AssietteActivite
     from retraite_notionnelle.donnees.depenses import DepensesRetraite
     from retraite_notionnelle.donnees.equilibre import ComptesRetraite
-    from retraite_notionnelle.donnees.population import Population
+    from retraite_notionnelle.donnees.population import CohortesServies, Population
 
     simulateur = _simulateur(None)
     racine = simulateur.parametres.racine_donnees
@@ -486,6 +488,7 @@ def _deficit(depuis: int | None = None) -> int:
     cout = calculer_cout(simulateur, DepensesRetraite(racine), population,
                          ComptesRetraite(racine), cas_types=GRILLE,
                          assiette=AssietteActivite(racine))
+    cohortes = CohortesServies(population, simulateur.mortalite)
     pensionnes, _ = _pensionnes(simulateur, GRILLE, cout.liquidation)
     vingtiles = _vingtiles(simulateur, GRILLE, cout.liquidation)
     ouvertes = _parts_ouvertes(simulateur, GRILLE, cout.liquidation)
@@ -499,7 +502,7 @@ def _deficit(depuis: int | None = None) -> int:
 
     def masses(annee: int, avec_actuel: bool = False) -> dict[str, dict[str, float]]:
         cles = ["actuel", *scenarios] if avec_actuel else scenarios
-        return _masses(couples, cout.poids, population, annee, cles, depuis, ouvertes)
+        return _masses(couples, cout.poids, cohortes, annee, cles, depuis, ouvertes)
 
     print("Chaque cas type au vingtile où le salaire de sa carrière le place, et à la survie "
           "que la page Coût lui donne ; les têtes, les poids et les pensions sont ceux de sa "

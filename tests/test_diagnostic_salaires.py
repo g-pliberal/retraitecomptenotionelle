@@ -34,12 +34,11 @@ def test_les_33_liquidations_et_leur_effet_direct():
     assert sum(l[4] for l in pic) == pytest.approx(0.00016851, abs=1e-8)
 
 
-def test_les_etapes_retrouvent_les_46_ecarts_au_cor(monkeypatch):
-    monkeypatch.syspath_prepend(str(RACINE / "scripts"))
-    from diagnostic_comportements import sans_comportements
-
+def test_les_etapes_retrouvent_les_46_ecarts_au_cor():
+    """Les trois relevés du 29 décembre 2026 se suivent : chacun part de la
+    dépense où le précédent s'arrête, et leurs variations s'ajoutent. Ils
+    gardent les chiffres de leur date, que les corrections du 31 déplacent."""
     cor = ComptesRetraite(RACINE_DONNEES)
-    estime = sans_comportements().parts_pib_champ_cor(cor)
     # Deux changements de pondération et de calendrier ont suivi ce
     # relevé. Les salaires individuels restent ceux de son millésime.
     departs = NOTE.with_name("2026-12-29-les-premiers-departs-cor.csv")
@@ -57,13 +56,13 @@ def test_les_etapes_retrouvent_les_46_ecarts_au_cor(monkeypatch):
         assert float(r["cor_pct_pib"]) == pytest.approx(cible, abs=1e-9)
         assert r["modele_apres_pct_pib"] == poids[an]["modele_avant_pct_pib"]
         assert poids[an]["modele_apres_pct_pib"] == dates[an]["modele_avant_pct_pib"]
-        assert float(dates[an]["modele_apres_pct_pib"]) == pytest.approx(100 * estime[an], abs=1e-9)
+        fin = float(dates[an]["modele_apres_pct_pib"])
         avant = float(r["ecart_avant_pt"])
         assert float(r["modele_avant_pct_pib"]) - cible == pytest.approx(avant, abs=1e-9)
         ecart = float(r["ecart_apres_pt"])
         assert ecart == pytest.approx(float(r["modele_apres_pct_pib"]) - cible, abs=1e-9)
         assert ecart + float(poids[an]["variation_pt"]) + float(dates[an]["variation_pt"]) == pytest.approx(
-            100 * estime[an] - cible, abs=2e-9)
+            fin - cible, abs=2e-9)
         assert avant + sum(float(r[k]) for k in (
             "calendrier_agirc_arrco_pt", "sam_33_departs_pt", "sam_autres_generations_des_trois_profils_pt",
             "sam_autres_profils_pt")) == pytest.approx(ecart, abs=3e-9)

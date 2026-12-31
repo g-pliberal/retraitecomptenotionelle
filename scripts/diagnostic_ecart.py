@@ -108,7 +108,7 @@ def decomposer(m0, c0, m, c, tm, tc, pm, pc) -> Ecart:
 def calculer_ecarts(*, par_annee_servie: bool = False, profil_annuel: bool = True,
                     avenir=None, comptes=None) -> dict[int, Ecart]:
     if avenir is None:
-        avenir = memoire.cout().avenir
+        avenir = memoire.cout(comparaison=True).avenir
     if comptes is None:
         comptes = ComptesRetraite(RACINE_DONNEES)
     cor = comptes.decomposition
@@ -282,7 +282,7 @@ def main():
     args = parser.parse_args()
     if args.cohortes:
         print("Pension moyenne par année servie, contributions en points de croissance réelle.")
-        for (debut, fin), effets in mouvements(memoire.cout().avenir).items():
+        for (debut, fin), effets in mouvements(memoire.cout(comparaison=True).avenir).items():
             print(f"{debut}–{fin}", *(f"{nom} {100 * v:+.5f}" for nom, v in effets.items()))
         return
     lignes = calculer_ecarts(par_annee_servie=args.annees_servies,

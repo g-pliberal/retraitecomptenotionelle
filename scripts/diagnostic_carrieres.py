@@ -183,7 +183,7 @@ def grille_du_pic(*, etaler_naissances=True):
     tetes = cout._tetes_par_poids(grille, population)
     bruts = cout._ponderation(s, "effectifs", GRILLE_DU_COUT, tetes=tetes)
     poids = cout._poids_par_groupe(bruts, grille, population, revalo, cor.decomposition,
-                                  DepensesRetraite(racine), s.effectifs, tetes, prorata=True)
+                                  DepensesRetraite(racine), s.effectifs, prorata=True)
     parts = avenir.parts_pib_champ_cor(cor)
     return grille, population, revalo, poids, avenir, parts
 

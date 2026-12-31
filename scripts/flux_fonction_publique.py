@@ -96,7 +96,7 @@ from retraite_notionnelle import memoire, pont  # noqa: E402
 from retraite_notionnelle.castypes import (  # noqa: E402
     CAS_TYPES, CasType, primes_projetees_en_donnees)
 from retraite_notionnelle.cout import _DEMI_TRANCHE, _pensionnes  # noqa: E402
-from retraite_notionnelle.donnees.population import Population  # noqa: E402
+from retraite_notionnelle.donnees.population import CohortesServies, Population  # noqa: E402
 from retraite_notionnelle.config import Parametres  # noqa: E402
 from retraite_notionnelle.donnees.simulateur import SimulateurDeDonnees  # noqa: E402
 from retraite_notionnelle.somme import somme_ordonnee  # noqa: E402
@@ -463,7 +463,9 @@ def stock_pese_comme_la_page(simulateur: SimulateurDeDonnees, annees: tuple[int,
     l'indice des prix les ramène aux euros de l'année."""
     cas_types = tuple(cas for cas in CAS_TYPES if cas.code in REFERENTS)
     pensionnes, _ = _pensionnes(simulateur, cas_types, "droit")
-    population = Population(simulateur.parametres.racine_donnees)
+    # Le jaune compte ses pensionnés au 31 décembre.
+    population = CohortesServies(Population(simulateur.parametres.racine_donnees),
+                                 simulateur.mortalite)
     euros = simulateur.parametres.annee_euros_constants
     stock: dict[str, dict[int, float]] = {}
     for code in REFERENTS:

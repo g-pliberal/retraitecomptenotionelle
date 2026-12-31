@@ -9,7 +9,7 @@
   "valeur": "399d093407a50ffe"
  },
  "test_cout.py::grille du coût bâtie": {
-  "valeur": "b2c3594e658fad34"
+  "valeur": "4370b68e3331130e"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/00": {
   "valeur": "bbc9da8ee0f0f3d7"
@@ -279,7 +279,7 @@
   "valeur": "3ae8d5428d645226"
  },
  "test_pont.py::coût des avantages": {
-  "valeur": "6144e38b9c29feaa"
+  "valeur": "4d18f3bd1ba9b284"
  },
  "test_pont.py::dates des départs des facteurs de la dépense": {
   "valeur": "3f02fbdd62b702eb"
@@ -333,10 +333,10 @@
   "valeur": "e1a5effb91eb4a54"
  },
  "test_solde_fusion.py::grille sous l'hypothèse B": {
-  "valeur": "8223c305a30984da"
+  "valeur": "2639dcc333065e3e"
  },
  "test_solde_fusion.py::grille sous l'hypothèse C": {
-  "valeur": "598df6242399a9ec"
+  "valeur": "0a0c5230a9e90ea5"
  },
  "test_stock_age_legal.py::pensions des cas sous droit_commun": {
   "valeur": "cf058453263dac7f"

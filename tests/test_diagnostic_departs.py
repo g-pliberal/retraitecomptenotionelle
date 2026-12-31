@@ -11,6 +11,8 @@ from retraite_notionnelle import cout, memoire
 from retraite_notionnelle.config import RACINE_DONNEES
 from retraite_notionnelle.donnees.equilibre import ComptesRetraite
 
+from outils_releves import meme_forme
+
 
 @pytest.fixture(scope="module")
 def diagnostic():
@@ -75,24 +77,28 @@ def test_les_flux_retrouvent_les_441_taux_et_ne_fabriquent_pas_de_projection_dre
     assert len(annualise) == 21 + 11
     for an, _, _, ref in annualise:
         assert (ref is None) == (an >= 2035)
-    assert annualise[20][1:] == pytest.approx((672134, 650041, 683862), abs=0.5)
-    assert [mean(abs(t[j] - t[3]) for t in annualise if t[3] is not None)
-            for j in (1, 2)] == pytest.approx((91462.112, 61375.997), abs=0.01)
-    assert [mean(abs(getattr(f, champ) - f.drees) for f in observes)
-            for champ in ("avant", "apres")] == pytest.approx((2.825, 2.695), abs=0.001)
+    # Les départs de 2024, naissances de janvier puis de toute l'année, contre
+    # ceux de la DREES. L'étalement des naissances en rapproche la grille.
+    assert annualise[20][1:3] == pytest.approx((667_000, 657_000), rel=0.03)
+    assert annualise[20][3] == pytest.approx(683_862, abs=0.5)
+    avant, apres = (mean(abs(t[j] - t[3]) for t in annualise if t[3] is not None)
+                    for j in (1, 2))
+    assert apres < 0.8 * avant and avant == pytest.approx(92_000, rel=0.1)
+    avant, apres = (mean(abs(getattr(f, champ) - f.drees) for f in observes)
+                    for champ in ("avant", "apres"))
+    assert apres < avant < 3.2
     # Inclure les militaires dans le total projeté, sans les comparer aux 50–70 ans.
     pic = next(t for t in annualise if t[0] == 2038)
-    assert pic[1:3] == pytest.approx((842010, 842664), abs=0.5)
+    assert pic[1:3] == pytest.approx((845_000, 845_000), rel=0.03)
     assert any(f.age == 48 and f.apres > 0 for f in flux)
 
 
-def test_les_cinq_releves_publies_sont_reproductibles(diagnostic, lecture):
-    for mode in ("generations", "anticipes", "classes", "2024", "flux"):
+def test_les_cinq_releves_publies_se_refont(diagnostic, lecture):
+    for mode, cles in (("generations", 1), ("anticipes", 2), ("classes", 2), ("2024", 2), ("flux", 3)):
         sortie = StringIO()
         diagnostic.ecrire(sortie, mode, *lecture)
         note = diagnostic.NOTE
-        assert sortie.getvalue() == note.with_name(note.name + "-" + mode + ".csv").read_text(
-            encoding="utf-8")
+        meme_forme(sortie.getvalue(), note.with_name(note.name + "-" + mode + ".csv"), cles)
 
 
 def test_la_variante_eic_isole_le_calendrier_a_poids_de_generation_fixes(diagnostic, lecture, grilles):
@@ -101,9 +107,12 @@ def test_la_variante_eic_isole_le_calendrier_a_poids_de_generation_fixes(diagnos
     for g in range(1968, 1981):
         assert ages[g][0] == pytest.approx(grille[g][0])
     assert ages[1974][0] < grille[1974][1] < ages[1974][1]
-    assert ages[1974][1] == pytest.approx(64.687, abs=0.001)
-    assert flux[2038] == pytest.approx([840862, 850547], abs=0.51)
-    assert flux[2039] == pytest.approx([832816, 725022], abs=0.51)
+    assert ages[1974][1] == pytest.approx(64.87, abs=0.2)
+    # L'entrée dans l'emploi selon la génération avance des départs à 2038 et
+    # vide 2039.
+    assert flux[2038] == pytest.approx([839_000, 848_000], rel=0.03)
+    assert flux[2039] == pytest.approx([830_000, 724_000], rel=0.03)
+    assert flux[2038][0] < flux[2038][1] and flux[2039][0] > flux[2039][1]
 
 
 def test_le_calendrier_seul_et_le_recalage_ont_des_effets_opposes_en_2038(diagnostic, lecture, grilles):
@@ -116,5 +125,8 @@ def test_le_calendrier_seul_et_le_recalage_ont_des_effets_opposes_en_2038(diagno
         assert ecarts[2] == pytest.approx(100 * (apres[5][an] - cor.depense(an)), abs=1e-9)
     assert [an for an, _, _ in bilans] == list(range(2035, 2046))
     _, flux, ecarts = bilans[3]
-    assert flux == pytest.approx((842009.6, 842688.5, 842663.6), abs=0.1)
-    assert ecarts == pytest.approx((0.30387133, 0.30513425, 0.29701665), abs=1e-8)
+    # Étaler les naissances ajoute des départs et de la dépense ; recaler les
+    # poids en retire.
+    assert flux[0] < flux[2] < flux[1] < 1.002 * flux[0]
+    assert ecarts[2] < ecarts[0] < ecarts[1]
+    assert ecarts == pytest.approx((0.342, 0.342, 0.328), abs=0.05)

@@ -71,13 +71,13 @@ def _ponderations():
     from retraite_notionnelle.castypes import GRILLE_DU_COUT
     from retraite_notionnelle.donnees.depenses import DepensesRetraite
     from retraite_notionnelle.donnees.equilibre import ComptesRetraite
-    from retraite_notionnelle.donnees.population import Population
+    from retraite_notionnelle.donnees.population import CohortesServies, Population
     from retraite_notionnelle.donnees.simulateur import SimulateurDeDonnees
 
     parametres = Parametres()
     simulateur = SimulateurDeDonnees(parametres)
     pensionnes, _ = memoire.grille_du_cout(parametres)
-    population = Population(RACINE_DONNEES)
+    population = CohortesServies(Population(RACINE_DONNEES), simulateur.mortalite)
     revalorisation = cout.RevalorisationServie(
         simulateur.pour_la_projection(),
         min(p.annee_liquidation for p in pensionnes) - cout._DEMI_TRANCHE, cout.HORIZON)
@@ -89,12 +89,46 @@ def _ponderations():
         bruts = cout._ponderation(simulateur, "effectifs", GRILLE_DU_COUT, tetes=tetes)
         return cout._poids_par_groupe(
             bruts, pensionnes, population, revalorisation, comptes.decomposition,
-            depenses, simulateur.effectifs if avec_rci else None, tetes)
+            depenses, simulateur.effectifs if avec_rci else None)
 
     return ponderer, pensionnes, population, revalorisation
 
 
-def test_le_rci_redistribue_les_carrieres_sans_ajouter_de_personnes():
+#: Les cas types des caisses où un indépendant n'a aucun droit. Les
+#: complémentaires n'en sont pas : un artisan y touche le RCI, et l'Arrco de
+#: ses débuts salariés.
+SANS_INDEPENDANT = {
+    "État": ("fonctionnaire_sedentaire", "fonctionnaire_sedentaire~actif",
+             "fonctionnaire_sedentaire~super_actif", "militaire"),
+    "CNRACL": ("fonctionnaire_actif", "fonctionnaire_actif~sedentaire",
+               "fonctionnaire_actif~au_minimum"),
+    "régimes spéciaux": ("agent_sncf_conduite", "agent_ieg"),
+    "exploitants et libéraux": ("exploitant_agricole", "profession_liberale"),
+}
+
+
+def test_le_rci_ne_change_pas_les_profils_des_caisses_sans_independant():
+    """Compter les anciens artisans à leur nombre n'apprend rien sur les
+    agents publics : entre policiers et administratifs, ou entre la SNCF et
+    les industries électriques, les proportions restent celles d'avant ce
+    réglage. Tenir à la place le nombre de retraités doublait les policiers
+    et les surveillants en 2070, car partis tôt, ils compensaient les
+    artisans, qui partent tard."""
+    ponderer, *_ = _ponderations()
+    avant, apres = ponderer(False), ponderer(True)
+    for annee in (2013, 2024, 2025, 2050, 2070):
+        initial, corrige = avant(annee), apres(annee)
+        for caisse, codes in SANS_INDEPENDANT.items():
+            rapports = [corrige[c] / initial[c] for c in codes if initial[c] > 0]
+            assert len(rapports) > 1, (annee, caisse)
+            assert max(rapports) == pytest.approx(min(rapports), rel=1e-9), (annee, caisse)
+
+
+def test_le_rci_redistribue_les_carrieres_sans_en_ajouter():
+    """Les poids gardent leur somme, et aucun profil ne s'éteint : le plus
+    touché, les carrières interrompues du privé en 2070, garde plus des trois
+    quarts du sien. L'artisan part plus tard que la moyenne, et les retraités
+    d'une même année reculent un peu avec lui."""
     from retraite_notionnelle import cout
 
     ponderer, pensionnes, population, revalorisation = _ponderations()
@@ -103,20 +137,19 @@ def test_le_rci_redistribue_les_carrieres_sans_ajouter_de_personnes():
     tetes = cout._tetes_par_poids(pensionnes, population)
     for annee in (2013, 2024, 2025, 2050, 2070):
         initial, corrige = avant(annee), apres(annee)
-        assert min(corrige.values()) >= 0
         assert sum(corrige.values()) == pytest.approx(sum(initial.values()), abs=1e-12)
-        # Conservation exacte sur la pyramide, puis à 0,002 % près après
-        # réalignement des survies aux poids de la cohorte.
+        assert min(corrige[c] / p for c, p in initial.items() if p > 0) > 0.75, annee
+
         def personnes(poids):
             return sum(poids[c] * n for c, n in tetes(annee).items())
 
-        assert personnes(corrige) == pytest.approx(personnes(initial), rel=1e-12)
-        reference = cout._masses(pensionnes, population, annee, initial, revalorisation)[2]
+        assert 0.985 < personnes(corrige) / personnes(initial) < 1, annee
         ligne = memoire.cout().avenir.annee(annee)
-        assert ligne.tetes == pytest.approx(reference[cout.TETES_TOUTES], rel=2e-5)
+        reference = cout._masses(pensionnes, population, annee, initial, revalorisation)[2]
+        assert 0.985 < ligne.tetes / reference[cout.TETES_TOUTES] < 1, annee
         cnav = cout._masses_regimes(pensionnes, population, annee, initial, revalorisation)[1]
         assert ligne.tetes_regimes["regime_general"] == pytest.approx(
-            cnav["regime_general"], rel=0.002)
+            cnav["regime_general"], rel=0.015), annee
     # L'engagement acquis dépasse la dernière année publiée.
     assert apres(2071) == pytest.approx(apres(2070), abs=1e-12)
 

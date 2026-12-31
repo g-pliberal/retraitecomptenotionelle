@@ -1856,11 +1856,11 @@ def test_chaque_caisse_reelle_se_divise_par_les_tetes_de_ses_variantes():
 def test_la_grille_du_depot_reecrite_redonne_la_page(parametres):
     """Les lots reproduisent le bilan entier, y compris les scénarios
     prospectifs et la série indépendante du compte affiché du COR."""
-    national = memoire.cout(parametres)
+    national = memoire.cout(parametres, comparaison=True)
     variantes = G.reference()
     cas, _, _ = G.pseudo(variantes)
     assert G.simuler(parametres, cas, 1) == memoire.grille_du_cout(parametres)
-    lots = G.calculer(parametres, variantes)
+    lots = G.calculer(parametres, variantes, comparaison=True)
     page, en_parts = G.indicateurs(national), G.indicateurs(lots)
     assert G.ecart_maximal(en_parts, page) < 1e-6
     assert lots.poids == national.poids
@@ -2127,7 +2127,9 @@ def _decotes_attendues(racine: Path, generations: tuple[int, ...],
         ages = {(l["condition"], l["indicateur"], l["sexe"]): float(l["valeur"])
                 for l in csv.DictReader(l for l in fichier if not l.startswith("#"))}
     pyramide = Population(racine)
-    parties = {g: pyramide.effectif(2020 - g, 2020) for g in range(1900, 1954)}
+    # L'enquête compte au 31 décembre 2020, la pyramide du 1er janvier 2021
+    # donne alors l'effectif de chaque année de naissance.
+    parties = {g: pyramide.effectif(2020 - g, 2021) for g in range(1900, 1954)}
     attendues: dict[str, dict[int, float]] = {}
     for sexe in ("F", "H"):
         if residents_seuls:
@@ -2179,7 +2181,7 @@ def test_la_part_des_departs_avec_decote_suit_la_generation(simulateur, source, 
     génération 1960, en droite ligne depuis 1953, comme la grille du coût ;
     avant 1950, celle qui garde aux générations que 2020 voit toutes parties,
     jusqu'à celle de 1953, pesées de leur effectif INSEE de 2020, la part que
-    l'EIR mesure aux résidents, 8,8 et 4,5 % : 8,3 et 3,6 %. Les deux jumelles
+    l'EIR mesure aux résidents, 8,8 et 4,5 % : 8,4 et 3,6 %. Les deux jumelles
     de chaque carrière incomplète gardent leur poids, celui de la quinzième
     version ; chacune porte la part que chaque génération donne à ce poids :
     génération par génération, les départs avec décote pèsent parmi tous les
@@ -2201,7 +2203,7 @@ def test_la_part_des_departs_avec_decote_suit_la_generation(simulateur, source, 
     assert attendues["H"][1953] == pytest.approx(0.086)
     assert attendues["F"][1960] == pytest.approx(46637 / (46637 + 226331 + 66672))
     assert attendues["H"][1980] == pytest.approx(40139 / (40139 + 212871 + 55696))
-    assert attendues["F"][1925] == pytest.approx(0.083, abs=5e-4)
+    assert attendues["F"][1925] == pytest.approx(0.084, abs=5e-4)
     assert attendues["H"][1925] == pytest.approx(0.036, abs=5e-4)
     decotes = G.decotes_des_generations(racine)
     for sexe, parts in attendues.items():
@@ -2283,7 +2285,7 @@ def test_la_decote_d_avant_1950_se_lit_au_stock_des_residents_selon_l_age(parame
     1946 à 1949, la tranche de 70 à 74 ans, 7,4 et 3,9 %, sans les nés en 1950,
     qu'elle compte : 7,3 et 3,7 %. Sans la version, celle qui garde au stock de
     2020 la part des résidents aux seules générations qu'il voit toutes
-    parties, 8,3 et 3,6 %, quand celles de 1954 à 1960 y décotent plus : 12,1 %
+    parties, 8,4 et 3,6 %, quand celles de 1954 à 1960 y décotent plus : 12,1 %
     des résidentes de 65 à 69 ans, 11,5 % de celles de 60 à 64."""
     racine = parametres.racine_donnees
     naissances = (1900, 1925, 1935, 1936, 1940, 1941, 1945, 1946, 1949, 1950, 1951, 1953,
@@ -2304,7 +2306,7 @@ def test_la_decote_d_avant_1950_se_lit_au_stock_des_residents_selon_l_age(parame
                 attendue, rel=1e-9), (sexe, n)
     reglages.setattr(G, "DECOTE_DES_RESIDENTS", False)
     sans = G.decotes_des_generations(racine)
-    assert G._par_generation(sans["F"], 1925, 0.0) == pytest.approx(0.083, abs=5e-4)
+    assert G._par_generation(sans["F"], 1925, 0.0) == pytest.approx(0.084, abs=5e-4)
     assert G._par_generation(sans["H"], 1925, 0.0) == pytest.approx(0.036, abs=5e-4)
     assert G._par_generation(sans["F"], 1950, 0.0) == pytest.approx(0.079)
 

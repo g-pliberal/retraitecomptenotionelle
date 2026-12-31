@@ -279,7 +279,8 @@ def figer_cout(cout, scenarios, bilan, garantie: str, masse_du_scenario,
     (``CoutAnnuel.part_pib_de``) ; ``dettes_decalees``, la dette recalculée
     sous un taux décalé, par écart ; ``taux_tva_requis``, ce que
     ``cout.taux_tva_requis`` rend sous la référence. Les comptes donnent la
-    dernière observation commune au COR et à la grille pour leur comparaison.
+    dernière observation commune au COR et à la grille pour leur comparaison,
+    que ce coût doit porter (``memoire.cout(comparaison=True)``).
     """
     avec_garantie = (*scenarios, garantie)
     avenir = cout.avenir

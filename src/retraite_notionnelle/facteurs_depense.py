@@ -140,6 +140,7 @@ from typing import Callable, Collection, Mapping, Sequence
 from .calendrier import DateMois
 from .cout import _DEMI_TRANCHE, masse_du_scenario
 from .donnees.chargement import charger_table_csv, dans_un_instantane
+from .donnees.population import effectif_de_l_annee
 from .somme import somme_ordonnee
 
 #: Les années où l'AWG fait ses pas : la première de la projection, 2022,
@@ -460,10 +461,11 @@ def compter_retraites(pensionnes, population, annee: int, poids_cas: Mapping[str
     """Les retraités de l'année, en personnes : les cohortes de la grille
     parties au plus tard cette année-là, chacune l'année que ``depart`` lui
     donne, de la génération ``pensionne.generation + decalage``, pesées comme
-    ``cout._masses`` pèse ses têtes — l'effectif de la classe d'âge, fois la
+    ``cout._masses`` pèse ses têtes — l'effectif de la génération, fois la
     survie propre du cas type, ``survies`` par ``(code, generation,
     decalage)`` (``cout._survies_alignees``, un par défaut), fois le poids du
-    cas type. ``age`` ôte les plus jeunes.
+    cas type. ``age`` ôte les plus jeunes ; la cohorte qui l'atteint dans
+    l'année ne l'a en moyenne que six mois, et compte pour moitié.
 
     ``mois``, par la même clé, fait naître chaque cohorte toute l'année, et
     non en janvier comme la grille : partie, née en janvier, le mois ``m`` de
@@ -477,6 +479,7 @@ def compter_retraites(pensionnes, population, annee: int, poids_cas: Mapping[str
     survies = survies or {}
     mois = mois or {}
     decotes = decotes or {}
+    effectif = effectif_de_l_annee(population)
     total = 0.0
     for pensionne in pensionnes:
         part = poids_cas.get(pensionne.code, 0.0)
@@ -493,7 +496,9 @@ def compter_retraites(pensionnes, population, annee: int, poids_cas: Mapping[str
                       + decotee * _partis(annee, annee_decotee,
                                           mois_decote if cle in mois else None))
             if partis:
-                poids += partis * population.effectif(age_atteint, annee) * survies.get(cle, 1.0)
+                presence = 0.5 if age_atteint == age else 1.0
+                poids += (partis * presence * effectif(age_atteint, annee)
+                          * survies.get(cle, 1.0))
         total += part * poids
     return total
 
@@ -820,14 +825,14 @@ def dates_a_l_age_legal(parametres, entree_depuis: int | None = None,
 def grille_ponderee(parametres) -> tuple[list, object, Callable[[int], dict[str, float]]]:
     """La grille du coût sous ces paramètres, comme ``calculer_cout`` la pèse :
     ses couples, que ``memoire.cout`` garde, sous la démographie centrale ; la
-    pyramide de l'INSEE ; et les poids de chaque année, recalés sur les
-    groupes du COR."""
+    pyramide de l'INSEE, lue par génération ; et les poids de chaque année,
+    recalés sur les groupes du COR."""
     from . import cout as module
     from . import memoire
     from .castypes import GRILLE_DU_COUT
     from .donnees.depenses import DepensesRetraite
     from .donnees.equilibre import ComptesRetraite, variante_du_scenario
-    from .donnees.population import Population
+    from .donnees.population import CohortesServies, Population
     from .donnees.simulateur import SimulateurDeDonnees
     from .revalorisation_servie import RevalorisationServie
 
@@ -839,6 +844,7 @@ def grille_ponderee(parametres) -> tuple[list, object, Callable[[int], dict[str,
         lambda: module._pensionnes(simulateur, grille, "droit"))
     population = Population(racine, parametres.hypothese_esperance_vie)
     pensionnes = module._sous_la_demographie(simulateur, pensionnes, population)
+    cohortes = CohortesServies(population, simulateur.mortalite)
     revalorisation = RevalorisationServie(
         simulateur.pour_la_projection(),
         min((p.annee_liquidation for p in pensionnes), default=module.HORIZON)
@@ -847,13 +853,13 @@ def grille_ponderee(parametres) -> tuple[list, object, Callable[[int], dict[str,
     )
     variante = variante_du_scenario(parametres.scenario_projection,
                                     racine / "reference" / "macro")
-    tetes = module._tetes_par_poids(pensionnes, population)
+    tetes = module._tetes_par_poids(pensionnes, cohortes)
     poids = module._poids_par_groupe(
         module._ponderation(simulateur, "effectifs", grille, tetes=tetes),
-        pensionnes, population,
+        pensionnes, cohortes,
         revalorisation, ComptesRetraite(racine, variante=variante).decomposition,
-        DepensesRetraite(racine), simulateur.effectifs, tetes)
-    return pensionnes, population, poids
+        DepensesRetraite(racine), simulateur.effectifs)
+    return pensionnes, cohortes, poids
 
 
 def parts_decotees(parametres, pensionnes, poids: Callable[[int], dict[str, float]],

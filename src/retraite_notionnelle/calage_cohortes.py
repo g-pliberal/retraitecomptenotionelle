@@ -1,4 +1,4 @@
-"""Conserver les effectifs et les parts de dépense après alignement des survies.
+"""Tenir les bénéficiaires du RCI et les parts de dépense après alignement des survies.
 
 Le premier réglage travaille sur une matrice à survies fixes. Pour les
 pensions datées, chaque changement de poids modifie aussi le dénominateur
@@ -12,10 +12,10 @@ from dataclasses import dataclass
 
 from .somme import somme_ordonnee
 
-# Les trois premières lignes comptent des personnes en fin d'année. Les
-# suivantes comptent des euros versés, une ligne par groupe de régimes.
-PERSONNES, CNAV, RCI = range(3)
-GROUPES = 3
+# La première ligne compte des personnes en fin d'année. Les suivantes
+# comptent des euros versés, une ligne par groupe de régimes.
+RCI = 0
+GROUPES = 1
 
 
 @dataclass
@@ -59,6 +59,20 @@ def _mesurer(cohortes, poids, taille):
     return montants, derivees
 
 
+def proportions(poids, membres):
+    """Une ligne par membre, sauf le dernier : son poids moins sa part de
+    celui de l'ensemble. Tant qu'un déplacement les laisse nulles, les membres
+    gardent entre eux les proportions de ``poids``."""
+    total = somme_ordonnee(poids[i] for i in membres)
+    lignes = []
+    for tenu in membres[:-1]:
+        ligne = [0.0] * len(poids)
+        for i in membres:
+            ligne[i] = float(i == tenu) - poids[tenu] / total
+        lignes.append(ligne)
+    return lignes
+
+
 def _pas(equations, racines):
     """Plus petit déplacement relatif au sens du chi-deux, comme pour le RCI.
 
@@ -88,16 +102,16 @@ def _pas(equations, racines):
 
 
 def ajuster(cohortes: list[Cohorte], avant_rci: list[float], premier: list[float],
-            cible_rci: float, cibles: list[float]) -> list[float]:
-    """Corriger le premier calage avec les effectifs réels avant déplacement.
+            cible_rci: float, cibles: list[float], figes: list[list[int]]) -> list[float]:
+    """Corriger le premier calage avec les effectifs réellement servis.
 
-    La somme des poids, les personnes déjà parties et les bénéficiaires
-    de la Cnav restent ceux d'avant la contrainte du RCI. Seules les parts
-    relatives des groupes sont imposées, jamais le niveau de la dépense.
+    La somme des poids reste celle d'avant la contrainte du RCI, comme les
+    proportions entre les profils de chaque liste de ``figes``, ceux d'une
+    caisse sans indépendant (``cout._profils_figes``). Seules les parts relatives des groupes
+    sont imposées, jamais le niveau de la dépense.
     """
     taille = GROUPES + len(cibles)
-    reference, _ = _mesurer(cohortes, avant_rci, taille)
-    stocks = (reference[PERSONNES], reference[CNAV], cible_rci)
+    tenues = [ligne for membres in figes for ligne in proportions(avant_rci, membres)]
     total = somme_ordonnee(avant_rci)
     cible = somme_ordonnee(cibles)
     if cible <= 0 or not cibles or min(cibles) < 0:
@@ -110,12 +124,14 @@ def ajuster(cohortes: list[Cohorte], avant_rci: list[float], premier: list[float
         masse = somme_ordonnee(niveaux[GROUPES:])
         erreurs = [p * masse - x for p, x in zip(parts, niveaux[GROUPES:])]
         ecart = total - somme_ordonnee(poids)
+        derives = [-somme_ordonnee(x * w for x, w in zip(ligne, poids)) for ligne in tenues]
         if (abs(ecart) < 1e-12 and masse > 0 and
-                all(abs(x - niveaux[j]) < 0.001 for j, x in enumerate(stocks)) and
+                abs(cible_rci - niveaux[RCI]) < 0.001 and
+                all(abs(derive) < 1e-12 for derive in derives) and
                 max(map(abs, erreurs)) < masse * 1e-11):
             return poids
-        equations = [([1.0] * len(poids), ecart)]
-        equations.extend((jac[j], x - niveaux[j]) for j, x in enumerate(stocks))
+        equations = [([1.0] * len(poids), ecart), (jac[RCI], cible_rci - niveaux[RCI])]
+        equations.extend(zip(tenues, derives))
         # La dernière part est déterminée par les autres.
         gradient = [somme_ordonnee(colonne) for colonne in zip(*jac[GROUPES:])]
         for j, p in enumerate(parts[:-1]):

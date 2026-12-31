@@ -2880,12 +2880,13 @@ def _variantes(base) -> dict[tuple[str, str], functools.partial]:
 
 def calculs_lourds(base) -> list[functools.partial]:
     """Ce que le bilan et les agrégats demandent de plus long : le coût central,
-    que presque tout attend, les avantages, puis les variantes. :func:`main` les
-    fait d'avance, ensemble (``memoire.d_avance``)."""
+    que presque tout attend, les avantages, la comparaison du coût au COR, puis
+    les variantes. :func:`main` les fait d'avance, ensemble
+    (``memoire.d_avance``)."""
     from retraite_notionnelle import memoire
 
     return [functools.partial(memoire.cout, base), functools.partial(memoire.avantages, base),
-            *_variantes(base).values()]
+            functools.partial(memoire.cout, base, comparaison=True), *_variantes(base).values()]
 
 
 def _agregats(contexte=None, paquet: bytes | None = None) -> dict:
@@ -2961,7 +2962,8 @@ def _agregats(contexte=None, paquet: bytes | None = None) -> dict:
     # LA DETTE SOUS UN TAUX DÉCALÉ, dans les deux sens : la page Coût cite ce
     # qu'un point de taux de plus ou de moins ferait du stock à l'horizon
     # (``ECART_TAUX_DETTE``).
-    cout = contexte.cout()
+    # La page y compare aussi la trajectoire du modèle à celle du COR.
+    cout = memoire.cout(contexte.base, comparaison=True)
     ecart = pages.ECART_TAUX_DETTE
     decalees = {decalage: calculer_dette(cout.solde, cout.avenir, simulateur.courbe_taux,
                                          decalage)

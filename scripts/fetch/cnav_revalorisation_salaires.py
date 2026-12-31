@@ -43,9 +43,9 @@ maximal, sur toutes les perceptions de la colonne :
     2020 (6 ans)     0,136 % / 0,211 %    0,007 % / 0,075 %
     2019 (7 ans)     0,135 % / 0,257 %    0,007 % / 0,089 %
 
-La cause n'est pas le droit mais l'impression : la caisse arrondit sa table
+La cause n'est pas le droit mais l'impression : la caisse tronque sa table
 publiée à trois décimales et repart chaque année de la précédente, si bien que
-les arrondis s'accumulent. Garder toutes les colonnes publiées et ancrer sur la
+les restes s'accumulent. Garder toutes les colonnes publiées et ancrer sur la
 PLUS PROCHE réduit l'écart médian d'un ordre de grandeur sur les colonnes les
 plus éloignées, et l'écart maximal d'un facteur deux à trois seulement.
 `tests/test_simulateur.py` rejoue cette mesure sur les colonnes figées dans
@@ -421,7 +421,7 @@ ENTETE_CSV = """\
 #
 # parce que l'arrêté annuel applique un coefficient unique à tous les salaires
 # déjà portés au compte. Une seule colonne suffirait donc en théorie ; en
-# pratique la caisse arrondit sa table à trois décimales et repart chaque année
+# pratique la caisse tronque sa table à trois décimales et repart chaque année
 # de la précédente, si bien que reconstruire une colonne depuis une autre dérive
 # avec la distance — 0,02 % à deux ans, 0,16 % à sept. Le modèle sert donc la
 # colonne publiée quand elle existe, et ancre sinon sur la PLUS PROCHE.

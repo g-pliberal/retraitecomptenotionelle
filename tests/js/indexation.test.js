@@ -152,6 +152,20 @@ test("les reports de salaire projetés sont tronqués à chaque relèvement", ()
   assert.equal(macro.coefficientRevalorisationSalaires(2026, 2027), 1.0175);
 });
 
+test("une colonne parue en cours d'année porte déjà sa propre hausse", () => {
+  // La colonne de juillet 2022 relève de 4 % jusqu'au salaire de 2022. Tenue
+  // pour la dernière, avec les 0,8 % de janvier 2023, elle rend celle que la
+  // Cnav a publiée : 1,048 pour 2022, 1,059 pour 2021.
+  const essai = new DonneesMacro(paquet);
+  essai.revalorisationPorteeAuCompte = essai.revalorisationPorteeAuCompte.filter(
+    (colonne) => colonne.annee <= 2022);
+  essai.derniereLiquidationRevalorisee = 2022;
+  essai.inflation = { valeur: () => 0.008 };
+  const lu = (depart) => essai.coefficientRevalorisationPorteeAuCompte(depart, 2023);
+  assert.deepEqual([2020, 2021, 2022].map(lu), [1.063, 1.059, 1.048]);
+  assert.equal(essai.coefficientRevalorisationPorteeAuCompte(2023, 2024), 1.008);
+});
+
 test("une hausse d'un millième entier survit à la représentation binaire", () => {
   const essai = new DonneesMacro(paquet);
   const taux = { 2027: 0.001, 2028: 0, 2029: 0.009 };

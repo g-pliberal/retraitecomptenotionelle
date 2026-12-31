@@ -110,7 +110,7 @@ Les [entrées et sorties par âge et par régime](../feuille_de_route/197/2026-1
 sont estimées à partir des stocks disponibles. Les effectifs par régime
 comptent plusieurs fois les personnes qui ont des droits dans plusieurs
 caisses. Le calcul national les suit séparément.
-À partir de 90 ans, la [mortalité des bénéficiaires](../feuille_de_route/197/2026-12-30-mortalite-reversion.md)
+À partir de quatre-vingt-dix ans, la [mortalité des bénéficiaires](../feuille_de_route/197/2026-12-30-mortalite-reversion.md)
 est estimée par sexe à partir des veufs et veuves au sens de l’état civil.
 Les titulaires d’une réversion peuvent aussi être divorcés ou résider à
 l’étranger. Les sorties déduites des stocks et des attributions incluent
@@ -151,17 +151,17 @@ Elle recalcule les droits des personnes qui partent en carrière longue,
 avec décote ou avec surcote. Au-delà de la génération 1957, elle prolonge
 les dernières fréquences observées de décote et de surcote. Les entrées
 précoces évoluent avec l’âge du premier trimestre cotisé. Ces hypothèses
-laissent les générations 1971 à 1976 partir environ quatre mois et demi
+laissent les générations 1971 à 1976 partir environ deux mois et demi
 plus tôt que dans la projection du COR.
 Le [calcul des dépenses comparables](../feuille_de_route/197/2026-12-29-les-mois-de-pension.md)
 fait évoluer le compte du COR de 2024 hors minimum vieillesse comme cette
 masse. On estime la variation du minimum par celle des prises en charge
 du FSV en 2025, puis sa part de la dépense reste constante. En 2025, première année projetée par la grille
 et dernière année observée par le COR, la dépense passe ainsi de
-<!--chiffre:mesure(trajectoire_propre?annee=2025)-->13,75<!--/--> à <!--chiffre:mesure(trajectoire_propre?annee=2025&champ=cor)-->14,11<!--/--> % du PIB, contre <!--chiffre:mesure(part_pib?scenario=1&annee=2025)-->14,12<!--/--> % au COR.
-En 2040, l'estimation atteint <!--chiffre:mesure(trajectoire_propre?annee=2040&champ=cor)-->14,32<!--/--> % du PIB,
+<!--chiffre:mesure(trajectoire_propre?annee=2025)-->13,74<!--/--> à <!--chiffre:mesure(trajectoire_propre?annee=2025&champ=cor)-->14,10<!--/--> % du PIB, contre <!--chiffre:mesure(part_pib?scenario=1&annee=2025)-->14,12<!--/--> % au COR.
+En 2040, l'estimation atteint <!--chiffre:mesure(trajectoire_propre?annee=2040&champ=cor)-->14,39<!--/--> % du PIB,
 contre <!--chiffre:mesure(part_pib?scenario=1&annee=2040)-->14,04<!--/--> % au COR.
-En 2070, elle atteint <!--chiffre:mesure(trajectoire_propre?annee=2070&champ=cor)-->15,43<!--/--> % du PIB.
+En 2070, elle atteint <!--chiffre:mesure(trajectoire_propre?annee=2070&champ=cor)-->15,62<!--/--> % du PIB.
 Pour ce contrôle, [chaque génération liquide ses droits](../feuille_de_route/197/2026-12-29-les-pensions-a-la-liquidation.md)
 aux dates propres à ses caisses. Le départ d'un agent public peut précéder
 de plusieurs années sa première pension du régime général.
@@ -170,8 +170,8 @@ compte des périodes assimilées et des majorations déjà validées. La
 durée moyenne de la grille se mesure au même âge pour chaque génération, avant le calage sur les
 dépenses. Le facteur reste proportionnel à la durée, même pour les pensions
 au minimum. Les données disponibles ne déterminent pas la répartition des
-interruptions futures par motif. Sur 2035–2045, la correction accroît
-l'écart absolu moyen au COR. Sur 2025–2070, elle le réduit.
+interruptions futures par motif. La correction rapproche les durées de celles
+du COR, mais elle accroît l'écart absolu moyen de la dépense à la sienne.
 Le bilan des six systèmes conserve ses masses en années entières.
 La correction des durées reste propre à cette comparaison.
 
@@ -187,11 +187,19 @@ bilan des réformes. La trajectoire officielle du système actuel reste celle du
 Dans la [comparaison par génération](../feuille_de_route/197/2026-12-29-les-poids-et-les-generations.md),
 un déplacement des poids change aussi la survie moyenne de la génération.
 Depuis la création du RCI, le calcul au mois vérifie les parts de dépense
-des groupes et les bénéficiaires du RCI après cet ajustement. Il conserve
-le nombre de retraités et celui des bénéficiaires de la Cnav mesurés avant
-le réglage du RCI. Ces deux effectifs sont des estimations du modèle.
+des groupes et les bénéficiaires du RCI après cet ajustement. Dans une
+caisse où l’artisan n’a aucun droit, il garde les proportions entre les
+carrières : le nombre des anciens indépendants n’apprend rien sur le partage
+entre policiers et administratifs. L’artisan part plus tard que les salariés
+dont il prend la place, et ce réglage retire à la grille un peu plus d’un
+retraité sur cent en fin de projection.
 Plusieurs répartitions des profils satisfont ces contraintes. Le calcul
 part des poids du premier réglage et corrige les écarts restants.
+
+Le bilan des six systèmes lit les effectifs de la même façon
+(`CohortesServies`). Chaque génération y pèse les siens : la moyenne de
+l’année pour les pensions et les cotisations, la fin de l’année pour les
+bénéficiaires de chaque caisse.
 
 La trajectoire propre finissait trois dixièmes au-dessus du COR
 du 18 octobre au 26 décembre 2026, un à deux dixièmes de l'étape 19 au
@@ -209,8 +217,8 @@ demeure dans le rapport, et les deux contrôles qui suivent le mesurent.
 publiée, le coût du système actuel est la masse de pensions des cas types, mise
 à l'échelle par l'ancrage qui la rend égale à la dépense de cette année-là. La
 même formule, appliquée aux années publiées, devrait retrouver ce qui a été
-dépensé (`Avenir.reconstitution`) ; elle s'en écarte de <!--chiffre:mesure(reconstitution?annee=2000)-->+0,6<!--/--> % en 2000, de
-<!--chiffre:mesure(reconstitution?annee=2009)-->−5,9<!--/--> % en 2009 et de <!--chiffre:mesure(reconstitution?annee=2020)-->+0,3<!--/--> % en 2020, et de <!--chiffre:mesure(reconstitution?annee=1990)-->−9,1<!--/--> % en 1990. Jusqu'au
+dépensé (`Avenir.reconstitution`) ; elle s'en écarte de <!--chiffre:mesure(reconstitution?annee=2000)-->−0,5<!--/--> % en 2000, de
+<!--chiffre:mesure(reconstitution?annee=2009)-->−5,4<!--/--> % en 2009 et de <!--chiffre:mesure(reconstitution?annee=2020)-->+0,1<!--/--> % en 2020, et de <!--chiffre:mesure(reconstitution?annee=1990)-->−9,1<!--/--> % en 1990. Jusqu'au
 26 décembre 2026, la masse du modèle croissait plus vite que la dépense réelle,
 et l'ancrage reportait cette dérive sur l'avenir. Elle la suit désormais à
 quelques pour cent près depuis 1995, sans pente : l'écart se creuse de 2004 à
@@ -235,10 +243,10 @@ route, qui en était le chantier, s'est close sur un écart déclaré (ci-dessou
 de la DREES compte, depuis 2004, les personnes qui touchent un droit direct,
 tous régimes réunis, et la masse de la réversion ; l'écart de la reconstitution
 en est le produit de trois (`Avenir.reconstitution_decomposee`). En 2009, le
-pire depuis 2000 : <!--chiffre:mesure(reconstitution?annee=2009&facteur=retraites)-->−6,0<!--/--> % de têtes,
-<!--chiffre:mesure(reconstitution?annee=2009&facteur=pension)-->+0,2<!--/--> % de pension de droit direct par tête,
+pire depuis 2000 : <!--chiffre:mesure(reconstitution?annee=2009&facteur=retraites)-->−5,1<!--/--> % de têtes,
+<!--chiffre:mesure(reconstitution?annee=2009&facteur=pension)-->−0,3<!--/--> % de pension de droit direct par tête,
 <!--chiffre:mesure(reconstitution?annee=2009&facteur=reversion)-->−0,1<!--/--> % de réversion ; en 2004,
-<!--chiffre:mesure(reconstitution?annee=2004&facteur=retraites)-->-0,8<!--/--> %, <!--chiffre:mesure(reconstitution?annee=2004&facteur=pension)-->+2,1<!--/--> % et
+<!--chiffre:mesure(reconstitution?annee=2004&facteur=retraites)-->-0,9<!--/--> %, <!--chiffre:mesure(reconstitution?annee=2004&facteur=pension)-->+1,4<!--/--> % et
 <!--chiffre:mesure(reconstitution?annee=2004&facteur=reversion)-->−1,9<!--/--> %. Les têtes suivent l'enquête en 2004,
 s'en écartent jusqu'en 2009 et y reviennent ensuite : le dessin des départs
 anticipés pour carrière longue, de 2004 à 2008, que la grille ne connaît pas,
@@ -261,9 +269,9 @@ facteurs sous un cliquet
 **La comparaison avec le COR.** Dans la grille qui suit les générations et
 les mois de service (`Avenir.decomposition_service`), le nombre de retraités
 au 31 décembre augmente de
-<!--chiffre:mesure(decomposition?facteur=retraites&de=2025&a=2070&champ=cor)-->29,5<!--/--> %
+<!--chiffre:mesure(decomposition?facteur=retraites&de=2025&a=2070&champ=cor)-->28,8<!--/--> %
 de 2025 à 2070. La pension moyenne de droit direct rapportée au salaire moyen
-varie de <!--chiffre:mesure(decomposition?facteur=pension_relative&de=2025&a=2070&champ=cor)-->−15,2<!--/--> %.
+varie de <!--chiffre:mesure(decomposition?facteur=pension_relative&de=2025&a=2070&champ=cor)-->−13,6<!--/--> %.
 Le COR donne respectivement
 <!--chiffre:mesure(decomposition?facteur=retraites&de=2025&a=2070&source=cor)-->27,6<!--/--> %
 et <!--chiffre:mesure(decomposition?facteur=pension_relative&de=2025&a=2070&source=cor)-->−17,2<!--/--> %.
@@ -283,15 +291,15 @@ le 5 octobre 2026 dans `decomposition_depense_retraite.csv` et
 (`Avenir.decomposition`). De 2025 à 2070, le COR compte
 <!--chiffre:mesure(decomposition?facteur=retraites&de=2025&a=2070&source=cor)-->27,6<!--/--> % de
 retraités de plus, le modèle
-<!--chiffre:mesure(decomposition?facteur=retraites&de=2025&a=2070)-->29,7<!--/--> %.
+<!--chiffre:mesure(decomposition?facteur=retraites&de=2025&a=2070)-->27,2<!--/--> %.
 La pension moyenne relative varie
 de <!--chiffre:mesure(decomposition?facteur=pension_relative&de=2025&a=2070&source=cor)-->−17,2<!--/--> %
 chez le COR et de
-<!--chiffre:mesure(decomposition?facteur=pension_relative&de=2025&a=2070)-->−16,0<!--/--> % seulement
+<!--chiffre:mesure(decomposition?facteur=pension_relative&de=2025&a=2070)-->−14,4<!--/--> % seulement
 dans le modèle ; et sur le passé, de 2005 à 2025, elle a crû de
 <!--chiffre:mesure(decomposition?facteur=pension_relative&de=2005&a=2025&source=cor)-->8,9<!--/--> %
 quand le modèle la fait croître de
-<!--chiffre:mesure(decomposition?facteur=pension_relative&de=2005&a=2025)-->3,3<!--/--> %. Les
+<!--chiffre:mesure(decomposition?facteur=pension_relative&de=2005&a=2025)-->3,9<!--/--> %. Les
 deux écarts n'ont pas la même cause. Celui du passé n'est pas dans la pension,
 qui suit l'enquête de la DREES (ci-dessus), mais dans ce à quoi on la rapporte :
 le revenu d'activité moyen du COR, non-salariés compris, a crû moins vite depuis
@@ -340,7 +348,7 @@ retraités que le COR leur projette, rapportés à ceux de tous les régimes
 faisait croître les retraités de l'État comme ceux de tous les régimes, quand
 le COR les tient stables. La Cnav du modèle suit celle du COR, et la fonction
 publique de l'État aussi, qui y recule de
-<!--chiffre:mesure(decomposition?facteur=pension_relative&groupe=fpe&de=2025&a=2070)-->−37,3<!--/--> % ;
+<!--chiffre:mesure(decomposition?facteur=pension_relative&groupe=fpe&de=2025&a=2070)-->−36,8<!--/--> % ;
 la moyenne relative de l'Agirc-Arrco varie de
 <!--chiffre:mesure(decomposition?facteur=pension_relative&groupe=agirc_arrco&de=2025&a=2070)-->−40,8<!--/--> %.
 Cette moyenne, calculée séparément depuis l'action 197 (§ 5 bis), suit le
@@ -464,7 +472,7 @@ rapportée au revenu d'activité moyen varie de
 <!--chiffre:mesure(decomposition?facteur=pension_relative&groupe=agirc_arrco&de=2025&a=2050)-->−28,6<!--/--> % d'ici 2050. Le COR de 2026 donne
 <!--chiffre:mesure(decomposition?facteur=pension_relative&groupe=agirc_arrco&de=2025&a=2050&source=cor)-->−27,1<!--/--> %. Pour les effectifs, le classeur par régime du COR de
 juin 2024 prévoit une hausse de <!--chiffre:mesure(decomposition?facteur=retraites&groupe=agirc_arrco&de=2025&a=2050&source=cor)-->44,6<!--/--> % d'ici 2050, supérieure à celle de
-la Cnav (<!--chiffre:mesure(decomposition?facteur=retraites&groupe=cnav&de=2025&a=2050&source=cor)-->27,3<!--/--> %), quand la grille n'en compte que <!--chiffre:mesure(decomposition?facteur=retraites&groupe=agirc_arrco&de=2025&a=2050)-->40,6<!--/--> % de plus.
+la Cnav (<!--chiffre:mesure(decomposition?facteur=retraites&groupe=cnav&de=2025&a=2050&source=cor)-->27,3<!--/--> %), quand la grille n'en compte que <!--chiffre:mesure(decomposition?facteur=retraites&groupe=agirc_arrco&de=2025&a=2050)-->38,6<!--/--> % de plus.
 La grille compte désormais une partie des retraités dans les deux
 complémentaires des salariés. À partir de 2018, elle retient l'effectif
 Agirc-Arrco de la DREES puis sa croissance au COR, dans les limites du
@@ -492,16 +500,17 @@ vigueur que la grille sert autrement que le COR —, la masse des systèmes
 notionnels est juste et seule celle du système actuel est fausse : le rapport
 doit être multiplié par la dérive de l'année, la croissance de la masse du
 modèle rapportée à celle de la dépense du COR depuis la première année
-projetée. Le rapport de masses varie ainsi de <!--chiffre:mesure(derive_cor?annee=2050)-->−1,0<!--/--> % en 2050 et de <!--chiffre:mesure(derive_cor?annee=2070)-->−0,02<!--/--> % à l'horizon
+projetée. Le rapport de masses varie ainsi de <!--chiffre:mesure(derive_cor?annee=2050)-->−1,3<!--/--> % en 2050 et de <!--chiffre:mesure(derive_cor?annee=2070)-->−0,00<!--/--> % à l'horizon
 (`rapport_derive`, `Cout.solde_derive`, `Cout.dette_derive`).
 
 **La seconde lecture améliore le solde moyen.** Elle réduit la dépense
-de la proposition de 2026 à 2028, en 2030, de 2032 à 2034 et de 2044 à 2070. En 2070, les pensions contributives représentent
-<!--chiffre:mesure(part_pib?scenario=6&annee=2070&borne=haute)-->8,161<!--/--> % du PIB (<!--chiffre:mesure(part_pib?scenario=6&annee=2070)-->8,163<!--/--> % dans la première lecture).
-Sur 2026-2070, le solde moyen atteint <!--chiffre:mesure(solde_moyen?scenario=6&borne=haute)-->+0,21<!--/--> % du PIB
-(<!--chiffre:mesure(solde_moyen?scenario=6)-->+0,16<!--/--> % dans la première lecture). En 2070, le coefficient d'équilibre
-est de <!--chiffre:mesure(coefficient?scenario=6&borne=haute)-->1,197<!--/--> (<!--chiffre:mesure(coefficient?scenario=6)-->1,196<!--/-->) et la dette nette de
-<!--chiffre:mesure(dette?scenario=6&borne=haute)-->-7<!--/--> % du PIB (<!--chiffre:mesure(dette?scenario=6)-->-5<!--/--> %). Le signe négatif correspond à une réserve,
+de la proposition quatre années sur cinq, et chaque année de 2042 à 2069.
+En 2070, les pensions contributives représentent
+<!--chiffre:mesure(part_pib?scenario=6&annee=2070&borne=haute)-->8,188<!--/--> % du PIB (<!--chiffre:mesure(part_pib?scenario=6&annee=2070)-->8,188<!--/--> % dans la première lecture).
+Sur 2026-2070, le solde moyen atteint <!--chiffre:mesure(solde_moyen?scenario=6&borne=haute)-->+0,20<!--/--> % du PIB
+(<!--chiffre:mesure(solde_moyen?scenario=6)-->+0,13<!--/--> % dans la première lecture). En 2070, le coefficient d'équilibre
+est de <!--chiffre:mesure(coefficient?scenario=6&borne=haute)-->1,193<!--/--> (<!--chiffre:mesure(coefficient?scenario=6)-->1,193<!--/-->) et la dette nette de
+<!--chiffre:mesure(dette?scenario=6&borne=haute)-->-7<!--/--> % du PIB (<!--chiffre:mesure(dette?scenario=6)-->-3<!--/--> %). Le signe négatif correspond à une réserve,
 plus importante dans la seconde lecture. Les deux colonnes de la page Coût
 gardent la même dépense du système actuel et la même garantie vieillesse,
 calculée à partir de la distribution des pensions.

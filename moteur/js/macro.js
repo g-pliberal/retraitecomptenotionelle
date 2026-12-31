@@ -859,7 +859,9 @@ export class DonneesMacro {
       let suite = this._reportsProjetes.get(depart);
       if (!suite) {
         const colonnes = this.revalorisationPorteeAuCompte;
-        const initial = depart >= fin ? 1 : colonnes[colonnes.length - 1].coefficients.get(depart);
+        // Parue en cours d'année, la colonne porte déjà le salaire de l'année.
+        const initial = colonnes[colonnes.length - 1].coefficients.get(depart)
+          ?? (depart >= fin ? 1 : undefined);
         if (initial === undefined) {
           return this.coefficientRevalorisationParRapport(depart, arrivee, moisArrivee);
         }

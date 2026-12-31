@@ -563,8 +563,9 @@ def _age(simulateur, cas, generation: int) -> float:
 def _apprenti_puis_salarie(simulateur, fin_du_salariat: int, age_liquidation: float):
     """Né en 1998, apprenti du 1er juillet 2014 au 31 décembre 2016 pour
     quelques centaines d'euros par an, moins que les cent cinquante heures de
-    SMIC qui valident un trimestre (R. 351-9), puis salarié à 30 000 € par an
-    de 2017 à ``fin_du_salariat`` exclue. Le relevé porte les euros sans les
+    SMIC qui valident un trimestre (R. 351-9), puis salarié à 36 000 € par an
+    de 2017 à ``fin_du_salariat`` exclue, assez pour que sa pension passe le
+    minimum contributif avec et sans le contrat. Le relevé porte les euros sans les
     trimestres : le modèle les valide du salaire, comme la caisse."""
     from retraite_notionnelle import chronologie
     from retraite_notionnelle.types_du_pont.carriere import LigneRelevee
@@ -572,7 +573,7 @@ def _apprenti_puis_salarie(simulateur, fin_du_salariat: int, age_liquidation: fl
     from facade import Carriere
 
     apprentissage = {2014: 400.0, 2015: 900.0, 2016: 900.0}
-    salaires = {**apprentissage, **dict.fromkeys(range(2017, fin_du_salariat), 30000.0)}
+    salaires = {**apprentissage, **dict.fromkeys(range(2017, fin_du_salariat), 36000.0)}
     construite = chronologie.du_releve(
         annee_naissance=1998, sexe="H", age_liquidation=age_liquidation,
         releve=[LigneRelevee(annee=annee, affiliation="salarie_prive_non_cadre", revenu=revenu)
@@ -889,12 +890,13 @@ def test_les_retraites_de_moins_de_soixante_ans_confrontes_au_jaune_pensions_202
     from retraite_notionnelle import Parametres
     from retraite_notionnelle.castypes import CAS_TYPES
     from retraite_notionnelle.cout import _ponderation, _tetes_par_poids
-    from retraite_notionnelle.donnees.population import Population
+    from retraite_notionnelle.donnees.population import CohortesServies, Population
     from facade import Simulateur
 
     annee = 2025
     simulateur = Simulateur(Parametres())
-    population = Population(RACINE_DONNEES)
+    # Le jaune compte ses pensionnés au 31 décembre.
+    population = CohortesServies(Population(RACINE_DONNEES), simulateur.mortalite)
     pensionnes, _ = script_cout.decomposer(simulateur, "droit")
     poids = _ponderation(simulateur, "effectifs", CAS_TYPES,
                          tetes=_tetes_par_poids(pensionnes, population))(annee)
@@ -1018,6 +1020,46 @@ def test_chaque_cohorte_part_l_annee_que_lui_donne_le_droit_de_sa_generation(scr
     assert totale == pytest.approx(1.25 * sum(effectif(1960 + d, 2024) for d in decalages),
                                    rel=1e-12)
     assert par_motif == {"carriere_longue": 0.0, "classement": 0.0, "regime_special": 0.0}
+
+
+def test_chaque_generation_des_avantages_pese_ses_propres_effectifs(script_cout, monkeypatch):
+    """Deux carrières posées à la main, nées autour de 1940 et de 1945, dont la
+    première seule touche un avantage. Il pèse sur la dépense de 2024 ce que
+    pèsent les personnes nées de 1938 à 1942 : en 2024, celles de 1940 ont 83
+    ans révolus au 1er janvier, et 84 un an après. L'âge atteint, lu au 1er
+    janvier, rendait la génération d'avant."""
+    from types import SimpleNamespace
+
+    from retraite_notionnelle import Parametres
+    from retraite_notionnelle.donnees.depenses import DepensesRetraite
+    from retraite_notionnelle.donnees.population import Population
+    from retraite_notionnelle.donnees.simulateur import SimulateurDeDonnees
+
+    grille = [script_cout.Pensionne(
+        code="salaire_moyen", generation=generation, annee_liquidation=generation + 60,
+        age_liquidation=60.0, parts={cle: 1.0}, motif="carriere_longue")
+        for generation, cle in ((1940, "periodes_assimilees"), (1945, script_cout.CONTRIBUTIF))]
+    population = Population(RACINE_DONNEES)
+
+    def moyenne(generation):
+        return sum(population.effectif(2024 - nee - 1, 2024) + population.effectif(2024 - nee, 2025)
+                   for nee in range(generation - 2, generation + 3)) / 2
+
+    monkeypatch.setattr(script_cout, "decomposer", lambda *a: (grille, {}))
+    # Sans âge légal, rien n'est anticipé : il ne reste que la masse servie.
+    monkeypatch.setattr(script_cout, "ages_legaux", lambda *a: lambda generation: None)
+    vues = []
+    anticipees = script_cout.masses_anticipees
+    monkeypatch.setattr(script_cout, "masses_anticipees",
+                        lambda *a: vues.append((a[3], anticipees(*a))) or vues[-1][1])
+    cout = script_cout.calculer_avantages(
+        SimulateurDeDonnees(Parametres()), DepensesRetraite(RACINE_DONNEES), population, "egale")
+    annee = next(a for a in cout.annees if a.annee == 2024)
+    ainee, cadette = moyenne(1940), moyenne(1945)
+    assert annee.modele["periodes_assimilees"] / annee.observee == pytest.approx(
+        ainee / (ainee + cadette), rel=1e-12)
+    servie, _ = dict(vues)[2024]
+    assert servie * len(script_cout.CAS_TYPES) == pytest.approx(ainee + cadette, rel=1e-12)
 
 
 def test_la_decomposition_date_chaque_cohorte_au_droit_de_sa_generation(script_cout,

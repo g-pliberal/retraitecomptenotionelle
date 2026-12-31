@@ -549,6 +549,17 @@ code:
     avec les exploitants agricoles, puis, pour qui est né avant 1953, entre régimes
     alignés (R. 173-3-2, fiche pension_non_salaries_agricoles_2026). Le détail de la
     pension dit le nombre retenu et l'article.
+    Après la dernière colonne publiée par la Cnav, aucun coefficient n'est connu : le
+    moteur mène chacun par les prix du scénario et le tronque au millième à chaque
+    1er janvier. Aucun texte lu ne dit cette troncature : elle se déduit des colonnes,
+    où la caisse tronque chaque coefficient à chaque hausse depuis le 1er janvier 1993
+    (769 sur 769 dans les dix colonnes d'octobre 2017 à janvier 2026,
+    scripts/verifier_salaires.py). Le taux projeté garde toutes ses décimales, quand la
+    caisse arrête le sien au dixième de pour cent ; une baisse des prix, qu'aucun
+    scénario livré ne porte, abaisserait le coefficient, que L. 161-25 garde à 1 au
+    moins. Au scénario central, la pension de base d'un salarié au salaire moyen né en
+    1975 et parti à 64 ans est de 2 451,90 euros de 2039 par mois, 0,4 % de moins que
+    sans la troncature (2 461,37) ; rien ne change avant 2027.
 referents:
   openfisca_france_pension:
     equivalent: >-
@@ -578,6 +589,10 @@ referents:
     30 juin 1995 (circulaire 95/94)
   baremes_ipp: les dix dernières années avant 1973, comme l'ordonnance de 1945
 historique:
+- >-
+  2026-12-31 — les coefficients d'après la dernière colonne publiée tronqués au millième à
+  chaque relèvement ; ils se composaient jusque-là sans arrondi, et la pension de base des
+  départs d'après 2026 était trop haute de quelques millièmes.
 - >-
   2026-12-01 — le décret n° 49-328 du 7 mars 1949 lu au fac-similé du Journal officiel du
   12 mars 1949 : le § 6 de son article 74 garde le complément de l'article d'origine. La

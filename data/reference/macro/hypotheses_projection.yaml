@@ -308,15 +308,15 @@ stock_agirc_arrco:
 
 # Ircantec, grille nationale (action 197). Entre ces deux enquêtes, le
 # nombre moyen de points de droit direct évolue linéairement, puis reste
-# constant. En 2024, la pension moyenne des contrats longs (585,02 €)
-# et celle des passages courts (68,84 €) donnent 329 545 carrières
+# constant. En 2024, la pension moyenne des contrats longs (593,29 €)
+# et celle des passages courts (70,03 €) donnent 320 292 carrières
 # entières équivalentes pour retrouver les 149,50 € observés. Cela fait
-# 28 % du poids du cas type contractuel (1 170 709). Cette fraction est
+# 24 % du poids du cas type contractuel (1 327 626). Cette fraction est
 # réservée à l'Ircantec seule quand l'Agirc-Arrco publie ses effectifs.
 stock_ircantec:
   debut: 2004
   fin: 2024
-  part_carrieres_entieres: 0.28
+  part_carrieres_entieres: 0.24
 
 # Années avant l'artisanat, pour le coût uniquement. Quand ce premier
 # métier s'achève avant 2004, le cas type l'exerce dans le commerce (avant
@@ -335,8 +335,8 @@ entree_independants:
   - {generation: 1940, annees: 22}
   - {generation: 1945, annees: 27}
   - {generation: 1950, annees: 31}
-  - {generation: 1955, annees: 32}
-  - {generation: 1960, annees: 33}
+  - {generation: 1955, annees: 33}
+  - {generation: 1960, annees: 34}
 
 # L'entrée tardive dans la fonction publique (action 147, étape 11 ; action
 # 159, étape 5). Trois sources. L'annexe méthodologique en ligne du rapport du

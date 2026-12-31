@@ -137,7 +137,7 @@ def cohortes(pensionnes, poids: Mapping[str, float], population, revalorisation,
              vers_euros_annee: float, annee: int = ANNEE_EACR) -> list[Cohorte]:
     """Les cohortes de la grille déjà parties en ``annee`` : cinq par génération
     de la grille, chacune pesée du poids de son cas type fois son effectif
-    INSEE, sa pension revalorisée et portée à sa complétude, en euros de
+    INSEE, au 31 décembre quand la pyramide se lit par génération, sa pension revalorisée et portée à sa complétude, en euros de
     ``annee`` par mois."""
     from .cout import _DEMI_TRANCHE, coefficient_servi
 
@@ -240,7 +240,7 @@ def controle(parametres=None) -> list[Cohorte]:
     from . import Parametres, memoire
     from . import cout as module
     from .castypes import GRILLE_DU_COUT
-    from .donnees.population import Population
+    from .donnees.population import CohortesServies, Population
     from .donnees.simulateur import SimulateurDeDonnees
 
     parametres = parametres if parametres is not None else Parametres()
@@ -255,6 +255,7 @@ def controle(parametres=None) -> list[Cohorte]:
         module.HORIZON)
     return cohortes(
         pensionnes, cout.poids,
-        Population(parametres.racine_donnees, parametres.hypothese_esperance_vie),
+        CohortesServies(Population(parametres.racine_donnees, parametres.hypothese_esperance_vie),
+                        simulateur.mortalite),
         revalorisation,
         simulateur.macro.coefficient_prix(parametres.annee_euros_constants, ANNEE_EACR))

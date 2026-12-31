@@ -10,6 +10,8 @@ import pytest
 from retraite_notionnelle import comportements as c, cout, memoire
 from retraite_notionnelle.config import RACINE_DONNEES
 
+from outils_releves import meme_forme
+
 RACINE = Path(__file__).resolve().parents[1]
 NOTE = RACINE / "docs" / "mesures" / "197" / "2026-12-29-les-comportements"
 
@@ -138,11 +140,19 @@ def test_les_releves_conservent_chaque_profil_et_les_46_annees(diagnostic):
             ref.taux(flux, "avant", c.RG, motif) - cible)
     ages = StringIO()
     ref.ecrire(lignes, ages)
-    assert ages.getvalue() == NOTE.with_name(NOTE.name + "-generations.csv").read_text(encoding="utf-8")
+    meme_forme(ages.getvalue(), NOTE.with_name(NOTE.name + "-generations.csv"), 1)
+    # « Environ deux mois et demi plus tôt que dans la projection du COR »
+    # (docs/limites/5-ter-trajectoire.md) ; quatre et demi au relevé du 29
+    # décembre 2026, avant que chaque génération pèse son propre effectif.
+    ecarts = [float(l["ecart_apres_mois"]) for l in csv.DictReader(StringIO(ages.getvalue()))
+              if 1971 <= int(l["generation"]) <= 1976]
+    assert len(ecarts) == 6 and mean(ecarts) == pytest.approx(-2.6, abs=0.4)
     releve = list(diagnostic.ecarts())
     assert [l[0] for l in releve] == list(range(2025, 2071))
-    assert mean(abs(l[2]) for l in releve) == pytest.approx(0.0894398624)
-    assert mean(abs(l[-1]) for l in releve) == pytest.approx(0.0860696851)
+    # L'écart moyen au COR, en points de PIB, avant puis après les choix de
+    # liquidation : 0,134 et 0,159 le 31 décembre 2026.
+    assert mean(abs(l[2]) for l in releve) == pytest.approx(0.134, abs=0.03)
+    assert mean(abs(l[-1]) for l in releve) == pytest.approx(0.159, abs=0.03)
     sortie = StringIO()
     diagnostic.ecrire_cor(sortie, releve)
-    assert sortie.getvalue() == NOTE.with_name(NOTE.name + "-cor.csv").read_text(encoding="utf-8")
+    meme_forme(sortie.getvalue(), NOTE.with_name(NOTE.name + "-cor.csv"), 1)

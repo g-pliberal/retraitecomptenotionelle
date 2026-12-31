@@ -73,7 +73,7 @@ def pensions_mensuelles(pensionnes, population, revalorisation, vers_euros_annee
                         annee: int = ANNEE_ANCETRE) -> dict[str, float]:
     """La pension mensuelle moyenne de chaque cas type en ``annee``, en euros
     de cette année : ses cohortes déjà liquidées, pesées de leur effectif
-    vivant. ``vers_euros_annee`` passe des euros constants du modèle à ceux de
+    vivant, au 31 décembre quand la pyramide se lit par génération. ``vers_euros_annee`` passe des euros constants du modèle à ceux de
     ``annee``. Un cas type sans cohorte partie est absent."""
     from .cout import _DEMI_TRANCHE, coefficient_servi
 
@@ -155,7 +155,7 @@ def controle(parametres=None) -> tuple[dict[str, float], dict[str, float]]:
     from . import Parametres, memoire
     from . import cout as module
     from .castypes import GRILLE_DU_COUT
-    from .donnees.population import Population
+    from .donnees.population import CohortesServies, Population
     from .donnees.simulateur import SimulateurDeDonnees
 
     parametres = parametres if parametres is not None else Parametres()
@@ -171,7 +171,9 @@ def controle(parametres=None) -> tuple[dict[str, float], dict[str, float]]:
         min(p.annee_liquidation for p in pensionnes) - module._DEMI_TRANCHE,
         module.HORIZON)
     pensions = pensions_mensuelles(
-        pensionnes, Population(parametres.racine_donnees, parametres.hypothese_esperance_vie),
+        pensionnes,
+        CohortesServies(Population(parametres.racine_donnees, parametres.hypothese_esperance_vie),
+                        simulateur.mortalite),
         revalorisation,
         simulateur.macro.coefficient_prix(parametres.annee_euros_constants, ANNEE_ANCETRE))
     caisses = {cas.code: cas.caisses[0] for cas in GRILLE_DU_COUT if cas.caisses}
