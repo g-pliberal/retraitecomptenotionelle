@@ -1353,7 +1353,7 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "750996ddf8d03896"
+  "rendu": "0e82881f87294601"
  },
  "11f1b9a665b79355": {
   "fonctions": [
@@ -1763,7 +1763,7 @@
   "fonctions": [
    "reversion.reversion"
   ],
-  "rendu": "8317cf53319fc7b9"
+  "rendu": "4df29770ad18cf86"
  },
  "17141bf18892ea7d": {
   "fonctions": [
@@ -2414,7 +2414,7 @@
   "fonctions": [
    "reversion.reversion"
   ],
-  "rendu": "f7a4bacac239d59b"
+  "rendu": "a9cfbc3500b289fc"
  },
  "1ef23fe4e425f200": {
   "fonctions": [
@@ -2598,6 +2598,12 @@
    "simulateur.carriere_simple"
   ],
   "rendu": "e5e5dcfd8dcedf62"
+ },
+ "21994a1a8e07a484": {
+  "fonctions": [
+   "simulateur.carriere_parcours"
+  ],
+  "rendu": "0a3fb7c7afe6af8b"
  },
  "21bc5d44c9911478": {
   "fonctions": [
@@ -3732,7 +3738,7 @@
   "fonctions": [
    "reversion.reversion"
   ],
-  "rendu": "6cb52ffdd5ea5a72"
+  "rendu": "fd831b2ddd21e77e"
  },
  "2f940e25d5606bde": {
   "fonctions": [
@@ -4131,7 +4137,7 @@
   "fonctions": [
    "reversion.reversion"
   ],
-  "rendu": "a25bcb4fe15c6273"
+  "rendu": "bc60363355553226"
  },
  "35a24603114aeb26": {
   "fonctions": [
@@ -4237,7 +4243,7 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "e986629781de5099"
+  "rendu": "cae3fd2ef6397752"
  },
  "36c19d12422a2393": {
   "fonctions": [
@@ -4925,6 +4931,12 @@
   ],
   "rendu": "bb3e6d9cb8695932"
  },
+ "3efcd808e52b2ca2": {
+  "fonctions": [
+   "calendrier.origine_des_ages"
+  ],
+  "rendu": "1ce394dd51f0c3b0"
+ },
  "3f0c4b1320a617cc": {
   "fonctions": [
    "simulateur.carriere_simple"
@@ -5249,6 +5261,12 @@
    "scenario_actuel.calculer"
   ],
   "rendu": "0a5c7eae95ea664c"
+ },
+ "429542e07942d42e": {
+  "fonctions": [
+   "scenario_actuel.calculer"
+  ],
+  "rendu": "1ad8d338cf6ff25a"
  },
  "429c06f9dc529d79": {
   "fonctions": [
@@ -5596,6 +5614,12 @@
    "scenario_actuel.calculer"
   ],
   "rendu": "50047db0a8ae2b7c"
+ },
+ "4740cbb65cf3a647": {
+  "fonctions": [
+   "simulateur.carriere_parcours"
+  ],
+  "rendu": "81fce5170aecccb0"
  },
  "4742063979cc08d7": {
   "fonctions": [
@@ -5999,7 +6023,7 @@
   "fonctions": [
    "reversion.reversion"
   ],
-  "rendu": "7c858862539ebb45"
+  "rendu": "522adfba3e1bc1c0"
  },
  "4bf0bfcd1b4356f8": {
   "fonctions": [
@@ -6055,7 +6079,7 @@
   "fonctions": [
    "reversion.reversion"
   ],
-  "rendu": "3a35a1bcc711e2aa"
+  "rendu": "644306ca1d4072f8"
  },
  "4ce11aee70c1783d": {
   "fonctions": [
@@ -6091,7 +6115,7 @@
   "fonctions": [
    "reversion.reversion"
   ],
-  "rendu": "5c86152f0ef70488"
+  "rendu": "6de8a7a590ace836"
  },
  "4dbd8a2414ec2626": {
   "fonctions": [
@@ -6261,13 +6285,13 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "ffec9b7931ad3694"
+  "rendu": "f039930e77cbb059"
  },
  "4fd8fd6f03aad876": {
   "fonctions": [
    "reversion.reversion"
   ],
-  "rendu": "042f144ad5d1ac6b"
+  "rendu": "2322c912bef3a00a"
  },
  "4fec63ac6fc4a7f8": {
   "fonctions": [
@@ -6535,7 +6559,7 @@
   "fonctions": [
    "reversion.reversion"
   ],
-  "rendu": "e62b9e3a03f3ebca"
+  "rendu": "04eb94193cd71964"
  },
  "5335466a0c203aab": {
   "fonctions": [
@@ -6751,7 +6775,7 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "9c5add54c7384857"
+  "rendu": "0c6b496c688ea23e"
  },
  "55be8edc434b9ba4": {
   "fonctions": [
@@ -6808,7 +6832,7 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "2a643a26c79832d0"
+  "rendu": "85d5594018fd96d4"
  },
  "56a723894198f651": {
   "fonctions": [
@@ -7228,7 +7252,7 @@
   "fonctions": [
    "reversion.reversion"
   ],
-  "rendu": "d1ed52e6f605c3e4"
+  "rendu": "bb965ef0863f13ec"
  },
  "5ba0dfa482097b47": {
   "fonctions": [
@@ -8030,7 +8054,7 @@
   "fonctions": [
    "reversion.reversion"
   ],
-  "rendu": "05eda61a11391ad3"
+  "rendu": "3ae8167053257115"
  },
  "63a45e1192598ecc": {
   "fonctions": [
@@ -8214,7 +8238,7 @@
   "fonctions": [
    "reversion.reversion"
   ],
-  "rendu": "ad43500f4b6a0746"
+  "rendu": "61d91e169fe52979"
  },
  "65f6d736015058a9": {
   "fonctions": [
@@ -8361,7 +8385,7 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "7776a66b1ad43237"
+  "rendu": "d8477b2bae864fab"
  },
  "6825bd57187d004d": {
   "fonctions": [
@@ -8662,7 +8686,7 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "2070cc590e8d3591"
+  "rendu": "2321d10eec157efa"
  },
  "6cacee22bf67cf3c": {
   "fonctions": [
@@ -8749,7 +8773,7 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "84eb8b1d078a0eb2"
+  "rendu": "85b1e37dd82298fe"
  },
  "6dae743e0cf6a1ad": {
   "fonctions": [
@@ -9382,7 +9406,7 @@
   "fonctions": [
    "reversion.reversion"
   ],
-  "rendu": "698d261120ee3560"
+  "rendu": "81979afe051803f2"
  },
  "74828de1046757a5": {
   "fonctions": [
@@ -9706,7 +9730,7 @@
   "fonctions": [
    "reversion.reversion"
   ],
-  "rendu": "6f5623ae804ef31f"
+  "rendu": "ca977cd9ec3a4227"
  },
  "7945060db077a309": {
   "fonctions": [
@@ -9817,7 +9841,7 @@
   "fonctions": [
    "reversion.reversion"
   ],
-  "rendu": "409dc5577c5bc8d7"
+  "rendu": "20553473832b2f37"
  },
  "7a7dc3970c105b41": {
   "fonctions": [
@@ -10316,7 +10340,7 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "fcb1fc4bb51079a9"
+  "rendu": "d5abd4d3671a62c2"
  },
  "8121f3c72dfe4cf5": {
   "fonctions": [
@@ -11052,7 +11076,7 @@
   "fonctions": [
    "reversion.reversion"
   ],
-  "rendu": "4bce108db2f9c176"
+  "rendu": "c3efd24021b93c95"
  },
  "891eceb9b1417af3": {
   "fonctions": [
@@ -11620,7 +11644,7 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "e5bfecf767a24a5e"
+  "rendu": "03d02e7eaf353038"
  },
  "8fa8968ee4f4165a": {
   "fonctions": [
@@ -12170,7 +12194,7 @@
   "fonctions": [
    "reversion.reversion"
   ],
-  "rendu": "fdb96e0fa1ede9cb"
+  "rendu": "22148f49519b8658"
  },
  "95120e059958b891": {
   "fonctions": [
@@ -12844,7 +12868,7 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "80e6d9787a9e6391"
+  "rendu": "0febc31c5c15f1f8"
  },
  "9d92b470312da98b": {
   "fonctions": [
@@ -13774,7 +13798,7 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "66ffd6bc0b0bf7f6"
+  "rendu": "550ba7f7a4f2ae57"
  },
  "a91422262123f053": {
   "fonctions": [
@@ -14355,7 +14379,7 @@
   "fonctions": [
    "reversion.reversion"
   ],
-  "rendu": "060f4c93fb53726c"
+  "rendu": "ec4e74840e9f4469"
  },
  "b1c643ad75c88142": {
   "fonctions": [
@@ -14434,7 +14458,7 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "d0c6824b95711fac"
+  "rendu": "080fba1b0c06754b"
  },
  "b2c4f8e22451ec94": {
   "fonctions": [
@@ -14655,7 +14679,7 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "7130dd675d4163b2"
+  "rendu": "de352ab7eceedf5b"
  },
  "b54f6eba93076791": {
   "fonctions": [
@@ -14765,7 +14789,7 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "25dc458e08ede13f"
+  "rendu": "7368da7deeb67ad4"
  },
  "b6cd8e84f483fe6a": {
   "fonctions": [
@@ -15946,6 +15970,12 @@
   ],
   "rendu": "611b55097b5b2254"
  },
+ "c48ba06fa8a3e9e4": {
+  "fonctions": [
+   "scenario_actuel.calculer"
+  ],
+  "rendu": "7ca6e9a74421c50e"
+ },
  "c49a344ca29b196d": {
   "fonctions": [
    "scenario_actuel.calculer"
@@ -16429,7 +16459,7 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "ca2ed148aacbf6ac"
+  "rendu": "375510235fc3338c"
  },
  "c9c7db3b70ac85b6": {
   "fonctions": [
@@ -17298,7 +17328,7 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "d90555086beaacd9"
+  "rendu": "4148566fb35b60c7"
  },
  "d4feeab071211127": {
   "fonctions": [
@@ -18011,7 +18041,7 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "e8bd7d7c81f68dc2"
+  "rendu": "75febdd27b93b6fd"
  },
  "de53254cb6a4bcfa": {
   "fonctions": [
@@ -18183,7 +18213,7 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "9d67e326220e6a81"
+  "rendu": "2d21de770131563f"
  },
  "e020f24a99756b89": {
   "fonctions": [
@@ -18468,7 +18498,7 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "98f9abcc35284c90"
+  "rendu": "0a2870131a715473"
  },
  "e3f3bd4af5c2f4ed": {
   "fonctions": [
@@ -19386,7 +19416,7 @@
   "fonctions": [
    "reversion.reversion"
   ],
-  "rendu": "3fe226ace75e5307"
+  "rendu": "b9d0e264ca2533c1"
  },
  "ee9302909b64d6f8": {
   "fonctions": [
@@ -19473,7 +19503,7 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "d114c653cdc04a55"
+  "rendu": "5be35dde1a60e8b4"
  },
  "ef534e07c7481c7e": {
   "fonctions": [
@@ -19591,7 +19621,7 @@
   "fonctions": [
    "echeancier.parcourir.reversion"
   ],
-  "rendu": "71b5f92a76a84a58"
+  "rendu": "404ad269e6998e99"
  },
  "f0d5faf51d7f96ac": {
   "fonctions": [
@@ -19652,7 +19682,7 @@
   "fonctions": [
    "reversion.reversion"
   ],
-  "rendu": "2d72d2a7664574ca"
+  "rendu": "0eb4f8bdf58ba0de"
  },
  "f146b415a6dfd9be": {
   "fonctions": [
@@ -19688,7 +19718,7 @@
   "fonctions": [
    "reversion.reversion"
   ],
-  "rendu": "7721e28728680cd1"
+  "rendu": "9f0e52e1a15be8e1"
  },
  "f1bf7c2adb7ba382": {
   "fonctions": [
@@ -19785,6 +19815,12 @@
    "liquider.trimestres_de_decote"
   ],
   "rendu": "b8a2d1a3208b26be"
+ },
+ "f3700e610134b178": {
+  "fonctions": [
+   "reversion.reversion"
+  ],
+  "rendu": "14d08b4ab4e4cd79"
  },
  "f3721b5bd6d7c336": {
   "fonctions": [

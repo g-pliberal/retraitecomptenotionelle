@@ -16224,6 +16224,21 @@ true
 "servi_en_partie":""
 },
 {
+"base_legale":["décret n° 46-1541 annexe 3 article 19","décret n° 46-1541 annexe 3 article 23"],
+"code":"minimum_pension_ieg",
+"creation":2008,
+"etat_modele":"chiffre",
+"famille":"minima_de_pension",
+"fin":null,
+"libelle":"Minimum de pension des industries électriques et gazières",
+"ligne_cascade":"minimum_pension_ieg",
+"mesurable_par":"modele",
+"quoi":"Le plancher des pensions servies depuis juillet 2008 à qui a quinze ans de services dans la branche, 800 euros par mois à l'origine, 900 à trente ans, 1 000 à trente-cinq, revalorisés comme les pensions, sous un plafond des ressources de l'année d'avant. Le survivant a le même, partagé comme sa réversion, et sous le même plafond un complément de 4 % de la pension de l'agent.",
+"regimes":"industries électriques et gazières",
+"sans_chiffre":"La ligne reste vide quand aucune carrière de la branche de la grille du coût n'a sa pension sous le minimum : il ne porte que 97 pensions de vieillesse sur 136 001 au 1er janvier 2026 (CNIEG, annuaire statistique 2025).",
+"servi_en_partie":""
+},
+{
 "base_legale":["loi du 22 juillet 1922 article 17 bis","décret n° 70-126"],
 "code":"minimum_pension_chemins_fer_secondaires",
 "creation":1970,
@@ -18473,7 +18488,7 @@ true
 "pour":"Les agents d'EDF, d'Engie, d'Enedis, de GRDF… embauchés avant septembre 2023.",
 "rang":260,
 "regime":"ieg",
-"simulateur":"Le minimum de pension et le départ anticipé des pères n'y sont pas.",
+"simulateur":"Le salaire minimal qui relève les petites pensions et le départ anticipé des pères n'y sont pas.",
 "textes":[
 ["loi n° 2004-803 du 9 août 2004, articles 16 à 18 : la CNIEG et la contribution tarifaire d'acheminement","JORFTEXT000000787077"],
 ["loi n° 2023-270 du 14 avril 2023, article 1er : fermeture aux embauchés du 1er septembre 2023","JORFTEXT000047445077"],
@@ -42493,6 +42508,45 @@ null
 }
 ]
 },
+"minimum_pension_ieg":{
+"dates_qui_decident":["pension.echeance"],
+"id":"minimum_pension_ieg",
+"versions":[
+{"bornes":{"pension.echeance":[null,"2008-07-01"]},"exception_de":null,"id":"aucun_minimum_mensuel_avant_2008","parametres":{"existe":false},"texte":"LEGIARTI000006632496"},
+{
+"bornes":{"pension.echeance":["2008-07-01","2011-03-21"]},
+"exception_de":null,
+"id":"minimum_mensuel_2008",
+"parametres":{
+"complement_de_reversion":{"plafond_au_smic":"janvier_du_versement","plafond_du_couple":1.6,"plafond_smic_heures":2080,"taux":0.04},
+"existe":true,
+"fiabilite":"moyenne",
+"montants_mensuels":[[15,800],[30,900],[35,1000]],
+"plafond_au_smic":"juillet_des_ressources",
+"plafond_du_couple":1.6,
+"plafond_smic_heures":1820,
+"revalorises_depuis":"2009-01-01"
+},
+"texte":"LEGIARTI000019226006"
+},
+{
+"bornes":{"pension.echeance":["2011-03-21",null]},
+"exception_de":null,
+"id":"plafond_de_la_reversion_2011",
+"parametres":{
+"complement_de_reversion":{"plafond_au_smic":"janvier_du_versement","plafond_du_couple":1.6,"plafond_smic_heures":2080,"taux":0.04},
+"existe":true,
+"fiabilite":"haute",
+"montants_mensuels":[[15,800],[30,900],[35,1000]],
+"plafond_au_smic":"janvier_du_versement",
+"plafond_du_couple":1.6,
+"plafond_smic_heures":2080,
+"revalorises_depuis":"2009-01-01"
+},
+"texte":"LEGIARTI000023733902"
+}
+]
+},
 "minimum_pension_sncf":{
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"minimum_pension_sncf",
@@ -46980,6 +47034,14 @@ null
 {"bornes":{"pension.echeance":["1992-10-01",null]},"exception_de":null,"id":"comme_le_regime_general","parametres":{},"texte":"LEGIARTI000006738884"}
 ]
 },
+"revalorisation_regimes_speciaux":{
+"dates_qui_decident":["pension.echeance"],
+"id":"revalorisation_regimes_speciaux",
+"versions":[
+{"bornes":{"pension.echeance":[null,"2009-01-01"]},"exception_de":null,"id":"comme_les_salaires_avant_2009","parametres":{},"texte":"LEGIARTI000020085612"},
+{"bornes":{"pension.echeance":["2009-01-01",null]},"exception_de":null,"id":"taux_des_fonctionnaires_2009","parametres":{"coefficients":{"2009-04-01":1.004},"regimes":["ieg","sncf","ratp","opera_de_paris","comedie_francaise"]},"texte":"LEGIARTI000020085612"}
+]
+},
 "revenu_annuel_moyen_independants":{
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"revenu_annuel_moyen_independants",
@@ -51447,7 +51509,7 @@ null
 "fermeture":2023,
 "gestionnaires":["cnieg"],
 "integre_dans":null,
-"manque":"Le minimum de pension, sous condition de ressources (annexe 3 du statut national, article 19, II ; fiche `minimum_pension_ieg`), et les départs anticipés du père qui a interrompu ou réduit son activité pour chaque enfant, ce que la saisie ne demande pas (fiche `depart_anticipe_parents_ieg`).",
+"manque":"Les départs anticipés du père qui a interrompu ou réduit son activité pour chaque enfant, ce que la saisie ne demande pas (fiche `depart_anticipe_parents_ieg`) ; l'assiette minimale de la pension au taux plein (annexe 3 du statut national, article 19, I et IV ; fiche `assiette_minimale_ieg`) ; et, avant juillet 2008, la garantie d'une pension au moins égale à celle du régime général (fiche `minimum_pension_ieg`).",
 "nom":"Régime des industries électriques et gazières (CNIEG)",
 "population":"Les agents d'EDF, d'Engie, d'Enedis, de GRDF… embauchés avant septembre 2023.",
 "raison_hors_champ":"",
@@ -215820,7 +215882,7 @@ null
 "age_taux_plein":62.0,
 "age_taux_plein_par_generation":false,
 "au":"2017-01-01",
-"avantages_non_contributifs":["enfants_ieg","categorie_active","majoration_enfants","reversion"],
+"avantages_non_contributifs":["enfants_ieg","categorie_active","majoration_enfants","reversion","minimum_pension_ieg"],
 "bareme_de_1873":false,
 "bareme_decote":"regimes_speciaux",
 "bareme_trimestre":null,
@@ -215883,7 +215945,7 @@ null
 "age_taux_plein":62.0,
 "age_taux_plein_par_generation":false,
 "au":"2025-01-01",
-"avantages_non_contributifs":["enfants_ieg","categorie_active","majoration_enfants","reversion"],
+"avantages_non_contributifs":["enfants_ieg","categorie_active","majoration_enfants","reversion","minimum_pension_ieg"],
 "bareme_de_1873":false,
 "bareme_decote":"regimes_speciaux",
 "bareme_trimestre":null,
@@ -215946,7 +216008,7 @@ null
 "age_taux_plein":62.0,
 "age_taux_plein_par_generation":false,
 "au":null,
-"avantages_non_contributifs":["enfants_ieg","categorie_active","majoration_enfants","reversion","surcote_parentale"],
+"avantages_non_contributifs":["enfants_ieg","categorie_active","majoration_enfants","reversion","minimum_pension_ieg","surcote_parentale"],
 "bareme_de_1873":false,
 "bareme_decote":"regimes_speciaux",
 "bareme_trimestre":null,
