@@ -140,12 +140,12 @@ POINTS_AU_TEXTE = {
 }
 
 
-def _carriere(annees_et_revenus, naissance=1955, liquidation=65.0):
+def _carriere(annees_et_revenus, naissance=1955, liquidation=65.0, **jour):
     return Carriere.depuis_lignes(
         naissance, "F",
         [AnneeCarriere(annee=annee, affiliation="auxiliaire_medical", revenu=revenu,
                        trimestres_valides=4) for annee, revenu in annees_et_revenus],
-        age_liquidation=liquidation)
+        age_liquidation=liquidation, **jour)
 
 
 def _points(simulateur, carriere) -> dict[int, float]:
@@ -194,14 +194,15 @@ def test_la_carriere_que_la_caisse_donne_en_exemple(simulateur):
     de 47 429 € (revenu moyen d'un auxiliaire médical en 2021). Il demande sa
     retraite au 1er janvier 2025 […] 9 576 € pour le régime complémentaire »
     (page « Cumul emploi-retraite ») : 450 points à 21,28 €. De 1983 à 2024,
-    ce revenu tenu aux prix de 2021 en ouvre 452 aux décrets de chaque année.
+    ce revenu tenu aux prix de 2021 en ouvre 452 aux décrets de chaque année ; né
+    le 1er janvier 1961, il a 64 ans le jour de sa pension.
     La caisse ne dit pas comment elle remonte le temps, d'où la tolérance d'un
     centième. Au rendement de l'année du départ, le modèle servait 5 155,87 €."""
     assert 450 * 21.28 == 9_576
     macro = simulateur.macro
     carriere = _carriere(
         [(annee, 47_429 * macro.coefficient_prix(2021, annee)) for annee in range(1983, 2025)],
-        1961, 64.0)
+        1961, 64.0, mois_naissance=1, jour_naissance=1)
     pension = _pension(simulateur, carriere)
     assert pension.montant == pytest.approx(9_576, rel=0.01), pension.detail
 

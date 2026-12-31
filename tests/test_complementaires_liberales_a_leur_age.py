@@ -144,7 +144,9 @@ def test_la_carriere_longue_n_ouvre_pas_la_carpimko_avant_son_age():
     ans, parti à soixante ans : la base le 1er avril 2017, par la carrière
     longue ; la complémentaire à l'« âge minimal pour liquider sa retraite »
     de sa génération, 60 ans et 8 mois (article 12 quater), le 10 novembre
-    2017 : le 1er décembre 2017. Né le 10 mars 1964, entré à dix-sept ans,
+    2017 : le 1er janvier 2018, premier jour du trimestre civil qui suit
+    (statuts d'août 2022, article 13, la phrase de 1984). Le 1er décembre 2017
+    est la date de l'ASV. Né le 10 mars 1964, entré à dix-sept ans,
     parti à soixante ans le 1er avril 2024 : la complémentaire après la base,
     non avec elle."""
     cas = [{"cle": naissance, "requete": {
@@ -156,10 +158,11 @@ def test_la_carriere_longue_n_ouvre_pas_la_carpimko_avant_son_age():
     de_1957 = servis["1957-03-10"]["actuel"]
     assert de_1957["motif_ouverture"] == "carriere_longue"
     assert [(d["date_effet"], d["motif"]) for d in de_1957["departs"]] == [
-        ("2017-04-01", "depart"), ("2017-12-01", "ouverture")]
+        ("2017-04-01", "depart"), ("2017-12-01", "ouverture"),
+        ("2018-01-01", "trimestre_civil")]
     carpimko = {p["regime"]: p for p in de_1957["pensions_par_regime"]}[
         "carpimko_complementaire"]
-    assert "servie à partir du 1er décembre 2017" in carpimko["detail"]
+    assert "servie à partir du 1er janvier 2018" in carpimko["detail"]
     de_1964 = servis["1964-03-10"]["actuel"]
     assert dates_et_motifs(de_1964["departs"])[0] == {"date_effet": "2024-04-01", "motif": "depart"}
     assert de_1964["departs"][1]["motif"] == "ouverture"

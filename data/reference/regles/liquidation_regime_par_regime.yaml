@@ -697,8 +697,8 @@ approximations:
     elle ne s'ouvre qu'à soixante-deux ans : erreur du modèle, non corrigée, candidat que
     la session d'orchestration porte au propriétaire ; l'auxiliaire médical recevait sa
     CARPIMKO sans abattement le même jour, et la reçoit depuis le 20 novembre 2026 à
-    soixante ans et huit mois, le 1er décembre 2017
-    (tests/test_complementaires_liberales_a_leur_age.py)
+    soixante ans et huit mois, au trimestre civil qui suit depuis le 31 décembre 2026,
+    le 1er janvier 2018 (tests/test_complementaires_liberales_a_leur_age.py)
 - ecart: >-
     la CARPIMKO ne dit plus, depuis 2024, l'âge minimal des nés après le 31 août 1961 :
     l'arrêté du 27 décembre 2023 supprime les deux premiers alinéas de l'article 12 (« Le

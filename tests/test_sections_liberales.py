@@ -1030,18 +1030,22 @@ def test_la_carpimko_majore_le_report_des_le_3_octobre_2015_dans_les_deux_moteur
     entier d'ajournement postérieur à l'âge du taux plein dans la limite de
     vingt trimestres ». Le modèle ne servait l'arrêté qu'aux pensions de
     2016."""
+    import re
+
     from outils_pont import servi_et_fige
     from test_complementaires_liberales_a_leur_age import REQUETE
 
     # Né le 10 mars 1949, auxiliaire médical depuis ses 25 ans : 160 trimestres
     # à 65 ans, quand sa génération en doit 161 ; le taux plein lui vient de
     # l'âge seul, 65 ans (article 12 quater, 1°, « GÉNÉRATION 1955 ET
-    # ANTÉRIEURE […] 65 ans »), le 10 mars 2014. Trimestres civils entiers
-    # d'ajournement : d'avril 2014 à septembre 2015, six, pour une pension du
-    # 1er novembre comme du 1er décembre 2015 ; 1 + 6 × 0,0125 = 1,075.
-    # Le montant : les points du règlement à 19,32 €, la valeur que la caisse
-    # publie pour 2015, × 1,075. Au 1er octobre 2015, l'arrêté n'est pas en
-    # vigueur.
+    # ANTÉRIEURE […] 65 ans »), le 10 mars 2014. Demandée pour le 1er novembre ou
+    # le 1er décembre 2015, la pension commence au trimestre civil suivant, le
+    # 1er janvier 2016 (statuts d'août 2022, article 13, la phrase de 1984).
+    # Trimestres civils entiers d'ajournement : d'avril 2014 à décembre 2015,
+    # sept ; 1 + 7 × 0,0125 = 1,0875. Le montant : les points du règlement à
+    # 19,32 €, la valeur que la caisse publie pour 2015 et qui n'a pas changé en
+    # 2016, × 1,0875. Au 1er octobre 2015, qui ouvre un trimestre civil, l'arrêté
+    # n'est pas en vigueur.
     requete = {**REQUETE, "statut": "auxiliaire_medical", "naissance": "1949-03-10"}
     cas = [{"cle": mois, "requete": {**requete, "liquidation": age}}
            for mois, age in (("octobre", "66.5"), ("novembre", "66.5833"),
@@ -1054,11 +1058,14 @@ def test_la_carpimko_majore_le_report_des_le_3_octobre_2015_dans_les_deux_moteur
                 ["pensions_par_regime"]}["carpimko_complementaire"]
 
     assert "majoration" not in pension("octobre")["detail"]
-    de_novembre = pension("novembre")
-    assert de_novembre["detail"].endswith("coefficient de majoration 1.0750")
-    points = _points_carpimko_au_texte({**requete, "liquidation": "66.5833"})
-    assert de_novembre["montant"] == pytest.approx(points * 19.32 * 1.075, rel=1e-4)
-    assert pension("decembre")["detail"].endswith("coefficient de majoration 1.0750")
+    for mois, age in (("novembre", "66.5833"), ("decembre", "66.6667")):
+        servie = pension(mois)
+        assert _coefficient_de(servie["detail"]) == 1.0875, servie["detail"]
+        assert "servie à partir du 1er janvier 2016" in servie["detail"]
+        points = _points_carpimko_au_texte({**requete, "liquidation": age})
+        en_2016 = float(re.search(r", ([0-9,.]+) € de 2016", servie["detail"]).group(1)
+                        .replace(",", ""))
+        assert en_2016 == pytest.approx(points * 19.32 * 1.0875, rel=1e-4)
 
 
 def test_la_carpimko_ne_majore_pas_avant_l_age_legal_de_la_base_les_nes_avant_1956():
@@ -1688,13 +1695,14 @@ REQUETE_DE_LIBERAL = {
 #: texte lu de chaque caisse reporte au premier jour du trimestre civil qui
 #: suit, [depuis, jusqu'à) : CAVOM, statuts de 2016, article 14, II, en vigueur
 #: le 1er janvier 2016, et règlement de 2026 ; CARPIMKO, statuts de 1984,
-#: article 11, jusqu'à l'arrêté du 20 mai 1987, non lu, en vigueur le 5 juin,
-#: puis règlement de 2026, article 7, en vigueur le 18 juillet 2026 ; CAVP,
-#: statuts du 11 mai 2009, article 14, en vigueur le 7 juin 2009, et règlement
-#: de 2026 ; CARMF, règlement de 2026, I, article 24.
+#: article 11, statuts d'août 2022, article 13, et règlement de 2026, article 7,
+#: des mêmes mots, « au premier jour du trimestre civil qui suit la demande » ;
+#: entre 1984 et 2022, présumé (`carpimko_ages_2015`) ; CAVP, statuts du 11 mai 2009,
+#: article 14, en vigueur le 7 juin 2009, et règlement de 2026 ; CARMF,
+#: règlement de 2026, I, article 24.
 TRIMESTRE_CIVIL = {
     "cavom_complementaire": [("2016-01-01", None)],
-    "carpimko_complementaire": [("1984-01-01", "1987-06-05"), ("2026-07-18", None)],
+    "carpimko_complementaire": [("1984-01-01", None)],
     "cavp_complementaire": [("2009-06-07", None)],
     "carmf_complementaire": [("2026-07-18", None)],
     # La CNBF : « au premier jour du trimestre civil qui suit » (décret
@@ -1760,6 +1768,20 @@ EFFETS_AU_TRIMESTRE_CIVIL = {
     # le 1er juillet 1985, sans coefficient.
     ("auxiliaire_medical", "1920-05-10", "25", "65"):
         ("carpimko_complementaire", "1985-07-01", 1.0),
+    # Entre les deux textes, la même phrase. Né le 10 mai 1925, 65 ans le
+    # 10 mai 1990 : le 1er juillet 1990, sans coefficient.
+    ("auxiliaire_medical", "1925-05-10", "25", "65"):
+        ("carpimko_complementaire", "1990-07-01", 1.0),
+    # Statuts d'août 2022, article 13. « Mme DUPONT fait sa demande de retraite
+    # personnelle des Régimes de Base, Complémentaire et de l'ASV le 5 juillet.
+    # Sa retraite prendra effet le 1er octobre », écrit la caisse
+    # (https://www.carpimko.com/je-prepare-ma-retraite/mes-regimes-de-retraite/date-de-ma-retraite).
+    # Né le 10 mai 1959, entré à 26 ans, 67 ans le 10 mai 2026 : le 1er juillet
+    # 2026 ; son taux plein à 66 ans et 4 mois, le 10 septembre 2025, trois
+    # trimestres civils entiers d'ajournement, d'octobre 2025 à juin 2026 :
+    # 1,0375.
+    ("auxiliaire_medical", "1959-05-10", "26", "67"):
+        ("carpimko_complementaire", "2026-07-01", 1.0375),
     # CAVP, règlement de 2026, article 14. Né le 10 mai 1960, entré à 21 ans,
     # demande à 67 ans, en mai 2027 : le 1er juillet 2027, sans majoration (un
     # mois et 21 jours au-delà de 67 ans).
@@ -1797,11 +1819,9 @@ EFFETS_AU_PREMIER_DU_MOIS = {
     # Né le 10 mai 1950, parti à 65 ans le 1er juin 2015, avant les statuts
     # de 2016 : la règle d'avant n'est que présumée.
     ("officier_ministeriel", "1950-05-10", "25", "65"): "cavom_complementaire",
-    # CARPIMKO. Né le 10 mai 1925, 65 ans en mai 1990, sous l'arrêté du
-    # 20 mai 1987, non lu ; né le 10 mai 1959, 67 ans en mai 2026, sous des
-    # statuts dont l'article qui date la pension n'est pas lu.
-    ("auxiliaire_medical", "1925-05-10", "25", "65"): "carpimko_complementaire",
-    ("auxiliaire_medical", "1959-05-10", "26", "67"): "carpimko_complementaire",
+    # CARPIMKO. Né le 10 mars 1959, 67 ans en mars 2026 : le 1er avril 2026,
+    # qui ouvre un trimestre civil.
+    ("auxiliaire_medical", "1959-03-10", "26", "67"): "carpimko_complementaire",
     # CAVP. Né le 10 février 1944, 65 ans en février 2009, avant le 7 juin.
     ("pharmacien", "1944-02-10", "25", "65"): "cavp_complementaire",
     # CARMF. Né le 10 mai 1959, parti à 67 ans le 1er juin 2026, avant le
@@ -1845,8 +1865,8 @@ def test_la_complementaire_prend_effet_au_trimestre_civil_qui_suit(
     justification de la cessation d'activité » (CAVOM, statuts de 2016,
     article 14, II ; règlement de 2026, article 1er, II) ; « La date d'entrée
     en jouissance de la retraite est fixée au premier jour du trimestre civil
-    qui suit la demande » (CARPIMKO, statuts de 1984, article 11 ; règlement de
-    2026, article 7) ; « L'entrée en jouissance de la retraite de droits
+    qui suit la demande » (CARPIMKO, statuts de 1984, article 11, et d'août
+    2022, article 13 ; règlement de 2026, article 7) ; « L'entrée en jouissance de la retraite de droits
     propres est fixée au premier jour du trimestre civil qui suit cette
     demande » (CAVP, statuts de 2009 et règlement de 2026, article 14) ; « La
     date d'effet de l'allocation est fixée au premier jour du trimestre civil

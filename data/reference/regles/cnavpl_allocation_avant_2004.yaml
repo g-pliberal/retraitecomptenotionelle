@@ -394,10 +394,11 @@ sources:
     docs/mesures/192/2026-11-12-etape-3-la-regle-et-ses-tests.txt : publiée seule, elle
     sépare la base des complémentaires datées à part (CARPV, CAVEC, CAVOM, CARPIMKO,
     CPRN), dont la date d'effet n'est pas lue dans les statuts, sauf celle de la
-    CARPIMKO de 2026, au trimestre civil elle aussi (règlement, article 7,
-    JORFARTI000054435915). Depuis le 14 novembre 2026 (action 130, ligne 12 de la
+    CARPIMKO, au trimestre civil elle aussi depuis 1984 (statuts de 1984, article 11, et
+    de 2022, article 13 ; règlement de 2026, article 7, JORFARTI000054435915). Depuis le
+    14 novembre 2026 (action 130, ligne 12 de la
     file), le moteur sert au trimestre civil les complémentaires de la CAVOM (depuis
-    2016), de la CARPIMKO (de 1984 à juin 1987, et depuis le 18 juillet 2026), de la
+    2016), de la CARPIMKO (depuis 1984, étendue le 31 décembre 2026), de la
     CAVP (depuis le 7 juin 2009) et de la CARMF (depuis le 18 juillet 2026), lues dans
     leurs statuts : c'est la base, restée au mois, qui part désormais un ou deux mois
     avant elles. Le correctif gardé ne s'applique plus tel quel — `departs` et la page

@@ -4586,7 +4586,7 @@ inventaire:
     famille: liberal
     population: >-
       Infirmiers, kinés, pédicures-podologues, orthophonistes et orthoptistes libéraux.
-    creation: 1984
+    creation: 1956
     fermeture: null
     extinction: null
     succede_a: []
@@ -4595,6 +4595,10 @@ inventaire:
     couverture: modelise
     statuts: [auxiliaire_medical]
     textes:
+    - {reference: "décret n° 56-97 du 21 janvier 1956 relatif au régime d'assurance\
+        \ vieillesse complémentaire des infirmiers et pédicures", id: JORFTEXT000000683910}
+    - {reference: "décret n° 56-129 du 24 janvier 1956 relatif au régime d'assurance\
+        \ vieillesse complémentaire des masseurs-kinésithérapeutes", id: JORFTEXT000000686063}
     - {reference: "décret n° 84-143 du 22 février 1984 relatif au régime d'assurance\
         \ vieillesse complémentaire des infirmiers, masseurs-kinésithérapeutes, pédicures,\
         \ orthophonistes et orthoptistes, article 1er", id: LEGIARTI000006766330}

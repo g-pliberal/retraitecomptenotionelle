@@ -29,9 +29,9 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 
 - Confrontées à au moins un exemple officiel : **82 sur 408** (278 exemples : 268 reproduits, 10 en écart connu, section 2).
 - Citées dans le code par leur identifiant : **240 sur 408**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
-- Désignées par les interrupteurs des fichiers de régime : **76 sur 408**, par 1 172 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
+- Désignées par les interrupteurs des fichiers de régime : **76 sur 408**, par 1 175 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
 - Mûres, sans rien qui manque à leur contrat : **312 sur 408**. Une fiche tirée d'un registre ne sait pas encore son domaine, ses régimes, son étape ni ses versions : ce qui lui manque est à faire (section 3).
-- Découpées en versions : **348 sur 408**, soit 1735 versions, dont 247 supposées ; le partage des versions se contrôle sur chacune.
+- Découpées en versions : **348 sur 408**, soit 1735 versions, dont 248 supposées ; le partage des versions se contrôle sur chacune.
 - Réformes du calendrier : 140, dont 18 déclarées non appliquées.
 
 **La carte de justesse** (`src/retraite_notionnelle/noyau/justesse.py`, action 194). L'état de la carte des règles, ci-dessus, est un mot que la fiche déclare ; celui-ci se calcule depuis les preuves, et personne ne l'écrit. Une partie est une règle sur une période : une version de fiche, ou la fiche entière tant qu'elle n'est pas découpée. Elle est prouvée quand son texte est lu avec sa trace et qu'une grille indépendante — des valeurs attendues posées depuis le seul texte, sans lire le code, sur chaque seuil de la règle — est verte ; un exemple officiel, un autre moteur ou le simulateur d'une caisse en sont des témoins, qui ne prouvent pas seuls.
@@ -45,13 +45,13 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 | fonction publique | 346 | 13 | 8 | 213 | 94 | 18 | 255 | 37 |
 | artisans, commerçants et autres non-salariés | 275 | 20 | 4 | 172 | 59 | 20 | 196 | 46 |
 | régimes agricoles | 296 | 22 | 6 | 187 | 68 | 13 | 211 | 49 |
-| libéraux et avocats | 405 | 13 | 0 | 287 | 82 | 23 | 284 | 35 |
+| libéraux et avocats | 405 | 13 | 0 | 287 | 82 | 23 | 283 | 35 |
 | régimes spéciaux | 684 | 22 | 4 | 462 | 180 | 16 | 548 | 51 |
 | retraite additionnelle, en capitalisation | 40 | 5 | 3 | 11 | 10 | 11 | 33 | 13 |
 | sans famille | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| toute la carte | 1795 | 22 | 22 | 1200 | 431 | 120 | 1356 | 114 |
+| toute la carte | 1795 | 22 | 22 | 1200 | 431 | 120 | 1355 | 114 |
 
-Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1795 parties, 247 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 57 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 44 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
+Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1795 parties, 248 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 57 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 44 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
 
 **Un autre moteur, quantité par quantité.** TRAJECTOiRE (3.3.2) rejoue 85 carrières (`tests/temoins/trajectoire_3/ecarts.json`, `scripts/confronter_trajectoire.py`) : **524 quantités sur 824** concordent. Un écart n'est pas une erreur du dépôt, seul le texte tranche ; il dit où relire. Chaque cas est une carrière entière, que rien ne rattache encore à une règle : ce tableau ne change l'état d'aucune partie.
 

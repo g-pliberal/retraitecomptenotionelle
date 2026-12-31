@@ -81,7 +81,7 @@ liquidation:
     age_sans_coefficient_de_l_inapte: 60
     categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
     surcote_par_trimestre: null
-    effet_au_trimestre_civil: [1984-01-01, 1987-06-05]
+    effet_au_trimestre_civil: [1984-01-01, null]
     avantages_non_contributifs: [reversion]
     notes: >-
       LE DÉCRET N° 84-143 DU 22 FÉVRIER 1984 RÉUNIT LES DEUX RÉGIMES DE 1956
@@ -111,14 +111,22 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
+    effet_au_trimestre_civil: [1984-01-01, null]
     avantages_non_contributifs: [reversion]
     notes: >-
       LES STATUTS D'APRÈS L'ARRÊTÉ DU 20 MAI 1987 NE SONT PAS LUS : publié le
       4 juin 1987, il approuve des modifications du régime complémentaire dont
       l'index n'a que le titre. La période liquide les pensions qui prennent
       effet depuis le lendemain (`date_effet`) et garde, faute du texte, la
-      minoration que la durée du régime de base annule, sans le report au
-      trimestre civil.
+      minoration que la durée du régime de base annule.
+      LA PENSION COMMENCE AU TRIMESTRE CIVIL (`effet_au_trimestre_civil`) : les
+      statuts de 1984 (article 11, LEGIARTI000006782880), ceux d'août 2022
+      (article 13) et le règlement de 2026 (article 7, JORFARTI000054435915)
+      l'écrivent des mêmes mots — « fixée au premier jour du trimestre civil
+      qui suit la demande ». Entre 1984 et 2022, c'est présumé : voir les
+      approximations de `carpimko_ages_2015`. Jusqu'au 31 décembre 2026, le
+      modèle la servait au premier du mois du 5 juin 1987 au 17 juillet 2026,
+      faute d'avoir lu les statuts de 2022.
   - du: 2015-10-03
     au: 2024-01-10
     age_ouverture: 62
@@ -137,6 +145,7 @@ liquidation:
     surcote_depuis_la_duree: surcote_par_age_seul
     surcote_age_legal_de_la_base_jusqu_a_la_generation: 1955
     surcote_trimestres_maximum: 20
+    effet_au_trimestre_civil: [1984-01-01, null]
     avantages_non_contributifs: [reversion]
     notes: >-
       LA MAJORATION DE REPORT DATE DE 2015 : l'arrêté du 31 juillet 2015
@@ -194,6 +203,7 @@ liquidation:
     surcote_points: surcote_par_age_seul
     surcote_depuis_la_duree: surcote_par_age_seul
     surcote_trimestres_maximum: 20
+    effet_au_trimestre_civil: [1984-01-01, null]
     avantages_non_contributifs: [reversion, majoration_enfants]
     notes: >-
       AU 10 JANVIER 2024, et non au 1er : l'arrêté du 27 décembre 2023
@@ -238,7 +248,7 @@ liquidation:
     surcote_points: surcote_par_age_seul
     surcote_depuis_la_duree: surcote_par_age_seul
     surcote_trimestres_maximum: 20
-    effet_au_trimestre_civil: [2026-07-18, null]
+    effet_au_trimestre_civil: [1984-01-01, null]
     avantages_non_contributifs: [reversion, majoration_enfants]
     notes: >-
       LA RÉFORME DU 1er JANVIER 2026 SUPPRIME LE FORFAIT. Le décret n° 2025-1076
@@ -897,7 +907,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "67d85e974b0b"}
+  relue: {le: 2026-12-31, regle: "c5dfdd549d42"}
   ident: carpimko
   rang: 140
   famille: independant

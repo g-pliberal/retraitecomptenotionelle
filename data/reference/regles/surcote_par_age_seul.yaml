@@ -52,7 +52,8 @@ effet: >-
   5 298,19 € servis, 5 695,55 € depuis, 397,36 € par an servis en moins ; corrigé ce jour
   (ligne 16 de la file), dans les deux moteurs, par les données du régime. Ces montants et ceux
   qui suivent pour la CARPIMKO sont d'avant le 31 décembre 2026, où ses points se comptent au
-  prix de leur année (`carpimko_assiette_2026`) : les coefficients n'ont pas changé. Elle majore depuis
+  prix de leur année (`carpimko_assiette_2026`) et où sa pension commence au trimestre
+  civil (`carpimko_ages_2015`), ici le 1er janvier 2016, après sept trimestres. Elle majore depuis
   l'âge où la pension pouvait être liquidée sans abattement, l'âge légal dès que la durée
   du régime de base est atteinte (`surcote_depuis_la_duree`) : jusqu'au 26 décembre 2026, le
   modèle comptait deux fois l'année où deux métiers se cumulent, et plaçait cette durée trop
@@ -1518,13 +1519,12 @@ approximations:
   regime: carpimko_complementaire
   textes: arrêté du 31 juillet 2015, annexe, article 12 ter (JORFARTI000031255547)
   ecart: >-
-    Réserve, sur la date d'effet : du 3 octobre au 31 décembre 2015, le modèle sert des
-    pensions au 1er novembre et au 1er décembre, majorées comme le texte le dit ; si la
-    pension ne prend effet qu'au premier jour d'un trimestre civil (statuts de 1984,
-    article 11 ; règlement de 2026, article 7 ; l'article qui la date de 1996 à 2026
-    n'est pas lu), aucune ne prend effet dans ces trois mois, et l'écart se réduit à la
-    date d'effet, déjà déclarée dans `carpimko_ages_2015`. Jusqu'au 14 novembre 2026, le
-    modèle n'y majorait rien (`surcote_par_trimestre: null` jusqu'en 2015), quand le
+    Aucun depuis le 31 décembre 2026 : la pension ne commence qu'au premier jour d'un
+    trimestre civil (statuts de 1984, article 11, et d'août 2022, article 13 ; règlement
+    de 2026, article 7 ; `carpimko_ages_2015`), et aucune ne prend plus effet du 3
+    octobre au 31 décembre 2015. Jusque-là, le modèle en servait au 1er novembre et au
+    1er décembre. Jusqu'au 14 novembre 2026, il
+    n'y majorait rien (`surcote_par_trimestre: null` jusqu'en 2015), quand le
     texte majore : erreur corrigée ce jour (action 130, décision du propriétaire du
     13 novembre, ligne 16 de la file), par la date d'effet des périodes de 2015 et de
     2016 de `carpimko_complementaire.yaml`, dans les deux moteurs.
@@ -1541,7 +1541,8 @@ approximations:
     moins, seize trimestres si celui qui commence le jour même ne compte pas (le point
     non tranché, 1 059,64 €) (essais des 6 et 14 novembre 2026, dans les deux moteurs ;
     R-E14, E14 ; montants d'avant le 31 décembre 2026, où les points de la CARPIMKO se
-    comptent au prix de leur année)
+    comptent au prix de leur année et où la pension demandée pour le 1er novembre 2015
+    commence le 1er janvier 2016, après sept trimestres civils entiers, 1,0875)
 - version: [carpimko_octobre_2015, carmf_asv_2017, carmf_asv_mars_2017, cprn_juin_2017, cavec_septembre_2018, cipav_2022, cipav_2023, cprn_2024, cavec_juillet_2025, cipav_depuis_juillet_2026, reglements_de_2026]
   regime: carpimko_complementaire
   textes: statuts, article 12 ter (2015 à juillet 2026) ; règlement de 2026, article 5

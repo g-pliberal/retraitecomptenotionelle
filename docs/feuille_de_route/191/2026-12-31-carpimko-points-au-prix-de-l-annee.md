@@ -66,10 +66,27 @@ civil) : elles se posent désormais en points du règlement fois la valeur publi
 Dans la fiche `carpimko_ages_2015`, les cas posés sont refaits, et une erreur que
 le moteur ne faisait plus depuis le 21 novembre (les nés avant 1930) est rayée.
 
-Relu par un second Opus 5.6 : rien de bloquant. Ses remarques sont reprises, sauf une,
-qui fait l'étape suivante : les statuts d'août 2022 datent la pension du premier jour
-du trimestre civil (article 13), quand le modèle, de juin 1987 à juillet 2026, la sert
-au premier du mois.
+Relu par un second Opus 5.6 : rien de bloquant. Ses remarques sont reprises ; l'une
+d'elles fait la suite.
+
+## La date d'effet, au trimestre civil
+
+Le modèle servait la complémentaire le premier du mois qui suit l'âge pour toute date du
+5 juin 1987 au 17 juillet 2026, faute d'avoir lu les statuts d'alors. Ceux d'août 2022
+(article 13, [sur le site de la caisse](https://www.carpimko.com/Portals/0/Les%20statuts%20du%20regime%20complementaire%20d%27assurance%20vieillesse%20-%20janvier%202023_1.pdf))
+ont les mots de 1984 (article 11) et de 2026 (article 7) : « fixée au premier jour du
+trimestre civil qui suit la demande ». La caisse l'illustre : une demande du 5 juillet
+prend effet le 1er octobre. La règle vaut donc depuis 1984 (`effet_au_trimestre_civil`) ;
+que la phrase n'ait pas changé entre 1984 et 2022 est présumé, quatre arrêtés n'étant
+qu'au Bulletin officiel.
+
+Né le 10 mai 1959, entré à 26 ans, au salaire de deux Smic, 67 ans en mai 2026 :
+12 659,45 € par an dès le 1er juin 2026 auparavant, 12 813,84 € dès le 1er juillet
+maintenant, un trimestre civil d'ajournement de plus étant entier (1,0375). Cinq tests
+figeaient le premier du mois.
+
+Relu par un second Opus 5.6 : deux tests de plus figeaient l'ancienne date, et six
+phrases des fiches la disaient encore ; corrigés.
 
 ## Ce qui reste
 
@@ -84,3 +101,6 @@ au premier du mois.
   points des kinésithérapeutes, orthophonistes et orthoptistes affiliés avant le
   31 décembre 1982.
 - Les cotisations d'après 2026 restent au rendement, faute de prix publié.
+- La pension de base, que R. 643-6 du code de la sécurité sociale date aussi du trimestre
+  civil, et l'ASV restent servies au premier du mois : la règle de la base est écrite et
+  attend le propriétaire (action 192, étape 3).

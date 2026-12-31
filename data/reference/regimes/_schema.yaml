@@ -1103,9 +1103,10 @@ champs_periode:
       la demande —, [début, fin) au jour (AAAA-MM-JJ), que le texte du
       régime reporte « au premier jour du trimestre civil qui suit » la
       demande ou la réalisation des conditions (CAVOM, statuts de 2016,
-      article 14, II ; CARPIMKO, statuts de 1984, article 11, et règlement
-      de 2026, article 7 ; CAVP, statuts de 2009 et règlement de 2026,
-      article 14 ; CARMF, règlement de 2026, I, article 24). Les bornes
+      article 14, II ; CARPIMKO, statuts de 1984, article 11, et de 2022,
+      article 13, et règlement de 2026, article 7 ; CAVP, statuts de 2009 et
+      règlement de 2026, article 14 ; CARMF, règlement de 2026, I, article
+      24). Les bornes
       sont celles du texte lu : elles peuvent couper la période. `null` : la
       pension prend effet le premier du mois, avec la base.
     defaut: null

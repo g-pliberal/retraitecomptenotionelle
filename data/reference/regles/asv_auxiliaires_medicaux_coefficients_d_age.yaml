@@ -150,8 +150,10 @@ approximations:
 - version: [avant_le_reglement_de_2026, reglement_de_2026]
   textes: règlement de 2026, article 2, « au premier jour du trimestre civil qui suit la demande »
   ecart: >-
-    le règlement donne à l'ASV sa propre demande, dès 60 ans. Le moteur la liquide
-    avec la complémentaire de la CARPIMKO, à la date de celle-ci : le parti en carrière
+    le règlement donne à l'ASV sa propre demande, dès 60 ans. Le moteur l'ouvre avec la
+    complémentaire de la CARPIMKO, à l'âge de celle-ci, mais la sert au premier du mois
+    quand la complémentaire attend le trimestre civil (`carpimko_ages_2015`) : jusqu'à
+    deux mois trop tôt. Le parti en carrière
     longue, dont la complémentaire attend son âge, reçoit l'ASV au coefficient de cet
     âge, quand il pourrait la demander plus tôt à un coefficient plus bas, ou attendre
     65 ans. Convention du modèle, qui ne connaît qu'une demande par caisse

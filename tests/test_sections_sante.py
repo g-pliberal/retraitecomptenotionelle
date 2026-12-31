@@ -772,8 +772,10 @@ def test_la_majoration_de_la_carpimko_part_du_mois_ou_la_duree_est_atteinte(simu
 def test_la_majoration_de_la_carpimko_suit_le_chomage_dont_la_moitie_de_l_annee_est_validee(simulateur):
     """Né en mars 1957, installé en décembre 1978, au chômage non indemnisé en 2018 et en 2020 : six trimestres en
     tout, quatre puis deux, ceux du début de 2020. Il a 164 trimestres fin 2019 et les 166 de sa génération le
-    1er juillet 2020. Parti en décembre 2024, il a dix-sept trimestres civils entiers d'ajournement ; le modèle
-    étalait les deux de 2020 sur l'année, et en comptait quinze."""
+    1er juillet 2020. Il demande en décembre 2024 : sa pension commence le 1er janvier 2025, premier jour du
+    trimestre civil qui suit (statuts d'août 2022, article 13), après dix-huit trimestres civils entiers
+    d'ajournement, du troisième de 2020 au quatrième de 2024 ; le modèle étalait les deux de 2020 sur l'année,
+    et en comptait deux de moins."""
     carriere = Carriere.depuis_parcours(
         annee_naissance=1957, mois_naissance=3, jour_naissance=1, sexe="H", age_liquidation=67.75,
         macro=simulateur.macro, metiers=[Metier(affiliation="auxiliaire_medical", age_debut=21.75)],
@@ -781,7 +783,7 @@ def test_la_majoration_de_la_carpimko_suit_le_chomage_dont_la_moitie_de_l_annee_
     assert [ligne.trimestres_valides for ligne in carriere.lignes if ligne.annee in (2018, 2020)] == [4, 2]
     resultat = simulateur.scenario_actuel.calculer(carriere)
     pension = next(p for p in resultat.pensions_par_regime if p.regime == "carpimko_complementaire")
-    assert _coefficient(pension.detail) == pytest.approx(1.0 + 17 * 0.0125)
+    assert _coefficient(pension.detail) == pytest.approx(1.0 + 18 * 0.0125)
 
 
 #: Ce que le modèle ne porte pas d'une version lue de la CARPIMKO, et que sa

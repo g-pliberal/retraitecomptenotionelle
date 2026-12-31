@@ -1061,6 +1061,13 @@
   ],
   "rendu": "98c0a0ccdbbe4c77"
  },
+ "0e4afdc344b83fad": {
+  "fonctions": [
+   "liquider.valeur_du_point",
+   "scenario_actuel.conversions_points.echelle"
+  ],
+  "rendu": "c64fe607673f9d25"
+ },
  "0e51dd2062c35f63": {
   "fonctions": [
    "simulateur.carriere_releve"
@@ -2982,7 +2989,7 @@
   "fonctions": [
    "revalorisation.derniere_valeur_publiee"
   ],
-  "rendu": "05ed64b9d535b106"
+  "rendu": "6fe8b529ebdefdde"
  },
  "26ef0f6cca4f35e2": {
   "fonctions": [

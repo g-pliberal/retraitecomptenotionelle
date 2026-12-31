@@ -8874,10 +8874,26 @@
   "servi": {
    "actuel": {
     "avantages_appliques": [],
-    "departs": [],
+    "departs": [
+     {
+      "date_effet": "2015-11-01",
+      "motif": "depart",
+      "regimes": [
+       "asv_auxiliaires_medicaux",
+       "cnavpl"
+      ]
+     },
+     {
+      "date_effet": "2016-01-01",
+      "motif": "trimestre_civil",
+      "regimes": [
+       "carpimko_complementaire"
+      ]
+     }
+    ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 23835.543767106086,
+    "pension_annuelle": 23938.947234711402,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -8887,15 +8903,15 @@
       "type_calcul": "points"
      },
      {
-      "detail": "507.50 points × valeur de service 19.32 € × coefficient de majoration 1.0750",
-      "montant": 10540.351479936628,
-      "regime": "carpimko_complementaire",
-      "type_calcul": "points"
-     },
-     {
       "detail": "17,538.96 points × valeur de service 0.5626 € × coefficient de majoration 1.0375",
       "montant": 10237.446115601628,
       "regime": "cnavpl",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "507.50 points × valeur de service 19.32 € × coefficient de majoration 1.0875 ; servie à partir du 1er janvier 2016, 10,662.91 € de 2016, soit 10,643.75 € de 2015",
+      "montant": 10643.754947541942,
+      "regime": "carpimko_complementaire",
       "type_calcul": "points"
      }
     ],
@@ -15829,14 +15845,20 @@
       "date_effet": "2017-12-01",
       "motif": "ouverture",
       "regimes": [
-       "asv_auxiliaires_medicaux",
+       "asv_auxiliaires_medicaux"
+      ]
+     },
+     {
+      "date_effet": "2018-01-01",
+      "motif": "trimestre_civil",
+      "regimes": [
        "carpimko_complementaire"
       ]
      }
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "carriere_longue",
-    "pension_annuelle": 22583.073599374693,
+    "pension_annuelle": 22522.930995084007,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -15852,8 +15874,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "520.95 points × valeur de service 19.36 € ; servie à partir du 1er décembre 2017, 10,085.68 € de 2017, soit 10,085.68 € de 2017",
-      "montant": 10085.683210941357,
+      "detail": "520.95 points × valeur de service 19.6 € ; servie à partir du 1er janvier 2018, 10,210.71 € de 2018, soit 10,025.54 € de 2017",
+      "montant": 10025.54060665067,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      }
@@ -16006,10 +16028,26 @@
   "servi": {
    "actuel": {
     "avantages_appliques": [],
-    "departs": [],
+    "departs": [
+     {
+      "date_effet": "2015-12-01",
+      "motif": "depart",
+      "regimes": [
+       "asv_auxiliaires_medicaux",
+       "cnavpl"
+      ]
+     },
+     {
+      "date_effet": "2016-01-01",
+      "motif": "trimestre_civil",
+      "regimes": [
+       "carpimko_complementaire"
+      ]
+     }
+    ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 23888.68137308002,
+    "pension_annuelle": 23992.339767290974,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -16019,15 +16057,15 @@
       "type_calcul": "points"
      },
      {
-      "detail": "508.76 points × valeur de service 19.32 € × coefficient de majoration 1.0750",
-      "montant": 10566.337223812303,
-      "regime": "carpimko_complementaire",
-      "type_calcul": "points"
-     },
-     {
       "detail": "17,583.43 points × valeur de service 0.5626 € × coefficient de majoration 1.0375",
       "montant": 10263.405884736485,
       "regime": "cnavpl",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "508.76 points × valeur de service 19.32 € × coefficient de majoration 1.0875 ; servie à partir du 1er janvier 2016, 10,689.20 € de 2016, soit 10,670.00 € de 2015",
+      "montant": 10669.995618023258,
+      "regime": "carpimko_complementaire",
       "type_calcul": "points"
      }
     ],
@@ -17287,10 +17325,26 @@
   "servi": {
    "actuel": {
     "avantages_appliques": [],
-    "departs": [],
+    "departs": [
+     {
+      "date_effet": "2026-06-01",
+      "motif": "depart",
+      "regimes": [
+       "asv_auxiliaires_medicaux",
+       "cnavpl"
+      ]
+     },
+     {
+      "date_effet": "2026-07-01",
+      "motif": "trimestre_civil",
+      "regimes": [
+       "carpimko_complementaire"
+      ]
+     }
+    ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 27793.33325258579,
+    "pension_annuelle": 27947.716832514,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -17300,15 +17354,15 @@
       "type_calcul": "points"
      },
      {
-      "detail": "574.99 points × valeur de service 21.48 € × coefficient de majoration 1.0250",
-      "montant": 12659.453554112843,
-      "regime": "carpimko_complementaire",
-      "type_calcul": "points"
-     },
-     {
       "detail": "18,733.69 points × valeur de service 0.6599 €",
       "montant": 12362.363786173899,
       "regime": "cnavpl",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "574.99 points × valeur de service 21.48 € × coefficient de majoration 1.0375 ; servie à partir du 1er juillet 2026, 12,813.84 € de 2026, soit 12,813.84 € de 2026",
+      "montant": 12813.83713404105,
+      "regime": "carpimko_complementaire",
       "type_calcul": "points"
      }
     ],
@@ -18993,7 +19047,23 @@
   "servi": {
    "actuel": {
     "avantages_appliques": [],
-    "departs": [],
+    "departs": [
+     {
+      "date_effet": "1990-06-01",
+      "motif": "depart",
+      "regimes": [
+       "asv_auxiliaires_medicaux",
+       "cnavpl"
+      ]
+     },
+     {
+      "date_effet": "1990-07-01",
+      "motif": "trimestre_civil",
+      "regimes": [
+       "carpimko_complementaire"
+      ]
+     }
+    ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
     "pension_annuelle": 9808.868677911187,
@@ -19006,15 +19076,15 @@
       "type_calcul": "points"
      },
      {
-      "detail": "225.33 points × valeur de service 13.08335 €",
-      "montant": 2948.1130389893115,
-      "regime": "carpimko_complementaire",
-      "type_calcul": "points"
-     },
-     {
       "detail": "150/60 de l'allocation aux vieux travailleurs salariés 2,256.25 € (159 trimestres, 150 au plus)",
       "montant": 5640.613637500001,
       "regime": "cnavpl",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "225.33 points × valeur de service 13.08335 € ; servie à partir du 1er juillet 1990, 2,948.11 € de 1990, soit 2,948.11 € de 1990",
+      "montant": 2948.1130389893115,
+      "regime": "carpimko_complementaire",
       "type_calcul": "points"
      }
     ],
@@ -25012,6 +25082,68 @@
    "annee_liquidation": 2018,
    "coefficient_euros_constants": 1.1937887067178565,
    "mois_liquidation": 2,
+   "reversion": null
+  }
+ },
+ "e62a3d6664d3d012": {
+  "cas": {
+   "requete": {
+    "age_reference": "fixe_apres_bascule",
+    "bascule": "2026",
+    "conversion_acquis": "reference",
+    "debut": "26",
+    "emploi": "cor_2026",
+    "enfants": "0",
+    "euros": "2026",
+    "indexation": "triple_lock_inverse",
+    "liquidation": "67",
+    "naissance": "1959-03-10",
+    "primes": "0",
+    "profil": "plat",
+    "projection": "cor_reference",
+    "salaire": "2",
+    "sexe": "H",
+    "statut": "auxiliaire_medical",
+    "stock": "prix",
+    "table": "unisexe"
+   }
+  },
+  "cle": "auxiliaire_medical|1959-03-10|26|67",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 27777.890641623664,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "1,656.50 points × valeur de service 1.685845 € (moyenne : 121.00 points acquis de 1976 à 1987 × 2.2 €, 440.00 points acquis de 1988 à 1997 × 1.9 €, 352.00 points acquis de 1998 à 2005 × 1.6 €, 743.50 points × 1.516075 €)",
+      "montant": 2792.5949705139847,
+      "regime": "asv_auxiliaires_medicaux",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "573.16 points × valeur de service 21.48 € × coefficient de majoration 1.0250",
+      "montant": 12619.178413929909,
+      "regime": "carpimko_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "18,739.38 points × valeur de service 0.6599 €",
+      "montant": 12366.117257179772,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.0,
+    "trimestres_requis": 0,
+    "trimestres_valides": 164
+   },
+   "annee_liquidation": 2026,
+   "coefficient_euros_constants": 1.0,
+   "mois_liquidation": 4,
    "reversion": null
   }
  },
