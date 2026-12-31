@@ -1,22 +1,21 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: fce82596bb5cca3661ec4e9cba4de98219b11ffb
-date: 2026-12-31T22:31:48Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53048231855
+sources: 3f21e5647518df7ba5442a859cdd6282af841457
+date: 2026-12-31T22:44:53Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53049806657
 presomptions: vert
 durees:
-  fabrique: 238
-  suite: 282
-  tranche_1: 76
-  tranche_2: 282
-  tranche_3: 156
-  tranche_4: 195
-  tranche_5: 196
-  tranche_6: 192
-  tranche_7: 234
-  tranche_8: 155
-  garde: 252
+  fabrique: 255
+  suite: 244
+  tranche_1: 241
+  tranche_2: 81
+  tranche_3: 244
+  tranche_4: 189
+  tranche_5: 206
+  tranche_6: 195
+  tranche_7: 138
+  tranche_8: 180
+  garde: 219
 bouge:
-  temoins: 68 sur 1064
-  plus_grand_ecart: "statut_agent_statutaire_canssm_1965, scénario 3 : 34 359 € → 34 755 € par an (+1,15 %)"
+  temoins: 0 sur 1064
