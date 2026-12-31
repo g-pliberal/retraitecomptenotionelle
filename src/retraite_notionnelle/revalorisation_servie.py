@@ -51,9 +51,11 @@ REGLE_FONCTION_PUBLIQUE = "fonction_publique"
 #: Les régimes que l'article L. 16 du code des pensions civiles et militaires
 #: revalorise, directement ou par renvoi : l'État, la CNRACL (décret
 #: n° 2003-1306, art. 19) et les ouvriers de l'État (décret n° 2004-1056,
-#: art. 15) — les décrets de 2004 à 2007 les nomment tous trois.
+#: art. 15) — les décrets de 2004 à 2007 les nomment tous trois —, et le
+#: personnel de la caisse des mines (son statut, titre II, art. 40).
 REGIMES_FONCTION_PUBLIQUE = frozenset({
     "fonction_publique_etat", "pensions_civiles_1853", "cnracl", "fspoeie",
+    "canssm_personnel",
 })
 
 

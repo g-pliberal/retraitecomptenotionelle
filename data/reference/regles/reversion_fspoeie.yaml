@@ -347,8 +347,13 @@ approximations:
     radiation des contrôles, et tout enfant déclaré pour un enfant issu du mariage ;
     le cas de la radiation pour réduction d'effectifs (article 26, II), la pension
     d'orphelin (article 27) et la part des lits que représentent des orphelins seuls
-    (article 29) ne sont pas portés ; les montants sont ceux de l'année du décès
+    (article 29) ne sont pas portés
   effet: non mesuré
+- ecart: >-
+    les montants sont ceux du jour du décès (article 25) : la hausse des pensions qui survient
+    le 1er du mois suivant, où la réversion commence, n'y est pas encore
+  effet: >-
+    la hausse de ce jour, pour le seul décès du mois d'avant : 4 % pour qui meurt en juin 2022
 - ecart: >-
     le partage, par moitié avant 1979, au prorata des mariages depuis, lit les
     précédents conjoints que la saisie
@@ -446,6 +451,10 @@ code:
   moteur: >-
     Reversions lit les versions de cette fiche. Le paquet du site porte ses versions.
 historique:
+- >-
+  2026-12-31 — la pension de l'ouvrier mort en service se lit au jour de sa mort, et non au
+  premier jour du trimestre ; celle du retraité aussi, et non au 31 décembre de la même année,
+  hausses d'après comprises (action 193, fiche dernier_traitement_fonction_publique).
 - >-
   2026-12-31 — un mariage antérieur à l'événement suffit au conjoint de l'invalide, et de qui
   meurt en service (article 26, I, 2° ; action 153) : marié un an avant ce décès, sans enfant,

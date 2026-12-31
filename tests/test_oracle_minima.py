@@ -29,6 +29,7 @@ from pathlib import Path
 import pytest
 
 from facade import Carriere, Simulateur, liquider
+from outils_traitement import du_depot_a_openfisca
 from retraite_notionnelle.calendrier import date_d_effet
 from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
 from retraite_notionnelle.config import Parametres
@@ -150,7 +151,8 @@ def test_le_temoin_suit_sa_convention_de_traduction(temoin, nous):
             assert moi["pension_avant_minimum"] < moi["pension"], code
         else:
             assert moi["services"] == eux["services"], code
-            assert moi["pension_avant_minimum"] == pytest.approx(
+            lecture = du_depot_a_openfisca(profil["liquidation"])
+            assert moi["pension_avant_minimum"] * lecture == pytest.approx(
                 eux["pension_avant_minimum"], rel=PRECISION_OPENFISCA), code
 
 
@@ -256,8 +258,9 @@ def test_sans_le_taux_plein_aucun_minimum_apres_2015(temoin, nous):
     eux, moi = entree["openfisca"], nous[code]
     assert eux["decote_trimestres"] == moi["decote_trimestres"] > 0
     assert eux["minimum_garanti"] == 0
+    lecture = du_depot_a_openfisca(entree["profil"]["liquidation"])
     assert moi["pension"] == moi["pension_avant_minimum"] == pytest.approx(
-        eux["pension_brute"], rel=PRECISION_OPENFISCA)
+        eux["pension_brute"] / lecture, rel=PRECISION_OPENFISCA)
 
 
 # -- le minimum contributif ------------------------------------------------------

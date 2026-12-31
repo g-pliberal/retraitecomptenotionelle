@@ -126,7 +126,7 @@ export class ScenarioActuel {
     // dépassement épuise (`droit/cumul.js`).
     this.prelevementsHistoriques = chargerPrelevementsHistoriques(paquet);
     // Les revalorisations des pensions servies, qui portent aussi le
-    // traitement d'une pension différée : voir `coefficientTraitementDiffere`.
+    // traitement d'une pension différée : voir `coefficientDuDernierTraitement`.
     this.revalorisationsPensions = new RevalorisationsPensions(paquet, macro);
     // Le maximum de la pension des cultes, que la fraction d'avant 1998
     // proratise : voir `cultes.js`.

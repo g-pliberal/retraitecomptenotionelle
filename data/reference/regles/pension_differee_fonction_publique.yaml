@@ -1,14 +1,16 @@
 schema_version: 1
 id: pension_differee_fonction_publique
 intitule: >-
-  Pension différée d'un fonctionnaire de l'État, de la CNRACL ou du FSPOEIE radié
+  Pension différée d'un fonctionnaire de l'État, de la CNRACL ou du FSPOEIE, ou d'un agent
+  de la caisse des mines, dont le statut renvoie au code des pensions, radié
   des cadres avant de pouvoir liquider : le traitement de référence, celui de l'indice
-  détenu six mois à la cessation, est revalorisé comme les pensions civiles de la
+  détenu six mois à la cessation, au point de ce jour (fiche
+  dernier_traitement_fonction_publique), est revalorisé comme les pensions civiles de la
   radiation à la mise en paiement — la revalorisation du jour de la mise en paiement
   comprise, celle du jour de la radiation non — ; avant 2004, la péréquation lui
   faisait suivre le point. En 2020, le coefficient de L. 161-25, 1 %, la dérogation
   de 0,3 % ne visant que les pensions servies.
-regimes: [cnracl, fonction_publique_etat, fspoeie]
+regimes: [canssm_personnel, cnracl, fonction_publique_etat, fspoeie]
 etat: transcrite
 effet: >-
   Fonctionnaires partis avant l'âge et qui liquident plus tard. Jusqu'au 24 septembre
@@ -18,8 +20,9 @@ effet: >-
   39 913, 14,9 % de moins — le point est resté gelé de 2010 à 2016. Jusqu'au 24 décembre
   2026, il ne suivait plus rien après le coefficient de janvier 2026 : le fonctionnaire de
   l'État né en 1980, passé au privé à trente-cinq ans, avait à soixante-quatre ans, en
-  2044, 393 € par mois de l'État au lieu de 537, en euros de 2026. tests/test_cnracl.py,
-  et deux témoins de parcours rejouent la règle dans les deux moteurs.
+  2044, 393 € par mois de l'État au lieu de 537, en euros de 2026. Jusqu'au 31 décembre 2026,
+  il comptait une fois et demie la hausse du point survenue l'année de la radiation : passé au
+  privé le 1er juillet 2023 et payé en janvier 2026, l'agent a 0,74 % de moins.
 presomptions:
   radiation_au_1er_janvier_suivant: >-
     le jour d'où le traitement suit la revalorisation des pensions
@@ -28,8 +31,10 @@ sources:
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
-    Aucun exemple chiffré publié n'a été trouvé. Le modèle date la radiation au
-    1er janvier qui suit la dernière année de service, à l'année près. L'annexe du
+    Aucun exemple chiffré publié n'a été trouvé. L'agent radié le jour d'une
+    revalorisation et payé plus tard ne la reçoit pas ici, quand celui qui est payé ce
+    jour-là la reçoit : L. 25 ne dit pas si « la période comprise entre » les deux dates
+    contient son premier jour ; à lire sur le site de la CNRACL. L'annexe du
     décret n° 2007-262 de la Banque de France n'écrit pas la règle, et son agent
     parti avant l'âge garde la revalorisation des salaires ; la lire en entier.
   lectures:
@@ -72,24 +77,24 @@ textes_a_rattacher:
 - reference: loi n° 2019-1446, article 81 (JORFARTI000039675431)
 code:
   moteur: >-
-    `salaire_de_reference` voit la pension différée quand, dans l'un des trois régimes du
-    code des pensions (`REGIMES_CODE_DES_PENSIONS`), la mise en paiement vient après le
-    1er janvier qui suit la dernière année de service, où le modèle présume la
-    radiation : le dernier traitement suit alors, de la radiation à la mise en
-    paiement, les revalorisations des pensions civiles (`coefficient_traitement_differe`,
-    `RevalorisationsPensions`) — la péréquation, qui suit le point d'indice, jusqu'en
-    2003 (`FIN_PEREQUATION`, `MinimumGaranti.ratio_point_indice`), les décrets de 2004 à
+    `salaireDeReference` voit la pension différée quand, dans l'un des régimes du code des
+    pensions (`REGIMES_CODE_DES_PENSIONS`) ou dont le statut y renvoie
+    (`REGIMES_RENVOYANT_AU_CODE`), la mise en paiement vient après le dernier mois
+    de service, celui où finit la dernière ligne au régime ; un relevé qui ne dit que des
+    années la finit le 31 décembre. Le dernier traitement, au point de ce mois, suit alors,
+    de la radiation à la mise en paiement, les revalorisations des pensions civiles
+    (`coefficientDuDernierTraitement`, `RevalorisationsPensions`) — la péréquation, qui suit
+    le point d'indice, jusqu'au 31 décembre 2003 (`FIN_PEREQUATION`), les décrets de 2004 à
     2008, L. 161-23-1 ensuite, sur les prix projetés après la dernière parue —, celle du
     jour de la mise en paiement comprise, celle du jour de la radiation non. Une mise en
-    paiement d'avant 2004 garde le point.
+    paiement d'avant 2004 prend le point du jour.
   javascript: >-
     moteur/js/droit/liquider.js : salaireDeReference ; moteur/js/droit/coordonner.js :
-    REGIMES_CODE_DES_PENSIONS ; moteur/js/revalorisation.js :
-    coefficientTraitementDiffere, RevalorisationsPensions, FIN_PEREQUATION ;
-    moteur/js/regimes.js : MinimumGaranti.ratioPointIndice
+    REGIMES_CODE_DES_PENSIONS, REGIMES_RENVOYANT_AU_CODE ; moteur/js/revalorisation.js :
+    coefficientDuDernierTraitement, RevalorisationsPensions, FIN_PEREQUATION
   parametres: >-
     legislation/revalorisation_pensions.csv,
     legislation/revalorisation_pensions_fonction_publique.csv : date_effet, coefficient ;
-    legislation/point_indice_fonction_publique.csv : annee, valeur
-  tests: [tests/test_cnracl.py, tests/test_simulateur.py,
+    legislation/point_indice_releves.csv : date_effet, valeur
+  tests: [tests/test_cnracl.py, tests/test_dernier_traitement.py, tests/test_simulateur.py,
     tests/js/moteur.test.js, tests/temoins/simulations.json]

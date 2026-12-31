@@ -1,0 +1,361 @@
+schema_version: 1
+id: dernier_traitement_fonction_publique
+intitule: >-
+  La pension d'un fonctionnaire de l'État, d'un militaire, d'un agent de la CNRACL, d'un
+  ouvrier de l'État ou du personnel de la caisse des mines se calcule sur son dernier
+  traitement, celui de l'emploi et de l'échelon tenus depuis six mois au moment où ses
+  services cessent (L. 15 du code des pensions) : au point d'indice du dernier jour de
+  service. La hausse qui survient après ne la change plus ; celle qui est survenue dans
+  l'année y entre une fois, et entière. Avant 2004, la pension suit le traitement de son
+  indice, et se prend au point du jour où elle commence. Celui qui meurt en service laisse la
+  pension du jour de sa mort.
+domaine: salaire_de_reference
+regimes: [canssm_personnel, cnracl, fonction_publique_etat, fspoeie]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- >-
+  le traitement de la dernière année de service : le salaire moyen de l'année pour une
+  carrière bâtie sur un parcours, ce que l'agent a touché pour un relevé, et les mois qu'il
+  couvre
+- le dernier mois de service dans le régime, ou le mois de la mort
+- la valeur du point d'indice à chaque relèvement
+- liquidation.date_effet
+ecrit:
+- >-
+  le traitement annuel que la pension liquide ; celui de la pension différée reçoit ensuite
+  les revalorisations des pensions (fiche pension_differee_fonction_publique)
+dates_qui_decident:
+- liquidation.date_effet
+versions:
+- id: loi_de_1924
+  statut: lue
+  textes:
+  - id: JORFTEXT000000522949
+    reference: >-
+      loi du 14 avril 1924 portant réforme du régime des pensions civiles et des pensions
+      militaires, dont l'index JORF ne garde que la notice ; lue au fac-similé du Journal
+      officiel du 15 avril 1924, p. 3495 (dossier du projet, JORF_19240415_105.pdf)
+    article: article 2
+    publie_le: 1924-04-15
+    citation: >-
+      « La pension civile ou militaire est basée sur la moyenne des traitements, soldes et
+      émoluments de toute nature, soumis à retenue, dont l'ayant droit a joui pendant les
+      trois dernières années d'activité. »
+    lu_le: 2026-12-31
+  bornes:
+    liquidation.date_effet: [null, 1948-09-21]
+  contenu:
+    droit: >-
+      la moyenne des trois dernières années, que le modèle ne sert pas (approximations)
+  exemples: aucun trouvé
+  exemples_cherches: aucun document d'époque n'est dans le dépôt
+- id: loi_du_20_septembre_1948
+  statut: lue
+  textes:
+  - id: JORFTEXT000000684723
+    article: loi n° 48-1450 du 20 septembre 1948, article 17, I
+    en_vigueur: 1948-09-21
+    citation: >-
+      « La pension est basée sur les derniers émoluments soumis à retenue afférents à l'emploi
+      et classe ou grade et échelon occupés effectivement depuis six mois au moins par le
+      fonctionnaire ou militaire au moment de son admission à la retraite »
+    lu_le: 2026-12-31
+  bornes:
+    liquidation.date_effet: [1948-09-21, 1964-12-01]
+  contenu:
+    droit: >-
+      les derniers émoluments, au moment de l'admission à la retraite. Le modèle n'a le point
+      d'indice que depuis 1960 : avant, le traitement de l'année d'avant le départ suit le
+      salaire moyen jusqu'à l'année du départ
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    la loi, transcrite du fac-similé (data/reference/textes/apportes/), ne chiffre aucun cas
+- id: code_de_1964
+  statut: lue
+  textes:
+  - id: JORFTEXT000000875638
+    article: code des pensions civiles et militaires de retraite, L. 15, tel que la loi n° 64-1339 l'annexe
+    en_vigueur: 1964-12-01
+    citation: >-
+      « Les émoluments de base sont constitués par les derniers émoluments soumis à retenue
+      afférents à l'indice correspondant à l'emploi, grade, classe et échelon effectivement
+      détenus depuis six mois au moins par le fonctionnaire ou militaire au moment de la
+      cessation des services valables pour la retraite »
+    lu_le: 2026-12-31
+  - {id: LEGIARTI000006362705, article: L. 15, en_vigueur: 1982-04-02, lu_le: 2026-12-31}
+  - {id: LEGIARTI000006362706, article: L. 15, en_vigueur: 1991-07-27, lu_le: 2026-12-31}
+  - id: LEGIARTI000006362707
+    article: L. 15
+    en_vigueur: 2002-01-18
+    citation: >-
+      pour l'agent radié à l'issue d'un détachement à l'étranger ou auprès d'un organisme
+      international, « les derniers émoluments afférents à l'indice correspondant aux grades,
+      classes et échelons détenus depuis six mois au moins à la date de la radiation des
+      cadres »
+    lu_le: 2026-12-31
+  - {id: LEGIARTI000006368208, article: "CNRACL, décret n° 65-773, article 15, I", en_vigueur: 1965-09-12, lu_le: 2026-12-31}
+  - {id: LEGIARTI000006368209, article: "décret n° 65-773, article 15, I", en_vigueur: 1976-04-27, lu_le: 2026-12-31}
+  - {id: LEGIARTI000006368210, article: "décret n° 65-773, article 15, I", en_vigueur: 1977-07-19, lu_le: 2026-12-31}
+  - {id: LEGIARTI000006368211, article: "décret n° 65-773, article 15, I", en_vigueur: 1977-07-20, lu_le: 2026-12-31}
+  - {id: LEGIARTI000006368212, article: "décret n° 65-773, article 15, I", en_vigueur: 1982-04-02, lu_le: 2026-12-31}
+  - {id: LEGIARTI000006368213, article: "décret n° 65-773, article 15, I", en_vigueur: 1985-11-19, lu_le: 2026-12-31}
+  - {id: LEGIARTI000006368214, article: "décret n° 65-773, article 15, I", en_vigueur: 1989-03-03, lu_le: 2026-12-31}
+  - id: LEGIARTI000006766753
+    article: ouvriers de l'État, décret n° 65-836, article 9, I
+    en_vigueur: 1982-01-30
+    citation: >-
+      « La pension est basée sur les émoluments annuels soumis à retenue afférents à l'emploi
+      occupé effectivement depuis six mois au moins par l'intéressé au moment de sa radiation
+      des contrôles »
+    lu_le: 2026-12-31
+  - {id: LEGIARTI000006766754, article: "décret n° 65-836, article 9, I", en_vigueur: 1984-07-25, lu_le: 2026-12-31}
+  - {id: LEGIARTI000006766755, article: "décret n° 65-836, article 9, I", en_vigueur: 2002-01-01, lu_le: 2026-12-31}
+  - id: JORFARTI000021334678
+    article: statut de la Caisse autonome nationale de la sécurité sociale dans les mines, articles 34 et 40
+    en_vigueur: 1993-09-21
+    publie_le: 2009-11-26
+    citation: >-
+      « Le classement, les indices et traitements des personnels titulaires sont ceux des
+      fonctionnaires des administrations centrales de l'Etat de grade correspondant. » ; « Les
+      dispositions applicables aux agents réunissant quinze ans de services à la caisse
+      autonome nationale sont, par référence, celles du code des pensions civiles et militaires
+      de retraite. »
+    lu_le: 2026-12-31
+  nee_de: JORFTEXT000000875638
+  bornes:
+    liquidation.date_effet: [1964-12-01, 2004-01-01]
+  contenu:
+    droit: >-
+      le traitement de l'indice tenu à la cessation des services. La pension servie suit
+      ensuite ce traitement, à chaque relèvement du point, jusqu'au 31 décembre 2003 (la
+      péréquation, fiche revalorisation_des_pensions) : elle se prend donc au point du jour où
+      elle commence, la hausse de ce jour comprise, et non au point de la veille. Le personnel
+      de la caisse des mines a la même règle, ici et depuis 2004 : son statut, lu depuis le
+      21 septembre 1993 et supposé le même avant, lui donne les traitements de l'État, et sa
+      pension renvoie au code
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : les textes, qui ne chiffrent aucun cas ; aucune notice d'époque
+- id: code_de_2004
+  statut: lue
+  textes:
+  - id: LEGIARTI000006362708
+    article: L. 15, I
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Aux fins de liquidation de la pension, le montant de celle-ci est calculé en
+      multipliant le pourcentage de liquidation tel qu'il résulte de l'application de
+      l'article L. 13 par le traitement ou la solde soumis à retenue afférents à l'indice
+      correspondant à l'emploi, grade, classe et échelon effectivement détenus depuis six mois
+      au moins par le fonctionnaire ou militaire au moment de la cessation des services
+      valables pour la retraite »
+    lu_le: 2026-12-31
+  - {id: LEGIARTI000006400879, article: "CNRACL, décret n° 2003-1306, article 17, I", en_vigueur: 2004-01-01, lu_le: 2026-12-31}
+  - {id: LEGIARTI000021269247, article: "décret n° 2003-1306, article 17, I", en_vigueur: 2009-11-16, lu_le: 2026-12-31}
+  - id: LEGIARTI000049428958
+    article: décret n° 2003-1306, article 17, I
+    en_vigueur: 2024-04-18
+    citation: >-
+      « le traitement soumis à retenue afférent à l'indice correspondant à l'emploi, grade,
+      classe et échelon effectivement détenus depuis six mois au moins par le fonctionnaire au
+      moment de la cessation des services valables pour la retraite »
+    lu_le: 2026-12-31
+  - {id: LEGIARTI000006781483, article: "ouvriers de l'État, décret n° 2004-1056, article 14, I", en_vigueur: 2004-01-01, lu_le: 2026-12-31}
+  - {id: LEGIARTI000027125208, article: "décret n° 2004-1056, article 14, I", en_vigueur: 2013-04-01, lu_le: 2026-12-31}
+  - {id: LEGIARTI000042596523, article: "décret n° 2004-1056, article 14, I", en_vigueur: 2020-12-03, lu_le: 2026-12-31}
+  - id: LEGIARTI000051969271
+    article: décret n° 2004-1056, article 14, I
+    en_vigueur: 2025-10-01
+    citation: >-
+      « les émoluments annuels soumis à retenue afférents à l'emploi occupé effectivement
+      depuis six mois au moins par l'intéressé au moment de sa radiation des contrôles » ;
+      « Pour les intéressés rémunérés en fonction des salaires pratiqués dans l'industrie, les
+      émoluments susvisés sont déterminés par la somme brute obtenue en multipliant par 1 759
+      le salaire horaire de référence correspondant à leur catégorie professionnelle au moment
+      de la radiation des contrôles »
+    lu_le: 2026-12-31
+  - reference: >-
+      réponse du ministre de la Fonction publique, publiée par la CFDT dans son communiqué du
+      28 juin 2022, « Retraites et point d'indice, les deux revalorisations ne sont pas
+      cumulables »
+    citation: >-
+      « les fonctionnaires radiés des cadres le 1er juillet 2022 (dernier jour de travail le 30
+      juin) et ayant la jouissance de leur pension à cette date, bénéficient de la
+      revalorisation de leur pension de 4 % » ; pour ceux du 2 juillet, « leur pension sera
+      calculée sur la base d'une valeur du point Fonction publique revalorisée de 3.5 % »
+    lu_le: 2026-12-31
+    empreinte: >-
+      sha256:818e5b6d8cb684fa898560da9131b4c87e31c65a0c169e547b305fb7ca1fb867, le PDF du communiqué, téléchargé sur cfdt-ufetam.org le 31
+      décembre 2026
+  - reference: >-
+      centre de gestion de la fonction publique territoriale de Vaucluse, circulaire n° 22-68
+      du 6 septembre 2022, « Revalorisation des retraites de base et du point d'indice – Impact
+      sur la pension des agents », pour les agents de la CNRACL
+    citation: >-
+      « Ces deux dispositifs ne sont pas cumulables. En effet, selon la date de radiation des
+      cadres de vos agents, lors du calcul de leur pension de retraite, ils bénéficient soit de
+      la revalorisation de leur pension, soit de la revalorisation du point d'indice »
+    lu_le: 2026-12-31
+    empreinte: >-
+      sha256:0010e9157e534328ae5720e2444acb7798e71b2fffe1a283e82f64af5ac92592, le PDF de la circulaire, téléchargé sur cdg84.fr le 31 décembre
+      2026
+  nee_de: LEGIARTI000006362708
+  bornes:
+    liquidation.date_effet: [2004-01-01, null]
+  contenu:
+    droit: >-
+      le traitement de l'indice tenu au moment où les services cessent, au point de ce jour.
+      Radié le 1er juillet 2022, l'agent a travaillé jusqu'au 30 juin : il a l'ancien point, et
+      les 4 % que les pensions ont reçus ce jour-là. Radié le lendemain, il a le nouveau point
+      et non les 4 %. Celui qui quitte le service avant d'être payé garde le point de son
+      dernier jour, puis suit les pensions
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : les deux documents de 2022, qui disent la date sans chiffrer de
+    pension ; les pages de la CNRACL sur le même sujet, fermées jusqu'au 3 janvier 2027
+approximations:
+- version: [loi_de_1924]
+  ecart: >-
+    le modèle prend le dernier traitement, et non la moyenne des trois dernières années
+  effet: >-
+    non mesuré ; les seules pensions prises avant le 21 septembre 1948
+- version: [loi_de_1924, loi_du_20_septembre_1948]
+  ecart: >-
+    faute de point avant 1960, le traitement de l'année d'avant le départ suit le salaire moyen
+  effet: non mesuré
+- version: [loi_du_20_septembre_1948, code_de_1964]
+  textes: >-
+    loi n° 48-1450, article 17, II ; L. 15 du code annexé à la loi n° 64-1339, dernier alinéa
+  ecart: >-
+    la part des émoluments qui dépasse six fois le minimum vital, puis, depuis décembre 1964,
+    dix fois le traitement brut de l'indice 100, « n'est comptée que pour moitié » : le modèle
+    la compte entière. La rédaction de L. 15 du 2 avril 1982 n'a plus cet alinéa ; sa fin n'est
+    pas lue
+  effet: non mesuré ; les seuls traitements très élevés
+- version: [code_de_1964, code_de_2004]
+  regime: fspoeie
+  textes: décret n° 65-836, article 9 ; décret n° 2004-1056, article 14
+  ecart: >-
+    l'ouvrier de l'État payé sur les salaires de l'industrie a pour base 1 759 fois le salaire
+    horaire de sa catégorie au jour de sa radiation (1 960 fois avant 2002) : faute de ces
+    bordereaux, le modèle lui fait suivre le point d'indice
+  effet: non mesuré
+- version: [code_de_1964, code_de_2004]
+  ecart: >-
+    un parcours paie l'année à son salaire moyen, que le modèle prend pour touché au point
+    moyen des douze mois ; un relevé, au point moyen des mois travaillés, comptés de janvier.
+    L'avancement obtenu dans l'année y entre pour sa moyenne, et non pour le dernier échelon
+    tenu depuis six mois
+  effet: >-
+    nul sans avancement dans la dernière année ; non mesuré autrement
+- version: [code_de_1964, code_de_2004]
+  textes: loi locale du 15 novembre 1909, article 10 ; loi du 31 mars 1873, article 43
+  ecart: >-
+    le ministre d'un culte d'Alsace-Moselle, que l'État paie au même point, est lu de la même
+    façon, sur les « émoluments de service touchés en dernier lieu » ; sa loi ne dit pas de
+    quel jour est le point
+  effet: >-
+    celui de la règle : 0,74 % de moins pour un départ au 1er janvier 2024
+sources:
+  lu_le: 2026-12-31
+  prochaine_relecture: 2027-03-31
+  a_relire:
+  - >-
+    Le site de la CNRACL, fermé du 1er au 3 janvier 2027 : « Revalorisation du point d'indice
+    de la fonction publique : quel impact sur votre pension » et « Revalorisation et situation
+    indiciaire ». Y chercher un exemple chiffré.
+  - >-
+    Le point monte de 21 % au 1er novembre 1961 et de 16 % au 1er décembre 1962 dans la
+    transcription d'OpenFisca-France (décrets n° 61-1101 et n° 62-1382, absents des index) :
+    lire ces décrets, et dire si ces hausses ont relevé aussi les pensions déjà prises.
+  - >-
+    Les règlements de la CNRACL d'avant le 12 septembre 1965 et des ouvriers de l'État d'avant
+    le 2 octobre 1965, que le modèle suppose pareils au code.
+  lectures:
+  - type: legifrance
+    reference: >-
+      L. 15 du code des pensions civiles et militaires de retraite, ses quatre rédactions ;
+      décret n° 65-773, article 15, ses sept rédactions ; décret n° 2003-1306, article 17, ses
+      trois rédactions ; décret n° 65-836, article 9, ses trois rédactions ; décret
+      n° 2004-1056, article 14, ses quatre rédactions ; dans l'index LEGI du dépôt
+    date: 2026-12-31
+  - type: jorf
+    reference: >-
+      loi du 14 avril 1924, article 2, au fac-similé du Journal officiel du 15 avril 1924 ;
+      loi n° 48-1450, article 17, et code annexé à la loi n° 64-1339, L. 15 et L. 16, dans leur
+      transcription (data/reference/textes/apportes/)
+    date: 2026-12-31
+  - type: autre
+    reference: >-
+      CFDT, « Retraites et point d'indice, les deux revalorisations ne sont pas cumulables »,
+      communiqué du 28 juin 2022, qui cite la réponse du ministre de la Fonction publique
+    url: https://www.cfdt-ufetam.org/wp-content/uploads/2022/09/revalorisations_retraite_point_indice_non_cumulables_12-09-22.pdf
+    date: 2022-06-28
+  - type: autre
+    reference: >-
+      centre de gestion de Vaucluse, circulaire n° 22-68, « Revalorisation des retraites de
+      base et du point d'indice »
+    url: https://www.cdg84.fr/wp-content/uploads/2022/09/22-68-revalorisation-des-retraites.pdf
+    date: 2022-09-06
+code:
+  moteur: >-
+    Le traitement de la dernière année est rapporté au point moyen des mois où il a été touché,
+    puis porté au point du dernier jour de service, celui du mois d'avant la radiation ; avant
+    2004, au point du mois où la pension se paie. La radiation est la fin de la dernière ligne
+    au régime, ou, pour qui part en fonctions, le jour du départ. À qui meurt avant son départ,
+    c'est le mois de la mort qui tient lieu de dernier mois. La pension différée reçoit en plus
+    les revalorisations des pensions. Un régime qui a son propre point le garde.
+  javascript: >-
+    moteur/js/droit/liquider.js : salaireDeReference ; moteur/js/revalorisation.js :
+    coefficientDuDernierTraitement ; moteur/js/regimes.js : MinimumGaranti.pointDuMois,
+    MinimumGaranti.pointMoyen ; moteur/js/carriere.js : moisDuDeces
+  parametres: >-
+    legislation/point_indice_releves.csv : date_effet, valeur
+  tests:
+  - >-
+    tests/test_dernier_traitement.py : les hausses de 1994, 1995, 2016, 2022 et 2023, avant et
+    après le départ, dans les quatre régimes, la pension différée, le relevé, l'agent mort en
+    service, et la pension servie d'avant 2004
+  - tests/test_canssm_personnel.py
+  - tests/test_cnracl.py
+  - tests/test_oracle.py
+  - tests/test_destinie.py
+  - tests/test_trajectoire.py
+referents:
+  openfisca_france_pension:
+    equivalent: >-
+      fonction_publique_salaire_de_reference : le traitement de l'année d'avant le départ, mis
+      en indice au point du 1er janvier de cette année-là, et payé au point du 1er janvier du
+      départ
+    confrontation: >-
+      le 31 décembre 2026 (tests/outils_traitement.py) : une fois sa lecture du 1er janvier
+      convertie en celle du dernier jour, les deux traitements s'accordent au millionième. L'écart
+      qui reste est le sien : sa hausse de l'année entre une fois et demie
+  destinie_2:
+    equivalent: le dernier traitement, au point de la fin de l'année
+    confrontation: >-
+      le 31 décembre 2026 (tests/test_destinie.py) : 0,05 % d'écart sur la pension d'un départ
+      de 2018, contre 0,6 % avant la correction ; il vient du mois de janvier 2017, payé à
+      l'ancien point
+  trajectoire:
+    equivalent: le salaire de la dernière année pleine, revalorisé comme les pensions
+    confrontation: >-
+      le 31 décembre 2026 (tests/test_trajectoire.py) : 0,74 % de moins au dépôt pour un départ
+      de janvier 2024 ; l'écart est le sien
+historique:
+- docs/feuille_de_route/193/2026-12-31-le-dernier-traitement-au-point-du-dernier-jour.md
+effet: >-
+  Toutes les pensions de la fonction publique prises l'année d'une hausse du point, ou la
+  suivante, et celles d'avant 2004. Jusqu'au 31 décembre 2026, le modèle portait le salaire
+  moyen de la dernière année par le rapport des points de deux 1ers janvier : la hausse de
+  l'année, déjà pour partie dans ce salaire, comptait une fois et demie, et un départ en cours
+  d'année ignorait celle de son année. Un agent de l'État né le 1er janvier 1961, entré à vingt
+  ans, au salaire moyen, parti le 1er janvier 2023 : 35 182 € par an et non 35 797, 1,72 % de
+  moins ; un agent territorial parti le 1er janvier 2024, 0,74 % de moins ; un agent de l'État
+  parti le 1er octobre 2022, 35 650 € et non 35 047, 1,72 % de plus. La pension était de 6,1 %
+  trop haute pour un départ de janvier 1981, et de 5,8 % trop basse en octobre, année où le
+  point a monté de 12 %. Mort en service en juillet 2022, un agent né en 1970 laisse 11 885 €
+  par an et non 11 684. Un départ à venir ne bouge pas : aucune hausse du point n'est encore
+  décidée.

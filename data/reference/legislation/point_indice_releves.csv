@@ -1,4 +1,4 @@
-# Le point d'indice de la fonction publique, à chaque relèvement, depuis 1976
+# Le point d'indice de la fonction publique, à chaque relèvement, depuis 1960
 # ---------------------------------------------------------------------------
 # source_id: legifrance_textes, openfisca_france
 #
@@ -11,6 +11,11 @@
 # en juillet 2002. Depuis 2004, il ne suit plus le point ; les pensions de la Caisse
 # locale de retraites de Nouvelle-Calédonie, elles, le suivent encore, et leur propre
 # point n'est relevé que depuis 2010 : avant, le moteur lit celui-ci à sa place.
+#
+# LE DERNIER TRAITEMENT, que les pensions de l'État, de la CNRACL et du FSPOEIE
+# liquident, se lit à cette série aussi : une année se paie au point moyen de ses mois,
+# et la pension se calcule au point du dernier jour de service (L. 15) ; avant 2004, à
+# celui du jour où elle se paie, et elle suit ensuite chaque relèvement (L. 16).
 #
 # valeur : le traitement annuel brut de CENT points d'indice majoré, dans la
 # monnaie du texte (F, puis EUR ; un euro vaut 6,55957 F).
@@ -38,7 +43,67 @@
 # n° 84/22, 4 009,16 F par mois pour l'indice 194 au 1er juillet 1984. De décembre
 # 1982 à novembre 1983, la valeur est une moyenne, les décrets relevant davantage les
 # bas traitements : le minimum y est sans doute un peu trop bas (niveau `moyenne`).
+# Les valeurs de 1960 à 1975, ajoutées le 31 décembre 2026, viennent de la même source :
+# à chaque 1er janvier, celles de la série annuelle. Leurs deux sauts, 21 % au
+# 1er novembre 1961 et 16 % au 1er décembre 1962, sont ceux des décrets n° 61-1101 et
+# n° 62-1382, que ni l'index du Journal officiel ni la base LEGI ne donnent.
 date_effet,valeur,unite,indice_maximum,legi,fiabilite
+1960-01-01,2336,F,,,haute
+1960-08-01,2359,F,,,haute
+1960-10-01,2405,F,,,haute
+1961-03-01,2453,F,,,haute
+1961-07-01,2525,F,,,haute
+1961-11-01,3054,F,,,haute
+1962-01-01,3122,F,,,haute
+1962-10-01,3153,F,,,haute
+1962-12-01,3665,F,,,haute
+1963-01-01,3830,F,,,haute
+1963-04-01,3983,F,,,haute
+1963-10-01,4063,F,,,haute
+1964-01-01,4134,F,,,haute
+1964-04-01,4217,F,,,haute
+1964-10-01,4299,F,,,haute
+1965-04-01,4385,F,,,haute
+1965-10-01,4471,F,,,haute
+1966-04-01,4560,F,,,haute
+1966-10-01,4650,F,,,haute
+1967-03-01,4743,F,,,haute
+1967-09-01,4848,F,,,haute
+1968-02-01,4957,F,,,haute
+1968-06-01,5151,F,,,haute
+1968-10-01,5355,F,,,haute
+1969-04-01,5462,F,,,haute
+1969-10-01,5623,F,,,haute
+1970-01-01,5679,F,,,haute
+1970-04-01,5902,F,,,haute
+1970-10-01,6028,F,,,haute
+1971-01-01,6148,F,,,haute
+1971-06-01,6238,F,,,haute
+1971-10-01,6466,F,,,haute
+1971-11-01,6538,F,,,haute
+1972-01-01,6568,F,,,haute
+1972-02-01,6667,F,,,haute
+1972-06-01,6778,F,,,haute
+1972-09-01,6844,F,,,haute
+1972-10-01,6993,F,,,haute
+1973-01-01,7225,F,,,haute
+1973-06-01,7332,F,,,haute
+1973-07-01,7367,F,,,haute
+1973-08-01,7421,F,,,haute
+1973-10-01,7705,F,,,haute
+1973-12-01,7830,F,,,haute
+1974-01-01,7937,F,,,haute
+1974-02-01,8096,F,,,haute
+1974-04-01,8274,F,,,haute
+1974-06-01,8401,F,,,haute
+1974-07-01,8481,F,,,haute
+1974-09-01,8639,F,,,haute
+1974-11-01,8879,F,,,haute
+1974-12-01,9078,F,,,haute
+1975-01-01,9207,F,,,haute
+1975-04-01,9439,F,,,haute
+1975-07-01,9602,F,,,haute
+1975-10-01,9975,F,,,haute
 1976-01-01,10234,F,,,haute
 1976-04-01,10456,F,,,haute
 1976-07-01,10668,F,,,haute

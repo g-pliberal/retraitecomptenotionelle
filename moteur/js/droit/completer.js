@@ -1325,7 +1325,7 @@ export const DROITS_D_AVANT_1973 = new Map([
  */
 function plancherGaranti(moteur, carriere, eligible) {
   const { annuites, trimestresServices, dureeMaximum, anneeDuBareme } = eligible;
-  const [annee, mois] = [carriere.anneeLiquidation, carriere.moisLiquidation];
+  const { annee, mois } = carriere.moisDuDeces ?? carriere.dateLiquidation;
   return annuites === null
     ? moteur.minimumGaranti.montant(annee, trimestresServices, dureeMaximum, mois, anneeDuBareme)
     : moteur.minimumGaranti.montantDAnnuites(annuites, trimestresServices, annee, mois,
@@ -1342,7 +1342,7 @@ function plancherGaranti(moteur, carriere, eligible) {
  * au minimum s'y comparent au minimum entier du jour (§ 222).
  */
 function limitesDuCumul(moteur, carriere, pensions, contributifs, garantis, servies) {
-  const [annee, mois] = [carriere.anneeLiquidation, carriere.moisLiquidation];
+  const { annee, mois } = carriere.moisDuDeces ?? carriere.dateLiquidation;
   const entiers = {
     contributif: moteur.minimumContributif.valeurs(annee, mois)[0],
     garanti: moteur.minimumGaranti.reference(annee, mois)?.[0] ?? 0.0,

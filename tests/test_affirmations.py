@@ -2478,16 +2478,18 @@ def _(m: Modele):
 
 @controle("fourchette_deux_lectures")
 def _(m: Modele):
-    # La dépense finale varie peu, le cumul porte sur tous les exercices.
+    # Le modèle croise le COR à l'horizon : la dépense finale et le coefficient n'y bougent pas
+    # d'un demi-centième, dans un sens ou dans l'autre. Le cumul porte sur tous les exercices.
     scenario = "notionnel_liberal"
     haut = m.cout.solde_derive
     debut, fin = m.solde.premiere_annee_projetee, m.solde.derniere_annee
     horizon = m.cout.avenir.annee(fin)
-    assert horizon.part_pib_derive(scenario) < horizon.part_pib(scenario)
+    assert horizon.part_pib_derive(scenario) == pytest.approx(
+        horizon.part_pib(scenario), rel=0.005)
+    assert haut.annee(haut.derniere_annee).coefficient(scenario) == pytest.approx(
+        m.horizon.coefficient(scenario), rel=0.005)
     assert (haut.solde_moyen(scenario, debut, haut.derniere_annee)
             > m.solde.solde_moyen(scenario, debut, fin))
-    assert (haut.annee(haut.derniere_annee).coefficient(scenario)
-            > m.horizon.coefficient(scenario))
     assert m.cout.dette_derive.horizon(scenario) < m.cout.dette.horizon(scenario)
 
 

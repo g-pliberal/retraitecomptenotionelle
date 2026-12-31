@@ -568,7 +568,8 @@ export class Echeancier {
 
   /**
    * Les pensions du défunt menées à l'année du décès — l'année courante pour
-   * un décès à venir, jamais avant le départ —, cette année, les régimes qui
+   * un décès à venir, jamais avant le départ ; celle d'un fonctionnaire, au jour
+   * de sa mort (`faireVivre`) —, cette année, les régimes qui
    * lui ont versé leur droit en capital avant son décès, sa majoration pour
    * enfants, régime par régime, menée comme la pension qui la porte, et de même
    * la part de chaque pension que le minimum contributif y ajoute ; enfin,
@@ -579,7 +580,7 @@ export class Echeancier {
   _pensionsAuDeces(carriere, deces) {
     const annee = Math.max(carriere.anneeLiquidation, Math.min(
       Number(deces.slice(0, 4)), this.simulateur.parametres.annee_courante));
-    const vivante = faireVivre(this.simulateur, carriere, this.auDepart, annee);
+    const vivante = faireVivre(this.simulateur, carriere, this.auDepart, annee, { deces });
     const { releves, suites } = this._auSalaireMinimal(
       this.auDepart.pensions_par_regime, deces, `${annee}-12-31`);
     const menee = (r) => coefficientServi(r) * releves.get(r.regime);

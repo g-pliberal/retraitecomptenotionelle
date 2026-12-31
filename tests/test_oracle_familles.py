@@ -31,6 +31,7 @@ from pathlib import Path
 import pytest
 
 from facade import Carriere, Simulateur, liquider, ouvrir, releve
+from outils_traitement import du_depot_a_openfisca
 from retraite_notionnelle.calendrier import date_d_effet
 from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
 from retraite_notionnelle.config import Parametres
@@ -264,9 +265,10 @@ def test_la_pension_a_temps_partiel_concorde_au_centime(temoin, nous):
         assert _coefficient_de_proratisation(
             moi["services"], 0, moi["proratisation"]) == pytest.approx(
                 eux["coefficient_de_proratisation"], abs=TOLERANCE_EXACTE), code
-        assert moi["traitement_de_reference"] == pytest.approx(
+        lecture = du_depot_a_openfisca(entree["profil"]["liquidation"])
+        assert moi["traitement_de_reference"] * lecture == pytest.approx(
             eux["traitement_de_reference"], rel=PRECISION_OPENFISCA), code
-        assert moi["pension_avant_minimum"] == pytest.approx(
+        assert moi["pension_avant_minimum"] * lecture == pytest.approx(
             eux["pension_avant_minimum"], rel=PRECISION_OPENFISCA), code
 
 
@@ -497,9 +499,10 @@ def test_la_pension_des_parents_ne_s_ecarte_que_de_l_annee_retenue(temoin, nous)
     les sépare."""
     for code, entree in _meres(temoin):
         eux, moi = entree["openfisca"], nous[code]
-        assert moi["traitement_de_reference"] == pytest.approx(
+        lecture = du_depot_a_openfisca(entree["profil"]["liquidation"])
+        assert moi["traitement_de_reference"] * lecture == pytest.approx(
             eux["traitement_de_reference"], rel=PRECISION_OPENFISCA), code
-        echangee = (moi["pension_avant_minimum"]
+        echangee = (moi["pension_avant_minimum"] * lecture
                     * moi["proratisation"] / eux["duree_requise_de_la_generation"]
                     * eux["taux_de_liquidation"] / moi["taux_de_liquidation"])
         assert echangee == pytest.approx(eux["pension_avant_minimum"],

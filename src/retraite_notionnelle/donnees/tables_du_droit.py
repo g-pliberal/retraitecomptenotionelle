@@ -2018,7 +2018,7 @@ class MinimumGaranti:
             dossier / "indice_100_fonction_publique.csv")
         self._indice_100_du_minimum = self._serie_de_l_article_7(
             dossier / "indice_100_minimum_garanti.csv")
-        # Le point à chaque relèvement, depuis 1976 : (année, mois, jour, euros
+        # Le point à chaque relèvement, depuis 1960 : (année, mois, jour, euros
         # par an, plus haut indice qu'il paie ou ``None``, fiabilité).
         self._point_releves = self._releves_du_point(dossier / "point_indice_releves.csv")
 
@@ -2071,12 +2071,11 @@ class MinimumGaranti:
         return applicable[0] * point[0], min(applicable[1], point[1])
 
     def ratio_point_indice(self, depart: int, arrivee: int) -> float | None:
-        """Ce que devient un traitement indiciaire entre deux années.
+        """Ce que devient un traitement indiciaire du 1er janvier d'une année à
+        celui d'une autre.
 
-        Un fonctionnaire garde son indice : son traitement suit le point, et
-        c'est le point qui dit ce que vaut, l'année du départ, le traitement
-        perçu l'année d'avant. ``None`` quand la série ne couvre pas les deux
-        années, et le modèle retombe alors sur les prix.
+        Un fonctionnaire garde son indice : son traitement suit le point.
+        ``None`` quand la série ne couvre pas les deux années.
         """
         de, a = self._point_indice(depart), self._point_indice(arrivee)
         if de is None or a is None or de[0] <= 0:
@@ -2093,7 +2092,7 @@ class MinimumGaranti:
     def _point_au_premier(self, annee: int, mois: int, indice: int
                           ) -> tuple[float, Fiabilite] | None:
         """Le traitement annuel d'un point pour cet indice majoré au premier jour
-        de ``mois``, depuis 1976, et sa fiabilité (``point_indice_releves.csv``)."""
+        de ``mois``, depuis 1960, et sa fiabilité (``point_indice_releves.csv``)."""
         applicable = None
         for debut_annee, debut_mois, debut_jour, valeur, maximum, fiabilite in self._point_releves:
             if (debut_annee, debut_mois, debut_jour) <= (annee, mois, 1) \

@@ -9,8 +9,8 @@ intitule: >-
   dont les dérogations de 2019 (0,3 %) et de 2020 (cinq coefficients selon la retraite
   totale de décembre 2019) ; dans la fonction publique, la péréquation jusqu'en
   2003, un décret par an de 2004 à 2008, puis L. 161-23-1 (L. 16 du code des pensions
-  civiles et militaires).
-regimes: [assurances_sociales, avts, cancava, cnracl, cssm_mayotte,
+  civiles et militaires, auquel renvoie aussi le statut du personnel de la caisse des mines).
+regimes: [assurances_sociales, avts, cancava, canssm_personnel, cnracl, cssm_mayotte,
   fonction_publique_etat, fspoeie, msa_non_salaries, msa_salaries, organic,
   pensions_civiles_1853, regime_general, rsi]
 etat: conforme
@@ -46,10 +46,13 @@ sources:
     plusieurs fois depuis 2014, le montant servi de ce que les prix auraient donné. Reste à
     lire : la péréquation des pensions de l'État avant 2004 au-delà du point d'indice, que
     le salaire moyen remplace avant 1960 (tableaux d'assimilation), les revalorisations des
-    régimes spéciaux avant 2009, un texte ou une circulaire du service des retraites de
-    l'État qui dise si la revalorisation du jour du départ est servie depuis 2009 comme les
-    décrets de 2004 à 2007 la servaient, et comment la tranche de 2020 a été appliquée aux
-    pensions prenant effet le 1er janvier 2020 dans la fonction publique.
+    régimes spéciaux avant 2009, et comment la tranche de 2020 a été appliquée aux pensions
+    prenant effet le 1er janvier 2020 dans la fonction publique.
+  - >-
+    À CORRIGER : la revalorisation d'un 1er janvier, que le modèle sert à la pension prise ce
+    jour-là sur un dernier traitement, ne revient qu'aux pensions prises avant (instructions
+    de 2025 et de 2026). Celle du 1er juillet 2022 a été servie aux fonctionnaires radiés ce
+    jour-là. Lire les instructions d'avant, et dire depuis quand.
   - >-
     DROIT EN PROJET, À SUIVRE JUSQU'À LA PROMULGATION : l'article 35 du projet de loi de
     financement pour 2027 (n° 3211) déroge, pour la seule année 2027, à L. 161-23-1. Le
@@ -118,6 +121,27 @@ sources:
     date: 2026-12-27
   - type: autre
     reference: >-
+      La revalorisation du 1er juillet 2022, servie à la pension prise ce jour-là : « les
+      fonctionnaires radiés des cadres le 1er juillet 2022 (dernier jour de travail le 30 juin)
+      et ayant la jouissance de leur pension à cette date, bénéficient de la revalorisation de
+      leur pension de 4 % » (réponse du ministre de la Fonction publique, communiqué de la CFDT
+      du 28 juin 2022) ; pour la CNRACL, circulaire n° 22-68 du centre de gestion de Vaucluse,
+      6 septembre 2022
+    url: https://www.cfdt-ufetam.org/wp-content/uploads/2022/09/revalorisations_retraite_point_indice_non_cumulables_12-09-22.pdf
+    date: 2022-06-28
+  - type: autre
+    reference: >-
+      Instruction interministérielle n° DSS/3A/DB/6BRS/2026/190 du 23 décembre 2026, adressée
+      à toutes les caisses de base, dont le Service des retraites de l'État, la CNRACL et le
+      FSPOEIE : le coefficient du 1er janvier 2027 s'applique aux « pensions de vieillesse de
+      base, de droit direct ou de droit dérivé, revalorisées dans les conditions prévues par
+      l'article L. 161-23-1 du Code de la sécurité sociale et liquidées avec entrée en
+      jouissance antérieure au 1er janvier 2027 » ; même phrase dans celle du 15 décembre 2025
+      (n° DSS/3A/DB/6BRS/2025/174) pour le 1er janvier 2026
+    url: https://bulletins-officiels.social.gouv.fr/instruction-interministerielle-ndeg-dss3adb6brs2026190-du-23-decembre-2026-relative-la-revalorisation-des-pensions-de-vieillesse-des-minima-sociaux-et-des-minima-de-pension-au-1er-janvier-2027
+    date: 2026-12-31
+  - type: autre
+    reference: >-
       Cnav, base de législation, barème « Coefficients de revalorisation des retraites
       », toutes les dates d'effet depuis le 1er janvier 1949 et les cinq tranches
       de 2020 (data/reference/legislation/revalorisation_pensions.csv)
@@ -159,9 +183,10 @@ code:
     `PensionServie.coefficient` revalorise chaque pension, de son départ à l'échéance, par
     la règle de son régime : la valeur de son point, publiée puis projetée, pour un régime
     en points qui en publie une ; pour la fonction publique, la péréquation par le point
-    d'indice jusqu'en 2003, et par le salaire moyen avant 1960, où sa série commence
-    (`PensionServie._perequation`), les décrets de 2004 à 2008, puis L. 161-23-1
-    (`PensionServie._fonction_publique`) ; L. 161-23-1 pour les autres, majorations
+    d'indice, du mois du départ à celui de l'échéance ou à décembre 2003, et par le salaire
+    moyen avant 1960, où sa série commence (`PensionServie._perequation`), les décrets de 2004
+    à 2008, puis L. 161-23-1 (`PensionServie._fonctionPublique`) ; L. 161-23-1 pour les
+    autres, majorations
     forfaitaires de 1972 à 1982 comprises, que le texte les y rattache
     (`REGIMES_REGLE_GENERALE`) ou non, et au 1er avril 2009, le coefficient que la fiche
     `revalorisation_regimes_speciaux` garde pour cinq d'entre eux (`generaleDuRegime`).
@@ -186,9 +211,11 @@ code:
   parametres: >-
     legislation/revalorisation_pensions.csv : date_effet, coefficient,
     mensuel_superieur_a, mensuel_au_plus ;
-    legislation/revalorisation_pensions_fonction_publique.csv : date_effet, coefficient
+    legislation/revalorisation_pensions_fonction_publique.csv : date_effet, coefficient ;
+    legislation/point_indice_releves.csv : date_effet, valeur
   tests:
   - tests/test_revalorisation.py
+  - tests/test_dernier_traitement.py
   - tests/test_revalorisation_du_jour.py
   - tests/test_reversion.py
   - tests/test_departs.py

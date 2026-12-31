@@ -32,6 +32,7 @@ from pathlib import Path
 import pytest
 
 from facade import Simulateur
+from outils_traitement import du_depot_a_openfisca
 from retraite_notionnelle.config import Parametres
 from test_oracle_familles import (
     PRECISION_OPENFISCA,
@@ -350,8 +351,9 @@ def test_l_enfant_ne_avant_le_recrutement_selon_la_date_de_la_pension(temoin, no
     assert moi["services"] == eux["services"]
     assert moi["taux_de_liquidation"] == pytest.approx(
         eux["taux_de_liquidation"], abs=TOLERANCE_EXACTE)
-    assert moi["pension_avant_minimum"] * (moi["services"] + le_sien) / moi["services"] \
-        == pytest.approx(eux["pension_avant_minimum"], rel=PRECISION_OPENFISCA)
+    lecture = du_depot_a_openfisca(entree["profil"]["liquidation"])
+    assert moi["pension_avant_minimum"] * lecture * (moi["services"] + le_sien) \
+        / moi["services"] == pytest.approx(eux["pension_avant_minimum"], rel=PRECISION_OPENFISCA)
 
 
 def test_l_accouchement_avant_le_recrutement_n_ouvre_pas_la_majoration(temoin, nous):
@@ -385,7 +387,8 @@ def test_la_pension_concorde_au_centime_hors_des_ecarts(temoin, nous):
             moi["services"], moi["services_et_bonifications"] - moi["services"],
             moi["proratisation"]) == pytest.approx(
                 eux["coefficient_de_proratisation"], abs=TOLERANCE_EXACTE), code
-        assert moi["traitement_de_reference"] == pytest.approx(
+        lecture = du_depot_a_openfisca(entree["profil"]["liquidation"])
+        assert moi["traitement_de_reference"] * lecture == pytest.approx(
             eux["traitement_de_reference"], rel=PRECISION_OPENFISCA), code
-        assert moi["pension_avant_minimum"] == pytest.approx(
+        assert moi["pension_avant_minimum"] * lecture == pytest.approx(
             eux["pension_avant_minimum"], rel=PRECISION_OPENFISCA), code

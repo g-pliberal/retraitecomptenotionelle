@@ -786,8 +786,13 @@ approximations:
     la condition de L. 39 tient le départ, ou le décès qui le précède, pour la
     cessation d'activité, et tout enfant déclaré pour un enfant issu du mariage ; la
     pension d'orphelin (L. 40) et la pension pour décès en service (L. 50) ne sont
-    pas portées ; les montants sont ceux de l'année du décès
+    pas portées
   effet: non mesuré
+- ecart: >-
+    les montants sont ceux du jour du décès (L. 38) : la hausse des pensions qui survient le
+    1er du mois suivant, où la réversion commence, n'y est pas encore
+  effet: >-
+    la hausse de ce jour, pour le seul décès du mois d'avant : 4 % pour qui meurt en juin 2022
 - ecart: >-
     « l'événement qui a amené la mise à la retraite ou la mort » (L. 39, b), que le mariage
     doit précéder, est pour le modèle la radiation des cadres ou le décès, quand ce peut être
@@ -827,7 +832,8 @@ approximations:
     la pension que le fonctionnaire mort en activité « aurait pu obtenir au jour de
     son décès », sans coefficient de minoration (L. 14, I), se liquide sur ses
     services au premier jour du trimestre civil du décès, quand le texte les compte
-    jusqu'au décès, et avant 2004 sur la règle de la décote de sa date, nulle
+    jusqu'au décès, et avant 2004 sur la règle de la décote de sa date, nulle ; son
+    traitement et son minimum garanti se lisent, eux, au mois du décès
   effet: >-
     jusqu'à deux mois de services de moins, soit, sur une carrière de quarante ans,
     0,4 % de la pension ; l'agent mort le trimestre où il entre en service n'a rien de l'État
@@ -977,6 +983,16 @@ historique:
   1980, engagé à vingt-deux ans et mort en mai 2012, au salaire moyen, a 6 223,45 € par an dès le
   mois suivant, et non 698,57 € de l'Ircantec à cinquante ans et 2 295,59 € du régime général à
   cinquante-cinq.
+- >-
+  2026-12-31 — son traitement et son minimum garanti se lisent au point du mois de sa mort, et
+  non au point moyen de l'année (action 193, fiche dernier_traitement_fonction_publique) : le
+  conjoint de l'agent de l'État né en 1970, entré à vingt ans et mort en juillet 2022, a
+  11 885,21 € par an, et non 11 684,26 €.
+- >-
+  2026-12-31 — la pension du retraité se prend au jour de sa mort, et non plus au 31 décembre
+  de la même année, hausses d'après comprises (action 193) : le conjoint de l'agent de l'État
+  né le 1er février 1960, entré à vingt ans, parti le 1er février 2022 et mort en mars, a
+  17 222,31 € par an, et non 18 224,64 €, dont 4 % que les pensions n'ont reçus qu'en juillet.
 effet: >-
   Tout conjoint, ou ex-conjoint, d'un fonctionnaire de l'État ou d'un agent des
   collectivités qui décède. Le modèle la calcule pour le conjoint que la saisie

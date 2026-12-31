@@ -30,6 +30,7 @@ from pathlib import Path
 import pytest
 
 from facade import Carriere, Simulateur, ouvrir
+from outils_traitement import du_depot_a_openfisca
 from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
 from retraite_notionnelle.calendrier import DateMois, date_d_effet
 from retraite_notionnelle.config import Parametres
@@ -198,8 +199,9 @@ def test_les_deux_servent_la_meme_pension(temoin, nous):
         assert eux["coefficient_de_proratisation"] == 1.0, code
         assert eux["decote_trimestres"] == 0, code
         assert moi["taux"] == pytest.approx(eux["taux_de_liquidation"], abs=1e-6), code
-        assert moi["pension"] == pytest.approx(eux["pension_avant_minimum"],
-                                               rel=PRECISION_OPENFISCA), code
+        lecture = du_depot_a_openfisca(entree["profil"]["liquidation"])
+        assert moi["pension"] * lecture == pytest.approx(eux["pension_avant_minimum"],
+                                                         rel=PRECISION_OPENFISCA), code
 
 
 # -- les portes d'avant 2009 -----------------------------------------------------

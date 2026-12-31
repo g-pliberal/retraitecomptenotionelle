@@ -32,6 +32,7 @@ import pytest
 
 from facade import Simulateur
 from outils_pont import Saisies
+from outils_traitement import point
 
 SEDENTAIRE = "fonctionnaire_etat"
 ACTIF = "fonctionnaire_etat_actif"
@@ -161,6 +162,21 @@ def test_la_pension_servie_suit_ses_quarts(saisies, annee, trimestres):
                  if r.regime == "fonction_publique_etat"]
     assert servie.aujourd_hui == pytest.approx(
         servie.au_depart * servie.coefficient * trimestres / 105, rel=1e-9)
+
+
+@pytest.mark.parametrize(("deces", "trimestres"), [
+    ("1965-11", 105), ("1965-12", 110), ("1966-11", 110), ("1967-11", 115), ("1968-02", 120)])
+def test_la_reversion_n_a_pas_le_quart_d_apres_la_mort(saisies, deces, trimestres):
+    """« La pension obtenue par le mari […] au jour de son décès » (L. 38) : ni le quart du 1er
+    décembre qui suit sa mort, ni la hausse du point d'après."""
+    simulation = saisies.simuler(_requete("1905-01-01", SEDENTAIRE, 1935, 1964, "1965-01") | {
+        "deces": deces, "conjoint": "1910", "mariage": "1935-01"})
+    [montant] = [p.montant for p in simulation.actuel.pensions_par_regime
+                 if p.regime == "fonction_publique_etat"]
+    [base] = [ligne["base"] for ligne in simulation.dictionnaire()["reversion"]["regimes"]
+              if ligne["regime"] == "fonction_publique_etat"]
+    assert base == pytest.approx(montant * trimestres / 105
+        * point(*map(int, deces.split("-"))) / point(1965, 1), rel=1e-9)
 
 
 # -- art. 6 : la pension sans quinze ans de l'agent en fonctions en 1964 ------

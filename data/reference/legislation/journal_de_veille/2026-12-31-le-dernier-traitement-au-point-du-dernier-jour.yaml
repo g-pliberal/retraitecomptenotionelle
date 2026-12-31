@@ -1,0 +1,26 @@
+date: "2026-12-31"
+session: "action 193 : le dernier traitement des fonctionnaires, au point d'indice du dernier jour de service"
+consulte: >-
+  Dans l'index LEGI, toutes les rédactions du code des pensions civiles et militaires, L. 15, L. 16, L. 25 et L. 38, du décret n° 65-773,
+  article 15, du décret n° 2003-1306, articles 17 et 26, du décret n° 65-836, article 9, et du décret n° 2004-1056, article 14 ; le code
+  annexé à la loi n° 64-1339 et la loi n° 48-1450, article 17, dans leur transcription ; la loi du 14 avril 1924, article 2, au fac-similé
+  du Journal officiel ; le décret n° 85-1148, article 3, pour les valeurs datées du point, et OpenFisca-France 177.1.9 avant 1985. Le
+  communiqué de la CFDT du 28 juin 2022, qui cite la réponse du ministre de la Fonction publique, et la circulaire n° 22-68 du centre de
+  gestion de Vaucluse du 6 septembre 2022, pour la CNRACL. Dans l'index JORF, le statut du personnel de la caisse des mines, titre II,
+  articles 34 et 40 (JORFARTI000021334678).
+trouve: >-
+  La pension se calcule sur le traitement de l'indice tenu au moment où les services cessent (L. 15), donc au point du dernier jour
+  travaillé : radié le 1er juillet 2022, l'agent garde l'ancien point et reçoit les 4 % des pensions ; radié le 2, il a le nouveau point et
+  pas les 4 %. Le modèle portait le salaire moyen de l'année d'avant par le rapport des points de deux 1ers janvier, ce qui comptait une
+  fois et demie une hausse de juillet, et ignorait celle de l'année du départ. Corrigé pour l'État, les militaires, la CNRACL, les ouvriers
+  de l'État, les ministres du culte d'Alsace-Moselle et le personnel de la caisse des mines, dont le statut renvoie au code, avec la
+  pension différée, l'agent mort en service et les pensions servies avant 2004. Agent de l'État né le 1er janvier 1961, parti le 1er janvier 2023 au salaire moyen : 35 182 € par an, et non 35 797. La réversion
+  d'un retraité se prend de même au jour de sa mort (L. 38), et non au 31 décembre suivant. La pension prise le 1er juillet 2022 a reçu les
+  4 % de ce jour ; celle prise un 1er janvier ne reçoit pas la revalorisation de ce jour, selon l'instruction annuelle (n°
+  DSS/3A/DB/6BRS/2026/190 : « entrée en jouissance antérieure au 1er janvier 2027 »), que le modèle contredit encore.
+reste: >-
+  La même erreur dans les régimes spéciaux qui calculent sur le dernier salaire (SNCF, RATP, IEG, Banque de France, marins, théâtres, port
+  de Strasbourg, Seita) : un départ au 1er janvier y reçoit l'inflation de l'année qui commence, 4,9 % de trop en janvier 2023 et 1,75 % à chaque 1er janvier à venir. La revalorisation d'un 1er janvier, que le modèle sert à tort à la pension
+  prise ce jour-là sur un dernier traitement, et compte deux fois sur le minimum garanti et sur les pensions différées. Lire sur le site de
+  la CNRACL, fermé jusqu'au 3 janvier, si l'agent radié un jour de revalorisation et payé plus tard la reçoit. Lire les décrets n° 61-1101
+  et n° 62-1382, qui relèvent le point de 21 % et de 16 %.

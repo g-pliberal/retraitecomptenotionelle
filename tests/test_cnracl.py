@@ -46,6 +46,7 @@ from retraite_notionnelle.types_du_pont.carriere import Metier
 from retraite_notionnelle.config import RACINE_PROJET
 
 from facade import Carriere, Simulateur, ligne_de, liquider
+from outils_traitement import point, point_moyen
 
 
 @pytest.fixture(scope="module")
@@ -234,19 +235,21 @@ def test_une_pension_du_1er_janvier_2009_arrondit_ses_trimestres_de_2008(
 
 # -- la pension différée ------------------------------------------------------
 
-#: Le coefficient du portage, sous un point d'indice qui rend 1 et note
-#: chaque appel : ``[coefficient, appels]`` pour chaque cas.
+#: Le coefficient du portage, sous un point d'indice qui vaut 1 et note chaque
+#: mois où il est lu : ``[coefficient, mois lus]`` pour chaque cas.
 _COEFFICIENT_DU_PORTAGE = """
 import { readFileSync } from "node:fs";
-import { RevalorisationsPensions, coefficientTraitementDiffere }
+import { moisDe } from "./moteur/js/chronologie.js";
+import { RevalorisationsPensions, coefficientDuDernierTraitement }
   from "./moteur/js/revalorisation.js";
 const paquet = JSON.parse(readFileSync("./moteur/donnees.json", "utf8"));
-const revalorisations = new RevalorisationsPensions(paquet);
+const revalorisationsPensions = new RevalorisationsPensions(paquet);
 const rendu = JSON.parse(process.argv[1]).map(([perception, radiation, paiement]) => {
-  const appels = [];
-  const point = (depart, arrivee) => { appels.push([depart, arrivee]); return 1.0; };
-  return [coefficientTraitementDiffere(revalorisations, point, perception, radiation,
-    paiement), appels];
+  const lus = [];
+  const minimumGaranti = { pointMoyen: () => 1.0,
+    pointDuMois: (annee, mois) => { lus.push([annee, mois]); return [1.0, 0]; } };
+  return [coefficientDuDernierTraitement({ minimumGaranti, revalorisationsPensions },
+    perception, 12, moisDe(radiation), moisDe(paiement)), lus];
 });
 process.stdout.write(JSON.stringify(rendu));
 """
@@ -255,7 +258,7 @@ process.stdout.write(JSON.stringify(rendu));
 def _coefficient_traitement_differe(perception: int, radiation: date,
                                     paiement: date) -> tuple[float, list]:
     """Le coefficient du traitement différé, calculé par le portage, et les
-    appels qu'il fait au point d'indice."""
+    mois où il lit le point d'indice."""
     if shutil.which("node") is None:
         pytest.skip("node absent : le portage ne se vérifie pas ici")
     execution = subprocess.run(
@@ -263,8 +266,8 @@ def _coefficient_traitement_differe(perception: int, radiation: date,
          json.dumps([[perception, radiation.isoformat(), paiement.isoformat()]])],
         cwd=RACINE_PROJET, capture_output=True, text=True, encoding="utf-8", check=False)
     assert execution.returncode == 0, execution.stderr
-    ((coefficient, appels),) = json.loads(execution.stdout)
-    return coefficient, [tuple(appel) for appel in appels]
+    ((coefficient, lus),) = json.loads(execution.stdout)
+    return coefficient, [tuple(mois) for mois in lus]
 
 
 def test_le_traitement_differe_prend_les_revalorisations_des_pensions(simulateur):
@@ -290,13 +293,13 @@ def test_le_traitement_differe_prend_les_revalorisations_des_pensions(simulateur
 
 
 def test_avant_2004_la_perequation_puis_les_decrets(simulateur):
-    """Radié en 1996, payé en 2005 : le point jusqu'en 2003 — la péréquation
+    """Radié en 1996, payé en 2005 : le point de décembre 2003 — la péréquation
     faisait suivre le traitement des actifs à toute pension civile —, puis les
     décrets de 2004 et de 2005, celui du 1er janvier 2004 compris."""
-    coefficient, appels = _coefficient_traitement_differe(
+    coefficient, lus = _coefficient_traitement_differe(
         1995, date(1996, 1, 1), date(2005, 1, 1))
     assert coefficient == pytest.approx(1.015 * 1.02, rel=1e-12)
-    assert appels == [(1995, 2003)]
+    assert lus == [(2003, 12)]
 
 
 def test_la_pension_differee_est_celle_du_depart_revalorisee(simulateur):
@@ -396,7 +399,7 @@ def test_ni_la_carriere_complete_ni_la_banque_de_france_ne_bougent(simulateur):
     assert liquider.salaire_de_reference(actuel,
         "fonction_publique_etat", complete, periode, 2026, False
     ) == pytest.approx(liquider.assiette_de_reference(actuel, periode, ligne_de(complete, ligne))
-                       * actuel.minimum_garanti.ratio_point_indice(2025, 2026))
+                       * point(2025, 12) / point_moyen(2025))
     banque = Carriere.depuis_parcours(
         annee_naissance=1962, sexe="H", age_liquidation=64, macro=simulateur.macro,
         metiers=[Metier(affiliation="agent_banque_de_france", age_debut=22),
@@ -409,6 +412,7 @@ def test_ni_la_carriere_complete_ni_la_banque_de_france_ne_bougent(simulateur):
                        * simulateur.macro.coefficient_revalorisation_salaires(2011, 2026))
     ancienne = Carriere.depuis_parcours(
         annee_naissance=1940, sexe="H", age_liquidation=61, macro=simulateur.macro,
+        jour_naissance=1,
         metiers=[Metier(affiliation="fonctionnaire_etat", age_debut=22),
                  Metier(affiliation="salarie_prive_non_cadre", age_debut=45)])
     periode_2001 = simulateur.catalogue["fonction_publique_etat"].a_la_date(date_d_effet(ancienne))
@@ -416,7 +420,7 @@ def test_ni_la_carriere_complete_ni_la_banque_de_france_ne_bougent(simulateur):
     assert liquider.salaire_de_reference(actuel,
         "fonction_publique_etat", ancienne, periode_2001, 2001, False
     ) == pytest.approx(liquider.assiette_de_reference(actuel, periode_2001, ligne_de(ancienne, ligne_1984))
-                       * actuel.minimum_garanti.ratio_point_indice(1984, 2001))
+                       * point(2001, 1) / point_moyen(1984), rel=2e-6)
 
 
 @pytest.mark.parametrize("code", [

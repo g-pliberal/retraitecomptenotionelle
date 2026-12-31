@@ -1461,7 +1461,7 @@ export class MinimumGaranti {
     // dérogation pour le minimum garanti, jusqu'en 2003.
     this._indice100 = contenu.indice_100 ?? [];
     this._indice100DuMinimum = contenu.indice_100_du_minimum ?? [];
-    // Le point à chaque relèvement, depuis 1976 : [année, mois, jour, euros par an, plus
+    // Le point à chaque relèvement, depuis 1960 : [année, mois, jour, euros par an, plus
     // haut indice qu'il paie ou null, fiabilité].
     this._pointReleves = contenu.point_releves ?? [];
   }
@@ -1534,7 +1534,7 @@ export class MinimumGaranti {
 
   /**
    * Le traitement annuel d'un point pour cet indice majoré au premier jour de `mois`, et sa
-   * fiabilité, ou `null` avant 1976. En 1994, l'article 3 du décret n° 85-1148 en fixe un
+   * fiabilité, ou `null` avant 1960. En 1994, l'article 3 du décret n° 85-1148 en fixe un
    * plus haut jusqu'à l'indice majoré 275.
    */
   _pointAuPremier(annee, mois, indice) {
@@ -1546,10 +1546,26 @@ export class MinimumGaranti {
 
   /**
    * Le point au premier jour de `mois`, en 1994 celui des indices au-dessus de 275, et sa
-   * fiabilité : daté depuis 1976, celui du 1er janvier avant, `null` avant 1960.
+   * fiabilité ; `null` avant 1960, où commence la série.
    */
   pointDuMois(annee, mois) {
-    return this._pointAuPremier(annee, mois, Infinity) ?? this._pointIndice(annee);
+    return this._pointAuPremier(annee, mois, Infinity);
+  }
+
+  /**
+   * Le point auquel le traitement des `nombre` premiers mois de l'année a été touché, en
+   * moyenne ; `null` avant 1960. Celui d'une année sans hausse est le sien, au bit près.
+   */
+  pointMoyen(annee, nombre = MOIS_PAR_AN) {
+    const enJanvier = this.pointDuMois(annee, 1);
+    if (enJanvier === null) {
+      return null;
+    }
+    let hausses = 0.0;
+    for (let mois = 2; mois <= nombre; mois += 1) {
+      hausses += this.pointDuMois(annee, mois)[0] - enJanvier[0];
+    }
+    return enJanvier[0] + hausses / nombre;
   }
 
   /** L'année où commence la série du point. */
@@ -1558,9 +1574,10 @@ export class MinimumGaranti {
   }
 
   /**
-   * Ce que devient un traitement indiciaire entre deux années : un
-   * fonctionnaire garde son indice, son traitement suit le point. `null` quand
-   * la série ne couvre pas les deux années.
+   * Ce que devient un traitement indiciaire du 1er janvier d'une année à celui d'une autre :
+   * un fonctionnaire garde son indice, son traitement suit le point. `null` quand la série ne
+   * couvre pas les deux années. Le traitement qu'une pension liquide se lit, lui, au jour
+   * (`coefficientDuDernierTraitement` de `revalorisation.js`).
    */
   ratioPointIndice(depart, arrivee) {
     const de = this._pointIndice(depart);

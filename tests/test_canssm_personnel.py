@@ -145,11 +145,13 @@ def test_le_traitement_et_la_pension_sont_ceux_de_l_etat(s):
     (statut, article 34), et la pension, à quinze ans, celle du code
     (article 40) : sans primes, l'agent de la caisse a la pension du
     fonctionnaire de l'État de même carrière. Cas A de la fiche préparée :
-    75 % de 44 126,42 €, 33 094,81 €."""
+    44 126,42 € touchés au point moyen de 2017, 43 885,04 € à celui de janvier,
+    le dernier mois travaillé (5 589,69 € sur 5 620,435 € ; L. 15 du code), dont
+    75 % font 32 913,78 €."""
     agent = _pensions(s, _carriere(s, 1955, [(STATUT, 20)], 62))[REGIME]
     etat = _pensions(s, _carriere(s, 1955, [("fonctionnaire_etat", 20)], 62))
     assert agent.montant == pytest.approx(etat["fonction_publique_etat"].montant)
-    assert agent.montant == pytest.approx(33094.81, abs=0.01)
+    assert agent.montant == pytest.approx(32913.78, abs=0.01)
 
 
 def test_le_minimum_garanti_est_celui_du_code_sans_les_annees_d_enfants(s):

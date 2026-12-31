@@ -2255,19 +2255,28 @@ export class Carriere {
   }
 
   /**
+   * À qui est mort avant son départ, le mois de sa mort (`null` aux autres) : la pension qu'il
+   * laisse est celle « qu'il aurait pu obtenir au jour de son décès » (L. 38 du code des pensions),
+   * non au premier jour du trimestre civil, où `arreteeAuDeces` arrête sa carrière. `null` aussi
+   * à celle que la réversion du régime général liquide plus tard, aux règles de ce jour-là.
+   */
+  get moisDuDeces() {
+    const mois = this.au_deces && this.deces !== null ? chrono.moisDe(this.deces) : null;
+    return mois !== null && this.dateLiquidation.rang <= mois.rang ? mois : null;
+  }
+
+  /**
    * De la carrière que lit la réversion, arrêtée au trimestre civil du décès, celle qui s'arrête
    * au bout de son mois : elle seule dit dans quel emploi la personne est morte. C'est la
    * carrière d'avant l'arrêt, sans ce que les règles ont pu changer depuis à ces lignes-ci
    * (`avecLignes`) : elle ne dit rien d'autre.
    */
   get auMoisDuDeces() {
-    const { deces } = this;
-    if (deces === null) {
+    if (this.deces === null) {
       return this;
     }
     const entiere = this._interruption?.entiere ?? this;
-    entiere._auMoisDuDeces ??= entiere.arreteeAuDeces(
-      new DateMois(Number(deces.slice(0, 4)), Number(deces.slice(5, 7))).plusMois(1));
+    entiere._auMoisDuDeces ??= entiere.arreteeAuDeces(chrono.moisDe(this.deces).plusMois(1));
     return entiere._auMoisDuDeces;
   }
 

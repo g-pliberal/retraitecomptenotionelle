@@ -1346,9 +1346,9 @@ affirmations:
     page: /cout
     extrait: "La dette dépend du solde de chaque année."
     porte: >-
-      attribuer tout l'écart au système actuel réduit légèrement la dépense
-      finale de la proposition. Sur la période son solde moyen augmente
-      et sa dette finale diminue.
+      attribuer tout l'écart au système actuel laisse la dépense finale de la
+      proposition à un demi-centième près : le modèle y croise le COR. Sur la
+      période son solde moyen augmente et sa dette finale diminue.
     etat: verifiee
     controle: fourchette_deux_lectures
 

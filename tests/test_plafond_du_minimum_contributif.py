@@ -95,11 +95,11 @@ def test_la_majoration_pour_enfants_y_compte(simulateur):
 def test_la_surcote_n_y_compte_pas(simulateur):
     """Vingt-cinq ans dans le privé à 30 % du salaire moyen, vingt à l'État à 60 %, départ à
     soixante-cinq ans en janvier 2018, quinze trimestres de surcote : 18,75 % de chaque pension.
-    Sans elle, les trois font 9 685,35 €, 2 275,88 € et 879,69 € ; il reste 1 079,56 € sous le
+    Sans elle, les trois font 9 632,37 €, 2 275,88 € et 879,69 € ; il reste 1 132,54 € sous le
     plafond, que le minimum contributif prend. Avec elle, elles le dépassaient."""
     servi = _liquide(simulateur, 1953, 65.0, (PRIVE, 20.0, 0.3), (ETAT, 45.0, 0.6))
-    sans_surcote = 26634.71 * 0.75 * 80 / 165 + 7510.39 * 0.50 * 100 / 165 + 879.69
-    avec_surcote = 11501.35 + 7510.39 * 0.59375 * 100 / 165 + 879.69
+    sans_surcote = 26489.02 * 0.75 * 80 / 165 + 7510.39 * 0.50 * 100 / 165 + 879.69
+    avec_surcote = 11438.44 + 7510.39 * 0.59375 * 100 / 165 + 879.69
     assert servi.total == pytest.approx(avec_surcote + PLAFOND_2018 - sans_surcote, abs=0.02)
 
 
@@ -138,7 +138,7 @@ def test_ni_celle_que_l_ircantec_donne_a_la_duree(simulateur):
     servi = _liquide(simulateur, 1953, 65.0, (PRIVE, 20.0, 0.3), ("contractuel_public", 30.0, 0.4),
                      (ETAT, 45.0, 0.6))
     ircantec = 2114.52 * 0.47887 * 15 * 0.00625
-    autres = (26634.71 * 0.75 * 80 / 165 + 8684.05 * 0.50 * 100 / 165) * 0.1875
+    autres = (26489.02 * 0.75 * 80 / 165 + 8684.05 * 0.50 * 100 / 165) * 0.1875
     assert servi.total == pytest.approx(PLAFOND_2018 + ircantec + autres, abs=0.03)
 
 
@@ -151,7 +151,7 @@ def test_celle_d_une_pension_prise_plus_tot_non_plus(simulateur):
     # Ce que la surcote du privé ajoute : 18,75 points de la pension au taux de 50 %.
     surcote = 7695.40 * 0.50 * 0.1875 * 100 / 165
     etat = PLAFOND_2020 - arrco - (general - surcote)
-    assert etat == pytest.approx(11501.35 / 1.1875 * 1.003 * 1.01, abs=0.02)
+    assert etat == pytest.approx(11438.44 / 1.1875 * 1.003 * 1.01, abs=0.02)
 
 
 def test_la_majoration_pour_enfants_d_une_pension_prise_plus_tot_y_compte(simulateur):
@@ -261,7 +261,7 @@ def test_la_pension_complete_d_une_retraite_progressive_l_atteint(simulateur):
     au plafond."""
     servi = _liquide(simulateur, 1953, 66.0, (ETAT, 18.0, 1.4), (PRIVE, 33.0, 0.3),
                      progressive={"age": 63.0, "quotite": 0.6})
-    surcote = (26487.77 * 0.75 * 60 / 165 + 10322.38 * 0.50 * 132 / 165) * 0.2375
+    surcote = (25873.37 * 0.75 * 60 / 165 + 10322.38 * 0.50 * 132 / 165) * 0.2375
     assert servi.total == pytest.approx(PLAFOND_2019 + surcote, abs=0.02)
 
 
@@ -288,10 +288,10 @@ def test_l_autre_regime_sert_alors_ce_qui_reste_sous_le_plafond(simulateur):
     laisserait au régime général moins que la pension provisoire de mai 2012, dont les salaires
     ont déjà les 2,1 % d'avril : il sert celle-ci, revalorisée de 1,3 % en 2013, avec ses 13,75 %
     de surcote, et le minimum des salariés agricoles amène le total au plafond."""
-    servi = _liquide(simulateur, 1949, 65.0, (ETAT, 19.0, 1.2), (PRIVE, 35 + 8 / 12, 0.2),
+    servi = _liquide(simulateur, 1949, 65.0, (ETAT, 19.0, 1.25), (PRIVE, 35 + 8 / 12, 0.2),
                      ("salarie_agricole", 41 + 8 / 12, 0.2), mois=5,
                      progressive={"age": 63.0, "quotite": 0.8})
-    surcote = (0.2125 * (23530.14 * 0.75 * 67 + 6732.77 * 0.50 * 88)
+    surcote = (0.2125 * (24247.53 * 0.75 * 67 + 6732.77 * 0.50 * 88)
                + 1.013 * 0.1375 * 5383.02 * 0.50 * 24) / 161
     assert servi.total == pytest.approx(PLAFOND_2014 + surcote, abs=0.02)
 

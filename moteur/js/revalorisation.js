@@ -46,8 +46,8 @@ export const FIN_PEREQUATION = "2004-01-01";
 /** Début de l'article L. 161-23-1 pour la fonction publique et les régimes spéciaux. */
 export const DEBUT_REGLE_GENERALE_PUBLIC = "2009-01-01";
 
-/** Dernier point d'indice servi par la péréquation. */
-export const DERNIERE_ANNEE_PEREQUATION = 2003;
+/** Le dernier mois dont la péréquation sert le point d'indice. */
+const FIN_DU_POINT = moisDuJour(FIN_PEREQUATION).plusMois(-1);
 
 /** Le mois dont le montant total choisit la tranche de 2020. */
 export const MOIS_DES_TRANCHES = "2019-12-31";
@@ -67,8 +67,13 @@ export const REGIME_CHEMINS_FER_SECONDAIRES = "chemins_fer_secondaires";
 export const FICHE_REVALORISATION_CHEMINS_FER_SECONDAIRES =
   "revalorisation_chemins_fer_secondaires";
 
+/**
+ * Les régimes que L. 16 du code des pensions revalorise, directement ou par renvoi : le statut du
+ * personnel de la caisse des mines lui applique ce code (titre II, article 40).
+ */
 export const REGIMES_FONCTION_PUBLIQUE = new Set([
   "fonction_publique_etat", PENSION_MILITAIRE, "pensions_civiles_1853", "cnracl", "fspoeie",
+  "canssm_personnel",
 ]);
 
 export const REGIMES_REGLE_GENERALE = new Set([
@@ -191,32 +196,44 @@ export class RevalorisationsPensions {
 }
 
 /**
- * Ce qui porte le dernier traitement d'une pension DIFFÉRÉE jusqu'à sa mise en
- * paiement, ou `null` si la série du point ne couvre pas l'année — portage de
- * `coefficient_traitement_differe`. L. 25 du code des pensions (article 26 du
- * décret n° 2003-1306, article 22 du décret n° 2004-1056) : le traitement est
- * revalorisé comme les pensions civiles de la radiation à la mise en paiement,
- * celle-ci comprise et celle-là non ; en 2020, le coefficient de L. 161-25.
- * `radiation` et `paiement` sont des dates ISO.
+ * Ce qui porte le traitement d'une année, touché au point moyen de ses `mois` premiers mois,
+ * jusqu'à la pension qu'il liquide ; `null` avant 1960, où commence la série du point.
+ *
+ * La pension se calcule sur « le traitement ou la solde soumis à retenue afférents à l'indice
+ * […] détenus […] au moment de la cessation des services » (L. 15 du code des pensions,
+ * article 17 du décret n° 2003-1306, article 14 du décret n° 2004-1056) : au point du dernier
+ * jour, celui du mois d'avant la `radiation`. La PENSION DIFFÉRÉE revalorise ce traitement comme
+ * les pensions civiles de la radiation au `paiement`, celui-ci compris et celle-là non ; en
+ * 2020, du coefficient de L. 161-25 (L. 25, article 26 du décret n° 2003-1306, article 22 du
+ * décret n° 2004-1056).
+ *
+ * Avant 2004, la `perequation` fait suivre le point à toute pension civile : celui du jour du
+ * paiement, celui de décembre 2003 pour une pension payée depuis.
  */
-export function coefficientTraitementDiffere(revalorisations, ratioPointIndice,
-  perception, radiation, paiement) {
-  const finPoint = radiation >= FIN_PEREQUATION
-    ? Number(radiation.slice(0, 4))
-    : Math.min(Number(paiement.slice(0, 4)), DERNIERE_ANNEE_PEREQUATION);
-  const point = ratioPointIndice(perception, finPoint);
-  if (point === null || point === undefined) {
+export function coefficientDuDernierTraitement({ minimumGaranti, revalorisationsPensions },
+  annee, mois, radiation, paiement, perequation = true) {
+  const dernierJour = radiation.plusMois(-1);
+  let auPoint = dernierJour;
+  if (perequation && paiement.rang <= FIN_DU_POINT.rang) {
+    auPoint = paiement;
+  } else if (perequation && dernierJour.rang < FIN_DU_POINT.rang) {
+    auPoint = FIN_DU_POINT;
+  }
+  const touche = minimumGaranti.pointMoyen(annee, mois);
+  const point = minimumGaranti.pointDuMois(auPoint.annee, auPoint.mois);
+  if (touche === null || point === null) {
     return null;
   }
+  const [depuis, jusqua] = [radiation, paiement].map((jour) => dateIso(jour.annee, jour.mois, 1));
   const [decrets] = produit(RevalorisationsPensions.retenues(
-    revalorisations.fonction_publique, plusGrande(radiation, FIN_PEREQUATION),
-    plusPetite(paiement, DEBUT_REGLE_GENERALE_PUBLIC), radiation < FIN_PEREQUATION, null,
+    revalorisationsPensions.fonction_publique, plusGrande(depuis, FIN_PEREQUATION),
+    plusPetite(jusqua, DEBUT_REGLE_GENERALE_PUBLIC), depuis < FIN_PEREQUATION, null,
   ));
-  const [generale] = revalorisations.generale(
-    plusGrande(radiation, DEBUT_REGLE_GENERALE_PUBLIC), paiement,
-    radiation < DEBUT_REGLE_GENERALE_PUBLIC, 0.0,
+  const [generale] = revalorisationsPensions.generale(
+    plusGrande(depuis, DEBUT_REGLE_GENERALE_PUBLIC), jusqua,
+    depuis < DEBUT_REGLE_GENERALE_PUBLIC, 0.0,
   );
-  return point * decrets * generale;
+  return point[0] / touche * decrets * generale;
 }
 
 /**
@@ -448,7 +465,7 @@ export class PensionServie {
       }
     }
     if (REGIMES_FONCTION_PUBLIQUE.has(code)) {
-      return this._fonctionPublique(anneeLiquidation, depart, jusqua, mensuel2019);
+      return this._fonctionPublique(depart, jusqua, mensuel2019);
     }
     const conversion = liquider.PENSIONS_CONVERTIES_EN_RENTE.has(code)
       ? dateIso(regime.aLaDate(premierJanvier(anneeLiquidation)).pension_forfaitaire_annee, 1, 1)
@@ -609,22 +626,31 @@ export class PensionServie {
   }
 
   /**
-   * La péréquation d'une année à l'autre : la pension suit le traitement de l'indice, et, avant
-   * 1960, où commence la série du point, le salaire moyen, comme le dernier traitement.
+   * La péréquation d'un mois (`DateMois`) à un autre : la pension suit le traitement de
+   * l'indice, du point qu'elle a déjà à celui de l'échéance, et, avant 1960, où commence la
+   * série du point, le salaire moyen, comme le dernier traitement.
    */
   _perequation(depart, fin) {
     const { minimumGaranti, macro } = this.actuel;
-    const charniere = Math.min(Math.max(depart, minimumGaranti.premiereAnneeDuPoint), fin);
-    return macro.coefficientRevalorisationSalaires(depart, charniere)
-      * (minimumGaranti.ratioPointIndice(charniere, fin) ?? 1.0);
+    const premiere = minimumGaranti.premiereAnneeDuPoint;
+    const salaires = macro.coefficientRevalorisationSalaires(depart.annee,
+      Math.min(Math.max(depart.annee, premiere), fin.annee));
+    if (fin.annee < premiere) {
+      return salaires;
+    }
+    const auDepart = depart.annee < premiere ? new DateMois(premiere, 1) : depart;
+    const [avant, apres] = [auDepart, fin].map(
+      ({ annee, mois }) => minimumGaranti.pointDuMois(annee, mois)[0]);
+    return salaires * apres / avant;
   }
 
-  _fonctionPublique(anneeLiquidation, depart, jusqua, mensuel2019) {
+  _fonctionPublique(depart, jusqua, mensuel2019) {
     let coefficient = 1.0;
     let fiabilite = Fiabilite.CERTIFIEE;
     if (depart < FIN_PEREQUATION) {
-      const fin = Math.min(Number(jusqua.slice(0, 4)), DERNIERE_ANNEE_PEREQUATION);
-      coefficient *= this._perequation(anneeLiquidation, fin);
+      const echeance = moisDuJour(jusqua);
+      coefficient *= this._perequation(moisDuJour(depart),
+        echeance.rang > FIN_DU_POINT.rang ? FIN_DU_POINT : echeance);
       fiabilite = Fiabilite.MOYENNE;
     }
     const [decrets, fiabiliteDecrets] = produit(RevalorisationsPensions.retenues(
@@ -895,9 +921,10 @@ export function avecLeConjoint(pension, debut, montant, coefficient, quand) {
  * (`droit/departs.js`), chaque pension part de SA date d'effet et de son
  * montant à cette date ; celle qui n'est pas encore servie à l'échéance n'y
  * est pas. L'année d'un départ à venir se lit au départ, ou, `enDecembre`, à sa fin.
+ * Pour la réversion d'un mort le jour `deces`, la pension d'un fonctionnaire s'arrête à ce jour.
  */
 export function faireVivre(simulateur, carriere, resultat, annee = null,
-  { enDecembre = false } = {}) {
+  { enDecembre = false, deces = null } = {}) {
   const parametres = simulateur.parametres;
   const an = annee === null ? parametres.annee_courante : annee;
   const servie = new PensionServie(simulateur);
@@ -921,6 +948,10 @@ export function faireVivre(simulateur, carriere, resultat, annee = null,
   const fin = an === liquidation && an > parametres.annee_courante && !enDecembre
     ? datees.reduce((dernier, [, , debut]) => (debut > dernier ? debut : dernier), depart)
     : finDAnnee;
+  // La réversion lit « la pension obtenue par le fonctionnaire […] au jour de son décès » (L. 38 du
+  // code des pensions) ; celle des autres régimes, à la fin de l'année du décès (leurs fiches).
+  const echeanceDe = (p, debut) => (deces !== null && REGIMES_FONCTION_PUBLIQUE.has(p.regime)
+    ? plusGrande(debut, plusPetite(deces, fin)) : fin);
   const pensions = datees.map(([p]) => p);
   // Ce qui ramène le montant d'une pension datée, en euros du départ, à son
   // montant à sa date d'effet : la part de la majoration qu'elle porte se
@@ -1038,23 +1069,24 @@ export function faireVivre(simulateur, carriere, resultat, annee = null,
   const coefficients = [];
   let fiabilite = Fiabilite.CERTIFIEE;
   for (const [pension, a, debut, montant] of datees) {
+    const echeance = echeanceDe(pension, debut);
     const [mene, regle, fiabiliteRegime] = servie.revalorisation(
-      pension, a, debut, fin, mensuel2019,
+      pension, a, debut, echeance, mensuel2019,
     );
     // Le jour de son effet, la pension est celle du départ : la revalorisation
     // d'un 1er janvier ne s'y ajoute pas encore, comme pour `menerAuMois`.
     const revalorisee = debut === fin ? 1.0 : mene;
     // Le taux que la caisse retient de ses pensions se dit à part ; la pension suit les deux.
-    const [minorationAuDepart, minoration] = servie.minorations(pension, debut, fin);
+    const [minorationAuDepart, minoration] = servie.minorations(pension, debut, echeance);
     const coefficient = revalorisee * passageDeMinoration(minorationAuDepart, minoration);
     const [nonMajore, auMaximum, servi] = auPlancher(pension, a, debut, montant, coefficient,
-      fin);
+      echeance);
     coefficients.push(servi);
     fiabilite = Math.min(fiabilite, fiabiliteRegime);
     // La majoration pour conjoint à charge : sa part du départ, que le
     // coefficient ne mène pas, et celle de l'échéance, nominale.
     const conjointAuDepart = majorationDuConjoint(pension.conjoint, debut);
-    const conjoint = majorationDuConjoint(pension.conjoint, fin);
+    const conjoint = majorationDuConjoint(pension.conjoint, echeance);
     const regime = {
       regime: pension.regime,
       au_depart: montant,
@@ -1064,7 +1096,7 @@ export function faireVivre(simulateur, carriere, resultat, annee = null,
       regle,
       fiabilite: fiabiliteRegime,
       hors_repartition: horsRepartition(pension),
-      aujourd_hui: avecLeConjoint(pension, debut, montant, coefficient, fin),
+      aujourd_hui: avecLeConjoint(pension, debut, montant, coefficient, echeance),
       revision: 0.0,
       plancher_non_majore: nonMajore,
       maximum_du_jour: auMaximum,
@@ -1081,9 +1113,9 @@ export function faireVivre(simulateur, carriere, resultat, annee = null,
     // son jour si elle passe la pension servie ce jour-là, revalorisée comme
     // elle ensuite.
     regime.a_nouveau = liquideeANouveauALEcheance(servie, pension, a, debut, montant,
-      coefficient, fin, mensuel2019);
+      coefficient, echeance, mensuel2019);
     regime.bonification = bonificationAuPlafondALEcheance(simulateur, servie, pension, a,
-      debut, coefficient, fin, mensuel2019);
+      debut, coefficient, echeance, mensuel2019);
     if (nonMajore || auMaximum || regime.a_nouveau || regime.bonification) {
       regime.aujourd_hui = servieALEcheance(regime);
     }

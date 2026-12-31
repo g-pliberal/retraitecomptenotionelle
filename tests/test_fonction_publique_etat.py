@@ -348,10 +348,11 @@ def test_chaque_valeur_du_point_se_relit_dans_sa_redaction_de_l_article_3(ligne)
         assert attendu in general, ligne
 
 
-@pytest.mark.parametrize("annee", range(1976, 2028))
+@pytest.mark.parametrize("annee", range(1960, 2028))
 def test_le_point_de_chaque_date_est_au_1er_janvier_celui_de_la_serie_annuelle(annee):
     """Deux séries, une même valeur chaque 1er janvier ; en 1994, où l'article 3 en fixe
-    deux, la série annuelle porte leur moyenne."""
+    deux, la série annuelle porte leur moyenne ; en 1963, OpenFisca arrondit 38,30 F à
+    5,8385 €."""
     en_vigueur: dict[str, tuple[str, float]] = {}
     for ligne in _lignes("point_indice_releves"):
         if ligne["date_effet"] <= f"{annee}-01-01":
@@ -362,7 +363,8 @@ def test_le_point_de_chaque_date_est_au_1er_janvier_celui_de_la_serie_annuelle(a
     assert len(valeurs) == (2 if annee == 1994 else 1)
     annuelle = {ligne["annee"]: float(ligne["valeur"])
                 for ligne in _lignes("point_indice_fonction_publique")}[str(annee)]
-    assert sum(valeurs) / len(valeurs) == pytest.approx(annuelle * 655.957, rel=1e-5)
+    assert sum(valeurs) / len(valeurs) == pytest.approx(
+        annuelle * 655.957, rel=6e-5 if annee == 1963 else 1e-5)
 
 
 # -- la surcote de l'emploi classé -------------------------------------------

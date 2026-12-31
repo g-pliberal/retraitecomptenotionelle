@@ -35,6 +35,7 @@ from pathlib import Path
 import pytest
 
 from facade import Simulateur
+from outils_traitement import du_depot_a_openfisca
 from retraite_notionnelle.config import Parametres
 from test_oracle_familles import (
     PRECISION_OPENFISCA,
@@ -197,7 +198,8 @@ def test_la_decote_des_actifs_concorde(temoin, nous):
             eux["taux_de_liquidation"], abs=TOLERANCE_EXACTE), code
         assert moi["derogation_active"].age_annulation == pytest.approx(
             eux["limite_d_age"], abs=0.01), code
-        assert moi["traitement_de_reference"] == pytest.approx(
+        lecture = du_depot_a_openfisca(entree["profil"]["liquidation"])
+        assert moi["traitement_de_reference"] * lecture == pytest.approx(
             eux["traitement_de_reference"], rel=PRECISION_OPENFISCA), code
         assert moi["duree_assurance"] == eux["duree_assurance"] == moi["services"], code
 
@@ -241,11 +243,13 @@ def test_sans_l_age_anticipe_les_deux_concordent_au_centime(temoin, nous):
     côtés : la limite d'âge du sédentaire, vingt trimestres de décote, la
     durée de sa génération, et la même pension."""
     code = "etat_actif_seize_ans_en_2013"
-    eux, moi = temoin["profils"][code]["openfisca"], nous[code]
+    entree = temoin["profils"][code]
+    eux, moi = entree["openfisca"], nous[code]
     assert moi["derogation_active"] is None and not eux["actif_a_la_liquidation"]
     assert moi["decote_trimestres"] == eux["decote_trimestres"] == DECOTE_PLAFONNEE
     assert moi["proratisation"] == eux["duree_requise_de_la_generation"]
-    assert moi["pension_avant_minimum"] == pytest.approx(
+    lecture = du_depot_a_openfisca(entree["profil"]["liquidation"])
+    assert moi["pension_avant_minimum"] * lecture == pytest.approx(
         eux["pension_avant_minimum"], rel=PRECISION_OPENFISCA)
 
 
@@ -267,8 +271,9 @@ def test_la_proratisation_des_actifs_est_l_ecart_d_openfisca(temoin, nous):
         assert moi["services"] < la_notre < generation, code
         assert eux["coefficient_de_proratisation"] == pytest.approx(
             moi["services"] / generation, abs=TOLERANCE_EXACTE), code
+        lecture = du_depot_a_openfisca(entree["profil"]["liquidation"])
         assert eux["pension_avant_minimum"] == pytest.approx(
-            moi["pension_avant_minimum"] * la_notre / generation,
+            moi["pension_avant_minimum"] * lecture * la_notre / generation,
             rel=PRECISION_OPENFISCA), code
         assert eux["minimum_garanti"] == 0 and moi["pension"] == moi["pension_avant_minimum"]
 

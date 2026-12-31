@@ -95,10 +95,11 @@ POINTS = re.compile(r"([\d,]+(?:\.\d+)?) points × valeur de service")
 #: * Le régime général, 0,5 % : le dépôt sert la colonne de coefficients de
 #:   la Cnav, Destinie les enchaîne de ses paramètres ; 0,16 % pour un départ
 #:   de 2018. La majoration de 10 % suit la pension.
-#: * La pension civile, 1 % : le dépôt ramène le revenu de la dernière année
-#:   au départ par le point d'indice du 1er janvier de cette année-là, Destinie
-#:   par celui de la fin d'année ; un point relevé en février 2017 fait 0,6 %
-#:   entre les deux, pour un départ de 2018.
+#: * La pension civile, 0,1 % : les deux lisent le dernier traitement au point
+#:   de la fin d'année, celui du dernier jour de service (L. 15 du code des
+#:   pensions) ; le dépôt sait que le revenu de 2017 en avait touché un mois à
+#:   l'ancien point, relevé en février, ce qui fait 0,05 % pour un départ de
+#:   2018. Lu au 1er janvier, le point les séparait de 0,6 %.
 #: * La valeur du point de l'Agirc-Arrco, 0,1 % : la même série des deux
 #:   côtés, que Destinie lit au 31 décembre et le dépôt au jour du départ
 #:   (VALEUR_DU_JOUR, déclarée cas par cas).
@@ -110,8 +111,8 @@ TOLERANCES = {
     "taux": 1e-9,
     "regime_general": 0.005,
     "majoration_regime_general": 0.005,
-    "fonction_publique": 0.01,
-    "majoration_fonction_publique": 0.01,
+    "fonction_publique": 0.001,
+    "majoration_fonction_publique": 0.001,
     "valeur_point_arrco": 0.001,
     "valeur_point_agirc": 0.001,
     "valeur_point_agirc_arrco": 0.001,
@@ -119,7 +120,7 @@ TOLERANCES = {
     # retraite de chacun : deux dixièmes de point.
     "majoration_complementaires": 0.002,
     "reversion_regime_general": 0.005,
-    "reversion_fonction_publique": 0.01,
+    "reversion_fonction_publique": 0.001,
     # La réversion de 60 % se compare à la retraite du défunt : leurs écarts
     # au dépôt sont les mêmes à 0,5 % près.
     "reversion_complementaires_sur_retraite": 0.005,
@@ -198,10 +199,9 @@ ECARTS = {
         "Destinie ne sert pas ; la réversion, elle, ne la reprend pas (article 109 de "
         "l'accord du 17 novembre 2017)"),
     ("reversion_fonctionnaire", "reversion_fonction_publique"): (
-        0.007, 0.013,
-        "la pension civile du défunt (+0,6 %, le point d'indice du 1er janvier) et sa "
-        "revalorisation de 2020, de 1 % pour une pension de moins de 2 000 € par mois "
-        "au dépôt, de 0,58 % en moyenne chez Destinie"),
+        0.0037, 0.0057,
+        "la revalorisation de 2020 de la pension civile du défunt, de 1 % pour une "
+        "pension de moins de 2 000 € par mois au dépôt, de 0,58 % en moyenne chez Destinie"),
     ("reversion_trois_enfants", "reversion_regime_general"): (
         -0.0070, -0.0045,
         "la base de la réversion : Destinie la prend sur la pension du défunt "

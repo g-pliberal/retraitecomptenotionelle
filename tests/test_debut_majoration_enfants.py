@@ -403,13 +403,13 @@ def test_la_majoration_qui_commence_revise_le_minimum_contributif(simulateur):
 def test_la_majoration_qui_commence_revise_celle_de_septembre_2023(simulateur):
     """« La majoration [...] est révisée lorsque le montant des avantages personnels de
     retraite a varié » (décret n° 2023-754, article 3) : la pension de l'État gagne
-    938,46 € par an, plus que les 274,76 € du minimum contributif et de sa majoration ;
+    940,76 € par an, plus que les 251,70 € du minimum contributif et de sa majoration ;
     il cesse, et le total passe le plafond où la majoration exceptionnelle s'arrêtait."""
     carriere, resultat = _au_minimum(
-        simulateur, ("salarie_prive_non_cadre", 20, 0.3), ("fonctionnaire_etat", 51, 1.0))
+        simulateur, ("salarie_prive_non_cadre", 20, 0.3), ("fonctionnaire_etat", 51, 1.02))
     avant, apres = (_general(simulateur, carriere, resultat, annee) for annee in (2023, 2024))
     assert avant.revision == 0.0 and avant.majoration > 0.0
-    assert apres.revision == pytest.approx(274.76 * apres.coefficient, abs=0.01)
+    assert apres.revision == pytest.approx(251.70 * apres.coefficient, abs=0.01)
     assert apres.majoration == 0.0
 
 

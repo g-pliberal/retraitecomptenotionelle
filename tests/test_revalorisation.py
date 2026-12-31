@@ -163,34 +163,36 @@ def test_la_revalorisation_du_jour_du_depart_n_est_pas_servie_au_regime_general(
 
 
 def test_la_fonction_publique_suit_le_point_d_indice_jusqu_en_2003(simulateur):
-    """Un fonctionnaire parti en 1998 a vu sa pension suivre le traitement de
-    son indice jusqu'au 31 décembre 2003, puis 1,5 % au 1er janvier 2004, puis
-    les décrets et l'article L. 161-23-1. Les tableaux d'assimilation ne sont
-    pas suivis, et la fiabilité le dit."""
+    """Un fonctionnaire parti le 1er janvier 1998 a vu sa pension suivre le
+    traitement de son indice jusqu'au 31 décembre 2003, puis 1,5 % au 1er
+    janvier 2004, puis les décrets et l'article L. 161-23-1. Les tableaux
+    d'assimilation ne sont pas suivis, et la fiabilité le dit."""
     comparaison = _retraite(simulateur, annee_naissance=1938, sexe="H",
                             affiliation="fonctionnaire_etat",
-                            age_debut=22, age_liquidation=60)
+                            age_debut=22, age_liquidation=60, jour_naissance=1)
+    assert str(comparaison.carriere.date_liquidation) == "janvier 1998"
     etat = next(r for r in comparaison.aujourd_hui.actuel.regimes
                 if r.regime == "fonction_publique_etat")
     revalorisations = simulateur.revalorisations
-    perequation = 52.4933 / 49.6481  # point au 1er janvier 2003 / 1998
+    perequation = 5249.33 * 6.55957 / 32567  # point du 31 décembre 2003 / du 1er janvier 1998
     decrets = 1.015 * 1.02 * 1.018 * 1.018 * 1.011 * 1.008
     generale = revalorisations.generale(date(2009, 1, 1), date(2026, 12, 31), True,
                                         comparaison.aujourd_hui.actuel.mensuel_decembre_2019)[0]
     assert etat.regle == REGLE_FONCTION_PUBLIQUE
-    assert etat.coefficient == pytest.approx(perequation * decrets * generale, rel=1e-12)
+    assert etat.coefficient == pytest.approx(perequation * decrets * generale, rel=2e-6)
     assert etat.fiabilite == Fiabilite.MOYENNE
 
 
 def test_la_pension_militaire_d_avant_1960_suit_le_salaire_moyen_puis_le_point(simulateur):
     """La série du point commence en 1960. La pension servie depuis 1955 suit jusque-là le salaire
     moyen par tête, qui gagne 9,519 %, 9,545 %, 13,343 %, 9,453 % et 7,992 % de 1956 à 1960, puis
-    le point, de 3,5612 à 12,0999 en 1974. Le modèle la servait en 1974 à son montant de 1955."""
+    le point, de 2 336 F le 1er janvier 1960 à 8 274 F le 1er avril 1974. Le modèle la servait en
+    1974 à son montant de 1955."""
     pension = SimpleNamespace(regime="fonction_publique_etat", type_calcul="annuites")
     salaires = 1.09519 * 1.09545 * 1.13343 * 1.09453 * 1.07992
     servie = PensionServie(simulateur).coefficient(
         pension, 1955, date(1955, 4, 1), date(1974, 4, 1), None)[0]
-    assert servie == pytest.approx(salaires * 12.0999 / 3.5612, rel=1e-9)
+    assert servie == pytest.approx(salaires * 8274 / 2336, rel=2e-6)
 
 
 def test_un_regime_special_parti_avant_2009_est_estime(simulateur):

@@ -242,9 +242,9 @@ le régime des cultes (CAVIMAC) ; les marins (ENIM) ; le personnel navigant
 (CIPAV, CARPIMKO, CAVEC, CAVP, CAVOM, CARPV, CPRN), les régimes des praticiens
 conventionnés (ASV) autres que celui des médecins, et les artistes auteurs
 (IRCEC) ; les avocats (CNBF, base et complémentaire) ; la RATP, la Banque de
-France, les mines, la SEITA, l'Opéra de Paris, la Comédie-Française, le port
-de Strasbourg, les chemins de fer secondaires ; les assemblées
-parlementaires ; le
+France, les mines et le personnel de leur caisse, la SEITA, l'Opéra de Paris,
+la Comédie-Française, le port de Strasbourg, les chemins de fer secondaires ;
+les assemblées parlementaires ; le
 régime additionnel des enseignants du privé ; l'IGRANTE, l'IPACTE, les
 gérants de débits de tabac, les conjoints du bâtiment de l'ORGANIC ; les
 pensions civiles d'avant 1924 ; l'allocation aux vieux travailleurs

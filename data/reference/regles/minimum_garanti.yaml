@@ -403,8 +403,9 @@ code:
     l'invalidité. `completer` porte la pension, surcote parentale comprise, au plancher
     que `MinimumGaranti.montant` lit au barème de l'année (`MinimumGaranti.bareme`), aux
     années entières et à la ligne droite entre deux, à quinze ans jamais moins que le
-    plancher publié, et à la référence de la date d'effet, revalorisée comme les pensions
-    civiles (`MinimumGaranti.reference`). `regleDuMinimumGaranti` prend la règle de la
+    plancher publié, et à la référence de la date d'effet, ou du mois de la mort à qui meurt
+    avant son départ, revalorisée comme les pensions civiles (`MinimumGaranti.reference`).
+    `regleDuMinimumGaranti` prend la règle de la
     Banque de France, de la Comédie-Française et de l'Opéra à leur fiche, celle des autres
     ici. Ni l'écrêtement, sans décret, ni les périodes d'AVPF et d'aidant de 2023 ne sont
     portés.

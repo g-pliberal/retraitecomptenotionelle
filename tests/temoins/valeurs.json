@@ -6,7 +6,7 @@
   "valeur": "dab6c9a3438a4ab0"
  },
  "test_avantages.py::par_carriere::1960": {
-  "valeur": "c8955f945cd287a6"
+  "valeur": "e1f57f9a3cfbbaa5"
  },
  "test_cout.py::grille du coût bâtie": {
   "valeur": "b2c3594e658fad34"
@@ -84,7 +84,7 @@
   "valeur": "9ea382d123f8abde"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/24": {
-  "valeur": "cca7c13733ce8909"
+  "valeur": "d7df916ae6b109b4"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/25": {
   "valeur": "26ab482d1b93e3da"
@@ -93,7 +93,7 @@
   "valeur": "18f5f10dae75efc7"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/27": {
-  "valeur": "d5e40008a2351b1d"
+  "valeur": "df76632d1bc88921"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/28": {
   "valeur": "0a32a38f5e29ff51"
@@ -102,7 +102,7 @@
   "valeur": "f663d43570f9cc9b"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/30": {
-  "valeur": "2b755aba341faff7"
+  "valeur": "9cc2577671c47675"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/31": {
   "valeur": "e95737222dd98661"
@@ -117,7 +117,7 @@
   "valeur": "810264aa22b4d87d"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/35": {
-  "valeur": "ac4ab9f42b3c3d8f"
+  "valeur": "d1ef0bf4e4c1468e"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/36": {
   "valeur": "07daffdce222f332"
@@ -171,10 +171,10 @@
   "valeur": "e7937a8afc68b656"
  },
  "test_flux_fonction_publique.py::journal de la liquidation des statutaires": {
-  "valeur": "5ca8fd6cda106a4d"
+  "valeur": "10ec6e3e682ace4c"
  },
  "test_flux_fonction_publique.py::mesures de l'étude": {
-  "valeur": "63a849ee099eb6f3"
+  "valeur": "a809cb2b83e60ed0"
  },
  "test_grille_large.py::mesure avance de l'échantillon": {
   "valeur": "ceead619d3dde6bc"
@@ -207,7 +207,7 @@
   "valeur": "7e51ed63f14e9c4c"
  },
  "test_grille_large.py::échantillon daté, bâti et simulé": {
-  "valeur": "d207b50dbc8b0404"
+  "valeur": "bc57e4cc7d8944ec"
  },
  "test_independants.py::droits au conjoint": {
   "valeur": "d70b6be38038f0f9"
@@ -246,7 +246,7 @@
   "valeur": "f9f7f3fe5009d0eb"
  },
  "test_pont.py::cases": {
-  "valeur": "ed3de4a9defd7aeb"
+  "valeur": "d3cfb958966c7f4a"
  },
  "test_pont.py::cases de la grille des carrières types": {
   "valeur": "0415b6235612f554"
@@ -255,22 +255,22 @@
   "valeur": "9ac1714aca64af49"
  },
  "test_pont.py::cases sous la proposition prospective": {
-  "valeur": "df0b2f2def7eea60"
+  "valeur": "b0b3fbd32b410fec"
  },
  "test_pont.py::cases sous le barème ((1.0, 0.2815, 0.1145), (8.0, 0.2215, 0.0904), (None, 0.024, 0.004))": {
-  "valeur": "297dffa6a10c14de"
+  "valeur": "64409a6a2ba092eb"
  },
  "test_pont.py::cases sous le barème ((None, 0.229, 0.095),)": {
-  "valeur": "0dd8d97d299e1b3d"
+  "valeur": "8e6c63254e2de8e0"
  },
  "test_pont.py::cases sous le stock acquis": {
-  "valeur": "cc6645858f13e9dc"
+  "valeur": "dc97d33aa7b81d43"
  },
  "test_pont.py::cases sous le stock droit_commun": {
-  "valeur": "3725d5338fb49d5a"
+  "valeur": "3dbc54a973e29706"
  },
  "test_pont.py::cases sous le stock tout_droit": {
-  "valeur": "3725d5338fb49d5a"
+  "valeur": "3dbc54a973e29706"
  },
  "test_pont.py::comptes de la grille du coût sous le barème ((1.0, 0.2815, 0.1145), (8.0, 0.2215, 0.0904), (None, 0.024, 0.004))": {
   "valeur": "f553eb795f28403d"
@@ -279,25 +279,25 @@
   "valeur": "08b2c902b4f0a2d7"
  },
  "test_pont.py::coût des avantages": {
-  "valeur": "4d18f3bd1ba9b284"
+  "valeur": "a63a622f56a5d762"
  },
  "test_pont.py::dates des départs des facteurs de la dépense": {
   "valeur": "3f02fbdd62b702eb"
  },
  "test_pont.py::décomposition des avantages": {
-  "valeur": "e18276eb5815b0c0"
+  "valeur": "3400233cce1c7efb"
  },
  "test_pont.py::grille d'essai du coût": {
   "valeur": "a44a87aa36828a94"
  },
  "test_pont.py::grille d'essai du coût sous la proposition prospective": {
-  "valeur": "4c104f22f5381ad3"
+  "valeur": "ab972dfd068f73a4"
  },
  "test_pont.py::grille d'essai du coût sous le stock acquis": {
-  "valeur": "95899a6903bffe66"
+  "valeur": "9d214fc20f0b9511"
  },
  "test_pont.py::grille d'essai du coût sous le stock droit_commun": {
-  "valeur": "f818e14c7ad39a39"
+  "valeur": "0f4b57d1dd502572"
  },
  "test_pont.py::grille d'essai du coût sur des données d'ailleurs": {
   "valeur": "ebdfe52855dac207"
@@ -333,16 +333,16 @@
   "valeur": "aa3e2863568f9deb"
  },
  "test_solde_fusion.py::grille sous l'hypothèse B": {
-  "valeur": "1e3b67c8bc8b63cc"
+  "valeur": "14937ca7373e0069"
  },
  "test_solde_fusion.py::grille sous l'hypothèse C": {
-  "valeur": "5996d864a20927a7"
+  "valeur": "50f40fcab37e596e"
  },
  "test_stock_age_legal.py::pensions des cas sous droit_commun": {
-  "valeur": "cf058453263dac7f"
+  "valeur": "036ff5cfec6d1d06"
  },
  "test_stock_age_legal.py::pensions des cas sous tout_droit": {
-  "valeur": "13484f2aebfc5dc7"
+  "valeur": "184819b885eb40d7"
  },
  "test_web.py::carrières tirées au hasard/00": {
   "valeur": "bfec6ab74c74280e"
@@ -420,7 +420,7 @@
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/25": {
-  "valeur": "273bd0a6df6658a5"
+  "valeur": "a01ca4926cf72291"
  },
  "test_web.py::carrières tirées au hasard/26": {
   "valeur": "bfec6ab74c74280e"

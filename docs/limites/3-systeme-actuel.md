@@ -943,7 +943,11 @@ Ce que cela ne referme pas, et les trois bornes sont différentes.
 
 Les régimes qui liquident sur le dernier traitement ou les six derniers mois ne
 portent aucun salaire à un compte : les coefficients de la Cnav ne leur sont pas
-appliqués.
+appliqués. Dans la fonction publique, ce traitement se lit au point d'indice du
+dernier jour de service, et, avant 2004, à celui du jour où la pension commence ;
+la fiche `dernier_traitement_fonction_publique` dit ce que le modèle y approche.
+Ailleurs, un départ au 1er janvier porte encore le salaire de l'année d'avant par
+les prix de l'année qui commence, hausse que ce salaire n'a pas connue.
 
 Trois désaccords sont sortis de la confrontation, **et pas tous du même côté**.
 Chez nous : la durée de proratisation, confondue avec la durée requise, et les
@@ -1277,11 +1281,15 @@ retravaille ou par une pension modifiée après coup.
   Cipav par exemple ; la fiabilité affichée le dit.
 - *La revalorisation du jour du départ, sur un dernier traitement depuis
   2009.* Les décrets de 2004 à 2007 la servaient aux pensions de l'État « dont
-  la date d'effet est au plus tard » ce jour-là ; aucun texte lu ne le redit
-  sous l'article L. 161-23-1, et le modèle prolonge la règle, dans la fonction
-  publique comme dans les régimes spéciaux qui calculent sur le dernier
-  traitement. Un départ au 1er janvier 2024 y reçoit ainsi la revalorisation de
-  ce jour-là, jusque sur le minimum garanti, qui la contient déjà.
+  la date d'effet est au plus tard » ce jour-là, et le modèle prolonge la
+  règle, dans la fonction publique comme dans les régimes spéciaux qui
+  calculent sur le dernier traitement. C'est faux pour un départ au
+  1er janvier : l'instruction que la direction de la sécurité sociale adresse
+  chaque année à leurs caisses ne revalorise que les pensions « liquidées avec
+  entrée en jouissance antérieure » à ce jour. La fonction publique n'a servi
+  que celle du 1er juillet 2022, à l'agent radié ce jour-là. Un départ au
+  1er janvier 2024 reçoit donc au modèle une revalorisation de trop, jusque
+  sur le minimum garanti, qui la contient déjà.
 - *La tranche de 2020 d'une pension de la fonction publique prise le
   1er janvier 2020.* L'article 81 de la loi n° 2019-1446 choisit le
   coefficient sur la retraite totale reçue le mois précédent, nulle ici : le

@@ -79,6 +79,7 @@ from pathlib import Path
 import pytest
 
 from outils_pont import base_au_depart_declare, droit_et_fige, periode_a_l_effet
+from outils_traitement import du_depot_a_openfisca
 from retraite_notionnelle import pont
 from retraite_notionnelle.calendrier import DateMois
 
@@ -577,13 +578,15 @@ def test_le_traitement_de_reference_suit_le_point_d_indice(
     Un fonctionnaire garde son indice : son traitement suit le point. Le
     modèle le ramenait au départ par les prix, et s'écartait d'OpenFisca de
     0,5 à 0,8 % — de tout ce que le point avait fait de moins que les prix,
-    gel de 2010-2016 compris. Il suit maintenant le point, et les deux
-    traitements tombent au centime.
+    gel de 2010-2016 compris. Il suit maintenant le point, au jour, quand
+    OpenFisca ne le lit qu'au 1er janvier (``tests/outils_traitement.py``) :
+    cette seule lecture les sépare, et les deux traitements tombent au centime.
     """
     for code, entree in oracle_fonction_publique["profils"].items():
         nous, eux = (nos_calculs_fonction_publique[code],
                      entree["openfisca"])
-        assert nous["traitement_de_reference"] == pytest.approx(
+        lecture = du_depot_a_openfisca(entree["profil"]["liquidation"])
+        assert nous["traitement_de_reference"] * lecture == pytest.approx(
             eux["traitement_de_reference"], rel=1e-6), code
 
 
@@ -597,7 +600,8 @@ def test_la_pension_civile_concorde_au_centime(oracle_fonction_publique, nos_cal
     for code, entree in oracle_fonction_publique["profils"].items():
         profil, eux = entree["profil"], entree["openfisca"]
         nous = nos_calculs_fonction_publique[code]
-        notre_pension = nous["pension_avant_minimum"]
+        notre_pension = (nous["pension_avant_minimum"]
+                         * du_depot_a_openfisca(profil["liquidation"]))
         if _annee_ouverture_du_droit(profil) == 2010 and eux["decote_trimestres"]:
             manquants = eux["decote_trimestres"]
             notre_pension *= ((1 - COEFFICIENT_2010_OPENFISCA * manquants)

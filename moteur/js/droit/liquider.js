@@ -22,7 +22,7 @@ import * as chrono from "../chronologie.js";
 import { arrondi, formatFixe, formatPourcentage } from "../format.js";
 import { REGIME_DE_MAYOTTE, REGIME_DE_POLYNESIE } from "../macro.js";
 import { MinimumGaranti } from "../regimes.js";
-import { FIN_PEREQUATION, coefficientTraitementDiffere, dateIso } from "../revalorisation.js";
+import { coefficientDuDernierTraitement, dateIso } from "../revalorisation.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import * as acquerir from "./acquerir.js";
 import * as categories from "./categories.js";
@@ -38,7 +38,7 @@ import {
   trimestresDesLignesEntre,
 } from "./compter.js";
 import * as coordonner from "./coordonner.js";
-import { REGIMES_CODE_DES_PENSIONS } from "./coordonner.js";
+import { REGIMES_CODE_DES_PENSIONS, REGIMES_RENVOYANT_AU_CODE } from "./coordonner.js";
 import * as cultes from "./cultes.js";
 import { refusFauteDeServices } from "./anciennete.js";
 import { familleDuRegime } from "./etranger.js";
@@ -4044,12 +4044,13 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
       moteur, membre, carriere.dateLiquidation)));
   // Les coefficients des arrêtés ne valent que pour un salaire PORTÉ AU
   // COMPTE (`salairesPortesAuCompte`). Le traitement d'un FONCTIONNAIRE suit
-  // le point d'indice — l'agent garde son indice — ; les autres régimes à
-  // dernier salaire restent sur les prix, avec la réserve de `docs/limites.md`.
+  // le point d'indice (`auDernierPoint`) — l'agent garde son indice — ; les autres
+  // régimes à dernier salaire restent sur les prix, avec la réserve de `docs/limites.md`.
   const porteAuCompte = salairesPortesAuCompte(periode);
   const suitLePoint = !porteAuCompte
     && moteur.catalogue.contient(code)
-    && moteur.catalogue.obtenir(code).famille === "fonction_publique";
+    && (moteur.catalogue.obtenir(code).famille === "fonction_publique"
+      || REGIMES_RENVOYANT_AU_CODE.has(code));
   // Le MOIS de la liquidation désigne la circulaire applicable : les arrêtés
   // ne prennent pas tous effet au 1er janvier, et deux d'entre eux portent
   // l'année 2022. Le mois ne vaut que si l'année passée est bien celle de la
@@ -4073,20 +4074,34 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     const local = pointLocal(moteur, code, dateIso(anneeLiquidation, moisLiquidation, 1));
     return local === null ? null : local[0] / pointLocalMoyen(moteur, code, annee);
   };
+  // CELUI DE L'ÉTAT se lit au dernier jour de service : ce qui porte le traitement de l'année
+  // `annee`, celui des emplois `lignes`, à la pension qu'il liquide
+  // (`coefficientDuDernierTraitement`). Un parcours paie l'année au salaire moyen de ses douze
+  // mois, un relevé dit ce que l'agent a touché les mois qu'il y a travaillés. La ligne que rien
+  // ne place dans son année court jusqu'au départ, ou au mois de la mort (`moisDuDeces`). `null`
+  // aux régimes qui ne suivent pas ce point, et avant 1960.
+  const auDernierPoint = (annee, lignes) => {
+    if (!suitLePoint) {
+      return null;
+    }
+    const local = auPointLocal(annee);
+    if (local !== null) {
+      return local;
+    }
+    const mois = carriere.auReleve ? Math.round(partCouverte(lignes) * MOIS_PAR_AN) : MOIS_PAR_AN;
+    const mort = carriere.moisDuDeces;
+    const paiement = mort ?? new DateMois(anneeLiquidation, moisLiquidation);
+    const depart = mort?.plusMois(1) ?? paiement;
+    const fin = DateMois.depuisRang(Math.max(...lignes.map(finDeLaLigne)) + 1);
+    const auCode = REGIMES_CODE_DES_PENSIONS.has(code) || REGIMES_RENVOYANT_AU_CODE.has(code);
+    return coefficientDuDernierTraitement(moteur, annee, mois,
+      auCode && fin.rang < depart.rang ? fin : depart, paiement, auCode);
+  };
   const revaloriser = porteAuCompte
     ? (depart, arrivee) => (anneesDesAssurancesSociales.has(depart)
       ? coefficientDesCotisations(moteur, depart, arrivee, moisLiquidation)
       : null) ?? auCompte(depart, arrivee)
-    : (depart, arrivee) => {
-      if (suitLePoint) {
-        const ratio = auPointLocal(depart)
-          ?? moteur.minimumGaranti.ratioPointIndice(depart, arrivee);
-        if (ratio !== null) {
-          return ratio;
-        }
-      }
-      return moteur.macro.coefficientRevalorisationSalaires(depart, arrivee);
-    };
+    : (depart, arrivee) => moteur.macro.coefficientRevalorisationSalaires(depart, arrivee);
   // LA RÈGLE DE LA DATE D'EFFET : les dix dernières années jusqu'en 1972, la
   // moyenne par trimestre jusqu'en juin 1995, les années sans trimestre
   // écartées depuis 2004. Voir le Python.
@@ -4402,7 +4417,7 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
           moteur.macro.plafond_securite_sociale.valeur(anneeLiquidation),
         );
       }
-      return traitement * (auPointLocal(anneeLiquidation) ?? 1.0);
+      return traitement * (auDernierPoint(anneeLiquidation, [derniere]) ?? 1.0);
     }
     // SANS LIGNE L'ANNÉE DU DÉPART, LE TRAITEMENT RESTE À TEMPS PLEIN : celui
     // de la dernière année, rendu à sa quotité et à l'année pleine — le
@@ -4418,25 +4433,8 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     const plein = enDernier.reduce((total, ligne) => total + parts.get(ligne)[1], 0.0);
     const traitement = borner(
       fractionDerniere > 0 ? plein / fractionDerniere : plein, derniereAnnee, 1.0);
-    // LA PENSION DIFFÉRÉE : le traitement de l'agent radié suit les
-    // revalorisations des pensions de la radiation à la mise en paiement
-    // (L. 25 du code des pensions), et non le point d'indice. Voir le Python.
-    if (REGIMES_CODE_DES_PENSIONS.has(code)) {
-      const lendemain = DateMois.depuisRang(Math.max(...enDernier.map(finDeLaLigne)) + 1);
-      const radiation = dateIso(lendemain.annee, lendemain.mois, 1);
-      const paiement = dateIso(anneeLiquidation, moisLiquidation, 1);
-      if (radiation < paiement && paiement >= FIN_PEREQUATION) {
-        const coefficient = coefficientTraitementDiffere(
-          moteur.revalorisationsPensions,
-          (depart, arrivee) => moteur.minimumGaranti.ratioPointIndice(depart, arrivee),
-          derniereAnnee, radiation, paiement,
-        );
-        if (coefficient !== null) {
-          return traitement * coefficient;
-        }
-      }
-    }
-    return traitement * revaloriser(derniereAnnee, anneeLiquidation);
+    return traitement * (auDernierPoint(derniereAnnee, enDernier)
+      ?? revaloriser(derniereAnnee, anneeLiquidation));
   } else {
     retenus = revenus;
   }

@@ -158,7 +158,6 @@ constantes:
   "moteur/js/revalorisation.js : 2020": {classe: droit, fiches: [], lignes: 4}
   "moteur/js/revalorisation.js : DEBUT_REGLE_GENERALE_PUBLIC": {classe: droit, fiches: []}
   "moteur/js/revalorisation.js : DERNIERE_ANNEE_DES_PLANS": {classe: droit, fiches: []}
-  "moteur/js/revalorisation.js : DERNIERE_ANNEE_PEREQUATION": {classe: droit, fiches: []}
   "moteur/js/revalorisation.js : DERNIERE_REGLE_DES_PENSIONS_PRISES_AVANT": {classe: droit, fiches: []}
   "moteur/js/revalorisation.js : FIN_PEREQUATION": {classe: droit, fiches: [pension_differee_fonction_publique]}
   "moteur/js/revalorisation.js : MOIS_DES_TRANCHES": {classe: droit, fiches: []}
@@ -328,6 +327,7 @@ sans_date:
   "moteur/js/releve-lu.js : SUITE_LUE": {classe: hors, raison: saisie}
   "moteur/js/releve-lu.js : TRIMESTRES_PAR_AN": {classe: hors, raison: saisie}
   "moteur/js/remuneration.js : HEURES_ANNUELLES_TEMPS_PLEIN": {classe: hors, raison: remuneration}
+  "moteur/js/revalorisation.js : FIN_DU_POINT": {classe: hors, raison: technique}
   "moteur/js/revalorisation.js : MINIMUM_VIEILLESSE_AGE": {classe: droit, fiches: []}
   "moteur/js/saisie.js : ABATTEMENTS_MICRO": {classe: droit, fiches: [micro_social_abattement]}
   "moteur/js/saisie.js : AGE_DEBUT_MAXIMAL": {classe: hors, raison: saisie}

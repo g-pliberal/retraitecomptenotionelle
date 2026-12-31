@@ -4765,11 +4765,17 @@ def test_le_salaire_de_reference_ne_retient_que_les_annees_du_regime(simulateur)
     # Même assiette des deux côtés : la pension civile ne connaît que le
     # traitement des années passées dans la fonction publique — celui de 1999.
     # Radié à la fin de 1999 et payé en 2022, c'est une pension DIFFÉRÉE : son
-    # traitement suit le point jusqu'en 2003, la péréquation, puis les
-    # revalorisations des pensions jusqu'à la mise en paiement (L. 25 du code
-    # des pensions). Le test attendait 22 361,92 €, le point jusqu'en 2022.
-    assert "SR 25,484.49 €" in pension["fonction_publique_etat"].detail
-    assert "SR 25,484.49 €" in seule["fonction_publique_etat"].detail
+    # traitement, touché au point moyen de 1999, suit le point jusqu'à la fin de
+    # 2003, la péréquation, puis les revalorisations des pensions jusqu'à la mise
+    # en paiement (L. 25 du code des pensions).
+    point = 5249.33 * 6.55957 / ((3 * 32990 + 8 * 33155 + 33419) / 12)
+    revalorisations = (1.015 * 1.02 * 1.018 * 1.018 * 1.011 * 1.008
+                       * 1.01 * 1.009 * 1.021 * 1.021 * 1.013 * 1.001 * 1.008 * 1.003
+                       * 1.01 * 1.004 * 1.011)
+    differe = f"SR {20_000.0 * point * revalorisations:,.2f} €"
+    assert differe == "SR 25,372.38 €"
+    assert differe in pension["fonction_publique_etat"].detail
+    assert differe in seule["fonction_publique_etat"].detail
     # Et le salaire annuel moyen du régime général ne connaît que les années
     # privées : y verser les années publiques, plus faibles, l'abaissait.
     privee_seule = simulateur.scenario_actuel.calculer(Carriere(

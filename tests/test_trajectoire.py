@@ -440,19 +440,14 @@ TRAITEMENT = (
     "le traitement de référence : TRAJECTOiRE prend le traitement de la dernière année "
     "complète, revalorisé jusqu'au départ comme les PENSIONS de la caisse "
     "(`calculeSalaireReferenceFonc`, table revalo : +1,1 % au 1er janvier 2022, +5,3 % au "
-    "1er janvier 2024) ; le dépôt, celui de l'année du départ, ou de la dernière année "
-    "travaillée ; l'écart suit la hausse de l'année")
+    "1er janvier 2024) ; le dépôt, celui du dernier jour de service, au point de ce jour "
+    "(L. 15, fiche dernier_traitement_fonction_publique), que Destinie retrouve ; l'écart "
+    "suit la hausse de l'année")
 VALEURS_PROJETEES = (
     "les paramètres de TRAJECTOiRE sont projetés au-delà de 2023-2024, sur les hypothèses "
     "du COR du programme de stabilité de 2024 (registre) : la valeur de service de "
     "l'Agirc-Arrco de 1,44377 € en novembre 2024 et 1,46658 € en novembre 2025, quand "
     "la fédération l'a fixée à 1,4386 € ; la valeur du point du RAFP de 2024")
-PRORATA_80 = (
-    "le plafond de la pension civile : TRAJECTOiRE borne la proratisation à 1 même avec la "
-    "bonification pour enfants, quand L. 12 porte le pourcentage maximum de cinq points "
-    "« du chef des bonifications » (fiche taux_maximum_fonction_publique, conforme) : la "
-    "mère de deux enfants a 168/166 au dépôt et chez Destinie, 166/166 chez TRAJECTOiRE ; "
-    "l'écart est le sien")
 DUREE_ANNONCEE_ENTIERE = (
     "la durée d'assurance annoncée : le dépôt la compte au jour pour les services de la "
     "fonction publique et des régimes spéciaux (L. 14, I ; SNCF, décret n° 2008-639, "
@@ -542,7 +537,7 @@ ECARTS.update(_ecarts(DUREE_ACTIFS, "trimestres_requis", {
     "cor_8_1955": -8.0, "cor_8_1960": -4.0, "cor_8_1963": -2.0, "cor_8_1964": -1.0,
     "cor_8_1970": -1.0, "cor_9_1964": 1.0}, 1e-6))
 ECARTS.update(_ecarts(BONIFICATION_CINQUIEME, "fonction_publique", {
-    "cor_8_1955": 0.1212, "cor_8_1960": 0.0711, "cor_8_1963": 0.1077,
+    "cor_8_1955": 0.1184, "cor_8_1960": 0.0711, "cor_8_1963": 0.1085,
     "cor_8_1964": 0.0999}, 0.002))
 ECARTS.update(_ecarts(MAJORATION_HOSPITALIERS, "trimestres", {
     "cor_9_1955": -15.0, "cor_9_1963": -15.0, "cor_9_1964": -15.33,
@@ -556,7 +551,7 @@ ECARTS.update(_ecarts(DUREE_ACTIFS + " ; " + ARRONDI_SERVICES + " ; " + TRAITEME
                       "fonction_publique", {"cor_9_1964": 0.0088}, 0.002))
 ECARTS.update(_ecarts(ARRONDI_SERVICES + " ; " + TRAITEMENT + " ; et "
                       + SUPPLEMENT_AIDE_SOIGNANTE, "fonction_publique",
-                      {"cor_9_1960": 0.0483}, 0.002))
+                      {"cor_9_1960": 0.0451}, 0.002))
 ECARTS.update(_ecarts(ANNEE_PARTAGEE, "trimestres", {"cor_10_1970": -2.0, "cor_3_1964": -1.0},
                       1e-6))
 ECARTS.update(_ecarts(DUREE_ANNONCEE_ENTIERE, "trimestres", {
@@ -593,17 +588,17 @@ ECARTS.update(_ecarts(CHAINE_SAM, "salaire_annuel_moyen", {
 _TRAITEMENTS = {
     "cor_5_1955": 0.0061, "cor_5_1960": -0.0109, "cor_5_1963": -0.0168,
     "cor_5_primes_constantes_1955": 0.0061, "cor_5_primes_constantes_1960": -0.0109,
-    "cor_5_primes_constantes_1963": -0.0168, "cor_6_1955": 0.0158, "cor_6_1960": -0.0053,
+    "cor_5_primes_constantes_1963": -0.0168, "cor_6_1955": 0.0167, "cor_6_1960": -0.0053,
     "cor_7_1955": 0.0062, "cor_11_1955": 0.0291, "cor_11_1960": -0.0109,
-    "loi_2023_fp_etat": -0.0253,
+    "loi_2023_fp_etat": -0.0253, "fp_etat": -0.0074, "fp_pere_trois_enfants": -0.0074,
 }
 ECARTS.update(_ecarts(TRAITEMENT, "traitement_de_reference", {
-    **_TRAITEMENTS, "cor_8_1955": -0.0058, "cor_8_1960": -0.0195, "cor_8_1963": 0.0224,
+    **_TRAITEMENTS, "cor_8_1955": -0.0083, "cor_8_1960": -0.0195, "cor_8_1963": 0.0231,
     "cor_8_1964": 0.0255, "cor_10_1955": 0.0194, "cor_10_1960": -0.0099,
-    "cor_10_1964": -0.0069}, 0.001))
+    "cor_10_1963": 0.0056, "cor_10_1964": -0.0069, "fp_mere_deux_enfants": -0.0074}, 0.001))
 ECARTS.update(_ecarts(SUPPLEMENT_AIDE_SOIGNANTE + " ; et " + TRAITEMENT,
                       "traitement_de_reference", {
-    "cor_9_1955": -0.1004, "cor_9_1960": -0.0855, "cor_9_1963": -0.1000,
+    "cor_9_1955": -0.1004, "cor_9_1960": -0.0882, "cor_9_1963": -0.1000,
     "cor_9_1964": -0.0946}, 0.001))
 ECARTS.update(_ecarts(TRAITEMENT, "fonction_publique", {
     k: v for k, v in _TRAITEMENTS.items() if k not in ("cor_6_1955",)} | {
@@ -615,14 +610,14 @@ ECARTS.update(_ecarts(SUPPLEMENT_AIDE_SOIGNANTE, "minimum", {"cor_9_1963": 1.0},
 ECARTS.update(_ecarts(ARRONDI_SERVICES, "taux", {c: -0.0125 for c in (
     "cor_5_1970", "cor_5_primes_constantes_1970", "cor_7_1970", "cor_11_1970")}, 1e-6))
 ECARTS.update(_ecarts(ARRONDI_SERVICES + " ; et " + TRAITEMENT, "fonction_publique",
-                      {"cor_6_1955": 0.0199}, 0.002))
+                      {"cor_6_1955": 0.0208}, 0.002))
 ECARTS.update(_ecarts(MINIMUM_GARANTI + " ; et " + ANNEE_PARTAGEE, "fonction_publique", {
     "cor_10_1955": 0.0210, "cor_10_1963": 0.0139, "cor_10_1964": 0.0148}, 0.002))
 ECARTS.update(_ecarts(MINIMUM_GARANTI + " ; et " + TRAITEMENT, "fonction_publique",
                       {"cor_10_1960": 0.0124}, 0.002))
 ECARTS.update(_ecarts(MINIMUM_GARANTI, "minimum", {"cor_10_1960": 1.0}, 1e-6))
-ECARTS.update(_ecarts(PRORATA_80, "fonction_publique", {"fp_mere_deux_enfants": 0.0100},
-                      0.002))
+ECARTS.update(_ecarts(TRAITEMENT, "majoration_fonction_publique",
+                      {"fp_pere_trois_enfants": -0.0074}, 0.001))
 ECARTS.update(_ecarts(RAFP_CAPITAL, "rafp_en_capital", {c: 1.0 for c in (
     "cor_8_1955", "cor_8_1960", "cor_9_1955", "cor_9_1960", "cor_10_1955")}, 1e-6))
 _RAFP_POINTS = {
@@ -922,6 +917,17 @@ def test_un_ecart_declare_en_est_un(ecarts):
         assert _hors_de(quantite, ecarts[code][quantite]), (
             f"{code}, {quantite} : {ecarts[code][quantite]:+.4f}, dans la tolérance — "
             f"retirer la déclaration ({cause[:80]}…)")
+
+
+def test_la_mere_de_deux_enfants_passe_les_75_pour_cent(ecarts):
+    """TRAJECTOiRE borne la proratisation à 1 même avec la bonification pour enfants, quand L. 12
+    porte le pourcentage maximum de cinq points « du chef des bonifications » (fiche
+    taux_maximum_fonction_publique, conforme) : la mère de deux enfants a 168/166 au dépôt et chez
+    Destinie, 166/166 chez lui. L'écart est le sien ; son traitement de référence, plus haut, le
+    cache dans la pension."""
+    mere = ecarts["fp_mere_deux_enfants"]
+    assert (1 + mere["fonction_publique"]) / (1 + mere["traitement_de_reference"]) \
+        == pytest.approx(168 / 166, rel=1e-6)
 
 
 def test_la_carriere_longue_et_le_minimum_contributif_concordent(ecarts):
