@@ -218,7 +218,7 @@ def _servie(cle: str, regle: str, pensionne: Pensionne, revalorisation: Revalori
     if regle == REGLE_COMPTE:
         return montant * revalorisation.coefficient(depart, annee)
     if regle == REGLE_TRANSITION:
-        du_droit, du_compte, _ = coefficients_de_la_proposition(
+        du_droit, du_compte, *_ = coefficients_de_la_proposition(
             pensionne.parts_regimes, revalorisation, depart, annee)
         return (du_droit * pensionne.pensions["actuel"] if du_droit else 0.0) + du_compte * montant
     if regle == REGLE_PROSPECTIVE:

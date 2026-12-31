@@ -40,9 +40,12 @@ import { Simulateur } from "../../moteur/js/simulateur.js";
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const paquet = JSON.parse(readFileSync(join(RACINE, "moteur/donnees.json"), "utf8"));
 
-const simulateur = new Simulateur(paquet, { ...PARAMETRES_DEFAUT });
+// La transition seule : le centième que le fonds des mauvaises années retient
+// de ces pensions a ses essais à lui (`fonds-des-mauvaises-annees.test.js`).
+const SANS_FONDS = { ...PARAMETRES_DEFAUT, taux_fonds_mauvaises_annees: 0.0 };
+const simulateur = new Simulateur(paquet, SANS_FONDS);
 const sousLeCor = new Simulateur(paquet, {
-  ...PARAMETRES_DEFAUT, conventions_cor: true, minimum_vieillesse_dans_le_scenario_actuel: false,
+  ...SANS_FONDS, conventions_cor: true, minimum_vieillesse_dans_le_scenario_actuel: false,
 });
 const servieDe = (sur) => new RevalorisationServie(
   sur, sur.parametres.annee_debut_repartition, 2075);
@@ -73,7 +76,7 @@ test("au régime général, l'écart se parcourt par cinquièmes, et la masse sa
   }
   // La même, la baisse faite d'un coup : ce qui reste à parcourir est nul dès 2026.
   for (const annee of [2026, 2028, 2050]) {
-    proche(servie.pensionEnCours(seule("regime_general"), 1000, 600, annee, true),
+    proche(servie.pensionEnCours(seule("regime_general"), 1000, 600, annee, { entiere: true }),
       600 * indice(2026, annee), `entière ${annee}`);
   }
 });

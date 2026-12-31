@@ -51,9 +51,11 @@ def test_les_essais_du_portage():
 @pytest.fixture(scope="module")
 def cadre():
     """Le simulateur du coût, sa pyramide, sa revalorisation, et l'indice du
-    compte refait ici, année par année, sur les taux du portage."""
+    compte refait ici, année par année, sur les taux du portage. La transition
+    seule : le fonds des mauvaises années, qui prend un centième de ces
+    pensions, a ses essais à lui (``test_fonds_des_mauvaises_annees.py``)."""
     _sans_node()
-    simulateur = Simulateur(Parametres(**SOUS_LE_COR))
+    simulateur = Simulateur(Parametres(**SOUS_LE_COR, taux_fonds_mauvaises_annees=0.0))
     revalorisation = RevalorisationServie(simulateur, 2000, 2060)
     taux, refus = pont.droit({str(annee): ("indexation.taux", pont.SIMULATEUR, annee)
                               for annee in range(2011, 2061)}, simulateur.parametres)

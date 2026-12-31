@@ -93,8 +93,8 @@ import * as g from "./gabarit.js";
 import { Fiabilite, nomFiabilite } from "./serie.js";
 import {
   REGLE_FONCTION_PUBLIQUE, REGLE_GENERALE, REGLE_POINT, REGLE_POINT_CALEDONIEN,
-  REGLE_REGIME_SPECIAL, coefficientServi, coefficientsPropres, dateIso, finDeToutesLesBaisses,
-  sortDeLaCaisse,
+  REGLE_REGIME_SPECIAL, baisseCouverte, coefficientServi, coefficientsPropres, dateIso,
+  finDeToutesLesBaisses, sortDeLaCaisse,
 } from "./revalorisation.js";
 import { Incidence, salaireBrutDepuisNet, salaireNetDepuisBrut } from "./remuneration.js";
 import { Simulateur, niveauPourPension } from "./simulateur.js";
@@ -8463,7 +8463,12 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
       : `, et de <strong>${g.pourcentage(propose - 1.0, true)}</strong> dans la proposition.`)
     + (annee < saisie.bascule
       ? " La proposition, le système 4, n'y mène la vôtre que par étapes, de "
-        + `${saisie.bascule} à ${finDesEtapes(contexte, comparaison)}.` : "");
+        + `${saisie.bascule} à ${finDesEtapes(contexte, comparaison)}.` : "")
+    + (aujourdhui.contribution_fonds > 0.0
+      ? ` Elle en retient ${g.pourcentage(
+        comparaison.parametres.taux_fonds_mauvaises_annees, false, 0)} pour le fonds des `
+        + `mauvaises années, soit ${mois(aujourdhui.contribution_fonds)} bruts par mois, et le `
+        + "montant plus haut est celui qui reste." : "");
   if (aujourdhui.garantie_vieillesse > 0) {
     notionnels += " La garantie vieillesse de la proposition se calcule sur votre "
       + "pension d'aujourd'hui : elle vous sert "
@@ -10159,6 +10164,11 @@ function garantieVieillesse(comparaison, saisie) {
   const isolementMensuel = parametres.allocation_isolement_mensuelle;
   const seul = garantie.situation === "seul";
   const situation = seul ? "une personne seule" : "une personne en couple";
+  // Le fonds des mauvaises années prend sur la pension que le compte sert, et
+  // la garantie complète ce qui reste. Rien au départ pour qui l'a pris avant
+  // la bascule : la proposition ne sert pas encore sa pension.
+  const retenu = liberal.contribution_fonds;
+  const restante = retenu > 0.0 ? "d − d′" : "d";
 
   const lignes = [
     ["a) Garantie de base",
@@ -10177,7 +10187,11 @@ function garantieVieillesse(comparaison, saisie) {
       `le compte notionnel du système 4 — taux réels avant ${bascule}, `
       + `${taux} pour tous ensuite — divisé par `
       + `${g.nombre(liberal.conversion.diviseur, DECIMALES_DIVISEUR)}`,
-      `${g.eurosCentimes(garantie.pension_contributive)} par an`],
+      `${g.eurosCentimes(garantie.pension_contributive + retenu)} par an`],
+    ...(retenu > 0.0 ? [["d′) − fonds des mauvaises années",
+      `${g.pourcentage(parametres.taux_fonds_mauvaises_annees, false, 0)} de d, mis de côté `
+      + "pour tenir les pensions l'année où la masse salariale recule",
+      `− ${g.eurosCentimes(retenu)} par an`]] : []),
     ["e) + rente du pilier capitalisé",
       `les ${g.pourcentage(tauxCapitalisationApplique(parametres), false, 0)} `
       + "capitalisés, volontaires compris : la garantie compte les "
@@ -10187,7 +10201,8 @@ function garantieVieillesse(comparaison, saisie) {
       "celles qu'un autre État vous sert à l'ouverture, servies à part : des "
       + "retraites obligatoires elles aussi, que l'ASPA compte de même",
       `${g.eurosCentimes(garantie.pensions_etrangeres)} par an`]] : []),
-    ["f) = ressources examinées", garantie.pensions_etrangeres > 0 ? "d + e + e′" : "d + e",
+    ["f) = ressources examinées",
+      `${restante} + e${garantie.pensions_etrangeres > 0 ? " + e′" : ""}`,
       `${g.eurosCentimes(garantie.ressources)} par an`],
   ];
   if (!garantie.age_atteint) {
@@ -10228,8 +10243,9 @@ function garantieVieillesse(comparaison, saisie) {
       `${g.eurosCentimes(garantie.complement)} par an`],
     ["h) = pension du système 4",
       garantie.age_atteint
-        ? "d + g dès le départ"
-        : `d seul jusqu'à 65 ans, puis d + g à partir de ${garantie.annee_ouverture}`,
+        ? `${restante} + g dès le départ`
+        : `${restante} seul jusqu'à 65 ans, puis ${restante} + g à partir de `
+          + `${garantie.annee_ouverture}`,
       `${g.eurosCentimes(liberal.pension_annuelle)} par an`],
   );
 
@@ -10270,7 +10286,7 @@ function garantieVieillesse(comparaison, saisie) {
       + `${g.eurosCentimes(garantie.ressources / 12)} par mois `
       + `${forme.situe(garantie.ressources_a_l_ouverture, garantie.plancher_annuel)} : `
       + "la garantie ne sert rien, et le système 4 est un compte notionnel "
-      + "à taux unique, sans plus.</p>";
+      + `à taux unique, ${retenu > 0.0 ? "le fonds des mauvaises années ôté" : "sans plus"}.</p>`;
   }
   lecture += garantieDAujourdhui(comparaison);
 
@@ -10289,28 +10305,37 @@ function garantieVieillesse(comparaison, saisie) {
     ];
   });
 
-  // Ce que le système 4 change au système 3 : deux choses, et une troisième
-  // tant que la proposition porte un âge légal.
+  // Ce que le système 4 change au système 3, en comptant : l'âge légal et le
+  // fonds n'y sont que si la proposition les porte.
   const ageLegal = parametres.age_legal_liberal ?? null;
-  let ceQuiChange = "Il est le système 3 — même compte rétroactif, cotisation "
-    + "salariale et patronale confondues, "
-    + (ageLegal !== null ? "" : "mêmes âges, ")
-    + "même indexation, même liquidation — à "
-    + (ageLegal !== null ? "trois" : "deux")
-    + ` différences près. La première : à compter de ${bascule}, un taux `
+  const differences = [
+    `à compter de ${bascule}, un taux `
     + `unique de ${taux}, parts salariale et patronale additionnées, le même `
     + "pour tous les statuts, prélevé une fois sur la rémunération. Ce qui a "
     + `été cotisé avant ${bascule} reste porté au compte tel qu'il a été `
     + "prélevé, aux taux réels de chaque régime : sur ces années-là, le 4 est "
-    + `le 3. ${tauxUnique}`
-    + (ageLegal !== null ? " La deuxième" : " La seconde")
-    + " : une garantie vieillesse qui remplace l'ASPA.";
+    + `le 3. ${tauxUnique}`,
+    "une garantie vieillesse qui remplace l'ASPA.",
+  ];
   if (ageLegal !== null) {
-    ceQuiChange += ` La troisième : un âge légal de départ de ${age(ageLegal)} à `
+    differences.push(`un âge légal de départ de ${age(ageLegal)} à `
       + `compter de ${bascule} — qui serait parti plus tôt travaille `
       + "jusque-là"
-      + (comparaison.departReporte ? ", et c'est votre cas." : ".");
+      + (comparaison.departReporte ? ", et c'est votre cas." : "."));
   }
+  if (parametres.taux_fonds_mauvaises_annees > 0.0) {
+    differences.push("un fonds des mauvaises années, qui reçoit "
+      + `${g.pourcentage(parametres.taux_fonds_mauvaises_annees, false, 0)} de chaque `
+      + "pension servie et la tient l'année où la masse salariale recule.");
+  }
+  const rangs = differences.length > 2
+    ? ["première", "deuxième", "troisième", "quatrième"] : ["première", "seconde"];
+  const ceQuiChange = "Il est le système 3 — même compte rétroactif, cotisation "
+    + "salariale et patronale confondues, "
+    + (ageLegal !== null ? "" : "mêmes âges, ")
+    + "même indexation, même liquidation — à "
+    + `${["", "", "deux", "trois", "quatre"][differences.length]} différences près. `
+    + differences.map((texte, rang) => `La ${rangs[rang]} : ${texte}`).join(" ");
 
   return g.depliant(
     "Le système 4 : un taux pour tous, et une garantie payée par l'impôt",
@@ -10457,7 +10482,8 @@ const COMPTES_PAR_ORIGINE = [
  * la ligne d'un régime est ce que valent les cotisations qu'il a encaissées :
  * leur part du capital (`capital_par_regime`), divisée par le coefficient de
  * conversion du compte. Ce qu'aucun régime n'encaisse — le régime unique
- * depuis la bascule — a sa ligne, et la garantie vieillesse la sienne.
+ * depuis la bascule — a sa ligne, la garantie vieillesse la sienne, et le fonds
+ * des mauvaises années la sienne, en moins.
  *
  * Chaque case est arrondie au centime, comme dans le tableau du système 1, et
  * l'étage de plusieurs régimes additionne les lignes affichées. Rend `""`
@@ -10511,6 +10537,10 @@ function parOrigine(contexte, comparaison) {
     porter("garantie_vieillesse", colonnes - 1,
       garantie.complement * ramener("notionnel_liberal"));
   }
+  if (liberal.contribution_fonds > 0.0) {
+    porter("fonds_des_mauvaises_annees", colonnes - 1,
+      -liberal.contribution_fonds * ramener("notionnel_liberal"));
+  }
 
   for (let colonne = 0; colonne < colonnes; colonne += 1) {
     let somme = 0.0;
@@ -10525,8 +10555,10 @@ function parOrigine(contexte, comparaison) {
     }
   }
 
-  const cases = (ligne) => ligne.map((montant) => (
-    montant === null ? '<span class="discret">—</span>' : g.eurosCentimes(montant)));
+  const cases = (ligne) => ligne.map((montant) => {
+    if (montant === null) return '<span class="discret">—</span>';
+    return montant < 0.0 ? `− ${g.eurosCentimes(-montant)}` : g.eurosCentimes(montant);
+  });
   const lignes = [];
   // Les régimes que le tableau réunit sous celui qui les a repris, un par un.
   const anciens = [];
@@ -10558,6 +10590,7 @@ function parOrigine(contexte, comparaison) {
     ["taux_commun", "Taux d'acquisition commun"],
     ["regime_unifie", `Régime unique, depuis ${parametres.annee_bascule}`],
     ...avantages,
+    ["fonds_des_mauvaises_annees", "Fonds des mauvaises années"],
     ["garantie_vieillesse", "Garantie vieillesse"],
   ];
   for (const [cle, libelle] of autres) {
@@ -10621,7 +10654,8 @@ function parOrigine(contexte, comparaison) {
     + "majoration pour enfants et le minimum vieillesse, qui s'ajoutent aux "
     + "pensions des régimes, ont leur ligne. Dans un compte, la pension ne "
     + "vient que des cotisations — et, au système 4, de la garantie "
-    + "vieillesse. Chaque case est arrondie au centime.",
+    + "vieillesse, une fois ôté ce que le fonds des mauvaises années met de "
+    + "côté. Chaque case est arrondie au centime.",
   )}</h3>
 <p>Au système 1, chaque régime calcule sa pension selon ses propres règles. Dans
 les trois comptes, la ligne d'un régime est ce que valent les cotisations qu'il
@@ -10854,7 +10888,8 @@ const GRILLES_CAS_TYPES = [
     "Le même compte rétroactif que le système 3 jusqu'à la bascule, puis "
     + "un taux unique de 18 % (parts salariale et patronale confondues), une "
     + "cotisation obligatoire de 5 % capitalisée par-dessus et une garantie "
-    + "vieillesse individualisée, financée par l'impôt. Les lignes qui cotisaient "
+    + "vieillesse individualisée, financée par l'impôt. Un fonds des mauvaises "
+    + "années retient 1 % de la pension que le compte sert. Les lignes qui cotisaient "
     + "au-delà de 18 % descendent sous le système 3, celles qui cotisaient en "
     + "deçà remontent. L'écart comprend la rente capitalisée, qui ne joue que "
     + "pour qui cotise après la bascule, d'autant plus qu'il lui reste "
@@ -11712,6 +11747,7 @@ plus large que les cartes).
     coutDetailPostes(contexte),
     coutDetailDette(contexte),
     coutDetailBilanCompte(contexte),
+    coutDetailFonds(contexte),
     coutDetailFrise(contexte),
     coutDetailGarantie(contexte),
     coutDetailCapitalisation(contexte),
@@ -15355,6 +15391,81 @@ systèmes, le programme ne disant pas ce qu'il en ferait.${rendement}</p>`,
 }
 
 /**
+ * Le fonds des mauvaises années : 1 % de chaque pension de la proposition
+ * (décisions 73, 107, 138 et 147 du programme).
+ *
+ * Il est à côté du régime, qui paie la même pension avec ou sans lui : rien
+ * d'autre sur cette page ne le compte. Sur les hypothèses du site la masse
+ * salariale ne recule jamais après la bascule, donc il ne sert pas ; la dernière
+ * colonne dit ce qu'il vaut, la baisse qu'il comblerait en entier.
+ */
+function coutDetailFonds(contexte) {
+  const { base } = contexte;
+  const { avenir } = contexte.cout();
+  const comptes = contexte.comptes();
+  const { indexation } = contexte.simulateur();
+  const taux = base.taux_fonds_mauvaises_annees;
+  if (!(taux > 0.0)) return "";
+  const enPourCent = (valeur) => g.pourcentage(valeur, false, 1);
+
+  // Les années où la masse salariale a reculé, depuis que la répartition
+  // existe : la page n'écrit « la seule fois » que tant qu'il n'y en a qu'une.
+  const reculs = [];
+  for (let annee = base.annee_debut_repartition; annee < base.annee_bascule; annee += 1) {
+    if (indexation.taux(annee).taux < 0.0) reculs.push(annee);
+  }
+  const dernier = reculs[reculs.length - 1];
+  const suite = dernier === undefined ? 0.0 : indexation.taux(dernier + 1).taux;
+  const passe = dernier === undefined ? "" : ` En ${dernier}, elle a reculé de
+${enPourCent(-indexation.taux(dernier).taux)}${reculs.length > 1 ? ""
+    : `, la seule fois depuis ${base.annee_debut_repartition}`}${suite <= 0.0 ? ""
+    : `, avant de remonter de ${enPourCent(suite)} en ${dernier + 1}`}.`;
+
+  const fonds = avenir.annees.filter((ligne) => ligne.annee === base.annee_bascule
+    || (ligne.annee > base.annee_bascule && ligne.annee % 10 === 0));
+  const lignes = fonds.map((ligne) => {
+    const { recu, encours } = ligne.fonds;
+    const pib = pibDeConversion(comptes, ligne.annee);
+    const [recoit, contient] = ["recu", "encours"].map((quoi) => partEtMilliards(
+      ligne.partPibDuFonds(quoi), ligne.partPibDuFonds(quoi) * pib, 2));
+    return [String(ligne.annee), recoit, contient,
+      enPourCent(baisseCouverte(taux, taux * encours / recu))];
+  });
+  const aSec = avenir.annees.every((ligne) => ligne.annee < base.annee_bascule
+    || !(ligne.fonds.paye > 0.0));
+  return g.depliant("Le fonds des mauvaises années", `
+<p>Les pensions de la proposition suivent la masse salariale, le total des
+salaires du pays. <strong>L'année où elle recule, elles baisseraient en
+euros.</strong>${passe}</p>
+<p>Les retraités s'assurent eux-mêmes contre ces années-là : dès
+${base.annee_bascule}, <strong>${g.pourcentage(taux, false, 0)} de chaque pension</strong> que
+la masse salariale revalorise va à un fonds. L'année où elle recule, il paie la
+différence avec ce qu'il a, et rien d'autre : ni dette, ni cotisation, ni impôt.
+Quand il est vide, c'est que la baisse dure, et elle s'applique.</p>
+
+${g.tableau(
+    ["Année", "Ce que le fonds reçoit", "Ce qu'il contient en fin d'année",
+      "Le recul de la masse salariale qu'il comblerait l'année suivante"],
+    lignes,
+    ["", "nombre", "nombre", "nombre"],
+    "Le fonds des mauvaises années, en part du PIB et en milliards "
+    + `d'euros${auPib(comptes, avenir.derniereAnnee)}`,
+    true,
+  )}
+<p class="discret">N'y versent pas : la garantie vieillesse, la rente du pilier
+capitalisé, les réversions déjà servies, qui suivent les prix, et les pensions
+des caisses encore à part, celles de l'Agirc-Arrco jusqu'en
+${entreeAgircArrco(contexte)}. Le calcul prête à cet argent le rendement de la
+masse salariale. Il est à côté du régime : ni les dépenses, ni le solde, ni la
+dette de cette page ne le comptent. ${aSec ? `Sur les hypothèses de la page, la
+masse salariale ne recule jamais : le fonds ne sert pas, et grossit. Ce qu'il
+deviendrait alors n'est pas décidé. ` : ""}La garantie vieillesse complète la
+pension qui reste une fois ce versement ôté : son plancher est entier.</p>`,
+    "cout-fonds",
+  );
+}
+
+/**
  * La dette du pays, et ce que chaque système y ajoute : l'échelle du stock.
  *
  * LA DETTE OBSERVÉE D'ABORD, telle que l'INSEE la publie au sens de Maastricht
@@ -17879,6 +17990,7 @@ aucune pension que le système actuel servirait.</p>`);
 
 /** Ce que les scénarios notionnels retirent, et la seule exception. */
 function methodeSuppressions(contexte) {
+  const fonds = contexte.base.taux_fonds_mauvaises_annees;
   return g.depliant("Ce que les comptes notionnels suppriment", `
 <p>Le principe « seules les cotisations comptent » est appliqué sans exception :
 ni minimum contributif, ni minimum garanti, ni ASPA, ni majoration pour enfants,
@@ -17895,7 +18007,9 @@ individualisée — 800 € par personne, plus 250 € pour qui vit seul, en eur
 et la page Coût compte cette part à part. Le système 4 garde aussi les
 réversions d'un décès d'avant la bascule, jusqu'à leur extinction, et n'en ouvre
 plus. Et il ne mène les pensions déjà servies au montant du compte que
-${lesDeuxTransitions(contexte)}.</p>`);
+${lesDeuxTransitions(contexte)}.${fonds > 0.0 ? ` Il met enfin de côté
+${g.pourcentage(fonds, false, 0)} de chaque pension que la masse salariale revalorise,
+dans un fonds qui la tient l'année où elle recule.` : ""}</p>`);
 }
 
 /** La fusion des régimes, et comment une carrière se décrit. */
@@ -18906,6 +19020,8 @@ function programmeQuestions(contexte) {
   const seul = g.euros(base.garantie_vieillesse_mensuelle
     + base.allocation_isolement_mensuelle);
   const age = AGE_OUVERTURE_GARANTIE;
+  const fonds = base.taux_fonds_mauvaises_annees;
+  const unPourCent = g.pourcentage(fonds, false, 0);
   // L'âge minimum est celui de la proposition, et il se dit : le même pour
   // tous, à compter de la bascule.
   const minimum = base.age_legal_liberal === null || base.age_legal_liberal === undefined
@@ -18999,7 +19115,9 @@ payer.</p>`, ""],
 cotisé</strong>, depuis la première cotisation : ce que le système actuel
 ajoute sans cotisation n'est plus servi. Elle y passe par étapes, un cinquième
 de l'écart par an, à compter de ${base.annee_bascule}, ou de ${entreeAgircArrco(contexte)} pour la
-part de l'Agirc-Arrco, puis suit les salaires du pays. Si elle est modeste, la
+part de l'Agirc-Arrco, puis suit les salaires du pays${fonds > 0.0 ? `, moins ${unPourCent} qui
+va à un fonds : l'année où ces salaires reculent, il comble la baisse avec ce
+qu'il a` : ""}. Si elle est modeste, la
 garantie vieillesse la complète à partir de ${age}
 ans, jusqu'à ${seul} par mois pour qui vit seul et ${garantie} chacun en couple ;
 c'est une avance, reprise sur la succession.${combienRetraite} Pour votre cas,
@@ -19046,8 +19164,11 @@ cotisé. Pour un conjoint survivant aux ressources modestes, c'est la garantie
 vieillesse qui prend le relais. ${veuve}.</p>`, ""],
     ["Mon argent sera-t-il placé en Bourse ?", `
 <p><strong>Non.</strong> La retraite reste une retraite par répartition : les
-cotisations de l'année paient les pensions de l'année, et rien n'est placé.
-Seule l'épargne à votre nom l'est (${capitalise}, et ce que vous y ajoutez), sur
+cotisations de l'année paient les pensions de l'année. ${fonds > 0.0
+    ? `Deux choses seulement sont mises de côté : ${unPourCent} de chaque pension, dans
+un fonds pour les années où les salaires reculent, et l'épargne à votre nom
+(${capitalise}, et ce que vous y ajoutez). Celle-ci est placée`
+    : `Seule l'épargne à votre nom (${capitalise}, et ce que vous y ajoutez) est placée,`} sur
 des titres d'État parmi les mieux notés de la zone euro, gardés jusqu'à leur
 échéance : aucune action, aucun pari.</p>
 ${programmeCapitalisation(contexte)}`, "la-part-capitalisee"],
@@ -19587,7 +19708,12 @@ function programmeTransition(contexte) {
         + "pension."],
       ["5. Le pilotage",
         "Le chiffre qui ramènerait l'année à zéro est publié chaque année : "
-        + "l'écart se voit, au lieu de se découvrir à la réforme suivante."],
+        + "l'écart se voit, au lieu de se découvrir à la réforme suivante."
+        + (base.taux_fonds_mauvaises_annees > 0.0
+          ? " Un fonds, que les retraités alimentent de "
+            + `${g.pourcentage(base.taux_fonds_mauvaises_annees, false, 0)} de leur `
+            + "pension, la tient l'année où la masse salariale recule ; quand il "
+            + "est vide, la baisse s'applique." : "")],
       ["6. Le régime de croisière",
         "La dernière pension dont une part des cotisations a été versée "
         + "aux anciens taux est liquidée une quarantaine d'années après la "

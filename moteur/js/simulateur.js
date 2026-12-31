@@ -455,6 +455,8 @@ function resumeAujourdhui(aujourdhui) {
     garantie_vieillesse: aujourdhui.garantie_vieillesse,
     rente_capitalisee: aujourdhui.rente_capitalisee,
     rente_capitalisee_volontaire: aujourdhui.rente_capitalisee_volontaire,
+    ...(aujourdhui.contribution_fonds > 0.0
+      ? { contribution_fonds: aujourdhui.contribution_fonds } : {}),
     garantie_ouverte: aujourdhui.garantie_ouverte,
     plancher_garantie: aujourdhui.plancher_garantie,
     ressources_garantie: aujourdhui.ressources_garantie,
@@ -527,6 +529,8 @@ function resumeNotionnel(resultat, tauxRemplacementScenario, variation, coeffici
       },
     rente_capitalisation_obligatoire: resultat.rente_capitalisation_obligatoire,
     rente_capitalisation_volontaire: resultat.rente_capitalisation_volontaire,
+    ...(resultat.contribution_fonds > 0.0
+      ? { contribution_fonds: resultat.contribution_fonds } : {}),
     pension_totale: resultat.pension_totale,
     pension_totale_euros_constants: resultat.pension_totale * coefficient,
     pension_totale_mensuelle: resultat.pension_totale_mensuelle,
@@ -752,15 +756,26 @@ export class Simulateur {
     const calcul = this.calculs[cle];
     const scenario = this.scenarioDe(calcul);
     const fusionne = this.parametres.fusion_au_plus_defavorable ? this.regimeFusionne : null;
+    // Avant la bascule, le fonds des mauvaises années n'existe pas : une
+    // pension prise plus tôt n'y verse qu'à compter d'elle (`pensionAujourdhui`).
+    const fonds = carriere.anneeLiquidation >= this.parametres.annee_bascule
+      ? this.tauxDuFonds(calcul) : 0.0;
     if (calcul.prospectif) {
       const compte = scenario.prospectif(carriere, this.regimeFusionne, calcul.libelle,
         calcul.neutralisations);
-      return calcul.garantie ? scenario.avecLePilierEtLaGarantie(carriere, compte) : compte;
+      return calcul.garantie
+        ? scenario.avecLePilierEtLaGarantie(carriere, compte, fonds) : compte;
     }
     if (calcul.garantie) {
-      return scenario.liberal(carriere, fusionne, calcul.libelle);
+      return scenario.liberal(carriere, fusionne, calcul.libelle, fonds);
     }
     return scenario.retroactif(carriere, fusionne, calcul.libelle);
+  }
+
+  /** Ce que le fonds des mauvaises années retient de chaque pension d'un
+   *  univers, s'il l'ajoute (fiche `fonds_des_mauvaises_annees`). */
+  tauxDuFonds(calcul) {
+    return calcul.fonds ? this.parametres.taux_fonds_mauvaises_annees : 0.0;
   }
 
   /**

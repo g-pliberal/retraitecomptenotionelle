@@ -8275,14 +8275,15 @@ base des conventions collectives ». Trois étapes en naissent ; les étapes 4 e
 l'emportent sur ses décisions passées, et que les scénarios ne se mélangent
 jamais : ses 153 décisions sont triées dans la note
 `186/2026-12-31-tri-des-decisions.md`. La proposition mène maintenant les
-pensions déjà servies à leur nouveau montant par cinquièmes, sur cinq ans, et
-chaque caisse entre au compte à sa date ; c'est au calcul et sur la page Coût
-(note `186/2026-12-31-transition-des-pensions-en-cours.md`). Restent, pour la
-proposition seule et le test d'abord : le fonds nourri par 1 % de chaque
-pension, qui ne sert qu'en cas de baisse (décision 147) ; puis, dans le
-simulateur, la courbe de la pension d'un retraité au lieu d'un seul montant. Le
-propriétaire doit encore dire si la TVA de l'Agirc-Arrco se compte une fois ou
-deux, et si les cotisations doivent baisser par étapes, comme les pensions.
+pensions déjà servies à leur nouveau montant par cinquièmes, chaque caisse à sa
+date (note `186/2026-12-31-transition-des-pensions-en-cours.md`), et un fonds
+nourri par 1 % de chaque pension la tient l'année où les salaires reculent
+(`186/2026-12-31-fonds-des-mauvaises-annees.md`) ; c'est au calcul et sur le
+site. Reste, pour la proposition seule et le test d'abord : dans le simulateur,
+la courbe de la pension d'un retraité au lieu d'un seul montant. Le propriétaire
+doit encore dire si la TVA de l'Agirc-Arrco se compte une fois ou deux, si les
+cotisations doivent baisser par étapes, comme les pensions, et ce que devient un
+fonds qui ne sert pas.
 
 **D'où elle vient.** Le 6 novembre 2026, le propriétaire demande un bilan :
 les vagues se succèdent, et le chantier semble sans fin. La session mesure

@@ -318,6 +318,9 @@ class PensionAujourdhui:
     garantie_vieillesse: float
     rente_capitalisee: float
     rente_capitalisee_volontaire: float
+    #: Ce que le fonds des mauvaises années retient de cette pension-là : la
+    #: pension du scénario 6 ne le compte plus.
+    contribution_fonds: float
     #: Les deux termes de la garantie d'aujourd'hui : le plancher de l'année,
     #: et ce qu'il regarde — la pension obligatoire, répartition et rente
     #: capitalisée. ``garantie_ouverte`` dit si les 65 ans sont atteints,

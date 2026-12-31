@@ -5,7 +5,8 @@ La pile se résout quand on fabrique les données (``docs/architecture.md``,
 :func:`calcul_notionnel` en tire — le compte, rétroactif ou ouvert à la bascule
 par une transition, les paramètres que les couches lui changent, le pilier
 capitalisé, la garantie vieillesse, l'âge légal, la baisse par cinquièmes des
-pensions en cours, et ce que la liquidation fictive de la transition neutralise. C'est la fabrique qui le tire, pour le
+pensions en cours, le fonds des mauvaises années, et ce que la liquidation
+fictive de la transition neutralise. C'est la fabrique qui le tire, pour le
 paquet (``scripts/construire_donnees.py``) et pour la demande d'une étude :
 il reste en Python (note de décision 0006), hors de ``scenarios/``, d'où il
 est venu le 15 novembre 2026 (action 161, étape 9e).
@@ -45,6 +46,7 @@ FICHES_DU_MOTEUR: dict[str, object] = {
     "garantie_vieillesse": ORIGINE,
     "age_legal_de_la_proposition": _A_LA_BASCULE_DU_DEPART,
     "transition_des_pensions_en_cours": _A_LA_BASCULE_DE_L_ECHEANCE,
+    "fonds_des_mauvaises_annees": _A_LA_BASCULE_DE_L_ECHEANCE,
 }
 #: Le compte, sans lequel le moteur ne calcule aucun univers de la proposition.
 COMPTE = "compte_notionnel"
@@ -80,6 +82,9 @@ class CalculNotionnel:
     #: Les pensions déjà servies à la bascule vont par cinquièmes à celle du
     #: compte, chaque caisse à sa date.
     transition: bool
+    #: 1 % des pensions, dès la bascule, pour les années où l'indice du compte
+    #: les ferait baisser.
+    fonds: bool
     #: Ce que la liquidation fictive de la transition neutralise.
     neutralisations: frozenset[str]
 
@@ -96,6 +101,7 @@ class CalculNotionnel:
                               for nom, valeur in self.modifications},
             "capitalisation": self.capitalisation, "garantie": self.garantie,
             "age_legal": self.age_legal, "transition": self.transition,
+            "fonds": self.fonds,
             "neutralisations": sorted(self.neutralisations),
         }
 
@@ -156,6 +162,10 @@ def calcul_notionnel(univers: Univers, parametres: Parametres | None) -> CalculN
     if transition and prospectif:
         raise ValueError(f"univers {nom} : une réforme qui commence à la bascule laisse leur "
                          "droit aux pensions en cours, qui n'ont donc pas de transition")
+    fonds = univers.ajoute("fonds_des_mauvaises_annees")
+    if fonds and not transition:
+        raise ValueError(f"univers {nom} : le fonds des mauvaises années prend sur les pensions "
+                         "en cours comme sur les nouvelles, et ne va qu'avec leur transition")
     return CalculNotionnel(
         univers=nom,
         libelle=univers.libelle or univers.nom,
@@ -165,5 +175,6 @@ def calcul_notionnel(univers: Univers, parametres: Parametres | None) -> CalculN
         garantie=garantie,
         age_legal=univers.ajoute("age_legal_de_la_proposition"),
         transition=transition,
+        fonds=fonds,
         neutralisations=frozenset(neutralisations),
     )

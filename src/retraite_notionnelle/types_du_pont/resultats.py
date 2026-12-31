@@ -350,6 +350,10 @@ class ResultatNotionnel:
     #: obligataire. Le total est à :attr:`pension_totale`, et il est toujours
     #: affiché comme une somme de deux lignes nommées.
     capitalisation: Capitalisation | None = None
+    #: Ce que le fonds des mauvaises années a retenu de la pension, que
+    #: ``pension_annuelle`` ne compte plus — seulement dans le scénario 6, d'un
+    #: départ à compter de la bascule.
+    contribution_fonds: float = 0.0
 
     @property
     def pension_mensuelle(self) -> float:

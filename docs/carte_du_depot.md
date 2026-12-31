@@ -68,7 +68,7 @@ flowchart LR
 
 Le modèle Python lit les données et fabrique le paquet que charge le site,
 `moteur/donnees.json`
-(<!--chiffre:poids(moteur/donnees.json)-->5 740<!--/--> Ko, par
+(<!--chiffre:poids(moteur/donnees.json)-->5 744<!--/--> Ko, par
 `scripts/construire_donnees.py`). Les témoins, dans `tests/temoins/`, le
 moteur JavaScript les simule, par le pont (`scripts/construire_temoins.py`).
 Le moteur d'une carrière n'a plus qu'un exemplaire, en JavaScript : ses
@@ -78,7 +78,7 @@ complètes, que le portage refait à l'octet (`tests/test_pont.py`), et
 <!--chiffre:entrees(tests/temoins/pages.json:)-->86<!--/--> pages figées, que
 `node --test` rejoue ;
 <!--chiffre:portage(valeurs)-->200 685<!--/--> nombres comparés, dont
-<!--chiffre:portage(identiques)-->100,0<!--/--> % identiques au bit près.
+<!--chiffre:portage(identiques)-->96,4<!--/--> % identiques au bit près.
 
 Une exception, voulue : le coût pour toute la population ne se calcule qu'en
 Python. Il voyage tout fait dans le paquet (`data/derive/agregats.json`), et
@@ -183,6 +183,7 @@ qu'il ne sait pas calculer.
 | `garantie_vieillesse` : la garantie qui remplace le minimum vieillesse | | | | | | ● |
 | `age_legal_de_la_proposition` : l'âge légal des départs à compter de la bascule | | | | | | ● |
 | `transition_des_pensions_en_cours` : les pensions déjà servies, par cinquièmes, chaque caisse à sa date | | | | | | ● |
+| `fonds_des_mauvaises_annees` : <!--chiffre:mesure(parametre?nom=taux_fonds_mauvaises_annees)-->1<!--/--> % de chaque pension du compte, mis de côté pour l'année où la masse salariale recule | | | | | | ● |
 
 Lecture : le scénario 4 est le droit réel, plus les comptes notionnels, plus
 la part patronale. L'ordre compte : posée au-dessus de la valorisation des

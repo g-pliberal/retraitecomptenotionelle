@@ -187,6 +187,8 @@ CHAMPS_PILIER = (
     "annee", "frais_versement", "frais_gestion", "encours", "rentes_brutes", "rentes",
     "frais_accumulation", "frais_rentes", "frais", "taux_frais_encours",
 )
+#: Ceux de ``cout.FondsAnnuel``, le fonds des mauvaises années.
+CHAMPS_FONDS = ("recu", "paye", "encours")
 
 
 def _champs(objet, champs) -> dict:
@@ -343,6 +345,8 @@ def figer_cout(cout, scenarios, bilan, garantie: str, masse_du_scenario,
                     "garantie": _figer_garantie(ligne.garantie),
                     "pilier": None if ligne.pilier is None else _champs(
                         ligne.pilier, CHAMPS_PILIER),
+                    "fonds": None if ligne.fonds is None else _champs(
+                        ligne.fonds, CHAMPS_FONDS),
                     "couts_constants": {scenario: ligne.cout_constants(scenario)
                                         for scenario in avec_garantie},
                     "parts_pib_derive": {scenario: ligne.part_pib_derive(scenario)

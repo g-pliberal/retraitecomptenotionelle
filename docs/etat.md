@@ -200,7 +200,7 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 | `faire_vivre` | `revalorisation.js` | le coefficient de chaque pension, du départ à l'échéance | `clr_nouvelle_caledonie_minoration_des_pensions`, `clr_nouvelle_caledonie_revalorisation_des_pensions`, `majoration_exceptionnelle_2023`, `majorations_forfaitaires_1972_1982`, `relevement_des_exploitants_2023`, `revalorisation_chemins_fer_secondaires`, `revalorisation_des_pensions`, `revalorisation_regimes_speciaux` |
 | `foyer_et_net` | `droit/foyer.js` | l'ASPA, au départ puis à chaque échéance | `assiette_sociale_independants`, `cotisation_maladie_des_non_residents`, `cotisation_maladie_pensions_complementaires`, `cotisation_vieillesse_independants`, `cotisation_vieillesse_independants_mayotte`, `cps_polynesie_cotisation_vieillesse`, `csg_des_pensions_selon_le_revenu`, `minimum_vieillesse`, `ravgdt_cotisation`, `residence_et_minimum_vieillesse` |
 
-**La proposition, en univers de droit** (§ 4.8 et 8) : chaque scénario est une pile de couches posée sur le droit réel, que l'univers déclare (`data/reference/univers/`, `data/reference/couches/`) ; le simulateur en tire ses scénarios, et le paquet du site les porte résolus. 10 fiches de la proposition (`data/reference/regles/proposition/`) décrivent ce que les couches ajoutent, en citant son texte. Les fiches du droit réel qu'aucune couche d'un univers ne garde, ne remplace ni ne neutralise sont ses domaines sans décision (section 3).
+**La proposition, en univers de droit** (§ 4.8 et 8) : chaque scénario est une pile de couches posée sur le droit réel, que l'univers déclare (`data/reference/univers/`, `data/reference/couches/`) ; le simulateur en tire ses scénarios, et le paquet du site les porte résolus. 11 fiches de la proposition (`data/reference/regles/proposition/`) décrivent ce que les couches ajoutent, en citant son texte. Les fiches du droit réel qu'aucune couche d'un univers ne garde, ne remplace ni ne neutralise sont ses domaines sans décision (section 3).
 
 | Scénario | Univers | Couches posées sur le droit réel | Fiches ajoutées | Fiches du droit réel sans décision |
 |---|---|---|---|---|
@@ -209,7 +209,7 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 | 3 | `notionnel_prospectif` | `contributif_seul`, `valorisation_des_droits_acquis`, `comptes_notionnels` | 6 | 160 sur 411 |
 | 4 | `notionnel_retroactif_employeur` | `comptes_notionnels`, `part_patronale` | 5 | 160 sur 411 |
 | 5 | `notionnel_prospectif_employeur` | `contributif_seul`, `valorisation_des_droits_acquis`, `comptes_notionnels`, `part_patronale` | 6 | 160 sur 411 |
-| 6 | `notionnel_liberal` | `comptes_notionnels`, `part_patronale`, `taux_unique`, `capitalisation_obligatoire`, `garantie_vieillesse`, `age_legal_de_la_proposition`, `transition_des_pensions_en_cours` | 9 | 160 sur 411 |
+| 6 | `notionnel_liberal` | `comptes_notionnels`, `part_patronale`, `taux_unique`, `capitalisation_obligatoire`, `garantie_vieillesse`, `age_legal_de_la_proposition`, `transition_des_pensions_en_cours`, `fonds_des_mauvaises_annees` | 10 | 160 sur 411 |
 
 **La réorganisation** (§ 6.5, § 11). Les registres devenus des vues de la carte : la veille. Restent des registres : la frontière contributive, l'inventaire des régimes.
 

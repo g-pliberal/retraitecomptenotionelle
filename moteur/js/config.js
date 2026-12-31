@@ -405,6 +405,10 @@ export const PARAMETRES_DEFAUT = Object.freeze({
   //: différentielle. Voir `config.py`.
   part_retrait_entier_garantie: 0.5,
   taux_retrait_garantie: 0.5,
+  //: Le FONDS DES MAUVAISES ANNÉES (décisions 107, 138 et 147 du programme) :
+  //: ce qu'il retient, dès la bascule, de chaque pension que l'indice du
+  //: compte revalorise. Zéro le retire. Voir `menerLeFonds`, `revalorisation.js`.
+  taux_fonds_mauvaises_annees: 0.01,
   //: La troisième : un ÂGE LÉGAL DE DÉPART DE 65 ANS à compter de la bascule
   //: (22 septembre 2026). Qui serait parti plus tôt sous le droit en vigueur
   //: part à cet âge sous la proposition, et travaille jusque-là dans la

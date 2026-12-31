@@ -375,8 +375,9 @@ def test_le_moteur_refuse_ce_qu_il_ne_sait_pas_faire(tous):
     """Une fiche ajoutée depuis une autre date que la sienne, un paramètre du
     compte qu'il ne sait pas changer, le pilier sans la garantie, sur un
     compte rétroactif ou ouvert à la bascule, la baisse des pensions en cours
-    sur un compte ouvert à la bascule, une neutralisation qu'aucune
-    liquidation ne connaît : chacun l'arrête (§ 6.7)."""
+    sur un compte ouvert à la bascule, le fonds des mauvaises années sans
+    elle, une neutralisation qu'aucune liquidation ne connaît : chacun
+    l'arrête (§ 6.7)."""
     parametres = Parametres()
     pilier = univers.Couche.lue(univers.couches()["capitalisation_obligatoire"])
     garantie = univers.Couche.lue(univers.couches()["garantie_vieillesse"])
@@ -390,6 +391,8 @@ def test_le_moteur_refuse_ce_qu_il_ne_sait_pas_faire(tous):
         "pilier": _univers(tous, "notionnel_retroactif", pilier),
         "transition": _univers(tous, "notionnel_prospectif", univers.Couche.lue(
             univers.couches()["transition_des_pensions_en_cours"])),
+        "fonds": _univers(tous, "notionnel_retroactif", univers.Couche.lue(
+            univers.couches()["fonds_des_mauvaises_annees"])),
         "neutralisation": _univers(tous, "notionnel_prospectif", univers.Couche(
             "minima", "Sans minima", (univers.Operation("neutraliser", ("domaine", "minima")),),
             portee="calcul")),
@@ -401,6 +404,7 @@ def test_le_moteur_refuse_ce_qu_il_ne_sait_pas_faire(tous):
         "prospectif": "le pilier se sert avec la garantie",
         "pilier": "le pilier se sert avec la garantie",
         "transition": "laisse leur droit aux pensions en cours",
+        "fonds": "ne va qu'avec leur transition",
         "neutralisation": "aucune liquidation ne sait « neutraliser {domaine: minima} »",
         "sans_compte": "ne calcule la proposition que sur le compte notionnel",
     }
@@ -428,8 +432,8 @@ def test_la_proposition_prospective_est_le_scenario_5_a_18_pour_cent(tous):
     s'ajoutant « comme dans le scénario 6 » — la pile du scénario 5, puis les
     couches que le scénario 6 pose sur la part patronale, des couches qui
     existent, sous le contrat d'univers d'aujourd'hui (action 161) ; sauf la
-    transition des pensions en cours : une réforme qui commence à la bascule
-    leur laisse leur droit. Le moteur
+    transition des pensions en cours, une réforme qui commence à la bascule
+    leur laissant leur droit, et le fonds qui prend sur elles. Le moteur
     en tire le compte et les paramètres du scénario 6, la transition et la
     liquidation fictive du scénario 5. Elle se tient hors de
     ``data/reference/univers/`` : elle n'est pas un scénario du site, et
@@ -437,15 +441,16 @@ def test_la_proposition_prospective_est_le_scenario_5_a_18_pour_cent(tous):
     demande, tel que ``tests/js/univers.test.js`` le résout."""
     assert univers.controler(univers.VARIANTES) == []
     prospective = _prospective()
-    assert tous["notionnel_liberal"].couches[-1] == "transition_des_pensions_en_cours"
+    assert tous["notionnel_liberal"].couches[-2:] == (
+        "transition_des_pensions_en_cours", "fonds_des_mauvaises_annees")
     assert prospective.couches == (*tous["notionnel_prospectif_employeur"].couches,
-                                   *tous["notionnel_liberal"].couches[3:-1])
+                                   *tous["notionnel_liberal"].couches[3:-2])
     assert prospective.numero == tous["notionnel_liberal"].numero
     assert prospective.id not in tous
     calcul = moteur.calcul_notionnel(prospective, Parametres())
     liberal = moteur.calcul_notionnel(tous["notionnel_liberal"], Parametres())
     assert (calcul.prospectif, calcul.capitalisation, calcul.garantie, calcul.age_legal,
-            calcul.transition) == (True, True, True, True, False)
+            calcul.transition, calcul.fonds) == (True, True, True, True, False, False)
     assert calcul.modifications == liberal.modifications
     assert calcul.neutralisations == CONTRIBUTIF_SEUL
     assert moteur.calcul_notionnel(prospective, None).donnees() == {
@@ -454,6 +459,7 @@ def test_la_proposition_prospective_est_le_scenario_5_a_18_pour_cent(tous):
         "libelle": LIBELLE_PROSPECTIVE,
         "prospectif": True,
         "transition": False,
+        "fonds": False,
         "neutralisations": sorted(CONTRIBUTIF_SEUL),
     }
 

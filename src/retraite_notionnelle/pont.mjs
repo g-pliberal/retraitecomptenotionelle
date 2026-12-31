@@ -447,14 +447,17 @@ function sousLesUnivers(retenus, univers) {
 function voletDuCout(resultat, carriere) {
   const garantie = resultat.garantie_vieillesse;
   const pilier = resultat.capitalisation;
+  // Le régime paie la pension entière : ce que le fonds des mauvaises années en
+  // retient, le coût le prend année par année.
+  const retenu = resultat.contribution_fonds;
   return {
     annee_liquidation: carriere.anneeLiquidation,
     revenus: carriere.lignes.filter((ligne) => ligne.cotise)
       .map((ligne) => [ligne.annee, ligne.revenu]),
     garantie: {
       annee_ouverture: garantie.annee_ouverture,
-      pension_contributive: garantie.pension_contributive,
-      ressources: garantie.ressources,
+      pension_contributive: garantie.pension_contributive + retenu,
+      ressources: garantie.ressources + retenu,
       rente_capitalisee: garantie.rente_capitalisee,
     },
     cotisations: resultat.compte.cotisations.map((ligne) => [ligne.annee, ligne.cotisation]),
@@ -1793,8 +1796,9 @@ const LECTURES_DE_LA_REVALORISATION_SERVIE = {
   coefficient: (servie, ...valeurs) => servie.coefficient(...valeurs),
   coefficient_stock: (servie, ...valeurs) => servie.coefficientStock(...valeurs),
   coefficient_points: (servie, ...valeurs) => servie.coefficientPoints(...valeurs),
-  coefficients_en_cours: (servie, regimes, annee) => (
-    servie.coefficientsEnCours(new Map(Object.entries(regimes)), annee)),
+  coefficient_soutenu: (servie, ...valeurs) => servie.coefficientSoutenu(...valeurs),
+  coefficients_en_cours: (servie, regimes, annee, fonds) => (
+    servie.coefficientsEnCours(new Map(Object.entries(regimes)), annee, { fonds })),
   regime_convenu: (servie, ...valeurs) => servie.regimeConvenu(...valeurs),
 };
 
@@ -1820,7 +1824,9 @@ function lecturesConnues(appels, lectures, quoi) {
  * le coût : l'index du compte et la valeur de service convenue de chaque
  * régime, en euros constants, année par année depuis `premiere`, et, de chaque
  * régime du catalogue, le régime convenu et le sort sous la transition des
- * pensions en cours (`sortDe`). Puis chaque appel, `{cle, methode,
+ * pensions en cours (`sortDe`) ; et le fonds des mauvaises années : ce qu'il
+ * retient et, chaque année après la bascule, la hausse de l'indice et la part
+ * d'une baisse qu'il comble (`fonds`). Puis chaque appel, `{cle, methode,
  * arguments}`, d'une lecture de la classe du portage, pour confronter celles
  * que le Python garde.
  */
@@ -1842,6 +1848,9 @@ function revalorisationServie({ parametres, premiere, derniere, series, appels }
       annees_de_baisse: simulateur.paquet.transition_des_pensions_en_cours.annees_de_baisse,
       sorts: Object.fromEntries(simulateur.scenarioActuel.catalogue.codes.map(
         (code) => [code, servie.sortDe(code)])),
+      taux_fonds: simulateur.tauxDuFonds(simulateur.calculs.notionnel_liberal),
+      fonds: [...servie.fonds.annees].map(
+        ([annee, { part }]) => [annee, servie.fonds.hausses.get(annee), part]),
     };
   }
   return reponse;

@@ -340,7 +340,7 @@ def _servies(voie: str, trajectoire: str, projection):
 def _sert(servies, liquidation: int, annee: int) -> float:
     """Ce que la voie sert en ``annee`` d'un euro que le compte a liquidé en
     ``liquidation``, tel que le coût le lit ; du droit, elle ne sert rien."""
-    du_droit, du_compte, _ = coefficients_de_la_proposition({}, servies, liquidation, annee)
+    du_droit, du_compte, *_ = coefficients_de_la_proposition({}, servies, liquidation, annee)
     assert du_droit == 0.0
     return du_compte
 

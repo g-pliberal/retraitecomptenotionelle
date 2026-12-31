@@ -94,6 +94,21 @@ plusieurs caisses servent une même pension, l'écart entre le droit et le compt
 se partage entre elles à proportion de ce que chacune sert. Et les réversions
 déjà versées restent sur les prix : la proposition les garde telles quelles.
 
+**Le fonds des mauvaises années, dans la proposition.** Il reçoit un centième de
+chaque pension que l'indice du compte revalorise, et ne paie que l'année où cet
+indice recule (`data/reference/regles/proposition/fonds_des_mauvaises_annees.yaml`).
+Sur les hypothèses de la page l'indice ne recule jamais après la bascule : elle
+montre un fonds qui grossit, et le recul qu'il comblerait, non une crise. Son
+argent est à côté du régime, dont la dépense, le solde et la dette sont ceux
+d'avant la retenue ; gardé par le régime, il en réduirait l'emprunt d'autant. Le
+rendement qu'on lui prête est celui de la masse salariale, par décision, et non
+celui d'un placement. Dans le calcul d'une carrière, sa force est mesurée comme
+si toutes les pensions y versaient depuis la bascule : un recul survenu peu après
+l'entrée de l'Agirc-Arrco, dont les pensions y puisent sans y avoir versé, serait
+un peu moins couvert qu'il ne le dit ; le coût agrégé, lui, compte ce que chaque
+caisse y met. Et ce que devient un fonds qui ne sert jamais n'est pas décidé : le
+calcul le laisse grossir.
+
 **Ce que le pas de la grille laisse passer.** Une génération sur cinq est
 simulée, et chacune représente les cinq classes d'âge qui l'entourent, décalées
 d'un an à deux ans, chacune liquidant sa propre année : celle que le droit de

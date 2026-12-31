@@ -455,6 +455,12 @@ des trois voies du stock (note `186/2026-11-07-indexation-scenario-6.md`) :
     0,01 point de PIB en 2070 pour les pensions nouvelles, sous les trois
     trajectoires chiffrées.
 
+    *Suite de la 73, le 31 décembre 2026* : du plancher et de sa prime, la
+    décision 147 ne garde que le fonds. Le modèle le retient dès la bascule et le
+    place au taux de la masse salariale, comme la 73 le voulait. Ce que devient
+    un fonds qui ne sert pas (75) est à redire (note
+    `186/2026-12-31-fonds-des-mauvaises-annees.md`).
+
 Le même jour, sur les planchers d'invalidité (chantier 6), après la
 comparaison des options I et III (note `186/2026-11-07-planchers-etude.md`) :
 
@@ -703,6 +709,10 @@ des adhérents :
      une dette du stock (décision 76). Restent ouverts la réserve, commune ou
      personnelle, et son assiette.
 
+     *Suite de la 107, le 31 décembre 2026* : les 1 % sont au modèle, dans un
+     fonds commun (147) où versent toutes les pensions du compte (138) ; note
+     `186/2026-12-31-fonds-des-mauvaises-annees.md`.
+
 Le 13 novembre 2026, à son retour, aux questions que les notes de l'action
 lui laissaient, rassemblées et posées en choix (note
 `186/2026-11-13-questions-au-proprietaire.md`, qui donne pour chacune ce que
@@ -809,6 +819,13 @@ chaque réponse change) :
      *Suite de la 109, le 31 décembre 2026* : la page Coût fait la baisse par
      cinquièmes (note `186/2026-12-31-transition-des-pensions-en-cours.md`).
 
+     *Suite de la 138, le 31 décembre 2026* : le modèle prend 1 % de toute
+     pension que la masse salariale mène, dès que sa caisse est au compte. Ni la
+     garantie vieillesse, ni la rente capitalisée, ni les réversions déjà
+     versées, qui gardent les prix (16), n'y versent. La 133, écrite pour une
+     réserve personnelle, est à redire (note
+     `186/2026-12-31-fonds-des-mauvaises-annees.md`).
+
 Le 14 novembre 2026, à la session qui portait la décision 111 au modèle
 (note `186/2026-11-14-dix-huit-pourcent-du-prive.md`) :
 
@@ -864,6 +881,12 @@ consigne (note `186/2026-12-31-tri-des-decisions.md`) :
 
      *Suite de la 142, le 31 décembre 2026* : la décision 153 la complète, et
      le modèle l'applique avec elle.
+
+     *Suite de la 147, le 31 décembre 2026* : au modèle et sur le site. Le fonds
+     reçoit 2,6 milliards en 2026, et contient 14 milliards fin 2030, de quoi
+     combler un recul de 5 % de la masse salariale ; elle a perdu 4 % en 2020. S'il
+     ne sert jamais, il contient 356 milliards en 2070, 4,2 % du PIB (note
+     `186/2026-12-31-fonds-des-mauvaises-annees.md`).
 
 Le 31 décembre 2026, en revenant sur ses décisions :
 

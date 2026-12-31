@@ -1,0 +1,10 @@
+schema_version: 1
+id: fonds_des_mauvaises_annees
+nom: Le fonds des mauvaises années, payé par un centième des pensions
+depuis:
+  date: pension.echeance
+  valeur: {parametre: annee_bascule}
+operations:
+- operation: ajouter
+  vise: fonds_des_mauvaises_annees
+  motif: « il reçoit 1 % de chaque pension que la masse salariale revalorise »

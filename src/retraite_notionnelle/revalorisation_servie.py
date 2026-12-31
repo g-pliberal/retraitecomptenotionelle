@@ -73,9 +73,10 @@ class RevalorisationServie:
     raisonnement est écrit en entier, et que le lecteur du site règle. Cette
     classe en demande les séries au pont, une fois par jeu de paramètres
     (:func:`~.pont.series_servies`), et ne fait plus que les lire : un
-    coefficient est le rapport de deux valeurs d'une série. Quatre lectures
+    coefficient est le rapport de deux valeurs d'une série. Six lectures
     gardent donc le nom de celles du portage — :meth:`coefficient`,
     :meth:`coefficient_stock`, :meth:`coefficient_points`,
+    :meth:`coefficient_soutenu`, :meth:`coefficients_en_cours`,
     :meth:`regime_convenu` —, que
     ``test_les_lectures_python_de_la_revalorisation_servie_sont_celles_du_portage``
     (``tests/test_pont.py``) confronte à lui, au bit.
@@ -126,6 +127,15 @@ class RevalorisationServie:
         #: (:meth:`coefficients_en_cours`).
         self._annees_de_baisse: int = series.annees_de_baisse
         self._sorts: dict[str, tuple[int | None, int]] = series.sorts
+        #: Le fonds des mauvaises années de la proposition : ce qu'il retient
+        #: d'une pension ; et, chaque année après la bascule, la hausse de
+        #: l'indice du compte en euros courants et la part d'une baisse que le
+        #: fonds comble (:meth:`coefficient_soutenu`).
+        self.taux_fonds: float = series.taux_fonds
+        self._fonds: dict[int, tuple[float, float]] = series.fonds
+        #: L'indice recule-t-il, une année au moins après la bascule ? Sinon, le
+        #: fonds n'ajoute jamais rien.
+        self.indice_recule: bool = any(hausse < 0.0 for hausse, _ in self._fonds.values())
         #: Le catalogue des régimes : une donnée du simulateur, que le moteur
         #: du scénario 1 reçoit tel quel.
         self._catalogue = simulateur.catalogue
@@ -537,6 +547,22 @@ class RevalorisationServie:
             return self.coefficient(annee_liquidation, annee)
         return 1.0 if self.stock_sur_les_prix else self.coefficient(bascule, annee)
 
+    def coefficient_soutenu(self, annee_liquidation: int, annee: int) -> float:
+        """:meth:`coefficient`, une fois le fonds des mauvaises années de la
+        proposition passé : le même tant que l'indice monte en euros ; tenu,
+        l'année où il baisse, de la part que le fonds comble. La règle est au
+        portage (``coefficientSoutenu``) et dans la fiche
+        ``fonds_des_mauvaises_annees``."""
+        coefficient = self.coefficient(annee_liquidation, annee)
+        if not self.indice_recule:
+            return coefficient
+        servie = 1.0
+        for un in range(max(annee_liquidation, self.annee_bascule) + 1,
+                        min(annee, self.derniere_annee) + 1):
+            hausse, part = self._fonds[un]
+            servie = 1.0 + part * max(0.0, servie / (1.0 + hausse) - 1.0)
+        return coefficient * servie
+
     # -- la transition des pensions en cours, sous la proposition ---------------
 
     def _sort(self, regime: str | None) -> tuple[int | None, int]:
@@ -544,22 +570,28 @@ class RevalorisationServie:
         commence : la bascule, pour un régime que la table ne connaît pas."""
         return self._sorts.get(regime, (self.annee_bascule, self.annee_bascule))
 
-    def _coefficient_en_cours(self, regime: str | None, annee: int) -> float:
+    def _coefficient_en_cours(self, regime: str | None, annee: int,
+                              fonds: float = 0.0) -> float:
         """Ce que vaut en ``annee`` un euro que ``regime`` servait à la
-        bascule : sa règle jusqu'à son entrée au compte, l'indice ensuite."""
+        bascule : sa règle jusqu'à son entrée au compte, l'indice ensuite, que
+        le fonds des mauvaises années soutient s'il y en a un."""
         entree, _ = self._sort(regime)
         jusqua = annee if entree is None else min(annee, entree)
         convenu = self.regime_convenu(regime)
         sienne = (1.0 if convenu is None
                   else self.coefficient_points(convenu, self.annee_bascule, jusqua))
-        return sienne * self.coefficient(jusqua, annee)
+        return sienne * (self.coefficient_soutenu(jusqua, annee) if fonds > 0.0
+                         else self.coefficient(jusqua, annee))
 
-    def coefficients_en_cours(self, regimes: Mapping[str, float],
-                              annee: int) -> tuple[float, float]:
+    def coefficients_en_cours(self, regimes: Mapping[str, float], annee: int,
+                              fonds: float = 0.0) -> tuple[float, float, float, float]:
         """Ce que la proposition sert en ``annee``, à compter de la bascule,
         d'une pension prise avant elle : ce qu'il reste d'un euro que le droit
         en servait à la bascule, et ce qui est servi d'un euro que le compte en
-        aurait servi, en euros constants.
+        aurait servi, en euros constants. ``fonds`` est le taux que le fonds
+        des mauvaises années en retient, chez chaque régime entré au compte :
+        les deux premiers sont ce qu'il laisse, les deux autres ce qu'il a pris
+        de chacun, zéro sans lui.
 
         ``regimes`` dit ce que chacun en sert, dont seule la proportion
         compte ; vide, la pension est de ces régimes que la bascule absorbe.
@@ -572,10 +604,15 @@ class RevalorisationServie:
         for montant in regimes.values():
             total += montant
         connus = total > 0.0
-        garde = prise = 0.0
+        garde = prise = retenue_de_la_garde = retenue_de_la_prise = 0.0
         for regime, montant in (regimes if connus else {None: 1.0}).items():
-            servi = (montant / total if connus else 1.0) * self._coefficient_en_cours(regime, annee)
-            faite = min(1.0, max(0.0, (annee - self._sort(regime)[1] + 1) / self._annees_de_baisse))
-            garde += servi * (1.0 - faite)
-            prise += servi * faite
-        return garde, prise
+            servi = (montant / total if connus else 1.0) * self._coefficient_en_cours(
+                regime, annee, fonds)
+            entree, baisse = self._sort(regime)
+            faite = min(1.0, max(0.0, (annee - baisse + 1) / self._annees_de_baisse))
+            taux = fonds if entree is not None and annee >= entree else 0.0
+            garde += servi * (1.0 - faite) * (1.0 - taux)
+            prise += servi * faite * (1.0 - taux)
+            retenue_de_la_garde += servi * (1.0 - faite) * taux
+            retenue_de_la_prise += servi * faite * taux
+        return garde, prise, retenue_de_la_garde, retenue_de_la_prise

@@ -1010,7 +1010,8 @@ FLOTTANTS_DU_RESULTAT = frozenset({
     "base_annuelle", "brute", "capital", "capital_a_la_bascule", "capital_droits_acquis",
     "capital_hors_frais", "capital_notionnel", "capital_volontaire", "coefficient",
     "coefficient_euros_constants", "coefficient_majoration", "coefficient_prix",
-    "coefficient_revalorisation", "complement", "cotisations_employeur", "cotisations_versees",
+    "coefficient_revalorisation", "complement", "contribution_fonds", "cotisations_employeur",
+    "cotisations_versees",
     "cout_des_frais", "diviseur", "ecart_annees", "ecretement_du_maximum", "employeur",
     "esperance_capital_transmis", "esperance_residuelle", "facteur_encours_rente", "fraction",
     "frais_arrerages", "frais_encours_rente", "frais_preleves", "garantie_vieillesse",
@@ -1804,6 +1805,11 @@ class SeriesServies:
     #: commence.
     annees_de_baisse: int
     sorts: dict[str, tuple[int | None, int]]
+    #: Le fonds des mauvaises années de la proposition : ce qu'il retient d'une
+    #: pension et, chaque année après la bascule, la hausse de l'indice du
+    #: compte en euros courants et la part d'une baisse que le fonds comble.
+    taux_fonds: float
+    fonds: dict[int, tuple[float, float]]
 
 
 def _regime_lu(valeur) -> str | None:
@@ -1820,6 +1826,7 @@ LECTURES_DE_LA_REVALORISATION_SERVIE = {
     "coefficient": _flottant,
     "coefficient_stock": _flottant,
     "coefficient_points": _flottant,
+    "coefficient_soutenu": _flottant,
     "coefficients_en_cours": lambda lu: tuple(_flottant(valeur) for valeur in lu),
     "regime_convenu": _regime_lu,
 }
@@ -1897,7 +1904,10 @@ def series_servies(parametres, premiere_annee: int, derniere_annee: int,
         annees_de_baisse=_entier(series["annees_de_baisse"], "annees_de_baisse"),
         sorts={regime: (None if sort["entree"] is None else _entier(sort["entree"], "entree"),
                         _entier(sort["baisse"], "baisse"))
-               for regime, sort in series["sorts"].items()})
+               for regime, sort in series["sorts"].items()},
+        taux_fonds=_flottant(series["taux_fonds"]),
+        fonds={annee: (_flottant(hausse), _flottant(part))
+               for annee, hausse, part in series["fonds"]})
 
 
 def revalorisation_servie(appels: list[tuple], parametres, premiere_annee: int,
@@ -1906,10 +1916,12 @@ def revalorisation_servie(appels: list[tuple], parametres, premiere_annee: int,
     bâtie sous ``parametres`` de ``premiere_annee`` à ``derniere_annee`` :
     ``("coefficient", année de liquidation, année)``, ``("coefficient_stock",
     année de liquidation, année)``, ``("coefficient_points", régime, année de
-    liquidation, année)``, ``("coefficients_en_cours", {régime: montant},
-    année)``, ``("regime_convenu", régime)``. Ce sont les lectures que la classe Python
-    garde : leur confrontation les demande ainsi au portage lui-même. Le lot
-    part d'une seule demande, et revient dans l'ordre des appels."""
+    liquidation, année)``, ``("coefficient_soutenu", année de liquidation,
+    année)``, ``("coefficients_en_cours", {régime: montant}, année, taux du
+    fonds)``, ``("regime_convenu", régime)``. Ce sont les lectures que la
+    classe Python garde : leur confrontation les demande ainsi au portage
+    lui-même. Le lot part d'une seule demande, et revient dans l'ordre des
+    appels."""
     if not appels:
         return []
     return _lectures_du_portage(

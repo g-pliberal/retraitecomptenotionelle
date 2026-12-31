@@ -2059,12 +2059,14 @@ def test_la_ligne_de_la_proposition_fait_ses_montants(nom, champs):
 
 
 def _centimes(cellule: str) -> float | None:
-    """Le montant d'une case, au centime ; ``None`` pour un tiret."""
-    montant = re.search(r"([\d ]+,\d{2}) €", cellule)
+    """Le montant d'une case, au centime, négatif sous un « − » ; ``None`` pour
+    un tiret."""
+    montant = re.search(r"(−\s)?([\d ]+,\d{2}) €", cellule)
     if montant is None:
         assert "—" in cellule, cellule
         return None
-    return float(montant.group(1).replace(" ", "").replace(",", "."))
+    signe = -1 if montant.group(1) else 1
+    return signe * float(montant.group(2).replace(" ", "").replace(",", "."))
 
 
 @pytest.mark.parametrize("civil, civile, dates", [
@@ -2204,6 +2206,42 @@ def test_le_tableau_par_origine_s_additionne_colonne_par_colonne(saisies, nom, c
     assert totaux[3] == round(ramene, 2), nom
     if champs.get("statut") == "fonctionnaire_etat":
         assert "Hors tableau : Retraite additionnelle de la fonction publique" in corps
+
+
+@pytest.mark.parametrize("nom,champs,garantie", [
+    ("petite pension, que la garantie complète",
+     {"naissance": "1975", "debut": "22", "liquidation": "67", "salaire": "0.6"}, True),
+    ("bon salaire, sans garantie",
+     {"naissance": "1970", "debut": "22", "liquidation": "66", "salaire": "1.6"}, False),
+])
+def test_le_detail_de_la_proposition_ote_ce_que_le_fonds_retient(nom, champs, garantie):
+    """Le fonds des mauvaises années retient 1 % de la pension que le compte sert,
+    avant que la garantie ne complète ce qui reste (décision 147 du programme).
+    Le détail du système 4 annonçait le capital divisé par le diviseur, et
+    affichait un centième de moins. Les montants sont refaits ici sur ce que la
+    page écrit : le capital, le diviseur, la rente."""
+    corps = rendre("/simuler", {**champs, "unite_revenu": "moyen",
+                                "statut": "salarie_prive_non_cadre"})[1]
+    etapes = {ligne[0].split(")")[0]: ligne for ligne in _cellules(_bloc(
+        corps, "La garantie vieillesse du système 4, étape par étape", "</table>"))}
+    pension, retenu, rente, ressources, aide, servie = (
+        _centimes(etapes[cle][2]) for cle in ("d", "d′", "e", "f", "g", "h"))
+    capital = _nombres(_bloc(corps, "capital vaut ", " contre "))[0]
+    diviseur = float(etapes["d"][1].rsplit("divisé par ", 1)[1].replace(",", "."))
+    assert pension == pytest.approx(capital / diviseur, abs=0.05), nom
+    assert etapes["d′"][0] == "d′) − fonds des mauvaises années"
+    assert etapes["d′"][1].replace(" ", " ").startswith("1 % de d")
+    assert retenu == pytest.approx(-0.01 * pension, abs=0.006), nom
+    assert etapes["f"][1] == "d − d′ + e"
+    assert ressources == pytest.approx(pension + retenu + rente, abs=0.011), nom
+    assert etapes["h"][1] == "d − d′ + g dès le départ"
+    assert servie == pytest.approx(pension + retenu + aide, abs=0.011), nom
+    assert (aide > 0.0) is garantie, nom
+    # Et la même ligne au tableau des quatre systèmes, qui en fait son total.
+    origines = {ligne[0]: ligne for ligne in _cellules(_bloc(
+        corps, "Les quatre systèmes, régime par régime, en euros de", "</table>"))}
+    assert [_centimes(case) for case in origines["Fonds des mauvaises années"][1:]] == [
+        None, None, None, retenu]
 
 
 def _nombres(bloc: str) -> list[float]:
@@ -5093,7 +5131,10 @@ BUDGETS_DE_LECTURE: dict[str, tuple[int, int, int]] = {
     # « Terrain et TVA 51 Md € », et la phrase de la carte les nomme, treize
     # mots : sans eux, « chaque euro a sa caisse » tairait d'où vient un
     # sixième de la recette.
-    "/cout": (962, 2, 0, 0),
+    # Le 31 décembre 2026, 967 : le fonds des mauvaises années (décision 147,
+    # action 186) est replié : cinq mots de plus, ceux de son titre dans le
+    # plan.
+    "/cout": (967, 2, 0, 0),
     # LA SEULE PAGE DU SITE QUI DÉPASSE LE MILLIER DE MOTS, et c'est son objet
     # même. Elle affirme qu'il existe trente-neuf avantages non contributifs :
     # elle doit donc les NOMMER tous, dire ce que chacun coûte, et — pour les

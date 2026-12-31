@@ -1685,13 +1685,26 @@ export function pensionAujourdhui(simulateur, comparaison, actuelServi = null) {
     : liberal.pension_annuelle;
   // Pour qui est parti avant la bascule, c'est la CIBLE de sa transition, ce
   // qu'il touche une fois la baisse faite : le compte de sa pension jusqu'à la
-  // bascule, la règle de chaque caisse ensuite. Le chemin qui y mène, par
-  // cinquièmes, est dans `niveauxNotionnels` (`cycle-de-vie.js`).
-  let reel = revalorisation.coefficient(liquidation,
-    liquidation < bascule ? Math.min(annee, bascule) : annee);
-  if (liquidation < bascule && bascule < annee) {
-    const servis = regimesServis(faireVivre(simulateur, carriere, comparaison.actuel, bascule));
-    reel = revalorisation.pensionEnCours(servis, 0.0, reel, annee, true);
+  // bascule, la règle de chaque caisse ensuite, moins ce que le fonds des
+  // mauvaises années en retient. Le chemin qui y mène, par cinquièmes, est dans
+  // `niveauxNotionnels` (`cycle-de-vie.js`).
+  const calcul = simulateur.calculs.notionnel_liberal;
+  const fonds = simulateur.tauxDuFonds(calcul);
+  let reel;
+  let retenu;
+  if (liquidation >= bascule) {
+    reel = revalorisation.coefficientSous(calcul, liquidation, annee);
+    retenu = liberal.contribution_fonds * reel;
+  } else {
+    reel = revalorisation.coefficient(liquidation, Math.min(annee, bascule));
+    retenu = 0.0;
+    if (bascule <= annee) {
+      const servis = regimesServis(bascule === annee ? actuel
+        : faireVivre(simulateur, carriere, comparaison.actuel, bascule));
+      const cible = revalorisation.enCours(servis, 0.0, reel, annee, { fonds, entiere: true });
+      reel = cible.pension;
+      retenu = contributive * cible.contribution;
+    }
   }
   const contributiveAujourdhui = contributive * versAujourdhui * reel;
   // La rente du pilier est nominale et constante : elle vaut aujourd'hui, en
@@ -1725,6 +1738,7 @@ export function pensionAujourdhui(simulateur, comparaison, actuelServi = null) {
     garantie_vieillesse: complement,
     rente_capitalisee: rente,
     rente_capitalisee_volontaire: volontaire,
+    contribution_fonds: retenu * versAujourdhui,
     garantie_ouverte: ouverte,
     plancher_garantie: plancher,
     ressources_garantie: ressources,
@@ -1760,6 +1774,45 @@ export function sortDeLaCaisse(transition, code, bascule) {
   const caisse = transition.caisses_a_part[code];
   const entree = caisse.entree === null ? null : Math.max(caisse.entree, bascule);
   return { entree, baisse: caisse.baisse_a_l_entree ? entree : bascule };
+}
+
+/**
+ * LE FONDS DES MAUVAISES ANNÉES, la règle de la proposition et d'elle seule
+ * (fiche `fonds_des_mauvaises_annees`, décisions 73, 107, 138 et 147 du
+ * programme). Chaque pension que l'indice du compte revalorise y verse `taux`
+ * d'elle-même, dès l'année de la bascule. Il est placé comme la masse
+ * salariale. L'année où l'indice ferait baisser les pensions en euros, il paie
+ * ce qui manque pour les tenir, tant qu'il lui reste de quoi ; au-delà, elles
+ * baissent, et c'est de là qu'il les tient ensuite.
+ *
+ * `hausses` dit de combien l'indice change chaque année après la bascule, en
+ * euros courants ; `placement`, ce que le fonds gagne de plus que l'indice,
+ * quand le diviseur a servi d'avance un rendement. De chaque année :
+ * `contenu`, ce qui reste au fonds ; `paye`, ce qu'il verse, l'un et l'autre
+ * en part des pensions que la règle sert cette année-là ; et `part`, celle de
+ * l'écart qu'il comble, un quand il le comble en entier. Toutes les pensions y
+ * sont prises avant la baisse : le cas où il paie le plus.
+ */
+export function menerLeFonds(taux, hausses, placement = 1.0) {
+  const annees = new Map();
+  let contenu = taux;
+  // Ce qu'une pension servie depuis la bascule vaut, pour un euro de la règle.
+  let servie = 1.0;
+  for (const [annee, hausse] of hausses) {
+    const manque = Math.max(0.0, servie / (1.0 + hausse) - 1.0);
+    contenu *= placement;
+    const paye = Math.min(manque, (contenu + taux) / (1.0 - taux));
+    servie = 1.0 + paye;
+    contenu += taux * servie - paye;
+    annees.set(annee, { contenu, paye, part: manque > 0.0 ? paye / manque : 1.0 });
+  }
+  return annees;
+}
+
+/** La plus forte baisse d'une année que le fonds comble en entier, quand il
+ *  contient `contenu` années de pensions et en reçoit encore `taux`. */
+export function baisseCouverte(taux, contenu) {
+  return (contenu + taux) / (1.0 + contenu);
 }
 
 /** L'année où la baisse des pensions en cours est entière dans toutes les
@@ -1872,6 +1925,8 @@ export class RevalorisationServie {
     // Le sort de chaque régime sous la transition de la proposition : voir
     // `sortDe`.
     this._sorts = new Map();
+    // Le fonds des mauvaises années, à la première demande : voir `fonds`.
+    this._fonds = null;
   }
 
   /** Les séries de la valeur de service convenue, en euros constants. */
@@ -1970,16 +2025,51 @@ export class RevalorisationServie {
     return debut + annees_de_baisse - 1;
   }
 
+  /** Le fonds des mauvaises années, d'année en année après la bascule, et la
+   *  hausse de l'indice qui l'a mené (`menerLeFonds`). */
+  get fonds() {
+    if (this._fonds === null) {
+      const { parametres, indexation } = this._simulateur;
+      const prefinancement = 1.0 + parametres.taux_anticipe_conversion;
+      const hausses = new Map();
+      for (let annee = this.anneeBascule + 1; annee <= this.derniereAnnee; annee += 1) {
+        hausses.set(annee, (1.0 + indexation.taux(annee).taux) / prefinancement - 1.0);
+      }
+      this._fonds = {
+        hausses,
+        annees: menerLeFonds(parametres.taux_fonds_mauvaises_annees, hausses, prefinancement),
+      };
+    }
+    return this._fonds;
+  }
+
+  /**
+   * Le coefficient du compte (`coefficient`), une fois le fonds des mauvaises
+   * années passé : le même tant que l'indice monte en euros ; tenu, l'année où
+   * il baisse, de la part que le fonds comble.
+   */
+  coefficientSoutenu(depuis, annee) {
+    const { hausses, annees } = this.fonds;
+    let servie = 1.0;
+    for (let un = Math.max(depuis, this.anneeBascule) + 1;
+      un <= Math.min(annee, this.derniereAnnee); un += 1) {
+      const manque = Math.max(0.0, servie / (1.0 + hausses.get(un)) - 1.0);
+      servie = 1.0 + annees.get(un).part * manque;
+    }
+    return this.coefficient(depuis, annee) * servie;
+  }
+
   /** Ce que vaut en `annee`, en euros constants, un euro que `regime` servait à
    *  la bascule : sa règle jusqu'à son entrée au compte, l'indice du compte
-   *  ensuite. */
-  coefficientEnCours(regime, annee) {
+   *  ensuite, que le fonds des mauvaises années soutient s'il en a un. */
+  coefficientEnCours(regime, annee, fonds = 0.0) {
     const { entree } = this.sortDe(regime);
     const jusqua = entree === null ? annee : Math.min(annee, entree);
     const convenu = regime === null ? null : this.regimeConvenu(regime);
     const sienne = convenu === null
       ? 1.0 : this.coefficientPoints(convenu, this.anneeBascule, jusqua);
-    return sienne * this.coefficient(jusqua, annee);
+    return sienne * (fonds > 0.0
+      ? this.coefficientSoutenu(jusqua, annee) : this.coefficient(jusqua, annee));
   }
 
   /**
@@ -1990,29 +2080,49 @@ export class RevalorisationServie {
    * seule la proportion compte : le compte ne distingue pas la base de la
    * complémentaire, l'écart se partage donc entre eux. Vide, la pension est de
    * ces régimes que la bascule absorbe.
+   *
+   * `fonds` est le taux que le fonds des mauvaises années retient de ce que
+   * chaque régime sert, dès qu'il est entré au compte : les deux premiers sont
+   * ce qu'il en laisse, et deux autres suivent, ce qu'il a retenu de chacun.
+   * `entiere`, la cible : la baisse faite, et chaque caisse qui doit entrer au
+   * compte, entrée.
    */
-  coefficientsEnCours(regimes, annee) {
+  coefficientsEnCours(regimes, annee, { fonds = 0.0, entiere = false } = {}) {
     let total = 0.0;
     for (const montant of regimes.values()) total += montant;
     const parts = total > 0.0
       ? [...regimes].map(([regime, montant]) => [regime, montant / total]) : [[null, 1.0]];
     let garde = 0.0;
     let prise = 0.0;
+    let retenueDeLaGarde = 0.0;
+    let retenueDeLaPrise = 0.0;
     for (const [regime, part] of parts) {
-      const servi = part * this.coefficientEnCours(regime, annee);
-      const faite = this.partDeLaBaisse(regime, annee);
-      garde += servi * (1.0 - faite);
-      prise += servi * faite;
+      const servi = part * this.coefficientEnCours(regime, annee, fonds);
+      const faite = entiere ? 1.0 : this.partDeLaBaisse(regime, annee);
+      const { entree } = this.sortDe(regime);
+      const taux = entree !== null && (entiere || annee >= entree) ? fonds : 0.0;
+      garde += servi * (1.0 - faite) * (1.0 - taux);
+      prise += servi * faite * (1.0 - taux);
+      retenueDeLaGarde += servi * (1.0 - faite) * taux;
+      retenueDeLaPrise += servi * faite * taux;
     }
-    return [garde, prise];
+    return [garde, prise, retenueDeLaGarde, retenueDeLaPrise];
   }
 
-  /** La pension en cours elle-même : `droit`, ce que le droit en sert à la
-   *  bascule, et `compte`, ce que le compte en aurait servi. `entiere`, la
-   *  baisse faite d'un coup : la cible, que chaque cinquième approche. */
-  pensionEnCours(regimes, droit, compte, annee, entiere = false) {
-    const [garde, prise] = this.coefficientsEnCours(regimes, annee);
-    return entiere ? (garde + prise) * compte : garde * droit + prise * compte;
+  /** La pension en cours elle-même, et ce que le fonds en a retenu : `droit`,
+   *  ce que le droit en sert à la bascule, et `compte`, ce que le compte en
+   *  aurait servi, sous les réglages de `coefficientsEnCours`. */
+  enCours(regimes, droit, compte, annee, reglages = {}) {
+    const [garde, prise, retenueDeLaGarde, retenueDeLaPrise] = this
+      .coefficientsEnCours(regimes, annee, reglages);
+    return {
+      pension: garde * droit + prise * compte,
+      contribution: retenueDeLaGarde * droit + retenueDeLaPrise * compte,
+    };
+  }
+
+  pensionEnCours(regimes, droit, compte, annee, reglages = {}) {
+    return this.enCours(regimes, droit, compte, annee, reglages).pension;
   }
 
   _valeur(annee) {
@@ -2042,14 +2152,16 @@ export class RevalorisationServie {
    * septième rapport, 2010, annexe 8) : lui garder les prix après la bascule
    * lui rendait moins que son capital. La règle du stock (`coefficientStock`)
    * est celle d'une réforme qui commence à la bascule (3 et 5). Une pension
-   * prise sous la proposition (6) suit l'indice du compte depuis son départ ;
-   * celles d'avant la bascule ont leur transition (`pensionEnCours`).
+   * prise sous la proposition (6) suit l'indice du compte depuis son départ,
+   * que son fonds des mauvaises années soutient ; celles d'avant la bascule ont
+   * leur transition (`pensionEnCours`).
    *
    * `dejaServie` est la part de cette pension qu'un départ d'avant la bascule
    * servait déjà (`pension_deja_servie`, scénarios 3 et 5) : elle a la règle du
    * stock, le reste celle du compte.
    */
   coefficientSous(calcul, anneeLiquidation, annee, dejaServie = 0.0) {
+    if (calcul.fonds) return this.coefficientSoutenu(anneeLiquidation, annee);
     if (!calcul.prospectif) return this.coefficient(anneeLiquidation, annee);
     const sien = this.coefficientStock(anneeLiquidation, annee);
     if (dejaServie <= 0.0) return sien;

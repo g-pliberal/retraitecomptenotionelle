@@ -169,9 +169,10 @@ export class ScenarioNotionnel {
    * (`avecLePilierEtLaGarantie`).
    */
   liberal(carriere, regimeFusionne = null,
-          libelle = "Comptes notionnels rétroactifs, taux unique dès la bascule et garantie vieillesse") {
+          libelle = "Comptes notionnels rétroactifs, taux unique dès la bascule et garantie vieillesse",
+          fonds = 0.0) {
     return this.avecLePilierEtLaGarantie(
-      carriere, this.retroactif(carriere, regimeFusionne, libelle));
+      carriere, this.retroactif(carriere, regimeFusionne, libelle), fonds);
   }
 
   /**
@@ -181,8 +182,12 @@ export class ScenarioNotionnel {
    * liquidée avant elle (`scripts/proposition_prospective.py`, action 161).
    * La garantie est différentielle, individualisée, servie en dernier, et
    * gardée à part pour que l'on sache ce qui vient de l'impôt. Voir le Python.
+   *
+   * `fonds` est ce que le fonds des mauvaises années retient de la pension du
+   * compte (fiche `fonds_des_mauvaises_annees`), avant la garantie : elle
+   * complète ce que l'assuré touche, et son plancher reste entier.
    */
-  avecLePilierEtLaGarantie(carriere, resultat_) {
+  avecLePilierEtLaGarantie(carriere, resultat_, fonds = 0.0) {
     // Le pilier capitalisé D'ABORD : la garantie regarde toutes les
     // ressources de retraite, les 18 % de répartition ET les dix points
     // capitalisés, volontaires compris — une allocation différentielle compte
@@ -192,6 +197,8 @@ export class ScenarioNotionnel {
       ? 0.0 : resultat_.capitalisation.rente_annuelle;
     resultat_.rente_capitalisation_volontaire = resultat_.capitalisation === null
       ? 0.0 : resultat_.capitalisation.rente_volontaire;
+    resultat_.contribution_fonds = resultat_.pension_annuelle * fonds;
+    resultat_.pension_annuelle -= resultat_.contribution_fonds;
     const garantie = this._garantieVieillesse(
       carriere, resultat_.pension_annuelle,
       resultat_.rente_capitalisation_obligatoire,
@@ -679,6 +686,9 @@ function resultat(champs) {
     //: La part de cette rente qui vient des cinq points VOLONTAIRES, ceux que
     //: la proposition rend et que le modèle suppose remis au compte.
     rente_capitalisation_volontaire: 0.0,
+    //: Ce que le fonds des mauvaises années a retenu de la pension, que
+    //: `pension_annuelle` ne compte plus : la proposition seule en a un.
+    contribution_fonds: 0.0,
     ...champs,
     pension_mensuelle: champs.pension_annuelle / 12.0,
     pension_totale: champs.pension_annuelle,

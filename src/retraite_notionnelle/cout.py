@@ -135,7 +135,7 @@ from __future__ import annotations
 import functools
 import math
 from dataclasses import dataclass, field, replace
-from typing import TYPE_CHECKING, Callable, Collection, Iterable, Mapping, Sequence
+from typing import TYPE_CHECKING, Callable, Collection, Iterable, Mapping, NamedTuple, Sequence
 
 from . import calage_cohortes, pont
 from .config import ModeIndexation
@@ -949,6 +949,33 @@ def rapport_derive(rapports: dict[str, float], scenario: str, derive: float) -> 
     return rapports[scenario] * derive
 
 
+@dataclass(frozen=True)
+class FondsAnnuel:
+    """Le fonds des mauvaises années de la proposition, une année, en millions
+    d'euros constants (fiche ``fonds_des_mauvaises_annees``). Il est à côté du
+    régime : ni sa dépense, ni son solde, ni sa dette ne le comptent."""
+
+    #: Ce qu'il retient des pensions.
+    recu: float
+    #: Ce qu'il leur ajoute, l'année où l'indice du compte recule.
+    paye: float
+    #: Ce qu'il contient à la fin de l'année, placé comme la masse salariale.
+    encours: float
+
+
+def _encours_du_fonds(flux: Mapping[int, tuple[float, float]],
+                      placement: Callable[[int], float]) -> dict[int, float]:
+    """Ce que le fonds des mauvaises années contient à la fin de chaque année :
+    ce qu'il avait, placé, ce qu'il reçoit, moins ce qu'il paie. ``placement``
+    dit par quoi une année multiplie ce qu'il avait à la fin de la précédente."""
+    encours: dict[int, float] = {}
+    contenu = 0.0
+    for annee, (recu, paye) in flux.items():
+        contenu = (contenu * placement(annee) if encours else 0.0) + recu - paye
+        encours[annee] = contenu
+    return encours
+
+
 @dataclass
 class AvenirAnnuel:
     """Une année de la trajectoire de la répartition, observée ou projetée.
@@ -1011,6 +1038,9 @@ class AvenirAnnuel:
     #: masse du système actuel) : la cible que ``rapports`` rejoint quand le
     #: dernier cinquième est fait.
     rapport_baisse_entiere: float = 1.0
+    #: Le fonds des mauvaises années de la proposition ; ``None`` avant la
+    #: bascule, et sans lui.
+    fonds: FondsAnnuel | None = None
     #: Ce que le modèle donne lui-même au système actuel cette année-là, en
     #: millions d'euros constants : sa masse de pensions, mise à l'échelle par
     #: l'ancrage de la dernière année publiée. C'est la base des années
@@ -2600,16 +2630,19 @@ def _volet_brut(resultat, carriere) -> dict:
     que le portage rend aussi (``voletDuCout`` de ``pont.mjs``), ses montants
     en flottants comme le portage les rend : le moteur Python tient pour entier
     le zéro d'une somme vide, les frais de gestion du pilier l'année où il
-    s'ouvre."""
+    s'ouvre. La pension est celle que le régime paie : ce que le fonds des
+    mauvaises années en retient, :func:`_masses` le prend année par année."""
     garantie = resultat.garantie_vieillesse
     pilier = resultat.capitalisation
+    retenu = resultat.contribution_fonds
     return {
         "annee_liquidation": carriere.annee_liquidation,
         "revenus": {annee: float(revenu)
                     for annee, revenu in _revenus_activite(carriere).items()},
         "garantie": {"annee_ouverture": garantie.annee_ouverture,
-                     **{champ: float(getattr(garantie, champ)) for champ in (
-                         "pension_contributive", "ressources", "rente_capitalisee")}},
+                     "pension_contributive": float(garantie.pension_contributive + retenu),
+                     "ressources": float(garantie.ressources + retenu),
+                     "rente_capitalisee": float(garantie.rente_capitalisee)},
         "cotisations": {ligne.annee: float(ligne.cotisation)
                         for ligne in resultat.compte.cotisations},
         "pilier": None if pilier is None or not pilier.actif else {
@@ -3041,13 +3074,43 @@ def _coefficient_du_regime(regime: str, revalorisation: RevalorisationServie,
     return revalorisation.coefficient_historique(regime, annee_liquidation, annee) * projete
 
 
+class ServiParLaProposition(NamedTuple):
+    """Ce que la proposition sert une année, en euros constants, d'un euro que
+    le droit servait au départ (``du_droit``) et d'un euro que le compte aurait
+    servi (``du_compte``) : :func:`coefficients_de_la_proposition`."""
+
+    #: Ce que le régime paie : sa dépense.
+    du_droit: float
+    du_compte: float
+    #: Ce qu'il paierait de l'euro du compte si la baisse des pensions en cours
+    #: se faisait d'un coup, à la bascule.
+    entiere: float
+    #: Ce que le fonds des mauvaises années en retient.
+    retenu_du_droit: float = 0.0
+    retenu_du_compte: float = 0.0
+    #: Ce qu'il y ajoute, l'année où l'indice du compte recule.
+    ajoute_au_droit: float = 0.0
+    ajoute_au_compte: float = 0.0
+
+    @property
+    def touche_du_droit(self) -> float:
+        """Ce que le retraité touche : la pension du régime, moins ce que le
+        fonds en retient, plus ce qu'il y ajoute."""
+        return self.du_droit + self.ajoute_au_droit - self.retenu_du_droit
+
+    @property
+    def touche_du_compte(self) -> float:
+        return self.du_compte + self.ajoute_au_compte - self.retenu_du_compte
+
+
 def coefficients_de_la_proposition(parts: dict[str, float],
                                    revalorisation: RevalorisationServie,
-                                   depart: int, annee: int) -> tuple[float, float, float]:
+                                   depart: int, annee: int) -> ServiParLaProposition:
     """Ce que la proposition sert en ``annee``, en euros constants, à qui est
     parti en ``depart`` : d'un euro que le droit lui servait ce jour-là, d'un
     euro que son compte lui aurait servi, et de ce même euro du compte si la
-    baisse des pensions en cours se faisait d'un coup, à la bascule.
+    baisse des pensions en cours se faisait d'un coup, à la bascule ; et, à
+    part, ce que le fonds des mauvaises années en retient et y ajoute.
 
     Partie après la bascule, la pension est toute au compte ; AVANT qu'elle
     n'arrive, la proposition se confond avec le compte rétroactif dont elle part
@@ -3064,15 +3127,28 @@ def coefficients_de_la_proposition(parts: dict[str, float],
     # Sous une variante démographique, la proposition se revalorise sur la
     # masse salariale de la variante (:meth:`RevalorisationServie.pour_la_proposition`).
     proposition = revalorisation.proposition
+    fonds = proposition.taux_fonds if annee >= bascule else 0.0
     if not depart < bascule <= annee:
         coefficient = proposition.coefficient(depart, annee)
-        return 0.0, coefficient, coefficient
+        servi = proposition.coefficient_soutenu(depart, annee) if fonds else coefficient
+        return ServiParLaProposition(
+            0.0, coefficient, coefficient,
+            retenu_du_compte=fonds * servi, ajoute_au_compte=servi - coefficient)
     regimes = {regime: part * _coefficient_du_regime(regime, revalorisation, depart, bascule)
                for regime, part in parts.items()}
-    garde, prise = proposition.coefficients_en_cours(regimes, annee)
+    garde, prise, *_ = proposition.coefficients_en_cours(regimes, annee)
+    droit = coefficient_servi(parts, revalorisation, depart, bascule)
     compte = proposition.coefficient(depart, bascule)
-    return (garde * coefficient_servi(parts, revalorisation, depart, bascule),
-            prise * compte, (garde + prise) * compte)
+    paye = ServiParLaProposition(garde * droit, prise * compte, (garde + prise) * compte)
+    if not fonds:
+        return paye
+    laisse, laisse_prise, retenu, retenu_prise = proposition.coefficients_en_cours(
+        regimes, annee, fonds)
+    paye = paye._replace(retenu_du_droit=retenu * droit, retenu_du_compte=retenu_prise * compte)
+    if not proposition.indice_recule:
+        return paye
+    return paye._replace(ajoute_au_droit=(laisse + retenu - garde) * droit,
+                         ajoute_au_compte=(laisse_prise + retenu_prise - prise) * compte)
 
 
 def coefficient_historique(parts: dict[str, float],
@@ -3305,6 +3381,13 @@ TETES_GARANTIE = "garantie"
 #: (:func:`~retraite_notionnelle.integration_complementaires.baisses_du_modele`).
 MASSE_BAISSE_ENTIERE = "liberal_baisse_entiere"
 
+#: Ce que le fonds des mauvaises années retient des pensions de la proposition,
+#: et ce qu'il y ajoute l'année où l'indice du compte recule (fiche
+#: ``fonds_des_mauvaises_annees``). Ni l'un ni l'autre n'est dans la masse de la
+#: proposition, qui est ce que le régime paie ; ce que la garantie regarde, si.
+MASSE_FONDS_RECU = "fonds_recu"
+MASSE_FONDS_PAYE = "fonds_paye"
+
 #: La masse que les scénarios 3 et 5 servent encore selon le DROIT ACTUEL : les
 #: pensions liquidées avant l'année de la bascule, qu'ils rendent telles
 #: quelles — majorations pour enfants comprises (voir ``prospectif`` de
@@ -3457,8 +3540,8 @@ def _masses(pensionnes: list[Pensionne], population: Population | CohortesServie
     (``poids_masse``).
     """
     masses = {cle: 0.0 for cle in CLES_CAS_TYPES}
-    masses[MASSE_STOCK] = 0.0
-    masses[MASSE_BAISSE_ENTIERE] = 0.0
+    for cle in (MASSE_STOCK, MASSE_BAISSE_ENTIERE, MASSE_FONDS_RECU, MASSE_FONDS_PAYE):
+        masses[cle] = 0.0
     tetes = {TETES_TOUTES: 0.0, TETES_GARANTIE: 0.0}
     if actuel_seul_au_prorata:
         tetes[ANNEES_SERVIES] = 0.0
@@ -3495,6 +3578,8 @@ def _masses(pensionnes: list[Pensionne], population: Population | CohortesServie
         masse_liberale = 0.0
         masse_entiere = 0.0
         masse_garantie = 0.0
+        fonds_recu = 0.0
+        fonds_paye = 0.0
         poids_garantie = 0.0
         for decalage in range(-_DEMI_TRANCHE, _DEMI_TRANCHE + 1):
             age = annee - pensionne.generation - decalage
@@ -3578,30 +3663,36 @@ def _masses(pensionnes: list[Pensionne], population: Population | CohortesServie
                 ) * coefficient_historique(
                     pensionne.parts_regimes, revalorisation, depart,
                     min(annee, revalorisation.annee_bascule))
-                du_droit, du_compte = ((entiere, 0.0) if pensionne.servie_par_le_droit(decalage)
-                                       else (0.0, entiere))
+                servi = ServiParLaProposition(
+                    *((entiere, 0.0) if pensionne.servie_par_le_droit(decalage)
+                      else (0.0, entiere)), entiere)
             else:
-                du_droit, du_compte, entiere = coefficients_de_la_proposition(
+                servi = coefficients_de_la_proposition(
                     pensionne.parts_regimes, revalorisation, depart, annee)
             capital = pensionne.capital(decalage)
-            droit = du_droit * pensionne.pensions["actuel"] if du_droit else 0.0
+            droit = pensionne.pensions["actuel"] if servi.du_droit else 0.0
+            compte = capital * volet.pension
             part_liberale = pese * _servie(annee, depart, pensionne.mois_de_depart_liberal(decalage))
-            masse_liberale += part_liberale * (droit + du_compte * capital * volet.pension)
-            masse_entiere += part_liberale * entiere * capital * volet.pension
+            masse_liberale += part_liberale * (servi.du_droit * droit + servi.du_compte * compte)
+            masse_entiere += part_liberale * servi.entiere * compte
+            fonds_recu += part_liberale * (servi.retenu_du_droit * droit
+                                           + servi.retenu_du_compte * compte)
+            fonds_paye += part_liberale * (servi.ajoute_au_droit * droit
+                                           + servi.ajoute_au_compte * compte)
             # La garantie n'entre qu'à 65 ans, même pour qui est parti plus
             # tôt : avant, on ne touche pas le minimum vieillesse. Ce qu'elle
             # regarde se revalorise en DEUX morceaux : la pension du scénario 6
             # comme ce scénario la sert — la transition comprise, qui mène les
-            # pensions d'avant la bascule du droit au compte —, et la rente du
-            # pilier comme le pilier la sert, nominale et constante. Les deux
-            # étaient revalorisées sur la masse salariale jusqu'au 23 septembre
-            # 2026.
+            # pensions d'avant la bascule du droit au compte, et une fois le
+            # fonds des mauvaises années passé —, et la rente du pilier comme le
+            # pilier la sert, nominale et constante. Les deux étaient
+            # revalorisées sur la masse salariale jusqu'au 23 septembre 2026.
             ouverture = volet.annee_ouverture_garantie + decalage
             if annee >= ouverture:
                 mois_garantie = pensionne.mois_d_ouverture_garantie(decalage)
                 poids_garantie += effectif * _partie(annee, ouverture, mois_garantie)
                 masse_garantie += pese * _servie(annee, ouverture, mois_garantie) * (
-                    droit + du_compte * capital
+                    servi.touche_du_droit * droit + servi.touche_du_compte * capital
                     * (volet.ressources_garantie - volet.rente_garantie)
                     + revalorisation.coefficient_nominal(depart, annee)
                     * volet.rente_garantie
@@ -3635,6 +3726,8 @@ def _masses(pensionnes: list[Pensionne], population: Population | CohortesServie
             masses[cle] += part * poids_cle * pensionne.pensions[cle]
         masses[MASSE_STOCK] += part * poids_du_stock * pensionne.pensions["actuel"]
         masses[MASSE_BAISSE_ENTIERE] += part * masse_entiere
+        masses[MASSE_FONDS_RECU] += part * fonds_recu
+        masses[MASSE_FONDS_PAYE] += part * fonds_paye
     return masses, vivants, tetes
 
 
@@ -5649,6 +5742,8 @@ def _avenir(pensionnes: list[Pensionne], depenses: DepensesRetraite,
         pib_projete[annee] = courant
 
     lignes: list[AvenirAnnuel] = []
+    # Ce que le fonds des mauvaises années reçoit et paie, au niveau de la base.
+    flux_du_fonds: dict[int, tuple[float, float]] = {}
     # Le rapport de la masse du modèle à la base, la première année projetée :
     # la dérive de chaque année suivante se mesure contre lui.
     jonction: float | None = None
@@ -5704,6 +5799,10 @@ def _avenir(pensionnes: list[Pensionne], depenses: DepensesRetraite,
                 jonction = modele / base
             derive = modele / base / jonction
         actifs = population.actifs(annee)
+        if masses[MASSE_FONDS_RECU] > 0.0:
+            unite = base * (1.0 - part_derives) / masses["actuel"]
+            flux_du_fonds[annee] = (unite * masses[MASSE_FONDS_RECU],
+                                    unite * masses[MASSE_FONDS_PAYE])
         projetee = garantie.chiffrer(masses, tetes)
         lignes.append(AvenirAnnuel(
             annee=annee,
@@ -5747,6 +5846,14 @@ def _avenir(pensionnes: list[Pensionne], depenses: DepensesRetraite,
         ))
     _reprises_successions(lignes, simulateur, garantie)
     _garder_les_reversions(lignes, simulateur)
+    # Le fonds est placé comme la masse salariale, que l'indice du compte suit,
+    # le rendement servi d'avance par le diviseur mis à part.
+    encours = _encours_du_fonds(flux_du_fonds, lambda annee: (
+        (1.0 + simulateur.parametres.taux_anticipe_conversion)
+        * revalorisation.proposition.coefficient(annee - 1, annee)))
+    for ligne in lignes:
+        if ligne.annee in encours:
+            ligne.fonds = FondsAnnuel(*flux_du_fonds[ligne.annee], encours[ligne.annee])
 
     return Avenir(
         annees=lignes,
@@ -6190,7 +6297,7 @@ def calculer_engagements(simulateur: SimulateurDeDonnees, depenses: DepensesRetr
                     # du compte : la première s'ajoute à part.
                     du_droit = 0.0
                     if REGLE_TRANSITION in regles_utiles:
-                        du_droit, coefficients[REGLE_TRANSITION], _ = (
+                        du_droit, coefficients[REGLE_TRANSITION], *_ = (
                             coefficients_de_la_proposition(
                                 servies, revalorisation, fin_carriere, millesime))
                     # Le scénario 1 sous son droit, puis sur les prix, sauf ce

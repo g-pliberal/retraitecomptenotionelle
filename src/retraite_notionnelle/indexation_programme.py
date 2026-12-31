@@ -606,6 +606,10 @@ class PensionsDuProgramme:
     proposition qu'elle prolonge (``base``) : avant la bascule, rien ne change.
     """
 
+    #: La voie a sa prime et sa réserve : le fonds de 1 % qui les remplace
+    #: (décision 147) ne s'y ajoute pas.
+    taux_fonds = 0.0
+
     def __init__(self, base, indexation: IndexationLiberale, macro,
                  prefinancement: float, cotisants: Callable[[int], float],
                  risques: tuple[Trajectoire, ...] = ()) -> None:
@@ -774,10 +778,10 @@ class PensionsDuProgramme:
         borne = min(annee, self._base.derniere_annee)
         return self.detail_nouvelle(annee_liquidation).servi[borne]
 
-    def coefficients_en_cours(self, regimes: Mapping[str, float],
-                              annee: int) -> tuple[float, float]:
+    def coefficients_en_cours(self, regimes: Mapping[str, float], annee: int,
+                              fonds: float = 0.0) -> tuple[float, float, float, float]:
         """Le stock depuis la bascule : la règle de la voie, sur ce que le
         compte en aurait servi. La baisse s'y fait d'un coup, et aucune caisse
         n'y a sa date : l'étude est d'avant la transition que le modèle a
         reprise à son compte (décisions 87 et 153)."""
-        return 0.0, self.detail_stock().servi[min(annee, self._base.derniere_annee)]
+        return 0.0, self.detail_stock().servi[min(annee, self._base.derniere_annee)], 0.0, 0.0

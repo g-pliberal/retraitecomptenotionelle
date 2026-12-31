@@ -943,6 +943,14 @@ class Parametres:
     part_retrait_entier_garantie: float = 0.5
     taux_retrait_garantie: float = 0.5
 
+    #: LE FONDS DES MAUVAISES ANNÉES (décisions 107, 138 et 147 du programme) :
+    #: « il y a une contribution sur 1% de la pension qui sert à alimenter un
+    #: fond en cas de baisse. On utilise seulement l'argent de ce fond. » Ce
+    #: qu'il retient, dès la bascule, de chaque pension que l'indice du compte
+    #: revalorise, celles d'aujourd'hui et celles à venir. Zéro le retire. La
+    #: règle est ``menerLeFonds`` (``moteur/js/revalorisation.js``).
+    taux_fonds_mauvaises_annees: float = 0.01
+
     #: La troisième : un ÂGE LÉGAL DE DÉPART DE 65 ANS, à compter de la
     #: bascule. Demandé le 22 septembre 2026. Personne ne liquide la pension de
     #: la proposition avant cet âge : qui serait parti plus tôt sous le droit

@@ -64,6 +64,7 @@ from retraite_notionnelle.donnees.chargement import (
     Fiabilite, charger_serie_annuelle, journal_certification)
 from retraite_notionnelle.donnees.distribution import DistributionPensions, part_femmes
 from retraite_notionnelle.remuneration import AnneeComparee, charger_prelevements
+from retraite_notionnelle.revalorisation_servie import RevalorisationServie
 from retraite_notionnelle.cout import COMPOSANTE_GARANTIE
 from retraite_notionnelle.donnees.equilibre import ORGANISMES, POSTES_TRANSFERTS
 from retraite_notionnelle.donnees.regimes import charger_taux_appel
@@ -392,8 +393,9 @@ def _(m: Modele):
     liberal = m.smic.notionnel_liberal
     garantie = liberal.garantie_vieillesse
     complement = garantie.complement if garantie.servie_a_la_liquidation else 0.0
-    assert _proche(liberal.pension_annuelle,
+    assert _proche(liberal.pension_annuelle + liberal.contribution_fonds,
                    liberal.capital_notionnel / liberal.conversion.diviseur + complement)
+    assert retro.contribution_fonds == 0.0
 
 
 @controle("pension_par_origine")
@@ -401,7 +403,8 @@ def _(m: Modele):
     """Chaque colonne du tableau « régime par régime » fait sa pension.
 
     Dans un compte, ce que chaque origine des cotisations y achète — sa part
-    du capital sur le diviseur —, plus la garantie vieillesse quand elle est
+    du capital sur le diviseur —, moins ce que le fonds des mauvaises années en
+    retient dans la proposition, plus la garantie vieillesse quand elle est
     servie au départ ; au système 1, la pension de chaque régime en
     répartition, plus la majoration pour enfants et le minimum vieillesse que
     le moteur compte à côté des lignes. Le fonctionnaire y vérifie qu'un
@@ -417,7 +420,8 @@ def _(m: Modele):
             complement = (garantie.complement if garantie is not None
                           and garantie.servie_a_la_liquidation else 0.0)
             assert _proche(resultat.compte.capital / resultat.conversion.diviseur
-                           + complement, resultat.pension_annuelle)
+                           - resultat.contribution_fonds + complement,
+                           resultat.pension_annuelle)
             assert not any(m.sim.catalogue[code].hors_repartition
                            for code in resultat.compte.capital_par_regime
                            if code in m.sim.catalogue)
@@ -591,6 +595,34 @@ def _(m: Modele):
         assert gagne == pytest.approx(pour_un_euro, rel=1e-12)
 
 
+@controle("fonds_retient_un_centieme")
+def _(m: Modele):
+    """Le fonds des mauvaises années retient 1 % de la pension que le compte sert
+    (décisions 107 et 138), dans la proposition seule, et la garantie complète ce
+    qui reste."""
+    for comparaison in (m.defaut, m.smic):
+        liberal = comparaison.notionnel_liberal
+        servie = liberal.capital_notionnel / liberal.conversion.diviseur
+        assert _proche(liberal.contribution_fonds, 0.01 * servie)
+        assert _proche(liberal.garantie_vieillesse.pension_contributive, 0.99 * servie)
+        assert comparaison.notionnel_retroactif_employeur.contribution_fonds == 0.0
+
+
+@controle("masse_salariale_en_recul_baisse_les_pensions")
+def _(m: Modele):
+    """En 2020 la masse salariale a reculé de 4 % : une pension qui la suit y perd
+    des euros. Le fonds des mauvaises années, ouvert cinq ans plus tôt, l'aurait
+    tenue (décision 147)."""
+    simulateur = site().contexte.simulateur()
+    en_euros = simulateur.macro.coefficient_prix(2019, 2020)
+    servie = module("revalorisation").RevalorisationServie(
+        simulateur, m.base.annee_debut_repartition, 2021)
+    assert 0.95 < servie.coefficient(2019, 2020) * en_euros < 0.97
+    ouverte = RevalorisationServie(Simulateur(replace(m.base, annee_bascule=2015)), 2010, 2021)
+    tenue = ouverte.coefficient_soutenu(2015, 2020) / ouverte.coefficient_soutenu(2015, 2019)
+    assert _proche(tenue * en_euros, 1.0)
+
+
 @controle("caisse_a_part_pour_ses_pensions_en_cours")
 def _(m: Modele):
     """L'Agirc-Arrco garde sa règle aux pensions servies à la bascule jusqu'à son
@@ -746,7 +778,7 @@ def _(m: Modele):
     liberal = m.smic.notionnel_liberal
     garantie = liberal.garantie_vieillesse
     assert garantie.servie_a_la_liquidation and garantie.complement > 0
-    assert _proche(liberal.pension_annuelle - garantie.complement,
+    assert _proche(liberal.pension_annuelle - garantie.complement + liberal.contribution_fonds,
                    liberal.capital_notionnel / liberal.conversion.diviseur)
     assert m.cout.cumul(COMPOSANTE_GARANTIE) > 0
     assert "garantie_vieillesse" in m.horizon.postes_depenses("notionnel_liberal")

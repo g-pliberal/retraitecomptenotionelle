@@ -297,7 +297,7 @@ def test_les_pages_longues_portent_leur_plan():
                    "cout-demographie",
                    "cout-cascade",
                    "cout-equilibre", "cout-postes",
-                   "cout-dette", "cout-bilan-compte",
+                   "cout-dette", "cout-bilan-compte", "cout-fonds",
                    "cout-frise", "cout-garantie", "cout-capitalisation", "cout-poids", "cout-sources",
                    "cout-limites"]),
     ):
@@ -1710,7 +1710,8 @@ def test_l_accueil_dit_au_retraite_les_etapes_et_ce_que_sa_pension_suit_ensuite(
     reponse = texte[texte.index("Votre pension serait recalculée sur ce qui"):]
     reponse = reponse[:reponse.index("Pour votre cas, choisissez")]
     assert ("Elle y passe par étapes, un cinquième de l'écart par an, à compter de 2026, ou de "
-            "2030 pour la part de l'Agirc-Arrco, puis suit les salaires du pays.") in reponse
+            "2030 pour la part de l'Agirc-Arrco, puis suit les salaires du pays, moins 1 %"
+            ) in reponse
     assert "sur les prix" not in reponse
     assert ("le compte notionnel remplace par cinquièmes la pension du droit en vigueur, et ce "
             "qui n'a pas été cotisé n'est plus servi") in texte
@@ -1723,6 +1724,29 @@ def test_l_accueil_dit_au_retraite_les_etapes_et_ce_que_sa_pension_suit_ensuite(
     assert "les prix gardés aux pensions déjà servies" not in texte
     assert ("l'âge légal de 65 ans et la baisse par étapes des pensions déjà servies compris."
             ) in texte
+
+
+def test_l_accueil_et_la_methode_disent_le_fonds_des_mauvaises_annees():
+    """Un centième de chaque pension que le compte mène va à un fonds, qui la
+    tient l'année où la masse salariale recule, avec ce qu'il a et rien d'autre
+    (décisions 138 et 147). L'accueil n'en disait rien, et répondait à « Mon
+    argent sera-t-il placé en Bourse ? » que, hors l'épargne de chacun, « rien
+    n'est placé » : ce centième, lui, est mis de côté."""
+    accueil, methode = (
+        _replier(re.sub("[\u00a0\u202f]", " ", html.unescape(
+            re.sub(r"<[^>]+>", "", rendre(chemin, {})[1]))))
+        for chemin in ("/", "/methode"))
+    assert ("puis suit les salaires du pays, moins 1 % qui va à un fonds : l'année où ces salaires "
+            "reculent, il comble la baisse avec ce qu'il a.") in accueil
+    assert "et rien n'est placé" not in accueil
+    assert ("les cotisations de l'année paient les pensions de l'année. Deux choses seulement sont "
+            "mises de côté : 1 % de chaque pension, dans un fonds pour les années où les salaires "
+            "reculent, et l'épargne à votre nom (5 %, et ce que vous y ajoutez). Celle-ci est "
+            "placée sur des titres d'État") in accueil
+    assert ("Un fonds, que les retraités alimentent de 1 % de leur pension, la tient l'année où la "
+            "masse salariale recule ; quand il est vide, la baisse s'applique.") in accueil
+    assert ("Il met enfin de côté 1 % de chaque pension que la masse salariale revalorise, dans un "
+            "fonds qui la tient l'année où elle recule.") in methode
 
 
 @pytest.mark.parametrize(("part", "mots"), [
@@ -3383,6 +3407,8 @@ def test_la_grille_dit_qu_elle_compte_aussi_l_epargne_volontaire():
                   for v in (ecarts.a_venir, ecarts.a_venir_volontaire))
     legende = _sans_balises(rendre("/cas-types", {})[1])
     assert "une cotisation obligatoire de 5 % capitalisée par-dessus" in legende
+    assert ("Un fonds des mauvaises années retient 1 % de la pension que le compte sert."
+            ) in legende
     assert ("La grille suppose placés aussi les 5 % que la proposition rend sur le salaire : "
             f"la baisse médiane d'une pension à venir est de {avec} avec eux, de {sans} "
             "sans.") in legende
@@ -3521,6 +3547,49 @@ def test_la_page_cout_ne_prete_pas_la_theorie_a_la_proposition():
         "vieillesse comprise."
     ) in en_clair(page)
     assert re.search(r"Avec notre proposition dès \d{4}, les comptes se rééquilibrent", page)
+
+
+def test_la_page_cout_dit_ce_que_le_fonds_des_mauvaises_annees_recoit_et_contient():
+    """Un centième de chaque pension que la masse salariale mène va à un fonds,
+    qui tient les pensions l'année où elle recule (décisions 73, 107, 138 et
+    147). La page dit ce qu'il reçoit, ce qu'il contient tant qu'il ne sert pas,
+    la baisse qu'il couvrirait, que ni le solde ni la dette ne le comptent, et
+    que ce qu'il deviendrait s'il ne servait jamais n'est pas décidé.
+
+    À la main : en 2040 toutes les grandes caisses sont au compte, et seules les
+    réversions gardées et les petites caisses à réserves n'y versent pas ; il
+    reçoit donc un peu moins d'un centième de ce que la proposition verse. En
+    2026, l'Agirc-Arrco, un quart des pensions, n'y est pas encore."""
+    en_clair = lambda corps: " ".join(_sans_balises(corps).replace("\u202f", " ").split())
+    corps = rendre("/cout", {})[1]
+    carte = en_clair(re.search(
+        r'<details class="section" id="cout-fonds".*?</table>.*?</details>', corps, re.S).group(0))
+    assert carte.startswith("Le fonds des mauvaises années")
+    assert ("En 2020, elle a reculé de 4,0 %, la seule fois depuis 1941, avant de remonter de "
+            "7,9 % en 2021.") in carte
+    assert ("dès 2026, 1 % de chaque pension que la masse salariale revalorise va à un fonds"
+            ) in carte
+    assert "celles de l'Agirc-Arrco jusqu'en 2030" in carte
+    assert "Ce qu'il deviendrait alors n'est pas décidé." in carte
+    assert "ni les dépenses, ni le solde, ni la dette de cette page ne le comptent" in carte
+    assert "en part du PIB et en milliards d'euros au PIB de 2025" in carte
+
+    nombre = lambda lu: float(lu.replace(" ", "").replace(",", "."))
+    lignes = {int(an): [nombre(valeur) for valeur in valeurs] for an, *valeurs in re.findall(
+        r"\b(20\d\d) ([\d,]+) % · ([\d, ]+) Md € ([\d,]+) % · ([\d, ]+) Md € ([\d,]+) %", carte)}
+    assert list(lignes) == [2026, 2030, 2040, 2050, 2060, 2070]
+    solde = site().contexte.cout().solde
+    verse = {annee: 100 * solde.annee(annee).depense("notionnel_liberal") for annee in lignes}
+    assert 0.0060 * verse[2026] < lignes[2026][0] < 0.0070 * verse[2026]
+    for annee in (2040, 2050, 2060, 2070):
+        assert 0.0090 * verse[annee] < lignes[annee][0] < 0.0100 * verse[annee], annee
+    # La première année il ne contient que ce qu'il a reçu : il couvrirait alors
+    # (1 % + 1 %) / (1 + 1 %) = 2,0 % de baisse. En 2030, plus que celle de 2020.
+    assert lignes[2026][0] == lignes[2026][2]
+    assert lignes[2026][4] == 2.0
+    assert lignes[2030][4] > 4.0
+    contenus = [ligne[2] for ligne in lignes.values()]
+    assert contenus == sorted(contenus)
 
 
 def test_la_page_cout_dit_que_les_pensions_servies_baissent_par_etapes():
@@ -3669,3 +3738,11 @@ def test_une_pension_servie_suit_son_compte_et_la_proposition_y_mene_par_etapes(
             "votre départ à aujourd'hui, comme sur la page Coût.") in page
     assert "la quitte pour les prix" not in page
     assert "La proposition, le système 4, n'y mène la vôtre que par étapes, de 2026 à 2034." in page
+    # Le fonds des mauvaises années en retient 1 % (décision 147) : de ce qui
+    # reste, les 99 centièmes, la page dit ailleurs le montant.
+    retenu = re.search(r"de 2026 à 2034\. Elle en retient 1 % pour le fonds des mauvaises "
+                       r"années, soit ([\d ]+,\d\d) € bruts par mois, et le montant plus haut est "
+                       r"celui qui reste\.", page)
+    reste = re.search(r"La pension obligatoire, ([\d ]+,\d\d) € par mois,", page)
+    retenu, reste = (float(lu[1].replace(" ", "").replace(",", ".")) for lu in (retenu, reste))
+    assert 99 * retenu == pytest.approx(reste, abs=0.5)

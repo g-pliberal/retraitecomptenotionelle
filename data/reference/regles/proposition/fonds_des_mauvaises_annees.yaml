@@ -1,0 +1,107 @@
+schema_version: 1
+id: fonds_des_mauvaises_annees
+intitule: >-
+  Un fonds retient 1 % de chaque pension que l'indice du compte revalorise, et
+  comble avec cet argent, et rien d'autre, la baisse des années où l'indice
+  recule.
+domaine: revalorisation
+etape: faire_vivre
+face: droit
+etat: transcrite
+effet: >-
+  Le scénario 6 : toutes les pensions de répartition qu'il sert à compter de la
+  bascule, celles d'aujourd'hui et celles à venir ; ni la garantie vieillesse,
+  ni la rente du pilier capitalisé, ni les réversions déjà servies. Les
+  scénarios 1 à 5 ne le connaissent pas.
+lit:
+- la pension de répartition servie chaque année
+- l'année où chaque caisse entre au compte
+- l'indice du compte, en euros courants
+ecrit:
+- ce que le fonds retient de la pension servie
+- ce qu'il lui rend l'année où l'indice recule
+dates_qui_decident: [liquidation.date_effet, pension.echeance]
+versions:
+- id: fonds_des_mauvaises_annees_proposition
+  textes:
+  - reference: README.md, le texte de la proposition (docs/architecture.md, § 3.1)
+    article: le fonds des mauvaises années
+    citation: >-
+      L'année où la masse salariale recule et ferait baisser les pensions en
+      euros, il comble la baisse avec ce qu'il a, et rien d'autre
+    lu_le: 2026-12-31
+  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+    article: décision 147, des 17 et 21 novembre 2026, un fonds et rien au-delà
+    citation: >-
+      il y a une contribution sur 1% de la pension qui sert à alimenter un fond
+      en cas de baisse. On utilise seulement l'argent de ce fond […]. Si cela
+      baisse plus que le montant du fond, cela signifie que c'est une baisse
+      structurelle
+    lu_le: 2026-12-31
+  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+    article: décision 138, du 13 novembre 2026, les pensions qui y versent
+    citation: >-
+      « Toutes les pensions », celles d'aujourd'hui et celles à venir
+    lu_le: 2026-12-31
+  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+    article: décision 107, du 10 novembre 2026, le taux
+    citation: « J'avais dit 1% de prime. »
+    lu_le: 2026-12-31
+  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+    article: décision 73, du 7 novembre 2026, la retenue et le placement
+    citation: >-
+      une prime retenue sur elles dès la bascule alimente une réserve, placée au
+      taux de la masse salariale
+    lu_le: 2026-12-31
+  bornes:
+    pension.echeance: [null, null]
+  contenu:
+    droit: >-
+      CE QU'IL REÇOIT. Dès la bascule, `taux_fonds_mauvaises_annees` de chaque
+      pension de répartition que l'indice du compte revalorise : une pension
+      prise sous la proposition, dès son premier jour ; une pension en cours,
+      dès que sa caisse est entrée au compte, y compris pendant que sa baisse se
+      fait par cinquièmes. Une caisse qui reste à part garde sa règle : ses
+      pensions n'y versent rien, et il ne les protège pas. L'argent est placé au
+      taux de la masse salariale.
+
+      CE QU'IL PAIE. L'année où l'indice ferait baisser les pensions en euros
+      courants, il verse ce qui manque pour les tenir à leur montant de l'année
+      d'avant, dans la limite de ce qu'il contient. L'année suivante, la pension
+      est la plus grande des deux : ce que l'indice en ferait, ou son montant
+      tenu, tant que le fonds peut payer. Quand il est vide, la baisse est
+      durable : elle s'applique, et c'est du nouveau montant qu'il repart. Ni
+      dette, ni argent des cotisants, ni argent du budget.
+
+      CE QU'IL NE CHANGE PAS. Il est à côté du compte : ce que le régime dépense,
+      son solde et sa dette sont ceux des pensions avant la retenue. La garantie
+      vieillesse complète la pension qui reste après elle, si bien que son
+      plancher est entier.
+
+      CE QUI N'EST PAS DÉCIDÉ : ce que devient un fonds qui ne sert pas
+      (décisions 75 et 133, que la 147 laisse sans objet clair). Le modèle le
+      laisse grossir. Le modèle ne prend rien sur les réversions déjà servies,
+      qui gardent les prix (décision 16) : l'indice du compte ne les fait pas
+      baisser.
+    parametres: {}
+  exemples: aucun trouvé
+sources:
+  lu_le: 2026-12-31
+  prochaine_relecture: 2027-03-31
+  lectures:
+  - type: autre
+    reference: README.md, le texte de la proposition
+    date: 2026-12-31
+  - type: autre
+    reference: >-
+      docs/feuille_de_route_programme.md, décisions 16, 44, 46, 49, 73, 75 à 77,
+      107, 133, 138 et 147
+    date: 2026-12-31
+code:
+  javascript:
+    moteur/js/revalorisation.js: [menerLeFonds, RevalorisationServie, coefficientSoutenu, coefficientsEnCours, enCours, pensionAujourdhui]
+    moteur/js/scenario-notionnel.js: [avecLePilierEtLaGarantie]
+    moteur/js/simulateur.js: [tauxDuFonds]
+    moteur/js/cycle-de-vie.js: [niveauxNotionnels]
+  parametres: [annee_bascule, taux_fonds_mauvaises_annees]
+  tests: [tests/test_fonds_des_mauvaises_annees.py]

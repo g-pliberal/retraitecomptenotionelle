@@ -1999,10 +1999,10 @@ def test_le_pont_rend_les_series_de_la_revalorisation_servie():
 
 
 def test_le_pont_fait_lire_la_revalorisation_servie_au_portage():
-    """Les cinq lectures que la classe Python garde — le coefficient, la
-    règle du stock à la bascule, la transition des pensions en cours, la
-    valeur de service, le régime convenu — se demandent aussi au portage
-    lui-même (:func:`pont.revalorisation_servie`), pour les confronter. Les
+    """Les six lectures que la classe Python garde — le coefficient, la
+    règle du stock à la bascule, la transition des pensions en cours, le fonds
+    des mauvaises années, la valeur de service, le régime convenu — se
+    demandent aussi au portage lui-même (:func:`pont.revalorisation_servie`), pour les confronter. Les
     valeurs sont posées à la main : le coefficient de 2022 à 2023,
     1,05625 / 1,04875 ; un, exactement, tant que la pension n'est pas servie.
 
@@ -2015,7 +2015,9 @@ def test_le_pont_fait_lire_la_revalorisation_servie_au_portage():
     La transition de la proposition, en 2028 : trois cinquièmes de la baisse
     du régime général sont faits, et l'indice a couru depuis 2026 ;
     l'Agirc-Arrco, à part jusqu'en 2030, sert encore toute sa pension, sur les
-    prix hors des conventions du COR."""
+    prix hors des conventions du COR. Le fonds des mauvaises années retient un
+    centième du premier, et rien de la seconde ; l'indice ne recule pas après
+    2026, il n'ajoute rien."""
     _sans_node()
     lire = lambda appels, **reglages: pont.revalorisation_servie(  # noqa: E731
         appels, _regles(**reglages), 1941, 2070)
@@ -2033,10 +2035,17 @@ def test_le_pont_fait_lire_la_revalorisation_servie_au_portage():
         ("coefficients_en_cours", {"regime_general": 1.0}, 2028),
         ("coefficients_en_cours", {"arrco": 3.0}, 2028),
         ("coefficients_en_cours", {"regime_general": 2.0, "arrco": 2.0}, 2028)])
-    assert general == pytest.approx((0.4 * de_2026_a_2028, 0.6 * de_2026_a_2028), rel=1e-12)
-    assert points == (1.0, 0.0)
+    assert general == pytest.approx((0.4 * de_2026_a_2028, 0.6 * de_2026_a_2028, 0, 0), rel=1e-12)
+    assert points == (1.0, 0.0, 0.0, 0.0)
     assert moitie == pytest.approx(
-        ((general[0] + 1.0) / 2.0, general[1] / 2.0), rel=1e-12)
+        ((general[0] + 1.0) / 2.0, general[1] / 2.0, 0, 0), rel=1e-12)
+    avec_le_fonds, soutenu = lire([
+        ("coefficients_en_cours", {"regime_general": 2.0, "arrco": 2.0}, 2028, 0.01),
+        ("coefficient_soutenu", 2012, 2030)])
+    assert avec_le_fonds == pytest.approx(
+        ((0.99 * general[0] + 1.0) / 2.0, 0.99 * general[1] / 2.0,
+         0.01 * general[0] / 2.0, 0.01 * general[1] / 2.0), rel=1e-12)
+    assert soutenu == de_2012_a_2030
     # La valeur de service convenue, et le régime qui la sert.
     points, sans_convention, arrco, general = lire([
         ("coefficient_points", "agirc_arrco", 2026, 2040),
@@ -2118,14 +2127,15 @@ def test_les_lectures_python_de_la_revalorisation_servie_sont_celles_du_portage(
     calculer, elle a tenu au bit, sous chaque jeu de
     :data:`JEUX_DE_L_INDEXATION`, l'index du compte et la valeur de service
     que le pont rend contre ceux que le jumeau bâtissait, de 1941 à 2070 ;
-    le calcul parti, elle tient ce qui reste des deux côtés : les cinq
+    le calcul parti, elle tient ce qui reste des deux côtés : les six
     lectures que la classe Python garde — le coefficient, la règle du stock
-    à la bascule, la transition des pensions en cours, la valeur de service,
-    le régime convenu —, sur les séries qu'elle a relues, contre celles du
-    portage lui-même, demandées par le pont sur une grille de liquidations et
-    d'années qui déborde la série des deux côtés, et sur chaque régime du
-    catalogue. La transition se confronte aussi sur des pensions de plusieurs
-    régimes, de sorts différents."""
+    à la bascule, la transition des pensions en cours, le fonds des mauvaises
+    années, la valeur de service, le régime convenu —, sur les séries qu'elle
+    a relues, contre celles du portage lui-même, demandées par le pont sur une
+    grille de liquidations et d'années qui déborde la série des deux côtés, et
+    sur chaque régime du catalogue. La transition se confronte aussi sur des
+    pensions de plusieurs régimes, de sorts différents, avec et sans fonds ;
+    une bascule en 2019 lui fait combler la baisse de 2020."""
     _sans_node()
     from retraite_notionnelle.revalorisation_servie import RevalorisationServie
 
@@ -2144,8 +2154,10 @@ def test_les_lectures_python_de_la_revalorisation_servie_sont_celles_du_portage(
         appels = [
             *(("coefficient", *case) for case in grille),
             *(("coefficient_stock", *case) for case in grille),
-            *(("coefficients_en_cours", regime, annee)
-              for regime in servis for annee in (2020, 2026, 2028, 2033, 2051, 2078)),
+            *(("coefficient_soutenu", *case) for case in grille),
+            *(("coefficients_en_cours", regime, annee, *fonds)
+              for regime in servis for annee in (2020, 2026, 2028, 2033, 2051, 2078)
+              for fonds in ((), (0.01,))),
             *(("coefficient_points", regime, *case) for regime in regimes for case in grille),
             *(("regime_convenu", code) for code in codes)]
         lus = pont.revalorisation_servie(appels, parametres, 1941, 2070)
@@ -2176,7 +2188,12 @@ def test_la_classe_python_lit_les_series_du_portage_sans_repli(monkeypatch):
     La transition, en deux ans ici : le régime général, entré à la bascule, a
     fait la moitié de sa baisse en 2021 et toute en 2022, quand l'index l'a
     porté à 1,5 ; l'Arrco, qui entre en 2022, sert d'abord sa valeur de
-    service, tombée de moitié, et ne commence sa baisse que là."""
+    service, tombée de moitié, et ne commence sa baisse que là.
+
+    Le fonds des mauvaises années comble la moitié de toute baisse, ici : tant
+    que l'index monte, il n'ajoute rien, et retient un centième de ce que sert
+    chaque régime entré au compte. L'index tombe-t-il de 2 à 1,8 en 2022, un
+    dixième de moins : la pension prise en 2021 n'en perd que la moitié."""
     _sans_node()
     from retraite_notionnelle.revalorisation_servie import RevalorisationServie
 
@@ -2197,7 +2214,8 @@ def test_la_classe_python_lit_les_series_du_portage_sans_repli(monkeypatch):
                       "regime_general": None},
             annees_de_baisse=2,
             sorts={"regime_general": (2021, 2021), "arrco": (2022, 2022),
-                   "ircantec": (None, 2021)})
+                   "ircantec": (None, 2021)},
+            taux_fonds=0.01, fonds={2022: (0.5, 0.5)})
 
     monkeypatch.setattr(pont, "series_servies", series)
     servie = RevalorisationServie(simulateur, 2020, 2022)
@@ -2219,9 +2237,19 @@ def test_la_classe_python_lit_les_series_du_portage_sans_repli(monkeypatch):
             ({"arrco": 5.0}, (1.0, 0.0), (0.25, 0.25)),
             ({"ircantec": 5.0}, (0.5, 0.5), (0.0, 1.0)),
             ({"regime_general": 3.0, "arrco": 1.0}, (0.625, 0.375), (0.0625, 1.1875))):
-        assert servie.coefficients_en_cours(regimes, 2021) == a_la_bascule, regimes
-        assert servie.coefficients_en_cours(regimes, 2022) == ensuite, regimes
+        assert servie.coefficients_en_cours(regimes, 2021) == (*a_la_bascule, 0, 0), regimes
+        assert servie.coefficients_en_cours(regimes, 2022) == (*ensuite, 0, 0), regimes
     assert demandes == [(simulateur.parametres, 2020, 2022)]
+    assert servie.taux_fonds == 0.01
+    assert servie.coefficient_soutenu(2021, 2022) == servie.coefficient(2021, 2022)
+    assert servie.coefficients_en_cours({"regime_general": 1.0}, 2022, 0.01) == pytest.approx(
+        (0.0, 0.99 * 1.5, 0.0, 0.01 * 1.5))
+    assert servie.coefficients_en_cours({"arrco": 5.0}, 2021, 0.01) == (1.0, 0.0, 0.0, 0.0)
+    monkeypatch.setattr(pont, "series_servies", lambda *arguments: replace(
+        series(*arguments), index={2020: 1.0, 2021: 2.0, 2022: 1.8}, fonds={2022: (-0.1, 0.5)}))
+    baisse = RevalorisationServie(simulateur, 2020, 2022)
+    assert [baisse.coefficient(2021, 2022), baisse.coefficient_soutenu(2021, 2022),
+            baisse.coefficient_soutenu(2022, 2022)] == pytest.approx([0.9, 0.95, 1.0])
 
 
 def test_le_cout_demande_au_portage_le_rendement_des_cotisations(monkeypatch):

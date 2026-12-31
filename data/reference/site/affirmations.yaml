@@ -68,7 +68,9 @@ affirmations:
   - id: accueil.chaque_pension_vaut
     page: /
     extrait: "Chaque pension vaut ce qui a été cotisé."
-    porte: la pension est le capital inscrit divisé par le diviseur, sans rien retenir ni ajouter
+    porte: >-
+      la pension est le capital inscrit divisé par le diviseur, sans rien
+      ajouter ; le fonds des mauvaises années en retient 1 %, dit à part
     etat: verifiee
     controle: pension_egale_capital_sur_diviseur
 
@@ -141,7 +143,9 @@ affirmations:
     # trimestres et de barèmes.
     page: /saviez-vous
     extrait: "Pas de trimestres, pas de barèmes, pas de surprise."
-    porte: la pension notionnelle ne dépend que du capital et du diviseur
+    porte: >-
+      la pension notionnelle ne dépend que du capital et du diviseur ; le fonds
+      des mauvaises années en retient la même part pour tous
     etat: verifiee
     controle: pension_egale_capital_sur_diviseur
 
@@ -858,7 +862,8 @@ affirmations:
     porte: >-
       dans le tableau « régime par régime », chaque colonne fait la pension de
       répartition de son système : les régimes et ce qui s'y ajoute au système
-      1, les origines des cotisations et la garantie vieillesse dans les comptes
+      1, les origines des cotisations dans les comptes, et au système 4 ce que
+      le fonds des mauvaises années en retient et la garantie vieillesse
     etat: verifiee
     controle: pension_par_origine
 
@@ -1128,6 +1133,22 @@ affirmations:
     porte: le ratio d'équilibre du système actuel, actif de cotisation et réserves sur la dette des droits acquis, est sous un ; la proposition doit moins
     etat: verifiee
     controle: bilan_du_compte_du_depot
+
+  - id: cout.fonds_l_annee_du_recul
+    page: /cout
+    extrait: "L'année où elle recule, elles baisseraient en euros."
+    porte: >-
+      une pension qui suit la masse salariale perd des euros l'année où elle
+      recule, comme en 2020 ; le fonds des mauvaises années l'aurait tenue
+    etat: verifiee
+    controle: masse_salariale_en_recul_baisse_les_pensions
+
+  - id: cout.fonds_un_centieme
+    page: /cout
+    extrait: "1 % de chaque pension que la masse salariale revalorise va à un fonds"
+    porte: le fonds retient un centième de la pension que le compte sert, dans la proposition seule
+    etat: verifiee
+    controle: fonds_retient_un_centieme
 
   - id: cout.duree_de_rotation
     page: /cout

@@ -634,6 +634,10 @@ def _resume_notionnel(resultat: ResultatNotionnel, taux_remplacement: float,
         },
         "rente_capitalisation_obligatoire": resultat.rente_capitalisation_obligatoire,
         "rente_capitalisation_volontaire": resultat.rente_capitalisation_volontaire,
+        # Le fonds des mauvaises années : la proposition seule, d'un départ à
+        # compter de la bascule.
+        **({"contribution_fonds": resultat.contribution_fonds}
+           if resultat.contribution_fonds > 0.0 else {}),
         "pension_totale": resultat.pension_totale,
         "pension_totale_euros_constants": resultat.pension_totale * coefficient,
         "pension_totale_mensuelle": resultat.pension_totale_mensuelle,
@@ -688,6 +692,8 @@ def _resume_aujourd_hui(aujourd_hui: PensionAujourdhui | None) -> dict | None:
         "garantie_vieillesse": aujourd_hui.garantie_vieillesse,
         "rente_capitalisee": aujourd_hui.rente_capitalisee,
         "rente_capitalisee_volontaire": aujourd_hui.rente_capitalisee_volontaire,
+        **({"contribution_fonds": aujourd_hui.contribution_fonds}
+           if aujourd_hui.contribution_fonds > 0.0 else {}),
         "garantie_ouverte": aujourd_hui.garantie_ouverte,
         "plancher_garantie": aujourd_hui.plancher_garantie,
         "ressources_garantie": aujourd_hui.ressources_garantie,

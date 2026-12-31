@@ -109,6 +109,17 @@ l'indice du compte (§5). Trois règles en découlent, et le scénario décide :
   de la proposition, et d'elle seule
   (`data/reference/regles/proposition/transition_des_pensions_en_cours.yaml`).
 
+Une pension qui suit la masse salariale baisse en euros l'année où celle-ci
+recule. La proposition, et elle seule, a pour cela un **fonds des mauvaises
+années** : dès la bascule, il retient <!--chiffre:mesure(parametre?nom=taux_fonds_mauvaises_annees)-->1<!--/--> % de chaque pension que l'indice du
+compte revalorise, et l'année d'une baisse il paie de quoi tenir les pensions à
+leur montant de l'année d'avant, avec ce qu'il contient et rien d'autre. Il est
+placé au même indice, et compté à part : le régime dépense autant avec ou sans
+lui. La garantie vieillesse complète la pension qui reste après la retenue. Sur
+les hypothèses du site, l'indice ne recule jamais après la bascule : le fonds
+reçoit, et ne paie rien
+(`data/reference/regles/proposition/fonds_des_mauvaises_annees.yaml`).
+
 Le montant affiché en tête de chaque scénario reste celui du départ, dans les
 euros de l'année choisie.
 
@@ -1512,9 +1523,10 @@ reconnaître. C'est précisément la question que pose le scénario 6.
 Le scénario 6 est la proposition du Parti libéral français. C'est **exactement
 le scénario 4** — compte rétroactif depuis l'origine de la répartition,
 cotisation salariale et patronale confondues, même âge de référence, même
-indexation, même coefficient de conversion — à quatre différences près, qui
-sont les quatre termes de la proposition : le taux unique, la garantie
-vieillesse, le pilier capitalisé, et l'âge légal de départ.
+indexation, même coefficient de conversion — à six différences près, qui sont
+les termes de la proposition : le taux unique, la garantie vieillesse, le pilier
+capitalisé, l'âge légal de départ, et, au § 3, la transition des pensions déjà
+servies et le fonds des mauvaises années.
 
 **Un taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %, à compter de la bascule.** Parts salariale et
 patronale additionnées, le même pour tous les statuts, prélevé une fois sur la
@@ -1527,7 +1539,8 @@ confondues — c'est le scénario 4. Une personne née en 1975, entrée à <!--c
 partie à <!--chiffre:illustration()-->64<!--/--> ans, cotise donc aux taux réels de chacune de ses années
 jusqu'à la bascule, puis à <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % de <!--chiffre:mesure(parametre?nom=annee_bascule)-->2026<!--/--> à son départ, en 2039. Qui a
 liquidé avant la bascule n'a aucune année à <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % : son compte est
-celui du scénario 4, et seule la garantie peut l'en séparer. Pour les années
+celui du scénario 4 ; ne l'en séparent que la garantie, les étapes qui y mènent
+et ce que le fonds des mauvaises années retient. Pour les années
 d'après, un fonctionnaire, un artisan et un salarié du privé de même
 rémunération acquièrent le même capital : les statuts qui cotisaient plus de
 <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % descendent sous le scénario 4, ceux qui cotisaient moins remontent,

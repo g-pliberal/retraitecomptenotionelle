@@ -1062,6 +1062,8 @@ export function servisALaBascule(simulateur, comparaison) {
  * pilier, nominale et constante. À qui est parti avant la bascule, il a servi
  * la pension du scénario 1 jusqu'à elle ; il la mène ensuite à celle du compte
  * par cinquièmes, chaque caisse à sa date (`RevalorisationServie.pensionEnCours`).
+ * Le niveau est ce que l'assuré touche : ce que le fonds des mauvaises années
+ * retient de sa pension n'y est pas, ce qu'il y remet l'année d'une baisse, si.
  */
 export function niveauxNotionnels(simulateur, comparaison, scenario, revalorisation,
   actuels, derniere) {
@@ -1094,9 +1096,10 @@ export function niveauxNotionnels(simulateur, comparaison, scenario, revalorisat
     const servis = servisALaBascule(simulateur, comparaison);
     const compte = pension * macro.coefficientPrix(liquidation, bascule)
       * revalorisation.coefficient(liquidation, bascule);
+    const fonds = simulateur.tauxDuFonds(calcul);
     for (let annee = bascule; annee <= derniere; annee += 1) {
       niveaux.set(annee, macro.coefficientPrix(bascule, annee)
-        * revalorisation.pensionEnCours(servis, actuels.get(bascule), compte, annee));
+        * revalorisation.pensionEnCours(servis, actuels.get(bascule), compte, annee, { fonds }));
     }
     return niveaux;
   }

@@ -417,6 +417,9 @@ class AvenirAnnuelFige extends LigneFigee {
     super(brut, CHAMPS_AVENIR_ANNUEL);
     this.garantie = garantie(brut.garantie);
     this.pilier = brut.pilier === null ? null : new PilierFige(brut.pilier);
+    // Le fonds des mauvaises années de la proposition, en millions d'euros
+    // constants : `recu`, `paye` et `encours` ; rien avant la bascule.
+    this.fonds = brut.fonds;
   }
 
   coutConstants(scenario) { return this._parSysteme("couts_constants", scenario); }
@@ -430,6 +433,12 @@ class AvenirAnnuelFige extends LigneFigee {
   reprises() { return lire(this._brut, "reprises", "champ de l'année"); }
 
   partPibReprises() { return lire(this._brut, "part_pib_reprises", "champ de l'année"); }
+
+  /** Ce que le fonds des mauvaises années reçoit (`recu`), paie (`paye`) ou
+   *  contient à la fin de l'année (`encours`), en part du PIB. */
+  partPibDuFonds(quoi) {
+    return this.fonds[quoi] * this.partPib("actuel") / this.coutConstants("actuel");
+  }
 
   garantieNetteConstants() {
     return lire(this._brut, "garantie_nette_constants", "champ de l'année");
