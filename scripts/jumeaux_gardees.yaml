@@ -282,6 +282,7 @@ src/retraite_notionnelle/donnees/regimes.py:
     - points
     - points_garantis
     - prise_en_charge
+    - provisionne
     - regimes
     - taux_du_cotisant
     - vivant
