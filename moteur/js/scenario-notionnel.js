@@ -29,6 +29,9 @@ import { Carriere } from "./carriere.js";
 import {
   AgeConversionDroitsAcquis, SituationFoyer, StockAgeLegal, TableConversion,
 } from "./config.js";
+import {
+  SANS_DATE_D_EFFET, dateDEffet, minorationServie, passageDeMinoration,
+} from "./droit/commun.js";
 import { pensionsEtrangeresServies } from "./droit/etranger.js";
 import { conditionDeResidence } from "./droit/foyer.js";
 import { ageOuvertureDroit } from "./droit/ouvrir.js";
@@ -443,6 +446,16 @@ export class ScenarioNotionnel {
       !neutralisations.has("successions"),
       !neutralisations.has("points_gratuits"),
       "fictive");
+    // Ce qu'une caisse retient de ses pensions suit leur échéance, et le capital vaut toutes
+    // celles à venir : il porte le dernier taux déjà fixé, non celui, provisoire, de la bascule
+    // ou de l'année du départ.
+    const moteur = this.scenarioActuel;
+    const fictif = dateDEffet(carriereTronquee);
+    const effet = dateDEffet(carriere);
+    const pensionFigee = droits.pensions_par_regime.reduce((somme, { regime, montant }) => somme
+      + montant * (passageDeMinoration(minorationServie(moteur, regime, fictif, fictif),
+        minorationServie(moteur, regime, SANS_DATE_D_EFFET, effet)) - 1.0),
+    droits.pension_annuelle);
 
     let ageConversion = this.parametres.age_conversion_droits_acquis
         === AgeConversionDroitsAcquis.REFERENCE
@@ -458,16 +471,16 @@ export class ScenarioNotionnel {
     }
     const conversion = this.convertisseur.coefficient(
       ageConversion, bascule, this._sexe(carriere), 1,
-      this.convertisseur.populationPourPension(droits.pension_annuelle, bascule, carriere),
+      this.convertisseur.populationPourPension(pensionFigee, bascule, carriere),
     );
-    const capitalALaBascule = droits.pension_annuelle * conversion.diviseur;
+    const capitalALaBascule = pensionFigee * conversion.diviseur;
 
     // Le capital d'ouverture se revalorise ensuite comme tout compte notionnel.
     const coefficient = this.constructeur.indexation.coefficient(
       bascule, carriere.anneeLiquidation,
     );
     return {
-      pension_figee: droits.pension_annuelle,
+      pension_figee: pensionFigee,
       age_conversion: ageConversion,
       diviseur: conversion.diviseur,
       capital_a_la_bascule: capitalALaBascule,

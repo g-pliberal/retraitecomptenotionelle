@@ -10,7 +10,7 @@ domaine: revalorisation
 regimes: [fonctionnaires_pacifique]
 etape: faire_vivre
 face: droit
-etat: manquante
+etat: approchee
 lit:
 - la date d'effet de la pension, qui tient lieu de sa date de concession (lecture retenue)
 - l'échéance servie
@@ -20,12 +20,13 @@ ecrit:
 dates_qui_decident:
 - pension.echeance
 - liquidation.date_effet
-# Lue le 24 novembre 2026, intégrée le 5 décembre 2026. Les textes sont une
-# délibération du congrès de 2006, lue citée par le tribunal administratif, le code
-# des pensions de retraites des fonctionnaires relevant des fonctions publiques de
-# Nouvelle-Calédonie (loi du pays n° 2013-1 et délibération n° 101/CP) et ses
-# modifications, lus au Journal officiel de la Nouvelle-Calédonie (JONC), hors de
-# l'index de la DILA. Les taux, échéance par échéance, sont dans
+# Lue le 24 novembre 2026, intégrée le 5 décembre 2026, appliquée par le moteur depuis
+# le 31 décembre 2026. Les textes sont une délibération du congrès de 2006, lue citée
+# par le tribunal administratif, le code des pensions de retraites des fonctionnaires
+# relevant des fonctions publiques de Nouvelle-Calédonie (loi du pays n° 2013-1 et
+# délibération n° 101/CP) et ses modifications, lus au Journal officiel de la
+# Nouvelle-Calédonie (JONC), hors de l'index de la DILA. Les taux, échéance par
+# échéance, sont dans
 # legislation/minorations_clr_par_version.csv, que la version désigne. Les
 # minorations de Lp. 232-4 (par l'âge, à la liquidation) et de Lp. 232-5 (toutes les
 # pensions, à l'échéance) « sont cumulables », sans porter la pension sous les
@@ -425,8 +426,8 @@ versions:
   contenu:
     droit: >-
       8 % en 2026 et 2027, par dérogation aux 6 % de R. 232-7, qui reprennent au 1er janvier
-      2028 ; 7 % en 2027 si le gouvernement le constate par arrêté, qui n'est pas encore pris
-      au 24 novembre 2026
+      2028 ; 7 % en 2027 si le gouvernement le décide, ce qu'aucune de ses décisions publiées
+      au 28 décembre 2026 ne fait
     table:
       fichier: legislation/minorations_clr_par_version.csv
       lignes:
@@ -441,9 +442,56 @@ versions:
     tribunal administratif de Nouvelle-Calédonie n° 06216-06217 du 30 novembre 2006,
     n° 06-368 du 20 mars 2007, n° 09124 et n° 09205 du 17 novembre 2009 (Juridoc), qui
     citent les taux sans montant ; aucune page d'exemple de la caisse n'a été trouvée
-approximations: []
+approximations:
+- version: [deliberation_de_2006, code_de_2013, reforme_de_2014, reforme_de_2014_pensions_d_avant_2006, mesures_d_urgence_de_2023, mesures_exceptionnelles_de_2024, minoration_de_2026_et_2027]
+  ecart: >-
+    La pension minorée ne peut descendre sous les minima de Lp. 232-3 (Lp. 232-6) : le moteur
+    ne calcule pas ces minima pour la caisse, et minore sans ce plancher.
+  effet: >-
+    non mesuré ; une pension au minimum, ou à peine au-dessus, perd dans le modèle jusqu'au
+    taux entier, 8 % en 2026, quand la caisse s'arrête au minimum
+- version: [deliberation_de_2006, code_de_2013, reforme_de_2014, reforme_de_2014_pensions_d_avant_2006, mesures_d_urgence_de_2023, mesures_exceptionnelles_de_2024, minoration_de_2026_et_2027]
+  ecart: >-
+    La loi minore aussi la majoration pour enfants, l'indemnité de résidence (Lp. 232-5) et la
+    pension de réversion (Lp. 261-1), que le moteur ne calcule pas pour cette caisse : il ne
+    minore que la pension personnelle qu'il sert.
+  effet: >-
+    aucun sur l'indemnité de résidence si le traitement saisi est le traitement perçu, majoré
+    de 73 % : la pension du modèle la comprend alors, et la minoration porte sur les deux
+    (fiche clr_nouvelle_caledonie_pension_des_fonctionnaires) ; la majoration pour enfants et
+    la réversion manquent entières, minoration comprise, non mesurées
+- version: [deliberation_de_2006, reforme_de_2014_pensions_d_avant_2006, mesures_d_urgence_de_2023, mesures_exceptionnelles_de_2024]
+  ecart: >-
+    La pension servie d'une année est celle du 31 décembre, comme pour tous les régimes :
+    l'année où le taux change en cours de route porte tout entière le dernier.
+  effet: >-
+    calculé sur les dates du texte, en part de la pension de l'année : 0,25 point de trop de
+    2007 à 2010, 0,75 en 2023, 1,75 en 2024 ; pour une pension d'avant avril 2006, 0,27 point
+    en 2014 et 0,28 en 2015 et 2016 ; rien depuis 2025, où le taux ne change qu'au 1er janvier
+- version: [mesures_exceptionnelles_de_2024, minoration_de_2026_et_2027]
+  ecart: >-
+    Dans un système en comptes notionnels, les droits acquis avant la bascule se convertissent
+    en capital au dernier taux voté, 6 %, sans les taux provisoires que la caisse retient
+    encore les premières années de la retraite.
+  effet: >-
+    aucun sur la pension du droit actuel ; calculé sur vingt-cinq ans de retraite, 0,1 % de
+    trop sur cette part pour un départ de 2027, 0,3 % pour un départ de 2025 après une bascule
+    de 2024
+- version: [deliberation_de_2006, code_de_2013, reforme_de_2014, reforme_de_2014_pensions_d_avant_2006, mesures_d_urgence_de_2023, mesures_exceptionnelles_de_2024, minoration_de_2026_et_2027]
+  ecart: >-
+    Trois lectures retenues, que le texte n'écrit pas. La date d'effet de la pension tient lieu
+    de sa date de concession. Les deux minorations « cumulables » de Lp. 232-6 se multiplient :
+    celle de Lp. 232-5 porte sur « le montant de leur pension », que celle de l'âge a déjà
+    réduit. Les règles des autres régimes qui lisent le total des pensions — la hausse de
+    2020, la majoration de 2023, les garanties agricoles — lisent celle-ci une fois minorée,
+    telle que la caisse la sert.
+  effet: >-
+    la première ne joue que pour une pension d'avant avril 2006 concédée après son effet, non
+    mesurée ; de 24 % et 8 %, la deuxième laisse 69,9 % de la pension, là où l'addition en
+    laisserait 68 ; mesurée sur 480 carrières mixtes, la troisième ne déplace au départ que des
+    pensions agricoles, et aujourd'hui celles dont le total passe un seuil
 sources:
-  lu_le: 2026-11-24
+  lu_le: 2026-12-31
   prochaine_relecture: 2027-01-15
   a_relire:
   - >-
@@ -479,18 +527,42 @@ sources:
       pensions, qui passerait de 5 à 6 % »)
     date: 2023-09-13
     url: https://gouv.nc/sites/default/files/atoms/files/2023.09.13_cp_mesures_durgence_clr.pdf
+  - type: autre
+    reference: >-
+      Congrès de la Nouvelle-Calédonie, délibération n° 534 du 23 décembre 2025, relue le 31
+      décembre 2026 sur le site du congrès : « 8% pour la période comprise entre le 1er janvier
+      2026 et le 31 décembre 2027 »
+    date: 2025-12-23
+    url: https://www.congres.nc/wp-content/uploads/2025/12/Deliberation_n°_534-du_23-decembre_2025_78_GNC.pdf
+  - type: autre
+    reference: >-
+      Gouvernement de la Nouvelle-Calédonie, « Décisions du gouvernement », les quarante-quatre
+      comptes rendus de 2026 en ligne, du 7 janvier au 28 décembre : aucun ne ramène le taux à
+      7 % pour 2027
+    date: 2026-12-28
+    url: https://gouv.nc/decisions
+  - type: autre
+    reference: >-
+      Conseil économique, social et environnemental de la Nouvelle-Calédonie, avis n° 05/2026
+      du 18 mars 2026 : « les retraités du secteur public subissent déjà un abattement de 8% »
+    date: 2026-03-18
 code:
   moteur: >-
-    aucun : le moteur ne minore aucune pension servie de la caisse. PROPOSÉ : une mesure sur
-    les pensions versées, à l'échéance, que l'étape faire_vivre applique comme les
-    prélèvements, au taux que la table donne à l'échéance et à la date d'effet
+    la liquidation retient de la pension le taux du jour de sa date d'effet ; faire_vivre la
+    mène ensuite au taux de chaque échéance, à part de la revalorisation ; la projection
+    d'une vie suit les taux déjà votés, retour à 6 % en 2028 compris ; les droits acquis d'un
+    système en comptes notionnels portent le dernier de ces taux
   javascript: >-
-    moteur/js/revalorisation.js : faireVivre, PensionServie.coefficient ;
-    moteur/js/echeancier.js : Echeancier._echeance
+    moteur/js/droit/commun.js : minorationServie, minorationSuivante, passageDeMinoration ;
+    moteur/js/droit/liquider.js : retenirLaMinorationServie ;
+    moteur/js/revalorisation.js : faireVivre, PensionServie.minorations,
+    effetDesMinorations ; moteur/js/scenario-notionnel.js : ScenarioNotionnel._droitsAcquis
   parametres: >-
     legislation/minorations_clr_par_version.csv : echeance_du, echeance_au, taux
   tests: >-
-    tests/test_cas_chiffres_clr.py, les minorations d'une pension de mars 2009, d'avril
+    tests/js/minoration-clr.test.js, la pension que rend le moteur au départ et chaque année,
+    que tests/test_minoration_clr.py lance ; tests/test_web_revues.py, ce que la page en
+    dit ; tests/test_cas_chiffres_clr.py, les minorations d'une pension de mars 2009, d'avril
     2006 et d'avant avril 2006, que tests/droit_clr.py lit dans cette fiche et sa table
 historique:
 - >-
@@ -499,6 +571,16 @@ historique:
   pensions dans son contenu, 6 % puis 8 %, sans la délibération de 2006, sans les pensions
   concédées avant le 1er avril 2006, ni les 9 % d'août 2024 à décembre 2025 ; elle passe ici,
   datée à l'échéance.
+- >-
+  2026-12-31 — le moteur l'applique, au départ puis chaque année. La délibération n° 534 est
+  relue, et les décisions du gouvernement de 2026 ne ramènent pas le taux de 2027 à 7 %. Né en
+  janvier 1958, au salaire moyen, parti en janvier 2018 à 60 ans : 2 872,59 € bruts par mois
+  en 2026 au lieu de 3 122,38. Relue par un second Opus 5.6, la règle est juste ; la relecture
+  a apporté les droits acquis au taux durable, l'annonce du prochain taux sur la page et les
+  lectures retenues ci-dessus.
 effet: >-
-  Toutes les pensions de la caisse, servies : 5 % de 2010 à septembre 2023, 6 % ensuite, 9 %
-  d'août 2024 à décembre 2025, 8 % en 2026 et 2027, que le modèle ne retire pas.
+  Toutes les pensions que la caisse sert : 6 % de moins depuis octobre 2023, 9 % d'août 2024 à
+  décembre 2025, 8 % en 2026 et 2027, puis de nouveau 6 %. Avant octobre 2023, de 1 % en avril
+  2006 à 5 % en avril 2010 pour celles concédées depuis avril 2006, de 1,6 % en mars 2014 à
+  5 % en mars 2016 pour les autres. Reste la pension au minimum, que la caisse ne réduit pas et
+  que le modèle réduit du taux entier.

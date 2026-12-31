@@ -1328,6 +1328,65 @@ def test_le_chemin_de_la_pension_dit_le_plancher_que_les_majorations_ne_relevent
     assert "(moins " not in a_l_invalidite
 
 
+@pytest.mark.parametrize("naissance, a_la_retraite, au_depart, taux_du_depart, change", [
+    # Délibération n° 169 de 2006, article 12 : 5 % depuis le 1er avril 2010.
+    ("1958-01-01", "janvier 2018", ", au lieu de 5 % à votre départ", 0.05, "la hausse"),
+    # Avant le 1er avril 2006, rien : l'exemption a duré jusqu'en mars 2014.
+    ("1945-01-01", "janvier 2005", ", et rien à votre départ", 0.0, "la hausse"),
+    # Délibération n° 422 : 9 % d'août 2024 à décembre 2025.
+    ("1965-01-01", "janvier 2025", ", au lieu de 9 % à votre départ", 0.09, "la baisse"),
+])
+def test_le_chemin_de_la_pension_caledonienne_dit_ce_que_la_caisse_retient(
+        naissance, a_la_retraite, au_depart, taux_du_depart, change):
+    """La caisse de Nouvelle-Calédonie retient de toutes ses pensions une part
+    que l'échéance choisit (Lp. 232-5) : « 8% pour la période comprise entre le
+    1er janvier 2026 et le 31 décembre 2027 » (délibération n° 534 du
+    23 décembre 2025), puis de nouveau 6 % (R. 232-7). La revalorisation ne la
+    dit pas : la règle de la ligne en écrit les taux, et la comparaison avec les
+    prix donne l'écart de ce qui est versé, puis ce qu'il serait sans elle."""
+    corps = rendre("/simuler", {"naissance": naissance, "debut": "22", "liquidation": "60",
+                                "statut": "fonctionnaire_pacifique", "salaire": "1"})[1]
+    debut = corps.index('id="resultats-aujourdhui"')
+    bloc = corps[debut:corps.index("</details>", debut)]
+    texte = html.unescape(re.sub(r"[ \t\n]+", " ", re.sub(r"<[^>]+>", " ", bloc))
+                          ).replace("\u202f", " ")
+    assert f"Votre pension a pris effet en {a_la_retraite}." in texte
+    montant = r"([\d ]+,\d\d) €"
+    lue = re.search(rf"{montant} ×([\d,]+) {montant} règle du régime général[^(]* "
+                    rf"\(la caisse retient 8 % de toutes ses pensions{au_depart} ; "
+                    rf"6 % dès janvier 2028\)", texte)
+    assert lue, texte[:900]
+    parti, coefficient, servi = (float(n.replace(" ", "").replace(",", "."))
+                                 for n in lue.groups())
+    assert servi == pytest.approx(parti * coefficient * 0.92 / (1 - taux_du_depart), abs=0.2)
+    comparee = re.search(rf"vaudrait {montant} bruts par mois .*? Celle que vous touchez est de "
+                         rf"{montant}, soit ([+-][\d,]+) % ?\. Sans {change} de ce que la caisse "
+                         rf"retient, ce serait ([+-][\d,]+) % ?\.", texte)
+    assert comparee, texte[-1500:]
+    aux_prix, touchee, ecart, sans_elle = (float(n.replace(" ", "").replace(",", "."))
+                                           for n in comparee.groups())
+    assert touchee == servi
+    assert ecart == pytest.approx(100 * (servi / aux_prix - 1), abs=0.06)
+    assert sans_elle == pytest.approx(100 * (parti * coefficient / aux_prix - 1), abs=0.06)
+
+
+def test_un_depart_a_venir_annonce_le_taux_que_la_caisse_a_deja_vote():
+    """Parti en janvier 2027 de la caisse de Nouvelle-Calédonie, à 8 %, il n'en
+    perdra plus que 6 dès 2028 (délibération n° 534 : 8 % jusqu'au 31 décembre
+    2027) ; parti en 2028, le taux ne change plus. Un départ passé lit la suite
+    dans sa pension d'aujourd'hui, non dans le calcul de celle du départ."""
+    def calcul(naissance):
+        corps = rendre("/simuler", {"naissance": naissance, "debut": "22", "liquidation": "60",
+                                    "statut": "fonctionnaire_pacifique", "salaire": "1"})[1]
+        texte = html.unescape(re.sub(r"[ \t\n]+", " ", re.sub(r"<[^>]+>", " ", corps))
+                              ).replace("\u202f", " ")
+        return re.search(r"× \d+/160, (moins .*?) Pension du système actuel", texte)[1]
+    retenue = "que la caisse retient de toutes ses pensions"
+    assert calcul("1967-01-01") == f"moins 8 % {retenue}, 6 % dès janvier 2028"
+    assert calcul("1968-01-01") == f"moins 6 % {retenue}"
+    assert calcul("1958-01-01") == f"moins 5 % {retenue}"
+
+
 def test_aucun_lien_ne_remplace_le_lecteur_par_une_ancre():
     """Derrière le `#` vit le lecteur — sa carrière, ses réglages. Un lien
     « #resultats-financement » le remplaçait : le routeur relisait la page sans

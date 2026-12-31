@@ -128,6 +128,21 @@ def par_generation(fiche: dict, identifiant: str, racine: Path = RACINE_DONNEES)
     return {nature: sorted(lignes) for nature, lignes in sorted(rangees.items())}
 
 
+def par_echeance(fiche: dict, identifiant: str, racine: Path = RACINE_DONNEES) -> list[list]:
+    """Les lignes que la version désigne, chacune sur les échéances qu'elle
+    couvre : ``[[du, au exclu, valeur], ...]``, les jours en ``AAAA-MM-JJ``,
+    ``None`` sans borne ; ``[]`` sans table. La fiche de la minoration que la
+    caisse de Nouvelle-Calédonie retient sur ses pensions servies désigne ainsi
+    ses taux (``legislation/minorations_clr_par_version.csv``)."""
+    table = (_version(fiche, identifiant).get("contenu") or {}).get("table")
+    if not table:
+        return []
+    debut = table["cle"]
+    fin = debut.removesuffix("_du") + "_au"
+    return [[ligne[debut] or None, ligne[fin] or None, float(ligne[table["valeur"]])]
+            for ligne in sorted(_lignes(table, racine), key=lambda ligne: ligne[debut])]
+
+
 def par_mois(fiche: dict, identifiant: str, racine: Path = RACINE_DONNEES,
              _vues: tuple[str, ...] = (), nom: str = "age") -> dict[int, float]:
     """La table d'une version, résolue : la valeur de chaque mois de naissance

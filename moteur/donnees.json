@@ -18943,7 +18943,7 @@ true
 },
 "fonctionnaires_pacifique":{
 "argent":"Les cotisations des fonctionnaires et de leurs employeurs, relevées à plusieurs reprises ; déficitaire, la caisse a reçu des mesures d'urgence en 2023 et 2024 (avis n° 06/2024 du CESE de Nouvelle-Calédonie).",
-"calcul":"Pension = traitement × 2 % par annuité, quarante au plus ; depuis les réformes, une minoration de 5 % à 9 % de toutes les pensions servies.",
+"calcul":"Pension = traitement × 2 % par annuité, quarante au plus ; depuis 2006, la caisse retient une part de toutes les pensions qu'elle verse, 8 % en 2026 et 2027.",
 "court":"Fonctionnaires de Nouvelle-Calédonie",
 "decide":"Le congrès de la Nouvelle-Calédonie, par loi du pays et par délibération.",
 "droits":"Des années de services ; la pension d'ancienneté en demandait trente, six mois de plus chaque année depuis 2023, jusqu'à trente-cinq.",
@@ -18955,7 +18955,7 @@ true
 "pour":"Les fonctionnaires de la Nouvelle-Calédonie, de ses provinces et de ses communes : ils ont leur propre caisse, à la place de la CNRACL.",
 "rang":71,
 "regime":"fonctionnaires_pacifique",
-"simulateur":"Les règles d'entre 1954 et 2003 et la réforme de 2003 sont supposées. L'indemnité de résidence, les bonifications locales et la baisse de 5 à 9 % des pensions versées manquent.",
+"simulateur":"Les règles d'entre 1954 et 2003 et la réforme de 2003 sont supposées. L'indemnité de résidence, les bonifications locales et la pension minimale manquent.",
 "textes":[["code des pensions de retraites des fonctionnaires de Nouvelle-Calédonie, loi du pays n° 2013-1 du 30 mai 2013 (hors JORF)",null],["décret n° 54-48 du 4 janvier 1954 : la caisse locale de retraites","JORFTEXT000000486473"]]
 },
 "fpe":{
@@ -38798,6 +38798,75 @@ null
 }
 ]
 },
+"clr_nouvelle_caledonie_minoration_des_pensions":{
+"dates_qui_decident":["pension.echeance","liquidation.date_effet"],
+"id":"clr_nouvelle_caledonie_minoration_des_pensions",
+"versions":[
+{
+"bornes":{"pension.echeance":[null,"2006-04-01"]},
+"exception_de":null,
+"id":"sans_minoration",
+"parametres":{"par_echeance":[[null,"2006-04-01",0.0]]},
+"texte":"délibération du congrès de la Nouvelle-Calédonie n° 169 du 29 mars 2006 relative au régime général de retraites des agents relevant des fonctions publiques de Nouvelle-Calédonie et à la caisse locale de retraites, citée par le tribunal administratif de Nouvelle-Calédonie, jugement n° 06216-06217 du 30 novembre 2006 (Juridoc) ; publication au JONC non trouvée"
+},
+{
+"bornes":{"liquidation.date_effet":["2006-04-01",null],"pension.echeance":["2006-04-01","2013-07-01"]},
+"exception_de":null,
+"id":"deliberation_de_2006",
+"parametres":{"par_echeance":[["2006-04-01","2007-04-01",1.0],["2007-04-01","2008-04-01",2.0],["2008-04-01","2009-04-01",3.0],["2009-04-01","2010-04-01",4.0],["2010-04-01",null,5.0]]},
+"texte":"délibération du congrès de la Nouvelle-Calédonie n° 169 du 29 mars 2006 relative au régime général de retraites des agents relevant des fonctions publiques de Nouvelle-Calédonie et à la caisse locale de retraites, citée par le tribunal administratif de Nouvelle-Calédonie, jugement n° 06216-06217 du 30 novembre 2006 (Juridoc) ; publication au JONC non trouvée"
+},
+{
+"bornes":{"liquidation.date_effet":[null,"2006-04-01"],"pension.echeance":["2006-04-01","2014-03-01"]},
+"exception_de":null,
+"id":"pensions_concedees_avant_2006",
+"parametres":{"par_echeance":[["2006-04-01",null,0.0]]},
+"texte":"délibération n° 169 du 29 mars 2006, citée par le tribunal administratif de Nouvelle-Calédonie, jugement n° 06216-06217 du 30 novembre 2006"
+},
+{
+"bornes":{"liquidation.date_effet":["2006-04-01",null],"pension.echeance":["2013-07-01","2014-03-01"]},
+"exception_de":null,
+"id":"code_de_2013",
+"parametres":{"par_echeance":[["2013-07-01",null,5.0]]},
+"texte":"loi du pays n° 2013-1 du 30 mai 2013 relative au code des pensions de retraites des fonctionnaires relevant des fonctions publiques de Nouvelle-Calédonie (JONC n° 8913 du 31 mai 2013, p. 4362)"
+},
+{
+"bornes":{"liquidation.date_effet":["2006-04-01",null],"pension.echeance":["2014-03-01","2023-10-01"]},
+"exception_de":null,
+"id":"reforme_de_2014",
+"parametres":{"par_echeance":[["2014-03-01",null,5.0]]},
+"texte":"délibération n° 116 du 18 février 2014 portant modification du code des pensions de retraites (JONC n° 9007 du 27 février 2014, p. 2110)"
+},
+{
+"bornes":{"liquidation.date_effet":[null,"2006-04-01"],"pension.echeance":["2014-03-01","2023-10-01"]},
+"exception_de":null,
+"id":"reforme_de_2014_pensions_d_avant_2006",
+"parametres":{"par_echeance":[["2014-03-01","2015-03-01",1.6],["2015-03-01","2016-03-01",3.3],["2016-03-01",null,5.0]]},
+"texte":"loi du pays n° 2014-5 du 12 février 2014 portant modification du code des pensions de retraite des fonctionnaires (JONC du 25 février 2014, p. 2002)"
+},
+{
+"bornes":{"pension.echeance":["2023-10-01",null]},
+"exception_de":null,
+"id":"mesures_d_urgence_de_2023",
+"parametres":{"par_echeance":[["2023-10-01",null,6.0]]},
+"texte":"délibération n° 346 du 29 septembre 2023 portant mesures d'urgence en faveur de la caisse locale de retraites (JONC n° 10636 du 29 septembre 2023, p. 20320)"
+},
+{
+"bornes":{"pension.echeance":["2024-08-01","2026-01-01"]},
+"exception_de":"mesures_d_urgence_de_2023",
+"id":"mesures_exceptionnelles_de_2024",
+"parametres":{"par_echeance":[["2024-08-01","2026-01-01",9.0]]},
+"texte":"délibération n° 422 du 8 août 2024 portant mesures exceptionnelles en faveur de la caisse locale de retraites (JONC n° 10786 du 12 août 2024, p. 15135)"
+},
+{
+"bornes":{"pension.echeance":["2026-01-01","2028-01-01"]},
+"exception_de":"mesures_d_urgence_de_2023",
+"id":"minoration_de_2026_et_2027",
+"parametres":{"par_echeance":[["2026-01-01","2028-01-01",8.0]]},
+"texte":"délibération n° 534 du 23 décembre 2025 portant modification du taux de minoration des pensions de retraites (JONC n° 11020 du 31 décembre 2025, p. 28819)"
+}
+]
+},
 "cnavpl_montant_allocation":{
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"cnavpl_montant_allocation",
@@ -51059,7 +51128,7 @@ null
 "fermeture":null,
 "gestionnaires":["clr_nouvelle_caledonie"],
 "integre_dans":null,
-"manque":"Le décret n° 54-48 est lu dans sa rédaction de 1954 : 2 % par annuité, les services civils aux cinq sixièmes, 37,5 annuités au plus ; ses rédactions suivantes, jusqu'en 2003, et les délibérations de la réforme de 2003 ne sont pas lues : supposées. Le moteur ne porte pas encore la durée de services qui ouvre la pension d'ancienneté (30 ans, puis 30,5 en 2023 et six mois de plus par an jusqu'à 35), les réductions d'âge et les bonifications pour services calédoniens, le barème de minoration par l'âge (R. 232-6), approché par une décote au trimestre, l'indemnité de résidence de 73 %, le minimum vital, l'écrêtement au-delà de six minimums, la majoration au-delà de 40 ans ni la minoration de toutes les pensions servies (5 % à 9 %) : champs proposés en commentaire, ligne par ligne, et deux fiches de règles.",
+"manque":"Le décret n° 54-48 est lu dans sa rédaction de 1954 : 2 % par annuité, les services civils aux cinq sixièmes, 37,5 annuités au plus ; ses rédactions suivantes, jusqu'en 2003, et les délibérations de la réforme de 2003 ne sont pas lues : supposées. Le moteur ne porte pas encore la durée de services qui ouvre la pension d'ancienneté (30 ans, puis 30,5 en 2023 et six mois de plus par an jusqu'à 35), les réductions d'âge et les bonifications pour services calédoniens, le barème de minoration par l'âge (R. 232-6), approché par une décote au trimestre, l'indemnité de résidence de 73 %, le minimum vital, l'écrêtement au-delà de six minimums ni la majoration au-delà de 40 ans : champs proposés en commentaire, ligne par ligne. La minoration de toutes les pensions servies (8 % en 2026 et 2027) est au calcul, sans le minimum qui l'arrête.",
 "nom":"Régime de retraite des fonctionnaires de Nouvelle-Calédonie (CLR)",
 "population":"Les fonctionnaires de la Nouvelle-Calédonie, de ses provinces et de ses communes : ils ont leur propre caisse, à la place de la CNRACL.",
 "raison_hors_champ":"",

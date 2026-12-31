@@ -183,11 +183,15 @@ de liquidation a été lu à la source et décrit, sans que rien n'en soit calcu
 * **Des régimes calculés, mais approchés.** Outre-mer, la caisse de
   Saint-Pierre-et-Miquelon, la CAFAT, la CPS de Polynésie, Wallis-et-Futuna et
   les fonctionnaires calédoniens ont des règles que la fiche de régime ne
-  porte pas : salaire de référence, abattements, anticipation, minimum. Le
-  rendement de la CAFAT est celui que la caisse fixe chaque année, servi à
-  l'année du départ aux cotisations revalorisées sur les prix, quand la caisse
-  achète les points de chaque année à sa valeur de référence ; avant 2001,
-  rien ne le publie. Le taux de Wallis-et-Futuna est celui de la retraite
+  porte pas : salaire de référence, abattements, anticipation, minimum. Ce que
+  la caisse des fonctionnaires calédoniens retient de toutes ses pensions est
+  retiré au départ, puis au taux de chaque année, sans le minimum que cette
+  retenue ne peut entamer (fiche
+  `clr_nouvelle_caledonie_minoration_des_pensions`). Le rendement de la CAFAT
+  est celui que la caisse fixe chaque année, servi à l'année du départ aux
+  cotisations revalorisées sur les prix, quand la caisse achète les points de
+  chaque année à sa valeur de référence ; avant 2001, rien ne le publie. Le
+  taux de Wallis-et-Futuna est celui de la retraite
   seule, sans les prestations familiales que la caisse compte dans ses
   cotisations ; avant 2009, la caisse locale garde le barème de 2009. À
   Mayotte, les trimestres que la loi attribue pour 1987 à 2002 vont d'office à

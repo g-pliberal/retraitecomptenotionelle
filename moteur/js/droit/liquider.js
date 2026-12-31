@@ -29,8 +29,8 @@ import * as categories from "./categories.js";
 import {
   FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC, REVERSIONS_DES_INDEPENDANTS,
   REVERSIONS_DES_MEDECINS,
-  aLAnneeDEffet, ageLegalDeLAssure, dateDEffet, derniereAnnee, moisRevolusAu, periodeDeLiquidation,
-  plafonneeAvantUnAge, porteLesParentsAuFoyer,
+  aLAnneeDEffet, ageLegalDeLAssure, dateDEffet, derniereAnnee, minorationServie, moisRevolusAu,
+  periodeDeLiquidation, plafonneeAvantUnAge, porteLesParentsAuFoyer,
 } from "./commun.js";
 import {
   FICHE_DE_LA_CONDUITE, FICHE_DU_DECOMPTE, JOURS_PAR_TRIMESTRE, arrondirLesServices, joursDeLaLigne,
@@ -2042,6 +2042,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
   if (avecLeTalon && navigants.length) {
     bonifierPourEnfants(moteur, carriere, anneeLiquidation, pensions, navigants);
   }
+  retenirLaMinorationServie(moteur, carriere, pensions);
 
   return new Pensions({
     personne: carriere.personne,
@@ -2217,6 +2218,24 @@ function bonifierPourEnfants(moteur, carriere, anneeLiquidation, pensions, navig
       : ` (0,12 % du plafond mensuel par annuité, ${sansZerosInutiles(Math.min(
         premiere.trimestres / 4, Number(regle.annuites_maximum)), 2)} annuités, ${article})`)
     + ` : + ${formatFixe(bonification, 2, true)} €`;
+}
+
+/**
+ * Retient de chaque pension la minoration que sa caisse fait supporter à toutes celles
+ * qu'elle sert (`minorationServie`) : au départ, au taux de la première échéance ; « faire
+ * vivre » mène ensuite la pension au taux de chacune. Le taux de liquidation n'en change
+ * pas : la caisse calcule la pension, puis la minore.
+ */
+function retenirLaMinorationServie(moteur, carriere, pensions) {
+  const effet = dateDEffet(carriere);
+  for (const pension of pensions) {
+    const taux = effet === null ? 0.0 : minorationServie(moteur, pension.regime, effet, effet);
+    if (taux > 0) {
+      pension.montant *= 1.0 - taux;
+      pension.detail += `, moins ${sansZerosInutiles(taux * 100, 1)}% que la caisse retient `
+        + "de toutes ses pensions";
+    }
+  }
 }
 
 /**

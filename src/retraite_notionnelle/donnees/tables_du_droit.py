@@ -903,7 +903,9 @@ class FichesDatees:
     et la durée d'assurance des gérants de débits de tabac, que
     ``coordonner.retablir`` lit à la même date (``ravgdt_duree_d_assurance``),
     et ce que la coordination fait des années d'un régime spécial qui ne pensionne pas son agent,
-    que ``coordonner.retablir`` et ``liquider.pensionDeCoordination`` lisent à la même date.
+    que ``coordonner.retablir`` et ``liquider.pensionDeCoordination`` lisent à la même date,
+    et la minoration que la caisse de Nouvelle-Calédonie retient sur ses pensions servies, que
+    ``commun.minorationServie`` lit à l'échéance et à la date d'effet.
     """
 
     NOMS = ("salaire_annuel_moyen", "sam_indemnites_de_maternite", "sam_annees_d_avant_1947",
@@ -990,7 +992,8 @@ class FichesDatees:
             "enfants_chemins_fer_secondaires", "revalorisation_chemins_fer_secondaires",
             "ravgdt_allocation_viagere", "ravgdt_age_et_reduction",
             "carcdsf_minoration_age_seul", "abattement_nrco", "ravgdt_rente_ou_capital",
-            "organic_conjoints_prestations", "taux_complementaires_des_maitres_du_prive")
+            "organic_conjoints_prestations", "taux_complementaires_des_maitres_du_prive",
+            "clr_nouvelle_caledonie_minoration_des_pensions")
 
     def __init__(self, racine: Path) -> None:
         self._fiches: dict[str, dict] = {}
@@ -1044,6 +1047,11 @@ class FichesDatees:
                     for version in self._fiches[nom]["versions"]:
                         version["parametres"]["par_annee_d_effet"] = (
                             tables_de_version.par_parametre(fiche, version["id"], racine))
+                if nom == "clr_nouvelle_caledonie_minoration_des_pensions":
+                    # Le taux de chaque échéance, en pour cent.
+                    for version in self._fiches[nom]["versions"]:
+                        version["parametres"]["par_echeance"] = (
+                            tables_de_version.par_echeance(fiche, version["id"], racine))
 
     def fiches(self) -> dict[str, dict]:
         """Les fiches préparées : ce que le paquet du site porte."""

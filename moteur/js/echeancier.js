@@ -44,7 +44,7 @@ import {
 import * as laSeconde from "./droit/seconde.js";
 import { Entree, Journal } from "./journal.js";
 import {
-  aujourdHui, faireVivre, foyerALEcheance, majorationsForfaitaires,
+  aujourdHui, coefficientServi, faireVivre, foyerALEcheance, majorationsForfaitaires,
 } from "./revalorisation.js";
 import {
   etatDuDepart, progressiveServie, resultatActuel, resultatDesDeparts,
@@ -560,9 +560,9 @@ export class Echeancier {
       // article 17), non celle de 1987 —, et la bonification des navigants au
       // plafond de l'échéance.
       (r) => [r.regime, (r.conjoint_au_depart
-        ? (r.au_depart - r.conjoint_au_depart) * r.coefficient
-        : r.au_depart * r.coefficient) + (r.a_nouveau ?? 0.0) + (r.bonification ?? 0.0)
-        - (desConjoints.get(r.regime) ?? 0.0) * r.coefficient,
+        ? (r.au_depart - r.conjoint_au_depart) * coefficientServi(r)
+        : r.au_depart * coefficientServi(r)) + (r.a_nouveau ?? 0.0) + (r.bonification ?? 0.0)
+        - (desConjoints.get(r.regime) ?? 0.0) * coefficientServi(r),
       r.fiabilite]);
     // Une pension qu'un régime ne sert pas encore au décès est celle que le
     // défunt « eût obtenue » : la réversion la lit, au montant du départ
@@ -582,7 +582,7 @@ export class Echeancier {
       const resultat = {};
       for (const r of vivante.regimes) {
         if (parts.get(r.regime) && auDepart.get(r.regime)) {
-          resultat[r.regime] = parts.get(r.regime) * r.au_depart * r.coefficient
+          resultat[r.regime] = parts.get(r.regime) * r.au_depart * coefficientServi(r)
             / auDepart.get(r.regime);
         }
       }
@@ -804,6 +804,11 @@ export class Echeancier {
     for (const regime of vivante.regimes) {
       const origine = `pension_${regime.regime}`;
       let detail = `× ${regime.coefficient.toFixed(6)}, règle ${regime.regle}`;
+      if (regime.minoration > 0) {
+        const pourCent = (taux) => `${Number((taux * 100).toFixed(1))}%`;
+        detail += `, minoration de ${pourCent(regime.minoration_au_depart)} au départ et de `
+          + `${pourCent(regime.minoration)} à l'échéance`;
+      }
       if ((regime.plancher_non_majore ?? 0.0) > 0) {
         detail += ", plancher sans les majorations forfaitaires de 1972 à 1982 "
           + `(− ${formatFixe(regime.plancher_non_majore, 2, true)} €)`;

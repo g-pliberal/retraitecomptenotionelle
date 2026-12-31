@@ -603,7 +603,8 @@ approximations:
     reçoit une pension d'ancienneté au lieu d'une proportionnelle différée.
   effet: >-
     mesuré le 24 novembre 2026 (sonde du modèle et cas chiffrés du dépôt, au salaire de
-    référence de la sonde, avant l'indemnité de résidence) : sans les bonifications du
+    référence de la sonde, avant l'indemnité de résidence et la minoration de toutes les
+    pensions, que le moteur retire depuis le 31 décembre 2026) : sans les bonifications du
     tiers et du dixième, le moteur liquide 132 à 140 trimestres où la loi compte 40
     annuités, et la pension perd 12,5 à 17,5 % : partie à 55 ans en 2018 après 33 ans de
     services, 23 802 € au lieu de 28 851 € ; à 58 ans en 2026 après 34 ans, 25 938 € au

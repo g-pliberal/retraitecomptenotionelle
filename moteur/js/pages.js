@@ -50,7 +50,9 @@ import {
   MARINS_2004, MARINS_2027, PRIORITE as PRIORITE_DU_CUMUL, compteAuPlafondDuSalarie,
   groupeDeLaPension,
 } from "./droit/cumul.js";
-import { partsDeLaMajoration, periodeDeLiquidation } from "./droit/commun.js";
+import {
+  dateDEffet, minorationSuivante, partsDeLaMajoration, periodeDeLiquidation,
+} from "./droit/commun.js";
 import { supposeAuxAteliers } from "./droit/compter.js";
 import { coordonner, pensionDuMilitaireDevenuCivil } from "./droit/coordonner.js";
 import { premiereOuverture } from "./droit/departs.js";
@@ -85,7 +87,7 @@ import { echapper, formatFixe, formatG } from "./format.js";
 import * as g from "./gabarit.js";
 import { Fiabilite, nomFiabilite } from "./serie.js";
 import {
-  REGLE_FONCTION_PUBLIQUE, REGLE_GENERALE, REGLE_POINT, REGLE_REGIME_SPECIAL,
+  REGLE_FONCTION_PUBLIQUE, REGLE_GENERALE, REGLE_POINT, REGLE_REGIME_SPECIAL, coefficientServi,
 } from "./revalorisation.js";
 import { Incidence, salaireBrutDepuisNet, salaireNetDepuisBrut } from "./remuneration.js";
 import { Simulateur, niveauPourPension } from "./simulateur.js";
@@ -6673,7 +6675,7 @@ function etagesActuels(comparaison, catalogue, regimesMaladie = new Set(),
   const servi = comparaison.aujourd_hui === null ? null : comparaison.aujourd_hui.actuel;
   const isoler = comparaison.parametres.isoler_capitalisation;
   const coefficients = new Map(
-    servi === null ? [] : servi.regimes.map((r) => [r.regime, r.coefficient]));
+    servi === null ? [] : servi.regimes.map((r) => [r.regime, coefficientServi(r)]));
   const etages = new Map();
   const assiettes = new Map();
   const generales = new Map();
@@ -8066,6 +8068,24 @@ function departDesPensionsServies(comparaison, catalogue) {
   return { total: actuel.pension_annuelle - differe, majoration, aVenir: true };
 }
 
+/** La part que la caisse retient de ses pensions, en clair : « 8 % », « 1,6 % », « rien ». */
+function partRetenue(part) {
+  return part > 0
+    ? g.pourcentage(part, false, Math.round(part * 1000) % 10 === 0 ? 0 : 1) : "rien";
+}
+
+/**
+ * Le prochain taux, déjà voté, de ce que la caisse retient d'une pension prenant effet à
+ * `effet`, après l'échéance `depuis` : « 6 % dès janvier 2028 ». Vide sans changement.
+ */
+function retenueDejaVotee(contexte, regime, depuis, effet) {
+  const suivante = minorationSuivante(
+    contexte.simulateur().scenarioActuel, regime, depuis, effet);
+  if (suivante === null) return "";
+  const [annee, mois] = suivante[0].split("-").map(Number);
+  return `${partRetenue(suivante[1])} dès ${new DateMois(annee, mois)}`;
+}
+
 /**
  * De la pension du départ à celle d'aujourd'hui, régime par régime.
  *
@@ -8136,7 +8156,19 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
     return { change, nom: `pension majorée de référence, ${refaite} ${surLEnsemble}`,
       hors: `la pension majorée de référence ${refaite} depuis` };
   };
+  // Ce que la caisse retient de toutes ses pensions suit sa délibération, non la
+  // revalorisation (`minoration`, `revalorisation.js`) : la règle en dit les taux.
+  const retenue = ({ regime, minoration, minoration_au_depart: auDepart }) => {
+    const avant = auDepart > 0 ? `, au lieu de ${partRetenue(auDepart)} à votre départ`
+      : ", et rien à votre départ";
+    const ensuite = retenueDejaVotee(contexte, regime, `${courante}-12-31`, dateDEffet(carriere));
+    return `la caisse retient ${partRetenue(minoration)} de toutes ses pensions`
+      + `${auDepart === minoration ? "" : avant}${ensuite && ` ; ${ensuite}`}`;
+  };
   const regleSuivie = (regime) => {
+    if (regime.minoration > 0) {
+      return `${regleEnClair(regime)} <span class="discret">(${retenue(regime)})</span>`;
+    }
     const agricole = garantieAgricole(regime);
     if (agricole !== null) {
       return `${regleEnClair(regime)} <span class="discret">(${agricole.change < 0 ? "moins" : "plus"} `
@@ -8208,6 +8240,11 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
   const agricoles = actuel.regimes.map(garantieAgricole).filter((garantie) => garantie !== null);
   const revision = actuel.regimes.reduce((somme, r) => somme
     + (r.regime === "msa_rco" ? 0.0 : r.revision ?? 0.0), 0.0);
+  // Ce que la caisse retient de plus, ou de moins, qu'au départ. Ce n'est pas une
+  // revalorisation, mais la pension touchée le porte : l'écart avec les prix se donne avec et
+  // sans.
+  const retenuDepuis = actuel.regimes.reduce((somme, r) => somme
+    + (r.hors_repartition ? 0.0 : r.au_depart * (r.coefficient - coefficientServi(r))), 0.0);
   const menee = agricoles.reduce((reste, garantie) => reste - garantie.change,
     total - actuel.minimum_vieillesse - commencee + revision);
   const sans = [commencee > 0 ? "la majoration commencée depuis" : "",
@@ -8215,7 +8252,8 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
     ...agricoles.map((garantie) => garantie.hors)].filter(Boolean).join(" ni ");
   lignes.push(["<strong>Pension du système actuel</strong>",
     `<strong>${mois(totalDepart)}</strong>`,
-    totalDepart > 0 && sans === "" ? `×${g.nombre(total / totalDepart, 4)}` : "—",
+    totalDepart > 0 && sans === "" && retenuDepuis === 0.0
+      ? `×${g.nombre(total / totalDepart, 4)}` : "—",
     `<strong>${mois(total)}</strong>`, ""]);
   for (const regime of actuel.regimes) {
     if (regime.hors_repartition && regime.au_depart > 0) {
@@ -8247,6 +8285,9 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
       + "c'est ce que vous toucheriez si elle avait suivi l'inflation. "
       + `Celle que vous touchez${comparee ? `, ${comparee},` : ""} est de ${mois(menee)}, soit `
       + `<strong>${g.pourcentage(menee / parLesPrix - 1.0, true)}</strong>. `
+      + (retenuDepuis === 0.0 ? "" : `Sans ${retenuDepuis > 0 ? "la hausse" : "la baisse"} de ce `
+        + "que la caisse retient, ce serait "
+        + `${g.pourcentage((menee + retenuDepuis) / parLesPrix - 1.0, true)}. `)
       + "Aucune revalorisation n'est une indexation sur les prix au jour "
       + "près, et certaines années n'en ont connu aucune.</p>";
   }
@@ -10413,6 +10454,14 @@ function detail(contexte, comparaison) {
       + `ramène au pouvoir d'achat de ${anneeReference}.`
     : "Le départ tombant sur l'année de référence, c'est aussi l'unité des "
       + "quatre montants affichés plus haut.";
+  // D'un départ à venir, le calcul dit aussi le prochain taux déjà voté de ce que la caisse
+  // retient ; un départ passé le lit dans sa pension d'aujourd'hui.
+  const calcul = (pension) => {
+    const effet = pension.date_effet ?? dateDEffet(comparaison.carriere);
+    const suite = Number(effet.slice(0, 4)) < comparaison.parametres.annee_courante ? ""
+      : retenueDejaVotee(contexte, pension.regime, effet, effet);
+    return `${g.franciser(echapper(pension.detail))}${suite && `, ${suite}`}`;
+  };
   // Les régimes PROVISIONNÉS sont sortis du tableau principal : leur rente ne
   // fait pas partie du total, et une ligne posée au-dessus d'un total qui
   // l'ignore fait un tableau qui ne s'additionne pas — 33 176,69 + 667,12
@@ -10421,7 +10470,7 @@ function detail(contexte, comparaison) {
   const ligne = (pension) => [
     fiches.lie(pension.regime),
     g.eurosCentimes(pension.montant),
-    g.franciser(echapper(pension.detail)),
+    calcul(pension),
   ];
   const repartis = pensions.filter((p) => !catalogue.obtenir(p.regime).hors_repartition);
   const provisionnes = pensions.filter((p) => catalogue.obtenir(p.regime).hors_repartition);
@@ -10442,7 +10491,7 @@ function detail(contexte, comparaison) {
     const parts = codes.map((code) => {
       const pension = pensionDe.get(code);
       return `<li>${fiches.nom(code)} : ${g.eurosCentimes(pension.montant)} — `
-        + `${g.franciser(echapper(pension.detail))}</li>`;
+        + `${calcul(pension)}</li>`;
     });
     return [fiches.lie(chef, codes), g.eurosCentimes(somme(codes)),
       `<details class="anciens">${g.sommaire(`Le calcul de ses ${codes.length} parts`)}`

@@ -30,7 +30,7 @@ import { avecLaPensionMilitaire } from "./pension-militaire.js";
 import * as lesTemporaires from "./droit/temporaire.js";
 import { BaremePrelevements, remunerationDeLaCarriere } from "./remuneration.js";
 import {
-  RevalorisationServie, RevalorisationsPensions, pensionAujourdhui,
+  RevalorisationServie, RevalorisationsPensions, minorationsServies, pensionAujourdhui,
 } from "./revalorisation.js";
 import {
   DonneeInsuffisante, Fiabilite, fiabiliteDepuisTexte, nomFiabilite,
@@ -435,6 +435,7 @@ function resumeAujourdhui(aujourdhui) {
         regime: r.regime,
         au_depart: r.au_depart,
         coefficient: r.coefficient,
+        ...minorationsServies(r),
         aujourd_hui: r.aujourd_hui,
         majoration_exceptionnelle: r.majoration ?? 0.0,
         relevement_des_exploitants: r.relevement ?? 0.0,

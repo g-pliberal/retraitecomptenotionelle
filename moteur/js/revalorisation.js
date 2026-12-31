@@ -24,8 +24,9 @@ import {
   majorationRetraiteProportionnelle, pensionMajoree,
 } from "./droit/completer.js";
 import {
-  MAJORATION_ENFANTS, derniereAnnee, majorationDuConjoint, partsCommencees,
-  partsDeLaMajoration, partsDesEnfantsDuDepart, partsReunies,
+  MAJORATION_ENFANTS, dateDEffet, derniereAnnee, majorationDuConjoint, minorationServie,
+  minoreSesPensions, partsCommencees, partsDeLaMajoration, partsDesEnfantsDuDepart, partsReunies,
+  passageDeMinoration,
 } from "./droit/commun.js";
 import * as liquider from "./droit/liquider.js";
 import { pensionsALEcretement, pensionsEtrangeresServies } from "./droit/etranger.js";
@@ -349,8 +350,29 @@ export class PensionServie {
     });
   }
 
-  /** Coefficient nominal d'une pension de régime, de `depart` à `jusqua`. */
+  /**
+   * Coefficient nominal d'une pension de régime, de `depart` à `jusqua` : sa revalorisation,
+   * et ce que change le taux que sa caisse en retient (`minorations`).
+   */
   coefficient(pension, anneeLiquidation, depart, jusqua, mensuel2019) {
+    const [coefficient, regle, fiabilite] = this.revalorisation(
+      pension, anneeLiquidation, depart, jusqua, mensuel2019);
+    return [coefficient * passageDeMinoration(...this.minorations(pension, depart, jusqua)),
+      regle, fiabilite];
+  }
+
+  /**
+   * Les parts que la caisse retient de la pension (`minorationServie`), au `depart` et à
+   * l'échéance `jusqua` ; jamais à une échéance d'avant sa date d'effet.
+   */
+  minorations(pension, depart, jusqua) {
+    const effet = pension.date_effet ?? depart;
+    return [depart, jusqua].map((echeance) => minorationServie(
+      this.actuel, pension.regime, plusGrande(echeance, effet), effet));
+  }
+
+  /** La seule revalorisation d'une pension de régime, de `depart` à `jusqua`. */
+  revalorisation(pension, anneeLiquidation, depart, jusqua, mensuel2019) {
     const code = pension.regime;
     const regime = this.catalogue.obtenir(code);
     if (pension.points_de_la_grille) {
@@ -613,12 +635,27 @@ export function menerAuMois(moteur, pensions, depart, jusqua) {
 }
 
 /**
+ * Ce qui mène la pension d'un régime servi de son départ à l'échéance : sa revalorisation,
+ * et le passage du taux que sa caisse en retenait à celui qu'elle en retient. Voir
+ * `RegimeServi.coefficient_servi` du Python.
+ */
+export function coefficientServi(r) {
+  return r.coefficient * passageDeMinoration(r.minoration_au_depart ?? 0.0, r.minoration ?? 0.0);
+}
+
+/** Les parts que la caisse retient de la pension servie `r`, quand elle en retient une. */
+export function minorationsServies(r) {
+  return r.minoration_au_depart || r.minoration
+    ? { minoration_au_depart: r.minoration_au_depart, minoration: r.minoration } : {};
+}
+
+/**
  * Ce qu'une pension de régime sert à l'échéance : son montant du départ mené
  * par son coefficient, et ce que les révisions y retirent ou y ajoutent. Voir
  * `RegimeServi.aujourd_hui` du Python.
  */
 export function servieALEcheance(r) {
-  return (r.au_depart - (r.conjoint_au_depart ?? 0.0)) * r.coefficient - (r.revision ?? 0.0)
+  return (r.au_depart - (r.conjoint_au_depart ?? 0.0)) * coefficientServi(r) - (r.revision ?? 0.0)
     - (r.plancher_non_majore ?? 0.0) + (r.maximum_du_jour ?? 0.0)
     + (r.majoration ?? 0.0) + (r.relevement ?? 0.0) + (r.plans ?? 0.0) + (r.pmr ?? 0.0)
     + (r.a_nouveau ?? 0.0) + (r.bonification ?? 0.0) + (r.conjoint ?? 0.0);
@@ -767,7 +804,9 @@ export class Revalorisee {
       personne: this.personne,
       date: dateIso(this.annee, 12, 31),
       regimes: this.regimes.map((r) => ({
-        regime: r.regime, coefficient: r.coefficient, regle: r.regle,
+        regime: r.regime, coefficient: r.coefficient,
+        ...minorationsServies(r),
+        regle: r.regle,
         fiabilite: nomFiabilite(r.fiabilite), revision: r.revision ?? 0.0,
         majoration_exceptionnelle: r.majoration ?? 0.0,
         relevement_des_exploitants: r.relevement ?? 0.0,
@@ -944,12 +983,15 @@ export function faireVivre(simulateur, carriere, resultat, annee = null,
   const coefficients = [];
   let fiabilite = Fiabilite.CERTIFIEE;
   for (const [pension, a, debut, montant] of datees) {
-    const [mene, regle, fiabiliteRegime] = servie.coefficient(
+    const [mene, regle, fiabiliteRegime] = servie.revalorisation(
       pension, a, debut, fin, mensuel2019,
     );
     // Le jour de son effet, la pension est celle du départ : la revalorisation
     // d'un 1er janvier ne s'y ajoute pas encore, comme pour `menerAuMois`.
-    const coefficient = debut === fin ? 1.0 : mene;
+    const revalorisee = debut === fin ? 1.0 : mene;
+    // Le taux que la caisse retient de ses pensions se dit à part ; la pension suit les deux.
+    const [minorationAuDepart, minoration] = servie.minorations(pension, debut, fin);
+    const coefficient = revalorisee * passageDeMinoration(minorationAuDepart, minoration);
     const [nonMajore, auMaximum, servi] = auPlancher(pension, a, debut, montant, coefficient,
       fin);
     coefficients.push(servi);
@@ -961,7 +1003,9 @@ export function faireVivre(simulateur, carriere, resultat, annee = null,
     const regime = {
       regime: pension.regime,
       au_depart: montant,
-      coefficient,
+      coefficient: revalorisee,
+      minoration_au_depart: minorationAuDepart,
+      minoration,
       regle,
       fiabilite: fiabiliteRegime,
       hors_repartition: horsRepartition(pension),
@@ -1025,6 +1069,37 @@ export function faireVivre(simulateur, carriere, resultat, annee = null,
     relevement,
     exploitant,
   });
+}
+
+/**
+ * Ce qu'ajoute à la pension servie une année, en euros de cette année, le passage du taux que
+ * la caisse en retient à la fin de `depuis` — ou, sans elle, au départ — à celui de cette
+ * année-là (`minorationServie`) : une pension menée par les prix seuls garde celui de son
+ * ancre, quand la délibération a déjà fixé les suivants. Zéro pour les autres régimes.
+ */
+export function effetDesMinorations(simulateur, carriere, resultat, depuis = null) {
+  const minorees = resultat.pensions_par_regime.filter((p) => minoreSesPensions(p.regime));
+  if (minorees.length === 0) {
+    return () => 0.0;
+  }
+  const courante = simulateur.parametres.annee_courante;
+  const depart = dateDEffet(carriere);
+  const servie = new PensionServie(simulateur);
+  const reste = (pension, annee) => 1.0 - servie.minorations(
+    pension, depart, annee === null ? depart : dateIso(annee, 12, 31))[1];
+  // Chaque pension sans la minoration : celle du départ, ou, servie, celle de l'année
+  // qui l'ancre.
+  const ancre = Math.max(carriere.anneeLiquidation, Math.min(depuis ?? courante, courante));
+  const vivantes = depuis === null ? [] : faireVivre(simulateur, carriere, resultat, ancre).regimes;
+  const entieres = minorees.map((pension) => {
+    const vivante = vivantes.find((r) => r.regime === pension.regime);
+    return vivante === undefined
+      ? [pension, depuis === null ? pension.montant / reste(pension, null) : 0.0]
+      : [pension, vivante.aujourd_hui / (1.0 - vivante.minoration)];
+  });
+  return (annee) => entieres.reduce((somme, [pension, entiere]) => somme
+    + entiere * (reste(pension, annee) - reste(pension, depuis)), 0.0)
+    * simulateur.macro.coefficientPrix(ancre, annee);
 }
 
 /**
@@ -1515,7 +1590,8 @@ export function pensionAujourdhui(simulateur, comparaison, actuelServi = null) {
       const reel = parametres.revalorisation_stock === RevalorisationStock.REINDEXE
         ? revalorisation.coefficient(bascule, annee)
         : 1.0;
-      notionnels[cle] = jusquBascule * macro.coefficientPrix(bascule, annee) * reel;
+      notionnels[cle] = (jusquBascule * macro.coefficientPrix(bascule, annee)
+        + effetDesMinorations(simulateur, carriere, comparaison.actuel, bascule)(annee)) * reel;
       coefficients[cle] = pension > 0 ? notionnels[cle] / pension / versAujourdhui : 1.0;
       continue;
     }

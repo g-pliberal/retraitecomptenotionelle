@@ -223,7 +223,7 @@ import {
   ParametresImpot, taxeComplementaireDesRevenus,
 } from "./impot-revenu.js";
 import { agesDeLEstimation } from "./pilote.js";
-import { faireVivre, RevalorisationServie } from "./revalorisation.js";
+import { effetDesMinorations, faireVivre, RevalorisationServie } from "./revalorisation.js";
 import { pensionEtrangereAnnuelle, pensionsEtrangeresServies } from "./droit/etranger.js";
 import { exp, log, pow } from "./libm.js";
 
@@ -984,7 +984,8 @@ function effetDesEnfants(simulateur, carriere, resultat, depuis = null) {
  * Pour le cas type n° 2 du COR, ces conventions, cette valeur de service et le
  * taux moyen des entreprises, abaissent le rendement de 0,02 à 0,05 point
  * (note du 10 octobre 2026). La majoration d'un enfant qui n'a pas encore l'âge de
- * compter commence l'année où il l'a (`effetDesEnfants`).
+ * compter commence l'année où il l'a (`effetDesEnfants`), et le taux qu'une caisse retient de
+ * ses pensions suit celui de chaque année, quand il est déjà fixé (`effetDesMinorations`).
  */
 export function niveauxActuels(simulateur, comparaison, revalorisation, derniere) {
   const carriere = comparaison.carriere;
@@ -1002,9 +1003,12 @@ export function niveauxActuels(simulateur, comparaison, revalorisation, derniere
   const depart = vivante === null ? auDepart(simulateur, resultat) : niveaux.get(ancre);
   const parts = partsConvenues(simulateur, resultat, revalorisation);
   const enfants = effetDesEnfants(simulateur, carriere, resultat, vivante === null ? null : ancre);
+  const minorations = effetDesMinorations(simulateur, carriere, resultat,
+    vivante === null ? null : ancre);
   for (let annee = vivante === null ? ancre : ancre + 1; annee <= derniere; annee += 1) {
     niveaux.set(annee, depart * macro.coefficientPrix(ancre, annee)
-      * coefficientActuel(parts, revalorisation, ancre, annee) + enfants(annee));
+      * coefficientActuel(parts, revalorisation, ancre, annee) + enfants(annee)
+      + minorations(annee));
   }
   return niveaux;
 }
@@ -1044,11 +1048,15 @@ export function niveauxNotionnels(simulateur, comparaison, scenario, revalorisat
     const niveaux = new Map([...actuels].filter(([annee]) => annee <= bascule));
     const base = actuels.get(bascule);
     const reindexe = parametres.revalorisation_stock === "reindexe";
-    // Il la garde avec la majoration des enfants qui ont l'âge de compter après elle.
+    // Il la garde avec la majoration des enfants qui ont l'âge de compter après elle, et le
+    // taux que sa caisse en retient chaque année.
     const enfants = effetDesEnfants(simulateur, comparaison.carriere, comparaison.actuel, bascule);
+    const minorations = effetDesMinorations(simulateur, comparaison.carriere, comparaison.actuel,
+      bascule);
     for (let annee = bascule + 1; annee <= derniere; annee += 1) {
       const reel = reindexe ? revalorisation.coefficient(bascule, annee) : 1.0;
-      niveaux.set(annee, (base * macro.coefficientPrix(bascule, annee) + enfants(annee)) * reel);
+      niveaux.set(annee, (base * macro.coefficientPrix(bascule, annee) + enfants(annee)
+        + minorations(annee)) * reel);
     }
     return niveaux;
   }

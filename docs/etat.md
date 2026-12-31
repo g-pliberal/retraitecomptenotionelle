@@ -14,7 +14,7 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 | régime partiel | 21 518 213 | 54 % |
 | sections libérales, couverture mêlée | 424 386 | 1 % |
 
-*Modélisé ne veut pas dire exact* : les 296 règles approchées de la carte touchent aussi des régimes modélisés (section 2).
+*Modélisé ne veut pas dire exact* : les 297 règles approchées de la carte touchent aussi des régimes modélisés (section 2).
 
 **La carte des règles** (`data/reference/regles/`) : 405 fiches, dont 2 relations. La veille en est une vue (`python scripts/veille_droit.py`).
 
@@ -22,13 +22,13 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 |---|---|
 | conformes | 39 |
 | transcrites | 30 |
-| approchées | 296 |
+| approchées | 297 |
 | pas encore modélisées | 35 |
-| manquantes | 3 |
+| manquantes | 2 |
 | à vérifier | 2 |
 
 - Confrontées à au moins un exemple officiel : **80 sur 405** (276 exemples : 266 reproduits, 10 en écart connu, section 2).
-- Citées dans le code par leur identifiant : **237 sur 405**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
+- Citées dans le code par leur identifiant : **238 sur 405**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
 - Désignées par les interrupteurs des fichiers de régime : **76 sur 405**, par 1 172 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
 - Mûres, sans rien qui manque à leur contrat : **309 sur 405**. Une fiche tirée d'un registre ne sait pas encore son domaine, ses régimes, son étape ni ses versions : ce qui lui manque est à faire (section 3).
 - Découpées en versions : **345 sur 405**, soit 1726 versions, dont 246 supposées ; le partage des versions se contrôle sur chacune.
@@ -36,20 +36,20 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 
 **La carte de justesse** (`src/retraite_notionnelle/noyau/justesse.py`, action 194). L'état de la carte des règles, ci-dessus, est un mot que la fiche déclare ; celui-ci se calcule depuis les preuves, et personne ne l'écrit. Une partie est une règle sur une période : une version de fiche, ou la fiche entière tant qu'elle n'est pas découpée. Elle est prouvée quand son texte est lu avec sa trace et qu'une grille indépendante — des valeurs attendues posées depuis le seul texte, sans lire le code, sur chaque seuil de la règle — est verte ; un exemple officiel, un autre moteur ou le simulateur d'une caisse en sont des témoins, qui ne prouvent pas seuls.
 
-**22 parties prouvées sur 1786**, dont 10 avec témoin et 12 au texte seul. 30 fausses (section 2), 1186 approchées, 428 non vérifiées, 120 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
+**22 parties prouvées sur 1786**, dont 10 avec témoin et 12 au texte seul. 21 fausses (section 2), 1193 approchées, 430 non vérifiées, 120 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
 
 | Famille de régimes | Parties | Prouvées | Fausses | Approchées | Non vérifiées | Hors champ | Texte tracé | Témoignées par un exemple officiel |
 |---|---|---|---|---|---|---|---|---|
 | salariés du privé, régimes de base | 460 | 22 | 6 | 256 | 97 | 79 | 337 | 50 |
 | salariés du privé, complémentaires | 229 | 13 | 1 | 156 | 54 | 5 | 149 | 25 |
-| fonction publique | 346 | 13 | 17 | 206 | 92 | 18 | 255 | 37 |
+| fonction publique | 346 | 13 | 8 | 213 | 94 | 18 | 255 | 37 |
 | artisans, commerçants et autres non-salariés | 275 | 20 | 4 | 172 | 59 | 20 | 196 | 46 |
 | régimes agricoles | 296 | 22 | 6 | 187 | 68 | 13 | 211 | 49 |
 | libéraux et avocats | 405 | 13 | 0 | 287 | 82 | 23 | 284 | 35 |
 | régimes spéciaux | 678 | 22 | 3 | 457 | 180 | 16 | 543 | 49 |
 | retraite additionnelle, en capitalisation | 40 | 5 | 3 | 11 | 10 | 11 | 33 | 13 |
 | sans famille | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| toute la carte | 1786 | 22 | 30 | 1186 | 428 | 120 | 1348 | 112 |
+| toute la carte | 1786 | 22 | 21 | 1193 | 430 | 120 | 1348 | 112 |
 
 Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1786 parties, 246 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 57 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
 
@@ -243,7 +243,6 @@ Et 48 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | Règle | État | Qui est touché |
 |---|---|---|
 | `bonifications_campagne_services_aeriens` | manquante | Le militaire liquidant de 2025 porte en moyenne 17,2 trimestres de ces bonifications, que le modèle omet : pour l'adjudant né en 1972 et ra… |
-| `clr_nouvelle_caledonie_minoration_des_pensions` | manquante | Toutes les pensions de la caisse, servies : 5 % de 2010 à septembre 2023, 6 % ensuite, 9 % d'août 2024 à décembre 2025, 8 % en 2026 et 2027… |
 | `minimum_pension_ieg` | manquante | Les petites pensions des IEG — une courte carrière dans la branche, une réversion — sous le plafond de ressources : le modèle ne les relève… |
 | `assurance_volontaire_continuee` | pas_encore_modelisee | Non portée par le modèle : l'assuré qui quitte l'assurance obligatoire et continue à cotiser n'a rien à son compte. |
 | `assurance_volontaire_indemnite_de_soins_aux_tuberculeux` | pas_encore_modelisee | Non saisissable : la saisie n'a pas de période d'indemnité de soins aux tuberculeux, et « tubercul » n'a aucune occurrence dans src/ ni dan… |
@@ -345,6 +344,7 @@ Et 48 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | `chomage_apres_un_regime_special` | approchee | Tout agent public qui déclare un chômage sous son statut. |
 | `chomage_retraite_complementaire` | approchee | Une année de solidarité vaut, depuis 2019, un tiers de points de moins sur la tranche 1 et les trois quarts de moins sur la tranche 2 qu'un… |
 | `cipav_seconde_tranche` | approchee | Un libéral de la Cipav au-delà de trois plafonds achetait trop peu de points depuis 2024 : la fiche coupait la seconde tranche à trois. |
+| `clr_nouvelle_caledonie_minoration_des_pensions` | approchee | Toutes les pensions que la caisse sert : 6 % de moins depuis octobre 2023, 9 % d'août 2024 à décembre 2025, 8 % en 2026 et 2027, puis de no… |
 | `clr_nouvelle_caledonie_pension_des_fonctionnaires` | approchee | Les fonctionnaires de Nouvelle-Calédonie : leur pension est simulée à l'âge de la date d'effet et à 2 % par annuité, sans condition de duré… |
 | `cnavpl_allocation_avant_2004` | approchee | Tout libéral parti de 60 à 64 ans avant 2004 : le modèle le disait non ouvert à la base, qu'il n'ouvrait qu'à 65 ans, et la lui servait pou… |
 | `cnavpl_majoration_duree_assurance` | approchee | La fiche les disait non portés, et le moteur ne cherchait la majoration de durée que dans les régimes en annuités : une libérale qui n'avai… |
@@ -579,9 +579,9 @@ Et 48 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | `versement_unique_rci` | approchee | L'artisane de 2020 qui a déclaré 4 000 € : 15,83 points, servis 19,33 € par an |
 | `wallis_et_futuna_pension_des_salaries` | approchee | Les salariés de Wallis-et-Futuna : leur pension est simulée à 60 ans au barème jusqu'à trente ans, et leur cotisation au taux de la retraite |
 
-**Un état peut-être périmé.** Pour 53 des 296 règles approchées, l'effet raconte à l'imparfait l'erreur qui a été corrigée, sans dire ce qui reste. Le tableau ne peut pas savoir si elles sont encore approchées : leur fiche le dira quand elle mûrira, l'écart actuel dans ses approximations, le récit dans son historique.
+**Un état peut-être périmé.** Pour 53 des 297 règles approchées, l'effet raconte à l'imparfait l'erreur qui a été corrigée, sans dire ce qui reste. Le tableau ne peut pas savoir si elles sont encore approchées : leur fiche le dira quand elle mûrira, l'écart actuel dans ses approximations, le récit dans son historique.
 
-**Des approximations non déclarées.** 18 des 296 fiches approchées ne déclarent encore ses approximations, chacune avec son effet ou « non mesuré » : l'effet n'en est dit qu'en mots.
+**Des approximations non déclarées.** 18 des 297 fiches approchées ne déclarent encore ses approximations, chacune avec son effet ou « non mesuré » : l'effet n'en est dit qu'en mots.
 
 **Les exemples officiels que le modèle ne reproduit pas**, entrés en écart connu, avec la règle qui le déclare :
 
@@ -603,7 +603,6 @@ Et 48 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 
 - `age_ouverture_sncf_ratp / reforme_de_2023` : en écart avec `crp_ratp_lettre_14_regis` ; aucune action nommée par une preuve.
 - `bonifications_campagne_services_aeriens / avant_le_code_de_1948`, `bonifications_campagne_services_aeriens / loi_du_20_septembre_1948`, `bonifications_campagne_services_aeriens / code_de_1964`, `bonifications_campagne_services_aeriens / loi_du_21_aout_2003`, `bonifications_campagne_services_aeriens / loi_du_9_novembre_2010`, `bonifications_campagne_services_aeriens / loi_du_14_avril_2023` : règle connue, absente du modèle ; aucune action nommée par une preuve.
-- `clr_nouvelle_caledonie_minoration_des_pensions / sans_minoration`, `clr_nouvelle_caledonie_minoration_des_pensions / deliberation_de_2006`, `clr_nouvelle_caledonie_minoration_des_pensions / pensions_concedees_avant_2006`, `clr_nouvelle_caledonie_minoration_des_pensions / code_de_2013`, `clr_nouvelle_caledonie_minoration_des_pensions / reforme_de_2014`, `clr_nouvelle_caledonie_minoration_des_pensions / reforme_de_2014_pensions_d_avant_2006`, `clr_nouvelle_caledonie_minoration_des_pensions / mesures_d_urgence_de_2023`, `clr_nouvelle_caledonie_minoration_des_pensions / mesures_exceptionnelles_de_2024`, `clr_nouvelle_caledonie_minoration_des_pensions / minoration_de_2026_et_2027` : règle connue, absente du modèle ; aucune action nommée par une preuve.
 - `clr_nouvelle_caledonie_pension_des_fonctionnaires / bareme_de_2018` : en écart avec `gnc_2018_minoration_depart_a_50_ans` ; aucune action nommée par une preuve.
 - `decote_avant_1983` : en écart avec `cnav_22_83_taux_acquis_117_trimestres` ; aucune action nommée par une preuve.
 - `minimum_pension_ieg / assiette_minimale_avant_2008`, `minimum_pension_ieg / minimum_2008` : règle connue, absente du modèle ; aucune action nommée par une preuve.

@@ -6,7 +6,10 @@
 # enfants suit les régimes qui la portent, chaque part au coefficient du sien.
 # Les petites pensions prises avant le 1er septembre 2023 reçoivent depuis la
 # majoration exceptionnelle de la loi n° 2023-270 (article 18, V), et les
-# exploitants au taux plein le relèvement de leur RCO (article 18, VI).
+# exploitants au taux plein le relèvement de leur RCO (article 18, VI). La
+# caisse de Nouvelle-Calédonie retient de toutes ses pensions servies une part
+# que chaque délibération fixe : la pension passe du taux de son départ à celui
+# de l'échéance.
 # Une revalorisation ne relance jamais la liquidation.
 #
 # L'échéancier l'applique à l'échéance qu'on lui demande, sur toutes les
@@ -36,6 +39,8 @@ objets:
     champs:
       regime: {porte: "le régime", type: identifiant, obligatoire: true}
       coefficient: {porte: "le coefficient nominal qui mène sa pension du départ à l'échéance", type: nombre, obligatoire: true}
+      minoration_au_depart: {porte: "la part que la caisse retenait de toutes ses pensions servies à la première échéance de celle-ci, que le montant du départ porte déjà et que le coefficient ne dit pas (code des pensions de retraite des fonctionnaires de Nouvelle-Calédonie, Lp. 232-5)", type: nombre, defaut: 0}
+      minoration: {porte: "la part qu'elle en retient à l'échéance", type: nombre, defaut: 0}
       regle: {porte: "la règle suivie, sous le nom que la page lui donne (point, regime_general, fonction_publique, regime_special, par_defaut)", type: texte, obligatoire: true}
       revision: {porte: "ce que la révision retire, en euros de l'échéance, quand les autres pensions ont varié après le départ : au minimum contributif (R. 173-8) ou, à la RCO, au complément différentiel (code rural, D. 732-166-5-2) ; négatif, ce qu'elle rend à celui-ci", type: nombre, defaut: 0}
       plancher_non_majore: {porte: "ce que les majorations forfaitaires de 1972 à 1982, que le coefficient porte, ne donnent pas au plancher auquel la pension est portée — le minimum des pensions, l'AVTS, la pension d'invalidité de l'ex-invalide —, retiré, en euros de l'échéance : elles relèvent « le montant de base, avant comparaison au minimum » (fiche majorations_forfaitaires_1972_1982)", type: nombre, defaut: 0}

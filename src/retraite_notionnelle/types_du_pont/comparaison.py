@@ -665,7 +665,8 @@ def _resume_aujourd_hui(aujourd_hui: PensionAujourdhui | None) -> dict | None:
             "pension_hors_repartition": actuel.pension_hors_repartition,
             "par_regime": [
                 {"regime": r.regime, "au_depart": r.au_depart,
-                 "coefficient": r.coefficient, "aujourd_hui": r.aujourd_hui,
+                 "coefficient": r.coefficient, **r.minorations_servies,
+                 "aujourd_hui": r.aujourd_hui,
                  "majoration_exceptionnelle": r.majoration,
                  "relevement_des_exploitants": r.relevement,
                  "regle": r.regle, "fiabilite": str(r.fiabilite)}

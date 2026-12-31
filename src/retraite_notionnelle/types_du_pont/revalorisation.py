@@ -77,10 +77,32 @@ class RegimeServi:
     #: départ (``PensionRegime.conjoint``). La réversion ne la lit pas.
     conjoint_au_depart: float = 0.0
     conjoint: float = 0.0
+    #: La part que la caisse retient de toutes ses pensions servies
+    #: (``minorationServie``, ``moteur/js/droit/commun.js``), au départ, où
+    #: ``au_depart`` la porte déjà, et à l'échéance ; ``coefficient`` ne la
+    #: dit pas.
+    minoration_au_depart: float = 0.0
+    minoration: float = 0.0
+
+    @property
+    def coefficient_servi(self) -> float:
+        """Ce qui mène la pension du départ à l'échéance : sa revalorisation, et
+        le passage du taux que la caisse en retenait à celui qu'elle en retient."""
+        if self.minoration == self.minoration_au_depart:
+            return self.coefficient
+        return self.coefficient * ((1.0 - self.minoration) / (1.0 - self.minoration_au_depart))
+
+    @property
+    def minorations_servies(self) -> dict:
+        """Les parts que la caisse retient, quand elle en retient une."""
+        if not self.minoration_au_depart and not self.minoration:
+            return {}
+        return {"minoration_au_depart": self.minoration_au_depart,
+                "minoration": self.minoration}
 
     @property
     def aujourd_hui(self) -> float:
-        return ((self.au_depart - self.conjoint_au_depart) * self.coefficient
+        return ((self.au_depart - self.conjoint_au_depart) * self.coefficient_servi
                 - self.revision - self.plancher_non_majore + self.maximum_du_jour
                 + self.majoration + self.relevement + self.plans + self.pmr
                 + self.a_nouveau + self.bonification + self.conjoint)
@@ -214,6 +236,7 @@ class Revalorisee:
                          "revision": r.revision,
                          "majoration_exceptionnelle": r.majoration,
                          "relevement_des_exploitants": r.relevement}
+                        | r.minorations_servies
                         | ({"plancher_non_majore": r.plancher_non_majore}
                            if r.plancher_non_majore else {})
                         | ({"maximum_du_jour": r.maximum_du_jour}

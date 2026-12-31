@@ -218,6 +218,62 @@ export function dateDEffet(carriere) {
 export const SANS_DATE_D_EFFET = "9999-12-01";
 
 /**
+ * Les caisses qui retiennent un pourcentage de toutes leurs pensions servies, et la fiche
+ * de son taux : en Nouvelle-Calédonie, « les pensionnés relevant du présent régime
+ * supportent sur le montant de leur pension [...] une minoration dont le taux est fixé par
+ * voie de délibération » (code des pensions de retraite des fonctionnaires de
+ * Nouvelle-Calédonie, Lp. 232-5).
+ */
+const FICHES_DE_LA_MINORATION_SERVIE = Object.freeze({
+  fonctionnaires_pacifique: "clr_nouvelle_caledonie_minoration_des_pensions",
+});
+
+/** La caisse de ce régime retient-elle une minoration sur ses pensions servies ? */
+export function minoreSesPensions(regime) {
+  return regime in FICHES_DE_LA_MINORATION_SERVIE;
+}
+
+/**
+ * La part, de 0 à 1, que la caisse retient à l'échéance `echeance` d'une pension prenant
+ * effet à `effet` (deux dates AAAA-MM-JJ) : le taux suit l'échéance, et la date d'effet ne
+ * décide que pour les pensions d'avant la première délibération. Zéro pour les autres
+ * régimes.
+ */
+export function minorationServie(moteur, regime, echeance, effet) {
+  if (!minoreSesPensions(regime)) {
+    return 0.0;
+  }
+  const version = moteur.fichesDatees.versionAuxDates(FICHES_DE_LA_MINORATION_SERVIE[regime], {
+    "pension.echeance": echeance, "liquidation.date_effet": effet,
+  });
+  const ligne = (version?.parametres.par_echeance ?? []).find(([du, au]) =>
+    (du === null || du <= echeance) && (au === null || echeance < au));
+  return ligne === undefined ? 0.0 : ligne[2] / 100.0;
+}
+
+/**
+ * Le premier changement déjà fixé, après l'échéance `echeance`, de ce que la caisse retient
+ * d'une pension prenant effet à `effet` : son jour, et la part qu'elle retiendra. `null` sans
+ * changement.
+ */
+export function minorationSuivante(moteur, regime, echeance, effet) {
+  const fiche = moteur.fichesDatees.fiches()[FICHES_DE_LA_MINORATION_SERVIE[regime]];
+  const taux = (jour) => minorationServie(moteur, regime, jour, effet);
+  const jour = (fiche?.versions ?? []).flatMap(({ parametres }) => parametres.par_echeance)
+    .flatMap(([du, au]) => [du, au]).filter((borne) => borne !== null && borne > echeance).sort()
+    .find((borne) => taux(borne) !== taux(echeance));
+  return jour === undefined ? null : [jour, taux(jour)];
+}
+
+/**
+ * Ce qui mène une pension minorée au taux `avant` à la même minorée au taux `apres` : un,
+ * exactement, quand le taux n'a pas changé.
+ */
+export function passageDeMinoration(avant, apres) {
+  return avant === apres ? 1.0 : (1.0 - apres) / (1.0 - avant);
+}
+
+/**
  * L'âge de l'assuré, en mois révolus, à ce jour (AAAA-MM-JJ) : le mois de
  * l'anniversaire compte dès son quantième, le vingt-huit au plus tard.
  */
