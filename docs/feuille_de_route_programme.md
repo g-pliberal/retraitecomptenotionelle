@@ -921,6 +921,25 @@ Le 31 décembre 2026, en revenant sur ses décisions :
      moyen est de − 0,30 point de PIB (note
      `186/2026-12-31-transition-des-pensions-en-cours.md`).
 
+154. **Une caisse garde ses cotisations et ses pensions tant qu'elle a de
+     l'argent, puis entre dans la retraite de base, qui est le compte** : « La
+     condition la plus grosse est qu'on ferme les régimes quand ils n'ont plus
+     d'argent. On coupe les rentrées d'argent de l'État. » ; « Pour les caisses
+     sans réserves, on coupe tout de suite. C'est uniquement la retraite de base
+     qui baisse en 5 ans. » ; « on passe au fur et à mesure tout le monde dans ce
+     système ». Les décisions 111 et 139 tombent : le salarié du privé verse
+     25,83 % jusqu'à l'entrée de l'Agirc-Arrco, 18 % ensuite (40, 48). Les 43 et
+     86 aussi : une complémentaire que l'État règle attend son tour, 2042 pour
+     les avocats, 2055 pour l'Ircantec. Pas encore au modèle (note
+     `186/2026-12-31-recettes-au-rythme-des-caisses.md`).
+155. **La TVA que l'État verse à l'Agirc-Arrco s'arrête en 2026** : « Tout de
+     suite, en 2026 ». Les décisions 47, 79 et 105 sont corrigées sur ce point ;
+     les allègements de cotisations, eux, ne bougent pas. Les réserves de
+     l'Agirc-Arrco s'épuisent en 2030, année de son entrée. Mesuré à côté du
+     modèle, avec la 154 : 63 Md€ manquent en 2026 au lieu de 100, mais
+     l'équilibre vient en 2061 au lieu de 2056, et la dette de 2070 fait 48 % du
+     PIB au lieu de 31 (même note). Pas encore au modèle.
+
 ## Ce qui est écarté
 
 - **Une transition sans baisse nominale des pensions en cours** — bâtir le
