@@ -1,26 +1,26 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: d822f2615a8934871b2ca0e9e1d50598c6c67f27
-date: 2026-12-31T23:19:51Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53051668796
+sources: c26b4c315fe40025c78360b34b09074754811b8b
+date: 2026-12-31T23:29:28Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53051888507
 echecs:
   - "FAILED tests/test_sondes_par_le_pont.py::test_le_pont_rend_la_simulation_d_une_carriere_d_un_seul_statut - assert -6.4 == -5.4"
 presomptions: rouge
 presomptions_echecs:
   - "FAILED tests/test_sondes_par_le_pont.py::test_le_pont_rend_la_simulation_d_une_carriere_d_un_seul_statut - assert -6.4 == -5.4"
 durees:
-  fabrique: 606
-  suite: 338
-  tranche_1: 149
-  tranche_2: 63
-  tranche_3: 201
-  tranche_4: 221
-  tranche_5: 338
-  tranche_6: 180
-  tranche_7: 312
-  tranche_8: 261
-  garde: 233
+  fabrique: 836
+  suite: 315
+  tranche_1: 160
+  tranche_2: 83
+  tranche_3: 264
+  tranche_4: 284
+  tranche_5: 315
+  tranche_6: 205
+  tranche_7: 262
+  tranche_8: 210
+  garde: 243
 bouge:
   temoins: 1048 sur 1064
-  plus_grand_ecart: "surcote_parentale_fonction_publique, scénario 6 : 24 989 € → 24 739 € par an (−1,00 %)"
+  plus_grand_ecart: "statut_avocat_1945, scénario 2 : 4 700 € → 2 973 € par an (−36,76 %)"
