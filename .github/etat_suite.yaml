@@ -1,22 +1,21 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: 7c28a69e70bddb34902235e40e901c7f9e4d59b4
-date: 2026-12-31T17:20:20Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53005960334
+sources: dce292cd415c34f29f58dbabd07d9843ef534950
+date: 2026-12-31T17:34:57Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53008603721
 presomptions: vert
 durees:
-  fabrique: 225
-  suite: 289
-  tranche_1: 221
-  tranche_2: 289
-  tranche_3: 243
-  tranche_4: 261
-  tranche_5: 182
-  tranche_6: 166
-  tranche_7: 163
-  tranche_8: 229
-  garde: 185
+  fabrique: 231
+  suite: 266
+  tranche_1: 245
+  tranche_2: 235
+  tranche_3: 266
+  tranche_4: 162
+  tranche_5: 137
+  tranche_6: 151
+  tranche_7: 161
+  tranche_8: 215
+  garde: 215
 bouge:
-  temoins: 7 sur 1064
-  plus_grand_ecart: "statut_fonctionnaire_pacifique_ne_le_20_septembre_1968, scénario 1 : 45 022 € → 42 320 € par an (−6,00 %)"
+  temoins: 0 sur 1064
