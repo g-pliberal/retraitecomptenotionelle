@@ -857,9 +857,10 @@ Le relevé des droits et le résultat le signalent.
     n'en déclare pas : la pension majorée de référence n'en retranche aucune,
     et ne sert le montant du chef, de 2009 à 2021, qu'aux périodes de chef et
     de collaborateur régularisé (action 138, étape 8) ;
-  - résidence en France après le départ, quand l'assuré n'en déclare pas
-    d'autre, toute l'année quand il n'en dit pas les mois : l'ASPA lui est
-    servie (cinquième domaine, § 11).
+  - résidence en France après le départ, là où finit la carrière, quand
+    l'assuré n'en déclare pas d'autre, toute l'année quand il n'en dit pas les
+    mois : l'ASPA lui est servie, ou le minimum de la collectivité d'outre-mer
+    qu'elle n'atteint pas (cinquième domaine, § 11).
 - **Un défaut légal** n'est pas une présomption : c'est la loi qui décide
   quand la personne n'a rien fait. Il s'écrit dans la version de la règle,
   parce qu'il change avec elle. Au régime général, les trimestres d'éducation
@@ -1349,7 +1350,8 @@ bénéficiaire ou d'un foyer, tous régimes et droits dérivés compris :
   composantes qui s'éteignent. La revalorisation de 2020 dépendait du total de
   toutes les pensions reçues, droits dérivés compris : elle ne peut se
   calculer régime par régime ;
-- **foyer et net** : l'ASPA, ouverte sur demande, revue à chaque événement
+- **foyer et net** : l'ASPA, ou le minimum que sert à sa place la collectivité
+  d'outre-mer où l'on réside, ouverte sur demande, revue à chaque événement
   parce qu'elle voit toutes les ressources, dont la réversion, et récupérée
   sur la succession au décès ; les prélèvements selon le revenu du foyer.
 

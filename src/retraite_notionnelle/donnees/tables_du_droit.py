@@ -916,10 +916,13 @@ class FichesDatees:
     et la minoration que la caisse de Nouvelle-Calédonie retient sur ses pensions servies, que
     ``commun.minorationServie`` lit à l'échéance et à la date d'effet,
     et le point d'indice que ces pensions suivent, que ``commun.pointLocal`` lit au jour dit, et
-    leur minimum, que ``liquider.minimumDePensionClr`` lit à la date d'effet,
+    leur minimum, que ``liquider.minimumDePensionClr`` lit à la date d'effet, comme
+    ``outre_mer.minimumDePensionCafat`` celui de la CAFAT avant 2007,
     et le salaire minimal des pensions des industries électriques et gazières, que
     ``salaire_minimal_ieg.mesurer`` lit à la date d'effet et ``salaire_minimal_ieg.aLaReversion``
-    à celle de la réversion ; le salaire national de base de la branche y est joint.
+    à celle de la réversion ; le salaire national de base de la branche y est joint,
+    et le minimum vieillesse de chaque collectivité d'outre-mer où l'ASPA n'est pas servie, ou
+    l'est à d'autres montants, que ``outre_mer.minimumDeLaCollectivite`` lit à l'échéance.
     """
 
     NOMS = ("salaire_annuel_moyen", "sam_indemnites_de_maternite", "sam_annees_d_avant_1947",
@@ -1012,7 +1015,10 @@ class FichesDatees:
             "clr_nouvelle_caledonie_minoration_des_pensions",
             "plafond_partage_entre_employeurs",
             "clr_nouvelle_caledonie_revalorisation_des_pensions",
-            "clr_nouvelle_caledonie_minimum_de_pension")
+            "clr_nouvelle_caledonie_minimum_de_pension", "cafat_minimum_de_pension",
+            "complement_retraite_de_solidarite_nouvelle_caledonie",
+            "allocation_complementaire_de_retraite_polynesie",
+            "allocation_speciale_personnes_agees_mayotte", "aspa_saint_pierre_et_miquelon")
 
     def __init__(self, racine: Path) -> None:
         self._fiches: dict[str, dict] = {}

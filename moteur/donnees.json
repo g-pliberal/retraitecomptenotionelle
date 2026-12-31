@@ -16476,6 +16476,21 @@ true
 "servi_en_partie":""
 },
 {
+"base_legale":["délibération n° 300 du 17 juin 1961 articles 7 et 7 bis","délibération n° 111 du 24 juillet 1985"],
+"code":"minimum_de_pension_cafat",
+"creation":1969,
+"etat_modele":"chiffre",
+"famille":"minima_de_pension",
+"fin":2007,
+"libelle":"Minimum de pension de la CAFAT",
+"ligne_cascade":"minimum_de_pension_cafat",
+"mesurable_par":"modele",
+"quoi":"Le plancher de la pension des salariés de Nouvelle-Calédonie prise avant 2007, par paliers d'années de salariat : 1 995 points par an dès cinq années, 4 788 dès quarante. Il laisse la place en 2007 au complément de retraite de solidarité, sous conditions.",
+"regimes":"salariés de Nouvelle-Calédonie",
+"sans_chiffre":"Aucune carrière de la grille ne prend sa pension de la CAFAT avant 2007.",
+"servi_en_partie":""
+},
+{
 "base_legale":["L. 815-1 CSS et suivants","L. 816-2 CSS","L. 161-25 CSS"],
 "code":"minimum_vieillesse",
 "creation":1956,
@@ -16485,7 +16500,7 @@ true
 "libelle":"Minimum vieillesse (ASPA)",
 "ligne_cascade":"minimum_vieillesse",
 "mesurable_par":"modele",
-"quoi":"Une allocation différentielle portée au plafond, sous condition de ressources du ménage, financée par l'impôt via le FSV. Ce n'est pas une pension : c'est un minimum social versé aux vieux, et il est ici parce qu'il entre dans le revenu des retraités que la comparaison mesure.",
+"quoi":"Une allocation différentielle portée au plafond, sous condition de ressources du ménage, financée par l'impôt via le FSV. Ce n'est pas une pension : c'est un minimum social versé aux vieux, et il est ici parce qu'il entre dans le revenu des retraités que la comparaison mesure. Il ne vaut ni en Nouvelle-Calédonie, ni en Polynésie française, ni à Mayotte avant 2028, qui servent le leur, ni à Wallis-et-Futuna.",
 "regimes":"hors régime — servi par le FSV",
 "sans_chiffre":"",
 "servi_en_partie":""
@@ -37496,6 +37511,112 @@ null
 }
 ]
 },
+"allocation_complementaire_de_retraite_polynesie":{
+"dates_qui_decident":["pension.echeance"],
+"id":"allocation_complementaire_de_retraite_polynesie",
+"versions":[
+{"bornes":{"pension.echeance":[null,"1982-08-01"]},"exception_de":null,"id":"avant_aout_1982","parametres":{},"texte":"délibération n° 82-94 du 16 septembre 1982 (JOPF n° 27 NS du 12 octobre 1982)"},
+{
+"bornes":{"pension.echeance":["1982-08-01","1983-07-01"]},
+"exception_de":null,
+"id":"deliberation_82_33",
+"parametres":{"ages":[{"age":60,"depuis":"1982-08-01","inapte":55}],"annees_de_residence":[{"annees":15,"depuis":"1982-08-01"}],"conjoint_a_charge":{"age":45,"part":0.25},"minimum_par_mois":[{"aux_prix_de":1996,"depuis":"1982-08-01","montant":52408}],"relevees_jusqu_en":2026,"retenue_de_deux_allocataires":0.25},
+"texte":"délibération n° 82-33 du 15 avril 1982 portant institution d'un minimum vieillesse (JOPF n° 17 N du 15 juin 1982, p. 691)"
+},
+{
+"bornes":{"pension.echeance":["1983-07-01","2019-07-01"]},
+"exception_de":null,
+"id":"deliberation_83_109",
+"parametres":{
+"ages":[{"age":60,"depuis":"1982-08-01","inapte":55},{"age":60,"depuis":"1983-07-01","inapte":50}],
+"annees_de_residence":[{"annees":15,"depuis":"1983-07-01"}],
+"conjoint_a_charge":{"age":45,"part":0.5},
+"minimum_par_mois":[{"aux_prix_de":1996,"depuis":"1983-07-01","montant":52408},{"depuis":"1996-09-01","montant":52408},{"depuis":"1999-10-01","montant":54504},{"depuis":"2004-01-01","montant":60000},{"depuis":"2006-01-01","montant":64000},{"depuis":"2008-09-01","montant":74000},{"depuis":"2013-06-11","montant":80000}],
+"relevees_jusqu_en":2026,
+"retenue_de_deux_allocataires":0.125
+},
+"texte":"délibération n° 82-33 du 15 avril 1982, rédaction de la délibération n° 83-109 du 16 juin 1983"
+},
+{
+"bornes":{"pension.echeance":["2019-07-01",null]},
+"exception_de":null,
+"id":"age_legal_de_2019",
+"parametres":{
+"ages":[{"age":60,"depuis":"1982-08-01","inapte":55},{"age":60,"depuis":"1983-07-01","inapte":50},{"age":60.5,"depuis":"2020-01-01","inapte":50},{"age":61,"depuis":"2021-01-01","inapte":50},{"age":61.5,"depuis":"2022-01-01","inapte":50},{"age":62,"depuis":"2023-01-01","inapte":50}],
+"annees_de_residence":[{"annees":15,"depuis":"2019-07-01"}],
+"conjoint_a_charge":{"age":45,"part":0.5},
+"minimum_par_mois":[{"depuis":"2013-06-11","montant":80000},{"depuis":"2022-12-01","montant":85000}],
+"relevees_jusqu_en":2026,
+"retenue_de_deux_allocataires":0.125
+},
+"texte":"délibération n° 82-33 du 15 avril 1982, rédaction de la loi du pays n° 2019-6 du 1er février 2019"
+}
+]
+},
+"allocation_speciale_personnes_agees_mayotte":{
+"dates_qui_decident":["pension.echeance"],
+"id":"allocation_speciale_personnes_agees_mayotte",
+"versions":[
+{"bornes":{"pension.echeance":[null,"2003-07-02"]},"exception_de":null,"id":"avant_juillet_2003","parametres":{},"texte":"LEGIARTI000006698338"},
+{
+"bornes":{"pension.echeance":["2003-07-02","2026-01-01"]},
+"exception_de":null,
+"id":"decret_de_2003",
+"parametres":{
+"ages":[{"age":60,"depuis":"2003-07-02","inapte":50},{"age":61,"depuis":"2006-01-01","inapte":51},{"age":62,"depuis":"2007-01-01","inapte":52},{"age":63,"depuis":"2008-01-01","inapte":53},{"age":64,"depuis":"2009-01-01","inapte":54},{"age":65,"depuis":"2010-01-01","inapte":60}],
+"annees_de_residence":[{"annees":1,"depuis":"2003-07-02"}],
+"bareme_par_an":[
+{"depuis":"2003-07-02","maximum":1800,"maximum_menage":3240,"menage":5400,"seule":3000},
+{"depuis":"2007-01-01","maximum":2532,"maximum_menage":4557.6,"menage":5400,"seule":3000},
+{"depuis":"2010-04-01","menage":5855.71,"seule":3253.17},
+{"depuis":"2011-04-01","menage":6575.36,"seule":3652.98},
+{"depuis":"2012-04-01","menage":7328.92,"seule":4071.62},
+{"depuis":"2016-04-01","menage":7816.32,"seule":4416},
+{"depuis":"2017-04-01","menage":7994.88,"seule":4608},
+{"depuis":"2018-04-01","menage":8229.45,"seule":4999.2},
+{"depuis":"2019-01-01","menage":8464.02,"seule":5209.2},
+{"depuis":"2020-01-01","menage":8698.6,"seule":5419.2},
+{"depuis":"2023-09-01","menage":11056.08,"seule":7566.6}
+]
+},
+"texte":"LEGIARTI000006781045"
+},
+{
+"bornes":{"pension.echeance":["2026-01-01","2028-01-01"]},
+"exception_de":null,
+"id":"residence_de_2026",
+"parametres":{
+"ages":[{"age":60,"depuis":"2003-07-02","inapte":50},{"age":61,"depuis":"2006-01-01","inapte":51},{"age":62,"depuis":"2007-01-01","inapte":52},{"age":63,"depuis":"2008-01-01","inapte":53},{"age":64,"depuis":"2009-01-01","inapte":54},{"age":65,"depuis":"2010-01-01","inapte":60}],
+"annees_de_residence":[{"annees":1,"depuis":"2026-01-01"}],
+"bareme_par_an":[{"depuis":"2023-09-01","menage":11056.08,"seule":7566.6}],
+"sejour_de_la_metropole":true
+},
+"texte":"LEGIARTI000051288589"
+},
+{
+"bornes":{"pension.echeance":["2028-01-01",null]},
+"exception_de":null,
+"id":"aspa_de_2028",
+"parametres":{
+"ages":[
+{"age":60,"depuis":"2003-07-02","inapte":50},
+{"age":61,"depuis":"2006-01-01","inapte":51},
+{"age":62,"depuis":"2007-01-01","inapte":52},
+{"age":63,"depuis":"2008-01-01","inapte":53},
+{"age":64,"depuis":"2009-01-01","inapte":54},
+{"age":65,"depuis":"2010-01-01","inapte":60},
+{"age":65,"depuis":"2028-01-01","inapte":62}
+],
+"annees_de_residence":[{"annees":1,"depuis":"2028-01-01"}],
+"bareme_par_an":[{"depuis":"2023-09-01","menage":11056.08,"seule":7566.6}],
+"fiabilite":"moyenne",
+"rejoint_la_metropole":{"de":2027,"en":2035},
+"sejour_de_la_metropole":true
+},
+"texte":"LEGIARTI000054474806"
+}
+]
+},
 "apprentissage":{
 "dates_qui_decident":["periode.debut"],
 "id":"apprentissage",
@@ -37503,6 +37624,34 @@ null
 {"bornes":{"periode.debut":[null,"2014-01-01"]},"exception_de":null,"id":"assiette_forfaitaire_avant_2014","parametres":{"existe":false,"fiabilite":"haute"},"texte":"LEGIARTI000006646669"},
 {"bornes":{"periode.debut":["2014-01-01",null]},"exception_de":null,"id":"duree_du_contrat_depuis_2014","parametres":{"decompte":"duree_du_contrat","existe":true,"fiabilite":"haute","regimes":["regime_general","msa_salaries"]},"texte":"LEGIARTI000028498742"},
 {"bornes":{"periode.debut":["2022-01-01",null]},"exception_de":"duree_du_contrat_depuis_2014","id":"versement_forfaitise_depuis_2022","parametres":{"decompte":"duree_du_contrat","existe":true,"fiabilite":"haute","regimes":["regime_general","msa_salaries"]},"texte":"LEGIARTI000045658237"}
+]
+},
+"aspa_saint_pierre_et_miquelon":{
+"dates_qui_decident":["pension.echeance"],
+"id":"aspa_saint_pierre_et_miquelon",
+"versions":[
+{"bornes":{"pension.echeance":[null,"1987-08-01"]},"exception_de":null,"id":"avant_aout_1987","parametres":{},"texte":"LEGIARTI000006757177"},
+{
+"bornes":{"pension.echeance":["1987-08-01","2016-07-01"]},
+"exception_de":null,
+"id":"allocations_de_1987",
+"parametres":{
+"ages":[{"age":60,"depuis":"1987-08-01","inapte":55},{"age":61,"depuis":"1990-01-01","inapte":56},{"age":62,"depuis":"1992-01-01","inapte":57},{"age":63,"depuis":"1994-01-01","inapte":58},{"age":64,"depuis":"1996-01-01","inapte":59},{"age":65,"depuis":"1998-01-01","inapte":60}],
+"bareme_par_an":[{"depuis":"1987-08-01","menage":9695.76,"seule":5884.53},{"depuis":"2003-01-01","menage":13722.64,"seule":8327.53},{"depuis":"2016-04-01","menage":19909.54,"seule":12669.75}],
+"premier_etage":{"detail":"allocation minimale et allocation supplémentaire, sous le plafond de ressources","montant":2484.92,"plafond_du_menage":9695.76}
+},
+"texte":"LEGIARTI000006774275"
+},
+{
+"bornes":{"pension.echeance":["2016-07-01",null]},
+"exception_de":null,
+"id":"aspa_de_2016",
+"parametres":{
+"bareme_par_an":[{"depuis":"2016-04-01","menage":19909.54,"seule":12669.75},{"depuis":"2018-04-01","menage":20702.21,"seule":13174.18},{"depuis":"2019-01-01","menage":21362.2,"seule":13594.18},{"depuis":"2020-01-01","menage":22022.19,"seule":14014.18},{"depuis":"2025-01-01","menage":25888.32,"seule":16474.32}],
+"sejour_de_la_metropole":true
+},
+"texte":"LEGIARTI000037951138"
+}
 ]
 },
 "assiette_minimale_ieg":{
@@ -38746,6 +38895,48 @@ null
 }
 ]
 },
+"cafat_minimum_de_pension":{
+"dates_qui_decident":["liquidation.date_effet"],
+"id":"cafat_minimum_de_pension",
+"versions":[
+{"bornes":{"liquidation.date_effet":[null,"1969-10-01"]},"exception_de":null,"id":"remboursement","parametres":{},"texte":"délibération n° 300 du 17 juin 1961, article 7, et sa rédaction de la délibération n° 51 du 20 février 1963, article 6 (JONC n° 5078, p. 173)"},
+{
+"bornes":{"liquidation.date_effet":["1969-10-01","1971-01-01"]},
+"exception_de":null,
+"id":"deliberation_107_de_1969",
+"parametres":{"apres_60_ans_jusqu_a":19,"aux_prix_de":1969,"fiabilite":"estimee","par_duree":{"10":6000,"20":7000,"30":8500,"40":10000}},
+"texte":"délibération n° 107 du 29 octobre 1969, articles 1er et 5 (JONC du 14 novembre 1969, p. 957)"
+},
+{
+"bornes":{"liquidation.date_effet":["1971-01-01","1983-08-01"]},
+"exception_de":null,
+"id":"deliberation_270_de_1970",
+"parametres":{"apres_60_ans_jusqu_a":19,"aux_prix_de":1969,"fiabilite":"estimee","par_duree":{"10":6000,"15":7000,"20":8000,"25":9000,"30":10000,"35":11000,"40":12000}},
+"texte":"délibération n° 270 du 3 décembre 1970, articles 1er et 4 (JONC du 18 décembre 1970, p. 1124 et 1125)"
+},
+{
+"bornes":{"liquidation.date_effet":["1983-08-01","1985-06-01"]},
+"exception_de":null,
+"id":"deliberation_571_de_1983",
+"parametres":{"apres_60_ans_jusqu_a":19,"aux_prix_de":1969,"fiabilite":"estimee","par_duree":{"10":6000,"15":7000,"20":8000,"25":9000,"30":10000,"35":11000,"40":12000},"plancher":5000},
+"texte":"délibération n° 571 du 23 juin 1983, articles 2 et 3 (JONC du 12 juillet 1983, p. 1013)"
+},
+{
+"bornes":{"liquidation.date_effet":["1985-06-01","2007-01-01"]},
+"exception_de":null,
+"id":"deliberation_74_de_1985",
+"parametres":{"aux_prix_de":2006,"fiabilite":"moyenne","par_duree":{"10":37910,"15":44230,"20":50550,"25":56880,"30":63170,"35":69480,"40":75820,"5":31590}},
+"texte":"délibération n° 74 du 22 mai 1985, articles 7 et 25 (JONC n° 6350 du 28 mai 1985, p. 664 et 667)"
+},
+{
+"bornes":{"liquidation.date_effet":["2007-01-01",null]},
+"exception_de":null,
+"id":"complement_de_solidarite",
+"parametres":{},
+"texte":"Conseil économique et social de la Nouvelle-Calédonie, avis n° 09/2006 du 1er septembre 2006 sur le projet de loi de pays portant création d'un complément retraite de solidarité"
+}
+]
+},
 "cafat_pension_de_base":{
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"cafat_pension_de_base",
@@ -38755,42 +38946,49 @@ null
 "bornes":{"liquidation.date_effet":["1961-09-01","1963-04-01"]},
 "exception_de":null,
 "id":"deliberation_300_de_1961",
-"parametres":{"abattement_par_trimestre":0.0125,"age_de_liquidation":[{"age":60.0,"depuis":"1961-09-01"}],"majoration_du_report":{"par_trimestre":0.01,"plafond_de_la_pension_a_l_age":0.2},"trimestres_d_anticipation":[{"depuis":"1961-09-01","trimestres":20}]},
+"parametres":{"abattement_par_trimestre":0.0125,"age_de_liquidation":[{"age":60.0,"depuis":"1961-09-01"}],"inapte":{"age":50,"annees_d_activite_par_an":2},"majoration_du_report":{"par_trimestre":0.01,"plafond_de_la_pension_a_l_age":0.2},"trimestres_d_anticipation":[{"depuis":"1961-09-01","trimestres":20}]},
 "texte":"délibération n° 300 du 17 juin 1961 instituant un régime de prévoyance et de retraite au profit des travailleurs salariés, articles 3 à 5 et 48 (JONC n° 4986 du 3 août 1961, p. 553 à 557)"
 },
 {
 "bornes":{"liquidation.date_effet":["1963-04-01","1976-01-01"]},
 "exception_de":null,
 "id":"deliberation_51_de_1963",
-"parametres":{"abattement_par_trimestre":0.0125,"age_de_liquidation":[{"age":60.0,"depuis":"1963-04-01"}],"majoration_du_report":{"par_trimestre":0.01,"plafond_de_la_pension_a_l_age":0.2},"trimestres_d_anticipation":[{"depuis":"1963-04-01","trimestres":20}]},
+"parametres":{"abattement_par_trimestre":0.0125,"age_de_liquidation":[{"age":60.0,"depuis":"1963-04-01"}],"inapte":{"age":50,"annees_d_activite_par_an":2},"majoration_du_report":{"par_trimestre":0.01,"plafond_de_la_pension_a_l_age":0.2},"trimestres_d_anticipation":[{"depuis":"1963-04-01","trimestres":20}]},
 "texte":"délibération n° 51 du 20 février 1963 modifiant la délibération n° 300, articles 3, 5 et 12 nouveaux (JONC n° 5078 du 18 mars 1963, p. 171 à 177)"
 },
 {
 "bornes":{"liquidation.date_effet":["1976-01-01","1985-06-01"]},
 "exception_de":null,
 "id":"deliberation_262_de_1976",
-"parametres":{"abattement_par_trimestre":0.0125,"age_de_liquidation":[{"age":60.0,"depuis":"1976-01-01"}],"duree_sans_abattement_mois":300,"majoration_du_report":{"par_trimestre":0.01,"plafond_de_la_pension_a_l_age":0.2},"trimestres_d_anticipation":[{"depuis":"1976-01-01","trimestres":20}]},
+"parametres":{
+"abattement_par_trimestre":0.0125,
+"age_de_liquidation":[{"age":60.0,"depuis":"1976-01-01"}],
+"duree_sans_abattement_mois":300,
+"inapte":{"age":50,"annees_d_activite_par_an":2},
+"majoration_du_report":{"par_trimestre":0.01,"plafond_de_la_pension_a_l_age":0.2},
+"trimestres_d_anticipation":[{"depuis":"1976-01-01","trimestres":20}]
+},
 "texte":"délibération n° 262 du 7 janvier 1976 modifiant la délibération n° 300, articles 1er (article 3) et 7 (JONC n° 5803 du 16 janvier 1976, p. 78 et 79)"
 },
 {
 "bornes":{"liquidation.date_effet":["1985-06-01","1998-04-01"]},
 "exception_de":null,
 "id":"deliberation_74_de_1985",
-"parametres":{"abattement_par_trimestre":0.015,"age_de_liquidation":[{"age":60.0,"depuis":"1985-06-01"}],"duree_sans_abattement_mois":360,"trimestres_d_anticipation":[{"depuis":"1985-06-01","trimestres":20}]},
+"parametres":{"abattement_par_trimestre":0.015,"age_de_liquidation":[{"age":60.0,"depuis":"1985-06-01"}],"duree_sans_abattement_mois":360,"inapte":{"age":50},"trimestres_d_anticipation":[{"depuis":"1985-06-01","trimestres":20}]},
 "texte":"délibération n° 74 du 22 mai 1985 modifiant la délibération n° 300, articles 2 (article 3), 5 et 25, et son rectificatif (JONC n° 6350 du 28 mai 1985, p. 663 à 667 ; n° 6362, p. 1098)"
 },
 {
 "bornes":{"liquidation.date_effet":["1998-04-01","1998-09-01"]},
 "exception_de":null,
 "id":"deliberation_264_cp_de_1998",
-"parametres":{"abattement_par_trimestre":0.015,"age_de_liquidation":[{"age":60.0,"depuis":"1998-04-01"}],"duree_sans_abattement_mois":[{"depuis":"1998-04-01","mois":360},{"depuis":"1998-07-01","mois":372}],"trimestres_d_anticipation":[{"depuis":"1998-04-01","trimestres":20}]},
+"parametres":{"abattement_par_trimestre":0.015,"age_de_liquidation":[{"age":60.0,"depuis":"1998-04-01"}],"duree_sans_abattement_mois":[{"depuis":"1998-04-01","mois":360},{"depuis":"1998-07-01","mois":372}],"inapte":{"age":50},"trimestres_d_anticipation":[{"depuis":"1998-04-01","trimestres":20}]},
 "texte":"délibération n° 264/CP du 17 mars 1998 relative au régime de retraite des salariés, articles 1er et 2 (JONC n° 7288 du 24 mars 1998, p. 1202 et 1203)"
 },
 {
 "bornes":{"liquidation.date_effet":["1998-09-01","2009-01-01"]},
 "exception_de":null,
 "id":"suspension_de_1998",
-"parametres":{"abattement_par_trimestre":0.015,"age_de_liquidation":[{"age":60.0,"depuis":"1998-09-01"}],"duree_sans_abattement_mois":360,"trimestres_d_anticipation":[{"depuis":"1998-09-01","trimestres":20}]},
+"parametres":{"abattement_par_trimestre":0.015,"age_de_liquidation":[{"age":60.0,"depuis":"1998-09-01"}],"duree_sans_abattement_mois":360,"inapte":{"age":50},"trimestres_d_anticipation":[{"depuis":"1998-09-01","trimestres":20}]},
 "texte":"délibération n° 128 du 28 juillet 1998, article 1er, et son erratum : « L'application de l'article 2 de la délibération n° 264/CP [...] est suspendue » (JONC n° 7318 du 25 août 1998, p. 3611 ; erratum, n° 7324, p. 4072)"
 },
 {
@@ -38803,6 +39001,7 @@ null
 "anticipation_derogatoire":{"avant":"2013-07-01","des_mois":420,"duree_au":"2009-01-01","trimestres":20},
 "duree_sans_abattement_mois":420,
 "duree_sans_abattement_selon_la_duree_au":{"date":"2009-01-01","table":[{"des_mois":312,"mois":409},{"des_mois":324,"mois":398},{"des_mois":336,"mois":387},{"des_mois":348,"mois":376},{"des_mois":360,"mois":366}]},
+"inapte":{"age":50},
 "trimestres_d_anticipation":[{"depuis":"2009-01-01","trimestres":20},{"depuis":"2009-07-01","trimestres":18},{"depuis":"2010-07-01","trimestres":16},{"depuis":"2011-07-01","trimestres":14},{"depuis":"2012-07-01","trimestres":12},{"depuis":"2013-07-01","trimestres":10}]
 },
 "texte":"loi du pays n° 2001-016 du 11 janvier 2002 relative à la sécurité sociale en Nouvelle-Calédonie, articles Lp. 100-1 à Lp. 100-13, créés par la loi du pays n° 2009-3 du 7 janvier 2009 (JONC du 13 janvier 2009), version consolidée du 5 mai 2026 sur Juridoc"
@@ -38816,6 +39015,7 @@ null
 "age_de_liquidation":[{"age":60.5,"depuis":"2023-01-01"},{"age":61.0,"depuis":"2024-01-01"},{"age":61.5,"depuis":"2025-01-01"},{"age":62.0,"depuis":"2026-01-01"}],
 "droit_garde":{"age":57.5,"au":"2023-01-01","des_mois":420},
 "duree_sans_abattement_mois":444,
+"inapte":{"age":50},
 "sans_abattement_transitoire":[{"age":58.0,"depuis":"2023-01-01","mois":426},{"age":58.5,"depuis":"2024-01-01","mois":432},{"age":59.0,"depuis":"2025-01-01","mois":438},{"age":59.5,"depuis":"2026-01-01","mois":444}],
 "trimestres_d_anticipation":[{"depuis":"2023-01-01","trimestres":10}],
 "trimestres_d_anticipation_avec_la_duree":{"des_mois":468,"table":[{"depuis":"2023-01-01","trimestres":12},{"depuis":"2024-01-01","trimestres":14},{"depuis":"2025-01-01","trimestres":16},{"depuis":"2026-01-01","trimestres":18}]}
@@ -39848,6 +40048,73 @@ null
 "trimestres_manquants_des_l_age_legal":false
 },
 "texte":"JORFTEXT000047816528"
+}
+]
+},
+"complement_retraite_de_solidarite_nouvelle_caledonie":{
+"dates_qui_decident":["pension.echeance"],
+"id":"complement_retraite_de_solidarite_nouvelle_caledonie",
+"versions":[
+{
+"bornes":{"pension.echeance":[null,"2007-01-01"]},
+"exception_de":null,
+"id":"minimum_dans_la_pension",
+"parametres":{},
+"texte":"Conseil économique et social de la Nouvelle-Calédonie, avis n° 09/2006 du 1er septembre 2006 sur le projet de loi de pays portant création d'un complément retraite de solidarité"
+},
+{
+"bornes":{"pension.echeance":["2007-01-01","2012-01-01"]},
+"exception_de":null,
+"id":"minimum_en_francs_de_2007",
+"parametres":{
+"annees_d_activite":5,
+"annees_de_residence":[{"annees":5,"depuis":"2007-01-01"}],
+"arrondi":10,
+"deduit":"pension_de_la_caisse",
+"fiabilite":"moyenne",
+"minimum_par_mois":[{"depuis":"2007-01-01","par_duree":{"10":37910,"15":44230,"20":50550,"25":56880,"30":63170,"35":69480,"40":75820,"5":31590}}],
+"payee_en_une_fois_sous":[{"depuis":"2009-04-10","par_mois":7000}],
+"pension_prise_depuis":"2007-01-01",
+"prise_des":60,
+"relevees_jusqu_en":2027,
+"ressources_par_an":[{"depuis":"2007-01-01","menage":2880000,"seule":1440000}]
+},
+"texte":"Conseil économique et social de la Nouvelle-Calédonie, avis n° 09/2006 du 1er septembre 2006 sur le projet de loi de pays portant création d'un complément retraite de solidarité"
+},
+{
+"bornes":{"pension.echeance":["2012-01-01",null]},
+"exception_de":null,
+"id":"complement_de_2012",
+"parametres":{
+"abattement_exclu_depuis":"2012-12-01",
+"annees_d_activite":5,
+"annees_de_residence":[{"annees":5,"depuis":"2012-01-01"},{"annees":10,"depuis":"2015-01-01"}],
+"arrondi":10,
+"deduit":"pensions_de_base",
+"minimum_par_mois":[
+{"base":90000,"depuis":"2012-01-01","par_annee":1000,"plafond":150000},
+{"base":91232.06,"depuis":"2018-01-01","par_annee":1013.69,"plafond":152050},
+{"base":92215.99,"depuis":"2019-01-01","par_annee":1024.62,"plafond":153690},
+{"base":92823.32,"depuis":"2022-01-01","par_annee":1031.37,"plafond":154700},
+{"base":97453.25,"depuis":"2023-01-01","par_annee":1082.81,"plafond":162420},
+{"base":97696.88,"depuis":"2024-01-01","par_annee":1085.52,"plafond":162830},
+{"base":99337.03,"depuis":"2025-01-01","par_annee":1103.74,"plafond":165560},
+{"base":100964,"depuis":"2027-01-01","par_annee":1121.82,"plafond":168270}
+],
+"payee_en_une_fois_sous":[{"depuis":"2009-04-10","par_mois":7000}],
+"pension_prise_depuis":"2007-01-01",
+"relevees_jusqu_en":2027,
+"ressources_par_an":[
+{"depuis":"2012-01-01","menage":3019166,"seule":1509583},
+{"depuis":"2015-01-01","menage":3036490,"seule":1518245},
+{"depuis":"2018-07-01","menage":3079192,"seule":1539596},
+{"depuis":"2019-01-01","menage":3108910,"seule":1554455},
+{"depuis":"2022-07-01","menage":3140758,"seule":1570379},
+{"depuis":"2023-07-01","menage":3280140,"seule":1640070},
+{"depuis":"2025-07-01","menage":3300540,"seule":1650270}
+]
+},
+"texte":"Gouvernement de la Nouvelle-Calédonie, communiqué de la réunion du 27 septembre 2011, sur le projet que la délibération n° 180 du 30 décembre 2011 adopte"
 }
 ]
 },
@@ -62822,7 +63089,7 @@ null
 "paye_dans_l_etat_de_residence":{"dit":"le défunt était payé par l'Agirc-Arrco dans l'État où il résidait après son départ, et payé au trimestre hors de France et des États que l'accord nomme, sans avoir demandé à l'être au mois","valeur":"la résidence que la saisie dit, la France sinon"},
 "pension_d_invalidite_de_la_periode":{"dit":"l'assuré dont la carrière finit par une période d'invalidité touche une pension d'invalidité depuis le début de cette période, qui court jusqu'à l'âge où la pension de vieillesse la remplace","valeur":"depuis le 1er janvier de la première année de la période d'invalidité finale"},
 "radiation_au_1er_janvier_suivant":{"dit":"l'agent public dont la carrière ne dit que des années est radié des cadres le 1er janvier qui suit la dernière de ses services","valeur":"le 1er janvier qui suit la dernière année de services, ou le départ s'il part en fonctions"},
-"residence_en_france":{"dit":"l'assuré qui ne déclare pas de résidence hors de France réside en France après son départ, toute l'année quand il ne dit pas les mois qu'il y passe","valeur":"en France"},
+"residence_en_france":{"dit":"l'assuré qui ne déclare pas de résidence réside en France après son départ, là où sa carrière finit — la métropole et les départements d'outre-mer, ou une collectivité d'outre-mer —, toute l'année quand il ne dit pas les mois qu'il y passe","valeur":"en France, là où finit la carrière"},
 "ressources_du_conjoint":{"dit":"le conjoint qui ne déclare pas ses ressources n'en a aucune","valeur":0},
 "ressources_du_survivant":{"dit":"le conjoint survivant n'a d'autres ressources que les réversions qu'il reçoit, ni son nouveau conjoint quand il vit en couple","valeur":0},
 "retraites_du_survivant_servies":{"dit":"les ressources du survivant hors de ses revenus d'activité, que le modèle tient pour ses retraites personnelles, lui sont servies dès la date d'effet de sa réversion, et depuis plus de trois mois","valeur":"dès la date d'effet"},
@@ -173115,7 +173382,7 @@ null
 "age_taux_plein":60.0,
 "age_taux_plein_par_generation":false,
 "au":"1985-06-01",
-"avantages_non_contributifs":["reversion"],
+"avantages_non_contributifs":["minimum_de_pension_cafat","reversion"],
 "bareme_de_1873":false,
 "bareme_decote":"regime_aligne",
 "bareme_trimestre":null,
@@ -173126,6 +173393,67 @@ null
 "decote_par_trimestre":0.0125,
 "decote_trimestres_maximum":20,
 "du":"1961-09-01",
+"duree_maximum_avant_age":null,
+"duree_maximum_avant_age_trimestres":null,
+"duree_proratisation_par_generation":false,
+"duree_proratisation_trimestres":null,
+"duree_requise_calendrier":null,
+"duree_requise_par_generation":false,
+"duree_requise_table":[],
+"duree_requise_trimestres":140,
+"ecretement_salaire_reference":null,
+"majoration_apres_age":null,
+"minoration_a_la_duree_du_taux_plein":false,
+"part_au_dela_du_plafond":null,
+"pension_surcotee_maximum":null,
+"plafond_en_traitements_de_l_indice_100":null,
+"plafond_majoration_regime":null,
+"regles_de_l_anticipation":"cafat_pension_de_base",
+"rente_ou_capital":null,
+"salaire_reference":"carriere_entiere",
+"salaire_reference_par_generation":false,
+"sans_coefficient_du_handicape":false,
+"services_des_autres_regimes":[],
+"surcote_affiliation_minimale_trimestres":null,
+"surcote_age_debut":null,
+"surcote_age_maximum":null,
+"surcote_bareme":null,
+"surcote_palier_age":null,
+"surcote_par_trimestre":null,
+"surcote_par_trimestre_apres_palier":null,
+"surcote_pas_trimestres":1,
+"surcote_points":"aucune",
+"surcote_seuil_de_duree":null,
+"surcote_seuil_minimal":null,
+"surcote_trimestres_maximum":null,
+"taux_maximum_bonifie":null,
+"taux_plein":1.0,
+"trimestres_maximum":null,
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null,
+"valeur_par_tranche":null
+},
+{
+"abattement_points":"decote_du_regime_de_base",
+"age_ouverture":60.0,
+"age_ouverture_par_generation":false,
+"age_surcote_regimes_speciaux":false,
+"age_surcote_table":null,
+"age_table":null,
+"age_taux_plein":60.0,
+"age_taux_plein_par_generation":false,
+"au":"2009-01-01",
+"avantages_non_contributifs":["minimum_de_pension_cafat","reversion"],
+"bareme_de_1873":false,
+"bareme_decote":"regime_aligne",
+"bareme_trimestre":null,
+"capital_seuil_points":null,
+"decote_annulee_par_la_duree":true,
+"decote_par_generation":false,
+"decote_par_la_duree_seule":false,
+"decote_par_trimestre":0.015,
+"decote_trimestres_maximum":20,
+"du":"1985-06-01",
 "duree_maximum_avant_age":null,
 "duree_maximum_avant_age_trimestres":null,
 "duree_proratisation_par_generation":false,
@@ -173186,7 +173514,7 @@ null
 "decote_par_la_duree_seule":false,
 "decote_par_trimestre":0.015,
 "decote_trimestres_maximum":20,
-"du":"1985-06-01",
+"du":"2009-01-01",
 "duree_maximum_avant_age":null,
 "duree_maximum_avant_age_trimestres":null,
 "duree_proratisation_par_generation":false,

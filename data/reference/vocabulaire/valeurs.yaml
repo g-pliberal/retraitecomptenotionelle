@@ -795,21 +795,24 @@ listes:
           2021-2022, p. 7)
       residence_en_france:
         dit: >-
-          l'assuré qui ne déclare pas de résidence hors de France réside en
-          France après son départ, toute l'année quand il ne dit pas les mois
-          qu'il y passe
-        valeur: en France
-        appliquee_par: foyer_et_net (droit/foyer.py), qui ne sert l'allocation de solidarité aux personnes âgées qu'à qui réside en France ; son jumeau JavaScript
+          l'assuré qui ne déclare pas de résidence réside en France après son
+          départ, là où sa carrière finit — la métropole et les départements
+          d'outre-mer, ou une collectivité d'outre-mer —, toute l'année quand il
+          ne dit pas les mois qu'il y passe
+        valeur: en France, là où finit la carrière
+        appliquee_par: foyer_et_net (moteur/js/droit/foyer.js), qui ne sert l'allocation de solidarité aux personnes âgées qu'à qui réside en France, et, dans une collectivité d'outre-mer, le minimum qu'elle sert (moteur/js/droit/outre_mer.js, collectiviteDeResidence)
         entrera_a: preparer_la_chronologie
         raison: >-
           l'allocation de solidarité aux personnes âgées n'est servie qu'à qui
           réside en France de façon stable et régulière — plus de six mois de
           l'année civile de son versement, plus de neuf depuis le 1er septembre
           2023 — et elle est supprimée au départ hors de France (L. 815-1,
-          R. 111-2, fiche residence_et_minimum_vieillesse) ; la saisie connaît
-          la résidence déclarée hors de France, à compter du départ, et les
-          mois passés en France chaque année. Une résidence ou des mois
-          déclarés prennent la place de la présomption
+          R. 111-2, fiche residence_et_minimum_vieillesse) ; ni la
+          Nouvelle-Calédonie, ni la Polynésie française, ni Wallis-et-Futuna, ni
+          Mayotte avant 2028 n'y entrent, et l'on y finit le plus souvent sa vie
+          quand on y a fini sa carrière ; la saisie connaît la résidence déclarée,
+          à compter du départ, et les mois passés en France chaque année. Une
+          résidence ou des mois déclarés prennent la place de la présomption
 
   origines_de_ligne:
     valeurs:

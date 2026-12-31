@@ -377,10 +377,11 @@ def _personne(annee_naissance: int, mois_naissance: int, sexe: str,
     d'activité, au plus tard au départ, et l'``activite`` —, ses ``pensions``
     étrangères — l'État, l'``age`` où elle commence, compté de même, et son
     montant ``mensuel`` en euros de cette date —, l'État de ``residence``
-    après le départ, et les ``mois_en_france`` de chaque année. Des périodes à
-    l'étranger, des actes de la caisse de chaque État, une résidence, que
-    :func:`periodes_a_l_etranger`, :func:`pensions_etrangeres` et
-    :func:`residence` relisent.
+    après le départ ou, en France, la ``collectivite``
+    (:data:`RESIDENCES_EN_FRANCE`), et les ``mois_en_france`` de chaque année.
+    Des périodes à l'étranger, des actes de la caisse de chaque État, une
+    résidence, que :func:`periodes_a_l_etranger`, :func:`pensions_etrangeres`
+    et :func:`residence` relisent.
     ``reversion_agricole`` déclare la réversion que le régime des non-salariés
     agricoles sert à l'assuré, veuf ou veuve d'un de ses assurés (L. 732-41 à
     L. 732-46) : son ``debut``, une date comme le décès, après la naissance,
@@ -761,6 +762,12 @@ SERVICES_CLASSES_DES_IEG = ("services_actifs_ieg", "services_insalubres_ieg")
 #: La nature d'une activité exercée hors de France : salariée, ou non.
 ACTIVITES_A_L_ETRANGER = ("salariee", "non_salariee")
 
+#: Où réside en France, après son départ, la personne qui le dit : la métropole
+#: et les départements d'outre-mer que la même règle régit, ou une collectivité
+#: qui sert à ses retraités un autre minimum vieillesse, sous son code de pays
+#: (ISO 3166).
+RESIDENCES_EN_FRANCE = ("metropole", "NC", "PF", "WF", "YT", "PM")
+
 
 def _etat_etranger(code) -> str:
     """Le code d'un État étranger, tel qu'un fait le porte pour territoire ;
@@ -813,12 +820,21 @@ def _etranger(assure: dict, age_liquidation: float | None, etranger: dict) -> li
     mois = etranger.get("mois_en_france")
     if mois is not None and not 0 <= mois <= MOIS_PAR_AN:
         raise ValueError(f"les mois en France chaque année : de 0 à 12, reçu {mois}")
-    if etranger.get("residence") is not None or mois is not None:
-        # Hors de France, son État ; en France, les mois qu'elle y passe.
+    ailleurs = etranger.get("residence")
+    collectivite = etranger.get("collectivite")
+    if collectivite is not None and collectivite not in RESIDENCES_EN_FRANCE:
+        raise ValueError("où l'on réside en France : metropole, NC, PF, WF, YT ou PM, reçu "
+                         f"« {collectivite} »")
+    if collectivite is not None and ailleurs is not None:
+        raise ValueError("on réside en France ou dans un État étranger : "
+                         f"« {collectivite} » et « {ailleurs} »")
+    if ailleurs is not None or mois is not None or collectivite is not None:
+        # Hors de France, son État ; en France, les mois qu'elle y passe, et où.
+        en_france = {"mois_en_france": mois, "collectivite": collectivite}
         faits.append(fait(f"residence_{ASSURE}", ASSURE, "residence", _jour(depart),
-                          attributs=None if mois is None else {"mois_en_france": mois},
-                          territoire=(None if etranger.get("residence") is None
-                                      else _etat_etranger(etranger["residence"]))))
+                          attributs={cle: valeur for cle, valeur in en_france.items()
+                                     if valeur is not None},
+                          territoire=None if ailleurs is None else _etat_etranger(ailleurs)))
     return faits
 
 
@@ -1563,8 +1579,9 @@ def reversion_agricole(chronologie: dict, personne: str) -> dict | None:
 
 def residence(chronologie: dict, personne: str) -> dict | None:
     """La résidence qu'une personne déclare après son départ, si elle la dit :
-    hors de France, son État pour territoire ; en France, la métropole, et
-    les ``mois_en_france`` qu'elle y passe chaque année."""
+    hors de France, son État pour territoire ; en France, les
+    ``mois_en_france`` qu'elle y passe chaque année et la ``collectivite`` où
+    elle réside, quand elle les dit."""
     faits = faits_de(chronologie, personne, "residence")
     return faits[0] if faits else None
 

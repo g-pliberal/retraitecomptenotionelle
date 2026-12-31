@@ -2725,6 +2725,7 @@ def _types_des_faits() -> dict:
         "pensions_etrangeres": tuple[PensionEtrangere, ...],
         "residence": str | None,
         "mois_en_france": int | None,
+        "collectivite": str | None,
         "reversion_agricole": ReversionAgricole | None,
         "emploi_retraite": _emploi_retraite_des_donnees,
         "retraite_progressive": tuple[DateMois, float] | None,
@@ -2742,7 +2743,8 @@ def _types_des_faits() -> dict:
 FAITS_DE_LA_CARRIERE = frozenset(("pension_d_invalidite", "radiation_pour_invalidite",
                                   "incapacite_permanente", "inaptitude",
                                   "periodes_a_l_etranger", "pensions_etrangeres", "residence",
-                                  "mois_en_france", "reversion_agricole", "emploi_retraite",
+                                  "mois_en_france", "collectivite", "reversion_agricole",
+                                  "emploi_retraite",
                                   "retraite_progressive", "naissances_des_enfants",
                                   "enfant_invalide", "annees_declarees", "conjoint", "ex_conjoints", "deces"))
 

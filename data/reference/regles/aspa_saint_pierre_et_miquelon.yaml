@@ -1,0 +1,248 @@
+schema_version: 1
+id: aspa_saint_pierre_et_miquelon
+intitule: >-
+  À Saint-Pierre-et-Miquelon, l'allocation de solidarité aux personnes âgées s'applique depuis
+  juillet 2016 à des montants plus élevés qu'en métropole : 1 372,86 € par mois pour une personne
+  seule et 2 157,36 € pour un couple en 2025, contre 1 034,28 € et 1 605,73 € ; avant elle,
+  l'allocation minimale portait la pension à un premier montant, et l'allocation supplémentaire
+  la somme à un plafond local.
+domaine: minima
+regimes: [cps_saint_pierre_et_miquelon]
+etape: foyer_et_net
+face: droit
+etat: approchee
+lit:
+- la résidence de la personne à Saint-Pierre-et-Miquelon
+- ses pensions, celles d'un autre État comprises, et les ressources de son conjoint
+- son âge, et celui de son conjoint
+ecrit:
+- l'allocation de solidarité aux personnes âgées, à son montant de Saint-Pierre-et-Miquelon
+dates_qui_decident:
+- pension.echeance
+versions:
+- id: avant_aout_1987
+  statut: lue
+  textes:
+  - id: LEGIARTI000006757177
+    article: loi n° 87-563 du 17 juillet 1987, article 21
+    en_vigueur: 1987-08-01
+    citation: >-
+      « dispose de ressources insuffisantes, les prestations qu'il perçoit sont majorées pour être
+      portées à un montant minimum »
+    lu_le: 2026-12-31
+  bornes:
+    pension.echeance: [null, 1987-08-01]
+  contenu:
+    droit: >-
+      aucun minimum que le modèle calcule : l'allocation aux vieux travailleurs que des arrêtés
+      revalorisaient de 1981 à 1985 n'est pas lue
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    sans objet : aucune allocation que le modèle calcule
+- id: allocations_de_1987
+  statut: lue
+  textes:
+  - id: LEGIARTI000006774275
+    article: décret n° 89-110 du 20 février 1989, article 34
+    en_vigueur: 1989-02-22
+    citation: >-
+      « Le plafond de ressources annuel mentionné aux articles 22 et 25 de la loi du 17 juillet
+      1987 susvisée est fixé à 38 600 F pour une personne seule et à 63 600 F pour un couple au 1er
+      août 1987. »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000006774264
+    article: décret n° 89-110 du 20 février 1989, article 24
+    en_vigueur: 1989-02-22
+    citation: « Le montant annuel de l'allocation minimale est fixé à 16 300 F au 1er août 1987. »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000006774274
+    article: décret n° 89-110 du 20 février 1989, article 33
+    en_vigueur: 1989-02-22
+    citation: >-
+      « Le montant annuel de l'allocation supplémentaire est fixé pour une personne seule à 22 300 F
+      et pour un couple à 31 000 F au 1er août 1987. »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000006757178
+    article: loi n° 87-563 du 17 juillet 1987, article 22
+    en_vigueur: 1987-08-01
+    citation: >-
+      « Lorsque le total de l'allocation et des ressources personnelles du bénéficiaire ou des
+      époux dépasse ces chiffres, l'allocation est réduite à due concurrence. »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000006757180
+    article: loi n° 87-563 du 17 juillet 1987, article 24
+    en_vigueur: 1987-08-01
+    citation: >-
+      « Toute personne résidant sur le territoire de la collectivité territoriale de
+      Saint-Pierre-et-Miquelon et y ayant résidé ou ayant résidé sur le territoire métropolitain,
+      dans un département ou un territoire d'outre-mer ou à Mayotte pendant une durée et dans des
+      conditions déterminées, titulaire d'un ou de plusieurs avantages de vieillesse et ayant un âge
+      minimum, abaissé en cas d'inaptitude au travail, bénéficie d'une allocation supplémentaire »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000006774281
+    article: décret n° 89-110 du 20 février 1989, article 37
+    en_vigueur: 1989-02-22
+    citation: >-
+      « Soixante ans du 1er août 1987 au 31 décembre 1989 ; Soixante et un ans du 1er janvier 1990 au
+      31 décembre 1991 ; Soixante-deux ans du 1er janvier 1992 au 31 décembre 1993 ; Soixante-trois
+      ans du 1er janvier 1994 au 31 décembre 1995 ; Soixante-quatre ans du 1er janvier 1996 au 31
+      décembre 1997. »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000006774284
+    article: décret n° 89-110 du 20 février 1989, article 38, rédaction de 2004
+    en_vigueur: 2004-01-01
+    citation: >-
+      « est fixé au 1er janvier 2003 à 8 327,53 Euros pour une personne seule et à 13 722,64 Euros
+      pour un couple »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000006757199
+    article: loi n° 87-563 du 17 juillet 1987, article 35
+    en_vigueur: 2000-12-14
+    citation: >-
+      « L'allocation minimale, l'allocation supplémentaire, l'allocation spéciale ainsi que les
+      plafonds de ressources, sont revalorisés automatiquement, à la même date et du même taux que le
+      sont en métropole les allocations prévues au titre Ier du livre VIII du code de la sécurité
+      sociale et les plafonds de ressources y afférant. »
+    lu_le: 2026-12-31
+  bornes:
+    pension.echeance: [1987-08-01, 2016-07-01]
+  contenu:
+    droit: >-
+      l'allocation minimale, qui porte la pension à son montant, puis l'allocation supplémentaire,
+      réduite de ce que les ressources du foyer, allocation minimale comprise, dépassent du plafond ;
+      les deux ensemble atteignent le plafond de la personne seule, et celui du couple quand les deux
+      conjoints les ont ; revalorisées comme en métropole ; soixante ans en 1987, soixante-cinq depuis
+      1998, cinq ans plus tôt en cas d'inaptitude
+    parametres:
+      ages:
+      - {depuis: "1987-08-01", age: 60, inapte: 55}
+      - {depuis: "1990-01-01", age: 61, inapte: 56}
+      - {depuis: "1992-01-01", age: 62, inapte: 57}
+      - {depuis: "1994-01-01", age: 63, inapte: 58}
+      - {depuis: "1996-01-01", age: 64, inapte: 59}
+      - {depuis: "1998-01-01", age: 65, inapte: 60}
+      bareme_par_an:
+      - {depuis: "1987-08-01", seule: 5884.53, menage: 9695.76}
+      - {depuis: "2003-01-01", seule: 8327.53, menage: 13722.64}
+      - {depuis: "2016-04-01", seule: 12669.75, menage: 19909.54}
+      premier_etage:
+        montant: 2484.92
+        plafond_du_menage: 9695.76
+        detail: "allocation minimale et allocation supplémentaire, sous le plafond de ressources"
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : la loi n° 87-563, le décret n° 89-110 dans ses rédactions et la page du
+    CLEISS sur l'archipel ; aucun cas chiffré de ces années ; tests/js/minimum-outre-mer.test.js
+    refait les montants des décrets
+- id: aspa_de_2016
+  statut: lue
+  textes:
+  - id: LEGIARTI000037951138
+    article: loi n° 87-563 du 17 juillet 1987, article 7
+    en_vigueur: 2020-01-01
+    citation: >-
+      « 8° A compter du 1er juillet 2016, les montants de l'allocation de solidarité aux personnes
+      âgées et des plafonds de ressources opposables sont égaux à la somme des montants des allocations
+      minimales et supplémentaires fixés au 30 juin 2016 dans le cadre des règles en vigueur à cette date
+      et sont revalorisés dans les conditions fixées à l'article L. 816-2 et au g du 1° de l'article 5 »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000034740756
+    article: décret n° 2017-1000 du 10 mai 2017, article 6, III
+    en_vigueur: 2017-05-12
+    citation: >-
+      « à 12 669,75 euros à compter du 1er avril 2016 » ; « à 19 909,54 euros à compter du 1er avril
+      2016 »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000036883960
+    article: décret n° 2017-1000 du 10 mai 2017, article 6, III, rédaction du décret n° 2018-340
+    en_vigueur: 2018-04-01
+    citation: >-
+      « à 13 174,18 euros par an à compter du 1er avril 2018, à 13 594,18 euros par an à compter du 1er
+      janvier 2019 et à 14 014,18 euros par an à compter du 1er janvier 2020 » ; « à 20 702,21 euros par
+      an à compter du 1er avril 2018, à 21 362,20 euros par an à compter du 1er janvier 2019 et à
+      22 022,19 euros par an à compter du 1er janvier 2020 »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000054477767
+    article: L. 111-2 CSS
+    en_vigueur: 2026-07-23
+    citation: >-
+      « les titres I er à IV de son livre VIII ainsi que [...] sont également applicables à
+      Saint-Pierre-et-Miquelon dans les conditions prévues au titre V bis du livre VII »
+    lu_le: 2026-12-31
+  bornes:
+    pension.echeance: [2016-07-01, null]
+  contenu:
+    droit: >-
+      l'allocation de solidarité aux personnes âgées, à l'âge, aux mois passés en France et selon le
+      calcul de la métropole, à ses montants de Saint-Pierre-et-Miquelon, revalorisés comme ceux de
+      la métropole
+    parametres:
+      sejour_de_la_metropole: true
+      bareme_par_an:
+      - {depuis: "2016-04-01", seule: 12669.75, menage: 19909.54}
+      - {depuis: "2018-04-01", seule: 13174.18, menage: 20702.21}
+      - {depuis: "2019-01-01", seule: 13594.18, menage: 21362.20}
+      - {depuis: "2020-01-01", seule: 14014.18, menage: 22022.19}
+      - {depuis: "2025-01-01", seule: 16474.32, menage: 25888.32}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : la page du CLEISS sur la sécurité sociale de l'archipel, qui donne les
+    montants mensuels de 2025 (1 372,86 € seul, 2 157,36 € en couple), sans cas chiffré
+approximations:
+- version: [allocations_de_1987, aspa_de_2016]
+  ecart: >-
+    Entre deux montants lus, l'allocation suit celle de la métropole ; la hausse propre à l'archipel,
+    quand ses prix montent plus vite, n'est lue qu'aux dates des montants : elle a porté l'écart avec la
+    métropole de 17 % en 2003 à 32 % en 2016.
+  effet: les allocations servies de 1988 à 2002, de 2004 à 2015 et de 2021 à 2024 ; non mesuré
+- version: [allocations_de_1987]
+  ecart: >-
+    L'allocation minimale garde la part qu'elle avait du plafond du couple en 1987, 16 300 F sur
+    63 600 : aucun de ses montants d'après n'est lu. Elle est servie à tout résident, quand la loi
+    la réserve au ressortissant du régime de l'archipel (article 21).
+  effet: >-
+    le partage entre les deux allocations, qui ne change ce qui est servi qu'au couple et à qui n'a
+    pas de pension de l'archipel ; non mesuré
+- version: [allocations_de_1987, aspa_de_2016]
+  ecart: >-
+    Les ressources sont les pensions de la personne et ce que son conjoint déclare.
+  effet: une allocation trop élevée pour qui a d'autres revenus ; non mesuré
+sources:
+  lu_le: 2026-12-31
+  prochaine_relecture: 2027-06-30
+  a_relire:
+  - >-
+    Le titre V bis du livre VII du code, où l'ordonnance n° 2026-648 du 22 juillet 2026 a porté
+    l'article 7 de la loi de 1987, en cours de traitement dans LEGI au 27 décembre 2026.
+  - >-
+    Les arrêtés de revalorisation propres à l'archipel, de 1988 à 2015 et depuis 2021.
+  lectures:
+  - type: legifrance
+    reference: >-
+      loi n° 87-563, articles 7, 21 à 25 et 35, décret n° 89-110, articles 21 à 38, décret
+      n° 2017-1000, article 6, dans l'index LEGI du dépôt mis à jour au 27 décembre 2026
+    date: 2026-12-31
+  - type: autre
+    reference: CLEISS, « La sécurité sociale à Saint-Pierre-et-Miquelon », montants au 1er janvier 2025
+    date: 2026-12-31
+    url: https://www.cleiss.fr/docs/regimes/regime_stpm.html
+code:
+  moteur: >-
+    foyerEtNet demande au minimum de la collectivité où réside la personne ce qu'il lui sert ;
+    selonLeBareme lit la fiche à l'échéance
+  javascript: >-
+    moteur/js/droit/outre_mer.js : selonLeBareme, minimumDeLaCollectivite ;
+    moteur/js/droit/foyer.js : foyerEtNet
+  parametres: >-
+    contenu.parametres de chaque version : ages, bareme_par_an, premier_etage,
+    sejour_de_la_metropole
+  tests: >-
+    tests/js/minimum-outre-mer.test.js, les montants des décrets, que
+    tests/test_minimum_outre_mer.py lance
+historique:
+- >-
+  2026-12-31 — écrite avec la condition de résidence de l'allocation de solidarité aux personnes
+  âgées (L. 815-1) : le modèle servait à Saint-Pierre-et-Miquelon les montants de la métropole.
+effet: >-
+  Les retraités de Saint-Pierre-et-Miquelon à petite pension : 1 385,22 € par mois au plus en 2026
+  pour une personne seule, au lieu des 1 043,59 € de la métropole.

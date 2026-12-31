@@ -119,7 +119,8 @@ ETAPES_LIQUIDATION = [
      "les minima, la surcote parentale, la majoration pour enfants"),
     ("faire_vivre", "revalorisation.js",
      "le coefficient de chaque pension, du départ à l'échéance"),
-    ("foyer_et_net", "droit/foyer.js", "l'ASPA, au départ puis à chaque échéance"),
+    ("foyer_et_net", "droit/foyer.js",
+     "l'ASPA, ou le minimum de la collectivité d'outre-mer, au départ puis à chaque échéance"),
 ]
 
 #: Les familles de régimes de l'inventaire, comme la carte de justesse les nomme.

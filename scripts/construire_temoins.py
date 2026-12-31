@@ -1543,6 +1543,29 @@ def _cas() -> list[dict]:
         "naissance": "1949-01-15", "debut": "1993-01", "liquidation": "2009-07",
         "etranger1_pays": "DE", "etranger1_debut": "1969-07", "etranger1_fin": "1988-01",
         "etranger2_pays": "BE", "etranger2_debut": "1988-01", "etranger2_fin": "1993-01"}))
+    # LE MINIMUM VIEILLESSE DES COLLECTIVITÉS D'OUTRE-MER (droit/outre_mer.js) : la petite
+    # carrière dans chacune, présumée y rester ; la calédonienne partie en métropole, le
+    # Parisien installé à Papeete ; et la pension de la CAFAT prise avant 2007, qui porte
+    # elle-même un minimum.
+    petite = {"naissance": "1959-01-01", "sexe": "F", "debut": "1994-01",
+              "liquidation": "2026-01", "unite_revenu": "moyen", "salaire": "0.2"}
+    caledonienne = {**petite, "statut": "salarie_nouvelle_caledonie"}
+    cas.append(("collectivite_nouvelle_caledonie", caledonienne))
+    cas.append(("collectivite_nouvelle_caledonie_partie_en_metropole", {
+        **caledonienne, "residence": "metropole"}))
+    cas.append(("collectivite_nouvelle_caledonie_pension_de_2005", {
+        **caledonienne, "naissance": "1945-01-01", "debut": "1983-01",
+        "liquidation": "2005-01"}))
+    cas.append(("collectivite_polynesie", {**petite, "statut": "salarie_polynesie"}))
+    cas.append(("collectivite_polynesie_depuis_la_metropole", {
+        **petite, "naissance": "1949-01-01", "debut": "1984-01", "liquidation": "2010-01",
+        "residence": "PF"}))
+    cas.append(("collectivite_wallis_et_futuna", {
+        **petite, "statut": "salarie_wallis_et_futuna"}))
+    cas.append(("collectivite_mayotte", {
+        **petite, "statut": "salarie_mayotte", "interruptions": "2002:2025:sans_activite"}))
+    cas.append(("collectivite_saint_pierre_et_miquelon", {
+        **petite, "statut": "salarie_saint_pierre_et_miquelon"}))
     # LE RÉTABLISSEMENT : qui part sans la durée qui ouvre une pension — quinze
     # ans avant 2011, deux depuis — passe au régime général et à l'Ircantec,
     # le premier portant le dernier traitement dans la limite du plafond de
@@ -2852,6 +2875,13 @@ def _pages() -> dict:
         # des non-résidents, au lieu de la CSG (action 138, étape 2).
         ("simuler_non_resident", "/simuler", {
             **BASE, "montants": "net", "residence": "ES",
+        }),
+        # En Nouvelle-Calédonie, le complément de retraite de solidarité au lieu de
+        # l'ASPA : la note qui le dit, le nom du minimum dans les montants et par année.
+        ("simuler_nouvelle_caledonie", "/simuler", {
+            "naissance": "1959-01-01", "sexe": "F", "debut": "1994-01",
+            "liquidation": "2026-01", "unite_revenu": "moyen", "salaire": "0.2",
+            "statut": "salarie_nouvelle_caledonie", "montants": "net",
         }),
         # Le salaire saisi en euros : le formulaire change de libellé et donne
         # l'échelle chiffrée, au lieu du multiple que personne ne connaît.

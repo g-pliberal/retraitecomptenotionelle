@@ -50,6 +50,7 @@ import {
   REGIMES_DES_NAVIGANTS, anneesSansVol, limiteDesAnnuites, salaireMoyenDeLaTranche,
   salairePlafonne,
 } from "./navigants.js";
+import { minimumDePensionCafat } from "./outre_mer.js";
 import * as primes from "./primes.js";
 import * as regimesSpeciaux from "./regimes_speciaux.js";
 import * as retrep from "./retrep.js";
@@ -425,8 +426,8 @@ export class Pensions {
     this.minimaDePension = minimaDePension;
     /**
      * Les pensions que leur caisse porte à un minimum à elle : `{indice, code, minimum}`,
-     * `code` l'avantage qu'il est — celui de Mayotte (`minimumDeMayotte`), celui de la caisse
-     * locale de retraites de Nouvelle-Calédonie (`minimumDePensionClr`).
+     * `code` l'avantage qu'il est — celui de Mayotte (`minimumDeMayotte`), ceux des caisses de
+     * Nouvelle-Calédonie (`minimumDePensionClr`, `minimumDePensionCafat`).
      */
     this.minimaDesCaisses = minimaDesCaisses;
     /**
@@ -1176,6 +1177,13 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           || (abattement < 1.0 && REVERSIONS_SANS_MINORATION.includes(reversionDuRegime)))
           ? { abattement_des_points: abattement } : {}),
       });
+      if (periode.avantages_non_contributifs.includes("minimum_de_pension_cafat")) {
+        const minimum = minimumDePensionCafat(moteur, carriere);
+        if (minimum !== null) {
+          eligiblesMinimumDesCaisses.push({
+            indice: pensions.length - 1, code: "minimum_de_pension_cafat", minimum });
+        }
+      }
       if (abattement > 0.0 && abattement < 1.0) {
         anticipations.push([code, abattement]);
       } else if (abattement > 1.0) {

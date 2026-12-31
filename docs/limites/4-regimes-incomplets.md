@@ -183,7 +183,7 @@ de liquidation a été lu à la source et décrit, sans que rien n'en soit calcu
 * **Des régimes calculés, mais approchés.** Outre-mer, la caisse de
   Saint-Pierre-et-Miquelon, la CAFAT, la CPS de Polynésie, Wallis-et-Futuna et
   les fonctionnaires calédoniens ont des règles que la fiche de régime ne
-  porte pas : salaire de référence, abattements, anticipation, minimum. Ce que
+  porte pas : salaire de référence, abattements, anticipation. Ce que
   la caisse des fonctionnaires calédoniens retient de toutes ses pensions est
   retiré au départ, puis au taux de chaque année, jusqu'à son minimum de
   pension ; celui d'avant juillet 2003 n'est pas connu, et le modèle n'en sert
@@ -812,7 +812,37 @@ quantiles —, et vérifie que les déciles des résidents en France qui en
 sortent sont ceux qu'elle publie. Ce qui reste d'approché : entre deux
 quantiles, leur répartition est supposée uniforme. La simulation individuelle
 applique la même condition depuis le 1er octobre 2026 : qui déclare résider
-hors de France ne reçoit pas la garantie, au départ ni aujourd'hui.
+hors de France ne reçoit pas la garantie, au départ ni aujourd'hui. Elle la sert
+en Nouvelle-Calédonie, en Polynésie française, à Wallis-et-Futuna et à Mayotte
+comme en métropole, alors que l'ASPA n'y existe pas : la proposition ne dit pas
+si elle doit y valoir.
+
+**Outre-mer, le minimum vieillesse du système 1 est celui de la collectivité où
+l'on réside.** *Corrigé le 31 décembre 2026 (action 185).* L'ASPA ne vaut qu'en
+métropole, dans les départements d'outre-mer hors Mayotte, à Saint-Barthélemy et
+à Saint-Martin, et à d'autres montants à Saint-Pierre-et-Miquelon (L. 815-1). À sa
+place, la Nouvelle-Calédonie sert le complément de retraite de solidarité, la
+Polynésie française l'allocation complémentaire, Mayotte l'allocation spéciale, que
+le modèle fait rejoindre l'ASPA de 2028 à 2035 (fiches
+`complement_retraite_de_solidarite_nouvelle_caledonie`,
+`allocation_complementaire_de_retraite_polynesie`,
+`allocation_speciale_personnes_agees_mayotte`, `aspa_saint_pierre_et_miquelon`). À
+Wallis-et-Futuna, aucun texte n'a été trouvé, et le modèle ne sert rien. Ses limites :
+
+* qui ne dit pas où il réside est supposé vivre là où sa carrière finit : le
+  fonctionnaire de l'État rentré en métropole après quelques années à Nouméa doit le
+  dire ; qui déclare une collectivité où sa carrière ne finit pas n'y compte sa
+  résidence que depuis son départ ;
+* ni le minimum vieillesse que les provinces calédoniennes accordent sur dossier, ni
+  l'allocation que le régime de solidarité polynésien sert à qui n'a aucune pension, ne
+  sont calculés ;
+* avant 2007, la CAFAT portait la pension elle-même à un minimum, que le modèle sert au
+  départ sans le donner plus tard aux pensions prises avant qu'il existe (fiche
+  `cafat_minimum_de_pension`) ;
+* le net retire à ces résidents la CSG, la CRDS et la contribution de solidarité de la
+  métropole, dues par les seuls domiciliés en France au sens de l'impôt sur le revenu
+  (L. 136-1), et aucun prélèvement local, telle la contribution calédonienne de
+  solidarité.
 
 **Les montants sont des euros de 2026, déflatés par les prix.** <!--chiffre:mesure(parametre?nom=garantie_vieillesse_mensuelle)-->800<!--/--> € et <!--chiffre:mesure(parametre?nom=allocation_isolement_mensuelle)-->250<!--/--> €
 sont ceux de la proposition ; une liquidation de 1995 les reçoit ramenés par

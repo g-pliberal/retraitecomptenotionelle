@@ -1,0 +1,296 @@
+schema_version: 1
+id: cafat_minimum_de_pension
+intitule: >-
+  La pension de la CAFAT prise avant 2007 ne descend pas sous un minimum fixé par paliers
+  d'années de salariat, sans condition de ressources ni de résidence : en 2006, de 31 590 F CFP
+  par mois pour cinq à neuf années à 75 820 F pour quarante et plus, soit 264,72 € à 635,37 €.
+  Il naît en octobre 1969, en francs indexés, passe en points en juin 1985, et laisse la place
+  en 2007 au complément de retraite de solidarité, sous conditions.
+domaine: minima
+regimes: [cafat_nouvelle_caledonie]
+etape: completer_tous_regimes
+face: droit
+etat: approchee
+lit:
+- la pension de la caisse, une fois l'abattement ou la majoration du report appliqués
+- les années de salariat à la CAFAT, celles d'avant 60 ans à part jusqu'en mai 1985
+- les prix, qui portent les montants de 1969 et de 2006 à l'année du départ
+ecrit:
+- le complément qui porte la pension au minimum
+dates_qui_decident:
+- liquidation.date_effet
+# Les délibérations de l'assemblée territoriale modifient toutes la délibération n° 300 du
+# 17 juin 1961. Elles sont lues au fac-similé du Journal officiel de la Nouvelle-Calédonie, que
+# le dossier du projet garde (architecture/cafat-nouvelle-caledonie/sources/jonc/). Les deux
+# tables se recoupent : 12 000 F de mars 1969 font, aux prix de 1985, 50 159 F par mois ;
+# 4 788 points à 190,02 F, ramenés de 2006 à 1985, 49 121 F.
+versions:
+- id: remboursement
+  statut: lue
+  textes:
+  - reference: >-
+      délibération n° 300 du 17 juin 1961, article 7, et sa rédaction de la délibération n° 51 du
+      20 février 1963, article 6 (JONC n° 5078, p. 173)
+    article: article 7
+    en_vigueur: 1961-09-01
+    citation: >-
+      « Lorsque le montant de la pension de retraite, bonifications non comprises, est inférieur
+      au montant de l'allocation principale de solidarité […] ou lorsque la durée de l'assurance
+      est inférieure à 5 années, l'assuré obtient sur sa demande le remboursement d'une somme
+      égale à la fraction de cotisation mise à sa charge »
+    lu_le: 2026-12-31
+  bornes:
+    liquidation.date_effet: [null, 1969-10-01]
+  contenu:
+    droit: >-
+      aucun minimum : sous l'allocation de solidarité, l'assuré peut demander le remboursement de
+      sa part de cotisation, que le modèle ne porte pas
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    sans objet : aucun minimum n'y est servi
+- id: deliberation_107_de_1969
+  statut: lue
+  textes:
+  - reference: >-
+      délibération n° 107 du 29 octobre 1969, articles 1er et 5 (JONC du 14 novembre 1969, p. 957)
+    article: article 7 de la délibération n° 300, complété
+    en_vigueur: 1969-10-01
+    citation: >-
+      « Le montant mensuel de la pension de retraite majorée éventuellement des bonifications ne
+      peut être inférieur à un minimum déterminé en considération du nombre des années de
+      salariat prises en compte par la Caisse et fixé à : 6.000 frs indexés (base 100 mars 1969)
+      pour 10 à 19 ans de salariat ; 7.000 […] pour 20 à 29 ans ; 8.500 […] pour 30 à 39 ans ;
+      10.000 […] pour 40 ans de salariat et plus » ; « La présente délibération prendra effet à
+      compter du 1er octobre 1969 »
+    lu_le: 2026-12-31
+  - reference: délibération n° 99 du 9 mai 1969, article 1er (JONC du 23 mai 1969, p. 485)
+    article: article 1er
+    en_vigueur: 1969-04-01
+    citation: >-
+      « l'indice de cherté de vie base 100 Mars 1969 tel que celui qui résulte de l'arrêté
+      N° 69-100/CG du 13 Février 1969 »
+    lu_le: 2026-12-31
+  bornes:
+    liquidation.date_effet: [1969-10-01, 1971-01-01]
+  contenu:
+    droit: >-
+      un minimum par mois en francs de mars 1969, indexés sur la cherté de vie, dès dix années de
+      salariat
+    parametres:
+      par_duree: {"10": 6000, "20": 7000, "30": 8500, "40": 10000}
+      aux_prix_de: 1969
+      apres_60_ans_jusqu_a: 19
+      fiabilite: estimee
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : les pages du Journal officiel de la Nouvelle-Calédonie où elle paraît,
+    l'avis n° 09/2006 du conseil économique et social ; aucun cas chiffré ;
+    tests/js/minimum-outre-mer.test.js refait ses montants
+- id: deliberation_270_de_1970
+  statut: lue
+  textes:
+  - reference: >-
+      délibération n° 270 du 3 décembre 1970, articles 1er et 4 (JONC du 18 décembre 1970, p. 1124
+      et 1125)
+    article: article 7 de la délibération n° 300, dernier alinéa
+    en_vigueur: 1971-01-01
+    citation: >-
+      « 6.000 F indexés (base 100 mars 1969) pour 10 à 14 ans de salariat ; 7.000 F […] pour 15 à
+      19 ans ; 8.000 F […] pour 20 à 24 ans ; 9.000 F […] pour 25 à 29 ans ; 10.000 F […] pour 30
+      à 34 ans ; 11.000 F […] pour 35 à 39 ans ; 12.000 F […] pour 40 et plus » ; « La présente
+      délibération prendra effet à compter du 1er janvier 1971 »
+    lu_le: 2026-12-31
+  - reference: >-
+      délibération n° 362 du 9 décembre 1971, articles 1er et 3 (JONC du 24 décembre 1971, p. 1429)
+    article: article 7 de la délibération n° 300, complété
+    en_vigueur: 1971-12-01
+    citation: >-
+      « les périodes prises en compte par la Caisse comprennent les périodes d'activité salariée
+      effectuées après l'âge de 60 ans lorsqu'elles sont nécessaires pour permettre aux
+      travailleurs de bénéficier du montant minimum de pension affecté à la première ou à la
+      deuxième tranche de salariat »
+    lu_le: 2026-12-31
+  bornes:
+    liquidation.date_effet: [1971-01-01, 1983-08-01]
+  contenu:
+    droit: >-
+      le même minimum, par paliers de cinq années dès la dixième ; les années d'après 60 ans n'y
+      comptent que pour atteindre l'un des deux premiers paliers
+    parametres:
+      par_duree: {"10": 6000, "15": 7000, "20": 8000, "25": 9000, "30": 10000, "35": 11000, "40": 12000}
+      aux_prix_de: 1969
+      apres_60_ans_jusqu_a: 19
+      fiabilite: estimee
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : les pages du Journal officiel de la Nouvelle-Calédonie où elle paraît,
+    l'avis n° 09/2006 du conseil économique et social ; aucun cas chiffré ;
+    tests/js/minimum-outre-mer.test.js refait ses montants
+- id: deliberation_571_de_1983
+  statut: lue
+  textes:
+  - reference: >-
+      délibération n° 571 du 23 juin 1983, articles 2 et 3 (JONC du 12 juillet 1983, p. 1013)
+    article: article 8 de la délibération n° 300, dernier alinéa
+    en_vigueur: 1983-08-01
+    citation: >-
+      « Au cas où le montant annuel de la pension, calculé comme il est indiqué ci-dessus, est
+      inférieur à 60 000 F, cette pension est automatiquement portée à ce niveau de façon à ce
+      que aucun versement mensuel ne soit inférieur à 5 000 F quel que soit le nombre d'années de
+      salariat retenu pour le calcul de la pension »
+    lu_le: 2026-12-31
+  bornes:
+    liquidation.date_effet: [1983-08-01, 1985-06-01]
+  contenu:
+    droit: >-
+      les paliers de 1971, et 5 000 F par mois au moins, en francs courants, sans durée de
+      salariat
+    parametres:
+      par_duree: {"10": 6000, "15": 7000, "20": 8000, "25": 9000, "30": 10000, "35": 11000, "40": 12000}
+      aux_prix_de: 1969
+      apres_60_ans_jusqu_a: 19
+      plancher: 5000
+      fiabilite: estimee
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : les pages du Journal officiel de la Nouvelle-Calédonie où elle paraît,
+    l'avis n° 09/2006 du conseil économique et social ; aucun cas chiffré ;
+    tests/js/minimum-outre-mer.test.js refait ses montants
+- id: deliberation_74_de_1985
+  statut: lue
+  textes:
+  - reference: >-
+      délibération n° 74 du 22 mai 1985, articles 7 et 25 (JONC n° 6350 du 28 mai 1985, p. 664 et
+      667)
+    article: article 7 bis de la délibération n° 300
+    en_vigueur: 1985-06-01
+    citation: >-
+      « Le montant annuel de la pension de retraite majorée éventuellement de la bonification
+      prévue à l'article 6 ne peut être inférieur à un minimum déterminé en considération du
+      nombre des années de salariat prises en compte par la Caisse de compensation »
+    lu_le: 2026-12-31
+  - reference: >-
+      délibération n° 111 du 24 juillet 1985, articles 2 et 6 (JONC du 30 juillet 1985, p. 1056)
+    article: article 7 bis de la délibération n° 300
+    en_vigueur: 1985-06-01
+    citation: >-
+      « les chiffres 1995, 2394, 2793, 3192, 3592, 3989, 4388 et 4788 sont respectivement
+      substitués aux chiffres 1992, 2388, 2784, 3180, 3576, 3972, 4368, 4764 »
+    lu_le: 2026-12-31
+  - reference: >-
+      Conseil économique et social de la Nouvelle-Calédonie, avis n° 09/2006 du 1er septembre 2006
+      sur le projet de loi de pays portant création d'un complément retraite de solidarité
+    article: II-2, b
+    citation: >-
+      « le premier minima actuellement versé à une personne ayant travaillé 5 ans est de 31590 F,
+      la pension contributive s'élève à 7190 F »
+    lu_le: 2026-12-31
+  bornes:
+    liquidation.date_effet: [1985-06-01, 2007-01-01]
+  contenu:
+    droit: >-
+      le minimum en points par an, à la valeur du point de l'année : 1 995 points de cinq à neuf
+      années de salariat, 2 394 de dix à quatorze, 2 793 de quinze à dix-neuf, 3 192 de vingt à
+      vingt-quatre, 3 592 de vingt-cinq à vingt-neuf, 3 989 de trente à trente-quatre, 4 388 de
+      trente-cinq à trente-neuf, 4 788 dès quarante ; les montants sont ceux de 2006, à 190,02 F
+      le point, arrondis comme la caisse les arrondit
+    parametres:
+      par_duree: {"5": 31590, "10": 37910, "15": 44230, "20": 50550, "25": 56880, "30": 63170, "35": 69480, "40": 75820}
+      aux_prix_de: 2006
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : les fiches de paramètres de la caisse, de 2017 à 2026, qui donnent les
+    huit montants de l'année, 42 570 à 102 180 F en juillet 2026 ; l'avis de 2006, qui chiffre le
+    premier palier, 31 590 F ; tests/js/minimum-outre-mer.test.js le rejoue
+- id: complement_de_solidarite
+  statut: lue
+  textes:
+  - reference: >-
+      Conseil économique et social de la Nouvelle-Calédonie, avis n° 09/2006 du 1er septembre 2006
+      sur le projet de loi de pays portant création d'un complément retraite de solidarité
+    article: les bénéficiaires
+    en_vigueur: 2007-01-01
+    citation: >-
+      « La réforme projetée n'a pas d'incidence sur les personnes qui bénéficient actuellement des
+      minima. Elles conserveront le bénéfice de cet avantage. » ; « Les personnes qui liquident
+      leur pension après le 1er janvier 2007, devront satisfaire aux conditions de ressources, de
+      résidence en Nouvelle-Calédonie, d'âge, de durée d'activité »
+    lu_le: 2026-12-31
+  bornes:
+    liquidation.date_effet: [2007-01-01, null]
+  contenu:
+    droit: >-
+      plus aucun minimum dans la pension : le complément de retraite de solidarité, sous
+      conditions, vient à côté (fiche complement_retraite_de_solidarite_nouvelle_caledonie)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    sans objet : aucun minimum n'y est servi, le complément de solidarité a sa fiche
+    (complement_retraite_de_solidarite_nouvelle_caledonie)
+approximations:
+- version: [deliberation_107_de_1969, deliberation_270_de_1970, deliberation_571_de_1983, deliberation_74_de_1985]
+  ecart: >-
+    Les prix de la métropole tiennent lieu de l'indice de cherté de vie de Nouméa, puis de la
+    valeur du point d'avant 2006, qui ne sont pas trouvés.
+  effet: >-
+    non mesuré ; les deux tables se recoupent à 2 % près en 1985
+- version: [deliberation_107_de_1969, deliberation_270_de_1970, deliberation_571_de_1983, deliberation_74_de_1985]
+  ecart: >-
+    Le minimum est celui du jour du départ, revalorisé ensuite comme la pension. Les textes le
+    servent aussi aux pensions déjà prises (délibération n° 74, article 25) : la pension prise
+    avant octobre 1969, ou celle de cinq à neuf années prise avant juin 1985, y était portée
+    plus tard, ce que le modèle ne fait pas.
+  effet: au plus le premier minimum, pour ces pensions anciennes
+- version: [deliberation_107_de_1969, deliberation_270_de_1970, deliberation_571_de_1983, deliberation_74_de_1985]
+  ecart: >-
+    Les années de salariat sont toutes celles que la carrière affilie à la CAFAT, services
+    d'avant septembre 1961 compris, sans les conditions de leur validation (article 9). La
+    règle de décembre 1971 sur les années d'après 60 ans est lue dès octobre 1969.
+  effet: au plus un palier, 1 000 F de mars 1969 par mois
+- version: [deliberation_107_de_1969, deliberation_270_de_1970, deliberation_571_de_1983, deliberation_74_de_1985]
+  ecart: >-
+    La bonification pour conjoint à charge, que le texte compte dans la pension à comparer, n'est
+    pas calculée ; ni la pension de réversion de la caisse, qui avait le même minimum jusqu'en
+    mai 1985.
+  effet: aucun pour la première quand la pension est portée au minimum
+sources:
+  lu_le: 2026-12-31
+  prochaine_relecture: 2027-12-31
+  a_relire:
+  - >-
+    L'indice de cherté de vie de Nouméa de 1969 à 1985 et la valeur du point de 1985 à 2005.
+  - >-
+    La loi du pays n° 2006-13 du 22 décembre 2006, qui abroge le minimum pour les pensions prises
+    depuis 2007 : Juridoc ne répondait pas le 31 décembre 2026, l'avis de 2006 en tient lieu.
+  lectures:
+  - type: autre
+    reference: >-
+      Journal officiel de la Nouvelle-Calédonie, fac-similés des 23 mai et 14 novembre 1969, 18
+      décembre 1970, 24 décembre 1971, 12 juillet 1983, 28 mai et 30 juillet 1985
+    date: 2026-12-31
+    url: https://juridoc.gouv.nc/JuriDoc/jdJ196.nsf/JoncP/1969-00956/$File/1969-956.pdf?OpenElement
+  - type: autre
+    reference: >-
+      CAFAT, fiches des paramètres de janvier 2017 à juillet 2026, « Minimum mensuel des pensions
+      (D. n° 300 du 17.06.1961) »
+    date: 2026-12-31
+    url: https://www.cafat.nc/les-parametres/
+code:
+  moteur: >-
+    la liquidation dit le minimum de la pension (minimumDePensionCafat) ; l'étape qui complète y
+    porte la pension
+  javascript: >-
+    moteur/js/droit/outre_mer.js : minimumDePensionCafat ; moteur/js/droit/completer.js :
+    completerAvecLeMinimum
+  parametres: >-
+    contenu.parametres de chaque version : par_duree, aux_prix_de, apres_60_ans_jusqu_a, plancher,
+    fiabilite
+  tests: >-
+    tests/js/minimum-outre-mer.test.js, que tests/test_minimum_outre_mer.py lance
+historique:
+- >-
+  2026-12-31 — écrite avec le moteur : la fiche cafat_pension_de_base citait le minimum sans que
+  le modèle le calcule.
+effet: >-
+  Les pensions courtes ou de bas salaire prises avant 2007 : cinq années de salariat en ouvraient
+  264,72 € par mois en 2006, quand les points en payaient 60,25 €.

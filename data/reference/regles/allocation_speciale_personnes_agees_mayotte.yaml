@@ -1,0 +1,358 @@
+schema_version: 1
+id: allocation_speciale_personnes_agees_mayotte
+intitule: >-
+  À Mayotte, l'allocation spéciale pour les personnes âgées tient lieu de l'allocation de
+  solidarité aux personnes âgées, qui ne s'y applique pas avant 2028 : elle complète les
+  ressources jusqu'à 7 566,60 € par an pour une personne seule et 11 056,08 € pour un couple
+  depuis septembre 2023, montants que l'allocation de métropole revalorise, et qui la
+  rejoignent le 1er janvier 2035.
+domaine: minima
+regimes: [cssm_mayotte]
+etape: foyer_et_net
+face: droit
+etat: approchee
+lit:
+- la résidence de la personne à Mayotte, et depuis quand ; depuis 2026, les mois qu'elle passe en
+  France chaque année
+- ses pensions, celles d'un autre État comprises, et les ressources de son conjoint
+- son âge, et celui de son conjoint
+ecrit:
+- l'allocation spéciale pour les personnes âgées de Mayotte, à la place de l'allocation de
+  solidarité aux personnes âgées
+dates_qui_decident:
+- pension.echeance
+versions:
+- id: avant_juillet_2003
+  statut: lue
+  textes:
+  - id: LEGIARTI000006698338
+    article: ordonnance n° 2002-411 du 27 mars 2002, article 28
+    en_vigueur: 2003-01-01
+    citation: >-
+      « toute personne résidant à Mayotte depuis une durée minimale, atteignant un âge minimum,
+      perçoit une allocation spéciale pour les personnes âgées »
+    lu_le: 2026-12-31
+  bornes:
+    pension.echeance: [null, 2003-07-02]
+  contenu:
+    droit: >-
+      aucune allocation que le modèle calcule : le décret qui en fixe l'âge et le montant est du
+      1er juillet 2003 ; ce que Mayotte servait avant lui n'est pas lu
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    sans objet : aucune allocation que le modèle calcule
+- id: decret_de_2003
+  statut: lue
+  textes:
+  - id: LEGIARTI000006781045
+    article: décret n° 2003-589 du 1er juillet 2003, article 24
+    en_vigueur: 2003-07-02
+    citation: >-
+      « Le plafond annuel de ressources mentionné à l'article 28 de l'ordonnance du 27 mars 2002
+      susvisée, pour une personne seule est fixé à 3 000 Euros et à 1,8 fois ce montant pour un
+      couple. »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000006781047
+    article: décret n° 2003-589 du 1er juillet 2003, article 25
+    en_vigueur: 2003-07-02
+    citation: >-
+      « Le montant maximum annuel de l'allocation spéciale pour les personnes âgées est fixé à
+      1 800 Euros pour une personne seule. Pour un couple, le montant maximum de l'allocation
+      spéciale pour les personnes âgées est égal à 1,8 fois le montant prévu pour une personne
+      seule. »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000006781043
+    article: décret n° 2003-589 du 1er juillet 2003, article 23
+    en_vigueur: 2003-07-02
+    citation: >-
+      « Soixante ans pour les allocations spéciales prenant effet en 2003,2004,2005 ; Soixante et
+      un ans pour les allocations spéciales prenant effet en 2006 ; Soixante-deux ans pour les
+      allocations spéciales prenant effet en 2007 ; Soixante-trois ans pour les allocations
+      spéciales prenant effet en 2008 ; Soixante-quatre ans pour les allocations spéciales
+      prenant effet en 2009. » ; depuis 2010, « soixante-cinq ans ou soixante ans en cas
+      d'inaptitude »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000006781024
+    article: décret n° 2003-589 du 1er juillet 2003, article 5, auquel renvoie l'article 23, III
+    en_vigueur: 2003-07-02
+    citation: >-
+      « pour les pensions liquidées au titre de l'inaptitude prenant effet en 2003,2004 et 2005,
+      l'âge d'ouverture du droit est fixé à cinquante ans. A partir de 2006, l'âge d'ouverture des
+      droits augmente d'un an chaque année jusqu'à l'âge de soixante ans. »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000006781042
+    article: décret n° 2003-589 du 1er juillet 2003, article 22
+    en_vigueur: 2003-07-02
+    citation: « résidant depuis au moins un an à Mayotte »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000023279510
+    article: décret n° 2003-589, article 25, rédaction de décembre 2010
+    en_vigueur: 2010-12-25
+    citation: >-
+      « Ce montant est porté à 3 253,17 euros à partir du 1er avril 2010, à 3 652,98 euros à partir
+      du 1er avril 2011 et à 4 071,62 euros à partir du 1er avril 2012. »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000033155424
+    article: décret n° 2003-589, article 24, rédaction du décret n° 2016-1246
+    en_vigueur: 2016-04-01
+    citation: >-
+      « à 4 416 euros à compter du 1er avril 2016, à 4 608 euros à compter du 1er avril 2017 » ;
+      « Pour un couple, le plafond annuel de ressources est égal à 7 816,32 € à compter du 1er
+      avril 2016, à 7 994,88 € à compter du 1er avril 2017 »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000036904748
+    article: décret n° 2003-589, article 24, rédaction du décret n° 2018-349
+    en_vigueur: 2018-04-01
+    citation: >-
+      « à 4 999,20 € à compter du 1er avril 2018, à 5 209,20 € à compter du 1er janvier 2019 et à
+      5 419,20 € à compter du 1er janvier 2020 » ; « à 8 229,45 € à compter du 1er avril 2018, à
+      8 464,02 € à compter du 1er janvier 2019 et à 8 698,60 € à compter du 1er janvier 2020 »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000048241249
+    article: décret n° 2003-589, article 24, rédaction d'octobre 2023
+    en_vigueur: 2023-10-22
+    citation: >-
+      « est fixé à 7 566,60 euros pour une personne seule et à 11 056,08 euros pour un couple à
+      partir du 1er septembre 2023 »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000048241246
+    article: décret n° 2003-589, article 25, rédaction d'octobre 2023
+    en_vigueur: 2023-10-22
+    citation: >-
+      « Le montant maximum annuel de l'allocation spéciale pour les personnes âgées est fixé à
+      7 566,60 euros pour une personne seule et à 11 056,08 euros pour un couple à partir du 1er
+      septembre 2023. »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000026514504
+    article: décret n° 2003-589, article 22, rédaction d'octobre 2012
+    en_vigueur: 2012-10-21
+    citation: >-
+      « Le droit à l'allocation spéciale pour les personnes âgées est ouvert aux personnes
+      mentionnées à l'article 28 de l'ordonnance du 27 mars 2002 susvisée résidant depuis au moins
+      un an à Mayotte. »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000026514501
+    article: décret n° 2003-589, article 23, rédaction d'octobre 2012, aux mêmes âges
+    en_vigueur: 2012-10-21
+    citation: >-
+      « prenant effet à compter du 1er janvier 2010 est fixé à soixante-cinq ans ou soixante ans en
+      cas d'inaptitude constatée dans les conditions fixées à la section 3 du présent décret »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000026514421
+    article: décret n° 2003-589, article 5, rédaction d'octobre 2012, auquel renvoie l'article 23, III
+    en_vigueur: 2012-10-21
+    citation: >-
+      « l'assuré reconnu inapte au travail bénéficie d'une pension à taux plein à compter de l'âge
+      de soixante-deux ans » ; « Soixante ans pour les assurés nés avant le 1er janvier 1956 »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000036393183
+    article: ordonnance n° 2002-411 du 27 mars 2002, article 29
+    en_vigueur: 2018-12-31
+    citation: >-
+      « Le coefficient annuel de revalorisation de l'allocation spéciale pour les personnes âgées
+      ainsi que le plafond prévu à l'article 28 sont revalorisés dans les conditions prévues à
+      l'article L. 816-2 du code de la sécurité sociale. » ; « Lorsque ce total dépasse ce
+      plafond, il est servi une allocation spéciale réduite en conséquence. »
+    lu_le: 2026-12-31
+  bornes:
+    pension.echeance: [2003-07-02, 2026-01-01]
+  contenu:
+    droit: >-
+      ce qui manque aux ressources de la personne, et à celles de son conjoint, pour atteindre le
+      plafond, sans passer le montant maximum ; un an de résidence ; soixante ans en 2003,
+      soixante-cinq depuis 2010 ; en cas d'inaptitude, cinquante ans en 2003, cinquante-quatre en
+      2009, soixante depuis 2010 ; entre deux décrets, la hausse de l'allocation de métropole
+    parametres:
+      annees_de_residence:
+      - {depuis: "2003-07-02", annees: 1}
+      ages:
+      - {depuis: "2003-07-02", age: 60, inapte: 50}
+      - {depuis: "2006-01-01", age: 61, inapte: 51}
+      - {depuis: "2007-01-01", age: 62, inapte: 52}
+      - {depuis: "2008-01-01", age: 63, inapte: 53}
+      - {depuis: "2009-01-01", age: 64, inapte: 54}
+      - {depuis: "2010-01-01", age: 65, inapte: 60}
+      bareme_par_an:
+      - {depuis: "2003-07-02", seule: 3000, menage: 5400, maximum: 1800, maximum_menage: 3240}
+      - {depuis: "2007-01-01", seule: 3000, menage: 5400, maximum: 2532, maximum_menage: 4557.60}
+      - {depuis: "2010-04-01", seule: 3253.17, menage: 5855.71}
+      - {depuis: "2011-04-01", seule: 3652.98, menage: 6575.36}
+      - {depuis: "2012-04-01", seule: 4071.62, menage: 7328.92}
+      - {depuis: "2016-04-01", seule: 4416, menage: 7816.32}
+      - {depuis: "2017-04-01", seule: 4608, menage: 7994.88}
+      - {depuis: "2018-04-01", seule: 4999.20, menage: 8229.45}
+      - {depuis: "2019-01-01", seule: 5209.20, menage: 8464.02}
+      - {depuis: "2020-01-01", seule: 5419.20, menage: 8698.60}
+      - {depuis: "2023-09-01", seule: 7566.60, menage: 11056.08}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : le décret n° 2003-589 dans ses rédactions et la page du CLEISS sur le
+    régime de Mayotte ; des montants, aucun cas chiffré ; tests/js/minimum-outre-mer.test.js
+    refait ceux des décrets
+- id: residence_de_2026
+  statut: lue
+  textes:
+  - id: LEGIARTI000051288589
+    article: ordonnance n° 2002-411 du 27 mars 2002, article 28, rédaction de 2026
+    en_vigueur: 2026-01-01
+    citation: >-
+      « toute personne résidant à Mayotte depuis une durée minimale, justifiant d'une résidence
+      stable et régulière à Mayotte dans les conditions prévues à l'article L. 815-1 du code de la
+      sécurité sociale, atteignant un âge minimum, perçoit une allocation spéciale pour les
+      personnes âgées si elle ne bénéficie pas d'une pension versée par un régime de vieillesse ou
+      si celle-ci est inférieure à un plafond revalorisé chaque année »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000047453234
+    article: L. 815-1 CSS, auquel renvoie l'article 28 de l'ordonnance
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Un décret en Conseil d'Etat précise la condition de résidence mentionnée au présent
+      article, sa durée ne pouvant être inférieure à neuf mois par année civile. »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000054477905
+    article: L. 815-1 CSS, rédaction de l'ordonnance n° 2026-648, à la même durée
+    en_vigueur: 2026-07-23
+    citation: « sa durée ne pouvant être inférieure à neuf mois par année civile »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000051273892
+    article: loi n° 2025-199 du 28 février 2025, article 93, III
+    en_vigueur: 2025-03-01
+    citation: « Le présent article entre en vigueur le 1er janvier 2026. »
+    lu_le: 2026-12-31
+  bornes:
+    pension.echeance: [2026-01-01, 2028-01-01]
+  contenu:
+    droit: >-
+      la règle, les âges et les montants d'avant ; la résidence à Mayotte s'entend désormais comme
+      celle de l'allocation de métropole, à qui y passe plus de neuf mois par année civile
+    parametres:
+      annees_de_residence:
+      - {depuis: "2026-01-01", annees: 1}
+      ages:
+      - {depuis: "2003-07-02", age: 60, inapte: 50}
+      - {depuis: "2006-01-01", age: 61, inapte: 51}
+      - {depuis: "2007-01-01", age: 62, inapte: 52}
+      - {depuis: "2008-01-01", age: 63, inapte: 53}
+      - {depuis: "2009-01-01", age: 64, inapte: 54}
+      - {depuis: "2010-01-01", age: 65, inapte: 60}
+      bareme_par_an:
+      - {depuis: "2023-09-01", seule: 7566.60, menage: 11056.08}
+      sejour_de_la_metropole: true
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : l'ordonnance n° 2002-411, la loi n° 2025-199 et la page du CLEISS sur le
+    régime de Mayotte ; aucun cas chiffré
+- id: aspa_de_2028
+  statut: supposee
+  hypothese: >-
+    l'ordonnance porte les montants de Mayotte à ceux de la métropole le 1er janvier 2035 par un
+    coefficient « fixé par décret de manière croissante » ; le décret n'est pas paru : le
+    coefficient va en ligne droite de la part de 2027 à un
+  fiabilite: moyenne
+  textes:
+  - id: LEGIARTI000054474806
+    article: L. 759-24 CSS
+    en_vigueur: 2028-01-01
+    citation: >-
+      « Le montant de l'allocation de solidarité aux personnes âgées servie par la caisse de
+      sécurité sociale de Mayotte, ainsi que le plafond de ressources auquel est soumise cette
+      prestation, sont déterminés par l'application aux montants respectivement mentionnés à
+      l'article L. 815-4 et à l'article L. 815-9 d'un coefficient fixé par décret de manière
+      croissante entre le 1 er janvier 2028 et le 1 er janvier 2035 pour atteindre des montants
+      identiques à ceux applicables en métropole à cette dernière date. »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000054467090
+    article: L. 757-1 CSS
+    en_vigueur: 2028-01-01
+    citation: >-
+      « Le titre I er du livre VIII s'applique à Mayotte sous réserve des adaptations suivantes »
+    lu_le: 2026-12-31
+  bornes:
+    pension.echeance: [2028-01-01, null]
+  contenu:
+    droit: >-
+      l'allocation de solidarité aux personnes âgées de la métropole, à ses âges et à qui passe
+      plus de neuf mois par an en France, son montant et son plafond réduits par un coefficient
+      qui atteint un le 1er janvier 2035
+    parametres:
+      annees_de_residence:
+      - {depuis: "2028-01-01", annees: 1}
+      ages:
+      - {depuis: "2003-07-02", age: 60, inapte: 50}
+      - {depuis: "2006-01-01", age: 61, inapte: 51}
+      - {depuis: "2007-01-01", age: 62, inapte: 52}
+      - {depuis: "2008-01-01", age: 63, inapte: 53}
+      - {depuis: "2009-01-01", age: 64, inapte: 54}
+      - {depuis: "2010-01-01", age: 65, inapte: 60}
+      - {depuis: "2028-01-01", age: 65, inapte: 62}
+      bareme_par_an:
+      - {depuis: "2023-09-01", seule: 7566.60, menage: 11056.08}
+      rejoint_la_metropole: {de: 2027, en: 2035}
+      sejour_de_la_metropole: true
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    sans objet au 31 décembre 2026 : le décret qui fixera le coefficient n'est pas paru
+approximations:
+- version: [decret_de_2003]
+  ecart: >-
+    Le plafond de ressources du décret reste à 3 000 € jusqu'en avril 2012, quand le maximum de
+    l'allocation le dépasse depuis avril 2010 : des arrêtés non lus le revalorisaient. La fiche le
+    porte au maximum en 2010 et en 2011. Entre deux décrets, les montants suivent l'allocation de
+    métropole, ce que l'ordonnance n'écrit que depuis 2018.
+  effet: les allocations servies de 2004 à 2016 ; non mesuré
+- version: [decret_de_2003, residence_de_2026]
+  ecart: >-
+    L'âge de l'inapte, depuis 2010, est celui que l'article 23, I, écrit, soixante ans ; son III
+    renvoie à l'article 5, qui donnerait de cinquante-cinq à cinquante-neuf ans de 2010 à 2014,
+    puis, depuis octobre 2012, soixante-deux ans à qui est né en 1961 ou après.
+  effet: l'inapte de cinquante-cinq à soixante et un ans ; non mesuré
+- version: [decret_de_2003, residence_de_2026, aspa_de_2028]
+  ecart: >-
+    Ni les personnes à charge, dont chacune relève le plafond de 5 %, ni la condition de quinze ans
+    de résidence de l'étranger.
+  effet: non mesuré
+- version: [decret_de_2003, residence_de_2026, aspa_de_2028]
+  ecart: >-
+    Les ressources sont les pensions de la personne et ce que son conjoint déclare.
+  effet: une allocation trop élevée pour qui a d'autres revenus ; non mesuré
+- version: [residence_de_2026]
+  ecart: >-
+    L'ordonnance compte les mois passés à Mayotte ; la saisie demande les mois passés en France,
+    métropole et départements d'outre-mer compris.
+  effet: une allocation servie à qui partage son année entre Mayotte et la métropole ; non mesuré
+sources:
+  lu_le: 2026-12-31
+  prochaine_relecture: 2027-12-31
+  a_relire:
+  - >-
+    Le décret d'application de L. 759-24, qui dira le coefficient de 2028 à 2034, l'âge et la durée
+    de résidence.
+  - >-
+    Les arrêtés de revalorisation du plafond et de l'allocation de 2004 à 2015.
+  lectures:
+  - type: legifrance
+    reference: >-
+      ordonnance n° 2002-411, articles 28 et 29, décret n° 2003-589, articles 22 à 25, L. 757-1 et
+      L. 759-24 du code, dans l'index LEGI du dépôt mis à jour au 27 décembre 2026
+    date: 2026-12-31
+code:
+  moteur: >-
+    foyerEtNet demande au minimum de la collectivité où réside la personne ce qu'il lui sert ;
+    selonLeBareme lit la fiche à l'échéance
+  javascript: >-
+    moteur/js/droit/outre_mer.js : selonLeBareme, minimumDeLaCollectivite ;
+    moteur/js/droit/foyer.js : foyerEtNet
+  parametres: >-
+    contenu.parametres de chaque version : annees_de_residence, ages, bareme_par_an,
+    rejoint_la_metropole, sejour_de_la_metropole, fiabilite
+  tests: >-
+    tests/js/minimum-outre-mer.test.js, les montants des décrets, que
+    tests/test_minimum_outre_mer.py lance
+historique:
+- >-
+  2026-12-31 — écrite avec la condition de résidence de l'allocation de solidarité aux personnes
+  âgées (L. 815-1), que le modèle servait à Mayotte aux montants de la métropole.
+effet: >-
+  Les retraités de Mayotte à petite pension : 684,68 € par mois au plus en 2026 pour une personne
+  seule, au lieu des 1 043,59 € de l'allocation de métropole.

@@ -290,3 +290,55 @@ def test_avant_2009_avant_55_ans_le_depart_n_est_pas_ouvert(simulateur):
     assert resultat.motif_ouverture == "non_ouverte"
     pension = next(p for p in resultat.pensions_par_regime if p.regime == CAFAT)
     assert "coefficient d'anticipation 0.7000" in pension.detail, pension.detail
+
+
+# -- L'inapte au travail part plus tôt, sans abattement ------------------------
+#
+# « Sans qu'aucun abattement soit opéré sur la pension, l'âge prévu à l'article 3
+# précédent sera diminué d'un an par tranche de deux années d'activité sans
+# pouvoir descendre au dessous […] de 50 ans […] pour les assurés qui sont
+# reconnus inaptes au travail par l'organisme de gestion » (délibération n° 300
+# du 17 juin 1961, article 4) ; « pourra être ramené […] à 50 ans pour les
+# assurés qui sont reconnus inaptes au travail par la Caisse » (n° 74 du 22 mai
+# 1985, article 3) ; « à 50 ans pour les assurés qui sont reconnus inaptes au
+# travail par un praticien du service du contrôle médical » (n° 458 du 8 janvier
+# 2009, article 5).
+
+def _inapte(simulateur, naissance, entree, depart, chomage=()):
+    """Le départ d'un salarié calédonien reconnu inapte, né le 1er février, au chômage
+    ces années-là."""
+    return simulateur.scenario_actuel.calculer(simulateur.carriere_parcours(
+        annee_naissance=naissance, mois_naissance=2, jour_naissance=1, sexe="H",
+        metiers=[Metier(STATUT, entree, 1.0)], age_liquidation=depart, part_primes=0.0,
+        interruptions=dict.fromkeys(chomage, "chomage_indemnise"),
+        invalidite={"inaptitude": True}))
+
+
+@pytest.mark.parametrize("cas, naissance, entree, depart, coefficient", [
+    # 1er février 1970 : douze années d'activité, au mois près, ôtent six ans à soixante.
+    ("1970, douze années", 1916, 42, 54, 1.0),
+    # Huit en ôtent quatre : cinquante-six ans ; parti un an plus tôt, quatre trimestres
+    # d'anticipation, 5 %.
+    ("1970, huit années", 1915, 47, 55, 0.95),
+    # 1er février 1992 : cinquante ans, quelle que soit l'activité.
+    ("1992, dix années", 1942, 40, 50, 1.0),
+    # 1er février 2026, sans le cumul d'une anticipation (Lp. 100-4).
+    ("2026, vingt années", 1974, 32, 52, 1.0),
+])
+def test_l_inapte_part_plus_tot_sans_abattement(
+        simulateur, cas, naissance, entree, depart, coefficient):
+    resultat = _inapte(simulateur, naissance, entree, depart)
+    assert resultat.motif_ouverture != "non_ouverte"
+    _servie_au_depart_avec(
+        next(p for p in resultat.pensions_par_regime if p.regime == CAFAT), coefficient)
+
+
+@pytest.mark.parametrize("cas, naissance, entree, depart, chomage", [
+    ("2026, un an avant cinquante ans", 1977, 29, 49, ()),
+    ("1970, onze années : cinquante-cinq ans", 1916, 43, 54, ()),
+    # Quatorze années à la caisse, dont six de chômage : huit d'activité, cinquante-six ans.
+    ("1970, le chômage n'est pas de l'activité", 1916, 40, 54, range(1958, 1964)),
+])
+def test_l_inapte_attend_l_age_abaisse(simulateur, cas, naissance, entree, depart, chomage):
+    resultat = _inapte(simulateur, naissance, entree, depart, chomage)
+    assert resultat.motif_ouverture == "non_ouverte"

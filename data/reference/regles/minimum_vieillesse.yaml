@@ -277,7 +277,10 @@ code:
     (`MinimumVieillesse.deux_etages`) : le premier porte la pension au montant de
     l'allocation aux vieux travailleurs salariés, sous le plafond ; le second,
     l'allocation supplémentaire, se réduit de ce que son total et les ressources du
-    ménage dépassent le plafond, par moitié entre deux allocataires.
+    ménage dépassent le plafond, par moitié entre deux allocataires. À qui réside dans une
+    collectivité d'outre-mer que L. 815-1 n'atteint pas, ou qui a ses montants, l'étape sert
+    le minimum de la collectivité à la place (`minimumDeLaCollectivite`, fiche
+    residence_et_minimum_vieillesse).
   javascript: >-
     moteur/js/droit/foyer.js : foyerEtNet, avantLAspa, conjointAuFoyer,
     conjointAllocataire, conditionDeResidence ; moteur/js/droit/etranger.js :

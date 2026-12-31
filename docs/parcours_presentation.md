@@ -373,8 +373,8 @@ planchers. Le graphique du haut compte les dispositifs année par année depuis
 
 Deux comptes se croisent sur cette page, et il vaut mieux le savoir avant
 qu'on le demande : **<!--chiffre:entrees(moteur/donnees.json:avantages.avantages?famille!=ecarts_structurels&fin=None)-->56<!--/--> dispositifs sont en vigueur aujourd'hui**, et le
-tableau du bas en recense **<!--chiffre:entrees(moteur/donnees.json:avantages.avantages)-->63<!--/--> dispositifs** depuis 1831, ceux d'hier
-compris. Les 23 que le modèle chiffre se comptent sur les <!--chiffre:entrees(moteur/donnees.json:avantages.avantages)-->63<!--/-->.
+tableau du bas en recense **<!--chiffre:entrees(moteur/donnees.json:avantages.avantages)-->64<!--/--> dispositifs** depuis 1831, ceux d'hier
+compris. Les 23 que le modèle chiffre se comptent sur les <!--chiffre:entrees(moteur/donnees.json:avantages.avantages)-->64<!--/-->.
 
 ### 6. Méthode et sources — deux minutes, pour finir
 
@@ -383,8 +383,8 @@ puis « Qu'est-ce qui décide du résultat ? ». On peut s'arrêter au titre.
 
 Puis descendre, par-dessus « Pour aller plus loin », jusqu'à « D'où viennent
 les chiffres », le bon endroit pour conclure : « Rien ici n'est à
-croire sur parole. » <!--chiffre:somme(moteur/donnees.json:certification.series.*.valeurs)-->449 556<!--/--> valeurs recontrôlées automatiquement contre le
-fichier de l'institution qui les produit, sur <!--chiffre:entrees(moteur/donnees.json:certification.series)-->277<!--/--> séries ; <!--chiffre:entrees(moteur/donnees.json:bulles_des_caisses?role=None)-->67<!--/--> régimes
+croire sur parole. » <!--chiffre:somme(moteur/donnees.json:certification.series.*.valeurs)-->449 632<!--/--> valeurs recontrôlées automatiquement contre le
+fichier de l'institution qui les produit, sur <!--chiffre:entrees(moteur/donnees.json:certification.series)-->280<!--/--> séries ; <!--chiffre:entrees(moteur/donnees.json:bulles_des_caisses?role=None)-->67<!--/--> régimes
 recensés ; <!--chiffre:valeur(moteur/donnees.json:institutions_citees)-->45<!--/--> institutions citées. Ce compte mesure la
 fidélité de la recopie, non la justesse des pensions : si on vous le demande,
 la réponse est que les pensions se contrôlent ailleurs, sur les exemples

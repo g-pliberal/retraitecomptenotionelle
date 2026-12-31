@@ -758,7 +758,7 @@ export class Echeancier {
     const foyer = foyerEtNet(
       this.moteur, liquidee.personne, evenement.date, liquidee.anneeLiquidation,
       resultat.total, (liquidee.age_liquidation || 0.0) >= ageDeLAspa(this.moteur, liquidee),
-      contexte, liquidee);
+      contexte, liquidee, resultat.regimes);
     this.auDepart = resultatActuel(resultat, foyer);
     // Les prestations temporaires, à côté de la pension (`droit/temporaire.js`).
     this.auDepart.prestations_temporaires = lesTemporaires.servir(
@@ -818,7 +818,7 @@ export class Echeancier {
       this.moteur, carriere.personne, declare.date, carriere.anneeLiquidation,
       pensions + majoration,
       (carriere.age_liquidation || 0.0) >= ageDeLAspa(this.moteur, carriere), contexte,
-      carriere);
+      carriere, this.auDepart.pensions_par_regime);
     this._inscrire(declare, `foyer_${declare.id}`, "foyer", foyer, declare.date);
   }
 
@@ -830,7 +830,7 @@ export class Echeancier {
     const date = `${String(annee).padStart(4, "0")}-12-31`;
     const ident = `echeance_${annee}`;
     const vivante = faireVivre(this.simulateur, carriere, this.auDepart, annee);
-    const foyer = foyerALEcheance(this.simulateur, carriere, vivante);
+    const foyer = foyerALEcheance(this.simulateur, carriere, vivante, this.auDepart);
     this.aujourdhui = aujourdHui(vivante, foyer, this.auDepart);
     this._majorer(carriere, vivante);
     this._relever(carriere, vivante);

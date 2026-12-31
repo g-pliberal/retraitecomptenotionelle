@@ -112,7 +112,7 @@ liquidation:
     decote_par_trimestre: 0.0125
     regles_de_l_anticipation: cafat_pension_de_base
     surcote_par_trimestre: null
-    avantages_non_contributifs: [reversion]
+    avantages_non_contributifs: [minimum_de_pension_cafat, reversion]
     notes: >-
       SOURCE : fiche « La sécurité sociale des salariés en Nouvelle-
       Calédonie » et fiche de cotisations 2026 du CLEISS, page « Le
@@ -152,7 +152,7 @@ liquidation:
     decote_par_trimestre: 0.015
     regles_de_l_anticipation: cafat_pension_de_base
     surcote_par_trimestre: null
-    avantages_non_contributifs: [reversion]
+    avantages_non_contributifs: [minimum_de_pension_cafat, reversion]
     notes: >-
       SOURCE : fiche « La sécurité sociale des salariés en Nouvelle-
       Calédonie » et fiche de cotisations 2026 du CLEISS, page « Le
@@ -423,7 +423,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-25, regle: "4437b047624f"}
+  relue: {le: 2026-12-31, regle: "4437b047624f"}
   ident: cafat_nouvelle_caledonie
   rang: 410
   famille: outre_mer

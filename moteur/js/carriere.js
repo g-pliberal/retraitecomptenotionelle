@@ -1890,6 +1890,16 @@ export class Carriere {
   }
 
   /**
+   * Où la personne réside en France après son départ, quand elle le dit : la
+   * métropole, ou le code d'une collectivité (`RESIDENCES_EN_FRANCE`) ; `null`
+   * sinon. Voir `residence` du Python.
+   */
+  get collectivite() {
+    const fait = this.chronologie ? chrono.residence(this.chronologie, this.personne) : null;
+    return fait === null ? null : fait.attributs.collectivite ?? null;
+  }
+
+  /**
    * L'activité que la personne exerce après son départ, si elle la dit :
    * `{debut, fin, affiliation, employeur}`, les deux mois en `DateMois`, la fin
    * exclue ; `null` sinon.

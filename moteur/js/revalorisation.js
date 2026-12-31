@@ -1562,8 +1562,12 @@ export function reviserLeComplement(moteur, carriere, resultat, datees, regimes,
  * comme à la liquidation, différentielle, sur TOUTES les pensions — le RAFP
  * compris —, et à 65 ans révolus dans l'année, à l'âge de l'inapte pour lui
  * (`ageDeLAspa`). Qui est parti à 62 ans l'a peut-être gagnée depuis.
+ * `resultat`, le départ, donne la date d'effet des pensions prises à une autre
+ * date que lui.
  */
-export function foyerALEcheance(simulateur, carriere, vivante) {
+export function foyerALEcheance(simulateur, carriere, vivante, resultat = null) {
+  const auDepart = new Map((resultat?.pensions_par_regime ?? []).map(
+    ({ regime, date_effet, montant }) => [regime, { date_effet, au_depart: montant }]));
   let ressources = 0;
   for (const r of vivante.regimes) ressources += r.aujourd_hui;
   ressources += vivante.majoration_servie;
@@ -1572,6 +1576,8 @@ export function foyerALEcheance(simulateur, carriere, vivante) {
     vivante.annee, ressources,
     vivante.annee >= carriere.annee_naissance + ageDeLAspa(simulateur.scenarioActuel, carriere),
     null, carriere,
+    vivante.regimes.map(({ regime, aujourd_hui: montant }) => (
+      { regime, montant, ...auDepart.get(regime) })),
   );
 }
 
@@ -1604,7 +1610,7 @@ export function aujourdHui(vivante, foyer, resultat) {
  */
 export function actuelAujourdhui(simulateur, carriere, resultat, annee = null) {
   const vivante = faireVivre(simulateur, carriere, resultat, annee);
-  return aujourdHui(vivante, foyerALEcheance(simulateur, carriere, vivante), resultat);
+  return aujourdHui(vivante, foyerALEcheance(simulateur, carriere, vivante, resultat), resultat);
 }
 
 /** Ce qu'un retraité touche aujourd'hui, dans chacun des six systèmes. */

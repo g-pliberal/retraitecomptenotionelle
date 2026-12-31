@@ -264,7 +264,7 @@ export function regimesRoutes(moteur, statuts) {
 const ROUTES_PAR_AFFILIATIONS = new WeakMap();
 
 /** Ceux d'un seul statut, lus une fois : partagés, personne ne les modifie. */
-function regimesDuStatutRoute({ affiliations }, statut) {
+export function regimesDuStatutRoute({ affiliations }, statut) {
   if (!ROUTES_PAR_AFFILIATIONS.has(affiliations)) {
     ROUTES_PAR_AFFILIATIONS.set(affiliations, new Map());
   }

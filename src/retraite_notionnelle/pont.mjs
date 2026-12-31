@@ -2090,6 +2090,7 @@ const FAITS_DE_LA_CARRIERE = Object.freeze({
   pensions_etrangeres: "pensionsEtrangeres",
   residence: "residence",
   mois_en_france: "moisEnFrance",
+  collectivite: "collectivite",
   reversion_agricole: "reversionAgricole",
   emploi_retraite: "emploiRetraite",
   retraite_progressive: "retraiteProgressive",

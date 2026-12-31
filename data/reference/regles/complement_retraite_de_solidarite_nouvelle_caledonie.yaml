@@ -1,0 +1,278 @@
+schema_version: 1
+id: complement_retraite_de_solidarite_nouvelle_caledonie
+intitule: >-
+  En Nouvelle-Calédonie, où l'allocation de solidarité aux personnes âgées ne s'applique
+  pas, le complément de retraite de solidarité (CRS) porte les pensions de base du retraité
+  de la CAFAT à 99 337 F CFP par mois en 2026, plus 1 104 F par année d'activité au-delà de
+  la cinquième, à qui a cinq années de CAFAT, dix ans de résidence, l'âge légal et des
+  ressources sous un plafond, et n'a pris sa pension ni avec un abattement, ni en une fois
+  parce qu'elle n'atteignait pas 7 000 F par mois.
+domaine: minima
+regimes: [cafat_nouvelle_caledonie]
+etape: foyer_et_net
+face: droit
+etat: approchee
+lit:
+- la résidence de la personne, en Nouvelle-Calédonie, et depuis quand
+- les pensions de base et les autres ressources de la personne et de son conjoint
+- les années d'activité affiliées à la CAFAT
+- la date d'effet de la pension de la CAFAT, l'âge, l'abattement et le montant à cette date
+ecrit:
+- le complément de retraite de solidarité, à la place de l'allocation de solidarité aux
+  personnes âgées
+dates_qui_decident:
+- pension.echeance
+# La loi du pays n° 2006-13 du 22 décembre 2006 et la délibération n° 255 du 28 décembre
+# 2006, consolidée, sont sur Juridoc, qui ne répondait pas le 31 décembre 2026 : la fiche lit
+# les pages et les fiches de paramètres de la CAFAT, qui les applique, l'avis du conseil
+# économique et social sur le projet de 2006, et les communiqués du gouvernement
+# (sources.a_relire).
+versions:
+- id: minimum_dans_la_pension
+  statut: lue
+  textes:
+  - reference: >-
+      Conseil économique et social de la Nouvelle-Calédonie, avis n° 09/2006 du 1er septembre 2006
+      sur le projet de loi de pays portant création d'un complément retraite de solidarité
+    article: II-3, article 6
+    citation: >-
+      « Les retraités de la caisse ayant liquidé leur retraite avant le 1er janvier 2007
+      n'entrent pas dans le champ d'application du complément retraite de solidarité. »
+    lu_le: 2026-12-31
+  bornes:
+    pension.echeance: [null, 2007-01-01]
+  contenu:
+    droit: >-
+      aucun complément : la caisse porte la pension elle-même à un minimum, sans condition de
+      ressources ni de résidence (fiche cafat_minimum_de_pension)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    sans objet : aucun complément n'y est servi ; le minimum de la pension a le sien (fiche
+    cafat_minimum_de_pension)
+- id: minimum_en_francs_de_2007
+  statut: supposee
+  hypothese: >-
+    de 2007 à 2011, le complément porte la pension aux minimums que la caisse servait en 2006,
+    « exprimé[s] en francs » : 31 590 F par mois pour cinq ans d'activité, soit 1 995 points à
+    190,02 F l'un, et les autres rangs au même point ; aucun montant de ces années-là n'est lu
+  fiabilite: moyenne
+  textes:
+  - reference: >-
+      Conseil économique et social de la Nouvelle-Calédonie, avis n° 09/2006 du 1er septembre 2006
+      sur le projet de loi de pays portant création d'un complément retraite de solidarité
+    article: II-2, b et c, et II-3, article 7
+    citation: >-
+      « le nouveau texte prévoit que la référence au premier minima de retraite ne soit plus
+      exprimée en points mais en francs » ; « le premier minima actuellement versé à une
+      personne ayant travaillé 5 ans est de 31590 F » ; « Ce montant est calculé par différence
+      entre un minimum, exprimé en francs, proportionnel à la durée de cotisation du titulaire,
+      et la pension de retraite versée par la CAFAT »
+    lu_le: 2026-12-31
+  - reference: >-
+      Les Nouvelles calédoniennes, « CRS : ce qu'il faut retenir », sur les conditions d'avant
+      la réforme de 2011
+    article: qui y avait droit
+    citation: >-
+      « toute personne ayant pris sa retraite à 60 et plus, ayant cotisé au moins cinq ans à la
+      Cafat et n'ayant pas de revenus supérieurs à 120 000 francs par mois (240 000 F pour un
+      couple) »
+    lu_le: 2026-12-31
+  bornes:
+    pension.echeance: [2007-01-01, 2012-01-01]
+  contenu:
+    droit: >-
+      la différence entre un minimum selon les années d'activité et la pension de la CAFAT, à
+      qui l'a prise à 60 ans ou après, sous un plafond de ressources du foyer ; rien à qui l'a
+      reçue en une seule fois depuis avril 2009
+    parametres:
+      pension_prise_depuis: "2007-01-01"
+      prise_des: 60
+      payee_en_une_fois_sous:
+      - {depuis: "2009-04-10", par_mois: 7000}
+      annees_d_activite: 5
+      annees_de_residence:
+      - {depuis: "2007-01-01", annees: 5}
+      minimum_par_mois:
+      - {depuis: "2007-01-01", par_duree: {"5": 31590, "10": 37910, "15": 44230, "20": 50550, "25": 56880, "30": 63170, "35": 69480, "40": 75820}}
+      ressources_par_an:
+      - {depuis: "2007-01-01", seule: 1440000, menage: 2880000}
+      arrondi: 10
+      deduit: pension_de_la_caisse
+      fiabilite: moyenne
+      relevees_jusqu_en: 2027
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : la page, la notice et les fiches de paramètres de la caisse, les
+    communiqués du gouvernement de 2007 et de 2011, la presse ; aucun cas de ces années
+- id: complement_de_2012
+  statut: lue
+  textes:
+  - reference: >-
+      Gouvernement de la Nouvelle-Calédonie, communiqué de la réunion du 27 septembre 2011, sur
+      le projet que la délibération n° 180 du 30 décembre 2011 adopte
+    article: le complément retraite de solidarité
+    citation: >-
+      90 000 F par mois et 1 000 F par année d'activité au-delà de la cinquième, au 1er janvier
+      2012
+    lu_le: 2026-12-31
+  - reference: >-
+      CAFAT, fiches des paramètres de janvier 2017 à juillet 2026
+    article: Complément Retraite de Solidarité (CRS)
+    citation: >-
+      « montant du CRS théorique : (99 337,03 XPF + 1 103,74 XPF par année > 5 ans) - retraites
+      de base ; montant arrondi après détermination du montant total du CRS à la dizaine la plus
+      proche - la fraction de dizaine de francs égale à 5 est comptée pour 10 ; montant plafonné
+      à : 165 560 XPF - Revenus du retraité après calcul CRS » (juillet 2026)
+    lu_le: 2026-12-31
+  - reference: >-
+      CAFAT, « Complément retraite de solidarité », cafat.nc, et sa notice de novembre 2024
+    article: les conditions
+    citation: >-
+      « Être âgé de 62 ans ou plus et être titulaire d'une pension de retraite servie par la
+      Caisse » ; « Justifier de 5 années d'activité salariée en Nouvelle-Calédonie et
+      d'affiliation à la CAFAT » ; « Justifier d'une durée de résidence de 10 ans continus en
+      Nouvelle-Calédonie au moment de votre demande » ; « Les assurés admis à la retraite avec
+      abattement à compter du 1er décembre 2012, ne peuvent pas avoir droit au CRS » ; peuvent
+      l'avoir ceux admis « avant l'âge légal sans abattement dès lors qu'ils atteignent l'âge
+      légal en vigueur à leur date d'admission à la retraite » ; « Toutefois vous pouvez avoir
+      droit au CRS dès votre admission à la retraite (avant l'âge légal), si vous avez obtenu
+      votre pension sans abattement pour inaptitude » ; « 100 964 F.cfp par mois au minimum
+      (valeur au 01/01/2027) »
+    lu_le: 2026-12-31
+  - reference: >-
+      CLEISS, « Le régime calédonien de sécurité sociale (salariés) », 2026
+    article: Versement forfaitaire unique (VFU)
+    citation: >-
+      « Si le montant mensuel brut de la pension est inférieur à 7 000 FCFP, la pension de
+      retraite est payée en une seule fois sous la forme d'un Versement Forfaitaire Unique. Dans
+      ce cas, l'assuré ne peut pas bénéficier du complément de retraite de solidarité (CRS) »
+    lu_le: 2026-12-31
+  bornes:
+    pension.echeance: [2012-01-01, null]
+  contenu:
+    droit: >-
+      le montant de base et son supplément par année pleine d'activité au-delà de la cinquième,
+      moins les pensions de base de la personne (CAFAT, fonction publique…), arrondi à la
+      dizaine de francs, sans porter ses ressources personnelles au-delà d'un plafond mensuel ;
+      sous un plafond de ressources annuel du foyer ; à l'âge légal de la date d'admission, et
+      dès elle à l'inapte ; rien à qui a pris sa pension avec un abattement depuis décembre 2012,
+      ou l'a reçue en une seule fois
+    parametres:
+      pension_prise_depuis: "2007-01-01"
+      abattement_exclu_depuis: "2012-12-01"
+      payee_en_une_fois_sous:
+      - {depuis: "2009-04-10", par_mois: 7000}
+      annees_d_activite: 5
+      annees_de_residence:
+      - {depuis: "2012-01-01", annees: 5}
+      - {depuis: "2015-01-01", annees: 10}
+      minimum_par_mois:
+      - {depuis: "2012-01-01", base: 90000, par_annee: 1000, plafond: 150000}
+      - {depuis: "2018-01-01", base: 91232.06, par_annee: 1013.69, plafond: 152050}
+      - {depuis: "2019-01-01", base: 92215.99, par_annee: 1024.62, plafond: 153690}
+      - {depuis: "2022-01-01", base: 92823.32, par_annee: 1031.37, plafond: 154700}
+      - {depuis: "2023-01-01", base: 97453.25, par_annee: 1082.81, plafond: 162420}
+      - {depuis: "2024-01-01", base: 97696.88, par_annee: 1085.52, plafond: 162830}
+      - {depuis: "2025-01-01", base: 99337.03, par_annee: 1103.74, plafond: 165560}
+      - {depuis: "2027-01-01", base: 100964, par_annee: 1121.82, plafond: 168270}
+      ressources_par_an:
+      - {depuis: "2012-01-01", seule: 1509583, menage: 3019166}
+      - {depuis: "2015-01-01", seule: 1518245, menage: 3036490}
+      - {depuis: "2018-07-01", seule: 1539596, menage: 3079192}
+      - {depuis: "2019-01-01", seule: 1554455, menage: 3108910}
+      - {depuis: "2022-07-01", seule: 1570379, menage: 3140758}
+      - {depuis: "2023-07-01", seule: 1640070, menage: 3280140}
+      - {depuis: "2025-07-01", seule: 1650270, menage: 3300540}
+      arrondi: 10
+      deduit: pensions_de_base
+      relevees_jusqu_en: 2027
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : la page, la notice et le guide de la retraite de la caisse, le guide
+    des seniors de Nouméa ; la formule de la notice est rejouée par
+    tests/js/minimum-outre-mer.test.js, aucun document ne chiffre un cas
+approximations:
+- version: [complement_de_2012]
+  ecart: >-
+    Le supplément par année de 2027 n'est pas publié : il suit la base, 100 964 F. Après 2027,
+    base, supplément et plafonds suivent les prix.
+  effet: au plus la différence entre les prix et ce que le gouvernement décidera
+- version: [complement_de_2012]
+  ecart: >-
+    La résidence exigée passe de cinq à dix ans à une date que l'on n'a pas : la fiche du CLEISS
+    de 2014 dit encore cinq ans, le formulaire de la caisse de novembre 2022 dix. La fiche la
+    porte en 2015. Le plafond de ressources de 2012 et 2013 est celui de 2014, celui de 2015 et
+    2016 celui de 2017.
+  effet: les personnes arrivées de cinq à dix ans avant leur demande, de 2015 à 2022
+- version: [minimum_en_francs_de_2007, complement_de_2012]
+  ecart: >-
+    Le seuil de 7 000 F par mois, au guide de 2026, est appliqué depuis le 10 avril 2009 : de
+    l'arrêté n° 2009-1627/GNC du 31 mars 2009 qui le fixe, seul l'intitulé est lu, et la liste des
+    textes d'application n'en porte pas d'autre. L'admission à un âge abaissé pour activités
+    pénibles ou dangereuses, qui ouvre aussi le complément, n'est pas portée.
+  effet: les pensions de moins de 703,92 € par an ; non mesuré
+- version: [minimum_en_francs_de_2007, complement_de_2012]
+  ecart: >-
+    Au départ, le modèle réunit toutes les pensions de la personne, même celles d'un régime qui
+    n'ouvre que plus tard, et le complément les déduit déjà ; à chaque échéance d'après, il ne
+    déduit que les pensions servies.
+  effet: >-
+    un complément trop bas au départ de qui attend une pension de métropole : inapte, parti à 56
+    ans en 2024 après quinze ans au régime général et seize à la CAFAT, 3 486 € par an au lieu
+    d'environ 7 330 €
+- version: [minimum_en_francs_de_2007, complement_de_2012]
+  ecart: >-
+    Les ressources sont les pensions de la personne et ce que son conjoint déclare, celles de
+    l'année et non de la précédente ; ni les loyers, ni les rentes d'accident du travail. Les
+    années d'activité sont celles que la carrière affilie à la CAFAT.
+  effet: un complément trop élevé pour qui a d'autres revenus ; non mesuré
+- version: [minimum_en_francs_de_2007, complement_de_2012]
+  ecart: >-
+    Le minimum vieillesse que les provinces accordent, sur commission, à qui n'a pas ce
+    complément — 97 159 F par mois au plus en province Sud en 2026 — n'est pas calculé.
+  effet: >-
+    un minimum manquant pour qui n'a pas cinq années de CAFAT, a pris sa pension avec un
+    abattement ou n'a qu'une pension de fonctionnaire
+sources:
+  lu_le: 2026-12-31
+  prochaine_relecture: 2027-01-31
+  a_relire:
+  - >-
+    La loi du pays n° 2006-13 du 22 décembre 2006 et la délibération n° 255 du 28 décembre 2006,
+    consolidée au 1er août 2018, sur Juridoc, qui ne répondait pas le 31 décembre 2026 : les
+    montants de 2007 à 2011, la date des dix ans de résidence, les plafonds de 2012 à 2016.
+  - >-
+    Les règlements des minimums vieillesse des provinces Sud, Nord et des îles Loyauté.
+  lectures:
+  - type: autre
+    reference: CAFAT, « Complément retraite de solidarité »
+    date: 2026-12-31
+    url: https://www.cafat.nc/complement-retraite-de-solidarite-2/
+  - type: autre
+    reference: >-
+      CLEISS, « Le régime calédonien de sécurité sociale (salariés) » : les conditions de 2026 ; et
+      son édition de 2014, la résidence de cinq ans et le plafond de ressources de 1 509 583 F
+    date: 2026-12-31
+    url: https://www.cleiss.fr/docs/regimes/regime_nc_salaries.html
+code:
+  moteur: >-
+    foyerEtNet demande au minimum de la collectivité où réside la personne ce qu'il lui sert ;
+    complementDeSolidarite lit la fiche à l'échéance
+  javascript: >-
+    moteur/js/droit/outre_mer.js : complementDeSolidarite, minimumDeLaCollectivite ;
+    moteur/js/droit/foyer.js : foyerEtNet
+  parametres: >-
+    contenu.parametres de chaque version : pension_prise_depuis, prise_des, abattement_exclu_depuis,
+    payee_en_une_fois_sous, annees_d_activite, annees_de_residence, minimum_par_mois,
+    ressources_par_an, arrondi, deduit, relevees_jusqu_en, fiabilite
+  tests: >-
+    tests/js/minimum-outre-mer.test.js, la formule de la notice rejouée à la main, que
+    tests/test_minimum_outre_mer.py lance
+historique:
+- >-
+  2026-12-31 — écrite avec la condition de résidence de l'allocation de solidarité aux
+  personnes âgées (L. 815-1), que le modèle servait aux Calédoniens comme aux métropolitains.
+effet: >-
+  Les retraités de la CAFAT à petite pension : 989,68 € par mois au plus après vingt-deux
+  années d'activité en 2026, sous condition, au lieu des 1 043,59 € de l'allocation de
+  solidarité aux personnes âgées, qui ne leur est pas due.

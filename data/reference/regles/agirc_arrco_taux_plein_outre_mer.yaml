@@ -218,9 +218,9 @@ approximations:
 - version: [nouvelle_caledonie_depuis_2007, saint_pierre_et_miquelon_depuis_octobre_2012,
     reconduite_depuis_2031]
   ecart: >-
-    Les départs que la CAFAT ouvre dès cinquante ou cinquante-cinq ans aux inaptes et aux
-    travaux pénibles ou dangereux, que ces textes nomment, ne sont pas dans le modèle ;
-    leur complémentaire non plus.
+    Les départs que la CAFAT ouvre dès cinquante ou cinquante-cinq ans aux travaux pénibles
+    ou dangereux, que ces textes nomment, ne sont pas dans le modèle ; leur complémentaire
+    non plus. Ceux des inaptes y sont depuis le 31 décembre 2026.
   effet: non mesuré
 - version: [avant_2007, nouvelle_caledonie_depuis_2007,
     saint_pierre_et_miquelon_depuis_octobre_2012, reconduite_depuis_2031]

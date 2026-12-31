@@ -198,6 +198,7 @@ class _Regles_foyer:
             age_atteint,
             contexte=None,
             carriere=None,
+            par_regime=(),
     ) -> Foyer: ...
 
 

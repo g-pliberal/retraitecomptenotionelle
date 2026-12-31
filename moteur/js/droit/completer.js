@@ -47,6 +47,7 @@ export const FICHES = {
   minimum_pension_ieg: "minimum_pension_ieg",
   minimum_de_mayotte: "mayotte_pension_de_base",
   minimum_de_pension_clr: "clr_nouvelle_caledonie_minimum_de_pension",
+  minimum_de_pension_cafat: "cafat_minimum_de_pension",
   surcote_parentale: "surcote_parentale",
   majoration_enfants: "majoration_dix_pour_cent",
   pension_majoree_reference: "pension_majoree_reference",
@@ -70,6 +71,12 @@ const MINIMUMS_DES_CAISSES = Object.freeze([{
   libelle: "Minimum de pension des fonctionnaires de Nouvelle-Calédonie",
   detail: "code des pensions de retraite des fonctionnaires de Nouvelle-Calédonie, "
     + "Lp. 232-3 et Lp. 232-7",
+}, {
+  code: "minimum_de_pension_cafat",
+  nom: "minimum de la CAFAT",
+  libelle: "Minimum de pension de la CAFAT",
+  detail: "délibération n° 300 du 17 juin 1961, articles 7 et 7 bis, pour une pension prise "
+    + "avant 2007",
 }]);
 
 /** Le régime de la retraite complémentaire des non-salariés agricoles. */
@@ -2066,10 +2073,11 @@ function completerAvecLeMinimum(reduits, { mesure = false, planchers = true }, m
 
   const desCaisses = avantagesNonContributifs ? liquidees.minimaDesCaisses ?? [] : [];
   for (const { indice, code, minimum } of desCaisses) {
-    // LES MINIMUMS DE MAYOTTE (décret n° 2003-589, article 15) ET DE LA CAISSE CALÉDONIENNE
-    // (décret n° 54-48, article 13, II ; Lp. 232-3) : la pension « ne peut être inférieure »
-    // au minimum, qui la remplace ; la majoration pour enfants vient après. Voir
-    // `minimumDeMayotte` et `minimumDePensionClr`.
+    // LES MINIMUMS DE MAYOTTE (décret n° 2003-589, article 15) ET DES DEUX CAISSES
+    // CALÉDONIENNES (décret n° 54-48, article 13, II ; Lp. 232-3 ; délibération n° 300,
+    // articles 7 et 7 bis) : la pension « ne peut être inférieure » au minimum, qui la
+    // remplace ; la majoration pour enfants vient après. Voir `minimumDeMayotte`,
+    // `minimumDePensionClr` et `minimumDePensionCafat`.
     const pension = { ...pensions[indice] };
     pensions[indice] = pension;
     if (minoreSesPensions(pension.regime)) {

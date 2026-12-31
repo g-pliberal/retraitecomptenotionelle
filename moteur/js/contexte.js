@@ -26,6 +26,7 @@ import { assietteMaladie, salaireBrutDepuisNet, salaireNetDepuisBrut } from "./r
 import { Simulateur, niveauPourPension } from "./simulateur.js";
 import { REGIMES_CODE_DES_PENSIONS, REGIMES_RENVOYANT_AU_CODE } from "./droit/coordonner.js";
 import { pensionsEtrangeresServies } from "./droit/etranger.js";
+import { collectiviteDeResidence } from "./droit/outre_mer.js";
 import { dureeOpposee, ouvrir } from "./droit/ouvrir.js";
 import { construire } from "./droit/releve.js";
 import { euros } from "./format.js";
@@ -1371,6 +1372,9 @@ export class Montants {
     this.revenuFiscal = maladie?.revenuFiscal ?? null;
     this.revenuPresume = maladie?.revenuPresume ?? false;
     this.aspa = maladie?.aspa ?? false;
+    // La collectivité d'outre-mer où réside la personne, `null` ailleurs : son
+    // allocation n'est pas l'ASPA (`droit/outre_mer.js`).
+    this.collectivite = maladie?.collectivite ?? null;
     this.parts = maladie?.parts ?? 1;
     this.bareme = maladie?.bareme ?? null;
     this.saisie = maladie?.saisie ?? null;
@@ -1452,7 +1456,8 @@ export class Montants {
       simulateur.macro.paquet.accords_internationaux ?? {}, saisie.residence,
       `${String(simulateur.parametres.annee_courante).padStart(4, "0")}-01-01`);
     return Montants.duFoyer(saisie, pensions, actuel, servie, coefficient,
-      rapport, rapportProposition, europeen, etrangeres);
+      rapport, rapportProposition, europeen, etrangeres,
+      collectiviteDeResidence(simulateur.scenarioActuel, comparaison?.carriere ?? null));
   }
 
   /**
@@ -1480,7 +1485,8 @@ export class Montants {
    * `partRegimesSpeciaux` est ce qu'elle prend à la pension, au taux plein.
    */
   static duFoyer(saisie, pensions, actuel = null, aujourdhui = null, coefficient = 1,
-    rapport = 0, rapportProposition = 0, europeen = false, etrangeres = 0) {
+    rapport = 0, rapportProposition = 0, europeen = false, etrangeres = 0,
+    collectivite = null) {
     let part = 0;
     let minimum = 0;
     let pension = null;
@@ -1537,7 +1543,7 @@ export class Montants {
       regimesMaladie: pensions.regimes_maladie,
       partRegimesSpeciaux: speciaux, tauxRegimesSpeciaux: regimesSpeciaux,
       tranche: tranche.libelle, tauxCsg: tranche.taux, revenuFiscal: revenu,
-      revenuPresume: presume, aspa: minimum > 0, parts, bareme: pensions, saisie,
+      revenuPresume: presume, aspa: minimum > 0, collectivite, parts, bareme: pensions, saisie,
       etrangeres, tauxPensionEtrangere: actuel !== null ? taux : 0,
     });
   }

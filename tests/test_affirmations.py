@@ -1655,6 +1655,37 @@ def _(m: Modele):
     assert six_mois.notionnel_liberal.garantie_vieillesse.complement == 0
 
 
+@controle("minimum_des_collectivites")
+def _(m: Modele):
+    """La petite carrière qui reçoit l'ASPA en métropole reçoit, dans chaque collectivité
+    d'outre-mer, le minimum qui y est servi, à un autre montant ; à Wallis-et-Futuna,
+    aucun. Au départ, en avril 2020, comme aujourd'hui (droit/outre_mer.js)."""
+    carriere = dict(naissance="1955-03-15", debut="1994-01", liquidation="2020-04",
+                    unite_revenu="moyen", salaire="0.2")
+
+    def servi(**champs) -> tuple[str | None, float, float]:
+        comparaison = m.simuler_requete(**carriere, **champs)
+        au_depart = next((a for a in comparaison.actuel.avantages_appliques
+                          if a.code == "minimum_vieillesse"), None)
+        return (None if au_depart is None else au_depart.libelle,
+                0.0 if au_depart is None else au_depart.montant,
+                comparaison.aujourd_hui.actuel.minimum_vieillesse)
+
+    en_metropole = servi()
+    assert en_metropole[0] == "Minimum vieillesse (ASPA)"
+    for statut in ("salarie_nouvelle_caledonie", "salarie_polynesie",
+                   "salarie_saint_pierre_et_miquelon"):
+        nom, au_depart, aujourd_hui = servi(statut=statut)
+        assert nom is not None and nom != en_metropole[0]
+        assert au_depart > 0 and aujourd_hui > 0
+        assert servi(statut=statut, residence="metropole")[0] == en_metropole[0]
+    # Une carrière entière en métropole, puis la retraite dans chacune.
+    for code, attendu in (("NC", None), ("PF", None), ("WF", None), ("YT", None),
+                          ("PM", "Minimum vieillesse (ASPA de Saint-Pierre-et-Miquelon)")):
+        assert servi(residence=code)[0] == attendu
+    assert servi(statut="salarie_wallis_et_futuna") == (None, 0.0, 0.0)
+
+
 @controle("retraite_progressive_servie")
 def _(m: Modele):
     """À 60 % depuis novembre 2025, la salariée touche 40 % de sa pension

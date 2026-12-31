@@ -711,6 +711,13 @@ export const SERVICES_CLASSES_DES_IEG = Object.freeze(
 export const ACTIVITES_A_L_ETRANGER = Object.freeze(["salariee", "non_salariee"]);
 
 /**
+ * Où réside en France, après son départ, la personne qui le dit : la métropole et les
+ * départements d'outre-mer que la même règle régit, ou une collectivité qui sert à ses
+ * retraités un autre minimum vieillesse, sous son code de pays (ISO 3166).
+ */
+export const RESIDENCES_EN_FRANCE = Object.freeze(["metropole", "NC", "PF", "WF", "YT", "PM"]);
+
+/**
  * Le code d'un État étranger, tel qu'un fait le porte pour territoire ; jamais
  * la France, ni la métropole. Voir `_etat_etranger` du Python.
  */
@@ -774,10 +781,20 @@ function etrangerDeclare(assure, ageLiquidation, etranger) {
     throw new Error(`les mois en France chaque année : de 0 à 12, reçu ${mois}`);
   }
   const ailleurs = etranger.residence !== null && etranger.residence !== undefined;
-  if (ailleurs || mois !== null) {
-    // Hors de France, son État ; en France, les mois qu'elle y passe.
+  const collectivite = etranger.collectivite ?? null;
+  if (collectivite !== null && !RESIDENCES_EN_FRANCE.includes(collectivite)) {
+    throw new Error("où l'on réside en France : metropole, NC, PF, WF, YT ou PM, reçu "
+      + `« ${collectivite} »`);
+  }
+  if (collectivite !== null && ailleurs) {
+    throw new Error("on réside en France ou dans un État étranger : "
+      + `« ${collectivite} » et « ${etranger.residence} »`);
+  }
+  if (ailleurs || mois !== null || collectivite !== null) {
+    // Hors de France, son État ; en France, les mois qu'elle y passe, et où.
     faits.push(fait(`residence_${ASSURE}`, ASSURE, "residence", jour(depart), null,
-      mois === null ? null : { mois_en_france: mois }, null, null,
+      { ...(mois === null ? {} : { mois_en_france: mois }),
+        ...(collectivite === null ? {} : { collectivite }) }, null, null,
       ailleurs ? etatEtranger(etranger.residence) : null));
   }
   return faits;
@@ -1629,8 +1646,8 @@ export function reversionAgricole(chronologie, personne) {
 
 /**
  * La résidence qu'une personne déclare après son départ, si elle la dit : hors
- * de France, son État pour territoire ; en France, la métropole, et les
- * `mois_en_france` qu'elle y passe chaque année.
+ * de France, son État pour territoire ; en France, les `mois_en_france` qu'elle y
+ * passe chaque année et la `collectivite` où elle réside, quand elle les dit.
  */
 export function residence(chronologie, personne) {
   const faits = faitsDe(chronologie, personne, "residence");

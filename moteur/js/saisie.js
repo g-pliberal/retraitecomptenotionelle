@@ -29,8 +29,8 @@ import {
   sousRegimeTaux,
 } from "./config.js";
 import {
-  CATEGORIES_D_INVALIDITE, FORMES_D_UNION, MOTIFS_DE_PROLONGATION, dateDeclaree,
-  naissanceDeclaree, plusAns, valeur as valeurPresumee,
+  CATEGORIES_D_INVALIDITE, FORMES_D_UNION, MOTIFS_DE_PROLONGATION, RESIDENCES_EN_FRANCE,
+  dateDeclaree, naissanceDeclaree, plusAns, valeur as valeurPresumee,
 } from "./chronologie.js";
 import {
   CONJOINTS_COLLABORATEURS, anneeDEntree, moisDesStatutsDeLAnnee, retoursAuStatut,
@@ -927,11 +927,13 @@ export const DEFAUTS = Object.freeze({
   //: — `{pays, debut, fin, activite}`, les âges comptés comme un début
   //: d'activité —, les pensions étrangères — `{pays, montant, debut}` —,
   //: l'État où la personne réside après son départ, vide quand c'est la
-  //: France, et, pour qui y réside, les mois qu'elle y passe chaque année,
+  //: France ; pour qui y réside, `collectivite`, où (`RESIDENCES_EN_FRANCE`),
+  //: vide là où finit la carrière, et les mois qu'elle y passe chaque année,
   //: `null` quand elle ne le dit pas. Voir `etrangerDeclare`.
   etranger: Object.freeze([]),
   pensions_etrangeres: Object.freeze([]),
   residence: "",
+  collectivite: "",
   mois_en_france: null,
   //: Les périodes assimilées que la personne déclare (fiches
   //: `stages_formation_professionnelle`, `tuc_stages_insertion`,
@@ -1183,7 +1185,7 @@ export class Saisie {
         ? null : reel(parametres, "reversion_agricole_mensuel", 0.0),
       etranger: periodesEtrangeresSaisies(parametres, moisDeNaissance, tolerante),
       pensions_etrangeres: pensionsEtrangeresSaisies(parametres, moisDeNaissance, tolerante),
-      residence: (parametres.residence || "").trim(),
+      ...residenceSaisie(parametres.residence),
       mois_en_france: [undefined, null, ""].includes(parametres.mois_en_france)
         ? null : entier(parametres, "mois_en_france", MOIS_PAR_AN),
       assimilees: periodesAssimileesSaisies(parametres, tolerante),
@@ -3078,15 +3080,16 @@ export class Saisie {
    * La carrière hors de France que la saisie déclare : les `periodes` — l'État,
    * les âges du début et de la fin, l'`activite` —, les `pensions` étrangères —
    * l'État, l'`age` où elle commence, son `montant` mensuel en euros
-   * d'aujourd'hui —, l'État de `residence` après le départ, `null` en France,
-   * et les `mois_en_france` de chaque année, `null` quand ils ne sont pas dits.
+   * d'aujourd'hui —, l'État de `residence` après le départ, `null` en France, la
+   * `collectivite` où l'on y réside et les `mois_en_france` de chaque année,
+   * `null` quand ils ne sont pas dits.
    * Le contexte ramène chaque montant à la date de sa pension avant que la
    * chronologie le reçoive (`personne`, dans `chronologie.js`). `null` quand
    * rien n'est dit.
    */
   etrangerDeclare() {
     if (this.etranger.length === 0 && this.pensions_etrangeres.length === 0
-        && !this.residence && this.mois_en_france === null) {
+        && !this.residence && !this.collectivite && this.mois_en_france === null) {
       return null;
     }
     return {
@@ -3096,6 +3099,7 @@ export class Saisie {
       pensions: this.pensions_etrangeres.map((pension) => ({
         pays: pension.pays, age: pension.debut, montant: pension.montant })),
       residence: this.residence || null,
+      collectivite: this.collectivite || null,
       mois_en_france: this.mois_en_france,
     };
   }
@@ -3824,7 +3828,8 @@ export class Saisie {
         ["reversion_agricole_mensuel", this.reversion_agricole_mensuel === null
           ? null : nombreBrut(this.reversion_agricole_mensuel)],
       ].filter(([, valeur]) => valeur !== null)),
-      ...(this.residence ? { residence: this.residence } : {}),
+      ...(this.residence || this.collectivite
+        ? { residence: this.residence || this.collectivite } : {}),
       ...(this.mois_en_france !== null ? { mois_en_france: this.mois_en_france } : {}),
       ...(this.apprentissage !== null ? { apprentissage: this.apprentissage } : {}),
       ...(this.revenu_fiscal !== null ? { revenu_fiscal: nombreBrut(this.revenu_fiscal) } : {}),
@@ -4204,6 +4209,16 @@ function pensionsEtrangeresSaisies(parametres, moisDeNaissance, tolerante = fals
     });
   }
   return pensions;
+}
+
+/**
+ * Où l'on réside après son départ, que l'adresse dit d'un seul mot : en France, la
+ * `collectivite` ; ailleurs, l'État de `residence`.
+ */
+function residenceSaisie(texte) {
+  const code = (texte || "").trim();
+  return RESIDENCES_EN_FRANCE.includes(code)
+    ? { residence: "", collectivite: code } : { residence: code, collectivite: "" };
 }
 
 /**

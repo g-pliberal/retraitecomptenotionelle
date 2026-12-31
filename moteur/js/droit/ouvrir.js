@@ -1478,7 +1478,7 @@ export function ageDesEmploisClassesDeLaBanque(moteur, periode, carriere) {
 }
 
 /** La dernière ligne d'une table datée (`depuis`, AAAA-MM-JJ) qui vaut au jour dit. */
-function ligneDatee(table, jour) {
+export function ligneDatee(table, jour) {
   let retenue = null;
   for (const ligne of table ?? []) {
     if (jour >= ligne.depuis) {
@@ -1486,6 +1486,22 @@ function ligneDatee(table, jour) {
     }
   }
   return retenue;
+}
+
+/** Les années pleines d'activité à la CAFAT, avant ce mois ou jusqu'au départ. */
+export const anneesDeCafat = (moteur, carriere, avant = carriere.dateLiquidation) => Math.floor(
+  1e-9 + carriere.dureeDeServiceAvant(coordonner.statutsRoutesVers(moteur, ["cafat_nouvelle_caledonie"]),
+    avant, carriere.anneeLiquidation));
+
+/**
+ * L'âge de liquidation que la CAFAT ouvre à l'inapte au travail : cinquante ans
+ * (délibérations n° 74 du 22 mai 1985, article 3, et n° 458 du 8 janvier 2009,
+ * article 5) ; avant juin 1985, l'âge « diminué d'un an par tranche de deux années
+ * d'activité sans pouvoir descendre au-dessous de 50 ans » (n° 300, article 4).
+ */
+function ageDeLInapte(moteur, carriere, { age, annees_d_activite_par_an }, ageDuTexte) {
+  return annees_d_activite_par_an === undefined ? age : Math.max(
+    age, ageDuTexte - Math.floor(anneesDeCafat(moteur, carriere) / annees_d_activite_par_an));
 }
 
 /**
@@ -1507,7 +1523,9 @@ function ligneDatee(table, jour) {
  * durée se lit en mois, trois par trimestre de la carrière, toute la
  * carrière : la délibération compte celle du régime (articles 7 et 8). Le
  * taux par trimestre est `decote_par_trimestre` de la période, que la fiche
- * répète (`abattement_par_trimestre`).
+ * répète (`abattement_par_trimestre`). L'âge de liquidation de l'inapte au
+ * travail est abaissé, « sans qu'aucun abattement ne soit opéré sur la
+ * pension » (`ageDeLInapte`).
  */
 export function anticipationDeLaFiche(moteur, periode, carriere) {
   const nom = periode.regles_de_l_anticipation ?? null;
@@ -1516,11 +1534,13 @@ export function anticipationDeLaFiche(moteur, periode, carriere) {
   if (regle === null || !regle.age_de_liquidation) {
     return null;
   }
-  const ageDeLiquidation = ligneDatee(regle.age_de_liquidation, jour).age;
+  const ageDuTexte = ligneDatee(regle.age_de_liquidation, jour).age;
   const moisAvant = (date) => 3 * carriere.trimestresCumules(carriere.lignes.filter(
     (ligne) => ligne.annee < Number(date.slice(0, 4))));
   const moisAuDepart = 3 * carriere.trimestresCumules(carriere.lignes.filter(
     (ligne) => ligne.annee <= carriere.anneeLiquidation));
+  const ageDeLiquidation = regle.inapte !== undefined && invalidite.reconnuInapte(carriere)
+    ? ageDeLInapte(moteur, carriere, regle.inapte, ageDuTexte) : ageDuTexte;
   let trimestres = ligneDatee(regle.trimestres_d_anticipation, jour)?.trimestres ?? 0;
   const avecLaDuree = regle.trimestres_d_anticipation_avec_la_duree ?? null;
   if (avecLaDuree !== null && moisAuDepart + 1e-9 >= avecLaDuree.des_mois) {
@@ -1531,7 +1551,7 @@ export function anticipationDeLaFiche(moteur, periode, carriere) {
       && moisAvant(derogatoire.duree_au) + 1e-9 >= derogatoire.des_mois) {
     trimestres = Math.max(trimestres, derogatoire.trimestres);
   }
-  let ageOuverture = ageDeLiquidation - trimestres / 4.0;
+  let ageOuverture = Math.min(ageDeLiquidation, ageDuTexte - trimestres / 4.0);
   const garde = regle.droit_garde ?? null;
   const ageAuGarde = garde === null ? null
     : carriere.ageAu(new DateMois(Number(garde.au.slice(0, 4)), Number(garde.au.slice(5, 7))));

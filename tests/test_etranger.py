@@ -144,11 +144,26 @@ def test_la_saisie_lit_la_carriere_hors_de_france_et_la_rend_a_l_adresse():
     assert relue.etranger_declare() == declare
     assert _saisie().etranger_declare() is None
     assert _saisie(residence="autre").etranger_declare() == {
-        "periodes": [], "pensions": [], "residence": "autre", "mois_en_france": None}
+        "periodes": [], "pensions": [], "residence": "autre", "collectivite": None,
+        "mois_en_france": None}
     # Les mois passés en France chaque année, pour qui y réside.
     en_france = _saisie(mois_en_france="8")
     assert en_france.etranger_declare()["mois_en_france"] == 8
     assert "mois_en_france=8" in en_france.requete()
+
+
+@pytest.mark.parametrize("code", ["metropole", "NC", "PF", "WF", "YT", "PM"])
+def test_la_saisie_dit_ou_l_on_reside_en_france(code):
+    """La même clé de l'adresse nomme l'État étranger où l'on réside, ou, en
+    France, la métropole et chaque collectivité où l'allocation de solidarité aux
+    personnes âgées ne se sert pas, ou à d'autres montants (L. 815-1, L. 111-2)."""
+    saisie = _saisie(residence=code)
+    declare = {"periodes": [], "pensions": [], "residence": None, "collectivite": code,
+               "mois_en_france": None}
+    assert saisie.etranger_declare() == declare
+    assert f"residence={code}" in saisie.requete().split("&")
+    relue = saisie_du_portage(dict(pair.split("=", 1) for pair in saisie.requete().split("&")))
+    assert relue.etranger_declare() == declare
 
 
 def test_une_annee_passee_hors_de_france_n_est_pas_travaillee_en_france():
@@ -285,6 +300,31 @@ def test_la_chronologie_porte_les_periodes_les_pensions_et_la_residence(simulate
     assert facade.fait(copie, "residence") == "PT"
 
 
+def test_la_chronologie_porte_la_collectivite_ou_l_on_reside(simulateur):
+    """Une résidence en France ne prend pas de territoire : sa collectivité, ou la
+    métropole quand la personne la dit, en est un attribut, à compter du départ."""
+    def nee_en_1965(**etranger):
+        return Carriere.depuis_parcours(
+            annee_naissance=1965, sexe="H", mois_naissance=6, jour_naissance=15,
+            metiers=[Metier("salarie_nouvelle_caledonie", 21.0)], age_liquidation=64.0,
+            macro=simulateur.macro, etranger=etranger)
+
+    carriere = nee_en_1965(collectivite="NC")
+    residence = chrono.residence(carriere.chronologie, carriere.personne)
+    assert (residence["debut"], residence.get("territoire"), residence["attributs"]) == (
+        "2029-07-01", None, {"collectivite": "NC"})
+    assert chrono.controler(carriere.chronologie) == []
+    assert facade.fait(carriere, "residence") is None
+    assert facade.fait(carriere, "collectivite") == "NC"
+    copie = prolongee(carriere, 66.0, simulateur.macro)
+    assert facade.fait(copie, "collectivite") == "NC"
+    ensemble = nee_en_1965(collectivite="metropole", mois_en_france=10)
+    assert chrono.residence(ensemble.chronologie, ensemble.personne)["attributs"] == {
+        "mois_en_france": 10, "collectivite": "metropole"}
+    assert facade.fait(nee_en_1965(residence="PT"), "collectivite") is None
+    assert facade.fait(nee_en_1965(mois_en_france=10), "collectivite") is None
+
+
 def test_un_releve_porte_aussi_la_carriere_hors_de_france(simulateur):
     carriere = Carriere.depuis_releve(
         annee_naissance=1962, sexe="F", age_liquidation=63.0, macro=simulateur.macro,
@@ -305,6 +345,7 @@ def test_sans_carriere_hors_de_france_la_carriere_n_en_dit_rien(simulateur):
     assert facade.fait(carriere, "periodes_a_l_etranger") == ()
     assert facade.fait(carriere, "pensions_etrangeres") == ()
     assert facade.fait(carriere, "residence") is None
+    assert facade.fait(carriere, "collectivite") is None
 
 
 @pytest.mark.parametrize("etranger, erreur", [
@@ -319,6 +360,10 @@ def test_sans_carriere_hors_de_france_la_carriere_n_en_dit_rien(simulateur):
      "salariée ou non, reçu « artiste »"),
     ({"pensions": [{"pays": "DE", "age": 67.0, "mensuel": 0}]},
      "le montant d'une pension étrangère : positif"),
+    ({"collectivite": "GP"}, "où l'on réside en France : metropole, NC, PF, WF, YT ou PM, "
+                             "reçu « GP »"),
+    ({"collectivite": "NC", "residence": "MA"},
+     "on réside en France ou dans un État étranger : « NC » et « MA »"),
 ])
 def test_la_chronologie_refuse_ce_qui_ne_tient_pas(simulateur, etranger, erreur):
     with pytest.raises(ValueError, match=erreur):
@@ -343,6 +388,10 @@ REQUETES = [
      "pension_etrangere1_debut": "2020-12"},
     {"naissance": "1957-04-15", "debut": "1982-01", "liquidation": "2022-01",
      "mois_en_france": "7"},
+    {"naissance": "1957-04-15", "debut": "1982-01", "liquidation": "2022-01",
+     "statut": "salarie_nouvelle_caledonie", "residence": "metropole"},
+    {"naissance": "1957-04-15", "debut": "1982-01", "liquidation": "2022-01",
+     "residence": "PF"},
 ]
 
 #: Ce que le portage lit de la carrière que la saisie bâtit.
@@ -370,6 +419,7 @@ const sortie = JSON.parse(readFileSync(0, "utf8")).map((requete) => {
       p.activite]),
     pensions: vue.pensionsEtrangeres.map((p) => [p.pays, mois(p.debut), p.mensuel]),
     residence: vue.residence,
+    collectivite: vue.collectivite,
     mois_en_france: vue.moisEnFrance,
   };
 });
@@ -391,6 +441,7 @@ def _lu_par_le_pont(saisies: Saisies, requete: dict) -> dict:
         "pensions": [[p.pays, mois(p.debut), p.mensuel]
                      for p in facade.fait(vue, "pensions_etrangeres")],
         "residence": facade.fait(vue, "residence"),
+        "collectivite": facade.fait(vue, "collectivite"),
         "mois_en_france": facade.fait(vue, "mois_en_france"),
     }
 
@@ -423,6 +474,8 @@ def test_le_portage_lit_les_memes_faits(saisies):
     assert attendus[0]["sans_activite"] == [1998, 1999, 2000]
     assert attendus[1]["periodes"][1][0] == "OI" and attendus[1]["residence"] == "autre"
     assert attendus[2]["sans_activite"] == [] and attendus[2]["residence"] == "MA"
+    assert [lu["collectivite"] for lu in attendus] == [
+        None, None, None, None, "metropole", "PF"]
 
 
 # -- le moteur : la totalisation des périodes étrangères ---------------------------

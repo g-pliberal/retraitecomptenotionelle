@@ -632,14 +632,23 @@ class Foyer:
     #: Avant 2007, le minimum à deux étages (:func:`avant_l_aspa`) : il ne
     #: porte pas les ressources au plafond, qu'il ne fait que borner.
     deux_etages: bool = False
+    #: La collectivité d'outre-mer où elle réside et dont elle a le minimum,
+    #: ``None`` en métropole.
+    collectivite: str | None = None
+    #: Le nom de l'allocation, et ce que la cascade des avantages en dit quand
+    #: le barème du foyer ne le dit pas.
+    libelle: str = "Minimum vieillesse (ASPA)"
+    detail: str | None = None
 
     def avantage(self) -> AvantageApplique:
-        """L'ASPA, sous la forme où la cascade des avantages la dit."""
+        """L'ASPA, ou le minimum de la collectivité, sous la forme où la
+        cascade des avantages la dit."""
         return AvantageApplique(
             code="minimum_vieillesse",
-            libelle="Minimum vieillesse (ASPA)",
+            libelle=self.libelle,
             montant=self.minimum_vieillesse,
-            detail=(DETAILS_DEUX_ETAGES if self.deux_etages else DETAILS)[self.bareme],
+            detail=(self.detail
+                    or (DETAILS_DEUX_ETAGES if self.deux_etages else DETAILS)[self.bareme]),
         )
 
     def servie_avec(self, pensions: float) -> float:
@@ -647,8 +656,10 @@ class Foyer:
         le barème d'une personne seule, moins ce que les pensions étrangères,
         servies à part, en remplissent ; dans un couple, ses pensions et sa
         part de l'allocation, que le barème ne dit plus ; avant 2007, ses
-        pensions et les deux étages, que le plafond borne sans les y porter."""
-        if self.bareme == PERSONNE_SEULE and not self.deux_etages:
+        pensions et les deux étages, que le plafond borne sans les y porter ;
+        de même ses pensions et le minimum de sa collectivité."""
+        if (self.bareme == PERSONNE_SEULE and not self.deux_etages
+                and self.collectivite is None):
             return self.plafond - self.etrangeres
         return pensions + self.minimum_vieillesse
 
@@ -658,6 +669,7 @@ class Foyer:
                 "date": self.date, "ressources": self.ressources,
                 "etrangeres": self.etrangeres, "bareme": self.bareme,
                 "ressources_conjoint": self.ressources_conjoint,
+                "collectivite": self.collectivite,
                 "minimum_vieillesse": self.minimum_vieillesse,
                 "fiabilite": self.fiabilite.name.lower()}
 

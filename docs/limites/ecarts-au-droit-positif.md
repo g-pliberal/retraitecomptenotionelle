@@ -128,7 +128,8 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   et `versement_unique_ircantec`, toutes trois approchées). Restent dehors les
   accords de l'Arrco et de l'Agirc d'avant 2004, les tables de coefficients de
   2019 et de 2022, la réversion versée en capital, et les versements
-  forfaitaires des régimes alignés et spéciaux ; le capital reste au journal
+  forfaitaires des régimes alignés, des régimes spéciaux et de la CAFAT, qui paie en
+  une fois la pension de moins de 7 000 F CFP par mois ; le capital reste au journal
   une composante annuelle.
 - **La troisième condition de la liquidation unique des régimes alignés.** La
   LURA elle-même est servie depuis le 22 septembre 2026 — voir plus bas —, et
@@ -408,7 +409,10 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   révise quand l'une commence après le départ. L'ASPA, comme la garantie
   vieillesse de la proposition qui la remplace, compte ces pensions dans ses
   ressources, et n'est servie qu'à qui réside en France plus de six mois par an,
-  plus de neuf depuis septembre 2023. La pension que sert l'autre État n'est pas
+  plus de neuf depuis septembre 2023 : en métropole, dans un département
+  d'outre-mer ou à Saint-Pierre-et-Miquelon, à ses montants ; ailleurs outre-mer,
+  le minimum que la collectivité sert à sa place
+  (`docs/limites/4-regimes-incomplets.md`). La pension que sert l'autre État n'est pas
   calculée : seul son montant déclaré entre dans les ressources et
   l'écrêtement. Restent dehors le minimum garanti des fonctionnaires, que le
   modèle ne proratise pas quand leurs périodes européennes l'ouvrent ; la

@@ -1,0 +1,263 @@
+schema_version: 1
+id: allocation_complementaire_de_retraite_polynesie
+intitule: >-
+  En Polynésie française, où l'allocation de solidarité aux personnes âgées de la métropole ne
+  s'applique pas, le territoire garantit un revenu minimum de 85 000 F CFP par mois depuis
+  décembre 2022, la moitié en plus pour le conjoint à charge de quarante-cinq ans, à qui y
+  réside depuis quinze ans et a l'âge légal du régime des salariés : l'allocation
+  complémentaire de retraite y porte les ressources du retraité de la caisse et de son
+  conjoint.
+domaine: minima
+regimes: [cps_polynesie, cps_polynesie_tranche_b]
+etape: foyer_et_net
+face: droit
+etat: approchee
+lit:
+- la résidence de la personne, en Polynésie française, et depuis quand
+- ses pensions, celles d'un autre État comprises, dont une de la Caisse de prévoyance sociale, et
+  les ressources de son conjoint
+- son âge, et celui de son conjoint
+ecrit:
+- l'allocation complémentaire de retraite, à la place de l'allocation de solidarité aux
+  personnes âgées de la métropole
+dates_qui_decident:
+- pension.echeance
+# La délibération n° 82-33 est lue sur LexPol, dans chacune de ses rédactions datées ; les
+# arrêtés qui fixent le montant, au Journal officiel de la Polynésie française ou sur LexPol.
+versions:
+- id: avant_aout_1982
+  statut: lue
+  textes:
+  - reference: délibération n° 82-94 du 16 septembre 1982 (JOPF n° 27 NS du 12 octobre 1982)
+    article: la date d'effet du minimum vieillesse
+    citation: servi à compter du 1er août 1982
+    lu_le: 2026-12-31
+  bornes:
+    pension.echeance: [null, 1982-08-01]
+  contenu:
+    droit: >-
+      aucun minimum que le modèle calcule : l'aide aux vieux travailleurs salariés de l'arrêté
+      n° 357 TLS du 8 février 1961 n'est pas lue
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    sans objet : aucun minimum que le modèle calcule
+- id: deliberation_82_33
+  statut: supposee
+  hypothese: >-
+    la règle est lue ; le montant d'avant septembre 1996 ne l'est pas : celui de cette date,
+    52 408 F par mois, ramené par les prix
+  fiabilite: moyenne
+  textes:
+  - reference: délibération n° 82-33 du 15 avril 1982 portant institution d'un minimum vieillesse (JOPF n° 17 N du 15 juin 1982, p. 691)
+    article: articles 1er, 4, 5, 8, 9 et 13
+    citation: >-
+      « Le territoire de Polynésie française garantit un revenu minimum à toute personne de
+      nationalité française, résidant sur le territoire depuis plus de quinze ans, et âgé d'au
+      moins soixante ans ou de cinquante-cinq ans en cas d'inaptitude au travail. » ; l'allocation
+      de solidarité, « à l'exclusion de celles qui sont déjà titulaires d'une pension » ; « il est
+      minoré du montant des ressources personnelles de l'allocataire et de son conjoint
+      éventuel » ; « minorée du quart de sa valeur lorsqu'elle est attribuée à deux personnes
+      vivant conjointement » ; « une allocation complémentaire égale au quart de l'allocation
+      principale pour le conjoint à charge, âgé de 45 ans au moins »
+    lu_le: 2026-12-31
+  bornes:
+    pension.echeance: [1982-08-01, 1983-07-01]
+  contenu:
+    droit: >-
+      le minimum, moins les ressources de la personne et de son conjoint, au retraité de la
+      caisse, à soixante ans et après quinze ans de résidence ; un quart en moins à chacun de deux
+      allocataires, un quart en plus pour le conjoint à charge de quarante-cinq ans
+    parametres:
+      annees_de_residence:
+      - {depuis: "1982-08-01", annees: 15}
+      ages:
+      - {depuis: "1982-08-01", age: 60, inapte: 55}
+      conjoint_a_charge: {age: 45, part: 0.25}
+      retenue_de_deux_allocataires: 0.25
+      minimum_par_mois:
+      - {depuis: "1982-08-01", montant: 52408, aux_prix_de: 1996}
+      relevees_jusqu_en: 2026
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : la délibération dans chacune de ses rédactions et les arrêtés sur
+    LexPol, les pages de la caisse et celles du CLEISS ; aucun cas chiffré de ces années
+- id: deliberation_83_109
+  statut: lue
+  textes:
+  - reference: délibération n° 82-33 du 15 avril 1982, rédaction de la délibération n° 83-109 du 16 juin 1983
+    article: articles 5, 8, 9 et 13
+    citation: >-
+      « elle est minorée du montant des revenus de l'intéressé et de son conjoint » ; « minorée
+      du huitième de sa valeur lorsqu'elle est attribuée à deux personnes vivant conjointement »
+      ; « une allocation complémentaire égale à la moitié de l'allocation principale pour le
+      conjoint à charge, âgé de 45 ans au moins » ; « Pour l'application de l'article 1er de la
+      présente délibération, les retraités du régime des salariés, du régime des prestations
+      sociales du monde rural et du régime volontaire de retraite, dont les ressources cumulées
+      avec leur retraite, sont inférieures aux plafonds définis aux articles 5, 8 et 9
+      précédents bénéficient d'une allocation complémentaire dite "allocation complémentaire de
+      retraite". »
+    lu_le: 2026-12-31
+  - reference: >-
+      arrêtés n° 1341 CM de 1999, n° 1913 CM du 23 décembre 2003, n° 1120 CM du 12 décembre 2005,
+      n° 1202 CM d'août 2008 et n° 786 CM du 10 juin 2013
+    article: article 1er
+    citation: >-
+      « Le montant du revenu minimum garanti aux personnes âgées est fixé à 74 000 F CFP, à
+      compter du 1er septembre 2008. »
+    lu_le: 2026-12-31
+  bornes:
+    pension.echeance: [1983-07-01, 2019-07-01]
+  contenu:
+    droit: >-
+      la règle de 1982, la retenue de deux allocataires ramenée au huitième, le supplément du
+      conjoint à charge porté à la moitié ; cinquante ans en cas d'inaptitude
+    parametres:
+      annees_de_residence:
+      - {depuis: "1983-07-01", annees: 15}
+      ages:
+      - {depuis: "1982-08-01", age: 60, inapte: 55}
+      - {depuis: "1983-07-01", age: 60, inapte: 50}
+      conjoint_a_charge: {age: 45, part: 0.5}
+      retenue_de_deux_allocataires: 0.125
+      minimum_par_mois:
+      - {depuis: "1983-07-01", montant: 52408, aux_prix_de: 1996}
+      - {depuis: "1996-09-01", montant: 52408}
+      - {depuis: "1999-10-01", montant: 54504}
+      - {depuis: "2004-01-01", montant: 60000}
+      - {depuis: "2006-01-01", montant: 64000}
+      - {depuis: "2008-09-01", montant: 74000}
+      - {depuis: "2013-06-11", montant: 80000}
+      relevees_jusqu_en: 2026
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : la délibération dans chacune de ses rédactions et les arrêtés sur
+    LexPol, les pages de la caisse et celles du CLEISS ; aucun cas chiffré de ces années
+- id: age_legal_de_2019
+  statut: lue
+  textes:
+  - reference: délibération n° 82-33 du 15 avril 1982, rédaction de la loi du pays n° 2019-6 du 1er février 2019
+    article: article LP. 1
+    citation: >-
+      « La Polynésie française garantit un revenu minimum à toute personne de nationalité
+      française, qui justifie de la condition d'âge « légal » prévue au régime de retraite des
+      travailleurs salariés à l'article LP. 4 de la délibération n° 87-11 AT du 29 janvier 1987
+      modifiée, ou en cas d'inaptitude au travail, de celle prévue à l'article LP. 5-5 de la même
+      délibération, et dont la résidence en Polynésie française est établie de manière
+      ininterrompue depuis une certaine durée. »
+    lu_le: 2026-12-31
+  - reference: arrêté n° 2525 CM du 30 novembre 2022 (JOPF n° 89 NS du 1er décembre 2022, p. 7820)
+    article: article 1er
+    citation: >-
+      « Le montant du revenu minimum garanti aux personnes âgées est fixé à 85 000 F CFP à compter
+      du 1er décembre 2022. »
+    lu_le: 2026-12-31
+  - reference: Caisse de prévoyance sociale, demande de minimum vieillesse, formulaire F8326 du 29 juillet 2024
+    article: les conditions
+    citation: >-
+      « Résider en Polynésie Française de manière ininterrompue depuis au moins 15 ans » ;
+      « 85.000 Fcfp Pour un bénéficiaire seul ou en couple avec un conjoint, concubin ou
+      partenaire pacsé(e) non à charge et âgé de moins de 45 ans » ; « 127.500 Fcfp Pour un
+      bénéficiaire en couple avec un conjoint, concubin ou partenaire pacsé(e) à charge et âgé de
+      plus de 45 ans »
+    lu_le: 2026-12-31
+  bornes:
+    pension.echeance: [2019-07-01, null]
+  contenu:
+    droit: >-
+      la règle de 1983, à l'âge légal du régime des salariés : soixante ans, soixante ans et
+      demi en 2020, soixante-deux depuis 2023
+    parametres:
+      annees_de_residence:
+      - {depuis: "2019-07-01", annees: 15}
+      ages:
+      - {depuis: "1982-08-01", age: 60, inapte: 55}
+      - {depuis: "1983-07-01", age: 60, inapte: 50}
+      - {depuis: "2020-01-01", age: 60.5, inapte: 50}
+      - {depuis: "2021-01-01", age: 61, inapte: 50}
+      - {depuis: "2022-01-01", age: 61.5, inapte: 50}
+      - {depuis: "2023-01-01", age: 62, inapte: 50}
+      conjoint_a_charge: {age: 45, part: 0.5}
+      retenue_de_deux_allocataires: 0.125
+      minimum_par_mois:
+      - {depuis: "2013-06-11", montant: 80000}
+      - {depuis: "2022-12-01", montant: 85000}
+      relevees_jusqu_en: 2026
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : le formulaire de la caisse et ses pages, sans cas chiffré ; ses plafonds
+    (85 000 F seul, 127 500 F avec un conjoint à charge, 148 750 F pour deux bénéficiaires) sont
+    refaits par tests/js/minimum-outre-mer.test.js
+approximations:
+- version: [deliberation_82_33, deliberation_83_109]
+  ecart: >-
+    Le montant d'avant septembre 1996 n'est pas lu : c'est celui de cette date, ramené par les
+    prix.
+  effet: les pensions servies de 1982 à 1996 ; non mesuré
+- version: [age_legal_de_2019]
+  ecart: Après 2026, le minimum suit les prix ; le gouvernement le fixe quand il le décide.
+  effet: >-
+    au plus la différence entre les prix et ces décisions : 80 000 F de juin 2013 à novembre
+    2022, sans hausse
+- version: [deliberation_83_109, age_legal_de_2019]
+  ecart: >-
+    L'article 13 plafonne l'allocation « à soixante pour cent (60 %) du SMIG mensuel », les
+    arrêtés à un montant en francs : la fiche sert celui des arrêtés, que la caisse publie. Celui
+    de septembre 1996, 52 408 F, est 60 % de 87 346 F.
+  effet: aucun, si la caisse applique le montant qu'elle publie
+- version: [deliberation_82_33, deliberation_83_109, age_legal_de_2019]
+  ecart: >-
+    Les ressources sont les pensions de la personne et ce que son conjoint déclare ; ni les
+    loyers, ni les 5 % de la valeur des biens (article 6). La nationalité française n'est pas
+    vérifiée. L'allocation de solidarité, que reçoit qui n'a aucune pension (article 4) et a été
+    admis au régime de solidarité, n'est pas calculée.
+  effet: >-
+    une allocation trop élevée pour qui a d'autres revenus ; un minimum manquant pour qui n'a
+    aucune pension ; non mesuré
+- version: [deliberation_82_33, deliberation_83_109, age_legal_de_2019]
+  ecart: >-
+    Le conjoint qui a l'âge de l'allocation la reçoit aussi : la résidence du couple est la même,
+    et la moitié de ce qui manque au ménage revient à chacun ; le formulaire compte deux
+    bénéficiaires aussi quand le conjoint est retraité avant cet âge. Le conjoint dont les
+    ressources ne sont pas dites est compté à charge.
+  effet: non mesuré
+sources:
+  lu_le: 2026-12-31
+  prochaine_relecture: 2027-12-31
+  a_relire:
+  - >-
+    L'arrêté en conseil des ministres qui fixe la durée de résidence depuis 2019 ; le
+    formulaire de la caisse dit quinze ans.
+  - >-
+    Les montants d'avant septembre 1996, au Journal officiel de la Polynésie française.
+  lectures:
+  - type: autre
+    reference: >-
+      LexPol, délibération n° 82-33 du 15 avril 1982, ses rédactions du 15 juin 1982 au
+      1er juillet 2019
+    date: 2026-12-31
+    url: https://lexpol.cloud.pf/LexpolAfficheTexte.php?texte=261533
+  - type: autre
+    reference: Caisse de prévoyance sociale, demande de minimum vieillesse
+    date: 2026-12-31
+    url: https://wwwapi.cps.pf/medias/67a2c233ab5a5924755761.pdf
+code:
+  moteur: >-
+    foyerEtNet demande au minimum de la collectivité où réside la personne ce qu'il lui sert ;
+    revenuMinimumDePolynesie lit la fiche à l'échéance
+  javascript: >-
+    moteur/js/droit/outre_mer.js : revenuMinimumDePolynesie, minimumDeLaCollectivite ;
+    moteur/js/droit/foyer.js : foyerEtNet
+  parametres: >-
+    contenu.parametres de chaque version : annees_de_residence, ages, conjoint_a_charge,
+    retenue_de_deux_allocataires, minimum_par_mois, relevees_jusqu_en
+  tests: >-
+    tests/js/minimum-outre-mer.test.js, les montants du formulaire refaits à la main, que
+    tests/test_minimum_outre_mer.py lance
+historique:
+- >-
+  2026-12-31 — écrite avec la condition de résidence de l'allocation de solidarité aux
+  personnes âgées (L. 815-1), que le modèle servait aux Polynésiens comme aux métropolitains.
+effet: >-
+  Les retraités de Polynésie à petite pension : 712,30 € par mois au plus en 2026 pour une
+  personne seule, au lieu des 1 043,59 € de l'allocation de solidarité aux personnes âgées, qui
+  ne leur est pas due.

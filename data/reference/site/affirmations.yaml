@@ -684,6 +684,17 @@ affirmations:
     etat: verifiee
     controle: aspa_hors_de_france
 
+  - id: simuler.minimum_des_collectivites
+    page: /simuler
+    extrait: "Le minimum vieillesse dépend de là où vous résidez."
+    porte: >-
+      qui réside en Nouvelle-Calédonie, en Polynésie française, à Wallis-et-Futuna, à
+      Mayotte ou à Saint-Pierre-et-Miquelon n'a pas l'ASPA de la métropole, au départ ni
+      aujourd'hui, mais le minimum de sa collectivité, quand il en est un ; qui déclare
+      être parti en métropole a l'ASPA
+    etat: verifiee
+    controle: minimum_des_collectivites
+
   - id: simuler.retraite_progressive_servie
     page: /simuler
     extrait: "Une retraite progressive, du"

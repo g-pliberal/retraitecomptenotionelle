@@ -67,6 +67,9 @@ import { servi as minimumDesIegServi } from "./droit/minimum_ieg.js";
 import {
   aLaReversion as salaireMinimalDeLaReversionDesIeg, depuis as salaireMinimalDesIegDepuis,
 } from "./droit/salaire_minimal_ieg.js";
+import {
+  COLLECTIVITES, METROPOLE, collectiviteDeResidence, installeeAuDepart,
+} from "./droit/outre_mer.js";
 import { financer } from "./bilan.js";
 import { COMPOSANTE_GARANTIE } from "./agregats.js";
 import { CaracteristiquesRetraites } from "./caracteristiques.js";
@@ -1638,17 +1641,22 @@ function etrangerFormulaire(saisie, contexte) {
         bornes);
     return ligne(`Pension étrangère n° ${rang}`, champs, pension === null);
   });
+  const enFrance = [["", "en France, là où finit votre carrière"],
+    [METROPOLE, "en métropole ou dans un département d'outre-mer"],
+    ...Object.entries(COLLECTIVITES).map(([code, { lieu }]) => [code, lieu])];
   const residence = g.liste("residence", "Résidence après le départ",
-    [["", "en France"], ...etats, autre], saisie.residence, "", {},
+    [...enFrance, ...etats, autre], saisie.residence || saisie.collectivite, "", {},
     "L'allocation de solidarité aux personnes âgées ne se sert qu'à qui réside en "
-    + "France ; votre pension française, partout dans le monde.")
+    + "métropole ou dans un département d'outre-mer. Mayotte, la Nouvelle-Calédonie, la "
+    + "Polynésie française et Saint-Pierre-et-Miquelon ont leur propre minimum. Votre "
+    + "pension française se sert partout dans le monde.")
     + g.champ("mois_en_france", "Mois en France par an",
       saisie.mois_en_france === null ? "" : String(saisie.mois_en_france),
       "si vous y résidez", "number", { min: "0", max: "12", step: "1" },
       "L'allocation ne se sert qu'à qui séjourne en France plus de neuf mois par "
       + "année civile, plus de six avant septembre 2023.");
   const ouvert = saisie.etranger.length > 0 || saisie.pensions_etrangeres.length > 0
-    || Boolean(saisie.residence) || saisie.mois_en_france !== null;
+    || Boolean(saisie.residence || saisie.collectivite) || saisie.mois_en_france !== null;
   return `
   <details class="options"${ouvert ? " open" : ""}>
     ${g.sommaire("Carrière hors de France")}
@@ -5943,19 +5951,44 @@ Elle entre aussi à votre revenu fiscal, qui fixe cette tranche, et à votre imp
 votre pension française supporte sa part.`;
 }
 
+/** Ce que le système 1 sert à qui réside dans chaque collectivité, et ce qui lui manque. */
+const MINIMUM_DES_COLLECTIVITES = Object.freeze({
+  NC: `L'allocation de solidarité aux personnes âgées n'y existe pas. Le système 1 sert à sa
+place le complément de retraite de solidarité de la CAFAT, à l'âge légal, ou dès le départ
+pour l'inapte, à qui a cinq années de CAFAT, dix ans de résidence et des ressources sous un
+plafond. Une pension prise avec un abattement depuis décembre 2012 ne l'ouvre pas, ni celle de
+moins de 7 000 F CFP par mois, que la caisse paie en une fois. Une pension prise avant 2007
+porte elle-même un minimum, sans ces conditions. L'aide que la province accorde sur dossier
+n'est pas comptée.`,
+  PF: `L'allocation de solidarité aux personnes âgées n'y existe pas. Le système 1 sert à sa
+place, à qui a une pension de la Caisse de prévoyance sociale, l'allocation complémentaire de
+cette caisse, qui porte les ressources du ménage au revenu minimum, à l'âge légal et après
+quinze ans de résidence. L'allocation du régime de solidarité, pour qui n'a aucune pension,
+n'est pas comptée.`,
+  WF: `L'allocation de solidarité aux personnes âgées n'y existe pas, et nous n'avons trouvé
+aucun texte qui la remplace : le système 1 n'y sert aucun minimum.`,
+  YT: `Jusqu'en 2028, Mayotte sert à la place de l'allocation de solidarité aux personnes
+âgées la sienne, plus basse ; le calcul suppose qu'elle rejoint ensuite, par étapes égales,
+le montant de la métropole en 2035.`,
+  PM: `L'allocation de solidarité aux personnes âgées y a ses propres montants, plus élevés
+qu'en métropole.`,
+});
+
 /**
  * Ce que le système 1 fait d'une carrière passée aussi hors de France
  * (`droit/etranger.js`) : les trimestres que les accords font compter pour le
  * taux, jamais pour la durée qui proratise ; la pension nationale qu'un accord
  * compare à la pension proratisée, dont le détail du calcul dit les deux
- * montants ; l'ASPA, qui ne se sert qu'en France (`droit/foyer.js`) ; ce que
- * la CSG, la CRDS et la CASA prennent à la pension étrangère de qui réside en
- * France (`Montants.tauxPensionEtrangere`). Rend `""` à qui ne déclare ni
- * période ni résidence hors de France.
+ * montants ; l'ASPA, qui ne se sert qu'en France (`droit/foyer.js`), et le
+ * minimum que sert à sa place la collectivité d'outre-mer où l'on réside
+ * (`droit/outre_mer.js`) ; ce que la CSG, la CRDS et la CASA prennent à la
+ * pension étrangère de qui réside en France (`Montants.tauxPensionEtrangere`).
+ * Rend `""` à qui passe toute sa vie en métropole.
  */
 function carriereHorsDeFrance(contexte, comparaison, montants = null) {
   const carriere = comparaison.carriere;
   const actuel = comparaison.actuel;
+  const moteur = contexte.simulateur().scenarioActuel;
   const notes = [];
   if (carriere.periodesALEtranger.length > 0) {
     const trimestres = actuel.trimestres_etrangers;
@@ -5986,18 +6019,37 @@ française ne connaît que votre carrière en France.`);
     // complètent (`droit/foyer.js`), et dans l'écrêtement du minimum.
     notes.push(`<strong>Une pension étrangère se sert à part.</strong> L'État qui la
 doit la verse lui-même : les montants de cette page ne comprennent pas celle que
-vous déclarez. Elle compte pourtant dans vos ressources : l'ASPA, et dans la
-proposition la garantie vieillesse, ne complètent que ce qu'elle laisse sous leur
-barème ; depuis 2012, le minimum contributif ne porte vos pensions qu'au plafond de
+vous déclarez. Elle compte pourtant dans vos ressources : le minimum vieillesse, et
+dans la proposition la garantie vieillesse, ne complètent que ce qu'elle laisse sous
+leur barème ; depuis 2012, le minimum contributif ne porte vos pensions qu'au plafond de
 toutes vos retraites, elle comprise, hors celles des règlements européens et de six
 conventions.${prelevementsDeLaPensionEtrangere(montants)}`);
+  }
+  const collectivite = collectiviteDeResidence(moteur, carriere);
+  // Le minimum de la métropole seul compte les mois passés en France chaque année.
+  const compteLesMois = collectivite === null || collectivite === "PM";
+  if (collectivite !== null) {
+    const { lieu } = COLLECTIVITES[collectivite];
+    const depuisLeDepart = `, où votre carrière ne finit pas : les années de résidence, quand
+le minimum en demande, se comptent depuis votre départ`;
+    notes.push(`<strong>Le minimum vieillesse dépend de là où vous résidez.</strong>
+${carriere.collectivite === null ? `Votre carrière finit ${lieu} : le calcul suppose que
+vous y restez. Si vous partez ailleurs, dites-le sous « Carrière hors de France ».`
+    : `Vous déclarez résider ${lieu}${installeeAuDepart(moteur, carriere)
+      ? depuisLeDepart : ""}.`} ${MINIMUM_DES_COLLECTIVITES[collectivite]} La garantie
+vieillesse de la proposition est comptée comme en métropole.${
+  compteLesMois || carriere.moisEnFrance === null ? "" : ` Vous déclarez passer
+${carriere.moisEnFrance} mois par an en France : ${collectivite === "YT"
+    ? "l'allocation de Mayotte, depuis 2026, et la garantie vieillesse en demandent"
+    : "seule la garantie vieillesse en demande"} plus de neuf.`} Le net retire les
+prélèvements de la métropole ; les prélèvements de la collectivité ne sont pas comptés.`);
   }
   if (carriere.residence !== null) {
     notes.push(`<strong>Le minimum vieillesse ne se sert qu'en France.</strong> Vous
 déclarez résider hors de France après votre départ : l'ASPA ne s'ajoute à votre
 pension à aucun âge, ni, dans la proposition, la garantie vieillesse qui la
 remplace.`);
-  } else if (carriere.moisEnFrance !== null) {
+  } else if (compteLesMois && carriere.moisEnFrance !== null) {
     const mois = carriere.moisEnFrance;
     notes.push(`<strong>Le minimum vieillesse ne se sert qu'en France.</strong> Vous
 déclarez y passer ${mois} mois par an : l'ASPA, et dans la proposition la garantie
@@ -8369,11 +8421,13 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
       "commencée quand un enfant a rempli la condition du régime"]);
   }
   if (actuel.minimum_vieillesse_au_depart > 0 || actuel.minimum_vieillesse > 0) {
-    lignes.push(["+ Minimum vieillesse (ASPA)",
+    const collectivite = collectiviteDeResidence(contexte.simulateur().scenarioActuel, carriere);
+    lignes.push([collectivite === null ? "+ Minimum vieillesse (ASPA)"
+      : `+ ${COLLECTIVITES[collectivite].libelle}`,
       mois(actuel.minimum_vieillesse_au_depart), "—",
       mois(actuel.minimum_vieillesse),
       "allocation différentielle, recalculée sur le barème de "
-      + `${courante} à partir de 65 ans`]);
+      + `${courante}${collectivite === null ? " à partir de 65 ans" : ""}`]);
   }
   const rienDeServi = actuel.regimes.length === 0 && lignes.length === 0;
   const totalDepart = rienDeServi ? 0.0 : depart.total;
@@ -9105,6 +9159,11 @@ function tauxEtDetailDuNet(montants) {
       + `${g.pourcentage(montants.tauxRegimeGeneral, false, 1)} sur la retraite de `
       + `base du régime général et de ${g.pourcentage(montants.tauxMaladie, false, 1)} `
       + "sur la complémentaire." + autres];
+  }
+  if (montants.aspa && montants.collectivite !== null) {
+    return [sansPrelevement, "Allocataire du minimum vieillesse "
+      + `${COLLECTIVITES[montants.collectivite].lieu}, vous êtes compté sans CSG, CRDS, `
+      + "contribution de solidarité ni cotisation maladie." + autres];
   }
   if (montants.aspa) {
     return [sansPrelevement, "Allocataire de l'ASPA, vous êtes exonéré de CSG, de "

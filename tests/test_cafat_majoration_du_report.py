@@ -32,6 +32,7 @@ salaire utile.
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 
 import pytest
 
@@ -49,12 +50,16 @@ def simulateur() -> Simulateur:
 
 def _cafat(simulateur, naissance, entree, depart, mois=1):
     """La carrière et la pension de la CAFAT d'un salarié calédonien né le 1er
-    du ``mois`` de ``naissance``, entré à ``entree`` ans, parti à ``depart``."""
+    du ``mois`` de ``naissance``, entré à ``entree`` ans, parti à ``depart`` ; hors du
+    minimum où la caisse la porte depuis octobre 1969 (``cafat_minimum_de_pension``)."""
     carriere = simulateur.carriere_parcours(
         annee_naissance=naissance, mois_naissance=mois, jour_naissance=1, sexe="H",
         metiers=[Metier(STATUT, entree, 0.5)], age_liquidation=depart, part_primes=0.0)
     resultat = simulateur.scenario_actuel.calculer(carriere)
-    return carriere, next(p for p in resultat.pensions_par_regime if p.regime == CAFAT)
+    pension = next(p for p in resultat.pensions_par_regime if p.regime == CAFAT)
+    porte = sum(a.montant for a in resultat.avantages_appliques
+                if a.code == "minimum_de_pension_cafat")
+    return carriere, replace(pension, montant=pension.montant - porte)
 
 
 def _base(pension):

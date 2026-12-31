@@ -7,14 +7,17 @@
  * reste, majorations comprises, jusqu'au barème du foyer — d'une personne
  * seule, ou du couple quand un conjoint est déclaré, ses ressources comptées.
  * Elle s'ouvre à 65 ans, à qui réside en France, et se revoit à chaque
- * échéance. Ce que l'étape écrit, `Foyer`, suit son schéma,
- * `data/reference/etapes/foyer_et_net.yaml`.
+ * échéance. En Nouvelle-Calédonie, en Polynésie française, à Wallis-et-Futuna, à
+ * Mayotte et à Saint-Pierre-et-Miquelon, le minimum de la collectivité prend sa
+ * place, à ses conditions (`droit/outre_mer.js`). Ce que l'étape écrit, `Foyer`,
+ * suit son schéma, `data/reference/etapes/foyer_et_net.yaml`.
  */
 
 import { DateMois } from "../calendrier.js";
 import { Fiabilite, nomFiabilite } from "../serie.js";
 import { pensionsEtrangeresServies } from "./etranger.js";
 import { AGE_DE_L_ASPA } from "./invalidite.js";
+import { collectiviteDeResidence, minimumDeLaCollectivite } from "./outre_mer.js";
 
 /** La version du schéma de l'étape. */
 export const SCHEMA_VERSION = 1;
@@ -52,7 +55,8 @@ const DETAILS_DEUX_ETAGES = {
 export class Foyer {
   constructor({ personne, date, ressources, minimumVieillesse, plafond, fiabilite,
     etrangeres = 0.0, bareme = PERSONNE_SEULE, ressourcesConjoint = 0.0,
-    deuxEtages = false }) {
+    deuxEtages = false, collectivite = null, libelle = "Minimum vieillesse (ASPA)",
+    detail = null }) {
     this.personne = personne;
     this.date = date;
     this.ressources = ressources;
@@ -67,15 +71,20 @@ export class Foyer {
     this.ressourcesConjoint = ressourcesConjoint;
     /** Avant 2007, le minimum à deux étages : il borne les ressources au plafond sans les y porter. */
     this.deuxEtages = deuxEtages;
+    /** La collectivité d'outre-mer où elle réside et dont elle a le minimum, `null` en métropole. */
+    this.collectivite = collectivite;
+    /** Le nom de l'allocation, et ce que la cascade en dit quand le barème ne le dit pas. */
+    this.libelle = libelle;
+    this.detail = detail;
   }
 
-  /** L'ASPA, sous la forme où la cascade des avantages la dit. */
+  /** L'ASPA, ou le minimum de la collectivité, sous la forme où la cascade des avantages la dit. */
   avantage() {
     return {
       code: "minimum_vieillesse",
-      libelle: "Minimum vieillesse (ASPA)",
+      libelle: this.libelle,
       montant: this.minimumVieillesse,
-      detail: (this.deuxEtages ? DETAILS_DEUX_ETAGES : DETAILS)[this.bareme],
+      detail: this.detail ?? (this.deuxEtages ? DETAILS_DEUX_ETAGES : DETAILS)[this.bareme],
     };
   }
 
@@ -83,10 +92,11 @@ export class Foyer {
    * Les pensions françaises de la personne et l'allocation, ensemble : le
    * barème d'une personne seule, moins ce que les pensions étrangères en
    * remplissent ; dans un couple, ses pensions et sa part de l'allocation ;
-   * avant 2007, ses pensions et les deux étages, que le plafond borne.
+   * avant 2007, ses pensions et les deux étages, que le plafond borne ; de même
+   * ses pensions et le minimum de sa collectivité.
    */
   servieAvec(pensions) {
-    if (this.bareme === PERSONNE_SEULE && !this.deuxEtages) {
+    if (this.bareme === PERSONNE_SEULE && !this.deuxEtages && this.collectivite === null) {
       return this.plafond - this.etrangeres;
     }
     return pensions + this.minimumVieillesse;
@@ -98,6 +108,7 @@ export class Foyer {
       schema_version: SCHEMA_VERSION, personne: this.personne, date: this.date,
       ressources: this.ressources, etrangeres: this.etrangeres, bareme: this.bareme,
       ressources_conjoint: this.ressourcesConjoint,
+      collectivite: this.collectivite,
       minimum_vieillesse: this.minimumVieillesse,
       fiabilite: nomFiabilite(this.fiabilite),
     };
@@ -191,11 +202,14 @@ export function avantLAspa(etages, bareme, ressources, duConjoint) {
  * liquidation, dans l'année pour une échéance ; la `carriere`, les pensions
  * qu'un autre État sert à cette date, qui s'ajoutent aux ressources, l'État
  * où le bénéficiaire réside hors de France, s'il le déclare : elle n'y est pas
- * servie, et le conjoint, qui donne au foyer le barème du couple. Voir le
- * Python.
+ * servie, et le conjoint, qui donne au foyer le barème du couple. Dans une
+ * collectivité d'outre-mer qui a son minimum, il prend la place de l'ASPA, et
+ * lit `parRegime`, les pensions `{regime, montant, date_effet, au_depart}` que ces
+ * ressources réunissent, `au_depart` leur montant à la date d'effet, sans lui
+ * quand c'est le même. Voir le Python.
  */
 export function foyerEtNet(moteur, personne, date, annee, ressources, ageAtteint,
-  contexte = null, carriere = null) {
+  contexte = null, carriere = null, parRegime = []) {
   const jour = date ?? `${annee}-12-31`;
   const residence = carriere === null ? null : carriere.residence;
   const moisEnFrance = carriere === null ? null : carriere.moisEnFrance;
@@ -213,11 +227,18 @@ export function foyerEtNet(moteur, personne, date, annee, ressources, ageAtteint
   let montant = 0.0;
   let plafond = null;
   let fiabilite = Fiabilite.CERTIFIEE;
-  const servie = ageAtteint && moteur.parametres.minimum_vieillesse_dans_le_scenario_actuel
-    && conditionDeResidence(moteur, residence, jour, moisEnFrance)
+  const collectivite = collectiviteDeResidence(moteur, carriere);
+  const sejour = conditionDeResidence(moteur, residence, jour, moisEnFrance);
+  const ouvert = moteur.parametres.minimum_vieillesse_dans_le_scenario_actuel
     && !(contexte !== null && contexte.neutralise("avantages_non_contributifs"));
+  const local = !ouvert || collectivite === null ? null
+    : minimumDeLaCollectivite(moteur, collectivite, {
+      carriere, jour, annee, ageAtteint, sejour, total, parRegime, conjoint, duConjoint });
+  const servie = ouvert && sejour && ageAtteint && collectivite === null;
   const etages = servie ? moteur.minimumVieillesse.deuxEtages(annee) : null;
-  if (etages !== null) {
+  if (local !== null) {
+    ({ montant, plafond, fiabilite } = local);
+  } else if (etages !== null) {
     // Avant l'ASPA, deux étages (action 138, étape 6).
     [montant, plafond] = avantLAspa(etages, bareme, total, duConjoint);
     if (montant > 0) {
@@ -247,5 +268,6 @@ export function foyerEtNet(moteur, personne, date, annee, ressources, ageAtteint
   return new Foyer({
     personne, date, ressources: total, minimumVieillesse: montant, plafond, fiabilite,
     etrangeres, bareme, ressourcesConjoint: duConjoint, deuxEtages: etages !== null,
+    collectivite, libelle: local?.libelle, detail: local?.detail,
   });
 }
