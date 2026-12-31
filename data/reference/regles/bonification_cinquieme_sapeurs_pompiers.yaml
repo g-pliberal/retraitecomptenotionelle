@@ -32,7 +32,8 @@ dates_qui_decident:
 # (`annees_dans_l_emploi`), les années de services de la fonction publique civile
 # (`annees_de_services`, sur `services_comptes`), et l'âge anticipé de la catégorie
 # active à la génération (`age_anticipe`) ; la radiation pour invalidité imputable au
-# service en dispense qu'elle frappe dans cet emploi. `en_fonction`, tant que le décret ne
+# service, et elle seule (`invalidite_imputable`), en dispense qui la subit dans cet
+# emploi. `en_fonction`, tant que le décret ne
 # nomme pas « les anciens sapeurs-pompiers professionnels » : l'agent doit être
 # sapeur-pompier à sa radiation des cadres, ses derniers congés compris, et y avoir
 # atteint l'âge anticipé. `au_minimum_garanti` : jusqu'en 2008, le minimum garanti de la
@@ -97,6 +98,7 @@ versions:
       fraction: 0.2
       plafond_trimestres: 20
       condition: durees_et_age_de_l_emploi
+      invalidite_imputable: true
       annees_dans_l_emploi: 15
       annees_de_services: 30
       age_anticipe: true
@@ -140,6 +142,7 @@ versions:
       fraction: 0.2
       plafond_trimestres: 20
       condition: durees_et_age_de_l_emploi
+      invalidite_imputable: true
       annees_dans_l_emploi: 15
       annees_de_services: 30
       age_anticipe: true
@@ -203,6 +206,7 @@ versions:
       fraction: 0.2
       plafond_trimestres: 20
       condition: durees_et_age_de_l_emploi
+      invalidite_imputable: true
       annees_dans_l_emploi: 17
       annees_de_services: 27
       age_anticipe: true
@@ -245,7 +249,9 @@ versions:
       « sous réserve d'avoir accompli dix-sept années en cette qualité et vingt-sept
       années de service en tant que fonctionnaire », sans condition d'âge ; sans
       condition de durée, la radiation pour invalidité imputable au service, le
-      reclassement ou le congé pour raison opérationnelle
+      reclassement ou le congé pour raison opérationnelle, et les « anciens
+      sapeurs-pompiers professionnels ayant perdu cette qualité à la suite d'un accident de
+      service ou d'une maladie professionnelle »
     parametres:
       existe: true
       nature: bonification
@@ -261,6 +267,7 @@ versions:
       fraction: 0.2
       plafond_trimestres: 20
       condition: durees_et_age_de_l_emploi
+      invalidite_imputable: true
       annees_dans_l_emploi: 17
       annees_de_services: 27
       age_anticipe: false
@@ -285,9 +292,13 @@ approximations:
     Les services se comptent à l'année, ceux de la fonction publique civile seule :
     les services militaires « pris en compte dans la constitution de leurs droits à
     pension » n'y entrent pas. Le congé pour difficulté ou raison opérationnelle et le
-    reclassement après un accident de service ne sont pas saisis : l'ancien sapeur-pompier
-    qui a perdu cette qualité à la suite d'un tel accident n'a donc rien au modèle jusqu'en
-    août 2023, quand le décret de 2003 lui laisse la bonification depuis mai 2005.
+    reclassement ne sont pas saisis, ni l'accident de service ou la maladie professionnelle qui
+    fait perdre cette qualité : la loi laisse alors la bonification à l'ancien sapeur-pompier
+    depuis le 17 août 2004, sans condition de durée (n° 83-1179, article 125,
+    LEGIARTI000006317433, le décret suivant en mai 2005) ; le modèle ne la lui sert que depuis
+    septembre 2023, et à la durée de tous. De même, l'invalidité imputable au service qui le
+    radie d'un autre emploi ne l'en dispense pas, quand elle viendrait de cet accident ; ni la
+    mort en service, dont la saisie ne dit pas si le service en est la cause.
   effet: non mesuré
 sources:
   lu_le: 2026-12-31
@@ -345,9 +356,9 @@ code:
     moteur/js/droit/liquider.js : liquiderChaqueRegime
   parametres: >-
     contenu.parametres de chaque version : existe, nature, statuts, regime, classement,
-    services_comptes, fraction, plafond_trimestres, condition, annees_dans_l_emploi,
-    annees_de_services, age_anticipe, en_fonction, age_de_reduction, au_dela_du_maximum,
-    au_minimum_garanti, cumul_maximum_trimestres, fiabilite
+    services_comptes, fraction, plafond_trimestres, condition, invalidite_imputable,
+    annees_dans_l_emploi, annees_de_services, age_anticipe, en_fonction, age_de_reduction,
+    au_dela_du_maximum, au_minimum_garanti, cumul_maximum_trimestres, fiabilite
   tests: [tests/test_bonifications_emplois.py]
   moteur: >-
     Le paquet du site porte ses versions.

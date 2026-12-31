@@ -43,7 +43,8 @@ import * as chrono from "../chronologie.js";
 import { generaleDuRegime } from "../revalorisation.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import {
-  REGIMES_ALIGNES, REGIMES_ALIGNES_TETE, luraApplicable, regimesDe, teteDeSuccession,
+  REGIMES_ALIGNES, REGIMES_ALIGNES_TETE, luraApplicable, mortEnService, regimesDe,
+  teteDeSuccession,
 } from "./coordonner.js";
 import {
   REVERSIONS_DES_INDEPENDANTS, ageLegalDuConjointSurvivant, periodeDeLiquidation,
@@ -687,6 +688,17 @@ function effetDuMariage(parametres, conjoint, deces, depart, enfants, lendemain)
       parametres.age_si_seule_la_duree_du_mariage ?? null);
   }
   return null;
+}
+
+/**
+ * Le mariage précède-t-il « l'événement qui a amené la mise à la retraite ou la mort » de
+ * l'agent radié des cadres pour invalidité, ou mort en service ? Il n'en faut pas plus (L. 39,
+ * b, `mariage_avant_l_evenement`). Cet événement est ici la radiation, ou la mort.
+ */
+function marieAvantLEvenement(moteur, regime, carriere, { mariage }, avantLeDepart) {
+  const radiation = carriere.radiationPourInvalidite;
+  return (radiation !== null && chrono.moisDe(mariage).rang < radiation.date.rang)
+    || (avantLeDepart && mortEnService(moteur, regime, carriere.auMoisDuDeces));
 }
 
 /**
@@ -2532,7 +2544,9 @@ function reversionDesRegimes(echeancesIeg, moteur, pensions, carriere, annee, de
       : partDuSurvivant(carriere, conjoint, deces, admisAilleurs(parametres, deces),
         parametres.partage, parametres.part_minimale_du_survivant);
     if (MOITIE_SOUS_CONDITION_DE_MARIAGE.includes(fiche.id)) {
-      const effet = effetDuMariage(parametres, conjoint, deces, depart, enfants, lendemain);
+      const effet = parametres.mariage_avant_l_evenement
+        && marieAvantLEvenement(moteur, regime, carriere, conjoint, avantLeDepart) ? lendemain
+        : effetDuMariage(parametres, conjoint, deces, depart, enfants, lendemain);
       const servie = effet !== null;
       const montant = servie ? taux * base * part : 0.0;
       lignes.set(regime, jusquAuRemariage(ligne(regime, base, montant,

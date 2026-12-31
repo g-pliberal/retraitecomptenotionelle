@@ -115,7 +115,8 @@ versions:
       Journal officiel du 21 septembre 1948 (dépôt privé des fac-similés,
       JORF_19480921_224.pdf), dont l'OCR entremêle les colonnes
     article: >-
-      article 32, I, III et X, article 35 et article 36, I
+      article 32, I, III et X, article 35, article 36, I, article 37, article 38 et
+      article 39, II
     publie_le: 1948-09-21
     citation: >-
       « I. — Les veuves des fonctionnaires civils ont droit à une pension égale à 50 p.
@@ -151,7 +152,19 @@ versions:
       à pension. III. — En cas de remariage du mari, si celui-ci a laissé une veuve
       ayant droit à la pension définie à l'article 32, paragraphe I, cette pension
       est répartie entre la veuve et la femme divorcée — sauf renonciation volontaire
-      de sa part — au prorata de la durée totale des années de mariage. » (p. 9303)
+      de sa part — au prorata de la durée totale des années de mariage. » (p. 9303) ;
+      des militaires, article 37 : « Que le mariage ait été contracté avant l'événement
+      qui a amené la radiation des cadres ou la mort du mari : [...] 2° Lorsque la veuve
+      est susceptible de prétendre à la pension prévue au deuxième alinéa de l'article 38
+      ou au paragraphe II de l'article 39 » ; article 38 : « Les ayants cause des
+      militaires des armées de terre, de mer et de l'air décédés en activité de service
+      après quinze ans de services effectifs à l'Etat reçoivent une pension dont le montant
+      est également calculé d'après le taux de la pension proportionnelle à laquelle aurait
+      pu prétendre le militaire décédé » ; article 39, II : « La veuve et les orphelins des
+      militaires et marins décédés par suite d'une invalidité non contractée en service
+      avant d'avoir accompli quinze ans de services, ont droit à 50 p. 100 d'une pension
+      proportionnelle calculée dans les conditions fixées à l'article 26 de la présente
+      loi. » (p. 9304)
     lu_le: 2026-12-07
   - id: JORFTEXT000000875638
     reference: >-
@@ -183,9 +196,11 @@ versions:
       ans de mariage au décès s'il en est issu un enfant, la jouissance immédiate,
       ou six ans sans enfant, la jouissance différée aux cinquante-cinq ans de la
       veuve. Le code de 1964 ramène ces durées à quatre ans, et à l'enfant seul.
-      Le modèle lit la cessation au départ ; ni le cas de la pension
-      proportionnelle d'invalidité, où le mariage doit précéder l'événement, ni la
-      pension d'ancienneté que demande l'article 36 n'y sont distingués. Le
+      À la veuve de l'invalide, ou de qui meurt en service, il suffit d'un mariage
+      antérieur à l'événement (article 32, III ; des militaires, article 37), et aucune
+      durée de services n'est demandée au mort. Le modèle lit la cessation au
+      départ ; la pension d'ancienneté que demande l'article 36 n'y est pas
+      distinguée. Le
       remariage ou le concubinage notoire n'éteint pas la pension : « Les veuves
       remariées ou vivant en état de concubinage notoire percevront, sans
       augmentation de taux, les émoluments dont elles bénéficiaient
@@ -210,6 +225,7 @@ versions:
       ex_conjoints_a_leur_profit: true
       beneficiaire: veuve
       mariage_services_minimum_annees: 2
+      mariage_avant_l_evenement: true
       mariage_minimum_annees: 6
       age_si_seule_la_duree_du_mariage: 55
       mariage_avec_enfant_annees: 3
@@ -269,6 +285,8 @@ versions:
     conditions: >-
       deux ans de services depuis le mariage, sauf enfant issu du mariage antérieur
       à la cessation ; à défaut, un enfant issu du mariage, ou quatre ans de mariage ;
+      si le mari a été radié des cadres pour invalidité, ou est mort en service, un
+      mariage antérieur à l'événement suffit (L. 39, b) ;
       la femme divorcée à son profit exclusif, non remariée avant le décès, partage
       la pension par parts égales avec la veuve (L. 44 et L. 45) ; la saisie muette
       la présume divorcée à son profit ; le modèle ne lui demande pas la condition
@@ -280,6 +298,7 @@ versions:
       partage: parts_egales
       beneficiaire: veuve
       mariage_services_minimum_annees: 2
+      mariage_avant_l_evenement: true
       mariage_minimum_annees: 4
       age_minimum: null
       perte_au_remariage: [mariage, concubinage]
@@ -325,6 +344,7 @@ versions:
       part_minimale_du_survivant: 0.5
       beneficiaire: veuve
       mariage_services_minimum_annees: 2
+      mariage_avant_l_evenement: true
       mariage_minimum_annees: 4
       age_minimum: null
       perte_au_remariage: [mariage, concubinage]
@@ -364,7 +384,25 @@ versions:
       depuis la date du mariage jusqu'à celle de la cessation de l'activité du mari,
       celui-ci ait accompli deux années au moins de services valables pour la retraite,
       sauf si un ou plusieurs enfants sont issus du mariage antérieur à ladite cessation ;
-      »
+      b) Si le mari a obtenu ou pouvait obtenir une pension accordée dans le cas prévu à
+      l'article L. 4 (2°), que le mariage soit antérieur à l'événement qui a amené la mise
+      à la retraite ou la mort du mari. »
+  - id: LEGIARTI000006362779
+    article: L. 47
+    en_vigueur: 1964-12-01
+    citation: >-
+      « b) Que le mariage ait été contracté avant l'événement qui a amené la radiation des
+      cadres ou la mort du mari lorsque celui-ci a obtenu ou pouvait obtenir la pension
+      prévue à l'article L. 6 (2°, 3° et 4°). »
+  - id: LEGIARTI000006362784
+    article: L. 49
+    en_vigueur: 1964-12-01
+    citation: >-
+      « Les ayants cause des militaires servant sous contrat au-delà de la durée légale
+      décédés en activité par suite d'invalidité contractée ou non en service avant d'avoir
+      accompli quinze ans de services bénéficient, s'ils ne peuvent prétendre à la pension
+      accordée en application de l'article L. 47, d'une pension calculée à raison de 1 % des
+      émoluments de base par annuité liquidable. »
   - id: LEGIARTI000006362786
     article: L. 50
     en_vigueur: 1982-07-14
@@ -428,7 +466,9 @@ versions:
     beneficiaire: la veuve ; le veuf sous les réserves de L. 50
     conditions: >-
       l'antériorité du mariage de L. 39 : deux ans de services depuis le mariage, sauf
-      enfant issu du mariage, ou quatre ans de mariage ; entre plusieurs conjoints,
+      enfant issu du mariage, ou quatre ans de mariage ; de l'invalide, ou de qui meurt
+      en service, un mariage antérieur à l'événement (L. 39, b ; des militaires, L. 47, b) ;
+      entre plusieurs conjoints,
       divorcés ou survivants, un partage au prorata de la durée de chaque mariage
       (L. 45) ; la perte du droit au remariage ou au concubinage notoire (L. 46)
     parametres:
@@ -436,6 +476,7 @@ versions:
       ex_conjoints: non_remaries
       beneficiaire: veuve
       mariage_services_minimum_annees: 2
+      mariage_avant_l_evenement: true
       mariage_minimum_annees: 4
       age_minimum: null
       perte_au_remariage: [mariage, concubinage]
@@ -465,7 +506,31 @@ versions:
       l'article L. 4 (1°), que depuis la date du mariage jusqu'à celle de la cessation de
       l'activité du fonctionnaire, celui-ci ait accompli deux années au moins de services
       valables pour la retraite, sauf si un ou plusieurs enfants sont issus du mariage
-      antérieur à ladite cessation ; »
+      antérieur à ladite cessation ; b) Si le fonctionnaire a obtenu ou pouvait obtenir
+      une pension accordée dans le cas prévu à l'article L. 4 (2°), que le mariage soit
+      antérieur à l'événement qui a amené la mise à la retraite ou la mort du
+      fonctionnaire. »
+  - id: LEGIARTI000006362780
+    article: L. 47
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Les dispositions du chapitre Ier du présent titre sont applicables aux ayants cause
+      des militaires mentionnés à l'article L. 6. »
+  - id: LEGIARTI000006362781
+    article: L. 47
+    en_vigueur: 2005-07-01
+    citation: >-
+      « Les dispositions du chapitre Ier du présent titre sont applicables aux ayants cause
+      des militaires mentionnés aux articles L. 6 et L. 7. »
+  - id: LEGIARTI000006362785
+    article: L. 49
+    en_vigueur: 2005-07-01
+    citation: >-
+      « Les ayants cause des militaires servant sous contrat au-delà de la durée légale
+      décédés en activité par suite d'invalidité contractée ou non en service avant d'avoir
+      accompli quinze ans de services bénéficient, s'ils ne peuvent prétendre à la pension
+      accordée en application de l'article L. 47, d'une pension calculée à raison de 1 % des
+      émoluments de base par annuité liquidable. »
   - id: LEGIARTI000006362773
     article: L. 43
     en_vigueur: 1982-07-14
@@ -651,6 +716,7 @@ versions:
       ex_conjoints: non_remaries
       beneficiaire: conjoint
       mariage_services_minimum_annees: 2
+      mariage_avant_l_evenement: true
       mariage_minimum_annees: 4
       age_minimum: null
       perte_au_remariage: [mariage, concubinage]
@@ -689,6 +755,7 @@ versions:
       ex_conjoints: non_remaries
       beneficiaire: conjoint
       mariage_services_minimum_annees: 2
+      mariage_avant_l_evenement: true
       mariage_minimum_annees: 4
       age_minimum: null
       perte_au_remariage: [mariage, concubinage]
@@ -722,6 +789,30 @@ approximations:
     pas portées ; les montants sont ceux de l'année du décès
   effet: non mesuré
 - ecart: >-
+    « l'événement qui a amené la mise à la retraite ou la mort » (L. 39, b), que le mariage
+    doit précéder, est pour le modèle la radiation des cadres ou le décès, quand ce peut être
+    l'accident ou la maladie qui les a causés, que la saisie ne dit pas
+  effet: >-
+    le conjoint sans enfant épousé entre les deux, moins de deux ans avant la radiation ou le
+    décès, a la moitié de la pension au modèle, et rien selon le texte
+- ecart: >-
+    le militaire mort en activité sans la durée de services laisse la pension de l'infirme
+    (L. 47 et L. 6, 2° à 4°), ou 1 % de la solde par annuité (L. 49) : le modèle sert d'une même
+    règle la moitié de la pension de ses services et de son cinquième. Avant juillet 2005, il ne
+    distingue pas le sous-officier de carrière, à qui L. 48 garantit le quart de la solde (fiche
+    `retraite_pour_invalidite_fonction_publique`), du militaire sous contrat, qui n'y a droit
+    que mort des suites du service : ni l'un ni l'autre ne le reçoit. De janvier 2004 à juin
+    2005, où la durée d'une pension entière s'allonge, cette moitié passe sous le 1 % par annuité.
+    Le militaire en congé parental ou de longue maladie est tenu pour mort en activité, quand le
+    code de la défense y voit une « non-activité » (L. 4138-11). La pension militaire
+    d'invalidité, d'un autre code, que le survivant du militaire mort des suites du service
+    reçoit en plus, ou, avant décembre 1964, à la place (loi n° 48-1450, article 39, I), n'est pas
+    portée. Avant le 21 septembre 1948, la loi de 1924 n'est pas lue pour les militaires
+  effet: >-
+    la veuve du sous-officier de carrière engagé à vingt-deux ans et mort à trente-deux, en
+    janvier 1990, reçoit 12 % de sa solde, et non 25 % ; celle du militaire sous contrat mort en
+    2004, 1,3 % de moins que L. 49, au premier semestre de 2005, 2,6 %
+- ecart: >-
     le partage au prorata des mariages (L. 45, puis L. 43 depuis 2012) lit les
     précédents conjoints que la saisie déclare, deux au plus, non remariés au décès,
     sans leur opposer la condition d'antériorité de L. 39 ; il ignore les lits que
@@ -739,7 +830,9 @@ approximations:
     jusqu'au décès, et avant 2004 sur la règle de la décote de sa date, nulle
   effet: >-
     jusqu'à deux mois de services de moins, soit, sur une carrière de quarante ans,
-    0,4 % de la pension
+    0,4 % de la pension ; l'agent mort le trimestre où il entre en service n'a rien de l'État
+    s'il avait un emploi avant, ou si c'est le premier trimestre de l'année, même militaire, à
+    qui L. 48 garantit la moitié de sa solde
 presomptions:
   mariage_des_conjoints: >-
     la condition d'antériorité du mariage de L. 39, quand sa date n'est pas déclarée
@@ -788,6 +881,24 @@ sources:
       le décret n° 2003-1306, article 20 (LEGIARTI000006400883), le dit de la CNRACL,
       mot pour mot
     date: 2026-10-09
+  - type: autre
+    reference: >-
+      Service-Public, « Pension de réversion en cas de décès d'un fonctionnaire » (F21825),
+      vérifiée le 21 février 2026, pour les trois fonctions publiques. Elle donne la réversion
+      si « le défunt bénéficiait ou aurait pu bénéficier d'une pension de retraite pour
+      invalidité (sans condition de durée de services) et votre mariage est antérieur à
+      l'événement qui a conduit à sa mise à la retraite pour invalidité ou à son décès »
+    url: https://www.service-public.gouv.fr/particuliers/vosdroits/F21825
+    date: 2026-12-31
+  - type: autre
+    reference: >-
+      Service des retraites de l'État, « La veuve, le veuf et les ex-conjoints », pour le
+      conjoint d'un fonctionnaire ou d'un militaire, qui doit « remplir au moins l'une des
+      quatre conditions suivantes », dont la dernière : « vous être marié avant l'évènement
+      qui a provoqué la mise à la retraite pour invalidité du fonctionnaire ou le décès du
+      fonctionnaire »
+    url: https://retraitesdeletat.gouv.fr/deces/la-reversion-les-droits/la-veuve-le-veuf-et-les-ex-conjoints
+    date: 2026-12-31
   - type: legifrance
     reference: >-
       relus le 9 octobre 2026 dans l'index LEGI, pour le partage et le remariage :
@@ -815,14 +926,15 @@ textes_sans_effet:
     minoration qui n'est pas applicable aux pensions de réversion
 code:
   javascript: >-
-    moteur/js/droit/reversion.js : reversion, effetDuMariage, partDuSurvivant,
+    moteur/js/droit/reversion.js : reversion, effetDuMariage, marieAvantLEvenement,
+    partDuSurvivant,
     admisAilleurs, finAuRemariage, jusquAuRemariage, gelAuRemariage ;
     moteur/js/regimes.js : Reversions
   parametres: >-
     contenu.parametres de chaque version : taux, ex_conjoints,
     ex_conjoints_a_leur_profit, ex_conjoints_divorces_depuis, partage,
     part_minimale_du_survivant, beneficiaire,
-    mariage_services_minimum_annees, mariage_minimum_annees,
+    mariage_services_minimum_annees, mariage_avant_l_evenement, mariage_minimum_annees,
     age_si_seule_la_duree_du_mariage, mariage_avec_enfant_annees,
     enfant_si_mariage_avant_cessation, age_minimum, perte_au_remariage,
     gel_au_remariage, gel_leve_au_plus_tot, fiabilite
@@ -850,6 +962,21 @@ historique:
   2026-12-28 — la pension militaire déjà servie au jour du décès, ou ouverte ce mois-là, se
   reverse telle qu'elle a été obtenue, à part de la pension civile (action 193) : la veuve du
   militaire né en 1962, mort en juin 2015, a 6 410,32 € par an, et non 5 581,34 €.
+- >-
+  2026-12-31 — mort en service, le fonctionnaire a droit à pension sans durée de services,
+  comme l'invalide (L. 39, b, et L. 4, 2° ; action 153) : le conjoint de l'agent de l'État né
+  en 1965, entré à trente ans et mort en mai 2005, a 2 494,49 € par an dès le mois suivant, et
+  non 714,79 € de l'Ircantec et 2 046,11 € du régime général, à cinquante ans puis
+  cinquante et un. Il n'a plus à prouver deux ans de services depuis le mariage, ni le conjoint
+  de l'invalide : un mariage antérieur suffit. Et les durées de services que lisent les
+  conditions s'arrêtent, comme les trimestres liquidés, au premier jour du trimestre civil du
+  décès, et non au bout de l'année.
+- >-
+  2026-12-31 — le militaire mort en activité de même (L. 47 et L. 49 ; action 153), sa
+  réversion portée au quart de la solde quand L. 48 le garantit : la veuve du soldat né en
+  1980, engagé à vingt-deux ans et mort en mai 2012, au salaire moyen, a 6 223,45 € par an dès le
+  mois suivant, et non 698,57 € de l'Ircantec à cinquante ans et 2 295,59 € du régime général à
+  cinquante-cinq.
 effet: >-
   Tout conjoint, ou ex-conjoint, d'un fonctionnaire de l'État ou d'un agent des
   collectivités qui décède. Le modèle la calcule pour le conjoint que la saisie

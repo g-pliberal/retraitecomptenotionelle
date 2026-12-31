@@ -1021,7 +1021,7 @@ laisse l'âge anticipé, la limite d'âge et la décote concorder. Et il servait
 bonification du cinquième à l'ancien surveillant de prison ou policier passé à un
 autre emploi, quand les lois de 1957 et de 1996 ne nomment les anciens agents que
 depuis septembre 2023 ; le test tenait l'écart pour celui d'OpenFisca. Elle est
-corrigée depuis le 31 décembre 2026. Ses deux écarts
+corrigée depuis le 31 décembre 2026. Les deux écarts d'OpenFisca
 sont les siens : il proratise la pension des actifs sur la durée de leur
 génération, et non sur celle de l'année où le droit s'ouvre (L. 13, III) ; il
 ne connaît pas la super-active, ni ses années, ni l'âge minoré, ni la

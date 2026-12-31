@@ -32,11 +32,12 @@ import re
 import pytest
 
 from retraite_notionnelle import Parametres
+from retraite_notionnelle.chronologie import DateMois
 from retraite_notionnelle.types_du_pont.carriere import LigneRelevee, Metier
 from retraite_notionnelle.donnees.primes import charger_primes_soumises
 from retraite_notionnelle.remuneration import bloc_droit_en_vigueur
 
-from facade import Carriere, Simulateur
+from facade import Carriere, Simulateur, arretee_au_deces
 
 PARAMETRES = Parametres()
 POLICIER = "policier"
@@ -435,3 +436,26 @@ def test_le_supplement_veut_dix_sept_ans_de_services_hospitaliers(simulateur):
     _, pension = _pension(simulateur, _parcours(
         simulateur, [Metier(AIDE_SOIGNANT, 41.0, 1.0)], 1964, 57.0, "F"), "cnracl")
     assert "supplément" not in pension.detail
+
+
+@pytest.mark.parametrize("invalide", [True, False], ids=["invalide", "mort_en_service"])
+@pytest.mark.parametrize("statut, prime", [(AIDE_SOIGNANT, SUPPLEMENT), (POMPIER, SR)],
+                         ids=["aide_soignant", "pompier"])
+def test_ni_l_invalide_ni_le_mort_en_service_n_ont_ces_durees_a_remplir(
+        simulateur, statut, prime, invalide):
+    """Le même article : « Les deux conditions prévues à l'alinéa précédent ne sont pas
+    applicables aux agents du corps des aides-soignants qui sont radiés des cadres ou mis à la
+    retraite pour invalidité et aux ayants cause de ces fonctionnaires décédés avant leur
+    admission à la retraite » ; la loi n° 90-1067, article 17, le dit des sapeurs-pompiers. Entré
+    à quarante ans, en 2010, radié à cinquante pour une invalidité étrangère au service, ou mort
+    au même âge, l'agent a sa prime après dix ans."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1970, sexe="H", mois_naissance=1, jour_naissance=1,
+        age_liquidation=50.0 if invalide else 62.0,
+        metiers=[Metier(statut, 40.0, 1.0)], macro=simulateur.macro,
+        invalidite={"pension": None, "inaptitude": False, "radiation": {
+            "age": 50.0, "imputable": False, "taux": 60}} if invalide else None)
+    if not invalide:
+        carriere = arretee_au_deces(carriere, DateMois(2020, 1))
+    _, pension = _pension(simulateur, carriere, "cnracl")
+    assert prime.search(pension.detail)

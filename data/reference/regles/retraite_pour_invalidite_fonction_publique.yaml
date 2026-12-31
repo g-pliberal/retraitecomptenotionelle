@@ -26,7 +26,9 @@ dates_qui_decident:
 # Les versions forment un partage de la date d'effet de la pension (§ 4.1). Le droit
 # de l'invalide — jouissance immédiate, sans durée de services — ne change pas depuis
 # le code de 1964 ; changent la décote dont il est exempté, le minimum garanti qu'on
-# lui sert et la revalorisation.
+# lui sert et la revalorisation. `garantie_du_militaire_mort` dit quels militaires L. 6
+# vise, dont L. 48 garantit la réversion : après tant d'`annees` de services, ou sans elles
+# depuis une date (`statuts_sans_duree`).
 versions:
 - id: avant_1964
   statut: supposee
@@ -112,6 +114,22 @@ versions:
       demande, soit d'office ; »
   - {id: LEGIARTI000006362748, article: "L. 30 CPCMR", en_vigueur: 1964-12-01, citation: "Lorsque le fonctionnaire est atteint d'une invalidité d'un taux au moins égal à 60 %, le montant de la pension prévue aux articles L. 28 et L. 29 ne peut être inférieur à 50 % des émoluments de base"}
   - {id: LEGIARTI000006362749, article: "L. 30 CPCMR", en_vigueur: 2000-04-13, citation: "Lorsque le fonctionnaire est atteint d'une invalidité d'un taux au moins égal à 60 %, le montant de la pension prévue aux articles L. 28 et L. 29 ne peut être inférieur à 50 % des émoluments de base"}
+  - {id: LEGIARTI000006362758, article: "L. 35 CPCMR", en_vigueur: 1964-12-01, citation: "ne peut être inférieure à 50 % des émoluments de base"}
+  - id: LEGIARTI000006362671
+    article: L. 6 CPCMR
+    en_vigueur: 1972-07-14
+    citation: >-
+      « Le droit à pension est acquis : 1° Aux officiers et aux militaires non officiers qui
+      ont accompli quinze ans de services civils et militaires effectifs ; 2° Sans condition
+      de durée de services, aux officiers et sous-officiers de carrière radiés des cadres
+      par suite d'infirmités. »
+  - id: LEGIARTI000006362782
+    article: L. 48 CPCMR
+    en_vigueur: 1964-12-01
+    citation: >-
+      « La pension attribuée aux ayants cause des militaires visés à l'article L. 6 ne peut
+      être inférieure à la moitié de la pension garantie prévue à l'article L. 35, lorsque
+      le militaire est décédé en activité »
   - id: LEGIARTI000006362711
     article: L. 17 CPCMR
     en_vigueur: 1975-12-28
@@ -157,6 +175,9 @@ versions:
       minimum_garanti: tous_motifs
       plancher_taux_invalidite: 0.60
       plancher_part_du_traitement: 0.50
+      garantie_du_militaire_mort:
+        annees: 15
+        statuts_sans_duree: {militaire_officier: '1964-12-01', militaire: '2005-07-01'}
       plafond_total: emoluments_de_base
   exemples: aucun trouvé
 - id: reforme_2003
@@ -184,6 +205,19 @@ versions:
       de cette solde de base dépasse un montant correspondant à la valeur de l'indice
       majoré 681 au 1er janvier 2004, revalorisé dans les conditions prévues à l'article
       L. 16, la fraction dépassant cette limite n'est comptée que pour le tiers. »
+  - id: LEGIARTI000006362672
+    article: L. 6 CPCMR
+    en_vigueur: 2005-07-01
+    citation: >-
+      « 2° Sans condition de durée de service aux officiers et aux militaires non officiers
+      radiés des cadres par suite d'infirmités. »
+  - id: LEGIARTI000006362783
+    article: L. 48 CPCMR
+    en_vigueur: 2004-01-01
+    citation: >-
+      « La pension attribuée aux ayants cause des militaires visés à l'article L. 6 ne peut
+      être inférieure à la moitié de la pension garantie prévue à l'article L. 35, lorsque
+      le militaire est décédé en activité »
   - id: LEGIARTI000006400865
     article: décret n° 2003-1306, article 7
     en_vigueur: 2004-01-01
@@ -287,6 +321,9 @@ versions:
       minimum_garanti_sous_quinze_ans: quinzieme
       plancher_taux_invalidite: 0.60
       plancher_part_du_traitement: 0.50
+      garantie_du_militaire_mort:
+        annees: 15
+        statuts_sans_duree: {militaire_officier: '1964-12-01', militaire: '2005-07-01'}
       plafond_total: emoluments_de_base
   exemples: aucun trouvé
 - id: reforme_2010
@@ -362,6 +399,12 @@ versions:
       majoration est également ouvert au fonctionnaire relevant du deuxième alinéa de
       l'article L. 28. »
   - {id: LEGIARTI000028498340, article: "L. 30 ter CPCMR", en_vigueur: 2014-01-22, citation: "le montant total des prestations accordées au fonctionnaire invalide, à l'exclusion des majorations prévues aux articles L. 18 et L. 30 bis, ne peut excéder le montant du traitement mentionné à l'article L. 15"}
+  - id: LEGIARTI000028498970
+    article: L. 6 CPCMR
+    en_vigueur: 2014-01-22
+    citation: >-
+      « 2° Sans condition de durée de service aux officiers et aux militaires non officiers
+      radiés des cadres par suite d'infirmités. »
   - id: LEGIARTI000023414028
     article: décret n° 2003-1306, article 7
     en_vigueur: 2011-01-01
@@ -450,11 +493,24 @@ versions:
       minimum_garanti_sous_quinze_ans: quinzieme
       plancher_taux_invalidite: 0.60
       plancher_part_du_traitement: 0.50
+      garantie_du_militaire_mort:
+        annees: 15
+        statuts_sans_duree: {militaire_officier: '1964-12-01', militaire: '2005-07-01'}
       plafond_total: traitement
       revalorisation: pensions_d_invalidite_depuis_2014
   exemples: [sre_minimum_garanti_de_l_invalidite, sre_plancher_monsieur_g_65,
              sre_plancher_monsieur_g_55, sre_rente_viagere_monsieur_h]
 approximations:
+- ecart: >-
+    la pension que l'agent mort en service « aurait pu obtenir au jour de son décès » (L. 38)
+    est celle de l'invalide, L. 39, b, y renvoyant à L. 4, 2° : le modèle lui en donne le droit
+    sans durée de services, et la liquidation sans décote, mais non le plancher de la moitié du
+    traitement (L. 30), ni la rente viagère. La CNRACL tient le décès pour « une invalidité à
+    100 % » ; reste à lire si elle en tire ce plancher.
+  effet: >-
+    si le plancher vaut, le conjoint du policier né en 1965, entré à vingt-huit ans et mort à
+    quarante-huit, en janvier 2013, au salaire moyen, aurait la moitié de 17 075 € par an, et
+    non de 14 902 €
 - ecart: >-
     le seuil de la rente viagère, l'indice majoré 681 au 1er janvier 2004 revalorisé
     comme les pensions d'invalidité (L. 341-6 CSS), est pris à trois fois la référence
@@ -483,7 +539,9 @@ approximations:
   effet: non mesuré
 - ecart: >-
     le militaire radié par suite d'infirmités, et les régimes spéciaux, qui ont chacun
-    leur pension de réforme, ne sont pas couverts ; la saisie refuse leur radiation
+    leur pension de réforme, ne sont pas couverts ; la saisie refuse leur radiation. Du
+    militaire, la fiche ne porte que la pension garantie de L. 35, à qui meurt en activité
+    (L. 48)
   effet: non mesuré
 sources:
   lu_le: 2026-11-12
@@ -578,7 +636,8 @@ textes_sans_effet:
 code:
   javascript: >-
     moteur/js/droit/invalidite.js : radiationDuRegime, retraitePourInvalidite,
-    pensionDuFonctionnaireInvalide, renteViagereDInvalidite ;
+    pensionDuFonctionnaireInvalide, renteViagereDInvalidite,
+    pensionGarantieDuMilitaireMort ;
     moteur/js/droit/departs.js : departsEtDemandes, MOTIF_RADIATION ;
     moteur/js/droit/ouvrir.js : ageOuverture ; moteur/js/droit/liquider.js :
     liquiderChaqueRegime ; moteur/js/droit/coordonner.js : droitAPension ;
@@ -586,9 +645,10 @@ code:
   parametres: >-
     contenu.parametres de chaque version : jouissance, duree_de_services_minimale,
     decote, minimum_garanti, minimum_garanti_sous_quinze_ans, plancher_taux_invalidite,
-    plancher_part_du_traitement, plafond_total, revalorisation
+    plancher_part_du_traitement, garantie_du_militaire_mort, plafond_total, revalorisation
   tests: >-
-    tests/test_invalidite.py ; les témoins invalidite_radiation_* des simulations, et la
+    tests/test_invalidite.py ; tests/test_reversion.py, le militaire mort en activité ; les
+    témoins invalidite_radiation_* des simulations, et la
     page simuler_radiation_invalidite, dans les deux moteurs ;
     tests/js/indice-100-du-minimum-garanti.test.js : le seuil et le plafond de la rente
     avant 2004 et depuis
@@ -613,6 +673,10 @@ historique:
   mois de la radiation, et non de l'année ; le plafond à dix fois l'indice 100, et non à dix
   fois son triple. Un traitement de 120 000 € par an, invalide à 50 % du fait du service en
   décembre 1995 : 26 478,52 € de rente, au lieu de 29 929,44 €.
+- >-
+  2026-12-31 — l'agent mort en service a droit à la pension sans condition de durée, comme
+  l'invalide (action 153 ; fiche `reversion_fonction_publique`), le militaire aussi, sa pension
+  portée à la moitié de la solde, dont ses ayants cause ont la moitié (L. 48).
 effet: >-
   Les fonctionnaires radiés des cadres pour invalidité, à tout âge. Le modèle les fait
   partir à leur radiation, sans décote, à leurs planchers et avec leur rente ; il les

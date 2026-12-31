@@ -1796,6 +1796,11 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       [montant, detailInvalidite] = invalidite.pensionDuFonctionnaireInvalide(
         moteur, carriere, pourInvalidite, montant, salaireReference, anneeLiquidation);
     }
+    const garantie = invalidite.pensionGarantieDuMilitaireMort(
+      moteur, code, carriere, salaireReference);
+    const detailGarantie = montant >= garantie ? ""
+      : `, portée à ${formatFixe(garantie, 2, true)} €, la moitié de la solde (L. 48)`;
+    montant = Math.max(montant, garantie);
     if (periode.avantages_non_contributifs.includes("minimum_contributif")) {
       // Le minimum ne relève que les régimes de base qui le portent, au
       // prorata de la durée acquise DANS CE régime — durée d'assurance pour
@@ -1988,6 +1993,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         + (pourInvalidite === null ? ""
           : ", retraite pour invalidité"
             + (detailInvalidite ? ` : ${detailInvalidite}` : ""))
+        + detailGarantie
         + (sousLeSeuil === null ? "" : `, ${sousLeSeuil[2]}`)
         + (auTexteDe1922 === null ? "" : auTexteDe1922.detail);
     if (fractionCultes !== null) {
@@ -4261,11 +4267,12 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     nominaux.push(retenu);
   }
 
-  if (revenus.length === 0) {
+  const reference = periode.salaire_reference;
+  const auDernierTraitement = reference === "derniers_6_mois" || reference === "dernier_salaire";
+  if (revenus.length === 0 && !auDernierTraitement) {
     return 0.0;
   }
 
-  const reference = periode.salaire_reference;
   if (regle !== null
       && (reference === "25_meilleures_annees" || reference === "10_meilleures_annees")) {
     // Une année « valide » si son salaire, toutes activités du régime
@@ -4342,7 +4349,7 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
       poids += nombre - Math.floor(nombre);
     }
     return somme / poids;
-  } else if (reference === "derniers_6_mois" || reference === "dernier_salaire") {
+  } else if (auDernierTraitement) {
     // Le traitement des six derniers mois est celui EN VIGUEUR au départ.
     // L'année de la liquidation est incomplète — l'assuré n'y a travaillé que
     // quelques mois —, mais c'est bien son traitement que liquide le régime :
@@ -4373,6 +4380,9 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     // de la dernière année, rendu à sa quotité et à l'année pleine — le
     // départ d'un 1er janvier, la pension différée (L. 15, I du code des
     // pensions). Voir le Python.
+    if (revenus.length === 0) {
+      return 0.0;
+    }
     const derniereAnnee = anneesDesRevenus[anneesDesRevenus.length - 1];
     const [, , parts] = parAnnee.get(derniereAnnee);
     const enDernier = enFinDAnnee([...parts.keys()]);

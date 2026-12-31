@@ -581,18 +581,19 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation, interpen
     return droit;
   }
   // Fini sous l'uniforme sans la durée du militaire, il garde la pension que sa radiation
-  // d'avant lui a ouverte : seul ce dernier emploi est rétabli (L. 65, dernier alinéa).
+  // d'avant lui a ouverte, et non sa mort : seul ce dernier emploi est rétabli (L. 65,
+  // dernier alinéa).
   const armee = new Set(armeeDepuisLeCivil(moteur, carriere, droit.regimes));
   const civil = droitALaRadiation(moteur, code,
     carriere.avecLignes(carriere.lignes.filter((ligne) => !armee.has(ligne))),
-    anneeLiquidation, droit.regimes);
+    anneeLiquidation, droit.regimes, false);
   return civil?.pension ? civil : droit;
 }
 
 /**
  * Le dernier emploi public que la pension de ce régime compte : son `statut`, et le mois où
- * l'agent est radié des cadres, au bout des congés qui le finissent, au plus tard à son départ.
- * `null` à qui n'y a pas servi.
+ * l'agent est radié des cadres, au bout des congés qui le finissent, au plus tard à son départ,
+ * ou au bout du mois de sa mort. `null` à qui n'y a pas servi.
  */
 export function dernierEmploiPublic(moteur, code, carriere) {
   if (carriere.age_liquidation === null || carriere.age_liquidation === undefined) {
@@ -600,9 +601,21 @@ export function dernierEmploiPublic(moteur, code, carriere) {
     return dernier === undefined ? null
       : { statut: dernier.statut, radiation: finDeLaTranche(dernier) };
   }
-  const droit = droitAPension(moteur, code, carriere, carriere.anneeLiquidation);
+  const lue = mortEnService(moteur, code, carriere) ? carriere.auMoisDuDeces : carriere;
+  const droit = droitAPension(moteur, code, lue, lue.anneeLiquidation);
   return droit === null ? null
     : { statut: droit.services.at(-1).statut, radiation: moisDe(droit.radiation) };
+}
+
+/** La mort prend-elle l'agent dans un emploi public de ce régime, ou en congé de cet emploi ? */
+export function mortEnService(moteur, code, carriere) {
+  if (!carriere.au_deces) {
+    return false;
+  }
+  const lue = carriere.auMoisDuDeces;
+  const reunis = servicesDeLaPension(moteur, code, lue);
+  return reunis.services.length > 0
+    && derniereRadiation(moteur, lue, lue.anneeLiquidation, reunis).enFonctions;
 }
 
 /** Les années servies sous l'uniforme depuis le dernier emploi civil de ces `regimes`. */
@@ -615,10 +628,40 @@ function armeeDepuisLeCivil(moteur, carriere, regimes) {
     Object.hasOwn(militaires, ligne.affiliation) && finDeLaLigne(ligne) >= fin.rang));
 }
 
-/** Le droit à pension de `droitAPension`, à la dernière radiation des cadres. */
-function droitALaRadiation(moteur, code, carriere, anneeLiquidation, interpenetres) {
-  const { regimes, cle, services, regimesDuStatut } = servicesDeLaPension(
-    moteur, code, carriere, interpenetres);
+/**
+ * Quand l'agent de ces services (`servicesDeLaPension`) est radié des cadres, au plus tard au
+ * `depart` : la `radiation`, et s'il est jusque-là `enFonctions` ; les années sans travail où il
+ * garde son poste (`enPoste`) ; `duRegime(ligne)`, celles de ces régimes, et s'ils sont `special`.
+ */
+function derniereRadiation(moteur, carriere, anneeLiquidation,
+  { regimes, cle, services, regimesDuStatut }) {
+  const depart = new DateMois(anneeLiquidation,
+    carriere.age_liquidation !== null && carriere.age_liquidation !== undefined
+      ? carriere.dateLiquidation.mois : 1);
+  const duRegime = (ligne) => regimesDuStatut(ligne.affiliation, ligne.annee)
+    .some((c) => regimes.has(c));
+  const special = regimes.has(cle) && !REGIMES_CODE_DES_PENSIONS.has(cle);
+  // L'agent en congé reste en fonctions, et le fonctionnaire dans les cadres : la radiation est
+  // au bout du congé qui les finit (code général de la fonction publique, L. 550-1).
+  const enPoste = anneesEnPoste(carriere, services,
+    special ? duRegime : dansLesCadres(moteur, carriere, duRegime));
+  const fin = [services.at(-1),
+    ...periodesSansEmploi(carriere, services, (l) => enPoste.has(l), { entier: !special })]
+    .filter(({ mois }) => mois > 0).map(finDeLaTranche)
+    .reduce((a, b) => (b.rang > a.rang ? b : a));
+  const enFonctions = fin.rang >= depart.rang;
+  return { depart, duRegime, special, enPoste, enFonctions,
+    radiation: enFonctions ? depart : fin };
+}
+
+/**
+ * Le droit à pension de `droitAPension`, à la dernière radiation des cadres, ou, `enService`, à
+ * la mort de l'agent.
+ */
+function droitALaRadiation(moteur, code, carriere, anneeLiquidation, interpenetres,
+  enService = mortEnService(moteur, code, carriere)) {
+  const reunis = servicesDeLaPension(moteur, code, carriere, interpenetres);
+  const { regimes, cle, services, regimesDuStatut } = reunis;
   const borne = borneCarriere(carriere);
   const parAnnee = new Map();
   for (const ligne of carriere.lignes) {
@@ -636,25 +679,8 @@ function droitALaRadiation(moteur, code, carriere, anneeLiquidation, interpenetr
     return null;
   }
   const lignes = [...parAnnee.keys()].sort((a, b) => a - b).map((a) => parAnnee.get(a));
-  const dernier = services.at(-1);
-  const depart = new DateMois(anneeLiquidation,
-    carriere.age_liquidation !== null && carriere.age_liquidation !== undefined
-      ? carriere.dateLiquidation.mois : 1);
-  const duRegime = (ligne) => regimesDuStatut(ligne.affiliation, ligne.annee)
-    .some((c) => regimes.has(c));
-  const special = regimes.has(cle) && !REGIMES_CODE_DES_PENSIONS.has(cle);
-  // L'agent en congé reste en fonctions, et le fonctionnaire dans les cadres : la radiation est
-  // au bout du congé qui les finit (code général de la fonction publique, L. 550-1).
-  const enPoste = anneesEnPoste(carriere, services,
-    special ? duRegime : dansLesCadres(moteur, carriere, duRegime));
-  let radiation = [dernier,
-    ...periodesSansEmploi(carriere, services, (l) => enPoste.has(l), { entier: !special })]
-    .filter(({ mois }) => mois > 0).map(finDeLaTranche)
-    .reduce((a, b) => (b.rang > a.rang ? b : a));
-  const enFonctions = radiation.rang >= depart.rang;
-  if (enFonctions) {
-    radiation = depart;
-  }
+  const { depart, duRegime, special, enPoste, enFonctions, radiation } = derniereRadiation(
+    moteur, carriere, anneeLiquidation, reunis);
   const engagement = services.find(({ statut, motif }) => (
     !motif && Object.hasOwn(moteur.affiliations.categoriesMilitaires, statut)));
   const lueLe = cle === "militaires" && engagement !== undefined
@@ -674,10 +700,13 @@ function droitALaRadiation(moteur, code, carriere, anneeLiquidation, interpenetr
   const regle = moteur.servicesOuvrantPension.annees(cle, premierDuMois(lueLe), enFonctions,
     agent);
   let [exigees, fiabilite] = regle ?? [0, Fiabilite.ESTIMEE];
-  if ((cle !== "militaires" || regimes.has("cnracl")) && carriere.radiationPourInvalidite !== null
+  const invalide = carriere.radiationPourInvalidite !== null
+    && (cle !== "militaires" || regimes.has("cnracl"));
+  if ((invalide || enService)
       && [...regimes].some((code) => moteur.invalidites.regimes("fonction_publique").has(code))) {
-    // Le droit est acquis « sans condition de durée de services aux
-    // fonctionnaires radiés des cadres pour invalidité » (L. 4, 2° ; L. 6, 2°).
+    // Le droit est acquis « sans condition de durée de services aux fonctionnaires radiés des
+    // cadres pour invalidité » (L. 4, 2°), et au conjoint de qui meurt en service (L. 39, b),
+    // sous l'uniforme aussi (L. 47 et L. 49 ; loi n° 48-1450, article 39, II).
     exigees = 0.0;
   }
   if (coordinationDesRegimesSpeciaux(moteur, carriere).regimes[cle]?.reforme

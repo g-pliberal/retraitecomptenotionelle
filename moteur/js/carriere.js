@@ -1455,6 +1455,8 @@ export class Carriere {
     //: tous le même (`departs.liquiderLesDeparts`) : la pension que l'un a servie avant garde
     //: les règles de sa date, et ce qu'elle a compté entre à la durée des suivantes.
     dates_des_pensions = new Map(),
+    //: Ce que `arreteeAuDeces` a arrêté : la carrière `entiere`, et le mois de l'`arret`.
+    interruption = null,
   }) {
     if (sexe !== "H" && sexe !== "F") {
       throw new Error(`sexe attendu 'H' ou 'F', reçu ${sexe}`);
@@ -1516,6 +1518,8 @@ export class Carriere {
     this.lignes_apres_depart = [...lignes_apres_depart];
     this.au_deces = au_deces;
     this._datesDesPensions = dates_des_pensions;
+    this._interruption = interruption;
+    this._auMoisDuDeces = undefined;
     this._naissancesDesEnfants = undefined;
     this._enfantInvalide = undefined;
     this._origineDesAges = undefined;
@@ -2136,6 +2140,7 @@ export class Carriere {
       lignes_apres_depart: this.lignes_apres_depart,
       au_deces: this.au_deces,
       dates_des_pensions: this._datesDesPensions,
+      interruption: this._interruption,
     });
   }
 
@@ -2177,6 +2182,7 @@ export class Carriere {
       lignes_apres_depart: this.lignes_apres_depart,
       au_deces: this.au_deces,
       dates_des_pensions: this._datesDesPensions,
+      interruption: this._interruption,
     });
   }
 
@@ -2222,7 +2228,25 @@ export class Carriere {
       personne: this.personne,
       lignes_apres_depart: [],
       au_deces: true,
+      interruption: { entiere: this._interruption?.entiere ?? this, arret: date },
     });
+  }
+
+  /**
+   * De la carrière que lit la réversion, arrêtée au trimestre civil du décès, celle qui s'arrête
+   * au bout de son mois : elle seule dit dans quel emploi la personne est morte. C'est la
+   * carrière d'avant l'arrêt, sans ce que les règles ont pu changer depuis à ces lignes-ci
+   * (`avecLignes`) : elle ne dit rien d'autre.
+   */
+  get auMoisDuDeces() {
+    const { deces } = this;
+    if (deces === null) {
+      return this;
+    }
+    const entiere = this._interruption?.entiere ?? this;
+    entiere._auMoisDuDeces ??= entiere.arreteeAuDeces(
+      new DateMois(Number(deces.slice(0, 4)), Number(deces.slice(5, 7))).plusMois(1));
+    return entiere._auMoisDuDeces;
   }
 
   prolongee(ageLiquidation, macro, attenteTravaillee = true) {
@@ -2465,7 +2489,7 @@ export class Carriere {
         if (!ligne.cotise && !ligne.service_au_regime) {
           continue;
         }
-        const tranches = this.tranchesDeLaLigne(ligne);
+        const tranches = this._avantLeDeces(this.tranchesDeLaLigne(ligne));
         if (ligne.mois_des_statuts.length === 0) {
           lues.push(tranches);
         } else if (successives.has(ligne.annee)) {
@@ -2480,6 +2504,16 @@ export class Carriere {
       TRANCHES_PAR_CARRIERE.set(this, lues);
     }
     return lues;
+  }
+
+  /** Ces tranches, sans les mois d'après l'arrêt : `arreteeAuDeces` garde l'année entière. */
+  _avantLeDeces(tranches) {
+    if (!this.au_deces) {
+      return tranches;
+    }
+    const { rang } = this._interruption?.arret ?? this.dateLiquidation;
+    return tranches.map((tranche) => ({ ...tranche, mois: Math.min(tranche.mois,
+      rang - new DateMois(tranche.annee, tranche.debut).rang) })).filter(({ mois }) => mois > 0);
   }
 
   /**

@@ -55,7 +55,9 @@ versions:
     beneficiaire: la veuve ; la femme divorcée à son profit exclusif (article 19, I)
     conditions: >-
       deux ans de services depuis le mariage jusqu'à la radiation des contrôles, sauf
-      enfant issu du mariage (article 16, III) ; nonobstant, un enfant issu du mariage
+      enfant issu du mariage (article 16, III) ; de l'invalide, ou de qui meurt en
+      service, un mariage antérieur à l'événement (article 16, III, b) ; nonobstant, un
+      enfant issu du mariage
       ou quatre ans de mariage (article 16, IV) ; « Lorsque, au décès du mari, il
       existe une veuve ayant droit à la pension définie au premier alinéa de l'article
       16 et une femme divorcée à son profit exclusif, la pension est divisée en parts
@@ -70,6 +72,7 @@ versions:
       partage: parts_egales
       beneficiaire: veuve
       mariage_services_minimum_annees: 2
+      mariage_avant_l_evenement: true
       mariage_minimum_annees: 4
       age_minimum: null
       perte_au_remariage: [mariage, concubinage]
@@ -102,6 +105,7 @@ versions:
       partage: parts_egales
       beneficiaire: veuve
       mariage_services_minimum_annees: 2
+      mariage_avant_l_evenement: true
       mariage_minimum_annees: 4
       age_minimum: null
       perte_au_remariage: [mariage, concubinage]
@@ -186,7 +190,9 @@ versions:
     beneficiaire: la veuve ; le veuf sous les réserves de l'article 21
     conditions: >-
       deux ans de services depuis le mariage jusqu'à la radiation des contrôles, sauf
-      enfant issu du mariage (article 16, III) ; nonobstant, un enfant issu du mariage
+      enfant issu du mariage (article 16, III) ; de l'invalide, ou de qui meurt en
+      service, un mariage antérieur à l'événement (article 16, III, b) ; nonobstant, un
+      enfant issu du mariage
       ou quatre ans de mariage (article 16, IV) ; entre la veuve et l'ex-épouse non
       remariée, un partage au prorata de la durée de chaque mariage (article 19, II) ;
       la perte du droit au remariage ou au concubinage notoire (article 20)
@@ -195,6 +201,7 @@ versions:
       ex_conjoints: non_remaries
       beneficiaire: veuve
       mariage_services_minimum_annees: 2
+      mariage_avant_l_evenement: true
       mariage_minimum_annees: 4
       age_minimum: null
       perte_au_remariage: [mariage, concubinage]
@@ -211,6 +218,12 @@ versions:
       « 2° Si l'intéressé a obtenu ou pouvait obtenir une pension accordée dans le cas prévu
       au 2° de l'article 3, que le mariage soit antérieur à l'événement qui a amené la mise
       à la retraite ou le décès de l'intéressé. »
+  - id: LEGIARTI000051969283
+    article: décret n° 2004-1056, article 3
+    en_vigueur: 2025-10-01
+    citation: >-
+      « Le droit à pension est acquis : […] 2° Sans condition de durée de services aux agents
+      se trouvant dans l'impossibilité définitive et absolue d'assurer leur emploi. »
   - id: LEGIARTI000006781505
     article: décret n° 2004-1056, article 29
     en_vigueur: 2004-01-01
@@ -288,7 +301,9 @@ versions:
       l'allocation supplémentaire (article 25, III à V)
     beneficiaire: les conjoints, de l'un et l'autre sexe ; les conjoints divorcés (article 30)
     conditions: >-
-      l'antériorité du mariage de l'article 26, celle de 1965 ; entre plusieurs
+      l'antériorité du mariage de l'article 26, celle de 1965 : deux ans de services
+      depuis lui, ou, de l'invalide et de qui meurt en service, un mariage antérieur à
+      l'événement (I, 2°) ; entre plusieurs
       conjoints, un partage au prorata de la durée de chaque mariage (article 31),
       par lit depuis le 4 février 2015 (article 29) ; la perte du droit au remariage
       ou au concubinage notoire, recouvré quand l'union cesse (article 32)
@@ -297,6 +312,7 @@ versions:
       ex_conjoints: non_remaries
       beneficiaire: conjoint
       mariage_services_minimum_annees: 2
+      mariage_avant_l_evenement: true
       mariage_minimum_annees: 4
       age_minimum: null
       perte_au_remariage: [mariage, concubinage]
@@ -406,7 +422,8 @@ sources:
       (006766767, 1979 ; 006766768, 1985), 20 (006766769, 1965 ; 006766770, 1985) et
       21 (006766772, 1979 ; 006766773, 1985), dans l'index LEGI : la veuve, puis le
       veuf depuis 1979 sous réserve d'âge et de plafond ; les mêmes conditions de
-      mariage qu'en 2004
+      mariage qu'en 2004, dont celle du III, b : « que le mariage soit antérieur à
+      l'événement qui a amené la radiation des contrôles ou la mort du mari »
     date: 1985-03-10
   - type: autre
     reference: >-
@@ -417,17 +434,22 @@ sources:
 code:
   javascript: >-
     moteur/js/regimes.js : Reversions ; moteur/js/droit/reversion.js : reversion,
-    MOITIE_SOUS_CONDITION_DE_MARIAGE, effetDuMariage, partDuSurvivant, admisAilleurs,
+    MOITIE_SOUS_CONDITION_DE_MARIAGE, effetDuMariage, marieAvantLEvenement,
+    partDuSurvivant, admisAilleurs,
     jusquAuRemariage
   parametres: >-
     contenu.parametres de chaque version : taux, ex_conjoints,
     ex_conjoints_a_leur_profit, partage, beneficiaire,
-    mariage_services_minimum_annees, mariage_minimum_annees, age_minimum, fiabilite,
-    perte_au_remariage
+    mariage_services_minimum_annees, mariage_avant_l_evenement, mariage_minimum_annees,
+    age_minimum, fiabilite, perte_au_remariage
   tests: [tests/test_reversion.py]
   moteur: >-
     Reversions lit les versions de cette fiche. Le paquet du site porte ses versions.
 historique:
+- >-
+  2026-12-31 — un mariage antérieur à l'événement suffit au conjoint de l'invalide, et de qui
+  meurt en service (article 26, I, 2° ; action 153) : marié un an avant ce décès, sans enfant,
+  il n'avait rien.
 - >-
   2026-12-05 — la version avant_1979 est lue au Journal officiel du 2 octobre 1965
   (décret n° 65-836, articles 16, 19 et 20) : la veuve et la femme divorcée à son

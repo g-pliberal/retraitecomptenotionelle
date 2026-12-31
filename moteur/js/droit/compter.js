@@ -1998,6 +1998,16 @@ function emploiALaRadiation(moteur, carriere, { regime, statuts }) {
 }
 
 /**
+ * L'agent radié des cadres pour invalidité, ou mort dans un emploi public : la pension qu'il
+ * « aurait pu obtenir au jour de son décès » (L. 38 du code des pensions) est celle de
+ * l'invalide (L. 39, b, et L. 4, 2°).
+ */
+function invalideOuMortEnService(moteur, carriere, { regime }) {
+  return carriere.radiationPourInvalidite !== null
+    || coordonner.mortEnService(moteur, regime, carriere);
+}
+
+/**
  * La condition remplie, et la fiabilité de ce qu'elle a lu ; null sinon. Les
  * services actifs sont ceux que le régime compte (`statutsActifs`).
  */
@@ -2011,8 +2021,11 @@ export function conditionDUnEmploi(moteur, carriere, condition, parametres, serv
   const aLAge = (age) => (carriere.age_liquidation ?? 0) + EPSILON_ANNEES >= age
     && (tenu === null || tenu.radiation.rang >= carriere.moisDeLAnniversaire(age).rang);
   if (condition === "duree_dans_l_emploi") {
-    // La durée dans l'emploi du militaire ne lit aucun classement.
-    return servies + EPSILON_ANNEES < Number(parametres.annees_dans_l_emploi)
+    // La durée dans l'emploi du militaire ne lit aucun classement. Elle n'est pas demandée à qui
+    // est rayé des cadres pour invalidité (L. 12, i), ni donc à qui meurt sous l'uniforme.
+    const dispense = coordonner.mortEnService(moteur, parametres.regime, carriere)
+      && (tenu ?? emploiALaRadiation(moteur, carriere, parametres)) !== null;
+    return !dispense && servies + EPSILON_ANNEES < Number(parametres.annees_dans_l_emploi)
       ? null : fiabiliteDepuisTexte(parametres.fiabilite);
   }
   if (condition === "date_de_recrutement") {
@@ -2025,8 +2038,9 @@ export function conditionDUnEmploi(moteur, carriere, condition, parametres, serv
   const derogation = moteur.agesCategorieActive.derogation(
     parametres.classement, carriere.generation);
   if (condition === "durees_et_age_de_l_emploi") {
-    // L'invalidité imputable au service en dispense qui est radié de cet emploi, non l'ancien.
-    if (carriere.radiationPourInvalidite?.imputable
+    // L'invalidité, ou la mort, en dispense qui les subit dans cet emploi, non l'ancien.
+    if ((parametres.invalidite_imputable ? carriere.radiationPourInvalidite?.imputable
+      : invalideOuMortEnService(moteur, carriere, parametres))
         && (tenu ?? emploiALaRadiation(moteur, carriere, parametres)) !== null) {
       return fiabiliteDepuisTexte(parametres.fiabilite);
     }
@@ -2042,7 +2056,7 @@ export function conditionDUnEmploi(moteur, carriere, condition, parametres, serv
     return derogation === null || !aLAge(derogation.ageOuverture) ? null : derogation.fiabilite;
   }
   if (condition === "duree_de_l_age_minore") {
-    if (carriere.radiationPourInvalidite !== null
+    if (invalideOuMortEnService(moteur, carriere, parametres)
         || dispenseALaLimiteDAge(moteur, carriere, parametres)) {
       return fiabiliteDepuisTexte(parametres.fiabilite);
     }

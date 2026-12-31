@@ -33,9 +33,9 @@ dates_qui_decident:
 # Les paramètres que le moteur lit (droit/compter.py, `trimestres_des_emplois`, et
 # son jumeau) sont ceux des bonifications des emplois classés, et trois de plus.
 # La condition `duree_dans_l_emploi` lit les années servies dans les statuts de la
-# fiche (`annees_dans_l_emploi`) et, si `en_fonction`, exige que le dernier emploi
-# public de la pension soit l'un d'eux, à la radiation des cadres : le militaire, et
-# non l'ancien, jusqu'en août 2023. Les services accomplis
+# fiche (`annees_dans_l_emploi`), sauf à qui meurt sous l'uniforme, et, si `en_fonction`,
+# exige que le dernier emploi public de la pension soit l'un d'eux, à la radiation des
+# cadres : le militaire, et non l'ancien, jusqu'en août 2023. Les services accomplis
 # au-delà de `age_de_reduction` se comptent au mois, depuis le premier mois vécu
 # entier à cet âge, et retirent une annuité par année entière quand
 # `reduction_par_annee_entiere` ; au-delà de `age_de_suppression` — un âge, ou
@@ -378,9 +378,10 @@ approximations:
 - version: [loi_de_finances_pour_1972, loi_du_30_octobre_1975, redaction_du_14_juillet_1982,
             loi_du_21_aout_2003, loi_du_9_novembre_2010, loi_du_14_avril_2023]
   ecart: >-
-    La radiation des cadres pour infirmités, qui ouvre la bonification sans la durée de
-    services, n'est pas portée : le modèle ne connaît pas la radiation du militaire
-    (fiche retraite_pour_invalidite_fonction_publique). La pension afférente au grade
+    La radiation des cadres pour invalidité, qui ouvre la bonification sans la durée de
+    services, n'est portée que de qui meurt sous l'uniforme (L. 47 et L. 38) : le modèle ne
+    connaît pas la radiation du militaire vivant (fiche
+    retraite_pour_invalidite_fonction_publique). La pension afférente au grade
     supérieur, où le service des retraites de l'État ne la prend en compte que « dans
     la limite de 75 % », ne l'est pas non plus.
   effet: non mesuré
@@ -500,7 +501,7 @@ code:
   javascript: >-
     moteur/js/regimes.js : FichesDatees ; moteur/js/droit/compter.js : trimestresDesEmplois,
     dateDuRegime, regleDesEmplois, trimestresDUnEmploi, conditionDUnEmploi, emploiALaRadiation,
-    servicesAuDela ; moteur/js/droit/coordonner.js : dernierEmploiPublic ;
+    servicesAuDela ; moteur/js/droit/coordonner.js : dernierEmploiPublic, mortEnService ;
     moteur/js/pension-militaire.js : reglePourLaPensionMilitaire ; moteur/js/carriere.js :
     dureeDeServiceAvant ; moteur/js/droit/liquider.js : liquiderChaqueRegime
   parametres: >-
@@ -544,6 +545,9 @@ historique:
   la suivent aussi (action 193) : quinze ans de services suffisaient avant juillet 2011, et
   la durée d'assurance de la retraite de 2027 perdait les douze trimestres que la pension de
   2004 compte.
+- >-
+  2026-12-31 — la mort sous l'uniforme en dispense de la durée de services, comme la radiation
+  pour invalidité (action 153).
 effet: >-
   Le militaire qui réunit dix-sept ans de services, quinze avant juillet 2011 : vingt
   trimestres à qui en a servi vingt-cinq, soit un cinquième de pension en plus au

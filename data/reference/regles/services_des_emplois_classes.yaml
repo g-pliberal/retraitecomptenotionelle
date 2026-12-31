@@ -269,6 +269,19 @@ approximations:
     non mesuré ; les pensions de surveillants d'avant 2000 s'ouvrent jusqu'à cinq ans trop tôt
 - version: [dans_le_corps_a_la_radiation]
   ecart: >-
+    l'âge minoré et sa durée se lisent au mois du départ, quand la loi les voulait réunis « au
+    1er janvier de l'année considérée », pour les policiers jusqu'au 30 décembre 2004 (n°
+    57-444, article 2, LEGIARTI000006451454) et pour les surveillants jusqu'au 5 février 2007
+    (n° 96-452, article 24, LEGIARTI000006696955)
+  effet: la pension s'ouvre onze mois trop tôt au plus
+- version: [dans_le_corps_a_la_radiation]
+  ecart: >-
+    un congé de maladie tient l'agent dans son corps aussi longtemps qu'il dure à la saisie,
+    quand la loi le borne à un an, à trois pour la longue maladie et à cinq pour la longue
+    durée (n° 84-16, article 34)
+  effet: non mesuré ; les agents malades plus d'un an avant leur départ
+- version: [dans_le_corps_a_la_radiation]
+  ecart: >-
     de 1977 à août 2023, le code des communes admet aussi à la retraite, à cinquante puis
     cinquante-deux ans, « les agents des services insalubres », sans durée, et l'égoutier sans
     ses trente-deux ans de services (L. 416-1, 3°, LEGIARTI000006347168, puis

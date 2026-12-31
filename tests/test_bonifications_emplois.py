@@ -31,7 +31,8 @@ from __future__ import annotations
 
 import pytest
 
-from facade import Carriere, Simulateur, releve
+from facade import Carriere, Simulateur, arretee_au_deces, releve
+from retraite_notionnelle.chronologie import DateMois
 from retraite_notionnelle.types_du_pont.carriere import Metier
 
 POLICIER = "fonctionnaire_etat_super_actif"
@@ -229,9 +230,11 @@ def test_qui_finit_sa_carriere_en_conge_de_maladie_la_garde(
 def test_la_mere_de_trois_enfants_partie_avant_l_age_minore_ne_l_a_pas(
         simulateur, corps, depart, trimestres):
     """La mère de trois enfants part après quinze ans de services, sans condition d'âge
-    (L. 24, I, 3°), mais la bonification n'est accordée qu'à celles qui remplissent « les
-    mêmes conditions » que les autres (loi n° 96-452, article 24, II) : vingt-cinq ans dans
-    le corps, et moins de cinq ans avant la limite d'âge. Née en 1955, entrée à vingt ans."""
+    (L. 24, I, 3°), mais la surveillante n'a la bonification que si elle remplit « les mêmes
+    conditions » que les autres (loi n° 96-452, article 24, II) : vingt-cinq ans dans le corps,
+    et moins de cinq ans avant la limite d'âge. La policière non plus : la loi de 1957 la
+    réserve à la « pension d'ancienneté », celle que l'article 2 ouvre à ces deux conditions
+    (Conseil d'État, 17 juin 2005, n° 215761). Née en 1955, entrée à vingt ans."""
     carriere = Carriere.depuis_parcours(
         annee_naissance=1955, sexe="F", mois_naissance=1, age_liquidation=depart,
         metiers=[Metier(corps, 20.0, 1.0)], macro=simulateur.macro, nombre_enfants=3,
@@ -258,6 +261,44 @@ def test_l_invalidite_l_ouvre_a_qui_elle_frappe_dans_le_corps(
         invalidite={"pension": None, "inaptitude": False,
                     "radiation": {"age": 50.0, "imputable": False, "taux": 60}})
     durees = releve.construire(simulateur.scenario_actuel, carriere).durees
+    assert [e.services for e in durees.emplois] == trimestres
+
+
+@pytest.mark.parametrize("corps", [POLICIER, "policier"], ids=["surveillant", "policier"])
+@pytest.mark.parametrize("naissance, entree, ensuite, trimestres", [
+    (1965, 20.0, None, [20]), (1965, 28.0, None, [16]), (1965, 28.0, SEDENTAIRE, []),
+    (1976, 28.0, SEDENTAIRE, [12]), (1976, 28.0, PRIVE, []),
+], ids=["apres_28_ans", "apres_20_ans", "ailleurs_en_2013", "ailleurs_en_2024", "salarie_en_2024"])
+def test_la_mort_en_service_l_ouvre_comme_l_invalidite(
+        simulateur, corps, naissance, entree, ensuite, trimestres):
+    """Le conjoint a la moitié de la pension que l'agent « aurait pu obtenir au jour de son
+    décès » (L. 38 du code des pensions). Mort en service à quarante-huit ans, avant l'âge
+    minoré, c'est celle de l'invalide (L. 39, b, qui renvoie à L. 4, 2°) : un cinquième de ses
+    services, sans condition d'âge ni de durée. Passé à quarante-trois ans à un bureau de
+    l'État, il n'était plus du corps, et ne l'a que depuis septembre 2023, un cinquième de
+    quinze ans ; salarié, il n'est pas mort en service, et n'a pas la durée."""
+    metiers = [Metier(corps, entree, 1.0)] + ([Metier(ensuite, 43.0, 1.0)] if ensuite else [])
+    vivante = Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe="H", mois_naissance=1, age_liquidation=62.0,
+        metiers=metiers, macro=simulateur.macro)
+    morte = arretee_au_deces(vivante, DateMois(naissance + 48, 1))
+    durees = releve.construire(simulateur.scenario_actuel, morte).durees
+    assert [e.services for e in durees.emplois] == trimestres
+
+
+@pytest.mark.parametrize("corps", [POLICIER, "policier"], ids=["surveillant", "policier"])
+@pytest.mark.parametrize("deces, trimestres", [("2012-06-20", [15]), ("2012-08-20", [])])
+def test_le_corps_se_lit_au_mois_de_la_mort(simulateur, corps, deces, trimestres):
+    """Entré dans le corps à vingt-huit ans, passé le 1er juillet 2012 à un bureau de l'État :
+    mort en juin, l'agent est de ses fonctionnaires, et a le cinquième de dix-neuf ans ; mort en
+    août, il ne l'est plus, bien que la carrière que lit la réversion s'arrête au 1er juillet,
+    premier jour du trimestre civil."""
+    vivante = Carriere.depuis_parcours(
+        annee_naissance=1965, sexe="H", mois_naissance=1, age_liquidation=62.0,
+        metiers=[Metier(corps, 28.0, 1.0), Metier(SEDENTAIRE, 47.5, 1.0)],
+        macro=simulateur.macro, deces=deces)
+    morte = arretee_au_deces(vivante, DateMois(2012, 4 if deces < "2012-07" else 7))
+    durees = releve.construire(simulateur.scenario_actuel, morte).durees
     assert [e.services for e in durees.emplois] == trimestres
 
 
@@ -400,10 +441,10 @@ def test_jusqu_en_2023_il_faut_etre_dans_l_emploi_a_la_radiation(simulateur):
 ], ids=["parti_un_mois_trop_tot", "l_age_anticipe_atteint", "ancien_agent_en_2025"])
 def test_jusqu_en_2023_il_faut_y_avoir_l_age_anticipe(simulateur, naissance, sortie, trimestres):
     """Agent hospitalier actif depuis ses vingt-deux ans, puis salarié, et la pension à
-    soixante-deux ans. L'agent « doit être titulaire d'un emploi classé en catégorie active au
-    moment de la radiation des cadres, et donc être âgé de cinquante-cinq ans au moins »
-    (réponse ministérielle n° 15107, JO du 6 mai 2008), cinquante-sept à qui est né en 1960.
-    Un dixième de ses trente-cinq ans, trois ans et demi. L'ancien fonctionnaire l'a depuis
+    soixante-deux ans. La majoration va à qui réunit « les conditions prévues au I de l'article
+    L. 24 » (loi n° 2003-775, article 78), dont l'âge « atteint, à la date de l'admission à la
+    retraite », cinquante-sept ans à qui est né en 1960 ; qui part plus tôt relève de L. 25. Un
+    dixième de ses trente-cinq ans, trois ans et demi. L'ancien fonctionnaire l'a depuis
     septembre 2023, un dixième de vingt-trois ans."""
     durees, _ = _durees_de(
         simulateur, [Metier(HOSPITALIER, 22.0, 1.0), Metier(PRIVE, sortie, 1.0)],

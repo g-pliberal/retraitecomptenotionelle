@@ -26,7 +26,9 @@ import { Fiabilite } from "../serie.js";
 import {
   ageDuTauxPleinDeLAssure, ageLegalDeLAssure, dateDEffet, ligneCotisee,
 } from "./commun.js";
-import { REGIMES_ALIGNES, luraApplicable, regimesRoutes } from "./coordonner.js";
+import {
+  REGIMES_ALIGNES, dernierEmploiPublic, droitAPension, luraApplicable, mortEnService, regimesRoutes,
+} from "./coordonner.js";
 import * as liquider from "./liquider.js";
 
 /** L'âge d'une version qui le lit à la génération : celui de L. 161-17-2. */
@@ -291,6 +293,30 @@ export function pensionDuFonctionnaireInvalide(moteur, carriere, version, pensio
       + `${formatTaux(radiation.taux)} % (L. 28)`);
   }
   return [servie + rente, details.join(" ; ")];
+}
+
+/**
+ * La pension garantie au militaire mort en activité, dont ses ayants cause ont au moins la moitié
+ * (L. 48 et L. 35 du code des pensions) : `plancher_part_du_traitement` de sa solde. Zéro à qui
+ * L. 6 ne vise pas (`garantie_du_militaire_mort`), ni par ses années de services, ni, sans elles,
+ * par son statut.
+ */
+export function pensionGarantieDuMilitaireMort(moteur, regime, carriere, solde) {
+  if (!moteur.invalidites.regimes("fonction_publique").has(regime)
+      || !mortEnService(moteur, regime, carriere)) {
+    return 0.0;
+  }
+  const date = dateDEffet(carriere);
+  const { garantie_du_militaire_mort: vises, plancher_part_du_traitement: part } = moteur
+    .invalidites.version("fonction_publique", date).parametres;
+  const depuis = vises?.statuts_sans_duree[
+    dernierEmploiPublic(moteur, regime, carriere).statut];
+  if (depuis === undefined) {
+    return 0.0;
+  }
+  const lue = carriere.auMoisDuDeces;
+  const servies = () => droitAPension(moteur, regime, lue, lue.anneeLiquidation).servies;
+  return date >= depuis || servies() + 1e-9 >= vises.annees ? Number(part) * solde : 0.0;
 }
 
 /** Un taux d'invalidité comme Python l'écrit avec `:g` : 70, 62.5. */

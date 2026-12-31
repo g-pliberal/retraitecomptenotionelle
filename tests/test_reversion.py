@@ -20,7 +20,7 @@ from pathlib import Path
 import pytest
 
 from retraite_notionnelle.types_du_pont.carriere import Metier
-from retraite_notionnelle.chronologie import fait
+from retraite_notionnelle.chronologie import DateMois, fait
 from retraite_notionnelle.donnees.chargement import Fiabilite
 from retraite_notionnelle.web.site import ErreurSite
 
@@ -5067,17 +5067,230 @@ def test_le_fonctionnaire_mort_en_activite_sans_coefficient_de_minoration(saisie
         "fonction_publique_etat", 0.5, "servie", "2024-06-01")
 
 
-@pytest.mark.parametrize("mariage, motif", [("2023-05", "mariage"), ("2022-03", "servie")])
-def test_la_cessation_d_activite_du_fonctionnaire_mort_en_activite_est_son_deces(
-        saisies, mariage, motif):
-    """La condition de L. 39 lit deux ans de services entre le mariage et la
-    cessation d'activité : celle du fonctionnaire mort en activité est son
-    décès, non le départ qu'il n'a pas pris. Marié un an avant sa mort, sans
-    enfant, il ne laisse rien ; deux ans, la moitié de sa pension."""
-    comparaison = saisies.simuler({
-        **MORT_AVANT, "statut": "fonctionnaire_etat", "mariage": mariage})
-    ligne, = comparaison.dictionnaire()["reversion"]["regimes"]
-    assert ligne["motif"] == motif
+@pytest.mark.parametrize("statut, regime", [
+    ("fonctionnaire_etat", "fonction_publique_etat"), ("ouvrier_etat", "fspoeie"),
+    ("fonctionnaire_territorial_hospitalier", "cnracl")])
+@pytest.mark.parametrize("ensuite, attendu", [(None, True), ("salarie_prive_non_cadre", False)],
+                         ids=["mort_en_service", "mort_salarie"])
+def test_mort_en_service_le_droit_a_pension_n_a_pas_de_duree(
+        simulateur, statut, regime, ensuite, attendu):
+    """Le conjoint a droit à la moitié de la pension que le fonctionnaire « pouvait obtenir [...]
+    dans le cas prévu à l'article L. 4 (2°) », celui de l'invalide, « sans condition de durée de
+    services » (L. 39, b, et L. 4 du code des pensions ; articles 41 et 7 du décret n° 2003-1306).
+    Entré à trente ans, mort en service en janvier 2005, à quarante, il n'avait pas les quinze ans
+    que la loi demandait alors ; parti l'année d'avant dans le privé, il reste sans pension."""
+    vivante = Carriere.depuis_parcours(
+        annee_naissance=1965, sexe="H", mois_naissance=1, age_liquidation=62.0,
+        metiers=[Metier(statut, 30.0)] + ([Metier(ensuite, 39.0)] if ensuite else []),
+        macro=simulateur.macro)
+    morte = facade.arretee_au_deces(vivante, DateMois(2005, 1))
+    pensions = simulateur.scenario_actuel.calculer(morte).pensions_par_regime
+    assert (regime in {pension.regime for pension in pensions}) is attendu
+
+
+def _mort_militaire(simulateur, statut, naissance, deces):
+    """Les pensions du militaire engagé à vingt-deux ans et mort en activité ce mois-là."""
+    vivant = Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe="H", mois_naissance=1, age_liquidation=62.0,
+        metiers=[Metier(statut, 22.0)], macro=simulateur.macro)
+    mort = facade.arretee_au_deces(vivant, DateMois(*deces))
+    return {pension.regime: pension
+            for pension in simulateur.scenario_actuel.calculer(mort).pensions_par_regime}
+
+
+@pytest.mark.parametrize("statut, naissance, deces", [
+    ("militaire", 1930, (1962, 4)), ("militaire", 1958, (1990, 4)),
+    ("militaire_officier", 1958, (1990, 4)), ("militaire", 1980, (2012, 4)),
+    ("militaire_officier", 1984, (2020, 4))])
+def test_le_militaire_mort_en_activite_n_a_pas_de_duree_a_remplir(
+        simulateur, statut, naissance, deces):
+    """« La veuve et les orphelins des militaires et marins décédés par suite d'une invalidité non
+    contractée en service avant d'avoir accompli quinze ans de services, ont droit à 50 p. 100
+    d'une pension proportionnelle » (loi n° 48-1450, article 39, II) ; depuis décembre 1964, à la
+    pension « de l'article L. 6 (2°, 3° et 4°) », celle de l'infirme (L. 47, b), ou à « 1 % des
+    émoluments de base par annuité liquidable » (L. 49), qui en est la moitié. Mort à dix ou
+    quatorze ans de services, il n'est donc pas rétabli au régime général."""
+    pensions = _mort_militaire(simulateur, statut, naissance, deces)
+    assert {regime for regime, p in pensions.items() if p.montant} == {"fonction_publique_etat"}
+
+
+@pytest.mark.parametrize("statut, naissance, deces, part", [
+    ("militaire", 1980, (2012, 4), 0.5), ("militaire_officier", 1958, (1990, 4), 0.5),
+    ("militaire", 1957, (1995, 7), 0.5), ("militaire", 1958, (1990, 1), 0.02 * (10 + 2)),
+    ("militaire", 1950, (1995, 1), 0.02 * (23 + 4.5))],
+    ids=["soldat_depuis_2005", "officier", "seize_ans", "soldat_avant_2005", "vingt_trois_ans"])
+def test_la_reversion_du_militaire_mort_en_activite_a_son_plancher(
+        simulateur, statut, naissance, deces, part):
+    """La pension des ayants cause « des militaires visés à l'article L. 6 ne peut être inférieure
+    à la moitié de la pension garantie prévue à l'article L. 35, lorsque le militaire est décédé en
+    activité » (L. 48), et celle-ci est de « 50 % des émoluments de base ». L. 6 vise l'officier
+    et le sous-officier de carrière, le militaire de quinze ans de services, et tous depuis
+    juillet 2005 ; avant, la veuve du soldat sous contrat mort à dix ans de services a 1 % de la
+    solde par annuité (L. 49), la moitié des 2 % de ces dix ans et de leur cinquième (L. 12, i)."""
+    pension = _mort_militaire(simulateur, statut, naissance, deces)["fonction_publique_etat"]
+    solde = float(re.search(r"SR ([\d,.]+) €", pension.detail)[1].replace(",", ""))
+    assert pension.montant == pytest.approx(part * solde, rel=1e-5)
+
+
+def _bases_eues(saisies, **requete) -> dict:
+    """La pension que le défunt « aurait pu obtenir » à chaque régime qui sert la réversion."""
+    sortie = saisies.simuler({"liquidation": "62", "sexe": "H", **requete}).dictionnaire()
+    return {ligne["regime"]: ligne["base"] for ligne in sortie["reversion"]["regimes"]}
+
+
+@pytest.mark.parametrize("statut, regime", [
+    ("militaire", "fonction_publique_etat"), ("fonctionnaire_etat", "fonction_publique_etat"),
+    ("fonctionnaire_territorial_hospitalier", "cnracl")])
+def test_mort_l_annee_de_son_entree_son_traitement_est_celui_de_cette_annee(
+        simulateur, statut, regime):
+    """La pension se calcule sur les « derniers émoluments » (L. 15 du code des pensions) : entré
+    le 1er janvier 2012 et mort en octobre, l'agent n'en a pas d'autres que ceux de 2012."""
+    vivant = Carriere.depuis_parcours(
+        annee_naissance=1990, sexe="H", mois_naissance=1, age_liquidation=62.0,
+        metiers=[Metier(statut, 22.0)], macro=simulateur.macro)
+    mort = facade.arretee_au_deces(vivant, DateMois(2012, 10))
+    [entree] = [ligne for ligne in vivant.lignes if ligne.annee == 2012]
+    [pension] = [p for p in simulateur.scenario_actuel.calculer(mort).pensions_par_regime
+                 if p.regime == regime]
+    solde = float(re.search(r"SR ([\d,.]+) €", pension.detail)[1].replace(",", ""))
+    assert solde == pytest.approx(entree.revenu * (1 - entree.part_primes), abs=0.01)
+    assert pension.montant > 0
+
+
+@pytest.mark.parametrize("engagement, deces", [
+    ("2012-04", "2012-06"), ("2012-05", "2012-06"), ("2012-07", "2012-09")])
+def test_le_militaire_mort_dans_le_trimestre_de_son_engagement_a_le_plancher(
+        saisies, engagement, deces):
+    """La pension garantie au militaire mort en activité est la moitié de sa solde, quoi qu'il ait
+    servi (L. 48 et L. 35 du code des pensions) : engagé en avril 2012 et mort en juin, il laisse
+    ce que laisse l'engagé de janvier mort en octobre."""
+    soldat = {"naissance": "1990-01", "statut": "militaire", "conjoint": "1990",
+              "mariage": "2011-01"}
+    assert _bases_eues(saisies, **soldat, debut=engagement, deces=deces) == pytest.approx(
+        _bases_eues(saisies, **soldat, debut="2012-01", deces="2012-10"))
+
+
+def test_les_quinze_ans_du_plancher_se_comptent_au_jour_de_la_mort(saisies):
+    """L. 48 garantit la pension aux ayants cause des militaires « visés à l'article L. 6 », dont
+    ceux « qui ont accompli quinze ans de services ». Engagé en février 1980, il les a depuis un
+    mois quand il meurt en mars 1995 : sa pension est celle d'une mort en avril, non les deux
+    tiers que lui laisseraient les services du 1er janvier."""
+    soldat = {"naissance": "1958-01", "statut": "militaire", "debut": "1980-02",
+              "conjoint": "1960", "mariage": "1985-01"}
+    mars, avril = (_bases_eues(saisies, **soldat, deces=mois)["fonction_publique_etat"]
+                   for mois in ("1995-03", "1995-04"))
+    assert mars == pytest.approx(avril)
+
+
+@pytest.mark.parametrize("statut, regime", [
+    ("fonctionnaire_etat", "fonction_publique_etat"), ("policier", "fonction_publique_etat"),
+    ("fonctionnaire_territorial_hospitalier", "cnracl")])
+@pytest.mark.parametrize("conjoint", ["1935", "1945"], ids=["a_l_age", "avant_l_age"])
+def test_les_services_du_mort_en_service_ne_passent_pas_au_regime_general(
+        saisies, statut, regime, conjoint):
+    """Seul est rétabli au régime général l'agent qui quitte le service « sans pouvoir obtenir
+    une pension » (L. 65 du code des pensions) : mort en service, il en avait une. Salarié
+    quinze ans, puis agent public dix ans, mort en mai 1995 : le régime général ne doit que les
+    quinze ans du privé, comme à qui n'aurait plus travaillé ensuite, y compris quand sa
+    réversion se liquide aux règles de sa propre date d'effet (R. 353-3)."""
+    mort = {"naissance": "1950-01", "debut": "20", "conjoint": conjoint, "deces": "1995-05",
+            "metier2_debut": "1985-01"}
+    eues = _bases_eues(saisies, **mort, metier2_statut=statut)
+    assert eues[regime] > 0
+    assert eues["regime_general"] == pytest.approx(
+        _bases_eues(saisies, **mort, metier2_statut="sans_activite")["regime_general"])
+
+
+@pytest.mark.parametrize("deces, en_service", [
+    ("2005-06", True), ("2005-08", False), ("2005-11", False)])
+def test_qui_a_quitte_le_service_avant_sa_mort_n_y_est_pas_mort(saisies, deces, en_service):
+    """Entré à l'État à trente ans, passé au privé le 1er juillet 2005, à quarante : il est parti
+    sans les quinze ans qu'il fallait alors (L. 4, 1°, du code des pensions). Sa mort, le mois
+    suivant, n'y change rien, quand même la carrière que lit la réversion s'arrête au premier
+    jour du trimestre civil, celui de son changement d'emploi."""
+    eues = _bases_eues(saisies, naissance="1965-07", debut="30", statut="fonctionnaire_etat",
+                       metier2_debut="2005-07", metier2_statut="salarie_prive_non_cadre",
+                       conjoint="1945", deces=deces)
+    assert ("fonction_publique_etat" in eues) is en_service
+
+
+def test_le_fonctionnaire_passe_par_l_armee_puis_au_prive_n_est_pas_mort_en_service(saisies):
+    """Huit ans à l'État, trois sous l'uniforme, sept dans le privé où il meurt : sans les quinze
+    ans de services qu'il fallait en 1998 (L. 4 et L. 6 du code des pensions), il est rétabli au
+    régime général et à l'Ircantec (L. 65)."""
+    eues = _bases_eues(
+        saisies, naissance="1960-01", debut="20", statut="fonctionnaire_etat",
+        metier2_debut="1988-01", metier2_statut="militaire", metier3_debut="1991-01",
+        metier3_statut="salarie_prive_non_cadre", conjoint="1935", deces="1998-05")
+    assert set(eues) == {"arrco", "ircantec", "regime_general"}
+
+
+@pytest.mark.parametrize("ensuite", ["fonctionnaire_etat", "policier",
+                                     "fonctionnaire_territorial_hospitalier"])
+def test_l_officier_devenu_civil_garde_le_cinquieme_dans_la_pension_de_l_armee(
+        saisies, simulateur, ensuite):
+    """L'officier de vingt à trente-huit ans a le cinquième de ses dix-huit ans, pour « au moins
+    quinze ans de services militaires effectifs » (L. 12, i, du code des pensions). Mort ensuite
+    dans un emploi civil, sa pension de l'armée le garde : elle est la même, services et
+    bonification, que s'il n'avait plus travaillé."""
+    mort = {"naissance": "1965-01", "debut": "20", "statut": "militaire_officier",
+            "metier2_debut": "2003-01", "conjoint": "1945", "deces": "2010-05"}
+    a_part = _bases_eues(saisies, **mort, metier2_statut=ensuite)
+    seule = _bases_eues(saisies, **mort, metier2_statut="sans_activite")
+    assert a_part["pension_militaire"] == pytest.approx(seule["fonction_publique_etat"])
+
+
+@pytest.mark.parametrize("statut, regime", [
+    ("fonctionnaire_etat", "fonction_publique_etat"), ("ouvrier_etat", "fspoeie"),
+    ("fonctionnaire_territorial_hospitalier", "cnracl")])
+@pytest.mark.parametrize("ensuite, mariage, motif", [
+    (None, "2023-05", "servie"), ("salarie_prive_non_cadre", "2023-05", "mariage"),
+    ("salarie_prive_non_cadre", "2022-03", "servie")])
+def test_mort_en_service_il_suffit_d_un_mariage_anterieur(
+        saisies, statut, regime, ensuite, mariage, motif):
+    """Si le fonctionnaire « pouvait obtenir une pension accordée dans le cas prévu à l'article
+    L. 4 (2°) », celle de l'invalide, le mariage n'a qu'à être « antérieur à l'événement qui a
+    amené la mise à la retraite ou la mort » (L. 39, b, du code des pensions ; Service-Public,
+    fiche F21825). Mort en service, il laisse la moitié de sa pension à qui il avait épousé un an
+    plus tôt, sans enfant. Passé au privé en 2015, il lui fallait deux ans de services depuis le
+    mariage (a) : la cessation d'activité que lit le modèle est alors son décès, non le départ
+    qu'il n'a pas pris."""
+    requete = {**MORT_AVANT, "statut": statut, "mariage": mariage}
+    if ensuite:
+        requete |= {"metier2_debut": "2015-01", "metier2_statut": ensuite}
+    lignes = saisies.simuler(requete).dictionnaire()["reversion"]["regimes"]
+    assert {ligne["regime"]: ligne["motif"] for ligne in lignes}[regime] == motif
+
+
+@pytest.mark.parametrize("statut", ["militaire", "militaire_officier"])
+@pytest.mark.parametrize("naissance, deces, mariage", [
+    ("1960", "1998-05", "1997-05"), ("1980", "2016-05", "2015-05")])
+def test_au_conjoint_du_militaire_mort_en_activite_aussi(
+        saisies, statut, naissance, deces, mariage):
+    """Il suffit « que le mariage ait été contracté avant l'événement qui a amené la radiation des
+    cadres ou la mort du mari » (L. 47, b, du code des pensions jusqu'en 2003 ; L. 39, b, que
+    L. 47 applique aux militaires depuis)."""
+    lignes = saisies.simuler({
+        "naissance": naissance, "statut": statut, "debut": "24", "liquidation": "62",
+        "deces": deces, "mariage": mariage, "conjoint": naissance,
+    }).dictionnaire()["reversion"]["regimes"]
+    assert {ligne["regime"]: ligne["motif"] for ligne in lignes} == {
+        "fonction_publique_etat": "servie"}
+
+
+@pytest.mark.parametrize("depart", ["50", "62"], ids=["parti", "avant_son_depart"])
+@pytest.mark.parametrize("mariage, motif", [("2014-08", "servie"), ("2015-06", "mariage")])
+def test_l_invalide_marie_avant_sa_radiation(saisies, mariage, motif, depart):
+    """Le même b : radié des cadres pour invalidité en janvier 2015, mort en mai 2016, l'agent
+    laisse la moitié de sa pension à qui il avait épousé cinq mois avant sa radiation, et rien à
+    qui il a épousé après elle, sans enfant ni quatre ans de mariage ; que son départ saisi,
+    celui de ses autres régimes, soit la radiation ou bien plus tard."""
+    lignes = saisies.simuler({
+        "naissance": "1965", "statut": "fonctionnaire_etat", "liquidation": depart,
+        "conjoint": "1967", "radiation_invalidite": "2015-01", "taux_invalidite": "50",
+        "metier2_debut": "2015-01", "metier2_statut": "sans_activite", "mariage": mariage,
+        "deces": "2016-05"}).dictionnaire()["reversion"]["regimes"]
+    assert {ligne["regime"]: ligne["motif"] for ligne in lignes}["fonction_publique_etat"] == motif
 
 
 #: Un salarié né en 1913, mort en février 1972 ; son épouse, née en janvier 1921,

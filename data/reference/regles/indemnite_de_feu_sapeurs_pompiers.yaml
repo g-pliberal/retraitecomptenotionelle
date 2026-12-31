@@ -79,7 +79,7 @@ versions:
     conditions: >-
       « une durée de service de quinze ans en qualité de sapeur-pompier professionnel »,
       la jouissance « différée jusqu'à l'âge de cinquante-cinq ans », sauf radiation
-      pour invalidité
+      pour invalidité, imputable ou non au service, ou décès avant la retraite
     parametres:
       existe: true
       statuts: [sapeur_pompier_professionnel]
@@ -150,7 +150,7 @@ versions:
       dix-sept ans de services en qualité de sapeur-pompier ; la jouissance différée
       jusqu'à cinquante-sept ans, puis, depuis le 28 décembre 2023, jusqu'à l'âge du
       départ anticipé de la catégorie active (L. 24, I, 1°) ; sauf radiation pour
-      invalidité
+      invalidité ou décès avant la retraite
     parametres:
       existe: true
       statuts: [sapeur_pompier_professionnel]
@@ -205,7 +205,6 @@ approximations:
     grade de sapeur-pompier, n'est pas suivi. Les services se comptent à l'année dans le
     statut, au jour pour l'ensemble ; dix-sept ans valent pour toute pension prise
     depuis le 1er juillet 2011, sans la montée en charge de la loi du 9 novembre 2010 ;
-    seule la radiation pour invalidité imputable au service dispense de la condition.
     La jouissance, que la loi diffère jusqu'à l'âge de la catégorie active, court dès
     la date d'effet : la pension prise plus tôt, une carrière longue, la compte trop tôt,
     et la valorisation des droits acquis, qui liquide à l'âge de la bascule, la compte,
@@ -277,6 +276,10 @@ historique:
   professionnel, qui a son statut depuis le 7 octobre 2026, liquidait sur sa
   rémunération hors primes sans l'indemnité de feu à part, et sans ses retenues
   supplémentaires.
+- >-
+  2026-12-31 — l'invalidité étrangère au service, et la mort en service, dispensent aussi de la
+  durée, comme l'article 17 l'écrit (action 153) : du sapeur-pompier né en 1970, entré à
+  quarante ans et mort en janvier 2020, le conjoint a 3 056,23 € par an, et non 2 568,26 €.
 effet: >-
   Le sapeur-pompier professionnel : sa pension se liquide sur son traitement majoré de
   l'indemnité au prorata de ses années de sapeur-pompier ; sa retenue compte 2 % de

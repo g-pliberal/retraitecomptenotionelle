@@ -75,8 +75,9 @@ versions:
     conditions: >-
       « à partir de l'âge de cinquante-cinq ans et à condition d'avoir accompli quinze
       ans de services effectifs dans la fonction publique hospitalière », sauf
-      radiation pour invalidité ; à taux complet pour l'agent du corps au 31 décembre
-      2003 qui réunit quinze ans de services effectifs à son départ
+      radiation pour invalidité, imputable ou non au service, ou décès avant la retraite ; à
+      taux complet pour l'agent du corps au 31 décembre 2003 qui réunit quinze ans de
+      services effectifs à son départ
     parametres:
       existe: true
       statuts: [aide_soignant]
@@ -132,8 +133,9 @@ versions:
     conditions: >-
       « à partir de l'âge de cinquante-sept ans et à condition d'avoir accompli
       dix-sept ans de services effectifs dans la fonction publique hospitalière »,
-      sauf radiation pour invalidité ; à taux complet pour l'agent du corps au 31
-      décembre 2003 qui réunit quinze ans de services effectifs à son départ
+      sauf radiation pour invalidité ou décès avant la retraite ; à taux complet pour
+      l'agent du corps au 31 décembre 2003 qui réunit quinze ans de services effectifs à
+      son départ
     parametres:
       existe: true
       statuts: [aide_soignant]
@@ -167,8 +169,7 @@ approximations:
     sans la montée en charge que la CNRACL écrit (quinze ans et quatre mois au second
     semestre 2011, dix-sept ans en 2015) ; les services hospitaliers sont ceux des deux
     statuts hospitaliers actifs, le statut territorial ou hospitalier sédentaire ne
-    disant pas le versant ; seule la radiation pour invalidité imputable au service
-    dispense de la durée. Le supplément, que la loi verse « à partir de l'âge », court
+    disant pas le versant. Le supplément, que la loi verse « à partir de l'âge », court
     dès la date d'effet : la pension prise plus tôt, une carrière longue, le compte trop
     tôt, et la valorisation des droits acquis, qui liquide à l'âge de la bascule, le
     compte, le droit étant acquis par les années de services.
@@ -278,6 +279,10 @@ historique:
   2026-10-10 — née de l'étape 17 de l'action 138, douzième partie, avec le statut
   aide_soignant : le dépôt rangeait l'aide-soignant au statut hospitalier actif, sans la
   prime ni son supplément.
+- >-
+  2026-12-31 — l'invalidité étrangère au service, et la mort en service, dispensent aussi de la
+  durée, comme l'article 37 l'écrit (action 153) : de l'aide-soignant né en 1970, entré à
+  quarante ans et mort en janvier 2020, le conjoint a 4 430,44 € par an, et non 2 821,94 €.
 effet: >-
   L'aide-soignant parti depuis 2008 : un supplément de 10 % de son traitement, et une
   retenue de 1,5 % de sa prime de plus.

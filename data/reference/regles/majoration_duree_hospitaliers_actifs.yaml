@@ -107,7 +107,9 @@ versions:
       fonctionnaire hospitalier dont la limite d'âge est de soixante ans, qui réunit les
       conditions de la catégorie active — quinze ans de services actifs, l'âge anticipé
       — au moment de la radiation des cadres, et qui est alors « titulaire d'un emploi
-      classé en catégorie active » : rien à qui a quitté l'hôpital avant cet âge
+      classé en catégorie active » : rien à qui a quitté l'hôpital avant cet âge, le I de
+      L. 24 voulant l'âge « atteint, à la date de l'admission à la retraite », et L. 25
+      réglant la pension des « fonctionnaires civils autres »
     parametres:
       existe: true
       nature: majoration
@@ -187,6 +189,24 @@ versions:
   - {id: LEGIARTI000050941672, article: 21, en_vigueur: 2025-01-02, citation: "dans la limite de vingt trimestres"}
   - {id: LEGIARTI000054590043, article: 21, en_vigueur: 2026-08-01, citation: "dans la limite de vingt trimestres"}
   - {id: LEGIARTI000048844775, article: L. 14, en_vigueur: 2023-12-31, citation: "dans la limite de vingt trimestres"}
+  - id: LEGIARTI000047452804
+    article: L. 24
+    en_vigueur: 2023-09-01
+    citation: >-
+      « la liquidation de la pension peut, pour les fonctionnaires occupant ou ayant occupé
+      un emploi classé en catégorie active, intervenir à compter d'un âge anticipé égal à
+      l'âge mentionné au premier alinéa de l'article L. 161-17-2 du code de la sécurité
+      sociale diminué de cinq années. Cette faculté est ouverte à la condition que le
+      fonctionnaire puisse se prévaloir, au total, d'au moins dix-sept ans de services
+      accomplis indifféremment dans de tels emplois, dits services actifs. »
+  - id: LEGIARTI000047452796
+    article: L. 25
+    en_vigueur: 2023-09-01
+    citation: >-
+      « 1° Pour les fonctionnaires civils autres que ceux mentionnés à l'article L. 24 avant
+      l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale, ou avant l'âge
+      minoré ou anticipé dans les conditions définies aux deuxième à dernier alinéas du 1°
+      du I de l'article L. 24 du présent code »
   nee_de: LEGIARTI000047453001
   bornes:
     liquidation.date_effet: [2023-09-01, null]
@@ -235,6 +255,12 @@ approximations:
     pas, et les services hospitaliers sédentaires ne se distinguent pas des
     territoriaux.
   effet: non mesuré ; l'aide-soignant déclaré sous le statut commun n'a rien
+- version: [loi_de_2003, loi_du_9_novembre_2010]
+  ecart: >-
+    L'article 78 renvoie à tout le I de L. 24, qui ouvre aussi la pension aux parents de trois
+    enfants (3°) : le modèle ne lit que la catégorie active (1°), et ne sert rien au parent
+    qui part avant l'âge anticipé. Aucune doctrine trouvée.
+  effet: non mesuré ; l'hospitalier parti à ce titre avant l'âge anticipé, depuis 2008
 - version: [loi_du_14_avril_2023]
   ecart: >-
     La limite de vingt trimestres se tient sur les bonifications et majorations que le
@@ -254,6 +280,13 @@ sources:
       loi n° 2003-775 du 21 août 2003, article 78, ses trois rédactions
       (LEGIARTI000006758626, LEGIARTI000023096779, LEGIARTI000047453001)
     date: 2023-09-01
+  - type: legifrance
+    reference: >-
+      L. 24, I, 1°, et L. 25, 1°, CPCMR, de 2004 à août 2023 (LEGIARTI000006362726 à
+      LEGIARTI000028498845 ; LEGIARTI000006362732 à LEGIARTI000028498963) : L. 24 veut l'âge
+      « atteint, à la date de l'admission à la retraite » ; L. 25 règle la liquidation « pour
+      les fonctionnaires civils autres que ceux mentionnés à l'article L. 24 »
+    date: 2014-01-22
   - type: legifrance
     reference: >-
       décret n° 2003-1306 du 26 décembre 2003, article 21, ses six rédactions

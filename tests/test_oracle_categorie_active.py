@@ -308,7 +308,8 @@ def test_la_super_active_ne_s_ouvre_pas_chez_openfisca(temoin, nous, ages_catego
         assert eux["services"] == moi["services"], code
         assert eux["limite_d_age"] == LIMITE_D_AGE_SUPER_ACTIVE, code
         assert (eux["pension_avant_minimum"] < moi["pension_avant_minimum"]) is en_fonction, code
-    assert moi["decote_trimestres"] == DECOTE_PLAFONNEE > eux["decote_trimestres"]
+        if not en_fonction:
+            assert moi["decote_trimestres"] == DECOTE_PLAFONNEE > eux["decote_trimestres"], code
 
 
 # -- le portage -------------------------------------------------------------------
