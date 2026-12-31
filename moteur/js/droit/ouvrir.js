@@ -578,8 +578,9 @@ export function dureeRequise(moteur, periode, carriere) {
     // 160 jusqu'en 2008, sauf au né en décembre 1942 parti le 1er janvier 2003
     // (III), puis la table de la loi de 2003, de 2014, de 2023 et de la
     // suspension. Sans date d'effet, ou quand la version ne dit rien de la
-    // génération, la dernière version.
-    const dateEffet = dateDEffet(carriere);
+    // génération, la dernière version. La liquidation fictive des droits acquis
+    // lit celle de la pension à venir.
+    const dateEffet = carriere.effetDeLaDuree ?? dateDEffet(carriere);
     const lue = moteur.dureesRequises.deLaPension(dateEffet, carriere.generation);
     if (lue !== null) {
       // Les nés de 1953 à 1955 gardent jusqu'au décret de leur génération la

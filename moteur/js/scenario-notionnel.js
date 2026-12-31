@@ -518,6 +518,7 @@ export class ScenarioNotionnel {
       dates_entree: { ...carriere.dates_entree },
       nombre_enfants: 0, // avantages familiaux neutralisés
       identifiant: `${carriere.identifiant} (droits figés ${bascule})`,
+      effet_de_la_duree: dateDEffet(carriere),
     });
   }
 

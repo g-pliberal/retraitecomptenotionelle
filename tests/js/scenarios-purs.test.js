@@ -32,7 +32,11 @@
  *   quatre pour cent, deux pour l'assuré, deux pour l'employeur ;
  * - cent soixante-neuf trimestres, la durée requise de l'assuré né de septembre
  *   à décembre 1961, cent soixante-huit celle de qui est né plus tôt dans
- *   l'année (L. 161-17-3 du même code).
+ *   l'année (L. 161-17-3 du même code) ; cent soixante-dix « pour les assurés
+ *   nés entre le 1er janvier 1963 et le 31 mars 1965 », cent soixante et onze
+ *   « entre le 1er avril 1965 et le 31 décembre 1965 », cent soixante-douze « à
+ *   partir du 1er janvier 1966 », pour les pensions prenant effet à compter du
+ *   1er septembre 2026 (loi n° 2025-1403 du 30 décembre 2025, article 105).
  *
  *     node --test tests/js/scenarios-purs.test.js
  */
@@ -403,6 +407,44 @@ test("la liquidation fictive garde le mois de naissance : la durée requise est 
   };
   assert.equal(requis(1), 168);
   assert.equal(requis(11), 169);
+});
+
+test("les droits acquis se divisent par la durée que la loi oppose à la pension à venir, non au jour fictif", () => {
+  // La loi du 30 décembre 2025, en vigueur à la bascule, a déjà fixé la durée
+  // des pensions prenant effet à compter du 1er septembre 2026 ; seul le jour
+  // fictif, le 1er janvier, renvoie à la table de 2023.
+  const lue = (annee_naissance, mois_naissance, age_liquidation) => {
+    const carriere = simulateur.carriereSimple({
+      sexe: "H", annee_naissance, mois_naissance, affiliation: "salarie_prive_non_cadre",
+      age_debut: 18, age_liquidation, niveau_salaire: 1.0,
+    });
+    const figee = simulateur.scenarioNotionnel.carriereFigee(carriere, BASCULE, new Set());
+    return simulateur.scenarioActuel.calculer(figee, true, false, false, false, false, "fictive")
+      .trimestres_requis;
+  };
+  assert.equal(lue(1964, 1, 64), 170);
+  assert.equal(lue(1965, 3, 64), 170);
+  assert.equal(lue(1965, 4, 64), 171);
+  assert.equal(lue(1966, 1, 64), 172);
+  // Parti en juillet 2026, avant elle : 171 trimestres, la table de 2023.
+  assert.equal(lue(1964, 1, 62.5), 171);
+
+  // Et la pension la porte : à l'État, les trois quarts du traitement, au prorata
+  // de la durée des services sur elle (L. 13 du code des pensions). Recruté le
+  // 1er janvier 1990, l'assuré a trente-six ans de services à la bascule.
+  for (const [annee_naissance, mois_naissance, duree] of [[1965, 3, 170], [1965, 4, 171], [1966, 1, 172]]) {
+    const carriere = simulateur.carriereSimple({
+      sexe: "H", annee_naissance, mois_naissance, affiliation: "fonctionnaire_etat",
+      age_debut: 1990 - annee_naissance - (mois_naissance - 1) / 12, age_liquidation: 65,
+      niveau_salaire: 1.0,
+    });
+    const traitement = carriere.lignes.find(({ annee }) => annee === BASCULE - 1).revenu;
+    const comparaison = simulateur.simuler(carriere);
+    for (const scenario of PROSPECTIFS) {
+      proche(comparaison[scenario].droits_acquis.pension_figee,
+        traitement * 0.75 * (36 * 4) / duree, `${scenario} ${annee_naissance}-${mois_naissance}`);
+    }
+  }
 });
 
 test("la liquidation fictive garde la date d'entrée : le régime est celui de l'assuré", () => {

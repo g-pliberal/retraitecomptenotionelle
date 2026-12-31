@@ -884,8 +884,10 @@ Python et le JavaScript y concordent au bit ; aucun test ne tient ce qui suit.
 corrigés, sous dix-sept tests (`tests/js/scenarios-purs.test.js`). Du point 2,
 l'inverse reste à regarder : le régime demandé après la bascule par qui a
 liquidé avant. Le point 4 est une convention : le capital figé suit l'indice du
-compte. Au point 7, le mois de naissance est rétabli ; la table de durée d'avant
-la suspension reste à changer. Les points 6, 8 et 9 restent à faire.
+compte. Le point 7 est corrigé : le mois de naissance est rétabli, et la durée
+requise est celle de la pension à venir. Le point 6 et, au point 9, la date du
+capital d'ouverture sont des conventions, que la note de l'action 199 justifie.
+Le point 8 et, au point 9, la variante du niveau de vie restent à faire.
 
 **Ce qui est à faire** :
 
@@ -8770,7 +8772,7 @@ pour être juste à la fin. » Trois garde-fous l'accompagnent, convenus le mêm
 
 **Reprise, au 31 décembre 2026.** Le calcul du compte notionnel a été refait dans un
 calcul séparé, puis confronté aux systèmes réels et au Conseil d'orientation des
-retraites. Les opérations sont justes. Dix règles étaient fausses et sont corrigées ;
+retraites. Les opérations sont justes. Onze règles étaient fausses et sont corrigées ;
 la note `199/2026-12-31-le-compte-notionnel-verifie.md` donne l'avant et l'après. Trois
 choix attendent le propriétaire, pour les scénarios théoriques, les numéros 2 à 5 :
 y garder ou non le régime unique après 2026, y compter ou non les contributions

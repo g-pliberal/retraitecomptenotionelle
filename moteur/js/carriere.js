@@ -1457,6 +1457,10 @@ export class Carriere {
     dates_des_pensions = new Map(),
     //: Ce que `arreteeAuDeces` a arrêté : la carrière `entiere`, et le mois de l'`arret`.
     interruption = null,
+    //: Le jour d'effet dont la durée requise se lit, « AAAA-MM-JJ », quand ce n'est pas celui de la
+    //: liquidation : celui de la pension à venir, dans la liquidation fictive des droits acquis
+    //: (`ScenarioNotionnel.carriereFigee`).
+    effet_de_la_duree = null,
   }) {
     if (sexe !== "H" && sexe !== "F") {
       throw new Error(`sexe attendu 'H' ou 'F', reçu ${sexe}`);
@@ -1520,6 +1524,7 @@ export class Carriere {
     this._datesDesPensions = dates_des_pensions;
     this._interruption = interruption;
     this._auMoisDuDeces = undefined;
+    this._effetDeLaDuree = effet_de_la_duree;
     this._naissancesDesEnfants = undefined;
     this._enfantInvalide = undefined;
     this._origineDesAges = undefined;
@@ -2141,7 +2146,13 @@ export class Carriere {
       au_deces: this.au_deces,
       dates_des_pensions: this._datesDesPensions,
       interruption: this._interruption,
+      effet_de_la_duree: this._effetDeLaDuree,
     });
+  }
+
+  /** Le jour d'effet dont la durée requise se lit, ou `null` : celui de la liquidation. */
+  get effetDeLaDuree() {
+    return this._effetDeLaDuree;
   }
 
   /** Le mois où chaque régime liquide, quand ils n'ont pas tous le même (`dates_des_pensions`). */
@@ -2183,6 +2194,7 @@ export class Carriere {
       au_deces: this.au_deces,
       dates_des_pensions: this._datesDesPensions,
       interruption: this._interruption,
+      effet_de_la_duree: this._effetDeLaDuree,
     });
   }
 

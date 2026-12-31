@@ -7,9 +7,9 @@ consignes passées n'ont donc pas valu preuve. Chaque étape du compte a été
 refaite dans un calcul séparé, puis confrontée aux systèmes réels et aux travaux
 publiés.
 
-**Le verdict.** Les opérations sont justes. Dix règles étaient fausses : elles
-sont corrigées, les neuf premières dans un envoi, la dixième dans un autre. Trois
-points sont des choix, que le propriétaire tranche.
+**Le verdict.** Les opérations sont justes. Onze règles étaient fausses : elles
+sont corrigées, les neuf premières dans un envoi, les deux dernières ensuite.
+Trois points sont des choix, que le propriétaire tranche.
 
 ## Les opérations sont justes
 
@@ -81,6 +81,23 @@ Ce sont des pensions annuelles, en euros de 2026.
 Les scénarios 1, 3 et 5 ne bougent pas, ni personne qui soit né après 1930. Sur
 1 064 carrières témoins, quatorze montent, de 0,7 % au plus.
 
+## La onzième : la durée requise dans les droits acquis
+
+Les scénarios 3 et 5 figent au 1er janvier 2026 la pension acquise, au prorata de
+la durée requise. Ils lisaient cette durée à ce jour fictif, dans la table de
+2023. Or la loi du 30 décembre 2025, déjà en vigueur, l'a abaissée pour toute
+pension qui prend effet à compter du 1er septembre 2026 : 170 trimestres pour qui
+est né de janvier 1964 à mars 1965, et non 171 puis 172 ; 171 d'avril à décembre
+1965. La durée lue est désormais celle de la pension à venir.
+
+| Départ à 64 ans | Scénario 3 | Scénario 5 |
+|---|---|---|
+| Agent de l'État né en janvier 1965 | 35 543 → 35 953 € | 36 588 → 36 997 € |
+| Salarié moyen né en janvier 1965 | 27 664 → 27 898 € | 28 620 → 28 854 € |
+| Salarié moyen né en janvier 1964 | 28 118 → 28 238 € | 28 761 → 28 881 € |
+
+Les autres générations et les autres scénarios ne bougent pas.
+
 ## Le contrôle à l'échelle du pays
 
 Un compte notionnel rend ce qu'il encaisse, aux comptes près de ceux qui meurent
@@ -105,6 +122,15 @@ avec les neuf règles fausses, il passait encore, à 92 % en 2040.
 - Les droits acquis se convertissent à un seul diviseur, celui de l'année de la
   réforme à l'âge légal : la Pologne l'a fait, « en faisant l'hypothèse
   conventionnelle d'un départ à la retraite à l'âge minimum » (COR, 2010).
+- Le capital d'ouverture vaut au 1er janvier 2026, après la dernière
+  revalorisation de l'ancien droit, et reçoit son premier indice un an plus tard.
+  La Pologne a daté le sien de même : l'entrée en vigueur de la réforme, le
+  1er janvier 1999, puis un premier indice le 1er juin 2000 (loi du 17 décembre
+  1998, article 173).
+- Une carrière de moins de vingt-cinq ans se fige sur la moyenne de toutes ses
+  années, comme le droit la liquiderait ce jour-là. Ce sont les droits accumulés,
+  sans prêter à l'assuré les salaires qu'il aura ensuite : un début mal payé y
+  pèse, comme dans un compte (action 166, point 6).
 - Un indice négatif baisse la pension : −4 % en 2020. Aucun plancher.
 
 ## Ce que le propriétaire tranche
@@ -154,9 +180,6 @@ retraite : −21,7 et −16,9 % pour le salarié moyen, −10,1 et −4,5 pour l
   l'effort du privé laisse au-delà de la retenue de l'agent (action 165, point 4).
 - Une bascule réglée avant 2019 fausse le taux du régime unique (action 165,
   point 6). Le choix 1 réglerait ce point pour les scénarios purs.
-- Le salaire de référence d'une carrière courte dans les droits figés (action
-  166, point 6), et la suspension de 2023, que la liquidation fictive ne lit pas :
-  172 trimestres au lieu de 170 pour la génération 1965, soit −1,2 %.
 - Les scénarios 3 et 5 cessent de servir les réversions en 2026, y compris
   celles qui sont déjà versées : 1,5 point de PIB cette année-là. C'est la
   décision 28 du programme, mais elle contredit leur définition, « qui a liquidé
@@ -170,7 +193,7 @@ retraite : −21,7 et −16,9 % pour le salarié moyen, −10,1 et −4,5 pour l
 
 Les règles : `moteur/js/scenario-notionnel.js`, `revalorisation.js`,
 `compte.js`, et `cout.py` pour la page Coût. Les tests :
-`tests/js/scenarios-purs.test.js`, dix-sept, vus rouges d'abord, et
+`tests/js/scenarios-purs.test.js`, vus rouges d'abord, et
 `tests/test_scenarios_purs.py`. L'audit du 23 octobre avait vu plusieurs de ces
 défauts (actions 165, 166 et 168) sans que personne ne les reprenne.
 

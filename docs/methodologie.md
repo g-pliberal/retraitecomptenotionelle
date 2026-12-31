@@ -452,7 +452,7 @@ du droit en vigueur, <!--chiffre:mesure(parametre?nom=age_reference_fixe)-->64<!
 règlent qu'elle : prêtés aux scénarios 3 et 5, ils les abaisseraient de trois à
 quatre pour cent. C'est moins que les <!--chiffre:maximum(data/reference/legislation/ages_reference.csv:age_reference)-->67<!--/--> ans du cliquet, et les
 deux scénarios prospectifs dépensent donc davantage qu'avec
-lui. Leurs soldes moyens sont, sous le défaut, de <!--chiffre:mesure(solde_moyen?scenario=3)-->+1,37<!--/--> et <!--chiffre:mesure(solde_moyen?scenario=5)-->−0,23<!--/--> % du
+lui. Leurs soldes moyens sont, sous le défaut, de <!--chiffre:mesure(solde_moyen?scenario=3)-->+1,36<!--/--> et <!--chiffre:mesure(solde_moyen?scenario=5)-->−0,24<!--/--> % du
 PIB, contre <!--chiffre:mesure(solde_moyen?scenario=1)-->−1,13<!--/--> pour le système actuel.
 
 ### Variantes
