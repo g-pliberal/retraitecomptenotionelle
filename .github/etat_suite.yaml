@@ -1,11 +1,11 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: 10e125d6d225e126c34cd31703f0d7c985fdab33
-date: 2026-12-31T21:39:35Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53040765646
+sources: fd87ca0d5cbdbf0fadaa9b4e3cab63f78239ef70
+date: 2026-12-31T21:43:26Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53041477889
 echecs:
   - "scripts/regenerer.py a échoué"
 presomptions: non_jouee
 durees:
-  fabrique: 780
+  fabrique: 545
