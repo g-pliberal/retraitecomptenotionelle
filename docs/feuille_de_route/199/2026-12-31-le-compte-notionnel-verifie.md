@@ -140,7 +140,12 @@ avec les neuf règles fausses, il passait encore, à 92 % en 2040.
    25,83 %, comme si les régimes avaient fusionné. Avec les taux que chaque
    employeur verse, l'écart du scénario 4 au système actuel passe de −26,5 à
    −10,5 % pour un agent de l'État né en 1975, et de −19,8 à −4,6 % pour un
-   agent territorial.
+   agent territorial. Certains agents de l'État passent au-dessus de leur
+   pension actuelle : l'exemple de `docs/parcours_presentation.md`, né en 1975,
+   entré en septembre 1998, parti à 64 ans, va en net de −14,2 à +11,7 %, et à
+   +15,4 % avec les trois choix. Son compte ne reçoit pourtant que ce que la Cour
+   des comptes rattache à sa propre retraite, 44,1 points sur 78,28 en 2025, le
+   déséquilibre démographique du régime mis à part.
 2. **Les contributions d'équilibre de l'Agirc-Arrco**, hors du compte depuis le
    2 octobre (« ce ne sont pas des cotisations »). Elles sont prélevées sur le
    salaire comme les autres, et le compte porte déjà deux prélèvements qui
@@ -151,7 +156,10 @@ avec les neuf règles fausses, il passait encore, à 92 % en 2040.
    moyen né en 1975 de −30,2 à −24,3 %.
 3. **Le diviseur selon le niveau de vie.** Aucun pays ne le fait. Avec une table
    commune, le même salarié passe à −27,9 %, un cadre de −24,3 à −17,5, un
-   salarié au Smic de −21,8 à −29,2.
+   salarié au Smic de −21,8 à −29,2. À l'échelle du pays, elle fait servir 3 à
+   4 % de plus : les plus gros comptes sont servis plus longtemps. Un point au
+   plus en vient de la grille des cas types, qui vit un peu plus longtemps que la
+   population.
 
 À part, le chiffre qu'on montre, qui est une affaire de site et non de calcul.
 Les pages comparent deux premières pensions, dont l'une suivra la masse
@@ -161,7 +169,15 @@ de −23,1 et non de −31,1.
 
 Les trois choix ensemble, génération 1975, au départ puis sur toute la
 retraite : −21,7 et −16,9 % pour le salarié moyen, −10,1 et −4,5 pour le cadre,
-−5,9 et −0,1 pour l'agent de l'État, −23,3 et −18,6 au Smic.
+−5,9 et −0,1 pour l'agent de l'État, −23,3 et −18,6 au Smic. À l'échelle du
+pays, la dépense du scénario 4 passe de 11,1 à 12,5 % du PIB en 2050, et de 10,5
+à 12,0 en 2070 ; il rend alors 98 % de ce qu'il crédite en 2040, 103 en 2050,
+99 en 2070. Les scénarios 1 et 6 ne bougent sur aucune des 1 064 carrières de
+contrôle.
+
+Les trois sont prêts sur la branche `attente/scenarios-purs`, calcul, tests,
+textes et chiffres compris. Les textes les supposent acceptés tous les trois : un
+refus se retire du calcul et des textes.
 
 ## Deux décisions passées, au vu du calcul
 
@@ -188,6 +204,12 @@ retraite : −21,7 et −16,9 % pour le salarié moyen, −10,1 et −4,5 pour l
   il dit ce que vaut cette part, non ce que serait un régime.
 - La garantie différée ne se divise pas par 1 + ν sous la variante à taux
   d'avance (action 168, point 8).
+- Le net des scénarios 2, 4 et 6 reprend le taux de CSG de la pension du scénario
+  1 : c'est la décision du 4 octobre, « la réforme ne change pas vos
+  prélèvements ». La loi fixe ce taux sur le revenu du foyer (L. 136-8), donc sur
+  la pension servie. À son propre taux, le salarié moyen né en 1975 toucherait
+  1 699 € nets par mois au scénario 4, et non 1 667, et 1 857 au scénario 6, et
+  non 1 823. À soumettre au propriétaire.
 
 ## Où c'est écrit
 

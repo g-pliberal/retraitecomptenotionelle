@@ -8777,10 +8777,11 @@ retraites. Les opérations sont justes. Onze règles étaient fausses et sont co
 la note `199/2026-12-31-le-compte-notionnel-verifie.md` donne l'avant et l'après. Trois
 choix attendent le propriétaire, pour les scénarios théoriques, les numéros 2 à 5 :
 y garder ou non le régime unique après 2026, y compter ou non les contributions
-d'équilibre de l'Agirc-Arrco, y donner ou non le même diviseur à tous. Les deux premiers
-sont prêts sur la branche `attente/scenarios-purs`, sauf les textes et les témoins.
-Commencer par sa réponse : garder ce qu'il retient, retirer le reste, et publier. Les
-défauts encore ouverts, que la note énumère, viennent ensuite.
+d'équilibre de l'Agirc-Arrco, y donner ou non le même diviseur à tous. Les trois sont
+prêts sur la branche `attente/scenarios-purs`, textes compris. Commencer par sa réponse :
+garder ce qu'il retient, retirer le reste, et publier. Une question reste à lui poser,
+le taux de CSG des montants nets ; les défauts encore ouverts, que la note énumère,
+viennent ensuite.
 
 **D'où elle vient.** Le 31 décembre 2026, le propriétaire : « Sur les calculs en
 eux-mêmes, je ne souhaiterais aucune erreur. J'ai aujourd'hui des doutes sur ce que je
