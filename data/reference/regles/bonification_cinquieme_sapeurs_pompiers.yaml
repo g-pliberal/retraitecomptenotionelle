@@ -4,7 +4,9 @@ intitule: >-
   Bonification du cinquième des sapeurs-pompiers professionnels, depuis février 1986 :
   un cinquième du temps de service accompli en cette qualité, cinq ans au plus, aux
   services liquidés sans dépasser le maximum, à qui part à l'âge anticipé avec trente
-  ans de services dont quinze de sapeur-pompier, puis vingt-sept dont dix-sept.
+  ans de services dont quinze de sapeur-pompier, puis vingt-sept dont dix-sept ;
+  réservée, jusqu'en août 2023, au sapeur-pompier qui prend sa retraite dans cet
+  emploi ; ouverte depuis aux anciens sapeurs-pompiers.
 domaine: duree
 regimes:
 - cnracl
@@ -16,6 +18,7 @@ lit:
   dans la fonction publique civile, jusqu'à la liquidation
 - l'âge anticipé de la catégorie active à la génération (legislation/categorie_active.csv)
 - l'âge à la liquidation
+- le dernier emploi public, et le mois de la radiation des cadres, au bout des congés
 - la radiation des cadres pour invalidité, et son imputabilité au service
 - liquidation.date_effet
 ecrit:
@@ -29,7 +32,10 @@ dates_qui_decident:
 # (`annees_dans_l_emploi`), les années de services de la fonction publique civile
 # (`annees_de_services`, sur `services_comptes`), et l'âge anticipé de la catégorie
 # active à la génération (`age_anticipe`) ; la radiation pour invalidité imputable au
-# service en dispense. `au_minimum_garanti` : jusqu'en 2008, le minimum garanti de la
+# service en dispense qu'elle frappe dans cet emploi. `en_fonction`, tant que le décret ne
+# nomme pas « les anciens sapeurs-pompiers professionnels » : l'agent doit être
+# sapeur-pompier à sa radiation des cadres, ses derniers congés compris, et y avoir
+# atteint l'âge anticipé. `au_minimum_garanti` : jusqu'en 2008, le minimum garanti de la
 # CNRACL compte les « bonifications prévues à l'article 11 » (décret n° 65-773, article
 # 17), puis « à l'article 15 » (décret n° 2003-1306, article 65, V), où est celle-ci.
 versions:
@@ -73,9 +79,9 @@ versions:
       bonification puisse dépasser cinq ans », qui « ne peut avoir pour effet de porter
       le nombre des annuités liquidables dans la pension au-delà du maximum »
     conditions: >-
-      admis à la retraite à compter de cinquante-cinq ans, trente années de services
-      effectifs, dont quinze de sapeur-pompier professionnel ; ou radié pour invalidité
-      imputable au service
+      sapeur-pompier professionnel admis à la retraite à compter de cinquante-cinq ans,
+      trente années de services effectifs, dont quinze en cette qualité ; ou radié pour
+      invalidité imputable au service ; rien à qui a quitté cet emploi plus tôt
     parametres:
       existe: true
       nature: bonification
@@ -94,6 +100,7 @@ versions:
       annees_dans_l_emploi: 15
       annees_de_services: 30
       age_anticipe: true
+      en_fonction: true
       age_de_reduction: null
       au_dela_du_maximum: false
       au_minimum_garanti: true
@@ -113,10 +120,11 @@ versions:
       la même bonification, « ne peut dépasser vingt trimestres ni avoir pour effet de
       porter le nombre des trimestres liquidables dans la pension au-delà du maximum »
     conditions: >-
-      admis à la retraite à compter de cinquante-cinq ans, cent vingt trimestres de
-      services effectifs, dont soixante de sapeur-pompier ; ou, en congé pour
-      difficulté opérationnelle, cent trimestres ; ou radié pour invalidité imputable
-      au service
+      sapeur-pompier professionnel admis à la retraite à compter de cinquante-cinq ans,
+      cent vingt trimestres de services effectifs, dont soixante en cette qualité ; ou, en
+      congé pour difficulté opérationnelle, cent trimestres ; ou radié pour invalidité
+      imputable au service ; rien à qui a quitté cet emploi plus tôt, si ce n'est, depuis
+      mai 2005, à la suite d'un accident de service ou d'une maladie professionnelle
     parametres:
       existe: true
       nature: bonification
@@ -135,6 +143,7 @@ versions:
       annees_dans_l_emploi: 15
       annees_de_services: 30
       age_anticipe: true
+      en_fonction: true
       age_de_reduction: null
       au_dela_du_maximum: false
       au_minimum_garanti: true
@@ -174,10 +183,11 @@ versions:
   contenu:
     droit: la même bonification, cinq années au plus, sous le maximum
     conditions: >-
-      admis à la retraite à compter de cinquante-sept ans, vingt-sept ans de services
-      effectifs, dont dix-sept de sapeur-pompier ; ou, en congé pour raison
-      opérationnelle ; ou radié pour invalidité imputable au service ; ou ancien
-      sapeur-pompier reclassé après un accident de service
+      sapeur-pompier professionnel admis à la retraite à compter de cinquante-sept ans,
+      vingt-sept ans de services effectifs, dont dix-sept en cette qualité ; ou en congé
+      pour raison opérationnelle ; ou radié pour invalidité imputable au service ; ou
+      ancien sapeur-pompier « ayant perdu cette qualité à la suite d'un accident de
+      service ou d'une maladie reconnue d'origine professionnelle »
     parametres:
       existe: true
       nature: bonification
@@ -196,6 +206,7 @@ versions:
       annees_dans_l_emploi: 17
       annees_de_services: 27
       age_anticipe: true
+      en_fonction: true
       age_de_reduction: null
       au_dela_du_maximum: false
       au_minimum_garanti: true
@@ -253,6 +264,7 @@ versions:
       annees_dans_l_emploi: 17
       annees_de_services: 27
       age_anticipe: false
+      en_fonction: false
       age_de_reduction: null
       au_dela_du_maximum: false
       au_minimum_garanti: true
@@ -273,10 +285,12 @@ approximations:
     Les services se comptent à l'année, ceux de la fonction publique civile seule :
     les services militaires « pris en compte dans la constitution de leurs droits à
     pension » n'y entrent pas. Le congé pour difficulté ou raison opérationnelle et le
-    reclassement après un accident de service ne sont pas saisis.
+    reclassement après un accident de service ne sont pas saisis : l'ancien sapeur-pompier
+    qui a perdu cette qualité à la suite d'un tel accident n'a donc rien au modèle jusqu'en
+    août 2023, quand le décret de 2003 lui laisse la bonification depuis mai 2005.
   effet: non mesuré
 sources:
-  lu_le: 2026-10-07
+  lu_le: 2026-12-31
   prochaine_relecture: 2027-04-30
   a_relire:
   - >-
@@ -308,15 +322,31 @@ sources:
       finances pour 1984) », « soumise à des cotisations supplémentaires »
     url: https://questions.assemblee-nationale.fr/dyn/16/questions/QANR5L16QE9211.pdf
     date: 2023-09-12
+  - type: autre
+    reference: >-
+      CNRACL, « Toute l'actualité CNRACL sur la réforme des retraites », reprise par FO
+      Territoriaux : « Pour bénéficier de la bonification de service, la condition de
+      radiation des cadres pour un sapeur-pompier professionnel est supprimée »
+    url: https://www.foterritoriaux.fr/cnracl/i/75517474/toute-l-actualite-cnracl-sur-la-reforme-des-retraites
+    date: 2023-09-29
+  - type: autre
+    reference: >-
+      CNRACL, documentation juridique, « Bonifications accordées aux sapeurs-pompiers », mise
+      à jour du 10 août 2023, reprise par naudrh.com : la loi du 14 avril 2023 y détache la
+      bonification « de la détention de la qualité de sapeur-pompier professionnel au moment
+      de la radiation des cadres »
+    url: https://www.naudrh.com/2023/08/bonifications-accordees-aux-sapeurs-pompiers-maj-du-10/08/2023.html
+    date: 2023-08-10
 code:
   javascript: >-
     moteur/js/regimes.js : FichesDatees ; moteur/js/droit/compter.js :
-    trimestresDesEmplois, trimestresDUnEmploi, conditionDUnEmploi ;
+    trimestresDesEmplois, trimestresDUnEmploi, conditionDUnEmploi, emploiALaRadiation ;
+    moteur/js/droit/coordonner.js : dernierEmploiPublic ;
     moteur/js/droit/liquider.js : liquiderChaqueRegime
   parametres: >-
     contenu.parametres de chaque version : existe, nature, statuts, regime, classement,
     services_comptes, fraction, plafond_trimestres, condition, annees_dans_l_emploi,
-    annees_de_services, age_anticipe, age_de_reduction, au_dela_du_maximum,
+    annees_de_services, age_anticipe, en_fonction, age_de_reduction, au_dela_du_maximum,
     au_minimum_garanti, cumul_maximum_trimestres, fiabilite
   tests: [tests/test_bonifications_emplois.py]
   moteur: >-
@@ -338,6 +368,13 @@ historique:
 - >-
   2026-12-24 — les vingt trimestres du cumul se comptent pension par pension (action 193),
   et la bonification des militaires avant celle-ci.
+- >-
+  2026-12-31 — jusqu'en août 2023, elle ne va plus qu'au sapeur-pompier qui prend sa retraite
+  dans cet emploi (action 153) : l'agent né en janvier 1960, sapeur-pompier de vingt-deux à
+  cinquante ans puis agent territorial au salaire moyen, parti à cinquante-sept ans, avait
+  vingt trimestres et 24 458 € par an ; il n'en a aucun, et 18 219 €. L'invalidité imputable
+  au service, avant comme après, n'en dispense de la durée que le sapeur-pompier qu'elle
+  frappe dans cet emploi.
 effet: >-
   Le sapeur-pompier professionnel qui réunit ses durées : vingt trimestres à qui a servi
   vingt-cinq ans en cette qualité, sous le maximum de 75 %.

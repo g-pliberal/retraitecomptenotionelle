@@ -13,9 +13,9 @@ etape: compter_les_durees
 face: droit
 etat: approchee
 lit:
-- les années servies dans les statuts fonctionnaire_hospitalier_actif et aide_soignant,
-  et la dernière
-  année servie dans la fonction publique civile
+- les années servies dans les statuts fonctionnaire_hospitalier_actif et aide_soignant
+- le dernier emploi public, et le mois de la radiation des cadres, au bout des congés,
+  jusqu'en août 2023
 - les années de services effectifs dans les statuts de la fonction publique civile
 - la durée de services actifs et l'âge anticipé de la génération
   (legislation/categorie_active.csv)
@@ -31,7 +31,10 @@ dates_qui_decident:
 # dit que le droit ne touche ni les services liquidés ni la durée tous régimes,
 # mais la seule durée que la CNRACL oppose à sa décote ; `services_comptes`, les
 # statuts dont les années sont des services effectifs de la fonction publique
-# civile, sur lesquels se compte le dixième.
+# civile, sur lesquels se compte le dixième. La condition `categorie_active_en_fonction`
+# veut l'agent dans l'un des statuts de la fiche à sa radiation des cadres, ses derniers
+# congés compris, et l'âge anticipé atteint alors ; `duree_de_la_categorie_active`, qui la
+# remplace en 2023, la seule durée de services actifs.
 versions:
 - id: avant_2008
   statut: lue
@@ -104,7 +107,7 @@ versions:
       fonctionnaire hospitalier dont la limite d'âge est de soixante ans, qui réunit les
       conditions de la catégorie active — quinze ans de services actifs, l'âge anticipé
       — au moment de la radiation des cadres, et qui est alors « titulaire d'un emploi
-      classé en catégorie active »
+      classé en catégorie active » : rien à qui a quitté l'hôpital avant cet âge
     parametres:
       existe: true
       nature: majoration
@@ -239,7 +242,7 @@ approximations:
     de L. 12 quater ne le sont.
   effet: non mesuré
 sources:
-  lu_le: 2026-10-07
+  lu_le: 2026-12-31
   prochaine_relecture: 2027-04-30
   a_relire:
   - >-
@@ -275,6 +278,15 @@ sources:
     date: 2008-05-06
   - type: autre
     reference: >-
+      Sénat, rapport n° 375 (2022-2023) sur le projet de loi de financement rectificative de
+      la sécurité sociale pour 2023, article 7, 6 : « il est proposé d'ouvrir la bonification du
+      dixième du temps de service accompli aux agents n'occupant plus les fonctions qui les y
+      rendaient éligibles au moment de leur radiation des cadres, à savoir les anciens
+      fonctionnaires hospitaliers »
+    url: https://www.senat.fr/rap/l22-375/l22-375_mono.html
+    date: 2023-02-28
+  - type: autre
+    reference: >-
       Conseil d'orientation des retraites, séance du 23 mars 2023, document n° 15, § 3.4.2
       : « Le calcul se fait au prorata : la majoration de durée d'assurance est égale à
       1/10e des services effectifs », « uniquement dans la durée d'assurance retenue pour
@@ -285,7 +297,8 @@ sources:
 code:
   javascript: >-
     moteur/js/regimes.js : FichesDatees ; moteur/js/droit/compter.js :
-    trimestresDesEmplois, trimestresDUnEmploi, conditionDUnEmploi ;
+    trimestresDesEmplois, trimestresDUnEmploi, conditionDUnEmploi, emploiALaRadiation ;
+    moteur/js/droit/coordonner.js : dernierEmploiPublic ;
     moteur/js/droit/liquider.js : liquiderChaqueRegime
   parametres: >-
     contenu.parametres de chaque version : existe, nature, statuts, regime, classement,
@@ -308,6 +321,11 @@ historique:
   2026-10-07 — née de l'étape 17 de l'action 138, avec le statut
   fonctionnaire_hospitalier_actif : TRAJECTOiRE servait la majoration à l'aide-soignante
   du cas type 9, et le dépôt lui opposait une décote de 5,6 à 21 % (registre, 138.17).
+- >-
+  2026-12-31 — jusqu'en août 2023, l'âge anticipé doit être atteint à la radiation des
+  cadres, et non au départ (action 153). L'agent né en janvier 1960, actif à l'hôpital de
+  vingt-deux à cinquante ans puis salarié au salaire moyen, parti à cinquante-sept ans,
+  n'a plus la majoration : 15 673 € par an, au lieu de 16 091 €.
 effet: >-
   L'aide-soignant ou l'agent hospitalier actif : quinze trimestres pour trente-sept ans et
   demi de services, qui effacent la décote de qui part à l'âge anticipé.

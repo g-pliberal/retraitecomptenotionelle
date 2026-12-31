@@ -162,6 +162,105 @@ def test_l_ancien_policier_l_a_a_la_limite_de_son_dernier_emploi_depuis_2023(
     assert [e.services for e in durees.emplois] == trimestres
 
 
+SEDENTAIRE = "fonctionnaire_etat"
+PRIVE = "salarie_prive_non_cadre"
+
+
+@pytest.mark.parametrize("corps", [POLICIER, "policier"], ids=["surveillant", "policier"])
+@pytest.mark.parametrize("naissance, trimestres, detail", [
+    (1960, [], "taux 61.875% × 152/166"),
+    (1963, [20], "taux 75.000% × "),
+], ids=["parti_en_2022", "parti_en_2025"])
+def test_jusqu_en_aout_2023_l_ancien_agent_du_corps_n_a_rien(
+        simulateur, corps, naissance, trimestres, detail):
+    """Vingt-six ans dans la police ou la surveillance pénitentiaire, puis douze dans un
+    bureau de l'État, et la pension à soixante-deux ans. Les lois ne nomment jusqu'en août
+    2023 que « les agents des services actifs de police » (n° 57-444, article 1er) et « les
+    fonctionnaires des corps » de surveillance (n° 96-452, article 24, II) ; depuis, « les
+    agents et les anciens agents », les fonctionnaires « appartenant ou ayant appartenu » à
+    ces corps. « Avant la réforme, les policiers perdaient cette bonification s'ils
+    quittaient la police nationale pour un autre métier » (ministère de l'Intérieur).
+
+    En janvier 2022 : 152 trimestres de services sur 166, quatorze de décote, et 75 % ×
+    (1 − 14 × 1,25 %) = 61,875 %."""
+    durees, _, pensions = _calculer(
+        simulateur, [Metier(corps, 24.0, 1.0), Metier(SEDENTAIRE, 50.0, 1.0)],
+        naissance, liquidation=62.0)
+    assert [e.services for e in durees.emplois] == trimestres
+    assert detail in pensions["fonction_publique_etat"].detail
+
+
+@pytest.mark.parametrize("corps", [POLICIER, "policier"], ids=["surveillant", "policier"])
+@pytest.mark.parametrize("naissance, sortie, trimestres", [
+    (1960, 50 - 1 / 12, []), (1960, 50.0, [20]), (1963, 50 - 1 / 12, [20]),
+], ids=["parti_un_mois_trop_tot", "l_age_minore_atteint", "ancien_agent_en_2025"])
+def test_qui_quitte_le_corps_avant_l_age_minore_la_perd_jusqu_en_aout_2023(
+        simulateur, corps, naissance, sortie, trimestres):
+    """La durée ne suffit pas : l'agent doit être « admis à la retraite sur [sa] demande »,
+    donc « se trouver à cinq ans au plus de la limite d'âge » (loi n° 57-444, article 2 ;
+    loi n° 96-452, article 24, II), cinquante ans à qui avait ses vingt-cinq ans de services
+    avant juillet 2011. L'agent qui avait la durée et l'âge, mais que rien n'a admis à la
+    retraite, n'a rien (Conseil d'État, 17 juin 2005, n° 215761). Vingt-huit ans de corps,
+    puis le secteur privé, et la pension à soixante-deux ans."""
+    durees, _, _ = _calculer(
+        simulateur, [Metier(corps, 22.0, 1.0), Metier(PRIVE, sortie, 1.0)],
+        naissance, liquidation=62.0)
+    assert [e.services for e in durees.emplois] == trimestres
+
+
+@pytest.mark.parametrize("corps", [POLICIER, "policier"], ids=["surveillant", "policier"])
+@pytest.mark.parametrize("motif, trimestres", [("maladie", [20]), ("sans_activite", [])])
+def test_qui_finit_sa_carriere_en_conge_de_maladie_la_garde(
+        simulateur, corps, motif, trimestres):
+    """« Le fonctionnaire en activité a droit : […] 2° A des congés de maladie » (loi n° 84-16,
+    article 34) : malade de cinquante et un à cinquante-trois ans, l'agent est encore dans le
+    corps quand il est admis à la retraite, en janvier 2018. Sans activité depuis cinquante et
+    un ans, il l'a quitté avant l'âge minoré."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1965, sexe="H", mois_naissance=1, jour_naissance=1, age_liquidation=53.0,
+        metiers=[Metier(corps, 20.0, 1.0)], macro=simulateur.macro,
+        interruptions={2016: motif, 2017: motif})
+    durees = releve.construire(simulateur.scenario_actuel, carriere).durees
+    assert [e.services for e in durees.emplois] == trimestres
+
+
+@pytest.mark.parametrize("corps", [POLICIER, "policier"], ids=["surveillant", "policier"])
+@pytest.mark.parametrize("depart, trimestres", [(48.0, []), (50.0, [20])])
+def test_la_mere_de_trois_enfants_partie_avant_l_age_minore_ne_l_a_pas(
+        simulateur, corps, depart, trimestres):
+    """La mère de trois enfants part après quinze ans de services, sans condition d'âge
+    (L. 24, I, 3°), mais la bonification n'est accordée qu'à celles qui remplissent « les
+    mêmes conditions » que les autres (loi n° 96-452, article 24, II) : vingt-cinq ans dans
+    le corps, et moins de cinq ans avant la limite d'âge. Née en 1955, entrée à vingt ans."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1955, sexe="F", mois_naissance=1, age_liquidation=depart,
+        metiers=[Metier(corps, 20.0, 1.0)], macro=simulateur.macro, nombre_enfants=3,
+        naissances_enfants=("1980-03-01", "1982-03-01", "1984-03-01"))
+    durees = releve.construire(simulateur.scenario_actuel, carriere).durees
+    assert [e.services for e in durees.emplois] == trimestres
+
+
+@pytest.mark.parametrize("corps", [POLICIER, "policier"], ids=["surveillant", "policier"])
+@pytest.mark.parametrize("naissance, dernier, trimestres", [
+    (1965, None, [16]), (1965, SEDENTAIRE, []), (1975, None, [16]), (1975, SEDENTAIRE, [12]),
+], ids=["dans_le_corps_en_2015", "ailleurs_en_2015", "dans_le_corps_en_2025", "ailleurs_en_2025"])
+def test_l_invalidite_l_ouvre_a_qui_elle_frappe_dans_le_corps(
+        simulateur, corps, naissance, dernier, trimestres):
+    """L'agent radié des cadres à cinquante ans pour invalidité, entré dans le corps à
+    trente : le cinquième de ses vingt ans, sans condition de durée. Radié d'un bureau de
+    l'État où il est passé à quarante-cinq ans, il n'est plus, jusqu'en août 2023, l'un des
+    « agents des services actifs de police » ni des « fonctionnaires des corps » de
+    surveillance ; depuis, il a le cinquième de ses quinze ans."""
+    metiers = [Metier(corps, 30.0, 1.0)] + ([Metier(dernier, 45.0, 1.0)] if dernier else [])
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe="H", mois_naissance=1, age_liquidation=50.0,
+        metiers=metiers, macro=simulateur.macro,
+        invalidite={"pension": None, "inaptitude": False,
+                    "radiation": {"age": 50.0, "imputable": False, "taux": 60}})
+    durees = releve.construire(simulateur.scenario_actuel, carriere).durees
+    assert [e.services for e in durees.emplois] == trimestres
+
+
 def test_un_contrat_pris_a_la_limite_ne_la_retire_pas(simulateur):
     """Policier de trente-trois à cinquante-sept ans, sa limite d'âge, puis agent
     contractuel : radié par elle, il a le cinquième de ses vingt-quatre ans, quatre
@@ -296,6 +395,22 @@ def test_jusqu_en_2023_il_faut_etre_dans_l_emploi_a_la_radiation(simulateur):
         ("loi_du_14_avril_2023", 16)]
 
 
+@pytest.mark.parametrize("naissance, sortie, trimestres", [
+    (1960, 57 - 1 / 12, []), (1960, 57.0, [14]), (1963, 45.0, [9]),
+], ids=["parti_un_mois_trop_tot", "l_age_anticipe_atteint", "ancien_agent_en_2025"])
+def test_jusqu_en_2023_il_faut_y_avoir_l_age_anticipe(simulateur, naissance, sortie, trimestres):
+    """Agent hospitalier actif depuis ses vingt-deux ans, puis salarié, et la pension à
+    soixante-deux ans. L'agent « doit être titulaire d'un emploi classé en catégorie active au
+    moment de la radiation des cadres, et donc être âgé de cinquante-cinq ans au moins »
+    (réponse ministérielle n° 15107, JO du 6 mai 2008), cinquante-sept à qui est né en 1960.
+    Un dixième de ses trente-cinq ans, trois ans et demi. L'ancien fonctionnaire l'a depuis
+    septembre 2023, un dixième de vingt-trois ans."""
+    durees, _ = _durees_de(
+        simulateur, [Metier(HOSPITALIER, 22.0, 1.0), Metier(PRIVE, sortie, 1.0)],
+        naissance=naissance, liquidation=62.0)
+    assert [emploi.majoration for emploi in durees.emplois] == trimestres
+
+
 @pytest.mark.parametrize("premier, trimestres", [
     ("fonctionnaire_etat_actif", [16]), ("ouvrier_etat_actif", [])])
 def test_les_travaux_insalubres_ne_sont_pas_des_services_actifs(simulateur, premier, trimestres):
@@ -363,6 +478,52 @@ def test_rien_avant_le_decret_de_1986_puis_trente_ans_de_services(simulateur):
                                     naissance=1950, liquidation=55.0)
     assert [(e.version, e.services) for e in durees.emplois] == [("decret_de_2003", 20)]
     assert "× 140/154" in pensions["cnracl"].detail
+
+
+TERRITORIAL = "fonctionnaire_territorial_hospitalier"
+
+
+@pytest.mark.parametrize("dernier, naissance, sortie, trimestres", [
+    (TERRITORIAL, 1960, 50.0, []), (TERRITORIAL, 1960, 57.0, []), (TERRITORIAL, 1963, 50.0, [20]),
+    (PRIVE, 1960, 50.0, []), (PRIVE, 1960, 57.0, [20]), (PRIVE, 1963, 50.0, [20]),
+], ids=["territorial_parti_en_2022", "territorial_a_cinquante_sept_ans", "territorial_parti_en_2025",
+        "salarie_parti_en_2022", "salarie_a_cinquante_sept_ans", "salarie_parti_en_2025"])
+def test_jusqu_en_aout_2023_l_ancien_sapeur_pompier_n_a_rien(
+        simulateur, dernier, naissance, sortie, trimestres):
+    """Sapeur-pompier professionnel depuis ses vingt et un ans, puis agent territorial ou
+    salarié, et la pension à soixante-deux ans. Le décret n° 2003-1306, article 15, II, 2°,
+    la donne jusqu'en août 2023 « aux sapeurs-pompiers professionnels admis à la retraite à
+    compter de cinquante-sept ans », et aux « anciens sapeurs-pompiers professionnels » que
+    s'ils ont « perdu cette qualité à la suite d'un accident de service » ; depuis, à tous
+    les anciens. La CNRACL le dit : « la condition de radiation des cadres pour un
+    sapeur-pompier professionnel est supprimée ». L'agent territorial qui avait cet âge en
+    changeant d'emploi n'est pas admis à la retraite, il n'a rien non plus."""
+    durees, _, _ = _calculer(
+        simulateur, [Metier(POMPIER, 21.0, 1.0), Metier(dernier, sortie, 1.0)],
+        naissance, liquidation=62.0)
+    assert [e.services for e in durees.emplois] == trimestres
+
+
+@pytest.mark.parametrize("naissance", [1965, 1975], ids=["en_2015", "en_2025"])
+@pytest.mark.parametrize("dernier, trimestres", [(None, [16]), (TERRITORIAL, [])],
+                         ids=["dans_l_emploi", "ailleurs"])
+def test_l_invalidite_imputable_l_ouvre_au_seul_sapeur_pompier(
+        simulateur, naissance, dernier, trimestres):
+    """« Sans condition d'âge et de durée de service aux sapeurs-pompiers professionnels
+    radiés des cadres pour invalidité imputable au service » (décret n° 2003-1306, article
+    15, II, 2°, c), et, depuis septembre 2023, sans condition de durée « aux sapeurs-pompiers
+    professionnels radiés des cadres pour invalidité imputable au service » : les anciens,
+    que l'alinéa d'avant nomme, n'y sont pas. Entré à trente ans, radié à cinquante : le
+    cinquième de vingt ans. Passé à quarante-cinq ans dans un autre emploi, il lui manque
+    les dix-sept et les vingt-sept ans."""
+    metiers = [Metier(POMPIER, 30.0, 1.0)] + ([Metier(dernier, 45.0, 1.0)] if dernier else [])
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe="H", mois_naissance=1, age_liquidation=50.0,
+        metiers=metiers, macro=simulateur.macro,
+        invalidite={"pension": None, "inaptitude": False,
+                    "radiation": {"age": 50.0, "imputable": True, "taux": 60}})
+    durees = releve.construire(simulateur.scenario_actuel, carriere).durees
+    assert [e.services for e in durees.emplois] == trimestres
 
 
 @pytest.mark.parametrize("metiers, trimestres", [

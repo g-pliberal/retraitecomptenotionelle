@@ -589,6 +589,22 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation, interpen
   return civil?.pension ? civil : droit;
 }
 
+/**
+ * Le dernier emploi public que la pension de ce régime compte : son `statut`, et le mois où
+ * l'agent est radié des cadres, au bout des congés qui le finissent, au plus tard à son départ.
+ * `null` à qui n'y a pas servi.
+ */
+export function dernierEmploiPublic(moteur, code, carriere) {
+  if (carriere.age_liquidation === null || carriere.age_liquidation === undefined) {
+    const dernier = servicesDeLaPension(moteur, code, carriere).services.at(-1);
+    return dernier === undefined ? null
+      : { statut: dernier.statut, radiation: finDeLaTranche(dernier) };
+  }
+  const droit = droitAPension(moteur, code, carriere, carriere.anneeLiquidation);
+  return droit === null ? null
+    : { statut: droit.services.at(-1).statut, radiation: moisDe(droit.radiation) };
+}
+
 /** Les années servies sous l'uniforme depuis le dernier emploi civil de ces `regimes`. */
 function armeeDepuisLeCivil(moteur, carriere, regimes) {
   const militaires = moteur.affiliations.categoriesMilitaires;

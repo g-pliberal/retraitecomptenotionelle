@@ -1012,12 +1012,16 @@ confond avec celle de l'État, de sorte qu'il ne la sert jamais ; et l'âge des
 enfants, dont il compte la majoration de pension avant leurs seize ans. Comme lui, le
 dépôt ne lit pas le b bis de L. 12, la bonification de la femme qui a
 accouché pendant ses études. La troisième, la catégorie active
-(`tests/test_oracle_categorie_active.py`), a trouvé une erreur chez nous : le
+(`tests/test_oracle_categorie_active.py`), a trouvé deux erreurs chez nous. Le
 dépôt exigeait dix-sept ans de services actifs de toute génération née depuis
 juillet 1956, quand le décret n° 2011-2103 relève les quinze ans selon l'année
 où ils sont atteints ; qui les avait achevés avant 2011 sans aller jusqu'à
 dix-sept se voyait refuser l'âge anticipé. Corrigée le 14 octobre 2026, elle
-laisse l'âge anticipé, la limite d'âge et la décote concorder. Ses deux écarts
+laisse l'âge anticipé, la limite d'âge et la décote concorder. Et il servait la
+bonification du cinquième à l'ancien surveillant de prison ou policier passé à un
+autre emploi, quand les lois de 1957 et de 1996 ne nomment les anciens agents que
+depuis septembre 2023 ; le test tenait l'écart pour celui d'OpenFisca. Elle est
+corrigée depuis le 31 décembre 2026. Ses deux écarts
 sont les siens : il proratise la pension des actifs sur la durée de leur
 génération, et non sur celle de l'année où le droit s'ouvre (L. 13, III) ; il
 ne connaît pas la super-active, ni ses années, ni l'âge minoré, ni la

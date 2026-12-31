@@ -15,8 +15,10 @@ etape: compter_les_durees
 face: droit
 etat: approchee
 lit:
-- les années servies dans les statuts militaire et militaire_officier, et celles de
-  services du code des pensions, jusqu'à la liquidation
+- les années servies dans les statuts militaire et militaire_officier, jusqu'à la
+  liquidation
+- le dernier emploi public de la pension, militaire ou civil, à la radiation des cadres,
+  jusqu'en août 2023
 - le mois de naissance et le jour, pour les services accomplis au-delà des âges qui
   réduisent et suppriment la bonification
 - l'âge légal de la génération (legislation/age_ouverture_requis.csv), de juillet 2011
@@ -31,9 +33,9 @@ dates_qui_decident:
 # Les paramètres que le moteur lit (droit/compter.py, `trimestres_des_emplois`, et
 # son jumeau) sont ceux des bonifications des emplois classés, et trois de plus.
 # La condition `duree_dans_l_emploi` lit les années servies dans les statuts de la
-# fiche (`annees_dans_l_emploi`) et, si `en_fonction`, exige que la dernière année
-# des services du code des pensions (`services_comptes`) soit servie dans l'un
-# d'eux : le militaire à la liquidation, jusqu'en août 2023. Les services accomplis
+# fiche (`annees_dans_l_emploi`) et, si `en_fonction`, exige que le dernier emploi
+# public de la pension soit l'un d'eux, à la radiation des cadres : le militaire, et
+# non l'ancien, jusqu'en août 2023. Les services accomplis
 # au-delà de `age_de_reduction` se comptent au mois, depuis le premier mois vécu
 # entier à cet âge, et retirent une annuité par année entière quand
 # `reduction_par_annee_entiere` ; au-delà de `age_de_suppression` — un âge, ou
@@ -101,8 +103,6 @@ versions:
       nature: bonification
       statuts: [militaire, militaire_officier]
       regime: fonction_publique_etat
-      services_comptes: [fonctionnaire_etat, fonctionnaire_etat_actif,
-                         fonctionnaire_etat_super_actif, policier, icna, militaire, militaire_officier]
       fraction: 0.2
       plafond_trimestres: 12
       condition: duree_dans_l_emploi
@@ -148,8 +148,6 @@ versions:
       nature: bonification
       statuts: [militaire, militaire_officier]
       regime: fonction_publique_etat
-      services_comptes: [fonctionnaire_etat, fonctionnaire_etat_actif,
-                         fonctionnaire_etat_super_actif, policier, icna, militaire, militaire_officier]
       fraction: 0.2
       plafond_trimestres: 20
       condition: duree_dans_l_emploi
@@ -194,8 +192,6 @@ versions:
       nature: bonification
       statuts: [militaire, militaire_officier]
       regime: fonction_publique_etat
-      services_comptes: [fonctionnaire_etat, fonctionnaire_etat_actif,
-                         fonctionnaire_etat_super_actif, policier, icna, militaire, militaire_officier]
       fraction: 0.2
       plafond_trimestres: 20
       condition: duree_dans_l_emploi
@@ -245,8 +241,6 @@ versions:
       nature: bonification
       statuts: [militaire, militaire_officier]
       regime: fonction_publique_etat
-      services_comptes: [fonctionnaire_etat, fonctionnaire_etat_actif,
-                         fonctionnaire_etat_super_actif, policier, icna, militaire, militaire_officier]
       fraction: 0.2
       plafond_trimestres: 20
       condition: duree_dans_l_emploi
@@ -301,8 +295,6 @@ versions:
       nature: bonification
       statuts: [militaire, militaire_officier]
       regime: fonction_publique_etat
-      services_comptes: [fonctionnaire_etat, fonctionnaire_etat_actif,
-                         fonctionnaire_etat_super_actif, policier, icna, militaire, militaire_officier]
       fraction: 0.2
       plafond_trimestres: 20
       condition: duree_dans_l_emploi
@@ -342,8 +334,6 @@ versions:
       nature: bonification
       statuts: [militaire, militaire_officier]
       regime: fonction_publique_etat
-      services_comptes: [fonctionnaire_etat, fonctionnaire_etat_actif,
-                         fonctionnaire_etat_super_actif, policier, icna, militaire, militaire_officier]
       fraction: 0.2
       plafond_trimestres: 20
       condition: duree_dans_l_emploi
@@ -380,12 +370,10 @@ approximations:
             loi_du_21_aout_2003, loi_du_9_novembre_2010]
   ecart: >-
     Jusqu'en août 2023, la bonification ne va qu'au militaire, et non à l'ancien
-    militaire qui liquide une pension civile : le modèle l'entend de la dernière année
-    des services que la pension réunit, servie ou non dans un statut militaire. Le
-    militaire pensionné qui prend un emploi public civil la garde donc à sa pension
-    militaire, servie à part de la civile (fiche interpenetration_fonction_publique). Le
-    policier devenu militaire, qui jusqu'alors ne cumule pas les deux bonifications, garde
-    la sienne et reçoit l'autre.
+    militaire qui liquide une pension civile : le modèle l'entend du dernier emploi public
+    que la pension réunit, militaire ou non. Le militaire pensionné qui prend un emploi
+    public civil la garde donc à sa pension militaire, servie à part de la civile (fiche
+    interpenetration_fonction_publique).
   effet: non mesuré
 - version: [loi_de_finances_pour_1972, loi_du_30_octobre_1975, redaction_du_14_juillet_1982,
             loi_du_21_aout_2003, loi_du_9_novembre_2010, loi_du_14_avril_2023]
@@ -511,12 +499,13 @@ textes_sans_effet:
 code:
   javascript: >-
     moteur/js/regimes.js : FichesDatees ; moteur/js/droit/compter.js : trimestresDesEmplois,
-    dateDuRegime, regleDesEmplois, trimestresDUnEmploi, conditionDUnEmploi, servicesAuDela ;
+    dateDuRegime, regleDesEmplois, trimestresDUnEmploi, conditionDUnEmploi, emploiALaRadiation,
+    servicesAuDela ; moteur/js/droit/coordonner.js : dernierEmploiPublic ;
     moteur/js/pension-militaire.js : reglePourLaPensionMilitaire ; moteur/js/carriere.js :
     dureeDeServiceAvant ; moteur/js/droit/liquider.js : liquiderChaqueRegime
   parametres: >-
     contenu.parametres de chaque version : existe, nature, statuts, regime,
-    services_comptes, fraction, plafond_trimestres, condition, annees_dans_l_emploi,
+    fraction, plafond_trimestres, condition, annees_dans_l_emploi,
     en_fonction, age_de_reduction, reduction_par_annee_entiere, age_de_suppression,
     au_dela_du_maximum, au_minimum_garanti, cumul_maximum_trimestres, fiabilite
   tests: [tests/test_bonifications_emplois.py, tests/test_services_au_mois.py,

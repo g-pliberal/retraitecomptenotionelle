@@ -148,9 +148,11 @@ export const NATURES_DES_EMPLOIS = Object.freeze(["bonification", "majoration"])
  * catégorie active réunies à la radiation dans l'un de ces statuts, la seule
  * durée de services actifs, ou les années dans l'emploi et dans la fonction
  * publique civile, l'âge anticipé atteint (ou la radiation pour invalidité
- * imputable au service), ou les seules années dans l'emploi, l'agent y étant à
- * la fin de ses services s'il le faut, ou son seul recrutement, avant une date
- * si la version en écrit une. Voir `CONDITIONS_DES_EMPLOIS` du Python.
+ * imputable au service), ou les seules années dans l'emploi, ou le seul
+ * recrutement, avant une date si la version en écrit une. Une version
+ * `en_fonction` veut de plus que l'agent soit encore dans l'emploi à sa radiation
+ * des cadres, et y ait alors l'âge que la condition demande. Voir
+ * `CONDITIONS_DES_EMPLOIS` du Python.
  */
 export const CONDITIONS_DES_EMPLOIS = Object.freeze([
   "duree_de_l_age_minore", "categorie_active_en_fonction", "duree_de_la_categorie_active",
@@ -1987,25 +1989,31 @@ function dispenseALaLimiteDAge(moteur, carriere, parametres) {
 }
 
 /**
+ * L'emploi de la fiche que l'agent tient encore à sa radiation des cadres
+ * (`coordonner.dernierEmploiPublic`) ; null à l'« ancien agent ».
+ */
+function emploiALaRadiation(moteur, carriere, { regime, statuts }) {
+  const dernier = coordonner.dernierEmploiPublic(moteur, regime, carriere);
+  return statuts.includes(dernier?.statut) ? dernier : null;
+}
+
+/**
  * La condition remplie, et la fiabilité de ce qu'elle a lu ; null sinon. Les
  * services actifs sont ceux que le régime compte (`statutsActifs`).
  */
 export function conditionDUnEmploi(moteur, carriere, condition, parametres, servies) {
+  const enFonction = parametres.en_fonction || condition === "categorie_active_en_fonction";
+  const tenu = enFonction ? emploiALaRadiation(moteur, carriere, parametres) : null;
+  if (enFonction && tenu === null) {
+    return null;
+  }
+  // L'âge que l'emploi ouvre, atteint à la date d'effet et, `en_fonction`, en le quittant.
+  const aLAge = (age) => (carriere.age_liquidation ?? 0) + EPSILON_ANNEES >= age
+    && (tenu === null || tenu.radiation.rang >= carriere.moisDeLAnniversaire(age).rang);
   if (condition === "duree_dans_l_emploi") {
-    // La durée dans l'emploi du militaire ne lit aucun classement ; jusqu'en
-    // août 2023, la dernière année des services comptés doit être dans l'emploi.
-    if (servies + EPSILON_ANNEES < Number(parametres.annees_dans_l_emploi)) {
-      return null;
-    }
-    if (parametres.en_fonction) {
-      const borne = coordonner.borneCarriere(carriere);
-      const comptes = carriere.bornesDeService(parametres.services_comptes, borne);
-      const dansLEmploi = carriere.bornesDeService([...parametres.statuts], borne);
-      if (comptes === null || dansLEmploi === null || dansLEmploi[1] < comptes[1]) {
-        return null;
-      }
-    }
-    return fiabiliteDepuisTexte(parametres.fiabilite);
+    // La durée dans l'emploi du militaire ne lit aucun classement.
+    return servies + EPSILON_ANNEES < Number(parametres.annees_dans_l_emploi)
+      ? null : fiabiliteDepuisTexte(parametres.fiabilite);
   }
   if (condition === "date_de_recrutement") {
     const { recrute_avant: avant, statuts } = parametres;
@@ -2017,8 +2025,9 @@ export function conditionDUnEmploi(moteur, carriere, condition, parametres, serv
   const derogation = moteur.agesCategorieActive.derogation(
     parametres.classement, carriere.generation);
   if (condition === "durees_et_age_de_l_emploi") {
-    const radiation = carriere.radiationPourInvalidite;
-    if (radiation !== null && radiation.imputable) {
+    // L'invalidité imputable au service en dispense qui est radié de cet emploi, non l'ancien.
+    if (carriere.radiationPourInvalidite?.imputable
+        && (tenu ?? emploiALaRadiation(moteur, carriere, parametres)) !== null) {
       return fiabiliteDepuisTexte(parametres.fiabilite);
     }
     const borne = coordonner.borneCarriere(carriere);
@@ -2030,12 +2039,7 @@ export function conditionDUnEmploi(moteur, carriere, condition, parametres, serv
     if (!parametres.age_anticipe) {
       return fiabiliteDepuisTexte(parametres.fiabilite);
     }
-    if (derogation === null || carriere.age_liquidation === null
-        || carriere.age_liquidation === undefined
-        || carriere.age_liquidation + 1e-9 < derogation.ageOuverture) {
-      return null;
-    }
-    return derogation.fiabilite;
+    return derogation === null || !aLAge(derogation.ageOuverture) ? null : derogation.fiabilite;
   }
   if (condition === "duree_de_l_age_minore") {
     if (carriere.radiationPourInvalidite !== null
@@ -2049,7 +2053,8 @@ export function conditionDUnEmploi(moteur, carriere, condition, parametres, serv
       moteur, carriere, parametres.classement, comptes, derogation.servicesRequis)) {
       return null;
     }
-    return derogation.fiabilite;
+    // Avant, il fallait être admis à la retraite : l'âge minoré, et non la seule durée.
+    return enFonction && !aLAge(derogation.ageOuverture) ? null : derogation.fiabilite;
   }
   const borne = coordonner.borneCarriere(carriere);
   const classes = statutsActifs(
@@ -2062,19 +2067,7 @@ export function conditionDUnEmploi(moteur, carriere, condition, parametres, serv
   if (condition === "duree_de_la_categorie_active") {
     return derogation.fiabilite;
   }
-  // `categorie_active_en_fonction` : l'âge anticipé atteint à la radiation, et
-  // la dernière année de la fonction publique civile servie dans l'un des
-  // statuts de la fiche.
-  if (carriere.age_liquidation === null || carriere.age_liquidation === undefined
-      || carriere.age_liquidation + 1e-9 < derogation.ageOuverture) {
-    return null;
-  }
-  const publiques = carriere.bornesDeService([...parametres.services_comptes], borne);
-  const dansLEmploi = carriere.bornesDeService([...parametres.statuts], borne);
-  if (publiques === null || dansLEmploi === null || dansLEmploi[1] < publiques[1]) {
-    return null;
-  }
-  return derogation.fiabilite;
+  return aLAge(derogation.ageOuverture) ? derogation.fiabilite : null;
 }
 
 /**

@@ -931,10 +931,11 @@ function* agesMinores(moteur, carriere, actifs, pension, regles) {
  */
 function acquisitionDeLAgeMinore(moteur, carriere, derogation, comptes, pension, regles) {
   const { en_fonction: enFonction, age_minore: minores, durees, ages } = regles;
-  const { services, regimes } = pension;
+  const { services, regimes, cle } = pension;
   const { classement, servicesRequis, acquise } = derogation;
-  if (enFonction && finDeLaTranche(services.at(-1)).rang < Math.min(carriere.dateDeLAge(
-    ages[classement] ?? derogation.ageOuverture).rang, rangDuDepart(carriere))) {
+  if (enFonction && coordonner.dernierEmploiPublic(moteur, cle, carriere).radiation.rang
+      < Math.min(rangDuDepart(carriere), carriere.moisDeLAnniversaire(
+        ages[classement] ?? derogation.ageOuverture).rang)) {
     return null;
   }
   const { part_de_suite: part, services_effectifs: enTout } = minores[classement];

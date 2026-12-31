@@ -22,7 +22,8 @@ chacun des deux modèles doit rendre exactement ce que SA règle commande.
   décote. L'écart est le sien.
 * **La super-active** : OpenFisca ne compte pas ses années, ne lui ouvre pas
   l'âge minoré, et ne sert pas la bonification du cinquième. L'écart est le
-  sien.
+  sien. Le dépôt, lui, la servait aussi à qui avait quitté le corps, ce que la
+  loi ne fait que depuis septembre 2023 : corrigé le 31 décembre 2026.
 """
 
 from __future__ import annotations
@@ -74,6 +75,8 @@ DUREE_ACTIVE_PAR_GENERATION = 17.0
 DECOTE_PLAFONNEE = 20
 #: Loi n° 96-452, article 24 : le cinquième des services, cinq ans au plus.
 BONIFICATION_DU_CINQUIEME_PLAFOND = 20
+#: Celle de la police et de la surveillance pénitentiaire, qu'OpenFisca leur oppose.
+LIMITE_D_AGE_SUPER_ACTIVE = 57
 
 
 @pytest.fixture(scope="module")
@@ -279,13 +282,14 @@ def test_la_super_active_ne_s_ouvre_pas_chez_openfisca(temoin, nous, ages_catego
     article 6) — et finit dans son corps : jusqu'en août 2023, il ne va qu'aux
     « fonctionnaires de ces corps » (loi n° 96-452, article 24). Le surveillant
     devenu sédentaire en 2010 garde ses services actifs et leur âge anticipé,
-    cinquante-sept ans : parti à cinquante-quatre ans, il ne l'a pas. Le dépôt
-    leur sert la bonification du cinquième des personnels de surveillance de
-    l'administration pénitentiaire (même article), cinq ans au plus. OpenFisca
-    ne compte pas les années super-actives, ni comme actives : il leur oppose
-    l'âge du sédentaire, n'écrit la bonification que pour la neutraliser
-    (``super_actif = False``), et les décote comme des sédentaires partis à
-    52 et 54 ans."""
+    cinquante-sept ans : parti à cinquante-quatre ans, il ne l'a pas. La
+    bonification du cinquième, cinq ans au plus, va aux mêmes fonctionnaires
+    (même article) : au premier, non à l'ancien surveillant. OpenFisca ne
+    compte pas les années super-actives, ni comme actives : il leur oppose
+    l'âge du sédentaire et n'écrit la bonification que pour la neutraliser
+    (``super_actif = False``). Il borne leur décote à la limite d'âge de la
+    super-active, cinquante-sept ans, là où celle de l'ancien surveillant court
+    jusqu'à celle de la catégorie active : vingt trimestres, le maximum."""
     profils = _de_la_regle(temoin, SUPER_ACTIVE)
     dans_le_corps = [entree["profil"]["actif"][1] + 1 == entree["profil"]["liquidation"]
                      for _, entree in profils]
@@ -296,12 +300,15 @@ def test_la_super_active_ne_s_ouvre_pas_chez_openfisca(temoin, nous, ages_catego
             "super_active" if en_fonction else "active", 1962), code
         assert _annees_classees(entree["profil"]) >= DUREE_SUPER_ACTIVE_AVANT_2011, code
         assert moi["liquidation_ouverte"] is en_fonction, code
-        assert moi["duree_assurance"] - moi["services"] == BONIFICATION_DU_CINQUIEME_PLAFOND
+        assert moi["duree_assurance"] - moi["services"] == (
+            BONIFICATION_DU_CINQUIEME_PLAFOND if en_fonction else 0), code
         assert not eux["actif_a_la_liquidation"] and eux["annees_actives"] == 0, code
         assert eux["ouverture_des_droits_le"] > f"{entree['profil']['liquidation']}-01-01", code
         assert eux["bonification"] == 0 and eux["duree_assurance"] == eux["services"], code
         assert eux["services"] == moi["services"], code
-        assert eux["pension_avant_minimum"] < moi["pension_avant_minimum"], code
+        assert eux["limite_d_age"] == LIMITE_D_AGE_SUPER_ACTIVE, code
+        assert (eux["pension_avant_minimum"] < moi["pension_avant_minimum"]) is en_fonction, code
+    assert moi["decote_trimestres"] == DECOTE_PLAFONNEE > eux["decote_trimestres"]
 
 
 # -- le portage -------------------------------------------------------------------

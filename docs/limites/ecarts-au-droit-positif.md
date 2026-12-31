@@ -143,7 +143,11 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   d'enfants et, à qui la connaît, la naissance de chacun. Celles des policiers,
   des surveillants pénitentiaires, des contrôleurs aériens, des sapeurs-pompiers
   professionnels et le cinquième des militaires le sont aussi, et la majoration de durée des
-  hospitaliers actifs, parce qu'un statut porte chacun de ces emplois ; la
+  hospitaliers actifs, parce qu'un statut porte chacun de ces emplois. Jusqu'en
+  août 2023, elles ne vont qu'à l'agent qui prend sa retraite dans son emploi ; le
+  modèle, à qui la saisie ne le dit pas, traite l'agent démissionnaire comme l'agent
+  retraité, et le sapeur-pompier reclassé après un accident de service, qui les garde,
+  comme celui qui a changé de métier. La
   bonification des militaires ne compte que les années servies sous les deux
   statuts militaires, sans le service national. Les autres supposent de connaître le
   CORPS d'appartenance et le détail des services, que la saisie ne demande

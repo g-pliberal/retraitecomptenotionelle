@@ -146,8 +146,9 @@ def test_l_ouvrier_de_l_etat_compte_ses_services_de_fonctionnaire(
     ([(POLICIER, 1985, 1), (PRIVE, 2012, 1)], 1965, 59.0, ETAT, 52.0),
     # Le même, sédentaire de l'État.
     ([(POLICIER, 1985, 1), (SEDENTAIRE_ETAT, 2012, 1)], 1965, 57.0, ETAT, 57.0),
-    # Policier jusqu'à cinquante-trois ans : l'âge minoré est atteint à la radiation.
-    ([(POLICIER, 1985, 1), (PRIVE, 2018, 1)], 1965, 57.0, ETAT, 52.0),
+    # Policier jusqu'à cinquante-deux ans : l'âge minoré est atteint à la radiation.
+    ([(POLICIER, 1985, 1), (PRIVE, 2017, 1)], 1965, 57.0, ETAT, 52.0),
+    ([(POLICIER, 1985, 1), (PRIVE, 2016, 12)], 1965, 57.0, ETAT, 57.0),
     # En fonction jusqu'à son départ, à cinquante-deux ans.
     ([(POLICIER, 1985, 1)], 1965, 52.0, ETAT, 52.0),
     # Contrôleur aérien vingt ans, puis salarié.
@@ -157,7 +158,7 @@ def test_l_ouvrier_de_l_etat_compte_ses_services_de_fonctionnaire(
     ([(POLICIER, 1985, 1), ("ouvrier_etat", 2003, 1)], 1965, 58.0, OUVRIERS, None),
     ([(POLICIER, 1985, 1), ("ouvrier_etat", 2003, 1)], 1965, 59.0, OUVRIERS, 57.0),
 ], ids=["ancien_policier_avant", "ancien_policier_depuis", "devenu_sedentaire_avant",
-        "parti_apres_l_age_minore", "en_fonction", "ancien_controleur_avant",
+        "parti_a_l_age_minore", "parti_un_mois_trop_tot", "en_fonction", "ancien_controleur_avant",
         "ancien_controleur_depuis", "ouvrier_avant", "ouvrier_depuis"])
 def test_jusqu_en_aout_2023_l_age_minore_n_allait_qu_a_l_agent_encore_dans_son_corps(
         simulateur, metiers, naissance, liquidation, regime, attendu):
@@ -175,6 +176,20 @@ def test_jusqu_en_aout_2023_l_age_minore_n_allait_qu_a_l_agent_encore_dans_son_c
     ouvert = _droit(
         simulateur, _carriere(simulateur, metiers, naissance, liquidation), regime)
     assert (None if ouvert is None else ouvert[0]) == attendu
+
+
+@pytest.mark.parametrize("corps", [POLICIER, SURVEILLANT, ICNA])
+@pytest.mark.parametrize("motif, attendu", [
+    ("maladie", 52.0), ("accident_travail", 52.0), ("sans_activite", 57.0)])
+def test_le_conge_de_maladie_ne_fait_pas_quitter_le_corps(simulateur, corps, motif, attendu):
+    """« Le fonctionnaire en activité a droit : […] 2° A des congés de maladie » (loi n° 84-16,
+    article 34) : malade de cinquante et un ans à son départ, en février 2018, il atteint les
+    cinquante-deux ans de l'âge minoré dans son corps. Sans activité depuis cinquante et un
+    ans, il l'avait quitté."""
+    ouvert = _droit(simulateur, _carriere(
+        simulateur, [(corps, 1985, 1)], 1965, 53.0,
+        interruptions=dict.fromkeys((2016, 2017, 2018), motif)))
+    assert ouvert[0] == attendu
 
 
 @pytest.mark.parametrize("metiers, attendu", [

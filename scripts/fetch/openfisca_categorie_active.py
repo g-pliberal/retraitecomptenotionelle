@@ -66,6 +66,11 @@ Ce que la confrontation a trouvé, le 14 octobre 2026.
   ans sont atteints, comme OpenFisca le lit. Le dépôt refusait l'âge anticipé
   à qui avait seize ans actifs achevant leurs quinze avant 2013 ; il porte
   depuis ``duree_services_actifs.csv``.
+* **La bonification du cinquième de l'ancien agent : un écart, chez nous,
+  corrigé le 31 décembre 2026.** Le dépôt la servait au surveillant de prison
+  devenu agent de bureau, parti en 2014, et tenait le refus d'OpenFisca pour
+  une lacune ; la loi n° 96-452, article 24, ne nomme qui a « appartenu » au
+  corps que depuis le 1er septembre 2023.
 * **Deux écarts chez OpenFisca.** Il proratise la pension des actifs sur la
   durée de leur génération, quand L. 13, III, prend celle de l'année
   d'ouverture du droit — celle qu'il oppose à la décote : de un à trois

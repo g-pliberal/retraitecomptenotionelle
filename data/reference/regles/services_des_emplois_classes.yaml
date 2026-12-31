@@ -24,7 +24,9 @@ ecrit:
 dates_qui_decident:
 - liquidation.date_effet
 # `en_fonction` : l'âge minoré ne va qu'à l'agent dont le corps est le dernier service
-# public, et qui l'a atteint en le quittant. `services_actifs` : pour la pension que sert
+# public, et qui l'a atteint en le quittant, au plus tard le mois de son anniversaire ; le
+# congé de maladie qui finit la carrière est encore de l'activité (loi n° 84-16, article
+# 34), et le chômage non. `services_actifs` : pour la pension que sert
 # chaque régime, ceux dont les emplois classés comptent aux dix-sept ans. `age_minore` : par
 # classement, les `services` qui font sa durée — `du_corps` ; `super_actifs`, ceux de
 # l'emploi seul, puis, à la durée du plus long, de tous les emplois super-actifs ; `actifs`,
@@ -357,7 +359,7 @@ code:
   javascript: >-
     moteur/js/droit/ouvrir.js : derogationActive, derogationDuJour, derogations,
     ageDuClassement, agesMinores, acquisitionDeLAgeMinore, moisDeLaDerogation,
-    dureeDeLEmploiClasse ;
+    dureeDeLEmploiClasse ; moteur/js/droit/coordonner.js : dernierEmploiPublic ;
     moteur/js/droit/compter.js : reglesDesServicesClasses, debutDesServicesClasses,
     statutsActifs, servicesActifsRequis, conditionDUnEmploi ;
     moteur/js/droit/coordonner.js : servicesDeLaPension, statutsRoutesVers ;
@@ -391,6 +393,13 @@ historique:
   services sont réunis, et non à celle de l'âge seul (action 193). Le policier né en 1970 et
   entré à vingt-huit ans et demi n'a ses vingt-sept ans de services qu'en 2025 : 169
   trimestres, et non 168, et 30 510 € par an à cinquante-sept ans, et non 30 692 €.
+- >-
+  2026-12-31 — jusqu'en août 2023, le corps se quitte à la radiation des cadres (action 153) :
+  le congé de maladie qui finit la carrière y compte, et l'âge minoré est atteint le mois de
+  l'anniversaire, quand le moteur attendait le suivant. Né en janvier 1960, policier de
+  vingt-deux à cinquante ans puis salarié au salaire moyen, parti à soixante-deux ans : son
+  droit s'ouvre à cinquante ans et non à cinquante-sept, la durée requise est de 162
+  trimestres et non de 166, et il reçoit 30 320 € par an, et non 29 781 €.
 effet: >-
   L'agent d'un emploi classé qui quitte son corps, ou en change, avant la durée de l'âge minoré
   de ce corps ; l'égoutier ; l'ouvrier de l'État qui fut fonctionnaire.

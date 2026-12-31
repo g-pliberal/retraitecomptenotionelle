@@ -183,18 +183,23 @@ def test_les_services_actifs_d_un_autre_emploi_comptent_pour_les_quinze_ans(simu
     assert resultat.age_ouverture_opposable == pytest.approx(50.0)
 
 
+@pytest.mark.parametrize("dernier", [
+    "fonctionnaire_etat", "fonctionnaire_territorial_hospitalier", "ouvrier_etat"])
 @pytest.mark.parametrize(("naissance", "depart", "version", "trimestres"), [
     (1966, 52.0, None, None),
     (1975, 53.0, "loi_du_14_avril_2023", 16),
 ])
-def test_la_bonification_de_l_ancien_icna(simulateur, naissance, depart, version, trimestres):
+def test_la_bonification_de_l_ancien_icna(
+        simulateur, dernier, naissance, depart, version, trimestres):
     """Jusqu'au 31 août 2023, l'article 5 ne vise que « les ingénieurs » :
     l'ancien ICNA, sédentaire à sa radiation, n'a rien. Depuis, « les
     ingénieurs et anciens ingénieurs » : vingt ans d'ICNA, quatre ans de
-    bonification, seize trimestres."""
+    bonification, seize trimestres. La CNRACL et le régime des ouvriers de
+    l'État ne la reprennent aussi que depuis (décret n° 2003-1306, article 15,
+    I, 8° ; décret n° 2004-1056, article 12, I, 7°)."""
     carriere = Carriere.depuis_parcours(
         annee_naissance=naissance, sexe="H",
-        metiers=[Metier(ICNA, 25.0, 1.0), Metier("fonctionnaire_etat", 45.0, 1.0)],
+        metiers=[Metier(ICNA, 25.0, 1.0), Metier(dernier, 45.0, 1.0)],
         age_liquidation=depart, macro=simulateur.macro)
     durees = releve.construire(simulateur.scenario_actuel, carriere).durees
     if version is None:

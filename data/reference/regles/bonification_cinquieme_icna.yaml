@@ -14,7 +14,7 @@ face: droit
 etat: approchee
 lit:
 - les années servies dans le statut icna, jusqu'à la liquidation
-- la dernière année des services du code des pensions, servie ou non comme ICNA, jusqu'en
+- le dernier emploi public, celui d'ICNA ou un autre, à la radiation des cadres, jusqu'en
   août 2023
 - liquidation.date_effet
 ecrit:
@@ -25,8 +25,9 @@ dates_qui_decident:
 # Les paramètres que le moteur lit (`trimestresDesEmplois`, moteur/js/droit/compter.js)
 # sont ceux des bonifications des emplois classés. La condition est celle du militaire,
 # `duree_dans_l_emploi`, sans durée : l'article 5 n'en pose aucune ; `en_fonction`, tant
-# que la loi ne vise que « les ingénieurs », exige que la dernière année des services du
-# code des pensions soit servie comme ICNA.
+# que la loi ne vise que « les ingénieurs », exige que l'agent soit ICNA à sa radiation des
+# cadres, ses derniers congés compris : l'emploi public pris depuis, à l'État, dans une
+# collectivité, un hôpital ou un atelier de l'État, la lui ôte.
 versions:
 - id: avant_le_corps
   statut: lue
@@ -67,9 +68,6 @@ versions:
       nature: bonification
       statuts: [icna]
       regime: fonction_publique_etat
-      services_comptes: [fonctionnaire_etat, fonctionnaire_etat_actif,
-                         fonctionnaire_etat_super_actif, policier, icna, militaire,
-                         militaire_officier]
       fraction: 0.2
       plafond_trimestres: 20
       condition: duree_dans_l_emploi
@@ -104,9 +102,6 @@ versions:
       nature: bonification
       statuts: [icna]
       regime: fonction_publique_etat
-      services_comptes: [fonctionnaire_etat, fonctionnaire_etat_actif,
-                         fonctionnaire_etat_super_actif, policier, icna, militaire,
-                         militaire_officier]
       fraction: 0.2
       plafond_trimestres: 20
       condition: duree_dans_l_emploi
@@ -131,7 +126,7 @@ approximations:
     seules les années du statut icna comptent.
   effet: non mesuré ; ne joue que pour les carrières commencées avant 1990
 sources:
-  lu_le: 2026-12-03
+  lu_le: 2026-12-31
   prochaine_relecture: 2027-06-30
   lectures:
   - type: legifrance
@@ -145,15 +140,24 @@ sources:
       dossier du projet architecture/atc-icna/, versions-proposees.yaml, section
       corps_icna_a_la_saisie, et cas_chiffres.py, cas 5 (24 novembre 2026)
     date: 2026-11-24
+  - type: autre
+    reference: >-
+      Sénat, rapport n° 375 (2022-2023) sur le projet de loi de financement rectificative de
+      la sécurité sociale pour 2023, article 7, 6 : la bonification « serait ouverte aux agents
+      n'occupant plus les fonctions qui les y rendaient éligibles au moment de leur radiation
+      des cadres », dont « les anciens ingénieurs du contrôle et de la navigation aérienne »
+    url: https://www.senat.fr/rap/l22-375/l22-375_mono.html
+    date: 2023-02-28
 code:
   javascript: >-
     moteur/js/regimes.js : FichesDatees ; moteur/js/droit/compter.js : trimestresDesEmplois,
-    regleDesEmplois, trimestresDUnEmploi, conditionDUnEmploi ;
+    regleDesEmplois, trimestresDUnEmploi, conditionDUnEmploi, emploiALaRadiation ;
+    moteur/js/droit/coordonner.js : dernierEmploiPublic ;
     moteur/js/pension-militaire.js : reglePourLaPensionMilitaire ;
     moteur/js/droit/liquider.js : liquiderChaqueRegime
   parametres: >-
     contenu.parametres de chaque version : existe, nature, statuts, regime,
-    services_comptes, fraction, plafond_trimestres, condition, annees_dans_l_emploi,
+    fraction, plafond_trimestres, condition, annees_dans_l_emploi,
     en_fonction, age_de_reduction, age_de_suppression, au_dela_du_maximum,
     cumul_maximum_trimestres, fiabilite
   tests: [tests/test_icna.py, tests/test_services_au_mois.py]
@@ -174,6 +178,12 @@ historique:
   militaire reste à part (L. 77), n'ajoute plus son cinquième à celle-ci (action 193). Né en
   juillet 1960, militaire de décembre 1983 à avril 2002, contrôleur onze mois puis artisan :
   88 trimestres et 14 654,38 € par an, au lieu de 90 et 14 987,44 €.
+- >-
+  2026-12-31 — jusqu'en août 2023, l'ancien ICNA devenu agent territorial, hospitalier ou
+  ouvrier de l'État ne l'a plus : seul l'emploi repris à l'État la lui ôtait (action 153).
+  Né en janvier 1960, contrôleur de vingt-deux à cinquante ans puis agent territorial au
+  salaire moyen, parti à soixante-deux ans : 160 trimestres et 22 292 € par an, au lieu de
+  180 et 27 865 €.
 effet: >-
   L'ICNA : un cinquième de ses années de services dans le corps, vingt trimestres au plus,
   sans condition de durée ; dix-huit trimestres au cas 5 du dossier du projet, ICNA
