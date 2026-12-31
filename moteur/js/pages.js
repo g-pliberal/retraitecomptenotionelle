@@ -853,12 +853,12 @@ export function champsModelisation(saisie) {
     g.liste("table", "Table de conversion", TABLES, saisie.table,
       "", {}, g.GLOSSAIRE["table de conversion"]),
     g.liste("population", "Population de la table", POPULATIONS, saisie.population,
-      "", {}, "Par défaut, le diviseur suit la mortalité du vingtile de niveau "
-      + "de vie où votre salaire vous place, d'après les tables de l'INSEE : "
-      + "les 5 % les plus aisés vivent sept ans de plus à 65 ans que les 5 % "
-      + "les plus modestes chez les hommes, et une table commune le leur "
-      + "transférerait. « Population générale » revient à cette table "
-      + "commune ; les autres imposent une population."),
+      "", {}, "Par défaut, un système théorique divise le capital de tous par la "
+      + "même espérance de vie, comme en Suède ou en Italie. Les plus aisés y "
+      + "gagnent : chez les hommes, les 5 % les plus riches vivent à 65 ans sept "
+      + "ans de plus que les 5 % les plus modestes, d'après l'INSEE. La "
+      + "proposition, elle, donne à chacun l'espérance de vie de son niveau de "
+      + "vie. Un autre choix vaut pour tous les systèmes."),
     g.liste("rattachement", "Rattachement au niveau de vie", RATTACHEMENTS,
       saisie.rattachement,
       "", {}, "Ce qui vous place dans un vingtile : votre salaire rapporté au "
@@ -13625,7 +13625,7 @@ systèmes. Avant ${depenses.premiereAnneeVentilee}, que la DREES ne ventile
 pas, la part de cette année-là est reconduite.
 Les poids sont les effectifs réels de chaque génération, lus dans la pyramide
 des âges de l'INSEE. Dans chacune, chaque cas type survit, depuis son départ,
-au rythme du vingtile de niveau de vie où son diviseur le range, à nombre de
+au rythme du vingtile de niveau de vie où son salaire le range, à nombre de
 décès égal : la pyramide garde ses survivants, et seule change leur
 répartition entre fortes et faibles pensions. Le salarié reconnu inapte au
 travail et le salarié ex-invalide, comptés avec le salarié au SMIC dans le

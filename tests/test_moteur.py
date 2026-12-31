@@ -5,6 +5,7 @@ from __future__ import annotations
 import pytest
 
 from retraite_notionnelle.config import (
+    POPULATION_PAR_NIVEAU_DE_VIE,
     Parametres,
     RACINE_DONNEES,
     SourceCotisations,
@@ -356,10 +357,13 @@ def test_le_rattachement_par_la_pension_est_un_point_fixe():
     d'entre eux touchent moins de 1 500 € par mois, contre 59 % en comptant
     ceux qui vivent à l'étranger, dont la pension française est petite —
     c'est ce qui le faisait classer au sixième jusqu'au 23 septembre 2026."""
+    from dataclasses import replace
+
     from retraite_notionnelle.castypes import CAS_TYPES
 
-    par_salaire = Simulateur(Parametres())
-    par_pension = Simulateur(Parametres(rattachement_niveau_de_vie="pension"))
+    par_niveau = Parametres(population_conversion=POPULATION_PAR_NIVEAU_DE_VIE)
+    par_salaire = Simulateur(par_niveau)
+    par_pension = Simulateur(replace(par_niveau, rattachement_niveau_de_vie="pension"))
     cas = next(c for c in CAS_TYPES if c.code == "smic_carriere_complete")
     carriere = _carrieres(par_salaire, cas, [1975])[1975]
     resultat = par_pension.simuler(carriere).notionnel_retroactif_employeur
@@ -561,9 +565,10 @@ def test_le_capital_se_partage_entre_ceux_qui_ont_encaisse(nom, source, cumul):
     Avant la bascule, les régimes en répartition du routage — ou le taux
     commun, qui réunit leurs assiettes et n'appartient à aucun ; depuis, le
     seul régime unique. Un régime provisionné n'y est jamais : ce qu'il
-    encaisse ne rejoint pas le compte.
+    encaisse ne rejoint pas le compte. Le régime unique ne va qu'avec la couche
+    qui retire aussi les contributions d'équilibre, l'Agirc-Arrco disparue.
     """
-    simulateur = Simulateur(Parametres(source_cotisations=source))
+    simulateur = Simulateur(Parametres(source_cotisations=source, contributions_equilibre=False))
     metiers = [Metier(affiliation="salarie_prive_cadre", age_debut=22.0,
                       niveau_salaire=1.4)]
     if cumul:

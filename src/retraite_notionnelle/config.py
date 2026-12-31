@@ -342,10 +342,10 @@ class RevalorisationStock(str, Enum):
     REINDEXE = "reindexe"
 
 
-#: La valeur de ``population_conversion`` qui rattache chaque carrière au
-#: vingtile de niveau de vie où son salaire la place : le diviseur suit alors
-#: la mortalité de ce vingtile (tables de l'INSEE), et non celle de la
-#: population générale.
+#: La valeur de ``population_conversion`` (et des deux réglages qui la suivent)
+#: qui rattache chaque carrière au vingtile de niveau de vie où son salaire la
+#: place : le diviseur suit alors la mortalité de ce vingtile (tables de
+#: l'INSEE), et non celle de la population générale.
 POPULATION_PAR_NIVEAU_DE_VIE = "niveau_de_vie"
 
 #: Comment une carrière est rattachée à son vingtile de niveau de vie.
@@ -654,28 +654,34 @@ class Parametres:
     # --- Conversion en rente ------------------------------------------------
     table_conversion: TableConversion = TableConversion.UNISEXE
 
-    #: Population dont la mortalité entre dans le diviseur, à la place de
-    #: celle de la population générale. C'EST L'INTERRUPTEUR, et il n'y en a
-    #: qu'un :
+    #: Population dont la mortalité entre dans le diviseur des scénarios 2 à 5 :
     #:
-    #: - ``POPULATION_PAR_NIVEAU_DE_VIE`` (le défaut depuis le 21 septembre
-    #:   2026) : chaque carrière est rattachée au vingtile de niveau de vie où
-    #:   son salaire la place, et son diviseur suit la mortalité de ce
-    #:   vingtile, lue chez l'INSEE. Le stock est compris : les scénarios
-    #:   rétroactifs recalculent tout le monde ainsi.
-    #: - ``None`` : la table COMMUNE, la même pour tout le monde. C'est ce
-    #:   qu'il faut poser pour désactiver la mesure, et ce que les scripts de
-    #:   mesure posent pour la chiffrer.
+    #: - ``None`` (le défaut) : la table COMMUNE, la même pour tout le monde,
+    #:   celle des comptes notionnels qui existent.
+    #: - ``POPULATION_PAR_NIVEAU_DE_VIE`` : chaque carrière est rattachée au
+    #:   vingtile de niveau de vie où son salaire la place, et son diviseur suit
+    #:   la mortalité de ce vingtile, lue chez l'INSEE. C'était le défaut de tous
+    #:   les scénarios du 21 septembre au 31 décembre 2026.
     #: - une clé de ``esperances_vie_populations.csv`` ou un vingtile nommé
     #:   (``fonctionnaires_civils_etat``, ``niveau_de_vie_v01``…) : la même
     #:   population pour toutes les carrières, pour mesurer.
     #:
     #: Ce que la mesure vaut et ce qu'elle suppose est dans
     #: ``docs/methodologie.md`` §5 et ``docs/limites.md`` §5 (action 14).
-    population_conversion: str | None = POPULATION_PAR_NIVEAU_DE_VIE
+    population_conversion: str | None = None
 
-    #: Par quoi la carrière est rattachée à son vingtile, quand
-    #: ``population_conversion`` vaut ``POPULATION_PAR_NIVEAU_DE_VIE`` :
+    #: La même, pour la proposition, le scénario 6, dont une couche la change
+    #: (``diviseur_selon_le_niveau_de_vie``) : son diviseur suit le niveau de
+    #: vie. C'est une règle du parti, et non du compte notionnel.
+    population_conversion_liberal: str | None = POPULATION_PAR_NIVEAU_DE_VIE
+
+    #: Population dont la mortalité dit qui VIT ENCORE, dans la page Coût et le
+    #: cycle de vie : un fait, que la règle du diviseur ne change pas. Sous
+    #: ``None``, toute carrière vit comme la population générale.
+    population_survie: str | None = POPULATION_PAR_NIVEAU_DE_VIE
+
+    #: Par quoi une carrière est rattachée à son vingtile, là où l'un de ces
+    #: trois réglages vaut ``POPULATION_PAR_NIVEAU_DE_VIE`` :
     #: ``salaire`` — son salaire rapporté au salaire moyen, appliqué au niveau
     #: de vie moyen des vingtiles ; ``pension`` — le RANG de sa pension brute
     #: parmi les retraités, dans la distribution des pensions de la DREES,

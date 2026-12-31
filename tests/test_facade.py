@@ -26,8 +26,8 @@ from retraite_notionnelle import memoire, pont
 from retraite_notionnelle.calendrier import DateMois, date_d_effet
 from retraite_notionnelle.types_du_pont.carriere import LigneRelevee, Metier
 from retraite_notionnelle.types_du_pont.carriere import PensionDInvalidite
-from retraite_notionnelle.config import (RACINE_PROJET, ContributionEtat, Neutralisations,
-                                         Parametres)
+from retraite_notionnelle.config import (POPULATION_PAR_NIVEAU_DE_VIE, RACINE_PROJET,
+                                         ContributionEtat, Neutralisations, Parametres)
 from retraite_notionnelle.donnees.chargement import DonneeInsuffisante, Fiabilite
 from retraite_notionnelle.types_du_pont.droit import PensionRegime
 from retraite_notionnelle.types_du_pont.droit import EligibleAgricole
@@ -1198,16 +1198,16 @@ def test_le_constructeur_du_compte_rend_la_cotisation_d_une_annee(simulateur):
 
 
 def test_le_convertisseur_rend_la_population_d_une_carriere(simulateur):
-    """La population dont la mortalité sert au diviseur : sous le réglage par
-    défaut, le vingtile de niveau de vie où le salaire range la carrière ;
-    sous une population nommée, celle-là pour tous ; sous la table commune,
-    aucune (``population_conversion``)."""
+    """La population dont la mortalité sert au diviseur : par défaut, la table
+    commune, donc aucune ; par niveau de vie, le vingtile où le salaire range la
+    carrière ; sous une population nommée, celle-là pour tous
+    (``population_conversion``)."""
     carriere = simulateur.carriere_simple(**SALARIE)
-    assert simulateur.convertisseur.population_de(carriere).startswith("niveau_de_vie_v")
+    assert simulateur.convertisseur.population_de(carriere) is None
+    par_niveau = facade.Simulateur(Parametres(population_conversion=POPULATION_PAR_NIVEAU_DE_VIE))
+    assert par_niveau.convertisseur.population_de(carriere).startswith("niveau_de_vie_v")
     nommee = facade.Simulateur(Parametres(population_conversion="cnav_inaptitude"))
     assert nommee.convertisseur.population_de(carriere) == "cnav_inaptitude"
-    commune = facade.Simulateur(Parametres(population_conversion=None))
-    assert commune.convertisseur.population_de(carriere) is None
 
 
 def test_le_constructeur_du_compte_rend_le_taux_effectif_d_une_periode(simulateur):

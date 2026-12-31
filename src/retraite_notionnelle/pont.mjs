@@ -570,7 +570,7 @@ function grilleDuCout({
       trimestres_valides: actuel.trimestres_valides,
       pensions_par_regime: actuel.pensions_par_regime
         .map((pension) => [pension.regime, pension.montant]),
-      population: simulateur.convertisseur.populationPourPension(
+      population: simulateur.rangementSurvie.populationPourPension(
         actuel.pension_annuelle, carriere.anneeLiquidation, carriere),
       propositions: Object.fromEntries(Object.entries(propositions).map(([nom, lue]) => {
         const autre = carriereDesDonnees(lue);

@@ -42,8 +42,9 @@ versions:
     `taux_anticipe_conversion`, nul par défaut : il vaut alors l'espérance de
     vie restante ; positif, il sert ce rendement d'avance, que la pension
     servie rend chaque année (`indexation_du_compte`). La table est de
-    génération, unisexe par défaut
-    (`table_conversion`) ; ses années projetées suivent l'une des trois
+    génération, unisexe par défaut (`table_conversion`), et la même pour tous
+    (`population_conversion`), sauf dans la proposition, dont le diviseur suit
+    le niveau de vie ; ses années projetées suivent l'une des trois
     hypothèses d'espérance de vie de l'INSEE, la centrale par défaut
     (`hypothese_esperance_vie`). Le compte n'a ni décote ni surcote : c'est le
     diviseur, avec les années non cotisées, qui fait peser l'âge du départ. Il
@@ -80,5 +81,5 @@ sources:
 code:
   javascript:
     moteur/js/conversion.js: [Convertisseur, resoudre, coefficient, diviseurDeCourbe]
-  parametres: [taux_anticipe_conversion, table_conversion, hypothese_esperance_vie]
+  parametres: [taux_anticipe_conversion, table_conversion, population_conversion, hypothese_esperance_vie]
   tests: [tests/test_moteur.py, tests/test_diviseur_exemples_officiels.py]

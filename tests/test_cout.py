@@ -1324,15 +1324,15 @@ def test_chaque_cohorte_survit_au_rythme_de_sa_population(population):
         2020, lambda c, d: communes[c].propre.rente_pilier[1], poids), rel=1e-12)
 
 
-def test_la_survie_d_un_cas_type_est_celle_du_vingtile_de_son_diviseur():
-    """La population qui fait vivre un cas type dans le coût est celle que son
-    diviseur lui rattache par défaut : le vingtile de niveau de vie où son
-    salaire le range, le quatrième pour le SMIC et le dix-neuvième pour le
-    cadre (docs/methodologie.md, § 5). Sa survie se rapporte, cohorte par
-    cohorte et depuis sa liquidation, à celle de la population générale,
-    unisexe et par génération comme la pyramide qu'elle corrige : l'INSEE
-    fait mourir le premier plus tôt, le second plus tard. Sous la table
-    commune (``population_conversion=None``), la population générale. Chaque
+def test_la_survie_d_un_cas_type_est_celle_du_vingtile_de_son_salaire():
+    """La population qui fait vivre un cas type dans le coût est le vingtile de
+    niveau de vie où son salaire le range, le quatrième pour le SMIC et le
+    dix-neuvième pour le cadre (docs/methodologie.md, § 5), quel que soit le
+    diviseur : les scénarios 2 à 5 divisent par la table de tous. Sa survie se
+    rapporte, cohorte par cohorte et depuis sa liquidation, à celle de la
+    population générale, unisexe et par génération comme la pyramide qu'elle
+    corrige : l'INSEE fait mourir le premier plus tôt, le second plus tard.
+    Sous ``population_survie=None``, la population générale. Chaque
     cohorte part l'année et à l'âge que le droit de sa génération lui donne
     (action 138, étape 3) : entré à 23 ans, le cadre de 1960 part à 64 ans et
     9 mois, en 2024, celui de 1961, à 168 trimestres au lieu de 167, à 65
@@ -1363,7 +1363,7 @@ def test_la_survie_d_un_cas_type_est_celle_du_vingtile_de_son_diviseur():
     assert (smic.survie(0, smic.annee_liquidation + 25) < 1.0
             < cadre.survie(0, cadre.annee_liquidation + 25))
 
-    commune = Simulateur(replace(Parametres(), population_conversion=None))
+    commune = Simulateur(replace(Parametres(), population_survie=None))
     sans, _ = _pensionnes(commune, (par_code["cadre"],), "droit")
     assert sans and all(p.survies == () for p in sans)
 
@@ -1375,9 +1375,9 @@ def test_l_inapte_vit_au_rythme_des_inaptes_de_la_cnav():
     action 138, étape 7) : sa survie, cohorte par cohorte et depuis sa
     liquidation, est celle de la population ``cnav_inaptitude`` rapportée à
     la population générale, unisexe et par génération. Il meurt plus vite que
-    le salarié au SMIC, le plus modeste de la grille ; son diviseur, lui,
-    garde le vingtile de son salaire. Sous la table commune
-    (``population_conversion=None``), la pyramide seule, comme tous."""
+    le salarié au SMIC, le plus modeste de la grille ; aucun diviseur n'en
+    sait rien. Sous ``population_survie=None``, la pyramide seule, comme
+    tous."""
     from retraite_notionnelle.cout import _pensionnes
 
     simulateur = Simulateur(Parametres())
@@ -1399,8 +1399,8 @@ def test_l_inapte_vit_au_rythme_des_inaptes_de_la_cnav():
     assert (inapte.survie(0, inapte.annee_liquidation + 25)
             < smic_1960.survie(0, smic_1960.annee_liquidation + 25) < 1.0)
     assert simulateur.convertisseur.population_de(
-        _construite(simulateur, INAPTE_CNAV, 1960)).startswith("niveau_de_vie_v")
-    commune = Simulateur(Parametres(population_conversion=None))
+        _construite(simulateur, INAPTE_CNAV, 1960)) is None
+    commune = Simulateur(Parametres(population_survie=None))
     pensionnes, _ = _pensionnes(commune, (INAPTE_CNAV,), "droit")
     assert pensionnes and not any(p.survies for p in pensionnes)
 
@@ -1414,9 +1414,9 @@ def test_l_ex_invalide_vit_au_rythme_des_ex_invalides_de_la_cnav():
     cohorte et depuis sa liquidation, est celle de la population
     ``cnav_ex_invalide`` rapportée à la population générale, unisexe et par
     génération. Parti la même année que l'inapte, au même âge, il meurt plus
-    vite que lui, et l'inapte que le salarié au SMIC ; son diviseur, lui,
-    garde le vingtile de son salaire. Sous la table commune
-    (``population_conversion=None``), la pyramide seule, comme tous."""
+    vite que lui, et l'inapte que le salarié au SMIC ; aucun diviseur n'en
+    sait rien. Sous ``population_survie=None``, la pyramide seule, comme
+    tous."""
     from retraite_notionnelle.cout import _pensionnes
 
     simulateur = Simulateur(Parametres())
@@ -1439,8 +1439,8 @@ def test_l_ex_invalide_vit_au_rythme_des_ex_invalides_de_la_cnav():
     assert (ex_invalide.survie(0, 2047) < inapte.survie(0, 2047)
             < smic_1960.survie(0, smic_1960.annee_liquidation + 25) < 1.0)
     assert simulateur.convertisseur.population_de(
-        _construite(simulateur, EX_INVALIDE_CNAV, 1960)).startswith("niveau_de_vie_v")
-    commune = Simulateur(Parametres(population_conversion=None))
+        _construite(simulateur, EX_INVALIDE_CNAV, 1960)) is None
+    commune = Simulateur(Parametres(population_survie=None))
     pensionnes, _ = _pensionnes(commune, (EX_INVALIDE_CNAV,), "droit")
     assert pensionnes and not any(p.survies for p in pensionnes)
 

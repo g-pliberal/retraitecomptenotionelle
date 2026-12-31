@@ -23,6 +23,12 @@
  *   au-dessus (1,08 et 1,62) ; la CET, 0,35 % (0,14 et 0,21) du salaire entier
  *   de qui passe le plafond, 47 100 € en 2025. Avant elles, l'AGFF : 2 % sous
  *   le plafond (0,80 et 1,20) ;
+ * - LE DIVISEUR est le même pour toute une génération : c'est ce que font la
+ *   Suède et l'Italie. Les années qu'il compte à soixante-quatre ans — 23,43,
+ *   24,91 et 27,03 pour qui est né en 1960, 1975 et 2000 — sont refaites hors du
+ *   moteur, sur les seuls quotients de mortalité de l'INSEE, les deux sexes
+ *   réunis (note 199). Le donner selon le niveau de vie est une règle de la
+ *   proposition, qui ne vaut que pour elle ;
  * - soixante-quatre ans, l'âge légal du droit en vigueur pour les assurés nés à
  *   compter de 1969 (L. 161-17-2 du code de la sécurité sociale), et
  *   soixante-cinq, celui de la proposition, qui ne vaut que pour elle ;
@@ -299,6 +305,28 @@ test("le compte d'un scénario pur porte aussi ce que l'Agirc-Arrco prélève sa
   const agent = comparer("fonctionnaire_territorial_hospitalier", 1.0);
   proche(verse(agent, entier, 2025), verse(agent, PROPOSITION, 2025), "l'agent territorial");
   proche(verse(modeste, PROPOSITION, 2030), 0.18 * revenu(modeste, 2030), "la proposition, 2030");
+});
+
+test("un scénario pur divise par la table de tous ; la proposition, par celle du niveau de vie", () => {
+  for (const [naissance, annees] of [[1960, 23.43], [1975, 24.91], [2000, 27.03]]) {
+    const [smic, moyen, cadre] = [["salarie_prive_non_cadre", 0.5], ["salarie_prive_non_cadre", 1.0],
+      ["salarie_prive_cadre", 2.0]].map(([affiliation, niveau_salaire]) => simulateur.simuler(
+      simulateur.carriereSimple({
+        sexe: "H", annee_naissance: naissance, affiliation, niveau_salaire,
+        age_debut: 21, age_liquidation: 64,
+      })));
+    const retroactifs = naissance + 64 < BASCULE ? RETROACTIFS : [...RETROACTIFS, ...PROSPECTIFS];
+    for (const scenario of retroactifs) {
+      for (const comparaison of [smic, moyen, cadre]) {
+        const { diviseur } = comparaison[scenario].conversion;
+        assert.ok(Math.abs(diviseur - annees) < 0.01, `${naissance} ${scenario} : ${diviseur}`);
+      }
+    }
+    // Le cadre vit plus longtemps que le salarié au Smic : la proposition en tient compte.
+    const [modeste, median, aise] = [smic, moyen, cadre].map(
+      (comparaison) => comparaison[PROPOSITION].conversion.diviseur);
+    assert.ok(modeste < median && median < aise, `${naissance} : ${modeste}, ${median}, ${aise}`);
+  }
 });
 
 test("l'âge légal de la proposition ne déplace aucun scénario pur", () => {

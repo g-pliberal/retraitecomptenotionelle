@@ -5502,9 +5502,9 @@ def test_la_page_cout_dit_au_rythme_de_qui_chaque_cas_type_survit():
     """Les poids de la page Coût, depuis la mortalité différentielle des cas
     types (action 138, étape 7) : les effectifs de chaque génération restent
     ceux de la pyramide de l'INSEE, et chaque cas type y survit, depuis son
-    départ, au rythme du vingtile de niveau de vie où son diviseur le range, à
-    nombre de décès égal (``cout._survies_alignees``) — ce que fait la
-    référence, la seule que la page montre, dont le diviseur suit ce vingtile.
+    départ, au rythme du vingtile de niveau de vie où son salaire le range, à
+    nombre de décès égal (``cout._survies_alignees``), quel que soit le diviseur
+    d'un scénario.
     Chaque variante de la grille du coût qui vit à part (``CasType.mortalite``)
     s'y nomme, avec le cas type dont la table des poids la compte
     (``cas_type_affiche``), sans ligne à elle, et la population qu'elle suit :
@@ -5519,10 +5519,10 @@ def test_la_page_cout_dit_au_rythme_de_qui_chaque_cas_type_survit():
                         corps, re.S)
     assert section, "la page Coût n'a pas les quatre systèmes comparés"
     texte = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", section.group(0))))
-    assert Parametres().population_conversion == POPULATION_PAR_NIVEAU_DE_VIE
+    assert Parametres().population_survie == POPULATION_PAR_NIVEAU_DE_VIE
     assert ("Les poids sont les effectifs réels de chaque génération, lus dans la "
             "pyramide des âges de l'INSEE. Dans chacune, chaque cas type survit, depuis "
-            "son départ, au rythme du vingtile de niveau de vie où son diviseur le "
+            "son départ, au rythme du vingtile de niveau de vie où son salaire le "
             "range, à nombre de décès égal : la pyramide garde ses survivants, et seule "
             "change leur répartition entre fortes et faibles pensions.") in texte
     # Ce que la page en dit, variante par variante : une variante de plus qui

@@ -1,0 +1,14 @@
+# Le diviseur de la proposition : l'espérance de vie de chacun, selon son niveau de
+# vie. Un scénario théorique ne l'empile pas : il divise par la table de tous.
+schema_version: 1
+id: diviseur_selon_le_niveau_de_vie
+nom: Un diviseur selon le niveau de vie
+operations:
+- operation: changer_un_parametre
+  vise: coefficient_de_conversion
+  parametre: population_conversion
+  valeur: {parametre: population_conversion_liberal}
+  motif: >-
+    une table commune ferait payer par les plus modestes, qui vivent moins
+    longtemps, une part de la retraite des plus aisés ; aucun compte notionnel en
+    vigueur ne le corrige, c'est une règle de la proposition

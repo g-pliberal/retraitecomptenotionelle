@@ -2963,23 +2963,22 @@ def _survies(simulateur: SimulateurDeDonnees, population: str | None, generation
     """La survie des cinq cohortes d'un couple, rapportée à celle de la
     population générale, année par année depuis leur liquidation
     (:attr:`Pensionne.survies`, action 138, étape 7), chacune à l'âge et
-    l'année où elle part (``departs``). ``population`` est celle que le
-    diviseur rattache à sa carrière, telle que la simulation la rend, ou
-    ``None`` sous la table commune. ``propre`` nomme la population d'un
-    cas type qui ne vit pas comme celle de son diviseur
+    l'année où elle part (``departs``). ``population`` est celle où la
+    simulation fait vivre la carrière (``population_survie``), ou ``None``
+    quand toutes vivent comme la population générale. ``propre`` nomme la
+    population d'un cas type qui ne vit pas comme celle de son salaire
     (:attr:`~retraite_notionnelle.castypes.CasType.mortalite`) : l'inapte et
     l'ex-invalide, qui vivent comme les inaptes et les ex-invalides de la
-    Cnav, et non comme le vingtile de leur salaire ; sous la table commune,
-    ils vivent comme la pyramide, eux aussi.
+    Cnav ; sous ``None``, ils vivent comme la pyramide, eux aussi.
 
     LES CAS TYPES NE VIVENT PLUS TOUS COMME LA POPULATION GÉNÉRALE. Jusqu'au
     17 octobre 2026, la pyramide de l'INSEE comptait les survivants de chaque
-    cohorte, et le cadre vivait comme le salarié au SMIC, quand son diviseur
-    le savait vivre plus longtemps. La population est celle du diviseur, le
-    même interrupteur (``population_conversion``) : le vingtile de niveau de
-    vie où la carrière se range, par son salaire ou par la pension que le droit
-    en vigueur lui sert (:meth:`Convertisseur.population_pour_pension`) ;
-    aucune, sous la table commune, et la cohorte vit alors comme la pyramide.
+    cohorte, et le cadre vivait comme le salarié au SMIC. La population est le
+    vingtile de niveau de vie où la carrière se range, par son salaire ou par la
+    pension que le droit en vigueur lui sert
+    (:meth:`Convertisseur.population_pour_pension`). C'est un fait, et non une
+    règle : un diviseur commun sert à chacun la même part de son capital, et les
+    plus aisés, qui vivent plus longtemps, la touchent plus longtemps.
     Les deux courbes sont unisexes, par génération, comme la pyramide qu'elles
     corrigent : un cas type pèse les retraités de sa caisse, des deux sexes.
     Elles disent qui survit, et non combien : les masses les alignent sur la

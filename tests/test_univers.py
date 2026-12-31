@@ -20,6 +20,7 @@ import pytest
 import yaml
 
 from retraite_notionnelle.config import (
+    POPULATION_PAR_NIVEAU_DE_VIE,
     RACINE_DONNEES,
     Parametres,
     PartCotisation,
@@ -92,17 +93,20 @@ def test_les_six_scenarios_sont_six_univers(tous):
 def test_les_couches_se_composent_comme_les_scenarios(tous):
     """Le scénario 4 est le 2 plus la part patronale, le 5 est le 3 plus la
     même part ; le 6 est le 4 jusqu'à la bascule, puis ses propres règles
-    (§ 4.8), dont le régime unique est la première : aucun scénario théorique
-    ne l'emprunte. Le prospectif est le rétroactif posé sur la transition, et
-    la couche du seul calcul est juste sous elle."""
+    (§ 4.8), dont le régime unique et le diviseur selon le niveau de vie sont
+    les premières : aucun scénario théorique ne les emprunte. Le prospectif est
+    le rétroactif posé sur la transition, et la couche du seul calcul est juste
+    sous elle."""
     assert tous["notionnel_retroactif_employeur"].couches == (
         *tous["notionnel_retroactif"].couches, "part_patronale")
     assert tous["notionnel_prospectif_employeur"].couches == (
         *tous["notionnel_prospectif"].couches, "part_patronale")
-    assert tous["notionnel_liberal"].couches[:4] == (
-        *tous["notionnel_retroactif_employeur"].couches, "regime_unique")
-    assert [cle for cle, u in tous.items() if "regime_unique" in u.couches] == [
-        "notionnel_liberal"]
+    propres = ("regime_unique", "diviseur_selon_le_niveau_de_vie")
+    assert tous["notionnel_liberal"].couches[:5] == (
+        *tous["notionnel_retroactif_employeur"].couches, *propres)
+    for couche in propres:
+        assert [cle for cle, u in tous.items() if couche in u.couches] == [
+            "notionnel_liberal"], couche
     assert tous["notionnel_prospectif"].couches == (
         "droit_reel", "contributif_seul", "valorisation_des_droits_acquis",
         *tous["notionnel_retroactif"].couches[1:])
@@ -122,6 +126,7 @@ def test_chaque_univers_se_calcule_comme_sa_pile_le_dit(calculs):
         "notionnel_liberal": (False, (
             ("contributions_equilibre", False),
             ("part_cotisation", PartCotisation.TOTALE),
+            ("population_conversion", POPULATION_PAR_NIVEAU_DE_VIE),
             ("source_cotisations", SourceCotisations.TAUX_HISTORIQUES_PUIS_UNIFORME),
             ("taux_cotisation_uniforme", Parametres().taux_cotisation_liberal),
         ), True, frozenset()),

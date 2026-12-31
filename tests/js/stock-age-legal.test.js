@@ -64,11 +64,13 @@ function simuler(regle, options) {
   return sous(regle).simuler(carriere(sous(regle), options));
 }
 
-/** Le diviseur de l'âge de référence, à la date où la carrière liquide. */
-function diviseurDeReference(simulateur, liquidee) {
-  return simulateur.convertisseur.coefficient(
+/** Le diviseur de l'âge de référence, à la date où la carrière liquide : celui de
+ *  la table commune, ou, pour la proposition, de son niveau de vie. */
+function diviseurDeReference(simulateur, liquidee, scenario) {
+  const convertisseur = simulateur.convertisseurDe(simulateur.calculs[scenario]);
+  return convertisseur.coefficient(
     AGE_DE_REFERENCE, liquidee.anneeLiquidation, null, liquidee.moisLiquidation,
-    simulateur.convertisseur.populationDe(liquidee)).diviseur;
+    convertisseur.populationDe(liquidee)).diviseur;
 }
 
 test("le défaut ne convertit rien : la règle du stock est facultative", () => {
@@ -86,23 +88,24 @@ test("droit_commun : parti à l'âge légal de sa génération avant la bascule,
   const simulateur = sous("droit_commun");
   const liquidee = carriere(simulateur, options);
   const converti = simulateur.simuler(liquidee);
-  const diviseur = diviseurDeReference(simulateur, liquidee);
+  const diviseur = (scenario) => diviseurDeReference(simulateur, liquidee, scenario);
   for (const scenario of RETROACTIFS) {
     const lu = converti[scenario];
     assert.equal(lu.capital_notionnel, droit[scenario].capital_notionnel, scenario);
     assert.equal(droit[scenario].conversion.age_liquidation, 60, scenario);
     assert.equal(lu.conversion.age_liquidation, AGE_DE_REFERENCE, scenario);
-    assert.equal(lu.conversion.diviseur, diviseur, scenario);
+    assert.equal(lu.conversion.diviseur, diviseur(scenario), scenario);
     assert.ok(lu.pension_annuelle > droit[scenario].pension_annuelle, scenario);
   }
   for (const scenario of ["notionnel_retroactif", "notionnel_retroactif_employeur"]) {
     assert.equal(converti[scenario].pension_annuelle,
-      converti[scenario].capital_notionnel / diviseur, scenario);
+      converti[scenario].capital_notionnel / diviseur(scenario), scenario);
   }
   // La proposition divise le même compte, et sa garantie ne s'y ajoute pas ici.
   const liberal = converti.notionnel_liberal;
   assert.equal(liberal.garantie_vieillesse.servie_a_la_liquidation, false);
-  assert.equal(liberal.pension_annuelle, liberal.capital_notionnel / diviseur);
+  assert.equal(liberal.pension_annuelle,
+    liberal.capital_notionnel / diviseur("notionnel_liberal"));
   // Le système actuel, et les prospectifs, qui lui gardent sa pension, ne bougent pas.
   for (const scenario of ["actuel", ...PROSPECTIFS]) {
     assert.equal(converti[scenario].pension_annuelle, droit[scenario].pension_annuelle, scenario);
@@ -119,7 +122,6 @@ test("droit_commun : parti avant l'âge légal de sa génération, il garde le d
   const simulateur = sous("tout_droit");
   const liquidee = carriere(simulateur, options);
   const tout = simulateur.simuler(liquidee);
-  const diviseur = diviseurDeReference(simulateur, liquidee);
   for (const scenario of RETROACTIFS) {
     assert.equal(commun[scenario].pension_annuelle, droit[scenario].pension_annuelle, scenario);
     assert.equal(commun[scenario].conversion.age_liquidation, 52, scenario);
@@ -127,7 +129,8 @@ test("droit_commun : parti avant l'âge légal de sa génération, il garde le d
     assert.ok(tout[scenario].pension_annuelle > droit[scenario].pension_annuelle, scenario);
   }
   for (const scenario of ["notionnel_retroactif", "notionnel_retroactif_employeur"]) {
-    assert.equal(tout[scenario].pension_annuelle, tout[scenario].capital_notionnel / diviseur, scenario);
+    assert.equal(tout[scenario].pension_annuelle, tout[scenario].capital_notionnel
+      / diviseurDeReference(simulateur, liquidee, scenario), scenario);
   }
 });
 

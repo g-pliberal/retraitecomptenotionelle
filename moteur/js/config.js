@@ -291,13 +291,21 @@ export const PARAMETRES_DEFAUT = Object.freeze({
 
   // --- Conversion en rente --------------------------------------------------
   table_conversion: TableConversion.UNISEXE,
-  //: Population dont la mortalité entre dans le diviseur. C'EST L'INTERRUPTEUR :
-  //: `POPULATION_PAR_NIVEAU_DE_VIE` (le défaut) rattache chaque carrière au
-  //: vingtile de niveau de vie où son salaire la place ; `null` est la table
-  //: commune, la même pour tout le monde, et désactive la mesure ; une clé de
-  //: `paquet.populations` vaut pour toutes les carrières, pour mesurer.
-  population_conversion: "niveau_de_vie",
-  //: Par quoi la carrière est rattachée à son vingtile : `salaire` (son
+  //: Population dont la mortalité entre dans le diviseur des scénarios 2 à 5.
+  //: `null` (le défaut) est la table commune, la même pour tout le monde, celle
+  //: des comptes notionnels qui existent ; `POPULATION_PAR_NIVEAU_DE_VIE`
+  //: rattache chaque carrière au vingtile de niveau de vie où son salaire la
+  //: place ; une clé de `paquet.populations` vaut pour toutes les carrières,
+  //: pour mesurer.
+  population_conversion: null,
+  //: La même, pour la proposition : son diviseur suit le niveau de vie, une
+  //: règle qui ne vaut que pour elle.
+  population_conversion_liberal: "niveau_de_vie",
+  //: Population dont la mortalité dit qui VIT ENCORE, à la page Coût et dans le
+  //: cycle de vie. C'est un fait, que le diviseur ne change pas : `null` ferait
+  //: vivre toutes les carrières comme la population générale.
+  population_survie: "niveau_de_vie",
+  //: Par quoi une carrière est rattachée à son vingtile : `salaire` (son
   //: salaire rapporté au salaire moyen) ou `pension` (sa pension nette,
   //: ramenée aux euros de l'année des vingtiles, résolue par point fixe).
   rattachement_niveau_de_vie: RATTACHEMENT_SALAIRE,

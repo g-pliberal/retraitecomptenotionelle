@@ -91,21 +91,24 @@ export const AGES_REFERENCE = [
 
 export const TABLES = [["unisexe", "Unisexe (défaut)"], ["par_sexe", "Par sexe"]];
 
-/**
- * La population dont la mortalité entre dans le diviseur. « niveau_de_vie », le
- * défaut, rattache la carrière au vingtile de niveau de vie où son salaire la
- * place ; « commune » est la table de population générale, la même pour tout le
- * monde, et désactive la mesure ; les autres clés imposent une population.
- */
 /** Par quoi la carrière est rattachée à son vingtile de niveau de vie. */
 export const RATTACHEMENTS = [
   ["salaire", "Par le salaire (défaut)"],
   ["pension", "Par la pension"],
 ];
 
+/**
+ * La population dont la mortalité entre dans le diviseur. « selon_le_systeme »,
+ * le défaut, laisse à chaque système sa règle : la table de la population
+ * générale, la même pour tout le monde, et celle du niveau de vie dans la
+ * proposition. Les autres valent pour tous : « niveau_de_vie » rattache la
+ * carrière au vingtile où son salaire la place, « commune » prend la table
+ * générale, une autre clé impose une population.
+ */
 export const POPULATIONS = [
-  ["niveau_de_vie", "Par niveau de vie (défaut)"],
-  ["commune", "Population générale, la même pour tous"],
+  ["selon_le_systeme", "La même pour tous, sauf dans la proposition (défaut)"],
+  ["commune", "Population générale, dans tous les systèmes"],
+  ["niveau_de_vie", "Par niveau de vie, dans tous les systèmes"],
   ["fonctionnaires_civils_etat", "Fonctionnaires civils de l'État"],
   ["niveau_de_vie_v01", "Les 5 % les plus modestes (INSEE)"],
   ["niveau_de_vie_v10", "Niveau de vie médian (INSEE)"],
@@ -975,7 +978,7 @@ export const DEFAUTS = Object.freeze({
   lissage: 1,
   age_reference: "fixe_apres_bascule",
   table: "unisexe",
-  population: "niveau_de_vie",
+  population: "selon_le_systeme",
   rattachement: "salaire",
   conversion_acquis: "reference",
   part_cotisation: "salariale",
@@ -1910,13 +1913,23 @@ export class Saisie {
     );
   }
 
+  /** La population du diviseur, des scénarios 2 à 5 puis de la proposition. */
+  populationsDuDiviseur(base) {
+    if (this.population === "selon_le_systeme") {
+      return { population_conversion: base.population_conversion,
+        population_conversion_liberal: base.population_conversion_liberal };
+    }
+    const population = this.population === "commune" ? null : this.population;
+    return { population_conversion: population, population_conversion_liberal: population };
+  }
+
   parametres(base) {
     const regle = avec(base, {
       mode_indexation: ModeIndexation[cleEnum(ModeIndexation, this.indexation)],
       lissage_indexation: this.lissage,
       mode_age_reference: ModeAgeReference[cleEnum(ModeAgeReference, this.age_reference)],
       table_conversion: TableConversion[cleEnum(TableConversion, this.table)],
-      population_conversion: this.population === "commune" ? null : this.population,
+      ...this.populationsDuDiviseur(base),
       rattachement_niveau_de_vie: this.rattachement,
       age_conversion_droits_acquis:
         AgeConversionDroitsAcquis[cleEnum(AgeConversionDroitsAcquis, this.conversion_acquis)],

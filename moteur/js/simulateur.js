@@ -632,6 +632,13 @@ export class Simulateur {
     this.convertisseur = new Convertisseur(
       this.mortalite, parametres, this.macro, this.distribution,
     );
+    // Qui vit encore est un fait, le diviseur est une règle : la population où
+    // la page Coût et le cycle de vie font vivre une carrière ne dépend pas de
+    // celle que son diviseur lit.
+    this.rangementSurvie = new Convertisseur(
+      this.mortalite, { ...parametres, population_conversion: parametres.population_survie },
+      this.macro, this.distribution,
+    );
     this.ageReference = new AgeReference(paquet, parametres, this.mortalite);
     this.constructeur = new ConstructeurCompte(
       this.macro, this.catalogue, this.affiliations, this.indexation, parametres,
@@ -658,6 +665,7 @@ export class Simulateur {
       this.courbeTauxPilier, this.mortalite,
       new Convertisseur(this.mortalite, {
         ...parametres,
+        population_conversion: parametres.population_conversion_liberal,
         taux_anticipe_conversion: parametres.taux_technique_rente_capitalisation,
       }, this.macro, this.distribution),
       parametres,
@@ -674,6 +682,7 @@ export class Simulateur {
     this.calculs = Object.fromEntries(paquet.univers.filter((u) => u.calcul !== null)
       .map((u) => [u.id, calculNotionnel(u.calcul, parametres)]));
     this._constructeurs = new Map();
+    this._convertisseurs = new Map();
     this._scenarios = new Map();
     this.scenarioNotionnel = this.scenarioDe(this.calculs.notionnel_retroactif);
     // Scénarios 4 et 5 : un seul compte pour les deux, que la couche
@@ -726,6 +735,25 @@ export class Simulateur {
   }
 
   /**
+   * Le convertisseur d'un univers : celui du simulateur, sauf quand une couche
+   * change la population dont la mortalité fait le diviseur.
+   */
+  convertisseurDe(calcul) {
+    const { population_conversion } = calcul.modifications;
+    if (population_conversion === undefined
+        || population_conversion === this.parametres.population_conversion) {
+      return this.convertisseur;
+    }
+    if (!this._convertisseurs.has(population_conversion)) {
+      this._convertisseurs.set(population_conversion, new Convertisseur(
+        this.mortalite, { ...this.parametres, population_conversion },
+        this.macro, this.distribution,
+      ));
+    }
+    return this._convertisseurs.get(population_conversion);
+  }
+
+  /**
    * Le scénario notionnel d'un univers. Le pilier capitalisé n'est construit
    * que pour l'univers qui l'ajoute : les autres ne le reçoivent pas, et ne
    * peuvent donc pas le servir par inadvertance.
@@ -735,7 +763,7 @@ export class Simulateur {
       calcul.capitalisation]);
     if (!this._scenarios.has(cle)) {
       this._scenarios.set(cle, new ScenarioNotionnel(
-        this.constructeurDe(calcul), this.convertisseur, this.ageReference,
+        this.constructeurDe(calcul), this.convertisseurDe(calcul), this.ageReference,
         this.scenarioActuel, this.parametres,
         calcul.capitalisation ? this.constructeurCapitalisation : null,
       ));

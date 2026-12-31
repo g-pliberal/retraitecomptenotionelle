@@ -52,9 +52,13 @@ FICHES_DU_MOTEUR: dict[str, object] = {
 #: Le compte, sans lequel le moteur ne calcule aucun univers de la proposition.
 COMPTE = "compte_notionnel"
 TRANSITION = "valorisation_des_droits_acquis"
-#: Les paramètres du compte qu'une couche sait changer : ce qui l'alimente.
-PARAMETRES_DU_COMPTE = ("part_cotisation", "source_cotisations", "taux_cotisation_uniforme",
-                        "contributions_equilibre")
+#: Les paramètres qu'une couche sait changer, fiche par fiche : ce qui alimente
+#: le compte, et la population dont la mortalité fait son diviseur.
+PARAMETRES_DES_FICHES = {
+    COMPTE: ("part_cotisation", "source_cotisations", "taux_cotisation_uniforme",
+             "contributions_equilibre"),
+    "coefficient_de_conversion": ("population_conversion",),
+}
 #: Ce qu'une couche d'un seul calcul sait neutraliser, et la neutralisation du
 #: contexte de la liquidation qui l'applique (liste ``neutralisations``).
 NEUTRALISATIONS_DU_CALCUL: dict[tuple[str, str], str] = {
@@ -76,7 +80,7 @@ class CalculNotionnel:
     #: Une transition : le droit réel jusqu'à la bascule, les droits acquis
     #: valorisés, puis le compte ; sinon, le compte depuis l'origine.
     prospectif: bool
-    #: Les paramètres du compte que les couches changent, résolus, par nom.
+    #: Les paramètres que les couches changent, résolus, par nom.
     modifications: tuple[tuple[str, object], ...]
     #: Un régime unique remplace tous les régimes à la bascule ; sinon, chacun
     #: garde ses taux et son assiette.
@@ -139,7 +143,7 @@ def calcul_notionnel(univers: Univers, parametres: Parametres | None) -> CalculN
     types = typing.get_type_hints(Parametres)
     modifications = {}
     for fiche, parametre, valeur in univers.changements:
-        if fiche != COMPTE or parametre not in PARAMETRES_DU_COMPTE:
+        if parametre not in PARAMETRES_DES_FICHES.get(fiche, ()):
             raise ValueError(f"univers {nom} : le moteur ne sait pas changer "
                              f"{fiche}.{parametre}")
         if parametres is None:

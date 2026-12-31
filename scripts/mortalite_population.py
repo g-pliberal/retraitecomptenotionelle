@@ -159,7 +159,9 @@ _SIMULATEURS: dict[str | None, SimulateurDeDonnees] = {}
 def _simulateur(population: str | None) -> SimulateurDeDonnees:
     """Un simulateur par population, gardé : ses données se chargent une fois."""
     if population not in _SIMULATEURS:
-        _SIMULATEURS[population] = SimulateurDeDonnees(Parametres(population_conversion=population))
+        _SIMULATEURS[population] = SimulateurDeDonnees(Parametres(
+            population_conversion=population, population_conversion_liberal=population,
+            population_survie=population))
     return _SIMULATEURS[population]
 
 

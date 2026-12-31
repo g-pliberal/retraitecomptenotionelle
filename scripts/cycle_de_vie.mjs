@@ -130,8 +130,8 @@ function equilibre({ generations, cas }) {
     part_de_vie_femmes: ageDePartDeVieConstante(simulateur, generation, "F"),
     diviseur: ageDEquilibre(simulateur, generation),
   }]));
-  // Le cas type n'entre dans ses âges que par la mortalité de son diviseur, la
-  // population où son salaire le range (`Convertisseur.populationDe`) — sous
+  // Le cas type n'entre dans ses âges que par la mortalité de la population où
+  // son salaire le range (`Simulateur.rangementSurvie`) — sous
   // le rattachement par la pension, une variante, qui la lit sur une pension
   // que l'âge d'équilibre ne connaît pas, celle du salaire reste —, et par son
   // sexe, pour la part de vie. Ni l'une ni l'autre n'entrent dans la part de
@@ -140,7 +140,7 @@ function equilibre({ generations, cas }) {
   const { resultats, echecs } = parCase(cas, ({ options }) => {
     const une = carriere(simulateur, options);
     const generation = options.annee_naissance;
-    const population = simulateur.convertisseur.populationDe(une);
+    const population = simulateur.rangementSurvie.populationDe(une);
     return {
       generation,
       age_de_depart: une.age_liquidation,
