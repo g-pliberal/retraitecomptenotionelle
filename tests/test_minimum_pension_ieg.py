@@ -206,6 +206,24 @@ def test_la_retraite_progressive_compte_dans_les_ressources(simulateur, salaire_
         assert servie == pytest.approx(ieg.montant / 12, abs=0.01)
 
 
+def test_la_retraite_progressive_s_arrete_avec_l_activite(simulateur):
+    """« Le service de la fraction de pension est suspendu lorsque [...] les conditions pour en bénéficier ne
+    sont plus réunies » (code de la sécurité sociale, L. 161-22-1-8). Ancien de la branche, il cesse son mi-temps
+    du privé en janvier 2022, et attend février 2023 pour sa retraite du privé : en 2022, un mois de salaire et
+    sa pension de la branche, loin des 23 442 euros du plafond de 2023. Il a donc le minimum cette année-là."""
+    carriere, resultat, pensions, _ = _liquider(simulateur, 1958, 64.0, [
+        Metier(affiliation="agent_ieg", age_debut=20.0, niveau_salaire=0.5),
+        Metier(affiliation="salarie_prive_non_cadre", age_debut=40.0, niveau_salaire=2.5)],
+        retraite_progressive={"age": 63.0, "quotite": 0.6}, demandes_de_pension={"regime_general": 65.0})
+    progressive = resultat.retraite_progressive
+    assert progressive.motif == "ouverte" and "ieg" not in progressive.regimes
+    assert (pensions["ieg"].date_effet, pensions["regime_general"].date_effet) == ("2022-02-01", "2023-02-01")
+    salaire, = [ligne.revenu for ligne in carriere.lignes if ligne.annee == 2022]
+    recues = salaire + pensions["ieg"].montant * 11 / 12
+    assert recues < 15_000.0 < 2080 * 11.27 < recues + progressive.montant_servi * 11 / 12
+    assert _servie(simulateur, carriere, resultat, 2023) == pytest.approx(_minimum(2023), abs=0.01)
+
+
 @pytest.mark.parametrize("ressources, porte", [(20_000.0, True), (38_000.0, False)])
 def test_en_couple_le_plafond_est_celui_du_menage(simulateur, ressources, porte):
     """1,6 fois 2 080 SMIC horaires, 31 990 € en 2015 : 20 000 € du conjoint et la pension tiennent dessous,

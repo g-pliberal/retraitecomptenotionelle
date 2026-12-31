@@ -124,7 +124,7 @@ export class Etat {
     this.servies = servies;
     this.initiales = initiales;
     this.recalcul = recalcul;
-    // Ce que l'assuré recevait jusque-là, mois par mois (`minimumIeg.desLiquidations`).
+    // Ce que l'assuré recevait jusque-là, départ par départ (`minimumIeg.desLiquidations`).
     this.recues = recues;
   }
 

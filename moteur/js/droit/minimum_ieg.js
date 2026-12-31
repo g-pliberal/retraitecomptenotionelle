@@ -87,23 +87,25 @@ export const depuisSonEffet = (pension) => (pension.minimum_ieg || pension.minim
   ? pension.montant * surLeDepart(pension) : pension.montant_a_l_effet);
 
 /**
- * Des pensions que l'assuré reçoit, comme ce module les lit : `{ pensions, avantages, depart, fraction }`,
- * les pensions d'un départ, leurs avantages, la date d'effet (`DateMois`) de celles qui ne disent pas la
- * leur, et, pour les pensions provisoires d'une retraite progressive, la `fraction` qui en est servie. La
- * liquidation d'un départ ne porte que les siennes ; `progressive` est la demande et la liquidation
- * provisoire, ou `null`.
+ * Des pensions que l'assuré reçoit, comme ce module les lit : `{ pensions, avantages, depart }`, les
+ * pensions d'un départ, leurs avantages, et la date d'effet (`DateMois`) de celles qui ne disent pas la
+ * leur. Un résultat du scénario les réunit toutes ; la liquidation d'un départ ne porte que les siennes.
  */
-export const desLiquidations = (liquidations, progressive = null) => [
-  ...liquidations.map((liquidee) => [liquidee, null]),
-  ...(progressive === null ? [] : [[progressive[1], progressive[0].fraction]]),
-].map(([{ regimes, avantages, carriere }, fraction]) => ({
-  pensions: regimes, avantages, depart: carriere.dateLiquidation, fraction }));
+export const desLiquidations = (liquidations) => liquidations.map(({ regimes, avantages, carriere }) => ({
+  pensions: regimes, avantages, depart: carriere.dateLiquidation }));
 
-/** Celles d'un résultat du scénario, qui réunit tous les départs. */
+/**
+ * Celles d'une retraite progressive (`[demande, pension provisoire]`, ou `null`) : la `fraction` servie des
+ * pensions provisoires, jusqu'à `fin`, le départ déclaré, qui arrête l'activité (L. 161-22-1-8).
+ */
+export const deLaProgressive = (progressive, fin) => (progressive === null ? []
+  : desLiquidations([progressive[1]]).map((recue) => ({
+    ...recue, fraction: progressive[0].fraction, fin })));
+
+/** Celles d'un résultat du scénario, retraite progressive comprise. */
 export const duResultat = (carriere, { pensions_par_regime: pensions, avantages_appliques: avantages,
   retraite_progressive: progressive }) => [
-  { pensions, avantages, depart: carriere.dateLiquidation, fraction: null },
-  ...(progressive?.recues() ?? [])];
+  { pensions, avantages, depart: carriere.dateLiquidation }, ...(progressive?.recues() ?? [])];
 
 /** La date d'effet de cette pension, `depart` quand elle ne dit pas la sienne. */
 const effetDe = (pension, depart) => (pension.date_effet ? new DateMois(
@@ -125,15 +127,23 @@ function valeurAu(moteur, pension, { avantages, depart }, quand) {
 
 /**
  * Ce que l'assuré reçoit par an, ce mois-là, des pensions `recues` : chacune depuis sa date d'effet, et la
- * fraction de chaque pension provisoire jusqu'à ce que son régime serve la pension complète.
+ * fraction d'une pension provisoire jusqu'à sa fin, ou à la pension complète que son régime sert avant.
  */
-const pensionsAu = (moteur, recues, quand) => {
-  const completes = new Set(recues.flatMap(({ pensions, depart, fraction }) => (fraction !== null ? []
-    : pensions.filter((p) => effetDe(p, depart).rang <= quand.rang).map(({ regime }) => regime))));
-  return recues.reduce((somme, depart) => somme + (depart.fraction ?? 1.0) * depart.pensions
-    .filter(({ regime }) => depart.fraction === null || !completes.has(regime))
-    .reduce((servies, pension) => servies + valeurAu(moteur, pension, depart, quand), 0.0), 0.0);
-};
+function pensionsAu(moteur, recues, quand) {
+  const completes = new Set(recues.filter(({ fraction }) => fraction === undefined)
+    .flatMap(({ pensions, depart }) => pensions.filter((p) => effetDe(p, depart).rang <= quand.rang)
+      .map(({ regime }) => regime)));
+  let total = 0.0;
+  for (const depart of recues) {
+    const provisoire = depart.fraction !== undefined;
+    for (const pension of provisoire && depart.fin.rang <= quand.rang ? [] : depart.pensions) {
+      if (!provisoire || !completes.has(pension.regime)) {
+        total += (depart.fraction ?? 1.0) * valeurAu(moteur, pension, depart, quand);
+      }
+    }
+  }
+  return total;
+}
 
 /**
  * Les ressources de l'année civile `annee` que le plafond compte, minimum non compris : les revenus
@@ -218,7 +228,7 @@ export const sansLui = ({ regimes, avantages, complements: { pensionIegNue: nue 
 
 /**
  * Les `pensions` de plusieurs départs, ramenées au départ déclaré, celle que la branche servait déjà portée
- * au minimum de ce jour-là ; et l'avantage qui le dit, ou `null`. `progressive` : voir `desLiquidations`.
+ * au minimum de ce jour-là ; et l'avantage qui le dit, ou `null`. `progressive` : voir `deLaProgressive`.
  */
 export function auDepartDeclare(moteur, carriere, pensions, avantages, progressive) {
   const { annee, mois } = carriere.dateLiquidation;
@@ -228,8 +238,8 @@ export function auDepartDeclare(moteur, carriere, pensions, avantages, progressi
     return { pensions, avantage: null };
   }
   const { pension, avantage } = porterAu(moteur, carriere, servie, avantages,
-    [{ pensions, avantages, depart: carriere.dateLiquidation, fraction: null },
-      ...desLiquidations([], progressive)], jour);
+    [{ pensions, avantages, depart: carriere.dateLiquidation },
+      ...deLaProgressive(progressive, carriere.dateLiquidation)], jour);
   return { pensions: pensions.map((p) => (p === servie ? pension : p)), avantage };
 }
 

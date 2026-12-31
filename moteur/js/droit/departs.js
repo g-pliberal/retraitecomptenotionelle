@@ -923,7 +923,8 @@ export function liquiderLesDeparts(moteur, carriere, contexte, nature = "definit
       regimes: depart.unique ? [] : [...depart.regimes].sort(),
     });
     const servies = [];
-    const recues = minimumIeg.desLiquidations(liquidations, progressive);
+    const recues = [...minimumIeg.desLiquidations(liquidations),
+      ...minimumIeg.deLaProgressive(progressive, carriere.dateLiquidation)];
     for (const anterieure of liquidations) {
       const menes = menerAuMois(moteur, anterieure.regimes,
         anterieure.carriere.dateLiquidation, depart.date);

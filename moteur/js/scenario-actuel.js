@@ -425,7 +425,7 @@ export function etatDuDepart(moteur, carriere, plancher, journal = null) {
   return new liquidation.Etat(carriere, journal, [],
     lesProgressives.initiales(moteur, progressive, provisoire, carriere.dateLiquidation),
     lesProgressives.recalculee(moteur, carriere.dateLiquidation),
-    minimumIeg.desLiquidations([], plancher));
+    minimumIeg.deLaProgressive(plancher, carriere.dateLiquidation));
 }
 
 /**
@@ -447,8 +447,8 @@ export function progressiveServie(moteur, progressive, provisoire, depart) {
     trimestres: progressive.trimestres,
     recalculee: lesProgressives.recalculee(moteur, depart),
     /** Ses pensions provisoires, dont les ressources d'une année comptent la fraction servie. */
-    recues: () => (provisoire === null ? []
-      : minimumIeg.desLiquidations([], [progressive, provisoire])),
+    recues: () => minimumIeg.deLaProgressive(
+      provisoire === null ? null : [progressive, provisoire], depart),
     get ouverte() {
       return this.motif === lesProgressives.OUVERTE;
     },

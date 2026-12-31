@@ -329,7 +329,7 @@ code:
     moteur/js/scenario-actuel.js : resultatDesDeparts ; moteur/js/droit/liquidation.js :
     majorationProjetee ;
     moteur/js/revalorisation.js : faireVivre, reviserLeMinimum, modificationConstatee,
-    reviserLesExploitants, reviserLeComplement ; moteur/js/cycle-de-vie.js : effetDesEnfants
+    reviserLesExploitants, reviserLeComplement ; moteur/js/cycle-de-vie.js : effetDesRevisions
   parametres: >-
     contenu.parametres de chaque version : existe, ages
   tests: [tests/test_debut_majoration_enfants.py, tests/test_cci_paris.py, tests/js/cycle-de-vie.test.js]

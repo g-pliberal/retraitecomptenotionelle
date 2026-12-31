@@ -405,7 +405,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-31, regle: "767c93d2f73e"}
+  relue: {le: 2026-12-31, regle: "d6356b47a5cb"}
   ident: cnieg
   rang: 260
   famille: special

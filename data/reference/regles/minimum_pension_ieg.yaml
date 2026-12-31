@@ -108,6 +108,7 @@ versions:
   - {id: LEGIARTI000053365740, article: "code rural et de la pêche maritime, D. 732-114", en_vigueur: 2026-01-01, lu_le: 2026-12-31, citation: "Il est tenu compte, pour l'appréciation des ressources, de l'ensemble des pensions de retraite et des pensions de réversion servies à l'assuré par les régimes de base et par les régimes complémentaires légalement obligatoires d'assurance vieillesse imposables"}
   - {id: LEGIARTI000053280353, article: "code rural et de la pêche maritime, L. 732-63, V", en_vigueur: 2026-01-01, lu_le: 2026-12-31, citation: "Lorsque le montant des pensions de droit propre servies à l'assuré par les régimes légaux ou rendus légalement obligatoires, de base et complémentaires"}
   - {id: LEGIARTI000043670999, article: "code rural et de la pêche maritime, D. 732-166-5-2", en_vigueur: 2021-11-01, lu_le: 2026-12-31, citation: "Le complément différentiel est révisé lorsque le montant des pensions de retraite de droit propre a varié"}
+  - {id: LEGIARTI000047450667, article: "code de la sécurité sociale, L. 161-22-1-8", en_vigueur: 2023-09-01, lu_le: 2026-12-31, citation: "Le service de la fraction de pension est suspendu lorsque, en dehors des cas mentionnés au premier alinéa, les conditions pour en bénéficier ne sont plus réunies"}
   - {id: LEGIARTI000047770487, article: "code de la sécurité sociale, R. 815-22", en_vigueur: 2023-07-01, lu_le: 2026-12-31, citation: "tous les avantages d'invalidité et de vieillesse dont bénéficie l'intéressé, des revenus professionnels et autres"}
   - {id: LEGIARTI000006753696, article: "code de la sécurité sociale, R. 815-24", en_vigueur: 2007-01-13, lu_le: 2026-12-31, citation: "les revenus professionnels sont appréciés d'après les règles suivies pour le calcul des cotisations d'assurances sociales"}
   - {id: LEGIARTI000029968931, article: "code de la sécurité sociale, R. 815-29", en_vigueur: 2015-01-01, lu_le: 2026-12-31, citation: "les revenus professionnels du demandeur ou bénéficiaire pris en compte font l'objet d'un abattement forfaitaire égal à 0,9 fois la valeur de la rémunération mensuelle minimale"}
@@ -215,9 +216,7 @@ approximations:
     la fraction de pension servie pendant une retraite progressive n'est pas portée au
     minimum : l'article 21-1 renvoie au code de la sécurité sociale (L. 161-22-1-5 et
     suivants), qui ne dit pas s'il y entre
-  effet: >-
-    non mesuré ; le salaire à temps partiel et cette fraction passent le plus souvent le
-    plafond
+  effet: non mesuré
 - ecart: >-
     quand la pension de la branche se prend avant le départ déclaré, le site montre ce
     qu'elle servait à sa date et ce que ce départ en fait, non ce qu'elle a reçu entre les

@@ -8520,7 +8520,7 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
-**Reprise, au 28 décembre 2026.** La page « Les régimes de retraite »
+**Reprise, au 31 décembre 2026.** La page « Les régimes de retraite »
 (`regimes/`) a 110 fiches : 67 ouverts, 25 fermés, 18 annexes. Lire d'abord
 `docs/definitions.md`. Reste : artisans
 morts avant 2013 (réversion), d'avant 1973 (appel, inapte) ; plafond du
@@ -8528,8 +8528,9 @@ minimum contributif (première note) ; mines (deuxième) ; minimum garanti
 (troisième) ; clercs, enfants des marins et de l'Opéra (quatrième) ;
 réforme SNCF et RATP (cinquième) ; carrière longue (septième) ; enfants SNCF et
 RATP, exploitants (huitième) ; revalorisation (neuvième et dixième) ; écarts
-connus, recherche en pause (treizième) ; IEG : garantie, chômage, foyer ; invalidité, régimes
-spéciaux (dix-huitième) ; Kerialis (dix-neuvième) ; navigants (avant-dernière) ;
+connus, recherche en pause (treizième) ; IEG : assiette minimale (dernière),
+chômage, foyer ; invalidité, régimes spéciaux (dix-huitième) ; Kerialis
+(dix-neuvième) ; navigants (vingt-deuxième) ;
 cotisations 2027 ; chômage des maîtres du privé après 1994 ; réforme
 calédonienne ; fiches d'une seule année ; pensions moyennes hors DREES ; port
 de Strasbourg ; sénateurs ; notaire d'Alsace-Moselle ; règles CNRACL. Notes :
@@ -8557,7 +8558,8 @@ de Strasbourg ; sénateurs ; notaire d'Alsace-Moselle ; règles CNRACL. Notes :
 `193/2026-12-28-les-annees-sans-vol-des-navigants.md`,
 `193/2026-12-28-le-militaire-pensionne-devenu-fonctionnaire.md`,
 `193/2026-12-28-les-comptes-de-ceux-qui-paient.md`,
-`193/2026-12-28-la-decote-complementaire-des-artisans.md`.
+`193/2026-12-28-la-decote-complementaire-des-artisans.md`,
+`193/2026-12-31-le-minimum-des-electriciens-et-gaziers.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur
