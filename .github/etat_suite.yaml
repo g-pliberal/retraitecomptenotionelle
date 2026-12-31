@@ -1,26 +1,22 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: rouge
-sources: 30a5c04a932ff1e194db5dec915db3b10f44daef
-date: 2026-12-31T20:11:12Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53028407631
-echecs:
-  - "FAILED tests/test_oracle.py::test_le_temoin_des_exemples_officiels_est_source - AssertionError: clr_minimum_vital_avec_indemnite_de_residence"
-presomptions: rouge
-presomptions_echecs:
-  - "FAILED tests/test_oracle.py::test_le_temoin_des_exemples_officiels_est_source - AssertionError: clr_minimum_vital_avec_indemnite_de_residence"
+etat: vert
+sources: c85c9fe1d75df5262190178d2152d2af6f20f6b2
+date: 2026-12-31T20:25:31Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53030763571
+presomptions: vert
 durees:
-  fabrique: 774
-  suite: 311
-  tranche_1: 167
-  tranche_2: 311
-  tranche_3: 186
-  tranche_4: 149
-  tranche_5: 233
-  tranche_6: 173
-  tranche_7: 157
-  tranche_8: 278
-  garde: 202
+  fabrique: 583
+  suite: 310
+  tranche_1: 110
+  tranche_2: 303
+  tranche_3: 181
+  tranche_4: 141
+  tranche_5: 310
+  tranche_6: 296
+  tranche_7: 248
+  tranche_8: 289
+  garde: 254
 bouge:
   temoins: 6 sur 1064
   plus_grand_ecart: "statut_fonctionnaire_pacifique_1925, scénario 1 : 10 171 € → 10 047 € par an (−1,22 %)"
