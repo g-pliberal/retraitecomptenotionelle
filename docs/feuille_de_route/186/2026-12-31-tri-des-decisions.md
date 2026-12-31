@@ -21,13 +21,22 @@ contredites (9, 12, 13, 81, 105) et 8 à nuancer (6, 8, 36, 45, 47, 90, 107,
 Les choix faits les 17 et 21 novembre n'étaient notés que dans la
 conversation : ils sont au programme, de 140 à 149.
 
-## Ce que le propriétaire doit trancher
+## Ce que le propriétaire devait trancher, et ce qu'il a répondu
 
 1. **Après les cinq ans, les pensions d'aujourd'hui suivent-elles encore les
    salaires (142), ou les prix ?** Calcul au modèle, scénario central du COR,
    toute la baisse faite en 2026. Aux prix, comme le site : équilibre en 2055,
    solde moyen + 0,13 point de PIB. Aux salaires cinq ans, puis aux prix :
    2055, + 0,01. Aux salaires pour toujours : 2056, − 0,15.
+   **Sa réponse (153)** : chacune suit la règle de son régime, les salaires pour
+   les caisses entrées au compte, les prix pour celles qui restent à part. Avec
+   l'Agirc-Arrco entrée en 2030 (24,8 % des pensions), les avocats en 2049 et
+   les autres complémentaires à part au-delà de 2070 (3,6 %) : 2056, − 0,11,
+   soit 0,54 point de dépenses de plus au plus fort, vers 2039, et 0,24 en
+   moyenne, 7 Md€ par an d'aujourd'hui. Une pension de 1 000 € ramenée à 750 €
+   vaut 864 € en 2040, en euros de 2026, au lieu de 750 €. Le calcul part de
+   deux passages du modèle, tout le stock aux prix puis tout à la masse
+   salariale, et des parts de chaque caisse aux comptes du COR en 2026.
 2. **La TVA de l'Agirc-Arrco se compte-t-elle une fois ou deux (105) ?** Elle
    est la compensation des allègements de cotisations, que la décision 96 fait
    déjà payer en entier par l'État. Sans ce second paiement, 0,36 point de PIB
@@ -35,11 +44,12 @@ conversation : ils sont au programme, de 140 à 149.
    − 0,21 point, et l'équilibre de 2055 à 2059. Le solde de l'ensemble des
    administrations est le même dans les deux cas. Comptée une fois, l'équilibre
    vient en 2059 sous les trois indexations du point 1, à − 0,21, − 0,33 et
-   − 0,48 point en moyenne.
+   − 0,48 point en moyenne, et à − 0,45 sous la règle retenue.
 3. **Un couple sans pension reçoit 1 600 €, contre 1 620 € avec l'ASPA : est-ce
    voulu (65, 149) ?** À 810 € par personne et 240 € de plus pour qui vit seul,
    personne ne perd, et la personne seule garde 1 050 €. Il en coûterait 0,012
-   point de PIB en 2030, environ 360 M€.
+   point de PIB en 2030, environ 360 M€. **Sa réponse (152)** : non, 800 € par
+   personne.
 
 Recommandé au propriétaire le même jour : les salaires pour toujours, règle des
 pensions nouvelles et de la présentation ; la TVA comptée une fois ; 810 et
@@ -50,8 +60,8 @@ pensions nouvelles et de la présentation ; la TVA comptée une fois ; 810 et
 - *La baisse des pensions en cours par cinquièmes* (87). Calculée à côté du
   modèle : 91, 65, 42 et 20 Md€ de dépenses en plus de 2026 à 2029, 218 en
   tout, 143 si la garantie vieillesse recule d'autant.
-- *Leur revalorisation sur les salaires pendant cinq ans* (142) : jusqu'à 0,39
-  point de PIB en 2031.
+- *Leur revalorisation sur les salaires, caisse par caisse* (142, 153) : le
+  modèle les tient toutes sur les prix.
 - *Le fonds de 1 %* (147), et *l'assurance vieillesse des parents au foyer*
   (57).
 - *L'Agirc-Arrco laissée à ses règles jusqu'en 2030* (43) : le modèle fait
@@ -84,6 +94,9 @@ même. Ce qui était faux ou dépassé :
 - *17* : une baisse d'un quart rattrapée la 28ᵉ année et non la 22ᵉ, avec les
   séries du modèle (`cor_productivite_haute`) ; 8ᵉ et 13ᵉ années confirmées
   pour 10 % et 15 %. Au scénario central, 10ᵉ, 18ᵉ et 52ᵉ.
+- *1, 16, 17* : reprises le soir même, une fois la règle 153 donnée. Les
+  pensions actuelles y suivent la masse des salaires sans limite de durée, et
+  l'Agirc-Arrco sa règle jusque vers 2030.
 - *18* : les courbes d'aujourd'hui, 8,2 % en 2070 et non 8,1 ; elle dit qu'elle
   fait toute la baisse en 2026.
 - *18, notes* : Eurostat, 14,6 % en 2023 ; 15,0 % était l'année 2021.
@@ -139,13 +152,13 @@ central pour les parts de PIB, et ses notes le disent.
 | 38 | Les réserves paient les recettes perdues | choix |  |
 | 39 | La caisse qui n'a plus de réserve est mise en résolution, l'Agirc-Arrco comprise | choix |  |
 | 40 | Une complémentaire garde ses cotisations jusqu'à son intégration ; ensuite, 18 % | remplacée | Par 111 et 139. |
-| 41 | Les retraités portent en entier l'effort démographique : α = 1 | remplacée | Par 146 pour les pensions nouvelles ; pour celles d'aujourd'hui, par 142 pendant cinq ans, la suite reste à décider. |
+| 41 | Les retraités portent en entier l'effort démographique : α = 1 | remplacée | Par 146 pour les pensions nouvelles, par 142 et 153 pour celles d'aujourd'hui. |
 | 42 | La garantie vieillesse remplace tous les planchers propres à une caisse | choix | Précisée par 62. |
 | 43 | Le parti ne baisse que les pensions que l'État fixe ; l'Agirc-Arrco garde les siennes jusqu'à ce qu'elle coule | choix | En tension avec 36 et 139 : la CEG, la CET et la tranche 2 sont fixées par les partenaires sociaux, comme les pensions de l'Agirc-Arrco. |
 | 44 | Un plancher en euros, avec rattrapage | remplacée | Par 147. |
 | 45 | La garantie tient en cinq promesses | fait | « Jamais » n'est pas à la portée d'une loi, que la suivante peut changer ; la quatrième promesse est remplacée le 17 novembre (147). |
 | 46 | Le plancher est une assurance que les retraités paient, pas les cotisants ; sa dette suit la masse salariale | remplacée | Par 147. |
-| 47 | Les allègements de cotisations restent ceux de la loi en vigueur, compensation de l'Agirc-Arrco comprise | fait | « La loi en vigueur » change au 1er janvier 2027 (décret 2026-1037, à lire). |
+| 47 | Les allègements de cotisations restent ceux de la loi en vigueur, compensation de l'Agirc-Arrco comprise | fait | « La loi en vigueur » change au 1er janvier 2027, pour les seules entreprises dont la branche garde un salaire minimum sous le SMIC (décret 2026-1037). Le calcul n'en bouge pas. |
 | 48 | Avant son intégration, une complémentaire ne perd que la CEG et la CET ; les 18 % valent pour qui n'est plus affilié qu'au régime général | remplacée | Par 111. |
 | 49 | La dette du rattrapage se rembourse le plus vite possible | remplacée | Par 147. |
 | 50 | Ce que coûtaient les droits familiaux retirés va pour moitié aux parents d'aujourd'hui, pour moitié au déficit | fait | Confirmé : pauvreté en 2024, 34,0 % des familles monoparentales, 10,6 % des 65 ans et plus (Insee). |
@@ -163,13 +176,13 @@ central pour les parts de PIB, et ses notes le disent.
 | 62 | Les planchers des pensions servies sont gardés tant que leur caisse n'a pas coulé ; fusionnée au régime général, elle passe à la garantie | choix |  |
 | 63 | Pas de transition pour qui part dans les cinq ans | choix |  |
 | 64 | Rien hors du programme : pas de décret d'écrêtement dès maintenant | choix |  |
-| 65 | La garantie reste à 1 050 € seul et 800 € en couple, à 65 ans : c'est le plancher du régime général | choix |  |
+| 65 | La garantie reste à 1 050 € seul et 800 € en couple, à 65 ans : c'est le plancher du régime général | choix | Confirmé par 152 : 1 600 € pour un couple sans pension, 20 € de moins que l'ASPA de 2026. |
 | 66 | La reprise sur succession n'épargne rien, pas même le capital d'exploitation agricole que l'ASPA exclut | choix |  |
 | 67 | La complémentaire agricole perd ses droits sur les alcools dès la bascule | calcul |  |
 | 68 | L'âge légal de départ reste 65 ans, et la garantie vieillesse s'ouvre à 65 ans | choix |  |
 | 69 | « Couler », pour la décision 62, c'est la règle de la décision 37 : n'avoir plus de réserve | calcul | Vérifié pour les IEG : aucune réserve au tableau du COR de juin 2026. |
 | 70 | Pas de date butoir : une caisse qui a des réserves reste à part | choix |  |
-| 71 | L'Agirc-Arrco revalorise ses pensions à ses règles actuelles jusqu'à son intégration | choix |  |
+| 71 | L'Agirc-Arrco revalorise ses pensions à ses règles actuelles jusqu'à son intégration | choix | Ses règles ne sont pas les prix : son conseil décide chaque année, rien en novembre 2025, 1,4 % en novembre 2026. |
 | 72 | Le RAFP reste à part | choix |  |
 | 73 | Le plancher du stock se paie d'avance, par une prime mise en réserve (voie 1) | calcul |  |
 | 74 | La prime couvre la crise de l'emploi : 2,15 % | remplacée | Par 107. |

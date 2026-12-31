@@ -1,0 +1,16 @@
+date: "2026-12-31"
+session: "action 186 : le tri des décisions du programme ; le décret du 6 novembre 2026 sur la réduction générale, que la décision 47 laissait à lire"
+consulte: >-
+  Le décret n° 2026-1037 du 6 novembre 2026 (JORFTEXT000055075486), ses quatre articles, par l'index du JORF à jour au
+  27 décembre 2026. L'usage que le modèle fait de la réduction générale : prelevements_remuneration.yaml et remuneration.py.
+trouve: >-
+  Le décret applique le III bis de l'article L. 241-13 du code de la sécurité sociale. Une branche dont le salaire minimum des
+  salariés sans qualification est resté sous le SMIC toute l'année précédente entre sur une liste, fixée par arrêté chaque année
+  avant le 31 janvier. La réduction des entreprises de cette branche se calcule alors sur ce minimum, et non plus sur le SMIC :
+  elle baisse. Un accord ou une décision de l'entreprise, ou une recommandation patronale, qui remonte les minima au SMIC en
+  dispense. Il vaut pour les périodes d'emploi à compter du 1er janvier 2027 (article 3). La formule, ses taux et ses seuils
+  ne changent pas. Aucune pension n'en dépend, et le modèle, qui ne connaît pas la branche d'un salarié, garde le SMIC : rien
+  à changer au calcul.
+reste: >-
+  L'arrêté qui dressera la première liste, attendu avant le 31 janvier 2027, dira combien de salariés sont concernés. Le coût
+  du travail que montre le simulateur serait un peu trop bas pour eux, proches du SMIC, dans ces seules branches.

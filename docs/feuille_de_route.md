@@ -8246,15 +8246,14 @@ base des conventions collectives ». Trois étapes en naissent ; les étapes 4 e
 **Reprise, au 31 décembre 2026.** Le propriétaire veut que les faits
 l'emportent sur ses décisions passées, et que les scénarios ne se mélangent
 jamais. Ses 139 décisions de novembre sont triées et vérifiées, les douze
-suivantes consignées, de la 140 à la 151, et la présentation aux adhérents
+suivantes consignées, de la 140 à la 153, et la présentation aux adhérents
 corrigée : tout est dans la note `186/2026-12-31-tri-des-decisions.md`. Il
-doit encore dire ce que suivent les pensions d'aujourd'hui après cinq ans, si
-la TVA de l'Agirc-Arrco se compte une fois ou deux, et si un couple sans
-pension peut recevoir 20 € de moins qu'aujourd'hui. Par quoi commencer, sans
-l'attendre : la baisse des pensions en cours étalée sur cinq ans, au calcul du
-coût puis sur la page Coût, le test d'abord ; ensuite leur revalorisation sur
-les salaires pendant ces cinq ans, et le fonds de 1 % qui remplace le plancher
-en euros.
+doit encore dire si la TVA de l'Agirc-Arrco se compte une fois ou deux. Par
+quoi commencer, sans l'attendre, pour la proposition seule et le test d'abord :
+la baisse des pensions en cours étalée sur cinq ans, au calcul du coût puis sur
+la page Coût ; ensuite l'entrée de chaque caisse à sa date, qui fait passer ses
+pensions en cours des prix à la masse salariale (153) ; enfin le fonds de 1 %
+qui remplace le plancher en euros (147).
 
 **D'où elle vient.** Le 6 novembre 2026, le propriétaire demande un bilan :
 les vagues se succèdent, et le chantier semble sans fin. La session mesure

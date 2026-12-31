@@ -868,6 +868,20 @@ Le 31 décembre 2026, en revenant sur ses décisions :
      un parti** : « j'aimerais que tout ce qui est théorique puisse être repris
      par tout le monde sans forcément être attaché à un parti ». La décision 34
      est à revoir ; la séparation s'étudie à part.
+152. **Un couple sans pension reste à 800 € par personne** : « Non, rester à
+     800 € par personne ». Soit 1 600 € à deux, 20 € de moins que l'ASPA de
+     2026 : c'est voulu. Les décisions 65 et 149 sont confirmées.
+153. **Chaque pension suit la règle du régime qui la sert** : « Les régimes qui
+     adoptent le système notionnel à valeur actuarielle passent au système
+     d'indexation du système notionnel à valeur actuarielle donc les salaires
+     alors que les autres restent à l'indexation par les prix ». Dès que sa
+     caisse entre au compte, une pension d'aujourd'hui suit la masse salariale,
+     comme les pensions nouvelles, et sans limite de durée. Tant qu'une caisse
+     reste à part, les siennes gardent leur règle actuelle, le plus souvent les
+     prix ; l'Agirc-Arrco a la sienne (71). La décision 142 est complétée, la 41
+     n'a plus d'objet. Mesuré à côté du modèle : l'équilibre passe de 2055 à
+     2056, le solde moyen de + 0,13 à − 0,11 point de PIB (note
+     `186/2026-12-31-tri-des-decisions.md`). Pas encore au modèle.
 
 ## Ce qui est écarté
 
