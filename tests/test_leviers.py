@@ -354,12 +354,16 @@ def test_la_proposition_finit_en_excedent_avec_ses_deux_recettes():
     l'équilibre. Avec la part de TVA gardée et le point de taxe sur la valeur
     du terrain (décisions 79 à 81 du programme, au coût depuis le 9 novembre
     2026), elle la finit en excédent : en 2070, chaque levier joue dans le
-    sens du relâchement. Son manque est celui de la transition : un demi-point
-    de prélèvement jusqu'en 2050, plus rien sur 2026-2070."""
+    sens du relâchement. Son manque est celui de la transition : tous cotisent
+    18 % dès 2026, et les pensions déjà servies ne rejoignent le compte que par
+    cinquièmes, l'Agirc-Arrco à compter de 2030 (décisions 111, 87 et 43). Il
+    vaut un peu plus de deux points de prélèvement jusqu'en 2050, encore un
+    demi-point sur 2026-2070, où le système actuel en demande près de trois."""
     liberal = _leviers("notionnel_liberal")
     fin = liberal.annuels[2070]
     assert fin.pension > 0.0 and fin.prelevement < 0.0 and fin.age < 0.0
     debut = liberal.annuels[2026]
     assert debut.pension < 0.0 and debut.prelevement > 0.0 and debut.age > 0.0
-    assert 0.0 < liberal.horizons[2050].tax_gap < 0.01
-    assert liberal.horizons[2070].tax_gap < 0.0
+    assert 0.02 < liberal.horizons[2050].tax_gap < 0.025
+    assert 0.0 < liberal.horizons[2070].tax_gap < 0.01
+    assert _leviers("actuel").horizons[2070].tax_gap > 0.025
