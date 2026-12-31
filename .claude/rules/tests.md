@@ -39,10 +39,11 @@ de `tests/`, en plus de `CLAUDE.md`, qui dit le test d'abord.
   est lourd (`POIDS_REPARTI`, dans `pytest_parallele.py`) ; un cas précis ou
   un fichier léger reste en série, `PYTEST_SANS_XDIST=1` force la série.
   `tests/conftest.py` range chaque fichier dans son niveau : un fichier lent
-  qui naît s'y range. Les tests du site tiennent en trois fichiers,
-  `test_web.py`, `test_web_saisie.py` et `test_web_revues.py`, qui se
-  partagent `tests/outils_web.py` ; ce qu'un écran en montre se vérifie dans
-  un vrai navigateur, par `test_ecrans.py`.
+  qui naît s'y range, sans quoi il est de la suite rapide, que la garde des
+  présomptions rejoue sans mémoire, en vingt minutes au plus. Les tests du
+  site tiennent en trois fichiers, `test_web.py`, `test_web_saisie.py` et
+  `test_web_revues.py`, qui se partagent `tests/outils_web.py` ; ce qu'un
+  écran en montre se vérifie dans un vrai navigateur, par `test_ecrans.py`.
 - **Deux gardes tiennent le test d'abord** : le hook `.claude/hooks/tdd.py`
   refuse une fois par commit la première retouche du code quand pytest n'a vu
   échouer aucun test en train de s'écrire (refaite telle quelle, elle passe) ;

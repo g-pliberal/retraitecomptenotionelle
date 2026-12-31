@@ -5921,17 +5921,17 @@ de statuts et les `manque` de la page Méthode.
 
 ### 135. Aller plus vite sans rien céder : l'outillage d'un changement de résultats — `en cours`
 
-**Reprise, au 30 décembre 2026.** L'action réduit ce que coûte un changement
+**Reprise, au 31 décembre 2026.** L'action réduit ce que coûte un changement
 du modèle, en temps et en jetons, sans céder sur les vérifications. Un envoi qui
 change le calcul mettait de 23 à 41 minutes à paraître sur le site ; il en met de
-11 à 14, et un envoi qui n'y touche pas, sept et demie. Ces temps viennent d'envois
-qui ne déplaçaient aucun résultat. Quand des résultats bougent, les tests rejouent
-une seconde fois, sur les fichiers refaits : cela reste à mesurer. Ne refaire que
-ce qui dépend de la règle modifiée a été étudié et écarté : le moteur est commun à
-tous les régimes. Par quoi commencer : relever ce que dure le premier envoi qui
-déplace des résultats ; s'il passe le quart d'heure, donner une machine à part aux
-calculs lourds de la documentation. Dernière note :
-`2026-12-30-des-machines-mieux-occupees.md`.
+10 à 14, et un envoi qui n'y touche pas, sept. Refaire les fichiers avant d'envoyer
+épargne à GitHub de rejouer les tests une seconde fois ; quand il doit les rejouer,
+compter un quart d'heure, une estimation qu'aucun envoi n'a encore vérifiée. Ne
+refaire que ce qui dépend de la règle modifiée a été étudié et écarté : le moteur
+est commun à tous les régimes. Rien ne presse plus. Par quoi commencer, si
+l'attente revient : lire dans `.github/etat_suite.yaml` la durée de chaque machine,
+et donner une machine à part aux calculs lourds de la documentation. Dernière
+note : `2026-12-31-un-envoi-qui-deplace-des-resultats.md`.
 
 **Demande**, le 28 septembre 2026, l'action 132 close : « On passe un temps
 interminable à faire ces changements. Pourquoi ? Est-ce qu'on peut aller plus
