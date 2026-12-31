@@ -135,11 +135,11 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 
 | Statut | Rédactions |
 |---|---|
-| rattachées à une version | 3 091 |
+| rattachées à une version | 3 099 |
 | sans effet | 238 |
 | à rattacher | 622 |
 | à examiner | 6 741 |
-| sans statut | 8 784 |
+| sans statut | 8 776 |
 
 **La personne** (§ 5) : une chronologie de faits datés, dans un réseau de personnes — aujourd'hui l'assuré, ses enfants et son conjoint —, que le relevé et le parcours déclarent (`src/retraite_notionnelle/chronologie.py`, et son jumeau). La carrière que le moteur liquide en est la vue. Ce que la saisie ne dit pas est présumé : 35 présomptions au vocabulaire, dont 3 posent leur fait dans la chronologie ; les autres s'appliquent dans le code, jusqu'à l'étape qui posera le leur.
 
@@ -676,7 +676,7 @@ Et 48 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
   | `code` | 10 |
   | `regimes` | 1 |
 
-- **Les textes** : 622 rédactions à rattacher à une version de la fiche qui les cite, 6 741 à examiner, et 8 784 sans statut, que le cliquet tient à 8 784 au plus. Les textes qui en ont le plus : `css` 4 575, `decret_46_2769` 933, `rural` 817, `cpcmr` 534, `decret_90_1215` 305 (`python scripts/textes.py`).
+- **Les textes** : 622 rédactions à rattacher à une version de la fiche qui les cite, 6 741 à examiner, et 8 776 sans statut, que le cliquet tient à 8 776 au plus. Les textes qui en ont le plus : `css` 4 575, `decret_46_2769` 933, `rural` 817, `cpcmr` 526, `decret_90_1215` 305 (`python scripts/textes.py`).
 - **La loi modifiée** (note de décision 0009, sixième cliquet) : 17 rédactions inscrites depuis la pose attendent la réponse d'une fiche, la suite avertit après le 2027-01-11 ; et, d'avant la pose, 0 dont la fiche ne dit rien et 415 qu'elle cite sans y répondre, que le cliquet tient à 0 et 415 au plus (`python scripts/textes.py --sans-reponse`).
 - **Les relectures prévues les plus proches** : 2026-11-30 (`majoration_dix_pour_cent`) ; 2026-12-31 (`age_legal_par_generation`) ; 2026-12-31 (`agirc_arrco_valeur_achat`) ; 2026-12-31 (`carriere_longue`) ; 2026-12-31 (`certification_legi_perimee`).
 - **Les régimes hors champ** : 37, chacun avec sa raison dans l'inventaire.

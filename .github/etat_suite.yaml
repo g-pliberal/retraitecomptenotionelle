@@ -1,22 +1,26 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: vert
-sources: fdee9db5773e7320155e00b398d130d6c942a754
-date: 2026-12-31T22:16:57Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53044393594
-presomptions: vert
+etat: rouge
+sources: 256286310cef069fa8e898d495c2f5ff3d8334fd
+date: 2026-12-31T22:19:49Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53045365303
+echecs:
+  - "FAILED tests/test_du_resultat_aux_fiches.py::test_un_regime_calcule_en_entier_n_a_aucune_regle_a_lui_qui_manque - AssertionError: assert 'ieg' in {'atc_icna', 'cavp_complementaire', 'cultes_alsace_moselle', 'entrepreneurs_batiment', 'fonction_publique_etat', 'msa_rco', ...}"
+presomptions: rouge
+presomptions_echecs:
+  - "FAILED tests/test_du_resultat_aux_fiches.py::test_un_regime_calcule_en_entier_n_a_aucune_regle_a_lui_qui_manque - AssertionError: assert 'ieg' in {'atc_icna', 'cavp_complementaire', 'cultes_alsace_moselle', 'entrepreneurs_batiment', 'fonction_publique_etat', 'msa_rco', ...}"
 durees:
-  fabrique: 577
-  suite: 298
-  tranche_1: 298
-  tranche_2: 154
-  tranche_3: 165
-  tranche_4: 193
-  tranche_5: 225
-  tranche_6: 197
-  tranche_7: 184
-  tranche_8: 164
-  garde: 256
+  fabrique: 595
+  suite: 238
+  tranche_1: 173
+  tranche_2: 232
+  tranche_3: 238
+  tranche_4: 170
+  tranche_5: 178
+  tranche_6: 186
+  tranche_7: 211
+  tranche_8: 233
+  garde: 221
 bouge:
   temoins: 68 sur 1064
   plus_grand_ecart: "statut_agent_statutaire_canssm_1965, scénario 3 : 34 359 € → 34 755 € par an (+1,15 %)"
