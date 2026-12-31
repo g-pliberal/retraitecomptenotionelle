@@ -6,7 +6,7 @@ famille: liberal
 etage: complementaire
 source_id: jorf_cotisations_liberales
 fiabilite: haute
-creation: 1984
+creation: 1956
 fermeture: null
 extinction: null
 succede_a: []
@@ -19,6 +19,16 @@ notes: >-
   et orthoptistes libéraux. C'est la plus nombreuse des dix sections
   professionnelles de la CNAVPL — plus de treize mille immatriculations par
   an.
+  UN RÉGIME EN POINTS : la pension est « égale au produit de la valeur du point
+  par le nombre total de points acquis » (règlement, arrêté du 10 juillet 2026,
+  annexe, III, article 8), et l'article 1er compte ces points depuis 1956 : quatre
+  par an jusqu'en 1967, six en 1968, huit de 1969 à 1995, huit et vingt-deux au
+  plus de 1996 à 2025. Le prix et la valeur du point de chaque année sont dans
+  `valeurs_point.csv` (`scripts/fetch/carpimko_points.py`). Ne sont pas portés
+  les classes facultatives d'avant 1996, ni le supplément que l'article 1er
+  donne aux masseurs-kinésithérapeutes, orthophonistes et orthoptistes
+  affiliés avant le 31 décembre 1982, d'un à cinq points, puis un pour cinq
+  au-delà de 98 : le statut ne les distingue pas des infirmiers.
 hors_repartition: false
 inventaire:
   section: non_salaries
@@ -28,17 +38,41 @@ inventaire:
   couverture: modelise
   statuts: [auxiliaire_medical]
   textes:
+    - {reference: "décret n° 56-97 du 21 janvier 1956 relatif au régime d'assurance vieillesse complémentaire des infirmiers et pédicures", id: JORFTEXT000000683910}
+    - {reference: "décret n° 56-129 du 24 janvier 1956 relatif au régime d'assurance vieillesse complémentaire des masseurs-kinésithérapeutes", id: JORFTEXT000000686063}
     - {reference: "décret n° 84-143 du 22 février 1984 relatif au régime d'assurance vieillesse complémentaire des infirmiers, masseurs-kinésithérapeutes, pédicures, orthophonistes et orthoptistes, article 1er", id: LEGIARTI000006766330, fiche: "décret n° 84-143 du 22 février 1984, article 1er : le régime complémentaire des auxiliaires médicaux"}
     - {reference: "décret n° 2026-418 du 29 mai 2026, article 25 : le décret n° 84-143 récrit", id: JORFARTI000054153756, fiche: true}
 structure:
   type_calcul: points
 liquidation:
+  - du: 1956-01-01
+    au: 1984-01-01
+    age_ouverture: 62
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 65
+    duree_requise_par_generation: duree_requise_par_generation
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.0125
+    decote_annulee_par_la_duree: carpimko_ages_2015
+    age_sans_coefficient_de_l_inapte: 60
+    categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      LES DEUX RÉGIMES DE 1956, dont celui de 1984 reprend « l'intégralité des
+      éléments actifs et passifs » (statuts de 1984, article 2,
+      LEGIARTI000006782870) : celui des infirmiers et pédicures (décret n°
+      56-97) et celui des masseurs-kinésithérapeutes (n° 56-129). Leurs
+      règlements ne sont pas lus : la règle des statuts de 1984 est présumée,
+      65 ans et la minoration de l'âge seul, version `regimes_de_1956` de la
+      fiche `carpimko_ages_2015`. Le modèle, qui faisait naître le régime en
+      1984, ne servait rien à qui partait avant.
   - du: 1984-01-01
     au: 1987-06-05
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
     age_taux_plein: 65
-    duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
     taux_plein: 1.0
     salaire_reference: carriere_entiere
@@ -50,14 +84,10 @@ liquidation:
     effet_au_trimestre_civil: [1984-01-01, 1987-06-05]
     avantages_non_contributifs: [reversion]
     notes: >-
-      LE RÉGIME EST CRÉÉ PAR LE DÉCRET N° 84-143 DU 22 FÉVRIER 1984, et il est
-      alors PUREMENT FORFAITAIRE : la cotisation proportionnelle n'est instituée
-      qu'en 1996, « en plus de la cotisation forfaitaire qui existait depuis la
-      création du régime complémentaire en 1984 », note le barème IPP. Le taux
-      est donc nul ici, et le forfait est toute la cotisation.
-      SON MONTANT EST EXTRAPOLÉ : les décrets annuels ne sont dépouillés qu'à
-      partir de 2001, et le forfait de 2002 est reconduit vers l'amont en euros
-      constants. C'est la convention du dépôt pour un montant sans série.
+      LE DÉCRET N° 84-143 DU 22 FÉVRIER 1984 RÉUNIT LES DEUX RÉGIMES DE 1956
+      (article 6, LEGIARTI000006766341). La cotisation reste PUREMENT
+      FORFAITAIRE jusqu'en 1995 : la proportionnelle n'est instituée qu'en
+      1996.
       LA MINORATION EST CELLE DE L'ÂGE SEUL pour une pension qui prend effet
       du 1er janvier 1984 au 4 juin 1987 (`date_effet`) : « 0,75 si la
       liquidation intervient à soixante ans », 0,80 à soixante et un ans,
@@ -88,7 +118,7 @@ liquidation:
       l'index n'a que le titre. La période liquide les pensions qui prennent
       effet depuis le lendemain (`date_effet`) et garde, faute du texte, la
       minoration que la durée du régime de base annule, sans le report au
-      trimestre civil. LE FORFAIT, extrapolé, est celui de la période de 1984.
+      trimestre civil.
   - du: 2015-10-03
     au: 2024-01-10
     age_ouverture: 62
@@ -251,34 +281,252 @@ liquidation:
       de la période de 2016 ; la fiche ne la servait qu'en 2016, corrigé
       le 14 novembre 2026).
 cotisation:
+  - du: 1956-01-01
+    au: 1968-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 89.64
+    cotisation_forfaitaire_annee: 1980
+    notes: >-
+      QUATRE POINTS PAR AN, « du 1er janvier 1956 à 1967 inclus » (règlement,
+      arrêté du 10 juillet 2026, annexe, III, article 1er,
+      JORFARTI000054435915 ; statuts de 1984, article 8,
+      LEGIARTI000006782877). LE MONTANT EST PRÉSUMÉ : les décrets annuels des
+      deux régimes de 1956 ne sont pas lus avant 1980. C'est le prix du point
+      de 1980, 147 F, ramené sur les prix comme dans `valeurs_point.csv`
+      (niveau estimee) : les points n'en dépendent pas, le compte notionnel,
+      si.
+  - du: 1968-01-01
+    au: 1969-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 134.46
+    cotisation_forfaitaire_annee: 1980
+    notes: >-
+      « En 1968 : 6 points » (mêmes textes), au même prix présumé.
+  - du: 1969-01-01
+    au: 1981-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 179.28
+    cotisation_forfaitaire_annee: 1980
+    notes: >-
+      HUIT POINTS, « de 1969 à 1995 inclus » (mêmes textes). 1980 : décret n°
+      80-406 du 4 juin 1980 (JORFTEXT000000886193, fac-similé du 11 juin 1980,
+      p. 1435), classe B, 1 176 F pour huit points ; avant, le même prix
+      présumé.
+  - du: 1981-01-01
+    au: 1982-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 202.45
+    cotisation_forfaitaire_annee: 1981
+    notes: >-
+      Décret n° 81-830 du 3 septembre 1981 (JORFTEXT000000878846, fac-similé
+      du 9 septembre 1981, p. 2402) : classe B, 1 328 F pour huit points.
+  - du: 1982-01-01
+    au: 1983-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 228.79
+    cotisation_forfaitaire_annee: 1982
+    notes: >-
+      Décret n° 82-654 du 28 juillet 1982 (JORFTEXT000000313511), montant non
+      lu : le prix du point est interpolé entre 1981 et 1983, au taux constant
+      ; huit points.
+  - du: 1983-01-01
+    au: 1984-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 258.55
+    cotisation_forfaitaire_annee: 1983
+    notes: >-
+      Décret n° 83-601 du 1er juillet 1983 (JORFTEXT000000328121, fac-similé
+      du 8 juillet 1983, p. 2102) : classe B, 1 696 F pour huit points.
   - du: 1984-01-01
+    au: 1985-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 274.41
+    cotisation_forfaitaire_annee: 1984
+    notes: >-
+      Décret n° 84-444 du 12 juin 1984 (LEGIARTI000006767453) : classe B, 1
+      800 F pour huit points.
+  - du: 1985-01-01
+    au: 1986-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 294.53
+    cotisation_forfaitaire_annee: 1985
+    notes: >-
+      Décret n° 85-1089 du 10 octobre 1985 (LEGIARTI000006768793) : classe B,
+      1 932 F pour huit points.
+  - du: 1986-01-01
     au: 1987-01-01
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.0
-    cotisation_forfaitaire_euros: 624.00
-    cotisation_forfaitaire_annee: 2002
+    cotisation_forfaitaire_euros: 307.95
+    cotisation_forfaitaire_annee: 1986
+    notes: >-
+      Décret n° 86-1022 du 8 septembre 1986 (LEGIARTI000006769506) : classe B,
+      2 020 F pour huit points.
   - du: 1987-01-01
+    au: 1988-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 315.26
+    cotisation_forfaitaire_annee: 1987
+    notes: >-
+      Décret n° 87-296 du 29 avril 1987 (LEGIARTI000006769918) : classe B, 2
+      068 F pour huit points.
+  - du: 1988-01-01
+    au: 1989-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 325.94
+    cotisation_forfaitaire_annee: 1988
+    notes: >-
+      Décret n° 88-94 du 27 janvier 1988 (LEGIARTI000006770752) : classe B, 2
+      138 F pour huit points.
+  - du: 1989-01-01
+    au: 1990-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 336.61
+    cotisation_forfaitaire_annee: 1989
+    notes: >-
+      Décret n° 89-313 du 11 mai 1989 (JORFTEXT000000522924, fac-similé du 17
+      mai 1989, p. 6207) : classe B, 2 208 F pour huit points.
+  - du: 1990-01-01
+    au: 1991-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 348.80
+    cotisation_forfaitaire_annee: 1990
+    notes: >-
+      Décret n° 90-311 du 30 mars 1990 (LEGIARTI000006774899) : classe B, 2
+      288 F pour huit points.
+  - du: 1991-01-01
+    au: 1992-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 362.22
+    cotisation_forfaitaire_annee: 1991
+    notes: >-
+      Décret n° 91-864 du 30 août 1991 (JORFARTI000001183737, que l'index
+      range sous le titre d'un autre décret) : classe B, 2 376 F pour huit
+      points.
+  - du: 1992-01-01
+    au: 1993-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 373.20
+    cotisation_forfaitaire_annee: 1992
+    notes: >-
+      Décret n° 92-326 du 27 mars 1992 (LEGIARTI000006776246) : classe B, 2
+      448 F pour huit points.
+  - du: 1993-01-01
+    au: 1994-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 383.56
+    cotisation_forfaitaire_annee: 1993
+    notes: >-
+      Décret n° 93-646 du 26 mars 1993 (LEGIARTI000006930455) : classe B, 2
+      516 F pour huit points.
+  - du: 1994-01-01
+    au: 1995-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 398.81
+    cotisation_forfaitaire_annee: 1994
+    notes: >-
+      Décret du 6 juillet 1994 (LEGIARTI000006777592) : classe B, 2 616 F pour
+      huit points.
+  - du: 1995-01-01
     au: 1996-01-01
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.0
-    cotisation_forfaitaire_euros: 624.00
-    cotisation_forfaitaire_annee: 2002
+    cotisation_forfaitaire_euros: 414.05
+    cotisation_forfaitaire_annee: 1995
+    notes: >-
+      Décret n° 95-517 du 2 mai 1995 (LEGIARTI000006778334) : classe B, 2 716
+      F pour huit points.
   - du: 1996-01-01
+    au: 1997-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.03
+    borne_basse_euros: 21495.31
+    borne_haute_euros: 60903.38
+    cotisation_forfaitaire_euros: 429.91
+    cotisation_forfaitaire_annee: 1996
+    notes: >-
+      LA COTISATION PROPORTIONNELLE EST INSTITUÉE EN 1996, à 3 %, taux qu'elle
+      gardera trente ans, jusqu'à la réforme de 2026. Décret n° 96-1003 du 21
+      novembre 1996 (LEGIARTI000006771372) : 2 820 F pour huit points ; 3 % du
+      revenu entre 141 000 et 399 500 F, vingt-deux points au plus. Le seuil
+      suit le forfait jusqu'en 1999, puis ne bouge plus : 165 600 F, soit 25
+      246 €, de 1999 à 2025. D'où des bornes en euros, et non en plafonds.
+  - du: 1997-01-01
+    au: 1998-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.03
+    borne_basse_euros: 22501.47
+    borne_haute_euros: 63754.18
+    cotisation_forfaitaire_euros: 450.03
+    cotisation_forfaitaire_annee: 1997
+    notes: >-
+      Décret n° 97-830 du 4 septembre 1997 (LEGIARTI000006771809) : 2 952 F
+      pour huit points ; 3 % du revenu entre 147 600 et 418 200 F, vingt-deux
+      points au plus.
+  - du: 1998-01-01
+    au: 1999-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.03
+    borne_basse_euros: 23782.05
+    borne_haute_euros: 67382.47
+    cotisation_forfaitaire_euros: 475.64
+    cotisation_forfaitaire_annee: 1998
+    notes: >-
+      Décret n° 98-599 du 13 juillet 1998 (LEGIARTI000006772562) : 3 120 F
+      pour huit points ; 3 % du revenu entre 156 000 et 442 000 F, vingt-deux
+      points au plus.
+  - du: 1999-01-01
+    au: 2000-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.03
+    borne_basse_euros: 25245.56
+    borne_haute_euros: 71529.08
+    cotisation_forfaitaire_euros: 504.91
+    cotisation_forfaitaire_annee: 1999
+    notes: >-
+      Décret n° 99-959 du 22 novembre 1999 (LEGIARTI000006779463) : 3 312 F
+      pour huit points ; 3 % du revenu entre 165 600 et 469 200 F, vingt-deux
+      points au plus.
+  - du: 2000-01-01
+    au: 2001-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.03
+    borne_basse_euros: 25245.56
+    borne_haute_euros: 74547.57
+    cotisation_forfaitaire_euros: 537.84
+    cotisation_forfaitaire_annee: 2000
+    notes: >-
+      Décret n° 2000-1082 du 7 novembre 2000 (LEGIARTI000006779649) : 3 528 F
+      pour huit points ; 3 % du revenu entre 165 600 et 489 000 F, vingt-deux
+      points au plus.
+  - du: 2001-01-01
     au: 2002-01-01
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.03
-    borne_basse_euros: 25246
-    borne_haute_euros: 82446
-    cotisation_forfaitaire_euros: 624.00
-    cotisation_forfaitaire_annee: 2002
+    borne_basse_euros: 25245.56
+    borne_haute_euros: 78236.84
+    cotisation_forfaitaire_euros: 578.09
+    cotisation_forfaitaire_annee: 2001
     notes: >-
-      LA COTISATION PROPORTIONNELLE EST INSTITUÉE EN 1996, à 3 % — taux qu'elle
-      gardera trente ans, jusqu'à la réforme de 2026. Les bornes de son assiette
-      sont celles de 2002, premier exercice que les décrets couvrent ici.
-      LE SEUIL EST FIXÉ EN EUROS ET NE BOUGE JAMAIS : 25 246 €, de 2002 à 2025,
-      sans indexation d'aucune sorte. C'est pourquoi cette fiche porte des bornes
-      en euros et non en plafonds — les exprimer en multiples du plafond les
-      ferait dériver de 60 % sur la période.
+      Décret n° 2001-1182 du 11 décembre 2001 (LEGIARTI000006780641) : 3 792 F
+      pour huit points ; 3 % du revenu entre 165 600 et 513 200 F, vingt-deux
+      points au plus.
   - du: 2002-01-01
     au: 2003-01-01
     assiette: plafonnee_5_pass
@@ -288,7 +536,7 @@ cotisation:
     cotisation_forfaitaire_euros: 624.00
     cotisation_forfaitaire_annee: 2002
     notes: >-
-      À PARTIR D'ICI, TOUT EST LU DANS LE JOURNAL OFFICIEL. Un décret par an
+      À PARTIR D'ICI, LES DÉCRETS SONT EN EUROS. Un décret par an
       fixe ces trois nombres pour toutes les sections libérales à la fois :
       « 5° Section professionnelle des auxiliaires médicaux : cotisation
       forfaitaire : … ; taux de la cotisation proportionnelle : 3 % ; limites
@@ -317,19 +565,25 @@ cotisation:
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.03
     borne_basse_euros: 25246
-    borne_haute_euros: 89046
-    cotisation_forfaitaire_euros: 696.00
+    borne_haute_euros: 94913
+    cotisation_forfaitaire_euros: 760.00
     cotisation_forfaitaire_annee: 2005
     notes: >-
-      Le décret de 2005 ne revient ni sur le forfait ni sur les bornes : ceux de 2004 restent en vigueur.
+      Décret n° 2005-1683 du 28 décembre 2005 (JORFARTI000001297264) : «
+      Cotisation forfaitaire : 760 […] Seuil : 25 246. Plafond : 94 913 ». La
+      base y a perdu le signe de l'euro, comme en 2006 : la fiche a reconduit
+      les 696 € de 2004 pour ces deux années jusqu'au 31 décembre 2026.
   - du: 2006-01-01
     au: 2007-01-01
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.03
     borne_basse_euros: 25246
-    borne_haute_euros: 89046
-    cotisation_forfaitaire_euros: 696.00
+    borne_haute_euros: 101513
+    cotisation_forfaitaire_euros: 832.00
     cotisation_forfaitaire_annee: 2006
+    notes: >-
+      Décret n° 2006-1579 du 11 décembre 2006 (JORFARTI000001858386) : 832 €
+      et 101 513 €, le signe de l'euro perdu de même.
   - du: 2007-01-01
     au: 2008-01-01
     assiette: plafonnee_5_pass

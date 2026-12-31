@@ -69,6 +69,10 @@
 # semestrielle jusqu'en 1995, annuelle, puis au 1er avril (2009-2013), au
 # 1er octobre (2015, 2017) et au 1er janvier depuis 2019, plus le 1er juillet
 # 2022. Au-delà de 2026, un relèvement par an, en janvier.
+# carpimko_complementaire : la valeur du point des auxiliaires médicaux depuis 2022
+# (carpimko_points), que la caisse a relevée deux fois cette année-là, 5,09 € par
+# trimestre au 1er janvier et 5,10 € au 1er juillet, puis chaque 1er janvier. Avant,
+# une valeur par an, celle de valeurs_point.csv.
 regime,date_effet,valeur,fiabilite
 agirc,1947-01-01,0.006098,certifiee
 agirc,1948-01-01,0.007622,certifiee
@@ -267,6 +271,12 @@ arrco,2015-04-01,1.251300,certifiee
 arrco,2016-11-01,1.251300,certifiee
 arrco,2017-11-01,1.251300,certifiee
 arrco,2018-11-01,1.258800,certifiee
+carpimko_complementaire,2022-01-01,20.360000,haute
+carpimko_complementaire,2022-07-01,20.400000,haute
+carpimko_complementaire,2023-01-01,20.640000,haute
+carpimko_complementaire,2024-01-01,20.880000,haute
+carpimko_complementaire,2025-01-01,21.280000,haute
+carpimko_complementaire,2026-01-01,21.480000,haute
 unirs,1961-01-01,0.029453,certifiee
 unirs,1961-10-01,0.031344,certifiee
 unirs,1962-10-01,0.033295,certifiee

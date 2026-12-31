@@ -648,7 +648,9 @@ approximations:
     modèle lui garde ses 60 ans (table `cavom`), sans texte lu ; l'arrêté du 7 octobre
     2014 (JORFARTI000029830483) ne parle ni de liquidation ni d'âge, et ceux d'avant
     n'ont à l'index qu'un titre ou une notice. La CARPIMKO, avant le 3 octobre
-    2015 : le modèle la sert à l'âge de la base ; les statuts d'alors, publiés au
+    2015 : le modèle la sert à l'âge de la base, sauf avant le 13 décembre 1984, où la
+    base n'ouvre qu'à 65 ans et la complémentaire à 60, l'âge des statuts de 1984,
+    présumé avant eux (`carpimko_ages_2015`) ; les statuts d'après, publiés au
     Bulletin officiel (arrêté du 20 novembre 1996), ne sont pas lus ; depuis ce jour,
     il prend sa table (`carpimko_2016`), qu'il ne prenait qu'au 1er janvier 2016
     jusqu'au 14 novembre 2026 (action 130, ligne 16 de la file). La CPRN, avant

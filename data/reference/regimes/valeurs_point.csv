@@ -108,6 +108,15 @@
 # 2026, sauf 2014, 2016, 2017, 2019, 2020 et 2022, qui gardent la dernière
 # connue ; 2018 et 2021, de pages de tiers, sont estimées. Avant 2001, le prix
 # n'est pas publié : ces années restent au rendement (docs/limites.md).
+# CARPIMKO, régime complémentaire des auxiliaires médicaux, depuis 1956
+# (carpimko_points, saisi le 31 décembre 2026). Le point s'achète au forfait
+# du décret de l'année divisé par ses points, quatre de 1956 à 1967, six en
+# 1968, huit de 1969 à 2025 ; la proportionnelle achète au même prix depuis
+# 1996. 2026 : 391 €, calculette de la caisse. Avant 1980 et en 1982, le
+# décret n'est pas lu : prix ramené sur les prix, ou interpolé, et forfait
+# présumé au même prix, d'où les points du règlement. Valeur de service : la
+# caisse depuis 2010, la CNAVPL (document n° 11 du COR, 8 avril 2009) de 2000
+# à 2009 ; avant, celle de 2000 ramenée par les prix.
 regime,annee,mesure,valeur,fiabilite
 agirc,1947,salaire_reference,0.039637,certifiee
 agirc,1947,valeur_service,0.006098,certifiee
@@ -1014,6 +1023,104 @@ carmf_complementaire,2025,valeur_service,76.150000,certifiee
 carmf_complementaire,2026,salaire_reference,1723.003472,moyenne
 carmf_complementaire,2026,taux_appel,1.000000,moyenne
 carmf_complementaire,2026,valeur_service,77.140000,moyenne
+carpimko_complementaire,1956,salaire_reference,4.594022,estimee
+carpimko_complementaire,1957,salaire_reference,4.750907,estimee
+carpimko_complementaire,1958,salaire_reference,5.468009,estimee
+carpimko_complementaire,1959,salaire_reference,5.804183,estimee
+carpimko_complementaire,1960,salaire_reference,6.005878,estimee
+carpimko_complementaire,1961,salaire_reference,6.207555,estimee
+carpimko_complementaire,1962,salaire_reference,6.498876,estimee
+carpimko_complementaire,1963,salaire_reference,6.812642,estimee
+carpimko_complementaire,1964,salaire_reference,7.036709,estimee
+carpimko_complementaire,1965,salaire_reference,7.216005,estimee
+carpimko_complementaire,1966,salaire_reference,7.417692,estimee
+carpimko_complementaire,1967,salaire_reference,7.619379,estimee
+carpimko_complementaire,1968,salaire_reference,7.955546,estimee
+carpimko_complementaire,1969,salaire_reference,8.470986,estimee
+carpimko_complementaire,1970,salaire_reference,8.919186,estimee
+carpimko_complementaire,1971,salaire_reference,9.412238,estimee
+carpimko_complementaire,1972,salaire_reference,9.994856,estimee
+carpimko_complementaire,1973,salaire_reference,10.711987,estimee
+carpimko_complementaire,1974,salaire_reference,12.191098,estimee
+carpimko_complementaire,1975,salaire_reference,13.625381,estimee
+carpimko_complementaire,1976,salaire_reference,14.947588,estimee
+carpimko_complementaire,1977,salaire_reference,16.336966,estimee
+carpimko_complementaire,1978,salaire_reference,17.815951,estimee
+carpimko_complementaire,1979,salaire_reference,19.743281,estimee
+carpimko_complementaire,1980,salaire_reference,22.410006,haute
+carpimko_complementaire,1981,salaire_reference,25.306537,haute
+carpimko_complementaire,1982,salaire_reference,28.598750,estimee
+carpimko_complementaire,1983,salaire_reference,32.319192,haute
+carpimko_complementaire,1984,salaire_reference,34.301029,haute
+carpimko_complementaire,1985,salaire_reference,36.816438,haute
+carpimko_complementaire,1986,salaire_reference,38.493377,haute
+carpimko_complementaire,1987,salaire_reference,39.408071,haute
+carpimko_complementaire,1988,salaire_reference,40.742000,haute
+carpimko_complementaire,1989,salaire_reference,42.075929,haute
+carpimko_complementaire,1990,salaire_reference,43.600419,haute
+carpimko_complementaire,1991,salaire_reference,45.277358,haute
+carpimko_complementaire,1992,salaire_reference,46.649399,haute
+carpimko_complementaire,1993,salaire_reference,47.945216,haute
+carpimko_complementaire,1994,salaire_reference,49.850829,haute
+carpimko_complementaire,1995,salaire_reference,51.756441,haute
+carpimko_complementaire,1996,salaire_reference,53.738279,haute
+carpimko_complementaire,1997,salaire_reference,56.253687,haute
+carpimko_complementaire,1998,salaire_reference,59.455117,haute
+carpimko_complementaire,1999,salaire_reference,63.113893,haute
+carpimko_complementaire,2000,salaire_reference,67.230017,haute
+carpimko_complementaire,2000,valeur_service,15.510000,moyenne
+carpimko_complementaire,2001,salaire_reference,72.260834,haute
+carpimko_complementaire,2001,valeur_service,15.650000,estimee
+carpimko_complementaire,2002,salaire_reference,78.000000,haute
+carpimko_complementaire,2002,valeur_service,15.840000,estimee
+carpimko_complementaire,2003,salaire_reference,85.000000,haute
+carpimko_complementaire,2003,valeur_service,16.120000,estimee
+carpimko_complementaire,2004,salaire_reference,87.000000,haute
+carpimko_complementaire,2004,valeur_service,16.400000,estimee
+carpimko_complementaire,2005,salaire_reference,95.000000,haute
+carpimko_complementaire,2005,valeur_service,16.680000,estimee
+carpimko_complementaire,2006,salaire_reference,104.000000,haute
+carpimko_complementaire,2006,valeur_service,16.960000,estimee
+carpimko_complementaire,2007,salaire_reference,114.000000,haute
+carpimko_complementaire,2007,valeur_service,17.280000,estimee
+carpimko_complementaire,2008,salaire_reference,124.000000,haute
+carpimko_complementaire,2008,valeur_service,17.480000,estimee
+carpimko_complementaire,2009,salaire_reference,128.000000,haute
+carpimko_complementaire,2009,valeur_service,18.000000,haute
+carpimko_complementaire,2010,salaire_reference,138.000000,haute
+carpimko_complementaire,2010,valeur_service,18.080000,haute
+carpimko_complementaire,2011,salaire_reference,150.000000,haute
+carpimko_complementaire,2011,valeur_service,18.280000,haute
+carpimko_complementaire,2012,salaire_reference,162.000000,haute
+carpimko_complementaire,2012,valeur_service,18.680000,haute
+carpimko_complementaire,2013,salaire_reference,172.000000,haute
+carpimko_complementaire,2013,valeur_service,19.040000,haute
+carpimko_complementaire,2014,salaire_reference,174.000000,haute
+carpimko_complementaire,2014,valeur_service,19.240000,haute
+carpimko_complementaire,2015,salaire_reference,175.000000,haute
+carpimko_complementaire,2015,valeur_service,19.320000,haute
+carpimko_complementaire,2016,salaire_reference,175.000000,haute
+carpimko_complementaire,2016,valeur_service,19.320000,moyenne
+carpimko_complementaire,2017,salaire_reference,182.000000,haute
+carpimko_complementaire,2017,valeur_service,19.360000,haute
+carpimko_complementaire,2018,salaire_reference,191.000000,haute
+carpimko_complementaire,2018,valeur_service,19.600000,haute
+carpimko_complementaire,2019,salaire_reference,203.000000,haute
+carpimko_complementaire,2019,valeur_service,19.880000,haute
+carpimko_complementaire,2020,salaire_reference,206.000000,haute
+carpimko_complementaire,2020,valeur_service,20.160000,haute
+carpimko_complementaire,2021,salaire_reference,218.000000,haute
+carpimko_complementaire,2021,valeur_service,20.200000,haute
+carpimko_complementaire,2022,salaire_reference,230.000000,haute
+carpimko_complementaire,2022,valeur_service,20.400000,haute
+carpimko_complementaire,2023,salaire_reference,243.000000,haute
+carpimko_complementaire,2023,valeur_service,20.640000,haute
+carpimko_complementaire,2024,salaire_reference,272.000000,haute
+carpimko_complementaire,2024,valeur_service,20.880000,haute
+carpimko_complementaire,2025,salaire_reference,289.000000,haute
+carpimko_complementaire,2025,valeur_service,21.280000,haute
+carpimko_complementaire,2026,salaire_reference,391.000000,moyenne
+carpimko_complementaire,2026,valeur_service,21.480000,haute
 carpv_complementaire,1996,valeur_service,31.980000,moyenne
 carpv_complementaire,1997,valeur_service,30.700000,moyenne
 carpv_complementaire,1998,valeur_service,31.060000,moyenne

@@ -96,23 +96,34 @@ ircec_raap,2026,2100,0.1080,haute
 # rendement à 5,95 % : il n'a pas quitté la bande 5,92 – 5,97 % en sept
 # exercices. Avant 2020 la caisse ne publie rien ; la valeur centrale de cette
 # bande est reconduite, et c'est une estimation.
-# CARPIMKO : rendement RECALCULÉ ANNÉE PAR ANNÉE, et vérifié deux fois. Les
-# statuts approuvés par l'arrêté du 14 novembre 2025 disent que, de 1996 à 2025,
-# la cotisation forfaitaire ouvrait 8 points et la proportionnelle 22 au
-# maximum ; les décrets annuels donnent le forfait, le taux et les bornes ; la
-# caisse publie la valeur du point depuis 2010. Les deux parts donnent alors LE
-# MÊME rendement, chaque année, à la quatrième décimale près — 8 × valeur de
-# service / forfait d'un côté, 22 × valeur de service / (plafond − seuil) × 3 %
-# de l'autre. Il tombe de 13,10 % en 2010 à 7,36 % en 2025.
-# Avant 2010 la caisse ne publie pas la valeur du point : c'est le rendement de
-# 2010 qui est reconduit. En 2026 le coût d'acquisition du point n'est publié
-# ni au Journal officiel ni sur le site de la caisse, mais la calculette de la
-# CARPIMKO le laisse lire (22 septembre 2026) : sur neuf revenus, de 3 000 à
-# 250 000 €, la cotisation divisée par les points donne 390,8 à 391,1 € — les
-# points n'y ont que deux décimales. 21,48 / 391 = 5,49 %. Reconduire 7,36 %
-# achetait un tiers de points de trop ; lue sur une calculette et non sur un
-# barème, la valeur reste `moyenne`.
-carpimko_complementaire,1984,2009,0.1310,estimee
+# CARPIMKO : depuis le 31 décembre 2026, le moteur compte les points au prix
+# de chaque année et les sert à la valeur du point (`valeurs_point.csv`) ; ces
+# rendements ne servent plus qu'aux cotisations d'après 2026, dernière année
+# dont le prix est connu, que 5,49 % sert. Le rendement est celui de l'année,
+# valeur de service sur prix d'achat : 8 × valeur du point / forfait, ou, ce
+# qui revient au même à la quatrième décimale, 22 × valeur du point / (3 % ×
+# (plafond − seuil)). La CNAVPL écrit 23,07 % en 2000 et 14,06 % en 2009
+# (document n° 11 du COR, 8 avril 2009, p. 16) ; de 2001 à 2008, son graphique,
+# sauf 2004, interpolée, où il ferait baisser la valeur du point.
+# Avant 2000, celui de 2000 est un minimum, la CNAVPL le disant « supérieur à
+# 30 % à la fin des années 80 ». Servir toute une carrière au rendement de
+# l'année du départ, comme le modèle le faisait, revient à racheter tous les
+# points au prix de cette année-là. 2026 : le coût d'acquisition n'est publié
+# ni au Journal officiel ni sur le site de la caisse, mais sa calculette le
+# laisse lire (22 septembre 2026) : sur neuf revenus, de 3 000 à 250 000 €, la
+# cotisation divisée par les points donne 390,8 à 391,1 € ; 21,48 / 391 =
+# 5,49 %.
+carpimko_complementaire,1956,1999,0.2307,estimee
+carpimko_complementaire,2000,2000,0.2307,moyenne
+carpimko_complementaire,2001,2001,0.2166,estimee
+carpimko_complementaire,2002,2002,0.2031,estimee
+carpimko_complementaire,2003,2003,0.1896,estimee
+carpimko_complementaire,2004,2004,0.1885,estimee
+carpimko_complementaire,2005,2005,0.1756,estimee
+carpimko_complementaire,2006,2006,0.1631,estimee
+carpimko_complementaire,2007,2007,0.1516,estimee
+carpimko_complementaire,2008,2008,0.1410,estimee
+carpimko_complementaire,2009,2009,0.1406,haute
 carpimko_complementaire,2010,2010,0.1310,haute
 carpimko_complementaire,2011,2011,0.1219,haute
 carpimko_complementaire,2012,2012,0.1153,haute

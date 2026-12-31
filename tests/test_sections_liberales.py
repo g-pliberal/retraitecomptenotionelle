@@ -35,7 +35,7 @@ from outils_pont import dates_et_motifs
 from retraite_notionnelle.types_du_pont.carriere import LigneRelevee, Metier
 
 from facade import (Carriere, Simulateur, acquerir, commun, completer, compter, coordonner,
-                    releve)
+                    liquider, releve)
 
 
 @pytest.fixture(scope="module")
@@ -1013,6 +1013,15 @@ def test_la_cipav_majore_le_report_depuis_2008_dans_les_deux_moteurs():
     assert "majoration" not in pension("1940-03-10")["detail"]
 
 
+def _points_carpimko_au_texte(requete: dict) -> float:
+    """Les points de la carrière d'une requête, comptés au règlement et aux
+    décrets annuels (``tests/test_carpimko_complementaire.py``), non au moteur."""
+    from outils_pont import Saisies
+    from test_carpimko_complementaire import points_au_texte
+
+    return points_au_texte(Saisies().carriere(requete))
+
+
 def test_la_carpimko_majore_le_report_des_le_3_octobre_2015_dans_les_deux_moteurs():
     """Ligne 16 de la file des corrections (action 130) : l'arrêté du
     31 juillet 2015, publié le 2 octobre 2015 sans date d'effet
@@ -1030,10 +1039,9 @@ def test_la_carpimko_majore_le_report_des_le_3_octobre_2015_dans_les_deux_moteur
     # ANTÉRIEURE […] 65 ans »), le 10 mars 2014. Trimestres civils entiers
     # d'ajournement : d'avril 2014 à septembre 2015, six, pour une pension du
     # 1er novembre comme du 1er décembre 2015 ; 1 + 6 × 0,0125 = 1,075.
-    # Au 1er novembre 2015, 5 298,1861 € sans majoration (note
-    # `130/2026-11-06-e13-surcote-par-age-seul.md`) : × 1,075 = 5 695,55 €,
-    # 397,36 € de plus. Depuis le 4 décembre 2026, le forfait de l'année
-    # incomplète au prorata : 5 272,4261 €, × 1,075 = 5 667,86 €. Au 1er octobre 2015, l'arrêté n'est pas en vigueur.
+    # Le montant : les points du règlement à 19,32 €, la valeur que la caisse
+    # publie pour 2015, × 1,075. Au 1er octobre 2015, l'arrêté n'est pas en
+    # vigueur.
     requete = {**REQUETE, "statut": "auxiliaire_medical", "naissance": "1949-03-10"}
     cas = [{"cle": mois, "requete": {**requete, "liquidation": age}}
            for mois, age in (("octobre", "66.5"), ("novembre", "66.5833"),
@@ -1048,7 +1056,8 @@ def test_la_carpimko_majore_le_report_des_le_3_octobre_2015_dans_les_deux_moteur
     assert "majoration" not in pension("octobre")["detail"]
     de_novembre = pension("novembre")
     assert de_novembre["detail"].endswith("coefficient de majoration 1.0750")
-    assert de_novembre["montant"] == pytest.approx(5667.86, abs=0.01)
+    points = _points_carpimko_au_texte({**requete, "liquidation": "66.5833"})
+    assert de_novembre["montant"] == pytest.approx(points * 19.32 * 1.075, rel=1e-4)
     assert pension("decembre")["detail"].endswith("coefficient de majoration 1.0750")
 
 
@@ -1070,10 +1079,10 @@ def test_la_carpimko_ne_majore_pas_avant_l_age_legal_de_la_base_les_nes_avant_19
     # légal de leur base.
     # Né le 10 décembre 1954 : 61 ans et 7 mois le 10 juillet 2016. Pension du
     # 1er janvier 2017 (62 ans) : un seul trimestre civil entier d'ajournement,
-    # octobre à décembre 2016, 1,0125 ; 5 475,8887 € sans coefficient (note
-    # `130/2026-11-05-e3-bis-corrections-de-r-e4.md`) × 1,0125 = 5 544,34 €, au
-    # lieu de 5 681,23 € : 136,90 € de moins. Pension du 1er janvier 2018
-    # (63 ans) : cinq trimestres civils, d'octobre 2016 à décembre 2017, 1,0625.
+    # octobre à décembre 2016, 1,0125, et non trois ; les points du règlement à
+    # 19,36 €, la valeur que la caisse publie au 1er janvier 2017. Pension du
+    # 1er janvier 2018 (63 ans) : cinq trimestres civils, d'octobre 2016 à
+    # décembre 2017, 1,0625.
     # Né le 10 décembre 1955 : 62 ans le 10 décembre 2017. Pension du
     # 1er janvier 2019 (63 ans) : les quatre trimestres civils de 2018, 1,05.
     # Né le 10 décembre 1956, que le texte ne tranche pas (son abattement, par
@@ -1095,51 +1104,54 @@ def test_la_carpimko_ne_majore_pas_avant_l_age_legal_de_la_base_les_nes_avant_19
 
     de_1954 = pension("1954 à 62 ans")
     assert de_1954["detail"].endswith("coefficient de majoration 1.0125")
-    assert de_1954["montant"] == pytest.approx(5544.34, abs=0.01)
+    points = _points_carpimko_au_texte(cas[0]["requete"])
+    assert de_1954["montant"] == pytest.approx(points * 19.36 * 1.0125, rel=1e-4)
     assert pension("1954 à 63 ans")["detail"].endswith("coefficient de majoration 1.0625")
     assert pension("1955 à 63 ans")["detail"].endswith("coefficient de majoration 1.0500")
     assert pension("1956 à 63 ans")["detail"].endswith("coefficient de majoration 1.0750")
 
 
 #: Statuts de 1984 de la CARPIMKO (action 130, ligne 20 de la file) : la clé —
-#: naissance, âge demandé, titre déclaré — et ce que le texte sert, le montant
-#: annuel et le coefficient. L'auxiliaire médical entre à vingt ans : sa durée
-#: du régime de base est atteinte à 60 ans. Les montants sans coefficient sont
-#: ceux de la note `130/2026-11-05-e3-bis-corrections-de-r-e4.md`, qui ne
-#: bougent pas ; les coefficients, ceux de l'article 12, posés à la main.
+#: naissance, âge demandé, titre déclaré — et ce que le texte sert : la date
+#: d'effet, les points et le coefficient, posés à la main. L'auxiliaire médical
+#: entre à vingt ans : sa durée du régime de base est atteinte à 60 ans. Ses
+#: points, à l'article 8 (LEGIARTI000006782877), depuis 1956 : quatre par an
+#: jusqu'en 1967, 48, six en 1968, huit de 1969 à 1984, 128, soit 182 ; puis deux
+#: pour les trois mois de l'année du départ, au prorata que le modèle présume
+#: (l'article ne dit rien de l'année incomplète), 184 au 1er avril 1985, et huit
+#: de plus par an. Le modèle ne comptait que depuis 1984, au rendement : 71,42 €
+#: au 1er avril 1985, pour dix points.
 CARPIMKO_STATUTS_DE_1984 = {
     # Né le 10 mars 1925, 60 ans le 10 mars 1985, pension au 1er avril 1985 :
-    # « 0,75 si la liquidation intervient à soixante ans », 71,4217 × 0,75 =
-    # 53,57 €, au lieu de 71,42 € : 17,85 € de moins.
-    ("1925-03-10", "60", ""): (53.57, 0.75),
-    # Le même à 61 ans, le 1er avril 1986 : « 0,80 », 131,9762 × 0,80 = 105,58 €.
-    ("1925-03-10", "61", ""): (105.58, 0.80),
-    # Né le 10 mars 1922, à 64 ans, le 1er avril 1986 : « 0,95 », 131,9762 ×
-    # 0,95 = 125,38 € ; à 65 ans, le 1er avril 1987, sans coefficient, 196,63 €.
-    ("1922-03-10", "64", ""): (125.38, 0.95),
-    ("1922-03-10", "65", ""): (196.63, 1.0),
+    # « 0,75 si la liquidation intervient à soixante ans ».
+    ("1925-03-10", "60", ""): ("1985-04", 184, 0.75),
+    # Le même à 61 ans, le 1er avril 1986 : « 0,80 ».
+    ("1925-03-10", "61", ""): ("1986-04", 192, 0.80),
+    # Né le 10 mars 1922, à 64 ans, le 1er avril 1986 : « 0,95 » ; à 65 ans, le
+    # 1er avril 1987, sans coefficient.
+    ("1922-03-10", "64", ""): ("1986-04", 192, 0.95),
+    ("1922-03-10", "65", ""): ("1987-04", 200, 1.0),
     # Article 10, 1° : « soixante ans en cas d'inaptitude au travail, ou s'ils
     # ont la qualité d'ancien déporté ou interné ». Sans coefficient à 60 ans.
-    ("1925-03-10", "60", "inaptitude"): (71.42, 1.0),
-    ("1925-03-10", "60", "deporte"): (71.42, 1.0),
+    ("1925-03-10", "60", "inaptitude"): ("1985-04", 184, 1.0),
+    ("1925-03-10", "60", "deporte"): ("1985-04", 184, 1.0),
     # Article 11 : « Les dispositions de la loi du 21 novembre 1973 concernant
     # les anciens prisonniers de guerre et les anciens combattants […] sont
     # applicables au présent régime complémentaire » — 60 ans pour cinquante-
     # quatre mois de captivité ou de services, 64 ans pour six à dix-sept mois
     # (décret n° 74-54, article 1er).
-    ("1925-03-10", "60", "guerre=54"): (71.42, 1.0),
-    ("1925-03-10", "60", "guerre=6"): (53.57, 0.75),
+    ("1925-03-10", "60", "guerre=54"): ("1985-04", 184, 1.0),
+    ("1925-03-10", "60", "guerre=6"): ("1985-04", 184, 0.75),
     # Né le 10 mars 1927, pension au 1er avril 1987, la dernière date d'effet
-    # que les statuts de 1984 liquident (un trimestre civil, article 11) :
-    # 196,6258 × 0,75 = 147,47 €.
-    ("1927-03-10", "60", ""): (147.47, 0.75),
+    # que les statuts de 1984 liquident (un trimestre civil, article 11).
+    ("1927-03-10", "60", ""): ("1987-04", 200, 0.75),
     # Né le 10 mars 1930, pension au 1er avril 1990 : après l'arrêté du 20 mai
-    # 1987, dont le texte n'est pas lu, le modèle garde sa lecture, 415,87 €.
-    ("1930-03-10", "60", ""): (415.87, 1.0),
+    # 1987, dont le texte n'est pas lu, le modèle garde sa lecture.
+    ("1930-03-10", "60", ""): ("1990-04", 224, 1.0),
 }
 
 
-def test_la_carpimko_minore_par_l_age_seul_de_1984_a_juin_1987():
+def test_la_carpimko_minore_par_l_age_seul_de_1984_a_juin_1987(simulateur):
     """Ligne 20 de la file des corrections (action 130). Statuts de 1984
     (arrêté du 22 février 1984, JORFTEXT000000315359), article 12
     (LEGIARTI000006782881) : « Le bénéfice de la retraite peut être accordé
@@ -1150,8 +1162,10 @@ def test_la_carpimko_minore_par_l_age_seul_de_1984_a_juin_1987():
     0,95 […] à soixante-quatre ans. » Aucune durée n'y entre ; le modèle
     annulait la minoration quand celle du régime de base était atteinte. Lus
     jusqu'au 4 juin 1987, jour où paraît l'arrêté du 20 mai 1987. Servi par le
-    portage, confronté au témoin des servis."""
+    portage, confronté au témoin des servis. La valeur du point d'alors n'est
+    pas publiée : celle de 2000, 15,51 €, est ramenée par les prix."""
     from outils_pont import servi_et_fige
+    from retraite_notionnelle.calendrier import DateMois
     from test_complementaires_liberales_a_leur_age import REQUETE
 
     requete = {**REQUETE, "statut": "auxiliaire_medical", "debut": "20"}
@@ -1169,12 +1183,18 @@ def test_la_carpimko_minore_par_l_age_seul_de_1984_a_juin_1987():
     servis, refus = servi_et_fige(cas)
     assert refus == {}, refus
     ecarts = {}
-    for cle, (montant, coefficient) in CARPIMKO_STATUTS_DE_1984.items():
+    for cle, (effet, points, coefficient) in CARPIMKO_STATUTS_DE_1984.items():
+        valeur = liquider.valeur_du_point(
+            simulateur.scenario_actuel, "carpimko_complementaire",
+            DateMois(*(int(n) for n in effet.split("-"))))[0]
+        assert valeur == pytest.approx(
+            15.51 * simulateur.macro.coefficient_prix(2000, int(effet[:4])), rel=1e-9)
         actuel = servis["|".join(cle)]["actuel"]
         [pension] = [p for p in actuel["pensions_par_regime"]
                      if p["regime"] == "carpimko_complementaire"]
         if (_coefficient(pension["detail"]) != pytest.approx(coefficient)
-                or pension["montant"] != pytest.approx(montant, abs=0.005)):
+                or pension["montant"] != pytest.approx(
+                    points * valeur * coefficient, rel=1e-4)):
             ecarts[cle] = (_coefficient(pension["detail"]), round(pension["montant"], 2))
     assert ecarts == {}, ecarts
 
@@ -1868,8 +1888,9 @@ def test_la_date_d_effet_au_trimestre_civil_se_pose_a_la_main(effets_des_liberau
     le médecin né le 10 mai 1964, 14 056,14 €, un mois, 1 171,35 €. Elle
     gagne les trimestres du report : le médecin né le 10 mars 1964, deux mois
     de trop, 2 337,68 €, puis 14 026,06 / 1,05 × 1,0625 = 14 193,04 € ; l'auxiliaire
-    médical, un mois de trop, 475,50 €, puis 5 706,01 / 1,025 × 1,0375 =
-    5 775,59 €, aux euros de 2026, l'année du départ déclaré. Depuis le
+    médical, un mois de trop, puis trois trimestres civils au lieu de deux, 1,0375
+    et non 1,025, sur les points que le règlement compte depuis 1956, servis à
+    21,48 €, la valeur que la caisse publie en 2026. Depuis le
     20 novembre 2026, la complémentaire des médecins compte ses points de 1996
     à 2026 au prix de la caisse, et non plus au rendement de l'année du
     départ : 16 065,65 € au lieu de 14 056,14 €, et 16 035,56 / 1,05 × 1,0625 =
@@ -1878,8 +1899,9 @@ def test_la_date_d_effet_au_trimestre_civil_se_pose_a_la_main(effets_des_liberau
     même prix : 17 604,69 €, et 17 564,28 / 1,05 × 1,0625 = 17 773,38 €.
     Depuis le 4 décembre 2026, le forfait de l'année incomplète, celle de
     l'installation comme celle du départ, ne compte qu'au prorata de ses mois :
-    17 458,54 €, et 17 491,20 / 1,05 × 1,0625 = 17 699,43 € ; l'auxiliaire
-    médical, 5 662,51 / 1,025 × 1,0375 = 5 731,57 €.
+    17 458,54 €, et 17 491,20 / 1,05 × 1,0625 = 17 699,43 €. Jusqu'au
+    31 décembre 2026, l'auxiliaire médical tirait 5 731,57 € de cotisations toutes
+    servies à 5,49 %, le rendement de l'année de son départ.
     Depuis le 2 décembre 2026, le pharmacien compte ses 183 trimestres à la
     valeur du trimestre, 328,80 / 4 € en 2026 ramenés aux prix de 2027
     (83,6385 €) : 15 305,85 € au lieu de 14 548,91 €.
@@ -1900,9 +1922,12 @@ def test_la_date_d_effet_au_trimestre_civil_se_pose_a_la_main(effets_des_liberau
     assert montant("medecin_liberal|1964-03-10|22|63.0833",
                    "carmf_complementaire") == pytest.approx(
                        17_491.20 / 1.05 * 1.0625, abs=0.01)
+    points = _points_carpimko_au_texte({
+        **REQUETE_DE_LIBERAL, "statut": "auxiliaire_medical", "naissance": "1959-11-10",
+        "debut": "26", "liquidation": "67"})
     assert montant("auxiliaire_medical|1959-11-10|26|67",
                    "carpimko_complementaire") == pytest.approx(
-                       5_662.51 / 1.025 * 1.0375, abs=0.01)
+                       points * 21.48 * 1.0375, rel=1e-4)
 
 
 def test_la_page_dit_la_complementaire_servie_au_trimestre_civil():

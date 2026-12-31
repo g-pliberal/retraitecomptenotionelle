@@ -249,23 +249,24 @@ fonctionnaires du Pacifique). Chacun a ses textes, à lire avant d'être porté.
 
 ## Un rendement unique là où il faudrait une série
 
-La fiche CARPIMKO met en lumière une approximation qui vaut pour TOUS les
-régimes convertis par `rendements_points.csv` : le moteur applique **un seul
-rendement, celui de l'année de liquidation**, aux cotisations revalorisées de
-toute la carrière. Or le rendement de la CARPIMKO tombe de <!--chiffre:cellule(data/reference/regimes/rendements_points.csv:rendement*100?regime=carpimko_complementaire&debut=2010)-->13,10<!--/--> % en 2010 à
-<!--chiffre:cellule(data/reference/regimes/rendements_points.csv:rendement*100?regime=carpimko_complementaire&debut=2025)-->7,36<!--/--> % en 2025. Une infirmière qui liquide en 2027 voit donc ses cotisations de
-2010 converties au rendement de 2025 au lieu du leur, à peine plus de la moitié :
-sa complémentaire ressort très en deçà de ce que l'accumulation année par année
-en donnerait — d'un tiers, quand cette section a été écrite.
+Un régime que `valeurs_point.csv` ne couvre pas passe par
+`rendements_points.csv` : le moteur applique **un seul rendement, celui de
+l'année de liquidation**, aux cotisations revalorisées de toute la carrière.
+C'est racheter tous les points au prix de l'année du départ. Une caisse qui
+relève le prix de son point plus vite que sa valeur a vendu les anciens moins
+cher, et la pension ressort trop basse.
 
-Le chemin exact existe déjà dans le moteur — `valeurs_point.csv`, qui accumule
-des points année par année —, et la CARPIMKO a de quoi l'emprunter : son prix
-du point implicite est le forfait divisé par 8, et il donne les mêmes points que
-la part proportionnelle divisée par 22. Ce qui manque n'est pas la donnée mais
-le raccordement : `valeurs_point.csv` est un fichier CERTIFIÉ, dont le journal
-verrouille le nombre de lignes par niveau, et y verser des valeurs demande un
-contrôle dans `verifier_donnees.py` — donc un récupérateur pour la valeur de
-service, que la caisse publie en PDF depuis 2010.
+**La complémentaire de la CARPIMKO est raccordée** depuis le 31 décembre 2026.
+Son règlement compte les points depuis 1956, le décret de chaque année donne la
+cotisation forfaitaire qui en achète huit, la caisse et la CNAVPL la valeur du
+point ; `scripts/fetch/carpimko_points.py` les verse. Son rendement est tombé de
+<!--chiffre:cellule(data/reference/regimes/rendements_points.csv:rendement*100?regime=carpimko_complementaire&debut=2000)-->23,07<!--/--> % en 2000 à <!--chiffre:cellule(data/reference/regimes/rendements_points.csv:rendement*100?regime=carpimko_complementaire&debut=2026)-->5,49<!--/--> % en 2026 : servir toute une carrière au dernier
+ôtait plus de la moitié de la pension. Trois réserves. Les décrets d'avant 1980
+ne sont pas lus : la cotisation y est présumée, ce qui touche le compte
+notionnel, non les points. La valeur du point d'avant 2000 n'est pas publiée :
+celle de 2000 y est ramenée par les prix. Le statut ne distingue pas les
+masseurs-kinésithérapeutes des infirmiers, et ne porte pas le supplément de
+points que le règlement donne aux premiers pour leurs années d'avant 1983.
 
 **La complémentaire des médecins est raccordée** : la chronologie de la CARMF
 donne, pour chaque année depuis que la cotisation est toute proportionnelle,
@@ -369,7 +370,6 @@ modèle :
 | `ircec_racd` | 1964-2026 | 3 | 50 | 2 | 0 |
 | `seita` | 1935-2026 | 8 | 49 | 0 | 0 |
 | `cese_membres` | 1957-2026 | 14 | 48 | 0 | 0 |
-| `carcdsf_complementaire` | 1949-2026 | 22 | 48 | 0 | 0 |
 | `regimes_professionnels_integres` | 1947-1993 | 1 | 47 | 0 | 0 |
 | `mines` | 1930-2026 | 22 | 44 | 1 | 0 |
 | `cnbf_complementaire` | 1979-2026 | 2 | 40 | 0 | 0 |
@@ -384,6 +384,7 @@ modèle :
 | `crpnpac` | 1963-2026 | 4 | 32 | 5 | 0 |
 | `cps_polynesie_tranche_b` | 1995-2026 | 1 | 32 | 0 | 0 |
 | `cavp_complementaire` | 1949-2026 | 8 | 29 | 2 | 0 |
+| `carcdsf_complementaire` | 1955-2026 | 47 | 26 | 0 | 0 |
 | `chemins_fer_secondaires` | 1930-1954 | 1 | 25 | 0 | 0 |
 | `organic` | 1949-2006 | 15 | 24 | 0 | 0 |
 | `msa_rco` | 2003-2026 | 1 | 24 | 24 | 0 |
@@ -405,7 +406,7 @@ modèle :
 | `rco_artisans` | 1979-2012 | 10 | 12 | 2 | 0 |
 | `rci` | 2013-2026 | 2 | 12 | 2 | 0 |
 | `msa_salaries` | 1945-2026 | 35 | 12 | 0 | 0 |
-| `carpimko_complementaire` | 1984-2026 | 27 | 12 | 0 | 0 |
+| `carpimko_complementaire` | 1956-2026 | 49 | 12 | 0 | 0 |
 | `arrco` | 1961-2018 | 18 | 12 | 1 | 0 |
 | `igrante` | 1960-1970 | 1 | 11 | 0 | 0 |
 | `enseignants_prive_additionnel` | 2005-2026 | 6 | 11 | 1 | 0 |

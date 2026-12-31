@@ -28,8 +28,9 @@ lit:
 ecrit:
 - >-
   la cotisation proportionnelle de l'année, 8,7 % de l'assiette bornée entre un
-  demi-plafond et trois plafonds, que `liquider_chaque_regime` sert au rendement de
-  l'année de liquidation et que le compte notionnel porte
+  demi-plafond et trois plafonds, que `acquerir_les_droits` convertit en points au
+  coût de 2026, 391 €, que `liquider_chaque_regime` sert au rendement de l'année de
+  liquidation après 2026, et que le compte notionnel porte
   (`ConstructeurCompte._cotisation_ligne`)
 dates_qui_decident:
 - revenu.annee
@@ -175,15 +176,33 @@ versions:
 approximations:
 - version: [cotisations_d_avant_2026]
   textes: >-
-    décret n° 84-143, article 2, rédaction de 2012 ; règlement de 2026, article 1er
-    (JORFARTI000054435915)
+    règlement de 2026, article 1er (JORFARTI000054435915) ; statuts de 1984, articles 9
+    et 26 (LEGIARTI000006782878, LEGIARTI000006782896)
   ecart: >-
-    Le modèle ne compte pas les points de la CARPIMKO : ni les « 8 points au titre de
-    la cotisation forfaitaire » et les « 22 points maximum au titre de la cotisation
-    proportionnelle » de 1996 à 2025, ni les points de 1956 à 1995 que le règlement de
-    2026 énumère, son régime ne commençant qu'en 1984 ; il sert les cotisations
-    revalorisées au rendement. Hors de cette fiche, que la cotisation de 2026 ouvre.
-  effet: non mesuré
+    Le modèle compte les points d'avant 2026 depuis le 31 décembre 2026, quatre, six
+    puis huit par an, et jusqu'à trente de 1996 à 2025 (`valeurs_point.csv`, hors de
+    cette fiche). Il ne porte ni les classes facultatives de 1956 à 1995, ni les
+    dispenses qui réduisent les points, ni le supplément des
+    masseurs-kinésithérapeutes, orthophonistes et orthoptistes affiliés avant le 31
+    décembre 1982, que le statut ne distingue pas des infirmiers : un point de 48 à
+    71 points acquis à cette date, deux jusqu'à 81, trois jusqu'à 88, quatre jusqu'à
+    93, cinq jusqu'à 98, puis « 1 point tous les 5 points ».
+  effet: >-
+    le supplément, trois points pour onze années de cotisation fin 1982, 64 € par an en
+    2026 ; non mesuré pour le reste
+- version: [cotisations_d_avant_2026]
+  textes: >-
+    statuts de 1984, article 8 (LEGIARTI000006782877) ; statuts d'août 2022, articles 5
+    à 8 (site de la caisse) ; règlement de 2026, article 1er
+  ecart: >-
+    Les textes lus attachent les points à la cotisation de l'année, « annuellement »,
+    et ne disent rien de l'année commencée ou finie en cours de route. Le modèle
+    proratise aux mois d'exercice le forfait, ses points et les bornes de l'assiette,
+    comme à la base, dont les statuts reprennent « les modalités de versement des
+    cotisations » (article 5) : une présomption.
+  effet: >-
+    pour un départ au 1er avril, deux points des huit du forfait, 43 € par an en 2026 ;
+    non mesuré pour le reste
 - version: [decret_2025_1076]
   textes: >-
     décret n° 84-143, article 2, rédaction de 2026 ; décret n° 2025-1076, article 14,
@@ -191,10 +210,11 @@ approximations:
   ecart: >-
     Le coût d'acquisition du point, que l'article 2 fait fixer « chaque année par
     décret », n'est pas à l'article 14, qui ne donne que le taux et les limites de
-    l'assiette ; l'index JORF n'a pas d'autre texte qui le fixe pour 2026. Le modèle ne
-    compte pas de points : il sert les cotisations revalorisées au rendement de
-    l'année de liquidation, 5,49 % depuis 2026, 21,48 € de service pour 391 €
-    d'acquisition, lus sur la calculette de la caisse.
+    l'assiette ; l'index JORF n'a pas d'autre texte qui le fixe pour 2026. Le modèle
+    compte les points de 2026 à 391 €, lus sur la calculette de la caisse ; après
+    2026, faute de coût, il sert les cotisations revalorisées à 5,49 %, 21,48 € de
+    service pour 391 € d'acquisition, comme si le coût et la valeur du point
+    suivaient tous deux les prix.
   effet: non mesuré
 - version: [decret_2025_1076]
   textes: décret n° 2025-1076, article 14, « Pour l'année 2026 »
@@ -231,7 +251,9 @@ effet: >-
   130) : deux versions, avant 2026, laissée aux périodes du régime, et la cotisation
   proportionnelle du décret n° 2025-1076 ; le minimum lu comme le « seuil » de
   l'assiette, que le décret n° 84-143 dit « comprise entre un minimum et un maximum » ;
-  le modèle porte le taux et les limites de 2026, et les reconduit.
+  le modèle porte le taux et les limites de 2026, et les reconduit. Depuis le 31
+  décembre 2026, les cotisations se comptent en points au prix de chaque année, et non
+  plus toutes au rendement de l'année du départ.
 sources:
   lu_le: 2026-11-05
   prochaine_relecture: 2027-01-31
@@ -279,10 +301,11 @@ code:
     (`assiette_minimale_pass`, `PeriodeRegime.assiette_minimale`), au scénario 1
     (`acquerir`) comme au compte notionnel (`ConstructeurCompte._cotisation_ligne`),
     sauf l'année que le RSA, la prime d'activité ou l'activité saisonnière dispense
-    (`dispense_les_complementaires`). Le dépôt n'a pas de prix d'achat de la CARPIMKO :
-    `liquider_chaque_regime` sert les cotisations revalorisées au rendement que
-    `Rendements.rendement` lit à l'année de la liquidation, 5,49 % depuis 2026, 21,48 €
-    de service pour 391 €.
+    (`dispense_les_complementaires`). `acquerir` divise la cotisation par le prix de
+    l'année (`valeurs_point.csv`, `salaire_reference`, 391 € en 2026) et
+    `liquider_chaque_regime` sert les points à la valeur de la date d'effet ; les
+    cotisations d'après 2026, sans prix, se servent au rendement que
+    `Rendements.rendement` lit à l'année de la liquidation, 5,49 %.
   javascript: >-
     moteur/js/regimes.js : BORNES_ASSIETTE, PeriodeRegime.bornesAssietteEnEuros,
     PeriodeRegime.assietteMinimale, Rendements.rendement ; moteur/js/carriere.js :
@@ -293,9 +316,13 @@ code:
     contenu.parametres de chaque version : assiette, assiette_minimale_pass,
     taux_cotisation_retraite ;
     regimes/carpimko_complementaire.yaml : assiette, assiette_minimale_pass,
-    taux_cotisation_retraite ; regimes/rendements_points.csv : carpimko_complementaire,
-    rendement
+    taux_cotisation_retraite ; regimes/valeurs_point.csv : carpimko_complementaire,
+    salaire_reference, valeur_service ; regimes/rendements_points.csv :
+    carpimko_complementaire, rendement
   tests:
+  - >-
+    tests/test_carpimko_complementaire.py, qui pose les points de 1960 à 2026 et une
+    carrière entière au règlement et aux décrets
   - tests/test_independants.py
   - >-
     tests/test_sections_sante.py, test_chaque_version_de_la_carpimko_est_portee_par_le_modele,
@@ -307,5 +334,4 @@ code:
     tests/temoins/simulations.json, que le portage rejoue (tests/js/moteur.test.js) :
     quatre témoins changent sans l'assiette de 2026 comme sans son rendement —
     statut_auxiliaire_medical, ses générations 1965 et 1968, et
-    dispense_liberale_pensionnee, que tests/test_pont.py rejoue à l'octet ; aucun cas
-    posé à la main ne tient le rendement
+    dispense_liberale_pensionnee, que tests/test_pont.py rejoue à l'octet

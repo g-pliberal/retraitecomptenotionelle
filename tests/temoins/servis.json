@@ -4532,7 +4532,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 4718.4062693296355,
+    "pension_annuelle": 6384.32619006458,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -4542,8 +4542,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 1,007 € × rendement 13.10% × coefficient d'anticipation 0.8000",
-      "montant": 105.58098452203538,
+      "detail": "192.00 points × valeur de service 11.533222 € × coefficient d'anticipation 0.8000",
+      "montant": 1771.50090525698,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -4737,7 +4737,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 4083.4540408851817,
+    "pension_annuelle": 6079.197538574176,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -4747,8 +4747,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 545 € × rendement 13.10%",
-      "montant": 71.42173833534879,
+      "detail": "184.00 points × valeur de service 11.234606 €",
+      "montant": 2067.1652360243434,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -4924,7 +4924,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 4065.5986063013443,
+    "pension_annuelle": 5562.406229568091,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -4934,8 +4934,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 545 € × rendement 13.10% × coefficient d'anticipation 0.7500",
-      "montant": 53.5663037515116,
+      "detail": "184.00 points × valeur de service 11.234606 € × coefficient d'anticipation 0.7500",
+      "montant": 1550.3739270182575,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -5071,7 +5071,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 18402.088560288004,
+    "pension_annuelle": 23034.591416045434,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -5081,8 +5081,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 51,465 € × rendement 10.64% × coefficient de majoration 1.0125",
-      "montant": 5544.337269174072,
+      "detail": "519.17 points × valeur de service 19.36 € × coefficient de majoration 1.0125",
+      "montant": 10176.840124931503,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -6693,7 +6693,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 19754.10856699352,
+    "pension_annuelle": 25016.328983538402,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -6703,8 +6703,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 58,720 € × rendement 9.79% × coefficient de majoration 1.0500",
-      "montant": 6036.112268767516,
+      "detail": "541.26 points × valeur de service 19.88 € × coefficient de majoration 1.0500",
+      "montant": 11298.332685312396,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -7482,7 +7482,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 5430.32104017984,
+    "pension_annuelle": 7431.521037404662,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -7498,8 +7498,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 618 € × rendement 13.10% ; servie à partir du 1er juillet 1985, 80.94 € de 1985, soit 80.94 € de 1985",
-      "montant": 80.94463678006196,
+      "detail": "185.33 points × valeur de service 11.234606 € ; servie à partir du 1er juillet 1985, 2,082.14 € de 1985, soit 2,082.14 € de 1985",
+      "montant": 2082.1446340048847,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      }
@@ -8661,7 +8661,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 4065.5986063013443,
+    "pension_annuelle": 5562.406229568091,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -8671,8 +8671,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 545 € × rendement 13.10% × coefficient d'anticipation 0.7500",
-      "montant": 53.5663037515116,
+      "detail": "184.00 points × valeur de service 11.234606 € × coefficient d'anticipation 0.7500",
+      "montant": 1550.3739270182575,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -8877,7 +8877,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 18963.05029136993,
+    "pension_annuelle": 23835.543767106086,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -8887,8 +8887,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 47,757 € × rendement 11.04% × coefficient de majoration 1.0750",
-      "montant": 5667.858004200469,
+      "detail": "507.50 points × valeur de service 19.32 € × coefficient de majoration 1.0750",
+      "montant": 10540.351479936628,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -9703,7 +9703,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 18516.293690489612,
+    "pension_annuelle": 23048.845760941855,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -9713,8 +9713,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 47,539 € × rendement 11.04%",
-      "montant": 5248.253265418411,
+      "detail": "506.25 points × valeur de service 19.32 €",
+      "montant": 9780.805335870651,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -10327,7 +10327,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "carriere_longue",
-    "pension_annuelle": 19542.866089945506,
+    "pension_annuelle": 26856.77360956134,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -10343,8 +10343,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 89,967 € × rendement 5.49% ; servie à partir du 1er janvier 2027, 4,939.21 € de 2027, soit 4,726.20 € de 2024",
-      "montant": 4726.203782744578,
+      "detail": "575.71 points × valeur de service 21.8559 € ; servie à partir du 1er janvier 2027, 12,582.75 € de 2027, soit 12,040.11 € de 2024",
+      "montant": 12040.111302360414,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      }
@@ -11831,7 +11831,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13291.165689728801,
+    "pension_annuelle": 15465.031425813886,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -11841,8 +11841,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 25,901 € × rendement 13.10% × coefficient d'anticipation 0.7500",
-      "montant": 2544.7765534947894,
+      "detail": "347.98 points × valeur de service 18.08 € × coefficient d'anticipation 0.7500",
+      "montant": 4718.642289579875,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -13808,7 +13808,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 5561.440512042107,
+    "pension_annuelle": 8076.235469028141,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -13818,8 +13818,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 3,175 € × rendement 13.10%",
-      "montant": 415.87378285070076,
+      "detail": "224.00 points × valeur de service 13.08335 €",
+      "montant": 2930.668739836734,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -14110,7 +14110,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 2533.762028761616,
+    "pension_annuelle": 3543.4570514953307,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -14123,6 +14123,12 @@
       "detail": "198.00 points × valeur de service 1.02176 €",
       "montant": 202.3083913676566,
       "regime": "asv_auxiliaires_medicaux",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "142.00 points × valeur de service 7.11053 €",
+      "montant": 1009.6950227337146,
+      "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
      {
@@ -14913,20 +14919,11 @@
   "cle": "1925-03-10|60|inaptitude",
   "servi": {
    "actuel": {
-    "avantages_appliques": [
-     {
-      "a_charge": [],
-      "code": "minimum_vieillesse",
-      "detail": "allocation aux vieux travailleurs salariés et allocation supplémentaire, sous le plafond d'une personne seule",
-      "montant": 525.7298576398744,
-      "par_regime": [],
-      "par_regime_sans_anticipation": []
-     }
-    ],
+    "avantages_appliques": [],
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 4782.325671,
+    "pension_annuelle": 6252.33931104912,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -14936,8 +14933,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 545 € × rendement 13.10%",
-      "montant": 71.42173833534879,
+      "detail": "184.00 points × valeur de service 11.234606 €",
+      "montant": 2067.1652360243434,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -15839,7 +15836,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "carriere_longue",
-    "pension_annuelle": 18046.5002754381,
+    "pension_annuelle": 22583.073599374693,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -15855,8 +15852,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 52,153 € × rendement 10.64% ; servie à partir du 1er décembre 2017, 5,549.11 € de 2017, soit 5,549.11 € de 2017",
-      "montant": 5549.109887004762,
+      "detail": "520.95 points × valeur de service 19.36 € ; servie à partir du 1er décembre 2017, 10,085.68 € de 2017, soit 10,085.68 € de 2017",
+      "montant": 10085.683210941357,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      }
@@ -16012,7 +16009,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 19016.187897343858,
+    "pension_annuelle": 23888.68137308002,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -16022,8 +16019,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 47,976 € × rendement 11.04% × coefficient de majoration 1.0750",
-      "montant": 5693.843748076145,
+      "detail": "508.76 points × valeur de service 19.32 € × coefficient de majoration 1.0750",
+      "montant": 10566.337223812303,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -16351,7 +16348,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 6214.1014404903835,
+    "pension_annuelle": 8396.638700150168,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -16361,8 +16358,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 1,501 € × rendement 13.10%",
-      "montant": 196.62581371948693,
+      "detail": "200.00 points × valeur de service 11.895826 €",
+      "montant": 2379.1630733792713,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -17293,7 +17290,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 20613.733466474056,
+    "pension_annuelle": 27793.33325258579,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -17303,8 +17300,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 97,381 € × rendement 5.49% × coefficient de majoration 1.0250",
-      "montant": 5479.853768001108,
+      "detail": "574.99 points × valeur de service 21.48 € × coefficient de majoration 1.0250",
+      "montant": 12659.453554112843,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -17832,7 +17829,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 4660.576080367788,
+    "pension_annuelle": 6297.479025112626,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -17842,8 +17839,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 1,501 € × rendement 13.10% × coefficient d'anticipation 0.7500",
-      "montant": 147.4693602896152,
+      "detail": "200.00 points × valeur de service 11.895826 € × coefficient d'anticipation 0.7500",
+      "montant": 1784.3723050344533,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -18999,7 +18996,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 7287.719389315262,
+    "pension_annuelle": 9808.868677911187,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -19009,8 +19006,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 3,259 € × rendement 13.10%",
-      "montant": 426.96375039338614,
+      "detail": "225.33 points × valeur de service 13.08335 €",
+      "montant": 2948.1130389893115,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -20247,7 +20244,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 21777.531353742037,
+    "pension_annuelle": 28243.36936737488,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -20257,8 +20254,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 86,384 € × rendement 5.49% × coefficient de majoration 1.0125",
-      "montant": 4801.780723677516,
+      "detail": "(505.60 points × valeur de service 21.8559 € + cotisations revalorisées 1,425 € × rendement 5.49%) × coefficient de majoration 1.0125",
+      "montant": 11267.61873731036,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -20361,7 +20358,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 5449.254440404363,
+    "pension_annuelle": 5847.4440256712205,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -20386,6 +20383,12 @@
       "detail": "prestation non attribuée : moins de 10 ans d'exercice sous convention (L. 645-1 ; décret n° 71-542, article 7)",
       "montant": 0.0,
       "regime": "asv_auxiliaires_medicaux",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "56.00 points × valeur de service 7.11053 €",
+      "montant": 398.18958526685776,
+      "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
      {
@@ -21385,7 +21388,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 20899.71332662741,
+    "pension_annuelle": 28104.280064888768,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -21401,8 +21404,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 102,388 € × rendement 5.49% × coefficient de majoration 1.0375 ; servie à partir du 1er janvier 2027, 5,831.87 € de 2027, soit 5,731.57 € de 2026",
-      "montant": 5731.569297066884,
+      "detail": "580.47 points × valeur de service 21.8559 € × coefficient de majoration 1.0375 ; servie à partir du 1er janvier 2027, 13,162.52 € de 2027, soit 12,936.14 € de 2026",
+      "montant": 12936.13603532824,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      }
@@ -21772,7 +21775,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 4256.595813360125,
+    "pension_annuelle": 6252.33931104912,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -21782,8 +21785,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 545 € × rendement 13.10%",
-      "montant": 71.42173833534879,
+      "detail": "184.00 points × valeur de service 11.234606 €",
+      "montant": 2067.1652360243434,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -21896,7 +21899,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 10604.568405670298,
+    "pension_annuelle": 12778.434141755384,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -21906,8 +21909,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 25,901 € × rendement 13.10% × coefficient d'anticipation 0.7500",
-      "montant": 2544.7765534947894,
+      "detail": "347.98 points × valeur de service 18.08 € × coefficient d'anticipation 0.7500",
+      "montant": 4718.642289579875,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -22751,12 +22754,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13104.714691367175,
+    "pension_annuelle": 15903.06597182402,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 55,934 € × rendement 10.26% × coefficient d'anticipation 0.7625",
-      "montant": 4375.840259440728,
+      "detail": "480.04 points × valeur de service 19.6 € × coefficient d'anticipation 0.7625",
+      "montant": 7174.191539897575,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -23431,7 +23434,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 5603.107444828942,
+    "pension_annuelle": 7581.387350701689,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -23441,8 +23444,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 1,007 € × rendement 13.10% × coefficient d'anticipation 0.9500",
-      "montant": 125.377419119917,
+      "detail": "192.00 points × valeur de service 11.533222 € × coefficient d'anticipation 0.9500",
+      "montant": 2103.6573249926637,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -25590,7 +25593,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 20315.66157442349,
+    "pension_annuelle": 25666.08730303306,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -25600,8 +25603,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 62,016 € × rendement 9.79% × coefficient de majoration 1.0750",
-      "montant": 6526.768759919592,
+      "detail": "548.04 points × valeur de service 20.16 € × coefficient de majoration 1.0750",
+      "montant": 11877.19448852916,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },
@@ -27188,7 +27191,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 19701.27233390942,
+    "pension_annuelle": 24808.44860052684,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -27198,8 +27201,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "cotisations revalorisées 55,219 € × rendement 10.26% × coefficient de majoration 1.0625",
-      "montant": 6019.582971387488,
+      "detail": "534.30 points × valeur de service 19.6 € × coefficient de majoration 1.0625",
+      "montant": 11126.759238004908,
       "regime": "carpimko_complementaire",
       "type_calcul": "points"
      },

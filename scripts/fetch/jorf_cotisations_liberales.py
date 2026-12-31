@@ -34,10 +34,15 @@ forfaitaire, le taux proportionnel, les bornes de l'assiette, la valeur d'achat
 du point, le montant de la première classe, le taux d'appel. Soit la série que
 personne ne publiait — 1998 à 2024 selon les sections.
 
-TROIS PIÈGES DE FORME, ET CE QUE LE SCRIPT EN FAIT.
+QUATRE PIÈGES DE FORME, ET CE QUE LE SCRIPT EN FAIT.
 
 * **L'UNITÉ CHANGE DE NOM** : « EUR » jusqu'en 2007, « € » en 2008, « euros »
   ensuite. Les trois sont acceptées.
+* **L'UNITÉ MANQUE** aux décrets de 2005 et de 2006, dont la base a perdu le
+  signe de l'euro : « Cotisation forfaitaire : 760 . », « Seuil : 25 246 ; ».
+  Un nombre que suit la ponctuation est un montant en euros ; le taux garde son
+  signe. Le script, qui exigeait l'unité, ne lisait que les taux de ces deux
+  années, et la fiche de la CARPIMKO y reconduisait le forfait de 2004.
 * **LES PUCES CHANGENT DE SIGNE** : tiret cadratin « ― » dans les années 2010,
   tiret simple précédé d'un guillemet « «- » quand le décret RÉÉCRIT un article
   d'un décret antérieur, rien du tout avant 2010 où les champs se suivent en
@@ -97,7 +102,7 @@ CHAMP = re.compile(
     r"|valeur d.(?:achat|acquisition) du point(?: (?:de la )?section [A-Z])?"
     r"|cotisation de r.f.rence|cotisation proportionnelle"
     r"|seuil|plafond)"
-    r"\s*:\s*([\d][\d   ,.]*)\s*(euros|EUR|€|%)",
+    r"\s*:\s*([\d][\d   ,.]*)\s*(euros|EUR|€|%|(?=[.;]))",
     re.I,
 )
 

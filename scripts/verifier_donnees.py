@@ -4166,6 +4166,20 @@ def source_valeurs_point_carcdsf_estimees() -> dict[tuple, float]:
             for cle, valeur in sorted(charge["estimees"].items())}
 
 
+def source_valeurs_point_carpimko(niveau: str) -> Callable[[], dict[tuple, float]]:
+    """Prix d'achat et valeur de service du point de la complémentaire de la
+    CARPIMKO, à un niveau de fiabilité : le forfait des décrets annuels divisé
+    par ses points et la valeur que publient la caisse et la CNAVPL
+    (``haute``) ; le coût de 2026, lu sur la calculette, et la valeur de 2000,
+    déduite du rendement imprimé (``moyenne``) ; ce qui est ramené sur les
+    prix, interpolé ou lu sur un graphique (``estimee``)."""
+    def source() -> dict[tuple, float]:
+        charge = _lire_json("carpimko_points.json", "scripts/fetch/carpimko_points.py")
+        return {tuple(cle.split("|")): valeur
+                for cle, valeur in sorted(charge[niveau].items())}
+    return source
+
+
 def source_valeurs_point_cprn(section: str, niveau: str) -> Callable[[], dict[tuple, float]]:
     """Le point d'une section de la complémentaire des notaires, à un niveau de
     fiabilité (action 193) : la valeur de service du point B, le prix d'achat et
@@ -11076,6 +11090,32 @@ CERTIFICATIONS = (
         tolerance=5e-7,
         niveau="estimee",
     ),
+    # Le point de la complémentaire des auxiliaires médicaux, à trois niveaux.
+    *(Certification(
+        nom=f"valeurs_point_carpimko_{niveau}",
+        chemin=REFERENCE / "regimes" / "valeurs_point.csv",
+        cles=("regime", "annee", "mesure"),
+        colonne="valeur",
+        source=source_valeurs_point_carpimko(niveau),
+        origine=origine,
+        decimales=6,
+        tolerance=5e-7,
+        niveau=niveau,
+    ) for niveau, origine in (
+        ("haute",
+         "Décrets annuels des cotisations de 1980 à 2025 (forfait divisé par ses "
+         "points, règlement de 2026, III, article 1er) ; CARPIMKO, « Evolution de la "
+         "valeur du point », 2010 à 2025, et « Calcul de ma retraite », 2026 ; CNAVPL, "
+         "18 € en 2009 (COR, 8 avril 2009)"),
+        ("moyenne",
+         "Coût d'acquisition de 2026, calculette de la CARPIMKO ; valeur de service de "
+         "2000, déduite des 23,07 % de rendement que la CNAVPL écrit (COR, 8 avril 2009), "
+         "et de 2016, que la caisse ne liste pas, inchangée depuis 2015"),
+        ("estimee",
+         "Prix du point ramené sur les prix avant 1980, interpolé en 1982 ; valeur de "
+         "service de 2001 à 2008, graphique de la CNAVPL (COR, 8 avril 2009, p. 16), "
+         "interpolée en 2004"),
+    )),
     # Les deux points de la complémentaire des notaires, à trois niveaux
     # chacun (action 191 pour la section B, 193 pour la section C).
     *(Certification(

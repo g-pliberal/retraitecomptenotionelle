@@ -2734,7 +2734,10 @@ sources:
       la complémentaire, `majoration_enfants` dans
       data/reference/regimes/non_salaries.yaml. Le tableau porte encore les 8
       + 22 points de la complémentaire d'avant 2026, que le barème de 2026 a
-      remplacés.
+      remplacés. La page lie trois documents, « Evolution du montant du point »
+      de chaque régime : celui de la complémentaire, de 2010 à 2025, est saisi
+      depuis le 31 décembre 2026 (`carpimko_points`) ; celui de l'ASV est à
+      confronter à la série du modèle.
 
   - id: carpimko_age
     url: https://www.carpimko.com/je-prepare-ma-retraite/mes-regimes-de-retraite/age-de-ma-retraite
@@ -2837,8 +2840,9 @@ sources:
       Chromium pour la lire. Les textes dont cette passe avait besoin ont été
       lus au Journal officiel : statuts dans la rédaction de l'arrêté du 31
       juillet 2015, arrêté du 27 décembre 2023, règlement approuvé le 10
-      juillet 2026. Les rapports d'activité, qui pourraient porter des valeurs
-      de point d'avant 2010, restent à ouvrir.
+      juillet 2026. Les valeurs du point de 2000 à 2009 viennent d'un document
+      de la CNAVPL pour le COR (`carpimko_points`) ; celles d'avant 2000 manquent
+      encore, et les rapports d'activité d'avant 2021 restent à ouvrir.
 
   - id: carpv_cotisations
     url: https://www.carpv.fr/vos-retraites/comprendre-vos-cotisations-et-vos-appels-de-cotisations/

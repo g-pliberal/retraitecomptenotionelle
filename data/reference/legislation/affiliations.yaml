@@ -1104,14 +1104,21 @@ affiliations:
     famille: independant
     sans_employeur: true
     periodes:
-      - {debut: 1949, fin: 1974, regimes: [cnavpl]}
-      - {debut: 1975, fin: 1983, regimes: [cnavpl, asv_auxiliaires_medicaux]}
-      - {debut: 1984, fin: null, regimes: [cnavpl, carpimko_complementaire, asv_auxiliaires_medicaux]}
+      - {debut: 1949, fin: 1955, regimes: [cnavpl]}
+      - {debut: 1956, fin: 1974, regimes: [cnavpl, carpimko_complementaire]}
+      - {debut: 1975, fin: null, regimes: [cnavpl, carpimko_complementaire, asv_auxiliaires_medicaux]}
     note: >-
-      La CARPIMKO est la plus nombreuse des dix sections professionnelles de la
-      CNAVPL. Son complémentaire est créé par le décret n° 84-143 du 22 février
-      1984, d'où la borne : purement forfaitaire jusqu'en 1995, forfait plus
-      3 % ensuite, et entièrement proportionnel depuis 2026.
+      La CARPIMKO est la plus nombreuse des dix sections professionnelles de
+      la CNAVPL. Son complémentaire compte des points depuis le 1er janvier
+      1956 (règlement, arrêté du 10 juillet 2026, annexe, III, article 1er) :
+      deux régimes, celui des infirmiers et pédicures (décret n° 56-97) et
+      celui des masseurs-kinésithérapeutes (n° 56-129), que le décret n°
+      84-143 du 22 février 1984 réunit. Le statut ne l'y portait que depuis
+      1984 jusqu'au 31 décembre 2026. Les orthophonistes et les orthoptistes
+      n'y entrent qu'avec le décret n° 77-1332 du 22 novembre 1977 ; le
+      statut, qui ne les distingue pas, les y présume dès 1956. Purement
+      forfaitaire jusqu'en 1995, forfait plus 3 % ensuite, et entièrement
+      proportionnel depuis 2026.
       Depuis le 1er juillet 1975 (décret n° 75-891), l'auxiliaire médical
       conventionné cotise aussi aux prestations complémentaires de vieillesse
       (PCV, ex-ASV), dont l'assurance maladie paie les deux tiers du forfait
