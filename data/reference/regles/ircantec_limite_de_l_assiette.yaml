@@ -16,7 +16,8 @@ lit:
   fiche retablissement_fonction_publique)
 - >-
   le plafond de la sécurité sociale de l'année, ramené aux mois travaillés d'une année
-  incomplète
+  incomplète, et à la part de l'employeur quand plusieurs paient l'agent en même temps
+  (paragraphe 6 du même article ; fiche plafond_partage_entre_employeurs)
 ecrit:
 - >-
   l'assiette de la tranche B, la part de la rémunération comprise entre un plafond et la
@@ -152,23 +153,6 @@ versions:
 approximations:
 - version: [quatre_plafonds_trois_quarts, huit_plafonds]
   textes: >-
-    décret n° 70-1277, article 7, paragraphe 6, rédactions du 29 juin 1979
-    (LEGIARTI000006368122) et du 7 septembre 1993 (LEGIARTI000006368126), devenu le VIII en
-    2008, puis le IX en 2018
-  ecart: >-
-    L'agent que plusieurs employeurs paient en même temps, et qui le leur déclare, partage
-    ses deux tranches entre eux, au prorata de ce que chacun verse : depuis 1979 entre
-    employeurs du régime, depuis septembre 1993 avec tous, « comme si l'ensemble des
-    employeurs relevaient du régime ». Sans déclaration, chacun calcule « en faisant
-    abstraction de l'existence d'employeurs concomitants ». Le modèle s'en tient toujours à
-    ce second cas : chaque activité a son propre plafond et sa propre limite.
-  effet: >-
-    trop peu de points à qui dépasse le plafond en additionnant ses emplois. En 2008,
-    contractuel payé 0,6 plafond et salarié du privé payé 0,9 : 311 points au lieu de 529 ;
-    contractuel et élu local payés 0,9 plafond chacun : 932 au lieu de 1 804. À corriger,
-    dans une étape à part
-- version: [quatre_plafonds_trois_quarts, huit_plafonds]
-  textes: >-
     décret n° 70-1277, article 7, paragraphe 2, devenu le II ; décret n° 71-867, article 1er
     (LEGIARTI000006368136) ; arrêtés du 18 juillet 1983 (LEGIARTI000006382039), du 7 mars
     1986 (LEGIARTI000006784014), du 28 juin 1996 (LEGIARTI000006790387) et du 29 janvier
@@ -270,6 +254,10 @@ historique:
   Jusqu'au 31 décembre 2026, le modèle gardait 4,75 plafonds jusqu'en 2008 : il prenait le
   décret n° 2008-996, qui récrit l'article et n'y laisse que la limite de huit, pour celui
   qui la relève. Deux tests exigeaient l'écart avec OpenFisca, qui avait raison.
+- >-
+  Jusqu'au même jour, l'agent que plusieurs employeurs paient en même temps avait chez
+  chacun un plafond entier : le partage, au paragraphe 6 du même article, est depuis à sa
+  propre fiche, plafond_partage_entre_employeurs.
 effet: >-
   Les contractuels payés plus de 4,75 plafonds une année au moins de 1992 à 2008, soit plus
   de 158 061 € en 2008 : les points de cette part manquaient à leur pension. Né en 1957,

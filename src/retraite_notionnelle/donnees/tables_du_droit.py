@@ -994,7 +994,8 @@ class FichesDatees:
             "ravgdt_allocation_viagere", "ravgdt_age_et_reduction",
             "carcdsf_minoration_age_seul", "abattement_nrco", "ravgdt_rente_ou_capital",
             "organic_conjoints_prestations", "taux_complementaires_des_maitres_du_prive",
-            "clr_nouvelle_caledonie_minoration_des_pensions")
+            "clr_nouvelle_caledonie_minoration_des_pensions",
+            "plafond_partage_entre_employeurs")
 
     def __init__(self, racine: Path) -> None:
         self._fiches: dict[str, dict] = {}

@@ -364,8 +364,8 @@ versions:
       (garantie minimale de points) sur la base maximale de 120 points » (guide, titre
       VII.4.3.2). Un cadre à plusieurs employeurs ne paie qu'un forfait, que chacun
       prélève au prorata de son salaire (GERESO), la garantie étant « réduite dans les
-      mêmes proportions que le plafond » (guide, titre V.1.2.3.1) : le modèle, qui ne voit
-      qu'une ligne par année, le retrouve.
+      mêmes proportions que le plafond » (guide, titre V.1.2.3.1) : le modèle la réduit de
+      même, chaque emploi ayant sa ligne (fiche plafond_partage_entre_employeurs).
     parametres:
       points_minimum_annuels: 120
       taux_de_la_garantie: 0.16

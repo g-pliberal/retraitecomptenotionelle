@@ -1,0 +1,21 @@
+date: "2026-12-31"
+session: "action 153 : deux employeurs à la fois se partagent un seul plafond de la sécurité sociale"
+consulte: >-
+  Le décret n° 46-1378 du 8 juin 1946, articles 147 et 149 ; les articles L. 242-3, R. 242-2, R. 242-3 et L. 242-8 du code de la sécurité sociale,
+  dans toutes leurs rédactions ; l'article 7, paragraphe 6, du décret n° 70-1277, dans ses onze rédactions, et le décret n° 93-1042 du 31 août 1993
+  (JORFTEXT000000180550) ; l'article 5 du décret n° 50-444 et l'article L. 741-11 du code rural, pour les salariés agricoles ; tous dans les index
+  LEGI et JORF, à jour du 27 décembre 2026. Le guide réglementaire Agirc-Arrco, mis à jour le 10 mars 2016, titre V, lu dans sa capture par Common
+  Crawl ; la circulaire 2019-1-DRJ du 9 janvier 2019, fiches 3 et 4 ; la circulaire DSS/5B/DGCL/2013/193 du 14 mai 2013 sur les élus locaux ; la
+  présentation de l'Ircantec aux élus du 10 février 2026, que publie le centre de gestion de la Gironde. La veille du jour
+  (python scripts/veille_droit.py --sans-cnav) : rien sur ce sujet.
+trouve: >-
+  Le plafond se partage entre les employeurs simultanés, au prorata des salaires : au régime général depuis 1946, à l'Agirc et à l'Arrco qui le
+  suivent, à l'Ircantec entre ses employeurs depuis 1979 et avec ceux du régime général depuis septembre 1993, sauf entre un emploi et un mandat
+  d'élu. Le modèle donnait à chaque emploi un plafond entier. Corrigé, avec sa fiche (plafond_partage_entre_employeurs) : les points, la garantie
+  minimale de points, le compte notionnel et les contributions d'équilibre. Née en 1960, partie à 64 ans en 2024, salariée du privé à 0,9 plafond de
+  1983 à 2023 et contractuelle à 0,6 plafond de 2010 à 2019 : 28 902 € par an au lieu de 27 000 €. Rien ne bouge à qui reste sous le plafond avec
+  tous ses emplois. Le calcul présume que l'assuré a déclaré chaque salaire à tous ses employeurs, et la page le dit.
+reste: >-
+  Lire à sa source l'exemple de l'Ircantec de 2025, qu'un moteur de recherche a rendu, et la règle de l'Agirc et de l'Arrco avant 2016 : leurs sites
+  ne répondaient pas. Le plafond du temps partiel, que l'employeur « est en droit de corriger » (R. 242-2) : le modèle le garde entier, et les limites
+  le disent ; chercher ce que font les employeurs avant d'y toucher.

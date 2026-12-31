@@ -9,7 +9,7 @@
  * schéma, `data/reference/etapes/acquerir_les_droits.yaml`.
  */
 
-import { DateMois, trimestresCivils } from "../calendrier.js";
+import { DateMois, moisDeSuite, trimestresCivils } from "../calendrier.js";
 import {
   CONJOINTS_COLLABORATEURS, assietteMinimale as assietteMinimaleDe, chomageComplementaires,
   dispenseLesComplementaires, finDeLaLigne, forfaitMicro, montantAssietteMinimale,
@@ -448,6 +448,64 @@ export function sousLeSeuilDAffiliation(macro, catalogue, affiliations, carriere
     }
   }
   return revenu < heures * macro.smic_horaire.valeur(annee);
+}
+
+/** La fiche du plafond que se partagent plusieurs employeurs à la fois. */
+const FICHE_DU_PLAFOND_PARTAGE = "plafond_partage_entre_employeurs";
+
+/**
+ * LE PLAFOND PARTAGÉ ENTRE EMPLOYEURS : la part du plafond de la sécurité
+ * sociale qui revient, dans ce régime, à l'employeur de la ligne. « La part
+ * des cotisations incombant à chacun des employeurs est déterminée au prorata
+ * des rémunérations qu'ils ont respectivement versées dans la limite des
+ * maxima » (L. 242-3) ; l'Agirc et l'Arrco en tirent leurs tranches, et
+ * l'Ircantec a sa règle (décret n° 70-1277, article 7, IX). La fiche dit,
+ * régime par régime, les employeurs dont les salaires s'additionnent
+ * (`employeurs` : ceux dont le salarié relève d'un des régimes nommés), et où
+ * un mandat d'élu ne se compte pas avec un emploi (`mandats_a_part`).
+ *
+ * Le plafond se comptant par mois (R. 242-2), l'employeur garde entier celui
+ * des mois où il est seul : la part est la moyenne de ses mois, 1 à qui n'a
+ * qu'un employeur à la fois.
+ */
+export function partDuPlafond(moteur, carriere, code, ligne) {
+  const { annee } = ligne;
+  const lignes = carriere.lignesDe(annee);
+  if (lignes.length < 2) {
+    return 1.0;
+  }
+  const { employeurs, mandats_a_part: aPart } = moteur.fichesDatees.versionAuxDates(
+    FICHE_DU_PLAFOND_PARTAGE, { "revenu.annee": `${annee}-01-01` })?.parametres ?? {};
+  const regimes = employeurs?.[code];
+  if (regimes === undefined) {
+    return 1.0;
+  }
+  const { affiliations } = moteur;
+  const plafond = moteur.macro.plafond_securite_sociale.valeur(annee);
+  const mandat = ({ affiliation }) => affiliations.famille(affiliation) === "elus";
+  const payeurs = lignes.filter((autre) => autre.remuneree
+    && !affiliations.sansEmployeur(autre.affiliation)
+    && !affiliations.partSalarialeSeule(autre.affiliation)
+    && (!aPart.includes(code) || mandat(autre) === mandat(ligne))
+    && affiliations.regimes(autre.affiliation, annee,
+      affiliations.dateEntree(carriere, autre.affiliation, annee), autre.revenu, plafond)
+      .some((c) => regimes.includes(c)));
+  // Deux lignes d'une même année ne partagent jamais leur statut.
+  const rang = payeurs.findIndex(({ affiliation }) => affiliation === ligne.affiliation);
+  if (rang < 0 || payeurs.length < 2) {
+    return 1.0;
+  }
+  const dernier = carriere.dernierMoisRetenu(annee);
+  const payes = payeurs.map((autre) => new Set(carriere.tranchesDeLaLigne(autre)
+    .flatMap(({ debut, mois }) => moisDeSuite(debut, mois)).filter((mois) => mois <= dernier)));
+  const salaire = payeurs[rang].revenuAnnualise;
+  let parts = 0.0;
+  for (const mois of payes[rang]) {
+    const total = payeurs.reduce(
+      (somme, autre, i) => somme + (payes[i].has(mois) ? autre.revenuAnnualise : 0.0), 0.0);
+    parts += total > 0.0 ? salaire / total : 1.0;
+  }
+  return payes[rang].size > 0 ? parts / payes[rang].size : 1.0;
 }
 
 /**
@@ -1453,6 +1511,8 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
       const tranches = nature === null
         ? moteur.affiliations.tranches(regime, ligne.annee, ligne.affiliation)
         : regime.deLAnnee(ligne.annee);
+      // Un seul plafond pour les employeurs du même mois : voir `partDuPlafond`.
+      const partage = partDuPlafond(moteur, carriere, code, ligne);
       for (const [tranche, periode] of tranches.entries()) {
         // L'ANNÉE DE CESSATION DUE ENTIÈRE, celle où le régime devient
         // obligatoire : voir `partDeLExercice`.
@@ -1500,14 +1560,16 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
         const bareme = periode.points_de ?? code;
         // Les bornes d'assiette et le repère en points sont ANNUELS : une
         // année incomplète ne les atteint qu'à proportion de ses mois, comme
-        // le plafond lui-même.
+        // le plafond lui-même, et un employeur sur plusieurs, qu'à celle de
+        // sa part.
         const passPlein = moteur.macro.plafond_securite_sociale.valeur(ligne.annee);
         const pass = passPlein * part;
         let [borneBasse, borneHaute] = periode.bornesAssietteEnEuros(
           passPlein, ligne.annee);
-        if (part < 1.0) {
-          borneBasse *= part;
-          borneHaute = borneHaute === null ? null : borneHaute * part;
+        const partDesBornes = part * partage;
+        if (partDesBornes < 1.0) {
+          borneBasse *= partDesBornes;
+          borneHaute = borneHaute === null ? null : borneHaute * partDesBornes;
         }
         // Traitement seul, primes seules — celles du RAFP dans la limite de
         // 20 % du traitement, sans la prime soumise à retenue : voir
@@ -1851,8 +1913,8 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
             pointsAnnee = cotisation / (tauxAppel * reference);
           }
           const garantie = tauxSolidarite !== null && nature !== "fne" ? null
-            : moteur.valeursPoint.garantie(bareme, periode, ligne.annee, part, ligne.quotite,
-              tauxSolidarite);
+            : moteur.valeursPoint.garantie(bareme, periode, ligne.annee, part,
+              Math.min(ligne.quotite, partage), tauxSolidarite);
           // Une année de CHÔMAGE INDEMNISÉ a sa garantie, comme une année
           // travaillée : l'Agirc valide la période que l'Unédic indemnise au
           // taux minimum « assorti de la GMP (garantie minimale de points)
@@ -1866,7 +1928,10 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
             // minimal de 8 %, 120 de 1999 à 2018 —, même quand sa tranche B
             // est nulle. Le compte notionnel porte ce forfait, et les points
             // se proratisent comme lui, sur la durée de présence et la
-            // quotité du temps partiel.
+            // quotité du temps partiel, ou la part du plafond quand plusieurs
+            // employeurs se le partagent et qu'elle est plus petite : « réduite
+            // dans les mêmes proportions que le plafond » (guide réglementaire
+            // Agirc-Arrco de 2016, V.1.2.3.1).
             const garantis = garantie[0] / (tauxAppel * reference);
             if (garantis > pointsAnnee) {
               pointsAnnee = garantis;

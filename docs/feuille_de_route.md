@@ -7265,14 +7265,14 @@ plutôt que déplacer celui qui existe, et l'ordre des groupes.
 **Reprise, au 31 décembre 2026.** Les deux étapes sont faites, la dernière le
 16 octobre. Le 31 décembre, une erreur prêtée à OpenFisca s'est révélée la
 nôtre : l'assiette de l'Ircantec va jusqu'à huit plafonds dès 1992, comme il
-l'écrit, et non à partir de 2009. Elle est corrigée. Le compte de l'action est
-donc de vingt-six erreurs chez lui et de cinq chez nous. Restent deux décisions
-du propriétaire : signaler ou non ces erreurs à OpenFisca, et la borne du 2
-août 1951 (KALI) ; l'action se clôt quand il les aura prises. Avant tout
-signalement, relire chacune des vingt-six dans toutes les rédactions du texte
-qu'elle oppose : c'est ce qui avait manqué. Détail :
-`153/2026-12-31-ircantec-huit-plafonds-des-1992.md`, puis la note des périodes
-assimilées, du 16 octobre.
+l'écrit. Elle est corrigée, et une autre trouvée en chemin, qu'OpenFisca ne
+regarde pas : deux employeurs à la fois se partagent un seul plafond. Le compte
+de l'action est donc de vingt-six erreurs chez lui et de cinq chez nous. Restent
+deux décisions du propriétaire : signaler ou non ces erreurs à OpenFisca, et la
+borne du 2 août 1951 (KALI) ; l'action se clôt quand il les aura prises. Avant
+tout signalement, relire chacune des vingt-six dans toutes les rédactions du
+texte qu'elle oppose. Détail : les deux notes du 31 décembre, sous `153/`, puis
+celle des périodes assimilées, du 16 octobre.
 
 **D'où elle vient.** L'action 136 (étape 2). Le 1er octobre 2026, les
 48 profils que l'oracle confrontait à OpenFisca-France-Pension

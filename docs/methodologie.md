@@ -2747,6 +2747,13 @@ Deux conventions le bornent, l'une et l'autre imposées par la maille des donné
   propose par un menu « remplace la précédente / s'ajoute à celle en cours »,
   réglé sur « remplace ».
 
+**Deux emplois à la fois n'ont qu'un plafond.** Depuis le 31 décembre 2026, deux
+emplois qui relèvent du régime général ou des assurances sociales agricoles, et
+non d'un régime spécial, se partagent un seul plafond de la sécurité sociale, au
+prorata des salaires, les mois où ils se recouvrent (L. 242-3). Leurs tranches
+s'y découpent, à l'Agirc-Arrco comme à l'Ircantec : la fiche
+`plafond_partage_entre_employeurs` dit depuis quand, et ce que le modèle suppose.
+
 Le formulaire du site en accepte six, ce qui n'est pas une limite du moteur :
 au-delà, ce n'est plus une suite de métiers qu'on décrit mais un relevé de
 carrière année par année. Celui-ci a son propre champ dans le formulaire — une

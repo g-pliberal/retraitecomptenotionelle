@@ -25,7 +25,7 @@ import { Fiabilite } from "./serie.js";
 import { REGIME_DE_MAYOTTE } from "./macro.js";
 import { primesSoumises } from "./primes.js";
 import {
-  assietteDeLExercice, assietteDuCollaborateur, dispenseDeDebut, forfaitDeLExercice, exemptionPasseLAge, moisDObligation, partAffiliee, sousLeSeuilDAffiliation, partDeLExercice, secondePartDeRco,
+  assietteDeLExercice, assietteDuCollaborateur, dispenseDeDebut, forfaitDeLExercice, exemptionPasseLAge, moisDObligation, partAffiliee, partDuPlafond, sousLeSeuilDAffiliation, partDeLExercice, secondePartDeRco,
 } from "./droit/acquerir.js";
 import {
   REGIMES_DES_NAVIGANTS, regleDesAnneesSansVol, salaireDesMois, versementsSansVol,
@@ -208,7 +208,8 @@ export class ConstructeurCompte {
    * L'assiette que la garantie minimale de points fait cotiser, et sa
    * fiabilité ; null si la période n'en a pas. La cotisation est le forfait
    * que la caisse publiait chaque année — 872,52 € pour 2018, soit 72,71 € par
-   * mois —, proratisé sur la présence et la quotité ; ramenée au taux de la
+   * mois —, proratisé sur la présence et la quotité, celle du temps partiel ou
+   * la part du plafond que laissent d'autres employeurs ; ramenée au taux de la
    * tranche B, elle est l'assiette qui la prélève. Voir compte.py.
    * @returns {[number, number]|null}
    */
@@ -713,6 +714,9 @@ export class ConstructeurCompte {
       const tranches = nature === null
         ? this.affiliations.tranches(regime, annee, ligne.affiliation)
         : regime.deLAnnee(annee);
+      // Un seul plafond pour les employeurs du même mois, comme au scénario 1 :
+      // voir `partDuPlafond`.
+      const partage = partDuPlafond(this, carriere, code, ligne);
       for (const periode of tranches) {
         // L'ANNÉE DE CESSATION DUE ENTIÈRE, celle où le régime devient
         // obligatoire : voir `partDeLExercice`. Sous le taux commun, ce régime
@@ -746,7 +750,7 @@ export class ConstructeurCompte {
           continue;
         }
         const [borneBasse, borneHaute] = this._bornesProratisees(
-          periode, annee, part, code === REGIME_DE_MAYOTTE,
+          periode, annee, part * partage, code === REGIME_DE_MAYOTTE,
         );
 
         // Traitement seul ou primes seules, celles du RAFP dans la limite de
@@ -852,7 +856,8 @@ export class ConstructeurCompte {
         // titre de la garantie minimale de points » (protocole du 2 janvier
         // 2004). Voir compte.py.
         let assietteSalaire = assiette;
-        const garantie = this._assietteGarantie(code, periode, annee, part, ligne.quotite);
+        const garantie = this._assietteGarantie(
+          code, periode, annee, part, Math.min(ligne.quotite, partage));
         if (garantie !== null && garantie[0] > assiette) {
           assiette = garantie[0];
           fiabilite = Math.min(fiabilite, garantie[1]);

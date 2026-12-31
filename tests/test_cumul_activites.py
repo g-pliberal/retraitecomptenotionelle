@@ -472,3 +472,31 @@ def test_la_page_dit_l_activite_ajoutee():
     assert 'name="metier2_fin"' in page
     assert '<option value="oui" selected' in page
     assert "et en même temps Médecin libéral en secteur 1 de 36 ans" in page
+    assert _PLAFOND_PARTAGE not in page
+
+
+#: Ce que la page dit à qui a deux employeurs à la fois : leur part du plafond, et la
+#: déclaration que la loi demande au salarié (R. 242-3) et que le calcul suppose.
+_PLAFOND_PARTAGE = (
+    "Deux employeurs qui vous paient en même temps se partagent un seul plafond de la "
+    "Sécurité sociale, au prorata de vos salaires : le calcul suppose que vous avez "
+    "déclaré à chacun ce que l'autre vous verse, comme la loi vous le demande.")
+
+
+def test_la_page_dit_le_plafond_partage():
+    if not disponible():
+        pytest.skip("node absent : le site ne se lit pas sans lui")
+    _, page = rendre("/simuler", {
+        **_SAISIE, "metier2_debut": "36", "metier2_statut": "contractuel_public",
+        "metier2_salaire": "0.6", "metier2_cumul": "oui"})
+    assert _PLAFOND_PARTAGE in page
+
+
+def test_la_page_ne_parle_pas_de_partage_a_deux_metiers_qui_se_suivent():
+    if not disponible():
+        pytest.skip("node absent : le site ne se lit pas sans lui")
+    _, page = rendre("/simuler", {
+        **_SAISIE, "metier2_debut": "36.5", "metier2_statut": "contractuel_public",
+        "metier2_salaire": "0.6"})
+    assert "Deuxième métier" in page
+    assert _PLAFOND_PARTAGE not in page

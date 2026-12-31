@@ -395,14 +395,26 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   intercommunaux —, quel que soit le montant de ses indemnités, ni l'option
   ouverte depuis le 1er septembre 2023 à l'élu dont les indemnités restent
   sous le seuil (exposé « Elu local », circulaire Cnav 2024/12).
-- **plusieurs employeurs à la fois, à l'Ircantec** — l'agent que plusieurs
-  employeurs paient en même temps, et qui le leur déclare, partage entre eux
-  ses deux tranches, au prorata de ce que chacun verse : depuis juin 1979 entre
-  employeurs du régime, depuis septembre 1993 avec tous (décret n° 70-1277,
-  article 7, paragraphe 6, devenu le IX). Le modèle donne à chaque activité son
-  propre plafond, ce que le texte réserve au défaut de déclaration : il compte
-  trop peu de points à qui dépasse le plafond en additionnant ses emplois. La
-  fiche `ircantec_limite_de_l_assiette` le chiffre.
+- **plusieurs employeurs à la fois** — le modèle partage entre eux un seul
+  plafond de la sécurité sociale, au prorata des salaires, ce qui suppose que
+  l'assuré a déclaré chaque salaire à tous, comme la loi l'y oblige
+  (R. 242-3) : qui ne l'a pas fait, et dépasse le plafond en les additionnant,
+  a en général moins de points à l'Agirc-Arrco et à l'Ircantec que le modèle
+  n'en compte. Il ne connaît pas l'autre façon de faire, ouverte depuis 2001,
+  « comme si le salarié occupait un emploi à temps partiel » chez chacun ; ni
+  la règle propre aux vacataires, aux intermittents du spectacle et aux
+  journalistes pigistes ; ni ce que feraient l'UNIRS, l'IPACTE, l'IGRANTE, la
+  caisse des navigants et les régimes d'outre-mer, où chaque emploi garde ses
+  bornes entières, faute de texte trouvé. L'employeur d'un fonctionnaire
+  titulaire ou d'un agent de régime spécial ne partage rien ; à l'Ircantec, où
+  le décret peut se lire autrement, c'est un choix du modèle. Un relevé n'a
+  qu'une ligne par année : deux emplois s'y additionnent. La fiche
+  `plafond_partage_entre_employeurs` dit chaque source et chaque supposition.
+- **le plafond du temps partiel** — l'employeur « est en droit de corriger le
+  plafond » à proportion de la durée du contrat (R. 242-2, depuis 2018 ; avant,
+  un abattement d'assiette, L. 242-8). Rien ne dit qui le fait : le modèle
+  garde le plafond entier, et compte trop peu de points de tranche 2 au salarié
+  bien payé à temps partiel dont l'employeur le corrige.
 - **Algérie** — le modèle ne sert pas la validation gratuite, au régime
   général, des périodes d'activité salariée en Algérie d'avant le 1er juillet
   1962 (loi n° 64-1330), sur un salaire forfaitaire annuel que la base de

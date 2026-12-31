@@ -53,6 +53,7 @@ import {
 import {
   dateDEffet, minorationSuivante, partsDeLaMajoration, periodeDeLiquidation,
 } from "./droit/commun.js";
+import { partDuPlafond } from "./droit/acquerir.js";
 import { supposeAuxAteliers } from "./droit/compter.js";
 import { coordonner, pensionDuMilitaireDevenuCivil } from "./droit/coordonner.js";
 import { premiereOuverture } from "./droit/departs.js";
@@ -2850,7 +2851,7 @@ function majuscule(texte) {
  * pour une carrière d'un seul métier : il n'y a rien à récapituler, le
  * formulaire juste au-dessus le dit déjà.
  */
-function resumeParcours(contexte, saisie, controle = []) {
+function resumeParcours(contexte, saisie, carriere, controle = []) {
   if (saisie.releveActif) {
     return resumeReleve(contexte, saisie, controle);
   }
@@ -2897,7 +2898,24 @@ function resumeParcours(contexte, saisie, controle = []) {
       + "occupe le plus de mois, avec le revenu que les autres ont payé."
     : "";
   return `<p class="discret">Carrière en ${lignes.length} périodes : `
-    + phrase + "." + changement + interruption + ajoutees + "</p>";
+    + phrase + "." + changement + interruption + ajoutees
+    + plafondPartage(contexte, carriere) + "</p>";
+}
+
+/**
+ * Ce que le calcul suppose de qui a deux employeurs la même année, du régime
+ * général ou de l'Ircantec : qu'il leur a déclaré tous ses salaires, et qu'ils
+ * se partagent donc le plafond (`partDuPlafond`). Muet pour les autres.
+ */
+function plafondPartage(contexte, carriere) {
+  const { constructeur } = contexte.simulateur();
+  const partage = carriere.lignes.some((ligne) => ["regime_general", "ircantec"]
+    .some((code) => partDuPlafond(constructeur, carriere, code, ligne) < 1.0));
+  return partage ? " Deux employeurs qui vous paient en même temps se partagent un seul "
+    + "plafond de la Sécurité sociale, au prorata de vos salaires : le calcul suppose que "
+    + "vous avez déclaré à chacun ce que l'autre vous verse, comme la loi vous le demande. "
+    + "Sinon, et si vos salaires réunis dépassent ce plafond, vous avez en général moins "
+    + "de points de retraite complémentaire." : "";
 }
 
 /**
@@ -7484,7 +7502,7 @@ ${echelonnes}${progressive}${temporaires}${cumulApresDepart}${horsDeFrance}
 </div>
 <div class="carte">
   <div class="fiches">${fiches}</div>
-  ${resumeParcours(contexte, saisie, controle)}
+  ${resumeParcours(contexte, saisie, carriere, controle)}
 </div>
 ${estimationOfficielle(contexte, saisie, montants, departs)}
 ${salaireNet(comparaison, saisie, contexte.paquet)}

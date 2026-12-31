@@ -1,0 +1,501 @@
+schema_version: 1
+id: plafond_partage_entre_employeurs
+intitule: >-
+  Le salarié que plusieurs employeurs paient en même temps n'a qu'un plafond de la
+  sécurité sociale : chacun d'eux n'en a que la part que son salaire fait du total, et
+  découpe ses tranches sur elle — au régime général depuis 1946, à l'Agirc et à l'Arrco
+  qui le suivent, à l'Ircantec entre ses employeurs depuis 1979 et avec tous depuis
+  septembre 1993.
+domaine: cotisations
+regimes:
+- regime_general
+- msa_salaries
+- arrco
+- arrco_tranche_2
+- arrco_tranche_2_entreprises_nouvelles
+- agirc
+- agirc_entreprises_nouvelles
+- agirc_arrco
+- ircantec
+etape: acquerir_les_droits
+face: droit
+etat: approchee
+lit:
+- le salaire de chaque activité de l'année, et les mois que chacune occupe avant le départ
+- >-
+  les régimes de chaque activité : son employeur relève-t-il du régime général, des
+  assurances sociales agricoles ou de l'Ircantec
+- le plafond de la sécurité sociale de l'année
+ecrit:
+- >-
+  la part du plafond de chaque activité dans chaque régime : ses tranches, donc les points
+  de l'Agirc, de l'Arrco, de l'Agirc-Arrco et de l'Ircantec, et la garantie minimale de
+  points du cadre
+- >-
+  au compte notionnel, la cotisation plafonnée du régime général et celles des
+  complémentaires ; les contributions d'équilibre de l'Agirc-Arrco
+dates_qui_decident:
+- revenu.annee
+versions:
+- id: avant_le_decret_de_1946
+  statut: supposee
+  hypothese: >-
+    aucun partage aux assurances sociales, de 1930 à 1945 : chaque employeur a le plafond
+    entier
+  fiabilite: faible
+  textes_cherches: >-
+    Cherché le 31 décembre 2026 : « plusieurs employeurs » dans les index LEGI et JORF, à
+    jour du 27 décembre 2026, dont le premier texte est le décret du 8 juin 1946. Le
+    décret-loi du 28 octobre 1935 et ses règlements n'y sont pas.
+  bornes:
+    revenu.annee: [null, 1946-06-09]
+  contenu:
+    droit: >-
+      le modèle garde à chaque activité un plafond entier, faute de texte lu
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : les index LEGI et JORF, qui commencent après ; aucun document
+    d'époque
+- id: au_regime_general
+  statut: lue
+  textes:
+  - id: LEGIARTI000006761357
+    article: décret n° 46-1378 du 8 juin 1946, article 147, paragraphe 4
+    en_vigueur: 1946-06-09
+    citation: >-
+      « Pour les assurés qui travaillent régulièrement et simultanément pour plusieurs
+      employeurs, la part incombant à chacun des employeurs est déterminée au prorata des
+      rémunérations qu'ils ont respectivement versées dans la limite des maxima prévue au
+      paragraphe 1er ci-dessus. »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000006761359
+    article: même décret, article 149, paragraphe 1er
+    en_vigueur: 1954-12-04
+    citation: >-
+      les mêmes personnes « sont tenues de faire connaître à chacun de leurs employeurs à
+      la fin de chaque mois ou de chaque trimestre, le total de la rémunération qu'elles
+      ont reçue au cours de ce mois ou de ce trimestre »
+    lu_le: 2026-12-31
+  - &guide_de_2016
+    reference: >-
+      guide réglementaire Agirc-Arrco, « Mise à jour du: 10 mars 2016 », titre V,
+      « Cotisations et gestion des comptes de points », page
+      reglementation.agirc-arrco.eu/guides_html/guide_1/titre_niveau_1_7.html, lue dans sa
+      capture par Common Crawl du 17 janvier 2017 (hors JORF ; le site ne répond plus)
+    article: V.1.2.3.1, « Salariés à employeurs multiples », « Principes généraux »
+    citation: >-
+      « S'agissant des salariés cadres ou non-cadres, la fraction T1 des rémunérations doit
+      être déterminée pour chaque emploi suivant le principe adopté par le régime général
+      de la Sécurité sociale : soit au prorata du salaire versé par chaque employeur
+      relevant du régime général ou des assurances sociales agricoles par rapport à
+      l'ensemble des rémunérations perçues par l'intéressé (que celles-ci soient ou non
+      versées par les entreprises visées par la Convention ou par l'Accord), soit selon le
+      dispositif applicable au temps partiel » ; pour les non-cadres, « la fraction T2 des
+      rémunérations correspond, pour chaque emploi, à la partie du salaire excédant la
+      fraction T1 » ; pour les cadres, « les cotisations sont normalement calculées sur les
+      tranches B (TB) et C (TC) fixées en fonction du plafond réduit déclaré pour chaque
+      emploi ; la GMP (garantie minimale de points) est réduite dans les mêmes proportions
+      que le plafond »
+    lu_le: 2026-12-31
+    empreinte: sha256:3b1b56c7c66e7c7e4c72689c4816a874f649e727220be2cc8396477ae242bf9b
+  bornes:
+    revenu.annee: [1946-06-09, 1979-06-29]
+  contenu:
+    droit: >-
+      au régime général, aux assurances sociales agricoles, à l'Agirc et à l'Arrco, les
+      tranches de chaque emploi se découpent sur la part du plafond que son salaire fait de
+      tous ceux que versent des employeurs du régime général ou des assurances sociales
+      agricoles ; à l'Ircantec, né en 1971, chacun garde le plafond entier
+    parametres:
+      # Pour chaque régime, les employeurs dont les salaires s'additionnent : ceux dont le
+      # salarié relève de l'un des régimes nommés.
+      employeurs: &avec_le_regime_general
+        regime_general: &des_assurances_sociales [regime_general, msa_salaries]
+        msa_salaries: *des_assurances_sociales
+        arrco: *des_assurances_sociales
+        arrco_tranche_2: *des_assurances_sociales
+        arrco_tranche_2_entreprises_nouvelles: *des_assurances_sociales
+        agirc: *des_assurances_sociales
+        agirc_entreprises_nouvelles: *des_assurances_sociales
+        agirc_arrco: *des_assurances_sociales
+      mandats_a_part: []
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : le guide réglementaire Agirc-Arrco de 2016, titre V, et les textes du
+    régime général, qui disent la règle sans la chiffrer
+- id: ircantec_entre_ses_employeurs
+  statut: lue
+  textes:
+  - id: LEGIARTI000006368122
+    article: décret n° 70-1277 du 23 décembre 1970, article 7, paragraphe 6
+    en_vigueur: 1979-06-29
+    citation: >-
+      « Dans le cas où certains de leurs agents travailleraient simultanément pour
+      plusieurs collectivités relevant du champ d'application du régime, les différents
+      employeurs doivent s'entendre pour déterminer au prorata des rémunérations qu'ils ont
+      effectivement versées, la part de cotisation afférente à la tranche de rémunération
+      correspondant au plafond des cotisations pour la retraite du régime général des
+      assurances sociales et à celle supérieure à ce plafond, qui est due par chacun. En
+      cas d'absence des déclarations visées au premier alinéa du présent paragraphe, chaque
+      employeur calcule les cotisations […] en faisant abstraction de l'existence
+      d'employeurs concomitants. »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000006368123
+    article: même article, rédaction du 3 janvier 1989, le même paragraphe
+    en_vigueur: 1989-01-03
+    lu_le: 2026-12-31
+  - id: LEGIARTI000006741974
+    article: code de la sécurité sociale, L. 242-3, qui reprend l'article 147 du décret de 1946
+    en_vigueur: 1985-12-21
+    citation: >-
+      « la part des cotisations incombant à chacun des employeurs est déterminée au prorata
+      des rémunérations qu'ils ont respectivement versées dans la limite des maxima fixés
+      en application de l'article L. 241-3 »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000006748755
+    article: code de la sécurité sociale, R. 242-3, qui reprend l'article 149
+    en_vigueur: 1985-12-21
+    lu_le: 2026-12-31
+  nee_de: LEGIARTI000006368122
+  bornes:
+    revenu.annee: [1979-06-29, 1993-09-07]
+  contenu:
+    droit: >-
+      l'Ircantec partage à son tour le plafond, et la limite de sa tranche B, entre les
+      employeurs qui en relèvent, et eux seuls ; les autres régimes comme avant
+    parametres:
+      employeurs:
+        <<: *avec_le_regime_general
+        ircantec: [ircantec]
+      mandats_a_part: &a_l_ircantec [ircantec]
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026 : les pages et la présentation de l'Ircantec que rend un moteur de
+    recherche, qui ne chiffrent que la règle d'aujourd'hui
+- id: ircantec_avec_tous_les_employeurs
+  statut: lue
+  textes:
+  - id: LEGIARTI000006368126
+    article: >-
+      décret n° 70-1277, article 7, paragraphe 6, rédaction du décret n° 93-1042 du 31 août
+      1993
+    en_vigueur: 1993-09-07
+    publie_le: 1993-09-07
+    citation: >-
+      « Dans le cas où certains de leurs agents travailleraient simultanément pour
+      plusieurs employeurs relevant ou non du champ d'application du régime et sous réserve
+      du respect de la réglementation en vigueur, les différents employeurs affiliés à
+      l'Ircantec doivent s'entendre pour déterminer, au prorata des rémunérations qu'ils
+      ont effectivement versées, la part des cotisations afférente à la tranche de
+      rémunération correspondant au plafond […] et à celle supérieure à ce plafond, qui est
+      due par chacun. Dans ce but, les tranches sont déterminées comme si l'ensemble des
+      employeurs relevaient du régime. »
+    lu_le: 2026-12-31
+  - id: JORFTEXT000000180550
+    article: décret n° 93-1042 du 31 août 1993, résumé du Journal officiel
+    publie_le: 1993-09-07
+    citation: >-
+      « LE MONTANT DES COTISATIONS VERSEES A L'IRCANTEC,MAIS AUSSI LE NOMBRE DE POINTS
+      ACQUIS,SONT AINSI SUPERIEURS A CEUX QUI L'AURAIENT ETE EN L'ABSENCE DE PRORATISATION
+      DES TRANCHES. IL EST TENU COMPTE DES REMUNERATIONS VERSEES A UN MEME SALARIE PAR TOUS
+      SES EMPLOYEURS,QUE CEUX-CI RELEVENT DE L'IRCANTEC,DE L'ARRCO ET DE L'AGIRC,OU D'UN
+      AUTRE REGIME DE RETRAITE COMPLEMENTAIRE OBLIGATOIRE. CETTE MESURE BENEFICE AUX AGENTS
+      RECRUTES A TEMPS PARTIEL PAR UNE COLLECTIVITE PUBLIQUE ET QUI ONT PAR AILLEURS UNE
+      ACTIVITE SALARIEE POUR LE COMPTE D'EMPLOYEURS PRIVES. »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000019515135
+    article: même article, VIII, rédaction du 25 septembre 2008, la même règle
+    en_vigueur: 2008-09-25
+    lu_le: 2026-12-31
+  - id: LEGIARTI000036754976
+    article: même article, IX, rédaction du 31 mars 2018, la même règle
+    en_vigueur: 2018-03-31
+    lu_le: 2026-12-31
+  - id: LEGIARTI000054954387
+    article: même article, IX, rédaction du 7 octobre 2026, la même règle
+    en_vigueur: 2026-10-07
+    lu_le: 2026-12-31
+  - id: LEGIARTI000006741976
+    article: >-
+      code de la sécurité sociale, L. 242-3, rédaction de la loi du 21 décembre 2001, qui
+      ouvre une seconde façon de faire
+    en_vigueur: 2001-12-26
+    citation: >-
+      « Par dérogation au précédent alinéa, la part de cotisations incombant à chaque
+      employeur peut être déterminée comme si le salarié occupait un emploi à temps partiel
+      dans chacun des établissements employeurs. »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000031686588
+    article: code de la sécurité sociale, L. 242-3, en vigueur, la même règle
+    en_vigueur: 2016-01-01
+    lu_le: 2026-12-31
+  - id: LEGIARTI000039222958
+    article: code de la sécurité sociale, R. 242-3, en vigueur
+    en_vigueur: 2020-01-01
+    citation: >-
+      « Les personnes mentionnées au premier alinéa de l'article L. 242-3 sont tenues de
+      faire connaître à chacun de leurs employeurs, à la fin de chaque mois ou de chaque
+      trimestre, le total de la rémunération qu'elles ont reçue »
+    lu_le: 2026-12-31
+  - *guide_de_2016
+  - reference: >-
+      circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, « Régime Agirc-Arrco —
+      Réglementation applicable aux entreprises » (hors JORF)
+    article: fiche 3, II.1.2 et II.1.2.4, « Salariés à employeurs multiples »
+    en_vigueur: 2019-01-01
+    citation: >-
+      « Dans tous les cas où le plafond de la tranche 1 a fait l'objet d'une proratisation,
+      le plafond de la tranche 2 est déterminée en multipliant par 8 le plafond de la
+      tranche 1 ainsi proratisé » ; « Option 1 : prorata en fonction des rémunérations
+      versées par chacun des employeurs. […] Plafond mensuel de la sécurité sociale x
+      1500/3500 pour l'employeur A[,] Plafond mensuel de la sécurité sociale x 2000/3500
+      pour l'employeur B »
+    lu_le: 2026-12-31
+  - reference: >-
+      circulaire DSS/5B/DGCL/2013/193 du 14 mai 2013 relative à l'affiliation des élus
+      locaux au régime général, copie de la préfecture de la Loire-Atlantique (hors JORF)
+    article: question 10
+    en_vigueur: 2013-01-01
+    citation: >-
+      « Il s'agit là d'une faculté ouverte en droit au titre des activités professionnelles
+      et électives pour lesquelles l'élu est rattaché au régime général de la sécurité
+      sociale. Il n'est pas possible de proratiser le montant du plafond de la sécurité
+      sociale, pour le calcul de la cotisation d'assurance vieillesse de base, en cas
+      d'affiliation simultanée au régime général et à un autre régime de sécurité sociale. »
+    lu_le: 2026-12-31
+    empreinte: sha256:d94174a8be279c3eff452ad0d7bd8952dea5956275d8ee5f13869c05ff0defc1
+  - reference: >-
+      Ircantec, « Conférence élus », présentation du 10 février 2026 que publie le centre de
+      gestion de la Gironde (hors JORF)
+    article: page 12
+    citation: >-
+      « Proratisation des tranches A et B en cas de mandats multiples » ; « Pas de
+      proratisation entre activité professionnelle et mandat électif »
+    lu_le: 2026-12-31
+    empreinte: sha256:97eeda7238fd02c8e3906b6ad11bba9da016eccb0201b1555950a65cb7314037
+  nee_de: LEGIARTI000006368126
+  bornes:
+    revenu.annee: [1993-09-07, null]
+  contenu:
+    droit: >-
+      l'Ircantec partage le plafond avec tous les employeurs du salarié, du régime ou non,
+      dès lors qu'ils relèvent du régime général ou des assurances sociales agricoles, et
+      donc d'une complémentaire ; sauf entre un emploi et un mandat d'élu, chacun ayant le
+      sien ; les mandats se le partagent entre eux
+    parametres:
+      employeurs:
+        <<: *avec_le_regime_general
+        ircantec: [ircantec, regime_general, msa_salaries]
+      mandats_a_part: *a_l_ircantec
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 31 décembre 2026. Deux existent, sans entrer au registre des exemples officiels : celui
+    de l'Ircantec pour 2025, dont la page n'a pas été ouverte (532 points), et celui de la
+    circulaire 2019-1-DRJ, qui chiffre le plafond de chaque employeur, non des points.
+    `tests/test_plafond_partage.py` les rejoue tous deux
+approximations:
+- version: [au_regime_general, ircantec_entre_ses_employeurs, ircantec_avec_tous_les_employeurs]
+  textes: >-
+    code de la sécurité sociale, R. 242-3 ; décret n° 70-1277, article 7, paragraphe 6, puis
+    IX, dernier alinéa
+  ecart: >-
+    Le partage suppose que l'assuré a déclaré chaque salaire à tous ses employeurs. La loi
+    l'y oblige, mais tous ne le font pas : chacun calcule alors « en faisant abstraction de
+    l'existence d'employeurs concomitants », avec un plafond entier. Le modèle présume la
+    déclaration, et la page le dit.
+  effet: >-
+    trop de points à qui n'a rien déclaré et dépasse le plafond en additionnant ses
+    emplois : l'exemple de l'Ircantec, 532 points au lieu de 486
+- version: ircantec_avec_tous_les_employeurs
+  textes: >-
+    code de la sécurité sociale, L. 242-3, deuxième alinéa, depuis le 26 décembre 2001 ;
+    circulaire 2019-1-DRJ, fiche 3, II.1.2.4, option 2
+  ecart: >-
+    Les employeurs peuvent aussi calculer « comme si le salarié occupait un emploi à temps
+    partiel » chez chacun : le plafond se réduit alors aux heures de chaque contrat, sans
+    regarder l'autre. Le modèle ne connaît que la première façon de faire, la règle.
+  effet: non mesuré ; les deux se valent quand le salaire horaire est le même partout
+- version: [au_regime_general, ircantec_entre_ses_employeurs, ircantec_avec_tous_les_employeurs]
+  textes: >-
+    convention collective nationale du 14 mars 1947 et accord du 8 décembre 1961 ; guide
+    réglementaire Agirc-Arrco du 10 mars 2016, V.1.2.3.1
+  ecart: >-
+    Le guide de 2016 est la plus ancienne source lue de l'Agirc et de l'Arrco. Il suit « le
+    principe adopté par le régime général » : le modèle en déduit que les deux régimes l'ont
+    suivi depuis leur création.
+  effet: >-
+    aucun depuis 2016 ; avant, les points de la tranche B du cadre et de la tranche 2 du
+    non-cadre à qui la règle aurait été autre
+- version: ircantec_avec_tous_les_employeurs
+  textes: >-
+    décret n° 70-1277, article 7, paragraphe 6, puis IX ; résumé du décret n° 93-1042 au
+    Journal officiel
+  ecart: >-
+    Le décret compte les « employeurs relevant ou non du champ d'application du régime », sans
+    en exclure aucun ; son résumé, ceux qui relèvent de l'Ircantec, de l'Arrco, de l'Agirc ou
+    d'un autre régime complémentaire obligatoire. Le modèle suit le résumé : l'employeur du
+    fonctionnaire titulaire, ou de l'agent d'un régime spécial, n'y compte pas. Il ne compte
+    pas davantage celui de l'agent parti sans droit à pension, qu'il rétablit après coup au
+    régime général et à l'Ircantec.
+  effet: >-
+    l'agent d'un régime spécial qui a en même temps un emploi à l'Ircantec, et dépasse le
+    plafond avec les deux : en 2010, à 0,8 plafond chacun, 373 points, au lieu des 668 d'une
+    lecture littérale du décret
+- version: [au_regime_general, ircantec_entre_ses_employeurs, ircantec_avec_tous_les_employeurs]
+  textes: guide réglementaire Agirc-Arrco du 10 mars 2016, V.1.2.3.1, c, et V.2.1.2.2, 2, a
+  ecart: >-
+    La garantie minimale de points se réduit avec le plafond de l'employeur, et aussi avec
+    le temps partiel. Le guide ne dit pas ce qu'elle devient quand les deux se rencontrent :
+    le modèle ne la réduit qu'une fois, de la plus forte des deux, comparées à la moyenne de
+    l'année et non mois par mois.
+  effet: >-
+    le cadre à temps partiel chez plusieurs employeurs, de 1989 à 2018 : en 2010, à 60 % de
+    temps, avec un second emploi six mois sur douze qui ne lui laisse alors que 0,4 plafond,
+    72 points de garantie au lieu des 60 d'un compte mois par mois
+- version: [ircantec_entre_ses_employeurs, ircantec_avec_tous_les_employeurs]
+  textes: décret n° 70-1277, article 7, rédactions du 29 juin 1979 et du 7 septembre 1993
+  ecart: >-
+    L'année se lit à son 1er janvier : le partage de l'Ircantec commence en 1980, puis en
+    1994 avec les autres employeurs, et celui du régime général en 1947.
+  effet: les seuls mois de juillet à décembre 1979 et de septembre à décembre 1993
+- version: [ircantec_entre_ses_employeurs, ircantec_avec_tous_les_employeurs]
+  textes: >-
+    circulaire du 14 mai 2013, question 10 ; présentation de l'Ircantec aux élus du
+    10 février 2026
+  ecart: >-
+    Que l'Ircantec ne partage pas entre un emploi et un mandat, sa présentation de 2026 le
+    dit ; le modèle l'étend à toutes les années, et au membre du Conseil économique, social
+    et environnemental, qu'elle ne nomme pas. Au régime général, le partage entre un emploi
+    et un mandat est « une faculté » : le modèle la suppose exercée.
+  effet: non mesuré
+- version: [au_regime_general, ircantec_entre_ses_employeurs, ircantec_avec_tous_les_employeurs]
+  textes: >-
+    décret n° 50-444 du 20 avril 1950, article 5, rédactions du 31 décembre 1976
+    (LEGIARTI000006774151) et du 1er octobre 1990 (LEGIARTI000006774152) ; code rural,
+    L. 741-11, qui le reprend, rédactions du 22 juin 2000 (LEGIARTI000006585688), du
+    26 décembre 2001 (LEGIARTI000006585689), du 30 janvier 2010 (LEGIARTI000021763306) et du
+    1er septembre 2018 (LEGIARTI000037074928), en vigueur
+  ecart: >-
+    De qui a un emploi agricole et un autre, la limite « s'applique en ce qui concerne les
+    cotisations patronales, séparément aux salaires agricoles et aux salaires non agricoles,
+    et, en ce qui concerne la cotisation salariale, à l'ensemble des rémunérations perçues
+    par le salarié » ; jusqu'en 1990, il en allait de même entre employeurs agricoles. Le
+    modèle partage la part de l'employeur comme celle du salarié. La retraite n'en dépend
+    pas : le régime de base ne compte qu'un plafond de salaires. Ni le compte notionnel qui
+    ne porte que la part du salarié.
+  effet: >-
+    les seuls comptes notionnels qui portent aussi la part de l'employeur : à 0,8 plafond
+    chez chacun en 2025, 0,6 plafond de salaire sans sa cotisation patronale plafonnée, de
+    8,55 %, soit environ 2 400 €
+- version: [au_regime_general, ircantec_entre_ses_employeurs, ircantec_avec_tous_les_employeurs]
+  textes: >-
+    aucun texte trouvé pour l'UNIRS, l'IPACTE, l'IGRANTE, la caisse des navigants, les
+    régimes professionnels et spéciaux, ni pour Mayotte et les collectivités d'outre-mer
+  ecart: >-
+    Ces régimes gardent à chaque emploi leurs bornes entières.
+  effet: >-
+    non mesuré ; leurs bornes, de trois à huit plafonds pour la plupart, sont rarement
+    atteintes
+- version: [au_regime_general, ircantec_entre_ses_employeurs, ircantec_avec_tous_les_employeurs]
+  textes: guide réglementaire Agirc-Arrco du 10 mars 2016, V.1.2.3.2, « Cas particuliers »
+  ecart: >-
+    Les vacataires, les intermittents du spectacle, les mannequins et les journalistes
+    pigistes ont leur propre règle, où les rémunérations de chaque employeur se comptent à
+    part. Le modèle n'a pas de situation pour eux.
+  effet: non mesuré
+- version: [au_regime_general, ircantec_entre_ses_employeurs, ircantec_avec_tous_les_employeurs]
+  textes: code de la sécurité sociale, L. 242-3
+  ecart: >-
+    La fiche de paie de la page « Actifs » montre le seul emploi principal, sous un plafond
+    entier, et le net des indicateurs de cycle de vie traite chaque emploi comme s'il était
+    seul.
+  effet: >-
+    non mesuré ; le salaire net affiché de qui dépasse le plafond en additionnant ses
+    emplois, non sa pension
+- version: [au_regime_general, ircantec_entre_ses_employeurs, ircantec_avec_tous_les_employeurs]
+  textes: code de la sécurité sociale, L. 242-3
+  ecart: >-
+    L'année d'un relevé qui porte des points et aucun salaire en retrouve un par le barème,
+    régime par régime, sous un plafond entier : le modèle ne sait pas qu'un autre employeur
+    en prenait sa part.
+  effet: >-
+    le seul salaire retrouvé, trop élevé : 440 points d'Ircantec en 2025, d'un contractuel
+    payé 28 260 € et le reste ailleurs, 0,9 plafond, se lisent 45 082 €
+sources:
+  lu_le: 2026-12-31
+  prochaine_relecture: 2027-10-01
+  a_relire:
+  - >-
+    La convention du 14 mars 1947, l'accord du 8 décembre 1961 et leurs délibérations, que
+    l'Agirc-Arrco publie : disent-ils la règle avant le guide de 2016 ? Le site ne répondait
+    pas le 31 décembre 2026.
+  - >-
+    La page de l'Ircantec sur les employeurs multiples, dont l'exemple n'a été lu que par un
+    moteur de recherche.
+  lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 46-1378 du 8 juin 1946, articles 147 et 149 ; code de la sécurité sociale,
+      L. 242-3 et R. 242-3, dans toutes leurs rédactions ; décret n° 70-1277, article 7,
+      paragraphe 6, dans ses onze rédactions ; décret n° 50-444, article 5 ; code rural,
+      L. 741-11, dans ses quatre rédactions ; dans l'index LEGI du dépôt, à jour du
+      27 décembre 2026
+    date: 2026-12-31
+  - type: jorf
+    reference: >-
+      décret n° 93-1042 du 31 août 1993 (JORFTEXT000000180550), Journal officiel du
+      7 septembre 1993, dans l'index JORF du dépôt
+    date: 2026-12-31
+  - type: autre
+    reference: guide réglementaire Agirc-Arrco, mise à jour du 10 mars 2016, titre V
+    url: http://reglementation.agirc-arrco.eu/guides_html/guide_1/titre_niveau_1_7.html
+    date: 2026-12-31
+  - type: autre
+    reference: circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, fiche 3
+    url: https://www.agirc-arrco.fr/wp-content/uploads/2021/10/2019-1-DRJ_Reglementation__applicable_aux_entreprises.pdf
+    date: 2026-12-31
+  - type: autre
+    reference: >-
+      Ircantec, « Conférence élus », présentation du 10 février 2026, publiée par le centre
+      de gestion de la Gironde
+    url: https://www.cdg33.fr/wp-content/uploads/ressources/Conference-elus-fevrier-2026-IRCANTEC.pdf
+    date: 2026-12-31
+  - type: autre
+    reference: >-
+      Ircantec, « Le calcul des cotisations des salariés à employeurs multiples » : son
+      exemple de 2025, rendu par un moteur de recherche, la page n'étant pas ouverte
+    date: 2026-12-31
+code:
+  moteur: >-
+    Pour chaque régime, la fiche nomme les employeurs dont les salaires s'additionnent. La
+    part d'un emploi est la moyenne, sur les mois qu'il occupe, de son salaire rapporté au
+    total de ceux du même mois : 1 aux mois où il est seul. Les bornes de ses tranches, et
+    la garantie minimale de points, s'en réduisent d'autant. Un indépendant ou un auteur
+    n'a pas d'employeur : ils ne comptent pas.
+  javascript: >-
+    moteur/js/droit/acquerir.js : partDuPlafond, acquerir ; moteur/js/compte.js :
+    ConstructeurCompte._cotisationLigne ; moteur/js/contributions-equilibre.js :
+    contributionsDUneCarriere
+  parametres: >-
+    contenu.parametres de chaque version : employeurs, mandats_a_part
+  tests:
+  - >-
+    tests/test_plafond_partage.py : les exemples publiés de l'Ircantec (2025) et de
+    l'Agirc-Arrco (2019), les tranches et la garantie du cadre selon le guide de 2016, les
+    dates de 1946, de 1979 et de 1993, les élus locaux, le fonctionnaire titulaire, les mois
+    où deux emplois se recouvrent, l'année du départ, les contributions d'équilibre, et la
+    loi que deux emplois valent un seul au même salaire, de 1950 à 2030
+referents:
+  openfisca_france_pension:
+    equivalent: >-
+      aucun : ses carrières n'ont qu'un salaire par an et par régime, sans second employeur
+    confrontation: sans objet
+effet: >-
+  Ceux qui ont deux emplois salariés à la fois et dépassent le plafond en les additionnant.
+  L'exemple de l'Ircantec en 2025, 19 250 € chez un employeur et 30 500 € chez un autre :
+  532 points au lieu de 486. Rien ne bouge à qui reste sous le plafond, tous emplois
+  réunis, sauf au cadre d'avant 2019 : ses deux emplois se partagent une seule garantie
+  minimale de points. Une pension entière : née en 1960, partie à 64 ans en 2024, salariée du
+  privé à 0,9 plafond de 1983 à 2023 et, de 2010 à 2019, contractuelle à 0,6 plafond en
+  même temps, 28 902 € par an au lieu de 27 000 € ; aux deux emplois de 1985 à 2023,
+  32 852 € au lieu de 28 114 €.

@@ -11,6 +11,8 @@
  * (`contributions_equilibre`, `scripts/construire_donnees.py`).
  */
 
+import { partDuPlafond } from "./droit/acquerir.js";
+
 const regles = new WeakMap();
 
 /** Les règles du paquet, lues une fois ; aucune contribution sans elles. */
@@ -131,14 +133,18 @@ export function contributionsDUneCarriere(simulateur, carriere) {
     const [codes, contributions, cadre] = trouvees;
     const annee = ligne.annee;
     // Comme au compte : l'année du départ ne porte que les mois qui le
-    // précèdent, et le plafond se proratise sur les mêmes mois.
+    // précèdent, et le plafond se proratise sur les mêmes mois, et entre les
+    // employeurs qui se le partagent (`partDuPlafond`).
     const assiette = ligne.revenu * Math.min(1.0, part / ligne.fraction_annee);
     const plafond = macro.plafond_securite_sociale.valeur(annee) * part;
     let montant = 0.0;
     for (const contribution of contributions) {
-      const f = forfait(simulateur.catalogue, communs(codes, contribution), annee, macro, part);
+      const siens = communs(codes, contribution);
+      const [code] = siens;
+      const partage = partDuPlafond(simulateur.constructeur, carriere, code, ligne);
+      const f = forfait(simulateur.catalogue, siens, annee, macro, part);
       montant += montantDeLaContribution(contribution, annee, f === null ? assiette : f,
-        plafond, cadre);
+        plafond * partage, cadre);
     }
     if (montant > 0.0) sommes.set(annee, (sommes.get(annee) ?? 0.0) + montant);
   }
