@@ -1,24 +1,65 @@
 schema_version: 1
 id: baremes_cnbf
 intitule: >-
-  Pension forfaitaire de base, cotisation forfaitaire, taux proportionnel et grille
-  de cotisation du complémentaire des avocats (classe C1), année par année depuis
-  2016.
+  Pension forfaitaire de base, cotisation forfaitaire et taux proportionnel des avocats,
+  année par année depuis 2016 ; grille de cotisation (classe C1), prix et valeur du point
+  de leur complémentaire, depuis 1979.
 regimes: [cnbf, cnbf_complementaire]
 etat: approchee
 effet: >-
   Tout avocat. La grille du complémentaire était celle de 2026 depuis 2019, alors
   que le taux de première tranche est passé de 3,20 % en 2016 à 7,00 % en 2026 ;
   la pension de base était celle de 2026 ramenée par les prix. Les deux sont lues
-  année par année, et ancrées sur 2016 avant.
+  année par année, et la pension de base ancrée sur 2016 avant. Depuis le 31 décembre
+  2026, le complémentaire compte aussi les points des années 1979 à 2016, à 3 puis 6 %
+  sur deux tranches : le modèle prélevait 8 % du revenu entier jusqu'en 2015 et servait
+  ces années au rendement unique de 8,5 %. Née le 15 mai 1959, au barreau à 25 ans, au
+  salaire moyen, partie à 67 ans : 10 144 € par an de complémentaire avant, 6 188 €
+  depuis.
 sources:
   lu_le: 2026-10-18
   prochaine_relecture: 2027-02-28
   a_relire:
   - >-
-    Aucun barème antérieur à 2016 n'est publié par la caisse ; le chercher dans
-    ses rapports annuels ou dans la presse professionnelle.
+    La caisse ne publie aucun barème antérieur à 2015. Restent estimés le prix du point
+    de 1980 à 2013, les tranches de 1980 à 2011 et la valeur de service de 1980 à 2011 ;
+    restent inconnus les taux d'appel votés de 1979 à 2011. Les chercher dans ses rapports
+    annuels, dans la presse professionnelle, et au Bulletin officiel, qui porte le
+    règlement approuvé par l'arrêté du 30 décembre 2005.
+  - >-
+    La cotisation forfaitaire et la pension de base de 1978 (Sénat, rapport n° 38, page 8)
+    et de 2015 (barème de la caisse) sont lues, et non saisies ; de 2012, le forfait seul
+    (perlib.fr).
   lectures:
+  - type: autre
+    reference: >-
+      CNBF, « Barème des cotisations et prestations pour l'année 2015 », du 16 janvier
+      2015 : cinq tranches de 41 674 €, à 3,00, 6,00, 6,70, 7,40 et 8,10 % en classe C1 ;
+      le point à 8,7298 € à l'achat, 0,9265 € au service, « sans changement ». Celui de
+      2016, une image, porte 8,9830 et 0,9311 €.
+    url: https://www.cnbf.fr/wp-content/uploads/2024/11/BAREME-2015-16.01.2015.pdf
+    date: 2026-12-31
+  - type: autre
+    reference: >-
+      Sénat, rapport n° 38 (1978-1979), déposé le 25 octobre 1978, pages 13 et 14 : le
+      projet de régime, deux tranches dont la seconde « de un à quatre plafonds de la
+      tranche A », un rendement prévu de 12,50 %, des taux limités à 1 et 3 % les cinq
+      premières années, 60 points gratuits par année aux avocats déjà retraités.
+    url: https://www.senat.fr/rap/1978-1979/i1978_1979_0038.pdf
+    date: 2026-12-31
+  - type: autre
+    reference: >-
+      perlib.fr, page de la CNBF : en 2012, 3,08 % jusqu'à 39 860 € et 6,15 % jusqu'à
+      159 440 €, dont 3 et 6 % ouvrent des points, sur « les revenus de 2010 ».
+    url: https://perlib.fr/retraite/caisses-complementaires-de-retraite/cnbf
+    date: 2026-12-31
+  - type: autre
+    reference: >-
+      Mémoire de l'Institut des actuaires sur l'intégration des avoués à la CNBF (2017),
+      page 31 et annexe 6 : les points gratuits de la tranche supérieure, et le rendement
+      de 2012 à 2016, de 11,07 à 10,37 %.
+    url: https://www.institutdesactuaires.com/docs/mem/ec629c0c824c60802d6b1e340a1c7792.pdf
+    date: 2026-12-31
   - type: autre
     reference: >-
       CNBF, barèmes des cotisations et prestations 2016 à 2023, 2025 et 2026, en
@@ -44,14 +85,24 @@ textes_a_rattacher:
 - reference: barèmes annuels des cotisations et prestations de la CNBF, 2016 à 2026
 approximations:
 - ecart: >-
-    La cotisation forfaitaire de base s'appelle selon l'ancienneté, de 363 € la première
-    année à 1 988 € dès la sixième en 2026 (barèmes de 2023 à 2026) ; le modèle prélève
-    le forfait de croisière à toutes les années : le compte notionnel des cinq premières
-    années est surestimé de 4 586 € en 2026, la pension forfaitaire du scénario 1 n'en
-    dépend pas.
+    Avant 2016, la pension de base et la cotisation forfaitaire sont celles de 2016,
+    ramenées par les prix.
   effet: >-
-    non mesuré ; léger : la coupe du 14 octobre 2026 le déclare sans le faire
-    (action 138, classement du 9 octobre)
+    en 1978, 31 616 F de pension entière au lieu de 30 000 F depuis le 1er juillet, et
+    2 879 F de forfait au lieu de 4 800 F (Sénat, rapport n° 38, page 8) : le
+    compte notionnel d'un avocat de ces années reçoit trop peu
+- ecart: >-
+    Au complémentaire, le prix du point de 1980 à 2013, la valeur de service et les tranches
+    de 1980 à 2011 sont estimés entre deux bouts publiés ou déduits du règlement.
+  effet: >-
+    non mesurable sans barème ; le rendement prévu en 1978, 12,50 %, et celui de 2012,
+    11,07 %, sont publiés
+- ecart: >-
+    Après 2026, les tranches gardent leurs euros de 2026, et le rendement tombe en 2029
+    au plafond du règlement, 7,5 %, et y reste.
+  effet: >-
+    sur une carrière entière à venir, un revenu qui croît avec les salaires passe dans
+    les tranches hautes : la pension en ressort trop haute
 code:
   moteur: >-
     Les deux fiches ont une période par année depuis 2016. Au régime de base,
@@ -62,13 +113,17 @@ code:
     notionnel reçoit (`ConstructeurCompte._cotisation_ligne`) et que la fiche de paie
     prélève (`bloc_droit_en_vigueur`), est le forfait de croisière de l'année
     (`cotisation_forfaitaire_euros`, `cotisation_forfaitaire_annee`) et la
-    proportionnelle sur le revenu entier, sans la limite que le barème écrit
-    (`taux_cotisation_retraite`, `deplafonnee`). Au complémentaire, chaque année porte
+    proportionnelle, dans la limite que le barème écrit (`taux_cotisation_retraite`,
+    `borne_haute_euros`). Au complémentaire, chaque année depuis 2015 porte
     les cinq tranches de la classe C1 en euros (`borne_basse_euros`,
     `borne_haute_euros`), que `bornesAssietteEnEuros`, et pour la fiche de paie
     `bornes_en_euros`, font primer sur le plafond, et leurs taux : `acquerir` en achète
-    les points, le compte et la fiche de paie en reçoivent les cotisations ; avant 2016,
-    8 % sans plafond.
+    les points, au prix de l'année (`valeurs_point.csv`) et arrondis à l'unité
+    (`POINTS_ARRONDIS_A_L_ANNEE`), le compte et la fiche de paie en reçoivent les
+    cotisations ; de 1979 à 2014, deux tranches (`borne_haute_par_annee`) dont les points
+    se comptent au taux de base (`taux_calcul_points`, `taux_calcul_points_avant` pour
+    les pensions d'avant 1986). `pointsDIntegration` attribue les points gratuits de 1979
+    (`points_gratuits`).
   javascript: >-
     moteur/js/droit/liquider.js : liquiderChaqueRegime ; moteur/js/droit/commun.js :
     periodeDeLiquidation ; moteur/js/droit/acquerir.js : acquerir ;
@@ -82,6 +137,7 @@ code:
     cotisation_forfaitaire_annee, taux_cotisation_retraite, assiette, borne_basse_euros,
     borne_haute_euros
   tests:
+  - tests/test_cnbf_complementaire.py
   - tests/test_simulateur.py
   - >-
     tests/test_cumul_activites.py, tests/test_droit.py et tests/test_liquidation.py, qui

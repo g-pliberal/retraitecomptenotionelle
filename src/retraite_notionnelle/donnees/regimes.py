@@ -110,6 +110,26 @@ BORNES_ASSIETTE: dict[str, tuple[float, float | None]] = {
 
 
 @dataclass(frozen=True)
+class TrancheSuperieure:
+    """Les points gratuits d'une année d'ancienneté dans la tranche supérieure.
+
+    « Un nombre de points déterminé en fonction du revenu professionnel moyen
+    des trois années précédant la mise en vigueur du régime » (règlement de la
+    complémentaire des avocats, article 16) : proportionnel à la part de ce
+    revenu qui passe la première tranche, et au plus ``points_maximum``.
+    """
+
+    #: Années civiles d'avant la création du régime dont se prend la moyenne.
+    annees_de_revenu: int
+    #: Les bornes de la tranche, en euros ; chaque revenu s'arrête à la seconde.
+    borne_basse_euros: float
+    borne_haute_euros: float
+    #: Points d'une année d'ancienneté à qui a la borne haute de revenu moyen.
+    points_maximum: float
+    annees_maximum: float
+
+
+@dataclass(frozen=True)
 class PointsGratuits:
     """Points attribués à la liquidation, sans cotisation, pour des années
     antérieures à la création du régime.
@@ -154,6 +174,14 @@ class PointsGratuits:
     #: dû à qui n'a pas exercé sous l'un d'eux depuis ``avant``, jamais
     #: affilié. ``None`` : les années de chef d'exploitation (la RCO).
     statuts: tuple[str, ...] | None = None
+    #: Vrai quand il faut avoir exercé l'année même de la création, et non une
+    #: année quelconque depuis : « tous les avocats en activité à la date de
+    #: mise en oeuvre du régime » (règlement des avocats, article 15).
+    en_activite_a_la_creation: bool = False
+    #: Ceux que le règlement des avocats ajoute, pour quinze années au plus, à
+    #: qui « cotis[ait] dans la tranche supérieure de revenus » (article 16) :
+    #: voir :class:`TrancheSuperieure`. ``None`` : aucun.
+    tranche_superieure: TrancheSuperieure | None = None
 
 
 def _points_gratuits(fiche: dict | None) -> PointsGratuits | None:
@@ -173,6 +201,9 @@ def _points_gratuits(fiche: dict | None) -> PointsGratuits | None:
         annees_maximum=float(fiche["annees_maximum"]),
         taux_plein_depuis=depuis,
         statuts=None if statuts is None else tuple(str(s) for s in statuts),
+        en_activite_a_la_creation=bool(fiche.get("en_activite_a_la_creation", False)),
+        tranche_superieure=(None if fiche.get("tranche_superieure") is None
+                            else TrancheSuperieure(**fiche["tranche_superieure"])),
     )
 
 
@@ -284,6 +315,16 @@ def _jour_iso(jour) -> str | None:
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", texte):
         raise ValueError(f"{texte!r} n'est pas une date AAAA-MM-JJ")
     return texte
+
+
+def _taux_avant(table, lieu: str) -> tuple[str, float] | None:
+    """Le seul couple (jour, taux) d'une table d'une ligne, ou rien."""
+    if not table:
+        return None
+    if len(table) != 1:
+        raise ValueError(f"{lieu} : `taux_calcul_points_avant` ne porte qu'une ligne")
+    (jour, taux), = table.items()
+    return _jour_iso(jour), float(taux)
 
 
 def _pension_forfaitaire_suit(valeur, lieu: str) -> str | None:
@@ -1343,6 +1384,11 @@ class PeriodeRegime:
     #: servait la pension de la section C jusqu'au règlement en vigueur le 18
     #: juillet 2026. ``None`` : le taux de calcul vaut toujours.
     taux_calcul_points_jusqu_au: str | None = None
+    #: L'AUTRE TAUX DE CALCUL DES PENSIONS D'AVANT UN JOUR, (jour, taux) : à la
+    #: complémentaire des avocats, 1,5 % en première tranche, que le décret
+    #: n° 85-1374 a porté à 3 % le 1er janvier 1986 en doublant les points
+    #: acquis depuis 1979. ``None`` : le même taux pour toutes.
+    taux_calcul_points_avant: tuple[str, float] | None = None
     #: LA DISPENSE DE DROIT DU DÉBUT D'EXERCICE, sans points : le nombre
     #: d'années dispensées, l'âge que l'affilié ne doit pas avoir atteint
     #: quand l'exercice débute, la première année de cotisation que la fiche
@@ -2972,6 +3018,8 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         p.get("droits_au_taux_de_calcul") or False),
     "taux_calcul_points_jusqu_au": lambda p, lieu: _jour_iso(
         p.get("taux_calcul_points_jusqu_au")),
+    "taux_calcul_points_avant": lambda p, lieu: _taux_avant(
+        p.get("taux_calcul_points_avant"), lieu),
     "cotisation_entiere_l_annee_de_cessation": lambda p, lieu: tuple(sorted(
         (str(statut), str(depuis)) for statut, depuis
         in (p.get("cotisation_entiere_l_annee_de_cessation") or {}).items())),

@@ -1660,6 +1660,16 @@ champs_periode:
       pour toutes les pensions.
     defaut: null
 
+  taux_calcul_points_avant:
+    description: >-
+      Une table d'une ligne, un jour (AAAA-MM-JJ) et un taux : les pensions qui
+      prennent effet avant ce jour comptent l'année à ce taux, les autres à
+      `taux_calcul_points`. La première tranche de la complémentaire des
+      avocats, à 1,5 % jusqu'au décret n° 85-1374, qui double au 1er janvier
+      1986 les points acquis depuis 1979 (`cnbf_complementaire`). `null` : le
+      même taux pour toutes.
+    defaut: null
+
   points_par_trimestre_valide:
     description: >-
       Points attribués par TRIMESTRE VALIDÉ, sans égard au montant cotisé.
@@ -2086,7 +2096,13 @@ champs_periode:
       condition de taux plein ni de durée, sous un plafond que les années
       d'affiliation ne diminuent pas, à qui a exercé sous l'un d'eux depuis
       `avant` (les sages-femmes à la CARCDSF, décret n° 2008-1423, article
-      3) ; absente, les années de chef d'exploitation. `null` : aucun point
+      3) ; absente, les années de chef d'exploitation ;
+      `en_activite_a_la_creation`, vrai quand il faut avoir exercé l'année
+      `avant` elle-même (les avocats, règlement annexé au décret n° 79-316,
+      article 15) ; `tranche_superieure`, les points qu'une année ouvre de plus
+      au revenu moyen des `annees_de_revenu` d'avant la création qui passe
+      `borne_basse_euros`, `points_maximum` à `borne_haute_euros`, pour
+      `annees_maximum` années (même règlement, article 16). `null` : aucun point
       gratuit.
     defaut: null
 

@@ -983,6 +983,10 @@ def _champs_du_paquet(p) -> dict:
                 # calcul vaut pour toutes les pensions.
                 **({"taux_calcul_points_jusqu_au": p.taux_calcul_points_jusqu_au}
                    if p.taux_calcul_points_jusqu_au else {}),
+                # Celui des avocats d'avant 1986 : absent, le même taux pour
+                # toutes les pensions.
+                **({"taux_calcul_points_avant": list(p.taux_calcul_points_avant)}
+                   if p.taux_calcul_points_avant else {}),
                 **({"reduction_du_forfait_a_l_accouchement":
                        p.reduction_du_forfait_a_l_accouchement}
                    if p.reduction_du_forfait_a_l_accouchement else {}),
@@ -1370,8 +1374,8 @@ def _points_invalidite(p) -> dict:
     }}
 
 def _points_gratuits(p) -> dict:
-    """Les points gratuits de la RCO agricole, et les points d'intégration des
-    sages-femmes à la complémentaire de la CARCDSF.
+    """Les points gratuits de la RCO agricole et de la complémentaire des avocats,
+    et les points d'intégration des sages-femmes à celle de la CARCDSF.
 
     Même raison que pour les marins. La date se transmet en (année, mois), la
     forme que le moteur compare au mois de liquidation.
@@ -1388,6 +1392,9 @@ def _points_gratuits(p) -> dict:
         "taux_plein_depuis": (None if regle.taux_plein_depuis is None
                               else list(regle.taux_plein_depuis)),
         "statuts": None if regle.statuts is None else list(regle.statuts),
+        **({"en_activite_a_la_creation": True} if regle.en_activite_a_la_creation else {}),
+        **({} if regle.tranche_superieure is None
+           else {"tranche_superieure": vars(regle.tranche_superieure)}),
     }}
 
 

@@ -29,20 +29,32 @@ import * as ouvrir from "./ouvrir.js";
 /** La version du schéma de l'étape. */
 export const SCHEMA_VERSION = 1;
 
+/** Au point le plus proche, le demi-point vers le haut. */
+const auPointLePlusProche = (points) => Math.floor(points + 0.5 + 1e-6);
+
+/** Au point supérieur ; un entier, à l'erreur d'arrondi près, ne monte pas. */
+const auPointSuperieur = (points) => Math.ceil(points - 1e-6);
+
 /**
- * Les régimes qui arrondissent les points de chaque année au point supérieur.
- * Le RAFP : le décret n° 2004-569, article 5, fait des points de l'année le
- * « rapport entre les cotisations versées […] et la valeur d'acquisition du
- * point », sans dire d'arrondi ; la caisse arrondit le total de l'année au
- * point supérieur, comme sa page des cotisations l'écrit et comme sa
- * calculette de points le fait (rafp.fr, saisie du 21 novembre 2026 :
+ * Les régimes qui arrondissent les points de chaque année, et comment.
+ * Le RAFP, au point supérieur : le décret n° 2004-569, article 5, fait des
+ * points de l'année le « rapport entre les cotisations versées […] et la
+ * valeur d'acquisition du point », sans dire d'arrondi ; la caisse arrondit le
+ * total de l'année au point supérieur, comme sa page des cotisations l'écrit et
+ * comme sa calculette de points le fait (rafp.fr, saisie du 21 novembre 2026 :
  * 359,76 points rendent 360, 314,36 rendent 315, 246,64 rendent 247).
+ * La complémentaire des avocats, au plus proche : « Le nombre de points inscrits
+ * chaque année au compte de chaque avocat est arrondi à l'unité la plus proche »
+ * (règlement annexé au décret n° 79-316, article 9, article 13 depuis 2015).
  */
-export const POINTS_ARRONDIS_A_L_ANNEE = Object.freeze(new Set(["rafp"]));
+export const POINTS_ARRONDIS_A_L_ANNEE = Object.freeze(new Map([
+  ["rafp", auPointSuperieur],
+  ["cnbf_complementaire", auPointLePlusProche],
+]));
 
 /**
  * Les crédits de points, ceux des régimes de `POINTS_ARRONDIS_A_L_ANNEE`
- * regroupés par année et arrondis au point supérieur, les autres tels quels.
+ * regroupés par année et arrondis comme il le dit, les autres tels quels.
  * Un total entier, à l'erreur d'arrondi près, ne monte pas d'un point.
  */
 export function arrondirLesPointsDeLAnnee(credits) {
@@ -65,7 +77,7 @@ export function arrondirLesPointsDeLAnnee(credits) {
     }
   }
   for (const regroupe of parAnnee.values()) {
-    regroupe[2] = Math.ceil(regroupe[2] - 1e-6);
+    regroupe[2] = POINTS_ARRONDIS_A_L_ANNEE.get(regroupe[0])(regroupe[2]);
   }
   return rendus;
 }
@@ -1091,6 +1103,9 @@ export function pointsGratuits(moteur, periode, carriere, assurance, trimestres,
  * d'exercice de l'activité libérale antérieure au 1er janvier 2009 dans la
  * limite de 45 points » aux sages-femmes (décret n° 2008-1423, article 3),
  * attribués à leur affiliation, sans condition de taux plein ni de durée.
+ * À celle des avocats, « 120 points par année d'ancienneté » d'avant 1979 aux
+ * « avocats en activité à la date de mise en oeuvre du régime » (règlement
+ * annexé au décret n° 79-316, article 15), `en_activite_a_la_creation`.
  * Une année compte quand l'une de ses lignes, sous l'un des `statuts`, couvre
  * l'année civile entière ; rien n'est dû à qui n'a exercé sous aucun d'eux
  * depuis `avant`, jamais affilié, ni à qui avait liquidé avant `avant` sa
@@ -1105,20 +1120,41 @@ function pointsDIntegration(regle, carriere) {
     return 0.0;
   }
   const statuts = new Set(regle.statuts);
-  let affilie = false;
-  let completes = 0;
-  for (const ligne of carriere.lignes) {
-    if (!statuts.has(ligne.affiliation) || ligne.type_periode !== "emploi"
-        || carriere.partRetenueLigne(ligne) <= 0.0) {
-      continue;
-    }
-    if (ligne.annee >= regle.avant) {
-      affilie = true;
-    } else if (carriere.partRetenueLigne(ligne) >= 1.0 - 1e-9) {
-      completes += 1;
+  const siennes = carriere.lignes.filter((ligne) => statuts.has(ligne.affiliation)
+    && ligne.type_periode === "emploi" && carriere.partRetenueLigne(ligne) > 0.0);
+  if (!siennes.some((ligne) => (regle.en_activite_a_la_creation
+    ? ligne.annee === regle.avant : ligne.annee >= regle.avant))) {
+    return 0.0;
+  }
+  const anterieures = siennes.filter((ligne) => ligne.annee < regle.avant);
+  const completes = anterieures.filter(
+    (ligne) => carriere.partRetenueLigne(ligne) >= 1.0 - 1e-9).length;
+  const points = regle.points_par_annee * Math.min(completes, regle.annees_maximum);
+  const tranche = regle.tranche_superieure;
+  return tranche === null || tranche === undefined ? points : points
+    + pointsDeLaTrancheSuperieure(tranche, regle.avant, anterieures)
+      * Math.min(completes, tranche.annees_maximum);
+}
+
+/**
+ * Les points gratuits qu'une année d'ancienneté ouvre de plus à qui cotisait
+ * « dans la tranche supérieure de revenus », « en fonction du revenu
+ * professionnel moyen des trois années précédant la mise en vigueur du régime »
+ * (règlement de la complémentaire des avocats, article 16). Voir
+ * `TrancheSuperieure` dans le Python.
+ */
+function pointsDeLaTrancheSuperieure(tranche, avant, lignes) {
+  const revenus = new Map();
+  for (const ligne of lignes) {
+    if (ligne.annee >= avant - tranche.annees_de_revenu) {
+      revenus.set(ligne.annee, (revenus.get(ligne.annee) ?? 0.0) + ligne.revenu);
     }
   }
-  return affilie ? regle.points_par_annee * Math.min(completes, regle.annees_maximum) : 0.0;
+  const { borne_basse_euros: basse, borne_haute_euros: haute } = tranche;
+  const moyen = [...revenus.values()].reduce(
+    (somme, revenu) => somme + Math.min(revenu, haute), 0.0) / tranche.annees_de_revenu;
+  return auPointLePlusProche(
+    tranche.points_maximum * Math.max(0.0, moyen - basse) / (haute - basse));
 }
 
 /** « Établi à la seconde décimale » : au centième le plus proche. */
@@ -1930,10 +1966,14 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
           // arrondis) : voir acquerir.py. Il peut ne valoir que pour les
           // pensions qui prennent effet avant un jour : le régime des notaires
           // d'Alsace-Moselle, dont le règlement de 2026 sert les points de la
-          // cotisation (`taux_calcul_points_jusqu_au`).
-          const tauxCalcul = periode.taux_calcul_points_jusqu_au
-            && (dateDEffet(carriere) ?? SANS_DATE_D_EFFET) >= periode.taux_calcul_points_jusqu_au
-            ? null : periode.taux_calcul_points ?? null;
+          // cotisation (`taux_calcul_points_jusqu_au`). Ou en avoir valu un
+          // autre pour elles : la première tranche des avocats, dont les points
+          // d'avant 1986 ont doublé cette année-là (`taux_calcul_points_avant`).
+          const effet = dateDEffet(carriere) ?? SANS_DATE_D_EFFET;
+          const [doublement, tauxAncien] = periode.taux_calcul_points_avant ?? [null, null];
+          const tauxCalcul = doublement !== null && effet < doublement ? tauxAncien
+            : periode.taux_calcul_points_jusqu_au && effet >= periode.taux_calcul_points_jusqu_au
+              ? null : periode.taux_calcul_points ?? null;
           let pointsAnnee;
           if (tauxSolidarite !== null) {
             pointsAnnee = assiette * tauxSolidarite / reference;

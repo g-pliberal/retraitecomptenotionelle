@@ -31,6 +31,20 @@ const REGIME_GENERAL = "regime_general";
 /** La version du contrat C.6. */
 export const SCHEMA_VERSION = 1;
 
+/**
+ * Ce que dit, régime par régime, la ligne des points attribués sans cotisation
+ * à la création d'une complémentaire : son libellé, les années qui les ouvrent
+ * et le texte. Les points d'INTÉGRATION des sages-femmes à la CARCDSF en sont.
+ */
+const POINTS_GRATUITS = {
+  msa_rco: ["Points gratuits de la complémentaire agricole", "de chef d'exploitation", ""],
+  carcdsf_complementaire: [
+    "Points d'intégration des sages-femmes à la complémentaire de la CARCDSF",
+    "libérales des sages-femmes", " (décret n° 2008-1423, article 3)"],
+  cnbf_complementaire: ["Points gratuits des avocats à la création de leur complémentaire",
+    "de barreau", " (règlement annexé au décret n° 79-316, articles 15 et 16)"],
+};
+
 /** Ce que chaque dispositif s'appelle dans la cascade des avantages. */
 const LIBELLE_MAJORATION = {
   mda: "Majoration de durée d'assurance",
@@ -406,8 +420,8 @@ export function liquider(demande, etat, contexte) {
   }
 
   if (avantagesNonContributifs && avecPointsGratuits && gratuitsAttribues.size > 0) {
-    // Effet des POINTS GRATUITS de la RCO agricole, et des points
-    // d'intégration de la CARCDSF, mesuré comme celui de
+    // Effet des POINTS GRATUITS de la RCO agricole et de la complémentaire des
+    // avocats, et des points d'intégration de la CARCDSF, mesuré comme celui de
     // l'AVPF : la même carrière sans eux, la MDA et l'AVPF déjà retirées. Si
     // retirer la MDA les a fait tomber, leur effet est dans celui de la MDA,
     // qui les a ouverts, et ce recalcul n'en trouve plus rien.
@@ -416,27 +430,16 @@ export function liquider(demande, etat, contexte) {
     const effetGratuits = totalContributif - sansGratuits.totalContributif;
     totalContributif = sansGratuits.totalContributif;
     if (Math.abs(effetGratuits) > 1e-9) {
-      let pointsCites = 0.0;
-      let avant = Infinity;
-      for (const [points, annee] of gratuitsAttribues.values()) {
-        pointsCites += points;
-        avant = Math.min(avant, annee);
-      }
-      // Les points d'INTÉGRATION des sages-femmes à la CARCDSF (décret
-      // n° 2008-1423, article 3) se mesurent de même, sous leur propre libellé.
-      const integration = [...gratuitsAttribues.keys()].every(
-        (code) => code === "carcdsf_complementaire");
+      const attribues = [...gratuitsAttribues].map(([regime, [points, avant]]) => {
+        const [libelle, annees, texte] = POINTS_GRATUITS[regime] ?? POINTS_GRATUITS.msa_rco;
+        return [libelle, `${formatFixe(points, 2, true)} points pour les années ${annees} `
+          + `d'avant ${avant}${texte}`];
+      });
       avantages.unshift({
         code: "points_gratuits_rco",
-        libelle: integration
-          ? "Points d'intégration des sages-femmes à la complémentaire de la CARCDSF"
-          : "Points gratuits de la complémentaire agricole",
+        libelle: attribues.length === 1 ? attribues[0][0] : "Points gratuits des complémentaires",
         montant: effetGratuits,
-        detail: integration
-          ? `${formatFixe(pointsCites, 2, true)} points pour les années libérales des `
-            + `sages-femmes d'avant ${avant} (décret n° 2008-1423, article 3)`
-          : `${formatFixe(pointsCites, 2, true)} points pour les années de chef `
-            + `d'exploitation d'avant ${avant}`,
+        detail: attribues.map(([, detail]) => detail).join(" ; "),
       });
     }
   }

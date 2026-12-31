@@ -82,10 +82,12 @@ versions:
       par_annee_d_exercice_euros_2016: [275, 552, 867, 1182, 1182, 1510]
       ramene_par: indice_des_prix
   hypothese: >-
-    aucun montant d'avant 2016 n'est publié (la caisse ne met en ligne que ses
-    barèmes depuis 2016 ; ses rapports annuels ne sont pas en ligne) ; la version
-    porte la gradation de 2016 ramenée par les prix, comme le fichier du régime le
-    fait déjà du seul forfait de croisière depuis 2004
+    la caisse ne met en ligne ses barèmes que depuis 2015 ; la version porte la
+    gradation de 2016 ramenée par les prix, comme le fichier du régime. Trois années
+    d'avant sont publiées, lues le 31 décembre 2026 et pas encore saisies : 2015, de 274
+    à 1 502 € (barème de la caisse) ; 2012, 264, 527, 829, 1 130, 1 130 et 1 444 €
+    (perlib.fr) ; 1978, 4 800 F de la septième à la trente-neuvième année (Sénat, rapport
+    n° 38, page 8), quand le modèle y prélève 2 879 F
   exemples: aucun trouvé
 - id: baremes_publies
   statut: lue

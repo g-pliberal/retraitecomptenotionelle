@@ -154,6 +154,33 @@ def test_le_taux_de_2014_et_2015(s, annee):
         TAUX_PROPORTIONNEL[annee] * ecart, abs=1.0)
 
 
+@pytest.mark.parametrize("annee, taux, plafond", [
+    # « dans la limite plafond de la deuxième tranche de revenus du régime de retraite
+    # complémentaire » (décret n° 92-923, article 1) : quatre fois la première, estimée.
+    (1995, 0.014, 4 * 23_969),
+    # « dans la limite de sept fois la première tranche » (décret n° 2000-1327), estimée.
+    (2005, 0.02, 7 * 31_971),
+    # D. 723-2-0, « sept fois la première tranche » : 39 860 € en 2012 (perlib.fr, page de
+    # la CNBF), 40 857 € en 2013 (Lexbase, 9 octobre 2014).
+    (2012, 0.0203, 7 * 39_860),
+    (2013, 0.022, 7 * 40_857),
+    # 41 674 € en 2014 et en 2015, où le barème de la caisse écrit « 291 718 € ».
+    (2014, 0.026, 291_718),
+    (2015, 0.028, 291_718),
+])
+def test_avant_2016_la_proportionnelle_s_arrete_aussi_au_plafond(s, annee, taux, plafond):
+    """À seize et vingt salaires moyens, la même cotisation : celle du plafond. Le modèle la
+    prenait sur tout le revenu."""
+    un = carriere(s, annee - 45, [("avocat", 25.0, 1.0)], 67.0)
+    seize = carriere(s, annee - 45, [("avocat", 25.0, 16.0)], 67.0)
+    vingt = carriere(s, annee - 45, [("avocat", 25.0, 20.0)], 67.0)
+    du_revenu = annee if annee >= 2013 else annee - 2
+    assert revenu(s, un, du_revenu) < plafond < revenu(s, seize, du_revenu)
+    assert cotisation_cnbf(s, vingt, annee) == pytest.approx(cotisation_cnbf(s, seize, annee))
+    assert cotisation_cnbf(s, seize, annee) - cotisation_cnbf(s, un, annee) == pytest.approx(
+        taux * (plafond - revenu(s, un, du_revenu)), abs=1.0)
+
+
 @pytest.mark.parametrize("annee", [2010, 2012])
 def test_jusqu_en_2012_l_assiette_est_l_avant_derniere_annee(s, annee):
     """L. 723-5 (rédaction de 1991) et R. 723-19 : « les revenus professionnels

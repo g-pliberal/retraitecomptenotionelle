@@ -528,6 +528,9 @@ cotisation:
   - du: 1992-01-01
     au: 2001-01-01
     assiette: deplafonnee
+    borne_haute_par_annee:
+      {1992: 87316, 1993: 91216, 1994: 93684, 1995: 95876, 1996: 99612, 1997: 102224,
+      1998: 105496, 1999: 108872, 2000: 111148}
     taux_cotisation_retraite: 0.014
     assiette_annee_de_revenu: {avocat: 2}
     assiette_de_debut: {avocat: [3, 2]}
@@ -538,12 +541,16 @@ cotisation:
     notes: >-
       Décret n° 92-923, article 1 : 1,4 % « pour l'exercice 1992 », sur le
       revenu de l'avant-dernière année (R. 723-16-1) ; les deux premières
-      années, le tiers puis la moitié du plafond de la sécurité sociale
-      (`assiette_de_debut`). SUPPOSÉS : le taux de 1993 à 2000, qu'aucun autre
-      texte ne fixe, et l'absence de plafond, introuvable.
+      années, le tiers, son maximum, puis la moitié du plafond de la sécurité
+      sociale (`assiette_de_debut`). SUPPOSÉ : le taux de 1993 à 2000, qu'aucun autre
+      texte ne fixe. « Dans la limite plafond de la deuxième tranche de revenus
+      du régime de retraite complémentaire » (décret n° 92-923, article 1), que
+      la fiche `cnbf_complementaire` estime.
   - du: 2001-01-01
     au: 2002-01-01
     assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 198786
     taux_cotisation_retraite: 0.02
     assiette_annee_de_revenu: {avocat: 2}
     assiette_de_debut: {avocat: [3, 2]}
@@ -552,10 +559,14 @@ cotisation:
     forfait_entier_l_annee_partielle: true
     cotisation_forfaitaire_annee: 2016
     notes: >-
-      Décret n° 2000-1327 : 2 %.
+      Décret n° 2000-1327 : 2 %, « dans la limite de sept fois la première
+      tranche » de la complémentaire, estimée.
   - du: 2002-01-01
     au: 2012-01-01
     assiette: deplafonnee
+    borne_haute_par_annee:
+      {2002: 206157, 2003: 214214, 2004: 219163, 2005: 223797, 2006: 231420,
+      2007: 240912, 2008: 250313, 2009: 259343, 2010: 262990, 2011: 269871}
     taux_cotisation_retraite: 0.02
     assiette_annee_de_revenu: {avocat: 2}
     assiette_de_debut: {avocat: [3, 2]}
@@ -566,13 +577,18 @@ cotisation:
     reduction_du_forfait_a_l_accouchement: 0.25
     notes: >-
       Décret n° 2000-1327 : 2 % « dans la limite de sept fois la première
-      tranche » de la complémentaire, première tranche d'avant 2016
-      introuvable : le plafond n'est pas porté. Revenu de l'avant-dernière
-      année (R. 723-19). Depuis le 18 janvier 2002, le quart du forfait
-      est remis l'année d'un accouchement (L. 723-5-1, puis L. 652-8).
+      tranche » de la complémentaire, que la fiche `cnbf_complementaire` estime
+      jusqu'en 2011. LégiSocial écrit 261 100 € « en 2011 » et perlib.fr 273 000 €
+      « en 2012 », sept fois 37 300 et 39 000 €, quand perlib.fr donne 39 860 € à la
+      première tranche de 2012 : sans doute des montants d'une année d'avant, non
+      repris. Revenu de l'avant-dernière année (R. 723-19). Depuis le 18 janvier 2002,
+      le quart du forfait est remis l'année d'un accouchement (L. 723-5-1, puis
+      L. 652-8).
   - du: 2012-01-01
     au: 2013-01-01
     assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 279020
     taux_cotisation_retraite: 0.0203
     assiette_annee_de_revenu: {avocat: 2}
     assiette_de_debut: {avocat: [3, 2]}
@@ -582,10 +598,13 @@ cotisation:
     cotisation_forfaitaire_annee: 2016
     reduction_du_forfait_a_l_accouchement: 0.25
     notes: >-
-      D. 723-2-0 (LEGIARTI000026117523) : 2,03 % en 2012.
+      D. 723-2-0 (LEGIARTI000026117523) : 2,03 % en 2012, dans la limite de sept
+      fois la première tranche de la complémentaire, 39 860 € (perlib.fr).
   - du: 2013-01-01
     au: 2014-01-01
     assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 285999
     taux_cotisation_retraite: 0.022
     cotisation_forfaitaire_euros: 1510
     cotisation_forfaitaire_par_annee_d_exercice: [275, 552, 867, 1182, 1182, 1510]
@@ -595,10 +614,12 @@ cotisation:
     notes: >-
       D. 723-2-0 : 2,20 % en 2013 ; depuis 2013, le revenu de l'année,
       régularisé (L. 723-5 rédigé le 23 décembre 2011 ; R. 723-19 du
-      31 décembre 2012).
+      31 décembre 2012), jusqu'à sept fois 40 857 € (Lexbase, 9 octobre 2014).
   - du: 2014-01-01
     au: 2015-01-01
     assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 291718
     taux_cotisation_retraite: 0.026
     cotisation_forfaitaire_euros: 1510
     cotisation_forfaitaire_par_annee_d_exercice: [275, 552, 867, 1182, 1182, 1510]
@@ -610,6 +631,8 @@ cotisation:
   - du: 2015-01-01
     au: 2016-01-01
     assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 291718
     taux_cotisation_retraite: 0.028
     cotisation_forfaitaire_euros: 1510
     cotisation_forfaitaire_par_annee_d_exercice: [275, 552, 867, 1182, 1182, 1510]
@@ -617,7 +640,8 @@ cotisation:
     cotisation_forfaitaire_annee: 2016
     reduction_du_forfait_a_l_accouchement: 0.25
     notes: >-
-      D. 723-2-0 (LEGIARTI000029924547) : 2,80 % en 2015.
+      D. 723-2-0 (LEGIARTI000029924547) : 2,80 % en 2015, « dans la limite d'un
+      plafond de 291 718 € » (barème de la caisse, 16 janvier 2015).
   - du: 2016-01-01
     au: 2017-01-01
     assiette: deplafonnee
@@ -929,7 +953,7 @@ servi:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-26, regle: "0978cc2af341"}
+  relue: {le: 2026-12-31, regle: "0978cc2af341"}
   ident: cnbf
   rang: 100
   famille: independant

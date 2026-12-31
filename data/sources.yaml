@@ -4781,9 +4781,34 @@ institutions:
           refuse d'écrire une série qui ne serait pas monotone, faute de quoi
           une erreur de lecture passerait inaperçue.
           Le barème 2024, retiré du site, est lu dans Internet Archive ; celui
-          de 2016, une image, n'a pas de texte et ses valeurs du point restent
-          hors série. Les TAUX de cotisation des mêmes barèmes sont transcrits
-          à la main dans les fiches `cnbf` et `cnbf_complementaire`.
+          de 2016, une image, n'a pas de texte : ses valeurs du point, lues à
+          l'œil, sont saisies par `cnbf_points`, comme celles de 2015. Les TAUX
+          de cotisation des mêmes barèmes sont transcrits à la main dans les
+          fiches `cnbf` et `cnbf_complementaire`.
+
+      - id: cnbf_points
+        titre: >-
+          Le prix d'acquisition, la valeur de service du point et les tranches de
+          la complémentaire des avocats, de 1979 à 2016
+        url: https://www.cnbf.fr/wp-content/uploads/2024/11/BAREME-2015-16.01.2015.pdf
+        acces: document
+        urls_secondaires:
+          - https://www.cnbf.fr/wp-content/uploads/2024/11/Bareme-2016.pdf
+          - https://www.senat.fr/rap/1978-1979/i1978_1979_0038.pdf
+          - https://www.institutdesactuaires.com/docs/mem/ec629c0c824c60802d6b1e340a1c7792.pdf
+          - https://perlib.fr/retraite/caisses-complementaires-de-retraite/cnbf
+          - https://www.lexbase.fr/article-juridique/20886547-le-point-sur-retraite-complementaire-des-avocats-cotiser-double-pour-garder-l-equilibre
+        statut_integration: saisi
+        cible: data/reference/regimes/valeurs_point.csv
+        recuperation: scripts/fetch/cnbf_points.py
+        note: >-
+          Lus en 2015 et 2016, déduits en 2014 ; ESTIMÉS avant, entre deux bouts :
+          en 1979, 10 F le point et 50 000 F de première tranche, que donnent les
+          points gratuits du règlement (décret n° 79-316, articles 15 et 16) et le
+          mémoire d'actuariat de 2017 ; en 2012, 39 860 € de première tranche
+          (perlib.fr) et 11,07 % de rendement (même mémoire). Le rapport du Sénat
+          n° 38, d'octobre 1978, confirme le début : quatre fois la première tranche
+          pour plafond, 12,50 % de rendement prévu.
 
   dgafp:
     nom: Direction générale de l'administration et de la fonction publique

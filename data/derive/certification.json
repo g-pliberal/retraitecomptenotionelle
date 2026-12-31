@@ -2721,9 +2721,9 @@
   "valeurs_point_cavec_estimees": {
    "ajoutees": 0,
    "colonne": "valeur",
-   "corrigees": 27,
+   "corrigees": 0,
    "empreinte": "dfbd61804020b33e",
-   "identiques": 54,
+   "identiques": 81,
    "niveau": "estimee",
    "source": "Prix d'une année sans décret lu : la classe ramenée au rapport des plafonds ; valeur de service de 2000 à 2008, rendement tracé par la CNAVPL pour le COR en 2009 × prix ; de 2014, 2017 et 2020, lue chez des tiers ; entre deux années lues, interpolée",
    "valeurs": 81,
@@ -2732,9 +2732,9 @@
   "valeurs_point_cavec_saisies": {
    "ajoutees": 0,
    "colonne": "valeur",
-   "corrigees": 5,
+   "corrigees": 0,
    "empreinte": "ee6f5e7aad1e80b3",
-   "identiques": 57,
+   "identiques": 62,
    "niveau": "moyenne",
    "source": "Décret n° 53-506, article 2 (points des classes, multipliés par cinq au 1er janvier 2009 : COR, 8 avril 2009), décrets annuels des cotisations de 1984 à 2025 ; valeur de service : CAVEC, CNAVPL et COR",
    "valeurs": 62,
@@ -2838,6 +2838,39 @@
    "source": "CNBF, barèmes annuels des cotisations et prestations",
    "valeurs": 20,
    "verifiee_le": "2026-09-22"
+  },
+  "valeurs_point_cnbf_estimee": {
+   "ajoutees": 33,
+   "colonne": "valeur",
+   "corrigees": 0,
+   "empreinte": "1f850daedf9d0601",
+   "identiques": 37,
+   "niveau": "estimee",
+   "source": "Prix de 1979 déduit des points gratuits du règlement (décret n° 79-316, articles 15 et 16), et jusqu'en 2013 porté par le plafond de la sécurité sociale ; valeur de service de 2012 et 2013 au rendement d'un mémoire d'actuariat (Institut des actuaires, 2017, annexe 6)",
+   "valeurs": 70,
+   "verifiee_le": "2026-12-31"
+  },
+  "valeurs_point_cnbf_haute": {
+   "ajoutees": 0,
+   "colonne": "valeur",
+   "corrigees": 0,
+   "empreinte": "af102efd7da1cdbd",
+   "identiques": 4,
+   "niveau": "haute",
+   "source": "CNBF, barèmes des cotisations et prestations de 2015 et de 2016 (une image)",
+   "valeurs": 4,
+   "verifiee_le": "2026-12-31"
+  },
+  "valeurs_point_cnbf_moyenne": {
+   "ajoutees": 0,
+   "colonne": "valeur",
+   "corrigees": 0,
+   "empreinte": "9c187739b1780c25",
+   "identiques": 2,
+   "niveau": "moyenne",
+   "source": "Barème de la CNBF de 2015 : valeur de service « sans changement », prix divisé par les 2,4 points de l'arrêté du 20 juin 2014",
+   "valeurs": 2,
+   "verifiee_le": "2026-12-31"
   },
   "valeurs_point_cprn_section_b_certifiee": {
    "ajoutees": 0,

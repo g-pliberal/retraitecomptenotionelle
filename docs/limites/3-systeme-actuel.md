@@ -13,11 +13,11 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   seconde tranche) et la complémentaire agricole (<!--chiffre:valeur(data/reference/regimes/msa_rco.yaml:cotisation.du=2003-01-01.points_maximum)-->100<!--/--> points pour <!--chiffre:valeur(data/reference/regimes/msa_rco.yaml:cotisation.du=2003-01-01.assiette_repere_smic)-->2 028<!--/--> SMIC).
   Le même régime de base en connaît une troisième forme pour ce qui précède
   2004 : <!--chiffre:valeur(data/reference/regimes/cnavpl.yaml:cotisation.du=1949-01-01.points_par_trimestre_valide)-->100<!--/--> POINTS PAR TRIMESTRE VALIDÉ, sans égard au montant cotisé. La complémentaire des
-  avocats les a rejoints, avec le prix d'achat publié par la CNBF et les cinq
-  tranches en euros de la classe C1, depuis 2019 seulement — les tranches
-  antérieures ne sont pas publiées. Restent au rendement instantané, faute
-  d'une série de prix d'achat, les complémentaires des sections libérales et de
-  l'IRCEC, quelques petits régimes — CAFAT, tranche B de la Polynésie,
+  avocats compte ses points depuis sa création, en 1979 ; la caisse n'en publie
+  le prix et les tranches que depuis 2015, et ceux d'avant sont estimés.
+  Restent au rendement instantané, faute d'une série de prix d'achat, les
+  complémentaires des pharmaciens et de l'IRCEC, celles des notaires avant 2004
+  et des vétérinaires avant 2001, quelques petits régimes — CAFAT, tranche B de la Polynésie,
   additionnel des enseignants du privé, gérants de débits de tabac avant 2005, conjoints du
   bâtiment —, et les années postérieures au dernier barème publié de
   l'Agirc-Arrco, de l'Ircantec, du RCI et de la complémentaire des avocats. Le

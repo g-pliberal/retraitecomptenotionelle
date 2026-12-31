@@ -2543,13 +2543,15 @@ def test_valeurs_du_point_des_avocats_sont_sourcees(simulateur):
             if l["regime"] == "cnbf_complementaire"]
 
     valeurs = {(int(l["annee"]), l["mesure"]): float(l["valeur"]) for l in lignes}
-    assert {l["fiabilite"] for l in lignes} == {"certifiee"}
+    # Un barème lu à la source depuis 2017 ; les années d'avant, que
+    # `cnbf_points.py` saisit ou déduit, sont à tests/test_cnbf_complementaire.py.
+    assert {l["fiabilite"] for l in lignes if int(l["annee"]) >= 2017} == {"certifiee"}
     assert valeurs[(2026, "salaire_reference")] == pytest.approx(12.5229)
     assert valeurs[(2026, "valeur_service")] == pytest.approx(1.0262)
 
     # Le rendement d'un régime complémentaire décroît : c'est ce qui permet de
     # détecter une lecture de travers dans le PDF du barème.
-    annees = sorted({a for a, _ in valeurs})
+    annees = sorted(a for a, mesure in valeurs if mesure == "valeur_service")
     rendements = [valeurs[(a, "valeur_service")] / valeurs[(a, "salaire_reference")]
                   for a in annees]
     assert all(apres < avant for avant, apres in zip(rendements, rendements[1:]))

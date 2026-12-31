@@ -31,6 +31,38 @@ structure:
   type_calcul: points
 liquidation:
   - du: 1979-01-01
+    au: 1986-01-01
+    age_ouverture: 65
+    age_ouverture_de_l_inapte: 60
+    age_ouverture_de_l_invalide: 60
+    age_ouverture_des_anciens_combattants: {1976: 60}
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    effet_au_trimestre_civil: [1979-01-01, null]
+    points_gratuits:
+      {regime: cnbf, avant: 1979, points_par_annee: 60, annees_maximum: 25, statuts: [avocat],
+      en_activite_a_la_creation: true,
+      tranche_superieure: {annees_de_revenu: 3, borne_basse_euros: 7622.45, borne_haute_euros: 30489.80,
+      points_maximum: 720, annees_maximum: 15}}
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      LE SERVICE COMMENCE LE 1ER OCTOBRE 1979 : le décret n° 79-316 approuve les
+      décisions « fixant au 1er octobre 1979 le point de départ du service des
+      prestations » (article 1, LEGIARTI000006772045). La pension prise de janvier
+      à septembre 1979 est donc servie quelques mois trop tôt.
+      SOIXANTE POINTS GRATUITS PAR ANNÉE, la moitié des 120 de l'article 15 : le
+      décret n° 85-1374 a doublé au 1er janvier 1986 « les points gratuits
+      forfaitaires » (JORFTEXT000000324751) ; ceux de la tranche supérieure
+      n'ont pas bougé. Le projet de 1978 en donnait 60 par an, vingt-cinq années
+      au plus, aux avocats déjà retraités (Sénat, rapport n° 38, page 14). Les
+      âges et le reste, à la période suivante.
+      NON SERVIS : les points que l'article 17 (LEGIARTI000006772069) donne à qui
+      était déjà retraité à la création du régime.
+  - du: 1986-01-01
     au: 2004-01-01
     age_ouverture: 65
     age_ouverture_de_l_inapte: 60
@@ -43,6 +75,11 @@ liquidation:
     decote_par_trimestre: null
     surcote_par_trimestre: null
     effet_au_trimestre_civil: [1979-01-01, null]
+    points_gratuits:
+      {regime: cnbf, avant: 1979, points_par_annee: 120, annees_maximum: 25, statuts: [avocat],
+      en_activite_a_la_creation: true,
+      tranche_superieure: {annees_de_revenu: 3, borne_basse_euros: 7622.45, borne_haute_euros: 30489.80,
+      points_maximum: 720, annees_maximum: 15}}
     avantages_non_contributifs: [reversion]
     notes: >-
       AVANT 2004, LES ÂGES DE LA PENSION DE BASE, SANS MINORATION : « Le droit
@@ -60,11 +97,27 @@ liquidation:
       cours duquel la demande a été formulée et les justifications produites »
       (article 12, LEGIARTI000006772064), à toute date
       (`effet_au_trimestre_civil`).
-      Avant 2016, la CNBF ne met en ligne aucun barème : ces années
-      restent au rendement instantané, sur un taux moyen de 8 %. La grille
-      de 2016 donne 3,20 % à 8,80 % en classe C1 : ce taux moyen est donc
-      celui d'un revenu élevé, et SURESTIME les cotisations d'un revenu
-      modeste. La progressivité par tranches n'est pas reproduite ici.
+      LA PENSION EST LE PRODUIT DES POINTS PAR LA VALEUR DU POINT (article 9,
+      LEGIARTI000006772058) : chaque année achète les siens au prix de l'année
+      (`valeurs_point.csv`), 10 F en 1979, 8,5252 € en 2014, 12,5229 € en 2026, et
+      les siens s'arrondissent « à l'unité la plus proche » (même article).
+      Les prix de 1980 à 2013 et les valeurs de service de 1980 à 2011 sont
+      ESTIMÉS (`scripts/fetch/cnbf_points.py`) : le rendement va des 12,50 %
+      prévus en 1978 (rapport n° 38, page 13) aux 11,07 % de 2012. Jusqu'au 31
+      décembre 2026, la fiche servait au rendement unique de 8,5 % les
+      cotisations d'avant 2017.
+      LES POINTS GRATUITS DE 1979 (`points_gratuits`), au seul avocat qui exerçait
+      cette année-là : « tous les avocats en activité à la date de mise en oeuvre
+      du régime bénéficient d'une attribution de points gratuits, dans la limite
+      de vingt-cinq années antérieures d'activité effective […] sur la base de 120
+      points par année d'ancienneté » (article 15, LEGIARTI000006772066 ; annexe
+      2, article 2,
+      depuis l'arrêté du 20 juin 2014, JORFARTI000029175884). À qui « cotisant
+      dans la tranche supérieure », d'autres, sur quinze années au plus, « en
+      fonction du revenu professionnel moyen des trois années précédant » le
+      régime, pris à 80 % (article 16, LEGIARTI000006772068) : aux règles de la
+      deuxième tranche en 1979, 720 par an à 200 000 F de revenu moyen (mémoire
+      d'actuariat de 2017, page 31).
   - du: 2004-01-01
     au: 2006-01-01
     age_ouverture: 60
@@ -75,6 +128,11 @@ liquidation:
     decote_par_trimestre: null
     surcote_par_trimestre: null
     effet_au_trimestre_civil: [1979-01-01, null]
+    points_gratuits:
+      {regime: cnbf, avant: 1979, points_par_annee: 120, annees_maximum: 25, statuts: [avocat],
+      en_activite_a_la_creation: true,
+      tranche_superieure: {annees_de_revenu: 3, borne_basse_euros: 7622.45, borne_haute_euros: 30489.80,
+      points_maximum: 720, annees_maximum: 15}}
     avantages_non_contributifs: [reversion]
     notes: >-
       EN 2004 ET 2005, L'ÂGE DE LA BASE, TOUJOURS SANS MINORATION. La base
@@ -96,6 +154,11 @@ liquidation:
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
     effet_au_trimestre_civil: [1979-01-01, null]
+    points_gratuits:
+      {regime: cnbf, avant: 1979, points_par_annee: 120, annees_maximum: 25, statuts: [avocat],
+      en_activite_a_la_creation: true,
+      tranche_superieure: {annees_de_revenu: 3, borne_basse_euros: 7622.45, borne_haute_euros: 30489.80,
+      points_maximum: 720, annees_maximum: 15}}
     avantages_non_contributifs: [reversion]
     textes:
       effet_au_trimestre_civil: {id: LEGIARTI000006772064, depuis: "1979-04-21"}
@@ -119,6 +182,11 @@ liquidation:
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
     effet_au_trimestre_civil: [1979-01-01, null]
+    points_gratuits:
+      {regime: cnbf, avant: 1979, points_par_annee: 120, annees_maximum: 25, statuts: [avocat],
+      en_activite_a_la_creation: true,
+      tranche_superieure: {annees_de_revenu: 3, borne_basse_euros: 7622.45, borne_haute_euros: 30489.80,
+      points_maximum: 720, annees_maximum: 15}}
     avantages_non_contributifs: [reversion, majoration_enfants]
     textes:
       effet_au_trimestre_civil: {id: LEGIARTI000006772064, depuis: "1979-04-21"}
@@ -133,9 +201,258 @@ liquidation:
       JORFARTI000029175827).
 cotisation:
   - du: 1979-01-01
+    au: 1984-01-01
+    assiette: deplafonnee
+    borne_haute_par_annee:
+      {1979: 7622.45, 1980: 8585, 1981: 9867, 1982: 11829, 1983: 13287}
+    taux_cotisation_retraite: 0.0100
+    taux_calcul_points: 0.0300
+    taux_calcul_points_avant: {1986-01-01: 0.0150}
+    assiette_annee_de_revenu: {avocat: 1}
+    notes: >-
+      DEUX TRANCHES JUSQU'EN 2014 : « les revenus professionnels soumis à
+      cotisations sont divisés en deux tranches délimitées annuellement par
+      décision de l'assemblée générale qui fixe le taux d'appel des cotisations
+      applicable à chacune d'elles. Ce taux d'appel […] est fixé par référence à
+      un taux de base de 3 p. 100 sur la première tranche et de 6 p. 100 sur la
+      deuxième tranche » (règlement annexé au décret n° 79-316, article 2,
+      LEGIARTI000006772048). La fiche portait 8 % du revenu entier, sans plafond,
+      que nul texte ne donne. LES CLASSES FACULTATIVES de 1988, à 2,60, 6,40 et
+      9,20 % de plus sur la deuxième tranche (article 2-1), ne sont pas servies :
+      le modèle ne prête à personne un avantage facultatif.
+      AVANT 1986, 1,5 % EN PREMIÈRE TRANCHE : le décret n° 85-1374 double au 1er
+      janvier 1986 « le taux de base servant de référence au taux d'appel » et
+      « les points acquis par cotisations en 1ère tranche depuis 1979 pour tous
+      les avocats retraités et actifs » (JORFTEXT000000324751). La pension prise
+      depuis compte donc ces années à 3 %, celle d'avant à 1,5 %
+      (`taux_calcul_points_avant`) ; que cette dernière double à son tour en 1986
+      n'est pas servi.
+      LE TAUX D'APPEL DE 1979 À 1983 est celui du projet que le Sénat décrit :
+      « limités, dans les cinq premières années du régime, respectivement à 1 % et
+      à 3 % » (rapport n° 38, 25 octobre 1978, page 13) ; ceux que l'assemblée
+      générale a votés ne sont pas connus.
+      L'ASSIETTE est « le revenu professionnel net imposable de l'année
+      précédente » (articles 2 et 3) ; l'année de l'installation n'a donc ni
+      cotisation ni point.
+      LES TRANCHES DE 1979 À 2011 SONT ESTIMÉES (`scripts/fetch/cnbf_points.py`) :
+      50 000 et 200 000 F en 1979, déduits des points gratuits du règlement,
+      39 860 et 159 440 € en 2012 ; entre les deux, la première suit le plafond de
+      la sécurité sociale, de 0,93 à 1,10 fois, et la seconde s'arrête à quatre
+      fois la première (même rapport).
+  - du: 1979-01-01
+    au: 1984-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_par_annee:
+      {1979: 7622.45, 1980: 8585, 1981: 9867, 1982: 11829, 1983: 13287}
+    borne_haute_par_annee:
+      {1979: 30489.8, 1980: 34340, 1981: 39468, 1982: 47316, 1983: 53148}
+    taux_cotisation_retraite: 0.0300
+    taux_calcul_points: 0.0600
+    assiette_annee_de_revenu: {avocat: 1}
+    notes: Deuxième tranche, dont le taux de base est de 6 % (article 2).
+  - du: 1984-01-01
+    au: 1986-01-01
+    assiette: deplafonnee
+    borne_haute_par_annee:
+      {1984: 14506, 1985: 15621}
+    taux_cotisation_retraite: 0.0150
+    taux_calcul_points: 0.0300
+    taux_calcul_points_avant: {1986-01-01: 0.0150}
+    assiette_annee_de_revenu: {avocat: 1}
+    notes: >-
+      Le projet de 1978 atteignait 1,5 et 6 % « par échelonnement sur dix ans » ;
+      faute de connaître le taux d'appel de ces deux années, le taux de base.
+  - du: 1984-01-01
+    au: 1986-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_par_annee:
+      {1984: 14506, 1985: 15621}
+    borne_haute_par_annee:
+      {1984: 58024, 1985: 62484}
+    taux_cotisation_retraite: 0.0600
+    assiette_annee_de_revenu: {avocat: 1}
+    notes: Deuxième tranche, au taux de base du règlement de 1979 (article 2).
+  - du: 1986-01-01
+    au: 2006-01-01
+    assiette: deplafonnee
+    borne_haute_par_annee:
+      {1986: 16502, 1987: 17265, 1988: 17876, 1989: 18698, 1990: 19654, 1991: 20763,
+      1992: 21829, 1993: 22804, 1994: 23421, 1995: 23969, 1996: 24903, 1997: 25556,
+      1998: 26374, 1999: 27218, 2000: 27787, 2001: 28398, 2002: 29451, 2003: 30602,
+      2004: 31309, 2005: 31971}
+    taux_cotisation_retraite: 0.0300
+    assiette_annee_de_revenu: {avocat: 1}
+    notes: >-
+      Première tranche au taux de base que double le décret n° 85-1374. Le taux
+      d'appel n'est connu que depuis 2012 ; 100 % par défaut jusque-là, ce qui ne
+      change que la cotisation : les points se comptent au taux de base (article 9,
+      LEGIARTI000006772058).
+  - du: 1986-01-01
+    au: 2006-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_par_annee:
+      {1986: 16502, 1987: 17265, 1988: 17876, 1989: 18698, 1990: 19654, 1991: 20763,
+      1992: 21829, 1993: 22804, 1994: 23421, 1995: 23969, 1996: 24903, 1997: 25556,
+      1998: 26374, 1999: 27218, 2000: 27787, 2001: 28398, 2002: 29451, 2003: 30602,
+      2004: 31309, 2005: 31971}
+    borne_haute_par_annee:
+      {1986: 66008, 1987: 69060, 1988: 71504, 1989: 74792, 1990: 78616, 1991: 83052,
+      1992: 87316, 1993: 91216, 1994: 93684, 1995: 95876, 1996: 99612, 1997: 102224,
+      1998: 105496, 1999: 108872, 2000: 111148, 2001: 113592, 2002: 117804,
+      2003: 122408, 2004: 125236, 2005: 127884}
+    taux_cotisation_retraite: 0.0600
+    assiette_annee_de_revenu: {avocat: 1}
+    notes: Deuxième tranche, au taux de base du règlement de 1979 (article 2).
+  - du: 2006-01-01
+    au: 2012-01-01
+    assiette: deplafonnee
+    borne_haute_par_annee:
+      {2006: 33060, 2007: 34416, 2008: 35759, 2009: 37049, 2010: 37570, 2011: 38553}
+    taux_cotisation_retraite: 0.0300
+    assiette_annee_de_revenu: {avocat: 2}
+    assiette_de_debut: {avocat: [3, 2]}
+    notes: >-
+      L'AVANT-DERNIÈRE ANNÉE : en 2012, les deux tranches portent sur « les revenus
+      de 2010 » (perlib.fr, page de la CNBF), comme la cotisation du régime de base
+      (L. 723-5). SUPPOSÉ dès 2006, au règlement que l'arrêté du 30 décembre 2005
+      approuve et que seul publie le Bulletin officiel, non lu. Les deux premières
+      années n'ayant pas ce revenu, le tiers, que l'assiette « ne peut excéder »,
+      puis la moitié du plafond de la sécurité sociale, supposés de même
+      (R. 723-19, LEGIARTI000006752396) : les cotisations sont « versées et
+      recouvrées dans les mêmes conditions que » celles de la base (L. 723-15). D'une règle à l'autre, le revenu de 2004 compte deux
+      fois, ceux de 2011 et de 2012 jamais.
+  - du: 2006-01-01
+    au: 2012-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_par_annee:
+      {2006: 33060, 2007: 34416, 2008: 35759, 2009: 37049, 2010: 37570, 2011: 38553}
+    borne_haute_par_annee:
+      {2006: 132240, 2007: 137664, 2008: 143036, 2009: 148196, 2010: 150280,
+      2011: 154212}
+    taux_cotisation_retraite: 0.0600
+    assiette_annee_de_revenu: {avocat: 2}
+    assiette_de_debut: {avocat: [3, 2]}
+    notes: Deuxième tranche, au taux de base du règlement de 1979 (article 2).
+  - du: 2012-01-01
+    au: 2013-01-01
+    assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 39860
+    taux_cotisation_retraite: 0.0308
+    taux_calcul_points: 0.0300
+    assiette_annee_de_revenu: {avocat: 2}
+    assiette_de_debut: {avocat: [3, 2]}
+    notes: >-
+      « Jusqu'à 3,08 % pour le premier groupe de revenus », jusqu'à 39 860 €, dont
+      « 3 % servent à gagner des points », et 6,15 % jusqu'à 159 440 €, dont 6 %
+      (perlib.fr, page de la CNBF) ; les classes facultatives, dont les taux de base
+      sont 2,60, 6,40 et 9,20 %, y sont à 2,67, 6,56 et 9,43 % : 102,5 % partout.
+  - du: 2012-01-01
+    au: 2013-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_euros: 39860
+    borne_haute_euros: 159440
+    taux_cotisation_retraite: 0.0615
+    taux_calcul_points: 0.0600
+    assiette_annee_de_revenu: {avocat: 2}
+    assiette_de_debut: {avocat: [3, 2]}
+    notes: Deuxième tranche (2012).
+  - du: 2013-01-01
+    au: 2014-01-01
+    assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 40857
+    taux_cotisation_retraite: 0.0309
+    taux_calcul_points: 0.0300
+    notes: >-
+      40 857 et 163 428 €, et 103 % d'appel : les classes facultatives y sont
+      appelées à 2,68, 6,59 et 9,48 % (Lexbase, « Cotiser double pour garder
+      l'équilibre », 9 octobre 2014).
+      LE REVENU DE L'ANNÉE depuis 2013 : la loi du 21 décembre 2011 assoit la
+      cotisation « sur le revenu défini en application des articles L. 131-6,
+      L. 131-6-1 et L. 131-6-2 » (L. 723-15, LEGIARTI000025013858), dans les mots
+      qu'elle met à L. 723-5, et la fiche suit la même date qu'au régime de base ;
+      un site tiers écrit l'avant-dernière année en 2014, celle des appels
+      provisionnels.
+  - du: 2013-01-01
+    au: 2014-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_euros: 40857
+    borne_haute_euros: 163428
+    taux_cotisation_retraite: 0.0618
+    taux_calcul_points: 0.0600
+    notes: Deuxième tranche (2013).
+  - du: 2014-01-01
+    au: 2015-01-01
+    assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 41674
+    taux_cotisation_retraite: 0.0311
+    taux_calcul_points: 0.0300
+    notes: >-
+      41 674 et 166 696 €, appelés à 3,11 et 6,21 % (gestiondepatrimoine.com,
+      page des avocats) : 103,5 % des taux de base.
+  - du: 2014-01-01
+    au: 2015-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_euros: 41674
+    borne_haute_euros: 166696
+    taux_cotisation_retraite: 0.0621
+    taux_calcul_points: 0.0600
+    notes: Deuxième tranche (2014).
+  - du: 2015-01-01
     au: 2016-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.0800
+    borne_basse_euros: 0
+    borne_haute_euros: 41674
+    taux_cotisation_retraite: 0.0300
+    notes: >-
+      Première tranche de la grille, classe C1 (barème 2015).
+      DEPUIS 2015, CINQ TRANCHES ET CINQ CLASSES, dont la première prend la suite
+      des avocats sans option (arrêté du 20 juin 2014, JORFARTI000029175827, et
+      l'annexe 1, JORFARTI000029175883, année N : 3,00, 6,00, 6,70, 7,40 et
+      8,10 %). Le revenu est celui de l'année : l'avocat déclare celui de l'année
+      précédente « pour déterminer le montant définitif des cotisations de cette
+      année » (article 3).
+  - du: 2015-01-01
+    au: 2016-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_euros: 41674
+    borne_haute_euros: 83348
+    taux_cotisation_retraite: 0.0600
+    notes: Deuxième tranche de la grille, classe C1 (barème 2015).
+  - du: 2015-01-01
+    au: 2016-01-01
+    tranche: 3
+    assiette: deplafonnee
+    borne_basse_euros: 83348
+    borne_haute_euros: 125022
+    taux_cotisation_retraite: 0.0670
+    notes: Troisième tranche de la grille, classe C1 (barème 2015).
+  - du: 2015-01-01
+    au: 2016-01-01
+    tranche: 4
+    assiette: deplafonnee
+    borne_basse_euros: 125022
+    borne_haute_euros: 166696
+    taux_cotisation_retraite: 0.0740
+    notes: Quatrième tranche de la grille, classe C1 (barème 2015).
+  - du: 2015-01-01
+    au: 2016-01-01
+    tranche: 5
+    assiette: deplafonnee
+    borne_basse_euros: 166696
+    borne_haute_euros: 208370
+    taux_cotisation_retraite: 0.0810
+    notes: Cinquième tranche de la grille, classe C1 (barème 2015).
   - du: 2016-01-01
     au: 2017-01-01
     assiette: deplafonnee
@@ -549,12 +866,14 @@ cotisation:
     taux_cotisation_retraite: 0.1510
     notes: Cinquième tranche de la grille, classe C1 (barème 2025).
   - du: 2026-01-01
+    au: 2027-01-01
     assiette: deplafonnee
     borne_basse_euros: 0
     borne_haute_euros: 42507
     taux_cotisation_retraite: 0.0700
     notes: Première tranche de la grille, classe C1 (barème 2026).
   - du: 2026-01-01
+    au: 2027-01-01
     tranche: 2
     assiette: deplafonnee
     borne_basse_euros: 42507
@@ -562,6 +881,7 @@ cotisation:
     taux_cotisation_retraite: 0.1040
     notes: Deuxième tranche de la grille, classe C1 (barème 2026).
   - du: 2026-01-01
+    au: 2027-01-01
     tranche: 3
     assiette: deplafonnee
     borne_basse_euros: 85014
@@ -569,6 +889,7 @@ cotisation:
     taux_cotisation_retraite: 0.1220
     notes: Troisième tranche de la grille, classe C1 (barème 2026).
   - du: 2026-01-01
+    au: 2027-01-01
     tranche: 4
     assiette: deplafonnee
     borne_basse_euros: 127521
@@ -576,18 +897,140 @@ cotisation:
     taux_cotisation_retraite: 0.1400
     notes: Quatrième tranche de la grille, classe C1 (barème 2026).
   - du: 2026-01-01
+    au: 2027-01-01
     tranche: 5
     assiette: deplafonnee
     borne_basse_euros: 170028
     borne_haute_euros: 212535
     taux_cotisation_retraite: 0.1580
     notes: Cinquième tranche de la grille, classe C1 (barème 2026).
+  - du: 2027-01-01
+    au: 2028-01-01
+    assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 42507
+    taux_cotisation_retraite: 0.0700
+    notes: >-
+      Première tranche de la grille, classe C1 (règlement, annexe 1, année N + 12).
+      LE RÈGLEMENT ÉCRIT D'AVANCE LES TAUX JUSQU'EN 2029, où il ne reste qu'une classe :
+      7,00, 11,60, 13,70, 15,80 et 17,90 % (annexe 1, « Années N + 14 et suivantes »,
+      rédaction de l'arrêté du 18 décembre 2025, JORFARTI000053227775). La fiche
+      gardait ceux de 2026. LES TRANCHES D'APRÈS 2026 SONT CELLES DE 2026, FIGÉES EN
+      EUROS : l'assemblée générale « fixe chaque année l'évolution du montant de la
+      première tranche » (article 25), qu'elle n'a relevée qu'une fois depuis 2015, de
+      2 % ; c'est une hypothèse, non le droit, et elle porte à la longue le revenu
+      moyen dans les tranches supérieures.
+  - du: 2027-01-01
+    au: 2028-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_euros: 42507
+    borne_haute_euros: 85014
+    taux_cotisation_retraite: 0.1080
+    notes: Deuxième tranche de la grille, classe C1 (règlement, annexe 1, 2027).
+  - du: 2027-01-01
+    au: 2028-01-01
+    tranche: 3
+    assiette: deplafonnee
+    borne_basse_euros: 85014
+    borne_haute_euros: 127521
+    taux_cotisation_retraite: 0.1270
+    notes: Troisième tranche de la grille, classe C1 (règlement, annexe 1, 2027).
+  - du: 2027-01-01
+    au: 2028-01-01
+    tranche: 4
+    assiette: deplafonnee
+    borne_basse_euros: 127521
+    borne_haute_euros: 170028
+    taux_cotisation_retraite: 0.1460
+    notes: Quatrième tranche de la grille, classe C1 (règlement, annexe 1, 2027).
+  - du: 2027-01-01
+    au: 2028-01-01
+    tranche: 5
+    assiette: deplafonnee
+    borne_basse_euros: 170028
+    borne_haute_euros: 212535
+    taux_cotisation_retraite: 0.1650
+    notes: Cinquième tranche de la grille, classe C1 (règlement, annexe 1, 2027).
+  - du: 2028-01-01
+    au: 2029-01-01
+    assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 42507
+    taux_cotisation_retraite: 0.0700
+    notes: Première tranche de la grille, classe C1 (règlement, annexe 1, 2028).
+  - du: 2028-01-01
+    au: 2029-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_euros: 42507
+    borne_haute_euros: 85014
+    taux_cotisation_retraite: 0.1120
+    notes: Deuxième tranche de la grille, classe C1 (règlement, annexe 1, 2028).
+  - du: 2028-01-01
+    au: 2029-01-01
+    tranche: 3
+    assiette: deplafonnee
+    borne_basse_euros: 85014
+    borne_haute_euros: 127521
+    taux_cotisation_retraite: 0.1320
+    notes: Troisième tranche de la grille, classe C1 (règlement, annexe 1, 2028).
+  - du: 2028-01-01
+    au: 2029-01-01
+    tranche: 4
+    assiette: deplafonnee
+    borne_basse_euros: 127521
+    borne_haute_euros: 170028
+    taux_cotisation_retraite: 0.1520
+    notes: Quatrième tranche de la grille, classe C1 (règlement, annexe 1, 2028).
+  - du: 2028-01-01
+    au: 2029-01-01
+    tranche: 5
+    assiette: deplafonnee
+    borne_basse_euros: 170028
+    borne_haute_euros: 212535
+    taux_cotisation_retraite: 0.1720
+    notes: Cinquième tranche de la grille, classe C1 (règlement, annexe 1, 2028).
+  - du: 2029-01-01
+    assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 42507
+    taux_cotisation_retraite: 0.0700
+    notes: Première tranche de la grille, classe unique (règlement, annexe 1, 2029).
+  - du: 2029-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_euros: 42507
+    borne_haute_euros: 85014
+    taux_cotisation_retraite: 0.1160
+    notes: Deuxième tranche de la grille, classe unique (règlement, annexe 1, 2029).
+  - du: 2029-01-01
+    tranche: 3
+    assiette: deplafonnee
+    borne_basse_euros: 85014
+    borne_haute_euros: 127521
+    taux_cotisation_retraite: 0.1370
+    notes: Troisième tranche de la grille, classe unique (règlement, annexe 1, 2029).
+  - du: 2029-01-01
+    tranche: 4
+    assiette: deplafonnee
+    borne_basse_euros: 127521
+    borne_haute_euros: 170028
+    taux_cotisation_retraite: 0.1580
+    notes: Quatrième tranche de la grille, classe unique (règlement, annexe 1, 2029).
+  - du: 2029-01-01
+    tranche: 5
+    assiette: deplafonnee
+    borne_basse_euros: 170028
+    borne_haute_euros: 212535
+    taux_cotisation_retraite: 0.1790
+    notes: Cinquième tranche de la grille, classe unique (règlement, annexe 1, 2029).
 
 # LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-28, regle: "768c402447de"}
+  relue: {le: 2026-12-31, regle: "8f4d54beb2ad"}
   ident: cnbf_complementaire
   rang: 110
   famille: independant

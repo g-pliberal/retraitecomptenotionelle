@@ -78,11 +78,11 @@ versions:
   bornes:
     revenu.annee: [1992-01-01, 2001-01-01]
   contenu:
-    parametres: {taux: 0.014, assiette_annee_de_revenu: 2, assiette_de_debut_diviseurs_du_pss: [3, 2], plafond: null}
+    parametres: {taux: 0.014, assiette_annee_de_revenu: 2, assiette_de_debut_diviseurs_du_pss: [3, 2], plafond: haut_de_c2}
   hypothese: >-
     le taux de 1993 à 2000 (aucun autre texte n'en fixe : 1,4 % gardé) ; le plafond,
-    celui de la deuxième tranche de la complémentaire, dont aucune valeur d'avant 2016
-    n'a été trouvée (aucun plafond porté) ; le forfait de la première année, pris à
+    celui de la deuxième tranche de la complémentaire, estimé entre 1979 et 2012
+    (`scripts/fetch/cnbf_points.py`) ; le forfait de la première année, pris à
     son maximum, le tiers du plafond de la sécurité sociale
   exemples: aucun trouvé
 - id: decret_de_2000
@@ -107,7 +107,10 @@ versions:
     revenu.annee: [2001-01-01, 2012-01-01]
   contenu:
     parametres: {taux: 0.02, assiette_annee_de_revenu: 2, assiette_de_debut_diviseurs_du_pss: [3, 2], plafond: 7_fois_c1}
-  hypothese: la première tranche C1 d'avant 2016, introuvable (aucun plafond porté)
+  hypothese: >-
+    la première tranche de la complémentaire, estimée de 2001 à 2011 ; les 261 100 € que
+    LégiSocial écrit en 2011 et les 273 000 € que perlib.fr écrit en 2012 sont sept fois
+    37 300 et 39 000 €, sans doute des montants d'une année d'avant
   exemples: aucun trouvé
 - id: d_723_2_0
   statut: lue
@@ -162,8 +165,10 @@ versions:
     parametres:
       taux: {2012: 0.0203, 2013: 0.022, 2014: 0.026, 2015: 0.028}
       assiette_annee_de_revenu: {2012: 2, 2013: 0}
-      plafond: 7_fois_c1
+      plafond_euros: {2012: 279020, 2013: 285999, 2014: 291718, 2015: 291718}
   hypothese: >-
+    les plafonds de 2012 à 2014, sept fois les 39 860, 40 857 et 41 674 € de première
+    tranche que donnent des sites tiers ;
     la bascule sur le revenu de l'année aux cotisations de 2013 : la loi du 21 décembre
     2011 (article 37, XXII) ne dit pas sa date d'application ; le forfait des deux
     premières années et l'avant-dernière année disparaissent de R. 723-19 le 31
@@ -223,15 +228,15 @@ versions:
 code:
   moteur: >-
     `taux_cotisation_retraite` de chaque année, `assiette_annee_de_revenu` et
-    `assiette_de_debut` jusqu'en 2012, `borne_haute_euros` depuis 2016 ; le compte
-    porte l'assiette prélevée
+    `assiette_de_debut` jusqu'en 2012, `borne_haute_par_annee` ou
+    `borne_haute_euros` ; le compte porte l'assiette prélevée
   javascript: >-
     moteur/js/droit/acquerir.js : assietteDeLExercice ; moteur/js/compte.js : ConstructeurCompte
   parametres: >-
     contenu.parametres de chaque version : assiette_annee_de_revenu,
     assiette_de_debut_diviseurs_du_pss, plafond, plafond_euros, taux ;
     regimes/cnbf.yaml : taux_cotisation_retraite, assiette_annee_de_revenu,
-    assiette_de_debut, borne_haute_euros
+    assiette_de_debut, borne_haute_par_annee, borne_haute_euros
   tests: [tests/test_avocats_regime_de_base.py, tests/test_fiche_des_liberaux.py]
 sources:
   lu_le: 2026-11-24

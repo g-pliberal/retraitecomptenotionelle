@@ -24,7 +24,7 @@
   "valeur": "1eae8a0c9d05f3e3"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/04": {
-  "valeur": "c82a72cd73686b83"
+  "valeur": "66bb0bc04eb9abb3"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/05": {
   "valeur": "e876b9118469bd09"
@@ -51,7 +51,7 @@
   "valeur": "8194150fa86024ed"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/13": {
-  "valeur": "b5f1c4e8a4a3a405"
+  "valeur": "058010923541a8d9"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/14": {
   "valeur": "17e3c6f847858b1c"
@@ -123,10 +123,10 @@
   "valeur": "7593f1179d22d2f0"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/37": {
-  "valeur": "73270d915fb64f33"
+  "valeur": "13adbfe271166eba"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/38": {
-  "valeur": "b9fc5cf53b751a93"
+  "valeur": "e508631db231baf6"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/39": {
   "valeur": "761a5df30472b765"

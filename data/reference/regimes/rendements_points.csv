@@ -11,8 +11,8 @@
 # POINTS année par année pour tout régime dont il connaît le prix d'achat :
 # cotisation / (taux d'appel × salaire de référence), converti en rente à la
 # liquidation par la valeur de service. L'approximation par rendement ne sert
-# plus que là où cette série ne va pas — CNAVPL, MSA, CNBF, CANCAVA, ORGANIC,
-# et les années postérieures au dernier barème publié — et de filet de sécurité
+# plus que là où cette série ne va pas — CNAVPL, MSA, base de la CNBF, CANCAVA et
+# ORGANIC d'avant 1973, années postérieures au dernier barème publié — et de filet de sécurité
 # si le fichier des valeurs du point venait à manquer.
 #
 # Le rendement instantané est le rapport
@@ -81,7 +81,26 @@ cancava_avant_1973,1949,1972,0.090,estimee
 organic_avant_1973,1949,1972,0.090,estimee
 msa_non_salaries,1952,2100,0.0600,estimee
 cnbf,1948,2100,0.0650,estimee
-cnbf_complementaire,1979,2100,0.0850,estimee
+# CNBF, complémentaire : le moteur achète les points au prix de l'année, de 1979 à
+# 2026 (`valeurs_point.csv`), depuis le 31 décembre 2026 ; les lignes de ces années ne
+# servent que de repère, et celles d'après 2026 aux seules cotisations d'après 2026.
+# 12,50 % prévus en 1978 (Sénat, rapport n° 38), 11,07 % en 2012 et 10,37 % en 2016
+# (mémoire d'actuariat de 2017), 8,19 % en 2026 (1,0262 / 12,5229). Le règlement le
+# fait baisser encore : la valeur d'achat croît d'au moins « 2,4 points » de plus que la
+# valeur de service, et le rendement « ne pourra être – au terme de la période
+# transitoire […] – supérieur à 7,5 % » (article 2), soit en 2029. 2027 et 2028
+# supposent la valeur de service relevée de 1,5 % par an, comme en 2026 ; les 7,5 %
+# d'après sont ce plafond, non une valeur votée. La ligne portait 8,5 % de 1979 à 2100,
+# sans source.
+cnbf_complementaire,1979,1989,0.1227,estimee
+cnbf_complementaire,1990,1999,0.1181,estimee
+cnbf_complementaire,2000,2011,0.1134,estimee
+cnbf_complementaire,2012,2016,0.1078,moyenne
+cnbf_complementaire,2017,2025,0.0923,haute
+cnbf_complementaire,2026,2026,0.0819,haute
+cnbf_complementaire,2027,2027,0.0801,estimee
+cnbf_complementaire,2028,2028,0.0782,estimee
+cnbf_complementaire,2029,2100,0.0750,estimee
 rafp,2005,2100,0.0389,haute
 # RAAP : 9,05 / 83,03 en 2023 et 9,55 / 87,60 en 2024 font 10,9 % ; le guide
 # 2026 de l'IRCEC donne 9,75 € de service pour 90,30 € d'achat, 10,8 %.

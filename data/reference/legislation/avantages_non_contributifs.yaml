@@ -879,7 +879,7 @@ avantages:
         payeur pour un seul objet.
 
   - code: points_gratuits_rco
-    libelle: Points gratuits de la complémentaire agricole
+    libelle: Points gratuits à la création d'une complémentaire (agriculteurs, avocats, sages-femmes)
     famille: periodes_non_cotisees
     quoi: >-
       La RCO des non-salariés agricoles est née en 2003. Le chef d'exploitation
@@ -887,12 +887,18 @@ avantages:
       dans la limite de trente-sept ans et demi moins ses années de RCO, s'il
       a été chef dix-sept ans et demi et liquide au taux plein. Des années
       cotisées au régime de base, jamais à la complémentaire : c'est la
-      complémentaire qui les reconstitue.
-    base_legale: [L. 732-56, D. 732-151 et D. 732-154 code rural]
+      complémentaire qui les reconstitue. Celle des avocats, née en 1979, fait de
+      même : 120 points par année de barreau d'avant, vingt-cinq au plus, à qui
+      exerçait cette année-là, et d'autres aux hauts revenus. Celle des
+      chirurgiens-dentistes, en 2009, pour les sages-femmes qu'elle reçoit.
+    base_legale:
+      - L. 732-56, D. 732-151 et D. 732-154 code rural
+      - règlement annexé au décret n° 79-316, articles 15 et 16 (avocats)
+      - décret n° 2008-1423, article 3 (sages-femmes)
     fiches: [rco_points_gratuits]
-    creation: 2003
+    creation: 1979
     fin: null
-    regimes: non-salariés agricoles (RCO)
+    regimes: non-salariés agricoles (RCO), avocats (CNBF), sages-femmes (CARCDSF)
     etat_modele: chiffre
     ligne_cascade: points_gratuits_rco
     cout:

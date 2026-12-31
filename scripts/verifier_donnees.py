@@ -4049,6 +4049,20 @@ def source_valeurs_point_cnbf() -> dict[tuple, float]:
     }
 
 
+def source_valeurs_point_cnbf_d_avant_2017(niveau: str) -> Callable[[], dict[tuple, float]]:
+    """Prix d'acquisition et valeur de service du point de la complémentaire des
+    avocats de 1979 à 2016, à un niveau de fiabilité : lus dans les barèmes de
+    2015 et 2016 de la caisse (``haute``) ; 2014, que le barème suivant et la
+    règle des 2,4 points rendent (``moyenne``) ; déduits des points gratuits de
+    1979 et du plafond de la sécurité sociale, ou du rendement d'un mémoire
+    d'actuariat (``estimee``)."""
+    def source() -> dict[tuple, float]:
+        charge = _lire_json("cnbf_points.json", "scripts/fetch/cnbf_points.py")
+        return {tuple(cle.split("|")): valeur
+                for cle, valeur in sorted(charge[niveau].items())}
+    return source
+
+
 def source_valeurs_point_carmf() -> dict[tuple, float]:
     """Prix et valeur du point de la complémentaire des médecins, de 1996 à la
     dernière année de « La chronologie des chiffres de la CARMF ».
@@ -10960,6 +10974,29 @@ CERTIFICATIONS = (
         decimales=6,
         tolerance=5e-7,
     ),
+    # Le même point, avant les barèmes que le récupérateur sait lire.
+    *(Certification(
+        nom=f"valeurs_point_cnbf_{niveau}",
+        chemin=REFERENCE / "regimes" / "valeurs_point.csv",
+        cles=("regime", "annee", "mesure"),
+        colonne="valeur",
+        source=source_valeurs_point_cnbf_d_avant_2017(niveau),
+        origine=origine,
+        decimales=6,
+        tolerance=5e-7,
+        niveau=niveau,
+    ) for niveau, origine in (
+        ("haute",
+         "CNBF, barèmes des cotisations et prestations de 2015 et de 2016 (une image)"),
+        ("moyenne",
+         "Barème de la CNBF de 2015 : valeur de service « sans changement », prix divisé "
+         "par les 2,4 points de l'arrêté du 20 juin 2014"),
+        ("estimee",
+         "Prix de 1979 déduit des points gratuits du règlement (décret n° 79-316, "
+         "articles 15 et 16), et jusqu'en 2013 porté par le plafond de la sécurité "
+         "sociale ; valeur de service de 2012 et 2013 au rendement d'un mémoire "
+         "d'actuariat (Institut des actuaires, 2017, annexe 6)"),
+    )),
     Certification(
         nom="valeurs_point_carmf",
         chemin=REFERENCE / "regimes" / "valeurs_point.csv",
