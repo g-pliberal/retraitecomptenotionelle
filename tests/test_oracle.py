@@ -2911,6 +2911,7 @@ def test_le_temoin_des_exemples_officiels_est_source():
             "Agirc-Arrco", "CRPCEN", "CLEISS", "Direction de la sécurité sociale",
             "Union Retraite", "Audiens", "Ircantec", "ERAFP", "Cipav", "RSI", "CAVP",
             "CRPN", "CPRN", "CRP RATP", "Gouvernement de la Nouvelle-Calédonie",
+            "Caisse locale de retraites de Nouvelle-Calédonie",
         ), exemple["id"]
         assert len(source["reference"].split()) >= 4, exemple["id"]
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", source["verifie_le"]), exemple["id"]
