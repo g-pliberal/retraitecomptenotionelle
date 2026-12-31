@@ -306,3 +306,33 @@ affirmations:
       fausse de la proposition, qui en sert encore 42 milliards d'euros en 2026 ;
       la note de la page Coût dit « La proposition garde les réversions déjà
       versées, et n'en ouvre plus. » (cout.limite_reversion_gardee)
+
+  # LES PENSIONS DÉJÀ SERVIES : la proposition les baissait d'un coup en 2026,
+  # puis les tenait sur les prix. Depuis le 31 décembre 2026 (action 186), elle
+  # les baisse par cinquièmes, chaque caisse à sa date, et les mène ensuite sur
+  # la masse salariale.
+  - id: cout.baisse_du_stock_d_un_coup
+    page: /cout
+    extrait: "La baisse des pensions d'aujourd'hui est comptée d'un coup."
+    porte: >-
+      dès l'année de la bascule, la dépense de la proposition porte toute la
+      baisse des pensions servies, que le programme étale sur cinq ans
+    etat: verifiee
+    controle: baisse_du_stock_entiere_des_la_bascule
+    retiree_le: 2026-12-31
+    motif: >-
+      le modèle l'étale à son tour ; la page dit qu'elle « recalcule aussi les
+      pensions déjà servies, par cinquièmes » (cout.baisse_du_stock_par_cinquiemes)
+
+  - id: cout.limite_stock
+    page: /cout
+    extrait: "les pensions en cours à la bascule"
+    porte: la revalorisation du stock est sur les prix par défaut
+    etat: verifiee
+    controle: stock_sur_les_prix
+    retiree_le: 2026-12-31
+    motif: >-
+      fausse de la proposition, dont les pensions en cours suivent la masse
+      salariale dès que leur caisse est entrée au compte (décision 153) ; les
+      scénarios 3 et 5 les gardent sur les prix, et la page ne le dit plus dans
+      ses limites
