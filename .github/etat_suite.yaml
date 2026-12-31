@@ -1,22 +1,22 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: f6749a7f0ce7d04dcab1c673cb25502924d9948e
-date: 2026-12-31T18:59:41Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53019157149
+sources: 22087d534e88c1f88bd520b5f9e8673e37375ff5
+date: 2026-12-31T19:09:47Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53021228208
 presomptions: vert
 durees:
-  fabrique: 586
-  suite: 253
-  tranche_1: 225
-  tranche_2: 199
-  tranche_3: 143
-  tranche_4: 138
-  tranche_5: 225
-  tranche_6: 140
-  tranche_7: 212
-  tranche_8: 253
-  garde: 263
+  fabrique: 602
+  suite: 487
+  tranche_1: 221
+  tranche_2: 487
+  tranche_3: 427
+  tranche_4: 446
+  tranche_5: 312
+  tranche_6: 476
+  tranche_7: 378
+  tranche_8: 295
+  garde: 276
 bouge:
-  temoins: 514 sur 1064
+  temoins: 542 sur 1064
   plus_grand_ecart: "invalidite_radiation_hospitaliere_moitie_du_traitement, scénario 3 : 5 576 € → 32 048 € par an (+474,76 %)"
