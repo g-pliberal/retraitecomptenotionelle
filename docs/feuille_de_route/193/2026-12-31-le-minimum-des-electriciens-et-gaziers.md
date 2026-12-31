@@ -14,7 +14,7 @@ Pension de la branche, en euros bruts par mois :
 
 | Cas | En | Avant | Après |
 |---|---|---|---|
-| Dix-sept ans de services, parti en février 2015 : l'exemple de la caisse | 2015 | 508 € | 856 € |
+| Dix-sept ans de services, parti en février 2015, comme dans l'exemple de la caisse | 2015 | 508 € | 856 € |
 | Le même | 2026 | 601 € | 1 011 € |
 | Dix-sept ans de services, parti en février 2005, avant la règle | 2026 | 570 € | 1 011 € |
 | Trente et un ans à petit salaire, parti en février 2022 | 2022 | 940 € | 999 € |
@@ -40,8 +40,9 @@ Pension de la branche, en euros bruts par mois :
   Comédie-Française. Leurs pensions d'avant avril 2009 baissent de 0,6 % : 1 503 € par mois en 2026 au lieu de 1 512
   pour un agent de la SNCF parti en février 2008.
 
-Contrôles : les deux exemples que la caisse publie tombent juste au centime, l'assuré de dix-sept ans de services et
-la réversion de 540 € portée à 1 010,74 € (`cnieg_minimum_de_pension` et `cnieg_minimum_de_pension_de_la_reversion`).
+Contrôles : les deux exemples que la caisse publie tombent juste au centime, l'assuré de dix-sept ans de services dont
+les 500 € sont portés à 1 001,73 €, le minimum de 2025, et la réversion de 540 € portée à 1 010,74 €, celui de 2026
+(`cnieg_minimum_de_pension` et `cnieg_minimum_de_pension_de_la_reversion`).
 Un second Claude a refait la règle d'après les textes sur 1 129 carrières de la branche et 700 réversions, puis sur
 425 carrières d'autres régimes, où seule la hausse de 2009 bouge ; les huit défauts qu'il a trouvés sont corrigés, un
 test chacun.
