@@ -4876,10 +4876,11 @@ function titresScenarios(saisie) {
 }
 
 /**
- * Courbe de survie EXACTEMENT celle dont le coefficient a été tiré.
+ * Courbe de survie EXACTEMENT celle dont le coefficient a été tiré : sa somme
+ * est le diviseur (`tests/js/courbe-du-diviseur.test.js`).
  *
- * Le sexe et le type de table se relisent sur le libellé que porte le
- * coefficient, plutôt que d'être recalculés depuis les paramètres : deux
+ * Le sexe, le type de table et la population se relisent sur le libellé que
+ * porte le coefficient, plutôt que d'être recalculés depuis les paramètres : deux
  * chemins de décision pour une seule table finiraient par diverger, et le
  * graphique annoncerait alors une espérance de vie qui ne serait pas celle
  * ayant servi à diviser le capital. La mortalité est celle du simulateur de
@@ -4887,13 +4888,13 @@ function titresScenarios(saisie) {
  * hypothèse d'espérance de vie basse ou haute, la courbe serait sinon celle
  * de la centrale, et non celle du diviseur.
  */
-function courbeDeSurvie(contexte, carriere, table, parametres) {
-  const sexe = table.startsWith("unisexe") ? null : table.split("_")[0];
-  const generation = table.endsWith("_generation");
+export function courbeDeSurvie(contexte, carriere, table, parametres) {
+  const [, sexe, millesime, population = null] = (
+    /^(unisexe|[HF])_(generation|moment)(?:_(.+))?$/.exec(table));
   return contexte.simulateur(parametres).mortalite.courbe(
     carriere.age_liquidation || 0.0,
     carriere.anneeLiquidation + (carriere.moisLiquidation - 1) / 12,
-    sexe, generation,
+    sexe === "unisexe" ? null : sexe, millesime === "generation", population,
   );
 }
 

@@ -98,6 +98,23 @@ est né de janvier 1964 à mars 1965, et non 171 puis 172 ; 171 d'avril à déce
 
 Les autres générations et les autres scénarios ne bougent pas.
 
+## À part, une erreur d'affichage : la courbe de survie de la page Simuler
+
+La page dit combien de ceux qui partent sont encore en vie à tel âge, « d'après la
+même table » que celle du diviseur, et ce que les comptes paieront vraiment d'une
+pension servie aussi longtemps. Depuis le 21 septembre, où le diviseur suit le niveau
+de vie, elle ne lisait plus cette table : le nom de la population, écrit au bout de
+son libellé, la faisait retomber sur la population générale, et sur la table d'une
+seule année. La somme de la courbe doit rendre le diviseur ; pour une salariée
+moyenne née en 1975, elle rendait 23,52 au lieu de 25,74. Un test le tient désormais
+(`tests/js/courbe-du-diviseur.test.js`). Aucune pension ne bouge.
+
+| Née en 1975, partie à 64 ans | En vie à son espérance de vie | En vie à 100 ans | « Vraiment payé », système actuel, net par mois | Proposition |
+|---|---|---|---|---|
+| Au Smic | 62 → 56 % | 5 → 3 % | 1 141 → 1 143 € | 1 244 → 1 240 € |
+| Au salaire moyen | 46 → 57 % | 5 → 11 % | 2 177 → 2 170 € | 1 785 → 1 796 € |
+| Cadre, à deux fois ce salaire | 40 → 58 % | 5 → 15 % | 3 491 → 3 476 € | 3 143 → 3 170 € |
+
 ## Le contrôle à l'échelle du pays
 
 Un compte notionnel rend ce qu'il encaisse, aux comptes près de ceux qui meurent
