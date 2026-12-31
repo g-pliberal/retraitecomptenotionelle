@@ -1,0 +1,280 @@
+schema_version: 1
+id: ircantec_limite_de_l_assiette
+intitule: >-
+  L'agent non titulaire cotise à l'Ircantec sur sa rémunération brute dans la limite de
+  4,75 plafonds de la sécurité sociale jusqu'en 1991, de huit plafonds depuis le
+  1er janvier 1992 ; la part qui dépasse n'est pas cotisée et ne donne aucun point.
+domaine: cotisations
+regimes: [ircantec]
+etape: acquerir_les_droits
+face: droit
+etat: approchee
+lit:
+- >-
+  la rémunération brute de l'année travaillée, hors éléments familiaux et remboursements de
+  frais ; les services validés après coup gardent la limite de leur année (article 9 ;
+  fiche retablissement_fonction_publique)
+- >-
+  le plafond de la sécurité sociale de l'année, ramené aux mois travaillés d'une année
+  incomplète
+ecrit:
+- >-
+  l'assiette de la tranche B, la part de la rémunération comprise entre un plafond et la
+  limite : les points de l'année s'en tirent, et la cotisation du compte notionnel
+dates_qui_decident:
+- revenu.annee
+versions:
+- id: avant_l_ircantec
+  statut: lue
+  textes:
+  - id: LEGITEXT000006061718
+    reference: >-
+      décret n° 70-1277 du 23 décembre 1970 portant création d'un régime de retraites
+      complémentaire des assurances sociales, qui remplace au 1er janvier 1971 les
+      régimes des décrets n° 51-1445 (IPACTE) et n° 59-1569 (IGRANTE) (article 12)
+    lu_le: 2026-12-31
+  bornes:
+    revenu.annee: [null, 1971-01-01]
+  contenu:
+    droit: aucun
+    raison: >-
+      l'Ircantec n'existe pas encore ; l'IPACTE, qu'il remplace, a sa propre limite,
+      quatre plafonds puis 4,75 depuis 1961 (fiche ipacte_points)
+  exemples: aucun trouvé
+- id: quatre_plafonds_trois_quarts
+  statut: lue
+  textes:
+  - id: LEGIARTI000006368121
+    article: décret n° 70-1277, article 7, paragraphe 1, rédaction d'origine
+    en_vigueur: 1970-12-30
+    citation: >-
+      « L'assiette de cotisation ainsi déterminée est toutefois limitée à 4,75 fois le
+      plafond fixé pour les cotisations de retraite du régime général des assurances
+      sociales. »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000006368122
+    article: même article, rédaction du 29 juin 1979, la même phrase
+    en_vigueur: 1979-06-29
+    lu_le: 2026-12-31
+  - id: LEGIARTI000006368123
+    article: même article, rédaction du 3 janvier 1989, la même phrase
+    en_vigueur: 1989-01-03
+    lu_le: 2026-12-31
+  - id: LEGIARTI000006368124
+    article: même article, rédaction du 1er février 1989, la même phrase
+    en_vigueur: 1989-02-01
+    lu_le: 2026-12-31
+  bornes:
+    revenu.annee: [1971-01-01, 1992-01-01]
+  contenu:
+    parametres:
+      limite_en_plafonds: 4.75
+    droit: >-
+      la tranche B va d'un plafond à 4,75 ; au-delà, ni cotisation ni point
+  exemples: aucun trouvé
+- id: huit_plafonds
+  statut: lue
+  textes:
+  - id: LEGIARTI000006368125
+    article: >-
+      décret n° 70-1277, article 7, paragraphe 1, rédaction du décret n° 91-1375 du
+      30 décembre 1991, article 1er
+    en_vigueur: 1991-12-31
+    publie_le: 1991-12-31
+    citation: >-
+      « L'assiette de cotisation ainsi déterminée est toutefois limitée à 4,75 fois le
+      plafond fixé pour les cotisations de retraite du régime général des assurances
+      sociales. A compter du 1er janvier 1992, cette limite est portée à huit fois ce
+      plafond. »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000006374227
+    article: >-
+      décret n° 91-1375 du 30 décembre 1991, article 1er, que LEGI réduit à « a modifié
+      les dispositions suivantes » ; le Journal officiel du 31 décembre 1991 le résume
+      (JORFTEXT000000522937)
+    publie_le: 1991-12-31
+    citation: >-
+      « A COMPTER DU 01-01-1992,LA LIMITE DES COTISATIONS A L'IRCANTEC EST PORTEE A 8
+      FOIS CE PLAFOND »
+    lu_le: 2026-12-31
+  - id: JORFTEXT000000685421
+    article: >-
+      arrêté du 30 décembre 1991 modifiant l'arrêté du 28 mars 1991 portant fixation du
+      taux d'appel des cotisations, « à compter du 01-01-1992 » : 5,95 % pour l'agent et
+      11,55 % pour l'employeur sur la tranche citée
+    publie_le: 1992-01-03
+    citation: >-
+      « TRANCHE DE REMUNERATION COMPRISE ENTRE LE PLAFOND VISE CI-DESSUS ET HUIT FOIS
+      LEDIT PLAFOND »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000006368126
+    article: >-
+      décret n° 70-1277, article 7, paragraphe 1, rédaction du 7 septembre 1993, les
+      mêmes deux phrases
+    en_vigueur: 1993-09-07
+    lu_le: 2026-12-31
+  - id: LEGIARTI000019515135
+    article: >-
+      même article, I, rédaction du décret n° 2008-996 du 23 septembre 2008, qui le
+      récrit et n'y laisse que la limite en vigueur
+    en_vigueur: 2008-09-25
+    citation: >-
+      « L'assiette de cotisation ainsi déterminée est toutefois limitée à huit fois le
+      plafond prévu à l'article L. 241-3 du code de la sécurité sociale. »
+    lu_le: 2026-12-31
+  - id: LEGIARTI000020085678
+    article: même article, I, rédaction du 1er janvier 2009, la même phrase
+    en_vigueur: 2009-01-01
+    lu_le: 2026-12-31
+  - id: LEGIARTI000023519087
+    article: même article, I, rédaction du 5 février 2011, la même phrase
+    en_vigueur: 2011-02-05
+    lu_le: 2026-12-31
+  - id: LEGIARTI000036754976
+    article: même article, I, rédaction du 31 mars 2018, la même phrase
+    en_vigueur: 2018-03-31
+    lu_le: 2026-12-31
+  - id: LEGIARTI000054954387
+    article: >-
+      même article, I, rédaction du décret n° 2026-926 du 5 octobre 2026, la même phrase ;
+      ses taux de 2028 et de 2029 sont à la fiche ircantec_valeurs_point
+    en_vigueur: 2026-10-07
+    lu_le: 2026-12-31
+  nee_de: LEGIARTI000006368125
+  bornes:
+    revenu.annee: [1992-01-01, null]
+  contenu:
+    parametres:
+      limite_en_plafonds: 8
+    droit: >-
+      la tranche B va d'un plafond à huit ; au-delà, ni cotisation ni point
+  exemples: aucun trouvé
+approximations:
+- version: [quatre_plafonds_trois_quarts, huit_plafonds]
+  textes: >-
+    décret n° 70-1277, article 7, paragraphe 6, rédactions du 29 juin 1979
+    (LEGIARTI000006368122) et du 7 septembre 1993 (LEGIARTI000006368126), devenu le VIII en
+    2008, puis le IX en 2018
+  ecart: >-
+    L'agent que plusieurs employeurs paient en même temps, et qui le leur déclare, partage
+    ses deux tranches entre eux, au prorata de ce que chacun verse : depuis 1979 entre
+    employeurs du régime, depuis septembre 1993 avec tous, « comme si l'ensemble des
+    employeurs relevaient du régime ». Sans déclaration, chacun calcule « en faisant
+    abstraction de l'existence d'employeurs concomitants ». Le modèle s'en tient toujours à
+    ce second cas : chaque activité a son propre plafond et sa propre limite.
+  effet: >-
+    trop peu de points à qui dépasse le plafond en additionnant ses emplois. En 2008,
+    contractuel payé 0,6 plafond et salarié du privé payé 0,9 : 311 points au lieu de 529 ;
+    contractuel et élu local payés 0,9 plafond chacun : 932 au lieu de 1 804. À corriger,
+    dans une étape à part
+- version: [quatre_plafonds_trois_quarts, huit_plafonds]
+  textes: >-
+    décret n° 70-1277, article 7, paragraphe 2, devenu le II ; décret n° 71-867, article 1er
+    (LEGIARTI000006368136) ; arrêtés du 18 juillet 1983 (LEGIARTI000006382039), du 7 mars
+    1986 (LEGIARTI000006784014), du 28 juin 1996 (LEGIARTI000006790387) et du 29 janvier
+    1997 (LEGIARTI000006790772) ; code de la santé publique, R. 6154-26 ; décret
+    n° 2010-1142 du 29 septembre 2010
+  ecart: >-
+    « A l'égard de certaines catégories d'agents », l'assiette « peut être limitée à un
+    pourcentage de tout ou partie des éléments de rémunération ». À l'hôpital public, les
+    praticiens à temps partiel et les attachés cotisent, selon leur statut et l'époque, sur
+    la moitié (1971), les deux tiers (1983) ou 70 % (2010) de leurs émoluments ; les
+    praticiens à temps plein qui gardent une activité libérale, sur les deux tiers ;
+    d'anciens chefs de service ont un plancher. Le modèle n'a pas de situation pour eux : il
+    prend la rémunération saisie, entière.
+  effet: non mesuré ; trop de points à ces médecins
+- version: [quatre_plafonds_trois_quarts, huit_plafonds]
+  textes: décret n° 70-1277, article 7, paragraphe 3, devenu le III
+  ecart: >-
+    Hors de la métropole, la rémunération prise en compte est « celle que percevrait un
+    agent qui occuperait à Paris un emploi de niveau hiérarchique équivalent ». Le modèle
+    prend la rémunération saisie, avec la majoration d'outre-mer si elle la porte.
+  effet: non mesuré
+- version: [quatre_plafonds_trois_quarts, huit_plafonds]
+  textes: >-
+    base documentaire de l'Ircantec, mode de calcul des points (sources_a_explorer.yaml,
+    ircantec_points_mode_de_calcul)
+  ecart: >-
+    L'article 7 ne dit rien d'une année incomplète. La caisse ramène le plafond de la
+    tranche A à la durée de l'emploi ; le modèle ramène de même la limite, qui est un
+    multiple de ce plafond. C'est une déduction, qu'aucun texte lu ne confirme.
+  effet: aucun à qui gagne moins que la limite ramenée à ses mois
+- version: huit_plafonds
+  textes: décret n° 91-1375 du 30 décembre 1991, article 2 (LEGIARTI000006374228)
+  ecart: >-
+    Les droits acquis à l'Iricase, une caisse de cadres supérieurs, par les agents de
+    trois organismes — l'Agence française pour la maîtrise de l'énergie, le centre
+    psychothérapique de l'Ain, la Société pour la mise en valeur agricole de la Corse —
+    sont repris par l'Ircantec et convertis en points. Le modèle ne connaît pas l'Iricase.
+  effet: non mesuré ; les agents de ces trois organismes seulement
+sources:
+  lu_le: 2026-12-31
+  prochaine_relecture: 2027-10-01
+  a_relire:
+  - >-
+    La limite de 1992 dans une publication de la caisse elle-même : ses sites étaient
+    fermés à la lecture, le 31 décembre 2026. Les textes, eux, sont sans ambiguïté.
+  lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 70-1277 du 23 décembre 1970, article 7, dans ses onze rédactions, du
+      30 décembre 1970 au 7 octobre 2026, comparées mot à mot ; décret n° 91-1375 du
+      30 décembre 1991, articles 1er et 2 ; textes des assiettes réduites des médecins
+      hospitaliers, de 1971 à 2024 ; dans l'index LEGI du dépôt, à jour du 27 décembre 2026
+    date: 2026-12-31
+  - type: jorf
+    reference: >-
+      décret n° 91-1375 du 30 décembre 1991 (JORFTEXT000000522937), Journal officiel du
+      31 décembre 1991, et arrêté du 30 décembre 1991 (JORFTEXT000000685421), Journal
+      officiel du 3 janvier 1992, dans l'index JORF du dépôt
+    date: 2026-12-31
+  - type: autre
+    reference: >-
+      Institut des politiques publiques, barèmes de l'Ircantec : la tranche B d'un à 4,75
+      plafonds jusqu'en 1991, d'un à huit depuis 1992, au décret n° 91-1375
+    url: https://baremes.ipp.eu/parameters/prelevements-sociaux/prelevements_sociaux.cotisations_secteur_public.ircantec/table
+    date: 2026-12-31
+code:
+  moteur: >-
+    La fiche du régime coupe la tranche B au 1er janvier 1992 : `tranche_2_ircantec`, d'un
+    plafond à 4,75, avant ; `tranche_2`, d'un à huit, depuis. BORNES_ASSIETTE en donne les
+    bornes en plafonds, que PeriodeRegime.bornesAssietteEnEuros porte en euros de l'année ;
+    une année incomplète les ramène à ses mois.
+  javascript: >-
+    moteur/js/regimes.js : BORNES_ASSIETTE, PeriodeRegime.bornesAssietteEnEuros ;
+    moteur/js/droit/acquerir.js : acquerir ; moteur/js/compte.js :
+    ConstructeurCompte._bornesProratisees
+  parametres: >-
+    contenu.parametres de chaque version : limite_en_plafonds ; regimes/ircantec.yaml :
+    assiette
+  tests:
+  - >-
+    tests/test_ircantec_taux_de_cotisation.py : les points de 1991, de 1992 et de 2008
+    d'un contractuel payé dix plafonds, posés à la main depuis les textes, et la limite de
+    chaque version face à celle de la fiche du régime, de 1971 à 2040
+  - >-
+    tests/test_oracle.py : la limite que les cotisations d'OpenFisca-France-Pension
+    disent, année par année, et les points de ses onze carrières
+referents:
+  openfisca_france_pension:
+    equivalent: sa tranche B, à 4,75 plafonds jusqu'en 1991 et à huit depuis 1992
+    confrontation: >-
+      le 31 décembre 2026 (tests/test_oracle.py) : la même limite chaque année, et les
+      mêmes points au millième sur onze carrières ; jusque-là, le dépôt lui donnait tort
+  baremes_ipp:
+    equivalent: la même limite, aux mêmes dates, avec le décret n° 91-1375 pour référence
+    confrontation: le 31 décembre 2026, à la lecture
+reformes: [ircantec_1992]
+historique:
+- >-
+  Jusqu'au 31 décembre 2026, le modèle gardait 4,75 plafonds jusqu'en 2008 : il prenait le
+  décret n° 2008-996, qui récrit l'article et n'y laisse que la limite de huit, pour celui
+  qui la relève. Deux tests exigeaient l'écart avec OpenFisca, qui avait raison.
+effet: >-
+  Les contractuels payés plus de 4,75 plafonds une année au moins de 1992 à 2008, soit plus
+  de 158 061 € en 2008 : les points de cette part manquaient à leur pension. Né en 1957,
+  contractuel de 1985 à 2019, parti à 63 ans en 2020, au coefficient d'anticipation de
+  0,83 : à six plafonds, 99 949 € d'Ircantec par an au lieu de 87 109 €, et 112 332 € en
+  tout au lieu de 99 492 € (+ 12,9 %) ; à huit plafonds, 132 146 € au lieu de 98 763 €, et
+  144 530 € en tout au lieu de 111 146 € (+ 30 %). Rien ne bouge à qui n'a jamais dépassé
+  4,75 plafonds ces années-là.

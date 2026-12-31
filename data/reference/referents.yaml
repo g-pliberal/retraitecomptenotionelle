@@ -1566,11 +1566,6 @@ referents:
         tranche: les accords de l'Agirc ; les écarts sont les siens, déclarés au témoin
         preuve: tests/temoins/openfisca_agirc.json
       - constat: >-
-          Son Ircantec porte l'assiette de la tranche B à huit plafonds dès
-          1992, quand le décret n° 2008-996 le fait au 25 septembre 2008.
-        tranche: le décret ; l'écart est le sien
-        preuve: tests/temoins/openfisca_ircantec.json
-      - constat: >-
           Son régime unifié Agirc-Arrco ne s'exécute pas : le code demande un
           paramètre que les barèmes livrés ne définissent pas.
         tranche: un défaut du paquet publié, sans texte à lire
@@ -1580,6 +1575,15 @@ referents:
           requise, que R. 351-6 fixe plus bas avant la génération 1949.
         tranche: R. 351-6 ; l'erreur était la nôtre, corrigée
         preuve: data/sources.yaml (openfisca_regime_general_oracle)
+      - constat: >-
+          Chez nous, l'assiette de la tranche B de l'Ircantec s'arrêtait à
+          4,75 plafonds jusqu'en 2008 ; la sienne passe à huit dès 1992, et
+          ce registre lui donnait tort sur la foi du décret n° 2008-996, qui
+          récrit l'article sans changer cette limite.
+        tranche: >-
+          l'article 7 du décret n° 70-1277, rédaction du décret n° 91-1375
+          (LEGIARTI000006368125) ; l'erreur était la nôtre, corrigée
+        preuve: tests/test_oracle.py ; tests/temoins/openfisca_ircantec.json
       - constat: >-
           Chez nous, la décote de L. 14 se lisait à l'année de liquidation et
           non d'ouverture du droit, et la montée en charge 2004-2008 de la

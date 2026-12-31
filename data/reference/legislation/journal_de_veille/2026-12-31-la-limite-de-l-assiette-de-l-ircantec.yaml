@@ -1,0 +1,23 @@
+date: "2026-12-31"
+session: "action 153 : la limite de l'assiette de l'Ircantec, huit plafonds dès 1992 et non dès 2009"
+consulte: >-
+  L'article 7 du décret n° 70-1277 dans ses onze rédactions, du 30 décembre 1970 au 7 octobre 2026, comparées mot à mot dans l'index LEGI ;
+  le décret n° 91-1375 du 30 décembre 1991, articles 1er et 2 (JORFTEXT000000522937) ; l'arrêté du même jour sur les taux appelés
+  (JORFTEXT000000685421) et celui du 28 mars 1991 (JORFTEXT000000506701) ; le décret n° 2008-996 ; les barèmes de l'Ircantec de
+  l'Institut des politiques publiques ; les textes des assiettes réduites des médecins hospitaliers (décrets n° 71-867 et n° 2010-1142, arrêtés
+  du 18 juillet 1983, du 7 mars 1986, du 28 juin 1996 et du 29 janvier 1997) ; les articles D. 635-4, D. 635-7, D. 635-10 et D. 642-3 du code de la sécurité sociale et les décrets
+  n° 49-579, n° 50-28 et n° 59-1569, pour les limites des autres régimes. La veille du jour (python scripts/veille_droit.py --sans-cnav) :
+  rien sur l'Ircantec.
+trouve: >-
+  L'assiette de l'Ircantec, limitée à 4,75 plafonds, l'est à huit « à compter du 1er janvier 1992 » (LEGIARTI000006368125). Le modèle gardait
+  4,75 plafonds jusqu'en 2008 : il prenait le décret de 2008, qui récrit l'article, pour celui qui relève la limite. Corrigé, avec sa fiche
+  (ircantec_limite_de_l_assiette) et la réforme ircantec_1992 au calendrier. Né en 1957, contractuel de 1985 à 2019, parti à 63 ans en 2020,
+  payé six plafonds : 99 949 € d'Ircantec par an au lieu de 87 109 €. Rien ne bouge en dessous de 4,75 plafonds. Le paragraphe 6 du même article
+  partage les tranches entre employeurs simultanés, depuis 1979 et, avec ceux d'un autre régime, depuis 1993 ; le modèle donne à chaque activité
+  son propre plafond, et la fiche le dit. La même erreur, cherchée dans les autres
+  régimes dont l'assiette se compte en plafonds, ne s'y trouve pas. En 1991, le taux appelé change le 1er avril : la Caisse des dépôts en
+  publie la moyenne de l'année, que le modèle porte à raison.
+reste: >-
+  Corriger le partage des tranches entre employeurs simultanés, dans une étape à part, et voir si l'Agirc-Arrco a la même règle. Les sites de
+  l'Ircantec et de la Caisse des dépôts étaient fermés à la lecture : y lire la limite de 1992, pour confirmation. Vingt-six autres écarts
+  donnent tort à OpenFisca-France-Pension : les relire dans toutes les rédactions des textes qu'ils opposent, avant tout signalement.

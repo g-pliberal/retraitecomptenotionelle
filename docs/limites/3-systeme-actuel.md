@@ -395,6 +395,14 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   intercommunaux —, quel que soit le montant de ses indemnités, ni l'option
   ouverte depuis le 1er septembre 2023 à l'élu dont les indemnités restent
   sous le seuil (exposé « Elu local », circulaire Cnav 2024/12).
+- **plusieurs employeurs à la fois, à l'Ircantec** — l'agent que plusieurs
+  employeurs paient en même temps, et qui le leur déclare, partage entre eux
+  ses deux tranches, au prorata de ce que chacun verse : depuis juin 1979 entre
+  employeurs du régime, depuis septembre 1993 avec tous (décret n° 70-1277,
+  article 7, paragraphe 6, devenu le IX). Le modèle donne à chaque activité son
+  propre plafond, ce que le texte réserve au défaut de déclaration : il compte
+  trop peu de points à qui dépasse le plafond en additionnant ses emplois. La
+  fiche `ircantec_limite_de_l_assiette` le chiffre.
 - **Algérie** — le modèle ne sert pas la validation gratuite, au régime
   général, des périodes d'activité salariée en Algérie d'avant le 1er juillet
   1962 (loi n° 64-1330), sur un salaire forfaitaire annuel que la base de

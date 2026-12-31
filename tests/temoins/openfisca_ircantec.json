@@ -1,5 +1,5 @@
 {
-  "avertissement": "Deuxième implémentation, pas une source officielle. Son assiette de tranche B passe de 4,75 à huit plafonds en 1992, quand le décret n° 2008-996 l'y porte au 25 septembre 2008 ; ses taux de 1989 et suivants sont arrondis au dix-millième près différemment de ceux que publie la Caisse des dépôts.",
+  "avertissement": "Deuxième implémentation, pas une source officielle. Ses taux de 1989 et suivants sont arrondis au dix-millième près différemment de ceux que publie la Caisse des dépôts.",
   "perimetre": "Ircantec des agents non titulaires, carrières continues à salaire nominal constant commençant en 1971 au plus tôt — avant, le dépôt a deux régimes distincts, l'IPACTE et l'IGRANTE, quand OpenFisca n'en a qu'un. Le profil surcote_1945 quitte le service public à soixante-quatre ans, avant la limite d'âge du contractuel de son temps, et finit sa carrière au privé.",
   "profils": {
     "anticipation_1954": {

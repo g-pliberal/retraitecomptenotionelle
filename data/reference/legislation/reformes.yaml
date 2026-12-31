@@ -230,6 +230,14 @@ reformes:
     absorbee_par: []
     non_appliquee: {}
 
+  - code: ircantec_1992
+    date: 1992-01-01
+    texte: {reference: "décret n° 91-1375 du 30 décembre 1991, article 1er : la limite de l'assiette de l'Ircantec passe de 4,75 à huit plafonds « à compter du 1er janvier 1992 » (décret n° 70-1277, article 7, LEGIARTI000006368125)", id: LEGITEXT000006067583}
+    parametres: [assiette]
+    regimes: [ircantec]
+    absorbee_par: []
+    non_appliquee: {}
+
   - code: balladur_1993
     date: 1994-01-01
     texte: {reference: "loi n° 93-936 du 22 juillet 1993 relative aux pensions de retraite et à la sauvegarde de la protection sociale", id: LEGITEXT000006082396}

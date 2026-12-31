@@ -45,9 +45,10 @@ BORNES_ASSIETTE: dict[str, tuple[float, float | None]] = {
     # Tranche B de l'Ircantec, et de l'IPACTE avant elle : l'article 7 du
     # décret n° 70-1277 limite l'assiette à « 4,75 fois le plafond fixé pour
     # les cotisations de retraite du régime général », et le décret
-    # n° 2008-996 du 23 septembre 2008 la porte à huit — elle prend alors la
-    # borne commune. Lui prêter huit plafonds dès 1971 donnait des points sur
-    # une assiette que le régime n'appelait pas.
+    # n° 91-1375 du 30 décembre 1991 la porte à huit « à compter du 1er
+    # janvier 1992 » — elle prend alors la borne commune. Lui prêter huit
+    # plafonds dès 1971 donnait des points sur une assiette que le régime
+    # n'appelait pas ; la garder à 4,75 jusqu'en 2008 en retirait.
     "tranche_2_ircantec": (1.0, 4.75),
     "tranche_b": (1.0, 4.0),
     "tranche_c": (4.0, 8.0),
@@ -58,10 +59,10 @@ BORNES_ASSIETTE: dict[str, tuple[float, float | None]] = {
     "tranche_085_5_pass": (0.85, 5.0),
     "plafonnee_5_pass": (0.0, 5.0),
     # Complémentaires des indépendants : le revenu y est plafonné à trois
-    # plafonds jusqu'en 2004 (D. 635-4), à quatre pour les artisans ensuite
-    # (D. 635-7), et la réforme de 2008 y découpe deux tranches — l'article
-    # fixe la borne de la première à 33 276 € pour 2008, qui est le plafond
-    # de cette année-là.
+    # plafonds, à quatre pour les artisans depuis 1997 (D. 635-4, rédaction du
+    # 26 février 1997, puis D. 635-7), et la réforme de 2008 y découpe deux
+    # tranches — l'article fixe la borne de la première à 33 276 € pour 2008,
+    # qui est le plafond de cette année-là.
     "plafonnee_3_pass": (0.0, 3.0),
     "plafonnee_4_pass": (0.0, 4.0),
     "tranche_1_4_pass": (1.0, 4.0),

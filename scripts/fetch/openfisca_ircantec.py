@@ -19,10 +19,15 @@ règles.
 * **L'assiette de la tranche B était de un à huit plafonds depuis 1971.**
   L'article 7 du décret n° 70-1277 écrit l'inverse — « l'assiette de cotisation
   ainsi déterminée est toutefois limitée à 4,75 fois le plafond fixé pour les
-  cotisations de retraite du régime général » — et c'est le décret n° 2008-996
-  du 23 septembre 2008 qui la porte à huit. Le modèle donnait donc des points
-  sur une assiette que le régime n'appelait pas, pour tout contractuel payé
-  plus de 4,75 plafonds avant 2009.
+  cotisations de retraite du régime général » —, et sa rédaction du décret
+  n° 91-1375 du 30 décembre 1991 ajoute : « à compter du 1er janvier 1992,
+  cette limite est portée à huit fois ce plafond ». Le modèle donnait donc des
+  points sur une assiette que le régime n'appelait pas, pour tout contractuel
+  payé plus de 4,75 plafonds avant 1992. La première correction avait dépassé
+  la mesure : elle gardait 4,75 plafonds jusqu'en 2008, sur la foi du décret
+  n° 2008-996, qui récrit l'article sans changer la limite, et donnait tort à
+  OpenFisca, dont la tranche B passe à huit plafonds en 1992 comme le décret.
+  Un profil dépasse la limite pour le montrer.
 * **Le coefficient d'anticipation était linéaire, 1,1 % par trimestre.**
   L'article 16 de l'arrêté du 30 décembre 1970 écrit un ESCALIER à trois
   marches — 0,01 par trimestre sur les trois années les plus proches de l'âge
@@ -32,18 +37,15 @@ règles.
   zéro, et nulle part entre les deux : à douze trimestres il retirait 13,2 %
   quand l'arrêté en retire 12.
 
-Et un écart qui est chez lui, sur la même assiette que le premier :
+Et un écart qui est chez lui :
 
-* **Sa tranche B passe à huit plafonds en 1992**, seize ans avant le décret qui
-  l'y porte. Un profil est gardé pour le montrer, et le test vérifie que
-  l'écart vaut exactement la cotisation de la tranche 4,75-8 plafonds.
 * **Sa surcote est dix fois trop forte.** Le paragraphe 4 de l'article 16
   majore le total des points « de 0,75 % par trimestre entier écoulé entre le
   soixante-cinquième anniversaire de l'assuré et la date d'entrée en
   jouissance » ; son paramètre porte 0,075. Deux ans de surcote y valent
   +60 % de pension. Le profil `surcote_1945` le montre, et le test vérifie
   que son coefficient est exactement 1 + 0,075 × trimestres — le modèle, lui,
-  ne sert AUCUNE surcote à l'Ircantec, ce que `limites.md` dit désormais.
+  sert celle de l'arrêté depuis 2010 (fiche `surcote_ircantec`).
   Ce profil quitte le service public à soixante-quatre ans et finit sa
   carrière au privé (clé ``prive_des``) : la limite d'âge du contractuel de
   son temps, soixante-cinq ans (article 20 de la loi du 8 août 1947, fiche
@@ -88,8 +90,7 @@ PREMIERE_ANNEE_SURE = 1931
 #: Profils confrontés. Salaire nominal constant, agent non titulaire, carrière
 #: continue commençant en 1971 au plus tôt. Les salaires sont choisis pour que
 #: la carrière traverse les deux tranches ; `tranche_b_1992` est le seul à
-#: dépasser 4,75 plafonds, et il est gardé pour montrer où l'assiette
-#: d'OpenFisca s'écarte du décret.
+#: dépasser 4,75 plafonds, et il montre que l'assiette passe à huit en 1992.
 PROFILS: tuple[dict, ...] = (
     {"code": "tranche_a_seule_1948", "naissance": 1948, "debut": 1975,
      "liquidation": 2010, "salaire": 18000.0},
@@ -217,9 +218,7 @@ def main(argv: list[str] | None = None) -> int:
         "version": publiee,
         "recupere_le": date.today().isoformat(),
         "avertissement": (
-            "Deuxième implémentation, pas une source officielle. Son assiette "
-            "de tranche B passe de 4,75 à huit plafonds en 1992, quand le "
-            "décret n° 2008-996 l'y porte au 25 septembre 2008 ; ses taux de "
+            "Deuxième implémentation, pas une source officielle. Ses taux de "
             "1989 et suivants sont arrondis au dix-millième près différemment "
             "de ceux que publie la Caisse des dépôts."
         ),

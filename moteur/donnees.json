@@ -50350,7 +50350,10 @@ null
 "textes":[
 {"id":"JORFTEXT000000306984","reference":"décret n° 70-1277 du 23 décembre 1970"},
 {"id":"LEGITEXT000024251295","reference":"arrêté du 30 décembre 1970 relatif aux modalités de fonctionnement du régime"},
-{"id":"LEGITEXT000006073794","reference":"arrêté du 18 juillet 1983 et arrêté du 7 mars 1986 relatifs à l'assiette de cotisations à l'Ircantec de certains membres du corps médical des établissements hospitaliers publics (deux tiers des émoluments hospitaliers, hors gardes et astreintes)"},
+{
+"id":"LEGITEXT000006073794",
+"reference":"arrêtés du 18 juillet 1983, du 7 mars 1986, du 28 juin 1996 et du 29 janvier 1997 relatifs à l'assiette de cotisations à l'Ircantec de certains membres du corps médical des établissements hospitaliers publics (deux tiers des émoluments hospitaliers, hors gardes jusqu'en juin 1996 et hors astreintes)"
+},
 {"id":"JORFARTI000049908403","reference":"décret n° 2024-767 du 8 juillet 2024, article 1er (décret n° 2010-1142, article 5 bis : les personnels enseignants et hospitaliers titulaires des CHU, 4,168 % et 7,60 %)"}
 ]
 },
@@ -179941,7 +179944,7 @@ null
 "taux_cotisation_retraite":0.1642
 },
 {
-"assiette":"tranche_2_ircantec",
+"assiette":"tranche_2",
 "assiette_facteur_revenu":null,
 "assiette_forfaitaire":false,
 "assiette_grille":null,

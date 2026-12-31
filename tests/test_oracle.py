@@ -53,10 +53,12 @@ Ce que chaque confrontation a trouvé, dans l'ordre où elles ont été écrites
   retard à partir de 2004.
 * **Ircantec** — deux corrections chez nous, toutes deux lues dans les textes :
   l'assiette de la tranche B, que l'article 7 du décret n° 70-1277 limite à
-  4,75 plafonds jusqu'en 2008, et le coefficient d'anticipation, que l'article
-  16 de l'arrêté du 30 décembre 1970 écrit en escalier là où la fiche portait
-  une pente moyenne. Chez lui, une assiette portée à huit plafonds seize ans
-  trop tôt et une surcote dix fois trop forte.
+  4,75 plafonds, puis à huit « à compter du 1er janvier 1992 », et le
+  coefficient d'anticipation, que l'article 16 de l'arrêté du 30 décembre 1970
+  écrit en escalier là où la fiche portait une pente moyenne. Chez lui, une
+  surcote dix fois trop forte. Sur l'assiette, ce fichier a exigé le désaccord
+  jusqu'au 31 décembre 2026 : la fiche gardait 4,75 plafonds jusqu'en 2008, et
+  c'est OpenFisca qui suivait le décret.
 * **Régimes alignés** — la MSA rend exactement la pension du régime général ;
   l'artisan et le commerçant, non, parce que le modèle coupe leur carrière à
   chaque changement de caisse et calcule deux salaires de référence là où la
@@ -1166,7 +1168,10 @@ def test_le_coefficient_d_anticipation_agirc_concorde(oracle_agirc, nos_points_a
 #: de 1989, quand la Caisse des dépôts — qui gère le régime — donne 5,28 % sur
 #: la tranche A et 16,42 % sur la tranche B. C'est aussi l'année de son seul
 #: désaccord de taux d'appel, 1,09 contre 1,173, que
-#: `scripts/fetch/cdc_ircantec.py` avait déjà relevé.
+#: `scripts/fetch/cdc_ircantec.py` avait déjà relevé. L'arrêté du 28 mars 1991
+#: change les taux « à compter du 01-04-1991 » (JORFTEXT000000506701) :
+#: OpenFisca lit celui du 1er janvier, la Caisse des dépôts donne la moyenne de
+#: l'année, trois mois à 109 % et neuf à 120 %, que ses trois nombres rendent.
 ANNEE_DU_BAREME_EN_RETARD = 1991
 TAUX_IRCANTEC_1989 = (0.04905, 0.1526)
 
@@ -1187,13 +1192,12 @@ ANNEE_DU_TAUX_D_APPEL_CONTESTE = 1991
 #: alors le millésime précédent.
 ANNEE_DU_1ER_AVRIL_IRCANTEC = 2009
 
-#: Année où OpenFisca porte l'assiette de la tranche B de 4,75 à huit plafonds.
-#: Le décret n° 2008-996 du 23 septembre 2008 l'y porte seize ans plus tard.
-ANNEE_DES_HUIT_PLAFONDS_OPENFISCA = 1992
-
-#: Première année où le décret applique les huit plafonds, au 1er janvier
-#: suivant la publication.
-ANNEE_DES_HUIT_PLAFONDS_DECRET = 2009
+#: Première année où l'assiette va jusqu'à huit plafonds, et la limite
+#: d'avant : « 4,75 fois le plafond [...]. A compter du 1er janvier 1992, cette
+#: limite est portée à huit fois ce plafond » (décret n° 70-1277, article 7,
+#: rédaction du décret n° 91-1375 du 30 décembre 1991, LEGIARTI000006368125).
+ANNEE_DES_HUIT_PLAFONDS = 1992
+LIMITE_IRCANTEC_AVANT_1992 = 4.75
 
 #: Majoration par trimestre de surcote que sert OpenFisca, et celle que
 #: l'arrêté écrit : « le nombre total de points est majoré de 0,75 % par
@@ -1203,23 +1207,16 @@ SURCOTE_IRCANTEC_OPENFISCA = 0.075
 SURCOTE_IRCANTEC_ARRETE = 0.0075
 
 
-def _cotisation_ircantec(bareme: dict, salaire: float, annee: int,
-                         plafonds: float) -> float:
-    """La cotisation Ircantec d'une année, l'assiette bornée à ``plafonds``.
-
-    La borne est le paramètre du test : le décret en écrit 4,75 jusqu'en 2008,
-    OpenFisca huit à partir de 1992. Tout le reste — les deux taux, le
-    découpage des tranches — est lu dans la fiche du régime, celle du portage
-    (:func:`_bareme`), si bien que le seul écart que la comparaison peut faire
-    apparaître est celui-là.
-    """
+def _cotisation_ircantec(bareme: dict, salaire: float, annee: int) -> float:
+    """La cotisation Ircantec d'une année, au barème de la fiche du régime que
+    le portage lit (:func:`_bareme`) : ses deux taux, et les bornes de ses deux
+    tranches."""
     plafond = bareme["plafonds"][annee]
     cotisation = 0.0
     for periode in bareme["periodes"]:
         if not (periode["debut"] <= annee <= (periode["fin"] or 9999)):
             continue
-        bas, _ = bareme["bornes"][periode["assiette"]]
-        haut = 1.0 if periode["assiette"] == "tranche_1" else plafonds
+        bas, haut = bareme["bornes"][periode["assiette"]]
         taux = periode["taux_cotisation_retraite"]
         if annee == ANNEE_DU_BAREME_EN_RETARD:
             taux = TAUX_IRCANTEC_1989[0 if periode["assiette"] == "tranche_1" else 1]
@@ -1322,8 +1319,9 @@ def test_le_prix_du_point_ircantec_concorde_sauf_le_taux_d_appel_de_1991(
     salaire de référence) —, et rejouer cette division sur ses propres relevés
     dit si les deux séries sont la même. Elles le sont sur toute la période,
     sauf une année : 1991, où la Caisse des dépôts publie un taux d'appel de
-    1,173 et OpenFisca 1,09. Le dépôt suit le producteur ; ce test constate
-    que c'est bien là, et seulement là, que les deux séries divergent.
+    1,173 et OpenFisca 1,09. Le taux a changé le 1er avril : elle donne la
+    moyenne de l'année, il lit le 1er janvier. Ce test constate que c'est bien
+    là, et seulement là, que les deux séries divergent.
     """
     contestees = 0
     for code, entree in oracle_ircantec["profils"].items():
@@ -1348,20 +1346,13 @@ def test_la_cotisation_ircantec_concorde_sauf_un_arrondi(
     Les deux barèmes tombent d'accord à l'arrondi du producteur près — un
     millième de la cotisation — sur toute la période, sauf une année : 1991,
     où sa table prolonge les taux de 1989. Là, l'accord redevient exact dès
-    qu'on lui substitue ce barème-là. Le profil qui dépasse 4,75 plafonds est
-    traité à part, dans le test suivant.
+    qu'on lui substitue ce barème-là.
     """
     retards = 0
     for code, entree in oracle_ircantec["profils"].items():
         profil, mesures = entree["profil"], entree["openfisca"]
-        if code.startswith("tranche_b_1992"):
-            continue
         for annee in range(profil["debut"], profil.get("prive_des", profil["liquidation"])):
-            plafonds = bareme_ircantec["bornes"][
-                "tranche_2_ircantec" if annee < ANNEE_DES_HUIT_PLAFONDS_DECRET
-                else "tranche_2"][1]
-            attendu = _cotisation_ircantec(bareme_ircantec, profil["salaire"], annee,
-                                           plafonds)
+            attendu = _cotisation_ircantec(bareme_ircantec, profil["salaire"], annee)
             tolerance = (TOLERANCE_FLOTTANT_32 if annee == ANNEE_DU_BAREME_EN_RETARD
                          else ECART_D_ARRONDI_IRCANTEC)
             retards += annee == ANNEE_DU_BAREME_EN_RETARD
@@ -1401,68 +1392,55 @@ def test_le_taux_appele_ircantec_est_celui_du_producteur_arrondi(
     assert lus >= 20
 
 
-def test_l_assiette_ircantec_s_arrete_a_4_75_plafonds_jusqu_en_2008(
+def test_l_assiette_ircantec_passe_de_4_75_a_huit_plafonds_en_1992(
         oracle_ircantec, bareme_ircantec):
-    """Ce qu'un contractuel payé plus de 4,75 plafonds cotise, chez lui et chez nous.
+    """La limite de l'assiette, lue dans les cotisations d'OpenFisca.
 
-    L'article 7 du décret n° 70-1277 limite l'assiette à « 4,75 fois le
-    plafond fixé pour les cotisations de retraite du régime général » ; le
-    décret n° 2008-996 du 23 septembre 2008 la porte à huit. OpenFisca l'y
-    porte en 1992, seize ans trop tôt. Le test reconstitue exactement la
-    tranche qu'il cotise en trop — de 4,75 à huit plafonds, au taux de la
-    tranche B — et vérifie qu'avant 1992 et depuis 2009 les deux barèmes
-    tombent d'accord au centime.
+    L'article 7 du décret n° 70-1277 limite l'assiette à « 4,75 fois le plafond
+    fixé pour les cotisations de retraite du régime général des assurances
+    sociales. A compter du 1er janvier 1992, cette limite est portée à huit
+    fois ce plafond » (LEGIARTI000006368125). Le salaire du profil dépasse la
+    limite : ce qu'il cotise au-dessus du plafond, divisé par le taux de la
+    tranche B, DIT où l'assiette s'arrête. Elle s'arrête où le décret l'écrit,
+    et la fiche du régime aux mêmes bornes.
     """
     entrees = [(c, e) for c, e in oracle_ircantec["profils"].items()
                if c.startswith("tranche_b_1992")]
     assert entrees, "aucun profil au-dessus de 4,75 plafonds"
     for code, entree in entrees:
         profil, mesures = entree["profil"], entree["openfisca"]
-        accords, ecarts = 0, 0
+        limitees = {LIMITE_IRCANTEC_AVANT_1992: 0, 8.0: 0}
         for annee in range(profil["debut"], profil["liquidation"]):
-            leur_borne = (8.0 if annee >= ANNEE_DES_HUIT_PLAFONDS_OPENFISCA
-                          else bareme_ircantec["bornes"]["tranche_2_ircantec"][1])
-            notre_borne = bareme_ircantec["bornes"][
-                "tranche_2_ircantec" if annee < ANNEE_DES_HUIT_PLAFONDS_DECRET
-                else "tranche_2"][1]
-            tolerance = (TOLERANCE_FLOTTANT_32 if annee == ANNEE_DU_BAREME_EN_RETARD
-                         else ECART_D_ARRONDI_IRCANTEC)
-            assert mesures["cotisations_annuelles"][str(annee)] == pytest.approx(
-                _cotisation_ircantec(bareme_ircantec, profil["salaire"], annee,
-                                     leur_borne),
-                rel=tolerance), (code, annee)
-            if leur_borne == notre_borne:
-                accords += 1
-            else:
-                # Le salaire dépasse les deux bornes : l'écart est tout entier
-                # la tranche que le décret n'ouvre pas encore.
-                assert mesures["cotisations_annuelles"][str(annee)] > (
-                    _cotisation_ircantec(bareme_ircantec, profil["salaire"], annee,
-                                         notre_borne) * 1.3), (code, annee)
-                ecarts += 1
-        assert accords >= 10, code
-        assert ecarts >= 10, code
+            plafond = bareme_ircantec["plafonds"][annee]
+            limite = 8.0 if annee >= ANNEE_DES_HUIT_PLAFONDS else LIMITE_IRCANTEC_AVANT_1992
+            tranche_b = [p for p in bareme_ircantec["periodes"]
+                         if p["debut"] <= annee <= (p["fin"] or 9999)
+                         and p["assiette"] != "tranche_1"]
+            assert [bareme_ircantec["bornes"][p["assiette"]][1]
+                    for p in tranche_b] == [limite], annee
+            if profil["salaire"] <= limite * plafond:
+                continue
+            taux_a, taux_b = (
+                TAUX_IRCANTEC_1989 if annee == ANNEE_DU_BAREME_EN_RETARD
+                else (_taux_de_la_tranche(bareme_ircantec, annee, "tranche_1"),
+                      tranche_b[0]["taux_cotisation_retraite"]))
+            au_dessus = mesures["cotisations_annuelles"][str(annee)] - taux_a * plafond
+            assert 1.0 + au_dessus / taux_b / plafond == pytest.approx(limite, rel=1e-3), (
+                code, annee)
+            limitees[limite] += 1
+        assert min(limitees.values()) >= 5, (code, limitees)
 
 
 def test_les_points_ircantec_concordent(oracle_ircantec, nos_points_ircantec):
-    """Le bout de la chaîne : dix profils, deux tranches, quarante ans de barèmes.
+    """Le bout de la chaîne : onze profils, deux tranches, quarante ans de barèmes.
 
-    Une seule chose sépare les deux totaux sur les profils qui restent sous
-    4,75 plafonds : le taux d'appel contesté de 1991 et l'arrondi de la
-    tranche A en 1989-1990, qui pèsent ensemble moins d'un pour mille. Le
-    profil qui dépasse l'assiette du décret est exclu — le test précédent dit
-    ce qu'il vaut, et de combien.
+    Une seule chose sépare les deux totaux : le taux d'appel contesté de 1991
+    et l'arrondi de la tranche A en 1989-1990, qui pèsent ensemble moins d'un
+    pour mille, au-dessus de 4,75 plafonds comme en dessous.
     """
-    compares = 0
     for code, entree in oracle_ircantec["profils"].items():
-        profil, mesures = entree["profil"], entree["openfisca"]
-        nous = nos_points_ircantec[code]
-        if code.startswith("tranche_b_1992"):
-            assert mesures["points"] > nous["points"] * 1.3, code
-            continue
-        compares += 1
-        assert nous["points"] == pytest.approx(mesures["points"], rel=1e-3), code
-    assert compares >= 9
+        assert nos_points_ircantec[code]["points"] == pytest.approx(
+            entree["openfisca"]["points"], rel=1e-3), code
 
 
 def test_le_coefficient_d_anticipation_ircantec_suit_l_arrete_de_1970(

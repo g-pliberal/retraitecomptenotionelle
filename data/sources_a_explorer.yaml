@@ -2050,7 +2050,7 @@ sources:
       a lu. Son moteur y a été confronté famille par famille, du temps partiel
       des fonctionnaires aux périodes assimilées, ses sorties figées en
       témoins (`tests/temoins/openfisca_*.json`) et rejouées contre le
-      scénario 1 : vingt-sept erreurs chez lui, quatre chez nous. Des régimes
+      scénario 1 : vingt-six erreurs chez lui, cinq chez nous. Des régimes
       spéciaux, il n'a que les taux de cotisation de la SNCF : il ne code que
       le régime général, la fonction publique de l'État, la CNRACL, l'Arrco,
       l'Agirc et l'Ircantec. Ses paramètres sont les barèmes de l'IPP,

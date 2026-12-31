@@ -7242,15 +7242,17 @@ plutôt que déplacer celui qui existe, et l'ordre des groupes.
 
 ### 153. L'oracle au-delà des carrières simples : ce qu'OpenFisca calcule et que le dépôt ne lui confronte pas — `en cours`
 
-**Reprise, au 16 octobre 2026.** Faites, les deux étapes : la dernière
-famille, les périodes assimilées (`openfisca_periodes_assimilees.py` et son
-test), n'a rien trouvé chez nous — durée, plafond de l'année, durée cotisée,
-surcote, minimum contributif concordent — et un écart chez OpenFisca : aucune
-surcote l'année de l'âge légal (D. 351-1-4). Vingt-sept erreurs chez lui en
-tout, quatre chez nous. Ne restent que deux décisions du propriétaire : le
-signalement à OpenFisca, et la borne du 2 août 1951 (KALI) ; l'action se clôt
-quand il les aura prises. Détail : la note des périodes assimilées, du
-16 octobre.
+**Reprise, au 31 décembre 2026.** Les deux étapes sont faites, la dernière le
+16 octobre. Le 31 décembre, une erreur prêtée à OpenFisca s'est révélée la
+nôtre : l'assiette de l'Ircantec va jusqu'à huit plafonds dès 1992, comme il
+l'écrit, et non à partir de 2009. Elle est corrigée. Le compte de l'action est
+donc de vingt-six erreurs chez lui et de cinq chez nous. Restent deux décisions
+du propriétaire : signaler ou non ces erreurs à OpenFisca, et la borne du 2
+août 1951 (KALI) ; l'action se clôt quand il les aura prises. Avant tout
+signalement, relire chacune des vingt-six dans toutes les rédactions du texte
+qu'elle oppose : c'est ce qui avait manqué. Détail :
+`153/2026-12-31-ircantec-huit-plafonds-des-1992.md`, puis la note des périodes
+assimilées, du 16 octobre.
 
 **D'où elle vient.** L'action 136 (étape 2). Le 1er octobre 2026, les
 48 profils que l'oracle confrontait à OpenFisca-France-Pension
