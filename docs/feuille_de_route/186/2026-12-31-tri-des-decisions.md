@@ -33,10 +33,17 @@ conversation : ils sont au programme, de 140 à 149.
    déjà payer en entier par l'État. Sans ce second paiement, 0,36 point de PIB
    en 2026 et 0,34 ensuite, le solde moyen de la proposition passe de + 0,13 à
    − 0,21 point, et l'équilibre de 2055 à 2059. Le solde de l'ensemble des
-   administrations est le même dans les deux cas.
+   administrations est le même dans les deux cas. Comptée une fois, l'équilibre
+   vient en 2059 sous les trois indexations du point 1, à − 0,21, − 0,33 et
+   − 0,48 point en moyenne.
 3. **Un couple sans pension reçoit 1 600 €, contre 1 620 € avec l'ASPA : est-ce
    voulu (65, 149) ?** À 810 € par personne et 240 € de plus pour qui vit seul,
-   personne ne perd, et la personne seule garde 1 050 €.
+   personne ne perd, et la personne seule garde 1 050 €. Il en coûterait 0,012
+   point de PIB en 2030, environ 360 M€.
+
+Recommandé au propriétaire le même jour : les salaires pour toujours, règle des
+pensions nouvelles et de la présentation ; la TVA comptée une fois ; 810 et
+240 €.
 
 ## Ce que le modèle ne compte pas encore de la proposition
 
@@ -240,6 +247,11 @@ central pour les parts de PIB, et ses notes le disent.
   COR, [rapport de juin 2026](https://www.cor-retraites.fr/sites/default/files/2026-06/RA_Part1_Chap1.pdf).
 - Pénibilité : Cour des comptes, [le compte professionnel de prévention](https://www.ccomptes.fr/sites/default/files/2026-05/20260527-RALFSS-2026-10-Compte-professionnel-de-prevention.pdf), mai 2026.
 - Valeurs locatives : [collectivites-locales.gouv.fr](https://www.collectivites-locales.gouv.fr/index.php/gerer-les-finances-publiques-locales/fiscalite-locale/fiscalite-directe-locale/reforme-des-valeurs-locatives).
+- Taxe danoise sur le terrain : accord de mai 2017 pour 2021
+  ([Banque nationale danoise](https://www.nationalbanken.dk/en/publications/Documents/2017/09/Analysis_Housing%20Taxation%20Agreement%20Stabilises%20House%20Prices_sep2017.pdf)),
+  appliquée depuis 2024 ([lex.dk](https://lex.dk/grundskyld)).
+- Baisses de pensions en Suède : Pensionsmyndigheten,
+  [rapport annuel 2014](https://www.pensionsmyndigheten.se/content/dam/pensionsmyndigheten/blanketter---broschyrer---faktablad/publikationer/%C3%A5rsredovisningar/annual-reports-of-the-swedish-pension-system/Orange%2BReport%2B2014%2Beng.pdf).
 - Successions : [OCDE, pour le COR](https://www.cor-retraites.fr/sites/default/files/2021-12/Doc.09_Imp%C3%B4t%20succession_OCDE.pdf).
 - Réformes et retraités déjà partis : [Insee, 2014](https://www.insee.fr/fr/statistiques/1521315).
 - Pauvreté : [Insee](https://www.insee.fr/fr/statistiques/3566846). Majoration de 10 % :
