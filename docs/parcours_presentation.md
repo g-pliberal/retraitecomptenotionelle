@@ -46,6 +46,13 @@ en parler sans se tromper. Sous chaque diapositive, les notes du présentateur
 disent quoi dire, et quoi ne pas dire. Il ne dépend d'aucun réseau. Ouvrir en
 mode présentateur pour lire les notes.
 
+**La version à montrer est la dernière** :
+`docs/presentation_adherents_corrigee_31_decembre_2026.pptx`, vingt-sept
+diapositives. C'est celle de la réunion du 17 novembre, dont les chiffres
+et les notes ont été refaits sur le modèle au 31 décembre et sur les décisions
+prises jusqu'au 21 novembre (note `186/2026-12-31-tri-des-decisions.md`). Les
+deux autres, ci-dessus et ci-dessous, datent du 10 novembre.
+
 **Une version de dix minutes**,
 `docs/presentation_adherents_10_minutes_novembre_2026.pptx`, en garde neuf
 diapositives : les quatre idées, le constat, les trois gestes, l'exemple

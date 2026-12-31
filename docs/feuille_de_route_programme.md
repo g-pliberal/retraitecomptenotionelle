@@ -812,6 +812,63 @@ Le 14 novembre 2026, à la session qui portait la décision 111 au modèle
      40 est corrigée sur ce point. Sous les décisions 36 et 139, ses
      réserves s'épuisent en 2030, non en 2032.
 
+Les 17 et 21 novembre 2026, en relisant la présentation aux adhérents. Elles
+n'étaient notées que dans la conversation ; la session du 31 décembre les
+consigne (note `186/2026-12-31-tri-des-decisions.md`) :
+
+140. **Les cinq points vont sur un PER individuel** : « per individuel ». Un
+     contrat au nom de chacun, et non un fonds public (décision 32).
+141. **Il est placé en obligations d'État par défaut, et chacun peut changer
+     jusqu'à un plafond de risque** : « les obligations d'état par défaut mais
+     les personnes pourront changer jusqu'à un certain niveau de risque
+     global ». Le plafond reste à fixer.
+142. **La transition se fait en cinq ans, et les pensions servies suivent la
+     masse salariale pendant ces cinq ans** : « Pendant les 5 ans, les
+     retraités du stock seront indexés sur la masse salariale ». Ce qu'elles
+     suivent ensuite n'est pas dit. La décision 41 ne vaut plus pour elles sur
+     ces cinq ans. Pas encore au modèle, qui les tient sur les prix.
+143. **La présentation prend le cas favorable du COR** : « Prend le cas
+     favorable du Cor et met ça dans la présentation ». Une masse salariale à
+     3,1 % par an, jusque vers 2040 ; le site garde le scénario central.
+144. **L'argent du PER ne paie pas un logement** : il « ne peut pas être
+     utilisé pour un achat immobilier ». La décision 132 est confirmée.
+145. **La taxe sur les salaires et le forfait social : leur part retraite est
+     supprimée, et non plus baissée de moitié** : « il faut supprimer et pas
+     seulement baisser de moitié ». La décision 103 est remplacée ; ce que le
+     budget de l'État y perd de plus, 8,6 Md€ en 2026, n'est pas compté.
+146. **Les pensions nouvelles suivent la masse salariale, sans rien retirer
+     pour la démographie** : « on ne retire pas 0.5% pour corriger la
+     démographie. On donne 2.5% peut importe la démographie », puis « donne
+     3.1% alors ». La décision 41 est remplacée pour elles. Le modèle et le
+     site le font déjà.
+147. **Un fonds de 1 %, et rien au-delà** : « il y a une contribution sur 1%
+     de la pension qui sert à alimenter un fond en cas de baisse. On utilise
+     seulement l'argent de ce fond […]. Si cela baisse plus que le montant du
+     fond, cela signifie que c'est une baisse structurelle ». Le plancher en
+     euros et sa dette sont remplacés (décisions 44, 46, 49, 76 et 77), comme
+     la quatrième promesse de la décision 45. Pas encore au modèle.
+148. **La LVT n'a pas d'abattement sur la résidence principale** : « pour la
+     LVT, on enlève l'abattement sur la résidence principale ». Les trois
+     protections de la décision 125 restent.
+149. **Le minimum se dit 800 € par personne, et 250 € de plus pour qui vit
+     seul** : « il faut plutôt dire 800€ seul et 250€ en plus pour une personne
+     pour les frais personnels ». Les montants de la décision 65 ne changent
+     pas.
+
+Le 31 décembre 2026, en revenant sur ses décisions :
+
+150. **Les faits l'emportent, et les scénarios ne se mélangent jamais** : « Le
+     premier sert à décrire le système actuel, le dernier est la proposition
+     du parti et les intermédiaires sont des calculs sur des scénarios "purs" »
+     ; « il faut seulement mon opinion quand elle est nécessaire et pas quand
+     elle est là pour demander ce qu'est la réalité ». Les 139 premières
+     décisions sont triées sous cette règle (note
+     `186/2026-12-31-tri-des-decisions.md`).
+151. **Ce qui est théorique doit pouvoir être repris par tous, sans lien avec
+     un parti** : « j'aimerais que tout ce qui est théorique puisse être repris
+     par tout le monde sans forcément être attaché à un parti ». La décision 34
+     est à revoir ; la séparation s'étudie à part.
+
 ## Ce qui est écarté
 
 - **Une transition sans baisse nominale des pensions en cours** — bâtir le

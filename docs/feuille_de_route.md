@@ -8241,18 +8241,18 @@ base des conventions collectives ». Trois étapes en naissent ; les étapes 4 e
 
 ### 186. Le programme du parti sur les retraites : chaque grande idée étudiée à fond, aux sources, puis le modèle et le site qui la montrent — `en cours`
 
-**Reprise, au 14 novembre 2026.** Le propriétaire a répondu le 13 novembre à
-presque tout ce qui l'attendait : trente et une décisions, de la 108 à la
-138, dans `docs/feuille_de_route_programme.md`, puis la 139 le 14. Le taux
-reste 18 %, pour le salarié du privé aussi dès le premier jour, au-dessus du
-plafond compris. Le modèle le crédite déjà ; l'Agirc-Arrco, sa tranche 2
-ramenée à 18 %, s'épuise en 2030 (note `186/2026-11-14-dix-huit-pourcent-du-prive.md`).
-Les pensions servies baissent par cinquièmes, sans seuil. L'apport pour un
-logement est retiré. Le rendement et deux phrases sortent du site. La note
-`186/2026-11-13-questions-au-proprietaire.md` dit ce qui reste ouvert et ce
-que ses réponses demandent au modèle. Par quoi commencer : la baisse du
-stock par cinquièmes sur la page Coût, le test d'abord. Puis une session du
-site, quand ses pages seront libres, retire ce que les décisions retirent.
+**Reprise, au 31 décembre 2026.** Le propriétaire veut que les faits
+l'emportent sur ses décisions passées, et que les scénarios ne se mélangent
+jamais. Ses 139 décisions de novembre sont triées et vérifiées, les douze
+suivantes consignées, de la 140 à la 151, et la présentation aux adhérents
+corrigée : tout est dans la note `186/2026-12-31-tri-des-decisions.md`. Il
+doit encore dire ce que suivent les pensions d'aujourd'hui après cinq ans, si
+la TVA de l'Agirc-Arrco se compte une fois ou deux, et si un couple sans
+pension peut recevoir 20 € de moins qu'aujourd'hui. Par quoi commencer, sans
+l'attendre : la baisse des pensions en cours étalée sur cinq ans, au calcul du
+coût puis sur la page Coût, le test d'abord ; ensuite leur revalorisation sur
+les salaires pendant ces cinq ans, et le fonds de 1 % qui remplace le plancher
+en euros.
 
 **D'où elle vient.** Le 6 novembre 2026, le propriétaire demande un bilan :
 les vagues se succèdent, et le chantier semble sans fin. La session mesure
