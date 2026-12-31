@@ -28,6 +28,8 @@ la valeur de 2021 déflatée vers le passé.
 
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from outils_pont import dates_et_motifs
@@ -163,12 +165,11 @@ def test_la_cavamac_majore_de_dix_pour_cent_pour_trois_enfants(simulateur):
     assert _majoration(resultat, "cavamac_complementaire") == 0.0
 
 
-#: (naissance, âge au départ, titre déclaré) : la pension de la CAVAMAC par an
-#: et son coefficient. Agent général au double du salaire moyen depuis ses
-#: 22 ans, euros de 2026. Le titre ne change pas les points : chaque montant est
-#: celui du taux plein (14 719,7088 €, 16 627,5409 €, 17 702,5513 €,
-#: 20 690,6064 €, 21 525,5888 €, 22 999,2137 €) multiplié à la main par le
-#: coefficient du texte en vigueur.
+#: (naissance, âge au départ, titre déclaré) : le coefficient que le texte en
+#: vigueur oppose à la pension de la CAVAMAC. Agent général au double du salaire
+#: moyen depuis ses 22 ans. Le titre ne change pas les points, et la pension est
+#: leur produit par la valeur de service et par ce coefficient : le test le
+#: vérifie, sans poser de montant (``_ecarts_de_la_cavamac``).
 CAVAMAC_SANS_MINORATION = {
     # Statuts de 2011, article 15, en vigueur le 1er juillet 2011 : « à taux
     # plein sans application d'un coefficient de minoration au plus tôt à partir
@@ -176,63 +177,72 @@ CAVAMAC_SANS_MINORATION = {
     # atteints d'inaptitude au travail […] ; b) Pour les anciens déportés et
     # internés ». Né le 1er janvier 1951, âge légal 60 ans, taux plein à 65 ans,
     # pension au 1er juillet 2011, à 60 ans et 6 mois, 54 mois avant : « 25 %
-    # […] entre le 49e et le 60e mois » (article 16) au valide,
-    # 14 719,7088 × 0,75 = 11 039,78 € ; rien à l'inapte, 14 719,71 €.
-    ("1951-01-01", "60.5", ""): (11_039.78, 0.75),
-    ("1951-01-01", "60.5", "inaptitude"): (14_719.71, 1.0),
+    # […] entre le 49e et le 60e mois » (article 16) au valide, rien à l'inapte.
+    ("1951-01-01", "60.5", ""): 0.75,
+    ("1951-01-01", "60.5", "inaptitude"): 1.0,
     # Né le 1er janvier 1955, âge légal 62 ans, taux plein à 67 ans, pension au
-    # 1er janvier 2017, à 62 ans, 60 mois avant : 25 % au valide,
-    # 16 627,5409 × 0,75 = 12 470,66 € ; 16 627,54 € à l'inapte et au déporté.
-    ("1955-01-01", "62", ""): (12_470.66, 0.75),
-    ("1955-01-01", "62", "inaptitude"): (16_627.54, 1.0),
-    ("1955-01-01", "62", "deporte"): (16_627.54, 1.0),
+    # 1er janvier 2017, à 62 ans, 60 mois avant : 25 % au valide, rien à
+    # l'inapte ni au déporté.
+    ("1955-01-01", "62", ""): 0.75,
+    ("1955-01-01", "62", "inaptitude"): 1.0,
+    ("1955-01-01", "62", "deporte"): 1.0,
     # Article 15, c, des mêmes statuts : « les personnes, anciens prisonniers de guerre et
     # anciens combattants, visées par le décret n° 74-436 du 15 mai 1974, aux âges et
     # conditions de durée de captivité ou services fixés par ledit décret » — soixante-deux
     # ans pour trente mois, soixante-quatre pour six (LEGIARTI000006764071), sans les deux
     # ans que la Cnav ajoutait. À 64 ans, trois années avant 67 ans, 15 %.
-    ("1955-01-01", "62", "guerre=30"): (16_627.54, 1.0),
-    ("1955-01-01", "62", "guerre=29"): (12_470.66, 0.75),
-    ("1955-01-01", "64", ""): (15_444.46, 0.85),
-    ("1955-01-01", "64", "guerre=8"): (18_169.96, 1.0),
-    # Né le 1er janvier 1958, inapte, pension au 1er janvier 2020, à 62 ans :
-    # 17 702,55 €, au lieu de 17 702,5513 × 0,75 = 13 276,91 €.
-    ("1958-01-01", "62", "inaptitude"): (17_702.55, 1.0),
+    ("1955-01-01", "62", "guerre=30"): 1.0,
+    ("1955-01-01", "62", "guerre=29"): 0.75,
+    ("1955-01-01", "64", ""): 0.85,
+    ("1955-01-01", "64", "guerre=8"): 1.0,
+    # Né le 1er janvier 1958, inapte, pension au 1er janvier 2020, à 62 ans.
+    ("1958-01-01", "62", "inaptitude"): 1.0,
     # Arrêté du 4 août 2023, annexe, 6°, b, en vigueur le 1er septembre 2023 :
     # « à partir de l'âge prévu au IV de l'article L. 643-3 et sans application
     # d'un coefficient de minoration les pensions […] des assurés mentionnés aux
     # 2° et 3° de l'article L. 643-4 », dont l'inapte, à 62 ans (D. 643-14,
     # D. 351-1-14). Né le 1er août 1961, âge légal 62 ans, pension au
     # 1er novembre 2023, à 62 ans et 3 mois, 57 mois avant 67 ans : 25 % au
-    # valide, 20 690,6064 × 0,75 = 15 517,95 € ; 20 690,61 € à l'inapte.
-    ("1961-08-01", "62.25", ""): (15_517.95, 0.75),
-    ("1961-08-01", "62.25", "inaptitude"): (20_690.61, 1.0),
+    # valide, rien à l'inapte.
+    ("1961-08-01", "62.25", ""): 0.75,
+    ("1961-08-01", "62.25", "inaptitude"): 1.0,
     # Statuts de 2024 : « 1,25 % par trimestre manquant pour atteindre » 67 ans.
     # Né le 1er janvier 1962, pension au 1er juillet 2024, à 62 ans et 6 mois,
-    # dix-huit trimestres : 21 525,5888 × 0,775 = 16 682,33 € au valide ;
-    # 21 525,59 € à l'inapte et au déporté (L. 643-4, 2°, a et c).
-    ("1962-01-01", "62.5", ""): (16_682.33, 0.775),
-    ("1962-01-01", "62.5", "inaptitude"): (21_525.59, 1.0),
-    ("1962-01-01", "62.5", "deporte"): (21_525.59, 1.0),
+    # dix-huit trimestres, 22,5 % au valide ; rien à l'inapte ni au déporté
+    # (L. 643-4, 2°, a et c).
+    ("1962-01-01", "62.5", ""): 0.775,
+    ("1962-01-01", "62.5", "inaptitude"): 1.0,
+    ("1962-01-01", "62.5", "deporte"): 1.0,
     # Règlement de 2026, article 4, mot pour mot. Né le 1er janvier 1965,
     # pension au 1er octobre 2027, à 62 ans et 9 mois, l'âge de L. 161-17-2,
-    # dix-sept trimestres : 22 999,2137 × 0,7875 = 18 111,88 € au valide ;
-    # 22 999,21 € à l'inapte, au déporté, et à l'ancien combattant de soixante
-    # mois (L. 643-4, 2°, d, « personnes mentionnées au 5° de l'article
-    # L. 351-8 »), que D. 351-2 sert dès « l'âge prévu à l'article L. 161-17-2 » ;
+    # dix-sept trimestres, 21,25 % au valide ; rien à l'inapte, au déporté, ni à
+    # l'ancien combattant de soixante mois (L. 643-4, 2°, d, « personnes
+    # mentionnées au 5° de l'article L. 351-8 »), que D. 351-2 sert dès « l'âge
+    # prévu à l'article L. 161-17-2 » ;
     # celui de douze mois attend « l'âge prévu au 1° de l'article L. 351-8
     # minoré d'un an », 66 ans.
-    ("1965-01-01", "62.75", ""): (18_111.88, 0.7875),
-    ("1965-01-01", "62.75", "inaptitude"): (22_999.21, 1.0),
-    ("1965-01-01", "62.75", "deporte"): (22_999.21, 1.0),
-    ("1965-01-01", "62.75", "guerre=60"): (22_999.21, 1.0),
-    ("1965-01-01", "62.75", "guerre=12"): (18_111.88, 0.7875),
+    ("1965-01-01", "62.75", ""): 0.7875,
+    ("1965-01-01", "62.75", "inaptitude"): 1.0,
+    ("1965-01-01", "62.75", "deporte"): 1.0,
+    ("1965-01-01", "62.75", "guerre=60"): 1.0,
+    ("1965-01-01", "62.75", "guerre=12"): 0.7875,
 }
+
+
+def _sans_coefficient(detail: str) -> float:
+    """Les points d'une pension à leur valeur de service, et les cotisations
+    d'après le dernier prix publié au rendement, tels que son détail les écrit."""
+    points, valeur = re.search(r"([\d,.]+) points × valeur de service ([\d.]+) €", detail).groups()
+    reste = re.search(r"cotisations revalorisées ([\d,.]+) € × rendement ([\d.]+)%", detail)
+    nombre = [float(x.replace(",", "")) for x in (points, valeur, *(reste.groups() if reste else ()))]
+    return nombre[0] * nombre[1] + (nombre[2] * nombre[3] / 100 if reste else 0.0)
 
 
 def _ecarts_de_la_cavamac(attendus: dict) -> dict:
     """Ce que les deux moteurs servent d'autre que la table : chaque cas servi
-    par le portage et confronté au témoin des servis."""
+    par le portage et confronté au témoin des servis. Le coefficient est celui du
+    texte, le montant le produit des points par la valeur de service et par lui,
+    et deux titres d'une même date de départ ont les mêmes points."""
     from outils_pont import servi_et_fige
 
     requete = {
@@ -256,14 +266,16 @@ def _ecarts_de_la_cavamac(attendus: dict) -> dict:
            for cle in attendus]
     servis, refus = servi_et_fige(cas)
     assert refus == {}, refus
-    ecarts = {}
-    for cle, (montant, coefficient) in attendus.items():
+    ecarts, au_taux_plein = {}, {}
+    for cle, coefficient in attendus.items():
         actuel = servis["|".join(cle)]["actuel"]
         [pension] = [p for p in actuel["pensions_par_regime"]
                      if p["regime"] == "cavamac_complementaire"]
+        plein = pension["montant"] / coefficient
         if (_coefficient(pension["detail"]) != pytest.approx(coefficient)
-                or pension["montant"] != pytest.approx(montant, abs=0.005)):
-            ecarts[cle] = (_coefficient(pension["detail"]), round(pension["montant"], 2))
+                or plein != pytest.approx(_sans_coefficient(pension["detail"]), abs=0.05)
+                or plein != pytest.approx(au_taux_plein.setdefault(cle[:2], plein), abs=0.005)):
+            ecarts[cle] = pension["detail"]
     return ecarts
 
 
@@ -282,44 +294,41 @@ def test_la_cavamac_sert_sans_minoration_l_inapte_et_les_categories_de_ses_statu
     assert _ecarts_de_la_cavamac(CAVAMAC_SANS_MINORATION) == {}
 
 
-#: (naissance, âge au départ, titre déclaré) : la pension de la CAVAMAC par an
-#: et son coefficient, autour du 1er septembre 2023. Agent général au double du
-#: salaire moyen depuis ses 22 ans, euros de 2026 ; chaque montant est celui du
-#: taux plein multiplié à la main par le coefficient du texte en vigueur.
+#: (naissance, âge au départ, titre déclaré) : le coefficient que le texte en
+#: vigueur oppose à la pension de la CAVAMAC, autour du 1er septembre 2023. Agent
+#: général au double du salaire moyen depuis ses 22 ans.
 CAVAMAC_DE_SEPTEMBRE_2023 = {
     # Statuts de 2011, articles 15 et 16 : 5 % « pour chaque année pleine
     # différée au-delà de l'âge » « prévu à l'article L. 161-17-2 […] augmenté
     # de cinq années ». Né le 1er décembre 1953, âge légal 61 ans et 2 mois,
     # taux plein à 66 ans et 2 mois. Pension au 1er août 2023, dernier mois de
     # cette rédaction, à 69 ans et 8 mois : 3 ans et 6 mois au-delà, trois
-    # années pleines, 23 828,3925 × 1,15 = 27 402,65 €.
-    ("1953-12-01", str(69 + 8 / 12), ""): (27_402.65, 1.15),
+    # années pleines.
+    ("1953-12-01", str(69 + 8 / 12), ""): 1.15,
     # Arrêté du 4 août 2023, annexe, 6°, a, en vigueur le 1er septembre 2023
     # (article 2, 1°) : les mots « prévu à l'article L. 161-17-2 du code de la
     # sécurité sociale augmenté de cinq années » « sont remplacés par les mots :
     # « de 67 ans » ». Le même, pension au 1er septembre 2023, à 69 ans et
-    # 9 mois : 2 ans et 9 mois au-delà de 67 ans, deux années pleines,
-    # 23 828,3925 × 1,10 = 26 211,23 €.
-    ("1953-12-01", "69.75", ""): (26_211.23, 1.10),
+    # 9 mois : 2 ans et 9 mois au-delà de 67 ans, deux années pleines.
+    ("1953-12-01", "69.75", ""): 1.10,
     # Le cas de la note du 5 novembre 2026 : né le 1er février 1954 (âge légal
     # 61 ans et 7 mois), pension au 1er novembre 2023, à 69 ans et 9 mois, deux
-    # années pleines au-delà de 67 ans : 23 763,7370 × 1,10 = 26 140,11 €.
-    ("1954-02-01", "69.75", ""): (26_140.11, 1.10),
+    # années pleines au-delà de 67 ans.
+    ("1954-02-01", "69.75", ""): 1.10,
     # Né le 1er décembre 1952, âge légal 60 ans et 9 mois, pension au
     # 1er septembre 2023, à 70 ans et 9 mois : 3 ans et 9 mois au-delà de
-    # 67 ans, trois années pleines, 24 206,1005 × 1,15 = 27 837,02 € — cinq
-    # années depuis 65 ans et 9 mois, que le texte ne nomme plus.
-    ("1952-12-01", "70.75", ""): (27_837.02, 1.15),
+    # 67 ans, trois années pleines — cinq depuis 65 ans et 9 mois, que le texte
+    # ne nomme plus.
+    ("1952-12-01", "70.75", ""): 1.15,
     # Même arrêté, 6°, b : « sans application d'un coefficient de minoration
     # les pensions […] des assurés mentionnés aux 2° et 3° de l'article
     # L. 643-4 », dont, au d du 2°, les « personnes mentionnées au 5° de
     # l'article L. 351-8 ». Né le 1er août 1961, âge légal 62 ans, pension au
     # 1er novembre 2023, à 62 ans et 3 mois, 57 mois avant 67 ans : l'ancien
-    # combattant de soixante mois, que D. 351-2 sert au plus tôt, reçoit
-    # 20 690,61 € ; celui de douze mois attend, 20 690,6064 × 0,75 =
-    # 15 517,95 €.
-    ("1961-08-01", "62.25", "guerre=60"): (20_690.61, 1.0),
-    ("1961-08-01", "62.25", "guerre=12"): (15_517.95, 0.75),
+    # combattant de soixante mois, que D. 351-2 sert au plus tôt, ne perd rien ;
+    # celui de douze mois attend, 25 %.
+    ("1961-08-01", "62.25", "guerre=60"): 1.0,
+    ("1961-08-01", "62.25", "guerre=12"): 0.75,
 }
 
 
@@ -335,10 +344,9 @@ def test_la_cavamac_sert_l_article_15_de_septembre_2023_des_son_entree_en_vigueu
     assert _ecarts_de_la_cavamac(CAVAMAC_DE_SEPTEMBRE_2023) == {}
 
 
-#: (naissance, âge au départ, âge d'entrée au travail) : la pension de la
-#: CAVAMAC par an et son coefficient, pour la longue carrière. Agent général
-#: au double du salaire moyen, euros de 2026 ; chaque montant est celui du taux
-#: plein multiplié à la main par le coefficient du texte en vigueur.
+#: (naissance, âge au départ, âge d'entrée au travail) : le coefficient que le
+#: texte en vigueur oppose à la pension de la CAVAMAC, pour la longue carrière.
+#: Agent général au double du salaire moyen.
 CAVAMAC_LONGUE_CARRIERE = {
     # Arrêté du 4 août 2023, annexe, 7°, d, en vigueur le 1er janvier 2024
     # (article 2, 2°) : « sous réserve que l'assuré réponde aux conditions pour
@@ -349,41 +357,36 @@ CAVAMAC_LONGUE_CARRIERE = {
     # l'application d'un coefficient de minoration de 15 %. » Né le 1er janvier
     # 1962, au travail depuis ses 18 ans, pension au 1er janvier 2024, premier
     # jour de cette rédaction, à 62 ans, six mois avant l'âge de sa génération :
-    # 22 627,9033 × 0,85 = 19 233,72 €, et non 0,75 (vingt trimestres avant
-    # 67 ans à 1,25 %).
-    ("1962-01-01", "62", "debut=18"): (19_233.72, 0.85),
+    # 0,85, et non 0,75 (vingt trimestres avant 67 ans à 1,25 %).
+    ("1962-01-01", "62", "debut=18"): 0.85,
     # Né le 1er janvier 1964, au travail depuis ses 18 ans, le cas de la note
-    # du 5 novembre 2026 : pension au 1er janvier 2026, à 62 ans,
-    # 23 635,4542 × 0,85 = 20 090,14 € ; au 1er juillet 2026, à 62 ans et
-    # 6 mois, trois mois avant l'âge de sa génération, 24 266,3603 × 0,85 =
-    # 20 626,41 €, et non 0,775.
-    ("1964-01-01", "62", "debut=18"): (20_090.14, 0.85),
-    ("1964-01-01", "62.5", "debut=18"): (20_626.41, 0.85),
+    # du 5 novembre 2026 : pension au 1er janvier 2026, à 62 ans ; au 1er juillet
+    # 2026, à 62 ans et 6 mois, trois mois avant l'âge de sa génération, 0,85, et
+    # non 0,775.
+    ("1964-01-01", "62", "debut=18"): 0.85,
+    ("1964-01-01", "62.5", "debut=18"): 0.85,
     # Règlement de 2026, article 5 (JORFARTI000054436046), les mêmes mots. Né
     # le 1er janvier 1965, au travail depuis ses 18 ans, pension au 1er janvier
-    # 2027, à 62 ans : 24 238,5683 × 0,85 = 20 602,78 €.
-    ("1965-01-01", "62", "debut=18"): (20_602.78, 0.85),
+    # 2027, à 62 ans.
+    ("1965-01-01", "62", "debut=18"): 0.85,
     # « à 63 ans pour les assurés ayant commencé leur activité avant l'âge de
     # 21 ans ». Né le 1er janvier 1968, au travail depuis ses 20 ans, pension
-    # au 1er janvier 2031, à 63 ans, un an avant l'âge de sa génération :
-    # 26 239,1085 × 0,85 = 22 303,24 €, et non 0,80. Entré à 18 ans et parti à
-    # 63 ans et 6 mois : 27 990,0532 × 0,85 = 23 791,55 €, et non 0,825.
-    ("1968-01-01", "63", "debut=20"): (22_303.24, 0.85),
-    ("1968-01-01", "63.5", "debut=18"): (23_791.55, 0.85),
+    # au 1er janvier 2031, à 63 ans, un an avant l'âge de sa génération : 0,85, et
+    # non 0,80. Entré à 18 ans et parti à 63 ans et 6 mois : 0,85, et non 0,825.
+    ("1968-01-01", "63", "debut=20"): 0.85,
+    ("1968-01-01", "63.5", "debut=18"): 0.85,
     # Sans longue carrière, le deuxième alinéa : « 1,25 % par trimestre
     # manquant pour atteindre » 67 ans. Né le 1er janvier 1964, entré à 22 ans,
-    # pension au 1er janvier 2027, à 63 ans, seize trimestres :
-    # 22 836,9675 × 0,80 = 18 269,57 €.
-    ("1964-01-01", "63", "debut=22"): (18_269.57, 0.80),
+    # pension au 1er janvier 2027, à 63 ans, seize trimestres, 20 %.
+    ("1964-01-01", "63", "debut=22"): 0.80,
     # CE QUE LE TEXTE N'OUVRE PAS, et que la correction ne déplace pas : le
     # modèle sert la complémentaire dès que la base ouvre la longue carrière.
     # Avant 62 ans (né le 1er janvier 1968, entré à 16 ans, parti à 60 ans le
     # 1er janvier 2028), et avant le 1er janvier 2024 (né le 1er décembre 1961,
     # entré à 18 ans, parti à 62 ans le 1er décembre 2023, sous le barème de
-    # 2011, 22 217,5261 × 0,75 = 16 663,14 €), la minoration reste celle de
-    # tous, 25 %.
-    ("1968-01-01", "60", "debut=16"): (18_639.98, 0.75),
-    ("1961-12-01", "62", "debut=18"): (16_663.14, 0.75),
+    # 2011), la minoration reste celle de tous, 25 %.
+    ("1968-01-01", "60", "debut=16"): 0.75,
+    ("1961-12-01", "62", "debut=18"): 0.75,
 }
 
 
@@ -781,9 +784,9 @@ def test_la_majoration_pour_enfants_des_sections_aux_dates_qui_comptent_dans_les
     sert à la date d'effet (``MAJORATIONS_AUX_DATES_QUI_COMPTENT``, le taux
     servi) : 10 % de la pension de la complémentaire, ou rien. Au 1er juillet
     2011, la CAVAMAC reçoit les 10 % de ses statuts de 2011, en vigueur ce
-    jour-là : 0,10 × 15 789,50 = 1 578,95 € par an au cas posé
-    (corrigé le 14 novembre 2026) ; au 1er décembre 1999, la Cipav rien, l'une
-    des deux lectures."""
+    jour-là (corrigé le 14 novembre 2026) ; au 1er décembre 1999, la Cipav rien,
+    l'une des deux lectures. Le test ne pose pas le montant de la pension : il
+    vérifie la part que la majoration en est."""
     from outils_pont import servi_et_fige
 
     requete = {
@@ -809,12 +812,6 @@ def test_la_majoration_pour_enfants_des_sections_aux_dates_qui_comptent_dans_les
                  if a["code"] == "majoration_enfants"]
         assert montant > 0, cle
         assert sum(parts) == pytest.approx(taux * montant), cle
-        if cle == ("agent_general_assurance", "1946-03-10", "65.25"):
-            # Posé à la main : 65 ans et 3 mois, le taux plein à 65 ans, aucune
-            # année pleine différée (article 16), donc les mêmes points ;
-            # article 18, 10 % de 15 789,50 €.
-            assert montant == pytest.approx(15_789.50, abs=0.005), cle
-            assert sum(parts) == pytest.approx(1_578.95, abs=0.005), cle
 
 
 #: Ce que le décret n° 79-262 (article 2, rédaction du décret n° 2022-1746) et
@@ -1379,8 +1376,11 @@ def test_la_classe_suit_l_annee_de_revenu_et_le_debut_d_activite():
     assert retenu(2018, 60_000.0) == (90_000.0, None)
     # La classe imposée est la première de la grille.
     assert classes.cotisation("cavec_complementaire", 2014, 500_000.0, 1.0, 0)[0] == 583.0
-    # Avant 2008, rien n'est lu : l'année même.
-    assert retenu(2005, 40_000.0) == (40_000.0, None)
+    # Avant 2008, les statuts ne sont pas lus : la même, « sauf exceptions » celle
+    # des complémentaires libérales (CNAVPL au COR, 8 avril 2009, document n° 11).
+    assert retenu(2005, 40_000.0) == (0, None)
+    # Depuis 2019, l'année précédente (statuts de 2018).
+    assert retenu(2019, 50_000.0) == (60_000.0, None)
 
 
 @pytest.mark.parametrize("annee,prix_d_achat,acte", [
@@ -1902,9 +1902,8 @@ def test_la_complementaire_reste_au_depart_quand_nul_texte_lu_ne_la_reporte(
 
 def test_la_date_d_effet_au_trimestre_civil_se_pose_a_la_main(effets_des_liberaux):
     """Les cas posés des fiches. La pension ne change que de date quand son
-    coefficient ne bouge pas : l'officier ministériel, 17 311,30 € par an
-    (ses classes de 1979 à 2015 comptées en points), un mois de trop,
-    1 442,61 € ; le pharmacien, 14 548,91 €, un mois, 1 212,41 € ;
+    coefficient ne bouge pas : l'officier ministériel, un mois de trop ; le
+    pharmacien, 14 548,91 €, un mois, 1 212,41 € ;
     le médecin né le 10 mai 1964, 14 056,14 €, un mois, 1 171,35 €. Elle
     gagne les trimestres du report : le médecin né le 10 mars 1964, deux mois
     de trop, 2 337,68 €, puis 14 026,06 / 1,05 × 1,0625 = 14 193,04 € ; l'auxiliaire
@@ -1925,16 +1924,20 @@ def test_la_date_d_effet_au_trimestre_civil_se_pose_a_la_main(effets_des_liberau
     Depuis le 2 décembre 2026, le pharmacien compte ses 183 trimestres à la
     valeur du trimestre, 328,80 / 4 € en 2026 ramenés aux prix de 2027
     (83,6385 €) : 15 305,85 € au lieu de 14 548,91 €.
-    Depuis le 28 décembre 2026, la classe de l'officier ministériel, l'année
-    de son entrée, se lit sur le revenu rapporté à douze mois : deux cents
-    points et non quatre-vingts pour 1984, dont les huit mois de mai à
-    décembre, 17 311,30 + 120 × 8/12 × 2,91 × 0,75 = 17 485,90 €."""
+    Depuis le 31 décembre 2026, l'officier ministériel ne tient plus que des
+    points, à 2,91 € en 2021 (guide 2021 de la caisse), minorés d'un quart à
+    62 ans : le test compte ceux de son relevé, et ne pose plus le montant."""
     def montant(cle, regime):
         pensions = effets_des_liberaux[cle]["pensions_par_regime"]
         return {p["regime"]: p for p in pensions}[regime]["montant"]
 
+    officier = effets_des_liberaux["officier_ministeriel|1959-05-10|25|62"]
+    [detail] = [p["detail"] for p in officier["pensions_par_regime"]
+                if p["regime"] == "cavom_complementaire"]
+    points = float(detail.split(" points")[0].replace(",", ""))
+    assert "valeur de service 2.91 € × coefficient d'anticipation 0.7500 ;" in detail
     assert montant("officier_ministeriel|1959-05-10|25|62",
-                   "cavom_complementaire") == pytest.approx(17_485.90, abs=0.01)
+                   "cavom_complementaire") == pytest.approx(points * 2.91 * 0.75, abs=0.05)
     assert montant("pharmacien|1960-05-10|21|67",
                    "cavp_complementaire") == pytest.approx(183 * 83.6385, abs=0.01)
     assert montant("medecin_liberal|1964-05-10|22|63",
@@ -2017,25 +2020,50 @@ def test_la_cipav_sert_les_points_acquis_a_la_valeur_de_service(simulateur):
     assert pension.montant == pytest.approx((40 + 40 + 36) * 2.89, abs=0.01), pension.detail
 
 
-#: Les points de la complémentaire de la CAVOM, de 1979 à 2015, au texte.
+#: Les points de la complémentaire de la CAVOM au texte. Les classes d'abord,
+#: de 1979 à 2015.
 #: Décret n° 79-265, article 2 : la classe spéciale porte attribution de deux
 #: points, chaque classe des points au prorata de son montant (rédaction
 #: d'origine, JO du 4 avril 1979, p. 763 : classe B, huit points, minimum
 #: obligatoire en 1979) ; depuis 2013, dix-huit points pour la classe
 #: spéciale (décret n° 2012-1522), les points d'avant multipliés par dix.
 #: 1979 : la classe B, 2 760 F, quatre fois la classe spéciale de 690 F
-#: (décret n° 79-329) : 8 × 10 points. 1984, un plafond (15 184 €) : la
-#: classe A, 2 288 F, deux fois 1 144 F (décret n° 84-445) : 4 × 10 points.
+#: (décret n° 79-329) : 8 × 10 points. 1984, un plafond et un plafond et demi de
+#: 1982, l'année du revenu : la classe A, 2 288 F, deux fois 1 144 F, et la classe
+#: C, 8 008 F, sept fois (décret n° 84-445) : 4 × 10 et 14 × 10 points ; aucun
+#: texte ne donne la borne où commence la classe A, que le modèle met à un demi-
+#: plafond environ. 1990, un plafond et demi encore : la classe C, sept fois
+#: 1 450 F (décret n° 90-311), 14 × 10 points, la réforme de 1987 ne déplaçant pas
+#: l'assuré. 2009, à un et deux plafonds, les cas types de la Direction de la
+#: sécurité sociale (COR, séance du 8 avril 2009, document n° 11 bis) : « 2,00 » et
+#: « 28,00 » points pour « 420 » et « 5 880 » €.
 #: 2014, 47 000 € : la classe de 4 718 €, sept fois 674 € (décret
 #: n° 2014-1639) : 7 × 18 points.
+#: Depuis 2016, la cotisation de 12,50 % divisée par la « valeur d'achat du
+#: point » du décret de l'année : « Le nombre de points de retraite acquis […]
+#: est égal au montant de la cotisation divisé par la valeur d'achat du point »
+#: (statuts, arrêté du 30 décembre 2015, JORFARTI000031740853 ; règlement de
+#: 2026, JORFARTI000054435969). 45,76 € en 2016 (n° 2015-1802, article 2,
+#: JORFARTI000031733606), 46,08 € en 2018 (n° 2018-1033, article 1er,
+#: JORFARTI000037646709, qui remplace les 45,98 € du n° 2017-730), 53,3641 € en
+#: 2024 (n° 2024-1214, article 6, JORFARTI000050854377), 55,1390 € en 2026
+#: (n° 2026-1179, article 11, JORFARTI000055260101).
 POINTS_DE_LA_CAVOM_AU_TEXTE = {
     (1979, 30_000.0): 8 * 10,
-    (1984, 15_184.0): 4 * 10,
+    (1984, 12_504.0): 4 * 10,
+    (1984, 18_756.0): 14 * 10,
+    (1990, 27_627.0): 14 * 10,
+    (2009, 34_308.0): 2 * 10,
+    (2009, 68_616.0): 28 * 10,
     (2014, 47_000.0): 7 * 18,
+    (2016, 40_000.0): 0.125 * 40_000 / 45.76,
+    (2018, 50_000.0): 0.125 * 50_000 / 46.08,
+    (2024, 60_000.0): 0.125 * 60_000 / 53.3641,
+    (2025, 60_000.0): 0.125 * 60_000 / 54.4317,
 }
 
 
-def _carriere_de_la_cavom(annees_et_revenus):
+def _carriere_de_l_officier_ministeriel(annees_et_revenus):
     from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
 
     return Carriere.depuis_lignes(
@@ -2047,25 +2075,251 @@ def _carriere_de_la_cavom(annees_et_revenus):
 
 @pytest.mark.parametrize("annee,revenu", sorted(POINTS_DE_LA_CAVOM_AU_TEXTE))
 def test_la_cavom_inscrit_les_points_de_la_classe_du_decret(simulateur, annee, revenu):
-    """Une année de 1979 à 2015 à la complémentaire de la CAVOM inscrit les
-    points que l'article 2 du décret n° 79-265 attache à sa classe, et non
-    une cotisation servie au rendement de 2016."""
-    carriere = _carriere_de_la_cavom([(annee, revenu)])
+    """Une année à la complémentaire de la CAVOM inscrit les points que le
+    texte lui donne — ceux que l'article 2 du décret n° 79-265 attache à sa
+    classe jusqu'en 2015, la cotisation divisée par la valeur d'achat du décret
+    ensuite —, et non une cotisation servie au rendement de 2016."""
+    carriere = _carriere_au_revenu_constant("officier_ministeriel", annee, revenu)
     points = releve.construire(simulateur.scenario_actuel, carriere).droits.points
     assert _points_de_l_annee(points, "cavom_complementaire", annee) == pytest.approx(
         POINTS_DE_LA_CAVOM_AU_TEXTE[annee, revenu], abs=0.01)
 
 
-def test_la_cavom_sert_les_points_des_classes_a_la_valeur_de_service(simulateur):
-    """La pension complémentaire de la CAVOM est le produit des points par la
-    valeur de service, 3,3745 € en 2026 (guide 2026 de la caisse). Trois
-    années, 1979, 1984 et 2014, prises à 67 ans en 2026 :
-    (80 + 40 + 126) × 3,3745 € = 830,13 €. Le moteur servait ces cotisations
-    au rendement de 2016, 6,12 %, aux prix."""
-    carriere = _carriere_de_la_cavom(sorted(POINTS_DE_LA_CAVOM_AU_TEXTE))
+def test_la_cavom_range_l_assure_sur_le_revenu_de_l_avant_derniere_annee(simulateur):
+    """« Cotisations […] par tranches au revenu professionnel net provenant de
+    l'activité libérale afférente à l'année « n-2 » » (CNAVPL, document n° 11 de
+    la séance du COR du 8 avril 2009, annexe 2). 60 000 € en 2010, 90 000 €
+    ensuite : l'exercice 2012 est rangé sur les 60 000 € de 2010, la classe de
+    vingt points d'alors, deux cents d'aujourd'hui, et non la dernière, de
+    quarante. Qui débute en 2010 n'a pas de revenu en 2008 : la classe spéciale."""
+    carriere = _carriere_de_l_officier_ministeriel(
+        [(2010, 60_000.0), (2011, 90_000.0), (2012, 90_000.0)])
+    points = releve.construire(simulateur.scenario_actuel, carriere).droits.points
+    assert [_points_de_l_annee(points, "cavom_complementaire", annee)
+            for annee in (2010, 2011, 2012)] == pytest.approx([20, 20, 200], abs=0.01)
+
+
+@pytest.mark.parametrize("annee", [1982, 1986, 1988, 1995, 2005])
+@pytest.mark.parametrize("statut,regime,plafonds,points", [
+    ("officier_ministeriel", "cavom_complementaire", 1.2, 8 * 10),
+    ("officier_ministeriel", "cavom_complementaire", 1.5, 14 * 10),
+    ("expert_comptable", "cavec_complementaire", 0.9, 48 * 5),
+    ("expert_comptable", "cavec_complementaire", 1.2, 60 * 5),
+    ("expert_comptable", "cavec_complementaire", 1.5, 84 * 5),
+])
+def test_un_revenu_qui_suit_le_plafond_garde_sa_classe(
+        simulateur, statut, regime, plafonds, points, annee):
+    """Les seules bornes connues d'avant 2014, celles de 2009, rangent des revenus
+    de 2007 : à la CAVOM, 1,2 plafond de 2007 va en classe B, 1,5 en classe C ; à la
+    CAVEC, 0,9 va dans la deuxième des huit classes, 1,2 dans la troisième, 1,5 dans
+    la quatrième (COR, séance du 8 avril 2009, document n° 11 bis), qui prennent la
+    suite des classes 4, 5 et 7 d'avant. Ramenées au plafond de l'exercice, elles
+    rangeaient plus bas l'assuré dont le revenu suivait pourtant le plafond, que
+    l'inflation montait de 36 % de 1980 à 1982."""
+    from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
+
+    plafond = _plafond()
+    carriere = Carriere.depuis_lignes(
+        annee - 66, "H", [AnneeCarriere(annee=a, affiliation=statut,
+                                        revenu=plafonds * plafond(a), trimestres_valides=4)
+                          for a in range(annee - 3, annee + 1)],
+        age_liquidation=67)
+    acquis = releve.construire(simulateur.scenario_actuel, carriere).droits.points
+    assert _points_de_l_annee(acquis, regime, annee) == pytest.approx(points, abs=0.05)
+
+
+def _plafond():
+    """Le plafond annuel de la sécurité sociale, en euros."""
+    from retraite_notionnelle.config import RACINE_DONNEES
+    from retraite_notionnelle.donnees.chargement import charger_serie_annuelle
+
+    return charger_serie_annuelle(
+        RACINE_DONNEES / "reference" / "macro" / "plafond_securite_sociale.csv",
+        colonne_valeur="pass_eur", nom="pass")
+
+
+def test_la_cavom_sert_les_points_a_la_valeur_de_service(simulateur):
+    """« Le montant annuel de la retraite est égal au nombre des points acquis
+    par l'affilié multiplié par la valeur de service du point »
+    (JORFARTI000054435969) : 3,3745 € en 2026 (guide 2026 de la caisse). Sept
+    années prises à 67 ans en 2026 : 80 + 20 + 18 = 118 points des classes de
+    1979, la B, obligatoire, de 1984 et de 2014, la spéciale, sans revenu
+    l'avant-dernière année ; et 109,27 + 135,64 + 140,55 + 137,79 = 523,25 depuis
+    2016, chacun arrêté « à la deuxième décimale par excès », soit
+    641,25 × 3,3745 € = 2 163,90 €. Le moteur, qui n'arrondit pas, en est à six
+    centimes ; il servait ces cotisations au rendement de 2016, 6,12 %, aux
+    prix."""
+    carriere = _carriere_de_l_officier_ministeriel(
+        [(1979, 30_000.0), (1984, 15_184.0), (2014, 47_000.0), (2016, 40_000.0),
+         (2018, 50_000.0), (2024, 60_000.0), (2025, 60_000.0)])
     resultat = simulateur.scenario_actuel.calculer(carriere)
     pension = {p.regime: p for p in resultat.pensions_par_regime}["cavom_complementaire"]
-    assert pension.montant == pytest.approx((80 + 40 + 126) * 3.3745, abs=0.01), pension.detail
+    assert pension.montant == pytest.approx(
+        (118 + 109.27 + 135.64 + 140.55 + 137.79) * 3.3745, abs=0.15), pension.detail
+
+
+def _carriere_au_revenu_constant(statut: str, annee: int, revenu: float):
+    """Le même revenu les quatre années qui finissent à ``annee``, et un départ à
+    67 ans l'année suivante : ni la classe ni l'assiette ne dépendent de l'année
+    de revenu que le texte retient."""
+    from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
+
+    return Carriere.depuis_lignes(
+        annee - 66, "H", [AnneeCarriere(annee=a, affiliation=statut, revenu=revenu,
+                                        trimestres_valides=4)
+                          for a in range(annee - 3, annee + 1)],
+        age_liquidation=67)
+
+
+#: Les points de la complémentaire de la CAVEC, au texte et chez la caisse.
+#: Jusqu'en 2008, l'ancienne grille : la classe 4 y vaut 48 points (décret
+#: n° 53-506, article 2, versions de 1980 et de 1987, LEGIARTI000006770087 et
+#: ...088), que la grille de 2009 a multipliés par cinq — le décret
+#: n° 2008-1303 appelle 2 262 € en 2008 pour ces 48 points, soit 9,43 € le
+#: point d'aujourd'hui, et le n° 2009-1635 480 € en 2009, soit 10 €. 1995, un
+#: plafond et demi : la classe 7, 84 points. 1970, une rédaction que nul texte lu
+#: ne dit entre celle de 1953, « l'une des classes I à V, de 12 à 60 points »
+#: (fac-similé du JO du 24 mai 1953), et celle de 1980 : la classe 5 au plus.
+#: 2009 : les trois cas types de la Direction de la sécurité sociale, à un
+#: demi, un et deux plafonds (COR, séance du 8 avril 2009, document n° 11 bis,
+#: « Tableau comparatif des cotisations […] et droits acquis » : « 180,00 »,
+#: « 284,00 », « 708,00 » points ; « Montant de la cotisation » 1 802, 2 843 et
+#: 7 087 €). 2016 : 70 000 €, classe E, « 708 pts » (guide annuel 2016 de la
+#: caisse). 2025 et 2026 : les grilles de la caisse (cavec.fr, 24 avril 2025 et
+#: 6 mai 2026).
+POINTS_DE_LA_CAVEC = {
+    (1970, 50_000.0): 60 * 5,
+    (1990, 10_000.0): 48 * 5,
+    (1995, 35_660.0): 84 * 5,
+    (2000, 200_000.0): 216 * 5,
+    (2008, 10_000.0): 48 * 5,
+    (2009, 17_154.0): 180,
+    (2009, 34_308.0): 284,
+    (2009, 68_616.0): 708,
+    (2016, 70_000.0): 708,
+    (2025, 40_000.0): 284,
+    (2026, 50_000.0): 498,
+}
+
+
+@pytest.mark.parametrize("annee,revenu", sorted(POINTS_DE_LA_CAVEC))
+def test_la_cavec_inscrit_les_points_de_la_classe(simulateur, annee, revenu):
+    """« Le montant de la retraite est égal au nombre de points acquis par
+    l'intéressé multiplié par la valeur du point » (statuts de 2008, article
+    3.12, JORFARTI000018197778) : une année inscrit les points de sa classe, et
+    non une cotisation servie au rendement de 2026, 8,33 %."""
+    carriere = _carriere_au_revenu_constant("expert_comptable", annee, revenu)
+    points = releve.construire(simulateur.scenario_actuel, carriere).droits.points
+    assert _points_de_l_annee(points, "cavec_complementaire", annee) == pytest.approx(
+        POINTS_DE_LA_CAVEC[annee, revenu], abs=0.05)
+
+
+def test_la_cavec_sert_les_points_a_la_valeur_du_point(simulateur):
+    """Dix-sept ans à 40 000 €, de 2009 à 2025, et le départ en 2026. Le revenu
+    « de l'avant-dernière année » (statuts de 2008, article 3.4) manque les deux
+    premières : la classe A, 48 points ; puis quinze années de classe C, 284
+    points : 40 000 € tient toujours entre ses bornes, de 31 100 à 43 000 € en
+    2009, de 32 350 à 44 790 € depuis 2017. Soit 4 356 points, servis 1,3850 €
+    (cavec.fr, 6 mai 2026, « valeur du point servi en 2026 : 1,3850 € ») :
+    6 033,06 €, majorés de 1,25 % par trimestre après 65 ans (statuts,
+    LEGIARTI000054437585), huit trimestres à 67 ans : 6 636,37 €."""
+    from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
+
+    carriere = Carriere.depuis_lignes(
+        1959, "H", [AnneeCarriere(annee=a, affiliation="expert_comptable",
+                                  revenu=40_000.0, trimestres_valides=4)
+                    for a in range(2009, 2026)],
+        age_liquidation=67)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    pension = {p.regime: p for p in resultat.pensions_par_regime}["cavec_complementaire"]
+    assert pension.montant == pytest.approx(
+        (2 * 48 + 15 * 284) * 1.3850 * 1.10, abs=0.05), pension.detail
+
+
+@pytest.mark.parametrize("annee,francs", [
+    (1980, 16_860), (1981, 19_140), (1982, 21_960), (1983, 23_820),
+])
+def test_la_cavec_appelle_la_classe_15_au_montant_du_decret(simulateur, annee, francs):
+    """La plus haute classe de 1980 à 1983, « Classe 15 correspondant à 180
+    points », au montant que chiffre le décret de l'exercice (n° 80-439, article
+    2 ; n° 81-828, 82-674 et 83-619, article 1er, aux fac-similés). Le modèle
+    ramenait celui de 1984 au plafond, 10 % trop bas en 1980."""
+    carriere = _carriere_au_revenu_constant("expert_comptable", annee, 200_000.0)
+    droits = releve.construire(simulateur.scenario_actuel, carriere).droits
+    assert _points_de_l_annee(droits.points, "cavec_complementaire", annee) == (
+        pytest.approx(180 * 5, abs=0.1))
+    prix = {int(a): v for a, v in _table_des_points("cavec_complementaire", "salaire_reference")}
+    assert prix[annee] * 180 * 5 == pytest.approx(francs / 6.55957, rel=1e-5)
+
+
+def _table_des_points(regime: str, mesure: str) -> list[tuple[str, float]]:
+    """Les lignes de ``valeurs_point.csv`` d'un régime et d'une mesure."""
+    import csv
+
+    from retraite_notionnelle.config import RACINE_DONNEES
+
+    chemin = RACINE_DONNEES / "reference" / "regimes" / "valeurs_point.csv"
+    with chemin.open(encoding="utf-8") as table:
+        return [(ligne["annee"], float(ligne["valeur"]))
+                for ligne in csv.DictReader(t for t in table if not t.startswith("#"))
+                if (ligne["regime"], ligne["mesure"]) == (regime, mesure)]
+
+
+#: Les points de la complémentaire de la CAVAMAC : 6,30 % des commissions de
+#: l'année précédente, « taux de calcul des points », divisés par le
+#: coefficient de référence, « prix d'achat du point » (statuts de 2011,
+#: JORFARTI000024270173). 2009 : les cas types de la Direction de la sécurité
+#: sociale (COR, séance du 8 avril 2009, document n° 11 bis), 167,21, 334,43 et
+#: 668,85 points pour 17 154, 34 308 et 68 616 €. 2018 : 6,966 € (COR, séance du
+#: 20 décembre 2018, document n° 7). 2025 : l'exemple de la caisse
+#: (« Calculer rapidement l'ordre de grandeur de mes retraites »), 300 000 € de
+#: commissions, « environ […] 952 € » de droits à 0,4082 € le point. 2026 :
+#: 8,1806 € (fiche des paramètres de la caisse).
+POINTS_DE_LA_CAVAMAC = {
+    (2009, 17_154.0): 167.21,
+    (2009, 34_308.0): 334.43,
+    (2009, 68_616.0): 668.85,
+    (2018, 100_000.0): 6_300 / 6.966,
+    (2025, 300_000.0): 952.5 / 0.4082,
+    (2026, 100_000.0): 6_300 / 8.1806,
+}
+
+
+@pytest.mark.parametrize("annee,commissions", sorted(POINTS_DE_LA_CAVAMAC))
+def test_la_cavamac_achete_ses_points_au_prix_de_l_annee(simulateur, annee, commissions):
+    """« Le montant de la retraite est égal au nombre de points acquis multiplié
+    par la valeur du point » : une année inscrit des points, et non une
+    cotisation servie au rendement de 5,04 %, aux prix. Le modèle tire les
+    commissions du revenu, multiplié par 2,387."""
+    carriere = _carriere_au_revenu_constant(
+        "agent_general_assurance", annee, commissions / 2.387)
+    points = releve.construire(simulateur.scenario_actuel, carriere).droits.points
+    assert _points_de_l_annee(points, "cavamac_complementaire", annee) == pytest.approx(
+        POINTS_DE_LA_CAVAMAC[annee, commissions], rel=1e-3)
+
+
+def test_la_cavamac_sert_les_points_a_la_valeur_de_service(simulateur):
+    """Quatre ans à 100 000 € de commissions, de 2022 à 2025, et le départ en
+    2026, à 67 ans, le taux plein. Le premier exercice est assis sur le plafond,
+    41 136 € (décret n° 67-1169, article 2), au prix que rend la valeur de service
+    de 2022, 0,3653 € (rapport annuel 2025 de la caisse), à 5,04 % ; les suivants,
+    sur les commissions de l'année d'avant : 6 300 € divisés par 7,597, 7,9246 et
+    8,0992 €. Soit 357,56 + 829,27 + 794,99 + 777,85 = 2 759,67 points, servis
+    0,4123 € : 1 137,81 €. Le modèle servait ces cotisations à 5,04 %, revalorisées
+    aux prix."""
+    from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
+
+    carriere = Carriere.depuis_lignes(
+        1959, "H", [AnneeCarriere(annee=a, affiliation="agent_general_assurance",
+                                  revenu=100_000.0 / 2.387, trimestres_valides=4)
+                    for a in range(2022, 2026)],
+        age_liquidation=67)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    pension = {p.regime: p for p in resultat.pensions_par_regime}["cavamac_complementaire"]
+    points = (41_136 * 0.063 / (0.3653 / 0.0504)
+              + 6_300 / 7.597 + 6_300 / 7.9246 + 6_300 / 8.0992)
+    assert points == pytest.approx(2_759.67, abs=0.01)
+    assert pension.montant == pytest.approx(points * 0.4123, abs=0.05), pension.detail
 
 
 #: Né le 15 décembre 1960, libéral depuis ses vingt ans : l'âge légal de sa

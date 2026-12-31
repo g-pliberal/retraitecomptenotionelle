@@ -4092,22 +4092,20 @@ def source_valeurs_point_cipav_estimees() -> dict[tuple, float]:
             for cle, valeur in sorted(charge["estimees"].items())}
 
 
-def source_valeurs_point_cavom_saisies() -> dict[tuple, float]:
-    """Prix et valeur du point de la complémentaire de la CAVOM, saisis depuis
-    les textes et les guides de la caisse : le prix de 1979 à 2015 est la
-    classe spéciale du décret de l'exercice divisée par ses points (décret
-    n° 79-265, article 2) ; la valeur de service, en 2021, 2023 et 2026."""
-    charge = _lire_json("cavom_points.json", "scripts/fetch/cavom_points.py")
-    return {tuple(cle.split("|")): valeur
-            for cle, valeur in sorted(charge["saisies"].items())}
+def source_valeurs_point_cavom(niveau: str) -> Callable[[], dict[tuple, float]]:
+    """Prix et valeur du point de la complémentaire de la CAVOM. ``textes`` :
+    la valeur d'achat que porte depuis 2016 le décret des cotisations de
+    l'exercice. ``saisies`` : de 1979 à 2015, la classe spéciale du décret
+    divisée par ses points (décret n° 79-265, article 2), et la valeur de
+    service que publient la caisse, la CNAVPL ou le COR. ``estimees`` : la
+    valeur de service des autres années depuis 2000."""
 
+    def source() -> dict[tuple, float]:
+        charge = _lire_json("cavom_points.json", "scripts/fetch/cavom_points.py")
+        return {tuple(cle.split("|")): valeur
+                for cle, valeur in sorted(charge[niveau].items())}
 
-def source_valeurs_point_cavom_estimees() -> dict[tuple, float]:
-    """La valeur de service de 2012 à 2016, que seul un mémoire d'actuariat
-    donne (rendement × valeur d'achat)."""
-    charge = _lire_json("cavom_points.json", "scripts/fetch/cavom_points.py")
-    return {tuple(cle.split("|")): valeur
-            for cle, valeur in sorted(charge["estimees"].items())}
+    return source
 
 
 def source_valeurs_point_cavp_saisies() -> dict[tuple, float]:
@@ -4175,6 +4173,31 @@ def source_valeurs_point_carpimko(niveau: str) -> Callable[[], dict[tuple, float
     prix, interpolé ou lu sur un graphique (``estimee``)."""
     def source() -> dict[tuple, float]:
         charge = _lire_json("carpimko_points.json", "scripts/fetch/carpimko_points.py")
+        return {tuple(cle.split("|")): valeur
+                for cle, valeur in sorted(charge[niveau].items())}
+    return source
+
+
+def source_valeurs_point_cavec(niveau: str) -> Callable[[], dict[tuple, float]]:
+    """Prix d'achat et valeur de service du point de la complémentaire de la
+    CAVEC, à un niveau de fiabilité : la première classe du décret de l'exercice
+    divisée par ses points, et la valeur que publient la caisse, la CNAVPL ou le
+    COR (``saisies``) ; la classe ramenée au plafond, la valeur lue sur un
+    graphique, chez un tiers ou interpolée (``estimees``)."""
+    def source() -> dict[tuple, float]:
+        charge = _lire_json("cavec_points.json", "scripts/fetch/cavec_points.py")
+        return {tuple(cle.split("|")): valeur
+                for cle, valeur in sorted(charge[niveau].items())}
+    return source
+
+
+def source_valeurs_point_cavamac(niveau: str) -> Callable[[], dict[tuple, float]]:
+    """Prix d'achat et valeur de service du point de la complémentaire de la
+    CAVAMAC, à un niveau de fiabilité : ce que publient la caisse, la CNAVPL ou
+    le COR (``saisies``) ; ce qui se tire d'un graphique, du rendement de 5,04 %
+    ou des prix (``estimees``)."""
+    def source() -> dict[tuple, float]:
+        charge = _lire_json("cavamac_points.json", "scripts/fetch/cavamac_points.py")
         return {tuple(cle.split("|")): valeur
                 for cle, valeur in sorted(charge[niveau].items())}
     return source
@@ -10987,31 +11010,30 @@ CERTIFICATIONS = (
         tolerance=5e-7,
         niveau="estimee",
     ),
-    Certification(
-        nom="valeurs_point_cavom_saisies",
+    *(Certification(
+        nom=f"valeurs_point_cavom_{niveau}",
         chemin=REFERENCE / "regimes" / "valeurs_point.csv",
         cles=("regime", "annee", "mesure"),
         colonne="valeur",
-        source=source_valeurs_point_cavom_saisies,
-        origine="Décret n° 79-265, article 2 (points des classes), décrets "
-                "annuels des cotisations de 1979 à 2015, guides de la CAVOM "
-                "de 2021, 2023 et 2026 (valeur de service)",
+        source=source_valeurs_point_cavom(niveau),
+        origine=origine,
         decimales=6,
         tolerance=5e-7,
-        niveau="moyenne",
-    ),
-    Certification(
-        nom="valeurs_point_cavom_estimees",
-        chemin=REFERENCE / "regimes" / "valeurs_point.csv",
-        cles=("regime", "annee", "mesure"),
-        colonne="valeur",
-        source=source_valeurs_point_cavom_estimees,
-        origine="Valeur de service de 2012 à 2016, lue dans un mémoire "
-                "d'actuariat (annexe 6, rendement × valeur d'achat)",
-        decimales=6,
-        tolerance=5e-7,
-        niveau="estimee",
-    ),
+        niveau=fiabilite,
+    ) for niveau, fiabilite, origine in (
+        ("textes", "haute",
+         "Valeur d'achat du point fixée par le décret des cotisations de "
+         "chaque exercice, de 2016 à 2026"),
+        ("saisies", "moyenne",
+         "Décret n° 79-265, article 2 (points des classes), décrets annuels "
+         "des cotisations de 1979 à 2015 ; valeur de service de 2009, 2018, "
+         "2021 et 2023 à 2026 : CNAVPL et COR, guides de la CAVOM"),
+        ("estimees", "estimee",
+         "Valeur de service : de 2000 à 2008, rendement tracé par la CNAVPL "
+         "pour le COR en 2009 × prix du décret ; de 2014 à 2016, mémoire "
+         "d'actuariat ; en 2017, 2019, 2020 et 2022, 6,12 % du prix ; entre "
+         "2009 et 2014, interpolée"),
+    )),
     Certification(
         nom="valeurs_point_cavp_saisies",
         chemin=REFERENCE / "regimes" / "valeurs_point.csv",
@@ -11115,6 +11137,36 @@ CERTIFICATIONS = (
          "Prix du point ramené sur les prix avant 1980, interpolé en 1982 ; valeur de "
          "service de 2001 à 2008, graphique de la CNAVPL (COR, 8 avril 2009, p. 16), "
          "interpolée en 2004"),
+    )),
+    # Le point de la complémentaire des experts-comptables et celui des agents
+    # généraux d'assurance, à deux niveaux chacun.
+    *(Certification(
+        nom=f"valeurs_point_{caisse}_{niveau}",
+        chemin=REFERENCE / "regimes" / "valeurs_point.csv",
+        cles=("regime", "annee", "mesure"),
+        colonne="valeur",
+        source=source(niveau),
+        origine=origine,
+        decimales=6,
+        tolerance=5e-7,
+        niveau=fiabilite,
+    ) for caisse, source, niveau, fiabilite, origine in (
+        ("cavec", source_valeurs_point_cavec, "saisies", "moyenne",
+         "Décret n° 53-506, article 2 (points des classes, multipliés par cinq au "
+         "1er janvier 2009 : COR, 8 avril 2009), décrets annuels des cotisations "
+         "de 1984 à 2025 ; valeur de service : CAVEC, CNAVPL et COR"),
+        ("cavec", source_valeurs_point_cavec, "estimees", "estimee",
+         "Prix d'une année sans décret lu : la classe ramenée au rapport des "
+         "plafonds ; valeur de service de 2000 à 2008, rendement tracé par la "
+         "CNAVPL pour le COR en 2009 × prix ; de 2014, 2017 et 2020, lue chez des "
+         "tiers ; entre deux années lues, interpolée"),
+        ("cavamac", source_valeurs_point_cavamac, "saisies", "moyenne",
+         "Coefficient de référence et valeur de service de 2009 et 2018 (COR), de "
+         "2022 à 2027 (CAVAMAC, guides de la CNAVPL)"),
+        ("cavamac", source_valeurs_point_cavamac, "estimees", "estimee",
+         "Valeur de service de 2005 à 2021, croissance tracée au rapport annuel "
+         "2025 de la CAVAMAC ; prix au rendement de 5,04 % depuis 2005, à celui "
+         "que la CNAVPL a tracé pour le COR de 2000 à 2004, ramené aux prix avant"),
     )),
     # Les deux points de la complémentaire des notaires, à trois niveaux
     # chacun (action 191 pour la section B, 193 pour la section C).

@@ -72,20 +72,24 @@ liquidation:
       chaque classe, le nombre de points qu'elle ouvre, et la valeur de
       service 2026 est de 1,3850 €. La classe D cotise 8 282 € pour 498
       points, soit 498 × 1,3850 / 8 282 = 8,33 % — et les neuf classes
-      donnent le même à un dix-millième près. C'est ce qui autorise à
-      convertir la cotisation par le rendement plutôt que par une table de
-      points, et 8,33 % est aussi le chiffre que la caisse annonce.
+      donnent le même à un dix-millième près, le chiffre que la caisse annonce.
+      CHAQUE ANNÉE ACHÈTE SES POINTS À SON PRIX (`valeurs_point.csv`,
+      `scripts/fetch/cavec_points.py`) : le montant de la première classe
+      divisé par ses points. Jusqu'au 31 décembre 2026, le modèle servait toute
+      la carrière à 8,33 %, quand la cotisation rapportait 12,65 % en 2000 et
+      10,60 % en 2009 ; ce rendement ne sert plus qu'aux cotisations d'après le
+      dernier prix publié, 2026.
       LA GRILLE DE CHAQUE EXERCICE EST CELLE DE SON TEXTE depuis le 14
       octobre 2026 (action 131, `classes_cotisation_epoques.yaml`) : les
       classes de l'article 2 dans sa rédaction de l'exercice (six de 48 à
       180 points en 1980, sept jusqu'à 216 en 1987, huit de 48 à 1 500 de
-      2008 à 2025), le montant que le décret annuel donne à la classe 4,
-      puis A, et les bornes que la caisse publie de 2022 à 2025, les mêmes,
-      ramenées aux autres exercices par le rapport des plafonds. Ici le
-      plafond est un CHOIX : rien n'y est rond. Les sept classes d'avant
-      2008 en prennent les six premières, rang pour rang, et la grille de
-      1980, ramenée, tient lieu de celle d'avant, que le décret de 1953
-      faisait choisir.
+      2009 à 2025), le montant que le décret annuel donne à la classe 4,
+      puis A, et les bornes publiées en 2009 (COR), en 2016 (guide de la
+      caisse) et de 2022 à 2025, qui ont peu bougé. Avant 2009, celles de
+      2009, ramenées au plafond, sans la première, la classe A de 48 points
+      étant neuve : un CHOIX, que la hausse de cotisation décrite par la
+      CNAVPL soutient. Avant 1980, où le décret de 1953 faisait choisir, les
+      classes 4 et 5 seulement, au montant de 1980 ramené.
       AUCUNE MAJORATION DE REPORT N'EST LUE AVANT 2008 : la fiche
       portait 1,25 % sur toute la période sans texte, et le moteur ne le
       lisait pas ; le premier état des statuts dans l'index est l'arrêté
@@ -131,20 +135,24 @@ liquidation:
       chaque classe, le nombre de points qu'elle ouvre, et la valeur de
       service 2026 est de 1,3850 €. La classe D cotise 8 282 € pour 498
       points, soit 498 × 1,3850 / 8 282 = 8,33 % — et les neuf classes
-      donnent le même à un dix-millième près. C'est ce qui autorise à
-      convertir la cotisation par le rendement plutôt que par une table de
-      points, et 8,33 % est aussi le chiffre que la caisse annonce.
+      donnent le même à un dix-millième près, le chiffre que la caisse annonce.
+      CHAQUE ANNÉE ACHÈTE SES POINTS À SON PRIX (`valeurs_point.csv`,
+      `scripts/fetch/cavec_points.py`) : le montant de la première classe
+      divisé par ses points. Jusqu'au 31 décembre 2026, le modèle servait toute
+      la carrière à 8,33 %, quand la cotisation rapportait 12,65 % en 2000 et
+      10,60 % en 2009 ; ce rendement ne sert plus qu'aux cotisations d'après le
+      dernier prix publié, 2026.
       LA GRILLE DE CHAQUE EXERCICE EST CELLE DE SON TEXTE depuis le 14
       octobre 2026 (action 131, `classes_cotisation_epoques.yaml`) : les
       classes de l'article 2 dans sa rédaction de l'exercice (six de 48 à
       180 points en 1980, sept jusqu'à 216 en 1987, huit de 48 à 1 500 de
-      2008 à 2025), le montant que le décret annuel donne à la classe 4,
-      puis A, et les bornes que la caisse publie de 2022 à 2025, les mêmes,
-      ramenées aux autres exercices par le rapport des plafonds. Ici le
-      plafond est un CHOIX : rien n'y est rond. Les sept classes d'avant
-      2008 en prennent les six premières, rang pour rang, et la grille de
-      1980, ramenée, tient lieu de celle d'avant, que le décret de 1953
-      faisait choisir.
+      2009 à 2025), le montant que le décret annuel donne à la classe 4,
+      puis A, et les bornes publiées en 2009 (COR), en 2016 (guide de la
+      caisse) et de 2022 à 2025, qui ont peu bougé. Avant 2009, celles de
+      2009, ramenées au plafond, sans la première, la classe A de 48 points
+      étant neuve : un CHOIX, que la hausse de cotisation décrite par la
+      CNAVPL soutient. Avant 1980, où le décret de 1953 faisait choisir, les
+      classes 4 et 5 seulement, au montant de 1980 ramené.
       L'ÂGE SEUL COMMANDE, ET LES STATUTS LE DATENT. Arrêté du 22
       février 2008 (JORFARTI000018197778), article 3.13 : la retraite
       est liquidée « à 65 ans à taux plein ; entre 60 et 65 ans, avec
@@ -195,20 +203,24 @@ liquidation:
       chaque classe, le nombre de points qu'elle ouvre, et la valeur de
       service 2026 est de 1,3850 €. La classe D cotise 8 282 € pour 498
       points, soit 498 × 1,3850 / 8 282 = 8,33 % — et les neuf classes
-      donnent le même à un dix-millième près. C'est ce qui autorise à
-      convertir la cotisation par le rendement plutôt que par une table de
-      points, et 8,33 % est aussi le chiffre que la caisse annonce.
+      donnent le même à un dix-millième près, le chiffre que la caisse annonce.
+      CHAQUE ANNÉE ACHÈTE SES POINTS À SON PRIX (`valeurs_point.csv`,
+      `scripts/fetch/cavec_points.py`) : le montant de la première classe
+      divisé par ses points. Jusqu'au 31 décembre 2026, le modèle servait toute
+      la carrière à 8,33 %, quand la cotisation rapportait 12,65 % en 2000 et
+      10,60 % en 2009 ; ce rendement ne sert plus qu'aux cotisations d'après le
+      dernier prix publié, 2026.
       LA GRILLE DE CHAQUE EXERCICE EST CELLE DE SON TEXTE depuis le 14
       octobre 2026 (action 131, `classes_cotisation_epoques.yaml`) : les
       classes de l'article 2 dans sa rédaction de l'exercice (six de 48 à
       180 points en 1980, sept jusqu'à 216 en 1987, huit de 48 à 1 500 de
-      2008 à 2025), le montant que le décret annuel donne à la classe 4,
-      puis A, et les bornes que la caisse publie de 2022 à 2025, les mêmes,
-      ramenées aux autres exercices par le rapport des plafonds. Ici le
-      plafond est un CHOIX : rien n'y est rond. Les sept classes d'avant
-      2008 en prennent les six premières, rang pour rang, et la grille de
-      1980, ramenée, tient lieu de celle d'avant, que le décret de 1953
-      faisait choisir.
+      2009 à 2025), le montant que le décret annuel donne à la classe 4,
+      puis A, et les bornes publiées en 2009 (COR), en 2016 (guide de la
+      caisse) et de 2022 à 2025, qui ont peu bougé. Avant 2009, celles de
+      2009, ramenées au plafond, sans la première, la classe A de 48 points
+      étant neuve : un CHOIX, que la hausse de cotisation décrite par la
+      CNAVPL soutient. Avant 1980, où le décret de 1953 faisait choisir, les
+      classes 4 et 5 seulement, au montant de 1980 ramené.
       LA MAJORATION TOMBE À 0,75 % : arrêté du 20 août 2018
       (JORFARTI000037363871), article 13, « une majoration de 0,75 % par
       trimestre plein de prorogation au-delà de cet âge, dans la limite
@@ -245,20 +257,24 @@ liquidation:
       chaque classe, le nombre de points qu'elle ouvre, et la valeur de
       service 2026 est de 1,3850 €. La classe D cotise 8 282 € pour 498
       points, soit 498 × 1,3850 / 8 282 = 8,33 % — et les neuf classes
-      donnent le même à un dix-millième près. C'est ce qui autorise à
-      convertir la cotisation par le rendement plutôt que par une table de
-      points, et 8,33 % est aussi le chiffre que la caisse annonce.
+      donnent le même à un dix-millième près, le chiffre que la caisse annonce.
+      CHAQUE ANNÉE ACHÈTE SES POINTS À SON PRIX (`valeurs_point.csv`,
+      `scripts/fetch/cavec_points.py`) : le montant de la première classe
+      divisé par ses points. Jusqu'au 31 décembre 2026, le modèle servait toute
+      la carrière à 8,33 %, quand la cotisation rapportait 12,65 % en 2000 et
+      10,60 % en 2009 ; ce rendement ne sert plus qu'aux cotisations d'après le
+      dernier prix publié, 2026.
       LA GRILLE DE CHAQUE EXERCICE EST CELLE DE SON TEXTE depuis le 14
       octobre 2026 (action 131, `classes_cotisation_epoques.yaml`) : les
       classes de l'article 2 dans sa rédaction de l'exercice (six de 48 à
       180 points en 1980, sept jusqu'à 216 en 1987, huit de 48 à 1 500 de
-      2008 à 2025), le montant que le décret annuel donne à la classe 4,
-      puis A, et les bornes que la caisse publie de 2022 à 2025, les mêmes,
-      ramenées aux autres exercices par le rapport des plafonds. Ici le
-      plafond est un CHOIX : rien n'y est rond. Les sept classes d'avant
-      2008 en prennent les six premières, rang pour rang, et la grille de
-      1980, ramenée, tient lieu de celle d'avant, que le décret de 1953
-      faisait choisir.
+      2009 à 2025), le montant que le décret annuel donne à la classe 4,
+      puis A, et les bornes publiées en 2009 (COR), en 2016 (guide de la
+      caisse) et de 2022 à 2025, qui ont peu bougé. Avant 2009, celles de
+      2009, ramenées au plafond, sans la première, la classe A de 48 points
+      étant neuve : un CHOIX, que la hausse de cotisation décrite par la
+      CNAVPL soutient. Avant 1980, où le décret de 1953 faisait choisir, les
+      classes 4 et 5 seulement, au montant de 1980 ramené.
       LA MAJORATION REVIENT À 1,25 % par l'arrêté du 4 juillet 2025
       (JORFARTI000051849616, Journal officiel du 6 juillet 2025), qui
       remplace à l'article 13 des statuts « 0,75 » par « 1,25 » et « 15 »
@@ -309,9 +325,10 @@ cotisation:
       Les statuts approuvés par l'arrêté du 4 juillet 2025 fixent une cible
       au conseil : « ces paramètres sont déterminés de sorte que le taux de
       rendement du régime d'assurance vieillesse complémentaire atteigne
-      8,25 % à échéance de l'année 2027 ». C'est ce rendement que porte
-      `rendements_points.csv` à partir de cet exercice — un chiffre écrit au
-      Journal officiel, et non une extrapolation.
+      8,25 % à échéance de l'année 2027 ». La caisse a fixé moins : en 2027,
+      5 700 € achètent 334 points et 8 499 € en achètent 498, servis
+      1,3850 € comme en 2026 (cavec.fr, 17 décembre 2026), soit 8,12 %, que
+      `rendements_points.csv` porte à partir de cet exercice.
       LA MAJORATION REVIENT À 1,25 % par l'arrêté du 4 juillet 2025
       (JORFARTI000051849616, Journal officiel du 6 juillet 2025), qui
       remplace à l'article 13 des statuts « 0,75 » par « 1,25 » et « 15 »
@@ -338,7 +355,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-26, regle: "2e56d65c30c0"}
+  relue: {le: 2026-12-31, regle: "2e56d65c30c0"}
   ident: cavec
   rang: 180
   famille: independant

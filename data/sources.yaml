@@ -4583,13 +4583,9 @@ institutions:
           celui de la cotisation minimale, 20,70 — soit huit plafonds et 19 %
           d'un plafond, tous deux à 12,5 %, divisés par le prix du point. Le
           taux, l'assiette et le prix se referment l'un sur l'autre.
-          CE QUI MANQUE : tout ce qui précède la réforme de 2016. Le régime
-          prélevait alors par classes, et de cette grille ne subsistent que deux
-          points — la classe spéciale, chiffrée par le décret annuel (284 € en
-          2002, 694 € en 2015), et la sixième classe, 13 886 € en 2015 dès deux
-          plafonds de revenus. Le guide ne remonte pas, et le tableau
-          récapitulatif des paramètres est composé dans une police sans table de
-          correspondance.
+          CE QUI MANQUE AU GUIDE : tout ce qui précède la réforme de 2016. Le
+          régime prélevait alors par classes ; les décrets annuels et la CNAVPL
+          y suppléent : voir `cavom_points`.
 
       - id: cavamac_parametres
         titre: >-
@@ -7777,8 +7773,73 @@ institutions:
           classe immédiatement supérieure à celle qui correspond à vos
           revenus ». Avantage facultatif, donc écarté — même règle que pour la
           classe C1 des avocats.
-          CE QUI MANQUE : toute série. Un seul millésime est publié, et
-          soixante-dix ans sont reportés depuis lui.
+          CE QUI MANQUE AU GUIDE : toute série. Le décret de chaque année et la
+          brochure de la caisse la donnent : voir `cavec_points`.
+
+      - id: cavom_points
+        titre: >-
+          Le prix d'achat et la valeur de service du point de la complémentaire
+          des officiers ministériels (CAVOM), de 1979 à 2026
+        url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1139.pdf
+        acces: document
+        urls_secondaires:
+          - https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1140.pdf
+          - https://www.cor-retraites.fr/sites/default/files/2019-06/doc-4388.pdf
+          - https://www.institutdesactuaires.com/docs/mem/ec629c0c824c60802d6b1e340a1c7792.pdf
+        statut_integration: saisi
+        cible: data/reference/regimes/valeurs_point.csv
+        recuperation: scripts/fetch/cavom_points.py
+        note: >-
+          Jusqu'en 2015, le prix est la classe spéciale du décret de l'exercice
+          divisée par ses points ; depuis 2016, le décret le porte. La valeur de
+          service vient de la CNAVPL (27,30 € en 2009, soit 2,73 € d'aujourd'hui),
+          du COR (2,82 € en 2018) et des guides de la caisse ; de 2000 à 2008, du
+          rendement que la CNAVPL a tracé. Le document n° 11 bis de la même
+          séance, par la Direction de la sécurité sociale, donne la grille de
+          2009 entière : bornes de revenu, cotisations et points de six classes,
+          et trois cas types que les tests reprennent.
+
+      - id: cavec_points
+        titre: >-
+          Le prix d'achat et la valeur de service du point de la complémentaire
+          des experts-comptables (CAVEC), de 1953 à 2027
+        url: https://www.cavec.fr/wp-content/uploads/Brochure-institutionnelle.pdf
+        acces: document
+        urls_secondaires:
+          - https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1139.pdf
+          - https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1140.pdf
+          - https://www.actuel-expert-comptable.fr/sites/default/files/cavecguideannuel.pdf
+          - https://www.cavec.fr/2026/12/17/dsn-quels-sont-les-montants-de-cotisations-pour-un-salarie-en-2027/
+        statut_integration: saisi
+        cible: data/reference/regimes/valeurs_point.csv
+        recuperation: scripts/fetch/cavec_points.py
+        note: >-
+          Le prix est la première classe du décret divisée par ses points, comptés
+          en points d'aujourd'hui : « la valeur de service du point est divisée par
+          5 […] ; le nombre de points a été augmenté dans les mêmes proportions »
+          au 1er janvier 2009 (CNAVPL). La brochure donne la valeur de service de
+          1959, 1969, 1979, 1989 et 1999 ; celle de 1979, 0,142 €, est basse au
+          regard de ses voisines, et aucune autre source ne la recoupe.
+
+      - id: cavamac_points
+        titre: >-
+          Le coefficient de référence et la valeur de service du point de la
+          complémentaire des agents généraux d'assurance (CAVAMAC), de 1968 à 2027
+        url: https://www.cavamac.fr/wp-content/uploads/2025/06/RAF-2026_Exercice-2025-1.pdf
+        acces: document
+        urls_secondaires:
+          - https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1139.pdf
+          - https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1140.pdf
+          - https://www.cor-retraites.fr/sites/default/files/2019-06/doc-4388.pdf
+        statut_integration: saisi
+        cible: data/reference/regimes/valeurs_point.csv
+        recuperation: scripts/fetch/cavamac_points.py
+        note: >-
+          Le rapport annuel de la caisse trace les hausses du point depuis 2006 et
+          donne sa valeur de 2022 et de 2025 ; remontées, elles repassent par les
+          0,326 € que la CNAVPL donne en 2009 et les 0,3511 € du COR en 2018. Le
+          coefficient de référence est publié en 2009 (6,46 €), en 2018 et depuis
+          2023 ; entre les deux, la valeur de service divisée par 5,04 %.
 
       - id: cipav_fiches_pratiques
         titre: >-

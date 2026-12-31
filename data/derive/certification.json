@@ -2696,27 +2696,82 @@
    "valeurs": 75,
    "verifiee_le": "2026-12-04"
   },
-  "valeurs_point_cavom_estimees": {
-   "ajoutees": 5,
+  "valeurs_point_cavamac_estimees": {
+   "ajoutees": 0,
    "colonne": "valeur",
    "corrigees": 0,
-   "empreinte": "5d289500be11c606",
-   "identiques": 0,
+   "empreinte": "e19bee6fa40922d3",
+   "identiques": 68,
    "niveau": "estimee",
-   "source": "Valeur de service de 2012 à 2016, lue dans un mémoire d'actuariat (annexe 6, rendement × valeur d'achat)",
-   "valeurs": 5,
-   "verifiee_le": "2026-12-02"
+   "source": "Valeur de service de 2005 à 2021, croissance tracée au rapport annuel 2025 de la CAVAMAC ; prix au rendement de 5,04 % depuis 2005, à celui que la CNAVPL a tracé pour le COR de 2000 à 2004, ramené aux prix avant",
+   "valeurs": 68,
+   "verifiee_le": "2026-12-31"
+  },
+  "valeurs_point_cavamac_saisies": {
+   "ajoutees": 0,
+   "colonne": "valeur",
+   "corrigees": 0,
+   "empreinte": "251056ba92aa4b18",
+   "identiques": 15,
+   "niveau": "moyenne",
+   "source": "Coefficient de référence et valeur de service de 2009 et 2018 (COR), de 2022 à 2027 (CAVAMAC, guides de la CNAVPL)",
+   "valeurs": 15,
+   "verifiee_le": "2026-12-31"
+  },
+  "valeurs_point_cavec_estimees": {
+   "ajoutees": 0,
+   "colonne": "valeur",
+   "corrigees": 27,
+   "empreinte": "dfbd61804020b33e",
+   "identiques": 54,
+   "niveau": "estimee",
+   "source": "Prix d'une année sans décret lu : la classe ramenée au rapport des plafonds ; valeur de service de 2000 à 2008, rendement tracé par la CNAVPL pour le COR en 2009 × prix ; de 2014, 2017 et 2020, lue chez des tiers ; entre deux années lues, interpolée",
+   "valeurs": 81,
+   "verifiee_le": "2026-12-31"
+  },
+  "valeurs_point_cavec_saisies": {
+   "ajoutees": 0,
+   "colonne": "valeur",
+   "corrigees": 5,
+   "empreinte": "ee6f5e7aad1e80b3",
+   "identiques": 57,
+   "niveau": "moyenne",
+   "source": "Décret n° 53-506, article 2 (points des classes, multipliés par cinq au 1er janvier 2009 : COR, 8 avril 2009), décrets annuels des cotisations de 1984 à 2025 ; valeur de service : CAVEC, CNAVPL et COR",
+   "valeurs": 62,
+   "verifiee_le": "2026-12-31"
+  },
+  "valeurs_point_cavom_estimees": {
+   "ajoutees": 0,
+   "colonne": "valeur",
+   "corrigees": 0,
+   "empreinte": "c1d1f2ad8e5f0b55",
+   "identiques": 20,
+   "niveau": "estimee",
+   "source": "Valeur de service : de 2000 à 2008, rendement tracé par la CNAVPL pour le COR en 2009 × prix du décret ; de 2014 à 2016, mémoire d'actuariat ; en 2017, 2019, 2020 et 2022, 6,12 % du prix ; entre 2009 et 2014, interpolée",
+   "valeurs": 20,
+   "verifiee_le": "2026-12-31"
   },
   "valeurs_point_cavom_saisies": {
-   "ajoutees": 40,
+   "ajoutees": 0,
    "colonne": "valeur",
    "corrigees": 0,
-   "empreinte": "e17a253a387dec18",
-   "identiques": 0,
+   "empreinte": "86ab7a49b839cc14",
+   "identiques": 44,
    "niveau": "moyenne",
-   "source": "Décret n° 79-265, article 2 (points des classes), décrets annuels des cotisations de 1979 à 2015, guides de la CAVOM de 2021, 2023 et 2026 (valeur de service)",
-   "valeurs": 40,
-   "verifiee_le": "2026-12-02"
+   "source": "Décret n° 79-265, article 2 (points des classes), décrets annuels des cotisations de 1979 à 2015 ; valeur de service de 2009, 2018, 2021 et 2023 à 2026 : CNAVPL et COR, guides de la CAVOM",
+   "valeurs": 44,
+   "verifiee_le": "2026-12-31"
+  },
+  "valeurs_point_cavom_textes": {
+   "ajoutees": 0,
+   "colonne": "valeur",
+   "corrigees": 0,
+   "empreinte": "73ab8aa1557b2466",
+   "identiques": 11,
+   "niveau": "haute",
+   "source": "Valeur d'achat du point fixée par le décret des cotisations de chaque exercice, de 2016 à 2026",
+   "valeurs": 11,
+   "verifiee_le": "2026-12-31"
   },
   "valeurs_point_cavp_estimees": {
    "ajoutees": 0,

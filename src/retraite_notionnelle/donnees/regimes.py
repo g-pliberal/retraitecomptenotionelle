@@ -1884,6 +1884,13 @@ class ClassesCotisation:
                                             c.revenu_maximum or 0.0))
         self._deplier_epoques(racine)
 
+    def _decalage_du_revenu(self, regime: str, annee: int) -> int:
+        """De combien d'années le revenu qui range l'assuré précède l'exercice."""
+        return next((int(r["decalage"])
+                     for r in self._regles.get(regime, {}).get("annee_de_revenu", [])
+                     if int(r["debut"]) <= annee
+                     and (r["fin"] is None or annee <= int(r["fin"]))), 0)
+
     def _deplier_epoques(self, racine: Path) -> None:
         """Une grille par exercice, tirée des textes de chaque époque.
 
@@ -1893,7 +1900,9 @@ class ClassesCotisation:
         les conventions, que voici. Un exercice sans montant lu prend le
         montant lu le plus proche qui le précède, ou le premier, ramené au
         rapport des plafonds ; de même des bornes, qu'une époque de moins de
-        classes prend rang pour rang. Une époque qui a un `taux_appel` (la
+        classes prend rang pour rang, et qui suivent, sous
+        `bornes_au_plafond_du_revenu`, le plafond de l'année du revenu qu'elles
+        rangent. Une époque qui a un `taux_appel` (la
         CARPV de 1998 à 2015) multiplie chaque année le montant par le taux
         que le décret de l'exercice fixe, le montant lu étant d'abord ramené
         à un appel de 100 % par le `taux_appel` qu'il porte. Une grille
@@ -1918,6 +1927,10 @@ class ClassesCotisation:
             publiees = self._table.setdefault(regime, {})
             bornes = {int(a): [float(b) for b in v]
                       for a, v in (spec.get("bornes") or {}).items()}
+            plafond_des_bornes = (
+                (lambda annee, regime=regime:
+                 plafond(annee - self._decalage_du_revenu(regime, annee)))
+                if spec.get("bornes_au_plafond_du_revenu") else plafond)
             reference_points = float(spec.get("points_reference") or 1.0)
             # Les points de chaque classe, servis tels quels (la section B des
             # notaires), et les montants lus dans un fichier à part.
@@ -1944,7 +1957,7 @@ class ClassesCotisation:
                         continue
                     if taux_appel:
                         unite *= taux_appel[annee]
-                    seuils, fiab_bornes = _au_plus_proche(bornes, annee, plafond)
+                    seuils, fiab_bornes = _au_plus_proche(bornes, annee, plafond_des_bornes)
                     if not bornes and spec.get("sans_bornes"):
                         # Une classe qui ne suit pas le revenu n'a pas de
                         # borne à estimer : seul le montant fait la fiabilité.

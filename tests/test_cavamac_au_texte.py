@@ -166,22 +166,22 @@ def _carriere_d_agent(naissance: int, age: float, fin: int, fraction_finale: flo
                     sexe="H", lignes=lignes, age_liquidation=age)
 
 
-def _versees(carriere) -> dict[int, float]:
-    """Les cotisations que le scénario 1 porte au droit de la CAVAMAC, année par
-    année, aux prix de l'année de liquidation."""
+def _points_inscrits(carriere) -> dict[int, float]:
+    """Les points que le scénario 1 inscrit au compte de la CAVAMAC, année par
+    année."""
     from facade import Simulateur, releve
 
     droits = releve.construire(Simulateur().scenario_actuel, carriere).droits
-    return {annee: montant for code, annee, montant in droits.cotisations
+    return {annee: points for code, annee, points, *_ in droits.points
             if code == "cavamac_complementaire"}
 
 
 def _rapport(carriere, annee: int) -> float:
-    """La cotisation de l'année sur celle d'avant : mêmes commissions de 40 000 €
+    """Les points de l'année sur ceux d'avant : mêmes commissions de 40 000 €
     l'année précédente, même période de la fiche, le rapport ne garde que celui
-    des prix et la part de l'année cotisée."""
-    versees = _versees(carriere)
-    return versees[annee] / versees[annee - 1]
+    des prix d'achat et la part de l'année cotisée."""
+    points = _points_inscrits(carriere)
+    return points[annee] / points[annee - 1]
 
 
 @pytest.mark.parametrize("naissance,annee", [(1950, 2016), (1960, 2026)])
@@ -288,23 +288,51 @@ def test_une_demi_annee_entre_deux_annees_d_agent_n_est_pas_une_cessation(compte
 
 @pytest.mark.parametrize("annee", [1992, 1993, 2000, 2001, 2002, 2010, 2015])
 def test_seule_la_part_statutaire_de_6_30_ouvre_des_droits(annee):
-    """Agent de 1990 à 2015, 40 000 € de revenu l'an : chaque année porte au
-    droit les commissions de l'année d'avant, 40 000 × 2,387 €, aux 6,30 %
-    statutaires, quel que soit le taux d'appel, aux prix de 2016."""
-    from facade import Simulateur
-
+    """Agent de 1990 à 2015, 40 000 € de revenu l'an : chaque année achète, au
+    coefficient de référence de l'année, les points des commissions de l'année
+    d'avant, 40 000 × 2,387 €, aux 6,30 % statutaires, quel que soit le taux
+    d'appel."""
     carriere = _carriere_d_agent(1950, 66.0, 2015)
     assert str(carriere.date_liquidation) == "février 2016"
-    prix = Simulateur().macro.coefficient_prix(annee, 2016)
-    assert _versees(carriere)[annee] == pytest.approx(
-        40_000.0 * 2.387 * 0.063 * prix, rel=1e-9)
+    assert _points_inscrits(carriere)[annee] * _coefficients_de_reference()[annee] == (
+        pytest.approx(40_000.0 * 2.387 * 0.063, rel=1e-6))
 
 
-@pytest.mark.parametrize("annee", [1968, 1992, 2004, 2018, 2023, 2024, 2026, 2040])
-def test_le_rendement_technique_de_la_part_statutaire_est_de_5_04(annee):
+def _coefficients_de_reference() -> dict[int, float]:
+    """Le prix d'achat du point de chaque année, à la table."""
+    import csv
+
+    with open(RACINE_DONNEES / "reference/regimes/valeurs_point.csv", encoding="utf-8") as table:
+        return {int(ligne["annee"]): float(ligne["valeur"])
+                for ligne in csv.DictReader(t for t in table if not t.startswith("#"))
+                if (ligne["regime"], ligne["mesure"]) == (
+                    "cavamac_complementaire", "salaire_reference")}
+
+
+@pytest.mark.parametrize("annee,coefficient,service", [
+    # Direction de la sécurité sociale et CNAVPL, séance du COR du 8 avril 2009,
+    # documents n° 11 bis (« 6,46 », et 334,43 points pour 34 308 € à 6,30 %) et
+    # n° 11, annexe 5 (« 0,326 »).
+    (2009, 34_308 * 0.063 / 334.43, 0.326),
+    # COR, séance du 20 décembre 2018, document n° 7.
+    (2018, 6.966, 0.3511),
+    # Fiches des paramètres de la caisse.
+    (2023, 7.597, 0.3829), (2024, 7.9246, 0.3994), (2026, 8.1806, 0.4123),
+])
+def test_le_coefficient_de_reference_et_la_valeur_de_service_sont_ceux_de_la_caisse(
+        annee, coefficient, service):
+    """« Maintenant ainsi le taux de rendement du régime à 5,04 % » : les deux
+    grandeurs publiées de cinq exercices, et leur rapport."""
+    assert _coefficients_de_reference()[annee] == pytest.approx(coefficient, rel=1e-4)
+    assert round(service / coefficient, 4) == 0.0504
+
+
+@pytest.mark.parametrize("annee", [2028, 2040])
+def test_le_rendement_de_5_04_ne_sert_plus_qu_apres_le_dernier_prix_publie(annee):
     """0,4123 € de valeur de service pour 8,1806 € de coefficient de référence en
-    2026 : 5,04 %, comme en 2023 et en 2024 ; avant 2023, le rendement n'est
-    pas publié, et le premier publié est prolongé en arrière, déclaré."""
+    2026 : 5,04 %, que le modèle prolonge après 2027, le dernier exercice dont la
+    caisse a publié les paramètres."""
+    assert max(_coefficients_de_reference()) == 2027
     from retraite_notionnelle.donnees.tables_du_droit import Rendements
 
     assert round(0.4123 / 8.1806, 4) == 0.0504
@@ -334,9 +362,9 @@ def test_le_rendement_technique_de_la_part_statutaire_est_de_5_04(annee):
 
 
 def _agent_quelques_annees(naissance: int, age: float, fin: float = 42.0,
-                           enfants: int = 0):
-    """Salarié dès 22 ans, agent général de 40 ans à `fin` au demi-salaire
-    moyen, salarié ensuite."""
+                           enfants: int = 0, niveau: float = 0.5):
+    """Salarié dès 22 ans, agent général de 40 ans à `fin` à `niveau` fois le
+    salaire moyen, salarié ensuite."""
     from facade import Carriere, Simulateur
     from retraite_notionnelle.types_du_pont.carriere import Metier
 
@@ -346,7 +374,7 @@ def _agent_quelques_annees(naissance: int, age: float, fin: float = 42.0,
         metiers=[Metier(affiliation="salarie_prive_non_cadre", age_debut=22.0,
                         niveau_salaire=1.0),
                  Metier(affiliation="agent_general_assurance", age_debut=40.0,
-                        niveau_salaire=0.5),
+                        niveau_salaire=niveau),
                  Metier(affiliation="salarie_prive_non_cadre", age_debut=fin,
                         niveau_salaire=1.0)],
         age_liquidation=age, macro=simulateur.macro)
@@ -387,7 +415,7 @@ def test_le_seuil_se_compte_sans_la_majoration_pour_trois_enfants():
     """Agent de 40 à 45 ans : entre 1 500 / 1,1 et 1 500 points acquis, plus de
     1 500 avec la majoration de 10 % ; comptés sans elle, ils restent sous le
     seuil (Q19, D3), et le capital vient."""
-    cavamac = _agent_quelques_annees(1959, 67.0, fin=45.0, enfants=3)
+    cavamac = _agent_quelques_annees(1959, 67.0, fin=45.0, enfants=3, niveau=0.47)
     assert 1_500 / 1.1 * 0.4123 < cavamac.montant < 1_500 * 0.4123
     assert cavamac.capital == pytest.approx(18 * cavamac.montant, rel=1e-9)
 

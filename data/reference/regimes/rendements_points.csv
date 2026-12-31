@@ -153,12 +153,16 @@ cavp_complementaire,2026,2100,0.0429,haute
 # CAVEC : rendement vérifié sur les neuf classes du guide annuel 2026 — la
 # classe D cotise 8 282 € pour 498 points, servis 1,3850 €, soit 8,33 %, et les
 # huit autres donnent le même à un dix-millième près. C'est aussi le chiffre
-# que la caisse annonce en toutes lettres. À partir de 2027, 8,25 % : les
-# statuts approuvés par l'arrêté du 4 juillet 2025 en font une CIBLE STATUTAIRE
-# — « ces paramètres sont déterminés de sorte que le taux de rendement […]
-# atteigne 8,25 % à échéance de l'année 2027 ». Avant 2026 rien n'est publié.
+# que la caisse annonce en toutes lettres. À partir de 2027, 8,12 % : la classe
+# C y cotise 5 700 € pour 334 points servis 1,3850 €, la classe D 8 499 € pour
+# 498 (cavec.fr, 17 décembre 2026) ; les statuts approuvés par l'arrêté du 4
+# juillet 2025 visaient 8,25 % « à échéance de l'année 2027 », que la caisse a
+# donc dépassés. CE RENDEMENT NE SERT QUE DE FILET jusqu'en 2026 : le moteur
+# achète les points au prix de l'année depuis le 31 décembre 2026
+# (`valeurs_point.csv`), et ne passe plus par lui que pour les cotisations
+# d'après 2026.
 cavec_complementaire,1953,2026,0.0833,moyenne
-cavec_complementaire,2027,2100,0.0825,haute
+cavec_complementaire,2027,2100,0.0812,haute
 # CARPV : le rendement est le rapport de la valeur de service à la valeur
 # d'achat du point, et il se lit directement — toutes les classes donnent le
 # même, puisque chacune est un multiple entier du point. La caisse publie les
@@ -178,8 +182,10 @@ carpv_complementaire,2025,2025,0.0668,haute
 carpv_complementaire,2026,2100,0.0657,haute
 # CAVOM : « le taux de rendement du régime complémentaire est de 6,12 % », écrit
 # le guide 2026 de la caisse, et ses deux valeurs le confirment — 3,3745 € de
-# valeur de service divisés par 55,1390 € de valeur d'achat font 6,1200 %. La
-# fiche ne commence qu'en 2016, faute de grille de classes avant cette date.
+# valeur de service divisés par 55,1390 € de valeur d'achat font 6,1200 %. Le
+# moteur achète les points au prix de l'année, de 1979 à 2026
+# (`valeurs_point.csv`) : ce rendement ne sert plus que pour les cotisations
+# d'après 2026.
 cavom_complementaire,1979,2015,0.0612,estimee
 cavom_complementaire,2016,2100,0.0612,haute
 # CAVAMAC : la caisse publie le rendement et le pilote — « le coefficient de
@@ -192,10 +198,11 @@ cavom_complementaire,2016,2100,0.0612,haute
 # en 2002, 142,9 % de 2004 à 2017, 129,5 % ensuite, 121,6 % depuis 2022)
 # « n'ouvre pas de droit supplémentaire » (décret n° 92-1372), et le moteur ne
 # porte au rendement que la part statutaire (`droits_au_taux_de_calcul` de la
-# fiche ; Q17, D1, recommandation du lot retenue le 5 décembre 2026, déclarée). Avant 2023, le
-# 5,04 % n'est pas publié : prolongé, `estimee` — la notice du décret de 1997
-# dit que la réforme visait « à diminuer le rendement », qui était donc plus
-# élevé avant.
+# fiche ; Q17, D1, recommandation du lot retenue le 5 décembre 2026, déclarée). La
+# Direction de la sécurité sociale écrit 5,04 % pour 2009, et la CNAVPL trace le
+# même taux de 2005 à 2009, 5,84 % en 2000 (COR, 8 avril 2009). Le moteur achète
+# les points au prix de l'année, de 1968 à 2027 (`valeurs_point.csv`) : ce
+# rendement ne sert plus que pour les cotisations d'après 2027.
 cavamac_complementaire,1968,2022,0.0504,estimee
 cavamac_complementaire,2023,2100,0.0504,haute
 # CPRN, section C : le rapport de la valeur de service au coût d'acquisition du

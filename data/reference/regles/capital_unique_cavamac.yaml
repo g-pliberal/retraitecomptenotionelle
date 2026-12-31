@@ -23,11 +23,12 @@ dates_qui_decident: [liquidation.date_effet]
 # Les versions forment un partage de la date d'effet de la pension (§ 4.1). Le
 # moteur (moteur/js/droit/completer.js, `verserEnCapital`) lit : `existe`, les
 # `regimes`, le `seuil_points` sous lequel la pension n'est pas servie, les
-# `annuites` du capital et la `fiabilite` de la règle. Le modèle sert la CAVAMAC
-# au rendement de ses cotisations, sans compte de points : les points acquis sont
-# la pension divisée par son coefficient (article 16) et par la valeur de service
-# de la date d'effet ; la majoration pour enfants (article 18), un avantage à part,
-# n'y entre pas.
+# `annuites` du capital et la `fiabilite` de la règle. Les points acquis sont la
+# pension divisée par son coefficient (article 16) et par la valeur de service de la
+# date d'effet (`valeurs_point.csv`) : ceux de chaque année, au coefficient de
+# référence de l'année, et ceux que valent les cotisations d'après 2027, servies au
+# rendement ; la majoration pour enfants (article 18), un avantage à part, n'y entre
+# pas.
 versions:
 - id: avant_2011
   statut: supposee
@@ -126,12 +127,11 @@ approximations:
     Le capital est compté au départ, à la valeur de service de la date d'effet de la
     pension, quand le texte le verse au plus tôt à l'âge du taux plein, à la valeur de la
     date de la demande. Le montant annuel reste au total, celui de la pension remplacée :
-    minorée avant l'âge du taux plein (92,97 € par an pour le cas de la fiche parti à 62
+    minorée avant l'âge du taux plein (106,58 € par an pour le cas de la fiche parti à 62
     ans), quand le texte ne verse rien jusque-là ; et la majoration pour enfants de la
-    CAVAMAC reste servie (14,33 € par an avec trois enfants), que le capital exclut. Les
-    points sont la pension divisée par la valeur de service, au rendement de 5,04 % que le
-    modèle prolonge avant 2023, sans l'arrondi à l'entier des points de chaque année
-    (article 10). Ni la cessation d'activité (articles 13 et 21) ni le cumul emploi-retraite
+    CAVAMAC reste servie (16,22 € par an avec trois enfants), que le capital exclut. Les
+    points d'avant 2009 sont comptés à un coefficient de référence reconstitué, et aucun
+    n'est arrondi à l'entier de chaque année (article 10). Ni la cessation d'activité (articles 13 et 21) ni le cumul emploi-retraite
     ne sont lus. La réversion qui suivrait le capital, refusée sous 1 500 points (article
     22), n'est pas retirée ; le capital au conjoint survivant de l'adhérent mort avant
     l'âge du taux plein (article 21, troisième alinéa) n'est pas servi.
@@ -142,7 +142,7 @@ approximations:
 effet: >-
   Le modèle servait la pension de la CAVAMAC quel qu'en soit le nombre de points. Né en
   1959, salarié, agent général de 40 à 42 ans au demi-salaire moyen, parti à 67 ans en
-  2026 : 347,57 points, 143,30 € par an, deviennent un capital unique de 2 579,48 €,
+  2026 : 393,34 points, 162,17 € par an, deviennent un capital unique de 2 919,12 €,
   dix-huit annuités ; le montant annuel reste au total, comme pour les autres versements
   uniques.
 sources:
@@ -189,3 +189,6 @@ historique:
 - >-
   2026-12-05 — écrite à l'action 191 (D3 de la CAVAMAC) : le capital unique sous 1 500
   points depuis juillet 2011, sans la majoration pour enfants.
+- >-
+  2026-12-31 — les points de chaque année, au coefficient de référence de l'année, et non
+  plus la cotisation servie à 5,04 % : le cas de la fiche passe de 347,57 à 393,34 points.

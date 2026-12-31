@@ -3133,10 +3133,11 @@ export function verserEnCapital(moteur, carriere, pensions, avantages, pointsAcq
   // LA CAVAMAC, depuis juillet 2011 : sous 1 500 points acquis, un capital
   // unique de dix-huit fois la pension annuelle de ces points, versé au plus tôt
   // à l'âge du taux plein (statuts de 2011, article 21 ; règlement de 2026,
-  // article 10). Servie au rendement, la pension n'a pas de compte de points :
-  // ils sont la pension sans le coefficient de l'article 16, par la valeur de
-  // service de la date d'effet ; la majoration pour enfants (article 18), un
-  // avantage à part, n'entre ni dans le seuil ni dans le capital (Q19, D3).
+  // article 10). Ces points sont la pension sans le coefficient de l'article 16,
+  // par la valeur de service de la date d'effet : ceux que chaque année a achetés,
+  // et ceux que valent les cotisations encore servies au rendement ; la majoration
+  // pour enfants (article 18), un avantage à part, n'entre ni dans le seuil ni dans
+  // le capital (Q19, D3).
   regle = moteur.fichesDatees.regle(FICHE_DU_CAPITAL_CAVAMAC, dateEffet);
   if (regle !== null && regle.existe) {
     const seuilPoints = Number(regle.seuil_points);

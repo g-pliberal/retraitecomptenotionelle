@@ -37,7 +37,11 @@
 #    porte, les statuts les renvoient au conseil d'administration. Celles que
 #    la caisse publie sont dans `bornes` ; pour un autre exercice, ce sont les
 #    bornes publiées les plus proches qui le précèdent, ou les premières pour
-#    un exercice antérieur, ramenées au rapport des plafonds, et `estimee`.
+#    un exercice antérieur, ramenées au rapport des plafonds, et `estimee` ;
+#    sous `bornes_au_plafond_du_revenu`, au rapport des plafonds des années du
+#    revenu qu'elles rangent (`annee_de_revenu`), et non des exercices : un revenu
+#    qui suit le plafond garde sa classe, quand de 1980 à 1982 le plafond monte de
+#    36 %.
 #    Une époque qui a moins de classes que la grille publiée en prend les
 #    premières bornes, RANG POUR RANG, sa dernière classe allant au-delà :
 #    c'est une convention, que rien ne publie, et la fiche
@@ -134,8 +138,9 @@ cipav_complementaire:
     2019: [26580, 49280, 57850, 66400, 83060, 103180, 123300]
 
 cavec_complementaire:
-  reference: classe 4 (48 points) jusqu'en 2007, classe A (48 points) ensuite
+  reference: classe 4 (48 points) jusqu'en 2008, classe A (48 points) ensuite
   points_reference: 48
+  bornes_au_plafond_du_revenu: true
   epoques:
   # Décret n° 53-506, article 2, version de 1980 (LEGIARTI000006770087) :
   # « six classes de cotisations », classes 4, 5, 7, 10, 12 et 15 à 48, 60,
@@ -144,29 +149,53 @@ cavec_complementaire:
   # professionnel net ». La classe III, maintenue pour les revenus
   # insuffisants « dans les conditions fixées par les statuts », et l'option
   # pour la classe supérieure ne sont pas servies : le dépôt ne prête pas un
-  # choix qu'il ne connaît pas. Les décrets annuels de 1980 à 1983 (n° 80-439,
-  # 81-828, 82-674, 83-619) n'ont dans les index que leur titre ou leur
-  # sommaire, leur texte n'étant qu'au fac-similé : ces exercices prennent le
-  # montant de 1984 ramené.
+  # choix qu'il ne connaît pas. Les décrets annuels de 1980 à 1983 n'ont dans
+  # les index que leur titre ou leur sommaire ; leur texte est au fac-similé
+  # (`data/reference/textes/apportes/`), et chiffre chaque classe.
+  #
+  # DE 1953 À 1979, la seule rédaction lue est celle d'origine (fac-similé du JO
+  # du 24 mai 1953) : « l'une des classes I à V », de 12 à 60 points, au choix de
+  # l'assujetti. Le modèle garde la plus basse de 1980, la classe 4, et s'arrête à
+  # la classe 5, la plus haute d'origine : les classes 7 à 15 ont pu s'ajouter
+  # avant 1980, aucun texte lu ne dit quand. Les montants sont ceux de 1980,
+  # ramenés au plafond.
+  - debut: 1953
+    fin: 1979
+    points: [48, 60]
+    montants:
+      1980: {montant: 4496, monnaie: FRF, texte: JORFTEXT000000696609, decret: "n° 80-439, art. 2, au fac-similé"}
   - debut: 1980
     fin: 1986
     points: [48, 60, 84, 120, 144, 180]
     montants:
+      1980: {montant: 4496, monnaie: FRF, texte: JORFTEXT000000696609, decret: "n° 80-439, art. 2, au fac-similé"}
+      1981: {montant: 5104, monnaie: FRF, texte: JORFTEXT000000878448, decret: "n° 81-828, art. 1er, au fac-similé"}
+      1982: {montant: 5856, monnaie: FRF, texte: JORFTEXT000000859680, decret: "n° 82-674, art. 1er, au fac-similé"}
+      1983: {montant: 6352, monnaie: FRF, texte: JORFTEXT000000507436, decret: "n° 83-619, art. 1er, au fac-similé"}
       1984: {montant: 6720, monnaie: FRF, texte: LEGIARTI000006767447, decret: "n° 84-447, art. 1"}
       1985: {montant: 7120, monnaie: FRF, texte: LEGIARTI000006768533, decret: "n° 85-1085, art. 1"}
       1986: {montant: 7440, monnaie: FRF, texte: LEGIARTI000006769506, decret: "n° 86-1022, art. 1"}
   # Version du 13 mars 1987 (LEGIARTI000006770088) : une septième classe,
   # « Classe 18 correspondant à 216 points de retraite ». À partir de 1996,
-  # le décret ne fixe plus que la « Classe IV ». Le décret de 1989
-  # (n° 89-313) n'a dans les index que son sommaire : 1989 prend 1988 ramené.
+  # le décret ne fixe plus que la « Classe IV ». Celui de 1989 (n° 89-313) n'a
+  # dans les index que son sommaire, et son texte au fac-similé.
   # Celui de 1991 (n° 91-864) y est rangé sous un autre titre (voir la
   # Cipav) ; il fixe aussi une « Classe 3 » à 6 624 F, la classe III.
+  # LA GRILLE VAUT JUSQU'EN 2008 : l'article 2 change le 28 janvier 2008, mais
+  # « au 1er janvier 2009, les experts-comptables ont modifié leurs classes de
+  # cotisations (décret n° 2008-85 du 24 janvier 2008) : les classes III à XVIII
+  # disparaissent et sont remplacées par les classes A à H ; la valeur de service
+  # du point est divisée par 5 […] ; le nombre de points a été augmenté dans les
+  # mêmes proportions » (CNAVPL, document n° 11 de la séance du COR du 8 avril
+  # 2009, page 26). Le décret n° 2008-1303 le confirme : ses 2 262 € de 2008, sous
+  # le nom de « Classe A », sont encore les 48 points de la classe 4.
   - debut: 1987
-    fin: 2007
+    fin: 2008
     points: [48, 60, 84, 120, 144, 180, 216]
     montants:
       1987: {montant: 7656, monnaie: FRF, texte: LEGIARTI000006769918, decret: "n° 87-296, art. 1"}
       1988: {montant: 7920, monnaie: FRF, texte: LEGIARTI000006770752, decret: "n° 88-94, art. 1"}
+      1989: {montant: 8160, monnaie: FRF, texte: JORFTEXT000000522924, decret: "n° 89-313, art. 1er, au fac-similé"}
       1990: {montant: 8448, monnaie: FRF, texte: LEGIARTI000006774899, decret: "n° 90-311, art. 1"}
       1991: {montant: 8832, monnaie: FRF, texte: JORFARTI000001183737, decret: "n° 91-864, art. 1, classes 4 à 18"}
       1992: {montant: 9144, monnaie: FRF, texte: LEGIARTI000006776246, decret: "n° 92-326, art. 1"}
@@ -185,20 +214,14 @@ cavec_complementaire:
       2005: {montant: 1987, texte: LEGIARTI000006248064, decret: "n° 2005-1683, art. 1"}
       2006: {montant: 2083, texte: LEGIARTI000006257601, decret: "n° 2006-1579, art. 1"}
       2007: {montant: 2184, texte: LEGIARTI000006268615, decret: "n° 2007-1437, art. 1"}
+      2008: {montant: 2262, texte: LEGIARTI000019908651, decret: "n° 2008-1303, art. 1, « Classe A », les 48 points de la classe 4"}
   # Version du 28 janvier 2008 (LEGIARTI000018042862), décret n° 2008-85 :
-  # classes A à H, à 48, 180, 284, 444, 708, 1 080, 1 200 et 1 500 points.
-  # Le décret n° 2008-1303 fixe pour 2008 la « Classe A : 2 262 € », au prix
-  # du point de la classe 4 de 2007 et non de celui de 2009 (480 €) : servi
-  # tel quel, il appellerait 70 687 € la classe H. Ce montant n'est pas
-  # servi tant que la date d'effet de la nouvelle grille n'est pas lue ;
-  # 2008 prend celui de 2009 ramené. Aucun texte publié ne la date : ni le
-  # décret n° 2008-85, en vigueur le 28 janvier 2008, dont aucun des quatre
-  # articles n'en dit une ; ni les statuts approuvés le 22 février 2008
-  # (JORFARTI000018197778), dont l'article 3.3 donne les huit classes et
-  # laisse au conseil d'administration « la cotisation correspondant à un
-  # point de retraite » ; ni leur modification du 26 novembre 2010
-  # (JORFTEXT000023172855). À demander à la CAVEC.
-  - debut: 2008
+  # classes A à H, à 48, 180, 284, 444, 708, 1 080, 1 200 et 1 500 points,
+  # appelées depuis le 1er janvier 2009 (voir plus haut). La Direction de la
+  # sécurité sociale en donne la grille de 2009 (COR, même séance, document
+  # n° 11 bis) : 480, 1 802, 2 843, 4 444, 7 087, 10 811, 12 012 et 15 015 €,
+  # soit 10,01 € le point.
+  - debut: 2009
     fin: 2025
     points: [48, 180, 284, 444, 708, 1080, 1200, 1500]
     montants:
@@ -220,10 +243,42 @@ cavec_complementaire:
       2024: {montant: 760, texte: LEGIARTI000050861772, decret: "n° 2024-1214"}
       2025: {montant: 782, texte: LEGIARTI000052566419, decret: "n° 2025-1076, art. 12"}
   bornes:
+    # 2009 : la grille de la Direction de la sécurité sociale (COR, séance du 8
+    # avril 2009, document n° 11 bis). 2016 : le guide annuel de la caisse. De
+    # l'une à l'autre, 4 % de plus quand le plafond en prenait 13 : les six
+    # années qui les séparent prennent la plus proche des deux, sans suivre le
+    # plafond. 2022 :
     # « Quel est le montant de vos cotisations en 2022 ? » (cavec.fr, 4
     # janvier 2022), et les pages du 4 janvier 2023, du 8 janvier 2024 et du
     # 16 décembre 2024 pour 2025 : les mêmes bornes, sur les revenus de
-    # l'année précédente.
+    # l'année précédente. De 2017 à 2021, elles n'ont pas bougé : le COR donne
+    # pour 2018 les deux extrêmes, 16 190 et 132 780 €.
+    #
+    # L'ANCIENNE GRILLE, jusqu'en 2008, n'a pas de borne publiée. La CNAVPL dit
+    # que le passage à la nouvelle a entraîné « une augmentation significative
+    # des cotisations, surtout pour les tranches les plus élevées […], de l'ordre
+    # de + 50 % » pour les plus hautes. La classe A de 2009, de 48 points, est
+    # neuve : sans elle, les sept classes de 2008 se rangent sur les sept autres
+    # bornes de 2009, et la hausse est de 0,5 % en classe C, 12 % en D, 25 % en E,
+    # 59 % en F, 42 % en G et 47 % en H. Rang pour rang, classe A comprise, elle
+    # aurait été une baisse d'un quart au plafond. Les bornes de 1979 sont donc
+    # celles de 2009 à partir de la deuxième, ramenées au plafond de l'année du
+    # revenu (43 320 F en 1977 contre 32 184 € en 2007) : posées avant la première
+    # grille, elles restent estimées.
+    1979: [6382, 8823, 12733, 15587, 18705, 26186]
+    2009: [15550, 31100, 43000, 62055, 75960, 91155, 127615]
+    2010: [15550, 31100, 43000, 62055, 75960, 91155, 127615]
+    2011: [15550, 31100, 43000, 62055, 75960, 91155, 127615]
+    2012: [15550, 31100, 43000, 62055, 75960, 91155, 127615]
+    2013: [16190, 32350, 44740, 64560, 79040, 94850, 132780]
+    2014: [16190, 32350, 44740, 64560, 79040, 94850, 132780]
+    2015: [16190, 32350, 44740, 64560, 79040, 94850, 132780]
+    2016: [16190, 32350, 44740, 64560, 79040, 94850, 132780]
+    2017: [16190, 32350, 44790, 64560, 79040, 94850, 132780]
+    2018: [16190, 32350, 44790, 64560, 79040, 94850, 132780]
+    2019: [16190, 32350, 44790, 64560, 79040, 94850, 132780]
+    2020: [16190, 32350, 44790, 64560, 79040, 94850, 132780]
+    2021: [16190, 32350, 44790, 64560, 79040, 94850, 132780]
     2022: [16190, 32350, 44790, 64560, 79040, 94850, 132780]
     2023: [16190, 32350, 44790, 64560, 79040, 94850, 132780]
     2024: [16190, 32350, 44790, 64560, 79040, 94850, 132780]
@@ -334,6 +389,7 @@ carpv_complementaire:
 
 cavom_complementaire:
   reference: classe spéciale (deux points jusqu'en 2012, dix-huit ensuite)
+  bornes_au_plafond_du_revenu: true
   epoques:
   # Décret n° 79-265, article 2, rédaction d'origine, au fac-similé du Journal
   # officiel du 4 avril 1979, p. 763 (JORFTEXT000000337677), lu le 29 novembre
@@ -431,14 +487,33 @@ cavom_complementaire:
     # spéciale « 0 à 36 000€ », B jusqu'à 46 000, C 59 000, D 67 000, E
     # 76 000, F « 76 001€ et + ». Ses montants sont ceux du décret de 2014
     # (674 €, puis 2 696, 4 718, 6 740, 9 436 et 13 480 €) et ses points ceux
-    # d'avant 2013 (2 à 40) : son « 2012 » peut être l'année du revenu, deux
-    # ans avant l'exercice, ou une erreur. Les bornes sont prises pour
-    # l'exercice de 2014, celui des montants ; prises pour 2012, elles
-    # monteraient de 3,2 % chaque année (37 548 / 36 372). Les autres exercices les
-    # prennent ramenées au plafond, rang pour rang, comme à la Cipav. Le
-    # revenu qui range l'assuré est celui de l'exercice : les statuts, qui
-    # désignent l'année, ne sont pas lus (aucune ligne au bloc `regles`).
+    # d'avant 2013 (2 à 40) : son « 2012 » est l'année du revenu, deux ans avant
+    # l'exercice, comme la CNAVPL l'écrit de la CAVOM en 2009 (bloc `regles`).
+    # 2009 : la grille de la Direction de la sécurité sociale (COR, séance du 8
+    # avril 2009, document n° 11 bis), aux montants et aux points du décret (420 €
+    # et 2 points jusqu'à 35 502 €, 8 400 € et 40 points au-delà de 75 595 €). De
+    # l'une à l'autre, 1 à 2 % de plus quand le plafond en prenait 9 : les quatre
+    # années qui les séparent prennent la plus proche des deux, et 2015 celle de
+    # 2014, sans suivre le plafond.
+    #
+    # AVANT 2009, celle de 2009 ramenée au plafond de l'année du revenu (48 000 F en
+    # 1978 contre 32 184 € en 2007), CLASSE POUR CLASSE. De 1987 à
+    # 2008, les classes sont celles de 2009. De 1980 à 1986, une classe A de
+    # quatre points s'intercale entre la spéciale et la B, et la E est la plus
+    # haute : la réforme de 1987 supprime l'une et crée la F, sans que rien lu ne
+    # déplace les autres. B, C, D et E gardent donc leurs bornes de 2009 (prises
+    # rang pour rang, elles rangeaient chacun une classe trop bas). La borne qui
+    # sépare la spéciale de la A n'est publiée nulle part : la moitié de celle où
+    # commence la B, comme la A a la moitié de ses points (4 036 € en 1980).
+    1980: [4036, 8072, 10253, 13239, 15112]
+    1987: [17950, 22797, 29438, 33602, 38220]
+    2009: [35502, 45090, 58225, 66460, 75595]
+    2010: [35502, 45090, 58225, 66460, 75595]
+    2011: [35502, 45090, 58225, 66460, 75595]
+    2012: [36000, 46000, 59000, 67000, 76000]
+    2013: [36000, 46000, 59000, 67000, 76000]
     2014: [36000, 46000, 59000, 67000, 76000]
+    2015: [36000, 46000, 59000, 67000, 76000]
 
 # L'ANNÉE DE REVENU ET LA CLASSE DE DÉBUT D'ACTIVITÉ
 # ---------------------------------------------------
@@ -505,13 +580,28 @@ regles:
     # d'exercice ». Statuts de 2018 (arrêté du 20 août 2018,
     # JORFARTI000037363871), pour les cotisations de 2019 et après : le revenu
     # « de l'exercice précédent », la classe A « pour sa première année civile
-    # d'exercice ».
+    # d'exercice ». Avant 2008, les statuts ne sont pas lus : le modèle prolonge
+    # l'avant-dernière année, que la CNAVPL dit de règle dans les complémentaires
+    # libérales (« Sauf exceptions, le calcul de la cotisation tient compte du
+    # revenu […] afférente à l'année « n-2 » », COR, 8 avril 2009, document n° 11)
+    # et sur laquelle les bornes de 2009, ramenées, sont construites.
     annee_de_revenu:
-    - {debut: 2008, fin: 2018, decalage: 2}
+    - {debut: 1953, fin: 2018, decalage: 2}
     - {debut: 2019, fin: null, decalage: 1}
     classe_de_debut:
     - {debut: 2012, fin: 2018, rang: 0, annees: 2}
     - {debut: 2019, fin: null, rang: 0, annees: 1}
+  cavom_complementaire:
+    # « Cotisations […] par tranches au revenu professionnel net provenant de
+    # l'activité libérale afférente à l'année « n-2 » » (CNAVPL, document n° 11
+    # de la séance du COR du 8 avril 2009, annexe 2, « Officiers ministériels et
+    # publics »), et la grille de 2014 du mémoire est celle de « 2012 ». Avant
+    # 2009, les statuts ne sont pas lus : le modèle prolonge la même année, que le
+    # document dit de règle (« Sauf exceptions ») et sur laquelle les bornes de
+    # 2009, ramenées, sont construites. Qui débute n'a pas de revenu deux ans
+    # avant : la classe spéciale, la plus basse, ses deux premières années.
+    annee_de_revenu:
+    - {debut: 1979, fin: 2015, decalage: 2}
   carpv_complementaire:
     # Décret n° 50-1318, article 2, version du 2 décembre 1997
     # (LEGIARTI000006776823) : le revenu « de l'avant-dernière année » ;

@@ -4667,9 +4667,11 @@ inventaire:
     manque: >-
       L'assiette est reconstituée par un facteur moyen de commissions, qui ne décrit
       aucun assuré en particulier, et plafonnée à treize plafonds de la sécurité sociale,
-      quand le texte la borne d'un plancher et d'un plafond propres. Le rendement technique
-      de 5,04 %, publié depuis 2023, est supposé le même avant : le coefficient de référence
-      et les points annuels d'avant ne sont pas lus. La règle d'âge d'avant le 1er juillet
+      quand le texte la borne d'un plancher et d'un plafond propres. La valeur de service
+      est publiée en 2009, en 2018 et depuis 2022, et ses hausses depuis 2005 ; le coefficient
+      de référence, en 2009, en 2018 et depuis 2023. Les autres se tirent du rendement
+      technique : 5,04 % depuis 2005, celui que la CNAVPL a tracé pour le COR de 2000
+      à 2004, et celui de 2000, 5,84 %, avant. La règle d'âge d'avant le 1er juillet
       2011, publiée au Journal officiel en fac-similé et au Bulletin officiel, est supposée
       celle des statuts de 2011. Le capital unique versé sous 1 500 points (statuts
       de 2011, article 21 ; règlement de 2026, article 10 ; fiche `capital_unique_cavamac`)
@@ -4748,11 +4750,11 @@ inventaire:
     manque: >-
       Le régime par classes de 1979 à 2015 (décret n° 79-265, art. 2) est servi classe
       par classe, mais ses bornes de revenu, fixées par les statuts hors index, ne sont
-      connues que pour 2014 et ramenées au plafond les autres années ; la classe de
+      connues que pour 2009 et 2014 et ramenées au plafond avant 2009 ; la classe de
       1979, la classe B pour tous, ne dépend pas du revenu, et l'option n'est pas servie.
-      Les points de ces classes sont comptés au prix de chaque exercice, mais la valeur
-      de service n'est connue qu'en 2012-2016, 2021, 2023 et 2026, et un départ d'avant
-      2012 reçoit celle de 2012 ramenée aux prix. Les régimes des huissiers (1953) et
+      La valeur de service est publiée en 2009, 2018, 2021, 2023, 2024, 2025 et 2026
+      ; celle de 2000 à 2008 est lue sur un graphique de la CNAVPL, et un départ d'avant
+      2000 reçoit celle de 2000 ramenée aux prix. Les régimes des huissiers (1953) et
       des officiers ministériels (1955), que le décret remplace, lus au Journal officiel,
       ne sont pas portés : en classe I, l'officier ministériel qui n'est pas huissier
       y acquiert 92 points de 1956 à 1978.

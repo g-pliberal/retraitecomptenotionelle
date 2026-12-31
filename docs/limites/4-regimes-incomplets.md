@@ -272,6 +272,21 @@ celle de 2000 y est ramenée par les prix. Le statut ne distingue pas les
 masseurs-kinésithérapeutes des infirmiers, et ne porte pas le supplément de
 points que le règlement donne aux premiers pour leurs années d'avant 1983.
 
+**Celles de la CAVOM, de la CAVEC et de la CAVAMAC le sont depuis le même jour**,
+par `scripts/fetch/cavom_points.py`, `cavec_points.py` et `cavamac_points.py`. À
+la CAVOM et à la CAVEC, le décret de chaque année donne le montant de la première
+classe, et l'article 2 ses points ; à la CAVOM depuis 2016, le décret porte le
+prix lui-même. À la CAVAMAC, la caisse publie son coefficient de référence.
+Quatre réserves. Les bornes de revenu des classes d'avant 2009 ne sont publiées
+nulle part : celles de 2009 y sont ramenées par les plafonds, et un revenu proche
+d'une borne change de classe pour peu ; à la CAVOM, celui d'un salaire moyen l'est
+de 1980 à 2008. L'année du revenu qui range l'assuré est
+l'avant-dernière, que la CNAVPL dit de règle en 2009 et que les statuts d'avant,
+non lus, pourraient contredire. La valeur de service manque avant 2000 à la CAVOM,
+avant 1959 à la CAVEC et avant 2005 à la CAVAMAC, où la première connue est ramenée
+par les prix. Et le coefficient de référence de la CAVAMAC d'avant 2005 se déduit
+du rendement, lui-même présumé avant 2000.
+
 **La complémentaire des médecins est raccordée** : la chronologie de la CARMF
 donne, pour chaque année depuis que la cotisation est toute proportionnelle,
 la cotisation maximale, les dix points qu'elle attribue et la valeur du point,

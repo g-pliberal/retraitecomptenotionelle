@@ -36,9 +36,13 @@ inventaire:
     L'assiette est reconstituée par un facteur moyen de commissions, qui ne
     décrit aucun assuré en particulier, et plafonnée à treize plafonds de la
     sécurité sociale, quand le texte la borne d'un plancher et d'un plafond
-    propres. Le rendement technique de 5,04 %, publié depuis 2023, est
-    supposé le même avant : le coefficient de référence et les points
-    annuels d'avant ne sont pas lus. La règle d'âge d'avant le
+    propres. La valeur de service est publiée en 2009, en 2018 et depuis
+    2022, et ses hausses depuis 2005 ; le coefficient de référence, en 2009,
+    en 2018 et depuis 2023. Les autres se tirent du rendement technique :
+    5,04 % depuis 2005, celui
+    que la CNAVPL a tracé pour le COR de 2000 à 2004, et celui de 2000,
+    5,84 %, avant.
+    La règle d'âge d'avant le
     1er juillet 2011, publiée au Journal
     officiel en fac-similé et au Bulletin officiel, est supposée celle des
     statuts de 2011. Le capital unique versé sous 1 500 points (statuts de
@@ -372,15 +376,16 @@ cotisation:
       « Les dispositions du présent décret prennent effet au 1er janvier
       1993 », article 2, JORFARTI000001899185). 6,30 % × 110 % = 6,93 %.
       SEULS LES 6,30 % OUVRENT DES DROITS (`taux_calcul_points`, lu sur le
-      chemin des cotisations : `droits_au_taux_de_calcul`), au rendement
-      technique de 5,04 % (`rendements_points.csv`). 1 000 € de
-      commissions de 2010 (90,03 € versés, 63 € statutaires), liquidés en
-      2030 : 63 × 5,04 % = 3,18 € de pension (euros de 2010), si le
-      coefficient de référence suit les prix ; le modèle portait jusqu'au
-      5 décembre 2026 toute la cotisation versée au rendement par euro
-      versé de l'année de liquidation, 90,03 × 4,14 % = 3,73 € (Q17, D1 :
-      recommandation du lot retenue le 5 décembre 2026, déclarée, question
-      posée à la caisse). Depuis juillet 2011, la lettre le dit : « CA
+      chemin des cotisations : `droits_au_taux_de_calcul`), en points, au
+      coefficient de référence de l'année (`valeurs_point.csv`,
+      `scripts/fetch/cavamac_points.py`). 1 000 € de commissions de 2022
+      (63 € statutaires), sur la cotisation de 2023 : 63 / 7,597 = 8,29
+      points, 3,42 € de pension en 2026. Le modèle portait jusqu'au 5
+      décembre 2026 toute la cotisation versée au rendement par euro
+      versé de l'année de liquidation (Q17, D1 : recommandation du lot
+      retenue le 5 décembre 2026, déclarée, question posée à la caisse),
+      et jusqu'au 31 décembre 2026 la part statutaire à 5,04 %,
+      revalorisée aux prix, que la valeur du point n'a pas suivis. Depuis juillet 2011, la lettre le dit : « CA
       désigne le montant de la cotisation génératrice de droits » (statuts
       de 2011, article 10 ; règlement de 2026, article 1er).
     assiette: plafonnee_13_pass
@@ -547,8 +552,10 @@ cotisation:
       n'est donc pas `sans_employeur`. LE RENDEMENT TECHNIQUE est de 5,04 %
       (valeur de service sur coefficient de référence : 0,3829 / 7,597 en
       2023, 0,3994 / 7,9246 en 2024, 0,4123 / 8,1806 en 2026), 4,14 % de ce
-      qui est versé à 121,6 %. Le modèle porte la part statutaire de chaque
-      année à ces 5,04 % (`rendements_points.csv`) : voir la ligne de 1993.
+      qui est versé à 121,6 %. La part statutaire de chaque année achète ses
+      points au coefficient de l'année (`valeurs_point.csv`) : voir la ligne
+      de 1993 ; ces 5,04 % (`rendements_points.csv`) ne servent plus qu'aux
+      cotisations d'après 2027.
     assiette: plafonnee_13_pass
     assiette_facteur_revenu: 2.387
     assiette_annee_de_revenu: {agent_general_assurance: 1}
@@ -558,39 +565,11 @@ cotisation:
     taux_calcul_points: 0.063
     droits_au_taux_de_calcul: true
     part_salariale: 0.673629
-servi:
-  - du: 1968-01-01
-    au: 2024-01-01
-    notes: >-
-      La valeur de service de 2023, publiée par la caisse (délibération du
-      conseil d'administration, statuts de 2011, article 26), ramenée par les
-      prix aux années d'avant, comme le moteur le fait d'une première valeur
-      connue : une approximation, que la valeur de 2020 lue chez un tiers,
-      0,3601 €, dit grossière. Elle ne sert qu'à compter les points sous le
-      seuil du capital unique (fiche `capital_unique_cavamac`) :
-      la pension reste calculée par le rendement.
-    valeur_point_euros: 0.3829
-    valeur_point_annee: 2023
-  - du: 2024-01-01
-    au: 2026-01-01
-    notes: >-
-      Valeur de service de 2024, publiée par la caisse ; celle de 2025 n'est
-      pas lue.
-    valeur_point_euros: 0.3994
-    valeur_point_annee: 2024
-  - du: 2026-01-01
-    notes: >-
-      « Valeur du point 0,4123 € » (paramètres 2026 de la caisse), fixée par
-      le conseil d'administration « avec effet au 1er janvier de chaque
-      année » (règlement de 2026, article 15).
-    valeur_point_euros: 0.4123
-    valeur_point_annee: 2026
-
 # LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "63bd087aea00"}
+  relue: {le: 2026-12-31, regle: "c6f133821d51"}
   ident: cavamac
   rang: 170
   famille: independant
@@ -606,6 +585,6 @@ caisse:
     par arrêté.
   fait: La seule caisse de libéraux où des entreprises cotisent pour leurs mandataires.
   simulateur: >-
-    Les commissions sont estimées par une moyenne de la profession, et ce que
-    rapportait un point avant 2023 est supposé le même qu'aujourd'hui.
+    Les commissions sont estimées par une moyenne de la profession, et le prix
+    d'un point est reconstitué avant 2023, sauf en 2009 et en 2018.
   chiffres: {suivi: cnavpl, code: cavamac, tete: [CAISSE, CAISSE]}

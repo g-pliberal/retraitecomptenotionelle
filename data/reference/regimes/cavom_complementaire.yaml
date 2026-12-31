@@ -45,13 +45,14 @@ inventaire:
   manque: >-
     Le régime par classes de 1979 à 2015 (décret n° 79-265, art. 2) est
     servi classe par classe, mais ses bornes de revenu, fixées par les
-    statuts hors index, ne sont connues que pour 2014 et ramenées au
-    plafond les autres années ; la classe de 1979, la classe B pour tous,
-    ne dépend pas du revenu, et l'option n'est pas servie. Les points de ces
-    classes sont comptés au prix de chaque exercice, mais la valeur de
-    service n'est connue qu'en 2012-2016, 2021, 2023 et 2026, et un départ
-    d'avant 2012 reçoit celle de 2012 ramenée aux prix. Les régimes des huissiers (1953) et des officiers
-    ministériels (1955), que le décret remplace, lus au Journal officiel,
+    statuts hors index, ne sont connues que pour 2009 et 2014 et ramenées au
+    plafond avant 2009 ; la classe de 1979, la classe B pour tous,
+    ne dépend pas du revenu, et l'option n'est pas servie. La valeur de
+    service est publiée en 2009, 2018, 2021, 2023, 2024, 2025 et 2026 ; celle
+    de 2000 à 2008 est lue sur un graphique de la CNAVPL, et un départ
+    d'avant 2000 reçoit celle de 2000 ramenée aux prix. Les régimes des
+    huissiers (1953) et des officiers ministériels (1955), que le décret
+    remplace, lus au Journal officiel,
     ne sont pas portés : en classe I, l'officier ministériel qui n'est pas
     huissier y acquiert 92 points de 1956 à 1978.
 structure:
@@ -84,8 +85,8 @@ liquidation:
       par les statuts, HORS INDEX, et le montant de la classe spéciale par
       décret annuel, lu de 1979 à 2015 : les périodes de
       cotisation de 1979 à 2015 appellent la classe
-      (`cotisation_par_classes`), sur les bornes d'une grille de 2014
-      ramenées au plafond — voir la période de cotisation de 1980. La fiche
+      (`cotisation_par_classes`), sur les bornes de 2009, ramenées au
+      plafond, et celles de 2014 — voir la période de cotisation de 1980. La fiche
       y projetait en arrière le taux proportionnel de 12,5 % de la réforme
       du 1er janvier 2016 (décret n° 2015-1875 du 30 décembre 2015,
       article 1er).
@@ -141,10 +142,14 @@ liquidation:
       pour le minimum, soit 9 131 € à 12,5 %, divisés par le même prix.
       LE RENDEMENT EST PUBLIÉ ET IL SE VÉRIFIE : la valeur de service de
       2026, 3,3745 €, divisée par la valeur d'achat, 55,1390 €, donne les
-      6,12 % que le guide écrit et que `rendements_points.csv` porte pour
-      toute la période. La valeur d'achat de 2025, 54,4317 €, est au
-      Journal officiel (décret n° 2025-1076, article 12), et celle de 2026
-      aussi (décret n° 2026-1179, article 11, 2°, JORFARTI000055260101).
+      6,12 % que le guide écrit. CHAQUE ANNÉE ACHÈTE POURTANT SES POINTS À
+      SON PRIX (`valeurs_point.csv`, `scripts/fetch/cavom_points.py`), que le
+      décret des cotisations de l'exercice publie depuis 2016 : 54,4317 € en
+      2025 (n° 2025-1076, article 12), 55,1390 € en 2026 (n° 2026-1179,
+      article 11, 2°, JORFARTI000055260101). Jusqu'au 31 décembre 2026, le
+      modèle servait les cotisations d'après 2015 à 6,12 %, revalorisées aux
+      prix, que la valeur du point n'a pas suivis ; ce rendement ne sert plus
+      qu'aux cotisations d'après 2026, au prix inconnu.
       « LA LIQUIDATION DU RÉGIME COMPLÉMENTAIRE EST OPÉRÉE UNIQUEMENT EN
       FONCTION DE L'ÂGE » : ni durée requise, ni carrière longue. Les âges
       sont ceux du règlement (article 1er, I, 1° et 2°, approuvé par
@@ -234,10 +239,11 @@ cotisation:
       en 1984 (n° 84-445), 1 286 F en 1986. La classe se détermine selon le
       revenu, dans les conditions des statuts, que ni l'index ni la caisse
       ne publient : le
-      modèle prend les bornes de la seule grille trouvée, celle d'un mémoire
-      de l'Institut des actuaires pour l'exercice 2014 (36 000, 46 000,
-      59 000, 67 000 et 76 000 €), ramenées au plafond, sur le revenu de
-      l'année. L'option pour une classe supérieure n'est pas servie.
+      modèle prend celles de 2009 (35 502, 45 090, 58 225, 66 460 et
+      75 595 €), que la Direction de la sécurité sociale a remises au COR,
+      ramenées au plafond, la classe A commençant à la moitié de la première,
+      et le revenu de l'avant-dernière année. L'option pour une classe
+      supérieure n'est pas servie.
   - du: 1987-01-01
     au: 2013-01-01
     assiette: plafonnee_8_pass
@@ -314,7 +320,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-28, regle: "97826ff01648"}
+  relue: {le: 2026-12-31, regle: "0a02a8c6e8e4"}
   ident: cavom
   rang: 210
   famille: independant
@@ -330,7 +336,7 @@ caisse:
     approuve par arrêté.
   fait: Ses salariés cotisent au même régime que les libéraux, à un taux moindre.
   simulateur: >-
-    Les bornes des classes de cotisation ne sont connues que pour 2014, et la
-    valeur du point que depuis 2012 : le reste est estimé. Les régimes d'avant
-    1979 manquent.
+    Les bornes des classes de cotisation ne sont connues que pour 2009 et 2014,
+    et la valeur du point que depuis 2009 : le reste est estimé. Les régimes
+    d'avant 1979 manquent.
   chiffres: {suivi: cnavpl, code: cavom}
