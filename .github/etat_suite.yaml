@@ -1,11 +1,24 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: fd87ca0d5cbdbf0fadaa9b4e3cab63f78239ef70
-date: 2026-12-31T21:43:26Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53041477889
+sources: 6e51b96ba86ee88e4a9ed4b338e0c8711773a7d3
+date: 2026-12-31T21:59:03Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53042482572
 echecs:
-  - "scripts/regenerer.py a échoué"
-presomptions: non_jouee
+  - "FAILED tests/test_leviers.py::test_la_proposition_finit_en_excedent_avec_ses_deux_recettes - assert 0.022383707539760822 < 0.01"
+presomptions: vert
 durees:
-  fabrique: 545
+  fabrique: 400
+  suite: 310
+  tranche_1: 238
+  tranche_2: 134
+  tranche_3: 177
+  tranche_4: 310
+  tranche_5: 201
+  tranche_6: 303
+  tranche_7: 154
+  tranche_8: 196
+  garde: 179
+bouge:
+  temoins: 15 sur 1064
+  plus_grand_ecart: "retraite_majoree_en_1982, scénario 2 : 72 € → 73 € par an (+0,73 %)"
