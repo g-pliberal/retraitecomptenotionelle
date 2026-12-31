@@ -1,22 +1,32 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: b9f34eacd1850b2ca087a19efd3b6960e75facb7
-date: 2026-12-31T20:40:45Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53032789544
-presomptions: vert
+sources: 7b872f8d5ca132080c17be389dca4a25268e7201
+date: 2026-12-31T21:04:16Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53036400889
+presomptions: rouge
+presomptions_echecs:
+  - "FAILED tests/test_majoration_enfants_arrco_1999_2011.py::test_depuis_2012_la_naissance_ne_compte_plus[12-0.1] - assert 117.26290667028198 == 449.74065450173725 ± 4.5e-04"
+  - "FAILED tests/test_majoration_enfants_arrco_1999_2011.py::test_l_enfant_ne_apres_le_depart_ne_compte_pas[1949-60-salarie_prive_non_cadre-2010-03-codes0] - AssertionError: assert 0 > 0.0"
+  - "FAILED tests/test_majoration_enfants_arrco_1999_2011.py::test_l_enfant_ne_apres_le_depart_ne_compte_pas[1952-61-salarie_prive_cadre-2014-03-codes1] - AssertionError: assert 0 > 0.0"
+  - "FAILED tests/test_majoration_enfants_arrco_1999_2011.py::test_l_enfant_ne_apres_le_depart_ne_compte_pas[1957-62-salarie_prive_cadre-2020-03-codes2] - AssertionError: assert 0 > 0.0"
+  - "FAILED tests/test_majoration_enfants_arrco_1999_2011.py::test_les_enfants_a_charge_sans_le_coefficient - AssertionError: assert [('2005-06-01... 0 ± 1.0e-12)] == [('2005-07-01...-03-01', 0.0)]"
+  - "FAILED tests/test_majoration_enfants_arrco_1999_2011.py::test_la_charge_porte_aussi_sur_les_points_d_avant_1962 - assert 3674.022627259274 == 3711.8991491897823 ± 0.0037119"
+  - "FAILED tests/test_majoration_enfants_arrco_1999_2011.py::test_la_charge_s_ajoute_aux_anciens_reglements[60-0.78] - AssertionError: assert ('2009-06-01'...16-06-01', ()) == ('2009-07-01'...16-06-01', ())"
+  - "FAILED tests/test_majoration_enfants_arrco_1999_2011.py::test_la_charge_s_ajoute_aux_anciens_reglements[65-1.0] - AssertionError: assert ('2009-06-01'...16-06-01', ()) == ('2009-07-01'...16-06-01', ())"
+  - "FAILED tests/test_majoration_enfants_arrco_1999_2011.py::test_le_coefficient_sort_au_1er_janvier_1999[12-0.78] - assert 269.5864312636819 == 345.62362982523314 ± 3.5e-04"
 durees:
-  fabrique: 594
-  suite: 270
-  tranche_1: 239
-  tranche_2: 133
-  tranche_3: 179
-  tranche_4: 171
-  tranche_5: 226
-  tranche_6: 189
-  tranche_7: 149
-  tranche_8: 270
-  garde: 199
+  fabrique: 653
+  suite: 598
+  tranche_1: 345
+  tranche_2: 592
+  tranche_3: 341
+  tranche_4: 288
+  tranche_5: 309
+  tranche_6: 279
+  tranche_7: 447
+  tranche_8: 598
+  garde: 233
 bouge:
-  temoins: 29 sur 1064
-  plus_grand_ecart: "statut_expert_comptable_1935, scénario 1 : 13 700 € → 16 725 € par an (+22,08 %)"
+  temoins: 1 sur 1064
+  plus_grand_ecart: "enfants_un_trimestre_par_annee_d_education, scénario 1 : 10 663 € → 10 708 € par an (+0,42 %)"
