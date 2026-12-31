@@ -170,13 +170,14 @@ def test_le_pont_rend_la_simulation_d_une_carriere_d_un_seul_statut():
     des types ; et ce que les sondes lisent en plus — le diviseur de chaque
     scénario, la fiche de paie de l'année de référence sous le droit en
     vigueur et sous la proposition. L'exemple du README : la proposition lui
-    retire 5,4 % de sa pension, et ajoute 25,5 % à son net d'aujourd'hui."""
+    retire 6,4 % de sa pension, le point du fonds des mauvaises années compris, et
+    ajoute 24,7 % à son net d'aujourd'hui."""
     lus = _rendu({"a": ("simulateur.simuler", pont.SIMULATEUR, FONCTIONNAIRE)})
     resultat, remuneration = lus["a"]["resultat"], lus["a"]["remuneration"]
     assert resultat["assure"]["annee_naissance"] == 1975
     assert resultat["assure"]["affiliations"] == ["fonctionnaire_etat"]
     liberal = resultat["scenarios"]["notionnel_liberal"]
-    assert round(liberal["variation_vs_actuel"] * 100, 1) == -5.4
+    assert round(liberal["variation_vs_actuel"] * 100, 1) == -6.4
     # Le scénario 2 part avec l'étalon : son écart est le rapport des deux pensions.
     retroactif = resultat["scenarios"]["notionnel_retroactif"]
     assert retroactif["variation_vs_actuel"] == (
