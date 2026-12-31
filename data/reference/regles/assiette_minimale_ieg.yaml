@@ -4,24 +4,48 @@ intitule: >-
   L'assiette minimale de la pension des industries électriques et gazières (annexe 3 au
   statut national, article 19, I et IV) : la pension prise au taux plein, ou à l'âge qui
   annule la décote, se calcule sur un salaire au moins égal à celui d'un coefficient du
-  statut, 268,3 jusqu'en 2007, 271,5 depuis 2016.
+  statut, à l'ancienneté de l'agent : 268,3 jusqu'en 2007, 271,5 depuis 2016. Il fallait
+  quinze ans de services avant 2017.
 domaine: minima
 regimes:
 - ieg
-etape: liquider_chaque_regime
+etape: completer_tous_regimes
 face: droit
-etat: manquante
+etat: approchee
 lit:
-- le salaire de référence de l'agent
-- sa durée d'assurance et son âge, qui disent si la pension est au taux plein
-- le motif du départ — enfant ou conjoint invalide, inaptitude, handicap, invalidité
+- le salaire de référence de l'agent et la pension calculée dessus
+- ses services dans la branche, qui font son ancienneté et disent le dernier mois payé
+- sa durée d'assurance, son âge, la décote de sa pension, un enfant invalide, son
+  invalidité, sa mort en service, qui disent s'il a droit au salaire minimal
+- le salaire national de base de la branche, et les revalorisations de ses pensions
 ecrit:
-- le salaire de référence, porté à celui du coefficient minimal
+- la pension relevée du salaire de l'agent au salaire minimal, et l'avantage qui le dit
+- ce que chaque relèvement du coefficient ajoute ensuite à la pension en cours, puis à
+  sa réversion
+- la pension que la réversion lit, quand l'agent n'avait pas droit au salaire minimal
 dates_qui_decident:
 - liquidation.date_effet
 # Lue le 31 décembre 2026 dans l'index LEGI, en écrivant le minimum de pension du II du
 # même article (fiche minimum_pension_ieg), qui la tenait jusque-là : deux règles, deux
 # conditions de ressources.
+#
+# LE SALAIRE MINIMAL D'UN AN est le salaire national de base du dernier mois de services
+# (data/reference/legislation/salaire_national_de_base_ieg.csv), revalorisé comme les
+# pensions, dès le lendemain, jusqu'à un départ qui ne les suit pas (articles 18 et 20),
+# et multiplié par treize
+# (`mois_de_salaire`, la gratification de fin d'année de l'article 18), par le coefficient
+# du texte sur cent, par celui de l'ancienneté et par la majoration résidentielle.
+# `echelons` : à partir de tant d'années de services, tel coefficient d'ancienneté ;
+# l'embauche se fait au quatrième échelon, 9 % (SUD-Énergie, 2015). L'accord du 29 janvier
+# 2008 en a ajouté deux, `echelons_de_2008`, à 34 et 38 ans en 2008, ramenés « progressivement »
+# à 30 et 34 ans en 2012 (COR, 2009), un an chaque année. `detention_en_mois` : le
+# coefficient est celui que l'agent détient « depuis six mois au moins » (article 18).
+# Les COEFFICIENTS suivent la « période de versement » : une pension en cours change de
+# coefficient au 1er janvier 2010, 2012, 2014 et 2016, et la réversion avec elle. Celles
+# d'avant juillet 2008 (`pensions_en_cours_le`) ont le leur à l'entrée en vigueur du
+# décret n° 2008-627.
+# `droit_ancien` : qui avait, avant 2017, l'âge de partir des articles 16 et 17-1, garde
+# les quinze ans de services (décret n° 2011-290, article 25, III).
 versions:
 - id: sans_condition_lue_avant_2008
   statut: supposee
@@ -37,11 +61,30 @@ versions:
   contenu:
     droit: >-
       un salaire de référence au moins égal à celui du coefficient 268,3
+    conditions: >-
+      les quinze ans de services de la rédaction de 2008, faute d'avoir lu celles d'avant
+    parametres: &quinze_ans_de_services
+      coefficients: &coefficients
+      - [null, 268.3]
+      - ["2008-01-01", 269.4]
+      - ["2010-01-01", 269.9]
+      - ["2012-01-01", 270.4]
+      - ["2014-01-01", 271.0]
+      - ["2016-01-01", 271.5]
+      echelons: &echelons [[0, 1.09], [6, 1.12], [9.5, 1.15], [13, 1.18], [17, 1.22], [21, 1.26], [25, 1.30]]
+      echelons_de_2008: &echelons_de_2008 {echelons: [[30, 1.315], [34, 1.33]], de: 2008, a: 2012}
+      detention_en_mois: 6
+      majoration_residentielle: 0.24
+      mois_de_salaire: 13
+      pensions_en_cours_le: "2008-07-01"
+      annees_de_services: 15
+      fiabilite: moyenne
   exemples: aucun trouvé
   exemples_cherches: l'index LEGI et le site de la CNIEG, le 31 décembre 2026
 - id: quinze_ans_de_services_2008
   statut: lue
   textes:
+  - {id: JORFARTI000019080246, article: "décret n° 2008-627 du 27 juin 2008, article 2", en_vigueur: 2008-07-01, publie_le: 2008-06-29, lu_le: 2026-12-31, citation: "Le présent décret entre en vigueur le 1er juillet 2008"}
   - {id: LEGIARTI000019226006, article: "annexe 3 au statut national, article 19, I", en_vigueur: 2008-06-30, lu_le: 2026-12-31, citation: "Pour les agents justifiant d'une durée minimale de services de quinze ans telle que définie à l'article 1er de la présente annexe"}
   nee_de: LEGIARTI000019226006
   bornes:
@@ -52,12 +95,23 @@ versions:
       versement des prestations » : 268,3 jusqu'en 2007, 269,4 en 2008 et 2009, 269,9 en
       2010 et 2011, 270,4 en 2012 et 2013, 271 en 2014 et 2015, 271,5 depuis 2016
     conditions: >-
-      quinze ans de services, ou une prestation d'invalidité, sans condition de durée
+      quinze ans de services, ou une prestation d'invalidité, sans condition de durée ; la
+      décote n'en prive pas
+    lecture: >-
+      « les prestations servies » le sont sur le coefficient de leur « période de
+      versement » : les pensions et les réversions en cours en changent aussi, et celles
+      d'avant juillet 2008 le reçoivent ce jour-là, sur le salaire de base d'alors. Celle qui
+      ne suit pas la fin des services garde le coefficient de cette fin, 268,3 au moins.
+      L'agent mort avant son départ a la pension du jour de son décès (article 22) : ses
+      services s'y arrêtent, mort en service il a le salaire de base de ce mois-là, et les six
+      mois d'échelon ne lui sont pas opposés (article 18)
+    parametres: *quinze_ans_de_services
   exemples: aucun trouvé
   exemples_cherches: le site de la CNIEG, le 31 décembre 2026
 - id: taux_plein_2017
   statut: lue
   textes:
+  - {id: JORFARTI000023728698, article: "décret n° 2011-290 du 18 mars 2011, article 25, III", en_vigueur: 2017-01-01, publie_le: 2011-03-20, lu_le: 2026-12-31, citation: "les agents qui ont atteint, avant cette date, l'âge de liquidation qui leur était applicable en vertu des 1° et 2° du I de l'article 16 et de l'article 17-1 [...] conservent le bénéfice des dispositions de l'article 19 [...] dans leur rédaction antérieure au présent décret"}
   - {id: LEGIARTI000029150204, article: "annexe 3 au statut national, article 19, IV", en_vigueur: 2017-01-01, lu_le: 2026-12-31, citation: "Le I s'applique aux pensions de vieillesse de droit direct lorsque le nombre de trimestres de durée d'assurance, telle que définie au III de l'article 10, est égal au nombre de trimestres nécessaire pour obtenir le pourcentage maximum de la pension mentionné à l'article 9 ou si l'intéressé a atteint l'âge ou la durée de services auxquels s'annule le coefficient de minoration prévu au I de l'article 10"}
   - {id: LEGIARTI000052046924, article: "annexe 3 au statut national, article 19, IV", en_vigueur: 2025-08-06, lu_le: 2026-12-31, citation: "n'excède pas le montant fixé par le décret prévu à l'antépénultième alinéa de l'article L. 17 du code des pensions civiles et militaires de retraite ou le montant résultant de l'application du I si celui-ci est plus élevé"}
   nee_de: LEGIARTI000029150204
@@ -72,33 +126,129 @@ versions:
       départ pour enfant ou conjoint invalide, inaptitude, longue maladie, handicap ou
       invalidité (articles 16, I, 5° à 8°, 17 et 37) ; avoir pris toutes ses autres
       pensions ; et sous un plafond du total des pensions, que fixe le décret de
-      l'article L. 17 du code des pensions, jamais paru (fiche minimum_pension_sncf)
+      l'article L. 17 du code des pensions, jamais paru (fiche minimum_pension_sncf). Qui
+      avait, avant 2017, l'âge de prendre sa pension garde les conditions d'avant
+    lecture: >-
+      le IV ne pose ses conditions qu'aux « pensions de vieillesse de droit direct » : la
+      réversion se calcule sur le salaire minimal, que la pension de l'agent l'ait fait ou
+      non. L'annuaire de la caisse s'y accorde : 5 134 réversions l'ont, plus que les 4 655
+      pensions de vieillesse. L'agent que son handicap dispense de décote sans l'avancer n'est
+      ni à l'âge ni à la durée qui l'annulent : il ne l'a pas. La caisse calcule dans cet
+      ordre : la pension, surcote comprise, « élevée éventuellement à l'assiette minimum », la
+      majoration pour enfants, dans la limite de ce salaire, puis le minimum de pension du II
+      (circulaire n° 2026/03)
+    parametres:
+      coefficients: *coefficients
+      echelons: *echelons
+      echelons_de_2008: *echelons_de_2008
+      detention_en_mois: 6
+      majoration_residentielle: 0.24
+      mois_de_salaire: 13
+      pensions_en_cours_le: "2008-07-01"
+      annees_de_services: 15
+      taux_plein: true
+      droit_ancien: {ages_du: "2008-07-01", avant: "2017-01-01"}
+      fiabilite: moyenne
   exemples: aucun trouvé
-  exemples_cherches: le site de la CNIEG, le 31 décembre 2026
+  exemples_cherches: >-
+    le site de la CNIEG, le 31 décembre 2026. Un historien de la branche écrit 1 971 euros par
+    mois en 2024 pour une carrière complète, à 25 % de majoration résidentielle (sources) ; la
+    formule de la fiche en donne 1 966
+approximations:
+- ecart: >-
+    la majoration résidentielle est de 24 % pour tous, la plus basse des trois taux de la
+    branche ; la saisie ne demande pas le lieu du dernier travail, et le taux de 25 % vaut en
+    région parisienne
+  effet: >-
+    16 euros par mois de moins, au 1er janvier 2026, sur une pension entière de
+    1 976 euros, à qui a fini sa carrière à Paris
+- ecart: >-
+    l'ancienneté est celle des services dans la branche, et l'échelle celle d'aujourd'hui, à
+    toute date ; ni l'ancienneté qu'un employeur reprend à l'embauche, ni les trois premiers
+    échelons, que l'embauche saute, ne s'y lisent. Les deux échelons de 2008 avancent d'un an
+    chaque année jusqu'en 2012, la « progressivité » n'étant pas détaillée
+  effet: 1 à 3 % de la pension par échelon d'écart
+- version: [sans_condition_lue_avant_2008]
+  ecart: >-
+    le salaire national de base n'est connu que depuis février 2005 : une pension prise avant
+    reste calculée sur le salaire de l'agent jusqu'au 1er juillet 2008, quand les directions
+    d'EDF et de GDF lui garantissaient déjà un niveau de la grille
+  effet: non mesuré ; il manque le niveau garanti et le salaire de base de chaque année
+- ecart: >-
+    les services finis avant février 2005 se lisent sur le premier salaire de base connu,
+    ramené à leur année par les prix ; ceux d'après la dernière valeur connue, sur elle,
+    menée par les prix
+  effet: >-
+    pour les pensions prises longtemps après la fin des services, et après 2027 ; non mesuré :
+    de 2005 à 2027, le salaire de base a pris 27,8 %, et les prix 42,5 %
+- version: [taux_plein_2017]
+  ecart: >-
+    ni le plafond du total des pensions, faute du décret de L. 17 qui en fixe le montant, ni
+    la condition d'avoir pris toutes ses autres pensions ne sont appliqués
+  effet: >-
+    qui prend sa pension de la branche à cinquante-sept ans et celle du régime général à
+    soixante-deux a ici le salaire minimal dès la première
+- version: [taux_plein_2017]
+  ecart: >-
+    le conjoint invalide (article 16, I, 6°), l'inaptitude et la longue maladie (7°),
+    l'accident du travail (8°) ne se demandent pas, et le départ anticipé pour handicap
+    (article 17) ne se calcule pas (fiche `manque` du régime) : l'agent qui part pour l'un
+    d'eux n'a pas ici le salaire minimal, s'il n'a pas le taux plein
+  effet: non mesuré
+- version: [sans_condition_lue_avant_2008]
+  ecart: >-
+    les quinze ans de services se comptent sans les bonifications des mères, qui y entraient
+    jusqu'en juin 2008
+  effet: >-
+    la mère partie avant juillet 2008 avec treize ou quatorze ans de services ; à cette date
+    la condition ne se relit pas
 sources:
   lu_le: 2026-12-31
   prochaine_relecture: 2027-06-30
   a_relire:
   - >-
-    Le salaire national de base, année par année depuis 2008 : 505,23 euros au 1er janvier
-    2019 et 506,24 au 1er janvier 2020 (FNEM-FO), 0,5 % de plus au 1er janvier 2026. Le
-    salaire de référence est ce salaire, multiplié par le coefficient sur cent, par celui
-    de l'ancienneté, par la majoration résidentielle, 24 à 25 %, et par treize douzièmes
-    (FNME-CGT, fiche 3) : de l'ordre de 1 850 euros par mois en 2020, sans ancienneté.
+    Le plafond du IV depuis le 1er septembre 2023 : la phrase qui renvoyait ses « modalités
+    d'application » au décret de L. 17, jamais paru, a disparu (rédaction
+    LEGIARTI000047908882), et le texte borne le total des pensions au montant « fixé par le
+    décret [...] ou le montant résultant de l'application du I si celui-ci est plus élevé ».
+    Le modèle ne l'applique pas, comme à la SNCF et à la fonction publique ; l'autre lecture
+    ferait du salaire minimal une garantie que toute autre pension réduit. La fiche de la
+    FNME-CGT de 2026 n'en dit rien : la question est à poser à la CNIEG, avec celle de la
+    CPRP (fiche minimum_pension_sncf).
   - >-
-    La réversion : l'annuaire compte 5 134 réversions à l'assiette minimale, quand le IV
-    ne parle que des pensions de droit direct.
+    Le coefficient de 304,3 que l'accord salarial de 2023 donnerait au salaire de référence :
+    « les tutelles n'ont toujours pas sorti le décret » (FNME-CGT, fiche 3).
   - >-
-    L'accord de la branche de 2023, qui porterait le coefficient à 304,3 : le décret n'est
-    pas paru (FNME-CGT, fiche 3).
+    La grille de rémunération que la branche négocie, avec deux échelons à 37 et 40 ans : le
+    coefficient du texte et l'échelle d'ancienneté y changeraient ensemble.
   lectures:
   - type: legifrance
     reference: >-
-      annexe 3 au statut national des IEG, article 19, I et IV, dans l'index LEGI, de la
-      rédaction du 30 juin 2008 (LEGIARTI000019226006) à celle du 6 août 2025
+      annexe 3 au statut national des IEG, articles 18 et 19, I et IV, dans l'index LEGI, ses
+      dix-neuf rédactions du 30 juin 2008 (LEGIARTI000019226006) au 6 août 2025
       (LEGIARTI000052046924) ; la condition de quinze ans de services cède à celle du taux
       plein le 1er janvier 2017 (LEGIARTI000029150204)
     date: 2026-12-31
+  - type: jorf
+    reference: >-
+      décret n° 2008-627 du 27 juin 2008, article 2 (JORFARTI000019080246), et décret
+      n° 2011-290 du 18 mars 2011, article 25, III (JORFARTI000023728698), dans l'index JORF
+    date: 2026-12-31
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2026/03 du 25 novembre 2026, point 6 : la pension « est calculée dans
+      l'ordre suivant », « Pension (avec surcote) élevée éventuellement à l'assiette minimum de
+      pension (article 19, I de l'annexe III) », majoration du handicap, majoration pour enfants,
+      « Application éventuelle du minimum de pension (article 19, II de l'annexe III) »
+    date: 2026-12-31
+    url: https://www.cnieg.fr/files/live/sites/portail/files/Circulaire%20n%c2%b02026%2003%20%20D%c3%a9part%20anticip%c3%a9%20des%20salari%c3%a9s%20en%20situation%20de%20handicap%20et%20calcul%20de%20la%20majoration%20de%20pension.pdf
+  - type: autre
+    reference: >-
+      CNIEG, circulaire n° 2024/05 du 13 mars 2024 : la pension d'invalidité se compte « en
+      fonction d'un coefficient hiérarchique minimum correspondant au NR 80 auquel est affecté
+      le coefficient d'ancienneté de l'agent »
+    date: 2026-12-31
+    url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Juridique/circulaire2024/J-Circulaire2024_05_Modif_situation_invalidit%C3%A9.pdf
   - type: autre
     reference: >-
       CNIEG, annuaire statistique 2025, page 20 : au 1er janvier 2026, l'assiette minimale
@@ -108,25 +258,61 @@ sources:
   - type: autre
     reference: >-
       FNME-CGT, fiche retraite n° 3, « Calcul de la pension » : la formule du salaire de
-      référence, et le coefficient de 271,5 toujours en vigueur
+      référence, « SNB x coefficient de NR x coefficient ancienneté x majoration résidentielle
+      x 13/12 », le salaire de base « du dernier mois précédant la liquidation », et le
+      coefficient de 271,5 toujours en vigueur
     date: 2026-12-31
     url: https://www.fnme-cgt.fr/wp-content/uploads/2026/04/retraites_fiche-3__calcul_pension.pdf
+  - type: autre
+    reference: >-
+      Conseil d'orientation des retraites, séance du 11 février 2009, document n° 12 : les deux
+      échelons d'ancienneté créés en 2008, « de 34 à 30 ans de services pour le premier et de
+      38 à 34 ans pour le second entre 2008 et 2012 »
+    date: 2026-12-31
+    url: https://cor-retraites.fr/sites/default/files/2019-06/doc-1090.pdf
+  - type: autre
+    reference: >-
+      A. Attal, « Histoire, Europe et relations internationales », n° 6, 2025 : avant 2008, « le
+      niveau de minima de pension est fixé par décision des directeurs généraux d'EDF et de
+      GDF correspondant à un niveau donné de la grille », le coefficient 215 en 1982 ; en 2024,
+      1 971 euros par mois « pour une carrière complète et avec une majoration résidentielle de
+      25 % »
+    date: 2026-12-31
+    url: https://www.sirice.eu/sites/default/files/heri_6_dossier_7_attal.pdf
 effet: >-
-  Les plus bas salaires de la branche : trois pensions de vieillesse sur cent et treize
-  réversions sur cent au 1er janvier 2026 (CNIEG). Le modèle liquide leur pension sur leur
-  salaire, et la donne donc trop basse.
+  Les plus bas salaires de la branche : au 1er janvier 2026, 4 655 pensions de vieillesse sur
+  136 001 et 5 134 réversions sur 38 310 (CNIEG). Une carrière entière en reçoit au moins
+  1 976 euros par mois.
 code:
-  moteur: >-
-    la règle manque : la pension de vieillesse se liquide sur le salaire de la carrière
-    saisie, sans plancher ; il y faut une série du salaire national de base
-    (sources.a_relire)
   javascript: >-
-    moteur/js/droit/liquider.js : liquiderChaqueRegime
+    moteur/js/droit/salaire_minimal_ieg.js : mesurer, relever, depuis, apres,
+    jusquAuDepartDeclare, aLaReversion ; moteur/js/droit/ieg.js : situationDeLAgent,
+    avaitSonAge, parentDUnEnfantInvalide ; moteur/js/droit/liquider.js : liquiderChaqueRegime ;
+    moteur/js/droit/completer.js : completer ; moteur/js/revalorisation.js : faireVivre ;
+    moteur/js/echeancier.js : _auSalaireMinimal ; moteur/js/droit/reversion.js : echeancesDesIeg
   parametres: >-
-    aucun : ni les coefficients, ni le salaire national de base ne sont encore des données
-    du dépôt
-  tests: [tests/test_simulateur.py, tests/js/moteur.test.js, tests/temoins/simulations.json]
+    contenu.parametres de chaque version : coefficients, echelons, echelons_de_2008,
+    detention_en_mois, majoration_residentielle, mois_de_salaire, pensions_en_cours_le,
+    annees_de_services, taux_plein, droit_ancien, fiabilite ;
+    legislation/salaire_national_de_base_ieg.csv
+  tests: [tests/test_assiette_minimale_ieg.py, tests/test_minimum_pension_ieg.py, tests/test_web.py]
+  moteur: >-
+    FichesDatees lit la version de la date d'effet, le salaire national de base joint.
+    L'étape « liquider » mesure ce que le salaire minimal fait de la pension, l'étape
+    « compléter » l'y porte en premier, avant les majorations, le minimum de pension et
+    l'écrêtement du minimum contributif, qui la lisent relevée. Les relèvements du
+    coefficient suivent la pension en cours comme une revalorisation ; l'échéancier relève la
+    pension que la réversion lit, et les échéances de la réversion prennent les relèvements
+    qui suivent. Le paquet du site porte ses versions.
 historique:
 - >-
   2026-12-31 — la fiche naît (action 193) de celle du minimum de pension, qui tenait les
-  deux garanties de l'article 19 et n'en calcule qu'une ; la règle reste à porter.
+  deux garanties de l'article 19 et n'en calculait qu'une.
+- >-
+  2026-12-31 — action 193 : la règle entre au modèle, avec le salaire national de base de
+  2005 à 2027. L'agent né en 1954, embauché à vingt ans et payé six dixièmes du salaire moyen,
+  parti en février 2009, en a 1 699 euros par mois au lieu de 1 305.
+- >-
+  2026-12-31 — action 193 : relue par un second Claude, la règle est corrigée au décès en
+  service, au départ d'un 1er janvier et dans la cascade des départs successifs. Les réversions
+  en cours suivent le coefficient, et le salaire d'un départ différé les pensions, non les prix.

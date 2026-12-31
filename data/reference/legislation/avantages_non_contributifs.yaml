@@ -514,6 +514,32 @@ avantages:
         Un plancher, comme le minimum garanti : il ne coûte que ce qui manque à
         la pension pour l'atteindre, et rien aux pensions au-dessus.
 
+  - code: assiette_minimale_ieg
+    libelle: Salaire minimal des industries électriques et gazières
+    famille: minima_de_pension
+    quoi: >-
+      Le salaire sur lequel la branche calcule au moins ses pensions, celui d'un
+      niveau de ses grilles à l'ancienneté de l'agent : 2 432 euros par mois sur
+      treize mois au 1er janvier 2026, après trente-quatre ans. Il fallait quinze
+      ans de services jusqu'en 2016 ; il faut depuis le taux plein, être invalide,
+      ou parent d'un enfant invalide. La réversion l'a sans condition depuis 2017.
+    base_legale: [décret n° 46-1541 annexe 3 article 19, décret n° 2011-290 article 25]
+    fiches: [assiette_minimale_ieg]
+    creation: 2008
+    fin: null
+    regimes: industries électriques et gazières
+    etat_modele: chiffre
+    ligne_cascade: assiette_minimale_ieg
+    sans_chiffre: >-
+      La ligne reste vide quand aucune carrière de la branche de la grille du coût
+      n'a un salaire sous ce minimum : il porte 4 655 pensions de vieillesse sur
+      136 001 au 1er janvier 2026 (CNIEG, annuaire statistique 2025).
+    cout:
+      mesurable_par: modele
+      note: >-
+        Il ne coûte que l'écart entre la pension calculée sur lui et celle du
+        salaire de l'agent, à la date du départ.
+
   - code: minimum_pension_ieg
     libelle: Minimum de pension des industries électriques et gazières
     famille: minima_de_pension

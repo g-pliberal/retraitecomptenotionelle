@@ -194,12 +194,6 @@ approximations:
     publié
   effet: au plus une année de minimum, quand les ressources changent
 - ecart: >-
-    la pension comparée au minimum est celle du modèle, sans l'assiette minimale de
-    l'article 19, I et IV, qui manque encore (fiche assiette_minimale_ieg)
-  effet: >-
-    une pension trop basse reçoit plus de minimum ; portée au minimum dans les deux cas,
-    elle est la même
-- ecart: >-
     « révisée lorsque le montant des avantages personnels de retraite a varié »
     (R. 173-8), la majoration du minimum contributif cède quand ce minimum-ci s'ouvre
     après le départ, mais ne remonte pas quand il se perd ; elle ne se revoit pas quand
@@ -313,6 +307,10 @@ historique:
   de la caisse, dix-sept ans de services et 508 euros de pension en février 2015, en reçoit
   856, et 1 011 en 2026. L'exemple de la caisse, qui porte cette pension à la valeur de
   2025 sous le plafond de 2026, est rejoué pour un départ de 2025.
+- >-
+  2026-12-31 — action 193 : la pension comparée au minimum, et celle dont la réversion prend
+  la moitié et les 4 %, sont celles que le salaire minimal de l'article 19, I et IV a relevées
+  (fiche assiette_minimale_ieg). Le minimum ne porte donc plus que de courtes carrières.
 effet: >-
   Les petites pensions de la branche, sous le plafond de ressources : une courte carrière,
   une réversion. Au 1er janvier 2026, 97 pensions de vieillesse, 1 012 réversions portées au

@@ -74,6 +74,13 @@ class PensionRegime:
     minimum_ieg: float = 0.0
     annees_du_minimum: int = 0
     minimum_a_l_effet: float = 0.0
+    #: Le salaire minimal de la même pension (annexe 3, article 19, I et IV ;
+    #: ``moteur/js/droit/salaire_minimal_ieg.js``) après sa date d'effet, chaque
+    #: fois ``((jour, rapport), ...)``, en multiples de la pension de cette date :
+    #: ce que les relèvements de son coefficient en font, que la revalorisation
+    #: sert ; ou, quand l'agent n'y a pas droit, la pension que sa réversion lit.
+    releves_du_salaire_minimal: tuple[tuple[str, float], ...] = ()
+    salaire_minimal_de_la_reversion: tuple[tuple[str, float], ...] = ()
     #: Ce que la réversion du régime général lit du maximum des pensions
     #: (fiche ``pension_maximale_regime_general``), aux euros de ``montant`` :
     #: ce que le maximum a retiré de la pension calculée, que la réversion
@@ -843,6 +850,10 @@ class ReversionRegime:
     #: trois mois qui la précèdent (:func:`_ressources_de_la_periode`), et les
     #: réversions des autres régimes de base ce jour-là.
     ressources_des_revisions: tuple[tuple[str, float], ...] = ()
+    #: Celles de ces révisions qui portent la réversion des IEG à leur salaire
+    #: minimal du jour (annexe 3 au statut national, article 19, I ;
+    #: ``moteur/js/droit/salaire_minimal_ieg.js``) : leurs jours.
+    releves_du_salaire_minimal: tuple[str, ...] = ()
     #: Le jour d'où la réversion soumise aux règles de ressources n'est plus
     #: révisable (R. 353-1-1) : trois mois après la retraite que le survivant
     #: date ; sa date d'effet quand il a, sans la dater, des retraites ; le
@@ -899,6 +910,8 @@ class ReversionRegime:
                 "revisions": [{"date": jour, "reduction": reduction,
                                "ressources": dict(self.ressources_des_revisions).get(jour)}
                               for jour, reduction in self.revisions],
+                **({"releves_du_salaire_minimal": list(self.releves_du_salaire_minimal)}
+                   if self.releves_du_salaire_minimal else {}),
                 "derniere_revision": self.derniere_revision,
                 # Les orphelins ne s'écrivent que servis : les témoins des
                 # autres régimes ne changent pas.

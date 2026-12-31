@@ -35,6 +35,7 @@ import { ageDeLAspa } from "./droit/invalidite.js";
 import * as limiteAge from "./droit/limite_age.js";
 import { minimumRevise } from "./droit/minimum.js";
 import * as minimumIeg from "./droit/minimum_ieg.js";
+import * as salaireMinimalIeg from "./droit/salaire_minimal_ieg.js";
 import { complementGarantie } from "./garantie.js";
 import { PENSION_MILITAIRE } from "./pension-militaire.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "./serie.js";
@@ -487,7 +488,8 @@ export class PensionServie {
         this.actuel, code, depuis, jusqua, compris, mensuel2019,
       );
       const fiabilite = depart < DEBUT_REGLE_GENERALE_PUBLIC ? Fiabilite.ESTIMEE : fiabiliteSerie;
-      return [coefficient, REGLE_REGIME_SPECIAL, fiabilite];
+      return [coefficient * salaireMinimalIeg.depuis(pension, depart, jusqua), REGLE_REGIME_SPECIAL,
+        fiabilite];
     }
     const [generale, fiabilite] = code === REGIME_DE_MAYOTTE
       ? this._mayotte(depuis, jusqua, mensuel2019)
@@ -1089,7 +1091,10 @@ export function faireVivre(simulateur, carriere, resultat, annee = null,
   }
   const coefficientMajoration = coefficientDeLaMajoration(coefficients, fin);
   const majorationCommencee = commencee(coefficients, fin);
-  let gagne = 0.0;
+  // Ce que la pension des industries électriques et gazières a gagné depuis son effet, hors
+  // revalorisations : les relèvements de son salaire minimal, puis son minimum, revu chaque année.
+  let gagne = datees.reduce((somme, [pension, , debut], rang) => somme + regimes[rang].aujourd_hui
+    * (1 - 1 / salaireMinimalIeg.depuis(pension, debut, fin)), 0.0);
   for (const regime of regimes) {
     const perdue = minimumDesIeg(regime, fin);
     if (perdue !== 0.0) {

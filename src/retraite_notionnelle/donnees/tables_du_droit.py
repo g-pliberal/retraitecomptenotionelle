@@ -765,6 +765,15 @@ def _coefficients_des_salaires(fiche: dict, identifiant: str,
     return coefficients
 
 
+def _salaires_de_base(racine: Path) -> list[list]:
+    """Le salaire national de base des industries électriques et gazières, ``[[date
+    d'effet, euros par mois], ...]``."""
+    with open(racine / "reference" / "legislation" / "salaire_national_de_base_ieg.csv",
+              encoding="utf-8") as f:
+        return [[ligne["date_effet"], float(ligne["valeur"])]
+                for ligne in csv.DictReader(l for l in f if not l.startswith("#"))]
+
+
 #: Les conditions du minimum de l'article 17 bis, que les arrêtés de révision
 #: ne récrivent pas : ils ne remplacent que « la somme ».
 _CONDITIONS_DU_MINIMUM = ("services_requis_annees", "services_classes_requis_annees",
@@ -907,7 +916,10 @@ class FichesDatees:
     et la minoration que la caisse de Nouvelle-Calédonie retient sur ses pensions servies, que
     ``commun.minorationServie`` lit à l'échéance et à la date d'effet,
     et le point d'indice que ces pensions suivent, que ``commun.pointLocal`` lit au jour dit, et
-    leur minimum, que ``liquider.minimumDePensionClr`` lit à la date d'effet.
+    leur minimum, que ``liquider.minimumDePensionClr`` lit à la date d'effet,
+    et le salaire minimal des pensions des industries électriques et gazières, que
+    ``salaire_minimal_ieg.mesurer`` lit à la date d'effet et ``salaire_minimal_ieg.aLaReversion``
+    à celle de la réversion ; le salaire national de base de la branche y est joint.
     """
 
     NOMS = ("salaire_annuel_moyen", "sam_indemnites_de_maternite", "sam_annees_d_avant_1947",
@@ -959,7 +971,8 @@ class FichesDatees:
             "limite_age_opera", "limite_age_seita", "limite_age_banque_de_france",
             "limite_age_mines", "limite_age_chemins_fer_secondaires", "apprentissage", "stages_formation_professionnelle",
             "sportifs_haut_niveau", "conge_supplementaire_naissance",
-            "minimum_pension_sncf", "minimum_pension_ieg", "retraite_progressive",
+            "minimum_pension_sncf", "minimum_pension_ieg", "assiette_minimale_ieg",
+            "retraite_progressive",
             "cotisation_rco_agricole_2026", "decote_banque_de_france",
             "cumul_emploi_retraite_fonction_publique", "cumul_emploi_retraite_marins",
             "droits_apres_la_premiere_pension", "seconde_pension",
@@ -1030,6 +1043,10 @@ class FichesDatees:
                             version["parametres"]["coefficients_des_salaires"] = coefficients
                 if nom == "minimum_pension_chemins_fer_secondaires":
                     _conditions_du_minimum_reconduites(self._fiches[nom])
+                if nom == "assiette_minimale_ieg":
+                    # Le salaire national de base de la branche, depuis chaque date.
+                    for version in self._fiches[nom]["versions"]:
+                        version["parametres"]["salaires_de_base"] = _salaires_de_base(racine)
                 if nom == "revalorisation_chemins_fer_secondaires":
                     # La nouvelle liquidation de 1954 date ses deux bornes,
                     # que le paquet porte en texte.

@@ -36,10 +36,10 @@ inventaire:
   manque: >-
     Les départs anticipés du père qui a interrompu ou réduit son activité pour
     chaque enfant, ce que la saisie ne demande pas (fiche
-    `depart_anticipe_parents_ieg`) ; l'assiette minimale de la pension au taux
-    plein (annexe 3 du statut national, article 19, I et IV ; fiche
-    `assiette_minimale_ieg`) ; et, avant juillet 2008, la garantie d'une pension
-    au moins égale à celle du régime général (fiche `minimum_pension_ieg`).
+    `depart_anticipe_parents_ieg`) ; et, avant juillet 2008, la garantie d'une
+    pension au moins égale à celle du régime général (fiche
+    `minimum_pension_ieg`) et le salaire minimal que les directions d'EDF et de
+    GDF fixaient alors aux pensions (fiche `assiette_minimale_ieg`).
 # MAJORATION POUR ENFANTS, lue le 23 septembre 2026 dans l'index LEGI
 # — statut national, annexe 3, article 21 (LEGIARTI000052046924), et
 # déjà la version de 1946 (LEGIARTI000006632496) : « 10 % pour trois
@@ -58,7 +58,8 @@ liquidation:
     decote_par_trimestre: null
     surcote_par_trimestre: null
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
-    avantages_non_contributifs: [enfants_ieg, categorie_active, majoration_enfants, reversion]
+    avantages_non_contributifs: [enfants_ieg, categorie_active, majoration_enfants, reversion,
+                                 assiette_minimale_ieg]
     notes: >-
       Statut national du personnel des IEG (décret du 22 juin 1946).
       Ouverture à 55 ans pour les services actifs ou insalubres, à 60 ans
@@ -101,7 +102,7 @@ liquidation:
     # (circulaire de la CNIEG n° 2024/02, § 3)
     majoration_enfant_invalide: {compte_pour: 2, enfant_unique: 0.1, avant_l_age: 20}
     avantages_non_contributifs: [enfants_ieg, categorie_active, majoration_enfants, reversion,
-                                 minimum_pension_ieg]
+                                 assiette_minimale_ieg, minimum_pension_ieg]
     textes:
       duree_requise_par_generation: {id: JORFARTI000019080251, depuis: "2008-07-01"}
       bareme_decote: {id: JORFARTI000019080251, depuis: "2008-07-01"}
@@ -157,7 +158,7 @@ liquidation:
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     majoration_enfant_invalide: {compte_pour: 2, enfant_unique: 0.1, avant_l_age: 20}
     avantages_non_contributifs: [enfants_ieg, categorie_active, majoration_enfants, reversion,
-                                 minimum_pension_ieg]
+                                 assiette_minimale_ieg, minimum_pension_ieg]
     notes: >-
       L'ÂGE EST CELUI DES SERVICES DE L'AGENT ET DE SA GÉNÉRATION, que la
       fiche `age_ouverture_ieg_actifs` porte depuis le 26 décembre 2026 :
@@ -210,7 +211,7 @@ liquidation:
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     majoration_enfant_invalide: {compte_pour: 2, enfant_unique: 0.1, avant_l_age: 20}
     avantages_non_contributifs: [enfants_ieg, categorie_active, majoration_enfants, reversion,
-                                 minimum_pension_ieg, surcote_parentale]
+                                 assiette_minimale_ieg, minimum_pension_ieg, surcote_parentale]
     notes: >-
       L'ÂGE SUIT LE CALENDRIER DE L'ARTICLE 45, ET NON LE SEUL ARTICLE 16.
       Le décret n° 2023-692 du 28 juillet 2023 réécrit l'article 16 de
@@ -405,7 +406,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-31, regle: "d6356b47a5cb"}
+  relue: {le: 2026-12-31, regle: "bc70f857a23a"}
   ident: cnieg
   rang: 260
   famille: special
@@ -419,7 +420,5 @@ caisse:
   fait: >-
     Une taxe sur vos factures d'électricité et de gaz, la contribution
     tarifaire d'acheminement, paie une part de ces pensions.
-  simulateur: >-
-    Le salaire minimal qui relève les petites pensions et le départ anticipé des
-    pères n'y sont pas.
+  simulateur: Le départ anticipé des pères n'y est pas.
   chiffres: {suivi: cor, code: cnieg, tete: [CCSS, DREES]}

@@ -464,13 +464,13 @@ def test_la_majoration_qui_commence_revise_le_complement_de_l_exploitant(simulat
     troisième enfant de l'électricien a neuf ans le 20 juin 2025 : sa majoration commence en
     juillet, et en août le total des pensions revient au plafond, à la moitié d'un point
     près. Il touche alors ce que touche celui dont le troisième enfant comptait au départ.
-    Quatorze ans de services : le minimum de pension de la branche en demande quinze."""
-    metiers = (("agent_ieg", 20, 0.5), ("exploitant_agricole", 34, 0.2))
+    Six ans de services dans la branche : son minimum de pension en demande quinze."""
+    metiers = (("agent_ieg", 20, 0.5), ("exploitant_agricole", 26, 0.25))
     carriere, resultat = _exploitant(simulateur, 1961, 62, "2016-06-20", *metiers)
     jumeau = _exploitant(simulateur, 1961, 62, "2002-06-20", *metiers)
     assert _servi(simulateur, carriere, resultat, 2024)[1]["msa_rco"].revision == 0.0
     total, pensions = _servi(simulateur, carriere, resultat, 2025)
-    assert pensions["msa_rco"].revision > 500.0
+    assert pensions["msa_rco"].revision > 300.0
     assert total == pytest.approx(0.85 * 1820 * 8.8323 * 1.053 * 1.022, abs=0.25)
     assert total == pytest.approx(_servi(simulateur, *jumeau, 2025)[0], abs=0.5)
 
@@ -483,7 +483,7 @@ def test_le_complement_revise_ne_compte_pas_la_pension_versee_en_capital(simulat
     un demi-point près, au plafond que le relèvement de septembre 2023 leur a donné, 85 % de
     1 820 SMIC nets de 9,0282 €, 5,3 % de plus en janvier 2024 et 2,2 % en janvier 2025."""
     carriere, resultat = _exploitant(
-        simulateur, 1956, 67, "2015-06-20", ("agent_ieg", 28, 0.6),
+        simulateur, 1956, 67, "2015-06-20", ("agent_ieg", 30, 0.6),
         ("salarie_prive_non_cadre", 41, 0.5), ("exploitant_agricole", 42, 0.2))
     [capital] = [p for p in resultat.pensions_par_regime if p.capital is not None]
     assert (capital.regime, capital.montant) == ("arrco", pytest.approx(81.76, abs=0.01))

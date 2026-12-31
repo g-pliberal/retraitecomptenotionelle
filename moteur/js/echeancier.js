@@ -42,6 +42,7 @@ import * as lesProgressives from "./droit/progressive.js";
 import {
   MINIMA_REVERSES, dateDesReglesDeLaPensionEue, moisSuivant, reversion,
 } from "./droit/reversion.js";
+import * as salaireMinimalIeg from "./droit/salaire_minimal_ieg.js";
 import * as laSeconde from "./droit/seconde.js";
 import { Entree, Journal } from "./journal.js";
 import {
@@ -425,7 +426,7 @@ export class Echeancier {
     };
     const eues = this._lirePensionsEues(liquiderAu(auDeces, `liquidation_${deces.id}`,
       carriere.arreteeAuDeces(debut)),
-      auDeces, annee, 1.0, Fiabilite.CERTIFIEE);
+      auDeces, annee, 1.0, Fiabilite.CERTIFIEE, carriere.deces);
     /** Prend d'`autres`, une lecture des mêmes pensions, ce qu'elle dit des régimes `retenus`. */
     const reprendre = (autres, retenus) => {
       const lues = new Map(autres.pensions.map((pension) => [pension[0], pension]));
@@ -455,7 +456,7 @@ export class Echeancier {
         liquiderAu(regles, `liquidation_regles_${deces.id}`,
           carriere.arreteeAuDeces(debut, new DateMois(Number(regles.slice(0, 4)),
             Number(regles.slice(5, 7))))),
-        regles, annee, coefficient, fiabilite);
+        regles, annee, coefficient, fiabilite, carriere.deces);
       const table = this.moteur.reversions;
       reprendre(aLEffet, (regime) => table.ficheDuRegime(regime)?.id === "reversion");
     }
@@ -499,17 +500,20 @@ export class Echeancier {
    * majoration pour enfants, de son minimum et de son maximum dans chacune,
    * ses durées, les majorations forfaitaires venues après jusqu'à l'année des
    * montants, sa majoration sans coefficient d'anticipation ; les montants
-   * divisés par `coefficient`. Voir `_lire_pensions_eues` du Python.
+   * divisés par `coefficient`, et relevés comme leur pension l'est à la réversion
+   * du mort le jour `deces`. Voir `_lire_pensions_eues` du Python.
    */
-  _lirePensionsEues(resultat, dateEffet, annee, coefficient, fiabilite) {
+  _lirePensionsEues(resultat, dateEffet, annee, coefficient, fiabilite, deces) {
+    const { releves, suites } = this._auSalaireMinimal(resultat.regimes, deces, deces);
+    const lu = (regime, montant) => montant * (releves.get(regime) ?? 1.0) / coefficient;
     const pensions = resultat.regimes.map((p) => [p.regime,
-      (p.montant - majorationDuConjoint(p.conjoint, dateEffet)
-        - (p.majoration_des_conjoints ?? 0.0)) / coefficient,
-      Math.min(p.fiabilite, fiabilite)]);
+      lu(p.regime, p.montant - majorationDuConjoint(p.conjoint, dateEffet)
+        - (p.majoration_des_conjoints ?? 0.0)),
+      Math.min(p.fiabilite, fiabilite), suites.get(p.regime)]);
     const parts = (entrees) => {
       const cumul = new Map();
       for (const [regime, part] of entrees) {
-        cumul.set(regime, (cumul.get(regime) ?? 0.0) + part / coefficient);
+        cumul.set(regime, (cumul.get(regime) ?? 0.0) + lu(regime, part));
       }
       return Object.fromEntries([...cumul].filter(([, part]) => part));
     };
@@ -519,7 +523,7 @@ export class Echeancier {
       const surcote = p.surcote ?? 0.0;
       const coefficientDuMaximum = p.coefficient_du_maximum ?? 1.0;
       if (ecretement || surcote || coefficientDuMaximum !== 1.0) {
-        maxima[p.regime] = [ecretement / coefficient, surcote / coefficient,
+        maxima[p.regime] = [lu(p.regime, ecretement), lu(p.regime, surcote),
           coefficientDuMaximum];
       }
     }
@@ -537,6 +541,22 @@ export class Echeancier {
   }
 
   /**
+   * Ce que le salaire minimal des industries électriques et gazières fait de ces pensions, lues au
+   * jour `lueLe`, à la réversion du mort le jour `deces` : `releves`, ce par quoi elle multiplie
+   * chacune à son effet — elle l'a depuis 2017 même quand l'agent n'y avait pas droit —, et
+   * `suites`, ce qu'en fait ensuite chaque relèvement. Un et rien, partout ailleurs.
+   */
+  _auSalaireMinimal(pensions, deces, lueLe) {
+    const effet = moisSuivant(deces);
+    return {
+      releves: new Map(pensions.map((p) => [p.regime,
+        salaireMinimalIeg.aLaReversion(this.moteur, p, effet)
+          * salaireMinimalIeg.depuis(p, lueLe, effet)])),
+      suites: new Map(pensions.map((p) => [p.regime, salaireMinimalIeg.apres(p, effet)])),
+    };
+  }
+
+  /**
    * Les pensions du défunt menées à l'année du décès — l'année courante pour
    * un décès à venir, jamais avant le départ —, cette année, les régimes qui
    * lui ont versé leur droit en capital avant son décès, sa majoration pour
@@ -550,6 +570,9 @@ export class Echeancier {
     const annee = Math.max(carriere.anneeLiquidation, Math.min(
       Number(deces.slice(0, 4)), this.simulateur.parametres.annee_courante));
     const vivante = faireVivre(this.simulateur, carriere, this.auDepart, annee);
+    const { releves, suites } = this._auSalaireMinimal(
+      this.auDepart.pensions_par_regime, deces, `${annee}-12-31`);
+    const menee = (r) => coefficientServi(r) * releves.get(r.regime);
     // Ni la majoration du commerçant dont le conjoint a l'âge, menée comme la
     // pension qui la porte (fiche organic_conjoints_prestations), ni le minimum
     // des industries électriques et gazières : la réversion a le sien.
@@ -563,10 +586,10 @@ export class Echeancier {
       // article 17), non celle de 1987 —, et la bonification des navigants au
       // plafond de l'échéance.
       (r) => [r.regime, (r.conjoint_au_depart
-        ? (r.au_depart - r.conjoint_au_depart) * coefficientServi(r)
-        : r.au_depart * coefficientServi(r)) + (r.a_nouveau ?? 0.0) + (r.bonification ?? 0.0)
-        - (horsReversion.get(r.regime) ?? 0.0) * coefficientServi(r),
-      r.fiabilite]);
+        ? (r.au_depart - r.conjoint_au_depart) * menee(r)
+        : r.au_depart * menee(r)) + (r.a_nouveau ?? 0.0) + (r.bonification ?? 0.0)
+        - (horsReversion.get(r.regime) ?? 0.0) * menee(r),
+      r.fiabilite, suites.get(r.regime)]);
     // Une pension qu'un régime ne sert pas encore au décès est celle que le
     // défunt « eût obtenue » : la réversion la lit, au montant du départ
     // déclaré (`droit/departs.js`). Celle qu'il sert déjà, quand elle a été
@@ -585,13 +608,13 @@ export class Echeancier {
       const resultat = {};
       for (const r of vivante.regimes) {
         if (parts.get(r.regime) && auDepart.get(r.regime)) {
-          resultat[r.regime] = parts.get(r.regime) * r.au_depart * coefficientServi(r)
+          resultat[r.regime] = parts.get(r.regime) * r.au_depart * menee(r)
             / auDepart.get(r.regime);
         }
       }
       for (const p of this.auDepart.pensions_par_regime) {
         if (!vues.has(p.regime) && parts.get(p.regime)) {
-          resultat[p.regime] = parts.get(p.regime);
+          resultat[p.regime] = parts.get(p.regime) * releves.get(p.regime);
         }
       }
       return resultat;
@@ -632,7 +655,8 @@ export class Echeancier {
     }
     return [annee, [...servies, ...this.auDepart.pensions_par_regime
       .filter((p) => !vues.has(p.regime))
-      .map((p) => [p.regime, p.montant - (p.minimum_ieg ?? 0.0), p.fiabilite])], enCapital,
+      .map((p) => [p.regime, (p.montant - (p.minimum_ieg ?? 0.0)) * releves.get(p.regime),
+        p.fiabilite, suites.get(p.regime)])], enCapital,
     menees(MAJORATION_ENFANTS), minima, maxima,
     majorationsApres(this.moteur, departs, `${String(carriere.dateLiquidation.annee)
       .padStart(4, "0")}-${String(carriere.dateLiquidation.mois).padStart(2, "0")}-01`, annee),

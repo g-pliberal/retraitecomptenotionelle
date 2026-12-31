@@ -88,7 +88,9 @@ approximations:
 - version: [comme_les_salaires_avant_2009]
   ecart: >-
     la pension servie avant 2009 suit la série du régime général, et non les salaires des
-    agents en activité, que le dépôt n'a pas
+    agents en activité, que le dépôt n'a pas ; il a, depuis le 31 décembre 2026, le salaire
+    national de base des industries électriques et gazières depuis 2005
+    (legislation/salaire_national_de_base_ieg.csv), qui n'est pas lu ici
   effet: non mesuré
 - version: [taux_des_fonctionnaires_2009]
   ecart: >-

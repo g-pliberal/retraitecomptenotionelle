@@ -8537,7 +8537,7 @@ minimum contributif (première note) ; mines (deuxième) ; minimum garanti
 (troisième) ; clercs, enfants des marins et de l'Opéra (quatrième) ;
 réforme SNCF et RATP (cinquième) ; carrière longue (septième) ; enfants SNCF et
 RATP, exploitants (huitième) ; revalorisation (neuvième et dixième) ; écarts
-connus, recherche en pause (treizième) ; IEG : assiette minimale (dernière),
+connus, recherche en pause (treizième) ; IEG : question à la caisse (dernière),
 chômage, foyer ; invalidité, régimes spéciaux (dix-huitième) ; Kerialis
 (dix-neuvième) ; navigants (vingt-deuxième) ;
 cotisations 2027 ; chômage des maîtres du privé après 1994 ; réforme
@@ -8568,7 +8568,8 @@ de Strasbourg ; sénateurs ; notaire d'Alsace-Moselle ; règles CNRACL. Notes :
 `193/2026-12-28-le-militaire-pensionne-devenu-fonctionnaire.md`,
 `193/2026-12-28-les-comptes-de-ceux-qui-paient.md`,
 `193/2026-12-28-la-decote-complementaire-des-artisans.md`,
-`193/2026-12-31-le-minimum-des-electriciens-et-gaziers.md`.
+`193/2026-12-31-le-minimum-des-electriciens-et-gaziers.md`,
+`193/2026-12-31-le-salaire-minimal-des-electriciens-et-gaziers.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

@@ -5686,7 +5686,9 @@ sources:
       mois au moins à la cessation des services, au dernier salaire national de
       base, gratification de fin d'année comprise, à temps plein ;
       data/reference/regimes/ieg.yaml l'approche par les six derniers mois ; rien
-      de plus.
+      de plus. Relue le 31 décembre 2026 : elle ne dit pas le salaire minimal de
+      l'article 19, I, que la circulaire n° 2026/03 nomme et que porte la fiche
+      data/reference/regles/assiette_minimale_ieg.yaml.
 
   - id: cnieg_taux_pension
     url: https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/calcul/taux-pension.html

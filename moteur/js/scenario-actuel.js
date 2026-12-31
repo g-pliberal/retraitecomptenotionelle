@@ -56,6 +56,7 @@ import * as limiteAge from "./droit/limite_age.js";
 import * as liquidation from "./droit/liquidation.js";
 import * as minimumIeg from "./droit/minimum_ieg.js";
 import * as lesProgressives from "./droit/progressive.js";
+import * as salaireMinimalIeg from "./droit/salaire_minimal_ieg.js";
 import * as lesTemporaires from "./droit/temporaire.js";
 
 /** Rang du mois de septembre 2026 : premières pensions des parents à 24/23 ans. */
@@ -554,9 +555,11 @@ export function resultatDesDeparts(moteur, carriere, departs, liquidations, cont
   let fiabilite = Fiabilite.CERTIFIEE;
   departs.forEach((depart, rang) => {
     const resultat = liquidations[rang];
-    // Le minimum de pension des industries électriques et gazières se revoit au départ déclaré.
-    const { regimes, avantages: siens } = depart.date.rang < declare.rang
-      ? minimumIeg.sansLui(resultat) : resultat;
+    // Le minimum de pension des industries électriques et gazières se revoit au départ déclaré ; leur
+    // salaire minimal a pu relever d'ici là la pension déjà servie.
+    const { regimes, avantages: siens, totalContributif: contributif } = depart.date.rang < declare.rang
+      ? salaireMinimalIeg.jusquAuDepartDeclare({ ...minimumIeg.sansLui(resultat),
+        totalContributif: resultat.totalContributif }, depart.dateEffet, jourDeclare) : resultat;
     const facteurs = ramener(moteur, depart, declare, regimes);
     const parRegime = new Map(regimes.map((p, i) => [p.regime, facteurs[i]]));
     const nues = regimes.reduce((somme, p) => somme + p.montant, 0.0);
@@ -630,7 +633,7 @@ export function resultatDesDeparts(moteur, carriere, departs, liquidations, cont
     }
     servi += majoration;
     total += servi;
-    totalContributif += resultat.totalContributif * moyen;
+    totalContributif += contributif * moyen;
     fiabilite = Math.min(fiabilite, resultat.fiabilite);
     servis.push(departServi(depart, resultat, servi));
   });

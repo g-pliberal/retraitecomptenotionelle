@@ -63,6 +63,9 @@ import {
   radiations as radiationsALaLimite, radier as radierALaLimite,
 } from "./droit/limite_age.js";
 import { servi as minimumDesIegServi } from "./droit/minimum_ieg.js";
+import {
+  aLaReversion as salaireMinimalDeLaReversionDesIeg, depuis as salaireMinimalDesIegDepuis,
+} from "./droit/salaire_minimal_ieg.js";
 import { financer } from "./bilan.js";
 import { COMPOSANTE_GARANTIE } from "./agregats.js";
 import { CaracteristiquesRetraites } from "./caracteristiques.js";
@@ -90,7 +93,7 @@ import * as g from "./gabarit.js";
 import { Fiabilite, nomFiabilite } from "./serie.js";
 import {
   REGLE_FONCTION_PUBLIQUE, REGLE_GENERALE, REGLE_POINT, REGLE_POINT_CALEDONIEN,
-  REGLE_REGIME_SPECIAL, coefficientServi, coefficientsPropres, finDeToutesLesBaisses,
+  REGLE_REGIME_SPECIAL, coefficientServi, coefficientsPropres, dateIso, finDeToutesLesBaisses,
   sortDeLaCaisse,
 } from "./revalorisation.js";
 import { Incidence, salaireBrutDepuisNet, salaireNetDepuisBrut } from "./remuneration.js";
@@ -8242,14 +8245,30 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
   // électriques et gazières y avait le minimum de ce jour-là, ou aucun, et non celui du départ.
   const servieALEffet = ({ regime, au_depart: auDepart }) => comparaison.actuel.pensions_par_regime
     .find((p) => p.regime === regime)?.montant_a_l_effet ?? auDepart;
+  // Le salaire minimal de cette branche relève aussi la pension en cours
+  // (`droit/salaire_minimal_ieg.js`) : son coefficient le porte, sans que ce soit une
+  // revalorisation. Un, à un autre régime, ou quand rien ne l'a relevée depuis.
+  const releveeDepuis = ({ regime }, { annee: an, mois: rang }) => salaireMinimalDesIegDepuis(
+    comparaison.actuel.pensions_par_regime.find((p) => p.regime === regime), dateIso(an, rang, 1),
+    `${courante}-12-31`);
   // `dansSaLigne`, depuis ce que la ligne montre à sa date d'effet ; sinon, depuis le départ.
   const garantieRefaite = (regime, dansSaLigne = false) => {
     if (regime.regime === "ieg") {
-      const change = (dansSaLigne ? (regime.au_depart - servieALEffet(regime)) * regime.coefficient
-        : 0.0) - regime.revision;
-      return Math.abs(change) < 0.01 ? null : { change,
-        nom: "minimum de pension, revu chaque année sur vos ressources de l'année précédente",
-        hors: "la révision du minimum de pension" };
+      const releve = releveeDepuis(regime, dansSaLigne ? effetDe("ieg") : carriere.dateLiquidation);
+      const servie = dansSaLigne ? servieALEffet(regime) : regime.au_depart;
+      const auMinimum = (regime.au_depart - servie) * regime.coefficient - regime.revision;
+      const change = auMinimum + servie * regime.coefficient * (1 - 1 / releve);
+      const [noms, hors] = [[], []];
+      if (Math.abs(auMinimum) >= 0.01) {
+        noms.push("minimum de pension, revu chaque année sur vos ressources de l'année précédente");
+        hors.push("la révision du minimum de pension");
+      }
+      if (releve !== 1) {
+        noms.push("salaire minimal de la branche, relevé depuis");
+        hors.push("le relèvement du salaire minimal de la branche");
+      }
+      return Math.abs(change) < 0.01 ? null
+        : { change, nom: noms.join(", et de "), hors: hors.join(" ni ") };
     }
     const complement = regime.regime === "msa_rco";
     const ouverts = complement ? regime.relevement ?? 0.0 : 0.0;
@@ -8332,8 +8351,8 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
   for (const regime of actuel.regimes) {
     if (regime.hors_repartition || regime.au_depart <= 0) continue;
     lignes.push([nomDate(regime.regime), mois(servieALEffet(regime)),
-      `×${g.nombre(regime.coefficient, 4)}`, mois(regime.aujourd_hui),
-      regleSuivie(regime)]);
+      `×${g.nombre(regime.coefficient / releveeDepuis(regime, effetDe(regime.regime)), 4)}`,
+      mois(regime.aujourd_hui), regleSuivie(regime)]);
   }
   if (depart.majoration > 0) {
     const majoration = actuel.majoration_enfants * actuel.coefficient_majoration;
@@ -8713,11 +8732,13 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
       const ecart = mensuel(Math.abs(reduction - retiree), ligne.regime);
       const sens = Math.round(ecart) === 0 ? "sans changement"
         : `${g.euros(ecart)} de ${reduction > retiree ? "moins" : "plus"}`;
+      const minimal = (ligne.releves_du_salaire_minimal ?? []).includes(jour)
+        ? ", relevée au salaire minimal de la branche" : "";
       const sur = retenues.has(jour)
         ? `, révisée sur ${g.euros(retenues.get(jour) * coefficient)}`
           + (rang === 0 ? " de ressources par an" : "")
         : "";
-      parts.push(`${sens} ${aPartirDe(jour)}${sur}`);
+      parts.push(`${sens} ${aPartirDe(jour)}${minimal}${sur}`);
       retiree = reduction;
     });
     // Révisable, elle l'est aussi sans révision depuis juillet 2004, quand son
@@ -8802,6 +8823,12 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
   const auMinimumDesIeg = !reversion.avant_le_depart && (comparaison.aujourd_hui === null
     ? comparaison.actuel.pensions_par_regime.some((pension) => (pension.minimum_ieg ?? 0.0) > 0)
     : minimumDesIegServi(comparaison.actuel, comparaison.aujourd_hui.actuel) >= 0.01);
+  // Leur salaire minimal relève depuis 2017 la pension que la réversion lit, même
+  // quand celle de l'agent ne l'a pas.
+  const auSalaireMinimalDesIeg = ({ fiche, date_effet: effet }) => fiche === "reversion_ieg"
+    && !reversion.avant_le_depart && effet !== null
+    && comparaison.actuel.pensions_par_regime.some((pension) => salaireMinimalDeLaReversionDesIeg(
+      simulateur.scenarioActuel, pension, effet) > 1);
   const lignes = reversion.regimes.map((ligne) => [
     nomRegime(ligne.regime),
     g.euros(mensuel(ligne.base, ligne.regime)) + (ligne.minimum_contributif > 0
@@ -8818,6 +8845,9 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
       : "") + (ligne.fiche === "reversion_ieg" && auMinimumDesIeg
       ? ' <span class="discret">(sans votre minimum de pension, que la réversion ne compte '
         + "pas)</span>"
+      : "") + (auSalaireMinimalDesIeg(ligne)
+      ? ' <span class="discret">(calculée, pour la réversion seule, sur le salaire minimal '
+        + "de la branche)</span>"
       : ""),
     ligne.fiche === null ? "—" : g.pourcentage(ligne.taux, false, 0),
     ligne.motif === "servie" ? g.euros(reverse(ligne.montant, ligne)) + dont(ligne)

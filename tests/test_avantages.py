@@ -51,8 +51,9 @@ def par_code(inventaire) -> dict[str, dict]:
 def _codes_de_la_cascade() -> set[str]:
     """Les codes que le scénario 1 peut émettre : ce que la liquidation
     mesure par des liquidations d'essai, ce que l'étape qui complète
-    applique, le minimum de pension des industries électriques et gazières,
-    que le scénario ajoute ensuite, et l'ASPA de l'étape « foyer et net ».
+    applique, le salaire minimal et le minimum de pension des industries
+    électriques et gazières, que le scénario ajoute ensuite, et l'ASPA de
+    l'étape « foyer et net ».
 
     Lus dans la SOURCE du portage plutôt que par une simulation : une cascade
     ne rend que les avantages qu'une carrière donnée déclenche, et aucune
@@ -60,7 +61,8 @@ def _codes_de_la_cascade() -> set[str]:
     """
     droit = RACINE_DONNEES.parent / "moteur" / "js" / "droit"
     source = "".join((droit / f"{module}.js").read_text(encoding="utf-8")
-                     for module in ("liquidation", "completer", "minimum_ieg", "foyer"))
+                     for module in ("liquidation", "completer", "salaire_minimal_ieg",
+                                    "minimum_ieg", "foyer"))
     return set(re.findall(r'\bcode: "([a-z_]+)"', source))
 
 

@@ -53,6 +53,7 @@ import {
 import * as primes from "./primes.js";
 import * as regimesSpeciaux from "./regimes_speciaux.js";
 import * as retrep from "./retrep.js";
+import * as salaireMinimalIeg from "./salaire_minimal_ieg.js";
 import * as sncfRatp from "./sncf_ratp.js";
 import { primesSoumises } from "../primes.js";
 import * as ouvrir from "./ouvrir.js";
@@ -357,7 +358,8 @@ export const COTISATIONS_DE_BASE_DU_CHEF = [[800, 0.0332, 0.0332], [600, 0.1155,
 export class Pensions {
   constructor({ personne, regimes, minimum, garanti, requis, taux, fiabilite,
     agricole = null, plafonds = [], allocationsViageres = [], anticipations = [], surcotesDesPoints = [],
-    surcotes = [], supplements = [], minimaDePension = [], minimaDesCaisses = [], pensionsDe1922 = [],
+    surcotes = [], supplements = [], minimaDePension = [], minimaDesCaisses = [], salaireMinimal = null,
+    pensionsDe1922 = [],
     majorationsDuHandicap = [] }) {
     this.personne = personne;
     this.regimes = regimes;
@@ -427,6 +429,11 @@ export class Pensions {
      * locale de retraites de Nouvelle-Calédonie (`minimumDePensionClr`).
      */
     this.minimaDesCaisses = minimaDesCaisses;
+    /**
+     * Ce que le salaire minimal des industries électriques et gazières fait de leur
+     * pension, `{indice, rapport, …}` (`salaireMinimalIeg.mesurer`) ; `null` : rien.
+     */
+    this.salaireMinimal = salaireMinimal;
   }
 
   /** Les pensions, telles que le schéma de l'étape les décrit. */
@@ -556,6 +563,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
   const eligiblesMinimumDePension = [];
   // Les pensions que leur caisse porte à un minimum à elle : `{indice, code, minimum}`.
   const eligiblesMinimumDesCaisses = [];
+  // Ce que le salaire minimal des industries électriques et gazières fait de la leur.
+  let salaireMinimal = null;
   // Les pensions du code des pensions, que le plafond de L. 18 borne, et celles des
   // régimes spéciaux que leurs fiches nomment.
   const eligiblesPlafond = [];
@@ -1912,6 +1921,15 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         eligiblesMinimumDePension.push({ indice: indicePension, ouvert });
       }
     }
+    if (periode.avantages_non_contributifs.includes(salaireMinimalIeg.FICHE_DU_SALAIRE_MINIMAL)
+        && coordination === null) {
+      // LE SALAIRE MINIMAL DES INDUSTRIES ÉLECTRIQUES ET GAZIÈRES (annexe 3 au statut, article 19, I
+      // et IV) : l'étape qui complète y porte la pension.
+      const mesure = salaireMinimalIeg.mesurer(moteur, periode, carriere, salaireReference, {
+        assurance: trimestres + majorationsEmplois + ecartAuJour, requis, age: ageLiquidation,
+        ageSansDecote: ageAnnulation, sansDecote: ignorerPenaliteAge });
+      salaireMinimal = mesure === null ? null : { indice: indicePension, ...mesure };
+    }
     const regleDeMayotte = regleDuMinimumDeMayotte(periode);
     if (regleDeMayotte !== null && (trimestres >= requis
         || ageLiquidation >= ouvrir.ageTauxPlein(moteur, periode, carriere)
@@ -2081,6 +2099,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     supplements: eligiblesSupplement,
     minimaDePension: eligiblesMinimumDePension,
     minimaDesCaisses: eligiblesMinimumDesCaisses,
+    salaireMinimal,
     pensionsDe1922,
   });
 }

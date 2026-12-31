@@ -1,0 +1,64 @@
+# Salaire national de base des industries électriques et gazières, en euros par mois
+# ----------------------------------------------------------------------------------
+# source_id: ieg_salaire_national_de_base
+#
+# CE QUE C'EST. Le salaire de tout agent au statut est ce montant, multiplié par
+# le coefficient de son niveau de rémunération sur cent, par celui de son
+# ancienneté et par sa majoration résidentielle ; la branche le négocie chaque
+# année (statut national, article 9). Le scénario 1 le lit pour le salaire
+# minimal des pensions (annexe 3 au statut, article 19, I et IV ; fiche
+# `assiette_minimale_ieg`).
+#
+# D'OÙ VIENNENT CES MONTANTS. Lus le 31 décembre 2026.
+#   haute   : l'accord de la branche l'écrit. 2005 (KALIARTI000022239462), 2006
+#             et 2007 (KALIARTI000022240697), 2009 (KALIARTI000021027084), 2010
+#             (KALIARTI000022107094), 2011 (KALIARTI000023685247), octobre 2011
+#             et 2012 (KALIARTI000025276322 et KALIARTI000025276323), 2013
+#             (KALIARTI000027147290), juillet 2022 et 2023
+#             (KALIARTI000046744647).
+#   moyenne : une fédération de la branche, un employeur ou un éditeur le
+#             publie, sans l'accord : 2008 et de 2014 à 2018 (SUD-Énergie, qui
+#             donne aussi les années d'avant, les mêmes), 2019 et 2020
+#             (FNEM-FO), 2021 et janvier 2022 (FNEM-FO), 2024 (FNME-CGT), 2025,
+#             2026 et 2027 (grilles de la branche, CFE Énergies pour 2027).
+# Chaque montant est le précédent augmenté du taux que la branche publie, à un
+# ou deux centimes près, et les grilles du 1er janvier 2015 et du 1er janvier
+# 2027 se refont au centime (tests/test_assiette_minimale_ieg.py). Janvier 2008,
+# 4,5 % de plus, à sept centimes près : l'accord du 29 janvier 2008 y a fondu la
+# prime qui compensait depuis 2005 la hausse de la cotisation de retraite.
+#
+# AVANT 2005, le montant n'a pas été trouvé : une réponse ministérielle ne donne
+# que des taux. Le modèle remonte alors, et prolonge après la dernière ligne, par
+# les coefficients de revalorisation des salaires (approximations de la fiche).
+#
+# UNE LIGNE PAR MONTANT, à compter de `date_effet`.
+date_effet,valeur,fiabilite
+2005-02-01,430.53,haute
+2005-07-01,434.51,haute
+2005-09-01,435.81,haute
+2006-02-01,438.42,haute
+2006-04-01,441.93,haute
+2006-07-01,443.70,haute
+2007-01-01,447.69,haute
+2007-04-01,450.38,haute
+2008-01-01,470.72,moyenne
+2009-01-01,475.92,haute
+2010-01-01,481.64,haute
+2011-01-01,486.94,haute
+2011-10-01,488.40,haute
+2012-01-01,494.75,haute
+2013-01-01,498.71,haute
+2014-01-01,500.21,moyenne
+2015-01-01,501.71,moyenne
+2016-01-01,502.71,moyenne
+2018-01-01,503.71,moyenne
+2019-01-01,505.23,moyenne
+2020-01-01,506.24,moyenne
+2021-01-01,507.25,moyenne
+2022-01-01,508.77,moyenne
+2022-07-01,513.86,haute
+2023-01-01,525.68,haute
+2024-01-01,536.19,moyenne
+2025-01-01,540.48,moyenne
+2026-01-01,543.18,moyenne
+2027-01-01,550.24,moyenne

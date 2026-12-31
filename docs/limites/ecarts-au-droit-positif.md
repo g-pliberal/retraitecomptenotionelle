@@ -933,12 +933,20 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   revoit chaque 1er janvier (fiche `minimum_pension_ieg`). Il compte les
   salaires, les pensions et ce que la saisie déclare du conjoint ; ni les
   revenus du patrimoine, ni les allocations de chômage ou d'invalidité de
-  l'année d'avant, que la caisse compte. Manque encore l'autre garantie de
-  l'article 19 (I et IV) : à taux plein, ou à l'âge qui efface la décote, la
-  pension se calcule sur un salaire au moins égal à celui d'un coefficient du
-  statut (fiche `assiette_minimale_ieg`). Trois pensions de vieillesse de la
-  branche sur cent en dépendent au 1er janvier 2026, et treize réversions sur
-  cent (CNIEG, annuaire statistique 2025) ; le modèle les donne trop basses.
+  l'année d'avant, que la caisse compte.
+- **Le salaire minimal des pensions des IEG.** L'autre garantie du même article
+  (I et IV) est au modèle depuis le même jour : à taux plein, ou à l'âge qui
+  efface la décote, la pension se calcule sur un salaire au moins égal à celui
+  d'un niveau des grilles de la branche, à l'ancienneté de l'agent ; la réversion
+  l'a sans condition depuis 2017 (fiche `assiette_minimale_ieg`). Le modèle
+  suppose à tous la plus basse majoration de résidence, vingt-quatre pour cent,
+  quand Paris en a vingt-cinq. Il ne connaît pas le salaire de base de la branche
+  avant février 2005 : une pension prise plus tôt n'a la garantie qu'au
+  1er juillet 2008, quand les directions d'EDF et de GDF en servaient déjà une.
+  Il ne borne pas le total des pensions, le décret qui en fixerait le montant
+  n'ayant jamais paru. Et il ne demande ni le conjoint invalide, ni l'inaptitude,
+  ni la longue maladie, ni l'accident du travail, qui donnent cette garantie sans
+  le taux plein.
 - **Un ménage, un patrimoine, des ressources.** Le minimum vieillesse est servi
   sous le barème d'une personne seule, ou sous celui du couple quand la saisie
   déclare un conjoint — le plafond du couple sur les ressources des deux, la

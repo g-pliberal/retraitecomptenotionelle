@@ -2683,9 +2683,9 @@ inventaire:
     manque: >-
       Les départs anticipés du père qui a interrompu ou réduit son activité pour chaque
       enfant, ce que la saisie ne demande pas (fiche `depart_anticipe_parents_ieg`)
-      ; l'assiette minimale de la pension au taux plein (annexe 3 du statut national,
-      article 19, I et IV ; fiche `assiette_minimale_ieg`) ; et, avant juillet 2008,
-      la garantie d'une pension au moins égale à celle du régime général (fiche `minimum_pension_ieg`).
+      ; et, avant juillet 2008, la garantie d'une pension au moins égale à celle du
+      régime général (fiche `minimum_pension_ieg`) et le salaire minimal que les directions
+      d'EDF et de GDF fixaient alors aux pensions (fiche `assiette_minimale_ieg`).
 
   - code: marins
     nom: Régime des marins (ENIM)

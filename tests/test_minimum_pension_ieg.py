@@ -16,7 +16,9 @@ un couple.
 
 L'agent, né le 15 janvier, part le 1er février qui suit son anniversaire. Il a commencé à vingt-cinq ans
 et quitte la branche à quarante-deux, sans autre emploi : dix-sept ans de services, comme l'assuré des
-exemples de la caisse (« 17 ans de durée de services »).
+exemples de la caisse (« 17 ans de durée de services »), dont aucun n'est actif. Calculée sur le salaire
+minimal de la branche quand il y a droit (`tests/test_assiette_minimale_ieg.py`), sa pension reste sous le
+minimum ; avec trois ans de bonification, elle le passerait.
 """
 
 from __future__ import annotations
@@ -46,6 +48,10 @@ def _minimum(annee: int, mois: int = 12, euros: float = 800.0) -> float:
     return euros * prod(taux for quand, taux in REVALORISATIONS if quand <= f"{annee}-{mois:02d}")
 
 
+#: Aucun service actif : ni bonification, ni départ avant l'âge des sédentaires.
+SEDENTAIRE = {"services_actifs_ieg": 0}
+
+
 @pytest.fixture(scope="module")
 def simulateur() -> Simulateur:
     return Simulateur()
@@ -59,10 +65,11 @@ def _agent(salaire: float = 0.5, fin: float = 42.0, debut: float = 25.0, apres: 
 
 
 def _liquider(simulateur: Simulateur, naissance: int, liquidation: float, metiers: list[Metier],
-              enfants: int = 0, sexe: str = "H", **options):
+              enfants: int = 0, sexe: str = "H", invalidite=SEDENTAIRE, **options):
     carriere = Carriere.depuis_parcours(
         annee_naissance=naissance, mois_naissance=1, jour_naissance=15, sexe=sexe, metiers=metiers,
-        age_liquidation=liquidation, macro=simulateur.macro, nombre_enfants=enfants, **options)
+        age_liquidation=liquidation, macro=simulateur.macro, nombre_enfants=enfants,
+        invalidite=invalidite, **options)
     resultat = simulateur.scenario_actuel.calculer(carriere)
     minimum = next((a for a in resultat.avantages_appliques if a.code == "minimum_pension_ieg"), None)
     return carriere, resultat, {p.regime: p for p in resultat.pensions_par_regime}, minimum
@@ -100,11 +107,12 @@ def test_le_minimum_est_celui_que_la_caisse_publie(simulateur, naissance, publie
 
 def test_l_exemple_de_la_caisse(simulateur):
     """L'assuré de la page « Minimum de retraite » : dix-sept ans de services, seul, une retraite de 500
-    euros environ depuis le 1er février 2015, sans autre ressource. Elle est portée à « 1 001,73 euros »
-    en 2025, et suit le minimum chaque année."""
+    euros depuis le 1er février 2015, sans autre ressource. Elle est portée à « 1 001,73 euros » en 2025, et
+    suit le minimum chaque année. À temps plein, le salaire minimal de la branche lui en donne un peu plus de
+    600, qui n'y changent rien."""
     carriere, resultat, pensions, minimum = _liquider(simulateur, 1953, 62.0, _agent())
     calculee = pensions["ieg"].montant - minimum.montant
-    assert 490 < calculee / 12 < 520
+    assert 600 < calculee / 12 < 700
     assert pensions["ieg"].montant / 12 == pytest.approx(_minimum(2015, 2), abs=0.01)
     for annee in (2015, 2016, 2019, 2024, 2026):
         assert _servie(simulateur, carriere, resultat, annee) == pytest.approx(
@@ -165,21 +173,24 @@ def test_l_emploi_repris_apres_le_depart_le_suspend(simulateur):
     assert minimum is not None
     portees = {annee: _servie(simulateur, carriere, resultat, annee) / _minimum(annee)
                for annee in range(2015, 2021)}
-    assert {annee for annee, part in portees.items() if part < 0.7} == {2017, 2018}
+    assert {annee for annee, part in portees.items() if part < 0.8} == {2017, 2018}
     assert all(part == pytest.approx(1.0, abs=1e-4) for annee, part in portees.items()
                if annee not in (2017, 2018))
 
 
 def test_l_agent_radie_par_limite_d_age_n_a_plus_ce_salaire(simulateur):
-    """Il déclare son emploi jusqu'à son départ de 2010, à soixante-deux ans ; la limite d'âge l'a radié en
-    2003, et sa pension ne compte rien d'après. Ses ressources de 2009 non plus : le minimum que février 2010
-    lui sert, il l'a encore en décembre, et en 2011."""
-    carriere, resultat, pensions, minimum = _liquider(
-        simulateur, 1948, 62.0, [Metier(affiliation="agent_ieg", age_debut=25.0, niveau_salaire=0.3)])
-    assert (pensions["ieg"].date_effet, minimum is not None) == ("2003-02-01", True)
-    for annee in (2010, 2011):
-        assert _servie(simulateur, carriere, resultat, annee) == pytest.approx(
-            _minimum(annee, euros=900.0), abs=0.01)
+    """Il déclare son emploi jusqu'à son départ de février 2017, à soixante-sept ans ; la limite d'âge l'a radié
+    en 2016, et sa pension ne compte rien d'après. Ses ressources de 2016 non plus : ses quatre dixièmes du
+    salaire moyen passeraient le plafond de 2017, et le minimum que ce départ lui sert, il l'a encore en
+    décembre, et en 2018."""
+    carriere, resultat, pensions, minimum = _liquider(simulateur, 1950, 67.0, [
+        Metier(affiliation="salarie_prive_non_cadre", age_debut=25.0, niveau_salaire=0.3),
+        Metier(affiliation="agent_ieg", age_debut=49.0, niveau_salaire=0.4)])
+    assert (pensions["ieg"].date_effet, minimum is not None) == ("2016-02-01", True)
+    declare, = [ligne.revenu for ligne in carriere.lignes if ligne.annee == 2016]
+    assert declare + pensions["ieg"].montant - minimum.montant > 2080 * 9.76
+    for annee in (2017, 2018):
+        assert _servie(simulateur, carriere, resultat, annee) == pytest.approx(_minimum(annee), abs=0.01)
 
 
 @pytest.mark.parametrize("salaire_du_prive, porte", [(1.0, False), (0.6, True)])
@@ -213,7 +224,7 @@ def test_la_retraite_progressive_s_arrete_avec_l_activite(simulateur):
     sa pension de la branche, loin des 23 442 euros du plafond de 2023. Il a donc le minimum cette année-là."""
     carriere, resultat, pensions, _ = _liquider(simulateur, 1958, 64.0, [
         Metier(affiliation="agent_ieg", age_debut=20.0, niveau_salaire=0.5),
-        Metier(affiliation="salarie_prive_non_cadre", age_debut=40.0, niveau_salaire=2.5)],
+        Metier(affiliation="salarie_prive_non_cadre", age_debut=36.0, niveau_salaire=2.5)],
         retraite_progressive={"age": 63.0, "quotite": 0.6}, demandes_de_pension={"regime_general": 65.0})
     progressive = resultat.retraite_progressive
     assert progressive.motif == "ouverte" and "ieg" not in progressive.regimes
@@ -251,7 +262,7 @@ def test_une_pension_d_avant_2008_y_a_droit_depuis_juillet_2008(simulateur):
 
 def test_le_montant_de_decembre_2019_le_compte(simulateur):
     """La hausse de 2020 dépend du « montant total » des pensions de décembre 2019 (loi n° 2019-1446, article
-    81) : le minimum ouvert depuis le départ y est, 866,11 €, et non les 485 € de la pension calculée."""
+    81) : le minimum ouvert depuis le départ y est, 866,11 €, et non la pension calculée."""
     carriere, resultat, _, _ = _liquider(simulateur, 1943, 62.0, _agent())
     vivante = facade.faire_vivre(simulateur, carriere, resultat, 2026)
     assert vivante.mensuel_decembre_2019 == pytest.approx(_minimum(2019), abs=0.01)
@@ -281,8 +292,9 @@ def test_le_plafond_du_minimum_contributif_le_compte(simulateur):
     """Le minimum contributif « est versé sous réserve que le montant mensuel total de [ses] pensions [...]
     portées le cas échéant au minimum de pension, n'excède pas un montant fixé par décret » (L. 173-2) :
     1 128,96 € en février 2015. Avec les 855,81 € de la branche, il ne reste que de quoi l'atteindre."""
-    carriere, resultat, pensions, minimum = _liquider(simulateur, 1953, 62.0, _agent(
-        debut=20.0, fin=47.0, salaire=0.2, apres="salarie_prive_non_cadre", salaire_apres=0.3))
+    carriere, resultat, pensions, minimum = _liquider(simulateur, 1953, 62.0, [
+        Metier(affiliation="salarie_prive_non_cadre", age_debut=20.0, niveau_salaire=0.25),
+        *_agent(debut=30.0, fin=47.0, salaire=0.2, apres="salarie_prive_non_cadre", salaire_apres=0.25)])
     assert pensions["ieg"].montant / 12 == pytest.approx(_minimum(2015, 2), abs=0.01)
     contributif = next(a for a in resultat.avantages_appliques if a.code == "minimum_contributif")
     assert contributif.montant > 0
@@ -295,7 +307,7 @@ def test_le_minimum_contributif_est_revise_quand_celui_de_la_branche_s_ouvre(sim
     pensions au plafond. En 2016, il a le premier : le second cède ce qui passe ce plafond, « revalorisé »,
     de 0,1 %."""
     carriere, resultat, pensions, minimum = _liquider(simulateur, 1953, 62.0, [
-        Metier(affiliation="salarie_prive_non_cadre", age_debut=23 + 7 / 12, niveau_salaire=0.3),
+        Metier(affiliation="salarie_prive_non_cadre", age_debut=20.75, niveau_salaire=0.3),
         Metier(affiliation="agent_ieg", age_debut=45.0, niveau_salaire=0.55)])
     assert minimum is None
     assert pensions["ieg"].montant / 12 < _minimum(2015, 2) - 50
@@ -311,7 +323,7 @@ def test_une_retraite_prise_plus_tard_compte_le_minimum_de_ce_mois_la(simulateur
     compte [...] sont ceux afférents au mois civil de la date d'effet » (R. 173-7), et la branche lui sert
     alors son minimum, ouvert en 2016. Le plafond de janvier 2017 : 1 145,95 €."""
     _, resultat, pensions, _ = _liquider(simulateur, 1953, 62.0, [
-        Metier(affiliation="salarie_prive_non_cadre", age_debut=23 + 7 / 12, niveau_salaire=0.3),
+        Metier(affiliation="salarie_prive_non_cadre", age_debut=20.75, niveau_salaire=0.3),
         Metier(affiliation="agent_ieg", age_debut=45.0, niveau_salaire=0.55)],
         demandes_de_pension={"regime_general": 64.0, "arrco": 64.0})
     assert pensions["ieg"].minimum_ieg == 0.0
@@ -363,24 +375,26 @@ def test_une_pension_demandee_plus_tard_a_le_minimum_de_sa_date(simulateur):
 
 def test_une_pension_prise_avant_le_depart_dit_ce_que_sa_date_servait(simulateur):
     """La limite d'âge les radie avant le départ qu'ils déclarent. L'un, en février 2003 : aucun minimum
-    n'existe, et sa pension vaut ce qu'elle vaudra en 2010 sans lui, moins sept ans de revalorisations. L'autre,
-    en novembre 2015, sous le plafond : 856,66 € par mois ; ses salaires de 2016 le lui retirent au départ de
-    2017, et sa seule pension le lui rend ensuite."""
-    _, _, pensions, minimum = _liquider(
-        simulateur, 1948, 62.0, [Metier(affiliation="agent_ieg", age_debut=25.0, niveau_salaire=0.3)])
+    n'existe, ni de salaire minimal que le modèle connaisse, et sa pension vaut ce qu'elle vaudra en 2010 sans
+    eux, moins sept ans de revalorisations. L'autre, en février 2016, sous le plafond : 856,66 € par mois ; ses
+    salaires de 2016 le lui retirent au départ de 2017, et sa seule pension le lui rend ensuite."""
+    _, resultat, pensions, minimum = _liquider(
+        simulateur, 1943, 67.0, [Metier(affiliation="agent_ieg", age_debut=43.0, niveau_salaire=0.3)])
     ieg = pensions["ieg"]
-    assert (ieg.date_effet, ieg.montant) == ("2003-02-01", pytest.approx(900.0 * 1.004 * 12))
-    assert ieg.montant_a_l_effet == pytest.approx((ieg.montant - minimum.montant) / prod(
+    assert (ieg.date_effet, ieg.montant) == ("2003-02-01", pytest.approx(800.0 * 1.004 * 12))
+    garanties = sum(a.montant for a in resultat.avantages_appliques)
+    assert garanties > minimum.montant
+    assert ieg.montant_a_l_effet == pytest.approx((ieg.montant - garanties) / prod(
         [1.017, 1.02, 1.018, 1.018, 1.011, 1.008, 1.004]))
     carriere, resultat, pensions, minimum = _liquider(simulateur, 1950, 67.0, [
         Metier(affiliation="salarie_prive_non_cadre", age_debut=25.0, niveau_salaire=0.3),
-        Metier(affiliation="agent_ieg", age_debut=45.0, niveau_salaire=0.3),
-        Metier(affiliation="salarie_prive_non_cadre", age_debut=66.0, niveau_salaire=1.0)])
+        Metier(affiliation="agent_ieg", age_debut=49.0, niveau_salaire=0.3),
+        Metier(affiliation="salarie_prive_non_cadre", age_debut=66.25, niveau_salaire=1.0)])
     ieg = pensions["ieg"]
-    assert (ieg.date_effet, minimum) == ("2015-11-01", None)
-    assert ieg.montant_a_l_effet / 12 == pytest.approx(_minimum(2015, 11), abs=0.01)
-    # Rien n'a revalorisé les pensions de novembre 2015 à février 2017.
-    assert ieg.montant < ieg.montant_a_l_effet - 3000.0
+    assert (ieg.date_effet, minimum) == ("2016-02-01", None)
+    assert ieg.montant_a_l_effet / 12 == pytest.approx(_minimum(2016, 2), abs=0.01)
+    # Rien n'a revalorisé les pensions de février 2016 à février 2017.
+    assert ieg.montant < ieg.montant_a_l_effet - 1000.0
     assert _servie(simulateur, carriere, resultat, 2017) == pytest.approx(ieg.montant * 1.008 / 12)
     assert _servie(simulateur, carriere, resultat, 2026) == pytest.approx(_minimum(2026), abs=0.01)
 
@@ -607,14 +621,14 @@ def test_les_services_de_l_agent_s_arretent_a_son_deces(simulateur, deces, porte
 
 def test_la_reversion_ne_se_compte_pas_sur_le_minimum_de_l_agent(simulateur):
     """L'assuré de l'exemple, servi au minimum, meurt en 2020 : son conjoint reverse la moitié de la pension
-    calculée, et reçoit son propre minimum, le même."""
+    calculée, un peu plus de 600 € par mois, et reçoit son propre minimum, le même."""
     metiers = _agent()
     carriere = Carriere.depuis_parcours(
         annee_naissance=1953, mois_naissance=1, jour_naissance=15, sexe="H", metiers=metiers,
-        age_liquidation=62.0, macro=simulateur.macro, deces="2020-05-10",
+        age_liquidation=62.0, macro=simulateur.macro, deces="2020-05-10", invalidite=SEDENTAIRE,
         conjoint={"naissance": "1955-06-15", "sexe": "F", "mariage": "1980-06-14"})
     echeancier = facade.Echeancier(simulateur)
     echeancier.parcourir(carriere)
     ligne, = [r for r in echeancier.reversion.regimes if r.regime == "ieg"]
-    assert 490 < ligne.base / 12 < 560
+    assert 600 < ligne.base / 12 < 720
     assert ligne.montant / 12 == pytest.approx(_minimum(2020), abs=0.01)

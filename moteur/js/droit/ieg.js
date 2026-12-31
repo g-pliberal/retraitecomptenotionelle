@@ -15,8 +15,9 @@ import { SANS_DATE_D_EFFET, dateDEffet } from "./commun.js";
 import * as coordonner from "./coordonner.js";
 import { CHOMAGE, incapaciteReconnue } from "./invalidite.js";
 import {
-  INVALIDITE, SERVICE_NATIONAL, droitA, emploiEtConges, entreeEnVigueur, etaitAuRegime,
-  joursDesNaissances, lePlusTot, ligneA, parMois, premiereOuverture, presumeAvoirInterrompu,
+  ENFANT_INVALIDE, INVALIDITE, SERVICE_NATIONAL, droitA, droitsSansAge, emploiEtConges, enfantsRetenus,
+  entreeEnVigueur, etaitAuRegime, joursDesNaissances, lePlusTot, ligneA, parMois, premiereOuverture,
+  presumeAvoirInterrompu,
   rangAvecSesEnfants, rangDeLaDuree, rangDeLaDureeRelevee, redactions, reglesAuDroit, servicesAilleurs,
   versionsDe,
 } from "./regimes_speciaux.js";
@@ -71,7 +72,7 @@ export function invaliditeServie(moteur, carriere) {
  * 2025/02). `invalide`, le mois où commence la pension d'invalidité que le régime sert à l'agent
  * (article 31), `null` sans elle. Et ses services `ailleurs`.
  */
-function situationDeLAgent(moteur, carriere) {
+export function situationDeLAgent(moteur, carriere) {
   const { services, duRegime } = emploiEtConges(moteur, REGIME, carriere, (ligne) => (
     coordonner.pensionDuServiceNational(moteur, carriere, ligne)?.code === REGIME));
   const sert = (mois) => sertLInvalidite(carriere, services, duRegime, mois);
@@ -240,21 +241,28 @@ function droitAUnAge({ ages: regles, parents }, agent, enfants, horsCalendrier) 
 }
 
 /**
+ * L'agent, tel que ses droits le lisent. Le classement de l'emploi retiré, comme le fait le coût des
+ * avantages (`avantages.NEUTRALISATIONS`), ses `services` n'abaissent aucun âge.
+ */
+function agentDe(moteur, periode, carriere, aInterrompu) {
+  const { services: siens, invalide, ailleurs } = situationDeLAgent(moteur, carriere);
+  const services = periode.avantages_non_contributifs.includes("categorie_active") ? siens : [];
+  return { carriere, services, siens, invalide, ailleurs, aInterrompu,
+    deSesEnfants: (nombre) => anneesDesEnfants(moteur, carriere, nombre) };
+}
+
+/**
  * L'ouverture du droit de l'agent, `null` à un autre régime : son `age`, son `mois`, l'âge des
  * `sedentaires`, d'où court sa surcote, et la `lecture`, le droit dont se lisent la durée requise et
  * la décote, le même sauf « sans condition d'âge » (`lectureSansAge`), dans les règles de ce mois
- * (`regles`). Le classement de l'emploi retiré, comme le fait le coût des avantages
- * (`avantages.NEUTRALISATIONS`), l'agent n'a que l'âge des sédentaires.
+ * (`regles`).
  */
 export function ouvertureDuDroit(moteur, periode, carriere,
   aInterrompu = presumeAvoirInterrompu(carriere)) {
   if (periode.regime !== REGIME) {
     return null;
   }
-  const { services: siens, invalide, ailleurs } = situationDeLAgent(moteur, carriere);
-  const services = periode.avantages_non_contributifs.includes("categorie_active") ? siens : [];
-  const agent = { carriere, services, siens, invalide, ailleurs, aInterrompu,
-    deSesEnfants: (nombre) => anneesDesEnfants(moteur, carriere, nombre) };
+  const agent = agentDe(moteur, periode, carriere, aInterrompu);
   const { redactions: regles, ...ouverture } = premiereOuverture(moteur, FICHES, agent, droitAUnAge);
   const effet = dateDEffet(carriere) ?? SANS_DATE_D_EFFET;
   const { ages_des_sedentaires: ages } = regles.filter((redaction) => redaction.debut <= effet
@@ -263,6 +271,26 @@ export function ouvertureDuDroit(moteur, periode, carriere,
     ...ouverture,
     sedentaires: enMois(ligneA(ages, carriere.generation, Object.values(ages)[0])) / MOIS_PAR_AN,
   };
+}
+
+/**
+ * L'agent avait-il, `avant` cette date, l'âge que demandait à ses services la rédaction de ce jour, `ages_du` ?
+ * C'est celui des « 1° et 2° du I de l'article 16 » : ses enfants n'y changent rien.
+ */
+export function avaitSonAge(moteur, periode, carriere, { ages_du: jour, avant }) {
+  const [ages, parents] = [FICHE_DE_L_AGE, FICHE_DES_PARENTS].map(
+    (fiche) => moteur.fichesDatees.regle(fiche, jour));
+  const agent = agentDe(moteur, periode, carriere, presumeAvoirInterrompu(carriere));
+  return droitAUnAge({ ages, parents }, agent, null).mois.rang < premierMoisDepuis(avant).rang;
+}
+
+/** Un enfant invalide à 80 % dispense-t-il l'agente, à son départ, de toute condition d'âge ? */
+export function parentDUnEnfantInvalide(moteur, periode, carriere) {
+  const agent = agentDe(moteur, periode, carriere, presumeAvoirInterrompu(carriere));
+  const parents = moteur.fichesDatees.regle(
+    FICHE_DES_PARENTS, dateDEffet(carriere) ?? SANS_DATE_D_EFFET);
+  return droitsSansAge(parents, enfantsRetenus(parents, agent), carriere).some(
+    ({ sansAge, mois }) => sansAge === ENFANT_INVALIDE && mois.rang < carriere.dateLiquidation.rang);
 }
 
 /**

@@ -33,6 +33,7 @@ import * as liquider from "./liquider.js";
 import * as minimum from "./minimum.js";
 import * as minimumIeg from "./minimum_ieg.js";
 import * as ouvrir from "./ouvrir.js";
+import * as salaireMinimalIeg from "./salaire_minimal_ieg.js";
 
 /** La version du schéma de l'étape. */
 export const SCHEMA_VERSION = 1;
@@ -42,6 +43,7 @@ export const FICHES = {
   minimum_contributif: "minimum_contributif",
   minimum_garanti: "minimum_garanti",
   minimum_pension_sncf: "minimum_pension_sncf",
+  assiette_minimale_ieg: "assiette_minimale_ieg",
   minimum_pension_ieg: "minimum_pension_ieg",
   minimum_de_mayotte: "mayotte_pension_de_base",
   minimum_de_pension_clr: "clr_nouvelle_caledonie_minimum_de_pension",
@@ -1487,7 +1489,7 @@ export function completer(...etape) {
  * `recues`, ce que l'assuré en recevait mois par mois (`minimumIeg.porter`).
  */
 function completerAvecLeMinimum(reduits, { mesure = false, planchers = true }, moteur,
-  releve, ouverture, liquidees, contexte = null, servies = 0.0, initiales = [], recalcul = true,
+  releve, ouverture, calculees, contexte = null, servies = 0.0, initiales = [], recalcul = true,
   nationales = null, nature = "definitive", premiereRetraite = null, serviesAuPlafond = servies,
   pensionsServies = [], recues = []) {
   const carriere = releve.carriere;
@@ -1501,6 +1503,10 @@ function completerAvecLeMinimum(reduits, { mesure = false, planchers = true }, m
   const pointsAcquis = droits.pointsAcquis;
   const majorationPoints = droits.majorationPoints;
   const pointsMajores = droits.pointsMajores;
+  // Avant toute autre règle, la pension des industries électriques et gazières se calcule sur leur
+  // salaire minimal : ce qui suit la lit ainsi.
+  const { liquidees, avantage: salaireMinimal } = avantagesNonContributifs
+    ? salaireMinimalIeg.relever(calculees) : { liquidees: calculees, avantage: null };
   const pensions = [...liquidees.regimes];
   const eligiblesMinimum = liquidees.minimum;
   const eligiblesGaranti = liquidees.garanti;
@@ -1510,8 +1516,9 @@ function completerAvecLeMinimum(reduits, { mesure = false, planchers = true }, m
   const surcotesL18 = new Map(
     (liquidees.plafonds ?? []).map((eligible) => [eligible.indice, eligible.surcote]));
   let total = pensions.reduce((somme, p) => somme + p.montant, 0.0);
-  const avantages = [];
-  let fiabiliteGlobale = Fiabilite.CERTIFIEE;
+  const avantages = salaireMinimal === null ? [] : [salaireMinimal];
+  let fiabiliteGlobale = salaireMinimal === null ? Fiabilite.CERTIFIEE
+    : calculees.salaireMinimal.fiabilite;
   let minimumApplique = false;
   let minimumEcrete = null;
   // Les pensions que porte un plancher qui vient après le minimum contributif.
