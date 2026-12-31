@@ -59,6 +59,7 @@ import { coordonner, pensionDuMilitaireDevenuCivil } from "./droit/coordonner.js
 import { premiereOuverture } from "./droit/departs.js";
 import { pereDUnRegimeSpecial } from "./droit/ouvrir.js";
 import { FICHE_DE_L_AGE_D_AFFILIATION } from "./droit/preparer.js";
+import { deLAgirc } from "./droit/reversion.js";
 import {
   radiations as radiationsALaLimite, radier as radierALaLimite,
 } from "./droit/limite_age.js";
@@ -8579,14 +8580,19 @@ const PERIODES_DES_RESSOURCES = Object.freeze({
 /**
  * Ce que chaque régime reverse de la majoration pour enfants du défunt :
  * l'Agirc-Arrco en entier, hors du taux (accord du 17 novembre 2017, article
- * 109) ; les IEG et la SNCF la moitié, avec la pension (annexe 3 au statut
- * national, article 22 ; décret n° 2008-639, article 18).
+ * 109), comme l'Arrco avant lui, quand l'Agirc la calculait sur la réversion
+ * (guide réglementaire de mars 2016, X.3.3.4.2 et X.4.1.2) ; les IEG et la SNCF
+ * la moitié, avec la pension (annexe 3 au statut national, article 22 ; décret
+ * n° 2008-639, article 18).
  */
 const MAJORATION_REVERSEE = Object.freeze({
   reversion_agirc_arrco: "reversée en entier",
   reversion_ieg: "la moitié de la vôtre",
   reversion_sncf: "la moitié de la vôtre",
 });
+const majorationReversee = ({ fiche, version, regime }) => (
+  fiche === "reversion_agirc_arrco" && version !== "accord_2017" && deLAgirc(regime)
+    ? "calculée sur la réversion" : MAJORATION_REVERSEE[fiche]);
 
 /**
  * La réversion que le conjoint déclaré recevrait (le domaine de la réversion,
@@ -8680,10 +8686,10 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
   };
 
   // L'Agirc-Arrco reverse en entier la majoration pour enfants du défunt, hors
-  // du taux, les IEG et la SNCF la moitié ; le régime général majore la
-  // réversion de 10 % pour trois enfants, puis de 11,1 % aux petites
-  // retraites, à l'âge du taux plein : la ligne dit quelle part du montant
-  // chacune fait, ou quand la seconde commencera.
+  // du taux, l'Agirc d'avant 2019 à ce taux, les IEG et la SNCF la moitié ; le
+  // régime général majore la réversion de 10 % pour trois enfants, puis de
+  // 11,1 % aux petites retraites, à l'âge du taux plein : la ligne dit quelle
+  // part du montant chacune fait, ou quand la seconde commencera.
   const dont = (ligne) => {
     const parts = [];
     const ressources = revueChaqueAnnee(ligne) ? deLAnneePrecedente(ligne) : examinees(ligne);
@@ -8691,7 +8697,7 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
       parts.push(ressources);
     }
     if (ligne.majoration > 0) {
-      const reversee = MAJORATION_REVERSEE[ligne.fiche];
+      const reversee = majorationReversee(ligne);
       parts.push(`dont ${g.euros(pourEnfants(ligne.majoration, ligne))} `
         + `de majoration pour enfants${reversee === undefined ? "" : `, ${reversee}`}`);
     }
@@ -8817,12 +8823,20 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
     return noms.length > 0 ? [...new Set(noms)].join(" et ") : "de minimum contributif";
   };
   // La réversion reprend ce que la décote du départ retirait de la pension
-  // (complémentaires des indépendants, médecins partis avant 2017), et relève
-  // la majoration du médecin parti depuis, trop faible pour son texte.
-  const reprise = (regime) => ((comparaison.actuel.pensions_par_regime
-    .find((pension) => pension.regime === regime)?.abattement_des_points ?? 0.0) >= 1
-    ? "que la réversion y ajoute, la caisse y comptant une majoration minimale"
-    : "que la décote en retirait, que la réversion reprend");
+  // (complémentaires des indépendants, Agirc-Arrco, médecins partis avant 2017),
+  // et relève la majoration du médecin parti depuis, trop faible pour son texte.
+  // Celle de l'Agirc-Arrco s'arrête à la pension du défunt, sans compter leurs
+  // majorations pour enfants : elle n'en reprend alors qu'une part.
+  const reprise = ({ fiche, regime, taux, base, majoration, abattement_repris: repris }) => {
+    if ((comparaison.actuel.pensions_par_regime
+      .find((pension) => pension.regime === regime)?.abattement_des_points ?? 0.0) >= 1) {
+      return "que la réversion y ajoute, la caisse y comptant une majoration minimale";
+    }
+    return fiche === "reversion_agirc_arrco" && Math.abs(taux * (base + repris) - base) < 0.005
+      ? "de ce que la décote en retirait, la réversion ne pouvant dépasser votre pension"
+        + (majoration > 0 ? ", hors majoration pour enfants" : "")
+      : "que la décote en retirait, que la réversion reprend";
+  };
   // Le minimum de pension des industries électriques et gazières porte la pension de
   // l'agent, au départ ou à une échéance ; sa réversion a le sien.
   const auMinimumDesIeg = !reversion.avant_le_depart && (comparaison.aujourd_hui === null
@@ -8846,7 +8860,7 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
         + "que la réversion reprend)</span>"
       : "") + (ligne.abattement_repris > 0
       ? ` <span class="discret">(et ${g.euros(mensuel(ligne.abattement_repris,
-        ligne.regime))} ${reprise(ligne.regime)})</span>`
+        ligne.regime))} ${reprise(ligne)})</span>`
       : "") + (ligne.fiche === "reversion_ieg" && auMinimumDesIeg
       ? ' <span class="discret">(sans votre minimum de pension, que la réversion ne compte '
         + "pas)</span>"

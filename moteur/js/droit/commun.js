@@ -449,6 +449,10 @@ export function majorationDuRegime(avantages, regime, quand = null) {
  */
 export const REVERSIONS_DES_INDEPENDANTS = Object.freeze(["reversion_rci", "reversion_nrco"]);
 
+/** Les fiches de la réversion qui ne garde pas la minoration de la pension du défunt. */
+export const REVERSIONS_SANS_MINORATION = Object.freeze([...REVERSIONS_DES_INDEPENDANTS,
+  "reversion_agirc_arrco"]);
+
 /**
  * Les fiches de la réversion des médecins, qui ne porte pas la minoration de la
  * pension du défunt et relève sa majoration (règlements de 2026, article 16 de
@@ -460,8 +464,9 @@ export const REVERSIONS_DES_MEDECINS = Object.freeze(["reversion_carmf",
 /**
  * Le coefficient de chaque pension que sa réversion reprend, régime par régime
  * (`abattement_des_points`) — l'abattement des complémentaires des indépendants
- * (règlement du RCI, article 20), la minoration ou la majoration des médecins —,
- * et la date d'effet de cette pension, `null` si elle part avec la première.
+ * (règlement du RCI, article 20), le coefficient d'anticipation de l'Agirc-Arrco,
+ * la minoration ou la majoration des médecins —, et la date d'effet de cette
+ * pension, `null` si elle part avec la première.
  */
 export function abattementsDesPoints(pensions) {
   return Object.fromEntries(pensions
@@ -481,6 +486,12 @@ export function abattementsDesPoints(pensions) {
 export function partsSansAnticipation(avantages) {
   return avantages.filter((avantage) => avantage.code === MAJORATION_ENFANTS)
     .flatMap((avantage) => avantage.par_regime_sans_anticipation ?? []);
+}
+
+/** Les mêmes, avant ce plafond (`par_regime_avant_plafond`), que la réversion compare à lui. */
+export function partsAvantPlafond(avantages) {
+  return avantages.filter((avantage) => avantage.code === MAJORATION_ENFANTS)
+    .flatMap((avantage) => avantage.par_regime_avant_plafond ?? []);
 }
 
 /**

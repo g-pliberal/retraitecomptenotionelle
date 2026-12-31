@@ -1,0 +1,21 @@
+date: "2026-12-31"
+session: "action 153 : la réversion de l'Arrco et de l'Agirc pour un décès d'avant 2019"
+consulte: >-
+  Le guide réglementaire Agirc-Arrco, « Mise à jour du: 10 mars 2016 », dans les captures de Common Crawl du 17 janvier 2017 : titre VIII,
+  « Conditions d'ouverture des droits » (VIII.4), retrouvé et déposé au dossier du projet (sha256 a6c090f1…), et titre X, « Paiement des
+  allocations » (X.2.5, X.3 et X.4 ; sha256 d324011d…). La circulaire 2020-02-DRJ, fiches 4 et 6. La fiche « Réversion des conjoints » que la
+  fédération publie le 31 décembre 2026 (sha256 54f83ad6…). Les fiches B110 et C180 des éditions GERESO, « Les retraites », mises à jour de 2011 à
+  2014 (sha256 4b4f91d3… et 17da208c…). L'accord du 8 décembre 1961 et la convention du 14 mars 1947, que le site de la fédération ne sert plus,
+  cherchés sans succès dans l'index KALI et dans sept collections de Common Crawl, de 2022 à 2025.
+trouve: >-
+  Les 60 % de la réversion se prennent sur les droits du défunt sans son coefficient d'anticipation, à toute date de décès, dans la limite de sa
+  retraite ; le modèle les prenait sur la retraite minorée. Sa majoration pour enfants se reversait avant 2019, entière à l'Arrco depuis 1999, à
+  60 % à l'Agirc ; le modèle n'en reversait rien. Un capital unique versé au défunt supprimait la réversion avant 2019 comme depuis. La
+  majoration pour enfants à charge se reverse aussi, ce que la fiche de cette majoration niait. Les trois premiers points sont corrigés ; le
+  quatrième est déclaré.
+reste: >-
+  L'âge de la réversion de l'Agirc pour un décès de mars 1994 à 2018, cinquante-cinq ans et non soixante pour qui obtient la réversion du régime
+  de base (guide, VIII.4.4), et les règles de l'Arrco pour l'assuré mort en activité avant 2019 (avenant n° 19 du 14 décembre 2023, circulaire
+  2024-5-DRJ, à relire en entier : le site de la fédération ne la servait pas ce jour). Ce que chaque caisse de l'Arrco reversait de sa majoration
+  avant 1999, que l'annexe 3 du titre X du guide dirait peut-être. La majoration pour enfants à charge du conjoint. Le seuil du capital unique
+  d'avant 2019, apprécié sur le montant brut, majorations comprises (guide, X.2.5.1, 3).

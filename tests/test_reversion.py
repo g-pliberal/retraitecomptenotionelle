@@ -1514,16 +1514,12 @@ def test_la_complementaire_des_cultes_reverse_comme_l_agirc_arrco(simulateur):
 def test_la_majoration_pour_enfants_du_defunt_est_reversee_en_entier(simulateur):
     """Article 109 : « Les majorations pour enfants nés ou élevés applicables
     aux droits du participant décédé sont réversibles au taux de 100% » :
-    60 % de la retraite, et la majoration en plus. Avant 2019, le moteur ne la
-    reverse pas, ce que la fiche déclare."""
-    depuis = _carriere(simulateur, 1955, 62.0, "1957-03-10", "2020-06-15")
+    60 % de la retraite, et la majoration en plus. Avant 2019 :
+    ``tests/test_reversion_agirc_arrco_avant_2019.py``."""
+    carriere = _carriere(simulateur, 1955, 62.0, "1957-03-10", "2020-06-15")
     ligne, = reversion(simulateur.scenario_actuel, [("agirc_arrco", 10000.0, HAUTE)],
-                       depuis, 2020, majorations={"agirc_arrco": 1000.0}).regimes
+                       carriere, 2020, majorations={"agirc_arrco": 1000.0}).regimes
     assert (ligne.montant, ligne.majoration) == (pytest.approx(7000.0), 1000.0)
-    avant = _carriere(simulateur, 1945, 62.0, "1947-03-10", "2015-06-15")
-    ligne, = reversion(simulateur.scenario_actuel, [("arrco", 10000.0, HAUTE)],
-                       avant, 2015, majorations={"arrco": 1000.0}).regimes
-    assert (ligne.montant, ligne.majoration) == (pytest.approx(6000.0), 0.0)
 
 
 def test_l_echeancier_reverse_la_majoration_de_l_agirc_arrco(saisies):
@@ -1665,9 +1661,10 @@ def test_la_fiche_reverse_la_majoration_sans_le_coefficient():
 @pytest.mark.parametrize("cle", MAJORATION_REVERSEE)
 def test_la_majoration_reversee_depuis_2019_ne_garde_pas_le_coefficient(saisies, cle):
     """La réversion que l'échéancier liquide au décès, rendue par le portage
-    et confrontée au témoin du droit (``droit_et_fige``) : la retraite du défunt, que les 60 % lisent, garde son
-    coefficient (fiche ``reversion_agirc_arrco``, déclaré) ; la majoration
-    reversée ne le garde pas, sous le plafond qui bornait celle du défunt."""
+    et confrontée au témoin du droit (``droit_et_fige``) : ``base``, la retraite que
+    le défunt touchait, garde son coefficient ; la majoration reversée ne le garde
+    pas, sous le plafond qui bornait celle du défunt. Les 60 %, qui ne le gardent
+    pas non plus, sont à ``test_reversion_agirc_arrco_avant_2019.py``."""
     from outils_pont import droit_et_fige
     from retraite_notionnelle import pont
 

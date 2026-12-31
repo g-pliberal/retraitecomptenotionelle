@@ -2410,6 +2410,10 @@ function completerAvecLeMinimum(reduits, { mesure = false, planchers = true }, m
         par_regime_sans_anticipation: parts.map(([code, , seau, sans]) => [
           code, sans * (seau === null ? 1.0 : retenuesSans.get(seau)),
         ]),
+        // LA MÊME, AVANT CE PLAFOND, qui borne la majoration de chaque
+        // allocataire : celle du conjoint se calcule à son taux et pour sa
+        // part, puis se compare à lui (`reversion.js`).
+        par_regime_avant_plafond: parts.map(([code, , , sans]) => [code, sans]),
         ...(auDelaDuService.size > 0
           ? { a_charge: [...auDelaDuService.entries()].sort(([a], [b]) => (a < b ? -1 : 1)) }
           : {}),

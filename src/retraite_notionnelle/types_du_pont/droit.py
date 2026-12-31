@@ -147,10 +147,11 @@ class PensionRegime:
     #: Le coefficient d'abattement qu'une pension de complémentaire
     #: d'indépendant a reçu, que sa réversion retire : « calculée sans qu'il
     #: soit tenu compte de l'abattement pratiqué sur la pension de l'assuré »
-    #: (règlement du RCI, article 20) ; ou le coefficient, minoration comme
-    #: majoration, de la complémentaire et de l'ASV d'un médecin, que sa
-    #: réversion relève (règlements de la CARMF de 2026, articles 16 et 6).
-    #: ``None`` : aucun.
+    #: (règlement du RCI, article 20) ; de même le coefficient d'anticipation
+    #: de l'Agirc-Arrco (fiche ``reversion_agirc_arrco``) ; ou le coefficient,
+    #: minoration comme majoration, de la complémentaire et de l'ASV d'un
+    #: médecin, que sa réversion relève (règlements de la CARMF de 2026,
+    #: articles 16 et 6). ``None`` : aucun.
     abattement_des_points: float | None = None
     #: La part, de 0 à 1, que la caisse de Nouvelle-Calédonie peut retenir de
     #: cette pension sans la porter sous son minimum (Lp. 232-6), que chaque
@@ -200,6 +201,10 @@ class AvantageApplique:
     #: sa version le dit (:func:`parts_sans_anticipation`, fiche
     #: ``reversion_agirc_arrco``).
     par_regime_sans_anticipation: tuple[tuple[str, float], ...] = ()
+    #: Les mêmes, avant ce plafond, qui borne la majoration de chaque allocataire :
+    #: la réversion prend la sienne sur elles, à son taux et pour la part du
+    #: conjoint, puis la compare à lui.
+    par_regime_avant_plafond: tuple[tuple[str, float], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -739,8 +744,9 @@ class ReversionRegime:
     #: décès, ou qui suit l'âge requis.
     date_effet: str | None = None
     fiabilite: Fiabilite = Fiabilite.ESTIMEE
-    #: La part du montant qui reverse la majoration pour enfants du défunt,
-    #: hors du taux : l'Agirc-Arrco la reverse en entier depuis 2019.
+    #: La part du montant qui reverse la majoration pour enfants du défunt, à
+    #: côté de ``taux`` × ``base`` : l'Agirc-Arrco la reverse en entier, comme
+    #: l'Arrco avant 2019, quand l'Agirc la reversait à ce taux.
     majoration: float = 0.0
     #: Le minimum que D. 353-1 garantit à cette réversion du régime général ou
     #: d'un régime aligné, soixantièmes et prorata faits, ou l'article 18 du
@@ -868,9 +874,10 @@ class ReversionRegime:
     #: ailleurs, et sans orphelin.
     orphelins: tuple[tuple[str, float], ...] = ()
     #: Ce que l'abattement des complémentaires des indépendants avait retiré de
-    #: ``base``, que leur réversion reprend (règlement du RCI, article 20) ; ou,
-    #: au médecin, sa minoration d'avant 2017 et ce qui manque à sa majoration
-    #: depuis ; 0 sans eux.
+    #: ``base``, que leur réversion reprend (règlement du RCI, article 20) ; à
+    #: l'Agirc-Arrco, ce que le coefficient d'anticipation en avait retiré, dans
+    #: la limite de ``base`` pour la réversion ; ou, au médecin, sa minoration
+    #: d'avant 2017 et ce qui manque à sa majoration depuis ; 0 sans eux.
     abattement_repris: float = 0.0
 
     def donnees(self) -> dict:

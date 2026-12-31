@@ -27,8 +27,8 @@ import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import * as acquerir from "./acquerir.js";
 import * as categories from "./categories.js";
 import {
-  FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC, REVERSIONS_DES_INDEPENDANTS,
-  REVERSIONS_DES_MEDECINS,
+  FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC, REVERSIONS_DES_MEDECINS,
+  REVERSIONS_SANS_MINORATION,
   aLAnneeDEffet, ageLegalDeLAssure, dateDEffet, derniereAnnee, minorationServie, moisRevolusAu,
   periodeDeLiquidation, plafonneeAvantUnAge, pointLocal, pointLocalMoyen, porteLesParentsAuFoyer,
 } from "./commun.js";
@@ -1169,10 +1169,11 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         // pas après lui (fiche `reversion_rafp`). Absent pour une rente.
         ...(capital === null ? {} : { capital }),
         // Le coefficient que la réversion du régime reprend : l'abattement des
-        // complémentaires des indépendants (règlement du RCI, article 20), la
-        // minoration ou la majoration du médecin (CARMF et ASV).
+        // complémentaires des indépendants (règlement du RCI, article 20), le
+        // coefficient d'anticipation de l'Agirc-Arrco, la minoration ou la
+        // majoration du médecin (CARMF et ASV).
         ...(abattement > 0.0 && (REVERSIONS_DES_MEDECINS.includes(reversionDuRegime)
-          || (abattement < 1.0 && REVERSIONS_DES_INDEPENDANTS.includes(reversionDuRegime)))
+          || (abattement < 1.0 && REVERSIONS_SANS_MINORATION.includes(reversionDuRegime)))
           ? { abattement_des_points: abattement } : {}),
       });
       if (abattement > 0.0 && abattement < 1.0) {

@@ -24,9 +24,8 @@ lit:
 ecrit:
 - la majoration pour enfants de la complémentaire, portée à celle des enfants à charge quand
   elle passe celle des enfants nés ou élevés, et ce qu'elle redevient, date par date, quand
-  ils cessent d'être à charge — ce que la revalorisation sert à chaque échéance, et que la
-  réversion ne reprend pas, seules les majorations pour enfants nés ou élevés étant
-  réversibles (accord du 17 novembre 2017, article 109)
+  ils cessent d'être à charge — ce que la revalorisation sert à chaque échéance ; la
+  réversion ne la reprend pas, quand la caisse la reverse (approximations)
 dates_qui_decident:
 - liquidation.date_effet
 # Les versions forment un partage de la date d'effet de la pension (§ 4.1). Le
@@ -204,6 +203,18 @@ approximations:
     tous ceux que la personne déclare. Il ne porte pas non plus la majoration des déportés et
     internés, que les droits de base comprennent avant 2012 (X.4.2.1.3, a).
   effet: surestime la majoration du parent qui déclare un enfant recueilli depuis moins de neuf ans
+- version: [accord_du_25_avril_1996, accord_du_18_mars_2011, accord_du_17_novembre_2017]
+  ecart: >-
+    La réversion ne reprend pas cette majoration, que la caisse sert au conjoint « pour les
+    seuls enfants de l'ouvrant droit qui sont également enfants de l'ayant droit » et à sa
+    charge : à l'Arrco et à l'Agirc-Arrco, 5 % par enfant des droits du défunt sans son
+    coefficient d'anticipation (guide réglementaire de mars 2016, X.4.2.1.3, b, et X.3.5.2.2 ;
+    circulaire 2020-02-DRJ, fiche 6, I.1.2.2, 2), à l'Agirc depuis 2012, 5 % des droits de
+    réversion (X.3.5.2.2). Le modèle ne reverse que la majoration pour enfants nés ou élevés
+    (fiche reversion_agirc_arrco).
+  effet: >-
+    sous-estime la réversion du conjoint dont un enfant du défunt est encore à charge,
+    jusqu'à la fin de cette charge ; non mesuré
 sources:
   lu_le: 2026-12-31
   lectures_divergentes:

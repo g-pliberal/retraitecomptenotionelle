@@ -12,124 +12,124 @@
   "valeur": "b2c3594e658fad34"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/00": {
-  "valeur": "bbc9da8ee0f0f3d7"
+  "valeur": "dde52d28d467b13d"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/01": {
-  "valeur": "f41329a5572b8041"
+  "valeur": "5a0d7ed165390164"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/02": {
-  "valeur": "187cdf565a6c77f2"
+  "valeur": "d58b180fee6c2326"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/03": {
-  "valeur": "1eae8a0c9d05f3e3"
+  "valeur": "e80088e80f621edb"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/04": {
-  "valeur": "66bb0bc04eb9abb3"
+  "valeur": "b6633aaa925935d7"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/05": {
-  "valeur": "e876b9118469bd09"
+  "valeur": "40fed660fd5da75e"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/06": {
-  "valeur": "15ffd5b8ee5fa89e"
+  "valeur": "314c4bb9a605d0f3"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/07": {
-  "valeur": "ef4c3770d08bf3cc"
+  "valeur": "878a14ad00b39ead"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/08": {
-  "valeur": "c9565c4eae3bd533"
+  "valeur": "c99d0b754bcc0ccd"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/09": {
-  "valeur": "4ee2f124217f5f0a"
+  "valeur": "9d815202d3469e77"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/10": {
-  "valeur": "ae124aca59950742"
+  "valeur": "b8bd5f36f6ac4e7d"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/11": {
-  "valeur": "e31d7fa3f11de9d8"
+  "valeur": "abcf0a12be5ef174"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/12": {
-  "valeur": "8194150fa86024ed"
+  "valeur": "fc0609a19a4289f2"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/13": {
-  "valeur": "058010923541a8d9"
+  "valeur": "d4d0e80c37a52ace"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/14": {
-  "valeur": "17e3c6f847858b1c"
+  "valeur": "0b83cb87cc367ee6"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/15": {
-  "valeur": "cbb69f7e7263fcf2"
+  "valeur": "466929c7a542da17"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/16": {
-  "valeur": "50bf071348a0cd32"
+  "valeur": "ed6b1098f9c98c53"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/17": {
   "valeur": "5f1e980f23e64b7b"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/18": {
-  "valeur": "0a1108f1e41a3e04"
+  "valeur": "d8252d6aafae0056"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/19": {
-  "valeur": "0d06ec75096e2448"
+  "valeur": "0c5af6587e73262a"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/20": {
-  "valeur": "f6ad83788405636a"
+  "valeur": "e13173b7d1d8e84e"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/21": {
-  "valeur": "66fe11d18103a341"
+  "valeur": "8721f32535852302"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/22": {
-  "valeur": "1a77576602316484"
+  "valeur": "52246fb1dcdf4b25"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/23": {
-  "valeur": "b8f3868cb31f24e5"
+  "valeur": "9ea382d123f8abde"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/24": {
-  "valeur": "b0d44cb525ff0f03"
+  "valeur": "cca7c13733ce8909"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/25": {
-  "valeur": "d4a0d9e583abab05"
+  "valeur": "26ab482d1b93e3da"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/26": {
-  "valeur": "51e3622680794c0c"
+  "valeur": "18f5f10dae75efc7"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/27": {
-  "valeur": "29cb4db494ec8de2"
+  "valeur": "d5e40008a2351b1d"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/28": {
-  "valeur": "d235d4cb349c4cef"
+  "valeur": "0a32a38f5e29ff51"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/29": {
-  "valeur": "2f22dc0d2faff4cc"
+  "valeur": "11348edb5c20232d"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/30": {
-  "valeur": "81e2e1cb779d2cbb"
+  "valeur": "2b755aba341faff7"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/31": {
-  "valeur": "9fa4ea6c9cfcb13c"
+  "valeur": "e95737222dd98661"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/32": {
-  "valeur": "f40aac4b51abec5d"
+  "valeur": "8c74e6ce74101edd"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/33": {
-  "valeur": "5f61c5d16fd3e0da"
+  "valeur": "7fd32d21b0ec1fac"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/34": {
-  "valeur": "e44bf1e17abc700b"
+  "valeur": "810264aa22b4d87d"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/35": {
-  "valeur": "1693c8557275e141"
+  "valeur": "ac4ab9f42b3c3d8f"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/36": {
-  "valeur": "7593f1179d22d2f0"
+  "valeur": "07daffdce222f332"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/37": {
-  "valeur": "13adbfe271166eba"
+  "valeur": "3aefd21e4bf5abde"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/38": {
-  "valeur": "e508631db231baf6"
+  "valeur": "e4becc335bf4633e"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/39": {
-  "valeur": "761a5df30472b765"
+  "valeur": "6d2f11b03cf2f795"
  },
  "test_cycle_de_vie_portage.py::contributions agent_chemins_fer_secondaires_actif-1930": {
   "valeur": "44136fa355b3678a"
@@ -210,43 +210,43 @@
   "valeur": "d207b50dbc8b0404"
  },
  "test_independants.py::droits au conjoint": {
-  "valeur": "e24bf2badee2f2d5"
+  "valeur": "d70b6be38038f0f9"
  },
  "test_independants.py::points d'avant 1973": {
-  "valeur": "3fae5f7e64cbdb58"
+  "valeur": "8f18833b14a987dd"
  },
  "test_independants.py::points d'invalidité": {
-  "valeur": "2683ea3e8719feef"
+  "valeur": "fc8455c8a8fb85bd"
  },
  "test_independants.py::test_l_assiette_minimale_de_2022_est_celle_du_decret_n_2022_1438": {
-  "valeur": "ec4c333a9def1d54"
+  "valeur": "f991ecc6c0166c6e"
  },
  "test_independants.py::test_l_assiette_minimale_des_artisans_et_commercants_court_depuis_1973": {
-  "valeur": "3f5aeda9b9f0d663"
+  "valeur": "3db991baca8fb982"
  },
  "test_independants.py::test_les_deux_moteurs_servent_les_memes_droits_aux_dispenses": {
-  "valeur": "6255d9f3985a8110"
+  "valeur": "23be5277dd247cc5"
  },
  "test_lectures_decision_29.py::cas types sous le taux 0.1123": {
-  "valeur": "b444117c0f7709ca"
+  "valeur": "7ee33f62cb7da055"
  },
  "test_lectures_decision_29.py::cas types sous le taux 0.18": {
-  "valeur": "a8cae3cd5177db53"
+  "valeur": "9215911ef418a3fd"
  },
  "test_mortalite_population.py::capitaux du compte": {
-  "valeur": "42e7d8d8eaa16004"
+  "valeur": "68bd0c473550bd1d"
  },
  "test_moteur.py::simulations des variantes": {
-  "valeur": "aea6fa4f16304a4f"
+  "valeur": "14ae9e3de30921dc"
  },
  "test_pcv_sante.py::pcv des professions de santé": {
-  "valeur": "846c2615c75f6425"
+  "valeur": "46435a1102226da2"
  },
  "test_pont.py::carrières de la grille": {
   "valeur": "f9f7f3fe5009d0eb"
  },
  "test_pont.py::cases": {
-  "valeur": "5956aa143f539706"
+  "valeur": "ed3de4a9defd7aeb"
  },
  "test_pont.py::cases de la grille des carrières types": {
   "valeur": "0415b6235612f554"
@@ -258,25 +258,25 @@
   "valeur": "df0b2f2def7eea60"
  },
  "test_pont.py::cases sous le barème ((1.0, 0.2815, 0.1145), (8.0, 0.2215, 0.0904), (None, 0.024, 0.004))": {
-  "valeur": "3454966144d7795b"
+  "valeur": "297dffa6a10c14de"
  },
  "test_pont.py::cases sous le barème ((None, 0.229, 0.095),)": {
-  "valeur": "eec67a981738a63c"
+  "valeur": "0dd8d97d299e1b3d"
  },
  "test_pont.py::cases sous le stock acquis": {
-  "valeur": "d57648e57a604a9f"
+  "valeur": "cc6645858f13e9dc"
  },
  "test_pont.py::cases sous le stock droit_commun": {
-  "valeur": "d7b9b08dbc441663"
+  "valeur": "3725d5338fb49d5a"
  },
  "test_pont.py::cases sous le stock tout_droit": {
-  "valeur": "d7b9b08dbc441663"
+  "valeur": "3725d5338fb49d5a"
  },
  "test_pont.py::comptes de la grille du coût sous le barème ((1.0, 0.2815, 0.1145), (8.0, 0.2215, 0.0904), (None, 0.024, 0.004))": {
-  "valeur": "a7deed4c5002a116"
+  "valeur": "f553eb795f28403d"
  },
  "test_pont.py::comptes de la grille du coût sous le barème None": {
-  "valeur": "35577115bb2306de"
+  "valeur": "08b2c902b4f0a2d7"
  },
  "test_pont.py::coût des avantages": {
   "valeur": "4d18f3bd1ba9b284"
@@ -306,16 +306,16 @@
   "valeur": "c3cbc10590f0b963"
  },
  "test_pont.py::grille du coût": {
-  "valeur": "36e135c5b2f9631f"
+  "valeur": "2b0b4794fbbcd6e0"
  },
  "test_pont.py::grille du coût, bascule en 2026": {
-  "valeur": "e7f4acac0dbbd65d"
+  "valeur": "a14480999a8b64c0"
  },
  "test_pont.py::grille du coût, bascule en 2030": {
-  "valeur": "75fad2609bf6d3c0"
+  "valeur": "399911271d07f1b2"
  },
  "test_pont.py::saisies": {
-  "valeur": "278d2033a9ecb843"
+  "valeur": "ddf5c9de1444a265"
  },
  "test_pont.py::scénario 1 servi": {
   "valeur": "95d5abc136d8eaba"
@@ -330,7 +330,7 @@
   "valeur": "91a510d633700e1b"
  },
  "test_saisie_assimilees.py::périodes assimilées saisies": {
-  "valeur": "d0c5978cf34198d5"
+  "valeur": "aa3e2863568f9deb"
  },
  "test_solde_fusion.py::grille sous l'hypothèse B": {
   "valeur": "1e3b67c8bc8b63cc"
@@ -348,22 +348,22 @@
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/01": {
-  "valeur": "dc8ece8d8e657dd2"
+  "valeur": "fa3e831284410663"
  },
  "test_web.py::carrières tirées au hasard/02": {
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/03": {
-  "valeur": "a0feb7bfde603a4a"
+  "valeur": "10e2036c27096d01"
  },
  "test_web.py::carrières tirées au hasard/04": {
-  "valeur": "9166e3136e49f26b"
+  "valeur": "3c5c7e38e336942d"
  },
  "test_web.py::carrières tirées au hasard/05": {
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/06": {
-  "valeur": "a82a82f13e9f2d3a"
+  "valeur": "1b6e025ed9e11372"
  },
  "test_web.py::carrières tirées au hasard/07": {
   "valeur": "bfec6ab74c74280e"
@@ -381,7 +381,7 @@
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/12": {
-  "valeur": "18edd9fa409fe34d"
+  "valeur": "5132515f4852aaf0"
  },
  "test_web.py::carrières tirées au hasard/13": {
   "valeur": "bfec6ab74c74280e"
@@ -390,7 +390,7 @@
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/15": {
-  "valeur": "7419a033745b0d04"
+  "valeur": "4bfd5e59294d69d9"
  },
  "test_web.py::carrières tirées au hasard/16": {
   "valeur": "bfec6ab74c74280e"
@@ -405,7 +405,7 @@
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/20": {
-  "valeur": "51bb6deef39ec105"
+  "valeur": "d5ea0b23d775aa7c"
  },
  "test_web.py::carrières tirées au hasard/21": {
   "valeur": "bfec6ab74c74280e"
@@ -414,7 +414,7 @@
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/23": {
-  "valeur": "e46b683982cb34fc"
+  "valeur": "ad035b1060bf4fed"
  },
  "test_web.py::carrières tirées au hasard/24": {
   "valeur": "bfec6ab74c74280e"
@@ -435,13 +435,13 @@
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/30": {
-  "valeur": "f899db2a500cdf9b"
+  "valeur": "c995480b30527555"
  },
  "test_web.py::carrières tirées au hasard/31": {
   "valeur": "d181fe8b2b43016f"
  },
  "test_web.py::carrières tirées au hasard/32": {
-  "valeur": "0067d99018d437f0"
+  "valeur": "f11d39d4f68c9ab3"
  },
  "test_web.py::carrières tirées au hasard/33": {
   "valeur": "bfec6ab74c74280e"
@@ -471,37 +471,37 @@
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/42": {
-  "valeur": "8cad6a8c4b58ae43"
+  "valeur": "d10d5c7584d9cccf"
  },
  "test_web.py::carrières tirées au hasard/43": {
   "valeur": "d5f9e208870c066c"
  },
  "test_web.py::carrières tirées au hasard/44": {
-  "valeur": "07517abf4047ba78"
+  "valeur": "355cbe739ccae317"
  },
  "test_web.py::carrières tirées au hasard/45": {
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/46": {
-  "valeur": "5bf15d80e620eed7"
+  "valeur": "b2c6769517e6002b"
  },
  "test_web.py::carrières tirées au hasard/47": {
-  "valeur": "7f4573b6f3e529cb"
+  "valeur": "2456e9250f45c424"
  },
  "test_web.py::carrières tirées au hasard/48": {
   "valeur": "1b64798c87c9fea6"
  },
  "test_web.py::carrières tirées au hasard/49": {
-  "valeur": "d1cf4694ffb236df"
+  "valeur": "49d86d2a492c4ba9"
  },
  "test_web.py::carrières tirées au hasard/50": {
-  "valeur": "4e408c977508fde7"
+  "valeur": "610459eb29baf3ff"
  },
  "test_web.py::carrières tirées au hasard/51": {
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/52": {
-  "valeur": "2b4a1248857129d1"
+  "valeur": "3f29a7243258c380"
  },
  "test_web.py::carrières tirées au hasard/53": {
   "valeur": "41c59ff772693843"
@@ -513,15 +513,15 @@
   "valeur": "086373461ee78256"
  },
  "test_web.py::carrières tirées au hasard/56": {
-  "valeur": "de04049a6047cc6a"
+  "valeur": "41c2b32c614fe31c"
  },
  "test_web.py::carrières tirées au hasard/57": {
-  "valeur": "b0c92399512e7ea9"
+  "valeur": "2d9b16dbd9aa9338"
  },
  "test_web.py::carrières tirées au hasard/58": {
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/59": {
-  "valeur": "573c88452f9c6a9e"
+  "valeur": "9772ad683aa151c7"
  }
 }

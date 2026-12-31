@@ -16,8 +16,16 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   conjoint, qu'il déclare, lève l'âge requis de l'Agirc-Arrco (le domaine de
   l'invalidité et de l'inaptitude), comme deux enfants de moins de dix-huit ans
   au décès, et deux enfants de moins de vingt et un ans celui de l'Ircantec ;
-  depuis 2019, l'Agirc-Arrco reverse en entier la majoration pour enfants du
-  défunt (accord du 17 novembre 2017, articles 109 à 111). Le régime général
+  celle de l'Agirc-Arrco vaut <!--chiffre:valeur(data/reference/regles/reversion_agirc_arrco.yaml:versions.id=arrco_1996.contenu.parametres.taux*100)-->60<!--/--> %
+  des droits du défunt, sans son coefficient d'anticipation et au plus sa
+  retraite, et porte sa majoration pour enfants : en entier pour un décès depuis
+  2019 (accord du 17 novembre 2017, articles 109 à 111) ; pour un décès d'avant,
+  en entier à l'Arrco et au taux de la réversion à l'Agirc (guide réglementaire
+  de mars 2016), sauf à l'Arrco quand la réversion prend effet avant 1999, que le
+  modèle sert sans majoration, faute d'un texte qui dise ce que chaque caisse
+  reversait ; pour un décès de mars 1994 à décembre 2018, le modèle ne sert la
+  réversion de l'Agirc qu'à soixante ans, quand la caisse la servait dès
+  cinquante-cinq ans à qui obtenait celle du régime de base. Le régime général
   sert depuis le 7 octobre 2026 son minimum (D. 353-1), la majoration du
   survivant de trois enfants (R. 353-2) et celle des petites retraites
   (L. 353-6), et calcule la réversion, comme la caisse, sur la pension du

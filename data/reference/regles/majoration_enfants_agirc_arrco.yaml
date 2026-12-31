@@ -1087,15 +1087,16 @@ approximations:
     sienne, que la circulaire dit s'appliquer « distinctement pour les droits directs et
     les droits de réversion » sans dire lequel prend une réversion depuis 2019 d'une
     allocation d'avant (fiche reversion_agirc_arrco, son approximation de l'accord de
-    2017). Reste l'écart d'avant 2019 : le modèle ne reverse aucune majoration pour un
-    décès d'avant 2019 (même fiche, son approximation des versions d'avant 2019), quand
-    le guide la dit reversée sans le coefficient.
+    2017). Pour un décès d'avant 2019, le modèle la reverse de même sans le coefficient
+    depuis le 31 décembre 2026, d'après le guide réglementaire de mars 2016 (X.3.2.3.2,
+    X.3.3.4.2, X.4.1.2 et X.4.2.2.2) : entière à l'Arrco, au taux de la réversion à
+    l'Agirc. Reste la réversion de l'Arrco qui prend effet avant 1999, dont aucun texte lu
+    ne dit la majoration, et que le modèle sert sans elle (même fiche).
   effet: >-
-    pour un décès d'avant 2019, la réversion du conjoint d'un parent de trois enfants
-    est sous-estimée de toute la majoration ; non mesuré. Depuis 2019, la majoration
-    reversée d'un défunt parti sous un coefficient croît de son inverse, sous le
-    plafond : 295,21 € au lieu de 259,78 € en 2020 pour la cadre née en 1950 partie en
-    2012 à 0,88 (tests/test_reversion.py)
+    la majoration reversée d'un défunt parti sous un coefficient croît de son inverse, sous
+    le plafond : 295,21 € au lieu de 259,78 € en 2020 pour la cadre née en 1950 partie en
+    2012 à 0,88 (tests/test_reversion.py) ; la réversion de l'Arrco d'un parent de trois
+    enfants mort avant décembre 1998 est peut-être sous-estimée de sa majoration, non mesuré
 sources:
   lu_le: 2026-12-31
   prochaine_relecture: 2027-06-30

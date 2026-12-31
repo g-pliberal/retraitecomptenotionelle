@@ -595,6 +595,7 @@ export function resultatDesDeparts(moteur, carriere, departs, liquidations, cont
       const avantage = { ...servie, par_regime: ramenees(servie.par_regime),
         // Celles de la majoration sans le coefficient d'anticipation, de même.
         par_regime_sans_anticipation: ramenees(servie.par_regime_sans_anticipation),
+        par_regime_avant_plafond: ramenees(servie.par_regime_avant_plafond),
         // Les étapes des enfants à charge, et de ceux qui n'ont pas encore l'âge de
         // compter, sont ramenées comme les parts, et gardent leurs dates.
         a_charge: etapes(servie.a_charge),
@@ -625,6 +626,8 @@ export function resultatDesDeparts(moteur, carriere, departs, liquidations, cont
           par_regime: [...deja.par_regime, ...avantage.par_regime],
           par_regime_sans_anticipation: [...deja.par_regime_sans_anticipation,
             ...avantage.par_regime_sans_anticipation],
+          par_regime_avant_plafond: [...deja.par_regime_avant_plafond,
+            ...avantage.par_regime_avant_plafond],
           a_charge: fusionnerLesCharges(deja.a_charge ?? [], avantage.a_charge),
           ...(aVenir.length > 0 ? { a_venir: aVenir } : {}),
           ...(lueAu ? { lue_au: lueAu } : {}),

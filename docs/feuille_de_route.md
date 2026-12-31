@@ -7268,19 +7268,17 @@ plutôt que déplacer celui qui existe, et l'ordre des groupes.
 
 ### 153. L'oracle au-delà des carrières simples : ce qu'OpenFisca calcule et que le dépôt ne lui confronte pas — `en cours`
 
-**Reprise, au 31 décembre 2026.** Les deux étapes sont faites. Le 31 décembre,
-quatre erreurs ont été trouvées chez nous et corrigées. L'assiette de l'Ircantec
-va jusqu'à huit plafonds dès 1992, comme OpenFisca l'écrit. Deux employeurs à la
-fois se partagent un seul plafond. L'Arrco majore pour enfants sans le
-coefficient d'anticipation dès 1999. La bonification du cinquième ne va aux
-anciens policiers et surveillants de prison que depuis septembre 2023. Le compte
-est de vingt-six erreurs chez lui et de sept chez nous. Reste une décision du
-propriétaire : les signaler ou non, chacune relue d'abord dans toutes les
-rédactions du texte ; l'action se clôt ensuite. Trois règles restent à corriger :
-la réversion d'un décès d'avant 2019, qui oublie la majoration pour enfants de
-l'Agirc-Arrco ; la bonification des surveillants de prison avant 1999 ; les durées
-demandées aux sapeurs-pompiers depuis 2005. Détail : les quatre notes du 31
-décembre, sous `153/`.
+**Reprise, au 31 décembre 2026.** Les deux étapes sont faites. Le compte est de
+vingt-six erreurs chez OpenFisca et de sept chez nous. Reste une décision du
+propriétaire : signaler les premières ou non, chacune relue d'abord dans toutes les
+rédactions du texte ; l'action se clôt ensuite. Le 31 décembre, cinq erreurs ont été
+corrigées chez nous : l'assiette de l'Ircantec, le plafond de qui a deux employeurs,
+la majoration pour enfants de l'Arrco de 1999 à 2011, la bonification du cinquième
+des anciens policiers et surveillants de prison, et la réversion de l'Agirc et de
+l'Arrco pour un décès d'avant 2019. Trois règles restent à corriger : la réversion
+de l'Agirc, que la caisse servait dès cinquante-cinq ans et non soixante ; la
+bonification des surveillants de prison avant 1999 ; les durées demandées aux
+sapeurs-pompiers depuis 2005. Détail : les cinq notes du 31 décembre, sous `153/`.
 
 **D'où elle vient.** L'action 136 (étape 2). Le 1er octobre 2026, les
 48 profils que l'oracle confrontait à OpenFisca-France-Pension

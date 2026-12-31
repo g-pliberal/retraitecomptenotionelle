@@ -28,8 +28,8 @@ import * as chrono from "./chronologie.js";
 import { formatFixe } from "./format.js";
 import { Fiabilite } from "./serie.js";
 import {
-  MAJORATION_ENFANTS, abattementsDesPoints, dateDEffet, majorationDuConjoint, partsDeLaMajoration,
-  partsSansAnticipation,
+  MAJORATION_ENFANTS, abattementsDesPoints, dateDEffet, majorationDuConjoint, partsAvantPlafond,
+  partsDeLaMajoration, partsSansAnticipation,
 } from "./droit/commun.js";
 import * as leCumul from "./droit/cumul.js";
 import * as lesDeparts from "./droit/departs.js";
@@ -127,6 +127,15 @@ function majorationsApres(moteur, pensions, depart, annee) {
     }
   }
   return apres;
+}
+
+/**
+ * Régime par régime, `[la part de la majoration sous son plafond, la même avant lui]` : la
+ * réversion prend la sienne sur la seconde, et la borne à la première.
+ */
+function avecSonPlafond(sousLui, avantLui) {
+  return Object.fromEntries(Object.entries(sousLui)
+    .map(([regime, part]) => [regime, [part, avantLui[regime]]]));
 }
 
 export class Echeancier {
@@ -536,7 +545,8 @@ export class Echeancier {
       maxima,
       durees: Object.fromEntries(resultat.releve.durees.trimestresParRegime),
       apres: majorationsApres(this.moteur, resultat.regimes, dateEffet, annee),
-      sansAnticipation: parts(partsSansAnticipation(resultat.avantages)),
+      sansAnticipation: avecSonPlafond(parts(partsSansAnticipation(resultat.avantages)),
+        parts(partsAvantPlafond(resultat.avantages))),
     };
   }
 
@@ -619,17 +629,17 @@ export class Echeancier {
       }
       return resultat;
     };
-    const menees = (code) => {
+    const menerLesParts = (entrees) => {
       const parts = new Map();
-      const entrees = code === MAJORATION_ENFANTS
-        ? partsDeLaMajoration(this.auDepart.avantages_appliques, null, false)
-        : this.auDepart.avantages_appliques.filter((avantage) => avantage.code === code)
-          .flatMap((avantage) => avantage.par_regime ?? []);
       for (const [regime, part] of entrees) {
         parts.set(regime, (parts.get(regime) ?? 0.0) + part);
       }
       return mener(parts);
     };
+    const menees = (code) => menerLesParts(code === MAJORATION_ENFANTS
+      ? partsDeLaMajoration(this.auDepart.avantages_appliques, null, false)
+      : this.auDepart.avantages_appliques.filter((avantage) => avantage.code === code)
+        .flatMap((avantage) => avantage.par_regime ?? []));
     // Ce que le maximum des pensions a retiré de chacune, et ce que la surcote
     // y ajoute, aux euros du départ, sont menés comme elle ; le coefficient de
     // l'ajournement, qui multiplie son maximum, reste le sien.
@@ -649,10 +659,9 @@ export class Echeancier {
     const minima = Object.assign({}, ...MINIMA_REVERSES.map((code) => menees(code)));
     // La majoration pour enfants sans le coefficient d'anticipation du défunt,
     // que la réversion reprend quand sa version le dit, menée de même.
-    const sansAnticipation = new Map();
-    for (const [regime, part] of partsSansAnticipation(this.auDepart.avantages_appliques)) {
-      sansAnticipation.set(regime, (sansAnticipation.get(regime) ?? 0.0) + part);
-    }
+    const sansAnticipation = avecSonPlafond(
+      menerLesParts(partsSansAnticipation(this.auDepart.avantages_appliques)),
+      menerLesParts(partsAvantPlafond(this.auDepart.avantages_appliques)));
     return [annee, [...servies, ...this.auDepart.pensions_par_regime
       .filter((p) => !vues.has(p.regime))
       .map((p) => [p.regime, (p.montant - (p.minimum_ieg ?? 0.0)) * releves.get(p.regime),
@@ -660,7 +669,7 @@ export class Echeancier {
     menees(MAJORATION_ENFANTS), minima, maxima,
     majorationsApres(this.moteur, departs, `${String(carriere.dateLiquidation.annee)
       .padStart(4, "0")}-${String(carriere.dateLiquidation.mois).padStart(2, "0")}-01`, annee),
-    mener(sansAnticipation)];
+    sansAnticipation];
   }
 
   /**

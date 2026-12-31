@@ -308,10 +308,21 @@ approximations:
     table_de_2024, table_de_2025, table_de_2026]
   ecart: >-
     Seuls les droits directs sont versés en capital : la réversion d'au plus cent points,
-    que l'article 107 verse aussi en une fois au coefficient de l'âge du survivant, reste
-    servie en rente ; et la réversion qu'un capital versé avant 2019 aurait supprimée n'est
-    pas lue (fiche reversion_agirc_arrco).
+    que l'article 107 verse aussi en une fois au coefficient de l'âge du survivant, et que
+    l'Agirc et l'Arrco versaient de même avant 2019 (guide réglementaire de mars 2016,
+    X.2.5), reste servie en rente. Le capital versé au défunt, lui, supprime la réversion,
+    quelle que soit la date du décès (fiche reversion_agirc_arrco).
   effet: non mesuré
+- version: [dispositif_de_2004]
+  ecart: >-
+    Le seuil se compare aux points de la personne, comme le résume la fiche de GERESO ; le
+    guide réglementaire de mars 2016 l'apprécie « au regard du montant brut des droits directs
+    ou des droits de réversion, y compris les montants des différentes majorations
+    applicables » (X.2.5.1, 3), que le coefficient d'anticipation peut faire passer sous le
+    seuil, et la majoration pour enfants, au-dessus.
+  effet: >-
+    non mesuré ; les seules allocations proches du seuil, minorées ou majorées : une rente au
+    lieu d'un capital, ou l'inverse
 sources:
   lu_le: 2026-10-08
   prochaine_relecture: 2027-01-31
