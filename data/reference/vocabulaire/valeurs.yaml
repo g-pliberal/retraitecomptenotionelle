@@ -220,6 +220,7 @@ listes:
     valeurs:
       avantages_non_contributifs: les trimestres et bonifications pour enfants, les minima, la surcote parentale, la majoration pour enfants et l'ASPA
       avpf: les salaires que l'assurance vieillesse des parents au foyer porte au compte
+      periodes_assimilees: les trimestres, les services et les points d'une période que personne n'a cotisée ; restent ce que l'Unédic ou l'État paie à la complémentaire d'un chômeur et ce que l'employeur d'un navigant cotise pour une année sans vol
       points_gratuits: les points que la complémentaire agricole attribue sans cotisation
       decote_surcote: la décote, la surcote et les abattements liés à l'âge, pour valoriser des droits acquis à une date
       successions: la liquidation commune d'un régime et de celui qui lui succède ; chaque caisse l'est alors sur ses seules années

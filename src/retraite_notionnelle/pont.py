@@ -1021,7 +1021,7 @@ FLOTTANTS_DU_RESULTAT = frozenset({
     "minoration", "minoration_au_depart", "montant",
     "montant_a_l_effet", "montant_provisoire", "montant_servi", "non_servi", "part",
     "pension_annuelle", "pension_annuelle_euros_constants", "pension_contributive",
-    "pension_figee", "pension_hors_repartition", "pension_mensuelle", "pension_totale",
+    "pension_deja_servie", "pension_figee", "pension_hors_repartition", "pension_mensuelle", "pension_totale",
     "pension_totale_euros_constants", "pension_totale_mensuelle", "pensions", "plafond",
     "plancher_annuel", "plancher_garantie", "points", "probabilite_deces_avant_liquidation",
     "quotite", "reduction", "reduction_de_la_revision", "reduction_du_cumul",

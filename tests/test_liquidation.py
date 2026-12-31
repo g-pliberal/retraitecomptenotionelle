@@ -297,8 +297,8 @@ def test_le_contexte_refuse_une_neutralisation_que_le_vocabulaire_ignore(simulat
     with pytest.raises(ValueError, match="neutralisations inconnues"):
         _contexte(simulateur, "age_legal")
     assert liquidation.NEUTRALISATIONS == {
-        "avantages_non_contributifs", "avpf", "points_gratuits", "decote_surcote",
-        "successions"}
+        "avantages_non_contributifs", "avpf", "periodes_assimilees", "points_gratuits",
+        "decote_surcote", "successions"}
 
 
 def test_la_cascade_mesure_chaque_avantage_par_une_liquidation_d_essai(simulateur):

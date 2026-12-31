@@ -470,6 +470,9 @@ function resumeNotionnel(resultat, tauxRemplacementScenario, variation, coeffici
     variation_vs_actuel: variation,
     capital_notionnel: resultat.capital_notionnel,
     capital_droits_acquis: resultat.capital_droits_acquis,
+    // Comme la réversion, elle n'a de clé que servie : voir comparaison.py.
+    ...(resultat.pension_deja_servie > 0
+      ? { pension_deja_servie: resultat.pension_deja_servie } : {}),
     droits_acquis: resultat.droits_acquis === null ? null : {
       pension_figee: resultat.droits_acquis.pension_figee,
       age_conversion: resultat.droits_acquis.age_conversion,

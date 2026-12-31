@@ -1523,19 +1523,19 @@ test("sous une productivité plus forte, la pension monte sur l'ASPA", () => {
 
 /**
  * Le diviseur de référence est celui que le compte prend pour convertir
- * les droits acquis : l'âge de référence, 65 ans, au 1er janvier de l'année
- * de la bascule, 2026 ; la génération 1961 y retrouve le sien à 65 ans
- * exactement.
+ * les droits acquis : l'âge de référence, l'âge légal de 64 ans, au 1er janvier
+ * de l'année de la bascule, 2026 ; la génération 1962 y retrouve le sien à
+ * 64 ans exactement.
  */
 test("la référence est la génération qui a l'âge de référence à la bascule", () => {
   const reference = referenceDuCompte(simulateur);
   assert.deepStrictEqual([reference.naissance, reference.age, reference.annee],
-    [1961.0, 65.0, 2026]);
-  const equilibre = ageDEquilibre(simulateur, 1961);
+    [1962.0, 64.0, 2026]);
+  const equilibre = ageDEquilibre(simulateur, 1962);
   egal(equilibre.diviseur_reference, simulateur.convertisseur.coefficient(
-    65.0, 2026).diviseur);
+    64.0, 2026).diviseur);
   assert.deepStrictEqual([equilibre.age, equilibre.au_mois, equilibre.coefficient],
-    [65.0, 65.0, 1.0]);
+    [64.0, 64.0, 1.0]);
 });
 
 /**
@@ -1554,12 +1554,12 @@ test("à l'âge d'équilibre, le capital rend la pension de la référence", () 
       generation);
     inferieur(auMois - 1 / 12, equilibre.age, generation);
     auPlus(equilibre.age, auMois, generation);
-    egal(equilibre.coefficient > 1.0, generation < 1961, generation);
+    egal(equilibre.coefficient > 1.0, generation < 1962, generation);
     ages.push(equilibre.age);
   }
   assert.deepStrictEqual(ages, [...ages].sort((a, b) => a - b));
-  inferieur(ages[0], 65.0);
-  inferieur(65.0, ages[2]);
+  inferieur(ages[0], 64.0);
+  inferieur(64.0, ages[2]);
 });
 
 /**
@@ -1569,7 +1569,7 @@ test("à l'âge d'équilibre, le capital rend la pension de la référence", () 
  */
 test("sans préfinancement, l'âge d'équilibre tient la durée de retraite", () => {
   const mortalite = simulateur.mortalite;
-  const attendue = mortalite.esperanceResiduelle(65.0, 2026.0, null);
+  const attendue = mortalite.esperanceResiduelle(64.0, 2026.0, null);
   for (const generation of [1940, 1970, 2000]) {
     const age = ageDEquilibre(simulateur, generation).age;
     proche(mortalite.esperanceResiduelle(age, generation + age, null), attendue,
@@ -1580,13 +1580,13 @@ test("sans préfinancement, l'âge d'équilibre tient la durée de retraite", ()
 /**
  * La part de vie de `partDeVie` est celle que le balayage calcule
  * à chaque âge de départ, au millionième ; l'âge où elle rejoint celle de la
- * référence, un homme de la génération 1961 parti à 65 ans, est celui où la
+ * référence, un homme de la génération 1962 parti à 64 ans, est celui où la
  * courbe du balayage la croise, à l'interpolation entre deux trimestres
  * près.
  */
 test("l'âge de part de vie constante est celui que croise le balayage", () => {
   const leCas = cas("salaire_moyen");
-  const cible = partDeVie(simulateur, 65.0, 2026.0, "H");
+  const cible = partDeVie(simulateur, 64.0, 2026.0, "H");
   const points = [];
   for (const depart of balayage1970()) {
     const carriere = leCas.carriereA(simulateur, 1970, depart.age);
@@ -1609,10 +1609,10 @@ test("sous la convention du COR, l'âge suit l'âge de décès", () => {
   const mortalite = simulateur.mortalite;
   for (const generation of [1940, 2000]) {
     const age = ageDePartDeVieConstante(simulateur, generation, null, true);
-    proche(age, 65.0 * ageDeDecesCor(mortalite, generation)
-      / ageDeDecesCor(mortalite, 1961), { abs: 1e-12 }, generation);
+    proche(age, 64.0 * ageDeDecesCor(mortalite, generation)
+      / ageDeDecesCor(mortalite, 1962), { abs: 1e-12 }, generation);
     proche(partDeVie(simulateur, age, generation + age, null, true),
-      partDeVie(simulateur, 65.0, 2026.0, null, true), { abs: 1e-12 }, generation);
+      partDeVie(simulateur, 64.0, 2026.0, null, true), { abs: 1e-12 }, generation);
   }
 });
 

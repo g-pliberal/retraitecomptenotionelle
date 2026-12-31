@@ -15,9 +15,9 @@ juge constitutionnel, c'est une atteinte aux effets légitimement attendus
 d'une situation acquise : l'assuré parti à 60 ans en 2010 est parti à l'âge
 que sa loi lui ouvrait, et la réforme lui compte après coup quatre années
 de rente en plus. Ce script chiffre la parade : convertir le stock au
-diviseur de l'âge de référence — ``Parametres.age_reference_fixe``, 65 ans
-depuis le 22 septembre 2026, 64 avant —, dès lors que l'assuré est parti à
-l'âge légal ou après. Qui est parti avant garde son propre diviseur.
+diviseur de l'âge légal de la proposition — ``Parametres.age_legal_liberal``,
+65 ans —, dès lors que l'assuré est parti à l'âge légal ou après. Qui est parti
+avant garde son propre diviseur.
 
 TROIS VARIANTES
 ---------------
@@ -32,10 +32,10 @@ TROIS VARIANTES
                   « à l'heure » de son propre régime ne paie l'âge.
 ``acquis``        la même règle pour les scénarios PROSPECTIFS 3 et 5, où
                   seuls les droits acquis avant la bascule sont convertis à
-                  l'âge de référence : ils le sont à l'âge légal de la
-                  génération quand il est plus bas que lui — sous une
-                  référence de 65 ans, toutes les générations que la bascule
-                  trouve en activité, dont l'âge légal va de 62 à 64 ans.
+                  l'âge de référence, ``Parametres.age_reference_fixe`` : ils
+                  le sont à l'âge légal de la génération quand il est plus bas
+                  que lui — sous une référence de 64 ans, les générations nées
+                  avant 1969, dont l'âge légal va de 62 à 63 ans et neuf mois.
 
 CE QUE LE STOCK VEUT DIRE ICI
 -----------------------------

@@ -556,7 +556,7 @@ code:
     moteur/js/droit/commun.js : minorationServie, minorationSuivante, passageDeMinoration ;
     moteur/js/droit/liquider.js : retenirLaMinorationServie ;
     moteur/js/revalorisation.js : faireVivre, PensionServie.minorations,
-    effetDesMinorations ; moteur/js/scenario-notionnel.js : ScenarioNotionnel._droitsAcquis
+    effetDesMinorations ; moteur/js/scenario-notionnel.js : ScenarioNotionnel._pensionFigee
   parametres: >-
     legislation/minorations_clr_par_version.csv : echeance_du, echeance_au, taux
   tests: >-

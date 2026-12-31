@@ -890,17 +890,18 @@ export function champsModelisation(saisie) {
       + "hausse jusque vers 2040 puis en recul. Le système 1 n'en lit rien : "
       + "il revalorise sur les prix."),
     g.liste("stock", "Pensions en cours à la bascule", REVALORISATIONS_STOCK,
-      saisie.stock, "page Coût, et pension d'un retraité", {},
-      "Ce que la réforme fait des pensions déjà servies le jour où elle "
-      + "s'applique. Par défaut elles gardent l'indice des prix que le droit "
-      + "leur promet, et seuls les comptes ouverts sous le nouveau régime "
-      + "suivent sa règle : personne ne reçoit un demi-point par an qu'il n'a "
-      + "pas cotisé. En variante, la réforme réindexe tout le stock sur la "
+      saisie.stock, "système 4 seulement : page Coût, et pension d'un retraité", {},
+      "Ce que la proposition, le système 4, fait des pensions déjà servies le "
+      + "jour où elle s'applique. Par défaut elles gardent l'indice des prix que "
+      + "le droit leur promet, et seuls les comptes ouverts sous le nouveau "
+      + "régime suivent sa règle : personne ne reçoit un demi-point par an qu'il "
+      + "n'a pas cotisé. En variante, la réforme réindexe tout le stock sur la "
       + "règle du compte, comme les réformes réelles l'ont fait pour les prix "
       + "en 1987 : c'est la bosse de 2026-2040 sur la page Coût, le stock "
       + "recevant alors un demi-point par an que personne n'a cotisé, et rien "
-      + "ne change à l'horizon, où ce stock est éteint. Le système 1 n'est "
-      + "pas concerné : il est le droit."),
+      + "ne change à l'horizon, où ce stock est éteint. Les systèmes 2 et 3 "
+      + "n'en ont pas : leur compte a toujours existé, et leurs pensions en "
+      + "suivent la règle toute la retraite. Le système 1 est le droit."),
     g.champ("reprise", "Part de l'avance couverte par la succession",
       saisie.reprise === null ? "" : saisie.reprise,
       "page Coût seulement, en pour cent ; vide : calculée", "number",
@@ -8318,19 +8319,22 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
       + `2019 : ${g.pourcentage(hausse - 1.0, true)}.</p>`;
   }
 
-  // La règle du compte jusqu'à la bascule, puis les prix, sauf pour qui est
-  // parti après la bascule, ou si le stock est réindexé.
-  const regleServie = carriere.anneeLiquidation < saisie.bascule
-    && saisie.stock === RevalorisationStock.PRIX
-    ? `la règle d'indexation réglée plus haut jusqu'à la bascule de ${saisie.bascule}, `
-      + "puis les prix"
-    : "la règle d'indexation réglée plus haut, de votre départ à aujourd'hui";
-  const reel = aujourdhui.coefficients_notionnels.notionnel_retroactif;
+  // Les systèmes 2 et 3 suivent la règle du compte toute la retraite ; la
+  // proposition la quitte pour les prix à la bascule, sauf pour qui est parti
+  // après elle, ou si le stock est réindexé.
+  const { notionnel_retroactif: pur, notionnel_liberal: propose } =
+    aujourdhui.coefficients_notionnels;
+  const auxPrix = carriere.anneeLiquidation < saisie.bascule
+    && saisie.stock === RevalorisationStock.PRIX;
   let notionnels = "<p>Les systèmes 2 à 4 ne sont pas le droit : leur pension servie suit "
-    + `la règle que le modèle prête aux comptes notionnels — ${regleServie}, `
-    + "comme sur la page Coût. Depuis votre départ, elle y a varié de "
-    + `<strong>${g.pourcentage(reel - 1.0, true)}</strong> en pouvoir `
-    + "d'achat.";
+    + "la règle que le modèle prête aux comptes notionnels, la règle d'indexation "
+    + "réglée plus haut, de votre départ à aujourd'hui"
+    + (auxPrix ? " ; la proposition, le système 4, la quitte pour les prix à la bascule de "
+      + `${saisie.bascule}` : "")
+    + ", comme sur la page Coût. Depuis votre départ, elle y a varié de "
+    + `<strong>${g.pourcentage(pur - 1.0, true)}</strong> en pouvoir d'achat`
+    + (propose === pur ? "."
+      : `, et de <strong>${g.pourcentage(propose - 1.0, true)}</strong> dans la proposition.`);
   if (aujourdhui.garantie_vieillesse > 0) {
     notionnels += " La garantie vieillesse de la proposition se calcule sur votre "
       + "pension d'aujourd'hui : elle vous sert "
@@ -19480,8 +19484,9 @@ export const MESURES_BLOCAGES = {
   // Le scénario 4 du modèle (`notionnel_retroactif_employeur`) sous A moins la
   // proposition, solde moyen 2026-2070, en points de PIB : ce que coûtent les
   // 18 %, l'âge légal de 65 ans de la proposition compris — il en rend un
-  // demi-point.
-  cout_18_pour_cent: 2.6,
+  // demi-point —, et les prix qu'elle garde aux pensions servies à la bascule,
+  // que le scénario 4 revalorise sur le compte (action 199).
+  cout_18_pour_cent: 2.4,
   // Le coût par défaut : soldes moyens 2026-2070, dette et coefficient à
   // l'horizon, en points de PIB, en % du PIB et en valeur. Mesurés avec l'âge
   // légal de 65 ans et SANS TVA à taux unique : la proposition ne réforme plus
@@ -19539,7 +19544,7 @@ export const MESURES_BLOCAGES = {
   // du 12 octobre (action 152, étape 1), −3,1 depuis les fonctionnaires
   // civils recalés le 14 (action 159, étape 5), −3,2 depuis la CNRACL pesée
   // sur ses départs actifs et sédentaires le 16 (action 138, étape 3).
-  solde_moyen_prospectif: -2.0,
+  solde_moyen_prospectif: -2.1,
   // stock_age_legal.py : ce que coûte le diviseur de l'âge de l'assuré au lieu
   // de celui de 65 ans, en points de PIB par an.
   cout_diviseur_age_legal: 0.2,
@@ -19623,7 +19628,7 @@ function programmeBlocages(contexte) {
     + `${pt(m.cout_18_pour_cent)} ${accordPoint(m.cout_18_pour_cent)} `
     + "de PIB par an sur 2026-2070, "
     + `${md(m.cout_18_pour_cent)} ${auPibDe}, sous les mêmes règles de `
-    + "recette et l'âge légal de 65 ans compris.";
+    + "recette, l'âge légal de 65 ans et les prix gardés aux pensions déjà servies compris.";
   const taux18 = avecTva
     ? [
       cout18 + " La TVA à taux unique rapporte "

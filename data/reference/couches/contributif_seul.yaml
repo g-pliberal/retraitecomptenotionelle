@@ -10,8 +10,15 @@ operations:
   vise: {contributivite: avantages_non_contributifs}
   motif: « au contributif seul, avantages non contributifs retirés »
 - operation: neutraliser
+  vise: {contributivite: avpf}
+  motif: « Ni majorations enfants, ni MDA, ni AVPF, ni bonifications, ni réversion, ni trimestres gratuits »
+- operation: neutraliser
+  vise: {contributivite: periodes_assimilees}
+  motif: « Ni majorations enfants, ni MDA, ni AVPF, ni bonifications, ni réversion, ni trimestres gratuits »
+- operation: neutraliser
   vise: {contributivite: points_gratuits}
   motif: « ce qui n'a pas été cotisé n'existe pas »
 - operation: neutraliser
+  # Une surcote déjà acquise reste : la transition la relit (`_pensionFigee`).
   vise: {domaine: decote_surcote}
   motif: on mesure des droits déjà ouverts, pas une liquidation anticipée

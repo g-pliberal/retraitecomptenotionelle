@@ -580,6 +580,9 @@ def _resume_notionnel(resultat: ResultatNotionnel, taux_remplacement: float,
         "variation_vs_actuel": variation,
         "capital_notionnel": resultat.capital_notionnel,
         "capital_droits_acquis": resultat.capital_droits_acquis,
+        # Comme la réversion, elle n'a de clé que servie.
+        **({"pension_deja_servie": resultat.pension_deja_servie}
+           if resultat.pension_deja_servie > 0.0 else {}),
         "droits_acquis": None if resultat.droits_acquis is None else {
             "pension_figee": resultat.droits_acquis.pension_figee,
             "age_conversion": resultat.droits_acquis.age_conversion,

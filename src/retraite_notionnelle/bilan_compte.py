@@ -64,6 +64,7 @@ from typing import Callable, Sequence
 
 from .cout import (
     CLES_LIBERALES,
+    REGLE_COMPTE,
     REGLE_PRIX,
     REGLE_PROSPECTIVE,
     REGLE_STOCK,
@@ -194,7 +195,7 @@ def profils_par_age(pensionnes: Sequence[Pensionne], population: Population | Co
                           else pensionne.liquidation(decalage))
                 if annee < depart or part_retraites <= 0.0:
                     continue
-                montant = volet.pension if liberal else pensionne.pensions.get(cle, 0.0)
+                montant = volet.pension if liberal else pensionne.pension_sous(cle, decalage)
                 if montant <= 0.0:
                     continue
                 coefficient = _coefficient(cle, regles[cle], pensionne,
@@ -212,6 +213,8 @@ def _coefficient(cle: str, regle: str, pensionne: Pensionne,
         return coefficient_servi(pensionne.parts_regimes, revalorisation, depart, annee)
     if regle == REGLE_PRIX:
         return 1.0
+    if regle == REGLE_COMPTE:
+        return revalorisation.coefficient(depart, annee)
     if regle == REGLE_STOCK:
         return revalorisation.coefficient_stock(depart, annee, prospectif=False)
     if regle == REGLE_PROSPECTIVE:

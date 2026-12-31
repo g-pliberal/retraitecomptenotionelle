@@ -333,6 +333,11 @@ class ResultatNotionnel:
     libelle: str
     #: Détail de la conversion des droits figés — seulement en prospectif.
     droits_acquis: DroitsAcquis | None = None
+    #: Ce qu'un départ d'avant la bascule sert déjà quand le dernier la suit —
+    #: la pension du militaire devenu salarié. ``pension_annuelle`` la comprend,
+    #: telle que le scénario 1 la sert : du droit réel, ni figé ni converti.
+    #: Seulement en prospectif.
+    pension_deja_servie: float = 0.0
     #: La garantie vieillesse et ses étapes — seulement dans le scénario 6, où
     #: ``pension_annuelle`` la comprend.
     garantie_vieillesse: GarantieVieillesse | None = None

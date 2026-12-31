@@ -83,7 +83,7 @@ export const INDEXATIONS = [
 export const LISSAGE_MAXIMUM = 30;
 
 export const AGES_REFERENCE = [
-  ["fixe_apres_bascule", "65 ans à partir de la bascule (défaut)"],
+  ["fixe_apres_bascule", "64 ans à partir de la bascule (défaut)"],
   ["cliquet_legal", "Cliquet légal"],
   ["cliquet_puis_esperance_vie", "Cliquet puis espérance de vie"],
   ["legal_sans_cliquet", "Âge légal, sans cliquet"],

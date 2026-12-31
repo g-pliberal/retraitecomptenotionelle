@@ -41,15 +41,23 @@ versions:
   contenu: >-
     Les droits acquis sont ceux des années de la carrière antérieures au 1er
     janvier de la bascule. Le droit réel les liquide, d'une liquidation
-    fictive (nature « fictive », § 7.3) prenant effet l'année de la bascule,
-    sans enfant, et avec ce que neutralise la couche d'un seul calcul posée
-    sous la transition : au contributif seul, les avantages non contributifs,
-    les points gratuits de la RCO, la décote et la surcote retirés. La pension
-    figée est convertie au diviseur de l'année de la bascule, pris à l'âge de
-    référence, ou à l'âge du départ si `age_conversion_droits_acquis` le
-    demande, puis ce capital se revalorise comme le compte jusqu'à la
-    liquidation. Une pension qui prend effet l'année de la bascule ou avant
-    reste celle du droit réel.
+    fictive (nature « fictive », § 7.3) prenant effet ce jour-là, à la
+    naissance et aux dates d'entrée de l'assuré, sans enfant, et avec ce que
+    neutralise la couche d'un seul calcul posée sous la transition : au
+    contributif seul, les avantages non contributifs, l'AVPF, les périodes
+    assimilées, les points gratuits de la RCO et la décote retirés. D'une
+    période non travaillée ne restent que les points et les services qu'un tiers
+    a payés, l'Unédic ou l'État au chômeur, l'employeur au navigant sans vol. La
+    surcote reste : elle paie des trimestres cotisés après l'âge légal
+    (L. 351-1-2 du code de la sécurité sociale), et chaque régime garde la plus
+    élevée de la pension du taux plein et de celle que le droit servirait ce
+    jour-là. La pension figée est convertie au diviseur de l'année de la
+    bascule, pris à l'âge de référence, à l'âge du départ si
+    `age_conversion_droits_acquis` le demande, et jamais à un âge que l'assuré
+    a déjà passé ; puis ce capital se revalorise comme le compte jusqu'à la
+    liquidation. Une pension qui a pris effet avant l'année de la bascule reste
+    celle du droit réel ; quand un autre régime se liquide après elle, elle
+    n'entre pas dans la pension figée et s'ajoute, inchangée, à celle du compte.
   exemples: aucun trouvé
 sources:
   lu_le: 2026-09-27
@@ -60,6 +68,6 @@ sources:
     date: 2026-09-27
 code:
   javascript:
-    moteur/js/scenario-notionnel.js: [prospectif, _droitsAcquis, _dejaLiquide]
+    moteur/js/scenario-notionnel.js: [prospectif, carriereFigee, _pensionFigee, _droitsAcquis, _dejaServie, _dejaLiquide]
   parametres: [annee_bascule, age_conversion_droits_acquis]
-  tests: [tests/test_simulateur.py]
+  tests: [tests/test_simulateur.py, tests/test_scenarios_purs.py]

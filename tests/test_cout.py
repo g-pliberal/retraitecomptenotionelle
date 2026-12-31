@@ -63,6 +63,7 @@ from retraite_notionnelle.cout import (
     COMPOSANTE_GARANTIE,
     CONVENTION_REVERSION_SERVIE,
     CONVENTION_REVERSION_SUPPRIMEE,
+    REGLE_COMPTE,
     REGLE_PRIX,
     REGLE_PROSPECTIVE,
     REGLE_STOCK,
@@ -2152,12 +2153,15 @@ def test_une_ponderation_inconnue_est_refusee(depenses, population):
 
 
 def test_chaque_systeme_revalorise_ce_qu_il_sert_selon_sa_regle():
-    """Le système actuel sur les prix, les notionnels sur la règle du compte."""
+    """Le système actuel sur les prix, les notionnels sur la règle du compte ;
+    la proposition seule y ajoute la règle du stock, qui garde les prix aux
+    pensions en cours à la bascule."""
     assert regle_revalorisation("actuel") == REGLE_PRIX
+    assert regle_revalorisation("notionnel_liberal") == REGLE_STOCK
     for cle, _ in SCENARIOS:
-        if cle == "actuel":
+        if cle in ("actuel", "notionnel_liberal"):
             continue
-        attendue = REGLE_PROSPECTIVE if cle in CLES_PROSPECTIVES else REGLE_STOCK
+        attendue = REGLE_PROSPECTIVE if cle in CLES_PROSPECTIVES else REGLE_COMPTE
         assert regle_revalorisation(cle) == attendue, cle
 
 
@@ -5002,11 +5006,10 @@ def test_chaque_cohorte_part_l_annee_que_lui_donne_le_droit_de_sa_generation(pop
               for depart in parties]
     assert datees["actuel"] == pytest.approx(
         sum(e * c for e, c in zip(effectifs, servis)), rel=1e-12)
-    assert regle_revalorisation("notionnel_retroactif") == REGLE_STOCK
-    stock = [revalorisation.coefficient_stock(depart, 2030, prospectif=False)
-             for depart in parties]
+    assert regle_revalorisation("notionnel_retroactif") == REGLE_COMPTE
+    compte = [revalorisation.coefficient(depart, 2030) for depart in parties]
     assert datees["notionnel_retroactif"] == pytest.approx(
-        sum(e * c for e, c in zip(effectifs, stock)), rel=1e-12)
+        sum(e * c for e, c in zip(effectifs, compte)), rel=1e-12)
     # La proposition part à 65 ans des deux façons.
     assert datees["notionnel_liberal"] == pytest.approx(masses["notionnel_liberal"], rel=1e-12)
     regimes, tetes_regimes = _masses_regimes([datee], population, 2030, {"x": 1.0},
@@ -5161,10 +5164,9 @@ def test_nee_toute_l_annee_une_cohorte_ne_compte_que_ce_qui_en_est_parti(populat
         sum(e * c for e, c in zip(effectifs, servis)), rel=1e-12)
     assert nees["actuel"] == pytest.approx(
         sum(e * s * c for e, s, c in zip(effectifs, servies, servis)), rel=1e-12)
-    stock = [revalorisation.coefficient_stock(depart, 2028, prospectif=False)
-             for depart in departs]
+    compte = [revalorisation.coefficient(depart, 2028) for depart in departs]
     assert nees["notionnel_retroactif"] == pytest.approx(
-        sum(e * s * c for e, s, c in zip(effectifs, servies, stock)), rel=1e-12)
+        sum(e * s * c for e, s, c in zip(effectifs, servies, compte)), rel=1e-12)
     # La proposition ne sert en 2028 que la cohorte de 2026, partie en février.
     assert nees["notionnel_liberal"] == pytest.approx(
         masses["notionnel_liberal"] * 66 / 144, rel=1e-12)

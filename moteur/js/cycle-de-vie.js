@@ -151,8 +151,8 @@
  * génération rejoint celui de la référence, et où, à cotisations égales, elle
  * en retrouve la pension. La référence est celle du compte
  * (`referenceDuCompte`) : la conversion des droits acquis prend le diviseur de
- * l'âge de référence au 1er janvier de l'année de la bascule, 65 ans en 2026, la
- * génération 1961. Le taux de préfinancement étant nul par défaut, le diviseur
+ * l'âge de référence au 1er janvier de l'année de la bascule, 64 ans en 2026, la
+ * génération 1962. Le taux de préfinancement étant nul par défaut, le diviseur
  * est l'espérance de vie résiduelle, et l'âge d'équilibre tient constante la
  * DURÉE de la retraite. Le simulateur du COR, réécrit par B. Scherrer et
  * M. Baudin, tient constante sa PART dans la vie, (60 + e60 − âge) / (60 + e60) ;
@@ -223,7 +223,9 @@ import {
   ParametresImpot, taxeComplementaireDesRevenus,
 } from "./impot-revenu.js";
 import { agesDeLEstimation } from "./pilote.js";
-import { effetDesMinorations, faireVivre, RevalorisationServie } from "./revalorisation.js";
+import {
+  effetDesMinorations, faireVivre, partDejaServie, RevalorisationServie,
+} from "./revalorisation.js";
 import { pensionEtrangereAnnuelle, pensionsEtrangeresServies } from "./droit/etranger.js";
 import { exp, log, pow } from "./libm.js";
 
@@ -1027,8 +1029,8 @@ function pensionContributive(calcul, resultat) {
 
 /**
  * Le niveau annuel de la pension d'un système notionnel, en euros courants : sa
- * règle d'indexation depuis le départ, et celle du stock à la bascule
- * (`RevalorisationServie.coefficientStock`, `revalorisation.js`).
+ * règle d'indexation depuis le départ, et celle du stock à la bascule pour qui
+ * en a un (`RevalorisationServie.coefficientSous`, `revalorisation.js`).
  *
  * Une réforme prospective ne touche pas qui est parti avant elle : il garde la
  * pension du scénario 1, revalorisée par le droit jusqu'à la bascule, puis
@@ -1044,7 +1046,7 @@ export function niveauxNotionnels(simulateur, comparaison, scenario, revalorisat
   const resultat = comparaison[scenario];
   const liquidation = comparaison.carriereDe(scenario).anneeLiquidation;
   const bascule = parametres.annee_bascule;
-  if (calcul.prospectif && liquidation <= bascule) {
+  if (calcul.prospectif && liquidation < bascule) {
     const niveaux = new Map([...actuels].filter(([annee]) => annee <= bascule));
     const base = actuels.get(bascule);
     const reindexe = parametres.revalorisation_stock === "reindexe";
@@ -1062,10 +1064,11 @@ export function niveauxNotionnels(simulateur, comparaison, scenario, revalorisat
   }
   const pension = pensionContributive(calcul, resultat);
   const rente = resultat.rente_capitalisation_obligatoire ?? 0.0;
+  const servie = partDejaServie(resultat);
   const niveaux = new Map();
   for (let annee = liquidation; annee <= derniere; annee += 1) {
     niveaux.set(annee, pension * macro.coefficientPrix(liquidation, annee)
-      * revalorisation.coefficientStock(liquidation, annee, calcul.prospectif) + rente);
+      * revalorisation.coefficientSous(calcul, liquidation, annee, servie) + rente);
   }
   return niveaux;
 }
@@ -1518,7 +1521,7 @@ export function partsExonerees(simulateur, comparaison) {
   for (const scenario of SCENARIOS.slice(1)) {
     parts[scenario] = new Map();
     if (!(simulateur.calculs[scenario].prospectif
-      && comparaison.carriereDe(scenario).anneeLiquidation <= bascule)) continue;
+      && comparaison.carriereDe(scenario).anneeLiquidation < bascule)) continue;
     gardees.add(scenario);
     for (const [annee, part] of actuelle) {
       if (annee <= bascule) parts[scenario].set(annee, part);
@@ -1970,7 +1973,7 @@ export function pensionAuDepart(simulateur, comparaison, scenario) {
   if (scenario === "actuel") return auDepart(simulateur, comparaison.actuel);
   const calcul = simulateur.calculs[scenario];
   const liquidation = comparaison.carriereDe(scenario).anneeLiquidation;
-  if (calcul.prospectif && liquidation <= simulateur.parametres.annee_bascule) {
+  if (calcul.prospectif && liquidation < simulateur.parametres.annee_bascule) {
     return auDepart(simulateur, comparaison.actuel);
   }
   const resultat = comparaison[scenario];
@@ -2487,7 +2490,7 @@ export function etagesAuDepart(simulateur, comparaison, scenario) {
   if (scenario !== "actuel") {
     const calcul = simulateur.calculs[scenario];
     const liquidation = comparaison.carriereDe(scenario).anneeLiquidation;
-    if (!(calcul.prospectif && liquidation <= simulateur.parametres.annee_bascule)) {
+    if (!(calcul.prospectif && liquidation < simulateur.parametres.annee_bascule)) {
       const resultat = comparaison[scenario];
       const etages = { [ETAGE_NOTIONNEL]: pensionContributive(calcul, resultat) };
       const rente = resultat.rente_capitalisation_obligatoire ?? 0.0;
@@ -2627,8 +2630,8 @@ export function revenusAutourDuDepart(simulateur, comparaison, scenario = "actue
  * La référence du compte, la génération à laquelle il rapporte les autres :
  * celle qui a l'âge de référence au 1er janvier de l'année de la bascule. La
  * conversion des droits acquis prend le diviseur de cet âge à cette date
- * (`ScenarioNotionnel._droitsAcquis`, `scenario-notionnel.js`), 65 ans en 2026,
- * la génération 1961. Elle se rend en un objet :
+ * (`ScenarioNotionnel._droitsAcquis`, `scenario-notionnel.js`), 64 ans en 2026,
+ * la génération 1962. Elle se rend en un objet :
  *
  * - `naissance` : sa naissance, en date décimale : l'année de la bascule moins
  *   l'âge de référence, un 1er janvier pour un âge en années entières ;

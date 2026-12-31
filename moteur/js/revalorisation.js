@@ -1578,7 +1578,7 @@ export function pensionAujourdhui(simulateur, comparaison, actuelServi = null) {
     const pension = comparaison[cle].pension_annuelle;
     // Un univers qui porte une transition ne change rien avant elle.
     const prospectif = calcul.prospectif;
-    if (prospectif && liquidation <= bascule) {
+    if (prospectif && liquidation < bascule) {
       if (annee <= bascule) {
         notionnels[cle] = actuel.pension_annuelle;
         coefficients[cle] = coefficientActuel / versAujourdhui;
@@ -1595,7 +1595,8 @@ export function pensionAujourdhui(simulateur, comparaison, actuelServi = null) {
       coefficients[cle] = pension > 0 ? notionnels[cle] / pension / versAujourdhui : 1.0;
       continue;
     }
-    const reel = revalorisation.coefficientStock(liquidation, annee, prospectif);
+    const reel = revalorisation.coefficientSous(calcul, liquidation, annee,
+      partDejaServie(comparaison[cle]));
     notionnels[cle] = pension * versAujourdhui * reel;
     coefficients[cle] = reel;
   }
@@ -1643,6 +1644,11 @@ export function pensionAujourdhui(simulateur, comparaison, actuelServi = null) {
     ressources_garantie: ressources,
     garantie_residence: resident,
   });
+}
+
+/** La part d'une pension notionnelle qu'un départ d'avant la bascule servait déjà. */
+export function partDejaServie({ pension_annuelle: pension, pension_deja_servie: servie }) {
+  return servie > 0.0 ? servie / pension : 0.0;
 }
 
 /**
@@ -1818,13 +1824,43 @@ export class RevalorisationServie {
   }
 
   /**
-   * Le même coefficient, avec la règle du STOCK à la bascule. Une pension
-   * liquidée à compter de la bascule suit la
-   * règle du compte depuis sa liquidation. Liquidée avant : sous `prix`, elle
-   * garde les prix à compter de la bascule (1 depuis toujours pour une réforme
-   * prospective, coefficient gelé à la bascule pour une rétroactive) ; sous
-   * `reindexe`, la prospective la prend à sa règle le jour de la bascule, la
-   * rétroactive l'a toujours revalorisée sur la sienne.
+   * La règle d'une pension servie sous `calcul`, ce que les couches d'un
+   * univers notionnel demandent au moteur (`simulateur.calculs`).
+   *
+   * UN SCÉNARIO RÉTROACTIF PUR (2, 4) N'A PAS DE STOCK : le compte y a toujours
+   * existé, aucune pension n'y a été liquidée sous un autre droit. Elle suit
+   * donc l'indice du compte toute la retraite, la bascule comprise — c'est la
+   * condition sous laquelle le capital se divise par l'espérance de vie (COR,
+   * septième rapport, 2010, annexe 8) : lui garder les prix après la bascule
+   * lui rendait moins que son capital. La règle du stock
+   * (`coefficientStock`) est celle d'une réforme qui commence à la bascule (3
+   * et 5) et de la proposition, que sa garantie désigne (6).
+   *
+   * `dejaServie` est la part de cette pension qu'un départ d'avant la bascule
+   * servait déjà (`pension_deja_servie`, scénarios 3 et 5) : elle a la règle du
+   * stock, le reste celle du compte.
+   */
+  coefficientSous(calcul, anneeLiquidation, annee, dejaServie = 0.0) {
+    if (!calcul.prospectif && !calcul.garantie) {
+      return this.coefficient(anneeLiquidation, annee);
+    }
+    const sien = this.coefficientStock(anneeLiquidation, annee, calcul.prospectif);
+    if (dejaServie <= 0.0) return sien;
+    const veille = this.anneeBascule - 1;
+    const stock = this.coefficientStock(veille, annee, true)
+      / this.coefficientStock(veille, anneeLiquidation, true);
+    return (1.0 - dejaServie) * sien + dejaServie * stock;
+  }
+
+  /**
+   * Le même coefficient, avec la règle du STOCK à la bascule : celle des
+   * scénarios 3 et 5 et de la proposition (`coefficientSous`). Une pension
+   * liquidée à compter de la bascule suit la règle du compte depuis sa
+   * liquidation. Liquidée avant : sous `prix`, elle garde les prix à compter de
+   * la bascule (1 depuis toujours pour une réforme prospective, coefficient
+   * gelé à la bascule pour la proposition) ; sous `reindexe`, la prospective la
+   * prend à sa règle le jour de la bascule, la proposition l'a toujours
+   * revalorisée sur la sienne.
    */
   coefficientStock(anneeLiquidation, annee, prospectif) {
     const bascule = this.anneeBascule;

@@ -584,9 +584,11 @@ export class ConstructeurCompte {
     // Après la bascule, un seul régime : le régime fusionné, pour ce que
     // l'assuré et son employeur versent. Une année indemnisée passe par la
     // branche des régimes, où l'Unédic verse ce qu'elle versait avant la
-    // bascule : voir compte.py.
+    // bascule : voir compte.py. Un statut qu'aucun régime n'affilie — « sans
+    // activité » — y passe aussi, et n'y verse rien, avant la bascule comme
+    // après : le régime fusionné réunit ceux qui cotisent.
     const unifie = regimeFusionne !== null && annee >= regimeFusionne.annee_bascule
-      && ligne.cotise;
+      && ligne.cotise && this.affiliations.regimes(ligne.affiliation, annee).length > 0;
 
     // Aux deux bords de la carrière, l'année n'est pas pleine : le revenu ne
     // porte que les mois travaillés, et les plafonds se proratisent sur les

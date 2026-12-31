@@ -3480,3 +3480,24 @@ def test_l_accueil_nomme_les_cinq_pays_a_comptes_notionnels():
     accueil = _sans_balises(rendre("/", {})[1])
     assert ("Des comptes notionnels existent déjà en Suède, en Italie, en Pologne, en Lettonie "
             "et en Norvège") in accueil
+
+
+def test_la_regle_du_stock_ne_se_dit_plus_que_de_la_proposition():
+    """La page prêtait aux systèmes 2 à 4 une même règle, l'indice du compte
+    jusqu'à la bascule, puis les prix. Un compte qui a toujours existé (2 et 3)
+    n'a pas de stock : sa pension suit son indice toute la retraite, la seule
+    règle sous laquelle le capital se divise par l'espérance de vie (COR,
+    septième rapport, 2010, annexe 8). Seule la proposition garde les prix aux
+    pensions servies à la bascule."""
+    page = " ".join(_sans_balises(rendre("/simuler", {
+        "naissance": "1950-01", "sexe": "H", "statut": "salarie_prive_non_cadre",
+        "debut": "20", "liquidation": "2012-02", "salaire": "0.8"})[1])
+        .replace("\u202f", " ").replace("\u00a0", " ").split())
+    assert "réglée plus haut jusqu'à la bascule de 2026, puis les prix, comme" not in page
+    assert ("Les systèmes 2 à 4 ne sont pas le droit : leur pension servie suit la règle que le "
+            "modèle prête aux comptes notionnels, la règle d'indexation réglée plus haut, de "
+            "votre départ à aujourd'hui") in page
+    assert "la proposition, le système 4, la quitte pour les prix à la bascule de 2026" in page
+    assert ("Ce que la proposition, le système 4, fait des pensions déjà servies le jour où elle "
+            "s'applique") in page
+    assert "Les systèmes 2 et 3 n'en ont pas : leur compte a toujours existé" in page

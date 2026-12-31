@@ -38,19 +38,19 @@ def test_les_cinq_autres_systemes_ne_bougent_pas(reference, prospective):
 
 def test_avant_la_bascule_la_proposition_prospective_est_le_scenario_5(prospective):
     # Le solde se lit paresseusement, et sa règle de réversion regarde
-    # ``CLES_PROSPECTIVES`` à la lecture : on relit donc dans le contexte. La
-    # tolérance est celle de l'effet de bord de la grille : la cohorte née deux
-    # ans avant une génération qui liquide juste après la bascule entre dans la
-    # masse deux ans plus tôt, avec un an de compte à 18 % au lieu de 25,83 %.
+    # ``CLES_PROSPECTIVES`` à la lecture : on relit donc dans le contexte.
+    # L'égalité est exacte : une cohorte partie avant la bascule garde la
+    # pension du scénario 1 dans les deux, même quand la génération de la grille
+    # part après (``Pensionne.servie_par_le_droit``).
     solde = prospective.cout.solde
     with proposition_prospective.PropositionProspective():
         for ligne in solde.annees:
             if ligne.annee >= PARAMETRES.annee_bascule:
                 continue
             assert ligne.depense(proposition_prospective.LIBERAL) == pytest.approx(
-                ligne.depense("notionnel_prospectif_employeur"), rel=1e-3)
+                ligne.depense("notionnel_prospectif_employeur"), rel=1e-12)
             assert ligne.solde(proposition_prospective.LIBERAL) == pytest.approx(
-                ligne.solde("notionnel_prospectif_employeur"), abs=1e-4)
+                ligne.solde("notionnel_prospectif_employeur"), abs=1e-12)
 
 
 def test_le_stock_est_intact_et_les_actifs_recoivent_18_pour_cent(reference, prospective):

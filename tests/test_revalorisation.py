@@ -340,11 +340,12 @@ def test_les_systemes_prospectifs_sont_le_systeme_1_pour_qui_etait_deja_parti(si
 
 def test_les_systemes_retroactifs_suivent_la_regle_de_la_page_cout(simulateur):
     """La pension notionnelle servie suit la règle que la page Coût lui prête :
-    le compte jusqu'à la bascule, puis la règle du stock."""
+    l'indice du compte, de la liquidation à l'année courante. Après la bascule,
+    ``tests/js/scenarios-purs.test.js`` la tient."""
     comparaison = _retraite(simulateur, annee_naissance=1950, sexe="H",
                             affiliation="salarie_prive_non_cadre",
                             age_debut=20, age_liquidation=62, niveau_salaire=0.8)
-    reel = simulateur.revalorisation_servie.coefficient_stock(2012, 2026, False)
+    reel = simulateur.revalorisation_servie.coefficient(2012, 2026)
     prix = simulateur.macro.coefficient_prix(2012, 2026)
     retro = comparaison.notionnel_retroactif.pension_annuelle
     assert comparaison.aujourd_hui.notionnels["notionnel_retroactif"] == pytest.approx(

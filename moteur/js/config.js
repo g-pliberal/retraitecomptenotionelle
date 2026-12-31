@@ -113,8 +113,8 @@ export const ModeAgeReference = Object.freeze({
   CLIQUET_PUIS_ESPERANCE_VIE: "cliquet_puis_esperance_vie",
   //: Âge du taux plein de l'année de liquidation, sans cliquet — contrefactuel.
   LEGAL_SANS_CLIQUET: "legal_sans_cliquet",
-  //: Cliquet légal jusqu'à la bascule, puis un âge fixe — 65 ans, l'âge légal
-  //: de départ de la proposition (`age_legal_liberal`). C'est le défaut.
+  //: Cliquet légal jusqu'à la bascule, puis un âge fixe — 64 ans, l'âge légal
+  //: du droit en vigueur (`age_reference_fixe`). C'est le défaut.
   FIXE_APRES_BASCULE: "fixe_apres_bascule",
 });
 
@@ -276,11 +276,13 @@ export const PARAMETRES_DEFAUT = Object.freeze({
 
   // --- Âge de référence -----------------------------------------------------
   mode_age_reference: ModeAgeReference.FIXE_APRES_BASCULE,
-  //: Âge de référence servi à partir de la bascule en mode FIXE_APRES_BASCULE.
-  //: 65 ans depuis le 22 septembre 2026, l'âge légal de la proposition ; 64,
-  //: celui de la loi du 14 avril 2023, du 19 au 22. Il ne pèse que sur la
-  //: conversion des droits acquis des scénarios prospectifs 3 et 5.
-  age_reference_fixe: 65,
+  //: Âge de référence servi à partir de la bascule en mode FIXE_APRES_BASCULE :
+  //: 64 ans, l'âge légal du droit en vigueur (L. 161-17-2 du code de la
+  //: sécurité sociale, assurés nés à compter de 1969). Il ne pèse que sur la
+  //: conversion des droits acquis des scénarios prospectifs 3 et 5, qui ne
+  //: portent rien de la proposition : il a valu 65 ans, l'âge légal de
+  //: celle-ci (`age_legal_liberal`), du 22 septembre au 31 décembre 2026.
+  age_reference_fixe: 64,
   ratio_cible_retraite_carriere: 0.5,
 
   // --- Conversion en rente --------------------------------------------------

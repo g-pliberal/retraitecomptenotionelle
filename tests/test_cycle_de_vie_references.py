@@ -964,30 +964,31 @@ def test_l_age_cible_de_l_etk_se_retrouve_sur_son_memo(portage):
 def test_sous_le_compte_le_critere_de_l_etk_est_l_egalite_des_diviseurs(portage):
     """Transposé au compte, le coefficient est le rapport du diviseur de la
     référence à celui de la génération au même âge, et la majoration pour
-    report, ce dont le diviseur baisse quand l'âge monte : actuarielle, 0,31 %
-    par mois à 65 ans pour la génération 1961 et 0,30 % pour 2000, contre
+    report, ce dont le diviseur baisse quand l'âge monte : actuarielle, 0,30 %
+    par mois à 64 ans pour la génération 1962 et 0,29 % pour 2000, contre
     0,4 % fixés en Finlande. Le premier mois où elle compense le coefficient
-    est l'âge d'équilibre au mois. La génération 1962 y reporte de deux mois,
+    est l'âge d'équilibre au mois. La génération 1963 y reporte de deux mois,
     sur une référence de 2026 et non de 2009 ; sous la majoration finlandaise,
-    plus généreuse, la génération 2000 partirait à 68 ans et 2 mois, et non à
-    69 ans."""
-    ages = {"65": 65.0, "65+1": 65.0 + 1 / 12}
+    plus généreuse, la génération 2000 partirait à 67 ans, et non à 67 ans et
+    11 mois. Refaits hors du moteur sur la table commune de l'INSEE : 64,1 ans
+    pour 1963, 67,9 ans pour 2000."""
+    ages = {"64": 64.0, "64+1": 64.0 + 1 / 12}
     lus = _au_portage(
         diviseurs={"cas": [{"cle": f"{generation}|{nom}", "generation": generation, "age": age}
-                           for generation in (1961, 2000) for nom, age in ages.items()]},
-        equilibres={"generations": [1962, 1970, 1980, 2000], "age_minimal": 65.0,
+                           for generation in (1962, 2000) for nom, age in ages.items()]},
+        equilibres={"generations": [1963, 1970, 1980, 2000], "age_minimal": 64.0,
                     "majorations": _majorations_finlandaises()})
-    for generation in (1961, 2000):
-        mensuelle = (lus["diviseurs"][f"{generation}|65"]
-                     / lus["diviseurs"][f"{generation}|65+1"] - 1.0)
-        assert 0.0029 <= mensuelle <= 0.0032, (generation, mensuelle)
-    for generation in (1962, 1970, 1980, 2000):
+    for generation in (1962, 2000):
+        mensuelle = (lus["diviseurs"][f"{generation}|64"]
+                     / lus["diviseurs"][f"{generation}|64+1"] - 1.0)
+        assert 0.0028 <= mensuelle <= 0.0031, (generation, mensuelle)
+    for generation in (1963, 1970, 1980, 2000):
         equilibre = lus["equilibres"][str(generation)]
         assert equilibre["age_cible_des_diviseurs"] == equilibre["au_mois"], generation
-    assert lus["equilibres"]["1962"]["au_mois"] == 65.0 + 2 / 12
+    assert lus["equilibres"]["1963"]["au_mois"] == 64.0 + 2 / 12
     equilibre = lus["equilibres"]["2000"]
-    assert equilibre["au_mois"] == 69.0
-    assert equilibre["age_cible_des_majorations"] == 68.0 + 2 / 12
+    assert equilibre["au_mois"] == 64.0 + 47 / 12
+    assert equilibre["age_cible_des_majorations"] == 67.0
 
 
 # ---------------------------------------------------------------------------

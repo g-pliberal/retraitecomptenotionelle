@@ -798,6 +798,12 @@ code, puis revérifié ; cette action prend ceux de l'alimentation du compte.
 Aucun ne vient du portage : 456 cas confrontés entre le Python et le
 JavaScript, aucun écart. C'est la règle qui est fausse, des deux côtés.
 
+**Fait le 31 décembre 2026, par l'action 199.** Le point 1 est corrigé : sans
+activité, le compte ne reçoit rien. Le point 2 n'est pas une erreur : la RAFP
+est de la capitalisation, que les six scénarios servent de la même façon. Le
+point 6 attend le choix du propriétaire sur le régime unique. Les autres
+restent à faire.
+
 **Ce qui est à faire**, chaque point par le test qui le reproduit, vu rouge :
 
 1. **« Sans activité professionnelle » cotise au compte dès la bascule.** Née
@@ -871,6 +877,13 @@ bascule ancienne, ou si la saisie s'arrête à 2019.
 les scénarios 3 et 5 (`pages.js:149-162`), mais le README, la méthodologie, la
 page Coût, `scripts/proposition_prospective.py` et le JSON les portent. Le
 Python et le JavaScript y concordent au bit ; aucun test ne tient ce qui suit.
+
+**Fait le 31 décembre 2026, par l'action 199.** Les points 1, 2, 3 et 5 sont
+corrigés, sous dix-sept tests (`tests/js/scenarios-purs.test.js`). Du point 2,
+l'inverse reste à regarder : le régime demandé après la bascule par qui a
+liquidé avant. Le point 4 est une convention : le capital figé suit l'indice du
+compte. Au point 7, le mois de naissance est rétabli ; la table de durée d'avant
+la suspension reste à changer. Les points 6, 8 et 9 restent à faire.
 
 **Ce qui est à faire** :
 
@@ -1063,6 +1076,13 @@ radiation pour invalidité.
 **D'où elle vient.** Le même audit, du 23 octobre 2026. Le Python et le
 JavaScript concordent au bit sur vingt et une carrières et saisies aux bords ;
 ce qui suit tient aux conventions, et à ce qu'on en dit.
+
+**Fait le 31 décembre 2026, par l'action 199.** Le point 5 est corrigé : les
+pensions servies des scénarios 2 et 4 suivent la règle du compte toute la
+retraite. Les points 1 et 7 sont soumis au propriétaire. Les points 2, 3 et 4
+sont des conventions, que la note de l'action 199 justifie. Les points 6, 8 et 9
+restent à faire ; du point 10, les textes sur l'indexation et l'âge de référence
+sont récrits.
 
 **Ce qui est à faire** :
 
@@ -8736,3 +8756,32 @@ pour être juste à la fin. » Trois garde-fous l'accompagnent, convenus le mêm
 3. le remplacement : les résultats de l'ancien calcul gardés comme tests, la version
    Catala branchée sur le site, l'ancienne supprimée ;
 4. la règle suivante, par la même méthode.
+
+### 199. Le compte notionnel vérifié de bout en bout : les règles fausses corrigées, les choix soumis au propriétaire — `en cours`
+
+**Reprise, au 31 décembre 2026.** Le calcul du compte notionnel a été refait à la
+main, puis confronté aux systèmes réels et au Conseil d'orientation des retraites. Les
+opérations sont justes. Neuf règles étaient fausses dans les scénarios théoriques, les
+numéros 2 à 5 : elles sont corrigées, et la note
+`199/2026-12-31-le-compte-notionnel-verifie.md` donne l'avant et l'après. Quatre choix
+attendent le propriétaire : garder ou non le régime unique dans ces scénarios, y compter
+ou non les contributions d'équilibre de l'Agirc-Arrco, donner ou non le même diviseur à
+tous, montrer ou non l'écart sur toute la retraite. Commencer par sa réponse, et
+n'appliquer ce qu'il retient qu'à ces quatre scénarios. Viennent ensuite les défauts
+encore ouverts, que la même note énumère : les cotisations de 1941 à 1944, la part
+patronale nulle de quelques régimes avant 1957, et les pensions de réversion que les
+scénarios 3 et 5 cessent de servir en 2026.
+
+**D'où elle vient.** Le 31 décembre 2026, le propriétaire : « Sur les calculs en
+eux-mêmes, je ne souhaiterais aucune erreur. J'ai aujourd'hui des doutes sur ce que je
+t'avais dit au début du projet ; notamment sur le calcul du compte notionnel. » Et sur
+les scénarios : « Le premier sert à décrire le système actuel, le dernier est la
+proposition du parti et les intermédiaires sont des calculs sur des scénarios "purs"
+sans prendre en compte le côté humain des négociations. »
+
+**Les étapes :**
+
+1. le calcul refait à la main et confronté aux sources, chaque écart rangé — erreur,
+   convention, choix —, et les erreurs corrigées (faite le 31 décembre 2026) ;
+2. ce que le propriétaire retient des quatre choix, appliqué aux scénarios 2 à 5 ;
+3. les défauts encore ouverts des actions 165, 166 et 168 qui touchent au compte.

@@ -84,15 +84,24 @@ d'instruction contraire, pas ce qu'on cherche à démontrer. La règle demandée
 une proposition, et une proposition se compare à un point de référence qu'elle
 n'a pas choisi.
 
-La règle d'indexation, quelle qu'elle soit, s'applique à la revalorisation des **comptes en cours de constitution**,
-depuis 1941. Elle ne s'applique pas aux pensions déjà liquidées — non par
-choix, mais parce que le modèle n'a pas de phase postérieure à la liquidation :
-il calcule une pension à la date de départ, dans les euros de cette année-là,
-et s'arrête. Les cinq scénarios sont donc lus au même instant, ce qui les rend
-comparables ; ce que la règle ferait aux pensions servies reste hors du modèle,
-et `docs/limites.md` le dit. Un paramètre `indexer_pensions_liquidees` figurait
-en tête de la configuration et laissait croire le contraire : il n'était lu
-nulle part, et il a été retiré.
+La règle d'indexation, quelle qu'elle soit, s'applique à la revalorisation des
+**comptes en cours de constitution**, depuis 1941, puis à la **pension servie** :
+le capital ne se divise par l'espérance de vie que si la pension suit ensuite
+l'indice du compte (§5). Trois règles en découlent, et le scénario décide :
+
+- dans les scénarios **2 et 4**, le compte a toujours existé : la pension suit
+  son indice toute la retraite, la bascule comprise ;
+- dans les scénarios **3 et 5**, la réforme commence à la bascule : les pensions
+  liquidées à compter d'elle suivent l'indice du compte, celles qui l'étaient
+  déjà gardent les prix que le droit leur promet ;
+- dans la proposition (**6**), les pensions en cours à la bascule, qu'elle
+  recalcule, gardent les prix à partir d'elle, et les autres suivent l'indice du
+  compte. C'est une règle de la proposition, réglable
+  (`revalorisation_stock`) : prêtée aux scénarios 2 et 4, elle servirait à leurs
+  retraités moins que leur capital (action 199).
+
+Le montant affiché en tête de chaque scénario reste celui du départ, dans les
+euros de l'année choisie.
 
 Une convention à connaître, parce qu'elle vaut un pour cent : une cotisation
 versée l'année *t* est revalorisée de *t*+1 **jusqu'à l'année de liquidation
@@ -371,7 +380,7 @@ restatent pas.
 L'âge de référence est l'âge auquel une liquidation est réputée « à l'heure ».
 Il se lit en deux temps, séparés par l'année de bascule.
 
-**À partir de la bascule, il vaut <!--chiffre:mesure(parametre?nom=age_reference_fixe)-->65<!--/--> ans** : l'âge légal d'ouverture des droits
+**À partir de la bascule, il vaut <!--chiffre:mesure(parametre?nom=age_reference_fixe)-->64<!--/--> ans** : l'âge légal d'ouverture des droits
 que la loi du 14 avril 2023 a fixé, et que la génération <!--chiffre:minimum(data/reference/legislation/age_ouverture_requis.csv:generation?age=64.00)-->1969<!--/--> sera la première à
 atteindre — l'article 105 de la loi n° 2025-1403 du 30 décembre 2025, qui
 suspend la réforme, en a retardé la montée d'un trimestre par génération. C'est
@@ -393,7 +402,7 @@ une liquidation de 1990 se mesure donc à son époque, et non à la nôtre.
 | 1982-2010 | **<!--chiffre:cellule(data/reference/legislation/ages_reference.csv:age_taux_plein_legal?annee=1982)-->60<!--/--> ans** (ordonnance du 26 mars 1982) | **<!--chiffre:mesure(age_reference?annee=1990)-->65<!--/--> ans** — le cliquet tient |
 | 2011-2016 | montée en charge 65 → 67 | 65 → <!--chiffre:mesure(age_reference?annee=2020)-->67<!--/--> ans |
 | 2017-2025 | <!--chiffre:cellule(data/reference/legislation/ages_reference.csv:age_taux_plein_legal?annee=2017)-->67<!--/--> ans | <!--chiffre:mesure(age_reference?annee=2020)-->67<!--/--> ans |
-| 2026- | <!--chiffre:maximum(data/reference/legislation/ages_reference.csv:age_taux_plein_legal)-->67<!--/--> ans | **<!--chiffre:mesure(age_reference?annee=2026)-->65<!--/--> ans** — l'âge fixe prend le relais |
+| 2026- | <!--chiffre:maximum(data/reference/legislation/ages_reference.csv:age_taux_plein_legal)-->67<!--/--> ans | **<!--chiffre:mesure(age_reference?annee=2026)-->64<!--/--> ans** — l'âge fixe prend le relais |
 
 Conséquences directes sur la période à cliquet, conformes à la demande :
 
@@ -410,7 +419,7 @@ par défaut. L'anticipation est déjà sanctionnée deux fois, mécaniquement :
 2. la rente est servie plus longtemps, donc le diviseur est plus élevé.
 
 Ordre de grandeur du second effet seul : cinq ans d'anticipation sur
-<!--chiffre:mesure(parametre?nom=age_reference_fixe)-->65<!--/--> ans en 2026 augmentent le diviseur de <!--chiffre:mesure(anticipation?avance=5&annee=2026&quoi=esperance)-->4,6<!--/--> années d'espérance de vie, soit
+<!--chiffre:mesure(parametre?nom=age_reference_fixe)-->64<!--/--> ans en 2026 augmentent le diviseur de <!--chiffre:mesure(anticipation?avance=5&annee=2026&quoi=esperance)-->4,7<!--/--> années d'espérance de vie, soit
 une pension annuelle inférieure de <!--chiffre:mesure(anticipation?avance=5&annee=2026)-->17<!--/--> %. En ajoutant les cinq années de
 cotisations manquantes sur une carrière de <!--chiffre:illustration()-->42<!--/--> ans, la perte totale approche
 <!--chiffre:mesure(anticipation?avance=5&annee=2026&carriere=42)-->27<!--/--> %.
@@ -429,10 +438,12 @@ d'anticipation que le rapport de simulation imprime.
 
 Ce canal unique n'est pas léger pour autant. Un âge de référence plus bas
 prend un diviseur plus élevé, donc un capital d'ouverture plus gros, et le
-cadeau va tout entier aux générations de transition. Le défaut suit l'âge légal
-de départ de la proposition, <!--chiffre:mesure(parametre?nom=age_reference_fixe)-->65<!--/--> ans : moins que les <!--chiffre:maximum(data/reference/legislation/ages_reference.csv:age_reference)-->67<!--/--> ans du
-cliquet, et les deux scénarios prospectifs dépensent donc davantage qu'avec
-lui. Leurs soldes moyens sont, sous le défaut, de <!--chiffre:mesure(solde_moyen?scenario=3)-->+1,47<!--/--> et <!--chiffre:mesure(solde_moyen?scenario=5)-->−0,13<!--/--> % du
+cadeau va tout entier aux générations de transition. Le défaut est l'âge légal
+du droit en vigueur, <!--chiffre:mesure(parametre?nom=age_reference_fixe)-->64<!--/--> ans, et non les <!--chiffre:mesure(parametre?nom=age_legal_liberal)-->65<!--/--> ans de la proposition, qui ne
+règlent qu'elle : prêtés aux scénarios 3 et 5, ils les abaisseraient de trois à
+quatre pour cent. C'est moins que les <!--chiffre:maximum(data/reference/legislation/ages_reference.csv:age_reference)-->67<!--/--> ans du cliquet, et les
+deux scénarios prospectifs dépensent donc davantage qu'avec
+lui. Leurs soldes moyens sont, sous le défaut, de <!--chiffre:mesure(solde_moyen?scenario=3)-->+1,37<!--/--> et <!--chiffre:mesure(solde_moyen?scenario=5)-->−0,23<!--/--> % du
 PIB, contre <!--chiffre:mesure(solde_moyen?scenario=1)-->−1,13<!--/--> pour le système actuel.
 
 ### Variantes
@@ -1171,14 +1182,27 @@ La conversion des droits acquis inverse la formule de liquidation :
 capital d'ouverture = pension de droits figés × G(âge de conversion, année de bascule)
 ```
 
-Trois précisions importantes :
+Six précisions importantes :
 
-- les droits figés sont calculés **sans décote ni surcote d'âge** : on mesure des
-  droits déjà ouverts, pas une liquidation anticipée ;
+- les droits figés sont calculés **sans décote d'âge** : on mesure des droits
+  déjà ouverts, pas une liquidation anticipée. La surcote des trimestres cotisés
+  après l'âge légal y reste, parce qu'elle est déjà acquise : le jour de la
+  bascule, qui a passé l'âge de référence retrouve la pension que le droit lui
+  servait ;
+- ils sont figés **au contributif seul** : ni majoration pour enfants, ni AVPF,
+  ni trimestre de maladie, de service national ou de chômage. D'une période non
+  travaillée ne restent que les points qu'un tiers a payés — l'Unédic ou l'État
+  pour un chômeur —, ceux-là mêmes que le compte des scénarios 2 et 4 porte ;
+- une pension **déjà servie** quand un autre régime se liquide après la bascule
+  — celle du militaire devenu salarié — n'est pas un droit à convertir : elle
+  reste servie telle quelle, à côté de celle du compte ;
 - **l'âge de conversion est un choix, pas une donnée**, et c'est le seul endroit
   du modèle où le passage aux comptes notionnels peut, à lui seul, retirer
-  quelque chose à des droits déjà ouverts. Voir ci-dessous ;
-- pour un assuré **déjà retraité** à la bascule, ce scénario renvoie sa pension
+  quelque chose à des droits déjà ouverts. Voir ci-dessous. Qui a déjà passé cet
+  âge à la bascule convertit à l'âge qu'il a ce jour-là ;
+- la liquidation fictive garde la naissance de l'assuré, au mois, et ses dates
+  d'entrée : la durée requise et le régime sont les siens ;
+- pour un assuré **déjà retraité** avant l'année de la bascule, ce scénario renvoie sa pension
   actuelle inchangée. Ses droits sont intégralement acquis ; tout autre résultat
   serait dépourvu de sens.
 
@@ -1194,12 +1218,12 @@ diviseurs diffèrent, la conversion n'est pas neutre.
 | `liquidation` | l'âge de départ effectif | aucun : la conversion est neutre |
 
 Pour un salarié né en 1975, entré à <!--chiffre:illustration()-->21<!--/--> ans et partant à <!--chiffre:illustration()-->62<!--/--> ans, l'âge de
-référence est de <!--chiffre:mesure(parametre?nom=age_reference_fixe)-->65<!--/--> ans : les droits acquis sont convertis au diviseur
-`G(64, 2026)`, <!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&quoi=diviseur_conversion)-->23,56<!--/--> années, puis servis à `G(62, 2037)`,
-<!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&quoi=diviseur_service)-->27,46<!--/--> années. L'écart entre les deux, environ <!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&quoi=ecart_diviseurs)-->17<!--/--> %, est retiré de
+référence est de <!--chiffre:mesure(parametre?nom=age_reference_fixe)-->64<!--/--> ans : les droits acquis sont convertis au diviseur
+`G(64, 2026)`, <!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&quoi=diviseur_conversion)-->24,48<!--/--> années, puis servis à `G(62, 2037)`,
+<!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&quoi=diviseur_service)-->27,46<!--/--> années. L'écart entre les deux, environ <!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&quoi=ecart_diviseurs)-->12<!--/--> %, est retiré de
 droits que le système actuel aurait servis sans décote — l'anticipation est
 payée une seconde fois, sur le passé. La pension du scénario 3 passe de
-<!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&quoi=pension)-->25 373<!--/--> € à <!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&conversion=liquidation&quoi=pension)-->28 060<!--/--> € par an lorsqu'on retient l'autre convention. Un
+<!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&quoi=pension)-->26 259<!--/--> € à <!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&conversion=liquidation&quoi=pension)-->28 060<!--/--> € par an lorsqu'on retient l'autre convention. Un
 départ à l'âge de référence lui-même ne sépare pas les deux : le diviseur est
 alors le même.
 
@@ -1207,7 +1231,7 @@ alors le même.
 raison de fond. Sur une carrière témoin — né en 1975, homme, salarié du privé
 non cadre entré à <!--chiffre:illustration()-->21<!--/--> ans, au salaire moyen et à profil plat, soit trente années
 cotisées avant la bascule et un droit figé de <!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=64&quoi=figee)-->19 477<!--/--> € par an —, le pot vaut
-sous `reference` **<!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=64&quoi=pot)-->458 943<!--/--> € quel que soit l'âge de départ**. Sous
+sous `reference` **<!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=64&quoi=pot)-->476 834<!--/--> € quel que soit l'âge de départ**. Sous
 `liquidation`, le même passé vaudrait **<!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=60&conversion=liquidation&quoi=pot)-->550 433<!--/--> € pour un départ à <!--chiffre:illustration()-->60<!--/--> ans et
 <!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=67&conversion=liquidation&quoi=pot)-->423 771<!--/--> € pour un départ à <!--chiffre:illustration()-->67<!--/--> ans** : <!--chiffre:mesure(droits_acquis_variation?generation=1975&debut=21&conversion=liquidation&quoi=pot&de=67&a=60)-->30<!--/--> % d'écart pour un passé identique,
 parce que le diviseur qui constitue le pot rétrécit avec l'âge. Un test tient
@@ -1220,7 +1244,7 @@ représente, l'autre la RENTE ANNUELLE qu'il promettait —, et la mesure a
 tranché entre elles : sous `liquidation`, le pot rétrécit avec l'âge à peu près
 au rythme où les cotisations nouvelles le remplissent, si bien que sept années
 de travail supplémentaires ne feraient monter le capital total que de <!--chiffre:mesure(droits_acquis_variation?generation=1975&debut=21&conversion=liquidation&quoi=capital&de=60&a=67)-->0,9<!--/--> %
-contre <!--chiffre:mesure(droits_acquis_variation?generation=1975&debut=21&quoi=capital&de=60&a=67)-->28<!--/--> % aujourd'hui. Un compte notionnel promet qu'on retrouve ce qu'on
+contre <!--chiffre:mesure(droits_acquis_variation?generation=1975&debut=21&quoi=capital&de=60&a=67)-->27<!--/--> % aujourd'hui. Un compte notionnel promet qu'on retrouve ce qu'on
 verse ; c'est cette promesse-là que le défaut tient. Le détail de la mesure est
 sous « Ce qui est délibérément en bas » de `feuille_de_route.md`, à l'action 24,
 abandonnée pour ce motif.
@@ -2206,7 +2230,7 @@ quater le dit.
 un système notionnel réel relèverait ses pensions jusqu'à l'équilibre, ou les
 abaisserait, par un facteur commun à toutes les pensions de l'année. Un
 coefficient supérieur à un n'est donc pas une économie mais une MARGE, et lire
-les <!--chiffre:mesure(coefficient?scenario=3&annee=2070)-->1,65<!--/--> du scénario 3 en 2070 comme une économie de <!--chiffre:mesure(coefficient?scenario=3&annee=2070&quoi=economie)-->39<!--/--> % est un contresens : à
+les <!--chiffre:mesure(coefficient?scenario=3&annee=2070)-->1,63<!--/--> du scénario 3 en 2070 comme une économie de <!--chiffre:mesure(coefficient?scenario=3&annee=2070&quoi=economie)-->39<!--/--> % est un contresens : à
 prélèvement inchangé, ce système servirait autant que le nôtre, autrement
 réparti entre les carrières. Le facteur étant commun, l'appliquer déplacerait
 les niveaux sans toucher aux écarts, qui sont l'objet du modèle.

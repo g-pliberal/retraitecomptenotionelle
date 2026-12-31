@@ -251,8 +251,8 @@ def test_les_ages_d_un_cas_type_ne_tiennent_qu_a_sa_mortalite(portage, simulateu
     salaire moyen et parti cinq ans avant lui, jusqu'à son recalage sur les
     actifs de la CNRACL (action 159, étape 5), qui le range au onzième. Le
     salarié au SMIC, d'un vingtile qui vit moins longtemps, retrouve plus tard
-    la référence : de 1961 à 2000, son diviseur à 65 ans gagne 3,58 ans,
-    contre 3,38, et il baisse moins vite avec l'âge, de 0,83 an par an, contre
+    la référence : de 1962 à 2000, son diviseur à 64 ans gagne 3,56 ans,
+    contre 3,34, et il baisse moins vite avec l'âge, de 0,84 an par an, contre
     0,88. Le portage seul les calcule (scripts/cycle_de_vie.mjs) ; le
     diviseur et la part de vie de sa population sont ceux que le portage
     calcule pour elle, lus par le pont du site."""

@@ -46,17 +46,20 @@ def _rendu(appels: dict[str, tuple], parametres=None) -> dict:
 
 
 def test_le_pont_rend_l_age_de_reference_d_une_annee():
-    """L'âge de référence du compte est, par défaut, un âge fixe : celui des
-    paramètres, quelle que soit l'année de la liquidation."""
+    """L'âge de référence du compte : le taux plein à 65 ans d'avant 1982, que
+    l'abaissement ne fait pas redescendre, puis à compter de la bascule l'âge
+    légal du droit en vigueur, 64 ans (L. 161-17-2 du code de la sécurité
+    sociale, assurés nés à compter de 1969)."""
     lus = _rendu({str(annee): ("age_reference.age", pont.SIMULATEUR, annee)
                   for annee in (1950, 1990, 2026)})
-    assert set(lus.values()) == {Parametres().age_reference_fixe}
+    assert lus == {"1950": 65, "1990": 65, "2026": 64}
 
 
 def test_le_pont_rend_ce_que_coute_un_depart_anticipe():
     """La méthodologie chiffre un départ cinq ans avant l'âge de référence, en
-    2026 : 4,6 années d'espérance de vie de plus au diviseur, et une pension
-    de 17,0 % plus basse à capital donné."""
+    2026 : 4,7 années d'espérance de vie de plus au diviseur, et une pension
+    de 16,6 % plus basse à capital donné (refait hors du moteur sur les
+    quotients de l'INSEE : 28,32 années à 59 ans, 23,63 à 64)."""
     reference = Parametres().age_reference_fixe
     lus = _rendu({
         "avant": ("conversion.coefficient.esperance_residuelle", pont.SIMULATEUR,
@@ -66,8 +69,8 @@ def test_le_pont_rend_ce_que_coute_un_depart_anticipe():
         "garde": ("conversion.effet_anticipation", pont.SIMULATEUR, reference - 5, reference,
                   2026),
     })
-    assert round(lus["avant"] - lus["reference"], 1) == 4.6
-    assert round((1 - lus["garde"]) * 100, 1) == 17.0
+    assert round(lus["avant"] - lus["reference"], 1) == 4.7
+    assert round((1 - lus["garde"]) * 100, 1) == 16.6
 
 
 def test_le_pont_rend_le_cumul_d_une_regle_d_indexation():

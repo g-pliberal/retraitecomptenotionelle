@@ -6,21 +6,21 @@
  *
  * - `droit_commun` : dans les scénarios rétroactifs, une pension liquidée
  *   avant la bascule, à l'âge légal de la génération ou après, mais avant
- *   l'âge de référence, se divise au diviseur de l'âge de référence ;
+ *   l'âge légal de la proposition, se divise au diviseur de celui-ci ;
  * - `tout_droit` : de même, l'âge légal étant celui que le droit de l'assuré
  *   lui ouvrait, régime spécial et carrière longue compris
  *   (`ageOuvertureDroit`) ;
  * - `acquis` : dans les scénarios prospectifs, les droits acquis à la bascule
  *   se convertissent à l'âge légal de la génération quand il est plus bas que
- *   l'âge de référence.
+ *   l'âge de référence, soixante-quatre ans.
  *
  * Les âges viennent des textes : soixante ans pour la génération 1950,
- * soixante-deux pour 1960, soixante-quatre pour 1970
+ * soixante-deux pour 1960, soixante-deux et neuf mois pour janvier 1965
  * (`age_ouverture_requis.csv`, D. 161-2-1-9) ; cinquante ans pour un agent de
- * conduite de la SNCF parti avant 2017 ; soixante-cinq, l'âge de référence de
- * la proposition (`age_reference_fixe`). La pension attendue est le capital du
- * compte, que la règle ne touche pas, divisé au diviseur de l'âge de
- * référence, que le convertisseur donne.
+ * conduite de la SNCF parti avant 2017 ; soixante-cinq, l'âge légal de la
+ * proposition (`age_legal_liberal`), dont la règle est la parade. La pension
+ * attendue est le capital du compte, que la règle ne touche pas, divisé au
+ * diviseur de cet âge, que le convertisseur donne.
  *
  *     node --test tests/js/stock-age-legal.test.js
  */
@@ -39,8 +39,10 @@ const paquet = JSON.parse(readFileSync(join(RACINE, "moteur/donnees.json"), "utf
 
 const RETROACTIFS = ["notionnel_retroactif", "notionnel_retroactif_employeur", "notionnel_liberal"];
 const PROSPECTIFS = ["notionnel_prospectif", "notionnel_prospectif_employeur"];
-//: L'âge de référence de la proposition, depuis le 22 septembre 2026.
+//: L'âge légal de la proposition, où la parade convertit le stock.
 const AGE_DE_REFERENCE = 65;
+//: L'âge de référence des scénarios prospectifs : l'âge légal du droit.
+const AGE_DU_DROIT = 64;
 
 const simulateurs = new Map();
 
@@ -71,7 +73,8 @@ function diviseurDeReference(simulateur, liquidee) {
 
 test("le défaut ne convertit rien : la règle du stock est facultative", () => {
   assert.equal(PARAMETRES_DEFAUT.stock_age_legal, null);
-  assert.equal(PARAMETRES_DEFAUT.age_reference_fixe, AGE_DE_REFERENCE);
+  assert.equal(PARAMETRES_DEFAUT.age_legal_liberal, AGE_DE_REFERENCE);
+  assert.equal(PARAMETRES_DEFAUT.age_reference_fixe, AGE_DU_DROIT);
 });
 
 test("droit_commun : parti à l'âge légal de sa génération avant la bascule, le retraité est divisé au diviseur de l'âge de référence", () => {
@@ -147,9 +150,10 @@ test("après la bascule, ou à l'âge de référence et au-delà, la règle du s
 });
 
 test("acquis : les droits acquis d'un actif se convertissent à l'âge légal de sa génération, plus bas que l'âge de référence", () => {
-  // Né en 1970, parti à soixante-quatre ans en 2034 : l'âge légal de sa génération.
+  // Né en janvier 1965, parti à soixante-quatre ans en 2029 : l'âge légal de
+  // sa génération est soixante-deux ans et neuf mois.
   const options = {
-    annee_naissance: 1970, affiliation: "salarie_prive_non_cadre", age_debut: 22, age_liquidation: 64,
+    annee_naissance: 1965, affiliation: "salarie_prive_non_cadre", age_debut: 22, age_liquidation: 64,
   };
   const droit = simuler(null, options);
   const simulateur = sous("acquis");
@@ -159,10 +163,10 @@ test("acquis : les droits acquis d'un actif se convertissent à l'âge légal de
   for (const scenario of PROSPECTIFS) {
     const avant = droit[scenario].droits_acquis;
     const apres = lu[scenario].droits_acquis;
-    assert.equal(avant.age_conversion, AGE_DE_REFERENCE, scenario);
-    assert.equal(apres.age_conversion, 64, scenario);
+    assert.equal(avant.age_conversion, AGE_DU_DROIT, scenario);
+    assert.equal(apres.age_conversion, 62.75, scenario);
     assert.equal(apres.pension_figee, avant.pension_figee, scenario);
-    const conversion = simulateur.convertisseur.coefficient(64, bascule, null, 1,
+    const conversion = simulateur.convertisseur.coefficient(62.75, bascule, null, 1,
       simulateur.convertisseur.populationPourPension(apres.pension_figee, bascule, liquidee));
     assert.equal(apres.diviseur, conversion.diviseur, scenario);
     assert.equal(apres.capital_a_la_bascule, apres.pension_figee * conversion.diviseur, scenario);

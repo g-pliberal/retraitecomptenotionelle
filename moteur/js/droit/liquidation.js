@@ -145,7 +145,9 @@ export class Etat {
 /**
  * Le contexte d'une liquidation : l'univers, la date d'observation,
  * l'hypothèse, et ce qu'une couche d'un seul calcul neutralise — la liste
- * `neutralisations` du vocabulaire, que le paquet porte.
+ * `neutralisations` du vocabulaire, que le paquet porte. `periodes_assimilees`
+ * n'y fait rien : elles se retirent avant, de la carrière que la liquidation lit
+ * (`carriereFigee`, `scenario-notionnel.js`).
  */
 export class Contexte {
   constructor(univers, neutralisations = [], observation = null, hypothese = null) {

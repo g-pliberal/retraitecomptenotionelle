@@ -6,8 +6,10 @@
  * Aucune valeur attendue ne vient du moteur : le cliquet qui ne redescend
  * jamais est un sens de variation ; 65 ans en 1990, 60 ans sans cliquet, 67
  * ans l'année d'avant la bascule sont l'âge du taux plein que le droit fixait,
- * avant et après 1982, et après 2010 ; 65 ans après la bascule est l'âge légal
- * de départ de la proposition.
+ * avant et après 1982, et après 2010 ; 64 ans après la bascule est l'âge légal
+ * du droit en vigueur (L. 161-17-2 du code de la sécurité sociale, assurés nés
+ * à compter de 1969), et 65 ans celui de la proposition, qui ne vaut que pour
+ * elle.
  *
  *     node --test tests/js/age-reference.test.js
  */
@@ -46,18 +48,18 @@ test("le cliquet ne redescend jamais", () => {
   }
 });
 
-test("le défaut tient le cliquet, puis fixe l'âge légal de la proposition", () => {
-  // Deux paramètres, `age_reference_fixe` et `age_legal_liberal`, aux défauts
-  // égaux : régler l'un ne règle pas l'autre. La bascule est du second côté.
+test("le défaut tient le cliquet, puis fixe l'âge légal du droit en vigueur", () => {
+  // Deux paramètres : `age_reference_fixe`, des scénarios purs, et
+  // `age_legal_liberal`, de la proposition. La bascule est du second côté.
   const parametres = PARAMETRES_DEFAUT;
   assert.equal(parametres.mode_age_reference, ModeAgeReference.FIXE_APRES_BASCULE);
-  assert.equal(parametres.age_reference_fixe, 65);
+  assert.equal(parametres.age_reference_fixe, 64);
   assert.equal(parametres.age_legal_liberal, 65);
   const regle = reference();
   assert.equal(regle.age(1990), 65);
   assert.equal(regle.age(parametres.annee_bascule - 1), 67);
-  assert.equal(regle.age(parametres.annee_bascule), 65);
-  assert.equal(regle.age(2070), 65);
+  assert.equal(regle.age(parametres.annee_bascule), 64);
+  assert.equal(regle.age(2070), 64);
 });
 
 test("l'abaissement de 1982 ne baisse pas la référence", () => {

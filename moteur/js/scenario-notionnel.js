@@ -11,7 +11,9 @@
  * selon les règles actuelles, convertis en capital notionnel d'ouverture, puis
  * le compte fonctionne en notionnel au-delà. C'est la variante qui respecte les
  * droits acquis — celle qu'une réforme réelle retiendrait. La conversion inverse
- * la formule de liquidation : K_ouverture = P_acquise × G(a_c, B).
+ * la formule de liquidation : K_ouverture = P_acquise × G(a_c, B). Une pension
+ * qu'un départ d'avant la bascule a ouverte — celle du militaire devenu
+ * salarié — n'est plus un droit à convertir : elle reste servie telle quelle.
  *
  * Le choix de l'âge a_c est le seul endroit du modèle où le passage aux comptes
  * notionnels peut, à lui seul, retirer quelque chose à des droits déjà ouverts.
@@ -25,18 +27,32 @@
  * ``garantie_vieillesse``, étape par étape.
  */
 
-import { Carriere } from "./carriere.js";
+import { DateMois } from "./calendrier.js";
+import { AnneeCarriere, Carriere } from "./carriere.js";
 import {
   AgeConversionDroitsAcquis, SituationFoyer, StockAgeLegal, TableConversion,
 } from "./config.js";
 import {
   SANS_DATE_D_EFFET, dateDEffet, minorationServie, passageDeMinoration,
 } from "./droit/commun.js";
+import { departs } from "./droit/departs.js";
 import { pensionsEtrangeresServies } from "./droit/etranger.js";
 import { conditionDeResidence } from "./droit/foyer.js";
+import { regleDesAnneesSansVol, versementsSansVol } from "./droit/navigants.js";
 import { ageOuvertureDroit } from "./droit/ouvrir.js";
 import { complementGarantie } from "./garantie.js";
 import { MinimumVieillesse } from "./regimes.js";
+
+/**
+ * L'âge d'avant lequel aucun trimestre cotisé ne majore une pension : la surcote
+ * court de l'âge légal, soixante ans avant la réforme de 2010, davantage depuis.
+ * Aucun montant n'en dépend : il épargne en deçà une seconde liquidation, qui
+ * ne trouverait rien de plus.
+ */
+const AGE_DES_SURCOTES = 60;
+
+/** Ce que la bascule trouve de chaque carrière, par moteur du scénario 1 (`_aLaBascule`). */
+const A_LA_BASCULE = new WeakMap();
 
 /** Produit les deux variantes de comptes notionnels. */
 export class ScenarioNotionnel {
@@ -85,10 +101,11 @@ export class ScenarioNotionnel {
 
   /**
    * L'âge auquel le compte rétroactif prend son diviseur : celui du départ.
-   * Sous `stock_age_legal` `DROIT_COMMUN` ou `TOUT_DROIT`, l'âge de référence,
-   * pour une pension liquidée avant la bascule, à l'âge légal ou après mais
-   * avant lui : le stock à l'âge légal, que `scripts/stock_age_legal.py`
-   * chiffre (action 161). Qui est parti avant l'âge légal garde son diviseur ;
+   * Sous `stock_age_legal` `DROIT_COMMUN` ou `TOUT_DROIT`, l'âge légal de la
+   * proposition (`age_legal_liberal`), dont cette règle est la parade, pour une
+   * pension liquidée avant la bascule, à l'âge légal ou après mais avant lui :
+   * le stock à l'âge légal, que `scripts/stock_age_legal.py` chiffre
+   * (action 161). Qui est parti avant l'âge légal garde son diviseur ;
    * après la bascule, la règle est connue avant le choix, et le diviseur de
    * l'âge effectif reste la règle. Voir le Python.
    */
@@ -98,7 +115,7 @@ export class ScenarioNotionnel {
     if (regle !== StockAgeLegal.DROIT_COMMUN && regle !== StockAgeLegal.TOUT_DROIT) {
       return age;
     }
-    const reference = this.parametres.age_reference_fixe;
+    const reference = this.parametres.age_legal_liberal;
     if (carriere.anneeLiquidation >= this.parametres.annee_bascule || age >= reference) {
       return age;
     }
@@ -324,9 +341,12 @@ export class ScenarioNotionnel {
   /**
    * Droits figés à la bascule, comptes notionnels au-delà.
    *
-   * Pour un assuré dont la retraite est déjà liquidée à la bascule, ce scénario
+   * Pour un assuré dont la retraite est liquidée AVANT la bascule, ce scénario
    * ne peut rien changer : ses droits sont intégralement acquis. On renvoie
    * alors sa pension actuelle, de sorte que le tableau comparatif reste lisible.
+   * Une pension prise l'année de la bascule relève de la réforme, comme dans la
+   * proposition ; et celle qu'un régime sert déjà quand un autre se liquide
+   * après s'ajoute, inchangée, à celle du compte (`_dejaServie`).
    *
    * `neutralisations` est ce que la couche d'un seul calcul de l'univers retire
    * à la liquidation fictive des droits acquis
@@ -342,11 +362,12 @@ export class ScenarioNotionnel {
     const ageLiquidation = carriere.age_liquidation || 0.0;
     const bascule = this.parametres.annee_bascule;
 
-    if (anneeLiquidation <= bascule) {
+    if (anneeLiquidation < bascule) {
       return this._dejaLiquide(carriere);
     }
 
-    const droitsAcquis = this._droitsAcquis(carriere, bascule, neutralisations);
+    const { servie, figee, pension } = this._aLaBascule(carriere, bascule, neutralisations);
+    const droitsAcquis = this._droitsAcquis(carriere, bascule, figee, pension);
     const capitalAcquis = droitsAcquis === null ? 0.0 : droitsAcquis.capital;
 
     const compte = this.constructeur.construire(
@@ -359,7 +380,8 @@ export class ScenarioNotionnel {
     );
 
     return resultat({
-      pension_annuelle: capitalTotal / conversion.diviseur,
+      pension_annuelle: capitalTotal / conversion.diviseur + servie.montant,
+      pension_deja_servie: servie.montant,
       capital_notionnel: capitalTotal,
       capital_droits_acquis: capitalAcquis,
       compte,
@@ -370,6 +392,44 @@ export class ScenarioNotionnel {
       libelle,
       droits_acquis: droitsAcquis,
     });
+  }
+
+  /** Ce régime est-il du compartiment de capitalisation, que les totaux ne comptent pas ? */
+  _isole(code) {
+    return this.parametres.isoler_capitalisation
+      && this.scenarioActuel.catalogue.obtenir(code).hors_repartition;
+  }
+
+  /**
+   * Ce qu'un départ d'avant la bascule sert déjà quand le dernier vient après
+   * elle : les régimes que ce départ a liquidés, et leur pension telle que le
+   * scénario 1 la sert au dernier départ, majoration pour enfants comprise,
+   * hors du compartiment de capitalisation. La couche posée sur la transition
+   * ne vaut que pour ce qui prend effet à compter d'elle : cette pension-là est
+   * du droit réel, elle ne se fige ni ne se convertit.
+   */
+  _dejaServie(carriere, bascule) {
+    const ouverture = new DateMois(bascule, 1);
+    const regimes = new Set();
+    if (!departs(this.scenarioActuel, carriere).some(({ date }) => date.rang < ouverture.rang)) {
+      return { regimes, montant: 0.0 };
+    }
+    const actuel = this.scenarioActuel.calculer(carriere);
+    let montant = 0.0;
+    for (const pension of actuel.pensions_par_regime) {
+      if (pension.date_effet !== undefined && pension.date_effet < `${bascule}-01-01`
+          && !this._isole(pension.regime)) {
+        regimes.add(pension.regime);
+        montant += pension.montant;
+      }
+    }
+    for (const avantage of actuel.avantages_appliques) {
+      if (avantage.code !== "majoration_enfants") continue;
+      for (const [code, part] of avantage.par_regime ?? []) {
+        if (regimes.has(code)) montant += part;
+      }
+    }
+    return { regimes, montant };
   }
 
   /** Cas d'un assuré déjà retraité à la bascule : rien ne change. */
@@ -401,61 +461,165 @@ export class ScenarioNotionnel {
   }
 
   /**
+   * La même ligne de carrière, sans ce que personne n'a cotisé : « ce qui n'a
+   * pas été cotisé n'existe pas ». Une interruption ne valide plus de
+   * trimestre, ne compte plus dans les services, ne porte plus le salaire de
+   * l'AVPF. Restent ce qu'un tiers a VERSÉ, et que le compte des scénarios 2
+   * et 4 porte aussi : les points que l'Unédic ou l'État paie à la
+   * complémentaire d'un chômeur, et l'année sans vol que l'employeur d'un
+   * navigant cotise.
+   */
+  _auSeulCotise(carriere, ligne) {
+    if (ligne.cotise || ligne.type_periode === "emploi") return ligne;
+    const { constructeur } = this;
+    if (versementsSansVol(constructeur, carriere, ligne,
+      regleDesAnneesSansVol(constructeur)) !== null) {
+      return ligne;
+    }
+    const { affiliations, catalogue } = constructeur;
+    const financees = new Set(ligne.familles_financees);
+    const payee = affiliations.regimes(ligne.affiliation, ligne.annee,
+      affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee))
+      .some((code) => catalogue.contient(code) && financees.has(catalogue.obtenir(code).famille));
+    return new AnneeCarriere({
+      ...ligne,
+      type_periode: payee ? ligne.type_periode : "sans_activite",
+      trimestres_valides: 0,
+      revenu_avpf: 0.0,
+      reputes_cotises_nature: "",
+      services_fonction_publique: false,
+      services_plafond_trimestres_par_enfant: 0,
+      familles_cotisantes: payee ? ligne.familles_financees : [],
+      familles_financees: payee ? ligne.familles_financees : [],
+      revenu_reference: payee ? ligne.revenu_reference : 0.0,
+    });
+  }
+
+  /**
+   * La carrière que la liquidation fictive valorise : celle de l'assuré, arrêtée
+   * à la veille de la bascule et liquidée ce 1er janvier — c'est en euros de
+   * cette année-là que les droits se valorisent. Elle garde sa naissance, au
+   * mois, dont la durée requise dépend, et ses dates d'entrée, dont dépend le
+   * régime d'un recruté d'après sa fermeture. `null` si rien n'a été acquis avant.
+   */
+  carriereFigee(carriere, bascule, neutralisations) {
+    const avant = carriere.lignes.filter((ligne) => ligne.annee < bascule);
+    if (avant.length === 0) {
+      return null;
+    }
+    return new Carriere({
+      annee_naissance: carriere.annee_naissance,
+      mois_naissance: carriere.mois_naissance,
+      jour_naissance: carriere.jourDeNaissance,
+      sexe: carriere.sexe,
+      lignes: neutralisations.has("periodes_assimilees")
+        ? avant.map((ligne) => this._auSeulCotise(carriere, ligne)) : avant,
+      age_liquidation: carriere.ageAu(new DateMois(bascule, 1)),
+      dates_entree: { ...carriere.dates_entree },
+      nombre_enfants: 0, // avantages familiaux neutralisés
+      identifiant: `${carriere.identifiant} (droits figés ${bascule})`,
+    });
+  }
+
+  /**
+   * La pension que `carriere` a acquise à la bascule, lue sur `carriereTronquee`
+   * (`carriereFigee`) et sans les régimes déjà servis. Une liquidation FICTIVE
+   * (docs/architecture.md, § 7.3) : calculée sans être servie, avec ce que la
+   * couche d'un seul calcul neutralise.
+   *
+   * Sans la décote, mais avec la surcote : « la durée d'assurance ayant donné
+   * lieu à cotisations à la charge de l'assuré » après l'âge légal est payée,
+   * et acquise (L. 351-1-2 du code de la sécurité sociale). Chaque régime garde
+   * donc la plus élevée des deux pensions, celle que le droit lui servirait ce
+   * jour-là et celle du taux plein.
+   *
+   * Ce qu'une caisse retient de ses pensions suit leur échéance, et le capital
+   * vaut toutes celles à venir : il porte le dernier taux déjà fixé, non celui,
+   * provisoire, de la bascule ou de l'année du départ.
+   */
+  _pensionFigee(carriere, carriereTronquee, neutralisations, dejaServis) {
+    const moteur = this.scenarioActuel;
+    const liquider = (sansPenalite) => moteur.calculer(
+      carriereTronquee,
+      sansPenalite,
+      !neutralisations.has("avantages_non_contributifs"),
+      !neutralisations.has("avpf"),
+      !neutralisations.has("successions"),
+      !neutralisations.has("points_gratuits"),
+      "fictive");
+    const sansPenalite = neutralisations.has("decote_surcote");
+    const droits = liquider(sansPenalite);
+    const duDroit = sansPenalite && carriereTronquee.age_liquidation >= AGE_DES_SURCOTES
+      ? new Map(liquider(false).pensions_par_regime.map(({ regime, montant }) => [regime, montant]))
+      : new Map();
+    const fictif = dateDEffet(carriereTronquee);
+    const effet = dateDEffet(carriere);
+    let pension = droits.pension_annuelle;
+    for (const { regime, montant } of droits.pensions_par_regime) {
+      if (dejaServis.has(regime)) {
+        pension -= montant;
+      } else if (!this._isole(regime)) {
+        pension += Math.max(montant, duDroit.get(regime) ?? 0.0) * passageDeMinoration(
+          minorationServie(moteur, regime, fictif, fictif),
+          minorationServie(moteur, regime, SANS_DATE_D_EFFET, effet)) - montant;
+      }
+    }
+    return pension;
+  }
+
+  /**
+   * Ce que la bascule trouve d'une carrière : ce qu'un départ d'avant elle sert
+   * déjà (`_dejaServie`), la carrière arrêtée ce jour-là (`carriereFigee`) et la
+   * pension qu'elle a acquise (`_pensionFigee`).
+   *
+   * Un seul calcul par carrière : les scénarios 3 et 5 ne diffèrent que par ce
+   * qui alimente le compte ENSUITE, et chaque liquidation d'essai compte au
+   * budget (docs/architecture.md, § 7.8).
+   */
+  _aLaBascule(carriere, bascule, neutralisations) {
+    if (!A_LA_BASCULE.has(this.scenarioActuel)) {
+      A_LA_BASCULE.set(this.scenarioActuel, new WeakMap());
+    }
+    const connues = A_LA_BASCULE.get(this.scenarioActuel);
+    const cle = [bascule, ...[...neutralisations].sort()].join();
+    if (connues.get(carriere)?.cle !== cle) {
+      const servie = this._dejaServie(carriere, bascule);
+      const figee = this.carriereFigee(carriere, bascule, neutralisations);
+      const pension = figee === null ? 0.0
+        : this._pensionFigee(carriere, figee, neutralisations, servie.regimes);
+      connues.set(carriere, { cle, servie, figee, pension });
+    }
+    return connues.get(carriere);
+  }
+
+  /**
    * Convertit les droits figés à la bascule en capital notionnel.
    *
    * Les droits sont ceux qu'aurait produits la carrière si elle s'était
-   * arrêtée à la bascule, calculés selon les règles actuelles mais DÉBARRASSÉS
-   * de ce que `neutralisations` retire — les avantages non contributifs, les
-   * points gratuits, la décote et la surcote, que la couche « au contributif
-   * seul » neutralise. La valorisation se fait à l'année de bascule : on mesure
-   * des droits déjà ouverts, pas une liquidation anticipée.
+   * arrêtée à la bascule (`carriereFigee`), calculés selon les règles actuelles
+   * mais DÉBARRASSÉS de ce que `neutralisations` retire — les avantages non
+   * contributifs, l'AVPF, les périodes assimilées, les points gratuits, la
+   * décote, que la couche « au contributif seul » neutralise —, et de ce que
+   * les régimes liquidés avant la bascule servent déjà (`_aLaBascule`). La
+   * valorisation se fait à l'année de bascule : on mesure des droits déjà
+   * ouverts, pas une liquidation anticipée. La surcote, elle, est un droit déjà
+   * ouvert, qu'ont payé les trimestres cotisés après l'âge légal : elle reste
+   * (`_pensionFigee`).
    *
    * Reste l'âge auquel prendre le diviseur, et c'est le paramètre
    * ``age_conversion_droits_acquis`` qui tranche : l'âge de référence fait
    * payer l'anticipation une seconde fois, sur des droits pourtant déjà
    * ouverts ; l'âge effectif de liquidation rend la conversion neutre. Dans les
    * deux cas, l'écart de longévité entre la bascule et la liquidation subsiste.
+   * Qui a passé l'âge de référence à la bascule convertit à l'âge qu'il a ce
+   * jour-là : personne ne lui a servi les années d'avant.
    *
    * Renvoie les étapes de la cascade, ou ``null`` si rien n'a été acquis.
    */
-  _droitsAcquis(carriere, bascule, neutralisations) {
-    const lignesAvant = carriere.lignes.filter((ligne) => ligne.annee < bascule);
-    if (lignesAvant.length === 0) {
+  _droitsAcquis(carriere, bascule, carriereTronquee, pensionFigee) {
+    if (carriereTronquee === null) {
       return null;
     }
-
-    const carriereTronquee = new Carriere({
-      annee_naissance: carriere.annee_naissance,
-      sexe: carriere.sexe,
-      lignes: lignesAvant,
-      // L'année de liquidation de cette carrière fictive doit être l'année de
-      // bascule : c'est en euros de cette année-là que les droits sont valorisés.
-      // Née un 1er janvier, elle liquide au 1er janvier de cette année.
-      age_liquidation: bascule - carriere.annee_naissance,
-      jour_naissance: 1,
-      nombre_enfants: 0, // avantages familiaux neutralisés
-      identifiant: `${carriere.identifiant} (droits figés ${bascule})`,
-    });
-    // Une liquidation FICTIVE (docs/architecture.md, § 7.3) : calculée sans
-    // être servie, avec ce que la couche d'un seul calcul neutralise.
-    const droits = this.scenarioActuel.calculer(
-      carriereTronquee,
-      neutralisations.has("decote_surcote"),
-      !neutralisations.has("avantages_non_contributifs"),
-      !neutralisations.has("avpf"),
-      !neutralisations.has("successions"),
-      !neutralisations.has("points_gratuits"),
-      "fictive");
-    // Ce qu'une caisse retient de ses pensions suit leur échéance, et le capital vaut toutes
-    // celles à venir : il porte le dernier taux déjà fixé, non celui, provisoire, de la bascule
-    // ou de l'année du départ.
-    const moteur = this.scenarioActuel;
-    const fictif = dateDEffet(carriereTronquee);
-    const effet = dateDEffet(carriere);
-    const pensionFigee = droits.pensions_par_regime.reduce((somme, { regime, montant }) => somme
-      + montant * (passageDeMinoration(minorationServie(moteur, regime, fictif, fictif),
-        minorationServie(moteur, regime, SANS_DATE_D_EFFET, effet)) - 1.0),
-    droits.pension_annuelle);
 
     let ageConversion = this.parametres.age_conversion_droits_acquis
         === AgeConversionDroitsAcquis.REFERENCE
@@ -469,6 +633,7 @@ export class ScenarioNotionnel {
         ageConversion = legal;
       }
     }
+    ageConversion = Math.max(ageConversion, carriereTronquee.age_liquidation);
     const conversion = this.convertisseur.coefficient(
       ageConversion, bascule, this._sexe(carriere), 1,
       this.convertisseur.populationPourPension(pensionFigee, bascule, carriere),
@@ -497,6 +662,9 @@ function resultat(champs) {
     // ailleurs il vaut null, comme du côté Python. La garantie vieillesse et le
     // pilier capitalisé, de même, n'existent que dans le scénario 6.
     droits_acquis: null,
+    //: Ce qu'un départ d'avant la bascule sert déjà dans un scénario
+    //: prospectif, compris dans `pension_annuelle` : elle s'ajoute au compte.
+    pension_deja_servie: 0.0,
     garantie_vieillesse: null,
     //: `pension_annuelle` ne comprend PAS la rente du pilier capitalisé : elle
     //: n'est pas une pension de répartition, elle ne se revalorise pas comme

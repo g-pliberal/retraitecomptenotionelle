@@ -914,6 +914,6 @@ départs antérieurs à la bascule, que le scénario 6 recalcule rétroactivemen
 
 Les scénarios 2 à 5 gardent les âges du droit en vigueur : ils mesurent ce que
 change le compte, à carrière égale, et un âge différent y mêlerait deux effets.
-L'âge de référence des scénarios prospectifs suit l'âge légal
-(`age_reference_fixe`, <!--chiffre:mesure(parametre?nom=age_reference_fixe)-->65<!--/--> ans) ; il
+L'âge de référence des scénarios prospectifs est l'âge légal du droit en vigueur
+(`age_reference_fixe`, <!--chiffre:mesure(parametre?nom=age_reference_fixe)-->64<!--/--> ans) ; il
 ne pèse que sur la conversion des droits acquis.

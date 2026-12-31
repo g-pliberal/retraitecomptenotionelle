@@ -46,10 +46,13 @@ SCENARIOS = ("notionnel_retroactif", "notionnel_retroactif_employeur", "notionne
 #: Des cases de la grille où passe ce que le pont fait traverser : un profil au
 #: SMIC, des interruptions, des primes, la catégorie active, un non-salarié, un
 #: exploitant ; plusieurs s'écartaient au dernier bit avant que le portage
-#: calcule ses exponentielles comme la libm de Linux.
+#: calcule ses exponentielles comme la libm de Linux. Et une génération qui
+#: partira avant 64 ans, l'âge de référence : la loi ne le fixe qu'aux assurés
+#: nés à compter de 1969.
 CASES = (("smic_carriere_complete", 1970), ("carriere_interrompue", 1970),
          ("fonctionnaire_actif", 1960), ("fonctionnaire_sedentaire", 2000),
-         ("profession_liberale", 1960), ("exploitant_agricole", 2000), ("cadre", 2000))
+         ("profession_liberale", 1960), ("exploitant_agricole", 2000), ("cadre", 2000),
+         ("salaire_moyen", 1965))
 
 #: Des saisies comme celles que le bilan figé simule : la carrière d'exemple de
 #: « Pourquoi changer » au SMIC, et un cadre à deux fois le salaire moyen.
@@ -1396,15 +1399,17 @@ def test_le_cout_sous_la_regle_du_stock_simule_sa_grille_par_le_portage(memoire_
     (action 161) : couple pour couple, chaque nombre sous son type, ce que le
     témoin des valeurs porte ; et autre
     chose que sans elle, sur la génération que la règle touche — partie avant
-    la bascule sous ``droit_commun``, après sous ``acquis``."""
+    la bascule sous ``droit_commun``, après sous ``acquis`` : née en 1965, son
+    âge légal est plus bas que celui de référence, 64 ans, que la loi
+    n'atteint qu'aux assurés nés en 1969."""
     if shutil.which("node") is None:
         pytest.skip("node absent : le pont ne se vérifie pas ici")
     from retraite_notionnelle import cout
     from retraite_notionnelle.config import StockAgeLegal
 
-    monkeypatch.setattr(cout, "generations", lambda: (1950, 2000))
+    monkeypatch.setattr(cout, "generations", lambda: (1950, 1965))
     sans = cout._pensionnes(Simulateur(Parametres()), GRILLE_D_ESSAI, "droit")[0]
-    for regle, touchee in ((StockAgeLegal.DROIT_COMMUN, 1950), (StockAgeLegal.ACQUIS, 2000)):
+    for regle, touchee in ((StockAgeLegal.DROIT_COMMUN, 1950), (StockAgeLegal.ACQUIS, 1965)):
         simulateur = Simulateur(replace(Parametres(), stock_age_legal=regle))
         par_le_portage = valeur_figee(f"grille d'essai du coût sous le stock {regle.value}",
                                       cout._pensionnes(simulateur, GRILLE_D_ESSAI, "droit"))

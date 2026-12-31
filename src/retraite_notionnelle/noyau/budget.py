@@ -9,7 +9,8 @@ liquidation la reprend d'ici.
 #: :func:`liquider` qu'une simulation des six scénarios s'accorde PAR DÉPART,
 #: liquidations d'essai comprises. Le départ en fait un, et un par avantage que
 #: la cascade mesure — les trimestres des enfants, l'AVPF, les points
-#: gratuits ; la valorisation des droits acquis, un par scénario prospectif ;
+#: gratuits ; la valorisation des droits acquis, un pour les deux scénarios
+#: prospectifs, ou deux quand la surcote peut les relever ;
 #: et, pour qui est déjà parti à la bascule, les scénarios notionnels refont la
 #: liquidation du départ. Quand les régimes liquident à des dates différentes
 #: (``droit/departs.py``), chaque départ ouvre ses pensions et fait les siens : le

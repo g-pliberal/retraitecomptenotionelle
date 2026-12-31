@@ -54,6 +54,7 @@ PARAMETRES_DU_COMPTE = ("part_cotisation", "source_cotisations", "taux_cotisatio
 NEUTRALISATIONS_DU_CALCUL: dict[tuple[str, str], str] = {
     ("contributivite", "avantages_non_contributifs"): "avantages_non_contributifs",
     ("contributivite", "avpf"): "avpf",
+    ("contributivite", "periodes_assimilees"): "periodes_assimilees",
     ("contributivite", "points_gratuits"): "points_gratuits",
     ("domaine", "decote_surcote"): "decote_surcote",
 }

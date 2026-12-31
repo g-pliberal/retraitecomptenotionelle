@@ -163,13 +163,11 @@ class ModeAgeReference(str, Enum):
     LEGAL_SANS_CLIQUET = "legal_sans_cliquet"
 
     #: Cliquet légal jusqu'à l'année de bascule, puis un âge FIXE —
-    #: ``Parametres.age_reference_fixe``, soit 65 ans, l'âge légal de départ
-    #: que la proposition fixe à compter de la bascule
-    #: (``Parametres.age_legal_liberal``). C'est le défaut : le système proposé
-    #: ne reconduit pas le taux plein à 67 ans, qui est une condition de durée
-    #: d'assurance, notion qu'un compte notionnel n'a pas. Avant la bascule, le
-    #: cliquet reste seul en vigueur : une liquidation de 1990 se mesure à son
-    #: époque.
+    #: ``Parametres.age_reference_fixe``, soit 64 ans, l'âge légal du droit en
+    #: vigueur. C'est le défaut : un compte notionnel ne reconduit pas le taux
+    #: plein à 67 ans, qui est une condition de durée d'assurance, notion qu'il
+    #: n'a pas. Avant la bascule, le cliquet reste seul en vigueur : une
+    #: liquidation de 1990 se mesure à son époque.
     FIXE_APRES_BASCULE = "fixe_apres_bascule"
 
 
@@ -284,8 +282,8 @@ class StockAgeLegal(str, Enum):
     qu'à 65 : l'assuré parti à 60 ans en 2010, à l'âge que sa loi lui ouvrait,
     se voit compter après coup quatre années de rente de plus. C'est la parade
     à ce grief que ``scripts/stock_age_legal.py`` chiffre (action 161), et
-    l'âge de référence est ``Parametres.age_reference_fixe``. ``None``, le
-    défaut, ne convertit rien.
+    l'âge de référence y est l'âge légal de la proposition,
+    ``Parametres.age_legal_liberal``. ``None``, le défaut, ne convertit rien.
 
     * ``DROIT_COMMUN`` : dans les scénarios rétroactifs, une pension liquidée
       avant la bascule, à l'âge légal de la génération ou après, mais avant
@@ -632,13 +630,14 @@ class Parametres:
     mode_age_reference: ModeAgeReference = ModeAgeReference.FIXE_APRES_BASCULE
 
     #: Âge de référence servi à partir de la bascule en mode
-    #: FIXE_APRES_BASCULE. 65 ans depuis le 22 septembre 2026 : l'âge légal de
-    #: départ de la proposition, ``age_legal_liberal``, et non plus les 64 ans
-    #: de la loi du 14 avril 2023, qu'il a valu du 19 au 22 septembre. Il ne
-    #: pèse que sur la conversion des droits acquis des scénarios PROSPECTIFS
-    #: (3 et 5) : un diviseur pris à 65 ans est plus petit qu'à 64, le capital
-    #: d'ouverture l'est donc aussi, d'environ 4 %.
-    age_reference_fixe: float = 65.0
+    #: FIXE_APRES_BASCULE : 64 ans, l'âge légal du droit en vigueur
+    #: (L. 161-17-2 du code de la sécurité sociale, assurés nés à compter du
+    #: 1er janvier 1969). Il ne pèse que sur la conversion des droits acquis des
+    #: scénarios PROSPECTIFS (3 et 5), qui ne portent rien de la proposition :
+    #: il a valu 65 ans, l'âge légal de celle-ci (``age_legal_liberal``), du
+    #: 22 septembre au 31 décembre 2026, et le capital d'ouverture y perdait
+    #: environ 4 %.
+    age_reference_fixe: float = 64.0
 
     #: Ratio cible durée de retraite / durée de carrière, utilisé seulement en
     #: mode CLIQUET_PUIS_ESPERANCE_VIE.

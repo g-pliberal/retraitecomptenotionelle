@@ -34,10 +34,13 @@ REFERENCE = RACINE_DONNEES / "reference"
 PROPOSITION = ("notionnel_retroactif", "notionnel_prospectif",
                "notionnel_retroactif_employeur", "notionnel_prospectif_employeur",
                "notionnel_liberal")
-#: Ce que la liquidation fictive des droits acquis neutralisait avant la phase 7
-#: (``calculer(ignorer_penalite_age=True, avantages_non_contributifs=False)``) :
-#: les points gratuits suivaient les avantages non contributifs.
-CONTRIBUTIF_SEUL = frozenset({"avantages_non_contributifs", "points_gratuits", "decote_surcote"})
+#: Ce que la liquidation fictive des droits acquis neutralise : ce que le texte
+#: de la proposition retire — « Ni majorations enfants, ni MDA, ni AVPF, ni
+#: bonifications, ni réversion, ni trimestres gratuits » —, et la décote, qui
+#: n'est pas d'un droit déjà ouvert. L'AVPF et les périodes assimilées y
+#: manquaient jusqu'au 31 décembre 2026.
+CONTRIBUTIF_SEUL = frozenset({"avantages_non_contributifs", "avpf", "periodes_assimilees",
+                              "points_gratuits", "decote_surcote"})
 
 
 @pytest.fixture(scope="module")
@@ -101,10 +104,10 @@ def test_les_couches_se_composent_comme_les_scenarios(tous):
         *tous["notionnel_retroactif"].couches[1:])
 
 
-def test_chaque_univers_se_calcule_comme_avant_la_phase_7(calculs):
-    """Ce que le moteur tire de chaque univers est ce que le simulateur codait
-    en dur : le compte et ses paramètres, la transition et ce que sa
-    liquidation fictive neutralise, le pilier, la garantie, l'âge légal."""
+def test_chaque_univers_se_calcule_comme_sa_pile_le_dit(calculs):
+    """Ce que le moteur tire de chaque univers : le compte et ses paramètres,
+    la transition et ce que sa liquidation fictive neutralise, le pilier, la
+    garantie, l'âge légal."""
     totale = (("part_cotisation", PartCotisation.TOTALE),)
     attendus = {
         "notionnel_retroactif": (False, (), False, False, False, frozenset()),
