@@ -44,7 +44,9 @@ conversation : ils sont au programme, de 140 à 149.
    − 0,21 point, et l'équilibre de 2055 à 2059. Le solde de l'ensemble des
    administrations est le même dans les deux cas. Comptée une fois, l'équilibre
    vient en 2059 sous les trois indexations du point 1, à − 0,21, − 0,33 et
-   − 0,48 point en moyenne, et à − 0,45 sous la règle retenue.
+   − 0,48 point en moyenne, et à − 0,45 sous la règle retenue. Une fois la
+   transition au calcul, le soir même : 2056 et − 0,30 point si la TVA s'ajoute,
+   2059 et − 0,64 si elle ne compte qu'une fois.
 3. **Un couple sans pension reçoit 1 600 €, contre 1 620 € avec l'ASPA : est-ce
    voulu (65, 149) ?** À 810 € par personne et 240 € de plus pour qui vit seul,
    personne ne perd, et la personne seule garde 1 050 €. Il en coûterait 0,012
@@ -56,6 +58,11 @@ pensions nouvelles et de la présentation ; la TVA comptée une fois ; 810 et
 240 €.
 
 ## Ce que le modèle ne compte pas encore de la proposition
+
+Écrit avant la transition. Le soir même, la baisse par cinquièmes, la masse
+salariale et l'entrée de l'Agirc-Arrco en 2030 sont au calcul (note
+`186/2026-12-31-transition-des-pensions-en-cours.md`) : restent le fonds de 1 %
+et l'assurance vieillesse des parents au foyer.
 
 - *La baisse des pensions en cours par cinquièmes* (87). Calculée à côté du
   modèle : 91, 65, 42 et 20 Md€ de dépenses en plus de 2026 à 2029, 218 en
@@ -108,6 +115,11 @@ même. Ce qui était faux ou dépassé :
   réforme, non.
 - *25* : 90 régimes couverts sur 140 recensés, 266 exemples officiels
   reproduits sur 276.
+- *1, 15 à 18, 25* : reprises encore, une fois la transition au calcul. La
+  courbe de la réforme part de 13,1 % du PIB en 2026, l'équilibre vient en 2056,
+  et la diapositive 18 dit le déficit du début, environ 100 Md€ la première
+  année, 25 en 2030. L'Agirc-Arrco baisse à son tour, de 2030 à 2034. 269
+  exemples officiels reproduits sur 279.
 
 Elle garde deux scénarios du COR, le favorable pour l'indexation (143), le
 central pour les parts de PIB, et ses notes le disent.
@@ -202,7 +214,7 @@ central pour les parts de PIB, et ses notes le disent.
 | 84 | Le rendement des cotisations se dit en baisse, non négatif | fait | Corrigée par les faits. |
 | 85 | Le PER d'entreprise, jamais le PEE | fait | Corrigée par les faits. |
 | 86 | Une complémentaire que l'État règle ne baisse que les pensions déjà servies | choix |  |
-| 87 | Cette baisse se fait par cinquièmes | choix | Au programme, pas encore au calcul : la page Coût fait toute la baisse en 2026. |
+| 87 | Cette baisse se fait par cinquièmes | choix | Au calcul et sur la page Coût depuis le 31 décembre au soir. |
 | 88 | La CTA est supprimée : elle sort de la retraite, et de la facture | choix | Confirmé : la CTA ne sert qu'aux retraites des industries électriques et gazières. |
 | 89 | Plein de petites baisses, dont les retraités profitent aussi : à eux, une moindre baisse | remplacée | Par 126. |
 | 90 | « Chaque pension vaut ce qui a été cotisé » | fait | À nuancer : 1,5 % des pensions en cours montent, 97,7 % baissent (comptage du 9 novembre). |
@@ -220,7 +232,7 @@ central pour les parts de PIB, et ses notes le disent.
 | 102 | L'isolement suit la même règle que les 800 € | choix |  |
 | 103 | La taxe sur les salaires et le forfait social baissent de moitié sur leur part retraite | remplacée | Par 145. |
 | 104 | La CSG sur les revenus du capital baisse de moitié sur sa part retraite | choix |  |
-| 105 | La TVA de l'Agirc-Arrco s'ajoute à ce que l'État verse pour les allègements | fait | Contredit par sa propre logique : la TVA est la compensation des allègements, que la décision 96 fait déjà payer en entier par l'État. Le même allègement est payé deux fois, 11 Md€ par an. Compté une fois, l'équilibre passe de 2055 à 2059. |
+| 105 | La TVA de l'Agirc-Arrco s'ajoute à ce que l'État verse pour les allègements | fait | Contredit par sa propre logique : la TVA est la compensation des allègements, que la décision 96 fait déjà payer en entier par l'État. Le même allègement est payé deux fois, 11 Md€ par an. Compté une fois, l'équilibre passe de 2056 à 2059. |
 | 106 | Le coût retient la valeur centrale de la LVT | calcul |  |
 | 107 | La prime du stock est de 1 %, non de 2,15 % | fait | 1 % ne couvre pas la crise étudiée ; assumé le 17 novembre (147) : au-delà du fonds, la pension baisse. |
 | 108 | Le taux est de 18 % | choix |  |
