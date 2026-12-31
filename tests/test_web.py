@@ -2294,10 +2294,14 @@ def _refaire_la_formule(detail: str) -> float | None:
         # Le talon des navigants dit ce qu'il ajoute, la décote faite
         # (R. 6527-47, `releverAuTalon`).
         talon = re.search(r"relevée au talon de [^:]*: \+ ([\d,]+\.\d+) €", detail)
-        return (montant + fraction_des_cultes()
-                + (sans_virgules(talon.group(1)) if talon else 0.0)
-                + (sans_virgules(plancher.group(1)) if plancher else 0.0)
-                + sum(sans_virgules(supplement) for supplement in supplements))
+        # Ce que la caisse retient de toutes ses pensions, en Nouvelle-Calédonie,
+        # se prend sur la pension entière (Lp. 232-5) : la formule le dit en dernier.
+        retenue = re.search(r", moins ([\d.]+)% que la caisse retient", detail)
+        return ((montant + fraction_des_cultes()
+                 + (sans_virgules(talon.group(1)) if talon else 0.0)
+                 + (sans_virgules(plancher.group(1)) if plancher else 0.0)
+                 + sum(sans_virgules(supplement) for supplement in supplements))
+                * (1 - float(retenue.group(1)) / 100 if retenue else 1.0))
 
     # La pension agricole que borne la moitié du plafond (L. 732-24, III) :
     # le plafond, et la surcote qui le majore.
@@ -2420,7 +2424,7 @@ def test_toute_formule_affichee_retrouve_le_montant_de_sa_ligne(saisies):
                                  "minimum de pension", "coefficient d'anticipation",
                                  "coefficient de majoration", "surcote parentale",
                                  "pension majorée de référence",
-                                 "complément différentiel"):
+                                 "complément différentiel", "que la caisse retient"):
                     if marqueur in pension.detail:
                         branches.add(marqueur)
                 # Les grandeurs de la formule sont arrondies pour l'affichage :
@@ -2443,7 +2447,8 @@ def test_toute_formule_affichee_retrouve_le_montant_de_sa_ligne(saisies):
             for marqueur in ("minimum contributif", "minimum garanti",
                              "minimum de pension", "coefficient d'anticipation",
                              "coefficient de majoration", "surcote parentale",
-                             "pension majorée de référence", "complément différentiel"):
+                             "pension majorée de référence", "complément différentiel",
+                             "que la caisse retient"):
                 if marqueur in pension.detail:
                     branches.add(marqueur)
             if abs(refait - _montant_a_sa_date(pension)) > 0.25:
@@ -2460,7 +2465,8 @@ def test_toute_formule_affichee_retrouve_le_montant_de_sa_ligne(saisies):
     assert branches == {"minimum contributif", "minimum garanti", "minimum de pension",
                         "coefficient d'anticipation",
                         "coefficient de majoration", "surcote parentale",
-                        "pension majorée de référence", "complément différentiel"}, (
+                        "pension majorée de référence", "complément différentiel",
+                        "que la caisse retient"}, (
         f"branches non exercées : {branches}"
     )
 
