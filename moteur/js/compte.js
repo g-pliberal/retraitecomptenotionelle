@@ -188,7 +188,7 @@ export class ConstructeurCompte {
         continue;
       }
       const regime = this.catalogue.obtenir(code);
-      if (regime.hors_repartition) {
+      if (regime.provisionne(annee)) {
         continue;
       }
       for (const periode of regime.deLAnnee(annee)) {
@@ -357,7 +357,7 @@ export class ConstructeurCompte {
         continue;
       }
       const regime = this.catalogue.obtenir(code);
-      if (regime.hors_repartition) {
+      if (regime.provisionne(annee)) {
         continue;
       }
       for (const periode of regime.deLAnnee(annee)) {
@@ -708,7 +708,7 @@ export class ConstructeurCompte {
       }
       fiabilite = Math.min(fiabilite, regime.fiabilite);
       const enRepartition = !(
-        regime.hors_repartition && this.parametres.isoler_capitalisation
+        regime.provisionne(annee) && this.parametres.isoler_capitalisation
       );
       // Le chômage se valide aux taux obligatoires, comme au scénario 1.
       const tranches = nature === null
@@ -1003,8 +1003,8 @@ export class ConstructeurCompte {
             cumul[2] = achat[1];
           }
         }
-        if (regime.hors_repartition && this.parametres.isoler_capitalisation) {
-          // RAFP, assurances sociales d'avant-guerre : ces droits sont
+        if (!enRepartition) {
+          // RAFP, assurances sociales d'avant 1941 : ces droits sont
           // provisionnés, ils ne rejoignent pas le compte notionnel.
           horsRepartition += montant;
         } else {

@@ -3333,6 +3333,16 @@ export class Regime {
   }
 
   /**
+   * Si ce que le régime prélève cette année-là est placé, et non versé aux
+   * pensions de l'année : le compte notionnel ne le reçoit pas. La RAFP,
+   * toujours ; les assurances sociales de 1930, jusqu'à la fin de 1940.
+   */
+  provisionne(annee) {
+    return this.hors_repartition
+      && ((this.repartition_depuis ?? null) === null || annee < this.repartition_depuis);
+  }
+
+  /**
    * Les quatre blocs du régime, lignes gelées, et la mémoire des paramètres
    * qu'on en assemble.
    */

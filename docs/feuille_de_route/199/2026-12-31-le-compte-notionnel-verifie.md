@@ -4,10 +4,12 @@ Au 31 décembre 2026. « Sur les calculs en eux-mêmes, je ne souhaiterais aucun
 erreur. J'ai aujourd'hui des doutes sur ce que je t'avais dit au début du
 projet ; notamment sur le calcul du compte notionnel » (le propriétaire). Les
 consignes passées n'ont donc pas valu preuve. Chaque étape du compte a été
-refaite à la main, puis confrontée aux systèmes réels et aux travaux publiés.
+refaite dans un calcul séparé, puis confrontée aux systèmes réels et aux travaux
+publiés.
 
-**Le verdict.** Les opérations sont justes. Neuf règles étaient fausses : elles
-sont corrigées. Quatre points sont des choix, que le propriétaire tranche.
+**Le verdict.** Les opérations sont justes. Dix règles étaient fausses : elles
+sont corrigées, les neuf premières dans un envoi, la dixième dans un autre. Trois
+points sont des choix, que le propriétaire tranche.
 
 ## Les opérations sont justes
 
@@ -23,25 +25,26 @@ sont ceux des textes.
 
 Le scénario 1 ne bouge dans aucune des 1 064 carrières témoins. La proposition,
 le scénario 6, ne bouge que pour trois d'entre elles, « sans activité ». Les
-montants sont des pensions annuelles au départ, sauf la première ligne.
+montants sont des pensions annuelles au départ, sauf la première ligne, en euros
+de 2026, comme sur le site.
 
 | Ce que le modèle faisait | Exemple | Avant | Après |
 |---|---|---|---|
-| Il passait aux prix, en 2026, les pensions servies des scénarios 2 et 4, dont le compte a pourtant toujours existé | Scénario 2, né en 1950, parti en 2010 : pension de 2040 | 8 556 € | 9 852 € |
-| Il faisait cotiser le statut « sans activité » à partir de 2026 | Scénario 4, né en 1990, sans activité toute sa vie | 24 165 € | 0 € |
-| Il prêtait aux scénarios 3 et 5 l'âge de 65 ans du parti | Scénario 3, salarié moyen né en 1975 | 29 042 € | 30 037 € |
-| Il refondait dans le compte une pension déjà servie | Scénario 3, militaire de 20 à 40 ans, puis salarié | 30 965 € | 34 020 € |
-| Il comptait dans les droits acquis des années que personne n'a cotisées, contre la règle écrite | Scénario 3, le même salarié, malade de 2005 à 2008 | 28 329 € | 25 868 € |
+| Il passait aux prix, en 2026, les pensions servies des scénarios 2 et 4, dont le compte a pourtant toujours existé | Scénario 2, né en 1950, parti en 2010 : pension de 2040 | 6 711 € | 7 727 € |
+| Il faisait cotiser le statut « sans activité » à partir de 2026 | Scénario 4, né en 1990, sans activité toute sa vie | 14 867 € | 0 € |
+| Il prêtait aux scénarios 3 et 5 l'âge de 65 ans du parti | Scénario 3, salarié moyen né en 1975 | 23 178 € | 23 972 € |
+| Il refondait dans le compte une pension déjà servie | Scénario 3, militaire de 20 à 40 ans, puis salarié | 24 713 € | 27 151 € |
+| Il comptait dans les droits acquis des années que personne n'a cotisées, contre la règle écrite | Scénario 3, le même salarié, malade de 2005 à 2008 | 22 609 € | 20 645 € |
 | Il gardait le système actuel à qui part en 2026, quand la réforme commence le 1er janvier | Scénario 3, né en 1963, parti en juillet 2026 | 29 279 € | 28 426 € |
-| Il convertissait à l'âge de référence les droits de qui l'a dépassé | Scénario 3, né en 1940, parti à 88 ans | 130 254 € | 74 036 € |
-| Il perdait la date d'entrée dans un régime | Scénario 3, agent de la RATP recruté en octobre 2023 | 18 375 € | 17 608 € |
+| Il convertissait à l'âge de référence les droits de qui l'a dépassé | Scénario 3, né en 1940, parti à 88 ans | 125 812 € | 71 511 € |
+| Il perdait la date d'entrée dans un régime | Scénario 3, agent de la RATP recruté en octobre 2023 | 9 445 € | 9 107 € |
 | Il perdait le mois de naissance | Né en novembre 1961 : 168 trimestres requis au lieu de 169 | | |
 
 La première est la plus lourde. Diviser un capital par l'espérance de vie
 suppose que la pension suive ensuite l'indice du compte : le COR le dit
 (septième rapport, janvier 2010, annexe 8), et la fiche `indexation_du_compte`
 aussi. Avec les prix à partir de 2026, le retraité de l'exemple récupérait
-115 154 € d'un capital de 117 618 €. Garder les prix aux pensions en cours est
+115 154 € d'un capital de 117 618 €, en euros de 2010. Garder les prix aux pensions en cours est
 une règle de la proposition : elle n'a rien à faire dans la théorie.
 
 Une surcote déjà acquise reste désormais dans les droits figés : le jour de la
@@ -52,6 +55,41 @@ bascule, qui a passé l'âge légal retrouve sa pension du système actuel.
 scénarios 3 et 5, la pension du système actuel à toute cohorte partie avant
 2026. L'accueil disait que les 18 % coûtent 2,6 points de PIB par an face au
 taux du privé : 2,4, les prix gardés aux pensions servies compris.
+
+## La dixième : les cotisations de 1941 à 1944
+
+Le compte ne recevait rien de ce que les salariés du privé ont versé de 1941 à
+1944 : leurs assurances sociales étaient rangées avec la capitalisation. Elles
+n'en étaient plus. « Les retraites et pensions de vieillesse des assurances
+sociales sont constituées sous le régime de la répartition », au 1er janvier
+1941 (loi du 14 mars 1941, articles 9 et 22, lue au Journal officiel et
+transcrite dans `data/reference/textes/apportes/`). La question n'était donc pas
+au propriétaire. Le compte reçoit désormais leur part vieillesse, 4 % du salaire
+sous le plafond : la moitié d'une cotisation de 8 %, comme l'écrit la loi du
+5 avril 1928 (article 2, paragraphe 3). Depuis 1936, un arrêté annuel faisait ce
+partage ; aucun n'est lu, et la moitié reste une hypothèse.
+
+| Salarié du privé, parti à 65 ans | Scénario 2 | Scénario 4 | Proposition |
+|---|---|---|---|
+| Né en 1905, au salaire moyen | 1 270 → 1 421 € | 3 506 → 3 808 € | 12 600 €, sa garantie |
+| Né en 1915, au salaire moyen | 2 663 → 2 853 € | 7 449 → 7 830 € | 13 175 → 13 365 € |
+| Née en 1920, au salaire moyen | 3 088 → 3 267 € | 8 546 → 8 903 € | 13 723 → 13 901 € |
+| Cadre né en 1925, à deux fois ce salaire | 5 182 → 5 332 € | 16 115 → 16 415 € | 17 507 → 17 658 € |
+
+Ce sont des pensions annuelles, en euros de 2026.
+
+Les scénarios 1, 3 et 5 ne bougent pas, ni personne qui soit né après 1930. Sur
+1 064 carrières témoins, quatorze montent, de 0,7 % au plus.
+
+## Le contrôle à l'échelle du pays
+
+Un compte notionnel rend ce qu'il encaisse, aux comptes près de ceux qui meurent
+avant la retraite. Le scénario 4 crédite chaque année 26,35 % d'une assiette de
+42 % du PIB, soit 11,1 points de PIB. Il en rend 97,5 % en 2040, 100 % en 2050,
+98 % en 2060, 94 % en 2070. Un test le tient (`tests/test_solde_fusion.py`) : le
+rapport doit rester entre 90 et 102 %. Il borne une erreur d'ensemble, pas celle
+d'un cas. Avec des comptes indexés sur les prix, il tomberait entre 67 et 80 % ;
+avec les neuf règles fausses, il passait encore, à 92 % en 2040.
 
 ## Ce qui est une convention, et qui reste
 
@@ -80,17 +118,22 @@ taux du privé : 2,4, les prix gardés aux pensions servies compris.
 2. **Les contributions d'équilibre de l'Agirc-Arrco**, hors du compte depuis le
    2 octobre (« ce ne sont pas des cotisations »). Elles sont prélevées sur le
    salaire comme les autres, et le compte porte déjà deux prélèvements qui
-   n'ouvrent aucun droit, la cotisation déplafonnée et le taux d'appel. Les y
-   mettre ramène le salarié moyen né en 1975 de −30,2 à −24,3 %.
+   n'ouvrent aucun droit, la cotisation déplafonnée et le taux d'appel. Le COR
+   les compte : ses 27,9 % pour un non-cadre du privé en 2025 (rapport de juin
+   2026, figure 3.1) sont 17,87 % au régime général, 7,87 % à l'Agirc-Arrco et
+   2,15 % de contribution d'équilibre générale. Les y mettre ramène le salarié
+   moyen né en 1975 de −30,2 à −24,3 %.
 3. **Le diviseur selon le niveau de vie.** Aucun pays ne le fait. Avec une table
    commune, le même salarié passe à −27,9 %, un cadre de −24,3 à −17,5, un
    salarié au Smic de −21,8 à −29,2.
-4. **Le chiffre qu'on montre.** Le site compare deux premières pensions, dont
-   l'une suivra la masse salariale et l'autre les prix. Compté sur toute la
-   retraite, en euros constants, l'écart du salarié moyen né en 1975 est de
-   −25,9 % et non de −30,2 ; né en 1960, de −23,1 et non de −31,1.
 
-Les trois premiers ensemble, génération 1975, au départ puis sur toute la
+À part, le chiffre qu'on montre, qui est une affaire de site et non de calcul.
+Les pages comparent deux premières pensions, dont l'une suivra la masse
+salariale et l'autre les prix. Compté sur toute la retraite, en euros constants,
+l'écart du salarié moyen né en 1975 est de −25,9 % et non de −30,2 ; né en 1960,
+de −23,1 et non de −31,1.
+
+Les trois choix ensemble, génération 1975, au départ puis sur toute la
 retraite : −21,7 et −16,9 % pour le salarié moyen, −10,1 et −4,5 pour le cadre,
 −5,9 et −0,1 pour l'agent de l'État, −23,3 et −18,6 au Smic.
 
@@ -106,9 +149,9 @@ retraite : −21,7 et −16,9 % pour le salarié moyen, −10,1 et −4,5 pour l
 
 ## Ce qui reste ouvert
 
-- Les cotisations de 1941 à 1944 manquent au compte : le scénario 4 y perd 10 %
-  pour qui est né en 1915, 15 % pour 1905. La part patronale de 1941 à 1956
-  manque à celui de quelques régimes spéciaux (action 165, points 3 et 4).
+- La part patronale des régimes spéciaux est nulle, au scénario 4, de 1941 à
+  1946, et faible jusqu'en 1956 : faute de série, le modèle lui prête ce que
+  l'effort du privé laisse au-delà de la retenue de l'agent (action 165, point 4).
 - Une bascule réglée avant 2019 fausse le taux du régime unique (action 165,
   point 6). Le choix 1 réglerait ce point pour les scénarios purs.
 - Le salaire de référence d'une carrière courte dans les droits figés (action

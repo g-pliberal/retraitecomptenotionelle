@@ -18,9 +18,17 @@ duree_reprise_par: [regime_general, msa_salaries]
 population: Salariés de l'industrie et du commerce sous plafond de rémunération
 notes: >-
   Salariés de l'industrie et du commerce sous plafond de salaire. Régime en
-  CAPITALISATION individuelle, ruiné par l'inflation des années 1940 : c'est
-  précisément son échec qui motive le passage à la répartition.
+  capitalisation individuelle jusqu'à la fin de 1940, ruiné par l'inflation ;
+  en répartition depuis le 1er janvier 1941, ses cotisations payant les
+  pensions de l'année et l'allocation aux vieux travailleurs salariés.
 hors_repartition: true
+# « Les retraites et pensions de vieillesse des assurances sociales sont
+# constituées sous le régime de la répartition » : loi du 14 mars 1941, article
+# 9, paragraphe 1er, qui a effet au 1er janvier 1941 (article 22) et arrête à
+# cette date les comptes individuels (article 9, paragraphe 2) ; JO de l'État
+# français du 15 mars 1941, page 1167, transcrit dans
+# data/reference/textes/apportes/loi_1941_03_14_allocation_aux_vieux_travailleurs.md.
+repartition_depuis: 1941
 inventaire:
   section: prive_base
   rang: 20
@@ -33,6 +41,7 @@ inventaire:
   textes:
     - {reference: "loi du 5 avril 1928 sur les assurances sociales", id: null}
     - {reference: "loi du 30 avril 1930 modifiant la loi du 5 avril 1928", id: null}
+    - {reference: "loi du 14 mars 1941 relative à l'allocation aux vieux travailleurs salariés, articles 9 à 13", id: JORFTEXT000000521099}
 structure:
   type_calcul: points
 liquidation:
@@ -47,14 +56,33 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: []
     notes: >-
-      Cotisation 4 % salarié + 4 % employeur, dont une fraction seulement
-      affectée à la vieillesse. Les droits acquis ont été repris par le
-      régime général en 1945 sous forme de « rentes des assurances
-      sociales ». Régime capitalisé : hors périmètre notionnel, mais
-      conservé au catalogue pour dater le point de départ des carrières.
+      Les droits acquis ont été repris par le régime général en 1945 sous
+      forme de « rentes des assurances sociales ». Les cotisations d'avant
+      1941, capitalisées, n'entrent pas au compte notionnel ; celles de 1941 à
+      1944, en répartition, y entrent.
 cotisation:
+  # La part vieillesse : « le montant de la double cotisation qui représente en
+  # moyenne, pour chaque catégorie, 8 p. 100 du salaire annuel de base, est
+  # divisé en deux parts égales », « l'une à la couverture du risque
+  # vieillesse, l'autre à la garantie des risques de répartition, maladie,
+  # maternité, décès, soins aux invalides » (loi du 5 avril 1928, article 2,
+  # paragraphe 3, dans sa rédaction du 30 avril 1930 : fac-similé du document
+  # n° 7 de la séance du COR du 15 décembre 2022). La double cotisation est de 8 %,
+  # de 7 % en 1936 (décret-loi du 28 octobre 1935, article 40), payée par
+  # moitié. [HYPOTHÈSE] Depuis 1936, un arrêté annuel la partage entre les
+  # risques : aucun n'est lu, et la fiche garde la moitié.
   - du: 1930-01-01
+    au: 1936-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.04
+    part_salariale: 0.50
+  - du: 1936-01-01
+    au: 1937-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.035
+    part_salariale: 0.50
+  - du: 1937-01-01
     au: 1946-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.08
-    part_salariale: 0.50   # loi du 30 avril 1930 : 8 %, moitié ouvrier moitié patron
+    taux_cotisation_retraite: 0.04
+    part_salariale: 0.50

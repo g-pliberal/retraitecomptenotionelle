@@ -95,15 +95,13 @@ operations:
 - operation: garder
   vise: rafp_assiette_plafond
   motif: >-
-    « Une réforme de la répartition ne les atteint pas — ils sont donc retirés
-    des six totaux et servis à l'identique, à leur propre barème, affichés à
-    côté »
+    « Une réforme de la répartition ne l'atteint pas — il est donc retiré des
+    six totaux et servi à l'identique, à son propre barème, affiché à côté »
 - operation: garder
   vise: rafp_majoration_capital
   motif: >-
-    « Une réforme de la répartition ne les atteint pas — ils sont donc retirés
-    des six totaux et servis à l'identique, à leur propre barème, affichés à
-    côté »
+    « Une réforme de la répartition ne l'atteint pas — il est donc retiré des
+    six totaux et servi à l'identique, à son propre barème, affiché à côté »
 - operation: garder
   vise: assiette_minimale_agricole
   motif: le compte reçoit la cotisation que le régime prélève, sur l'assiette que la règle fixe

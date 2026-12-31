@@ -82,6 +82,7 @@ fac-similés du projet.
 
 | Fichier | Texte | sha256 |
 |---|---|---|
+| `JODEF_19410315_74.pdf` | loi du 14 mars 1941 (assurances sociales, allocation aux vieux travailleurs) | `895829c356d172b1936dee6613b6a6f925669becca9b7f64b04c2e6ddbd29fa4` |
 | `JODEF_19410506_125.pdf` | loi du 12 avril 1941 (marins) | `a26c276a662efc6d7e14b71097b465d92f0eba60261f001c9d1c238549f00838` |
 | `JORF_19450203_29.pdf` | ordonnance n° 45-170 | `405e5ac008a023dc09c8142d83578016d11d66fcee8e793d507f40f4ca57f55a` |
 | `JORF_19451020_247.pdf` | ordonnance n° 45-2454 | `0cb9760e3c210e7ceb0bd537cb19670979e8aae94f2b86bba83e13f265975a31` |

@@ -22,6 +22,14 @@
  *   points que l'Unédic paie — ; « qui a liquidé avant la bascule garde sa
  *   pension telle quelle », et une pension prise en 2026 relève de la réforme,
  *   comme dans la proposition ;
+ * - LES ASSURANCES SOCIALES DE 1941 À 1944. « Les retraites et pensions de
+ *   vieillesse des assurances sociales sont constituées sous le régime de la
+ *   répartition », au 1er janvier 1941 (loi du 14 mars 1941, article 9, JO de
+ *   l'État français du 15 mars 1941, page 1167). « Le montant de la double
+ *   cotisation », « 8 p. 100 du salaire annuel de base, est divisé en deux
+ *   parts égales », « l'une à la couverture du risque vieillesse » (loi du
+ *   5 avril 1928, article 2, paragraphe 3, dans sa rédaction du 30 avril 1930) :
+ *   quatre pour cent, deux pour l'assuré, deux pour l'employeur ;
  * - cent soixante-neuf trimestres, la durée requise de l'assuré né de septembre
  *   à décembre 1961, cent soixante-huit celle de qui est né plus tôt dans
  *   l'année (L. 161-17-3 du même code).
@@ -138,6 +146,36 @@ test("le statut « sans activité » ne cotise pas, avant la bascule comme aprè
   const proposition = inactif[PROPOSITION];
   assert.equal(proposition.garantie_vieillesse.pension_contributive, 0);
   assert.equal(proposition.rente_capitalisation_obligatoire, 0);
+});
+
+// Née en 1915, salariée du privé de seize à soixante-cinq ans.
+const ancienne = simulateur.carriereSimple({
+  sexe: "F", annee_naissance: 1915, affiliation: "salarie_prive_non_cadre",
+  age_debut: 16, age_liquidation: 65, niveau_salaire: 1.0,
+});
+
+test("de 1941 à 1944, la part vieillesse des assurances sociales entre au compte : elles sont en répartition", () => {
+  const comparaison = simulateur.simuler(ancienne);
+  for (const [scenario, taux] of [["notionnel_retroactif", 0.02],
+    ["notionnel_retroactif_employeur", 0.04], [PROPOSITION, 0.04]]) {
+    const lignes = comparaison[scenario].compte.cotisations;
+    assert.equal(lignes[0].annee, 1941, scenario);
+    for (const ligne of lignes.slice(0, 4)) {
+      const plafond = simulateur.macro.plafond_securite_sociale.valeur(ligne.annee);
+      assert.ok(ligne.revenu > 0, `${scenario}, ${ligne.annee}`);
+      proche(ligne.cotisation, taux * Math.min(ligne.revenu, plafond), `${scenario}, ${ligne.annee}`);
+      assert.equal(ligne.hors_repartition, 0.0, `${scenario}, ${ligne.annee}`);
+    }
+  }
+});
+
+test("jusqu'en 1940, les assurances sociales capitalisent : le compte les tient à part", () => {
+  for (const [annee, taux] of [[1935, 0.04], [1936, 0.035], [1940, 0.04]]) {
+    const ligne = simulateur.constructeurEmployeur.cotisationAnnuelle(ancienne, annee);
+    const plafond = simulateur.macro.plafond_securite_sociale.valeur(annee);
+    assert.equal(ligne.cotisation, 0.0, `${annee}`);
+    proche(ligne.hors_repartition, taux * Math.min(ligne.revenu, plafond), `${annee}`);
+  }
 });
 
 test("cesser toute activité après la bascule vaut la même pension, dite par le statut ou par une interruption", () => {

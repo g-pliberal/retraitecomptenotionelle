@@ -17649,7 +17649,7 @@ jusqu'en 1986 et sur les prix seulement depuis 1987. C'est donc elle, plutôt qu
 « Indexation sur les prix », qui neutralise la question de l'indexation quand on
 veut isoler l'effet propre des comptes notionnels. Sur une carrière
 (un salarié du privé non cadre au salaire moyen, entré à 20 ans et parti
-à 62), la correction reste modeste : +5,0 points pour la génération 1920,
+à 62), la correction reste modeste : +5,5 points pour la génération 1920,
 +0,0 pour 1945, -0,5 pour 1958. Les cotisations se concentrent sur les dernières années, là où
 les deux règles coïncident.</p>
 
@@ -17907,8 +17907,9 @@ et les minima, qui ne le suivent pas, en tirent de petits écarts.</p>
 <h3 class="intertitre">Périmètre</h3>
 <p>Origine 1941 (allocation aux vieux travailleurs salariés), premier dispositif
 où les cotisations des actifs financent les prestations des retraités. Les
-assurances sociales de 1930, en capitalisation individuelle, et le RAFP sont
-isolés dans un compartiment séparé, jamais converti.</p>
+assurances sociales de 1930, en capitalisation individuelle jusqu'à la fin de
+1940, n'entrent au compte que depuis 1941. Le RAFP est isolé dans un
+compartiment séparé, jamais converti.</p>
 <p class="discret"><a href="${g.DEPOT}/blob/main/docs/methodologie.md">Méthodologie
 complète</a> · <a href="${g.DEPOT}/blob/main/docs/limites.md">Limites
 connues</a></p>`);

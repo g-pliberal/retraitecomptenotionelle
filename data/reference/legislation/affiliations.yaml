@@ -2023,8 +2023,8 @@ regimes_sans_affiliation:
 
   avts: >-
     Allocation sous condition de ressources, non contributive, servie aux
-    salariés âgés démunis — pas un régime d'affiliation. Sa fiche porte les
-    8 % des assurances sociales, qui la financent : la router à côté de
+    salariés âgés démunis — pas un régime d'affiliation. Sa fiche porte la part
+    vieillesse des assurances sociales, qui la finance : la router à côté de
     `assurances_sociales` compterait deux fois la même cotisation. Elle reste
     au catalogue parce qu'elle date le premier mécanisme en répartition, ce
     dont le paramètre `annee_debut_repartition` se sert.

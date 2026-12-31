@@ -1799,7 +1799,7 @@ def bloc_droit_en_vigueur(catalogue, affiliations, statut: str, annee: int,
         if code not in catalogue:
             continue
         regime = catalogue[code]
-        if regime.hors_repartition:
+        if regime.provisionne(annee):
             etage = _etage_hors_repartition(catalogue, regime, statut, annee,
                                             part_primes, sans_employeur)
             if etage is not None:
@@ -2357,7 +2357,7 @@ def profil_de_la_fiche(affiliations, catalogue, statut: str, annee: int,
         if code not in catalogue:
             continue
         regime = catalogue[code]
-        if regime.hors_repartition:
+        if regime.provisionne(annee):
             continue
         for periode in regime.de_l_annee(annee):
             if periode.perimetre_taux == "agent_seul":

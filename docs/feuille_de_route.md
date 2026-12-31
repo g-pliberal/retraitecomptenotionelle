@@ -801,8 +801,10 @@ JavaScript, aucun écart. C'est la règle qui est fausse, des deux côtés.
 **Fait le 31 décembre 2026, par l'action 199.** Le point 1 est corrigé : sans
 activité, le compte ne reçoit rien. Le point 2 n'est pas une erreur : la RAFP
 est de la capitalisation, que les six scénarios servent de la même façon. Le
-point 6 attend le choix du propriétaire sur le régime unique. Les autres
-restent à faire.
+point 3 est corrigé, et ce n'était pas au propriétaire de le trancher : la loi
+du 14 mars 1941 met les assurances sociales en répartition au 1er janvier 1941,
+et la moitié de leur cotisation allait à la vieillesse. Le point 6 attend le
+choix du propriétaire sur le régime unique. Les autres restent à faire.
 
 **Ce qui est à faire**, chaque point par le test qui le reproduit, vu rouge :
 
@@ -8764,18 +8766,16 @@ pour être juste à la fin. » Trois garde-fous l'accompagnent, convenus le mêm
 
 ### 199. Le compte notionnel vérifié de bout en bout : les règles fausses corrigées, les choix soumis au propriétaire — `en cours`
 
-**Reprise, au 31 décembre 2026.** Le calcul du compte notionnel a été refait à la
-main, puis confronté aux systèmes réels et au Conseil d'orientation des retraites. Les
-opérations sont justes. Neuf règles étaient fausses dans les scénarios théoriques, les
-numéros 2 à 5 : elles sont corrigées, et la note
-`199/2026-12-31-le-compte-notionnel-verifie.md` donne l'avant et l'après. Quatre choix
-attendent le propriétaire : garder ou non le régime unique dans ces scénarios, y compter
-ou non les contributions d'équilibre de l'Agirc-Arrco, donner ou non le même diviseur à
-tous, montrer ou non l'écart sur toute la retraite. Commencer par sa réponse, et
-n'appliquer ce qu'il retient qu'à ces quatre scénarios. Viennent ensuite les défauts
-encore ouverts, que la même note énumère : les cotisations de 1941 à 1944, la part
-patronale nulle de quelques régimes avant 1957, et les pensions de réversion que les
-scénarios 3 et 5 cessent de servir en 2026.
+**Reprise, au 31 décembre 2026.** Le calcul du compte notionnel a été refait dans un
+calcul séparé, puis confronté aux systèmes réels et au Conseil d'orientation des
+retraites. Les opérations sont justes. Dix règles étaient fausses et sont corrigées ;
+la note `199/2026-12-31-le-compte-notionnel-verifie.md` donne l'avant et l'après. Trois
+choix attendent le propriétaire, pour les scénarios théoriques, les numéros 2 à 5 :
+y garder ou non le régime unique après 2026, y compter ou non les contributions
+d'équilibre de l'Agirc-Arrco, y donner ou non le même diviseur à tous. Les deux premiers
+sont prêts sur la branche `attente/scenarios-purs`, sauf les textes et les témoins.
+Commencer par sa réponse : garder ce qu'il retient, retirer le reste, et publier. Les
+défauts encore ouverts, que la note énumère, viennent ensuite.
 
 **D'où elle vient.** Le 31 décembre 2026, le propriétaire : « Sur les calculs en
 eux-mêmes, je ne souhaiterais aucune erreur. J'ai aujourd'hui des doutes sur ce que je
@@ -8786,7 +8786,7 @@ sans prendre en compte le côté humain des négociations. »
 
 **Les étapes :**
 
-1. le calcul refait à la main et confronté aux sources, chaque écart rangé — erreur,
+1. le calcul refait à part et confronté aux sources, chaque écart rangé — erreur,
    convention, choix —, et les erreurs corrigées (faite le 31 décembre 2026) ;
-2. ce que le propriétaire retient des quatre choix, appliqué aux scénarios 2 à 5 ;
+2. ce que le propriétaire retient des trois choix, appliqué aux scénarios 2 à 5 ;
 3. les défauts encore ouverts des actions 165, 166 et 168 qui touchent au compte.

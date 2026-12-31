@@ -181,24 +181,30 @@ def test_les_taux_de_droit_commun_de_la_cnav_sont_ceux_de_la_serie():
             assert valeur == pytest.approx(attendu, abs=1e-6), (annee, mesure, valeur, attendu)
 
 
-def test_les_assurances_sociales_de_1930_cotisent_ce_que_la_cnav_publie():
+#: La part vieillesse des assurances sociales de 1930 : « le montant de la
+#: double cotisation […] est divisé en deux parts égales », « l'une à la
+#: couverture du risque vieillesse » (loi du 5 avril 1928, article 2,
+#: paragraphe 3, dans sa rédaction du 30 avril 1930).
+PART_VIEILLESSE_DE_1930 = 0.5
+
+
+def test_les_assurances_sociales_de_1930_cotisent_la_moitie_de_ce_que_la_cnav_publie():
     """La fiche des assurances sociales de 1930 (`assurances_sociales.yaml`)
-    porte 8 %, moitié salarié, moitié employeur, de 1930 à 1945 : la Cnav le
-    confirme de 1930 à 1935 pour les quatre premières catégories de salaires,
-    et de 1937 à 1944. Elle publie aussi 7 % en 1936 et 8,88 % pour la
-    cinquième catégorie de 1930 à 1935, que la fiche, d'un seul taux, ne
-    distingue pas : un régime capitalisé, hors du compte notionnel, que la
-    fiche garde pour dater le début des carrières."""
+    porte la part vieillesse de la cotisation que la Cnav publie, année par
+    année : la moitié de 8 % de 1930 à 1935 et de 1937 à 1944, de 7 % en 1936,
+    le salarié et l'employeur en payant autant. L'autre moitié va à la maladie,
+    à la maternité, au décès et aux soins des invalides. La cinquième catégorie
+    de salaires, à 8,88 % de 1930 à 1935, n'est pas distinguée."""
 
     fiche = lire_fiche_de_regime(REGIMES / "assurances_sociales.yaml")
-    (periode,) = periodes_ecrites(fiche)
-    assert (periode["debut"], periode["fin"]) == (1930, 1945)
-    for annee in (*range(1931, 1936), *range(1937, 1945)):
+    periodes = [p for p in periodes_ecrites(fiche) if p["taux_cotisation_retraite"]]
+    assert (periodes[0]["debut"], periodes[-1]["fin"]) == (1930, 1945)
+    for annee in range(1931, 1945):
+        (periode,) = [p for p in periodes if p["debut"] <= annee <= p["fin"]]
         _, salarie, employeur = _au_1er_janvier(ASSURANCES_SOCIALES, annee)
-        assert periode["taux_cotisation_retraite"] == pytest.approx((salarie + employeur) / 100)
-        assert periode["part_salariale"] == pytest.approx(salarie / (salarie + employeur))
-    _, salarie, employeur = _au_1er_janvier(ASSURANCES_SOCIALES, 1936)
-    assert (salarie + employeur) / 100 == pytest.approx(0.07)
+        assert periode["taux_cotisation_retraite"] == pytest.approx(
+            (salarie + employeur) / 100 * PART_VIEILLESSE_DE_1930), annee
+        assert periode["part_salariale"] == pytest.approx(salarie / (salarie + employeur)), annee
 
 
 # -- les taux des indépendants -------------------------------------------------

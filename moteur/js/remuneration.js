@@ -1143,7 +1143,7 @@ export function blocDroitEnVigueur(catalogue, affiliations, statut, annee,
       continue;
     }
     const regime = catalogue.obtenir(code);
-    if (regime.hors_repartition) {
+    if (regime.provisionne(annee)) {
       const etage = etageHorsRepartition(catalogue, regime, statut, annee,
         partPrimes, sansEmployeur);
       if (etage !== null) {
@@ -1552,7 +1552,7 @@ export function profilDeLaFiche(affiliations, catalogue, statut, annee, anneeEnt
       continue;
     }
     const regime = catalogue.obtenir(code);
-    if (regime.hors_repartition) {
+    if (regime.provisionne(annee)) {
       continue;
     }
     for (const periode of regime.deLAnnee(annee)) {

@@ -45,5 +45,5 @@ cotisation:
   - du: 1941-01-01
     au: 1946-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.08
-    part_salariale: 0.50   # financée par la cotisation des assurances sociales, partagée par moitié
+    taux_cotisation_retraite: 0.04
+    part_salariale: 0.50   # financée par la part vieillesse des assurances sociales : voir assurances_sociales.yaml

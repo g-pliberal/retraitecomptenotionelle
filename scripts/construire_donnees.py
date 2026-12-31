@@ -809,6 +809,7 @@ def _regimes() -> list[dict]:
             "population": regime.population,
             "hors_repartition": regime.hors_repartition,
             "duree_reprise_par": list(regime.duree_reprise_par) or None,
+            "repartition_depuis": regime.repartition_depuis,
             **_blocs_du_paquet(regime),
         })
     return fiches

@@ -1296,8 +1296,9 @@ class Parametres:
     neutralisations: Neutralisations = field(default_factory=Neutralisations)
 
     # --- Compartiments hors répartition -------------------------------------
-    #: Les régimes marqués ``hors_repartition`` (RAFP, ex-assurances sociales)
-    #: sont isolés et ne sont jamais convertis en capital notionnel.
+    #: Ce qu'un régime provisionne (``Regime.provisionne`` : le RAFP, les
+    #: assurances sociales jusqu'à la fin de 1940) est isolé, et n'est jamais
+    #: converti en capital notionnel.
     isoler_capitalisation: bool = True
 
     # --- Contrôle qualité des données ---------------------------------------

@@ -1498,6 +1498,15 @@ class Regime:
     #: proratise leur pension : le régime général et celui des salariés
     #: agricoles, pour les assurances sociales de 1930 à 1944 (R. 351-9).
     duree_reprise_par: tuple[str, ...] = ()
+    #: L'année où un régime ``hors_repartition`` passe en répartition : les
+    #: assurances sociales de 1930, en 1941. ``None`` : jamais.
+    repartition_depuis: int | None = None
+
+    def provisionne(self, annee: int) -> bool:
+        """Si ce que le régime prélève cette année-là est placé, et non versé
+        aux pensions de l'année : le compte notionnel ne le reçoit pas."""
+        return self.hors_repartition and (
+            self.repartition_depuis is None or annee < self.repartition_depuis)
 
     # -- Les lectures à la date et à l'année -----------------------------------
     #
@@ -3349,6 +3358,8 @@ class CatalogueRegimes:
             hors_repartition=bool(fiche.get("hors_repartition", False)),
             **blocs,
             duree_reprise_par=tuple(fiche.get("duree_reprise_par") or ()),
+            repartition_depuis=(None if fiche.get("repartition_depuis") is None
+                                else int(fiche["repartition_depuis"])),
         )
 
     # -- accès ---------------------------------------------------------------

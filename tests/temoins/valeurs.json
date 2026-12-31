@@ -333,10 +333,10 @@
   "valeur": "d0c5978cf34198d5"
  },
  "test_solde_fusion.py::grille sous l'hypothèse B": {
-  "valeur": "e25cf26a85518d5a"
+  "valeur": "516b93ca5e12b87e"
  },
  "test_solde_fusion.py::grille sous l'hypothèse C": {
-  "valeur": "e47a2c73bb5eef06"
+  "valeur": "5270fe8f4d433269"
  },
  "test_stock_age_legal.py::pensions des cas sous droit_commun": {
   "valeur": "cf058453263dac7f"
@@ -399,13 +399,13 @@
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/18": {
-  "valeur": "8a3cdda0a7c13cda"
+  "valeur": "640a160ac0cb53d9"
  },
  "test_web.py::carrières tirées au hasard/19": {
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/20": {
-  "valeur": "3d1ca22b6b3c6034"
+  "valeur": "51bb6deef39ec105"
  },
  "test_web.py::carrières tirées au hasard/21": {
   "valeur": "bfec6ab74c74280e"
@@ -492,7 +492,7 @@
   "valeur": "1b64798c87c9fea6"
  },
  "test_web.py::carrières tirées au hasard/49": {
-  "valeur": "98191dab61fedf8a"
+  "valeur": "b985bd444fe18871"
  },
  "test_web.py::carrières tirées au hasard/50": {
   "valeur": "4e408c977508fde7"
@@ -510,13 +510,13 @@
   "valeur": "ada8cbd3bae0c876"
  },
  "test_web.py::carrières tirées au hasard/55": {
-  "valeur": "c67e0c8153c1be4d"
+  "valeur": "086373461ee78256"
  },
  "test_web.py::carrières tirées au hasard/56": {
-  "valeur": "532093550822d786"
+  "valeur": "16105e31c36294f9"
  },
  "test_web.py::carrières tirées au hasard/57": {
-  "valeur": "71b2b31ce614eb7d"
+  "valeur": "0ce1e21e8132571b"
  },
  "test_web.py::carrières tirées au hasard/58": {
   "valeur": "bfec6ab74c74280e"

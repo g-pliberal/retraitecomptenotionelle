@@ -44,6 +44,26 @@ def resultat_a(hypotheses):
     return solde_fusion.calculer(toutes["A"], Parametres())
 
 
+def test_le_compte_entier_rend_ce_qu_il_encaisse(resultat_a):
+    """Un compte revalorisé comme la masse des salaires distribue, à taux
+    constant, ce qu'il reçoit : c'est ce qui fait d'un régime en comptes
+    notionnels un régime équilibré (COR, septième rapport, 27 janvier 2010). Il
+    en distribue un peu moins ici, parce que le compte de qui meurt avant la
+    retraite n'est partagé entre personne.
+
+    À l'échelle du pays, quand les retraités ont cotisé toute leur carrière sous
+    des taux voisins de ceux d'aujourd'hui, la dépense du scénario 4 suit donc de
+    près ce que son compte crédite la même année. Ce rapport ne se règle nulle
+    part, et il borne une erreur d'ensemble, non celle d'un cas : des comptes
+    indexés sur les prix ne rendraient que 67 à 80 % de ce qu'ils encaissent."""
+    for annee in range(2040, 2071, 5):
+        ligne = resultat_a.cout.solde.annee(annee)
+        assiette = ligne.ressources / ligne.taux_prelevement
+        taux = resultat_a.cout.avenir.annee(annee).rapports_recettes[solde_fusion.TAUX_EFFECTIF]
+        rendu = ligne.depense("notionnel_retroactif_employeur") / (taux * assiette)
+        assert 0.90 <= rendu <= 1.02, (annee, rendu)
+
+
 def test_le_bareme_par_tranches_se_lit_tranche_par_tranche(hypotheses):
     """Le barème B, tel que le moteur le lit (``taux_du_bareme``, le jumeau de
     ``tauxDuBareme``)."""

@@ -46,13 +46,19 @@ directement les prestations des retraités. Le paramètre
 `annee_debut_repartition` accepte 1945 (ordonnances créant la Sécurité sociale)
 pour qui préfère cette borne.
 
-Les régimes antérieurs figurent au catalogue mais sont traités à part :
+Le compte ne reçoit donc rien de ce qui a été versé avant 1941, dans aucun
+régime. Ceux qui existaient déjà y entrent à cette date :
 
-- les **assurances sociales de 1930** étaient en capitalisation individuelle —
-  leur ruine par l'inflation des années 1940 est précisément ce qui a motivé le
-  passage à la répartition. Elles sont marquées `hors_repartition` ;
+- les **assurances sociales de 1930** étaient en capitalisation individuelle,
+  que l'inflation a ruinée. « Les retraites et pensions de vieillesse des
+  assurances sociales sont constituées sous le régime de la répartition » au
+  1er janvier 1941 (loi du 14 mars 1941, articles 9 et 22) : leur fiche est
+  `hors_repartition` jusqu'à cette année-là (`repartition_depuis`), et le compte
+  reçoit ensuite leur part vieillesse, la moitié de la cotisation (loi du 5 avril
+  1928, article 2, paragraphe 3) ;
 - les **pensions civiles de 1853** étaient versées sur crédits budgétaires
-  courants, donc fonctionnellement en répartition : elles sont incluses.
+  courants, donc fonctionnellement en répartition : leurs retenues comptent
+  depuis 1941, comme les autres.
 
 ---
 
@@ -1300,7 +1306,7 @@ retenue de l'agent. Toute autre période doit porter une valeur explicite, et
 | Agirc | 1947-1993 | <!--chiffre:mesure(fiche_regime?champ=part_salariale&regime=agirc&de=1947&a=1993)-->25<!--/--> % | OpenFisca : un quart, trois quarts |
 | Agirc | 1994-2018 | <!--chiffre:mesure(fiche_regime?champ=part_salariale&regime=agirc&de=1994&a=2015&stat=min)-->30<!--/--> à <!--chiffre:mesure(fiche_regime?champ=part_salariale&regime=agirc&de=1994&a=2015&stat=max)-->38<!--/--> % | OpenFisca, moyenne de période |
 | RAFP | 2005- | <!--chiffre:mesure(fiche_regime?regime=rafp&champ=part_salariale&de=2005&a=2011)-->50<!--/--> % | décret 2004-569 : <!--chiffre:mesure(fiche_regime?regime=rafp&champ=taux_cotisation_retraite&de=2005&a=2011)-->10<!--/--> %, moitié agent, moitié employeur |
-| Assurances sociales, AVTS | 1930-1945 | <!--chiffre:mesure(fiche_regime?regime=assurances_sociales&champ=part_salariale&de=1930)-->50<!--/--> % | loi du 30 avril 1930 : <!--chiffre:mesure(fiche_regime?regime=assurances_sociales&champ=taux_cotisation_retraite&de=1930)-->8<!--/--> %, moitié ouvrier moitié patron |
+| Assurances sociales, AVTS | 1930-1945 | <!--chiffre:mesure(fiche_regime?regime=assurances_sociales&champ=part_salariale&de=1930)-->50<!--/--> % | loi du 30 avril 1930 : <!--chiffre:valeur(data/reference/regimes/assurances_sociales.yaml:cotisation.du=1930-01-01.taux_cotisation_retraite*200)-->8<!--/--> %, moitié ouvrier moitié patron, dont la moitié à la vieillesse, soit <!--chiffre:mesure(fiche_regime?regime=assurances_sociales&champ=taux_cotisation_retraite&de=1930)-->4<!--/--> % |
 
 La part est une **moyenne sur la période**, comme le taux lui-même : les fiches
 sont découpées par période législative, et les parts salariale et patronale

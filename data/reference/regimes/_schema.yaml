@@ -119,6 +119,10 @@ champs_regime:
     l'inventaire et la fiche du site la lisent, et elle ne s'écrit qu'ici
   notes:       "ce qu'il faut savoir de plus du régime, que ni le calcul ni le site ne lisent ; facultatif"
   hors_repartition: "true si le régime est en capitalisation (exclu des comptes notionnels)"
+  repartition_depuis: >-
+    l'année où un régime `hors_repartition` passe en répartition : ce qui s'y
+    verse à partir d'elle paie les pensions de l'année, et entre au compte
+    notionnel ; facultatif
   structure:   "le mode de calcul du régime : type_calcul, points_de ; un régime que le modèle ne calcule pas n'a aucun des quatre blocs"
   liquidation: "lignes datées au jour, cf. champs_periode : ce qui liquide une pension selon sa date d'effet"
   cotisation:  "lignes datées à l'année, une par tranche, cf. champs_periode : ce qui s'acquiert dans l'année"

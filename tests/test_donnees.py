@@ -1237,6 +1237,21 @@ def test_regimes_capitalises_sont_marques(catalogue):
     assert catalogue["regime_general"].hors_repartition is False
 
 
+def test_les_assurances_sociales_passent_en_repartition_en_1941(catalogue):
+    """« Les retraites et pensions de vieillesse des assurances sociales sont
+    constituées sous le régime de la répartition », au 1er janvier 1941 (loi du
+    14 mars 1941, articles 9 et 22) : ce qui s'y verse est provisionné jusqu'en
+    1940, et paie ensuite les pensions de l'année. La RAFP l'est toujours, le
+    régime général jamais."""
+    assert [catalogue["assurances_sociales"].provisionne(annee)
+            for annee in (1930, 1940, 1941, 1944)] == [True, True, False, False]
+    assert catalogue["rafp"].provisionne(2026) is True
+    assert catalogue["regime_general"].provisionne(1945) is False
+    # Une année de passage n'a de sens que pour un régime qui a provisionné.
+    for regime in catalogue:
+        assert regime.repartition_depuis is None or regime.hors_repartition, regime.code
+
+
 def test_chaque_regime_dit_son_etage(catalogue):
     """La page Simuler écrit sous le système 1 ce que sont ses pensions :
     tant de retraite de base, tant de complémentaire. La famille ne le dit
