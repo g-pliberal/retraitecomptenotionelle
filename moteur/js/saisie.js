@@ -162,9 +162,10 @@ export const TRAJECTOIRES_EMPLOI = [
   ["constant", "Emploi constant"],
 ];
 
-// Les pensions déjà servies à la bascule, sur la page Coût : elles gardent les
-// prix que le droit leur promet, ou la réforme les réindexe sur la règle du
-// compte le jour où elle s'applique. Systèmes 2 à 6 seulement.
+// Les pensions déjà servies à la bascule : elles gardent les prix que le droit
+// leur promet, ou la réforme les réindexe sur la règle du compte le jour où elle
+// s'applique. Réformes prospectives seulement (scénarios 3 et 5), que le site ne
+// montre pas : le réglage n'a pas de champ. La proposition a sa transition.
 export const REVALORISATIONS_STOCK = [
   ["prix", "Gardent les prix (défaut)"],
   ["reindexe", "Réindexées sur la règle du compte"],

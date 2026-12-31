@@ -167,6 +167,7 @@ SAISIES = {
         **BASE, "indexation": "prix", "table": "par_sexe", "lissage": "3",
         "reprise": "40", "bascule": "2030", "euros": "2025",
         "age_reference": "cliquet_legal", "conversion_acquis": "liquidation",
+        "stock": "reindexe",
     },
 }
 

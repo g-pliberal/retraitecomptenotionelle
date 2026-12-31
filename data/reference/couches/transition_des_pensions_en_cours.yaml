@@ -1,0 +1,10 @@
+schema_version: 1
+id: transition_des_pensions_en_cours
+nom: La transition des pensions déjà servies à la bascule, par cinquièmes
+depuis:
+  date: pension.echeance
+  valeur: {parametre: annee_bascule}
+operations:
+- operation: ajouter
+  vise: transition_des_pensions_en_cours
+  motif: « Les pensions déjà servies passent par cinquièmes, de 2026 à 2030 »

@@ -176,8 +176,9 @@ export const TableConversion = Object.freeze({
  * Ce que deviennent, à la bascule, les pensions DÉJÀ SERVIES : `prix`, elles
  * gardent l'indice des prix que le droit leur promet, et seuls les comptes
  * ouverts sous le nouveau régime suivent sa règle ; `reindexe`, la réforme
- * fait passer tout le stock à la règle du compte le jour de la bascule. Page
- * Coût seulement, systèmes 2 à 6 seulement.
+ * fait passer tout le stock à la règle du compte le jour de la bascule.
+ * Scénarios 3 et 5 seulement : la proposition (6) a sa transition
+ * (`RevalorisationServie.pensionEnCours`), qu'aucun réglage ne change.
  */
 export const RevalorisationStock = Object.freeze({
   PRIX: "prix",
@@ -237,8 +238,8 @@ export const PARAMETRES_DEFAUT = Object.freeze({
   //: toute la mortalité d'une simulation à partir de 2026, son diviseur
   //: d'abord : voir config.py.
   hypothese_esperance_vie: "centrale",
-  //: Les pensions déjà servies à la bascule : sur les prix, comme le droit le
-  //: leur promet, ou réindexées sur la règle du compte.
+  //: Les pensions déjà servies à la bascule, scénarios 3 et 5 : sur les prix,
+  //: comme le droit le leur promet, ou réindexées sur la règle du compte.
   revalorisation_stock: RevalorisationStock.PRIX,
 
   // --- Indexation -----------------------------------------------------------

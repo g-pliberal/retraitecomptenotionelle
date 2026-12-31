@@ -1006,6 +1006,11 @@ class AvenirAnnuel:
     #: encore selon le droit actuel : ``MASSE_STOCK`` sur la masse du système
     #: actuel. Un avant la bascule, puis de moins en moins.
     part_stock: float = 0.0
+    #: Ce que serait le rapport de la proposition si la baisse des pensions en
+    #: cours se faisait d'un coup, à la bascule (``MASSE_BAISSE_ENTIERE`` sur la
+    #: masse du système actuel) : la cible que ``rapports`` rejoint quand le
+    #: dernier cinquième est fait.
+    rapport_baisse_entiere: float = 1.0
     #: Ce que le modèle donne lui-même au système actuel cette année-là, en
     #: millions d'euros constants : sa masse de pensions, mise à l'échelle par
     #: l'ancrage de la dernière année publiée. C'est la base des années
@@ -3022,13 +3027,52 @@ def coefficient_servi(parts: dict[str, float], revalorisation: RevalorisationSer
     if annee <= annee_liquidation:
         return coefficient
     for regime, part in parts.items():
-        convenu = revalorisation.regime_convenu(regime)
-        projete = (1.0 if convenu is None else
-                   revalorisation.coefficient_points(convenu, annee_liquidation, annee))
         coefficient += part * (
-            revalorisation.coefficient_historique(regime, annee_liquidation, annee)
-            * projete - 1.0)
+            _coefficient_du_regime(regime, revalorisation, annee_liquidation, annee) - 1.0)
     return coefficient
+
+
+def _coefficient_du_regime(regime: str, revalorisation: RevalorisationServie,
+                           annee_liquidation: int, annee: int) -> float:
+    """Le terme d'un régime dans :func:`coefficient_servi`."""
+    convenu = revalorisation.regime_convenu(regime)
+    projete = (1.0 if convenu is None else
+               revalorisation.coefficient_points(convenu, annee_liquidation, annee))
+    return revalorisation.coefficient_historique(regime, annee_liquidation, annee) * projete
+
+
+def coefficients_de_la_proposition(parts: dict[str, float],
+                                   revalorisation: RevalorisationServie,
+                                   depart: int, annee: int) -> tuple[float, float, float]:
+    """Ce que la proposition sert en ``annee``, en euros constants, à qui est
+    parti en ``depart`` : d'un euro que le droit lui servait ce jour-là, d'un
+    euro que son compte lui aurait servi, et de ce même euro du compte si la
+    baisse des pensions en cours se faisait d'un coup, à la bascule.
+
+    Partie après la bascule, la pension est toute au compte ; AVANT qu'elle
+    n'arrive, la proposition se confond avec le compte rétroactif dont elle part
+    (:meth:`Pensionne.volet`). Prise avant elle, la pension est menée à la
+    bascule sous les deux règles — ce que le droit a servi de chaque régime
+    (:func:`coefficient_servi`, ``parts`` étant :attr:`Pensionne.parts_regimes`),
+    et l'indice du compte —, puis va de l'une à l'autre, régime par régime
+    (:meth:`RevalorisationServie.coefficients_en_cours`).
+
+    La masse d'une année (:func:`_masses`), l'engagement acquis
+    (:func:`calculer_engagements`) et le bilan du compte
+    (:func:`~retraite_notionnelle.bilan_compte.profils_par_age`) la lisent."""
+    bascule = revalorisation.annee_bascule
+    # Sous une variante démographique, la proposition se revalorise sur la
+    # masse salariale de la variante (:meth:`RevalorisationServie.pour_la_proposition`).
+    proposition = revalorisation.proposition
+    if not depart < bascule <= annee:
+        coefficient = proposition.coefficient(depart, annee)
+        return 0.0, coefficient, coefficient
+    regimes = {regime: part * _coefficient_du_regime(regime, revalorisation, depart, bascule)
+               for regime, part in parts.items()}
+    garde, prise = proposition.coefficients_en_cours(regimes, annee)
+    compte = proposition.coefficient(depart, bascule)
+    return (garde * coefficient_servi(parts, revalorisation, depart, bascule),
+            prise * compte, (garde + prise) * compte)
 
 
 def coefficient_historique(parts: dict[str, float],
@@ -3204,12 +3248,14 @@ CLES_PROSPECTIVES: frozenset[str] = frozenset(
 
 #: Les quatre règles qu'une pension SERVIE suit, selon le système : les prix,
 #: soit un coefficient de un en euros constants (1) ; l'indice du compte, toute
-#: la retraite (2 et 4) ; le même, mais les prix à compter de la bascule pour
-#: les pensions en cours ce jour-là (la proposition, 6) ; le même, pour une
-#: réforme qui ne commence qu'à la bascule (3 et 5).
+#: la retraite (2 et 4) ; le même, les pensions en cours à la bascule allant par
+#: cinquièmes de celle du droit à celle du compte, chaque caisse à sa date (la
+#: proposition, 6, :func:`coefficients_de_la_proposition`) ; le même, pour une
+#: réforme qui ne commence qu'à la bascule, et laisse aux pensions en cours leur
+#: droit (3 et 5).
 REGLE_PRIX = "prix"
 REGLE_COMPTE = "compte"
-REGLE_STOCK = "stock"
+REGLE_TRANSITION = "transition"
 REGLE_PROSPECTIVE = "prospective"
 
 
@@ -3227,14 +3273,19 @@ def regle_revalorisation(cle: str) -> str:
     LES SCÉNARIOS RÉTROACTIFS PURS N'ONT PAS DE STOCK. Le compte y a toujours
     existé : aucune pension n'y a été liquidée sous un autre droit, et la
     diviser par l'espérance de vie suppose qu'elle suive l'indice du compte
-    jusqu'au bout. Garder les prix aux pensions en cours à la bascule est une
+    jusqu'au bout. Garder les prix aux pensions en cours à la bascule était une
     règle de la proposition ; elle leur était prêtée jusqu'au 31 décembre 2026,
     et leurs retraités recevaient moins que leur capital (action 199).
+
+    LA PROPOSITION N'EN A PAS NON PLUS, ELLE A UNE TRANSITION : ses pensions en
+    cours vont à celle du compte par cinquièmes, puis la suivent. Jusqu'au
+    31 décembre 2026, elle les y portait d'un coup, à la bascule, et leur
+    gardait ensuite les prix (action 186, décisions 87, 109 et 153).
     """
     if cle in CLES_PROSPECTIVES:
         return REGLE_PROSPECTIVE
     if cle == "notionnel_liberal":
-        return REGLE_STOCK
+        return REGLE_TRANSITION
     if cle in CLES_REVALORISEES:
         return REGLE_COMPTE
     return REGLE_PRIX
@@ -3247,6 +3298,12 @@ def regle_revalorisation(cle: str) -> str:
 TETES_TOUTES = "toutes"
 ANNEES_SERVIES = "annees_servies"
 TETES_GARANTIE = "garantie"
+
+#: La masse que la proposition servirait si la baisse des pensions en cours se
+#: faisait d'un coup, à la bascule : la cible de sa transition, que la part de
+#: chaque année approche. Le taux de la baisse se lit sur elle
+#: (:func:`~retraite_notionnelle.integration_complementaires.baisses_du_modele`).
+MASSE_BAISSE_ENTIERE = "liberal_baisse_entiere"
 
 #: La masse que les scénarios 3 et 5 servent encore selon le DROIT ACTUEL : les
 #: pensions liquidées avant l'année de la bascule, qu'ils rendent telles
@@ -3401,6 +3458,7 @@ def _masses(pensionnes: list[Pensionne], population: Population | CohortesServie
     """
     masses = {cle: 0.0 for cle in CLES_CAS_TYPES}
     masses[MASSE_STOCK] = 0.0
+    masses[MASSE_BAISSE_ENTIERE] = 0.0
     tetes = {TETES_TOUTES: 0.0, TETES_GARANTIE: 0.0}
     if actuel_seul_au_prorata:
         tetes[ANNEES_SERVIES] = 0.0
@@ -3410,9 +3468,6 @@ def _masses(pensionnes: list[Pensionne], population: Population | CohortesServie
     # stock des réformes prospectives dès qu'on la range parmi elles — ce que
     # fait `scripts/proposition_prospective.py`. Lue à l'appel, comme la liste.
     regle_liberale = regle_revalorisation("notionnel_liberal")
-    # Sous une variante démographique, la proposition se revalorise sur la
-    # masse salariale de la variante (:meth:`RevalorisationServie.pour_la_proposition`).
-    servie = revalorisation.proposition
     # Les survivants de chaque cohorte : ceux de la pyramide, répartis entre
     # ses cas types au rythme de leur population (:func:`_survies_alignees`).
     if alignees is None:
@@ -3438,6 +3493,7 @@ def _masses(pensionnes: list[Pensionne], population: Population | CohortesServie
         # peut reporter — et sa pension. Ses pensions ne sont pas servies dans
         # les années que le report fait travailler.
         masse_liberale = 0.0
+        masse_entiere = 0.0
         masse_garantie = 0.0
         poids_garantie = 0.0
         for decalage in range(-_DEMI_TRANCHE, _DEMI_TRANCHE + 1):
@@ -3501,7 +3557,7 @@ def _masses(pensionnes: list[Pensionne], population: Population | CohortesServie
                 # Une réforme prospective sert à qui est parti avant elle la
                 # pension du scénario 1, sous son droit jusqu'à la bascule.
                 prospectif = pese * part_servie * revalorisation.coefficient_stock(
-                    liquidation, annee, prospectif=True
+                    liquidation, annee
                 ) * coefficient_historique(
                     pensionne.parts_regimes, revalorisation, liquidation,
                     min(annee, revalorisation.annee_bascule))
@@ -3513,36 +3569,39 @@ def _masses(pensionnes: list[Pensionne], population: Population | CohortesServie
             depart = pensionne.depart_liberal(decalage)
             if annee < depart:
                 continue
-            # L'ordre des produits est celui du portage, au bit près. Rangé
-            # parmi les réformes prospectives, il sert à qui est parti avant
-            # la bascule le scénario 1, sous son droit jusqu'à elle.
+            if regle_liberale == REGLE_PROSPECTIVE:
+                # Rangée parmi les réformes prospectives, elle sert à qui est
+                # parti avant la bascule la pension du scénario 1, sous son
+                # droit jusqu'à elle.
+                entiere = revalorisation.proposition.coefficient_stock(
+                    depart, annee
+                ) * coefficient_historique(
+                    pensionne.parts_regimes, revalorisation, depart,
+                    min(annee, revalorisation.annee_bascule))
+                du_droit, du_compte = ((entiere, 0.0) if pensionne.servie_par_le_droit(decalage)
+                                       else (0.0, entiere))
+            else:
+                du_droit, du_compte, entiere = coefficients_de_la_proposition(
+                    pensionne.parts_regimes, revalorisation, depart, annee)
             capital = pensionne.capital(decalage)
-            pension_liberale = volet.pension
-            if regle_liberale == REGLE_PROSPECTIVE and pensionne.servie_par_le_droit(decalage):
-                capital, pension_liberale = 1.0, pensionne.pensions["actuel"]
-            part_liberale = _servie(annee, depart, pensionne.mois_de_depart_liberal(decalage))
-            masse_liberale += pese * part_liberale * capital * (
-                1.0 if regle_liberale == REGLE_PRIX
-                else servie.coefficient_stock(
-                    depart, annee, prospectif=regle_liberale == REGLE_PROSPECTIVE)
-                * (1.0 if regle_liberale != REGLE_PROSPECTIVE
-                   else coefficient_historique(
-                       pensionne.parts_regimes, revalorisation, depart,
-                       min(annee, revalorisation.annee_bascule)))
-            ) * pension_liberale
+            droit = du_droit * pensionne.pensions["actuel"] if du_droit else 0.0
+            part_liberale = pese * _servie(annee, depart, pensionne.mois_de_depart_liberal(decalage))
+            masse_liberale += part_liberale * (droit + du_compte * capital * volet.pension)
+            masse_entiere += part_liberale * entiere * capital * volet.pension
             # La garantie n'entre qu'à 65 ans, même pour qui est parti plus
             # tôt : avant, on ne touche pas le minimum vieillesse. Ce qu'elle
             # regarde se revalorise en DEUX morceaux : la pension du scénario 6
-            # comme ce scénario la sert — la règle du stock comprise, qui garde
-            # les prix aux pensions d'avant la bascule —, et la rente du pilier
-            # comme le pilier la sert, nominale et constante. Les deux étaient
-            # revalorisées sur la masse salariale jusqu'au 23 septembre 2026.
+            # comme ce scénario la sert — la transition comprise, qui mène les
+            # pensions d'avant la bascule du droit au compte —, et la rente du
+            # pilier comme le pilier la sert, nominale et constante. Les deux
+            # étaient revalorisées sur la masse salariale jusqu'au 23 septembre
+            # 2026.
             ouverture = volet.annee_ouverture_garantie + decalage
             if annee >= ouverture:
                 mois_garantie = pensionne.mois_d_ouverture_garantie(decalage)
                 poids_garantie += effectif * _partie(annee, ouverture, mois_garantie)
                 masse_garantie += pese * _servie(annee, ouverture, mois_garantie) * (
-                    servie.coefficient_stock(depart, annee, prospectif=False) * capital
+                    droit + du_compte * capital
                     * (volet.ressources_garantie - volet.rente_garantie)
                     + revalorisation.coefficient_nominal(depart, annee)
                     * volet.rente_garantie
@@ -3575,6 +3634,7 @@ def _masses(pensionnes: list[Pensionne], population: Population | CohortesServie
                 poids_cle = poids_masse
             masses[cle] += part * poids_cle * pensionne.pensions[cle]
         masses[MASSE_STOCK] += part * poids_du_stock * pensionne.pensions["actuel"]
+        masses[MASSE_BAISSE_ENTIERE] += part * masse_entiere
     return masses, vivants, tetes
 
 
@@ -5665,6 +5725,7 @@ def _avenir(pensionnes: list[Pensionne], depenses: DepensesRetraite,
             reforme_en_vigueur=annee >= simulateur.parametres.annee_bascule,
             pilier=pilier,
             part_stock=masses[MASSE_STOCK] / masses["actuel"],
+            rapport_baisse_entiere=masses[MASSE_BAISSE_ENTIERE] / masses["actuel"],
             base_modele=modele,
             facteur_reversion=reversion,
             tetes=tetes[TETES_TOUTES],
@@ -6118,15 +6179,20 @@ def calculer_engagements(simulateur: SimulateurDeDonnees, depenses: DepensesRetr
                     coefficients = {
                         REGLE_PRIX: 1.0,
                         REGLE_COMPTE: revalorisation.coefficient(fin_carriere, millesime),
-                        REGLE_STOCK: revalorisation.coefficient_stock(
-                            fin_carriere, millesime, prospectif=False),
                     }
                     if REGLE_PROSPECTIVE in regles_utiles:
                         coefficients[REGLE_PROSPECTIVE] = revalorisation.coefficient_stock(
-                            fin_carriere, millesime, prospectif=True
+                            fin_carriere, millesime
                         ) * coefficient_historique(
                             servies, revalorisation, fin_carriere,
                             min(millesime, revalorisation.annee_bascule))
+                    # La transition mêle deux pensions, celle du droit et celle
+                    # du compte : la première s'ajoute à part.
+                    du_droit = 0.0
+                    if REGLE_TRANSITION in regles_utiles:
+                        du_droit, coefficients[REGLE_TRANSITION], _ = (
+                            coefficients_de_la_proposition(
+                                servies, revalorisation, fin_carriere, millesime))
                     # Le scénario 1 sous son droit, puis sur les prix, sauf ce
                     # qu'il sert en points de l'Agirc-Arrco : la règle de ses
                     # masses.
@@ -6137,6 +6203,8 @@ def calculer_engagements(simulateur: SimulateurDeDonnees, depenses: DepensesRetr
                                                   else coefficients[regles[cle]])
                                         * montants_liberaux.get(
                                             cle, pensionne.pension_sous(cle, decalage)))
+                        if du_droit and regles[cle] == REGLE_TRANSITION:
+                            totaux[cle] += commun * du_droit * pensionne.pensions["actuel"]
                     # Les parts et la sensibilité sont celles de l'ÉTALON, et
                     # se lisent donc à sa date de départ.
                     if not etalon:

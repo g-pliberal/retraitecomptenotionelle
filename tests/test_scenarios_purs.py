@@ -5,8 +5,9 @@ Les essais du moteur sont écrits sur le portage, dans
 diviseur, COR 2010, annexe 8, et de la loi) ; ce fichier les joue seuls dans la
 suite rapide. Il tient en plus ce que le coût agrégé, qui s'écrit en Python,
 fait des pensions servies : la règle du compte pour les scénarios 2 et 4, où
-le compte a toujours existé ; les prix, à compter de la bascule, pour les
-seules pensions en cours de la proposition.
+le compte a toujours existé. La proposition a la sienne, qu'elle seule porte :
+la transition de ses pensions en cours
+(``tests/test_transition_des_pensions_en_cours.py``).
 """
 
 from __future__ import annotations
@@ -21,8 +22,8 @@ from facade import Simulateur
 from retraite_notionnelle import bilan_compte, pont
 from retraite_notionnelle.config import RACINE_DONNEES, Parametres
 from retraite_notionnelle.cout import (
-    CLES_CAS_TYPES, MASSE_STOCK, REGLE_COMPTE, REGLE_PRIX, REGLE_PROSPECTIVE, REGLE_STOCK,
-    Pensionne, VoletLiberal, _masses, regle_revalorisation)
+    CLES_CAS_TYPES, MASSE_STOCK, REGLE_COMPTE, REGLE_PRIX, REGLE_PROSPECTIVE,
+    REGLE_TRANSITION, Pensionne, VoletLiberal, _masses, regle_revalorisation)
 from retraite_notionnelle.donnees.population import Population
 from retraite_notionnelle.revalorisation_servie import RevalorisationServie
 
@@ -48,15 +49,16 @@ def test_chaque_scenario_a_la_regle_de_ses_pensions_servies():
         "notionnel_prospectif": REGLE_PROSPECTIVE,
         "notionnel_retroactif_employeur": REGLE_COMPTE,
         "notionnel_prospectif_employeur": REGLE_PROSPECTIVE,
-        "notionnel_liberal": REGLE_STOCK,
+        "notionnel_liberal": REGLE_TRANSITION,
     }
 
 
 def test_la_page_cout_sert_le_compte_aux_pensions_retroactives_deja_liquidees():
     """Une pension de 1 € liquidée en 2010, comptée en 2040 : l'indice du
-    compte de 2011 à 2040, déflaté des prix, dans les scénarios 2 et 4 ; le
-    même indice arrêté à 2026 dans la proposition, qui garde ensuite les prix.
-    L'indice est refait ici, année par année, sur les taux du compte."""
+    compte de 2011 à 2040, déflaté des prix, dans les scénarios 2 et 4. En 2026,
+    ils la servent déjà sous cet indice, quand la proposition n'a fait que le
+    premier cinquième du chemin. L'indice est refait ici, année par année, sur
+    les taux du compte."""
     if shutil.which("node") is None:
         pytest.skip("node absent : le portage n'est pas vérifiable ici")
     simulateur = Simulateur(Parametres())
@@ -82,11 +84,16 @@ def test_la_page_cout_sert_le_compte_aux_pensions_retroactives_deja_liquidees():
     tetes = sum(population.effectif(2040 - 1950 - d, 2040) for d in range(-2, 3))
     for cle in ("notionnel_retroactif", "notionnel_retroactif_employeur"):
         assert masses[cle] == pytest.approx(tetes * reel(2010, 2040), rel=1e-9), cle
-        assert bilan_compte._coefficient(
-            cle, regle_revalorisation(cle), pensionne, revalorisation, 2010, 2040
+        assert bilan_compte._servie(
+            cle, regle_revalorisation(cle), pensionne, revalorisation, 2010, 2040, 1.0
         ) == pytest.approx(reel(2010, 2040), rel=1e-9), cle
-    assert masses["notionnel_liberal"] == pytest.approx(tetes * reel(2010, 2026), rel=1e-9)
-    assert reel(2010, 2040) > reel(2010, 2026)
+    a_la_bascule, _, _ = _masses([pensionne], population, 2026, {"x": 1.0}, revalorisation)
+    tetes = sum(population.effectif(2026 - 1950 - d, 2026) for d in range(-2, 3))
+    droit = revalorisation.coefficient_historique("regime_general", 2010, 2026)
+    assert a_la_bascule["notionnel_retroactif_employeur"] == pytest.approx(
+        tetes * reel(2010, 2026), rel=1e-9)
+    assert a_la_bascule["notionnel_liberal"] == pytest.approx(
+        tetes * (0.8 * droit + 0.2 * reel(2010, 2026)), rel=1e-9)
 
 
 def test_la_page_cout_partage_a_la_bascule_les_cohortes_d_une_reforme_prospective():

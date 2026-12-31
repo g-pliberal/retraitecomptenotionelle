@@ -83,6 +83,16 @@ def test_le_stock_est_intact_et_les_actifs_recoivent_18_pour_cent(reference, pro
             < reference.lectures[proposition_prospective.LIBERAL].soldes[2026])
 
 
+def test_la_garantie_regarde_les_pensions_que_la_variante_sert(prospective):
+    """Elle laisse aux retraités leur pension d'aujourd'hui : en 2020, l'année de
+    l'enquête, ce que sa garantie regarde est cette pension même, soit un
+    facteur de un. Il valait 1,21 jusqu'au 31 décembre 2026, la garantie
+    regardant le compte de qui n'en a pas, et elle coûtait un quart de moins."""
+    avenir = prospective.cout.avenir
+    assert avenir.annee(2020).garantie.facteur == pytest.approx(1.0, abs=0.01)
+    assert avenir.annee(2026).garantie.facteur < 1.05
+
+
 def test_le_contexte_rend_ses_attributs():
     """Le contexte ne remplace que la liste du coût, et la rend en sortant ;
     la variante est un univers, que le simulateur de l'étude calcule à la

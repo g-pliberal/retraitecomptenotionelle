@@ -1,0 +1,141 @@
+schema_version: 1
+id: transition_des_pensions_en_cours
+intitule: >-
+  Une pension déjà servie à la bascule passe par cinquièmes de ce qu'elle vaut
+  ce jour-là à ce que le compte en aurait servi ; elle suit la masse salariale
+  dès que sa caisse entre au compte, et la règle de sa caisse jusque-là.
+domaine: revalorisation
+etape: faire_vivre
+face: droit
+etat: transcrite
+effet: >-
+  Le scénario 6 : les pensions prises avant la bascule, et elles seules ; celles
+  des scénarios 1 à 5 ne la connaissent pas.
+lit:
+- ce que chaque régime sert à la bascule, sous le droit en vigueur
+- la pension que le compte aurait servie ce jour-là
+- l'année où chaque caisse entre au compte
+- la règle de revalorisation de chaque régime, et l'indice du compte
+ecrit:
+- la pension servie chaque année à compter de la bascule
+dates_qui_decident: [liquidation.date_effet, pension.echeance]
+versions:
+- id: transition_des_pensions_en_cours_proposition
+  textes:
+  - reference: README.md, le texte de la proposition (docs/architecture.md, § 3.1)
+    article: la transition des pensions déjà servies
+    citation: >-
+      Les pensions déjà servies passent par cinquièmes, de 2026 à 2030, de ce
+      que le retraité touche en 2026 à ce que son compte lui aurait servi
+    lu_le: 2026-12-31
+  - reference: README.md, le texte de la proposition (docs/architecture.md, § 3.1)
+    article: la transition des pensions déjà servies
+    citation: >-
+      Dès que sa caisse est entrée au compte, une pension en cours suit la masse
+      salariale, comme les pensions nouvelles
+    lu_le: 2026-12-31
+  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+    article: décisions 87 et 109, des 7 et 13 novembre 2026, la baisse par cinquièmes
+    citation: Un cinquième en 2026, la baisse entière en 2030
+    lu_le: 2026-12-31
+  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+    article: décision 113, du 13 novembre 2026, les pensions que le compte relève
+    citation: La règle joue dans les deux sens.
+    lu_le: 2026-12-31
+  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+    article: décision 37, du 7 novembre 2026, l'entrée d'une caisse
+    citation: >-
+      Les caisses se rattachent au régime général dès lors qu'elles n'ont plus
+      de réserve, pas avant
+    lu_le: 2026-12-31
+  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+    article: décision 43, du 7 novembre 2026, l'Agirc-Arrco
+    citation: >-
+      Le parti ne baisse que les pensions que l'État fixe ; l'Agirc-Arrco garde
+      les siennes jusqu'à ce qu'elle coule
+    lu_le: 2026-12-31
+  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+    article: décision 129, du 13 novembre 2026, ce dont la baisse se compte
+    citation: >-
+      La baisse montrée à un retraité est celle de ce qu'il touche en 2026
+    lu_le: 2026-12-31
+  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+    article: décision 153, du 31 décembre 2026, l'indexation
+    citation: >-
+      Les régimes qui adoptent le système notionnel à valeur actuarielle passent
+      au système d'indexation du système notionnel à valeur actuarielle donc les
+      salaires alors que les autres restent à l'indexation par les prix
+    lu_le: 2026-12-31
+  bornes:
+    pension.echeance: [null, null]
+  contenu:
+    droit: >-
+      Une pension prise avant la bascule vaut, ce jour-là, ce que le droit en
+      sert ; le compte lui en aurait servi une autre, la cible. L'écart se
+      parcourt par parts égales, une par année de `annees_de_baisse` : la
+      première l'année où la baisse commence, la dernière quatre ans plus tard.
+      Il se partage entre les régimes de la pension à proportion de ce que
+      chacun en sert, le compte ne distinguant pas la base de la
+      complémentaire. La règle joue dans les deux sens : une pension que le
+      compte relève monte de même. Une pension prise à compter de la bascule
+      est celle du compte dès le premier jour, et n'est pas concernée.
+
+      CHAQUE CAISSE A SA DATE. Un régime sans réserve est absorbé à la bascule ;
+      `caisses_a_part` nomme les autres, avec l'année où leurs réserves
+      s'épuisent et où elles entrent au compte (`entree`, nulle au-delà de
+      2070). Jusque-là, leurs pensions gardent leur règle : les prix, ou la
+      valeur de service que le COR projette à l'Agirc-Arrco ; ensuite, la masse
+      salariale, sans limite de durée. La baisse commence à la bascule pour les
+      pensions que l'État fixe (`a_la_bascule`), à l'entrée pour l'Agirc-Arrco,
+      qui fixe les siennes par accord (`a_l_entree`).
+
+      LES ANNÉES D'ENTRÉE sont celles que la projection des réserves donne
+      (`integration_complementaires.py`, décisions 36 à 48) pour une bascule en
+      2026 ; un test les relit. Une bascule plus tardive que l'une d'elles fait
+      entrer la caisse à la bascule. La complémentaire agricole, dont les
+      réserves tombent dès 2026, entre avec les régimes de base (décision 67).
+      La Banque de France, provisionnée, reste à part (décision 69), comme le
+      RAFP (72), qui n'est pas de la répartition. Les caisses que la projection
+      ne suit pas — les artistes-auteurs, les praticiens conventionnés, deux
+      régimes additionnels — restent à part, leurs pensions aux prix : une
+      hypothèse, sans effet sur la page Coût, dont la grille ne les compte pas.
+    parametres:
+      annees_de_baisse: 5
+      caisses_a_part:
+      - {regimes: [agirc_arrco, arrco_cultes, carcom], entree: 2030, baisse: a_l_entree}
+      - {regimes: [cnbf_complementaire], entree: 2049, baisse: a_la_bascule}
+      - {regimes: [ircantec], entree: null, baisse: a_la_bascule}
+      - {regimes: [rci], entree: null, baisse: a_la_bascule}
+      - regimes: [carcdsf_complementaire, carmf_complementaire, carpimko_complementaire,
+          carpv_complementaire, cavamac_complementaire, cavec_complementaire,
+          cavom_complementaire, cavp_complementaire, cipav_complementaire,
+          cprn_complementaire, cprn_section_b, cprn_colmar_metz]
+        entree: null
+        baisse: a_la_bascule
+      - {regimes: [crpnpac, crpnpac_tranche_2], entree: null, baisse: a_la_bascule}
+      - {regimes: [banque_de_france], entree: null, baisse: a_la_bascule}
+      - regimes: [ircec_raap, ircec_raap_taux_amenage, ircec_racd, ircec_racl,
+          asv_auxiliaires_medicaux, asv_chirurgiens_dentistes, asv_conventionnes,
+          asv_directeurs_laboratoire, asv_sages_femmes,
+          enseignants_prive_additionnel, gerants_debits_tabac]
+        entree: null
+        baisse: a_la_bascule
+  exemples: aucun trouvé
+sources:
+  lu_le: 2026-12-31
+  prochaine_relecture: 2027-03-31
+  lectures:
+  - type: autre
+    reference: README.md, le texte de la proposition
+    date: 2026-12-31
+  - type: autre
+    reference: >-
+      docs/feuille_de_route_programme.md, décisions 2, 3, 37 à 43, 69 à 72, 86,
+      87, 109, 113, 129 et 153
+    date: 2026-12-31
+code:
+  javascript:
+    moteur/js/revalorisation.js: [RevalorisationServie, partDeLaBaisse, finDeLaBaisse, coefficientEnCours, pensionEnCours, pensionAujourdhui]
+    moteur/js/cycle-de-vie.js: [niveauxNotionnels]
+  parametres: [annee_bascule]
+  tests: [tests/test_transition_des_pensions_en_cours.py, tests/test_integration_complementaires_baisse.py]

@@ -27,8 +27,15 @@ voies neuves ont été chiffrées au modèle, avec la règle d'avant pour compar
 et le propriétaire a pris la première. Elles sont écrites en données
 (``data/reference/etudes/indexation_scenario_6.yaml``) ; ce module en fait des
 coefficients, et ``cout.calculer_cout`` les reçoit par son option
-``indexation_liberale``, sans quoi rien ne change : le défaut du scénario 6
-reste la règle d'avant.
+``indexation_liberale``, sans quoi rien ne change.
+
+L'ÉTUDE EST D'AVANT LA RÈGLE QUE LE MODÈLE A PRISE. Le 31 décembre 2026, les
+décisions 147 et 153 ont remplacé celles qu'elle chiffre, et le scénario 6 a
+reçu sa transition (fiche ``transition_des_pensions_en_cours``) : la baisse des
+pensions en cours par cinquièmes, chaque caisse à sa date, la masse salariale
+dès qu'elle est entrée au compte. Les voies, elles, gardent la règle sous
+laquelle le propriétaire les a comparées : la baisse d'un coup, à la bascule,
+puis le chemin de la voie. « La règle d'avant » est cette règle-là.
 
 CE QUE LE PLANCHER PEUT ENCORE COÛTER (décision 75) se mesure chaque année, sur
 ce qui reste du stock, depuis ce que sa pension et sa règle valent ce jour-là,
@@ -43,10 +50,10 @@ coût sur ce qui reste du stock ; elle ne remonte jamais (promesse 4, décision
 lettre, elle ne baisse qu'une fois la réserve seule suffisante
 (``retour: au_seuil``).
 
-CE QUE LE MODULE CHANGE, ET RIEN D'AUTRE. Le coefficient de revalorisation des
-pensions du scénario 6 (:meth:`RevalorisationServie.coefficient_stock`, celui de
-la proposition), à compter de la bascule : le compte, sa conversion et la
-pension de liquidation restent ceux du modèle. Le plancher des COMPTES
+CE QUE LE MODULE CHANGE, ET RIEN D'AUTRE. Les coefficients de revalorisation des
+pensions du scénario 6 (``cout.coefficients_de_la_proposition``), à compter de
+la bascule : le compte, sa conversion et la pension de liquidation restent ceux
+du modèle. Le plancher des COMPTES
 (décision 44) n'y est pas : la masse salariale, sa règle, ne baisse en euros
 sous aucune des trajectoires étudiées.
 
@@ -748,27 +755,29 @@ class PensionsDuProgramme:
         """Un euro d'une pension liquidée en ``liquidation``, après la bascule."""
         return self._chemin("nouvelles", max(liquidation, self._base.annee_bascule))
 
-    def coefficient_stock(self, annee_liquidation: int, annee: int,
-                          prospectif: bool) -> float:
-        """Ce que vaut en ``annee``, en euros constants, un euro de pension du
-        scénario 6 liquidé en ``annee_liquidation``.
+    # -- ce que le coût en lit (``cout.coefficients_de_la_proposition``) --------
 
-        Avant la bascule, celui du modèle. Le stock — liquidé avant la
-        bascule — garde ce que le modèle l'a revalorisé jusqu'à elle, puis
-        suit la règle de la voie ; une pension liquidée après suit la règle
-        des nouvelles depuis sa liquidation."""
-        bascule = self._base.annee_bascule
+    def coefficient(self, annee_liquidation: int, annee: int) -> float:
+        """Ce que vaut en ``annee``, en euros constants, un euro que le compte
+        du scénario 6 a liquidé en ``annee_liquidation`` : la règle des
+        nouvelles depuis la liquidation, à compter de la bascule ; du STOCK,
+        liquidé avant elle, ce que le modèle l'a revalorisé jusqu'à elle, la
+        suite étant à :meth:`coefficients_en_cours`."""
+        stock = annee_liquidation < self._base.annee_bascule
         seulement = self._indexation.seulement
-        stock = annee_liquidation < bascule
         if (seulement == "stock" and not stock) or (seulement == "nouvelles" and stock):
             return 0.0
-        if annee < bascule:
-            return self._base.coefficient_stock(annee_liquidation, annee, prospectif)
         if stock:
-            borne = min(annee, self._base.derniere_annee)
-            return (self._base.coefficient_stock(annee_liquidation, bascule, prospectif)
-                    * self.detail_stock().servi[borne])
+            return self._base.coefficient(annee_liquidation, annee)
         if annee <= annee_liquidation:
             return 1.0
         borne = min(annee, self._base.derniere_annee)
         return self.detail_nouvelle(annee_liquidation).servi[borne]
+
+    def coefficients_en_cours(self, regimes: Mapping[str, float],
+                              annee: int) -> tuple[float, float]:
+        """Le stock depuis la bascule : la règle de la voie, sur ce que le
+        compte en aurait servi. La baisse s'y fait d'un coup, et aucune caisse
+        n'y a sa date : l'étude est d'avant la transition que le modèle a
+        reprise à son compte (décisions 87 et 153)."""
+        return 0.0, self.detail_stock().servi[min(annee, self._base.derniere_annee)]

@@ -1,9 +1,10 @@
 """Le coût du scénario 6 sous les voies de l'indexation (action 186, chantier 5).
 
 Le coût agrégé, recalculé sous une voie (``calculer_cout(indexation_liberale=…)``) :
-la règle d'avant redonne le modèle, α = 1 retire au scénario 6 ce que le
-nombre de retraités par cotisant lui demande, et la crise de l'emploi passe
-par la variante d'emploi que la page Coût sait déjà faire. Puis l'étude de
+la règle d'avant baisse les pensions en cours d'un coup, quand le modèle étale
+la baisse, α = 1 retire au scénario 6 ce que le nombre de retraités par
+cotisant lui demande, et la crise de l'emploi passe par la variante d'emploi
+que la page Coût sait déjà faire. Puis l'étude de
 ``scripts/indexation_scenario_6.py``, sur ce qu'elle établit par
 construction.
 """
@@ -32,25 +33,32 @@ def _par_annee(cout):
     return {ligne.annee: ligne for ligne in cout.solde.annees}
 
 
-def test_sous_la_regle_d_avant_le_scenario_6_coute_ce_que_le_modele_calcule():
-    modele, avant = _par_annee(memoire.cout()), _par_annee(_sous("avant", "cor"))
-    assert set(modele) == set(avant)
-    for annee, ligne in modele.items():
-        assert avant[annee].depense(LIBERAL) == pytest.approx(ligne.depense(LIBERAL),
-                                                              rel=1e-9), annee
-        assert avant[annee].solde(LIBERAL) == pytest.approx(ligne.solde(LIBERAL),
-                                                            rel=1e-9, abs=1e-15), annee
+def test_la_regle_d_avant_baisse_d_un_coup_ce_que_le_modele_etale():
+    """La règle d'avant est la baisse entière dès la bascule, puis les prix : le
+    modèle, qui l'étale par cinquièmes et mène ensuite les pensions en cours
+    par la masse salariale, sert davantage chaque année à compter d'elle, et la
+    même chose avant."""
+    modele, avant = memoire.cout(), _sous("avant", "cor")
+    rapports = {ligne.annee: ligne.rapports[LIBERAL] for ligne in avant.avenir.annees}
+    for ligne in modele.avenir.annees:
+        if ligne.annee < 2026:
+            assert rapports[ligne.annee] == pytest.approx(ligne.rapports[LIBERAL], rel=1e-12)
+        else:
+            assert rapports[ligne.annee] < ligne.rapports[LIBERAL], ligne.annee
+        if ligne.annee <= 2026:
+            assert rapports[ligne.annee] == pytest.approx(
+                ligne.rapport_baisse_entiere, rel=1e-12)
 
 
 def test_sous_alpha_un_le_scenario_6_sert_moins_a_compter_de_la_bascule():
-    modele, regle = _par_annee(memoire.cout()), _par_annee(_sous("regle", "cor"))
+    avant, regle = _par_annee(_sous("avant", "cor")), _par_annee(_sous("regle", "cor"))
     # La bascule elle-même ne change rien : la règle joue à compter de 2027.
-    assert regle[2026].depense(LIBERAL) == pytest.approx(modele[2026].depense(LIBERAL),
+    assert regle[2026].depense(LIBERAL) == pytest.approx(avant[2026].depense(LIBERAL),
                                                          rel=1e-9)
     for annee in (2030, 2050, 2070):
-        assert regle[annee].depense(LIBERAL) < modele[annee].depense(LIBERAL)
+        assert regle[annee].depense(LIBERAL) < avant[annee].depense(LIBERAL)
     # Les autres systèmes ne bougent pas.
-    assert regle[2050].depense("actuel") == modele[2050].depense("actuel")
+    assert regle[2050].depense("actuel") == avant[2050].depense("actuel")
 
 
 def test_la_crise_de_l_emploi_retire_au_pib_ce_qu_elle_retire_a_l_emploi():

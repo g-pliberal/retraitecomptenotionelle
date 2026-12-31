@@ -477,6 +477,24 @@ affirmations:
     etat: verifiee
     controle: proposition_retroactive
 
+  - id: accueil.question_retraite_par_etapes
+    page: /
+    extrait: "Elle y passe par étapes, un cinquième de l'écart par an"
+    porte: >-
+      la dépense de la proposition rejoint celle d'une baisse faite d'un coup en
+      2034, un cinquième de l'écart par an, l'Agirc-Arrco à compter de 2030
+    etat: verifiee
+    controle: baisse_du_stock_par_cinquiemes
+
+  - id: accueil.question_retraite_suit_les_salaires
+    page: /
+    extrait: "puis suit les salaires du pays"
+    porte: >-
+      une pension en cours suit la masse salariale dès que sa caisse est entrée
+      au compte, et sans limite de durée
+    etat: verifiee
+    controle: pension_recalculee_suit_les_salaires
+
   - id: accueil.question_carriere_recalculee
     page: /
     extrait: "Toute votre carrière est recalculée depuis la première cotisation"
@@ -1265,14 +1283,23 @@ affirmations:
     etat: verifiee
     controle: depense_totale_et_repartition
 
-  - id: cout.baisse_du_stock_d_un_coup
+  - id: cout.baisse_du_stock_par_cinquiemes
     page: /cout
-    extrait: "La baisse des pensions d'aujourd'hui est comptée d'un coup."
+    extrait: "elle recalcule aussi les pensions déjà servies, par cinquièmes"
     porte: >-
-      dès l'année de la bascule, la dépense de la proposition porte toute la
-      baisse des pensions servies, que le programme étale sur cinq ans
+      la dépense de la proposition rejoint celle d'une baisse faite d'un coup en
+      2034, un cinquième de l'écart par an, l'Agirc-Arrco à compter de 2030
     etat: verifiee
-    controle: baisse_du_stock_entiere_des_la_bascule
+    controle: baisse_du_stock_par_cinquiemes
+
+  - id: cout.caisse_a_part_pour_ses_pensions_en_cours
+    page: /cout
+    extrait: "Une caisse qui entre plus tard n'est à part que pour ses pensions en cours."
+    porte: >-
+      les pensions servies à la bascule gardent la règle de leur caisse jusqu'à
+      son entrée ; une pension prise ensuite suit le compte dès le premier jour
+    etat: verifiee
+    controle: caisse_a_part_pour_ses_pensions_en_cours
 
   - id: cout.systemes_theoriques
     page: /cout
@@ -1631,13 +1658,6 @@ affirmations:
     etat: verifiee
     controle: pas_d_elasticite_d_assiette
 
-  - id: cout.limite_stock
-    page: /cout
-    extrait: "les pensions en cours à la bascule"
-    porte: la revalorisation du stock est sur les prix par défaut
-    etat: verifiee
-    controle: stock_sur_les_prix
-
   - id: cout.limite_coefficient
     page: /cout
     extrait: "ce que le coefficient d'équilibre ferait"
@@ -1730,10 +1750,10 @@ affirmations:
 
   - id: cout.limite_reprise
     page: /cout
-    extrait: "la part de l'avance que la succession couvre"
-    porte: la part reprise est lue sur le patrimoine des retraités, ou posée par un réglage
+    extrait: "calculés sur le patrimoine des ménages retraités selon leur revenu"
+    porte: la part de l'avance que la succession couvre est lue sur le patrimoine des retraités
     etat: verifiee
-    controle: part_de_reprise_est_un_reglage
+    controle: part_de_reprise_lue_sur_le_patrimoine
 
   # .. la cascade : ce que chaque mesure déplace .............................
 

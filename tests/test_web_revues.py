@@ -493,6 +493,13 @@ def test_cas_types_dit_du_reglage_ce_que_le_solde_dit(contexte):
         assert f"{precis} en {annee_minimum}" in cas_types
         assert f"{dernier} en {fin}" in cas_types
         assert f"son plus bas, {precis} en {annee_minimum}" in cout
+    # Un plus bas d'avant la fin des étapes se dit pour ce qu'il est : la recette
+    # y a déjà changé, les pensions servies pas encore.
+    en_chemin = ("Ce plus bas est celui de la transition : les cotisations y sont déjà au taux "
+                 "unique, les pensions servies n'ont pas fini de baisser.")
+    for page in (cas_types, cout):
+        assert (en_chemin in " ".join(html.unescape(page).split())
+                ) is (sous_un < len(coefficients) and annee_minimum < FIN_DES_ETAPES)
     # Et dans aucun cas la page ne lit plus un coefficient comme une économie.
     assert "comme\nune économie" not in cout
     assert "Le coefficient se lit dans les deux sens" in cout
@@ -632,7 +639,7 @@ def test_la_phrase_du_reglage_tient_quel_que_soit_le_signe():
         assert "<strong" not in phrase, nom
     # La page telle qu'elle est, sa branche remplacée par la plus longue.
     affichee = pages._lecture_reglage_proposition(
-        pages._reglage_proposition(site().contexte.cout().solde))
+        pages._reglage_proposition(site().contexte.cout().solde, FIN_DES_ETAPES))
     # Depuis le 16 novembre 2026, elle est dans la bulle « Et le niveau
     # général ? » (action 189, étape 2) : sa longueur ne pèse plus sur le
     # budget de la page.
@@ -1263,8 +1270,48 @@ def test_le_resume_dit_au_retraite_que_sa_pension_serait_recalculee():
     texte = re.sub(r"[ \t\n]+", " ", re.sub(r"<[^>]+>", " ", bref))
     assert "votre retraite est aujourd'hui de 1\u202f600\u202f€ nets par mois" in texte
     assert "celle de votre départ, en avril 2017, revalorisée depuis" in texte
-    assert "elle serait recalculée sur ce qui a été cotisé" in texte
+    assert re.search("elle serait recalculée sur ce qui a été cotisé, par étapes : "
+                     "[0-9\u202f]+€ nets par mois en 2034\\.", texte), texte
     assert "Pendant que vous travaillez" not in texte
+
+
+def test_le_resume_dit_quand_la_pension_recalculee_est_entiere():
+    """La proposition ne baisse pas une pension en cours d'un coup : un
+    cinquième de l'écart par an à compter de 2026, donc jusqu'en 2030
+    (décision 87), et jusqu'en 2034 pour qui touche l'Agirc-Arrco, qui n'entre
+    au compte qu'en 2030 (décision 43). Le montant est celui de cette année-là,
+    et la note qui dit de quand sont les montants l'excepte."""
+    for statut, fin in (("fonctionnaire_etat", 2030), ("salarie_prive_non_cadre", 2034)):
+        corps = rendre("/simuler", {
+            "situation": "retraite", "saisie_par": "revenu", "unite_revenu": "moyen",
+            "salaire": "1.2", "naissance": "1955-03-01", "liquidation": "2017-04-01",
+            "debut": "1975-09-01", "statut": statut})[1]
+        texte = re.sub(r"[ \t\n]+", " ", re.sub(r"<[^>]+>", " ", corps))
+        assert re.search("Avec notre proposition, elle serait recalculée sur ce qui a été "
+                         f"cotisé, par étapes : [^.]* par mois en {fin}\\.", texte)
+        assert ("Sauf celui du système 4, que la proposition n'atteint que par étapes, "
+                f"en {fin}.") in texte
+
+
+def test_ce_que_les_recettes_paient_de_la_pension_recalculee_se_lit_une_fois_les_etapes_faites():
+    """Le montant de la proposition est celui de 2034 ; ce que les recettes en
+    paient se lit donc de 2034 à la fin, non dès 2026, quand les pensions de
+    tous n'ont pas fini de baisser et que le régime unique n'en couvre que les
+    trois quarts. Un départ de 1995 pèse surtout sur ces premières années : la
+    page lui disait que les recettes n'en paieraient que 84 %, quand aucune
+    année d'après 2034 ne descend sous 92 %."""
+    corps = rendre("/simuler", {
+        "situation": "retraite", "saisie_par": "revenu", "unite_revenu": "moyen",
+        "salaire": "1", "naissance": "1935-03-01", "liquidation": "1995-04-01",
+        "debut": "1955-09-01", "statut": "salarie_prive_non_cadre"})[1]
+    texte = " ".join(_sans_balises(corps).replace("\u202f", " ").split())
+    coefficients = {ligne.annee: ligne.coefficient("notionnel_liberal")
+                    for ligne in site().contexte.cout().solde.annees}
+    apres = [valeur for annee, valeur in coefficients.items() if annee >= FIN_DES_ETAPES]
+    ligne = re.search(r"La proposition libérale (\d+) % (\d+) % (\d,\d+) ", texte)
+    assert int(ligne[1]) == round(100 * coefficients[2026])
+    assert round(min(apres), 2) <= float(ligne[3].replace(",", ".")) <= max(apres)
+    assert f"Celle de la proposition se lit à compter de {FIN_DES_ETAPES}" in texte
 
 
 def test_le_retraite_lit_le_chemin_de_sa_pension_depuis_son_depart():
@@ -1648,6 +1695,34 @@ def test_l_accueil_dit_de_combien_la_retraite_baisse(contexte):
             f"{g.pourcentage(-ecarts.deja_liquidees, decimales=0)} en médiane") in texte
     # La preuve est à un clic : la grille des carrières types.
     assert '<a href="cas-types/">treize carrières types</a>' in texte
+
+
+def test_l_accueil_dit_au_retraite_les_etapes_et_ce_que_sa_pension_suit_ensuite():
+    """L'accueil disait que la pension recalculée « reste ensuite revalorisée sur
+    les prix », et le tableau des points de blocage que « l'indexation sur les
+    prix est conservée » : la règle d'avant la décision 153, qui lui fait suivre
+    la masse salariale dès que sa caisse est entrée au compte. La baisse se fait
+    par cinquièmes à compter de 2026 (décision 87), de 2030 pour la part de
+    l'Agirc-Arrco (décision 43), et une caisse n'entre qu'une fois ses réserves
+    épuisées (décision 37)."""
+    texte = _replier(html.unescape(re.sub(r"<[^>]+>", "", rendre("/", {})[1]))
+                     .replace("\u202f", " "))
+    reponse = texte[texte.index("Votre pension serait recalculée sur ce qui"):]
+    reponse = reponse[:reponse.index("Pour votre cas, choisissez")]
+    assert ("Elle y passe par étapes, un cinquième de l'écart par an, à compter de 2026, ou de "
+            "2030 pour la part de l'Agirc-Arrco, puis suit les salaires du pays.") in reponse
+    assert "sur les prix" not in reponse
+    assert ("le compte notionnel remplace par cinquièmes la pension du droit en vigueur, et ce "
+            "qui n'a pas été cotisé n'est plus servi") in texte
+    assert ("Les régimes fusionnent en un seul ; une caisse qui a des réserves y entre quand "
+            "elles s'épuisent, l'Agirc-Arrco en 2030, et ses pensions gardent sa règle "
+            "jusque-là.") in texte
+    assert "l'indexation sur les prix est conservée" not in texte
+    assert ("Nous ne retirons que ce qui n'a pas été cotisé, par cinquièmes et non d'un coup, "
+            "et la garantie est dans le même texte.") in texte
+    assert "les prix gardés aux pensions déjà servies" not in texte
+    assert ("l'âge légal de 65 ans et la baisse par étapes des pensions déjà servies compris."
+            ) in texte
 
 
 @pytest.mark.parametrize(("part", "mots"), [
@@ -2291,10 +2366,21 @@ def test_la_rubrique_des_reserves_de_la_page_cout_ne_suit_plus_le_patron():
     assert "La recette réagit sur quatre points" in cout[cout.index('id="cout-postes"'):]
     assert "garde les réversions déjà versées" in cout[cout.index('id="cout-postes"'):]
     assert "sans toucher aux écarts entre carrières" in cout[cout.index('id="cout-equilibre"'):]
-    simuler = rendre("/simuler", {})[1]
-    assert "où ce stock est éteint" in simuler
-
-
+    # Les pensions en cours ne se règlent plus : la proposition a sa transition,
+    # et le site ne montre pas les réformes que ce réglage gouverne encore. Une
+    # adresse qui le porte le garde (`test_formulaire`).
+    formulaire = rendre("/simuler", {})[1]
+    assert '<select id="stock"' not in formulaire
+    # La page Coût n'a plus de réglage depuis le 11 octobre 2026 : elle n'en
+    # promet plus. La part reprise sur la succession ne jouait que là, et le
+    # champ que le simulateur lui gardait ne changeait donc plus rien.
+    assert 'id="reprise"' not in formulaire
+    en_clair = " ".join(_sans_balises(cout).replace("\u202f", " ").split())
+    for promesse in ("Ce qui se règle est dit sous son réglage", "Le réglage « Part de l'avance",
+                     "capitalisé » de cette page", "Changer le réglage change ce tableau"):
+        assert promesse not in en_clair, promesse
+    en_clair = " ".join(_sans_balises(formulaire).split())
+    assert "les recalcule sous les réglages" not in en_clair
 
 # -- action 13 : la certification datée série par série -------------------------
 
@@ -3214,16 +3300,18 @@ def test_le_solde_de_la_proposition_se_dit_selon_son_signe(proposition, actuel, 
 
 def test_l_accueil_dit_du_solde_ce_que_ses_points_de_blocage_en_disent():
     """« Son déficit moyen reste inférieur à celui du système actuel », disait
-    la réponse, au-dessus d'un tableau qui donne un excédent de 0,1 point. Elle
+    la réponse, au-dessus d'un tableau qui donnait un excédent de 0,1 point :
+    les deux lisent la même mesure. Elle est un déficit depuis que les pensions
+    déjà servies baissent par étapes et suivent la masse salariale. La réponse
     disait aussi le compte « garantie vieillesse comprise », quand la garantie,
     payée par l'impôt, est hors de ce compte."""
     accueil = _sans_balises(rendre("/", {})[1])
     reponse = accueil[accueil.index("Combien cela coûte-t-il, et qui paie"):]
     mesures = pages.MESURES_BLOCAGES
-    assert mesures["solde_moyen_proposition"] > 0 > mesures["solde_moyen_actuel"]
-    excedent = _sans_balises(g.nombre(mesures["solde_moyen_proposition"], 1))
-    assert reponse.count(f"un excédent de {excedent} point") == 2, reponse[:900]
-    assert "déficit moyen" not in reponse
+    assert mesures["solde_moyen_actuel"] < mesures["solde_moyen_proposition"] < 0
+    deficit = _sans_balises(g.nombre(-mesures["solde_moyen_proposition"], 1))
+    assert reponse.count(f"un déficit de {deficit} point") == 2, reponse[:900]
+    assert "un excédent de" not in reponse
     assert "La garantie vieillesse, payée par l'impôt, est hors de ce compte" in reponse
 
 
@@ -3401,12 +3489,19 @@ def test_les_comptes_theoriques_disent_les_taux_qu_ils_portent():
     assert "les 28 % prélevés aujourd'hui" not in resultats
 
 
+#: L'année où la dernière pension servie devient celle du compte : l'Agirc-Arrco
+#: y entre en 2030, ses réserves épuisées (``projeter_les_caisses``), et baisse
+#: les siennes en cinq ans, 2030 comprise (décisions 43 et 87).
+FIN_DES_ETAPES = 2034
+
+
 def test_la_page_cout_ne_prete_pas_la_theorie_a_la_proposition():
     """La note d'ouverture disait que « notre compte ne dépenserait pas moins »,
     sur la page où la proposition verse un cinquième de moins : c'est la théorie
     d'un compte notionnel qui se règle seul, que ni la proposition ni aucune
-    courbe n'applique. La mesure est celle de 2030, la première année où la
-    baisse des pensions servies est entière (décision 87). L'équilibre de 2055
+    courbe n'applique. La mesure est celle de 2034, la première année où la
+    baisse des pensions servies est entière : l'Agirc-Arrco entre en 2030, et
+    baisse les siennes en cinq ans (décisions 43 et 87). L'équilibre de 2056
     est celui de la proposition : les comptes théoriques sont excédentaires dès
     2026."""
     page = _sans_balises(rendre("/cout", {})[1])
@@ -3414,7 +3509,7 @@ def test_la_page_cout_ne_prete_pas_la_theorie_a_la_proposition():
                  "En comptes notionnels dès"):
         assert faux not in page, faux
     cout = site().contexte.cout()
-    an = site().contexte.base.annee_bascule + 4
+    an = FIN_DES_ETAPES
     actuel = cout.solde.annee(an).depense("actuel")
     proposition = (cout.solde.annee(an).depense("notionnel_liberal")
                    + cout.avenir.annee(an).part_pib(COMPOSANTE_GARANTIE))
@@ -3428,19 +3523,51 @@ def test_la_page_cout_ne_prete_pas_la_theorie_a_la_proposition():
     assert re.search(r"Avec notre proposition dès \d{4}, les comptes se rééquilibrent", page)
 
 
-def test_la_page_cout_dit_que_la_baisse_du_stock_y_est_faite_d_un_coup():
-    """Le programme baisse les pensions servies par cinquièmes (décision 87) ; le
-    calcul le fait en une fois. Tant qu'il ne suit pas, la page le dit, avec ce
-    que la première année coûterait de plus : quatre cinquièmes de l'écart."""
-    solde = site().contexte.cout().solde
-    an = site().contexte.base.annee_bascule
-    pib = pages._pib_de_conversion(site().contexte.comptes(), an)
-    ligne = solde.annee(an)
-    reporte = 0.8 * (ligne.depense("actuel") - ligne.depense("notionnel_liberal")) * pib
-    page = " ".join(_sans_balises(rendre("/cout", {})[1]).replace("\u202f", " ").split())
-    assert "La baisse des pensions d'aujourd'hui est comptée d'un coup." in page
-    assert " ".join(f"de l'ordre de {pages.milliards(reporte, 0)} la première année"
-                    .replace("\u202f", " ").split()) in page
+def test_la_page_cout_dit_que_les_pensions_servies_baissent_par_etapes():
+    """Le programme baisse les pensions servies par cinquièmes à compter de 2026
+    (décision 87) ; l'Agirc-Arrco, qui fixe les siennes, garde sa règle jusqu'à
+    son entrée au compte en 2030, puis les baisse de même (décision 43). Le
+    calcul le suit, et la page ne dit plus qu'il fait la baisse d'un coup. Elle
+    dit pourquoi le régime unique emprunte tant les premières années : la
+    cotisation est à 18 % dès le premier jour (décisions 111 et 139), les
+    pensions n'arrivent à celles du compte qu'au bout des étapes."""
+    en_clair = lambda corps: " ".join(_sans_balises(corps).replace("\u202f", " ").split())
+    page = en_clair(rendre("/cout", {})[1])
+    assert "comptée d'un coup" not in page
+    assert ("elle recalcule aussi les pensions déjà servies, par cinquièmes : de 2026 à 2030, "
+            f"et de 2030 à {FIN_DES_ETAPES} pour celles de l'Agirc-Arrco") in page
+    assert "Une caisse qui entre plus tard n'est à part que pour ses pensions en cours." in page
+    for annee, en_chemin in ((2026, True), (2030, True), (2040, False)):
+        corps = rendre("/cout", {"flux": str(annee)})[1]
+        carte = en_clair(re.search(r'<section class="cle" id="cout-flux".*?</section>',
+                                   corps, re.S).group(0))
+        assert f"En {annee}, le régime unique" in carte
+        assert (": les cotisations baissent d'un coup, les pensions par étapes." in carte
+                ) is en_chemin, annee
+    dette = site().contexte.cout().dette
+    plus_haute = [ligne.annee for ligne in dette.annees
+                  if dette.stock("notionnel_liberal", ligne.annee)
+                  > dette.stock("actuel", ligne.annee)]
+    assert plus_haute == list(range(2026, plus_haute[-1] + 1))
+    assert f"Elle dépasse celle du système actuel jusqu'en {plus_haute[-1]}" in page
+    # Ce que la garantie regarde repart de haut à la bascule, où les pensions
+    # servies n'ont fait qu'un cinquième du chemin, retombe avec elles, puis
+    # suit les salaires : la page disait qu'il ne faisait que monter.
+    avenir = site().contexte.cout().avenir
+    facteurs = {annee: avenir.annee(annee).garantie.facteur
+                for annee in (2024, 2026, 2030, 2050)}
+    assert facteurs[2024] < facteurs[2030] < facteurs[2026]
+    assert facteurs[2030] < facteurs[2050]
+    assert (f"Il repart de {facteurs[2026]:.2f}".replace(".", ",") + " en 2026, où les pensions "
+            "déjà servies n'ont fait qu'un cinquième du chemin, retombe jusqu'en 2030, puis "
+            "monte avec les salaires, face à un plancher indexé sur les prix.") in page
+    tableau = page[page.index("La garantie vieillesse dans la trajectoire"):][:900]
+    assert re.search(rf" 2026 {facteurs[2026]:.2f}".replace(".", ","), tableau)
+    # Et la page Méthode, qui dit ce que la proposition ne fait pas comme la
+    # théorie : le recalcul d'une pension déjà servie y est entier d'emblée.
+    assert ("Et il ne mène les pensions déjà servies au montant du compte que par cinquièmes : "
+            f"de 2026 à 2030, et de 2030 à {FIN_DES_ETAPES} pour celles de l'Agirc-Arrco."
+            ) in en_clair(rendre("/methode", {})[1])
 
 
 def test_la_page_cout_dit_ce_qui_separe_les_systemes_3_et_4_sur_le_passe():
@@ -3524,13 +3651,14 @@ def test_l_accueil_nomme_les_cinq_pays_a_comptes_notionnels():
             "et en Norvège") in accueil
 
 
-def test_la_regle_du_stock_ne_se_dit_plus_que_de_la_proposition():
+def test_une_pension_servie_suit_son_compte_et_la_proposition_y_mene_par_etapes():
     """La page prêtait aux systèmes 2 à 4 une même règle, l'indice du compte
     jusqu'à la bascule, puis les prix. Un compte qui a toujours existé (2 et 3)
     n'a pas de stock : sa pension suit son indice toute la retraite, la seule
     règle sous laquelle le capital se divise par l'espérance de vie (COR,
-    septième rapport, 2010, annexe 8). Seule la proposition garde les prix aux
-    pensions servies à la bascule."""
+    septième rapport, 2010, annexe 8). La proposition y mène les pensions en
+    cours par étapes (décision 87), et ne leur garde pas les prix une fois leur
+    caisse entrée au compte (décision 153)."""
     page = " ".join(_sans_balises(rendre("/simuler", {
         "naissance": "1950-01", "sexe": "H", "statut": "salarie_prive_non_cadre",
         "debut": "20", "liquidation": "2012-02", "salaire": "0.8"})[1])
@@ -3538,8 +3666,6 @@ def test_la_regle_du_stock_ne_se_dit_plus_que_de_la_proposition():
     assert "réglée plus haut jusqu'à la bascule de 2026, puis les prix, comme" not in page
     assert ("Les systèmes 2 à 4 ne sont pas le droit : leur pension servie suit la règle que le "
             "modèle prête aux comptes notionnels, la règle d'indexation réglée plus haut, de "
-            "votre départ à aujourd'hui") in page
-    assert "la proposition, le système 4, la quitte pour les prix à la bascule de 2026" in page
-    assert ("Ce que la proposition, le système 4, fait des pensions déjà servies le jour où elle "
-            "s'applique") in page
-    assert "Les systèmes 2 et 3 n'en ont pas : leur compte a toujours existé" in page
+            "votre départ à aujourd'hui, comme sur la page Coût.") in page
+    assert "la quitte pour les prix" not in page
+    assert "La proposition, le système 4, n'y mène la vôtre que par étapes, de 2026 à 2034." in page

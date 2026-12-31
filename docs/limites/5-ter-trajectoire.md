@@ -75,6 +75,25 @@ désormais CALCULÉ, section « Le solde, et non le coût » de la même page, �
 partir des ressources que le COR publie ; il n'est toujours pas appliqué, et le
 § 5 dit ce que cette distinction coûte.
 
+**La transition des pensions en cours, dans la proposition.** Une pension déjà
+servie à la bascule passe de ce que le droit sert à ce que le compte servirait
+par cinquièmes, et chaque caisse n'entre au compte qu'une fois ses réserves
+épuisées ; ses pensions suivent alors la masse salariale. La règle est une
+fiche, `data/reference/regles/proposition/transition_des_pensions_en_cours.yaml`,
+et son calcul est dans `moteur/js/revalorisation.js`. Ce qu'elle laisse de côté
+va surtout dans un sens : la proposition coûterait un peu plus que la page ne le
+dit. Jusqu'à son entrée, le programme laisse à une caisse ses règles pour les
+pensions qu'elle ouvre et ses cotisations pour les actifs qu'elle assure ; le
+calcul sert au compte toute pension nouvelle et fait cotiser tout le monde au
+taux unique dès la bascule. Les réserves qu'une caisse emploie d'ici là ne
+couvrent rien du déficit compté. L'année où chacune entre est écrite dans la
+fiche, pour la bascule de référence : un test la relit dans la projection des
+réserves (`test_la_transition_fait_entrer_chaque_caisse_a_l_annee_projetee`), mais
+elle ne bouge ni avec les variantes de population ni avec un réglage. Quand
+plusieurs caisses servent une même pension, l'écart entre le droit et le compte
+se partage entre elles à proportion de ce que chacune sert. Et les réversions
+déjà versées restent sur les prix : la proposition les garde telles quelles.
+
 **Ce que le pas de la grille laisse passer.** Une génération sur cinq est
 simulée, et chacune représente les cinq classes d'âge qui l'entourent, décalées
 d'un an à deux ans, chacune liquidant sa propre année : celle que le droit de
@@ -506,11 +525,11 @@ projetée. Le rapport de masses varie ainsi de <!--chiffre:mesure(derive_cor?ann
 **La seconde lecture améliore le solde moyen.** Elle réduit la dépense
 de la proposition quatre années sur cinq, et chaque année de 2042 à 2069.
 En 2070, les pensions contributives représentent
-<!--chiffre:mesure(part_pib?scenario=6&annee=2070&borne=haute)-->8,185<!--/--> % du PIB (<!--chiffre:mesure(part_pib?scenario=6&annee=2070)-->8,185<!--/--> % dans la première lecture).
-Sur 2026-2070, le solde moyen atteint <!--chiffre:mesure(solde_moyen?scenario=6&borne=haute)-->+0,20<!--/--> % du PIB
-(<!--chiffre:mesure(solde_moyen?scenario=6)-->+0,13<!--/--> % dans la première lecture). En 2070, le coefficient d'équilibre
-est de <!--chiffre:mesure(coefficient?scenario=6&borne=haute)-->1,194<!--/--> (<!--chiffre:mesure(coefficient?scenario=6)-->1,194<!--/-->) et la dette nette de
-<!--chiffre:mesure(dette?scenario=6&borne=haute)-->-7<!--/--> % du PIB (<!--chiffre:mesure(dette?scenario=6)-->-3<!--/--> %). Le signe négatif correspond à une réserve,
+<!--chiffre:mesure(part_pib?scenario=6&annee=2070&borne=haute)-->8,188<!--/--> % du PIB (<!--chiffre:mesure(part_pib?scenario=6&annee=2070)-->8,189<!--/--> % dans la première lecture).
+Sur 2026-2070, le solde moyen atteint <!--chiffre:mesure(solde_moyen?scenario=6&borne=haute)-->−0,23<!--/--> % du PIB
+(<!--chiffre:mesure(solde_moyen?scenario=6)-->−0,30<!--/--> % dans la première lecture). En 2070, le coefficient d'équilibre
+est de <!--chiffre:mesure(coefficient?scenario=6&borne=haute)-->1,193<!--/--> (<!--chiffre:mesure(coefficient?scenario=6)-->1,193<!--/-->) et la dette nette de
+<!--chiffre:mesure(dette?scenario=6&borne=haute)-->27<!--/--> % du PIB (<!--chiffre:mesure(dette?scenario=6)-->31<!--/--> %). Le signe négatif correspond à une réserve,
 plus importante dans la seconde lecture. Les deux colonnes de la page Coût
 gardent la même dépense du système actuel et la même garantie vieillesse,
 calculée à partir de la distribution des pensions.

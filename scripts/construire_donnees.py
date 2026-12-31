@@ -69,6 +69,9 @@ from retraite_notionnelle.donnees.distribution import (  # noqa: E402
     DistributionPensions,
 )
 from retraite_notionnelle.donnees.patrimoine import PatrimoineMenages  # noqa: E402
+from retraite_notionnelle.donnees.transition import (  # noqa: E402
+    transition_des_pensions_en_cours,
+)
 from retraite_notionnelle.donnees.vie_en_couple import VieEnCouple  # noqa: E402
 from retraite_notionnelle.avantages import charger_avantages  # noqa: E402
 from retraite_notionnelle.donnees.cotisants import EffectifsCotisants  # noqa: E402
@@ -137,7 +140,7 @@ CALIBRATIONS = DONNEES / "derive" / "calibrations_mortalite.json"
 #: qu'un site en cache ne lise pas un paquet qu'il ne comprend pas : le site
 #: attend la sienne (``VERSION_PAQUET``, ``moteur/js/contexte.js``), et redemande
 #: au serveur un paquet qui n'a pas celle-là, depuis le 11 octobre 2026.
-VERSION = 53
+VERSION = 54
 
 
 def _serie(serie: SerieAnnuelle) -> dict:
@@ -3166,6 +3169,9 @@ def construire(bilan: bytes, agregats: bytes) -> bytes:
         "sortes_d_evenement": _sortes_d_evenement(),
         "neutralisations": _neutralisations(),
         "univers": _univers(),
+        # Le sort de chaque caisse sous la transition des pensions en cours de la
+        # proposition (`RevalorisationServie.sortDe`).
+        "transition_des_pensions_en_cours": transition_des_pensions_en_cours(DONNEES),
         "services_ouvrant_pension": _services_ouvrant_pension(),
         "surcote_parentale": _surcote_parentale(),
         "majoration_enfants_points": _majoration_enfants_points(),
@@ -3233,6 +3239,10 @@ def main(argv: list[str] | None = None) -> int:
     arguments = analyseur.parse_args(argv)
     from retraite_notionnelle import Parametres, memoire
 
+    if not arguments.verifier:
+        # Le coût demande ses séries au portage, qui lit le paquet du dépôt :
+        # celui des sources du jour, sous le bilan et les agrégats d'avant.
+        PAQUET.write_bytes(construire(EQUILIBRE.read_bytes(), AGREGATS.read_bytes()))
     with memoire.d_avance(calculs_lourds(Parametres())):
         attendus = sorties()
 

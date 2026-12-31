@@ -66,10 +66,11 @@ from retraite_notionnelle.cout import (
     REGLE_COMPTE,
     REGLE_PRIX,
     REGLE_PROSPECTIVE,
-    REGLE_STOCK,
+    REGLE_TRANSITION,
     Dette,
     calculer_dette,
     calculer_engagements,
+    coefficients_de_la_proposition,
     masse_du_scenario,
     regle_revalorisation,
 )
@@ -2154,10 +2155,10 @@ def test_une_ponderation_inconnue_est_refusee(depenses, population):
 
 def test_chaque_systeme_revalorise_ce_qu_il_sert_selon_sa_regle():
     """Le système actuel sur les prix, les notionnels sur la règle du compte ;
-    la proposition seule y ajoute la règle du stock, qui garde les prix aux
-    pensions en cours à la bascule."""
+    la proposition seule y ajoute une transition, qui mène les pensions en
+    cours à la bascule de celle du droit à celle du compte."""
     assert regle_revalorisation("actuel") == REGLE_PRIX
-    assert regle_revalorisation("notionnel_liberal") == REGLE_STOCK
+    assert regle_revalorisation("notionnel_liberal") == REGLE_TRANSITION
     for cle, _ in SCENARIOS:
         if cle in ("actuel", "notionnel_liberal"):
             continue
@@ -2184,9 +2185,11 @@ def test_l_engagement_revalorise_comme_les_masses(depenses, population, monkeypa
     regle = RevalorisationServie.coefficient_stock
     monkeypatch.setattr(
         RevalorisationServie, "coefficient_stock",
-        lambda soi, liquidation, annee, prospectif:
-            2.0 * regle(soi, liquidation, annee, prospectif),
-    )
+        lambda soi, liquidation, annee: 2.0 * regle(soi, liquidation, annee))
+    monkeypatch.setattr(
+        "retraite_notionnelle.cout.coefficients_de_la_proposition",
+        lambda *arguments: tuple(
+            2.0 * coefficient for coefficient in coefficients_de_la_proposition(*arguments)))
     double = calculer_engagements(simulateur, depenses, population, 2021,
                                   scenarios, cas_types=cas)
     assert double.part_pib("actuel") == pytest.approx(
@@ -2515,11 +2518,13 @@ def test_la_proposition_s_indexe_sur_la_masse_de_la_variante(population):
                                            annee_ouverture_garantie=2015,
                                            pension=1.0, ressources_garantie=1.0),
                        parts_regimes={"regime_general": 1.0})
+    # La pension en cours suit la masse salariale depuis la bascule, qui l'a
+    # prise au compte : celle de la variante.
     portee = replace(simple, capitaux=(1.2,) * 5)
     masses, _, _ = _masses([simple], population, 2050, {"x": 1.0}, centrale)
     sous, _, _ = _masses([portee], population, 2050, {"x": 1.0}, variante)
     assert sous["notionnel_liberal"] == pytest.approx(
-        masses["notionnel_liberal"] * 1.2, rel=1e-12)
+        masses["notionnel_liberal"] * 1.2 * 1.1, rel=1e-12)
     for cle in CLES_CAS_TYPES:
         if cle not in ("notionnel_liberal", RESSOURCES_GARANTIE):
             assert sous[cle] == masses[cle], cle
@@ -2790,6 +2795,11 @@ def test_la_garantie_degressive_coute_ce_que_son_etude_en_disait(avenir):
     REMESURÉ LE 31 DÉCEMBRE 2026 (action 197) : chaque génération pèse ses
     propres effectifs, et le PIB suit le volume que le COR projette. 0,512
     point versé, 0,314 net, 0,61 point et 8,99 millions en 2030.
+    REMESURÉ LE MÊME JOUR (action 186) : la baisse des pensions en cours se fait
+    par cinquièmes, l'Agirc-Arrco ne commence la sienne qu'en 2030, et la masse
+    salariale mène ensuite les pensions entrées au compte ; elles laissent moins
+    à compléter. Le facteur de 2030 monte de 0,78 à 0,84 : 0,486 point versé,
+    0,294 net, 0,56 point et 8,35 millions en 2030.
     Le versé et le net sont proportionnels au recours, que la décision 20 du
     programme portera à un : ils se lisent ici au recours de l'étude. Les
     ayants droit n'en dépendent pas.
@@ -2800,11 +2810,11 @@ def test_la_garantie_degressive_coute_ce_que_son_etude_en_disait(avenir):
              for annee in annees}
     reprises = {annee: avenir.annee(annee).part_pib_reprises() * 0.5 / recours
                 for annee in annees}
-    assert 100 * sum(verse.values()) / len(verse) == pytest.approx(0.512, abs=0.005)
+    assert 100 * sum(verse.values()) / len(verse) == pytest.approx(0.486, abs=0.005)
     assert 100 * sum(verse[annee] - reprises[annee] for annee in annees) / len(verse) == (
-        pytest.approx(0.314, abs=0.005))
-    assert 100 * verse[2030] == pytest.approx(0.605, abs=0.01)
-    assert avenir.annee(2030).garantie.ayants_droit / 1e6 == pytest.approx(8.99, abs=0.05)
+        pytest.approx(0.294, abs=0.005))
+    assert 100 * verse[2030] == pytest.approx(0.558, abs=0.01)
+    assert avenir.annee(2030).garantie.ayants_droit / 1e6 == pytest.approx(8.35, abs=0.05)
 
 
 def test_la_garantie_decroit_quand_les_pensions_montent_face_au_plancher(cout, avenir):
@@ -5028,7 +5038,7 @@ def test_chaque_cohorte_part_l_annee_que_lui_donne_le_droit_de_sa_generation(pop
     effectifs = [population.effectif(2032 - 1965 - d, 2032) for d in decalages]
     masses, _, tetes = _masses([cadre], population, 2032, {"x": 1.0}, revalorisation)
     assert tetes[TETES_TOUTES] == pytest.approx(sum(effectifs[:4]), rel=1e-12)
-    assert regle_revalorisation("notionnel_liberal") == REGLE_STOCK
+    assert regle_revalorisation("notionnel_liberal") == REGLE_TRANSITION
     assert masses["notionnel_liberal"] == pytest.approx(
         masses["notionnel_retroactif"], rel=1e-12)
     _, _, tetes = _masses([replace(cadre, departs=())], population, 2032, {"x": 1.0},

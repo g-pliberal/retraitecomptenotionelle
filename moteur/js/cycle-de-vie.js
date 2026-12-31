@@ -224,7 +224,7 @@ import {
 } from "./impot-revenu.js";
 import { agesDeLEstimation } from "./pilote.js";
 import {
-  effetDesMinorations, faireVivre, partDejaServie, RevalorisationServie,
+  effetDesMinorations, faireVivre, partDejaServie, regimesServis, RevalorisationServie,
 } from "./revalorisation.js";
 import { pensionEtrangereAnnuelle, pensionsEtrangeresServies } from "./droit/etranger.js";
 import { exp, log, pow } from "./libm.js";
@@ -1034,6 +1034,23 @@ function pensionContributive(calcul, resultat) {
 }
 
 /**
+ * Ce que chaque régime de répartition sert, à la bascule, d'une pension prise
+ * avant elle, et dont la proposition ne lit que la proportion : à l'année
+ * courante si la bascule la dépasse, au départ si la pension est à venir.
+ */
+export function servisALaBascule(simulateur, comparaison) {
+  const { annee_courante: courante, annee_bascule: bascule } = simulateur.parametres;
+  const { carriere, actuel } = comparaison;
+  if (carriere.anneeLiquidation <= courante) {
+    return regimesServis(
+      faireVivre(simulateur, carriere, actuel, Math.min(bascule, courante)));
+  }
+  return regimesServis({ regimes: actuel.pensions_par_regime.map((p) => ({
+    regime: p.regime, aujourd_hui: p.montant,
+    hors_repartition: horsRepartition(simulateur, p.regime) })) });
+}
+
+/**
  * Le niveau annuel de la pension d'un système notionnel, en euros courants : sa
  * règle d'indexation depuis le départ, et celle du stock à la bascule pour qui
  * en a un (`RevalorisationServie.coefficientSous`, `revalorisation.js`).
@@ -1042,7 +1059,9 @@ function pensionContributive(calcul, resultat) {
  * pension du scénario 1, revalorisée par le droit jusqu'à la bascule, puis
  * selon `revalorisation_stock`. Le scénario 6 sert sa part contributive — la
  * garantie vieillesse, que l'impôt finance, n'y est pas — et la rente de son
- * pilier, nominale et constante.
+ * pilier, nominale et constante. À qui est parti avant la bascule, il a servi
+ * la pension du scénario 1 jusqu'à elle ; il la mène ensuite à celle du compte
+ * par cinquièmes, chaque caisse à sa date (`RevalorisationServie.pensionEnCours`).
  */
 export function niveauxNotionnels(simulateur, comparaison, scenario, revalorisation,
   actuels, derniere) {
@@ -1070,6 +1089,17 @@ export function niveauxNotionnels(simulateur, comparaison, scenario, revalorisat
     return niveaux;
   }
   const pension = pensionContributive(calcul, resultat);
+  if (calcul.transition && liquidation < bascule) {
+    const niveaux = new Map([...actuels].filter(([annee]) => annee < bascule));
+    const servis = servisALaBascule(simulateur, comparaison);
+    const compte = pension * macro.coefficientPrix(liquidation, bascule)
+      * revalorisation.coefficient(liquidation, bascule);
+    for (let annee = bascule; annee <= derniere; annee += 1) {
+      niveaux.set(annee, macro.coefficientPrix(bascule, annee)
+        * revalorisation.pensionEnCours(servis, actuels.get(bascule), compte, annee));
+    }
+    return niveaux;
+  }
   const rente = resultat.rente_capitalisation_obligatoire ?? 0.0;
   const servie = partDejaServie(resultat);
   const niveaux = new Map();

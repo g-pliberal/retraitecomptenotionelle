@@ -67,13 +67,14 @@ from .cout import (
     REGLE_COMPTE,
     REGLE_PRIX,
     REGLE_PROSPECTIVE,
-    REGLE_STOCK,
+    REGLE_TRANSITION,
     TAUX_REELS,
     Pensionne,
     SoldeAnnuel,
     _DEMI_TRANCHE,
     coefficient_historique,
     coefficient_servi,
+    coefficients_de_la_proposition,
     regle_revalorisation,
 )
 from .donnees.population import (AGE_MINIMAL, CohortesServies, Population,
@@ -198,27 +199,30 @@ def profils_par_age(pensionnes: Sequence[Pensionne], population: Population | Co
                 montant = volet.pension if liberal else pensionne.pension_sous(cle, decalage)
                 if montant <= 0.0:
                     continue
-                coefficient = _coefficient(cle, regles[cle], pensionne,
-                                           revalorisation, depart, annee)
+                servie = _servie(cle, regles[cle], pensionne, revalorisation, depart, annee,
+                                 montant)
                 pensions[cle][age] = (pensions[cle].get(age, 0.0) + part_retraites
-                                      * effectif * completude * montant * coefficient)
+                                      * effectif * completude * servie)
     return {cle: ProfilParAge(annee, cotisations[cle], pensions[cle]) for cle in cles}
 
 
-def _coefficient(cle: str, regle: str, pensionne: Pensionne,
-                 revalorisation: RevalorisationServie, depart: int, annee: int) -> float:
-    """Ce qu'est devenue en ``annee`` une pension liquidée en ``depart``, sous
-    la règle du système : celle de l'engagement (:func:`cout.calculer_engagements`)."""
+def _servie(cle: str, regle: str, pensionne: Pensionne, revalorisation: RevalorisationServie,
+            depart: int, annee: int, montant: float) -> float:
+    """Ce qu'est devenue en ``annee`` une pension de ``montant`` liquidée en
+    ``depart``, sous la règle du système : celle de l'engagement
+    (:func:`cout.calculer_engagements`)."""
     if cle == "actuel":
-        return coefficient_servi(pensionne.parts_regimes, revalorisation, depart, annee)
+        return montant * coefficient_servi(pensionne.parts_regimes, revalorisation, depart, annee)
     if regle == REGLE_PRIX:
-        return 1.0
+        return montant
     if regle == REGLE_COMPTE:
-        return revalorisation.coefficient(depart, annee)
-    if regle == REGLE_STOCK:
-        return revalorisation.coefficient_stock(depart, annee, prospectif=False)
+        return montant * revalorisation.coefficient(depart, annee)
+    if regle == REGLE_TRANSITION:
+        du_droit, du_compte, _ = coefficients_de_la_proposition(
+            pensionne.parts_regimes, revalorisation, depart, annee)
+        return (du_droit * pensionne.pensions["actuel"] if du_droit else 0.0) + du_compte * montant
     if regle == REGLE_PROSPECTIVE:
-        return (revalorisation.coefficient_stock(depart, annee, prospectif=True)
+        return (montant * revalorisation.coefficient_stock(depart, annee)
                 * coefficient_historique(pensionne.parts_regimes, revalorisation, depart,
                                          min(annee, revalorisation.annee_bascule)))
     raise ValueError(f"règle de revalorisation inconnue : {regle!r}")

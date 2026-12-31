@@ -4026,6 +4026,16 @@ def test_la_cascade_suit_la_liste_des_systemes():
     # que les trois autres quarts, en milliards.
     assert marches[0].valeur == pytest.approx(-0.075)
 
+    # Tant que la baisse des pensions en cours n'est pas entière, ce que la
+    # proposition sert de plus que sa cible est une marche à part, et non un
+    # effet de sa cotisation : la cible à 0,8 du système actuel, elle en ôte un
+    # cinquième de 900, que l'étalement rend.
+    marches = pages._marches_cascade(1000.0, 0.1, rapports, libelles, 0.0, 0.25, 0.8)
+    assert [marche.libelle for marche in marches] == attendus[:-1] + [
+        "Baisse par étapes", "Garantie vieillesse"]
+    assert marches[-3].valeur == pytest.approx(-0.18)
+    assert marches[-2].valeur == pytest.approx(0.18)
+
 
 @pytest.mark.parametrize("annee", [2026, 2030, 2050])
 def test_la_cascade_et_les_schemas_de_la_page_cout_disent_la_meme_depense(contexte, annee):

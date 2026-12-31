@@ -4,8 +4,8 @@ La pile se résout quand on fabrique les données (``docs/architecture.md``,
 § 4.8 et 13.5) : le moteur ne lit pas les couches une à une, il lit ce que
 :func:`calcul_notionnel` en tire — le compte, rétroactif ou ouvert à la bascule
 par une transition, les paramètres que les couches lui changent, le pilier
-capitalisé, la garantie vieillesse, l'âge légal, et ce que la liquidation
-fictive de la transition neutralise. C'est la fabrique qui le tire, pour le
+capitalisé, la garantie vieillesse, l'âge légal, la baisse par cinquièmes des
+pensions en cours, et ce que la liquidation fictive de la transition neutralise. C'est la fabrique qui le tire, pour le
 paquet (``scripts/construire_donnees.py``) et pour la demande d'une étude :
 il reste en Python (note de décision 0006), hors de ``scenarios/``, d'où il
 est venu le 15 novembre 2026 (action 161, étape 9e).
@@ -30,6 +30,7 @@ from .univers import ORIGINE, Univers
 #: La transition qui ouvre le compte à la bascule.
 _A_LA_BASCULE_DU_REVENU = {"date": "revenu.annee", "valeur": {"parametre": "annee_bascule"}}
 _A_LA_BASCULE_DU_DEPART = {"date": "liquidation.date_effet", "valeur": {"parametre": "annee_bascule"}}
+_A_LA_BASCULE_DE_L_ECHEANCE = {"date": "pension.echeance", "valeur": {"parametre": "annee_bascule"}}
 
 #: Les fiches de la proposition que le moteur sait appliquer, et le ``depuis``
 #: où il les applique : la couche qui les ajoute doit dire le même.
@@ -43,6 +44,7 @@ FICHES_DU_MOTEUR: dict[str, object] = {
     "capitalisation_obligatoire": _A_LA_BASCULE_DU_REVENU,
     "garantie_vieillesse": ORIGINE,
     "age_legal_de_la_proposition": _A_LA_BASCULE_DU_DEPART,
+    "transition_des_pensions_en_cours": _A_LA_BASCULE_DE_L_ECHEANCE,
 }
 #: Le compte, sans lequel le moteur ne calcule aucun univers de la proposition.
 COMPTE = "compte_notionnel"
@@ -75,6 +77,9 @@ class CalculNotionnel:
     capitalisation: bool
     garantie: bool
     age_legal: bool
+    #: Les pensions déjà servies à la bascule vont par cinquièmes à celle du
+    #: compte, chaque caisse à sa date.
+    transition: bool
     #: Ce que la liquidation fictive de la transition neutralise.
     neutralisations: frozenset[str]
 
@@ -90,7 +95,7 @@ class CalculNotionnel:
             "modifications": {nom: (valeur.value if isinstance(valeur, Enum) else valeur)
                               for nom, valeur in self.modifications},
             "capitalisation": self.capitalisation, "garantie": self.garantie,
-            "age_legal": self.age_legal,
+            "age_legal": self.age_legal, "transition": self.transition,
             "neutralisations": sorted(self.neutralisations),
         }
 
@@ -147,6 +152,10 @@ def calcul_notionnel(univers: Univers, parametres: Parametres | None) -> CalculN
     garantie = univers.ajoute("garantie_vieillesse")
     if capitalisation and not garantie:
         raise ValueError(f"univers {nom} : le pilier se sert avec la garantie, qui le regarde")
+    transition = univers.ajoute("transition_des_pensions_en_cours")
+    if transition and prospectif:
+        raise ValueError(f"univers {nom} : une réforme qui commence à la bascule laisse leur "
+                         "droit aux pensions en cours, qui n'ont donc pas de transition")
     return CalculNotionnel(
         univers=nom,
         libelle=univers.libelle or univers.nom,
@@ -155,5 +164,6 @@ def calcul_notionnel(univers: Univers, parametres: Parametres | None) -> CalculN
         capitalisation=capitalisation,
         garantie=garantie,
         age_legal=univers.ajoute("age_legal_de_la_proposition"),
+        transition=transition,
         neutralisations=frozenset(neutralisations),
     )

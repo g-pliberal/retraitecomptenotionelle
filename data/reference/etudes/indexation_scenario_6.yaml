@@ -4,8 +4,10 @@
 # fichier n'est pas un univers de droit : il ne touche pas le moteur d'une
 # carrière, seulement ce que le coût fait des pensions du scénario 6 une fois
 # liquidées (src/retraite_notionnelle/indexation_programme.py). Il n'entre ni
-# au paquet ni au site, et le défaut du scénario 6 n'en dépend pas : la règle
-# d'avant reste la sienne tant que le propriétaire n'a pas choisi sa voie.
+# au paquet ni au site, et le défaut du scénario 6 n'en dépend pas : depuis le
+# 31 décembre 2026, il est la transition des pensions en cours (décisions 87 et
+# 153, fiche transition_des_pensions_en_cours), qui a remplacé ce que l'étude
+# compare. Les voies gardent leur règle : la baisse d'un coup, à la bascule.
 #
 # CE QUI EST DÉCIDÉ (docs/feuille_de_route_programme.md, « Ce qui est décidé »)
 #   41 : α = 1, les retraités portent toute la hausse du nombre de retraités

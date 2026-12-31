@@ -45,9 +45,10 @@ versions:
     (`RevalorisationServie`), et c'est ce qui fait du diviseur l'espérance de
     vie restante : un taux d'actualisation nul ne vaut que pour une rente
     revalorisée au taux du compte. Elle la suit toute la retraite dans les
-    scénarios 2 et 4, dont le compte a toujours existé ; les pensions en cours
-    à la bascule ne gardent les prix (`revalorisation_stock`) que sous une
-    réforme qui commence à elle, 3 et 5, et sous la proposition, 6. Un diviseur actualisé à ν > 0 la
+    scénarios 2 et 4, dont le compte a toujours existé. Les pensions en cours à
+    la bascule gardent les prix (`revalorisation_stock`) sous une réforme qui
+    commence à elle, 3 et 5 ; la proposition, 6, a pour elles sa transition
+    (`transition_des_pensions_en_cours`). Un diviseur actualisé à ν > 0 la
     revalorise au taux du compte divisé par 1 + ν, comme la Suède à 1,6 %
     (Pensionssystemets årsredovisning 2025, note 6). Le capital d'ouverture
     d'un compte prospectif se revalorise comme le compte, de la bascule à la

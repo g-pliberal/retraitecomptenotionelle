@@ -1999,21 +1999,23 @@ def test_le_pont_rend_les_series_de_la_revalorisation_servie():
 
 
 def test_le_pont_fait_lire_la_revalorisation_servie_au_portage():
-    """Les quatre lectures que la classe Python garde — le coefficient, la
-    règle du stock à la bascule, la valeur de service, le régime convenu —
-    se demandent aussi au portage lui-même (:func:`pont.revalorisation_servie`),
-    pour les confronter. Les valeurs sont posées à la main : le coefficient
-    de 2022 à 2023, 1,05625 / 1,04875 ; un, exactement, tant que la pension
-    n'est pas servie.
+    """Les cinq lectures que la classe Python garde — le coefficient, la
+    règle du stock à la bascule, la transition des pensions en cours, la
+    valeur de service, le régime convenu — se demandent aussi au portage
+    lui-même (:func:`pont.revalorisation_servie`), pour les confronter. Les
+    valeurs sont posées à la main : le coefficient de 2022 à 2023,
+    1,05625 / 1,04875 ; un, exactement, tant que la pension n'est pas servie.
 
     La règle du stock (``revalorisation_stock``), pour une pension liquidée
-    en 2012, lue en 2030, la bascule en 2026. Le stock aux prix : une réforme
-    prospective ne lui donne rien, un ; une rétroactive le gèle à ce qu'il
-    valait à la bascule, le coefficient de 2012 à 2026. Le stock réindexé :
-    la prospective le prend à sa règle le jour de la bascule, le coefficient
-    de 2026 à 2030 ; la rétroactive l'a toujours revalorisé, de 2012 à 2030.
-    Une pension liquidée après la bascule suit la règle du compte dans tous
-    les cas."""
+    en 2012, lue en 2030, la bascule en 2026 : aux prix, une réforme qui
+    commence à la bascule ne lui donne rien, un ; réindexé, elle le prend à sa
+    règle ce jour-là, le coefficient de 2026 à 2030. Une pension liquidée
+    après la bascule suit la règle du compte dans les deux cas.
+
+    La transition de la proposition, en 2028 : trois cinquièmes de la baisse
+    du régime général sont faits, et l'indice a couru depuis 2026 ;
+    l'Agirc-Arrco, à part jusqu'en 2030, sert encore toute sa pension, sur les
+    prix hors des conventions du COR."""
     _sans_node()
     lire = lambda appels, **reglages: pont.revalorisation_servie(  # noqa: E731
         appels, _regles(**reglages), 1941, 2070)
@@ -2022,12 +2024,19 @@ def test_le_pont_fait_lire_la_revalorisation_servie_au_portage():
         ("coefficient", 2012, 2030), ("coefficient", 2026, 2030), ("coefficient", 2028, 2030)])
     assert an == pytest.approx(1.05625 / 1.04875, rel=1e-12)
     assert avant == 1.0 and type(avant) is float
-    stock = [("coefficient_stock", 2012, 2030, True), ("coefficient_stock", 2012, 2030, False),
-             ("coefficient_stock", 2028, 2030, True), ("coefficient_stock", 2028, 2030, False)]
-    assert lire(stock) == [1.0, de_2012_a_2026, de_2028_a_2030, de_2028_a_2030]
-    assert lire(stock, revalorisation_stock="reindexe") == [
-        de_2026_a_2030, de_2012_a_2030, de_2028_a_2030, de_2028_a_2030]
+    stock = [("coefficient_stock", 2012, 2030), ("coefficient_stock", 2028, 2030)]
+    assert lire(stock) == [1.0, de_2028_a_2030]
+    assert lire(stock, revalorisation_stock="reindexe") == [de_2026_a_2030, de_2028_a_2030]
     assert de_2012_a_2026 != de_2012_a_2030 != de_2026_a_2030
+    de_2026_a_2028, general, points, moitie = lire([
+        ("coefficient", 2026, 2028),
+        ("coefficients_en_cours", {"regime_general": 1.0}, 2028),
+        ("coefficients_en_cours", {"arrco": 3.0}, 2028),
+        ("coefficients_en_cours", {"regime_general": 2.0, "arrco": 2.0}, 2028)])
+    assert general == pytest.approx((0.4 * de_2026_a_2028, 0.6 * de_2026_a_2028), rel=1e-12)
+    assert points == (1.0, 0.0)
+    assert moitie == pytest.approx(
+        ((general[0] + 1.0) / 2.0, general[1] / 2.0), rel=1e-12)
     # La valeur de service convenue, et le régime qui la sert.
     points, sans_convention, arrco, general = lire([
         ("coefficient_points", "agirc_arrco", 2026, 2040),
@@ -2109,12 +2118,14 @@ def test_les_lectures_python_de_la_revalorisation_servie_sont_celles_du_portage(
     calculer, elle a tenu au bit, sous chaque jeu de
     :data:`JEUX_DE_L_INDEXATION`, l'index du compte et la valeur de service
     que le pont rend contre ceux que le jumeau bâtissait, de 1941 à 2070 ;
-    le calcul parti, elle tient ce qui reste des deux côtés : les quatre
+    le calcul parti, elle tient ce qui reste des deux côtés : les cinq
     lectures que la classe Python garde — le coefficient, la règle du stock
-    à la bascule, la valeur de service, le régime convenu —, sur les séries
-    qu'elle a relues, contre celles du portage lui-même, demandées par le
-    pont sur une grille de liquidations et d'années qui déborde la série des
-    deux côtés, et sur chaque régime du catalogue."""
+    à la bascule, la transition des pensions en cours, la valeur de service,
+    le régime convenu —, sur les séries qu'elle a relues, contre celles du
+    portage lui-même, demandées par le pont sur une grille de liquidations et
+    d'années qui déborde la série des deux côtés, et sur chaque régime du
+    catalogue. La transition se confronte aussi sur des pensions de plusieurs
+    régimes, de sorts différents."""
     _sans_node()
     from retraite_notionnelle.revalorisation_servie import RevalorisationServie
 
@@ -2127,10 +2138,14 @@ def test_les_lectures_python_de_la_revalorisation_servie_sont_celles_du_portage(
         lectrice = RevalorisationServie(simulateur, 1941, 2070)
         codes = [*simulateur.catalogue.codes, "regime_inconnu"]
         regimes = [*lectrice._points, "regime_general"]
+        servis = [{}, *({code: 1.0} for code in codes),
+                  {"regime_general": 1210.7, "arrco": 401.3, "agirc": 97.9},
+                  {"cnbf_base": 3.1, "cnbf_complementaire": 2.3, "ircantec": 0.7, "rci": 1.9}]
         appels = [
             *(("coefficient", *case) for case in grille),
-            *(("coefficient_stock", *case, prospectif)
-              for case in grille for prospectif in (True, False)),
+            *(("coefficient_stock", *case) for case in grille),
+            *(("coefficients_en_cours", regime, annee)
+              for regime in servis for annee in (2020, 2026, 2028, 2033, 2051, 2078)),
             *(("coefficient_points", regime, *case) for regime in regimes for case in grille),
             *(("regime_convenu", code) for code in codes)]
         lus = pont.revalorisation_servie(appels, parametres, 1941, 2070)
@@ -2156,8 +2171,12 @@ def test_la_classe_python_lit_les_series_du_portage_sans_repli(monkeypatch):
     Le coefficient est le rapport de l'index à ses deux dates, un tant que la
     pension n'est pas servie, et l'index se lit à ses bornes au-delà. La
     bascule en 2021, le stock aux prix : la pension de 2020 ne reçoit rien
-    d'une réforme prospective, et garde d'une rétroactive ce qu'elle valait à
-    la bascule, 2."""
+    d'une réforme qui commence à elle.
+
+    La transition, en deux ans ici : le régime général, entré à la bascule, a
+    fait la moitié de sa baisse en 2021 et toute en 2022, quand l'index l'a
+    porté à 1,5 ; l'Arrco, qui entre en 2022, sert d'abord sa valeur de
+    service, tombée de moitié, et ne commence sa baisse que là."""
     _sans_node()
     from retraite_notionnelle.revalorisation_servie import RevalorisationServie
 
@@ -2175,7 +2194,10 @@ def test_la_classe_python_lit_les_series_du_portage_sans_repli(monkeypatch):
             premiere_annee=2020, derniere_annee=2022, index={2020: 1.0, 2021: 2.0, 2022: 3.0},
             points={"agirc_arrco": {2020: 1.0, 2021: 0.5, 2022: 0.25}},
             convenus={"arrco": "agirc_arrco", "agirc_arrco": "agirc_arrco",
-                      "regime_general": None})
+                      "regime_general": None},
+            annees_de_baisse=2,
+            sorts={"regime_general": (2021, 2021), "arrco": (2022, 2022),
+                   "ircantec": (None, 2021)})
 
     monkeypatch.setattr(pont, "series_servies", series)
     servie = RevalorisationServie(simulateur, 2020, 2022)
@@ -2189,9 +2211,16 @@ def test_la_classe_python_lit_les_series_du_portage_sans_repli(monkeypatch):
             servie.coefficient_points("regime_general", 2020, 2022)] == [0.25, 0.5, 1.0]
     assert [servie.regime_convenu("arrco"), servie.regime_convenu("regime_general"),
             servie.regime_convenu("regime_inconnu")] == ["agirc_arrco", None, None]
-    assert [servie.coefficient_stock(2020, 2022, True),
-            servie.coefficient_stock(2020, 2022, False),
-            servie.coefficient_stock(2021, 2022, True)] == [1.0, 2.0, 1.5]
+    assert [servie.coefficient_stock(2020, 2022),
+            servie.coefficient_stock(2021, 2022)] == [1.0, 1.5]
+    for regimes, a_la_bascule, ensuite in (
+            ({"regime_general": 1.0}, (0.5, 0.5), (0.0, 1.5)),
+            ({}, (0.5, 0.5), (0.0, 1.5)),
+            ({"arrco": 5.0}, (1.0, 0.0), (0.25, 0.25)),
+            ({"ircantec": 5.0}, (0.5, 0.5), (0.0, 1.0)),
+            ({"regime_general": 3.0, "arrco": 1.0}, (0.625, 0.375), (0.0625, 1.1875))):
+        assert servie.coefficients_en_cours(regimes, 2021) == a_la_bascule, regimes
+        assert servie.coefficients_en_cours(regimes, 2022) == ensuite, regimes
     assert demandes == [(simulateur.parametres, 2020, 2022)]
 
 

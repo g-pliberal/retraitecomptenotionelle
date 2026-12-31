@@ -100,11 +100,14 @@ l'indice du compte (§5). Trois règles en découlent, et le scénario décide :
 - dans les scénarios **3 et 5**, la réforme commence à la bascule : les pensions
   liquidées à compter d'elle suivent l'indice du compte, celles qui l'étaient
   déjà gardent les prix que le droit leur promet ;
-- dans la proposition (**6**), les pensions en cours à la bascule, qu'elle
-  recalcule, gardent les prix à partir d'elle, et les autres suivent l'indice du
-  compte. C'est une règle de la proposition, réglable
-  (`revalorisation_stock`) : prêtée aux scénarios 2 et 4, elle servirait à leurs
-  retraités moins que leur capital (action 199).
+- dans la proposition (**6**), les pensions liquidées à compter de la bascule
+  suivent l'indice du compte. Celles qui l'étaient déjà vont par cinquièmes de
+  ce que le droit en sert à ce que le compte en aurait servi, et suivent
+  l'indice du compte dès que leur caisse y entre : à la bascule pour les régimes
+  de base, en 2030 pour l'Agirc-Arrco, qui ne baisse les siennes qu'à partir de
+  là. Une caisse qui a encore des réserves garde sa règle. C'est la transition
+  de la proposition, et d'elle seule
+  (`data/reference/regles/proposition/transition_des_pensions_en_cours.yaml`).
 
 Le montant affiché en tête de chaque scénario reste celui du départ, dans les
 euros de l'année choisie.
@@ -183,7 +186,7 @@ que le droit en vigueur a accordé ?**
 Ce que la correction déplace est modeste, et le dire fait partie de la
 correction : les cotisations se concentrent sur les dernières années d'une
 carrière, où les deux règles coïncident. La ligne de référence du scénario
-rétroactif passe de <!--chiffre:mesure(ecart?scenario=2&generation=1920&indexation=prix)-->-91,2<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1920&indexation=revalorisation_portee_au_compte)-->-86,3<!--/--> % pour la génération 1920, de
+rétroactif passe de <!--chiffre:mesure(ecart?scenario=2&generation=1920&indexation=prix)-->-91,1<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1920&indexation=revalorisation_portee_au_compte)-->-85,6<!--/--> % pour la génération 1920, de
 <!--chiffre:mesure(ecart?scenario=2&generation=1930&indexation=prix)-->-89,4<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1930&indexation=revalorisation_portee_au_compte)-->-87,7<!--/--> % pour 1930, ne bouge pas pour 1945
 (<!--chiffre:mesure(ecart?scenario=2&generation=1945&indexation=prix)-->-84,6<!--/--> % contre <!--chiffre:mesure(ecart?scenario=2&generation=1945&indexation=revalorisation_portee_au_compte)-->-84,6<!--/--> %), et l'écart s'inverse pour
 les carrières entièrement postérieures à 1987 (<!--chiffre:mesure(ecart?scenario=2&generation=1958&indexation=prix)-->-80,3<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1958&indexation=revalorisation_portee_au_compte)-->-80,8<!--/--> % pour

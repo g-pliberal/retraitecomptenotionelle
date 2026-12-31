@@ -17,6 +17,7 @@ from __future__ import annotations
 import pytest
 
 from retraite_notionnelle.config import RACINE_DONNEES
+from retraite_notionnelle.donnees.transition import transition_des_pensions_en_cours
 from retraite_notionnelle import integration_complementaires as ic
 
 #: Les complémentaires dont l'État fixe les pensions (décision 43).
@@ -105,6 +106,37 @@ def test_l_ordre_d_integration_sous_la_baisse(projections):
         "msa_exploitants_complementaire", "agirc_arrco", "cnbf_complementaire"]
     annees = [annee for _, annee in ordre if annee is not None]
     assert annees == sorted(annees)
+
+
+#: Le régime du catalogue qui sert les pensions de chaque caisse projetée ;
+#: les sections des professions libérales, que la projection compte ensemble,
+#: par celle que la grille du coût connaît.
+REGIME = {"agirc_arrco": "agirc_arrco", "ircantec": "ircantec",
+          "cnbf_complementaire": "cnbf_complementaire", "rci_complementaire": "rci",
+          "cnavpl_complementaire": "cipav_complementaire", "crpnpac": "crpnpac"}
+
+
+def test_la_transition_fait_entrer_chaque_caisse_a_l_annee_projetee(projections):
+    """Une pension en cours suit la masse salariale dès que sa caisse entre au
+    compte (décision 153) : la table de la transition porte les années où les
+    réserves s'épuisent, celles d'ici. La complémentaire agricole tombe à la
+    bascule même : absorbée avec les régimes de base, elle n'y a pas de ligne."""
+    a_part = transition_des_pensions_en_cours(RACINE_DONNEES)["caisses_a_part"]
+    lues = {caisse: a_part[regime]["entree"] for caisse, regime in REGIME.items()}
+    projetees = {caisse: projection.annee_integration
+                 for caisse, projection in projections.items()}
+    assert lues | {"msa_exploitants_complementaire": 2026} == projetees
+    assert "msa_rco" not in a_part
+
+
+def test_seule_l_agirc_arrco_attend_son_entree_pour_baisser(baisses):
+    """L'État règle les pensions des autres, qui baissent dès la bascule
+    (décision 43) : la table de la transition dit la même chose que la
+    projection."""
+    a_part = transition_des_pensions_en_cours(RACINE_DONNEES)["caisses_a_part"]
+    attendent = {caisse for caisse, regime in REGIME.items()
+                 if a_part[regime]["baisse_a_l_entree"]}
+    assert attendent == set(REGIME) - set(baisses) == {"agirc_arrco"}
 
 
 def test_la_projection_par_defaut_porte_la_baisse(projections):

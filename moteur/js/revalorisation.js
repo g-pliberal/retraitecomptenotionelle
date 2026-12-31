@@ -1678,7 +1678,16 @@ export function pensionAujourdhui(simulateur, comparaison, actuelServi = null) {
   const contributive = garantie !== null && garantie !== undefined
     ? garantie.pension_contributive
     : liberal.pension_annuelle;
-  const reel = revalorisation.coefficientStock(liquidation, annee, false);
+  // Pour qui est parti avant la bascule, c'est la CIBLE de sa transition, ce
+  // qu'il touche une fois la baisse faite : le compte de sa pension jusqu'à la
+  // bascule, la règle de chaque caisse ensuite. Le chemin qui y mène, par
+  // cinquièmes, est dans `niveauxNotionnels` (`cycle-de-vie.js`).
+  let reel = revalorisation.coefficient(liquidation,
+    liquidation < bascule ? Math.min(annee, bascule) : annee);
+  if (liquidation < bascule && bascule < annee) {
+    const servis = regimesServis(faireVivre(simulateur, carriere, comparaison.actuel, bascule));
+    reel = revalorisation.pensionEnCours(servis, 0.0, reel, annee, true);
+  }
   const contributiveAujourdhui = contributive * versAujourdhui * reel;
   // La rente du pilier est nominale et constante : elle vaut aujourd'hui, en
   // euros d'aujourd'hui, ce qu'elle valait à la liquidation. Voir le Python.
@@ -1718,9 +1727,42 @@ export function pensionAujourdhui(simulateur, comparaison, actuelServi = null) {
   });
 }
 
+/** Ce que chaque régime de répartition sert, une pension menée à une année par
+ *  `faireVivre` : une `Map` de son code à son montant. */
+export function regimesServis(vivante) {
+  const servis = new Map();
+  for (const r of vivante.regimes) {
+    if (!r.hors_repartition && r.aujourd_hui > 0.0) {
+      servis.set(r.regime, (servis.get(r.regime) ?? 0.0) + r.aujourd_hui);
+    }
+  }
+  return servis;
+}
+
 /** La part d'une pension notionnelle qu'un départ d'avant la bascule servait déjà. */
 export function partDejaServie({ pension_annuelle: pension, pension_deja_servie: servie }) {
   return servie > 0.0 ? servie / pension : 0.0;
+}
+
+/**
+ * Le sort de la caisse `code` sous la transition des pensions en cours, que le
+ * paquet porte : l'année où elle entre au compte, `null` si elle n'y entre pas,
+ * et celle où sa baisse commence. La bascule pour un régime qui n'est pas à
+ * part ; une caisse dont l'année est passée quand elle arrive entre avec elle.
+ */
+export function sortDeLaCaisse(transition, code, bascule) {
+  if (!Object.hasOwn(transition.caisses_a_part, code)) return { entree: bascule, baisse: bascule };
+  const caisse = transition.caisses_a_part[code];
+  const entree = caisse.entree === null ? null : Math.max(caisse.entree, bascule);
+  return { entree, baisse: caisse.baisse_a_l_entree ? entree : bascule };
+}
+
+/** L'année où la baisse des pensions en cours est entière dans toutes les
+ *  caisses : la dernière à la commencer la finit. */
+export function finDeToutesLesBaisses(transition, bascule) {
+  const debuts = Object.keys(transition.caisses_a_part)
+    .map((code) => sortDeLaCaisse(transition, code, bascule).baisse);
+  return Math.max(bascule, ...debuts) + transition.annees_de_baisse - 1;
 }
 
 /**
@@ -1822,6 +1864,9 @@ export class RevalorisationServie {
     // n'est pas portée : le coût agrégé seul la lisait.
     this._simulateur = simulateur;
     this._points = null;
+    // Le sort de chaque régime sous la transition de la proposition : voir
+    // `sortDe`.
+    this._sorts = new Map();
   }
 
   /** Les séries de la valeur de service convenue, en euros constants. */
@@ -1879,6 +1924,92 @@ export class RevalorisationServie {
     return valeur(annee) / valeur(anneeLiquidation);
   }
 
+  /**
+   * LA TRANSITION DES PENSIONS EN COURS, la règle de la proposition et d'elle
+   * seule (fiche `transition_des_pensions_en_cours`, décisions 37, 43, 87, 109,
+   * 113, 129 et 153 du programme). Une pension prise avant la bascule va, par
+   * parts égales, de ce que le droit en sert ce jour-là à ce que le compte en
+   * aurait servi. Chaque régime a sa date : absorbé à la bascule, ou à part
+   * tant que sa caisse a des réserves. À part, il garde sa règle ; entré au
+   * compte, il suit la masse salariale, sans limite de durée.
+   *
+   * Le sort de `regime`, au bout de ses fusions : voir `sortDeLaCaisse`.
+   */
+  sortDe(regime) {
+    if (this._sorts.has(regime)) return this._sorts.get(regime);
+    const transition = this._simulateur.paquet.transition_des_pensions_en_cours;
+    const catalogue = this._simulateur.scenarioActuel.catalogue;
+    let courant = regime;
+    for (let i = 0; courant && !Object.hasOwn(transition.caisses_a_part, courant)
+        && i <= catalogue.taille; i += 1) {
+      courant = catalogue.contient(courant) ? catalogue.obtenir(courant).integre_dans : null;
+    }
+    const sort = sortDeLaCaisse(transition, courant, this.anneeBascule);
+    this._sorts.set(regime, sort);
+    return sort;
+  }
+
+  /** La part de la baisse que `regime` a faite en `annee` : un cinquième la
+   *  première année, la baisse entière la cinquième. */
+  partDeLaBaisse(regime, annee) {
+    const annees = this._simulateur.paquet.transition_des_pensions_en_cours.annees_de_baisse;
+    return Math.min(1.0, Math.max(0.0, (annee - this.sortDe(regime).baisse + 1) / annees));
+  }
+
+  /** L'année où la baisse d'une pension en cours est entière : celle de la
+   *  dernière caisse à la commencer, parmi `regimes`, ce que chacun en sert. */
+  finDeLaBaisse(regimes) {
+    const { annees_de_baisse } = this._simulateur.paquet.transition_des_pensions_en_cours;
+    let debut = this.anneeBascule;
+    for (const code of regimes.keys()) debut = Math.max(debut, this.sortDe(code).baisse);
+    return debut + annees_de_baisse - 1;
+  }
+
+  /** Ce que vaut en `annee`, en euros constants, un euro que `regime` servait à
+   *  la bascule : sa règle jusqu'à son entrée au compte, l'indice du compte
+   *  ensuite. */
+  coefficientEnCours(regime, annee) {
+    const { entree } = this.sortDe(regime);
+    const jusqua = entree === null ? annee : Math.min(annee, entree);
+    const convenu = regime === null ? null : this.regimeConvenu(regime);
+    const sienne = convenu === null
+      ? 1.0 : this.coefficientPoints(convenu, this.anneeBascule, jusqua);
+    return sienne * this.coefficient(jusqua, annee);
+  }
+
+  /**
+   * Ce que la proposition sert en `annee`, à compter de la bascule, d'une
+   * pension en cours : `[garde, prise]`, ce qu'il reste d'un euro que le droit
+   * en servait à la bascule, et ce qui est servi d'un euro que le compte en
+   * aurait servi, en euros constants. `regimes` dit ce que chacun en sert, dont
+   * seule la proportion compte : le compte ne distingue pas la base de la
+   * complémentaire, l'écart se partage donc entre eux. Vide, la pension est de
+   * ces régimes que la bascule absorbe.
+   */
+  coefficientsEnCours(regimes, annee) {
+    let total = 0.0;
+    for (const montant of regimes.values()) total += montant;
+    const parts = total > 0.0
+      ? [...regimes].map(([regime, montant]) => [regime, montant / total]) : [[null, 1.0]];
+    let garde = 0.0;
+    let prise = 0.0;
+    for (const [regime, part] of parts) {
+      const servi = part * this.coefficientEnCours(regime, annee);
+      const faite = this.partDeLaBaisse(regime, annee);
+      garde += servi * (1.0 - faite);
+      prise += servi * faite;
+    }
+    return [garde, prise];
+  }
+
+  /** La pension en cours elle-même : `droit`, ce que le droit en sert à la
+   *  bascule, et `compte`, ce que le compte en aurait servi. `entiere`, la
+   *  baisse faite d'un coup : la cible, que chaque cinquième approche. */
+  pensionEnCours(regimes, droit, compte, annee, entiere = false) {
+    const [garde, prise] = this.coefficientsEnCours(regimes, annee);
+    return entiere ? (garde + prise) * compte : garde * droit + prise * compte;
+  }
+
   _valeur(annee) {
     const borne = Math.min(Math.max(annee, this.premiereAnnee), this.derniereAnnee);
     return this._index.get(borne);
@@ -1904,45 +2035,37 @@ export class RevalorisationServie {
    * donc l'indice du compte toute la retraite, la bascule comprise — c'est la
    * condition sous laquelle le capital se divise par l'espérance de vie (COR,
    * septième rapport, 2010, annexe 8) : lui garder les prix après la bascule
-   * lui rendait moins que son capital. La règle du stock
-   * (`coefficientStock`) est celle d'une réforme qui commence à la bascule (3
-   * et 5) et de la proposition, que sa garantie désigne (6).
+   * lui rendait moins que son capital. La règle du stock (`coefficientStock`)
+   * est celle d'une réforme qui commence à la bascule (3 et 5). Une pension
+   * prise sous la proposition (6) suit l'indice du compte depuis son départ ;
+   * celles d'avant la bascule ont leur transition (`pensionEnCours`).
    *
    * `dejaServie` est la part de cette pension qu'un départ d'avant la bascule
    * servait déjà (`pension_deja_servie`, scénarios 3 et 5) : elle a la règle du
    * stock, le reste celle du compte.
    */
   coefficientSous(calcul, anneeLiquidation, annee, dejaServie = 0.0) {
-    if (!calcul.prospectif && !calcul.garantie) {
-      return this.coefficient(anneeLiquidation, annee);
-    }
-    const sien = this.coefficientStock(anneeLiquidation, annee, calcul.prospectif);
+    if (!calcul.prospectif) return this.coefficient(anneeLiquidation, annee);
+    const sien = this.coefficientStock(anneeLiquidation, annee);
     if (dejaServie <= 0.0) return sien;
     const veille = this.anneeBascule - 1;
-    const stock = this.coefficientStock(veille, annee, true)
-      / this.coefficientStock(veille, anneeLiquidation, true);
+    const stock = this.coefficientStock(veille, annee)
+      / this.coefficientStock(veille, anneeLiquidation);
     return (1.0 - dejaServie) * sien + dejaServie * stock;
   }
 
   /**
    * Le même coefficient, avec la règle du STOCK à la bascule : celle des
-   * scénarios 3 et 5 et de la proposition (`coefficientSous`). Une pension
+   * scénarios 3 et 5, qui commencent à elle (`coefficientSous`). Une pension
    * liquidée à compter de la bascule suit la règle du compte depuis sa
-   * liquidation. Liquidée avant : sous `prix`, elle garde les prix à compter de
-   * la bascule (1 depuis toujours pour une réforme prospective, coefficient
-   * gelé à la bascule pour la proposition) ; sous `reindexe`, la prospective la
-   * prend à sa règle le jour de la bascule, la proposition l'a toujours
-   * revalorisée sur la sienne.
+   * liquidation. Liquidée avant, elle garde les prix que le droit lui a promis,
+   * soit un, sous `prix` ; sous `reindexe`, la réforme la prend à sa règle le
+   * jour de la bascule.
    */
-  coefficientStock(anneeLiquidation, annee, prospectif) {
+  coefficientStock(anneeLiquidation, annee) {
     const bascule = this.anneeBascule;
     if (anneeLiquidation >= bascule) return this.coefficient(anneeLiquidation, annee);
-    if (this.stockSurLesPrix) {
-      if (prospectif) return 1;
-      return this.coefficient(anneeLiquidation, Math.min(annee, bascule));
-    }
-    if (prospectif) return this.coefficient(bascule, annee);
-    return this.coefficient(anneeLiquidation, annee);
+    return this.stockSurLesPrix ? 1 : this.coefficient(bascule, annee);
   }
 }
 

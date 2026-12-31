@@ -1798,6 +1798,12 @@ class SeriesServies:
     index: dict[int, float]
     points: dict[str, dict[int, float]]
     convenus: dict[str, str | None]
+    #: La transition des pensions en cours de la proposition : en combien
+    #: d'années la baisse se fait et, de chaque régime du catalogue, l'année où
+    #: il entre au compte, ``None`` s'il n'y entre pas, et celle où sa baisse
+    #: commence.
+    annees_de_baisse: int
+    sorts: dict[str, tuple[int | None, int]]
 
 
 def _regime_lu(valeur) -> str | None:
@@ -1814,6 +1820,7 @@ LECTURES_DE_LA_REVALORISATION_SERVIE = {
     "coefficient": _flottant,
     "coefficient_stock": _flottant,
     "coefficient_points": _flottant,
+    "coefficients_en_cours": lambda lu: tuple(_flottant(valeur) for valeur in lu),
     "regime_convenu": _regime_lu,
 }
 
@@ -1886,7 +1893,11 @@ def series_servies(parametres, premiere_annee: int, derniere_annee: int,
         index=serie(series["index"]),
         points={regime: serie(valeurs) for regime, valeurs in series["points"].items()},
         convenus={regime: _regime_lu(convenu)
-                  for regime, convenu in series["convenus"].items()})
+                  for regime, convenu in series["convenus"].items()},
+        annees_de_baisse=_entier(series["annees_de_baisse"], "annees_de_baisse"),
+        sorts={regime: (None if sort["entree"] is None else _entier(sort["entree"], "entree"),
+                        _entier(sort["baisse"], "baisse"))
+               for regime, sort in series["sorts"].items()})
 
 
 def revalorisation_servie(appels: list[tuple], parametres, premiere_annee: int,
@@ -1894,9 +1905,9 @@ def revalorisation_servie(appels: list[tuple], parametres, premiere_annee: int,
     """Chaque appel d'une lecture de la revalorisation servie du portage,
     bâtie sous ``parametres`` de ``premiere_annee`` à ``derniere_annee`` :
     ``("coefficient", année de liquidation, année)``, ``("coefficient_stock",
-    année de liquidation, année, réforme prospective ?)``,
-    ``("coefficient_points", régime, année de liquidation, année)``,
-    ``("regime_convenu", régime)``. Ce sont les lectures que la classe Python
+    année de liquidation, année)``, ``("coefficient_points", régime, année de
+    liquidation, année)``, ``("coefficients_en_cours", {régime: montant},
+    année)``, ``("regime_convenu", régime)``. Ce sont les lectures que la classe Python
     garde : leur confrontation les demande ainsi au portage lui-même. Le lot
     part d'une seule demande, et revient dans l'ordre des appels."""
     if not appels:

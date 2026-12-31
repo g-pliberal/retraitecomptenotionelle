@@ -33,12 +33,14 @@ const calculDe = (id) => paquet.univers.find((u) => u.id === id).calcul;
 
 /** Le calcul de la proposition prospective : le compte, ses paramètres, le
  *  pilier, la garantie et l'âge légal du scénario 6, sur la transition du
- *  scénario 5 et ce que sa liquidation fictive neutralise. */
+ *  scénario 5 et ce que sa liquidation fictive neutralise ; les pensions en
+ *  cours y gardent leur droit, sans la baisse par cinquièmes du scénario 6. */
 const PROSPECTIVE = {
   ...calculDe("notionnel_liberal"),
   univers: "notionnel_liberal_prospectif",
   libelle: "Comptes notionnels à compter de la bascule, 18 % et garantie vieillesse",
   prospectif: true,
+  transition: false,
   neutralisations: calculDe("notionnel_prospectif_employeur").neutralisations,
 };
 

@@ -242,14 +242,16 @@ class BaisseDuStock:
 
 
 def _baisse_du_cout(cout, bascule: int) -> BaisseDuStock:
-    """La baisse que le coût agrégé fait subir au stock, l'année de la bascule :
-    un moins le rapport des masses de droits directs du scénario 6 et du droit
-    en vigueur, sur la part directe de la dépense — les réversions servies à la
-    bascule sont gardées (décision 16) ; la garantie vieillesse, que le régime
-    général paie, n'y entre pas."""
+    """La baisse que le coût agrégé fait subir au stock, une fois entière : un
+    moins le rapport des masses de droits directs du scénario 6 et du droit en
+    vigueur, l'année de la bascule, si elle se faisait d'un coup
+    (``AvenirAnnuel.rapport_baisse_entiere`` ; le coût, lui, l'étale), sur la
+    part directe de la dépense — les réversions servies à la bascule sont
+    gardées (décision 16) ; la garantie vieillesse, que le régime général paie,
+    n'y entre pas."""
     annees = {annuelle.annee: annuelle for annuelle in cout.avenir.annees}
     annuelle = annees[bascule]
-    taux = (1.0 - annuelle.rapports["notionnel_liberal"]) * (1.0 - annuelle.part_derives)
+    taux = (1.0 - annuelle.rapport_baisse_entiere) * (1.0 - annuelle.part_derives)
     # La part du stock que le coût donne passe un peu au-dessus de un les
     # premières années pour un cas type qui ne liquide pas encore : le stock y
     # est revalorisé aux prix, la masse du droit en vigueur à la valeur de

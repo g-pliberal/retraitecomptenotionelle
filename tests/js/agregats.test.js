@@ -42,6 +42,19 @@ test("une année de la dette refuse un système qu'elle ne porte pas", () => {
   }
 });
 
+test("ce que la proposition servirait la baisse entière : moins qu'elle ne sert jusqu'en 2033, autant ensuite", () => {
+  // Un cinquième par an de 2026 à 2030 ; à l'Agirc-Arrco, de 2030 à 2034.
+  const { solde, avenir } = TABLE.cout;
+  const servi = (annee) => solde.annee(annee).rapports.notionnel_liberal;
+  const cible = (annee) => avenir.annee(annee).rapportBaisseEntiere;
+  for (const annee of [2026, 2029, 2030, 2033]) {
+    assert.ok(cible(annee) < servi(annee) - 0.003, `${annee} : ${cible(annee)}, ${servi(annee)}`);
+  }
+  for (const annee of [2025, 2034, 2050, 2070]) {
+    assert.ok(Math.abs(cible(annee) - servi(annee)) < 1e-12, `${annee} : la baisse est faite`);
+  }
+});
+
 test("une ligne refuse le champ qu'elle ne porte pas", () => {
   // Le solde dérivé ne porte que son coefficient et son solde.
   const derive = TABLE.cout.soldeDerive.annee(2030);

@@ -16,6 +16,7 @@ from dataclasses import replace
 import pytest
 
 from retraite_notionnelle import indexation_programme as I
+from retraite_notionnelle.cout import coefficients_de_la_proposition
 
 
 # -- le plancher, sur l'exemple du propriétaire ---------------------------------
@@ -336,16 +337,25 @@ def _servies(voie: str, trajectoire: str, projection):
     return indexation.appliquer(revalorisation, simulateur).proposition
 
 
-def test_la_regle_d_avant_redonne_les_coefficients_du_modele(projection):
-    """Sans plancher qui joue, la règle d'avant est celle que le modèle sert :
-    le stock gelé aux prix à la bascule, les nouvelles sur la masse salariale."""
+def _sert(servies, liquidation: int, annee: int) -> float:
+    """Ce que la voie sert en ``annee`` d'un euro que le compte a liquidé en
+    ``liquidation``, tel que le coût le lit ; du droit, elle ne sert rien."""
+    du_droit, du_compte, _ = coefficients_de_la_proposition({}, servies, liquidation, annee)
+    assert du_droit == 0.0
+    return du_compte
+
+
+def test_la_regle_d_avant_gele_le_stock_aux_prix_et_garde_les_nouvelles_du_modele(projection):
+    """Sans plancher qui joue, la règle d'avant : le stock gelé aux prix à la
+    bascule, les nouvelles sur la masse salariale, comme le modèle les sert."""
     _, revalorisation = projection
     servies = _servies("avant", "cor", projection)
-    for liquidation, annee in ((2000, 2020), (2010, 2026), (2010, 2040), (2025, 2070),
-                               (2026, 2026), (2026, 2050), (2040, 2070)):
-        assert servies.coefficient_stock(liquidation, annee, prospectif=False) == (
-            pytest.approx(revalorisation.coefficient_stock(liquidation, annee,
-                                                           prospectif=False), rel=1e-12))
+    for liquidation, annee, jusqua in ((2000, 2020, 2020), (2010, 2026, 2026),
+                                       (2010, 2040, 2026), (2025, 2070, 2026),
+                                       (2026, 2026, 2026), (2026, 2050, 2050),
+                                       (2040, 2070, 2070)):
+        assert _sert(servies, liquidation, annee) == pytest.approx(
+            revalorisation.coefficient(liquidation, jusqua), rel=1e-12)
 
 
 def test_sous_alpha_un_le_stock_perd_la_hausse_des_retraites_par_cotisant(projection):
@@ -356,11 +366,11 @@ def test_sous_alpha_un_le_stock_perd_la_hausse_des_retraites_par_cotisant(projec
     le plancher ne joue pas."""
     _, revalorisation = projection
     servies = _servies("regle", "cor", projection)
-    gele = revalorisation.coefficient_stock(2010, 2026, prospectif=False)
-    assert servies.coefficient_stock(2010, 2026, prospectif=False) == pytest.approx(gele)
-    assert servies.coefficient_stock(2010, 2027, prospectif=False) == pytest.approx(
+    gele = revalorisation.coefficient(2010, 2026)
+    assert _sert(servies, 2010, 2026) == pytest.approx(gele)
+    assert _sert(servies, 2010, 2027) == pytest.approx(
         gele * 1.7515306 / 1.7591831, rel=1e-9)
-    assert servies.coefficient_stock(2010, 2070, prospectif=False) == pytest.approx(
+    assert _sert(servies, 2010, 2070) == pytest.approx(
         gele * 1.3045490 / 1.7591831, rel=1e-9)
 
 
@@ -371,9 +381,8 @@ def test_sous_alpha_un_la_pension_nouvelle_suit_la_masse_salariale_par_retraite(
     servies = _servies("regle", "cor", projection)
     salaire = 1.0245 / 1.0175
     attendu = salaire * 1.7515306 / 1.7591831
-    assert servies.coefficient_stock(2026, 2027, prospectif=False) == pytest.approx(
-        attendu, rel=1e-9)
-    assert servies.coefficient_stock(2030, 2030, prospectif=False) == 1.0
+    assert _sert(servies, 2026, 2027) == pytest.approx(attendu, rel=1e-9)
+    assert _sert(servies, 2030, 2030) == 1.0
 
 
 def test_sous_une_inflation_de_0_5_pour_cent_le_plancher_retient_le_stock(projection):
@@ -384,12 +393,12 @@ def test_sous_une_inflation_de_0_5_pour_cent_le_plancher_retient_le_stock(projec
     gèle, et ce qu'il sert au-dessus d'elle entre dans la dette."""
     _, revalorisation = projection
     servies = _servies("decidee", "inflation_basse", projection)
-    gele = revalorisation.coefficient_stock(2010, 2026, prospectif=False)
+    gele = revalorisation.coefficient(2010, 2026)
     niveau_2032 = 1.005 ** 6 * 1.7365638 / 1.7591831
-    assert servies.coefficient_stock(2010, 2032, prospectif=False) == pytest.approx(
+    assert _sert(servies, 2010, 2032) == pytest.approx(
         gele * 1.7365638 / 1.7591831, rel=1e-9)
     # Gelée en euros courants : en euros constants, les prix seuls l'érodent.
-    assert servies.coefficient_stock(2010, 2033, prospectif=False) == pytest.approx(
+    assert _sert(servies, 2010, 2033) == pytest.approx(
         gele * 1.7365638 / 1.7591831 / 1.005, rel=1e-9)
     detail = servies.detail_stock()
     assert detail.dette[2032] == 0.0
@@ -404,13 +413,13 @@ def test_une_seule_part_se_mesure(projection):
     voies, trajectoires = I.charger()
     stock = I.IndexationLiberale(voies["regle"], trajectoires["cor"], seulement="stock")
     servies = stock.appliquer(revalorisation, simulateur).proposition
-    assert servies.coefficient_stock(2030, 2040, prospectif=False) == 0.0
-    assert servies.coefficient_stock(2010, 2040, prospectif=False) > 0.0
+    assert _sert(servies, 2030, 2040) == 0.0
+    assert _sert(servies, 2010, 2040) > 0.0
     nouvelles = I.IndexationLiberale(voies["regle"], trajectoires["cor"],
                                      seulement="nouvelles")
     servies = nouvelles.appliquer(revalorisation, simulateur).proposition
-    assert servies.coefficient_stock(2010, 2040, prospectif=False) == 0.0
-    assert math.isclose(servies.coefficient_stock(2030, 2030, prospectif=False), 1.0)
+    assert _sert(servies, 2010, 2040) == 0.0
+    assert math.isclose(_sert(servies, 2030, 2030), 1.0)
 
 
 # -- sur le modèle : la voie 1 décidée -------------------------------------------

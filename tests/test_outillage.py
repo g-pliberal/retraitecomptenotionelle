@@ -2192,6 +2192,26 @@ def calculs_lances(monkeypatch):
     return lances
 
 
+def test_le_portage_calcule_sur_le_paquet_des_sources_du_jour(
+        monkeypatch, tmp_path, calculs_lances):
+    """Le coût demande ses séries au portage, qui lit le paquet du dépôt : la
+    fabrique les demandait sur celui d'avant. Une clé neuve l'arrêtait, et
+    l'envoi avec elle (31 décembre 2026) ; une série changée ne se lisait qu'à
+    la fabrication suivante. Le paquet des sources du jour s'écrit donc
+    d'abord ; ``--verifier``, lui, n'écrit rien."""
+    import construire_donnees
+
+    paquet = tmp_path / "donnees.json"
+    paquet.write_bytes(b"d'avant")
+    monkeypatch.setattr(construire_donnees, "PAQUET", paquet)
+    monkeypatch.setattr(construire_donnees, "construire", lambda bilan, agregats: b"du jour")
+    lus = []
+    monkeypatch.setattr(construire_donnees, "sorties", lambda: lus.append(paquet.read_bytes()) or {})
+    assert construire_donnees.main(["--verifier"]) == 0
+    assert construire_donnees.main([]) == 0
+    assert lus == [b"d'avant", b"du jour"]
+
+
 def test_le_paquet_fait_d_avance_les_couts_qu_il_compare(monkeypatch, calculs_lances):
     """Le coût central, les avantages, la comparaison du coût au COR, puis les
     deux variantes d'espérance de vie, celles de fécondité et de migrations :

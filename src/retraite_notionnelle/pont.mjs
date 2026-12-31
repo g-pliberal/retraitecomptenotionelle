@@ -1793,6 +1793,8 @@ const LECTURES_DE_LA_REVALORISATION_SERVIE = {
   coefficient: (servie, ...valeurs) => servie.coefficient(...valeurs),
   coefficient_stock: (servie, ...valeurs) => servie.coefficientStock(...valeurs),
   coefficient_points: (servie, ...valeurs) => servie.coefficientPoints(...valeurs),
+  coefficients_en_cours: (servie, regimes, annee) => (
+    servie.coefficientsEnCours(new Map(Object.entries(regimes)), annee)),
   regime_convenu: (servie, ...valeurs) => servie.regimeConvenu(...valeurs),
 };
 
@@ -1816,8 +1818,9 @@ function lecturesConnues(appels, lectures, quoi) {
  * `derniere` (`RevalorisationServie` de `revalorisation.js`, que le portage
  * seul calcule). Avec `series`, ce que la classe Python du même nom lit pour
  * le coût : l'index du compte et la valeur de service convenue de chaque
- * régime, en euros constants, année par année depuis `premiere`, et le régime
- * convenu de chaque régime du catalogue. Puis chaque appel, `{cle, methode,
+ * régime, en euros constants, année par année depuis `premiere`, et, de chaque
+ * régime du catalogue, le régime convenu et le sort sous la transition des
+ * pensions en cours (`sortDe`). Puis chaque appel, `{cle, methode,
  * arguments}`, d'une lecture de la classe du portage, pour confronter celles
  * que le Python garde.
  */
@@ -1836,6 +1839,9 @@ function revalorisationServie({ parametres, premiere, derniere, series, appels }
         ([regime, serie]) => [regime, [...serie.values()]])),
       convenus: Object.fromEntries(simulateur.scenarioActuel.catalogue.codes.map(
         (code) => [code, servie.regimeConvenu(code)])),
+      annees_de_baisse: simulateur.paquet.transition_des_pensions_en_cours.annees_de_baisse,
+      sorts: Object.fromEntries(simulateur.scenarioActuel.catalogue.codes.map(
+        (code) => [code, servie.sortDe(code)])),
     };
   }
   return reponse;

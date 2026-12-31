@@ -281,8 +281,8 @@ def test_l_accueil_cite_le_solde_la_dette_et_le_coefficient_du_cout_par_defaut(r
 def test_l_accueil_cite_les_deux_recettes_hors_du_travail(reference):
     """La part de TVA gardée et le point de taxe sur la valeur du terrain
     (décisions 79 à 81 du programme), en moyenne sur 2026-2070 : 0,34 et 1,31
-    point de PIB, 1,6 ensemble. L'accueil les nomme, et dit le solde et les
-    réserves qu'elles laissent, non plus un besoin et une dette."""
+    point de PIB, 1,6 ensemble. L'accueil les nomme, et dit le solde et la
+    dette qu'elles laissent."""
     from retraite_notionnelle.web.site import disponible, module, rendre
 
     if not disponible():
@@ -296,17 +296,18 @@ def test_l_accueil_cite_les_deux_recettes_hors_du_travail(reference):
     assert "un point de taxe sur la valeur du terrain" in corps
     assert "la part de TVA qui va déjà aux retraites" in corps
     assert "1,6 point de PIB par an" in corps
-    # Un excédent et des réserves, quand la mesure les donne.
-    assert m["solde_moyen_proposition"] > 0 and m["dette_2070_proposition"] < 0
-    # L'excédent est celui que la mesure donne : 0,2 point jusqu'au 20 novembre
-    # 2026, 0,3 depuis que le libéral type du coût est à 1,5 fois le salaire
-    # moyen (action 191), que la fabrique récrit dans la mesure.
-    excedent = str(m["solde_moyen_proposition"]).replace(".", ",")
-    assert f"un excédent de {excedent} point par an" in corps
-    # L'espace avant « % » est insécable sur la page. Les réserves sont celles
-    # que la mesure donne : 6 % du PIB jusqu'au 15 novembre 2026, 7 % depuis
-    # que l'exploitant agricole a la porte des vingt ans de la carrière longue
-    # (action 192, étape 2), que la fabrique récrit dans la mesure.
-    assert re.search(rf"des réserves de {-m['dette_2070_proposition']}\s% du PIB", corps)
-    assert "la dette qu'elle accumule" not in corps
+    # Un excédent et des réserves jusqu'au 31 décembre 2026, un déficit et une
+    # dette depuis que les pensions servies à la bascule baissent par étapes et
+    # suivent la masse salariale (décisions 87 et 153). L'espace avant « % » est
+    # insécable sur la page.
+    solde, dette = m["solde_moyen_proposition"], m["dette_2070_proposition"]
+    assert solde < 0 < dette
+    assert f"un déficit de {-solde} point par an".replace(".", ",") in corps
+    assert re.search(rf"avec une dette de {dette}\s% du PIB, contre une dette de", corps)
+    assert "un excédent de" not in corps and "des réserves de" not in corps
+    # Leur part du coût des 18 % se dit pour ce qu'elle est : « l'essentiel »
+    # était de trop quand elle est tombée de deux tiers à moins de trois
+    # cinquièmes.
+    assert 0.5 < m["recettes_hors_travail"] / m["cout_18_pour_cent"] < 0.6
+    assert "Deux recettes hors du travail en paient plus de la moitié" in corps
 

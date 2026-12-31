@@ -125,12 +125,10 @@ test("la pension d'aujourd'hui d'un scénario rétroactif pur suit la même règ
   }
 });
 
-test("la proposition garde les prix aux pensions en cours à la bascule : c'est sa règle, et la sienne seulement", () => {
-  const servis = niveaux(retraite, PROPOSITION, 2050);
-  const aLaBascule = servis.get(BASCULE);
-  proche(aLaBascule, retraite[PROPOSITION].garantie_vieillesse.pension_contributive
-    * indiceDuCompte(2010, BASCULE), "à la bascule");
-  proche(servis.get(2050), aLaBascule * simulateur.macro.coefficientPrix(BASCULE, 2050), "2050");
+test("la transition des pensions en cours est la règle de la proposition, et la sienne seulement", () => {
+  // Ce qu'elle fait est dans `transition-des-pensions-en-cours.test.js`.
+  assert.deepEqual(Object.values(simulateur.calculs).filter((c) => c.transition)
+    .map((c) => c.univers), [PROPOSITION]);
 });
 
 test("le statut « sans activité » ne cotise pas, avant la bascule comme après", () => {

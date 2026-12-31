@@ -529,8 +529,9 @@ pensions avant l'intégration (note
     ensuite, à ses règles, jusqu'à son intégration, ne baissent pas.
 87. **Cette baisse se fait par cinquièmes** : « Par cinquièmes ». Un
     cinquième en 2026, la baisse entière en 2030 ; « en cinq ans au plus »
-    (décision 3), par la piste du chantier 2. La page Coût la fait encore
-    d'un coup.
+    (décision 3), par la piste du chantier 2. Au modèle et sur la page Coût
+    depuis le 31 décembre 2026 (note
+    `186/2026-12-31-transition-des-pensions-en-cours.md`).
 
 Le 9 novembre 2026, sur les recettes (chantier 4), après l'étude de la CTA
 aux délibérations de la CRE (note `186/2026-11-09-cta.md`) :
@@ -710,7 +711,8 @@ chaque réponse change) :
      (chiffres du 8 novembre, chantier 1).
 109. **Toutes les pensions servies baissent par cinquièmes** : « Par
      cinquièmes », sans autre plafond par an. La règle de la décision 87
-     vaut pour tout le stock ; la page Coût, qui baisse d'un coup, suivra.
+     vaut pour tout le stock ; la page Coût, qui baissait d'un coup, suit
+     depuis le 31 décembre 2026.
 110. **Pas de seuil propre à la baisse** : « Pas de seuil ». La garantie
      seule protège les petites pensions.
 111. **Le salarié du privé cotise 18 % dès le premier jour** : « 18 % dès le
@@ -826,7 +828,7 @@ consigne (note `186/2026-12-31-tri-des-decisions.md`) :
      masse salariale pendant ces cinq ans** : « Pendant les 5 ans, les
      retraités du stock seront indexés sur la masse salariale ». Ce qu'elles
      suivent ensuite n'est pas dit. La décision 41 ne vaut plus pour elles sur
-     ces cinq ans. Pas encore au modèle, qui les tient sur les prix.
+     ces cinq ans. Complétée par la 153, et au modèle avec elle.
 143. **La présentation prend le cas favorable du COR** : « Prend le cas
      favorable du Cor et met ça dans la présentation ». Une masse salariale à
      3,1 % par an, jusque vers 2040 ; le site garde le scénario central.
@@ -881,7 +883,10 @@ Le 31 décembre 2026, en revenant sur ses décisions :
      prix ; l'Agirc-Arrco a la sienne (71). La décision 142 est complétée, la 41
      n'a plus d'objet. Mesuré à côté du modèle : l'équilibre passe de 2055 à
      2056, le solde moyen de + 0,13 à − 0,11 point de PIB (note
-     `186/2026-12-31-tri-des-decisions.md`). Pas encore au modèle.
+     `186/2026-12-31-tri-des-decisions.md`). Au modèle le même jour, avec la
+     baisse par cinquièmes et l'Agirc-Arrco à part jusqu'en 2030 : l'équilibre
+     en 2056, un solde moyen de − 0,30 point (note
+     `186/2026-12-31-transition-des-pensions-en-cours.md`).
 
 ## Ce qui est écarté
 
@@ -2658,10 +2663,10 @@ aucun. Rien n'est gelé.
   décisions 70 à 72, et la baisse par la décision 43.
 - Chantier 6, la baisse avant l'intégration, le 7 novembre (décisions 86 et
   87) : les libéraux, dont le recalcul au compte notionnel relève les
-  pensions servies (+ 13,6 % pour la Cipav), relevés ou non, et par qui ; la
-  page Coût, qui baisse le stock d'un coup, à faire par cinquièmes comme les
-  complémentaires (avec le plafond par an du chantier 2) (note
-  `186/2026-11-07-complementaires-baisse-avant-integration.md`).
+  pensions servies (+ 13,6 % pour la Cipav), relevés ou non, et par qui (note
+  `186/2026-11-07-complementaires-baisse-avant-integration.md`). La page Coût
+  baisse le stock par cinquièmes, comme les complémentaires, depuis le
+  31 décembre 2026 (note `186/2026-12-31-transition-des-pensions-en-cours.md`).
 - Chantier 7, après les décisions 82 à 85 : plus rien ; reste, au
   chantier 9, la façon de montrer que l'outil donne à la proposition un
   rendement plus faible que le droit actuel pour les jeunes générations.

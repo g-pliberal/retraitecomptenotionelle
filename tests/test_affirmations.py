@@ -52,7 +52,6 @@ from retraite_notionnelle.config import (
     RACINE_DONNEES,
     ModeIndexation,
     Parametres,
-    RevalorisationStock,
 )
 from retraite_notionnelle.contributions_equilibre import charger_contributions_equilibre
 from retraite_notionnelle import memoire, pont
@@ -561,18 +560,49 @@ def _(m: Modele):
     assert all(ligne.rapports["notionnel_liberal"] != 1.0 for ligne in observees)
 
 
-@controle("baisse_du_stock_entiere_des_la_bascule")
+@controle("baisse_du_stock_par_cinquiemes")
 def _(m: Modele):
-    """Par cinquièmes (décision 87), la proposition verserait la première année
-    plus de neuf dixièmes de ce que verse le système actuel. Le jour où le
-    calcul suit le programme, ce contrôle tombe, et la réserve de la page Coût
-    s'ôte avec lui."""
-    def part(annee: int) -> float:
-        ligne = m.solde.annee(annee)
-        return ligne.depense("notionnel_liberal") / ligne.depense("actuel")
+    """Par cinquièmes (décision 87) : la première année, la proposition verse
+    encore plus de neuf dixièmes de ce que verse le système actuel ; elle ne
+    verse ce qu'elle verserait, la baisse faite d'un coup, qu'en 2034, l'Agirc-
+    Arrco ayant commencé la sienne en 2030, à son entrée (décision 43)."""
     bascule = m.base.annee_bascule
-    assert part(bascule) < 0.8
-    assert part(bascule) == pytest.approx(part(bascule + 4), abs=0.03)
+    premiere = m.solde.annee(bascule)
+    assert premiere.depense("notionnel_liberal") / premiere.depense("actuel") > 0.9
+    restes = {annee: m.cout.avenir.annee(annee).rapports["notionnel_liberal"]
+              - m.cout.avenir.annee(annee).rapport_baisse_entiere
+              for annee in range(bascule, bascule + 20)}
+    assert [annee for annee, reste in restes.items() if reste > 1e-9] == list(range(2026, 2034))
+    assert all(restes[annee] > restes[annee + 1] for annee in range(2026, 2034))
+
+
+@controle("pension_recalculee_suit_les_salaires")
+def _(m: Modele):
+    """Une fois sa caisse entrée au compte, une pension en cours suit la masse
+    salariale, sans limite de durée (décision 153) : entre 2034 et 2060, elle
+    gagne sur les prix ce que gagne le compte."""
+    simulateur = site().contexte.simulateur()
+    servie = module("revalorisation").RevalorisationServie(
+        simulateur, m.base.annee_debut_repartition, 2060)
+    pour_un_euro = servie.coefficient(2034, 2060)
+    assert pour_un_euro > 1.0
+    for regime in ("regime_general", "agirc_arrco"):
+        gagne = servie.coefficient_en_cours(regime, 2060) / servie.coefficient_en_cours(regime, 2034)
+        assert gagne == pytest.approx(pour_un_euro, rel=1e-12)
+
+
+@controle("caisse_a_part_pour_ses_pensions_en_cours")
+def _(m: Modele):
+    """L'Agirc-Arrco garde sa règle aux pensions servies à la bascule jusqu'à son
+    entrée, en 2030 ; une pension prise après la bascule, la sienne comprise,
+    suit le compte dès le premier jour."""
+    simulateur = site().contexte.simulateur()
+    proposition = simulateur.calculs["notionnel_liberal"]
+    servie = module("revalorisation").RevalorisationServie(
+        simulateur, m.base.annee_debut_repartition, 2030)
+    assert servie.sort_de("agirc_arrco") == {"entree": 2030, "baisse": 2030}
+    assert servie.coefficient_en_cours("agirc_arrco", 2029) != servie.coefficient(2026, 2029)
+    assert servie.coefficient_sous(proposition, 2027, 2029) == servie.coefficient(2027, 2029)
 
 
 @controle("comptes_theoriques_hors_programme")
@@ -936,20 +966,17 @@ def _(m: Modele):
                    ligne.cout_constants(COMPOSANTE_GARANTIE) - ligne.reprises_constants())
 
 
-@controle("part_de_reprise_est_un_reglage")
+@controle("part_de_reprise_lue_sur_le_patrimoine")
 def _(m: Modele):
-    """La part couverte est LUE sur le patrimoine des retraités, ou posée.
+    """La part couverte est LUE sur le patrimoine des retraités.
 
     Elle était un réglage à un demi jusqu'au 20 septembre 2026 ; elle se
-    calcule depuis sur la distribution de patrimoine, et le réglage la
-    remplace quand il est donné.
+    calcule depuis sur la distribution de patrimoine. Un paramètre du modèle la
+    remplace encore quand il est donné ; aucune page ne l'offre plus.
     """
-    assert "part_reprise_garantie" in _champs(Parametres)
     assert m.base.part_reprise_garantie is None
     part = m.cout.avenir.annee(m.cout.avenir.derniere_annee).garantie.part_reprise
     assert 0 < part < 1
-    force = replace(m.base, part_reprise_garantie=1.0)
-    assert force.part_reprise_garantie == 1.0
 
 
 @controle("garantie_servie_d_office")
@@ -2470,11 +2497,6 @@ def _(m: Modele):
     assert not any("couverture" in nom for nom in _champs(Parametres))
 
 
-@controle("stock_sur_les_prix")
-def _(m: Modele):
-    assert m.base.revalorisation_stock is RevalorisationStock.PRIX
-
-
 @controle("effectifs_de_caisse_se_recoupent")
 def _(m: Modele):
     effectifs = m.sim.effectifs
@@ -2587,7 +2609,8 @@ def _cascade_de(m: Modele, ligne, base: float, part_reprise: float = 0.0):
         base, ligne.part_derives, ligne.rapports,
         pages._libelles_cascade(site().contexte, ligne.part_derives, part_reprise,
                                 ligne.part_reversion_gardee),
-        part_reprise, ligne.part_reversion_gardee)
+        part_reprise, ligne.part_reversion_gardee,
+        m.cout.avenir.annee(ligne.annee).rapport_baisse_entiere)
 
 
 @controle("cascade_somme_exactement")

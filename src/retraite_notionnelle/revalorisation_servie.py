@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import copy
 from datetime import date
-from typing import Callable
+from typing import Callable, Mapping
 
 from .calendrier import DateMois
 from .config import RevalorisationStock
@@ -120,6 +120,12 @@ class RevalorisationServie:
         self._index: dict[int, float] = series.index
         self._points: dict[str, dict[int, float]] = series.points
         self._convenus: dict[str, str | None] = series.convenus
+        #: La transition des pensions en cours de la proposition : en combien
+        #: d'années la baisse se fait, et le sort de chaque régime, l'année où
+        #: il entre au compte et celle où sa baisse commence
+        #: (:meth:`coefficients_en_cours`).
+        self._annees_de_baisse: int = series.annees_de_baisse
+        self._sorts: dict[str, tuple[int | None, int]] = series.sorts
         #: Le catalogue des régimes : une donnée du simulateur, que le moteur
         #: du scénario 1 reçoit tel quel.
         self._catalogue = simulateur.catalogue
@@ -515,30 +521,61 @@ class RevalorisationServie:
             return 1.0
         return self._macro.coefficient_prix(annee, annee_liquidation)
 
-    def coefficient_stock(self, annee_liquidation: int, annee: int,
-                          prospectif: bool) -> float:
-        """Le même coefficient, avec la règle du STOCK à la bascule.
+    def coefficient_stock(self, annee_liquidation: int, annee: int) -> float:
+        """Le même coefficient, avec la règle du STOCK à la bascule : celle des
+        scénarios 3 et 5, qui commencent à elle.
 
         Une pension liquidée à compter de la bascule suit la règle du compte
-        depuis sa liquidation, dans tous les cas. Une pension liquidée AVANT :
-
-        - sous ``PRIX``, elle garde les prix — coefficient 1 en euros
-          constants — à compter de la bascule. Pour une réforme prospective,
-          qui n'existait pas avant, c'est 1 depuis toujours ; pour une réforme
-          rétroactive, dont le compte fictif a été revalorisé sur sa règle
-          jusqu'à la bascule, le coefficient est gelé à sa valeur de la
-          bascule ;
-        - sous ``REINDEXE``, la réforme prospective la prend à sa règle le jour
-          de la bascule (``max(liquidation, bascule)``), et la rétroactive
-          l'a toujours revalorisée sur la sienne.
+        depuis sa liquidation, dans tous les cas. Liquidée AVANT, la réforme
+        n'existait pas : sous ``PRIX``, elle garde les prix que le droit lui a
+        promis, un en euros constants ; sous ``REINDEXE``, la réforme la prend
+        à sa règle le jour de la bascule. La proposition n'a pas ce réglage :
+        ses pensions en cours ont leur transition (:meth:`coefficients_en_cours`).
         """
         bascule = self.annee_bascule
         if annee_liquidation >= bascule:
             return self.coefficient(annee_liquidation, annee)
-        if self.stock_sur_les_prix:
-            if prospectif:
-                return 1.0
-            return self.coefficient(annee_liquidation, min(annee, bascule))
-        if prospectif:
-            return self.coefficient(bascule, annee)
-        return self.coefficient(annee_liquidation, annee)
+        return 1.0 if self.stock_sur_les_prix else self.coefficient(bascule, annee)
+
+    # -- la transition des pensions en cours, sous la proposition ---------------
+
+    def _sort(self, regime: str | None) -> tuple[int | None, int]:
+        """L'année où ``regime`` entre au compte, et celle où sa baisse
+        commence : la bascule, pour un régime que la table ne connaît pas."""
+        return self._sorts.get(regime, (self.annee_bascule, self.annee_bascule))
+
+    def _coefficient_en_cours(self, regime: str | None, annee: int) -> float:
+        """Ce que vaut en ``annee`` un euro que ``regime`` servait à la
+        bascule : sa règle jusqu'à son entrée au compte, l'indice ensuite."""
+        entree, _ = self._sort(regime)
+        jusqua = annee if entree is None else min(annee, entree)
+        convenu = self.regime_convenu(regime)
+        sienne = (1.0 if convenu is None
+                  else self.coefficient_points(convenu, self.annee_bascule, jusqua))
+        return sienne * self.coefficient(jusqua, annee)
+
+    def coefficients_en_cours(self, regimes: Mapping[str, float],
+                              annee: int) -> tuple[float, float]:
+        """Ce que la proposition sert en ``annee``, à compter de la bascule,
+        d'une pension prise avant elle : ce qu'il reste d'un euro que le droit
+        en servait à la bascule, et ce qui est servi d'un euro que le compte en
+        aurait servi, en euros constants.
+
+        ``regimes`` dit ce que chacun en sert, dont seule la proportion
+        compte ; vide, la pension est de ces régimes que la bascule absorbe.
+        La règle — un cinquième de l'écart par an, chaque caisse à sa date, la
+        masse salariale dès qu'elle est entrée au compte — est dite une fois,
+        au portage (``coefficientsEnCours`` de ``moteur/js/revalorisation.js``)
+        et dans la fiche ``transition_des_pensions_en_cours`` ; ici, elle se
+        lit sur les séries qu'il en a rendues."""
+        total = 0.0
+        for montant in regimes.values():
+            total += montant
+        connus = total > 0.0
+        garde = prise = 0.0
+        for regime, montant in (regimes if connus else {None: 1.0}).items():
+            servi = (montant / total if connus else 1.0) * self._coefficient_en_cours(regime, annee)
+            faite = min(1.0, max(0.0, (annee - self._sort(regime)[1] + 1) / self._annees_de_baisse))
+            garde += servi * (1.0 - faite)
+            prise += servi * faite
+        return garde, prise

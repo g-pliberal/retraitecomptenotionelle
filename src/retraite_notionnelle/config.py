@@ -332,9 +332,11 @@ class RevalorisationStock(str, Enum):
     l'indice des prix (L. 161-23-1), jusqu'à leur extinction ; seuls les comptes
     ouverts sous le nouveau régime suivent sa règle. ``REINDEXE`` : la réforme
     fait passer tout le stock à la règle du compte le jour de la bascule, ce
-    que faisait le modèle jusqu'au 20 septembre 2026. Ne joue que sur la page
-    Coût et sur la pension d'aujourd'hui d'un retraité, et que pour les
-    systèmes 2 à 6 : le système 1 est le droit.
+    que faisait le modèle jusqu'au 20 septembre 2026. Ne joue que pour une
+    réforme qui commence à la bascule et laisse leurs droits à qui en a, les
+    scénarios 3 et 5 : le 1 est le droit, le compte des 2 et 4 a toujours
+    existé, et la proposition (6) a sa transition
+    (``donnees.transition``), qu'aucun réglage ne change.
     """
 
     PRIX = "prix"
@@ -521,11 +523,9 @@ class Parametres:
     #: pyramide d'une autre (action 138, étape 7).
     hypothese_esperance_vie: str = "centrale"
 
-    #: Les pensions déjà servies à la bascule : sur les prix, comme le droit le
-    #: leur promet, ou réindexées sur la règle du compte. Le défaut retire aux
-    #: retraités de la bascule un demi-point par an qu'ils n'ont pas cotisé, et
-    #: efface la bosse que la page Coût montrait de 2026 à 2040 ; il ne change
-    #: rien à l'horizon, le stock étant éteint. Voir ``RevalorisationStock``.
+    #: Les pensions déjà servies à la bascule, sous une réforme qui commence à
+    #: elle (scénarios 3 et 5) : sur les prix, comme le droit le leur promet, ou
+    #: réindexées sur la règle du compte. Voir ``RevalorisationStock``.
     revalorisation_stock: RevalorisationStock = RevalorisationStock.PRIX
 
     # --- Indexation ---------------------------------------------------------
