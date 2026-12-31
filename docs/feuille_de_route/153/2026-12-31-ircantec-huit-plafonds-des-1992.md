@@ -65,8 +65,9 @@ incomplète.
   paragraphe 6, depuis 1979 ; tous employeurs compris depuis 1993). Le modèle
   donne à chaque activité son propre plafond, donc trop peu de points à qui le
   dépasse en additionnant ses emplois : contractuel à 0,6 plafond et salarié du
-  privé à 0,9 en 2008, 311 points au lieu de 529. À corriger dans une étape à
-  part, en regardant si l'Agirc-Arrco a la même règle.
+  privé à 0,9 en 2008, 311 points au lieu de 529. L'Agirc-Arrco partage de même
+  sa tranche 1 (circulaire 2019-1-DRJ, fiche 3, II.1.2.4 ; L. 242-3 du code de
+  la sécurité sociale). À corriger aux deux régimes, dans une étape à part.
 - Lire la limite de 1992 dans une publication de l'Ircantec : ses sites étaient
   fermés le jour de la correction. Les textes sont sans ambiguïté.
 - Relire de la même façon les vingt-six autres erreurs prêtées à OpenFisca,
