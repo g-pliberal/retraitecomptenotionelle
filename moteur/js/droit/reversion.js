@@ -1524,6 +1524,25 @@ function percu(montant, changements, debut, fin) {
   return (total + courant * (fin - depuis)) / (fin - debut);
 }
 
+/** Ce que son activité rapporte par an au survivant, en moyenne de `debut` à `fin` (en mois). */
+function activitePercue(conjoint, debut, fin) {
+  const changements = [...(conjoint.variations_d_activite ?? [])];
+  if ((conjoint.fin_d_activite ?? null) !== null) {
+    changements.push([conjoint.fin_d_activite, 0.0]);
+  }
+  return percu(Number(conjoint.revenus_d_activite ?? 0.0), changements, debut, fin);
+}
+
+/** Ce que son nouveau conjoint apporte par an au survivant, de même. */
+const apportPercu = (conjoint, debut, fin) => percu(
+  Number(conjoint.ressources_du_nouveau_conjoint ?? 0.0),
+  conjoint.variations_du_nouveau_conjoint ?? [], debut, fin);
+
+/** Le survivant forme-t-il un ménage à la veille du jour `jour` ? */
+const enMenage = (conjoint, jour) => (conjoint.nouvelle_union ?? null) !== null
+  && ((conjoint.nouvelle_union_depuis ?? null) === null || conjoint.nouvelle_union_depuis < jour)
+  && !venu(conjoint.nouvelle_union_fin, jour, false);
+
 /**
  * Les ressources du survivant que retiennent sous le plafond de la version les
  * `mois` mois civils qui précèdent le jour `jour` — une révision, ou la date
@@ -1549,11 +1568,7 @@ function ressourcesDeLaPeriode(parametres, conjoint, retraites, jour, entieres, 
       debut = Math.max(debut, enMois(change));
     }
   }
-  const changements = [...(conjoint.variations_d_activite ?? [])];
-  if ((conjoint.fin_d_activite ?? null) !== null) {
-    changements.push([conjoint.fin_d_activite, 0.0]);
-  }
-  let activite = percu(Number(conjoint.revenus_d_activite ?? 0.0), changements, debut, fin);
+  let activite = activitePercue(conjoint, debut, fin);
   const taux = parametres.abattement_activite;
   if (taux && activite
       && chrono.anneesRevolues(conjoint.naissance, jour)
@@ -1571,16 +1586,9 @@ function ressourcesDeLaPeriode(parametres, conjoint, retraites, jour, entieres, 
   }
   const retenues = activite + servies;
   const facteur = parametres.facteur_menage;
-  const union = conjoint.nouvelle_union_depuis ?? null;
-  if (facteur === null || facteur === undefined
-      || conjoint.nouvelle_union === null || conjoint.nouvelle_union === undefined
-      || !(union === null || union < jour)
-      || venu(conjoint.nouvelle_union_fin, jour, false)) {
-    return [retenues, 1.0, false];
-  }
-  const apport = percu(Number(conjoint.ressources_du_nouveau_conjoint ?? 0.0),
-    conjoint.variations_du_nouveau_conjoint ?? [], debut, fin);
-  return [retenues + apport, Number(facteur), true];
+  return facteur === null || facteur === undefined || !enMenage(conjoint, jour)
+    ? [retenues, 1.0, false]
+    : [retenues + apportPercu(conjoint, debut, fin), Number(facteur), true];
 }
 
 /**
@@ -2220,6 +2228,18 @@ function surLAnnee(annee, servie) {
   return total / MOIS_PAR_AN;
 }
 
+/**
+ * Les revenus par an du survivant sur l'année civile `annee`, ses réversions à part : son activité, ses
+ * `retraites` depuis leur jour, et, dans un `menage`, ceux de son nouveau conjoint. L'année entière, que le
+ * ménage s'y soit formé ou non : le décès et l'union n'y ouvrent pas de période, comme au régime général.
+ */
+function revenusDeLAnnee(conjoint, retraites, annee, menage) {
+  const [debut, fin] = [enMois(`${annee}-01-01`), enMois(`${annee + 1}-01-01`)];
+  return activitePercue(conjoint, debut, fin)
+    + percu(0.0, [[conjoint.retraite ?? `${annee}-01-01`, retraites]], debut, fin)
+    + (menage ? apportPercu(conjoint, debut, fin) : 0.0);
+}
+
 /** La dernière année où quelque chose change dans les revenus du survivant ou dans ses `lignes`. */
 function dernierChangement(conjoint, lignes) {
   const jours = (etapes) => (etapes ?? []).map(([jour]) => jour);
@@ -2246,28 +2266,29 @@ function dernierChangement(conjoint, lignes) {
  */
 function echeancesDesIeg(moteur, rendue, carriere) {
   const ligne = rendue.regimes.find(({ fiche, montant }) => fiche === "reversion_ieg" && montant > 0);
-  const depuis = minimumIeg.debutDuMinimum(moteur);
-  if (ligne === undefined || depuis === null) {
+  const [depuis, ...redactions] = minimumIeg.debutsDuMinimum(moteur);
+  if (ligne === undefined || depuis === undefined) {
     return null;
   }
   const { conjoint } = carriere;
   const { annee, deces } = rendue;
   const { date_effet: effet, fin } = ligne;
-  // Les services de l'agent mort avant son départ s'arrêtent à son décès, comme ceux de la pension
-  // qu'il eût obtenue.
-  const annees = minimumIeg.anneesDuMinimum(moteur, !rendue.avant_le_depart ? carriere
-    : carriere.arreteeAuDeces(new DateMois(Number(deces.slice(0, 4)),
-      3 * Math.floor((Number(deces.slice(5, 7)) - 1) / 3) + 1)));
+  // Les services de l'agent mort avant son départ s'arrêtent à son décès : ses mois entiers d'avant.
+  const duDeces = new DateMois(Number(deces.slice(0, 4)), Number(deces.slice(5, 7)));
+  const annees = minimumIeg.anneesDuMinimum(moteur,
+    rendue.avant_le_depart ? carriere.arreteeAuDeces(duDeces, duDeces) : carriere);
   const autres = rendue.regimes.filter((autre) => autre !== ligne);
   const retraites = rendue.ressources
     - Math.min(rendue.ressources, Number(conjoint.revenus_d_activite ?? 0.0));
   const pension = ligne.base * ligne.part;
   const propre = ligne.taux * pension + ligne.majoration;
-  // La date d'effet, le 1er juillet 2008 quand elle le précède, puis chaque 1er janvier : jusqu'au
-  // dernier SMIC paru, celui de l'année qui vient au plus, et trois ans après le dernier changement,
-  // que comptent l'année même, la suivante et, par les 4 %, celle d'après.
+  // La date d'effet, le 1er juillet 2008 quand elle le précède, la première mensualité de chaque
+  // nouvelle rédaction, et chaque 1er janvier : jusqu'au dernier SMIC paru, celui de l'année qui
+  // vient au plus, et trois ans après le dernier changement, que comptent l'année même, la suivante
+  // et, par les 4 %, celle d'après.
   const ouvert = effet > depuis ? effet : depuis;
-  const jours = [...new Set([effet, ouvert])];
+  const jours = [effet, ouvert, ...redactions
+    .map((jour) => (jour.endsWith("-01") ? jour : moisSuivant(jour))).filter((jour) => jour > ouvert)];
   const derniere = Math.max(moteur.parametres.annee_courante + 1,
     dernierChangement(conjoint, rendue.regimes) + 3);
   for (let an = Number(ouvert.slice(0, 4)) + 1; an <= derniere; an += 1) {
@@ -2275,7 +2296,7 @@ function echeancesDesIeg(moteur, rendue, carriere) {
   }
   const enCours = (jour) => jour >= effet && (fin === null || jour < fin);
   const echeances = [];
-  for (const jour of jours.filter(enCours)) {
+  for (const jour of [...new Set(jours)].filter(enCours).sort()) {
     const regle = minimumIeg.regleDuMinimum(moteur, jour);
     if (!regle.existe) {
       echeances.push({ jour, montant: propre, complement: 0.0, garanti: 0.0, porte: 0.0,
@@ -2283,10 +2304,10 @@ function echeancesDesIeg(moteur, rendue, carriere) {
       continue;
     }
     const precedente = Number(jour.slice(0, 4)) - 1;
-    const [revenus, , menage] = ressourcesDeLaPeriode({ facteur_menage: regle.plafond_du_couple },
-      conjoint, retraites, `${precedente + 1}-01-01`, false, null, MOIS_PAR_AN);
-    const ressources = revenus + surLAnnee(precedente, (quand) => (enCours(quand) ? propre : 0.0)
-      + autres.reduce((somme, autre) => somme + ligneAu(autre, quand), 0.0));
+    const menage = enMenage(conjoint, jour);
+    const ressources = revenusDeLAnnee(conjoint, retraites, precedente, menage)
+      + surLAnnee(precedente, (quand) => (enCours(quand) ? propre : 0.0)
+        + autres.reduce((somme, autre) => somme + ligneAu(autre, quand), 0.0));
     const complements = echeances.map((echeance) => [echeance.jour, echeance.complement]);
     const avecLesQuatre = ressources + surLAnnee(precedente, (quand) => (
       enCours(quand) ? servieAu(0.0, complements, quand) : 0.0));

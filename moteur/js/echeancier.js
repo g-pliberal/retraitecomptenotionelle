@@ -764,7 +764,8 @@ export class Echeancier {
         evenement.date);
       this._composantes(evenement, resultat);
     });
-    this.auDepart = resultatDesDeparts(this.moteur, carriere, departs, liquidations, contexte);
+    this.auDepart = resultatDesDeparts(this.moteur, carriere, departs, liquidations, contexte,
+      this.plancher);
     this.auDepart.prestations_temporaires = lesTemporaires.servir(
       this.moteur, carriere, this.auDepart);
     // Chaque départ compte les durées de ses régimes : la plus longue que l'un

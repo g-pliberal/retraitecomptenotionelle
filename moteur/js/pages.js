@@ -8170,9 +8170,16 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
   // ferment d'une année à l'autre (`droit/minimum_ieg.js`).
   const minimumContributifCede = (regime) => (["msa_rco", "ieg"].includes(regime.regime) ? 0.0
     : regime.revision ?? 0.0);
-  const garantieRefaite = (regime) => {
+  // Ce qu'une pension servait à sa date d'effet : prise avant le départ, celle des industries
+  // électriques et gazières y avait le minimum de ce jour-là, ou aucun, et non celui du départ.
+  const servieALEffet = ({ regime, au_depart: auDepart }) => comparaison.actuel.pensions_par_regime
+    .find((p) => p.regime === regime)?.montant_a_l_effet ?? auDepart;
+  // `dansSaLigne`, depuis ce que la ligne montre à sa date d'effet ; sinon, depuis le départ.
+  const garantieRefaite = (regime, dansSaLigne = false) => {
     if (regime.regime === "ieg") {
-      return !regime.revision ? null : { change: -regime.revision,
+      const change = (dansSaLigne ? (regime.au_depart - servieALEffet(regime)) * regime.coefficient
+        : 0.0) - regime.revision;
+      return Math.abs(change) < 0.01 ? null : { change,
         nom: "minimum de pension, revu chaque année sur vos ressources de l'année précédente",
         hors: "la révision du minimum de pension" };
     }
@@ -8209,7 +8216,7 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
     if (regime.minoration > 0) {
       return `${regleEnClair(regime)} <span class="discret">(${retenue(regime)})</span>`;
     }
-    const garantie = garantieRefaite(regime);
+    const garantie = garantieRefaite(regime, true);
     if (garantie !== null) {
       return `${regleEnClair(regime)} <span class="discret">(${garantie.change < 0 ? "moins" : "plus"} `
         + `${mois(Math.abs(garantie.change))} de ${garantie.nom})</span>`;
@@ -8245,7 +8252,7 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
   const lignes = [];
   for (const regime of actuel.regimes) {
     if (regime.hors_repartition || regime.au_depart <= 0) continue;
-    lignes.push([nomDate(regime.regime), mois(regime.au_depart),
+    lignes.push([nomDate(regime.regime), mois(servieALEffet(regime)),
       `×${g.nombre(regime.coefficient, 4)}`, mois(regime.aujourd_hui),
       regleSuivie(regime)]);
   }
@@ -8274,7 +8281,8 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
   // Ce qui n'est pas une revalorisation : la majoration que le départ ne servait pas, ce
   // que le minimum contributif cède depuis, ce qui se refait des garanties des
   // régimes, et le minimum vieillesse, dont tout cela prend la place.
-  const garanties = actuel.regimes.map(garantieRefaite).filter((garantie) => garantie !== null);
+  const garanties = actuel.regimes.map((regime) => garantieRefaite(regime))
+    .filter((garantie) => garantie !== null);
   const revision = actuel.regimes.reduce((somme, r) => somme + minimumContributifCede(r), 0.0);
   // Ce que la caisse retient de plus, ou de moins, qu'au départ. Ce n'est pas une
   // revalorisation, mais la pension touchée le porte : l'écart avec les prix se donne avec et

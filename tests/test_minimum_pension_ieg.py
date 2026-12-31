@@ -170,6 +170,42 @@ def test_l_emploi_repris_apres_le_depart_le_suspend(simulateur):
                if annee not in (2017, 2018))
 
 
+def test_l_agent_radie_par_limite_d_age_n_a_plus_ce_salaire(simulateur):
+    """Il déclare son emploi jusqu'à son départ de 2010, à soixante-deux ans ; la limite d'âge l'a radié en
+    2003, et sa pension ne compte rien d'après. Ses ressources de 2009 non plus : le minimum que février 2010
+    lui sert, il l'a encore en décembre, et en 2011."""
+    carriere, resultat, pensions, minimum = _liquider(
+        simulateur, 1948, 62.0, [Metier(affiliation="agent_ieg", age_debut=25.0, niveau_salaire=0.3)])
+    assert (pensions["ieg"].date_effet, minimum is not None) == ("2003-02-01", True)
+    for annee in (2010, 2011):
+        assert _servie(simulateur, carriere, resultat, annee) == pytest.approx(
+            _minimum(annee, euros=900.0), abs=0.01)
+
+
+@pytest.mark.parametrize("salaire_du_prive, porte", [(1.0, False), (0.6, True)])
+def test_la_retraite_progressive_compte_dans_les_ressources(simulateur, salaire_du_prive, porte):
+    """Entré dans la branche à quarante-sept ans, il y passe à mi-temps en août 2024, et touche la moitié de ses
+    pensions provisoires jusqu'à son départ de février 2027. En 2026, ses 15 287 euros de salaire et cette
+    moitié passent ou non les 26 021 euros du plafond de 2027, au départ comme en décembre."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1962, mois_naissance=1, jour_naissance=15, sexe="H", age_liquidation=65.0,
+        macro=simulateur.macro, retraite_progressive={"age": 62.5, "quotite": 0.5}, metiers=[
+            Metier(affiliation="salarie_prive_non_cadre", age_debut=18.0, niveau_salaire=salaire_du_prive),
+            Metier(affiliation="agent_ieg", age_debut=47.0, niveau_salaire=0.6)])
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    salaire, = [ligne.revenu for ligne in carriere.lignes if ligne.annee == 2026]
+    # Les pensions provisoires de 2024 ont pris 2,2 % en 2025 et 0,9 % en 2026, celle de l'Agirc-Arrco moins.
+    ressources = salaire + resultat.retraite_progressive.montant_servi * 1.022
+    assert (ressources < 2080 * 12.51 - 1000.0) if porte else (ressources > 2080 * 12.51 + 1000.0)
+    ieg = next(p for p in resultat.pensions_par_regime if p.regime == "ieg")
+    assert (ieg.minimum_ieg > 0) == porte
+    servie = _servie(simulateur, carriere, resultat, 2027)
+    if porte:
+        assert servie == pytest.approx(800.0 * prod(t for _, t in REVALORISATIONS) * 1.018, abs=1.0)
+    else:
+        assert servie == pytest.approx(ieg.montant / 12, abs=0.01)
+
+
 @pytest.mark.parametrize("ressources, porte", [(20_000.0, True), (38_000.0, False)])
 def test_en_couple_le_plafond_est_celui_du_menage(simulateur, ressources, porte):
     """1,6 fois 2 080 SMIC horaires, 31 990 € en 2015 : 20 000 € du conjoint et la pension tiennent dessous,
@@ -307,6 +343,30 @@ def test_une_pension_demandee_plus_tard_a_le_minimum_de_sa_date(simulateur):
     assert _servie(simulateur, carriere, resultat, 2026) == pytest.approx(_minimum(2026), abs=0.01)
 
 
+def test_une_pension_prise_avant_le_depart_dit_ce_que_sa_date_servait(simulateur):
+    """La limite d'âge les radie avant le départ qu'ils déclarent. L'un, en février 2003 : aucun minimum
+    n'existe, et sa pension vaut ce qu'elle vaudra en 2010 sans lui, moins sept ans de revalorisations. L'autre,
+    en novembre 2015, sous le plafond : 856,66 € par mois ; ses salaires de 2016 le lui retirent au départ de
+    2017, et sa seule pension le lui rend ensuite."""
+    _, _, pensions, minimum = _liquider(
+        simulateur, 1948, 62.0, [Metier(affiliation="agent_ieg", age_debut=25.0, niveau_salaire=0.3)])
+    ieg = pensions["ieg"]
+    assert (ieg.date_effet, ieg.montant) == ("2003-02-01", pytest.approx(900.0 * 1.004 * 12))
+    assert ieg.montant_a_l_effet == pytest.approx((ieg.montant - minimum.montant) / prod(
+        [1.017, 1.02, 1.018, 1.018, 1.011, 1.008, 1.004]))
+    carriere, resultat, pensions, minimum = _liquider(simulateur, 1950, 67.0, [
+        Metier(affiliation="salarie_prive_non_cadre", age_debut=25.0, niveau_salaire=0.3),
+        Metier(affiliation="agent_ieg", age_debut=45.0, niveau_salaire=0.3),
+        Metier(affiliation="salarie_prive_non_cadre", age_debut=66.0, niveau_salaire=1.0)])
+    ieg = pensions["ieg"]
+    assert (ieg.date_effet, minimum) == ("2015-11-01", None)
+    assert ieg.montant_a_l_effet / 12 == pytest.approx(_minimum(2015, 11), abs=0.01)
+    # Rien n'a revalorisé les pensions de novembre 2015 à février 2017.
+    assert ieg.montant < ieg.montant_a_l_effet - 3000.0
+    assert _servie(simulateur, carriere, resultat, 2017) == pytest.approx(ieg.montant * 1.008 / 12)
+    assert _servie(simulateur, carriere, resultat, 2026) == pytest.approx(_minimum(2026), abs=0.01)
+
+
 def test_neutralise_il_n_est_pas_servi(simulateur):
     """Sans les avantages non contributifs, aucun minimum ; avec eux, la cascade compte celui-ci, et ses
     lignes font ensemble l'écart de la pension au total contributif."""
@@ -440,6 +500,41 @@ def test_le_couple_que_le_survivant_forme_a_son_plafond(simulateur, apport, gard
         [] if garde else [("2027-01-01", 6000)])
 
 
+def test_le_couple_forme_en_decembre_compte_toute_l_annee_civile(simulateur):
+    """Elle gagne 40 000 euros par an jusqu'en novembre 2012, et se pacse le 12 décembre : ses ressources
+    « appréciées sur l'année civile précédente » sont en 2013 celles de 2012 entière, onze mois de salaire
+    compris, et passent 1,6 fois 2 080 fois 9,43 €. Le régime général, lui, ne lirait que les jours d'après
+    l'union. Celles de 2013, sa seule réversion, ouvrent les 4 % et le minimum en 2014."""
+    ligne = _survivant(simulateur, {"ieg": 12000.0}, deces="2010-03-10", ressources=40000.0,
+                       revenus_d_activite=40000.0, fin_d_activite="2012-12-01", nouvelle_union="pacs",
+                       nouvelle_union_depuis="2012-12-12")["ieg"]
+    assert 40000.0 * 11 / 12 > 1.6 * 2080 * 9.43
+    assert ligne.montant == 6000.0
+    (jour, retire), = ligne.revisions
+    assert (jour, (ligne.montant - retire) * 1.021 ** 2 * 1.013 / 12) == (
+        "2014-01-01", pytest.approx(_minimum(2014), abs=0.01))
+
+
+def test_le_couple_forme_au_printemps_2008_se_lit_en_juillet(simulateur):
+    """Pacsée en mars 2008, elle vit en couple quand la règle s'ouvre, le 1er juillet : les 50 000 euros de
+    son partenaire en 2007 passent 1,6 fois 2 080 fois 8,44 €, et rien ne s'ouvre."""
+    ligne = _survivant(simulateur, {"ieg": 12000.0}, deces="2005-03-10", nouvelle_union="pacs",
+                       nouvelle_union_depuis="2008-03-15", ressources_du_nouveau_conjoint=50000.0)["ieg"]
+    assert (ligne.montant, ligne.revisions) == (6000.0, ())
+
+
+def test_le_plafond_de_mars_2011_s_applique_des_avril(simulateur):
+    """Le 1er janvier 2011, le plafond du minimum est encore de 1 820 fois le SMIC de juillet 2010, 8,86 € ; à
+    compter du 21 mars, de 2 080 fois celui de janvier, 9 €. Avec 10 000 euros de retraite, sa réversion et ses
+    4 % de 2010, le survivant de 2009 perd le minimum en janvier, et le retrouve à la mensualité d'avril."""
+    ligne = _survivant(simulateur, {"ieg": 12000.0}, deces="2009-03-10", ressources=10000.0)["ieg"]
+    en_euros_de_2009 = 1.009 * 1.021
+    assert 1820 * 8.86 / en_euros_de_2009 < 10000.0 + 6480.0 < 2080 * 9.0 / en_euros_de_2009
+    assert ligne.montant == pytest.approx(9600.0 * 1.004)
+    assert [(jour, ligne.montant - retire) for jour, retire in ligne.revisions] == [
+        ("2011-01-01", pytest.approx(6480.0)), ("2011-04-01", pytest.approx(9600.0 * 1.004))]
+
+
 def test_le_remariage_les_arrete_avec_la_reversion(simulateur):
     """Mariée en juin 2027, elle perd sa réversion au mois suivant : rien ne se revoit après."""
     ligne = _survivant(simulateur, {"ieg": 60000.0}, nouvelle_union="mariage",
@@ -476,14 +571,14 @@ def test_la_reversion_du_regime_general_lit_celle_de_la_branche_ce_jour_la(simul
         2080 * 9.88 / 1.008 - 600.0 - 18000.0)
 
 
-@pytest.mark.parametrize("age_au_deces, porte", [(38.0, False), (41.0, True)])
-def test_les_services_de_l_agent_s_arretent_a_son_deces(simulateur, age_au_deces, porte):
-    """Entré à vingt-cinq ans, il déclare dix-sept ans dans la branche : mort après treize, il n'en a pas
-    quinze, et son conjoint n'a pas le minimum ; après seize, si."""
-    annee = 1980 + int(age_au_deces)
+@pytest.mark.parametrize("deces, porte", [
+    ("2018-05-10", False), ("2020-06-10", False), ("2020-07-10", True), ("2021-05-10", True)])
+def test_les_services_de_l_agent_s_arretent_a_son_deces(simulateur, deces, porte):
+    """Entré en juillet 2005, il déclare plus de seize ans dans la branche : mort en juin 2020, il en a fait
+    quatorze et onze mois, et son conjoint n'a pas le minimum ; mort en juillet, quinze, et il l'a."""
     carriere = Carriere.depuis_parcours(
-        annee_naissance=1980, mois_naissance=1, jour_naissance=15, sexe="H", metiers=_agent(),
-        age_liquidation=62.0, macro=simulateur.macro, deces=f"{annee}-05-10",
+        annee_naissance=1980, mois_naissance=1, jour_naissance=15, sexe="H", metiers=_agent(debut=25.5),
+        age_liquidation=62.0, macro=simulateur.macro, deces=deces,
         conjoint={"naissance": "1981-06-15", "sexe": "F", "mariage": "2005-06-14"})
     echeancier = facade.Echeancier(simulateur)
     echeancier.parcourir(carriere)

@@ -1446,12 +1446,12 @@ export function completer(...etape) {
  * provisoire d'une retraite progressive et l'AVTS de l'ex-invalide.
  * `serviesAuPlafond` : ce que ce total compte des pensions déjà servies,
  * `pensionsServies`, chacune d'elles, `{regime, montant, minimum}` (`limitesDuCumul`), et
- * `anterieures`, les liquidations dont elles viennent (`minimumIeg.porter`).
+ * `recues`, ce que l'assuré en recevait mois par mois (`minimumIeg.porter`).
  */
 function completerAvecLeMinimum(reduits, { mesure = false, planchers = true }, moteur,
   releve, ouverture, liquidees, contexte = null, servies = 0.0, initiales = [], recalcul = true,
   nationales = null, nature = "definitive", premiereRetraite = null, serviesAuPlafond = servies,
-  pensionsServies = [], anterieures = []) {
+  pensionsServies = [], recues = []) {
   const carriere = releve.carriere;
   const { durees, droits } = releve;
   const anneeLiquidation = carriere.anneeLiquidation;
@@ -2523,7 +2523,7 @@ function completerAvecLeMinimum(reduits, { mesure = false, planchers = true }, m
     ? pensions.findIndex((p) => p.regime === minimumIeg.REGIME && p.montant > 0.0) : -1;
   if (indiceIeg >= 0) {
     const { pension, nue, avantage } = minimumIeg.porter(
-      moteur, carriere, pensions[indiceIeg], avantages, anterieures);
+      moteur, carriere, pensions[indiceIeg], avantages, recues);
     pensionIegNue = nue;
     pensions[indiceIeg] = pension;
     if (avantage !== null) {

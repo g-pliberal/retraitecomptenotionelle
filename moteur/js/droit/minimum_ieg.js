@@ -29,9 +29,13 @@ export const regleDuMinimum = (moteur, jour) => (
   moteur.fichesDatees.versionAuxDates(FICHE_DU_MINIMUM_IEG, { "pension.echeance": jour })?.parametres
     ?? { existe: false });
 
-/** Le premier jour où une pension en cours reçoit le minimum (AAAA-MM-JJ) ; `null` sans sa fiche. */
-export const debutDuMinimum = (moteur) => moteur.fichesDatees.fiches()[FICHE_DU_MINIMUM_IEG]?.versions
-  .find(({ parametres }) => parametres.existe).bornes["pension.echeance"][0] ?? null;
+/**
+ * Les jours (AAAA-MM-JJ) où chaque rédaction qui sert le minimum entre en vigueur, le premier étant celui où
+ * une pension en cours le reçoit ; aucun sans sa fiche.
+ */
+export const debutsDuMinimum = (moteur) => (
+  moteur.fichesDatees.fiches()[FICHE_DU_MINIMUM_IEG]?.versions ?? [])
+  .filter(({ parametres }) => parametres.existe).map(({ bornes }) => bornes["pension.echeance"][0]);
 
 /** La plus longue des durées de services que le minimum demande et que l'agent a faite ; 0 sans aucune. */
 export function anneesDuMinimum(moteur, carriere) {
@@ -65,27 +69,52 @@ const revenusDActivite = (carriere, annee) => [
   ...carriere.lignes.filter((ligne) => ligne.remuneree), ...(carriere.lignes_apres_depart ?? []),
 ].reduce((somme, ligne) => somme + (ligne.annee === annee ? ligne.revenu : 0.0), 0.0);
 
-/** Le montant de cette pension à sa date d'effet, sur celui du départ déclaré. */
-export const surLeDepart = (pension) => (pension.date_effet && pension.montant
-  ? pension.montant_a_l_effet / pension.montant : 1.0);
+/**
+ * Ce que cette pension valait à sa date d'effet sur ce qu'elle vaut au départ déclaré, le minimum que l'une
+ * et l'autre servent à part : ses revalorisations d'entre les deux.
+ */
+export function surLeDepart(pension) {
+  const auDepart = pension.montant - (pension.minimum_ieg ?? 0.0);
+  return pension.date_effet && auDepart
+    ? (pension.montant_a_l_effet - (pension.minimum_a_l_effet ?? 0.0)) / auDepart : 1.0;
+}
 
 /**
- * Des pensions que l'assuré reçoit, comme ce module les lit : `{ pensions, avantages, depart }`, les
- * pensions d'un départ, leurs avantages, et la date d'effet (`DateMois`) de celles qui ne disent pas la
- * leur. Un résultat du scénario les réunit toutes ; la liquidation d'un départ ne porte que les siennes.
+ * Le montant que ses coefficients mènent depuis la date d'effet d'une pension datée : celui de cette
+ * date, où le minimum du départ déclaré prend la place de celui qu'elle servait.
  */
-export const duResultat = (carriere, { pensions_par_regime: pensions, avantages_appliques: avantages }) => [
-  { pensions, avantages, depart: carriere.dateLiquidation }];
-export const desLiquidations = (liquidations) => liquidations.map(({ regimes, avantages, carriere }) => ({
-  pensions: regimes, avantages, depart: carriere.dateLiquidation }));
+export const depuisSonEffet = (pension) => (pension.minimum_ieg || pension.minimum_a_l_effet
+  ? pension.montant * surLeDepart(pension) : pension.montant_a_l_effet);
+
+/**
+ * Des pensions que l'assuré reçoit, comme ce module les lit : `{ pensions, avantages, depart, fraction }`,
+ * les pensions d'un départ, leurs avantages, la date d'effet (`DateMois`) de celles qui ne disent pas la
+ * leur, et, pour les pensions provisoires d'une retraite progressive, la `fraction` qui en est servie. La
+ * liquidation d'un départ ne porte que les siennes ; `progressive` est la demande et la liquidation
+ * provisoire, ou `null`.
+ */
+export const desLiquidations = (liquidations, progressive = null) => [
+  ...liquidations.map((liquidee) => [liquidee, null]),
+  ...(progressive === null ? [] : [[progressive[1], progressive[0].fraction]]),
+].map(([{ regimes, avantages, carriere }, fraction]) => ({
+  pensions: regimes, avantages, depart: carriere.dateLiquidation, fraction }));
+
+/** Celles d'un résultat du scénario, qui réunit tous les départs. */
+export const duResultat = (carriere, { pensions_par_regime: pensions, avantages_appliques: avantages,
+  retraite_progressive: progressive }) => [
+  { pensions, avantages, depart: carriere.dateLiquidation, fraction: null },
+  ...(progressive?.recues() ?? [])];
+
+/** La date d'effet de cette pension, `depart` quand elle ne dit pas la sienne. */
+const effetDe = (pension, depart) => (pension.date_effet ? new DateMois(
+  Number(pension.date_effet.slice(0, 4)), Number(pension.date_effet.slice(5, 7))) : depart);
 
 /**
  * Ce que cette pension et sa majoration pour enfants valent par an au premier jour du mois `quand`, le
  * minimum à part ; zéro avant sa date d'effet.
  */
 function valeurAu(moteur, pension, { avantages, depart }, quand) {
-  const debut = pension.date_effet ? new DateMois(Number(pension.date_effet.slice(0, 4)),
-    Number(pension.date_effet.slice(5, 7))) : depart;
+  const debut = effetDe(pension, depart);
   if (debut.rang > quand.rang) {
     return 0.0;
   }
@@ -93,6 +122,18 @@ function valeurAu(moteur, pension, { avantages, depart }, quand) {
     + majorationDuRegime(avantages, pension.regime)) * surLeDepart(pension);
   return menerAuMois(moteur, [{ ...pension, montant }], debut, quand)[0];
 }
+
+/**
+ * Ce que l'assuré reçoit par an, ce mois-là, des pensions `recues` : chacune depuis sa date d'effet, et la
+ * fraction de chaque pension provisoire jusqu'à ce que son régime serve la pension complète.
+ */
+const pensionsAu = (moteur, recues, quand) => {
+  const completes = new Set(recues.flatMap(({ pensions, depart, fraction }) => (fraction !== null ? []
+    : pensions.filter((p) => effetDe(p, depart).rang <= quand.rang).map(({ regime }) => regime))));
+  return recues.reduce((somme, depart) => somme + (depart.fraction ?? 1.0) * depart.pensions
+    .filter(({ regime }) => depart.fraction === null || !completes.has(regime))
+    .reduce((servies, pension) => servies + valeurAu(moteur, pension, depart, quand), 0.0), 0.0);
+};
 
 /**
  * Les ressources de l'année civile `annee` que le plafond compte, minimum non compris : les revenus
@@ -103,12 +144,8 @@ function ressources(moteur, carriere, recues, annee, conjoint) {
   let pensions = 0.0;
   for (let mois = 1; mois <= MOIS_PAR_AN; mois += 1) {
     const quand = new DateMois(annee, mois);
-    pensions += pensionsEtrangeresServies(moteur.macro, carriere, quand);
-    for (const depart of recues) {
-      for (const pension of depart.pensions) {
-        pensions += valeurAu(moteur, pension, depart, quand);
-      }
-    }
+    pensions += pensionsEtrangeresServies(moteur.macro, carriere, quand)
+      + pensionsAu(moteur, recues, quand);
   }
   return revenusDActivite(carriere, annee) + pensions / MOIS_PAR_AN
     + Number(conjoint?.ressources ?? 0.0);
@@ -155,8 +192,6 @@ function porterAu(moteur, carriere, pension, avantages, recues, jour) {
         + `pension par + ${formatFixe(manque, 2, true)} €`,
       fiabilite: Math.min(pension.fiabilite,
         fiabiliteDepuisTexte(regleDuMinimum(moteur, jour).fiabilite)),
-      ...(pension.date_effet
-        ? { montant_a_l_effet: pension.montant_a_l_effet + manque * surLeDepart(pension) } : {}),
     },
     avantage: {
       code: "minimum_pension_ieg",
@@ -168,24 +203,24 @@ function porterAu(moteur, carriere, pension, avantages, recues, jour) {
 }
 
 /** La pension que l'étape « compléter » porte au minimum, à sa date d'effet : voir `porterAu`. */
-export const porter = (moteur, carriere, pension, avantages, anterieures) => porterAu(moteur, carriere,
-  pension, avantages, desLiquidations(anterieures), dateIso(carriere.dateLiquidation.annee,
-    carriere.dateLiquidation.mois, 1));
+export const porter = (moteur, carriere, pension, avantages, recues) => porterAu(moteur, carriere,
+  pension, avantages, recues, dateIso(carriere.dateLiquidation.annee, carriere.dateLiquidation.mois, 1));
 
 /**
  * Les pensions et les avantages d'un départ que le départ déclaré suit, sans le minimum que la branche y
- * servait : celui du départ déclaré le remplace (`auDepartDeclare`).
+ * servait : celui du départ déclaré le remplace (`auDepartDeclare`), et `minimum_a_l_effet` le garde.
  */
 export const sansLui = ({ regimes, avantages, complements: { pensionIegNue: nue } }) => ({
-  regimes: regimes.map((p) => (nue && p.regime === REGIME ? nue : p)),
+  regimes: regimes.map((p) => (nue && p.regime === REGIME
+    ? { ...nue, detail: p.detail, minimum_a_l_effet: p.minimum_ieg ?? 0.0 } : p)),
   avantages: avantages.filter(({ code }) => code !== "minimum_pension_ieg"),
 });
 
 /**
  * Les `pensions` de plusieurs départs, ramenées au départ déclaré, celle que la branche servait déjà portée
- * au minimum de ce jour-là ; et l'avantage qui le dit, ou `null`.
+ * au minimum de ce jour-là ; et l'avantage qui le dit, ou `null`. `progressive` : voir `desLiquidations`.
  */
-export function auDepartDeclare(moteur, carriere, pensions, avantages) {
+export function auDepartDeclare(moteur, carriere, pensions, avantages, progressive) {
   const { annee, mois } = carriere.dateLiquidation;
   const jour = dateIso(annee, mois, 1);
   const servie = pensions.find((p) => p.annees_du_minimum && p.date_effet < jour);
@@ -193,7 +228,8 @@ export function auDepartDeclare(moteur, carriere, pensions, avantages) {
     return { pensions, avantage: null };
   }
   const { pension, avantage } = porterAu(moteur, carriere, servie, avantages,
-    [{ pensions, avantages, depart: carriere.dateLiquidation }], jour);
+    [{ pensions, avantages, depart: carriere.dateLiquidation, fraction: null },
+      ...desLiquidations([], progressive)], jour);
   return { pensions: pensions.map((p) => (p === servie ? pension : p)), avantage };
 }
 

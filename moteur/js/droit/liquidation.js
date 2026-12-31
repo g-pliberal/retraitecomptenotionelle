@@ -118,14 +118,14 @@ export function demandeDeDepart(carriere, nature = "definitive") {
  */
 export class Etat {
   constructor(carriere, journal = null, servies = [], initiales = [], recalcul = true,
-    anterieures = []) {
+    recues = []) {
     this.carriere = carriere;
     this.journal = journal;
     this.servies = servies;
     this.initiales = initiales;
     this.recalcul = recalcul;
-    // Les liquidations dont ces pensions servies viennent.
-    this.anterieures = anterieures;
+    // Ce que l'assuré recevait jusque-là, mois par mois (`minimumIeg.desLiquidations`).
+    this.recues = recues;
   }
 
   /** Ce que les pensions déjà servies valent, par an, à la date d'effet. */
@@ -142,7 +142,7 @@ export class Etat {
   /** Le même état, sur une autre carrière. */
   avecCarriere(carriere) {
     return new Etat(carriere, this.journal, this.servies, this.initiales, this.recalcul,
-      this.anterieures);
+      this.recues);
   }
 }
 
@@ -451,7 +451,7 @@ export function liquider(demande, etat, contexte) {
   const complements = completer(moteur, releve, ouverture, liquidees, contexte,
     etat.totalServi, etat.initiales, etat.recalcul, nationales, demande.nature,
     premieres.length > 0 ? premieres[0] : null, etat.serviAuPlafond, etat.servies,
-    etat.anterieures);
+    etat.recues);
   // La pension provisoire que la pension complète garde est un droit acquis
   // par cotisation : elle entre au total contributif, comme la pension.
   totalContributif += complements.plancher;

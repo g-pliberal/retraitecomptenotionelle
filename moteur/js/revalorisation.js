@@ -32,6 +32,7 @@ import * as liquider from "./droit/liquider.js";
 import { pensionsALEcretement, pensionsEtrangeresServies } from "./droit/etranger.js";
 import { conditionDeResidence, foyerEtNet } from "./droit/foyer.js";
 import { ageDeLAspa } from "./droit/invalidite.js";
+import * as limiteAge from "./droit/limite_age.js";
 import { minimumRevise } from "./droit/minimum.js";
 import * as minimumIeg from "./droit/minimum_ieg.js";
 import { complementGarantie } from "./garantie.js";
@@ -897,7 +898,7 @@ export function faireVivre(simulateur, carriere, resultat, annee = null,
   // à cette date : ceux du départ, sauf pour une pension datée.
   const datee = (p) => (p.date_effet == null
     ? [p, liquidation, depart, p.montant]
-    : [p, Number(p.date_effet.slice(0, 4)), p.date_effet, p.montant_a_l_effet]);
+    : [p, Number(p.date_effet.slice(0, 4)), p.date_effet, minimumIeg.depuisSonEffet(p)]);
   const toutes = resultat.pensions_par_regime.map(datee);
   const finDAnnee = dateIso(an, 12, 31);
   const aVenir = new Set(toutes
@@ -915,7 +916,7 @@ export function faireVivre(simulateur, carriere, resultat, annee = null,
   // montant à sa date d'effet : la part de la majoration qu'elle porte se
   // ramène de même.
   const aLEffet = new Map(resultat.pensions_par_regime.map((p) => [p.regime,
-    p.date_effet != null && p.montant ? p.montant_a_l_effet / p.montant : 1.0]));
+    minimumIeg.surLeDepart(p)]));
   const horsRepartition = (p) => isoler
     && Boolean(simulateur.catalogue.obtenir(p.regime).hors_repartition);
   let majoration = 0;
@@ -988,9 +989,12 @@ export function faireVivre(simulateur, carriere, resultat, annee = null,
   };
 
   // Ce que le minimum de pension des industries électriques et gazières, revu chaque
-  // année, retire ou ajoute un jour à cette pension menée jusque-là ; rien aux autres.
+  // année, retire ou ajoute un jour à cette pension menée jusque-là ; rien aux autres. Ses
+  // ressources sont celles de la carrière liquidée : la limite d'âge en a radié l'agent.
+  const liquidee = pensions.some((p) => p.annees_du_minimum)
+    ? limiteAge.radier(simulateur.scenarioActuel, carriere) : carriere;
   const minimumDesIeg = (menee, jour) => minimumIeg.revision(simulateur.scenarioActuel,
-    carriere, minimumIeg.duResultat(carriere, resultat), menee, jour);
+    liquidee, minimumIeg.duResultat(liquidee, resultat), menee, jour);
 
   // Une pension qui prend effet en janvier 2020 n'était pas servie en
   // décembre : le montant du mois précédent était nul.

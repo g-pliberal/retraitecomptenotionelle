@@ -16,11 +16,13 @@ face: droit
 etat: approchee
 lit:
 - la « durée minimale de services » de l'agent (article 1er), congés, invalidité et
-  service national compris, le temps partiel entier ; arrêtée à son décès
+  service national compris, le temps partiel entier ; arrêtée au mois de son décès, ou à
+  la limite d'âge qui le radie
 - la pension de vieillesse et sa majoration pour enfants, ou la réversion et sa part de
   la majoration
 - les ressources de l'année civile qui précède le versement — salaires, pensions des
-  départs antérieurs, réversions, et celles du conjoint —, minimum non compris
+  départs antérieurs, fraction servie d'une retraite progressive, réversions, et celles du
+  conjoint —, minimum non compris
 - le SMIC horaire, et la revalorisation des pensions du régime
   (`revalorisation_regimes_speciaux`)
 ecrit:
@@ -132,11 +134,13 @@ versions:
       pas. Le minimum est une « prestation », que ses ressources ouvrent à chaque
       bénéficiaire : la réversion se calcule sur la pension de l'agent sans le sien. Le
       SMIC est celui de l'année du versement (CNIEG : « en vigueur au 1er janvier de
-      l'année de versement »). Le plafond du minimum contributif compte les pensions
-      « portées le cas échéant au minimum de pension » (L. 173-2), ceux des garanties des
-      exploitants agricoles les pensions « servies à l'assuré » (code rural, D. 732-114 et
-      L. 732-63, V) : l'un et les autres comptent celle-ci avec ce minimum, du jour où il
-      s'ouvre
+      l'année de versement »). Les ressources sont celles de l'année civile entière, qu'un
+      décès ou une union y soit tombé ou non, quand le régime général ne lit que les mois
+      d'après ; le ménage, celui du jour du versement. Le plafond du minimum contributif
+      compte les pensions « portées le cas échéant au minimum de pension » (L. 173-2), ceux
+      des garanties des exploitants agricoles les pensions « servies à l'assuré » (code
+      rural, D. 732-114 et L. 732-63, V) : l'un et les autres comptent celle-ci avec ce
+      minimum, du jour où il s'ouvre
     parametres:
       existe: true
       montants_mensuels: [[15, 800], [30, 900], [35, 1000]]
@@ -183,9 +187,10 @@ approximations:
     la première année du départ seulement : qui a gagné de 25 000 à 31 500 euros en 2025
     aurait le minimum dès 2026, et non en 2027
 - ecart: >-
-    le minimum se revoit une fois l'an, au 1er janvier, quand le bénéficiaire « est tenu de
-    signaler [...] toute modification de ses ressources » : ce que la caisse en fait en
-    cours d'année n'est pas publié
+    le minimum se revoit une fois l'an, au 1er janvier, et à la première mensualité d'une
+    nouvelle rédaction, quand le bénéficiaire « est tenu de signaler [...] toute
+    modification de ses ressources » : ce que la caisse en fait en cours d'année n'est pas
+    publié
   effet: au plus une année de minimum, quand les ressources changent
 - ecart: >-
     la pension comparée au minimum est celle du modèle, sans l'assiette minimale de
@@ -207,8 +212,16 @@ approximations:
     non mesuré ; ces garanties cèdent bien avant ce plafond-ci, et ne décident donc
     qu'avec d'autres ressources, celles du conjoint ou un salaire
 - ecart: >-
-    quand la pension de la branche se prend avant le départ déclaré, ce qu'elle reçoit
-    d'ici là n'est pas montré : le départ déclaré la reprend à son minimum de ce jour-là
+    la fraction de pension servie pendant une retraite progressive n'est pas portée au
+    minimum : l'article 21-1 renvoie au code de la sécurité sociale (L. 161-22-1-5 et
+    suivants), qui ne dit pas s'il y entre
+  effet: >-
+    non mesuré ; le salaire à temps partiel et cette fraction passent le plus souvent le
+    plafond
+- ecart: >-
+    quand la pension de la branche se prend avant le départ déclaré, le site montre ce
+    qu'elle servait à sa date et ce que ce départ en fait, non ce qu'elle a reçu entre les
+    deux
   effet: aucun sur la pension du départ déclaré
 sources:
   lu_le: 2026-12-31

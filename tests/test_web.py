@@ -1349,6 +1349,27 @@ def test_le_chemin_de_la_pension_ne_dit_rien_du_minimum_des_ieg_que_rien_ne_revi
     assert "minimum contributif" not in texte and "minimum de pension" not in texte
 
 
+def test_le_chemin_d_une_pension_des_ieg_prise_avant_le_depart_part_de_ce_qu_elle_servait():
+    """Radié en février 2003, cinq ans avant que le minimum existe, il touchait 489,99 € ; la ligne en
+    montrait 821,51, le minimum de son départ de 2010 ramené à 2003. Elle part de ce qu'il touchait, et dit le
+    minimum d'aujourd'hui, le reste jusqu'à 1 137,10 € ; le total compte celui de 2010, 903,60 €, et rien
+    ne s'y révise depuis."""
+    texte, cellules = _chemin_de_la_pension(
+        {"sexe": "H", "unite_revenu": "moyen", "montants": "brut", "naissance": "1948-01-15",
+         "statut": "agent_ieg", "debut": "25", "salaire": "0,3", "liquidation": "62"})
+    ligne = next(c for c in cellules if "industries électriques et gazières" in c[0])
+    assert "commencée en février 2003 : montant de cette date" in ligne[0]
+    assert _nombres(ligne[1]) == [489.99]
+    en_2026 = _nombres(ligne[3])[0]
+    assert en_2026 == pytest.approx(1137.10, abs=0.015)
+    menee = 489.99 * float(ligne[2].removeprefix("×").replace(",", "."))
+    revu = re.search(r"\(plus ([\d,]+)\s€ de minimum de pension, revu chaque année", ligne[4])
+    assert float(revu.group(1).replace(",", ".")) == pytest.approx(en_2026 - menee, abs=0.05)
+    total = next(c for c in cellules if c[0] == "Pension du système actuel")
+    assert (_nombres(total[1]), _nombres(total[3])) == ([903.60], [en_2026])
+    assert total[2].startswith("×") and "sans la révision du minimum" not in texte
+
+
 @pytest.mark.parametrize("champs", [
     {"statut": "exploitant_agricole", "debut": "35", "salaire": "0,25", "enfants": "0"},
     {"statut": "clerc_de_notaire", "debut": "24", "salaire": "0,3", "metier2_debut": "44",

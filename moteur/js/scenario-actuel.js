@@ -328,7 +328,8 @@ export class ScenarioActuel {
     if (departs.length > 1 || (departs.length === 1 && !departs[0].unique)) {
       const liquidations = lesDeparts.liquiderLesDeparts(
         this, carriereSaisie, contexte, nature, departs, null, plancher);
-      sortie = resultatDesDeparts(this, carriereSaisie, departs, liquidations, contexte);
+      sortie = resultatDesDeparts(this, carriereSaisie, departs, liquidations, contexte,
+        plancher);
     } else {
       const resultat = liquidation.liquider(
         liquidation.demandeDeDepart(carriereSaisie, nature),
@@ -423,7 +424,8 @@ export function etatDuDepart(moteur, carriere, plancher, journal = null) {
   const [progressive, provisoire] = plancher;
   return new liquidation.Etat(carriere, journal, [],
     lesProgressives.initiales(moteur, progressive, provisoire, carriere.dateLiquidation),
-    lesProgressives.recalculee(moteur, carriere.dateLiquidation));
+    lesProgressives.recalculee(moteur, carriere.dateLiquidation),
+    minimumIeg.desLiquidations([], plancher));
 }
 
 /**
@@ -444,6 +446,9 @@ export function progressiveServie(moteur, progressive, provisoire, depart) {
     duree_requise: progressive.dureeRequise,
     trimestres: progressive.trimestres,
     recalculee: lesProgressives.recalculee(moteur, depart),
+    /** Ses pensions provisoires, dont les ressources d'une année comptent la fraction servie. */
+    recues: () => (provisoire === null ? []
+      : minimumIeg.desLiquidations([], [progressive, provisoire])),
     get ouverte() {
       return this.motif === lesProgressives.OUVERTE;
     },
@@ -515,7 +520,8 @@ function departServi(depart, resultat, servi) {
  * que chaque départ y ajoute, et quand. Voir `resultat_des_departs` dans le
  * Python.
  */
-export function resultatDesDeparts(moteur, carriere, departs, liquidations, contexte) {
+export function resultatDesDeparts(moteur, carriere, departs, liquidations, contexte,
+  plancher = null) {
   const declare = carriere.dateLiquidation;
   // Le départ que le résumé décrit — la durée requise, le taux, l'âge et le
   // motif de l'ouverture : celui du départ déclaré, que le trimestre civil peut
@@ -560,17 +566,19 @@ export function resultatDesDeparts(moteur, carriere, departs, liquidations, cont
     let servi = 0.0;
     regimes.forEach((pension, i) => {
       const ramene = pension.montant * facteurs[i];
+      const aLEffet = pension.montant + (pension.minimum_a_l_effet ?? 0.0);
       servi += ramene;
       // Ce que la réversion lit du maximum des pensions est aux euros du
       // montant : ramené comme lui.
       pensions.push({
         ...pension, montant: ramene, date_effet: depart.dateEffet,
-        montant_a_l_effet: pension.montant,
-        detail: detailDate(pension.detail, depart, declare, pension.montant, ramene),
+        montant_a_l_effet: aLEffet,
+        detail: detailDate(pension.detail, depart, declare, aLEffet, ramene),
         ecretement_du_maximum: (pension.ecretement_du_maximum ?? 0.0) * facteurs[i],
         surcote: (pension.surcote ?? 0.0) * facteurs[i],
         hors_ecretement: (pension.hors_ecretement ?? 0.0) * facteurs[i],
-        ...(pension.minimum_ieg ? { minimum_ieg: pension.minimum_ieg * facteurs[i] } : {}),
+        ...(pension.minimum_ieg ? { minimum_ieg: pension.minimum_ieg * facteurs[i],
+          minimum_a_l_effet: pension.minimum_ieg } : {}),
       });
       if (isoler && moteur.catalogue.obtenir(pension.regime).hors_repartition) {
         horsRepartition += ramene;
@@ -631,7 +639,7 @@ export function resultatDesDeparts(moteur, carriere, departs, liquidations, cont
     pourEnfants.detail = detailAuFil(enfantsAuFil, pourEnfants, jourDeclare);
   }
   const { pensions: portees, avantage: minimum } = minimumIeg.auDepartDeclare(
-    moteur, carriere, pensions, [...avantages.values()]);
+    moteur, carriere, pensions, [...avantages.values()], plancher);
   if (minimum !== null) {
     const [[regime]] = minimum.par_regime;
     total += minimum.montant;

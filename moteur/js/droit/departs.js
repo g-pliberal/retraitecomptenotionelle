@@ -923,7 +923,7 @@ export function liquiderLesDeparts(moteur, carriere, contexte, nature = "definit
       regimes: depart.unique ? [] : [...depart.regimes].sort(),
     });
     const servies = [];
-    const recues = minimumIeg.desLiquidations(liquidations);
+    const recues = minimumIeg.desLiquidations(liquidations, progressive);
     for (const anterieure of liquidations) {
       const menes = menerAuMois(moteur, anterieure.regimes,
         anterieure.carriere.dateLiquidation, depart.date);
@@ -949,7 +949,7 @@ export function liquiderLesDeparts(moteur, carriere, contexte, nature = "definit
       recalcul = lesProgressives.recalculee(moteur, depart.date);
     }
     const etat = new liquidation.Etat(rangee.liquideeAu(depart.date), journal, servies,
-      initiales, recalcul, [...liquidations]);
+      initiales, recalcul, recues);
     liquidations.push(liquidation.liquider(demande, etat, contexte));
   }
   return liquidations;

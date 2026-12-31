@@ -69,9 +69,11 @@ class PensionRegime:
     #: porte la pension à lui, dans ``montant`` et aux mêmes euros, que la
     #: réversion se compte sans lui, et la durée de services qui l'ouvre —
     #: quinze, trente ou trente-cinq ans, zéro à moins —, dont chaque échéance
-    #: le revoit.
+    #: le revoit. ``minimum_a_l_effet`` est celui que ``montant_a_l_effet``
+    #: servait, qui n'est pas celui du départ déclaré quand il l'a précédé.
     minimum_ieg: float = 0.0
     annees_du_minimum: int = 0
+    minimum_a_l_effet: float = 0.0
     #: Ce que la réversion du régime général lit du maximum des pensions
     #: (fiche ``pension_maximale_regime_general``), aux euros de ``montant`` :
     #: ce que le maximum a retiré de la pension calculée, que la réversion
