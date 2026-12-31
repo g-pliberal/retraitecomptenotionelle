@@ -323,7 +323,8 @@ def _servie_par_regime(stock: dict, annee: int, garder=lambda cas: True,
     # année peut être ventilée selon les effectifs nationaux de la page.
     nationale = annee == 2024 and len(poids) == len(GRILLE_DU_COUT)
     masses, tetes = cout._masses_regimes(
-        stock["pensionnes"], stock["population"], annee, poids, stock["revalorisation"],
+        stock["pensionnes"], stock["population"].au_31_decembre, annee, poids,
+        stock["revalorisation"],
         poids_alignement=stock["poids"], effectifs=stock["effectifs"] if nationale else None)
     if regimes is not None:
         masses = {"reunis": sum(masses.get(r, 0.0) for r in regimes)}
@@ -336,14 +337,12 @@ def test_la_pension_de_la_cnracl_suit_celle_de_chaque_annee(stock):
     """La pension que la DREES relève à la CNRACL chaque année, de 2011 à 2024
     (``regimes/pensions_moyennes.csv``), majoration pour enfants exclue.
 
-    ÉCART DÉCLARÉ. La grille la sert de 5 à 9 % trop basse, chaque année ; elle
+    ÉCART DÉCLARÉ. La grille la sert de 7 à 10 % trop basse, chaque année ; elle
     l'était de 21 à 24 % jusqu'au 27 décembre 2026, quand un seul agent
     sédentaire portait les quatre cinquièmes de la caisse, un dixième de
     services en moins et jamais le minimum garanti (action 197). Reste ce que
     trois agents ne portent pas : la surcote, que touche un départ sur quatre,
-    et les plus longues carrières, qui ont aussi les plus hauts indices.
-    REMESURÉ LE 31 DÉCEMBRE 2026 : chaque génération pèse ses propres
-    effectifs, et non ceux de la précédente ; de 7 à 10 % avant."""
+    et les plus longues carrières, qui ont aussi les plus hauts indices."""
     with (RACINE / "data/reference/regimes/pensions_moyennes.csv").open(encoding="utf-8") as f:
         publiees = {int(l["annee"]): float(l["pension"])
                     for l in csv.DictReader(x for x in f if not x.startswith("#"))
@@ -352,7 +351,7 @@ def test_la_pension_de_la_cnracl_suit_celle_de_chaque_annee(stock):
     vers = {annee: stock["en_euros_de"](annee) / stock["en_euros_de"](2024) for annee in publiees}
     for annee, publiee in publiees.items():
         servie = _servie_par_regime(stock, annee)["cnracl"] * vers[annee]
-        assert -0.1 < servie / publiee - 1 < -0.045, (annee, servie)
+        assert -0.115 < servie / publiee - 1 < -0.055, (annee, servie)
 
 
 def _moyenne_de_la_grille(stock: dict, annee: int) -> float:

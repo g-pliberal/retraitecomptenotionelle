@@ -140,9 +140,18 @@ def _moyenne(salaires, depart, nombre, champ):
 def _cas(simulateur):
     # L'entrée du cadre à 23 ans l'amène à 66 ans au taux plein. Les deux
     # autres profils entrent à 21 ans. Le pilote détermine la date exacte.
-    return {f"{p.code}|{g}": (p, g, p.pour_le_portage(simulateur, g))
-            for p in GRILLE_DU_COUT if p.code in PROFILS
-            for g in range(DEPARTS.start - 66, DEPARTS.stop - 64)}
+    cas = {f"{p.code}|{g}": (p, g, p.pour_le_portage(simulateur, g))
+           for p in GRILLE_DU_COUT if p.code in PROFILS
+           for g in range(DEPARTS.start - 66, DEPARTS.stop - 64)}
+    # Les dates que la grille présume, écrites ici. Née le 15 janvier, la mère
+    # a ses deux enfants à trente ans, quand elle est déjà au foyer. Un enfant
+    # né quand elle travaillait encore porterait à son compte le forfait des
+    # indemnités de maternité (R. 351-29, IV), que ce contrôle ne refait pas.
+    for _, generation, demande in cas.values():
+        options = demande["options"]
+        options["jour_naissance"] = 15
+        options["naissances_enfants"] = [f"{generation + 30}-01-15"] * options["nombre_enfants"]
+    return cas
 
 
 def calculer_carrieres() -> dict[tuple[str, int], Carriere]:

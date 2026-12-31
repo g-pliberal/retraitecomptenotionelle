@@ -299,6 +299,15 @@ def rapport_de_passage(population: Population, age: int, annee: int) -> float | 
     return rapport if rapport > 0 else None
 
 
+class PresentsEnFinDAnnee:
+    """Les générations de :class:`CohortesServies`, comptées au 31 décembre
+    pour les euros comme pour les têtes (:attr:`CohortesServies.au_31_decembre`)."""
+
+    def __init__(self, cohortes: CohortesServies) -> None:
+        self.derniere_annee = cohortes.derniere_annee
+        self.effectif = cohortes.effectif
+
+
 class CohortesServies:
     """Lire la pyramide par âge atteint dans l'année de versement.
 
@@ -348,6 +357,14 @@ class CohortesServies:
     def moyen(self, age: int, annee: int) -> float:
         """Effectif moyen de cette même cohorte pendant l'année."""
         return self._mesures(age, annee)[1]
+
+    @property
+    def au_31_decembre(self) -> PresentsEnFinDAnnee:
+        """Ce que demande une pension MOYENNE, que la DREES publie pour les
+        présents au 31 décembre. La masse de l'année, que pèse :meth:`moyen`,
+        paie aussi les mois de ceux qui y sont morts : rapportée à ces seuls
+        présents, elle la dirait trop haute de 1 à 2 %."""
+        return PresentsEnFinDAnnee(self)
 
 
 def effectif_de_l_annee(population: Population | CohortesServies

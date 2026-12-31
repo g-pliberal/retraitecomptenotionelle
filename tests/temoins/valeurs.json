@@ -9,7 +9,7 @@
   "valeur": "399d093407a50ffe"
  },
  "test_cout.py::grille du coût bâtie": {
-  "valeur": "4370b68e3331130e"
+  "valeur": "b2c3594e658fad34"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/00": {
   "valeur": "bbc9da8ee0f0f3d7"
@@ -333,10 +333,10 @@
   "valeur": "e1a5effb91eb4a54"
  },
  "test_solde_fusion.py::grille sous l'hypothèse B": {
-  "valeur": "2639dcc333065e3e"
+  "valeur": "8223c305a30984da"
  },
  "test_solde_fusion.py::grille sous l'hypothèse C": {
-  "valeur": "0a0c5230a9e90ea5"
+  "valeur": "598df6242399a9ec"
  },
  "test_stock_age_legal.py::pensions des cas sous droit_commun": {
   "valeur": "cf058453263dac7f"

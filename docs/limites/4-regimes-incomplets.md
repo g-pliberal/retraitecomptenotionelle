@@ -873,7 +873,7 @@ la proposition fait attendre jusqu'à <!--chiffre:mesure(parametre?nom=age_legal
 C'est de cette part que dépend l'essentiel de ce que l'âge légal fait au
 solde. Le solde moyen de la proposition est de <!--chiffre:mesure(solde_moyen?scenario=6)-->+0,13<!--/--> point de PIB quand
 la moitié des reportés travaillent, de <!--chiffre:mesure(solde_moyen?scenario=6&emploi_reportes=1)-->+0,27<!--/--> quand tous le font, de
-<!--chiffre:mesure(solde_moyen?scenario=6&emploi_reportes=0)-->−0,01<!--/--> quand aucun, contre <!--chiffre:mesure(solde_moyen?scenario=6&age_legal=aucun)-->−0,15<!--/--> sans âge légal et <!--chiffre:mesure(solde_moyen?scenario=1)-->−1,13<!--/--> pour le système
+<!--chiffre:mesure(solde_moyen?scenario=6&emploi_reportes=0)-->−0,01<!--/--> quand aucun, contre <!--chiffre:mesure(solde_moyen?scenario=6&age_legal=aucun)-->−0,14<!--/--> sans âge légal et <!--chiffre:mesure(solde_moyen?scenario=1)-->−1,13<!--/--> pour le système
 actuel : sans emploi, le report n'épargne guère que des années de pension, et
 sert ensuite des pensions plus fortes. Deux recettes hors du travail couvrent
 l'essentiel de ce qui reste, depuis le 9 novembre 2026 — la part de TVA qui

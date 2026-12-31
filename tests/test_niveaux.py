@@ -64,7 +64,10 @@ GARDES_RAPIDES = (
 #: les autres, de dix secondes à une minute chacun, mesurés le 25 décembre
 #: 2026, quand elle en prenait près de cinq : une étude, un balayage de toutes
 #: les fiches, des citations relues dans l'index, un filet que ``pousser.sh``
-#: joue à chaque envoi.
+#: joue à chaque envoi. Ni ce qui refait la dépense de la page Coût, année par
+#: année jusqu'en 2070, une à sept minutes sans mémoire : la garde des
+#: présomptions, qui rejoue la suite rapide sans elle, y a passé ses vingt
+#: minutes le 31 décembre 2026 (action 197).
 HORS_DE_LA_SUITE_RAPIDE = (
     ("test_sorties_figees.py", "test_le_temoin_refait_revient_a_l_octet"),
     ("test_du_resultat_aux_fiches.py",
@@ -81,6 +84,30 @@ HORS_DE_LA_SUITE_RAPIDE = (
      "test_la_veille_du_droit_se_passe_d_une_base_qui_ne_repond_pas"),
     ("test_filets.py",
      "test_l_echantillon_fixe_du_rapport_n_a_pas_plus_d_anomalies_que_le_rapport_n_en_compte"),
+    ("test_calage_cohortes.py",
+     "test_le_calage_des_58_annees_tient_apres_la_redistribution_des_survivants"),
+    ("test_comportements.py", "test_la_grille_ne_multiplie_ni_les_personnes_ni_leurs_caisses"),
+    ("test_diagnostic_carrieres.py", "test_la_ventilation_des_profils_retrouve_le_pic"),
+    ("test_diagnostic_departs.py",
+     "test_les_flux_retrouvent_les_441_taux_et_ne_fabriquent_pas_de_projection_drees"),
+    ("test_diagnostic_ecart.py", "test_la_moyenne_retrouve_les_mouvements_des_cohortes"),
+    ("test_diagnostic_liquidations.py",
+     "test_les_deux_effets_retrouvent_les_parts_de_pib_de_toute_la_projection"),
+    ("test_effectifs_ircantec.py", "test_effectifs_ircantec_sur_la_grille_complete"),
+    ("test_effectifs_rci.py", "test_le_rci_redistribue_les_carrieres_sans_en_ajouter"),
+    ("test_mortalite_reversion.py", "test_projection_par_defaut_sur_les_46_exercices"),
+    ("test_pension_agirc_arrco.py", "test_la_pension_de_2024_et_les_six_autres_enquetes"),
+    ("test_pension_ircantec.py", "test_la_pension_suit_les_dix_neuf_enquetes_intermediaires"),
+    ("test_pension_rci.py", "test_la_grille_suit_la_pension_du_rci_apres_sa_creation"),
+    ("test_perimetre.py", "test_la_variante_avec_naissances_etalees_ne_cumule_pas_les_proratas"),
+    ("test_pib_reel.py",
+     "test_le_pib_du_bilan_retrouve_les_indices_de_volume_et_la_part_du_cor"),
+    ("test_projection_activite.py", "test_projection_autonome_reproduit_le_csv"),
+    ("test_reversion_autonome.py", "test_projection_immediate_reproduit_les_46_services"),
+    ("test_reversion_differee.py", "test_projection_sans_regimes_sur_les_46_exercices"),
+    ("test_reversion_regimes.py", "test_projection_a_mortalite_commune_sur_les_46_exercices"),
+    ("test_ventilation_complementaires.py",
+     "test_en_2024_les_deux_caisses_retrouvent_les_parts_des_comptes"),
 )
 
 

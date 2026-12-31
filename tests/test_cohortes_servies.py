@@ -47,21 +47,17 @@ def test_la_generation_1946_est_du_bon_cote_du_baby_boom():
 
 
 def test_un_depart_en_novembre_compte_le_stock_final_et_deux_mois_de_la_moyenne():
-    from dataclasses import replace
-
-    from retraite_notionnelle import memoire
     from retraite_notionnelle.cout import (
-        ANNEES_SERVIES, TETES_TOUTES, _masses, _servies_par_regime, _tetes_par_poids)
+        ANNEES_SERVIES, TETES_TOUTES, Pensionne, _masses, _servies_par_regime, _tetes_par_poids)
 
     stocks = {(63, 2069): 100, (64, 2070): 80}
     population = SimpleNamespace(derniere_annee=2070, age_maximal=104,
                                  effectif=lambda age, annee: stocks.get((age, annee), 0))
     c = CohortesServies(population, None)
-    grille, _ = memoire.grille_du_cout()
-    pensionne = replace(
-        grille[0], liquidations=(), generation=2005,
-        pensions={"actuel": 1200}, parts_regimes={"regime_general": 1.0},
-        departs=(2069,) * 5, calendrier=(11,) * 5, completudes=(), survies=())
+    pensionne = Pensionne(
+        code="x", generation=2005, annee_liquidation=2069, pensions={"actuel": 1200.0},
+        propre=None, parts_regimes={"regime_general": 1.0},
+        departs=(2069,) * 5, calendrier=(11,) * 5)
     revalo = SimpleNamespace(proposition=None, regime_de_tete=lambda regime: regime)
     args = [pensionne], c, 2069, {pensionne.code: 1.0}, revalo
     assert _tetes_par_poids([pensionne], c)(2069)[pensionne.code] == 80
@@ -72,6 +68,35 @@ def test_un_depart_en_novembre_compte_le_stock_final_et_deux_mois_de_la_moyenne(
     par_caisse = list(_servies_par_regime(*args, {}, prorata=True))
     assert sum(t for _, _, t, _ in par_caisse) == 80
     assert sum(m for _, _, _, m in par_caisse) == pytest.approx(masses["actuel"])
+
+
+def test_une_pension_moyenne_se_lit_sur_les_presents_au_31_decembre():
+    """Cent personnes au 1er janvier, quatre-vingts au 31 décembre, et mille
+    deux cents euros par an à chacune. La DREES publie la pension moyenne des
+    présents au 31 décembre : cent euros par mois, quels que soient les décès.
+    La masse de l'année paie aussi les mois de ceux qui sont morts : rapportée
+    à ces seuls présents, elle en dirait 112,50."""
+    from retraite_notionnelle.cout import Pensionne, _masses_regimes
+
+    stocks = {(69, 2069): 100, (70, 2070): 80}
+    population = SimpleNamespace(derniere_annee=2070, age_maximal=104,
+                                 effectif=lambda age, annee: stocks.get((age, annee), 0))
+    c = CohortesServies(population, None)
+    pensionne = Pensionne(
+        code="x", generation=1999, annee_liquidation=2063, pensions={"actuel": 1200.0},
+        propre=None, parts_regimes={"regime_general": 1.0})
+    revalo = SimpleNamespace(regime_de_tete=lambda regime: regime,
+                             regime_convenu=lambda regime: None,
+                             coefficient_historique=lambda *args: 1.0)
+
+    def mensuelle(lecture):
+        masses, tetes = _masses_regimes(
+            [pensionne], lecture, 2069, {"x": 1.0}, revalo)
+        assert tetes == {"regime_general": 80}
+        return masses["regime_general"] / tetes["regime_general"] / 12
+
+    assert mensuelle(c.au_31_decembre) == pytest.approx(100)
+    assert mensuelle(c) == pytest.approx(112.5)
 
 
 def test_la_derniere_cloture_prolonge_les_taux_et_non_le_stock_des_voisins():

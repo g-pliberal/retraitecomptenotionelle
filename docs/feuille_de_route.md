@@ -8589,7 +8589,7 @@ F. le panel des simulateurs de caisses, une trentaine de cas saisis à la main
 **Reprise, au 31 décembre 2026.** Le travail de Codex sur les dépenses futures
 est sur le site, corrigé. La dépense du système actuel s'écarte de celle du
 Conseil d'orientation des retraites (COR) de 0,16 point de PIB en moyenne
-jusqu'en 2070, et de 0,36 au plus, en 2039. Commencer par cet écart : les
+jusqu'en 2070, et de 0,35 au plus, en 2039. Commencer par cet écart : les
 durées de carrière et les départs autour du taux plein l'augmentent. La note
 `197/2026-12-31-la-reprise-des-projections.md` dit ce qui a été corrigé et ce
 qui reste. Une seconde projection ne lit aucune dépense du COR après 2024. Elle

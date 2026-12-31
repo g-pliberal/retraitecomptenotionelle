@@ -99,7 +99,7 @@ def test_la_ventilation_de_la_revision_retrouve_chaque_annee(diagnostic):
     # réduit de 0,101 à 0,089 le 29 décembre 2026. Elles l'augmentent depuis le
     # 31, les effectifs lus par génération et le calage du RCI corrigé.
     assert mean(abs(e.avant) for e in ecarts) == pytest.approx(0.076, abs=0.03)
-    assert mean(abs(e.apres) for e in ecarts) == pytest.approx(0.134, abs=0.03)
+    assert mean(abs(e.apres) for e in ecarts) == pytest.approx(0.133, abs=0.03)
     pic = diagnostic.courbure({e.annee: e.interruptions for e in ecarts})
     assert pic == pytest.approx(0.00097, abs=3e-4)
 

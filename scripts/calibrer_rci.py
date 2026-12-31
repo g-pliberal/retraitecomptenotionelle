@@ -67,8 +67,10 @@ def ecarts_par_generation(cibles):
     têtes du RCI sur cette plage de durées, ce que l'on contrôle ici."""
     p = Parametres()
     simulation = SimulateurDeDonnees(p).pour_la_projection()
+    # La cible est une pension moyenne au 31 décembre : ses têtes et ses euros
+    # se comptent sur les présents de ce jour.
     population = CohortesServies(Population(p.racine_donnees, p.hypothese_esperance_vie),
-                                 simulation.mortalite)
+                                 simulation.mortalite).au_31_decembre
     revalo = cout.RevalorisationServie(simulation, 1945, cout.HORIZON)
     artisan = next(c for c in GRILLE_DU_COUT if c.code == "artisan")
     totaux = {}

@@ -23,7 +23,7 @@ ses profils dans les mêmes proportions. La somme des poids et les parts de
 dépense de chaque groupe de régimes tiennent toujours, chaque année de 2013 à
 2070. Huit réglages ont été comparés, qui diffèrent par ce qu'ils gardent. Le
 retenu est le seul qui ne vide aucune carrière : la plus touchée y garde
-81,5 % de son poids, contre 6 à 45 % avec les autres. En échange, le nombre
+81,6 % de son poids, contre 6 à 45 % avec les autres. En échange, le nombre
 total de retraités n'est plus tenu à l'unité : il recule de 0,42 à 1,13 %
 selon l'année.
 
@@ -43,10 +43,17 @@ moyen de l'année, les nombres de retraités celui du 31 décembre. Un compte de
 retraités de 65 ans et plus prend pour moitié la génération qui atteint 65 ans
 dans l'année, faute de quoi il dépassait la population de cet âge.
 
-Les années de métier d'avant l'artisanat, réglées sur la seule pension
-complémentaire de 2013, ont suivi : 33 au lieu de 32 pour la génération
-1955, 34 au lieu de 33 pour celle de 1960. En 2024, le modèle donne 146,31
-euros par mois, et la DREES 147,90.
+Une pension moyenne demande plus de soin. La DREES la publie pour les
+retraités présents au 31 décembre. La masse de l'année paie aussi les mois de
+ceux qui sont morts avant : rapportée à ces seuls présents, elle la dit trop
+haute de 1 à 2 %. Le premier envoi sur `main` lisait ainsi les pensions des
+fonctionnaires, de la CNRACL, des indépendants et de l'Ircantec, et la suite
+de GitHub l'a refusé avant la mise en ligne. Ces contrôles comptent désormais
+les mêmes personnes des deux côtés (`CohortesServies.au_31_decembre`). Les
+années de métier d'avant l'artisanat, réglées sur la pension complémentaire de
+2013, restent donc celles de Codex. En 2024, le modèle donne 148,91 euros par
+mois, et la DREES 147,90. La part des carrières entières de l'Ircantec, réglée
+sur 2024, passe de 28 à 25 %, le réglage des indépendants ayant changé.
 
 ## Le calcul retrouve sa vitesse
 
@@ -67,7 +74,7 @@ mesures le lisent. La comparaison se demande donc à part
 | | `main` avant | branche | reprise |
 |---|---:|---:|---:|
 | Solde moyen de la proposition, 2026-2070, % du PIB | +0,25 | +0,16 | +0,13 |
-| Sa réserve en 2070, % du PIB | 10,0 | 4,6 | 2,5 |
+| Sa réserve en 2070, % du PIB | 10,0 | 4,6 | 2,6 |
 | Retraités de 2025 à 2070, écart à la croissance du COR | +1,7 % | +1,6 % | −0,3 % |
 | Pension relative au revenu d'activité, écart au COR | +2,7 % | +1,4 % | +3,4 % |
 | Plus grand écart aux dépenses passées, depuis 2000 (en 2009) | −6,7 % | −5,9 % | −5,4 % |
@@ -77,9 +84,15 @@ La dernière ligne est moins bonne que sur la branche. Remettre le seul réglage
 de Codex dans le modèle du jour rend ses 0,09 point : l'accord plus serré
 tenait tout entier aux policiers et surveillants ajoutés. La dépense du
 modèle part de 14,10 % du PIB en 2025, contre 14,12 au COR, et arrive à 15,62
-en 2070, contre 15,30. L'écart le plus grand est de 0,355 point, en 2039. En
+en 2070, contre 15,30. L'écart le plus grand est de 0,354 point, en 2039. En
 2070, il vient de la pension moyenne rapportée aux revenus d'activité, et
 presque pas du nombre de retraités.
+
+Les lignes du tableau sur les retraités et sur leur pension se lisent dans les
+masses du bilan, seule mesure commune aux trois versions. La page Coût compte
+les retraités au 31 décembre, et chaque pension depuis son premier mois. Elle
+donne donc un autre écart au COR en 2070 : +0,9 % pour les retraités, +4,3 %
+pour leur pension.
 
 La règle de la Cnav reprise de Codex, qui tronque au millième chaque
 coefficient de revalorisation à venir, a été relue par un second Opus, qui la
@@ -96,9 +109,9 @@ paragraphe « Résultats des contrôles » de la feuille de route.
   prévoit le COR. Elles partent deux mois et demi avant.
 - Donner à chaque génération ses durées de carrière réduisait l'écart moyen de
   dépense au COR, de 0,101 à 0,089 point de PIB. Cela l'augmente, de 0,076 à
-  0,134.
+  0,133.
 - Répartir les départs autour du taux plein le réduisait de 3,77 %. Cela
-  l'augmente, de 0,134 à 0,159.
+  l'augmente, de 0,133 à 0,158.
 
 Ces deux dernières corrections restent : elles suivent les durées du COR et les
 départs observés par la DREES, et non l'écart qu'elles laissent.
@@ -111,6 +124,14 @@ correction les aurait fait rougir. Les relevés de `docs/mesures/197/` gardent
 les chiffres de leur date. Les tests vérifient qu'ils se refont ligne pour
 ligne (`tests/outils_releves.py`), puis les égalités, les ordres et des
 valeurs arrondies.
+
+Dix-huit fichiers de la branche refont la dépense de la page Coût jusqu'en
+2070, et n'étaient rangés dans aucun niveau. La garde des présomptions les
+rejouait donc sans mémoire, et dépassait ses vingt minutes. Ils sont
+maintenant de la suite complète (`tests/conftest.py`). Cette garde a aussi
+montré qu'un contrôle de la Cnav supposait des dates sans les dire : la mère
+de deux enfants née le 15 janvier, ses enfants nés quand elle est déjà au
+foyer. `scripts/verifier_salaires.py` les écrit maintenant.
 
 ## Ce qui reste
 

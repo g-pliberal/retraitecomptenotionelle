@@ -150,9 +150,9 @@ def test_les_releves_conservent_chaque_profil_et_les_46_annees(diagnostic):
     releve = list(diagnostic.ecarts())
     assert [l[0] for l in releve] == list(range(2025, 2071))
     # L'écart moyen au COR, en points de PIB, avant puis après les choix de
-    # liquidation : 0,134 et 0,159 le 31 décembre 2026.
-    assert mean(abs(l[2]) for l in releve) == pytest.approx(0.134, abs=0.03)
-    assert mean(abs(l[-1]) for l in releve) == pytest.approx(0.159, abs=0.03)
+    # liquidation : 0,133 et 0,158 le 31 décembre 2026.
+    assert mean(abs(l[2]) for l in releve) == pytest.approx(0.133, abs=0.03)
+    assert mean(abs(l[-1]) for l in releve) == pytest.approx(0.158, abs=0.03)
     sortie = StringIO()
     diagnostic.ecrire_cor(sortie, releve)
     meme_forme(sortie.getvalue(), NOTE.with_name(NOTE.name + "-cor.csv"), 1)

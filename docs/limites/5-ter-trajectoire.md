@@ -123,7 +123,7 @@ un modèle de population complet et une méthode qui n'a rien de commun avec
 celle-ci : il trouve <!--chiffre:cellule(data/reference/macro/comptes_retraite.csv:part_pib*100?annee=2024&poste=depenses)-->13,9<!--/--> % du PIB en 2024 et **<!--chiffre:cellule(data/reference/macro/comptes_retraite.csv:part_pib*100?annee=2070&poste=depenses)-->15,3<!--/--> % en 2070** (rapport annuel
 de juin 2026, champ « ensemble des régimes légalement obligatoires, y compris
 FSV, hors RAFP »). Le modèle, laissé à lui-même — sa masse de pensions mise à
-l'échelle de la dernière année publiée —, trouve <!--chiffre:mesure(part_pib?scenario=1&annee=2024)-->13,6<!--/--> % et **<!--chiffre:mesure(trajectoire_propre?annee=2070)-->14,90<!--/--> %**.
+l'échelle de la dernière année publiée —, trouve <!--chiffre:mesure(part_pib?scenario=1&annee=2024)-->13,6<!--/--> % et **<!--chiffre:mesure(trajectoire_propre?annee=2070)-->14,89<!--/--> %**.
 La grille retient les organismes de répartition de la DREES. Le COR
 consolide les dépenses des régimes obligatoires, FSV compris. Leur
 différence inclut aussi des écarts de mesure. Le [rapprochement de 2024](../feuille_de_route/197/2026-12-29-le-perimetre-des-depenses.md)
@@ -217,8 +217,8 @@ demeure dans le rapport, et les deux contrôles qui suivent le mesurent.
 publiée, le coût du système actuel est la masse de pensions des cas types, mise
 à l'échelle par l'ancrage qui la rend égale à la dépense de cette année-là. La
 même formule, appliquée aux années publiées, devrait retrouver ce qui a été
-dépensé (`Avenir.reconstitution`) ; elle s'en écarte de <!--chiffre:mesure(reconstitution?annee=2000)-->−0,5<!--/--> % en 2000, de
-<!--chiffre:mesure(reconstitution?annee=2009)-->−5,4<!--/--> % en 2009 et de <!--chiffre:mesure(reconstitution?annee=2020)-->+0,1<!--/--> % en 2020, et de <!--chiffre:mesure(reconstitution?annee=1990)-->−9,1<!--/--> % en 1990. Jusqu'au
+dépensé (`Avenir.reconstitution`) ; elle s'en écarte de <!--chiffre:mesure(reconstitution?annee=2000)-->−0,6<!--/--> % en 2000, de
+<!--chiffre:mesure(reconstitution?annee=2009)-->−5,4<!--/--> % en 2009 et de <!--chiffre:mesure(reconstitution?annee=2020)-->+0,1<!--/--> % en 2020, et de <!--chiffre:mesure(reconstitution?annee=1990)-->−9,2<!--/--> % en 1990. Jusqu'au
 26 décembre 2026, la masse du modèle croissait plus vite que la dépense réelle,
 et l'ancrage reportait cette dérive sur l'avenir. Elle la suit désormais à
 quelques pour cent près depuis 1995, sans pente : l'écart se creuse de 2004 à
@@ -299,7 +299,7 @@ chez le COR et de
 dans le modèle ; et sur le passé, de 2005 à 2025, elle a crû de
 <!--chiffre:mesure(decomposition?facteur=pension_relative&de=2005&a=2025&source=cor)-->8,9<!--/--> %
 quand le modèle la fait croître de
-<!--chiffre:mesure(decomposition?facteur=pension_relative&de=2005&a=2025)-->3,9<!--/--> %. Les
+<!--chiffre:mesure(decomposition?facteur=pension_relative&de=2005&a=2025)-->4,0<!--/--> %. Les
 deux écarts n'ont pas la même cause. Celui du passé n'est pas dans la pension,
 qui suit l'enquête de la DREES (ci-dessus), mais dans ce à quoi on la rapporte :
 le revenu d'activité moyen du COR, non-salariés compris, a crû moins vite depuis
@@ -472,7 +472,7 @@ rapportée au revenu d'activité moyen varie de
 <!--chiffre:mesure(decomposition?facteur=pension_relative&groupe=agirc_arrco&de=2025&a=2050)-->−28,6<!--/--> % d'ici 2050. Le COR de 2026 donne
 <!--chiffre:mesure(decomposition?facteur=pension_relative&groupe=agirc_arrco&de=2025&a=2050&source=cor)-->−27,1<!--/--> %. Pour les effectifs, le classeur par régime du COR de
 juin 2024 prévoit une hausse de <!--chiffre:mesure(decomposition?facteur=retraites&groupe=agirc_arrco&de=2025&a=2050&source=cor)-->44,6<!--/--> % d'ici 2050, supérieure à celle de
-la Cnav (<!--chiffre:mesure(decomposition?facteur=retraites&groupe=cnav&de=2025&a=2050&source=cor)-->27,3<!--/--> %), quand la grille n'en compte que <!--chiffre:mesure(decomposition?facteur=retraites&groupe=agirc_arrco&de=2025&a=2050)-->38,6<!--/--> % de plus.
+la Cnav (<!--chiffre:mesure(decomposition?facteur=retraites&groupe=cnav&de=2025&a=2050&source=cor)-->27,3<!--/--> %), quand la grille n'en compte que <!--chiffre:mesure(decomposition?facteur=retraites&groupe=agirc_arrco&de=2025&a=2050)-->38,5<!--/--> % de plus.
 La grille compte désormais une partie des retraités dans les deux
 complémentaires des salariés. À partir de 2018, elle retient l'effectif
 Agirc-Arrco de la DREES puis sa croissance au COR, dans les limites du
@@ -500,16 +500,16 @@ vigueur que la grille sert autrement que le COR —, la masse des systèmes
 notionnels est juste et seule celle du système actuel est fausse : le rapport
 doit être multiplié par la dérive de l'année, la croissance de la masse du
 modèle rapportée à celle de la dépense du COR depuis la première année
-projetée. Le rapport de masses varie ainsi de <!--chiffre:mesure(derive_cor?annee=2050)-->−1,3<!--/--> % en 2050 et de <!--chiffre:mesure(derive_cor?annee=2070)-->−0,00<!--/--> % à l'horizon
+projetée. Le rapport de masses varie ainsi de <!--chiffre:mesure(derive_cor?annee=2050)-->−1,3<!--/--> % en 2050 et de <!--chiffre:mesure(derive_cor?annee=2070)-->−0,01<!--/--> % à l'horizon
 (`rapport_derive`, `Cout.solde_derive`, `Cout.dette_derive`).
 
 **La seconde lecture améliore le solde moyen.** Elle réduit la dépense
 de la proposition quatre années sur cinq, et chaque année de 2042 à 2069.
 En 2070, les pensions contributives représentent
-<!--chiffre:mesure(part_pib?scenario=6&annee=2070&borne=haute)-->8,188<!--/--> % du PIB (<!--chiffre:mesure(part_pib?scenario=6&annee=2070)-->8,188<!--/--> % dans la première lecture).
+<!--chiffre:mesure(part_pib?scenario=6&annee=2070&borne=haute)-->8,185<!--/--> % du PIB (<!--chiffre:mesure(part_pib?scenario=6&annee=2070)-->8,185<!--/--> % dans la première lecture).
 Sur 2026-2070, le solde moyen atteint <!--chiffre:mesure(solde_moyen?scenario=6&borne=haute)-->+0,20<!--/--> % du PIB
 (<!--chiffre:mesure(solde_moyen?scenario=6)-->+0,13<!--/--> % dans la première lecture). En 2070, le coefficient d'équilibre
-est de <!--chiffre:mesure(coefficient?scenario=6&borne=haute)-->1,193<!--/--> (<!--chiffre:mesure(coefficient?scenario=6)-->1,193<!--/-->) et la dette nette de
+est de <!--chiffre:mesure(coefficient?scenario=6&borne=haute)-->1,194<!--/--> (<!--chiffre:mesure(coefficient?scenario=6)-->1,194<!--/-->) et la dette nette de
 <!--chiffre:mesure(dette?scenario=6&borne=haute)-->-7<!--/--> % du PIB (<!--chiffre:mesure(dette?scenario=6)-->-3<!--/--> %). Le signe négatif correspond à une réserve,
 plus importante dans la seconde lecture. Les deux colonnes de la page Coût
 gardent la même dépense du système actuel et la même garantie vieillesse,

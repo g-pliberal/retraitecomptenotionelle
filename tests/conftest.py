@@ -100,6 +100,16 @@ COMPLETS = {
     # La baisse des pensions des complémentaires que l'État règle, lue au coût
     # du scénario 6, cas type par cas type (action 186, chantier 6, étape 1 bis).
     "test_integration_complementaires_baisse.py",
+    # La dépense de la page Coût jusqu'en 2070, refaite pièce par pièce : ses
+    # calages, ses départs, ses deux complémentaires, sa réversion, et les
+    # études qui en décomposent l'écart au COR (action 197).
+    "test_calage_cohortes.py", "test_comportements.py", "test_effectifs_ircantec.py",
+    "test_effectifs_rci.py", "test_pension_agirc_arrco.py", "test_pension_ircantec.py",
+    "test_pension_rci.py", "test_perimetre.py", "test_ventilation_complementaires.py",
+    "test_diagnostic_carrieres.py", "test_diagnostic_departs.py", "test_diagnostic_ecart.py",
+    "test_diagnostic_liquidations.py", "test_projection_activite.py",
+    "test_mortalite_reversion.py", "test_reversion_autonome.py",
+    "test_reversion_differee.py", "test_reversion_regimes.py",
     # Ce que les pages qui agrègent lisent du modèle, figé sous la référence,
     # confronté au modèle qui le calcule.
     "test_agregats.py",
@@ -223,6 +233,9 @@ EXCEPTIONS = {
         "complet",
     ("test_pont.py", "test_des_donnees_d_ailleurs_ont_leur_paquet"): "complet",
     ("test_mortalite_population.py", "test_l_etude_tourne_sur_le_portage_seul"): "complet",
+    # Seul de son fichier à refaire la dépense de la page Coût.
+    ("test_pib_reel.py",
+     "test_le_pib_du_bilan_retrouve_les_indices_de_volume_et_la_part_du_cor"): "complet",
     ("test_reclassements.py",
      "test_chaque_date_lue_a_la_main_est_citee_mot_pour_mot_dans_son_texte"): "controle",
     ("test_cnav_legislation.py",

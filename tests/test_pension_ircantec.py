@@ -109,7 +109,8 @@ def test_la_part_de_carrieres_entieres_reproduit_le_melange_de_2024():
         - cout._DEMI_TRANCHE, cout.HORIZON)
     repartition = poids(2024)
     survies = cout._survies_alignees(pensionnes, repartition, 2024)
-    bruts = cout._servies_par_regime(pensionnes, population, 2024, repartition, revalo, survies)
+    bruts = cout._servies_par_regime(
+        pensionnes, population.au_31_decembre, 2024, repartition, revalo, survies)
     tetes, masses = [0.0, 0.0], [0.0, 0.0]
     for code, regime, n, masse in bruts:
         if regime == "ircantec":

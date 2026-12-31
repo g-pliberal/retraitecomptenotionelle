@@ -340,7 +340,7 @@ def test_la_page_sert_aux_fonctionnaires_la_pension_que_la_drees_releve():
         regime = "cnracl" if caisse == CNRACL else "fonction_publique_etat"
         calcules = poids(annee)
         masses, tetes = cout._masses_regimes(
-            pensionnes, population, annee,
+            pensionnes, population.au_31_decembre, annee,
             {cas.code: calcules[cas.code] for cas in GRILLE_DU_COUT if cas.caisses == (caisse,)},
             revalorisation, poids_alignement=calcules)
         return (masses[regime] / tetes[regime] / 12
