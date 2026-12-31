@@ -805,10 +805,6 @@ export const GLOSSAIRE = Object.freeze({
     + "veut dire que la pension vaut 60 % de ce que vous gagniez juste avant "
     + "de partir. Les deux termes sont pris dans la MÊME unité : deux "
     + "bruts, ou deux nets là où la page affiche des nets.",
-  "assiette déplafonnée":
-    "L'assiette est la part du revenu sur laquelle on cotise. Déplafonnée "
-    + ": on cotise sur tout le revenu, sans le plafond au-delà duquel le "
-    + "régime général cesse de compter.",
   "statut d'affiliation":
     "Ce que vous êtes aux yeux des caisses — salarié du privé, "
     + "fonctionnaire, artisan, agent de la SNCF… — et qui décide à quels "
@@ -821,12 +817,6 @@ export const GLOSSAIRE = Object.freeze({
     + "électriques et gazières… Aucune complémentaire ne s'y ajoute ; les "
     + "fonctionnaires ont seulement, à part, une retraite additionnelle, le "
     + "RAFP.",
-  "âge de référence":
-    "L'âge auquel la pension du régime général est servie entière quelle "
-    + "que soit la durée cotisée. Le simulateur ne s'en sert que pour "
-    + "convertir en capital les droits acquis avant la bascule, dans les "
-    + "scénarios 3 et 5 : partir avant, c'est convertir ces droits comme si "
-    + "l'on partait à cet âge.",
   "coefficient de conversion":
     "Le nombre par lequel le capital du compte est divisé pour obtenir la "
     + "pension annuelle : le nombre d'années qu'il reste à vivre en moyenne "
@@ -850,10 +840,6 @@ export const GLOSSAIRE = Object.freeze({
     "La règle qui revalorise chaque année le compte, puis la pension : sur "
     + "les prix, sur les salaires, sur la masse des salaires… Le choix pèse "
     + "lourd sur quarante ans de carrière.",
-  "garantie vieillesse":
-    "Le plancher de la proposition : à partir de 65 ans, ce qui manque "
-    + "pour l'atteindre est versé, payé par l'impôt. Il regarde votre seule "
-    + "pension, jamais celle du conjoint.",
   "coût du travail":
     "Ce que votre emploi coûte à votre employeur : votre salaire brut, "
     + "plus les cotisations qu'il verse par-dessus, moins l'allègement dont "

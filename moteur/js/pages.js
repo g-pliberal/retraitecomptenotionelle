@@ -3873,6 +3873,9 @@ function rendementDuPoint(point) {
  */
 const DERNIERE_ANNEE_OBSERVEE_COR = 2023;
 
+/** L'édition se lit sur la courbe : la page Coût suit, elle, celle de juin 2026. */
+const PROJECTION_DES_CAISSES = "projection du COR de juin 2024";
+
 /**
  * D'où viennent les cotisants et les retraités de tête (note de décision
  * 0010) : la source de chacun, nommée une fois par fiche.
@@ -4071,14 +4074,14 @@ function demographieDeLaCaisse(ident, c) {
         + "Commission des comptes de la Sécurité sociale.</p>"
       : sourcesDesEffectifs(ident, c);
   const projetee = c.observe_jusqu_en && !repere
-    ? "<p class=\"caisse-note\">Toute cette courbe est une projection du COR.</p>" : "";
+    ? `<p class="caisse-note">Toute cette courbe est une ${PROJECTION_DES_CAISSES}.</p>` : "";
   const courbes = cotisantsPublies ? `${titre(mots.cotisants)} et ${mots.retraites}`
     : titre(mots.retraites);
   return tete + source + projetee + g.graphique(
     `${courbes}, de ${d.annees[0]} à ${d.annees[d.annees.length - 1]}`,
     d.annees, series, enMillions ? "millions" : enPersonnes ? "personnes" : "milliers",
     false, decimales, true,
-    repere, repere ? "projection du COR" : "",
+    repere, repere ? PROJECTION_DES_CAISSES : "",
   );
 }
 
@@ -4188,7 +4191,7 @@ function comptesDeLaCaisse(c) {
       new g.Serie("Recettes", k.ressources, "var(--actuel)"),
       new g.Serie("Dépenses", k.depenses, "var(--liberal)"),
     ], "milliards d'euros de 2023", false, decimales, true,
-    repere, repere ? "projection du COR" : "",
+    repere, repere ? PROJECTION_DES_CAISSES : "",
   );
 }
 
@@ -4543,7 +4546,8 @@ de l'enquête de la DREES ; sinon, du rapport de la caisse. Un même retraité
 figure sur plusieurs fiches quand il touche plusieurs pensions : elles ne
 s'additionnent pas. Pensions moyennes : la même enquête, publiée le 26 mai
 2026, et les prix de décembre de l'INSEE. Courbes, projections et
-financement : compléments du rapport du COR de juin 2024.
+financement : compléments du rapport du COR de juin 2024, le seul qui donne
+les comptes par régime ; la page Coût suit celui de juin 2026.
 Réserves : le tableau de chaque rapport annuel du COR, de 2014 à 2026 (fin
 2018 manque ; valeur comptable jusqu'en 2017, de marché ensuite). Points de
 2026 : barèmes des caisses. Complémentaires des libéraux : recueil
@@ -6765,7 +6769,8 @@ function bulleHypothesesCout() {
   return g.bulle(
     "Sur quelles hypothèses pour l'avenir ?",
     "Ces chiffres suivent les hypothèses du Conseil d'orientation des "
-    + `retraites pour l'avenir : ${HYPOTHESES_DU_COR}. Ce ne sont pas des `
+    + "retraites pour l'avenir, dans son rapport de juin 2026 : "
+    + `${HYPOTHESES_DU_COR}. Ce ne sont pas des `
     + "règles de droit, mais ce que le COR suppose des décisions à venir ; "
     + "les suivre, c'est se comparer à lui. Comme lui, ils comptent les points "
     + "de l'Agirc-Arrco au taux moyen des entreprises. Le simulateur, lui, "
@@ -11088,7 +11093,7 @@ ${echecs}`, true)}
 `;
 }
 
-// Bandes du graphique par système : les six plus lourdes gardent leur couleur,
+// Bandes du graphique par groupe de régimes : les six plus lourdes gardent leur couleur,
 // le reste de la répartition est réuni, et ce qui n'en relève pas forme la
 // dernière bande. Huit bandes se lisent ; treize ne se lisent plus.
 const BANDES_COUT = [
@@ -11498,7 +11503,7 @@ ${detail}`, true)}
 `;
 }
 
-/** Le détail de la dépense : en euros, puis système par système. */
+/** Le détail de la dépense : en euros, puis par groupe de régimes. */
 /**
  * La couleur de chaque famille de l'inventaire, dans l'ordre où le comptage les
  * empile. Les écarts structurels n'y sont pas : ils ne sont pas des
@@ -12486,22 +12491,24 @@ multipliés par treize. En euros constants, la multiplication est par quinze :
 c'est celle-là qui est réelle. C'est pour éviter ce genre de piège que les cartes du haut sont en part
 du PIB.</p>
 
-<h3 class="intertitre">Système par système</h3>
+<h3 class="intertitre">Par groupe de régimes</h3>
 ${g.graphique(
-    `Dépenses de vieillesse-survie par système, ${premiereVentilee}-${derniere}, `
+    `Dépenses de vieillesse-survie par groupe de régimes, ${premiereVentilee}-${derniere}, `
     + "en milliards d'euros courants",
     ventilees, bandes, "Md €", true)}
 <p class="discret">La ventilation ne commence qu'en ${premiereVentilee} : de 1981
 à 1989 la DREES publie une autre nomenclature, dont les périmètres ne se
 raccordent pas à ceux-ci, et personne n'a publié le raccord. Le total, lui,
-remonte à ${c.premiereAnnee}.</p>
+remonte à ${c.premiereAnnee}. Ces montants ne se comparent pas à ceux de la
+page <a href="${g.route("/regimes")}">Les régimes de retraite</a> : la DREES range ici
+la dépense par groupe de régimes, le COR y compte caisse par caisse.</p>
 
 ${g.tableau(
-    ["Système", `${derniere}`, "Part", `Cumul ${premiereVentilee}-${derniere}`,
+    ["Groupe de régimes", `${derniere}`, "Part", `Cumul ${premiereVentilee}-${derniere}`,
       "Croissance réelle", "Répartition"],
     lignesSystemes,
     ["", "nombre", "nombre", "nombre", "nombre", ""],
-    `Dépense de vieillesse-survie par système en ${derniere}, et cumul `
+    `Dépense de vieillesse-survie par groupe de régimes en ${derniere}, et cumul `
     + `depuis ${premiereVentilee}`,
     true,
   )}

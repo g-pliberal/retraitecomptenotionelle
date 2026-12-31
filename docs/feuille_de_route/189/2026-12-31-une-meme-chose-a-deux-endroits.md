@@ -52,6 +52,24 @@ de l'année.
 de « Pourquoi changer », le repère du simulateur et l'exemple « au SMIC » des
 documents.
 
+**Ensuite, le même jour : dire de quel compte vient un chiffre.** Les courbes
+de chaque caisse portent « projection du COR de juin 2024 », le seul rapport
+qui donne les comptes par régime, et la page Coût dit suivre celui de juin 2026.
+Coût appelait « système » un groupe de régimes, le mot de ses quatre règles
+comparées : elle dit « groupe de régimes », et que ses montants (DREES) ne se
+comparent pas à ceux d'une caisse (COR). Trois mots du glossaire qu'aucune page
+n'appelait sont partis, dont un parlait des « scénarios 3 et 5 ».
+
+**Trouvé, sans y toucher.** Des 30 parties que le tableau de bord dit fausses,
+dix ont une fiche qui donne raison au modèle contre l'exemple officiel, et
+dix-sept tiennent à trois règles absentes, sans action : les bénéfices de
+campagne et les services aériens des militaires, la retenue sur les pensions de
+Nouvelle-Calédonie, le minimum de pension des IEG. Cinq phrases « contredites »
+nomment l'action 11, close. Neuf fiches ont leur relecture au 31 décembre, une
+au 30 novembre ; le tableau de bord n'en montre que cinq. Le tableau de la
+décote est écrit deux fois à la main, et diffère (`docs/avantages_non_contributifs.md`,
+et la note de l'inventaire).
+
 **Reste.** Le salaire net que l'on saisit est un niveau de milieu de carrière,
 que le profil d'âge courbe : qui écrit 2 500 € lit « votre salaire net en
 2026 : 2 626 € » s'il est né en 1990 (action 181, sans décision du

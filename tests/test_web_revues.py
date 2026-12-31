@@ -3207,3 +3207,46 @@ def test_le_taux_d_aujourd_hui_des_points_de_blocage_dit_de_qui_il_est():
     assert f"Face au taux d'aujourd'hui, {taux} %" not in texte
     assert (f"Face à un régime unique au taux des salariés du privé, {taux} % du salaire entier"
             in texte)
+
+
+def test_une_projection_du_cor_dit_de_quel_rapport_elle_vient():
+    """Les courbes de chaque caisse suivent le rapport de juin 2024, le seul qui
+    donne les comptes par régime, la page Coût celui de juin 2026. Les deux
+    écrivaient « projection du COR », et l'année ne se lisait que dans une note
+    repliée au bas de la première."""
+    caisses = _sans_balises(rendre("/regimes", {})[1])
+    assert "projection du COR de juin 2024" in caisses
+    assert re.findall(r"projection du COR(?! de juin 2024).{0,40}", caisses) == []
+    assert "la page Coût suit celui de juin 2026" in caisses
+    cout = _sans_balises(rendre("/cout", {})[1])
+    assert ("Ces chiffres suivent les hypothèses du Conseil d'orientation des retraites pour "
+            "l'avenir, dans son rapport de juin 2026") in cout
+
+
+def test_la_page_cout_n_appelle_systeme_que_les_quatre_qu_elle_compare():
+    """« Système par système » coiffait la Cnav, l'Agirc-Arrco et les régimes
+    spéciaux, sur la page où « système 1 » à « système 4 » sont les quatre
+    règles comparées. Et 10,6 Md€ pour les exploitants agricoles, quand la
+    courbe de leur caisse en montre 6,8 : la DREES range par groupe de régimes,
+    le COR compte caisse par caisse, et aucune des deux pages ne le disait."""
+    cout = _sans_balises(rendre("/cout", {})[1])
+    assert "Système par système" not in cout
+    assert "vieillesse-survie par système" not in cout
+    assert "Dépense de vieillesse-survie par groupe de régimes en" in cout
+    assert ("Ces montants ne se comparent pas à ceux de la page Les régimes de retraite : la DREES range "
+            "ici la dépense par groupe de régimes, le COR y compte caisse par caisse") in cout
+
+
+def test_chaque_mot_du_glossaire_sert_a_une_page():
+    """Trois définitions n'étaient plus appelées par aucune page, et l'une
+    parlait encore des « scénarios 3 et 5 » que le site ne montre plus."""
+    dossier = Path(__file__).resolve().parents[1] / "moteur" / "js"
+    gabarit = (dossier / "gabarit.js").read_text(encoding="utf-8")
+    glossaire = gabarit.split("export const GLOSSAIRE", 1)[1].split("\n});", 1)[0]
+    mots = re.findall(r'^  "([^"]+)":', glossaire, re.M)
+    assert len(mots) > 15
+    texte = (dossier / "pages.js").read_text(encoding="utf-8")
+    appels = set(re.findall(r'terme\("([^"]+)"\)|terme\("[^"]+", "([^"]+)"\)'
+                            r'|GLOSSAIRE\["([^"]+)"\]', texte))
+    appeles = {mot for appel in appels for mot in appel if mot}
+    assert sorted(set(mots) - appeles) == []
