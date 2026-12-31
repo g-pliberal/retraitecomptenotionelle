@@ -1,22 +1,21 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: 10a8d26bb347bb46ae1588385e508cac2eec7bb7
-date: 2026-12-31T03:56:06Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52896295907
+sources: 5d77c194b2863595b3969114b298c7fec63e12b7
+date: 2026-12-31T09:33:44Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52937484659
 presomptions: vert
 durees:
-  fabrique: 449
-  suite: 490
-  tranche_1: 302
-  tranche_2: 465
-  tranche_3: 343
-  tranche_4: 382
-  tranche_5: 329
-  tranche_6: 317
-  tranche_7: 490
-  tranche_8: 374
-  garde: 171
+  fabrique: 471
+  suite: 664
+  tranche_1: 280
+  tranche_2: 272
+  tranche_3: 272
+  tranche_4: 389
+  tranche_5: 261
+  tranche_6: 157
+  tranche_7: 664
+  tranche_8: 307
+  garde: 264
 bouge:
-  temoins: 289 sur 1064
-  plus_grand_ecart: "indexation_pib_nominal, scénario 6 : 26 829 € → 27 068 € par an (+0,89 %)"
+  temoins: 0 sur 1064
