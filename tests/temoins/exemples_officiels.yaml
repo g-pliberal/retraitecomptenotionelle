@@ -1901,6 +1901,27 @@ exemples:
   # De la page « Durée d'assurance », le décompte des seuls services : le modèle ne
   # porte ni les années d'études rachetées ni la majoration pour enfant handicapé de
   # Monsieur B, et l'exemple tait les dates de ses deux ans au régime général.
+  - id: cnieg_minimum_de_pension
+    source: {editeur: "CNIEG", reference: "cnieg.fr, Réglementation, Droit à la retraite, Calcul de la retraite, « Minimum de retraite », exemple de la retraite", verifie_le: "2026-12-31"}
+    enonce: >-
+      « Un pensionné ayant 17 ans de durée de services et vivant seul » a une retraite de
+      500 euros par mois « à compter du 1er février 2015 » et des ressources sous le
+      plafond : elle est « élevée au minimum de retraite de 1 001,73 euros bruts par mois »,
+      la valeur du 1er janvier 2025, quand le plafond que l'exemple cite est celui de 2026.
+      La carrière construite : dix-sept ans dans la branche, à 30 % du salaire moyen, puis
+      aucun emploi, et le départ en février 2025, à soixante-deux ans.
+    carriere: {naissance: "1963-01-15", sexe: H, affiliation: agent_ieg, liquidation: "2025-02", debut: "1988-02", puis: [[sans_activite, "2005-02"]], niveau_salaire: 0.3}
+    attendu: {pensions_annuelles_des_regimes: {ieg: 12020.76}}
+  - id: cnieg_minimum_de_pension_de_la_reversion
+    source: {editeur: "CNIEG", reference: "cnieg.fr, Réglementation, Décès et réversions, « Prestation complémentaire de réversion et minimum de pension », exemple", verifie_le: "2026-12-31"}
+    enonce: >-
+      « Un assuré, comptant 17 ans de durée de services, décède en inactivité. Sa pension de
+      vieillesse est de 1.000 euros par mois. » La réversion, 540 euros « prestation
+      complémentaire de réversion comprise », est « portée au minimum de pension de 1 010,74
+      euros bruts par mois », celui du 1er janvier 2026 : 470,74 euros de plus. Le témoin le
+      fait mourir en janvier 2026.
+    carriere: {naissance: "1953-01-15", sexe: H, affiliation: agent_ieg, liquidation: "2015-02", debut: "1978-02", puis: [[sans_activite, "1995-02"]], niveau_salaire: 0.5, conjoint: "1955-06", mariage: "1980-06", deces: "2026-01-10", pensions_du_defunt_mensuelles: {ieg: 1000}}
+    attendu: {reversions_mensuelles: {ieg: 1010.74}}
   - id: cnieg_duree_monsieur_b
     source: {editeur: "CNIEG", reference: "cnieg.fr, Réglementation, Droit à la retraite, Calcul de la retraite, « Durée d'assurance », exemple de Monsieur B", verifie_le: "2026-12-26"}
     enonce: >-

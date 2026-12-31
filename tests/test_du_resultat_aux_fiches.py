@@ -163,7 +163,7 @@ def test_un_regime_que_le_simulateur_ne_calcule_pas_en_entier_dit_ce_qui_manque(
 
 def test_un_regime_calcule_en_entier_n_a_aucune_regle_a_lui_qui_manque():
     """Une règle d'un seul régime, que le dépôt a lue et ne calcule pas encore :
-    le minimum de pension des électriciens et gaziers."""
+    l'assiette minimale de la pension des électriciens et gaziers."""
     siennes = set()
     for chemin in sorted((DONNEES / "reference" / "regles").glob("*.yaml")):
         regle = yaml.safe_load(chemin.read_text(encoding="utf-8"))

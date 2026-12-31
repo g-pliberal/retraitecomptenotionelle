@@ -203,6 +203,24 @@ def test_un_regime_special_parti_avant_2009_est_estime(simulateur):
     assert sncf.fiabilite == Fiabilite.ESTIMEE
 
 
+@pytest.mark.parametrize("regime, coefficient", [
+    ("ieg", 1.004), ("sncf", 1.004), ("ratp", 1.004), ("opera_de_paris", 1.004),
+    ("comedie_francaise", 1.004), ("crpcen", 1.01), ("regime_general", 1.01),
+])
+def test_cinq_regimes_speciaux_ont_leur_coefficient_d_avril_2009(simulateur, regime, coefficient):
+    """« Le coefficient de revalorisation applicable au 1er avril 2009, mentionné au III de l'article
+    45 de l'annexe 3 au statut national du personnel des industries électriques et gazières [...], à
+    l'article 17 du décret du 5 avril 1968 [...], à l'article 15 du décret du 11 octobre 1968 [...], au
+    III de l'article 51 du décret n° 2008-637 [...] et au III de l'article 35 du décret n° 2008-639
+    [...], est égal à 1,004 » (arrêté du 30 avril 2009, article 1er), quand celui du régime général est
+    1,01 (circulaire Cnav n° 2009/31). Un an plus tard, 1,009 pour tous."""
+    servie = PensionServie(simulateur)
+    pension = SimpleNamespace(regime=regime, type_calcul="annuites")
+    un_an = [servie.coefficient(pension, 2009, date(2009, 2, 1), jusqu_a, None)[0]
+             for jusqu_a in (date(2009, 3, 31), date(2009, 4, 1), date(2010, 4, 1))]
+    assert un_an == pytest.approx([1.0, coefficient, coefficient * 1.009], rel=1e-12)
+
+
 def test_les_points_d_avant_1999_changent_d_echelle_avec_l_arrco(simulateur):
     """Un point Arrco servi en 1990 est un point de l'ancienne unité : au
     1er janvier 1999 il en est devenu 0,387464 de la nouvelle. Sa pension de

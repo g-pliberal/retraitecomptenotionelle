@@ -34,10 +34,12 @@ inventaire:
     - {reference: "code de la sécurité sociale, R. 711-1 8°", id: LEGIARTI000048031379}
     - {reference: "décret n° 2006-110 du 31 janvier 2006, article 1er : la retenue des agents, année par année", id: LEGIARTI000029924593}
   manque: >-
-    Le minimum de pension, sous condition de ressources (annexe 3 du statut
-    national, article 19, II ; fiche `minimum_pension_ieg`), et les départs
-    anticipés du père qui a interrompu ou réduit son activité pour chaque enfant,
-    ce que la saisie ne demande pas (fiche `depart_anticipe_parents_ieg`).
+    Les départs anticipés du père qui a interrompu ou réduit son activité pour
+    chaque enfant, ce que la saisie ne demande pas (fiche
+    `depart_anticipe_parents_ieg`) ; l'assiette minimale de la pension au taux
+    plein (annexe 3 du statut national, article 19, I et IV ; fiche
+    `assiette_minimale_ieg`) ; et, avant juillet 2008, la garantie d'une pension
+    au moins égale à celle du régime général (fiche `minimum_pension_ieg`).
 # MAJORATION POUR ENFANTS, lue le 23 septembre 2026 dans l'index LEGI
 # — statut national, annexe 3, article 21 (LEGIARTI000052046924), et
 # déjà la version de 1946 (LEGIARTI000006632496) : « 10 % pour trois
@@ -98,7 +100,8 @@ liquidation:
     # vaut 10 % à qui n'a que lui (annexe 3, article 21, I), « attesté avant le vingtième anniversaire »
     # (circulaire de la CNIEG n° 2024/02, § 3)
     majoration_enfant_invalide: {compte_pour: 2, enfant_unique: 0.1, avant_l_age: 20}
-    avantages_non_contributifs: [enfants_ieg, categorie_active, majoration_enfants, reversion]
+    avantages_non_contributifs: [enfants_ieg, categorie_active, majoration_enfants, reversion,
+                                 minimum_pension_ieg]
     textes:
       duree_requise_par_generation: {id: JORFARTI000019080251, depuis: "2008-07-01"}
       bareme_decote: {id: JORFARTI000019080251, depuis: "2008-07-01"}
@@ -153,7 +156,8 @@ liquidation:
     age_surcote_regimes_speciaux: age_ouverture_ieg_actifs
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     majoration_enfant_invalide: {compte_pour: 2, enfant_unique: 0.1, avant_l_age: 20}
-    avantages_non_contributifs: [enfants_ieg, categorie_active, majoration_enfants, reversion]
+    avantages_non_contributifs: [enfants_ieg, categorie_active, majoration_enfants, reversion,
+                                 minimum_pension_ieg]
     notes: >-
       L'ÂGE EST CELUI DES SERVICES DE L'AGENT ET DE SA GÉNÉRATION, que la
       fiche `age_ouverture_ieg_actifs` porte depuis le 26 décembre 2026 :
@@ -205,7 +209,8 @@ liquidation:
     age_surcote_regimes_speciaux: age_ouverture_ieg_actifs
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     majoration_enfant_invalide: {compte_pour: 2, enfant_unique: 0.1, avant_l_age: 20}
-    avantages_non_contributifs: [enfants_ieg, categorie_active, majoration_enfants, reversion, surcote_parentale]
+    avantages_non_contributifs: [enfants_ieg, categorie_active, majoration_enfants, reversion,
+                                 minimum_pension_ieg, surcote_parentale]
     notes: >-
       L'ÂGE SUIT LE CALENDRIER DE L'ARTICLE 45, ET NON LE SEUL ARTICLE 16.
       Le décret n° 2023-692 du 28 juillet 2023 réécrit l'article 16 de
@@ -400,7 +405,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-28, regle: "04e14316f167"}
+  relue: {le: 2026-12-31, regle: "767c93d2f73e"}
   ident: cnieg
   rang: 260
   famille: special
@@ -415,5 +420,6 @@ caisse:
     Une taxe sur vos factures d'électricité et de gaz, la contribution
     tarifaire d'acheminement, paie une part de ces pensions.
   simulateur: >-
-    Le minimum de pension et le départ anticipé des pères n'y sont pas.
+    Le salaire minimal qui relève les petites pensions et le départ anticipé des
+    pères n'y sont pas.
   chiffres: {suivi: cor, code: cnieg, tete: [CCSS, DREES]}

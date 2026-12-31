@@ -5846,11 +5846,13 @@ sources:
       Lue le 5 octobre 2026 : 1 010,74, 1 137,10 et 1 263,44 euros au 1er janvier
       2026 pour quinze, trente et trente-cinq ans de services, sous un plafond de
       ressources de 2 080 SMIC horaires. La règle manquait au modèle sans fiche :
-      elle a la sienne, manquante
-      (data/reference/regles/minimum_pension_ieg.yaml), et docs/limites.md la dit
-      — ce sont les ressources de l'année qui précède le versement. Défaut :
-      l'exemple porte la pension au minimum de 2025, 1 001,73 €, sous le plafond
-      de 2026.
+      elle a la sienne (data/reference/regles/minimum_pension_ieg.yaml), que le
+      modèle applique depuis le 31 décembre 2026, sur les ressources de l'année qui
+      précède le versement. Relue ce jour-là, elle donne les montants de 2027 :
+      1 028,93, 1 157,57 et 1 286,18 euros. Défaut : l'exemple porte la pension au
+      minimum de 2025, 1 001,73 €, sous le plafond de 2026. Le survivant a sa page,
+      « Prestation complémentaire de réversion et minimum de pension », sous « Décès
+      et réversions », dont l'exemple tombe juste.
 
   - id: cnieg_baremes_cotisations_sociales
     url: https://www.cnieg.fr/accueil/reglementation/particulier/retraite/cotisations-sociales/baremes.html

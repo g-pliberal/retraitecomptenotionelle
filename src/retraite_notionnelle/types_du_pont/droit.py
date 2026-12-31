@@ -64,6 +64,14 @@ class PensionRegime:
     #: est dans ``montant`` et se revalorise avec lui ; la réversion se compte
     #: sans elle.
     majoration_des_conjoints: float = 0.0
+    #: Le minimum de pension des industries électriques et gazières (annexe 3,
+    #: article 19, II ; ``moteur/js/droit/minimum_ieg.js``) : le complément qui
+    #: porte la pension à lui, dans ``montant`` et aux mêmes euros, que la
+    #: réversion se compte sans lui, et la durée de services qui l'ouvre —
+    #: quinze, trente ou trente-cinq ans, zéro à moins —, dont chaque échéance
+    #: le revoit.
+    minimum_ieg: float = 0.0
+    annees_du_minimum: int = 0
     #: Ce que la réversion du régime général lit du maximum des pensions
     #: (fiche ``pension_maximale_regime_general``), aux euros de ``montant`` :
     #: ce que le maximum a retiré de la pension calculée, que la réversion
@@ -722,8 +730,12 @@ class ReversionRegime:
     majoration: float = 0.0
     #: Le minimum que D. 353-1 garantit à cette réversion du régime général ou
     #: d'un régime aligné, soixantièmes et prorata faits, ou l'article 18 du
-    #: décret n° 2008-639 à celle de la SNCF, sa part faite ; 0 sans lui.
+    #: décret n° 2008-639 à celle de la SNCF, l'article 19, II, de l'annexe 3 au
+    #: statut national à celle des IEG, sa part faite ; 0 sans lui.
     minimum: float = 0.0
+    #: Les 4 % de la pension du défunt que les IEG ajoutent sous condition de
+    #: ressources (même annexe, article 23), compris dans le montant.
+    prestation_complementaire: float = 0.0
     #: La majoration de 10 % du survivant de trois enfants (L. 353-1, R. 353-2),
     #: comprise dans le montant.
     majoration_trois_enfants: float = 0.0
@@ -850,6 +862,8 @@ class ReversionRegime:
                 "version": self.version, "texte": self.texte,
                 "fiabilite": self.fiabilite.name.lower(),
                 "majoration": self.majoration, "minimum": self.minimum,
+                **({"prestation_complementaire": self.prestation_complementaire}
+                   if self.prestation_complementaire else {}),
                 "majoration_trois_enfants": self.majoration_trois_enfants,
                 "majoration_petites_retraites": self.majoration_petites_retraites,
                 "majoration_petites_retraites_effet":

@@ -1176,14 +1176,15 @@ def test_le_fspoeie_lit_en_faveur_de_qui_le_divorce_a_ete_prononce(simulateur, p
 ])
 def test_les_ieg_reversent_la_moitie_sous_la_condition_de_l_article_24(
         simulateur, mariage, deces, servie):
-    """Annexe 3 au statut national des IEG, articles 22 et 24 : la moitié de
-    la pension, sans âge ni ressources ; le mariage contracté après la
-    liquidation doit avoir duré deux ans au décès, sauf enfant de l'union. Le
-    régime n'avait pas de réversion."""
+    """Annexe 3 au statut national des IEG, articles 22 à 24 : la moitié de
+    la pension, sans âge ni ressources, et 4 % de plus à qui n'a pas de
+    ressources ; le mariage contracté après la liquidation doit avoir duré
+    deux ans au décès, sauf enfant de l'union. Le régime n'avait pas de
+    réversion."""
     carriere = _carriere(simulateur, 1950, 62.0, "1960", deces, mariage=mariage)
     ligne, = _lignes(simulateur, carriere, [("ieg", 30000.0)], int(deces[:4]))
     assert (ligne[0], ligne[4]) == ("ieg", "conjoints_2008")
-    assert ligne[2:4] == ((15000.0, "servie") if servie else (0.0, "mariage"))
+    assert ligne[2:4] == ((15000.0 + 1200.0, "servie") if servie else (0.0, "mariage"))
 
 
 def test_avant_2008_la_veuve_des_ieg_a_la_moitie_de_la_pension(simulateur):
@@ -1198,12 +1199,14 @@ def test_avant_2008_la_veuve_des_ieg_a_la_moitie_de_la_pension(simulateur):
 
 
 def test_les_ieg_reversent_la_majoration_pour_enfants_a_moitie(simulateur):
-    """« la moitié, majoration pour enfant comprise » (article 22, I)."""
+    """« la moitié, majoration pour enfant comprise » (article 22, I) ; le
+    complément de 4 % se compte sur la pension seule (article 23)."""
     carriere = _carriere(simulateur, 1950, 62.0, "1960", "2015-06-10", mariage="2009-12")
     resultat = reversion(simulateur.scenario_actuel, [("ieg", 30000.0, HAUTE)], carriere,
                          2015, majorations={"ieg": 3000.0})
     ligne, = resultat.regimes
-    assert (ligne.montant, ligne.majoration) == (15000.0 + 1500.0, 1500.0)
+    assert (ligne.montant, ligne.majoration, ligne.prestation_complementaire) == (
+        15000.0 + 1500.0 + 1200.0, 1500.0, 1200.0)
 
 
 # -- la SNCF -------------------------------------------------------------------------

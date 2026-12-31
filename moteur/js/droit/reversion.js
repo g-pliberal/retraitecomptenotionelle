@@ -37,9 +37,10 @@
  * survivant quand sa fiche le dit (`jusquAuRemariage`).
  */
 
-import { DateMois } from "../calendrier.js";
+import { DateMois, MOIS_PAR_AN } from "../calendrier.js";
 import { dernierMoisDe } from "../carriere.js";
 import * as chrono from "../chronologie.js";
+import { generaleDuRegime } from "../revalorisation.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import {
   REGIMES_ALIGNES, REGIMES_ALIGNES_TETE, luraApplicable, regimesDe, teteDeSuccession,
@@ -50,6 +51,7 @@ import {
 import {
   anneesDExercice, maximumDesPensions, valeurDuPoint, valeurPointFiche,
 } from "./liquider.js";
+import * as minimumIeg from "./minimum_ieg.js";
 
 /** La version du schéma que `Reversion.donnees` suit. */
 export const SCHEMA_VERSION = 1;
@@ -57,7 +59,8 @@ export const SCHEMA_VERSION = 1;
 /** Ce que dit une ligne dont le montant est nul, ou qui n'est pas servie en entier. */
 export const MOTIFS = Object.freeze({
   servie: "servie",
-  minimum: "portée au minimum de la réversion (D. 353-1 ; décret n° 2008-639, article 18)",
+  minimum: "portée au minimum de la réversion (D. 353-1 ; décret n° 2008-639, article 18 ; "
+    + "annexe 3 au statut national des IEG, article 19, II)",
   maximum: "ramenée au maximum de la réversion, son taux du maximum des pensions",
   ecretee: "réduite à due concurrence du plafond de ressources",
   ressources: "ressources au-dessus du plafond",
@@ -134,6 +137,9 @@ export const REGIMES_DU_MINIMUM = Object.freeze([
 /** La majoration de L. 353-6 ne prend pas effet avant cette date. */
 export const DEBUT_DE_LA_MAJORATION = "2010-01-01";
 
+/** Les relectures que `reversion` fait au plus de ce que les réversions des IEG et du régime général se lisent. */
+const PASSES = 8;
+
 /** La réversion d'un régime du défunt. */
 export class ReversionRegime {
   /**
@@ -143,7 +149,8 @@ export class ReversionRegime {
    */
   constructor({ regime, base, montant, motif, fiche = null, version = null, texte = null,
     taux = 0.0, date_effet = null, fiabilite = Fiabilite.ESTIMEE, majoration = 0.0,
-    minimum = 0.0, majoration_trois_enfants = 0.0, majoration_petites_retraites = 0.0,
+    minimum = 0.0, prestation_complementaire = 0.0, majoration_trois_enfants = 0.0,
+    majoration_petites_retraites = 0.0,
     majoration_petites_retraites_effet = null, minimum_contributif = 0.0,
     ecretement_du_maximum = 0.0, maximum = 0.0, plafond = 0.0,
     ressources_retenues = 0.0, plafond_du_menage = false, periode_de_reference = 0,
@@ -169,8 +176,12 @@ export class ReversionRegime {
     // hors du taux : l'Agirc-Arrco la reverse en entier depuis 2019.
     this.majoration = majoration;
     // Le minimum de D. 353-1, soixantièmes et prorata faits, ou de l'article 18
-    // du décret n° 2008-639 à la SNCF, sa part faite ; 0 sans lui.
+    // du décret n° 2008-639 à la SNCF, de l'article 19, II, de l'annexe 3 au
+    // statut national aux IEG, sa part faite ; 0 sans lui.
     this.minimum = minimum;
+    // Les 4 % de la pension du défunt que les IEG ajoutent sous condition de
+    // ressources (même annexe, article 23), compris dans le montant.
+    this.prestation_complementaire = prestation_complementaire;
     // La majoration de 10 % du survivant de trois enfants, comprise dans le montant.
     this.majoration_trois_enfants = majoration_trois_enfants;
     // La majoration de 11,1 % (L. 353-6) et le jour où elle commence :
@@ -272,6 +283,8 @@ export class ReversionRegime {
       motif: this.motif, date_effet: this.date_effet, fiche: this.fiche,
       version: this.version, texte: this.texte, fiabilite: nomFiabilite(this.fiabilite),
       majoration: this.majoration, minimum: this.minimum,
+      ...(this.prestation_complementaire > 0
+        ? { prestation_complementaire: this.prestation_complementaire } : {}),
       majoration_trois_enfants: this.majoration_trois_enfants,
       majoration_petites_retraites: this.majoration_petites_retraites,
       majoration_petites_retraites_effet: this.majoration_petites_retraites_effet,
@@ -2182,6 +2195,143 @@ function minimumDePension(moteur, parametres, base, annee, portee = false) {
   return [Number(part) * montant * coefficient, Math.min(fiabilite, fiabiliteDuCoefficient)];
 }
 
+/** Ce que la ligne `ligne` sert par an au survivant le jour `jour`, ce qui l'a changée depuis compris. */
+function ligneAu(ligne, jour) {
+  if (ligne.date_effet === null || jour < ligne.date_effet
+      || (ligne.fin !== null && jour >= ligne.fin)) {
+    return 0.0;
+  }
+  const venu = (quand, montant) => (quand !== null && quand > ligne.date_effet && quand <= jour
+    ? montant : 0.0);
+  return ligne.montant - servieAu(0.0, ligne.revisions, jour)
+    - venu(ligne.cumul_effet, ligne.reduction_du_cumul)
+    + venu(ligne.majoration_petites_retraites_effet, ligne.majoration_petites_retraites)
+    + ligne.majorations_forfaitaires.reduce((s, [quand, montant]) => s + venu(quand, montant), 0.0)
+    + servieAu(ligne.majoration_forfaitaire_enfants, ligne.majoration_forfaitaire_enfants_etapes, jour)
+    - ligne.majoration_forfaitaire_enfants;
+}
+
+/** La moyenne sur l'année civile `annee` de ce que `servie` dit de chaque premier du mois. */
+function surLAnnee(annee, servie) {
+  let total = 0.0;
+  for (let mois = 1; mois <= MOIS_PAR_AN; mois += 1) {
+    total += servie(`${annee}-${String(mois).padStart(2, "0")}-01`);
+  }
+  return total / MOIS_PAR_AN;
+}
+
+/** La dernière année où quelque chose change dans les revenus du survivant ou dans ses `lignes`. */
+function dernierChangement(conjoint, lignes) {
+  const jours = (etapes) => (etapes ?? []).map(([jour]) => jour);
+  return Math.max(...[
+    conjoint.retraite, conjoint.fin_d_activite, conjoint.nouvelle_union_depuis,
+    conjoint.nouvelle_union_fin, ...jours(conjoint.variations_d_activite),
+    ...jours(conjoint.variations_du_nouveau_conjoint),
+    ...lignes.flatMap((ligne) => [ligne.date_effet, ligne.fin, ligne.cumul_effet,
+      ligne.majoration_petites_retraites_effet, ...jours(ligne.revisions),
+      ...jours(ligne.majorations_forfaitaires),
+      ...jours(ligne.majoration_forfaitaire_enfants_etapes)]),
+  ].map((jour) => Number(jour?.slice(0, 4) ?? 0)));
+}
+
+/**
+ * Ce que la branche des industries électriques et gazières sert au survivant, à la date d'effet de sa
+ * réversion, puis chaque année où cela change : elle y ajoute 4 % de la pension de l'agent (annexe 3 au
+ * statut national, article 23), et la porte au minimum de ses années de services (article 19, II), l'un
+ * et l'autre depuis le 1er juillet 2008, sous un plafond de ressources « appréciées sur l'année civile
+ * précédente » : les revenus du survivant, ceux de son nouveau conjoint, et les réversions que `rendue`
+ * lui sert, celle de la branche comprise. Les 4 % comptent dans celles du minimum, non dans les leurs.
+ * Chaque échéance : `{ jour, montant, complement, garanti, porte, ressources, plafond, menage }`, en
+ * euros de l'année des montants, et sa `fiabilite` ; `null` sans réversion de la branche.
+ */
+function echeancesDesIeg(moteur, rendue, carriere) {
+  const ligne = rendue.regimes.find(({ fiche, montant }) => fiche === "reversion_ieg" && montant > 0);
+  const depuis = minimumIeg.debutDuMinimum(moteur);
+  if (ligne === undefined || depuis === null) {
+    return null;
+  }
+  const { conjoint } = carriere;
+  const { annee, deces } = rendue;
+  const { date_effet: effet, fin } = ligne;
+  // Les services de l'agent mort avant son départ s'arrêtent à son décès, comme ceux de la pension
+  // qu'il eût obtenue.
+  const annees = minimumIeg.anneesDuMinimum(moteur, !rendue.avant_le_depart ? carriere
+    : carriere.arreteeAuDeces(new DateMois(Number(deces.slice(0, 4)),
+      3 * Math.floor((Number(deces.slice(5, 7)) - 1) / 3) + 1)));
+  const autres = rendue.regimes.filter((autre) => autre !== ligne);
+  const retraites = rendue.ressources
+    - Math.min(rendue.ressources, Number(conjoint.revenus_d_activite ?? 0.0));
+  const pension = ligne.base * ligne.part;
+  const propre = ligne.taux * pension + ligne.majoration;
+  // La date d'effet, le 1er juillet 2008 quand elle le précède, puis chaque 1er janvier : jusqu'au
+  // dernier SMIC paru, celui de l'année qui vient au plus, et trois ans après le dernier changement,
+  // que comptent l'année même, la suivante et, par les 4 %, celle d'après.
+  const ouvert = effet > depuis ? effet : depuis;
+  const jours = [...new Set([effet, ouvert])];
+  const derniere = Math.max(moteur.parametres.annee_courante + 1,
+    dernierChangement(conjoint, rendue.regimes) + 3);
+  for (let an = Number(ouvert.slice(0, 4)) + 1; an <= derniere; an += 1) {
+    jours.push(`${an}-01-01`);
+  }
+  const enCours = (jour) => jour >= effet && (fin === null || jour < fin);
+  const echeances = [];
+  for (const jour of jours.filter(enCours)) {
+    const regle = minimumIeg.regleDuMinimum(moteur, jour);
+    if (!regle.existe) {
+      echeances.push({ jour, montant: propre, complement: 0.0, garanti: 0.0, porte: 0.0,
+        ressources: 0.0, plafond: 0.0, menage: false, fiabilite: Fiabilite.CERTIFIEE });
+      continue;
+    }
+    const precedente = Number(jour.slice(0, 4)) - 1;
+    const [revenus, , menage] = ressourcesDeLaPeriode({ facteur_menage: regle.plafond_du_couple },
+      conjoint, retraites, `${precedente + 1}-01-01`, false, null, MOIS_PAR_AN);
+    const ressources = revenus + surLAnnee(precedente, (quand) => (enCours(quand) ? propre : 0.0)
+      + autres.reduce((somme, autre) => somme + ligneAu(autre, quand), 0.0));
+    const complements = echeances.map((echeance) => [echeance.jour, echeance.complement]);
+    const avecLesQuatre = ressources + surLAnnee(precedente, (quand) => (
+      enCours(quand) ? servieAu(0.0, complements, quand) : 0.0));
+    // Les barèmes de cette échéance, en euros de l'année des montants.
+    const an = anneeDuPlafond(moteur, annee, effet, jour);
+    const [coefficient] = generaleDuRegime(moteur, ligne.regime, `${annee}-12-31`, `${an}-12-31`,
+      false, 0.0);
+    const plafond = (condition) => minimumIeg.plafondDesRessources(moteur, condition, an, menage)
+      / coefficient;
+    const garanti = minimumIeg.minimumAnnuel(moteur, annees, `${an}-12-31`) / coefficient * ligne.part;
+    const { complement_de_reversion: quatre } = regle;
+    const complement = ressources <= plafond(quatre) ? quatre.taux * pension : 0.0;
+    const manque = Math.max(0.0, garanti - propre - complement);
+    const porte = avecLesQuatre <= plafond(regle) ? manque : 0.0;
+    // Ce que la ligne montre : la condition du minimum quand il est en jeu et que les 4 % sont acquis,
+    // la leur sinon.
+    const duMinimum = complement > 0 && manque > 0;
+    echeances.push({ jour, montant: propre + complement + porte, complement, garanti, porte,
+      ressources: duMinimum ? avecLesQuatre : ressources, plafond: plafond(duMinimum ? regle : quatre),
+      menage, fiabilite: fiabiliteDepuisTexte(regle.fiabilite) });
+  }
+  // Au centime près : l'année qui sert ce que servait la précédente ne révise rien.
+  return echeances.filter(({ montant }, rang) => (
+    rang === 0 || Math.abs(montant - echeances[rang - 1].montant) > 0.01));
+}
+
+/** La réversion de la branche des industries électriques et gazières, servie à ces `echeances`. */
+function reversionRevue(ligne, echeances) {
+  if (echeances === null || ligne.montant <= 0) {
+    return ligne;
+  }
+  const [premiere, ...suivantes] = echeances;
+  const revisions = suivantes.map(({ jour, montant }) => [jour, premiere.montant - montant]);
+  const [effet, reduction] = revisions.at(-1) ?? [null, 0.0];
+  return ligne.avec({
+    montant: premiere.montant, prestation_complementaire: premiere.complement,
+    minimum: premiere.garanti, motif: premiere.porte > 0 ? "minimum" : ligne.motif,
+    plafond: premiere.plafond, ressources_retenues: premiere.ressources,
+    plafond_du_menage: premiere.menage, revisions, revision_effet: effet,
+    reduction_de_la_revision: reduction,
+    ressources_des_revisions: suivantes.map(({ jour, ressources }) => [jour, ressources]),
+    fiabilite: Math.min(ligne.fiabilite, ...echeances.map(({ fiabilite }) => fiabilite)),
+  });
+}
+
 /**
  * Les enfants nés au décès qui n'ont pas encore `ans` ans : ceux que la
  * chronologie porte, déclarés ou présumés, et que le modèle tient pour à la
@@ -2267,7 +2417,24 @@ function periodeSuivante(moteur, periodicite, carriere, deces, annee, montant) {
  * réversion des complémentaires des indépendants et celle des médecins
  * reprennent (`repriseDuCoefficient`). Voir `reversion` du Python.
  */
-export function reversion(moteur, pensions, carriere, annee, decesSuppose = null,
+export function reversion(moteur, pensions, carriere, annee, ...suite) {
+  // La branche des industries électriques et gazières revoit chaque année ce qu'elle ajoute à sa
+  // réversion, sur les ressources de l'année d'avant, où comptent celles des autres régimes ; et le
+  // régime général réduit la sienne des autres, aux jours où il la révise. Chacune lit donc l'autre
+  // dans la passe d'avant, jusqu'à ce que rien ne change.
+  let echeances = null;
+  for (let passe = 0; ; passe += 1) {
+    const rendue = reversionDesRegimes(echeances, moteur, pensions, carriere, annee, ...suite);
+    const suivantes = rendue === null ? null : echeancesDesIeg(moteur, rendue, carriere);
+    if (passe === PASSES || JSON.stringify(suivantes) === JSON.stringify(echeances)) {
+      return rendue;
+    }
+    echeances = suivantes;
+  }
+}
+
+/** La réversion, régime par régime, celle des IEG servie à ses `echeances` (`null`, sa moitié seule). */
+function reversionDesRegimes(echeancesIeg, moteur, pensions, carriere, annee, decesSuppose = null,
   enCapital = new Set(), majorations = null, durees = null, minima = null,
   maxima = null, avantLeDepart = false, majorationsDesPensions = null,
   majorationsSansAnticipation = null, pensionsAuDepart = null, abattements = null) {
@@ -2302,6 +2469,9 @@ export function reversion(moteur, pensions, carriere, annee, decesSuppose = null
     majoration,
   });
 
+  // Ce que la réversion des IEG sert le jour `jour` de plus qu'à sa date d'effet.
+  const revueDesIeg = (jour) => servieAu(0.0, (echeancesIeg ?? []).map(
+    (echeance) => [echeance.jour, echeance.montant - echeancesIeg[0].montant]), jour);
   const lignes = new Map();
   // La fonction publique, le RAFP, l'Ircantec et l'Agirc-Arrco d'abord : la
   // réversion d'un autre régime de base compte aux ressources du régime
@@ -2411,10 +2581,12 @@ export function reversion(moteur, pensions, carriere, annee, decesSuppose = null
           * part * releve
         : 0.0;
       const montant = servie ? entiere * part + majoration : 0.0;
-      lignes.set(regime, sansJouissanceAuDeces(jusquAuRemariage(ligne(regime, base, montant,
+      const reversee = sansJouissanceAuDeces(jusquAuRemariage(ligne(regime, base, montant,
         servie ? motif : "mariage", fiche, version, taux, lendemain, fiabiliteLigne, majoration)
         .avec({ part, minimum: minimum * part }), parametres, conjoint), parametres, conjoint,
-      deces));
+      deces);
+      lignes.set(regime, fiche.id === "reversion_ieg" ? reversionRevue(reversee, echeancesIeg)
+        : reversee);
       autresBases += lignes.get(regime).montant;
       continue;
     }
@@ -2560,7 +2732,7 @@ export function reversion(moteur, pensions, carriere, annee, decesSuppose = null
   const basesDesAutres = autresBases;
   const alignees = [];
   const basesAu = (jour) => {
-    let total = basesDesAutres;
+    let total = basesDesAutres + revueDesIeg(jour);
     for (const [montantAligne, etapesAlignees] of alignees) {
       total += servieAu(montantAligne, etapesAlignees, jour);
     }
@@ -2651,10 +2823,11 @@ export function reversion(moteur, pensions, carriere, annee, decesSuppose = null
       sansSesRetraites ? ressources - retraitesPersonnelles
         : ressources - (retraitesPersonnelles - retraites),
       sansSesRetraites ? 0.0 : retraitesPersonnelles, dateEffet, deces, regime,
-      moteur.macro.smic_horaire.valeur(annee), ecretable ? basesDesAutres : 0.0,
+      moteur.macro.smic_horaire.valeur(annee),
+      ecretable ? basesDesAutres + revueDesIeg(dateEffet) : 0.0,
       auDeces === null || auDeces === undefined ? null : auDeces.parametres, smicAu);
     const plafondAnnuel = facteur * Number(parametres.plafond_smic_heures) * smic;
-    const reversions = ecretable ? autresBases : 0.0;
+    const reversions = ecretable ? autresBases + revueDesIeg(dateEffet) : 0.0;
     const disponible = plafondAnnuel - personnelles - reversions;
     const retenues = personnelles + reversions;
     // L'enfant issu du mariage ne lève la durée que pour les réversions qui
@@ -2848,11 +3021,12 @@ export function reversion(moteur, pensions, carriere, annee, decesSuppose = null
   }
   if (independantes.length > 0) {
     const premiers = independantes[0][4].parametres;
+    const effet = aLAge(conjoint.naissance, independantes[0][6], Number(premiers.age_minimum));
     const [personnelles, facteur, menage] = ressourcesDuPlafond(premiers, conjoint, ressources,
-      aLAge(conjoint.naissance, independantes[0][6], Number(premiers.age_minimum)));
+      effet);
     const plafondAnnuel = facteur * Number(premiers.plafond_pass)
       * moteur.macro.plafond_securite_sociale.valeur(annee);
-    const retenues = personnelles + autresBases;
+    const retenues = personnelles + autresBases + revueDesIeg(effet);
     let brut = 0.0;
     for (const [, base, , , version, part, , repris] of independantes) {
       brut += Number(version.parametres.taux) * (base + repris) * part;

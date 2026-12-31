@@ -37,6 +37,7 @@ import { foyerEtNet } from "./droit/foyer.js";
 import { ageDeLAspa } from "./droit/invalidite.js";
 import * as limiteAge from "./droit/limite_age.js";
 import * as liquidation from "./droit/liquidation.js";
+import * as minimumIeg from "./droit/minimum_ieg.js";
 import * as lesProgressives from "./droit/progressive.js";
 import {
   MINIMA_REVERSES, dateDesReglesDeLaPensionEue, moisSuivant, reversion,
@@ -550,9 +551,11 @@ export class Echeancier {
       Number(deces.slice(0, 4)), this.simulateur.parametres.annee_courante));
     const vivante = faireVivre(this.simulateur, carriere, this.auDepart, annee);
     // Ni la majoration du commerçant dont le conjoint a l'âge, menée comme la
-    // pension qui la porte (fiche organic_conjoints_prestations).
-    const desConjoints = new Map(this.auDepart.pensions_par_regime
-      .map((p) => [p.regime, p.majoration_des_conjoints ?? 0.0]));
+    // pension qui la porte (fiche organic_conjoints_prestations), ni le minimum
+    // des industries électriques et gazières : la réversion a le sien.
+    const horsReversion = new Map(this.auDepart.pensions_par_regime
+      .map((p) => [p.regime, (p.majoration_des_conjoints ?? 0.0)
+        + (p.minimum_ieg ?? 0.0) * minimumIeg.surLeDepart(p)]));
     const servies = vivante.regimes.map(
       // La réversion lit la pension sans la majoration pour conjoint à charge,
       // celle que la liquidation à nouveau sert depuis son jour — à
@@ -562,7 +565,7 @@ export class Echeancier {
       (r) => [r.regime, (r.conjoint_au_depart
         ? (r.au_depart - r.conjoint_au_depart) * coefficientServi(r)
         : r.au_depart * coefficientServi(r)) + (r.a_nouveau ?? 0.0) + (r.bonification ?? 0.0)
-        - (desConjoints.get(r.regime) ?? 0.0) * coefficientServi(r),
+        - (horsReversion.get(r.regime) ?? 0.0) * coefficientServi(r),
       r.fiabilite]);
     // Une pension qu'un régime ne sert pas encore au décès est celle que le
     // défunt « eût obtenue » : la réversion la lit, au montant du départ
@@ -629,7 +632,7 @@ export class Echeancier {
     }
     return [annee, [...servies, ...this.auDepart.pensions_par_regime
       .filter((p) => !vues.has(p.regime))
-      .map((p) => [p.regime, p.montant, p.fiabilite])], enCapital,
+      .map((p) => [p.regime, p.montant - (p.minimum_ieg ?? 0.0), p.fiabilite])], enCapital,
     menees(MAJORATION_ENFANTS), minima, maxima,
     majorationsApres(this.moteur, departs, `${String(carriere.dateLiquidation.annee)
       .padStart(4, "0")}-${String(carriere.dateLiquidation.mois).padStart(2, "0")}-01`, annee),

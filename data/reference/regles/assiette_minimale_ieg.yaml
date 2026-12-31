@@ -1,0 +1,132 @@
+schema_version: 1
+id: assiette_minimale_ieg
+intitule: >-
+  L'assiette minimale de la pension des industries électriques et gazières (annexe 3 au
+  statut national, article 19, I et IV) : la pension prise au taux plein, ou à l'âge qui
+  annule la décote, se calcule sur un salaire au moins égal à celui d'un coefficient du
+  statut, 268,3 jusqu'en 2007, 271,5 depuis 2016.
+domaine: minima
+regimes:
+- ieg
+etape: liquider_chaque_regime
+face: droit
+etat: manquante
+lit:
+- le salaire de référence de l'agent
+- sa durée d'assurance et son âge, qui disent si la pension est au taux plein
+- le motif du départ — enfant ou conjoint invalide, inaptitude, handicap, invalidité
+ecrit:
+- le salaire de référence, porté à celui du coefficient minimal
+dates_qui_decident:
+- liquidation.date_effet
+# Lue le 31 décembre 2026 dans l'index LEGI, en écrivant le minimum de pension du II du
+# même article (fiche minimum_pension_ieg), qui la tenait jusque-là : deux règles, deux
+# conditions de ressources.
+versions:
+- id: sans_condition_lue_avant_2008
+  statut: supposee
+  hypothese: >-
+    le tableau des coefficients commence par « Jusqu'au 31 décembre 2007 », 268,3 : la
+    garantie existait donc avant la rédaction de juin 2008, la première de l'index qui
+    porte l'article 19 ; sa condition d'alors n'est pas lue
+  fiabilite: moyenne
+  textes:
+  - {id: LEGIARTI000019226006, article: "annexe 3 au statut national, article 19, I", en_vigueur: 2008-06-30, lu_le: 2026-12-31, citation: "les prestations servies en vertu des dispositions de la présente annexe le sont sur la base des coefficients hiérarchiques minimaux suivants"}
+  bornes:
+    liquidation.date_effet: [null, 2008-07-01]
+  contenu:
+    droit: >-
+      un salaire de référence au moins égal à celui du coefficient 268,3
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et le site de la CNIEG, le 31 décembre 2026
+- id: quinze_ans_de_services_2008
+  statut: lue
+  textes:
+  - {id: LEGIARTI000019226006, article: "annexe 3 au statut national, article 19, I", en_vigueur: 2008-06-30, lu_le: 2026-12-31, citation: "Pour les agents justifiant d'une durée minimale de services de quinze ans telle que définie à l'article 1er de la présente annexe"}
+  nee_de: LEGIARTI000019226006
+  bornes:
+    liquidation.date_effet: [2008-07-01, 2017-01-01]
+  contenu:
+    droit: >-
+      un salaire de référence au moins égal à celui du coefficient de la « période de
+      versement des prestations » : 268,3 jusqu'en 2007, 269,4 en 2008 et 2009, 269,9 en
+      2010 et 2011, 270,4 en 2012 et 2013, 271 en 2014 et 2015, 271,5 depuis 2016
+    conditions: >-
+      quinze ans de services, ou une prestation d'invalidité, sans condition de durée
+  exemples: aucun trouvé
+  exemples_cherches: le site de la CNIEG, le 31 décembre 2026
+- id: taux_plein_2017
+  statut: lue
+  textes:
+  - {id: LEGIARTI000029150204, article: "annexe 3 au statut national, article 19, IV", en_vigueur: 2017-01-01, lu_le: 2026-12-31, citation: "Le I s'applique aux pensions de vieillesse de droit direct lorsque le nombre de trimestres de durée d'assurance, telle que définie au III de l'article 10, est égal au nombre de trimestres nécessaire pour obtenir le pourcentage maximum de la pension mentionné à l'article 9 ou si l'intéressé a atteint l'âge ou la durée de services auxquels s'annule le coefficient de minoration prévu au I de l'article 10"}
+  - {id: LEGIARTI000052046924, article: "annexe 3 au statut national, article 19, IV", en_vigueur: 2025-08-06, lu_le: 2026-12-31, citation: "n'excède pas le montant fixé par le décret prévu à l'antépénultième alinéa de l'article L. 17 du code des pensions civiles et militaires de retraite ou le montant résultant de l'application du I si celui-ci est plus élevé"}
+  nee_de: LEGIARTI000029150204
+  bornes:
+    liquidation.date_effet: [2017-01-01, null]
+  contenu:
+    droit: >-
+      les mêmes coefficients, 271,5 depuis 2016 ; à qui a quitté la branche avant l'âge
+      d'y prendre sa pension, celui de la date où ses services ont cessé
+    conditions: >-
+      la durée du taux plein, ou l'âge ou la durée de services qui annule la décote, ou un
+      départ pour enfant ou conjoint invalide, inaptitude, longue maladie, handicap ou
+      invalidité (articles 16, I, 5° à 8°, 17 et 37) ; avoir pris toutes ses autres
+      pensions ; et sous un plafond du total des pensions, que fixe le décret de
+      l'article L. 17 du code des pensions, jamais paru (fiche minimum_pension_sncf)
+  exemples: aucun trouvé
+  exemples_cherches: le site de la CNIEG, le 31 décembre 2026
+sources:
+  lu_le: 2026-12-31
+  prochaine_relecture: 2027-06-30
+  a_relire:
+  - >-
+    Le salaire national de base, année par année depuis 2008 : 505,23 euros au 1er janvier
+    2019 et 506,24 au 1er janvier 2020 (FNEM-FO), 0,5 % de plus au 1er janvier 2026. Le
+    salaire de référence est ce salaire, multiplié par le coefficient sur cent, par celui
+    de l'ancienneté, par la majoration résidentielle, 24 à 25 %, et par treize douzièmes
+    (FNME-CGT, fiche 3) : de l'ordre de 1 850 euros par mois en 2020, sans ancienneté.
+  - >-
+    La réversion : l'annuaire compte 5 134 réversions à l'assiette minimale, quand le IV
+    ne parle que des pensions de droit direct.
+  - >-
+    L'accord de la branche de 2023, qui porterait le coefficient à 304,3 : le décret n'est
+    pas paru (FNME-CGT, fiche 3).
+  lectures:
+  - type: legifrance
+    reference: >-
+      annexe 3 au statut national des IEG, article 19, I et IV, dans l'index LEGI, de la
+      rédaction du 30 juin 2008 (LEGIARTI000019226006) à celle du 6 août 2025
+      (LEGIARTI000052046924) ; la condition de quinze ans de services cède à celle du taux
+      plein le 1er janvier 2017 (LEGIARTI000029150204)
+    date: 2026-12-31
+  - type: autre
+    reference: >-
+      CNIEG, annuaire statistique 2025, page 20 : au 1er janvier 2026, l'assiette minimale
+      porte 4 655 pensions de vieillesse sur 136 001 et 5 134 réversions sur 38 310
+    date: 2026-12-31
+    url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Institutionnel/I-rapport-annuaire-statistique-2025.pdf
+  - type: autre
+    reference: >-
+      FNME-CGT, fiche retraite n° 3, « Calcul de la pension » : la formule du salaire de
+      référence, et le coefficient de 271,5 toujours en vigueur
+    date: 2026-12-31
+    url: https://www.fnme-cgt.fr/wp-content/uploads/2026/04/retraites_fiche-3__calcul_pension.pdf
+effet: >-
+  Les plus bas salaires de la branche : trois pensions de vieillesse sur cent et treize
+  réversions sur cent au 1er janvier 2026 (CNIEG). Le modèle liquide leur pension sur leur
+  salaire, et la donne donc trop basse.
+code:
+  moteur: >-
+    la règle manque : la pension de vieillesse se liquide sur le salaire de la carrière
+    saisie, sans plancher ; il y faut une série du salaire national de base
+    (sources.a_relire)
+  javascript: >-
+    moteur/js/droit/liquider.js : liquiderChaqueRegime
+  parametres: >-
+    aucun : ni les coefficients, ni le salaire national de base ne sont encore des données
+    du dépôt
+  tests: [tests/test_simulateur.py, tests/js/moteur.test.js, tests/temoins/simulations.json]
+historique:
+- >-
+  2026-12-31 — la fiche naît (action 193) de celle du minimum de pension, qui tenait les
+  deux garanties de l'article 19 et n'en calcule qu'une ; la règle reste à porter.

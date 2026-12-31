@@ -920,14 +920,22 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   minimum ce qui amène le total au plafond, majoration comprise ; la caisse dont la
   Cour de cassation a validé le calcul en retirait un peu moins, neuf dixièmes du
   dépassement.
-- **Le minimum de pension des IEG.** Depuis le 1er juillet 2008, la CNIEG
-  porte au minimum — huit cents, neuf cents ou mille euros de 2008, selon
-  quinze, trente ou trente-cinq ans de services, revalorisés depuis — la
-  pension de qui a peu de ressources (annexe 3 au statut national, article
-  19, II). Mais ce sont celles de l'année qui précède le versement, salaires
-  compris l'année du départ, et le modèle, qui calcule la pension du premier
-  mois, ne sait pas lesquelles retenir : la fiche `minimum_pension_ieg` la
-  dit manquante.
+- **Le minimum de pension des IEG.** Depuis juillet 2008, la CNIEG porte à un
+  minimum — huit cents, neuf cents ou mille euros de 2008, selon quinze, trente
+  ou trente-cinq ans de services, revalorisés depuis — la pension de l'agent et
+  celle de son survivant, tant que leurs ressources de l'année d'avant ne
+  passent pas un plafond ; sous le même plafond, le survivant reçoit en plus
+  quatre pour cent de la pension de l'agent (annexe 3 au statut national,
+  articles 19, II, et 23). Le modèle le fait depuis le 31 décembre 2026, et le
+  revoit chaque 1er janvier (fiche `minimum_pension_ieg`). Il compte les
+  salaires, les pensions et ce que la saisie déclare du conjoint ; ni les
+  revenus du patrimoine, ni les allocations de chômage ou d'invalidité de
+  l'année d'avant, que la caisse compte. Manque encore l'autre garantie de
+  l'article 19 (I et IV) : à taux plein, ou à l'âge qui efface la décote, la
+  pension se calcule sur un salaire au moins égal à celui d'un coefficient du
+  statut (fiche `assiette_minimale_ieg`). Trois pensions de vieillesse de la
+  branche sur cent en dépendent au 1er janvier 2026, et treize réversions sur
+  cent (CNIEG, annuaire statistique 2025) ; le modèle les donne trop basses.
 - **Un ménage, un patrimoine, des ressources.** Le minimum vieillesse est servi
   sous le barème d'une personne seule, ou sous celui du couple quand la saisie
   déclare un conjoint — le plafond du couple sur les ressources des deux, la

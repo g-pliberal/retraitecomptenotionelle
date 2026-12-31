@@ -37,6 +37,7 @@ import * as etranger from "./etranger.js";
 import * as invalidite from "./invalidite.js";
 import * as limiteAge from "./limite_age.js";
 import * as liquidation from "./liquidation.js";
+import * as minimumIeg from "./minimum_ieg.js";
 import * as ouvrirLeDroit from "./ouvrir.js";
 import * as lesProgressives from "./progressive.js";
 import * as retrep from "./retrep.js";
@@ -922,13 +923,18 @@ export function liquiderLesDeparts(moteur, carriere, contexte, nature = "definit
       regimes: depart.unique ? [] : [...depart.regimes].sort(),
     });
     const servies = [];
+    const recues = minimumIeg.desLiquidations(liquidations);
     for (const anterieure of liquidations) {
       const menes = menerAuMois(moteur, anterieure.regimes,
         anterieure.carriere.dateLiquidation, depart.date);
       anterieure.regimes.forEach((pension, i) => {
-        servies.push({ regime: pension.regime, montant: menes[i],
-          au_plafond: pension.montant > 0 ? menes[i] / pension.montant
-            * auPlafond(pension, anterieure.avantages, depart.dateEffet) : 0.0,
+        const mener = pension.montant > 0 ? menes[i] / pension.montant : 0.0;
+        // Au minimum de pension de ce mois-là, pour celle des industries électriques et gazières.
+        const revision = minimumIeg.revision(moteur, rangee, recues, { regime: pension.regime,
+          coefficient: mener, aujourd_hui: menes[i] }, depart.dateEffet);
+        servies.push({ regime: pension.regime, montant: menes[i] - revision,
+          au_plafond: mener * auPlafond(pension, anterieure.avantages, depart.dateEffet)
+            - revision,
           minimum: anterieure.complements.auMinimum.get(pension.regime) ?? null,
           date_effet: anterieure.demande.dateEffet });
       });
@@ -943,7 +949,7 @@ export function liquiderLesDeparts(moteur, carriere, contexte, nature = "definit
       recalcul = lesProgressives.recalculee(moteur, depart.date);
     }
     const etat = new liquidation.Etat(rangee.liquideeAu(depart.date), journal, servies,
-      initiales, recalcul);
+      initiales, recalcul, [...liquidations]);
     liquidations.push(liquidation.liquider(demande, etat, contexte));
   }
   return liquidations;

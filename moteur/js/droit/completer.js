@@ -30,6 +30,7 @@ import * as etranger from "./etranger.js";
 import { plancherDeLaSubstitution, substitution } from "./invalidite.js";
 import * as liquider from "./liquider.js";
 import * as minimum from "./minimum.js";
+import * as minimumIeg from "./minimum_ieg.js";
 import * as ouvrir from "./ouvrir.js";
 
 /** La version du schéma de l'étape. */
@@ -40,6 +41,7 @@ export const FICHES = {
   minimum_contributif: "minimum_contributif",
   minimum_garanti: "minimum_garanti",
   minimum_pension_sncf: "minimum_pension_sncf",
+  minimum_pension_ieg: "minimum_pension_ieg",
   minimum_de_mayotte: "mayotte_pension_de_base",
   surcote_parentale: "surcote_parentale",
   majoration_enfants: "majoration_dix_pour_cent",
@@ -1325,7 +1327,7 @@ function ditLaLimite(complement, entier) {
 export class Complements {
   constructor({ personne, regimes, avantages, total, minimumApplique, fiabilite,
     plancher = 0.0, minimumEcrete = null, petitesPensions = [], chef = null,
-    exploitant = null, enfantsAuFil = null, auMinimum = new Map() }) {
+    exploitant = null, enfantsAuFil = null, auMinimum = new Map(), pensionIegNue = null }) {
     this.personne = personne;
     this.regimes = regimes;
     this.avantages = avantages;
@@ -1359,6 +1361,9 @@ export class Complements {
     // Le minimum auquel chaque régime a porté sa pension, `contributif` ou `garanti` :
     // la limite du cumul des minimums le relit aux départs suivants (R. 173-14).
     this.auMinimum = auMinimum;
+    // La pension des industries électriques et gazières sans son minimum, que le départ
+    // déclaré refait quand il vient après elle (`minimumIeg.sansLui`) ; `null` sans elle.
+    this.pensionIegNue = pensionIegNue;
   }
 
   /** Les compléments, tels que le schéma de l'étape les décrit. */
@@ -1439,13 +1444,14 @@ export function completer(...etape) {
  * que ce même total borne valent zéro ; ils se calculent après lui.
  * `planchers` : avec ceux que la pension rejoint après ce minimum, la pension
  * provisoire d'une retraite progressive et l'AVTS de l'ex-invalide.
- * `serviesAuPlafond` : ce que ce total compte des pensions déjà servies, et
- * `pensionsServies`, chacune d'elles, `{regime, montant, minimum}` (`limitesDuCumul`).
+ * `serviesAuPlafond` : ce que ce total compte des pensions déjà servies,
+ * `pensionsServies`, chacune d'elles, `{regime, montant, minimum}` (`limitesDuCumul`), et
+ * `anterieures`, les liquidations dont elles viennent (`minimumIeg.porter`).
  */
 function completerAvecLeMinimum(reduits, { mesure = false, planchers = true }, moteur,
   releve, ouverture, liquidees, contexte = null, servies = 0.0, initiales = [], recalcul = true,
   nationales = null, nature = "definitive", premiereRetraite = null, serviesAuPlafond = servies,
-  pensionsServies = []) {
+  pensionsServies = [], anterieures = []) {
   const carriere = releve.carriere;
   const { durees, droits } = releve;
   const anneeLiquidation = carriere.anneeLiquidation;
@@ -2508,6 +2514,25 @@ function completerAvecLeMinimum(reduits, { mesure = false, planchers = true }, m
     }
   }
 
+  // LE MINIMUM DE PENSION DES INDUSTRIES ÉLECTRIQUES ET GAZIÈRES, après la majoration
+  // pour enfants, qui en fait partie, et avant les minima agricoles : le plafond de
+  // L. 173-2 et les leurs comptent la pension qu'il porte. Les ressources qui l'ouvrent
+  // sont celles de l'année d'avant : une liquidation provisoire ou fictive n'en a pas.
+  let pensionIegNue = null;
+  const indiceIeg = avantagesNonContributifs && nature === "definitive"
+    ? pensions.findIndex((p) => p.regime === minimumIeg.REGIME && p.montant > 0.0) : -1;
+  if (indiceIeg >= 0) {
+    const { pension, nue, avantage } = minimumIeg.porter(
+      moteur, carriere, pensions[indiceIeg], avantages, anterieures);
+    pensionIegNue = nue;
+    pensions[indiceIeg] = pension;
+    if (avantage !== null) {
+      total += avantage.montant;
+      fiabiliteGlobale = Math.min(fiabiliteGlobale, pension.fiabilite);
+      avantages.push(avantage);
+    }
+  }
+
   // LES DEUX MINIMA DES EXPLOITANTS AGRICOLES, après la majoration pour
   // enfants, que leurs plafonds comptent : la pension majorée de référence
   // relève la pension de base, puis le complément différentiel ajoute des
@@ -2701,6 +2726,7 @@ function completerAvecLeMinimum(reduits, { mesure = false, planchers = true }, m
     exploitant,
     enfantsAuFil,
     auMinimum,
+    pensionIegNue,
   });
 }
 

@@ -1,0 +1,141 @@
+schema_version: 1
+id: revalorisation_regimes_speciaux
+intitule: >-
+  La revalorisation des pensions servies de cinq régimes spéciaux — industries
+  électriques et gazières, SNCF, RATP, Opéra de Paris, Comédie-Française : depuis le
+  1er janvier 2009, « du taux et à la date » des pensions des fonctionnaires de l'État,
+  donc des prix ; mais au 1er avril 2009, le coefficient qu'un arrêté fixe pour eux
+  seuls, 1,004, quand celui des autres pensions est 1,01.
+domaine: revalorisation
+regimes:
+- ieg
+- sncf
+- ratp
+- opera_de_paris
+- comedie_francaise
+etape: faire_vivre
+face: droit
+etat: approchee
+lit:
+- la pension servie, et la date de son entrée en jouissance
+- l'échéance de la pension
+ecrit:
+- la pension servie à l'échéance, revalorisée depuis son entrée en jouissance
+dates_qui_decident:
+- pension.echeance
+# Les versions forment un partage de l'échéance de la pension (§ 4.1). Le moteur ne lit
+# de la fiche que les coefficients qui s'écartent de la série générale
+# (legislation/revalorisation_pensions.csv) : toutes les autres revalorisations sont les
+# siennes.
+versions:
+- id: comme_les_salaires_avant_2009
+  statut: supposee
+  vise: pensions_servies
+  hypothese: >-
+    avant 2009, chaque règlement faisait suivre à la pension les salaires des agents en
+    activité, dont le dépôt n'a pas la série ; le modèle la mène par la série des
+    pensions du régime général
+  fiabilite: >-
+    basse : ni les règlements d'avant 2009 ni les hausses générales de salaire de ces
+    entreprises ne sont lus
+  textes:
+  - {id: LEGIARTI000020085612, article: "annexe 3 au statut national du personnel des industries électriques et gazières, article 20", en_vigueur: 2009-01-01, citation: "A compter du 1er janvier 2009, les pensions sont revalorisées du taux et à la date prévus pour les fonctionnaires de l'Etat en application de l'article L. 16 du code des pensions civiles et militaires de retraite, sous réserve des dispositions transitoires du III de l'article 45."}
+  bornes:
+    pension.echeance: [null, 2009-01-01]
+  contenu:
+    droit: >-
+      la pension suit les salaires des agents en activité, selon le règlement de chaque
+      régime
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 31 décembre 2026
+- id: taux_des_fonctionnaires_2009
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFARTI000020602574, article: "arrêté du 30 avril 2009, article 1er", publie_le: 2009-05-12, lu_le: 2026-12-31, citation: "Le coefficient de revalorisation applicable au 1er avril 2009, mentionné au III de l'article 45 de l'annexe 3 au statut national du personnel des industries électriques et gazières annexé au décret du 22 juin 1946 susvisé, à l'article 17 du décret du 5 avril 1968 susvisé, à l'article 15 du décret du 11 octobre 1968 susvisé, au III de l'article 51 du décret n° 2008-637 du 30 juin 2008 susvisé et au III de l'article 35 du décret n° 2008-639 du 30 juin 2008 susvisé, est égal à 1,004."}
+  - {id: LEGIARTI000020085612, article: "annexe 3 au statut national du personnel des industries électriques et gazières, articles 20 et 45, III", en_vigueur: 2009-01-01, lu_le: 2026-12-31, citation: "A compter du 1er janvier 2009, les pensions sont revalorisées du taux et à la date prévus pour les fonctionnaires de l'Etat en application de l'article L. 16 du code des pensions civiles et militaires de retraite, sous réserve des dispositions transitoires du III de l'article 45."}
+  - {id: LEGIARTI000052046924, article: "annexe 3 au statut national du personnel des industries électriques et gazières, article 20", en_vigueur: 2025-08-06, lu_le: 2026-12-31, citation: "A compter du 1er janvier 2009, les pensions sont revalorisées du taux et à la date prévus pour les fonctionnaires de l'Etat en application de l'article L. 16 du code des pensions civiles et militaires de retraite"}
+  - {id: LEGIARTI000020085578, article: "décret n° 2008-639 (SNCF), article 30", en_vigueur: 2009-01-01, lu_le: 2026-12-31, citation: "A compter du 1er janvier 2009, les pensions sont revalorisées du taux et à la date prévus pour les fonctionnaires de l'Etat en application de l'article L. 16 du code des pensions civiles et militaires de retraite, sous réserve des dispositions transitoires précisées au III de l'article 35."}
+  - {id: LEGIARTI000029165205, article: "décret n° 2008-639 (SNCF), article 30", en_vigueur: 2014-06-29, lu_le: 2026-12-31, citation: "Les pensions sont revalorisées du taux et à la date prévus pour les fonctionnaires de l'Etat en application de l'article L. 16 du code des pensions civiles et militaires de retraite, à l'exception des pensions de réforme"}
+  - {id: LEGIARTI000020085602, article: "décret n° 2008-637 (RATP), article 42", en_vigueur: 2009-01-01, lu_le: 2026-12-31, citation: "A compter du 1er janvier 2009, les pensions sont revalorisées du taux et à la date prévue à l'article L. 16 du code des pensions civiles et militaires de retraite, sous réserve des dispositions du III de l'article 51."}
+  - {id: LEGIARTI000050710673, article: "décret n° 2008-637 (RATP), article 42", en_vigueur: 2024-12-04, lu_le: 2026-12-31, citation: "Les pensions sont revalorisées du taux et à la date prévus pour les fonctionnaires de l'Etat en application de l'article L. 16 du code des pensions civiles et militaires de retraite, à l'exception des pensions de réforme et des pensions de retraite de réforme"}
+  - {id: LEGIARTI000020056980, article: "décret n° 68-382 (Opéra de Paris), article 17", en_vigueur: 2009-01-01, lu_le: 2026-12-31, citation: "Toutefois, le coefficient de revalorisation applicable au 1er avril 2009 est fixé par arrêté du ministre chargé de la sécurité sociale en application des dispositions du premier alinéa de l'article L. 161-23-1 du code de la sécurité sociale."}
+  - {id: LEGIARTI000029135166, article: "décret n° 68-382 (Opéra de Paris), article 17", en_vigueur: 2014-06-26, lu_le: 2026-12-31, citation: "A compter du 1er janvier 2009, les pensions concédées sont revalorisées du taux et à la date prévus pour les fonctionnaires de l'Etat en application de l'article L. 16 du code des pensions civiles et militaires de retraite."}
+  - {id: LEGIARTI000020056997, article: "décret n° 68-960 (Comédie-Française), article 15", en_vigueur: 2009-01-01, lu_le: 2026-12-31, citation: "Toutefois, le coefficient de revalorisation applicable au 1er avril 2009 est fixé par arrêté du ministre chargé de la sécurité sociale en application des dispositions du premier alinéa de l'article L. 161-23-1 du code de la sécurité sociale."}
+  - {id: LEGIARTI000029134318, article: "décret n° 68-960 (Comédie-Française), article 15", en_vigueur: 2014-06-26, lu_le: 2026-12-31, citation: "A compter du 1er janvier 2009, les pensions concédées seront revalorisées du taux et à la date prévus pour les fonctionnaires de l'Etat en application de l'article L. 16 du code des pensions civiles et militaires de retraite."}
+  nee_de: LEGIARTI000020085612
+  bornes:
+    pension.echeance: [2009-01-01, null]
+  contenu:
+    droit: >-
+      « du taux et à la date prévus pour les fonctionnaires de l'Etat en application de
+      l'article L. 16 du code des pensions civiles et militaires de retraite », la série
+      générale ; au 1er avril 2009, « 1,004 », que l'arrêté du 30 avril 2009 fixe pour
+      ces cinq régimes
+    lecture: >-
+      les cinq règlements réservent la revalorisation du 1er avril 2009 à un arrêté : le
+      régime n'avait suivi les salaires que jusqu'à la fin de 2008. Aucun autre régime
+      n'est nommé par l'arrêté, le seul de 2009 à l'index du Journal officiel : les autres
+      régimes spéciaux gardent 1,01. Le minimum de pension des industries électriques et
+      gazières le confirme : 800 euros au 1er juillet 2008, « revalorisé conformément aux
+      dispositions de l'article 20 », la caisse en publie 1 010,74 au 1er janvier 2026 ; la
+      série les donne au centime près avec 1,004, et 1 016,78 avec 1,01
+    parametres:
+      regimes: [ieg, sncf, ratp, opera_de_paris, comedie_francaise]
+      coefficients: {'2009-04-01': 1.004}
+  exemples: [cnieg_minimum_de_pension]
+approximations:
+- version: [comme_les_salaires_avant_2009]
+  ecart: >-
+    la pension servie avant 2009 suit la série du régime général, et non les salaires des
+    agents en activité, que le dépôt n'a pas
+  effet: non mesuré
+- version: [taux_des_fonctionnaires_2009]
+  ecart: >-
+    le minimum de pension de la SNCF suit la série générale au 1er avril 2009 : sa
+    révision de 2008, inconnue (fiche minimum_pension_sncf), compense l'écart à 0,3 % près
+    sur le montant que son décret écrit pour 2014
+  effet: 0,3 % du minimum de pension de la SNCF, de 2009 à 2013
+sources:
+  lu_le: 2026-12-31
+  prochaine_relecture: 2027-06-30
+  a_relire:
+  - >-
+    Les règlements d'avant 2009 — l'annexe 3 du statut des industries électriques et
+    gazières dans sa rédaction de 1946, les règlements de la SNCF et de la RATP, qui ne
+    sont pas à l'index — et les hausses générales de salaire que la pension suivait.
+  lectures:
+  - type: jorf
+    reference: >-
+      arrêté du 30 avril 2009 relatif au coefficient de revalorisation des pensions de
+      vieillesse servies par certains régimes spéciaux de sécurité sociale (JORF du 12 mai
+      2009, JORFTEXT000020602567), dans l'index JORF du dépôt ; aucun autre arrêté de 2009
+      n'y fixe de coefficient de revalorisation
+    date: 2026-12-31
+  - type: legifrance
+    reference: >-
+      l'article de la revalorisation des cinq règlements, dans l'index LEGI, de 2009 à
+      aujourd'hui : annexe 3 des IEG, articles 20 et 45 ; décrets n° 2008-639, articles 30
+      et 35, n° 2008-637, articles 42 et 51, n° 68-382, article 17, n° 68-960, article 15
+    date: 2026-12-31
+code:
+  javascript: >-
+    moteur/js/revalorisation.js : FICHE_REVALORISATION_REGIMES_SPECIAUX, generaleDuRegime,
+    PensionServie, PensionServie.coefficient
+  parametres: >-
+    contenu.parametres de chaque version : regimes, coefficients ;
+    legislation/revalorisation_pensions.csv : date_effet, coefficient
+  tests: [tests/test_revalorisation.py]
+  moteur: >-
+    FichesDatees lit les versions de cette fiche ; `generaleDuRegime` met le coefficient
+    de la fiche à la place de celui de la série générale, à sa date. Le paquet du site
+    porte ses versions.
+historique:
+- >-
+  2026-12-31 — la fiche naît (action 193) : le modèle donnait à ces cinq régimes, au
+  1er avril 2009, le coefficient du régime général, 1,01 au lieu de 1,004. Une pension
+  prise avant cette date en était 0,6 % trop haute, à vie : 1 200 € par mois au lieu de
+  1 193.
+effet: >-
+  0,6 % de moins, depuis avril 2009, aux pensions de ces cinq régimes prises avant cette
+  date : 7 € par mois sur 1 200.

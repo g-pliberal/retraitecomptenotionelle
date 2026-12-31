@@ -5,110 +5,288 @@ intitule: >-
   national, article 19, II) : les pensions de vieillesse et de réversion servies depuis
   le 1er juillet 2008 ne peuvent être inférieures à 800, 900 ou 1 000 euros bruts par
   mois pour quinze, trente ou trente-cinq ans de services, revalorisés comme les
-  pensions, sous réserve que les ressources de l'année précédente ne dépassent pas le
-  plafond de D. 353-1-1 ; et l'assiette d'une pension au taux plein ne peut descendre
-  sous le coefficient hiérarchique minimal (article 19, I et IV).
+  pensions ; et le complément de 4 % de la réversion (article 23). L'un et l'autre sous
+  réserve que les ressources de l'année civile précédente ne dépassent pas 2 080 fois le
+  SMIC horaire, 1,6 fois autant pour un couple.
 domaine: minima
 regimes:
 - ieg
 etape: completer_tous_regimes
 face: droit
-etat: manquante
+etat: approchee
 lit:
-- la durée de services de l'agent
-- les ressources de l'année civile qui précède le versement, et celles du conjoint
-- la pension de vieillesse ou de réversion servie
+- la « durée minimale de services » de l'agent (article 1er), congés, invalidité et
+  service national compris, le temps partiel entier ; arrêtée à son décès
+- la pension de vieillesse et sa majoration pour enfants, ou la réversion et sa part de
+  la majoration
+- les ressources de l'année civile qui précède le versement — salaires, pensions des
+  départs antérieurs, réversions, et celles du conjoint —, minimum non compris
+- le SMIC horaire, et la revalorisation des pensions du régime
+  (`revalorisation_regimes_speciaux`)
 ecrit:
-- le complément qui porte la pension au minimum
+- le complément qui porte la pension ou la réversion au minimum, revu chaque année
+- les 4 % de la pension de l'agent ajoutés à la réversion, revus de même
 dates_qui_decident:
-- liquidation.date_effet
+- pension.echeance
+# Les versions forment un partage de l'échéance de la pension (§ 4.1), et non de sa date
+# d'effet : « les pensions [...] servies à compter du 1er juillet 2008 », prises avant ou
+# après. L'étape « compléter » le sert au départ (moteur/js/droit/minimum_ieg.js, porter),
+# chaque échéance le revoit (revision), sur les ressources de l'année d'avant ; la réversion
+# de même, ses 4 % avec lui (moteur/js/droit/reversion.js, echeancesDesIeg).
 versions:
-- id: assiette_minimale_avant_2008
-  statut: supposee
-  hypothese: >-
-    le minimum mensuel ne vaut que pour les pensions servies à compter du 1er juillet
-    2008 (article 19, II) ; avant, la seule assiette minimale, au coefficient
-    hiérarchique 268,3 que l'article 19, I, donne « jusqu'au 31 décembre 2007 », dont
-    les rédactions d'avant 2008 ne sont pas dans l'index
-  fiabilite: moyenne
-  textes:
-  - id: LEGIARTI000019226006
-    article: >-
-      annexe 3 au statut national, article 19
-    en_vigueur: 2008-06-30
-    citation: >-
-      de huit cents euros bruts pour une durée de services de quinze ans minimum
-  bornes:
-    liquidation.date_effet: [null, 2008-07-01]
-  contenu:
-    droit: l'assiette minimale seule, sans minimum mensuel
-  exemples: aucun trouvé
-- id: minimum_2008
+- id: aucun_minimum_mensuel_avant_2008
   statut: lue
+  vise: pensions_servies
   textes:
-  - {id: LEGIARTI000019226006, article: "annexe 3 au statut national, article 19", en_vigueur: 2008-06-30, citation: "de huit cents euros bruts pour une durée de services de quinze ans minimum"}
-  - {id: LEGIARTI000052046924, article: "annexe 3 au statut national, article 19", en_vigueur: 2025-08-06, citation: "de huit cents euros bruts pour une durée de services de quinze ans minimum"}
-  nee_de: LEGIARTI000019226006
+  - {id: LEGIARTI000006632496, article: "annexe 3 au statut national, rédaction de 1946", en_vigueur: 1946-06-01, lu_le: 2026-12-31, citation: "ces pensions ne peuvent être inférieures à celles que donnerait, pour les mêmes intéressés, la législation sur la sécurité sociale"}
+  - {id: LEGIARTI000019226006, article: "annexe 3 au statut national, article 19, II", en_vigueur: 2008-06-30, lu_le: 2026-12-31, citation: "les pensions de vieillesse de droit direct et les pensions de réversion servies à compter du 1er juillet 2008 ne pourront être inférieures à un minimum mensuel"}
+  nee_de: LEGIARTI000006632496
   bornes:
-    liquidation.date_effet: [2008-07-01, null]
+    pension.echeance: [null, 2008-07-01]
   contenu:
     droit: >-
-      un minimum mensuel « de huit cents euros bruts pour une durée de services de
-      quinze ans minimum », neuf cents pour trente ans, mille pour trente-cinq ans,
-      « revalorisé conformément aux dispositions de l'article 20 » : 1 010,74, 1 137,10
-      et 1 263,44 euros au 1er janvier 2026 ; une assiette minimale, au coefficient
-      hiérarchique 271,5 depuis 2016, pour une pension au taux plein
-    conditions: >-
-      des ressources de l'année précédente, minimum non compris, qui ne dépassent pas
-      le plafond de D. 353-1-1 — 2 080 fois le SMIC horaire, 1,6 fois autant pour un
-      couple ; le minimum éteint toute prestation servie pour porter les ressources au
-      niveau de l'ASPA ; partagé entre conjoints comme la réversion
+      aucun minimum mensuel : les pensions « ne peuvent être inférieures à celles que
+      donnerait, pour les mêmes intéressés, la législation sur la sécurité sociale »,
+      garantie que le modèle ne porte pas (approximations)
+    parametres:
+      existe: false
   exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et le site de la CNIEG, le 31 décembre 2026
+- id: minimum_mensuel_2008
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: LEGIARTI000019226006, article: "annexe 3 au statut national, article 19, II", en_vigueur: 2008-06-30, lu_le: 2026-12-31, citation: "ne dépassent pas le salaire minimum interprofessionnel de croissance en vigueur au 1er juillet de ladite année pour une personne seule"}
+  - {id: LEGIARTI000020085612, article: "annexe 3 au statut national, article 19, II", en_vigueur: 2009-01-01, lu_le: 2026-12-31, citation: "ne dépassent pas le salaire minimum interprofessionnel de croissance en vigueur au 1er juillet de ladite année pour une personne seule"}
+  - {id: LEGIARTI000019226006, article: "annexe 3 au statut national, article 23", en_vigueur: 2008-06-30, lu_le: 2026-12-31, citation: "ne dépassent pas le montant visé à l'article D. 353-1-1 du code de la sécurité sociale, un complément de réversion de 4 % de la pension de l'ouvrant droit est attribué aux ayants droit titulaires de la réversion"}
+  nee_de: LEGIARTI000019226006
+  bornes:
+    pension.echeance: [2008-07-01, 2011-03-21]
+  contenu:
+    droit: >-
+      « un minimum mensuel de huit cents euros bruts pour une durée de services de
+      quinze ans minimum [...], de neuf cents euros bruts pour une durée de services de
+      trente ans minimum [...] et de mille euros bruts pour une durée de services de
+      trente-cinq ans minimum », « revalorisé conformément aux dispositions de
+      l'article 20 »
+    conditions: >-
+      des ressources « appréciées sur l'année civile précédente », minimum non compris,
+      d'au plus le SMIC « en vigueur au 1er juillet de ladite année », celle des
+      ressources, « ou 1,6 fois ce salaire » pour un couple marié, en concubinage ou
+      pacsé ; pour les 4 % de la réversion, le montant de D. 353-1-1, dès 2008
+    lecture: >-
+      « le salaire minimum interprofessionnel de croissance », sans autre précision, est
+      lu pour l'année entière à la durée légale : 1 820 fois le montant horaire
+    parametres:
+      existe: true
+      montants_mensuels: [[15, 800], [30, 900], [35, 1000]]
+      revalorises_depuis: "2009-01-01"
+      plafond_smic_heures: 1820
+      plafond_au_smic: juillet_des_ressources
+      plafond_du_couple: 1.6
+      complement_de_reversion:
+        taux: 0.04
+        plafond_smic_heures: 2080
+        plafond_au_smic: janvier_du_versement
+        plafond_du_couple: 1.6
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: le site de la CNIEG, le 31 décembre 2026
+- id: plafond_de_la_reversion_2011
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: LEGIARTI000023733902, article: "annexe 3 au statut national, article 19, II", en_vigueur: 2011-03-21, lu_le: 2026-12-31, citation: "ne dépassent pas le montant mentionné à l'article D. 353-1-1 du code de la sécurité sociale"}
+  - {id: LEGIARTI000052046924, article: "annexe 3 au statut national, articles 19, II et III, et 22", en_vigueur: 2025-08-06, lu_le: 2026-12-31, citation: "ne dépassent pas le montant mentionné à l'article D. 353-1-1 du code de la sécurité sociale, les pensions de vieillesse de droit direct et les pensions de réversion servies à compter du 1er juillet 2008 ne pourront être inférieures à un minimum mensuel de huit cents euros bruts pour une durée de services de quinze ans minimum telle que définie à l'article 1er de la présente annexe"}
+  - {id: LEGIARTI000052046924, article: "annexe 3 au statut national, article 23", en_vigueur: 2025-08-06, lu_le: 2026-12-31, citation: "Sous réserve que leurs ressources, appréciées sur l'année civile précédente, non compris la prestation susceptible d'être attribuée au titre du présent article ou du II de l'article 19, ne dépassent pas le montant visé à l'article D. 353-1-1 du code de la sécurité sociale"}
+  - {id: LEGIARTI000006736552, article: "code de la sécurité sociale, D. 353-1-1", en_vigueur: 2004-08-25, lu_le: 2026-12-31, citation: "2 080 fois le montant horaire du salaire minimum de croissance en vigueur au 1er janvier"}
+  - {id: LEGIARTI000036391874, article: "code de la sécurité sociale, L. 173-2", en_vigueur: 2018-01-01, lu_le: 2026-12-31, citation: "sous réserve que le montant mensuel total de ses pensions personnelles de retraite [...] portées le cas échéant au minimum de pension, n'excède pas un montant fixé par décret"}
+  - {id: LEGIARTI000023719554, article: "code de la sécurité sociale, R. 173-7", en_vigueur: 2011-03-17, lu_le: 2026-12-31, citation: "les pensions personnelles de retraite attribuées au titre d'un ou plusieurs régimes légaux ou rendus légalement obligatoires, de base et complémentaires, français et étrangers, ainsi que des régimes des organisations internationales, portées, le cas échéant, au minimum de pension"}
+  - {id: LEGIARTI000023719547, article: "code de la sécurité sociale, R. 173-8", en_vigueur: 2011-03-17, lu_le: 2026-12-31, citation: "Elle est révisée lorsque le montant des avantages personnels de retraite a varié par rapport au montant déterminé selon les modalités prévues à l'article R. 173-7"}
+  - {id: LEGIARTI000053365740, article: "code rural et de la pêche maritime, D. 732-114", en_vigueur: 2026-01-01, lu_le: 2026-12-31, citation: "Il est tenu compte, pour l'appréciation des ressources, de l'ensemble des pensions de retraite et des pensions de réversion servies à l'assuré par les régimes de base et par les régimes complémentaires légalement obligatoires d'assurance vieillesse imposables"}
+  - {id: LEGIARTI000053280353, article: "code rural et de la pêche maritime, L. 732-63, V", en_vigueur: 2026-01-01, lu_le: 2026-12-31, citation: "Lorsque le montant des pensions de droit propre servies à l'assuré par les régimes légaux ou rendus légalement obligatoires, de base et complémentaires"}
+  - {id: LEGIARTI000043670999, article: "code rural et de la pêche maritime, D. 732-166-5-2", en_vigueur: 2021-11-01, lu_le: 2026-12-31, citation: "Le complément différentiel est révisé lorsque le montant des pensions de retraite de droit propre a varié"}
+  - {id: LEGIARTI000047770487, article: "code de la sécurité sociale, R. 815-22", en_vigueur: 2023-07-01, lu_le: 2026-12-31, citation: "tous les avantages d'invalidité et de vieillesse dont bénéficie l'intéressé, des revenus professionnels et autres"}
+  - {id: LEGIARTI000006753696, article: "code de la sécurité sociale, R. 815-24", en_vigueur: 2007-01-13, lu_le: 2026-12-31, citation: "les revenus professionnels sont appréciés d'après les règles suivies pour le calcul des cotisations d'assurances sociales"}
+  - {id: LEGIARTI000029968931, article: "code de la sécurité sociale, R. 815-29", en_vigueur: 2015-01-01, lu_le: 2026-12-31, citation: "les revenus professionnels du demandeur ou bénéficiaire pris en compte font l'objet d'un abattement forfaitaire égal à 0,9 fois la valeur de la rémunération mensuelle minimale"}
+  nee_de: LEGIARTI000023733902
+  bornes:
+    pension.echeance: [2011-03-21, null]
+  contenu:
+    droit: >-
+      les mêmes montants, revalorisés de même : 1 010,74, 1 137,10 et 1 263,44 euros au
+      1er janvier 2026
+    conditions: >-
+      des ressources de l'année civile précédente, minimum non compris, d'au plus
+      2 080 fois le SMIC horaire du 1er janvier de l'année du versement, 1,6 fois autant
+      pour un ménage (D. 353-1-1) ; ces ressources sont « celles prises en compte pour
+      l'attribution de l'allocation de solidarité aux personnes âgées », « à l'exclusion
+      des donations » (article 19, III) ; partagé entre conjoints comme la réversion. Les
+      4 % comptent dans les ressources du minimum, et non dans les leurs (article 23)
+    lecture: >-
+      la pension comparée au minimum compte sa majoration pour enfants : la caisse le
+      dit de la réversion, « majoration pour enfants et prestation complémentaire
+      éventuellement comprises », et ne dit rien de la pension de l'agent, que le même
+      texte porte au même minimum. Les 4 % « de la pension de l'ouvrant droit » se
+      comptent sans cette majoration, que l'article 22 nomme et que l'article 23 ne nomme
+      pas. Le minimum est une « prestation », que ses ressources ouvrent à chaque
+      bénéficiaire : la réversion se calcule sur la pension de l'agent sans le sien. Le
+      SMIC est celui de l'année du versement (CNIEG : « en vigueur au 1er janvier de
+      l'année de versement »). Le plafond du minimum contributif compte les pensions
+      « portées le cas échéant au minimum de pension » (L. 173-2), ceux des garanties des
+      exploitants agricoles les pensions « servies à l'assuré » (code rural, D. 732-114 et
+      L. 732-63, V) : l'un et les autres comptent celle-ci avec ce minimum, du jour où il
+      s'ouvre
+    parametres:
+      existe: true
+      montants_mensuels: [[15, 800], [30, 900], [35, 1000]]
+      revalorises_depuis: "2009-01-01"
+      plafond_smic_heures: 2080
+      plafond_au_smic: janvier_du_versement
+      plafond_du_couple: 1.6
+      complement_de_reversion:
+        taux: 0.04
+        plafond_smic_heures: 2080
+        plafond_au_smic: janvier_du_versement
+        plafond_du_couple: 1.6
+      fiabilite: haute
+  exemples: [cnieg_minimum_de_pension, cnieg_minimum_de_pension_de_la_reversion]
+approximations:
+- version: [aucun_minimum_mensuel_avant_2008]
+  ecart: >-
+    la garantie de 1946 n'est pas portée : « ces pensions ne peuvent être inférieures à
+    celles que donnerait, pour les mêmes intéressés, la législation sur la sécurité
+    sociale »
+  effet: non mesuré
+- version: [minimum_mensuel_2008]
+  ecart: >-
+    « le salaire minimum interprofessionnel de croissance en vigueur au 1er juillet » est
+    lu pour 1 820 heures par an ; ce que la caisse en faisait avant mars 2011 n'est pas
+    publié
+  effet: >-
+    non mesuré ; le plafond de 2010, 16 052 euros par an, en vaudrait 18 346 à 2 080
+    heures, qu'une version de mars 2011 a retenues
+- ecart: >-
+    les ressources comptées sont les salaires bruts, les pensions, les réversions, et ce
+    que le conjoint ou le survivant déclare ; ni les revenus du patrimoine, que la saisie
+    ne demande pas, ni les allocations de chômage, d'invalidité ou de préretraite de
+    l'année d'avant, ni, pour l'agent, son concubin ou le partenaire d'un pacte
+  effet: >-
+    des ressources comptées trop basses ouvrent un minimum que la caisse refuserait : à
+    qui touchait plus de 25 000 euros d'allocations en 2025, celui de 2026
+- ecart: >-
+    l'allocation de solidarité aux personnes âgées abat les revenus d'activité de 0,9 fois
+    le SMIC mensuel par trimestre (R. 815-29) ; le modèle les compte entiers, l'article 19
+    ne renvoyant qu'aux ressources « prises en compte » et les appréciant, lui, sur l'année
+    civile : la caisse ne dit pas ce qu'elle en fait
+  effet: >-
+    la première année du départ seulement : qui a gagné de 25 000 à 31 500 euros en 2025
+    aurait le minimum dès 2026, et non en 2027
+- ecart: >-
+    le minimum se revoit une fois l'an, au 1er janvier, quand le bénéficiaire « est tenu de
+    signaler [...] toute modification de ses ressources » : ce que la caisse en fait en
+    cours d'année n'est pas publié
+  effet: au plus une année de minimum, quand les ressources changent
+- ecart: >-
+    la pension comparée au minimum est celle du modèle, sans l'assiette minimale de
+    l'article 19, I et IV, qui manque encore (fiche assiette_minimale_ieg)
+  effet: >-
+    une pension trop basse reçoit plus de minimum ; portée au minimum dans les deux cas,
+    elle est la même
+- ecart: >-
+    « révisée lorsque le montant des avantages personnels de retraite a varié »
+    (R. 173-8), la majoration du minimum contributif cède quand ce minimum-ci s'ouvre
+    après le départ, mais ne remonte pas quand il se perd ; elle ne se revoit pas quand
+    plusieurs départs se suivent
+  effet: non mesuré
+- ecart: >-
+    les ressources de l'année d'avant comptent chaque pension à son montant de départ,
+    revalorisé, sans ce que ses propres garanties (minimum contributif, pension majorée
+    de référence, complément différentiel) cèdent ou gagnent depuis
+  effet: >-
+    non mesuré ; ces garanties cèdent bien avant ce plafond-ci, et ne décident donc
+    qu'avec d'autres ressources, celles du conjoint ou un salaire
+- ecart: >-
+    quand la pension de la branche se prend avant le départ déclaré, ce qu'elle reçoit
+    d'ici là n'est pas montré : le départ déclaré la reprend à son minimum de ce jour-là
+  effet: aucun sur la pension du départ déclaré
 sources:
-  lu_le: 2026-10-05
-  prochaine_relecture: 2027-03-31
+  lu_le: 2026-12-31
+  prochaine_relecture: 2027-06-30
   a_relire:
   - >-
-    Le minimum se paie sur les ressources de l'ANNÉE QUI PRÉCÈDE son versement : au
-    départ, ce sont encore les salaires, et il ne joue souvent qu'à partir de la
-    deuxième année. Le modèle, qui calcule la pension du premier mois, ne peut le
-    porter qu'avec une convention sur ces ressources, à décider avant de l'écrire.
+    La majoration pour enfants de la pension de l'agent, que ce minimum compare ou non : la
+    caisse ne le dit que de la réversion.
   - >-
-    L'exemple de la page de la CNIEG est incohérent : il porte une retraite de 500
-    euros au minimum « de 1 001,73 euros », la valeur de 2025, sous le plafond de
-    ressources de 2026 (25 001,60 euros), quand la même page donne 1 010,74 euros au
-    1er janvier 2026. À ne pas rejouer tel quel.
+    La réversion de l'agent servi au minimum : la moitié de sa pension calculée, comme ici,
+    ou de sa pension portée au minimum. Le survivant sous le plafond reçoit le même minimum
+    dans les deux cas ; les ressources de l'autre l'en privent, et sa moitié seule change.
+  - >-
+    Les montants de 2027 que la caisse affiche déjà — 1 028,93, 1 157,57 et 1 286,18 euros
+    — disent une hausse des pensions de 1,8 % au 1er janvier 2027 (fiche
+    revalorisation_des_pensions).
   lectures:
   - type: legifrance
     reference: >-
-      annexe 3 au statut national des IEG, article 19, I à IV, dans l'index LEGI
-      (LEGIARTI000052046924)
-    date: 2025-08-06
+      annexe 3 au statut national des IEG, articles 19, 20, 22 et 23, dans l'index LEGI, de
+      la rédaction du 30 juin 2008 (LEGIARTI000019226006) à celle du 6 août 2025
+      (LEGIARTI000052046924) ; seul le plafond de l'article 19 a changé, le 21 mars 2011
+      (LEGIARTI000023733902)
+    date: 2026-12-31
+  - type: legifrance
+    reference: >-
+      code de la sécurité sociale, D. 353-1-1 (LEGIARTI000006736552), et les ressources de
+      l'allocation de solidarité aux personnes âgées : R. 815-22 (LEGIARTI000047770487),
+      R. 815-24 (LEGIARTI000006753696), R. 815-29 (LEGIARTI000029968931) ; les plafonds qui
+      comptent ce minimum : L. 173-2 (LEGIARTI000036391874), R. 173-7
+      (LEGIARTI000023719554), R. 173-8 (LEGIARTI000023719547), et au code rural L. 732-63
+      (LEGIARTI000053280353), D. 732-114 (LEGIARTI000053365740) et D. 732-166-5-2
+      (LEGIARTI000043670999)
+    date: 2026-12-31
   - type: autre
     reference: >-
-      CNIEG, page « Minimum de retraite », lue le 5 octobre 2026 : quinze ans de
-      services, des ressources sous « 2.080 fois le montant horaire du Smic », 1,6 fois
-      pour un couple ; « 1 010,74 euros bruts » pour quinze ans, « 1 137,10 » pour
-      trente, « 1 263,44 » pour trente-cinq (valeur au 1er janvier 2026)
-    date: 2026-10-05
+      CNIEG, page « Minimum de retraite » : quinze ans de services, des ressources sous
+      « 2.080 fois le montant horaire du Smic en vigueur au 1er janvier de l'année de
+      versement », 1,6 fois pour un couple ; les montants du 1er janvier 2027 ; l'exemple
+      d'une pension de 500 euros portée à 1 001,73, la valeur de 2025, sous le plafond de
+      2026
+    date: 2026-12-31
     url: https://www.cnieg.fr/accueil/reglementation/particulier/droit-retraite/calcul/minimum-retraite.html
-effet: >-
-  Les petites pensions des IEG — une courte carrière dans la branche, une réversion —
-  sous le plafond de ressources : le modèle ne les relève pas.
+  - type: autre
+    reference: >-
+      CNIEG, page « Prestation complémentaire de réversion et minimum de pension » : les
+      ressources retenues, « les revenus professionnels (salaires, revenus des professions
+      libérales, revenus de remplacement, etc.) » et ceux « de placement et de patrimoine
+      assujettis à la CSG » ; les montants et les plafonds du 1er janvier 2026 ; la
+      réversion comparée « majoration pour enfants et prestation complémentaire
+      éventuellement comprises » ; l'exemple d'une réversion de 540 euros portée à 1 010,74
+    date: 2026-12-31
+    url: https://www.cnieg.fr/accueil/reglementation/particulier/deces-reversions/prestation-complementaire.html
+  - type: autre
+    reference: >-
+      CNIEG, annuaire statistique 2025, page 20 : au 1er janvier 2026, le minimum de pension
+      porte 97 pensions de vieillesse sur 136 001 et 1 012 réversions sur 38 310 ; le
+      complément de 4 %, 6 169 réversions
+    date: 2026-12-31
+    url: https://www.cnieg.fr/files/live/sites/portail/files/documents/Institutionnel/I-rapport-annuaire-statistique-2025.pdf
 code:
-  moteur: >-
-    la règle manque : la pension de vieillesse des IEG est liquidée et complétée, et sa
-    réversion servie, sans le minimum de l'article 19, II, ni l'assiette minimale de
-    l'article 19, I ; elle entrera dans ces fonctions une fois décidé ce que valent, au
-    départ, les ressources de l'année qui précède le versement (sources.a_relire)
   javascript: >-
-    moteur/js/droit/liquider.js : liquiderChaqueRegime ; moteur/js/droit/completer.js :
-    completer ; moteur/js/droit/reversion.js : reversion
+    moteur/js/droit/minimum_ieg.js : anneesDuMinimum, minimumAnnuel, plafondDesRessources,
+    porter, sansLui, auDepartDeclare, revision, servi ; moteur/js/droit/completer.js :
+    completer ; moteur/js/droit/departs.js : liquiderLesDeparts ;
+    moteur/js/revalorisation.js : faireVivre ; moteur/js/droit/reversion.js :
+    echeancesDesIeg, reversionRevue
   parametres: >-
-    aucun : ni les montants du minimum, ni ses durées de services, ni le plafond de
-    ressources ne sont encore des données du dépôt
-  tests: [tests/test_simulateur.py, tests/test_reversion.py, tests/js/moteur.test.js,
-    tests/temoins/simulations.json]
+    contenu.parametres de chaque version : existe, montants_mensuels, revalorises_depuis,
+    plafond_smic_heures, plafond_au_smic, plafond_du_couple, complement_de_reversion,
+    fiabilite
+  tests: [tests/test_minimum_pension_ieg.py, tests/test_reversion.py, tests/js/cycle-de-vie.test.js]
+  moteur: >-
+    FichesDatees lit les versions de cette fiche à la date de l'échéance. Le complément se
+    sert à l'étape « compléter », après les majorations pour enfants, puisqu'il les compte,
+    et avant l'écrêtement du minimum contributif et les garanties agricoles, qui le comptent ;
+    à chaque échéance, il se revoit par `revision` ; à la réversion, par `revisions`. Le
+    paquet du site porte ses versions.
 historique:
 - >-
   2026-10-05 — la fiche naît (action 89), de la page de la CNIEG et de l'article 19
@@ -116,3 +294,14 @@ historique:
 - >-
   2026-10-19 — action 130 : la fiche dit les fonctions où la règle manque, dans les deux
   moteurs ; elle reste manquante.
+- >-
+  2026-12-31 — action 193 : la règle entre au modèle, sur les ressources de l'année d'avant
+  chaque versement, et le complément de 4 % de la réversion avec elle. L'assiette minimale
+  du même article a désormais sa fiche, assiette_minimale_ieg. L'assuré de l'exemple
+  de la caisse, dix-sept ans de services et 508 euros de pension en février 2015, en reçoit
+  856, et 1 011 en 2026. L'exemple de la caisse, qui porte cette pension à la valeur de
+  2025 sous le plafond de 2026, est rejoué pour un départ de 2025.
+effet: >-
+  Les petites pensions de la branche, sous le plafond de ressources : une courte carrière,
+  une réversion. Au 1er janvier 2026, 97 pensions de vieillesse, 1 012 réversions portées au
+  minimum, et 6 169 qui ont les 4 %.

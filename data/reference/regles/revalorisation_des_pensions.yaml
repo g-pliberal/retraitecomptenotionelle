@@ -72,6 +72,8 @@ sources:
     n° 358), faute d'en avoir adopté la deuxième partie (LO 111-7-1) : l'article 35
     n'y a pas été discuté, et le Sénat examinera le texte déposé. Une revalorisation
     par seuils entrerait dans `revalorisation_pensions.csv` comme les tranches de 2020.
+    La CNIEG affiche déjà, au 31 décembre 2026, son minimum de pension du 1er janvier
+    2027 : 1 028,93 € après 1 010,74, soit 1,8 % (fiche `minimum_pension_ieg`).
   lectures:
   - type: autre
     reference: >-
@@ -161,7 +163,9 @@ code:
     (`PensionServie._perequation`), les décrets de 2004 à 2008, puis L. 161-23-1
     (`PensionServie._fonction_publique`) ; L. 161-23-1 pour les autres, majorations
     forfaitaires de 1972 à 1982 comprises, que le texte les y rattache
-    (`REGIMES_REGLE_GENERALE`) ou non. Les revalorisations que le montant du départ contient
+    (`REGIMES_REGLE_GENERALE`) ou non, et au 1er avril 2009, le coefficient que la fiche
+    `revalorisation_regimes_speciaux` garde pour cinq d'entre eux (`generaleDuRegime`).
+    Les revalorisations que le montant du départ contient
     déjà ne s'y ajoutent plus (`departDesRevalorisations`) : des salaires portés au compte,
     celles que la colonne en vigueur leur a données ; d'une valeur que la caisse date du
     mois, celle du jour. Au régime spécial, tout autre montant reçoit ensuite celle du jour

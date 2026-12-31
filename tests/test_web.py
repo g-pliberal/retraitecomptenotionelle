@@ -1175,31 +1175,32 @@ def test_le_chemin_de_la_pension_dit_ce_que_le_minimum_contributif_cede():
         _nombres(total[3])[0], abs=0.03)
 
 
-@pytest.mark.parametrize("nom, naissance, debut, salaire, depart, naissances, regime, refait, hors", [
-    ("complément différentiel", "1961-01-15", "42", "0,2", "62", "1995-03,1998-07,2016-06",
+@pytest.mark.parametrize("nom, naissance, debuts, salaires, depart, naissances, regime, refait, hors", [
+    ("complément différentiel", "1961-01-15", ("20", "34"), ("0,5", "0,2"), "62", "1995-03,1998-07,2016-06",
      "Retraite complémentaire obligatoire des non-salariés agricoles",
      "complément différentiel, refait depuis sur l'ensemble de vos pensions",
      "la révision du complément différentiel"),
     # Depuis le 1er décembre 2026, elle cède moins : son plafond suit le SMIC (code rural,
     # D. 732-113, II). Celui du complément suit les prix (D. 732-166-5-2), et le complément,
     # qui se calcule après elle, cède à son tour.
-    ("pension majorée de référence", "1960-01-15", "38", "0,18", "64", "1995-03,1998-07,2015-04",
+    ("pension majorée de référence", "1957-01-15", ("27", "41"), ("0,52", "0,18"), "67", "1995-03,1998-07,2015-04",
      "Régime des non-salariés agricoles",
      "pension majorée de référence, refaite depuis sur l'ensemble de vos pensions",
      "la pension majorée de référence refaite depuis ni la révision du complément différentiel"),
 ])
 def test_le_chemin_de_la_pension_dit_ce_que_la_garantie_agricole_cede(
-        nom, naissance, debut, salaire, depart, naissances, regime, refait, hors):
-    """Gazier, puis exploitant agricole : la majoration de sa pension du gaz commence aux
-    neuf ans de son troisième enfant, et ce que le régime agricole lui garantit se refait
+        nom, naissance, debuts, salaires, depart, naissances, regime, refait, hors):
+    """Gazier quatorze ans, un de moins que n'en demande le minimum de pension de la branche,
+    puis exploitant agricole : la majoration de sa pension du gaz commence aux neuf ans de
+    son troisième enfant, et ce que le régime agricole lui garantit se refait
     (code rural, D. 732-114 pour la pension majorée de référence, D. 732-166-5-2 pour le
     complément différentiel). La ligne nomme ce qui cède, et non le minimum contributif, de
     sorte qu'elle tombe juste ; la phrase sur les prix n'y compte rien de ce qui a cédé."""
     texte, cellules = _chemin_de_la_pension(
         {"sexe": "H", "unite_revenu": "moyen", "montants": "brut", "naissance": naissance,
-         "statut": "agent_ieg", "debut": "20", "salaire": "0,4", "liquidation": depart,
-         "metier2_debut": debut, "metier2_statut": "exploitant_agricole",
-         "metier2_salaire": salaire, "enfants": "3", "naissances": naissances})
+         "statut": "agent_ieg", "debut": debuts[0], "salaire": salaires[0], "liquidation": depart,
+         "metier2_debut": debuts[1], "metier2_statut": "exploitant_agricole",
+         "metier2_salaire": salaires[1], "enfants": "3", "naissances": naissances})
     assert "minimum contributif" not in texte, nom
     ligne = next(c for c in cellules if c[0].startswith(regime))
     cede = re.search(rf"moins ([\d,]+)\s€ de {re.escape(refait)}\)", ligne[4])
@@ -1263,6 +1264,89 @@ def test_le_chemin_de_la_pension_se_tait_quand_la_revision_retire_les_points_ouv
     assert _nombres(ligne[3])[0] == pytest.approx(
         _nombres(ligne[1])[0] * float(ligne[2].removeprefix("×").replace(",", ".")), abs=0.02)
     assert ligne[4] == "valeur de service du point, année après année"
+
+
+#: L'agent des industries électriques et gazières de l'exemple de la caisse (« Un assuré, comptant 17 ans
+#: de durée de services ») : 500 € par mois environ en février 2015, sans autre ressource.
+_DIX_SEPT_ANS_AUX_IEG = {
+    "sexe": "H", "unite_revenu": "moyen", "montants": "brut", "naissance": "1953-01-15",
+    "statut": "agent_ieg", "debut": "25", "salaire": "0,5", "liquidation": "62",
+    "metier2_debut": "42", "metier2_statut": "sans_activite"}
+
+
+@pytest.mark.parametrize("champs, sens, servie", [
+    # Ses salaires de 2023 passent le plafond de 2024 ; ceux de janvier 2024, non celui de 2025.
+    ({"naissance": "1962-01-15", "statut": "salarie_prive_non_cadre", "debut": "30", "salaire": "0,2",
+      "metier2_debut": "45", "metier2_statut": "agent_ieg", "metier2_salaire": "0,6"},
+     "plus", 1010.74),
+    # « servies à compter du 1er juillet 2008 » : la pension de 2005 l'a depuis.
+    ({"naissance": "1943-01-15"}, "plus", 1010.74),
+    # Ses salaires de 2025 le suspendent en 2026.
+    ({"emploi_retraite": "2024-02", "emploi_retraite_fin": "2026-02",
+      "emploi_retraite_statut": "salarie_prive_non_cadre", "emploi_retraite_salaire": "1"},
+     "moins", None),
+], ids=["ouvert l'année d'après", "ouvert en 2008", "suspendu par un emploi"])
+def test_le_chemin_de_la_pension_dit_le_minimum_des_ieg_que_l_annee_revise(champs, sens, servie):
+    """Le minimum de pension des industries électriques et gazières se paie tant que « les ressources des
+    bénéficiaires, appréciées sur l'année civile précédente » ne passent pas un plafond (annexe 3 au statut
+    national, article 19, II) : la ligne dit ce qu'il ajoute ou retire à la pension du départ, menée par
+    son coefficient, et tombe juste ; la phrase sur les prix ne le compte pas. 1 010,74 € en 2026
+    (CNIEG)."""
+    texte, cellules = _chemin_de_la_pension({**_DIX_SEPT_ANS_AUX_IEG, **champs})
+    ligne = next(c for c in cellules if "industries électriques et gazières" in c[0])
+    revu = re.search(rf"\({sens} ([\d,]+)\s€ de minimum de pension, revu chaque année sur vos "
+                     r"ressources de l'année précédente\)", ligne[4])
+    assert revu is not None, ligne
+    ecart = float(revu.group(1).replace(",", ".")) * (1 if sens == "plus" else -1)
+    [au_depart], [en_2026] = _nombres(ligne[1]), _nombres(ligne[3])
+    menee = au_depart * float(ligne[2].removeprefix("×").replace(",", "."))
+    assert en_2026 == pytest.approx(menee + ecart, abs=0.1)
+    if servie is not None:
+        assert en_2026 == pytest.approx(servie, abs=0.015)
+    assert "minimum contributif" not in texte
+    total = next(c for c in cellules if c[0] == "Pension du système actuel")
+    assert total[2] == "—"
+    comparee = re.search(r"sans la révision du minimum de pension, est de ([\d\s]+,\d+)\s€", texte)
+    assert comparee is not None, texte
+    aspa = sum(_nombres(c[3])[0] for c in cellules if c[0].startswith("+ Minimum vieillesse"))
+    assert float(re.sub(r"\s", "", comparee.group(1)).replace(",", ".")) == pytest.approx(
+        _nombres(total[3])[0] - aspa - ecart, abs=0.03)
+
+
+@pytest.mark.parametrize("statut, naissance, regime, regle", [
+    ("agent_ieg", "1953-01-15", "industries électriques et gazières",
+     "taux des fonctionnaires depuis 2009, sauf 0,4\u202f% au 1er avril 2009 ; avant, la règle du régime "
+     "général tient lieu de la péréquation"),
+    ("agent_ieg", "1954-01-15", "industries électriques et gazières",
+     "taux des fonctionnaires depuis 2009, sauf 0,4\u202f% au 1er avril 2009"),
+    # Partie au 1er mai 2009, sa pension n'a pas reçu cette revalorisation.
+    ("agent_ieg", "1954-04-15", "industries électriques et gazières",
+     "taux des fonctionnaires depuis 2009"),
+    # L'arrêté ne nomme pas les clercs de notaire.
+    ("clerc_de_notaire", "1953-01-15", "clercs", "taux des fonctionnaires depuis 2009 ; avant, la "
+     "règle du régime général tient lieu de la péréquation"),
+], ids=["parti en 2008", "parti en février 2009", "parti en mai 2009", "clerc parti en 2008"])
+def test_le_chemin_de_la_pension_dit_la_hausse_d_avril_2009_des_regimes_speciaux(
+        statut, naissance, regime, regle):
+    """« Le coefficient de revalorisation applicable au 1er avril 2009 […] est égal à 1,004 » pour les
+    industries électriques et gazières, la SNCF, la RATP, l'Opéra de Paris et la Comédie-Française (arrêté
+    du 30 avril 2009, article 1er), quand les fonctionnaires reçoivent 1 % : la règle suivie le dit aux
+    pensions qui l'ont reçu."""
+    _, cellules = _chemin_de_la_pension(
+        {"sexe": "H", "unite_revenu": "moyen", "montants": "brut", "naissance": naissance,
+         "statut": statut, "debut": "20", "salaire": "1", "liquidation": "55"})
+    ligne = next(c for c in cellules if regime in c[0])
+    assert ligne[4] == regle
+
+
+def test_le_chemin_de_la_pension_ne_dit_rien_du_minimum_des_ieg_que_rien_ne_revise():
+    """Servi depuis le départ, il suit la pension : 855,81 € en février 2015, 1 010,74 € en 2026. La ligne
+    n'a rien à ajouter à son coefficient ; elle disait « moins 0,00 € de minimum contributif »."""
+    texte, cellules = _chemin_de_la_pension(_DIX_SEPT_ANS_AUX_IEG)
+    ligne = next(c for c in cellules if "industries électriques et gazières" in c[0])
+    assert (_nombres(ligne[1]), ligne[4]) == ([855.81], "taux des fonctionnaires depuis 2009")
+    assert _nombres(ligne[3])[0] == pytest.approx(1010.74, abs=0.015)
+    assert "minimum contributif" not in texte and "minimum de pension" not in texte
 
 
 @pytest.mark.parametrize("champs", [
@@ -1656,6 +1740,42 @@ def test_la_carte_dit_revisable_la_reversion_que_rien_ne_revise(ajout, jusqu_a):
     assert len(complementaires) == 2
     for complementaire in complementaires:
         assert "révisable" not in complementaire[3], complementaire[3]
+
+
+def _reversion_des_ieg(**ajout) -> list[str]:
+    """La ligne des industries électriques et gazières dans la carte de la réversion de l'agent de
+    l'exemple de la caisse, s'il mourait cette année."""
+    carte = _bloc(rendre("/simuler", {**_DIX_SEPT_ANS_AUX_IEG, "conjoint": "1955-06", **ajout})[1],
+                  'id="resultats-reversion"', "Les systèmes 2 et 3")
+    return [html.unescape(re.sub(r"\s+", " ", cellule)) for cellule in next(
+        c for c in _cellules(carte) if "industries électriques et gazières" in c[0])]
+
+
+@pytest.mark.parametrize("ajout, servie", [
+    # Sans ressource : la prestation complémentaire, puis le minimum, 1 010,74 € en 2026 (CNIEG).
+    ({}, "1 011 € (portée au minimum de la réversion) (dont 24 € de prestation complémentaire, 4 % de "
+         "votre pension ; revue chaque année sur ses ressources de l'année précédente)"),
+    # Sous le plafond de 2026, 25 001,60 €, puis au-dessus de celui de 2027, 2 080 fois 12,51 € : ses
+    # ressources de 2026 comptent en plus onze mois de réversion, sans les 4 % ni le minimum.
+    ({"ressources_conjoint": "22500"},
+     "1 011 € (portée au minimum de la réversion) (ressources de l'année précédente : 22 500 € par an ; "
+     "dont 24 € de prestation complémentaire, 4 % de votre pension ; 710 € de moins à partir de "
+     "janvier 2027, révisée sur 25 803 € de ressources par an ; revue chaque année)"),
+    # Au-dessus dès la première année : ni l'une ni l'autre.
+    ({"ressources_conjoint": "30000"},
+     "300 € (ressources de l'année précédente : 30 000 € par an, au-dessus du plafond de la prestation "
+     "complémentaire de 4 % et du minimum ; revue chaque année)"),
+], ids=["sans ressource", "sous le plafond la première année", "au-dessus du plafond"])
+def test_la_carte_dit_le_minimum_et_les_quatre_pour_cent_des_ieg(ajout, servie):
+    """La branche des industries électriques et gazières ajoute à la moitié de la pension 4 % de celle-ci
+    (annexe 3 au statut national, article 23), et porte la réversion au minimum des années de services de
+    l'agent (article 19, II), l'un et l'autre sous « les ressources des bénéficiaires, appréciées sur l'année
+    civile précédente » : la carte dit chacun, les ressources retenues et ce qu'elles changent l'année
+    suivante. Révisable sans date de fin, elle ne l'est pas « jusqu'à sa retraite », comme au régime général.
+    Votre pension s'y lit sans son propre minimum, que la réversion ne compte pas."""
+    cellules = _reversion_des_ieg(**ajout)
+    assert cellules[1] == "601 € (sans votre minimum de pension, que la réversion ne compte pas)"
+    assert cellules[3] == servie
 
 
 _MORT_EN_1985 = {"debut": "1945-03", "conjoint": "1912", "deces": "1985-06"}

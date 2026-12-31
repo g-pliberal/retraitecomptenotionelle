@@ -33,6 +33,7 @@ import { pensionsALEcretement, pensionsEtrangeresServies } from "./droit/etrange
 import { conditionDeResidence, foyerEtNet } from "./droit/foyer.js";
 import { ageDeLAspa } from "./droit/invalidite.js";
 import { minimumRevise } from "./droit/minimum.js";
+import * as minimumIeg from "./droit/minimum_ieg.js";
 import { complementGarantie } from "./garantie.js";
 import { PENSION_MILITAIRE } from "./pension-militaire.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "./serie.js";
@@ -233,6 +234,39 @@ export function derniereValeurPubliee(actuel, code) {
     courant = successeur;
   }
   return null;
+}
+
+/**
+ * La fiche des régimes spéciaux qu'un arrêté à eux a revalorisés au 1er avril
+ * 2009 (industries électriques et gazières, SNCF, RATP, Opéra de Paris,
+ * Comédie-Française).
+ */
+export const FICHE_REVALORISATION_REGIMES_SPECIAUX = "revalorisation_regimes_speciaux";
+
+/**
+ * Les coefficients que la fiche écrit pour le seul régime `regime`, par date
+ * d'effet : « 1,004 » et non 1,01 au 1er avril 2009 (arrêté du 30 avril 2009).
+ */
+export function coefficientsPropres(moteur, regime) {
+  const fiche = moteur.fichesDatees.fiches()[FICHE_REVALORISATION_REGIMES_SPECIAUX];
+  return new Map((fiche?.versions ?? [])
+    .filter(({ parametres }) => (parametres.regimes ?? []).includes(regime))
+    .flatMap(({ parametres }) => Object.entries(parametres.coefficients)));
+}
+
+/**
+ * Le coefficient des pensions du régime `regime` entre deux dates, et sa
+ * fiabilité : la série générale (`RevalorisationsPensions.generale`), où ceux
+ * que la fiche écrit pour ce régime remplacent ceux du même jour.
+ */
+export function generaleDuRegime(moteur, regime, depuis, jusqua, inclureDepuis, mensuel2019) {
+  const series = moteur.revalorisationsPensions;
+  const propres = coefficientsPropres(moteur, regime);
+  return produit(RevalorisationsPensions.retenues(
+    series.generalesJusqua(jusqua), depuis, jusqua, inclureDepuis, mensuel2019,
+  ).map((ligne) => (propres.has(ligne.date_effet)
+    ? { coefficient: Number(propres.get(ligne.date_effet)), fiabilite: Fiabilite.HAUTE }
+    : ligne)));
 }
 
 /** La règle de chaque régime, appliquée d'une date à une autre. */
@@ -440,8 +474,8 @@ export class PensionServie {
     const [depuis, compris] = liquider.departDesRevalorisations(
       this.actuel, pension, moisDuJour(depart));
     if (regime.famille === "special") {
-      const [coefficient, fiabiliteSerie] = this.revalorisations.generale(
-        depuis, jusqua, compris, mensuel2019,
+      const [coefficient, fiabiliteSerie] = generaleDuRegime(
+        this.actuel, code, depuis, jusqua, compris, mensuel2019,
       );
       const fiabilite = depart < DEBUT_REGLE_GENERALE_PUBLIC ? Fiabilite.ESTIMEE : fiabiliteSerie;
       return [coefficient, REGLE_REGIME_SPECIAL, fiabilite];
@@ -953,6 +987,11 @@ export function faireVivre(simulateur, carriere, resultat, annee = null,
       coefficient * (1.0 - (nonMajore - auMaximum) / sansConjoint)];
   };
 
+  // Ce que le minimum de pension des industries électriques et gazières, revu chaque
+  // année, retire ou ajoute un jour à cette pension menée jusque-là ; rien aux autres.
+  const minimumDesIeg = (menee, jour) => minimumIeg.revision(simulateur.scenarioActuel,
+    carriere, minimumIeg.duResultat(carriere, resultat), menee, jour);
+
   // Une pension qui prend effet en janvier 2020 n'était pas servie en
   // décembre : le montant du mois précédent était nul.
   let mensuel2019 = null;
@@ -971,7 +1010,9 @@ export function faireVivre(simulateur, carriere, resultat, annee = null,
         + (debut <= MOIS_DES_TRANCHES ? liquideeANouveauALEcheance(servie, p, a, debut, montant,
           jusqu2019[rang], MOIS_DES_TRANCHES, null)
           + bonificationAuPlafondALEcheance(simulateur, servie, p, a, debut, jusqu2019[rang],
-            MOIS_DES_TRANCHES, null) : 0.0);
+            MOIS_DES_TRANCHES, null)
+          - minimumDesIeg({ regime: p.regime, coefficient: jusqu2019[rang],
+            aujourd_hui: montant * jusqu2019[rang] }, MOIS_DES_TRANCHES) : 0.0);
     });
     const servis2019 = planchers2019.map(([, , servi]) => servi);
     mensuel2019 = (somme + (majoration * coefficientDeLaMajoration(servis2019, MOIS_DES_TRANCHES)
@@ -1036,12 +1077,21 @@ export function faireVivre(simulateur, carriere, resultat, annee = null,
   }
   const coefficientMajoration = coefficientDeLaMajoration(coefficients, fin);
   const majorationCommencee = commencee(coefficients, fin);
+  let gagne = 0.0;
+  for (const regime of regimes) {
+    const perdue = minimumDesIeg(regime, fin);
+    if (perdue !== 0.0) {
+      regime.revision = perdue;
+      regime.aujourd_hui = servieALEcheance(regime);
+      gagne -= perdue;
+    }
+  }
   reviserLeMinimum(simulateur.scenarioActuel, carriere, resultat, regimes, an,
-    majorationCommencee);
+    majorationCommencee + gagne);
   const majorations = majorerLesPetitesPensions(simulateur.scenarioActuel, resultat,
-    datees, regimes, servie, aLEffet, mensuel2019, fin);
+    datees, regimes, servie, aLEffet, mensuel2019, fin, minimumDesIeg);
   const relevement = releverLesExploitants(simulateur.scenarioActuel, carriere, resultat,
-    datees, regimes, servie, aLEffet, mensuel2019, fin);
+    datees, regimes, servie, aLEffet, mensuel2019, fin, minimumDesIeg);
   const enfants = majoration * coefficientMajoration + majorationCommencee;
   const complement = complementALEcheance(simulateur.scenarioActuel, carriere, resultat, datees,
     servie, mensuel2019, fin, relevement);
@@ -1142,19 +1192,19 @@ function etrangeresDepuisLeDepart(moteur, carriere, annee) {
 /**
  * La révision du minimum contributif quand les autres pensions de l'assuré varient
  * après le départ (R. 173-8) : une pension étrangère commence au plus tard en décembre
- * de `annee`, ou la majoration pour enfants, de `commencees`. Modifie `regimes` en place.
+ * de `annee`, ou la majoration pour enfants, ou le minimum de pension des industries
+ * électriques et gazières, de `commencees`. Modifie `regimes` en place.
  * Voir `reviser_le_minimum` du Python.
  */
 export function reviserLeMinimum(moteur, carriere, resultat, regimes, annee, commencees = 0.0) {
   const retraits = retraitsDuMinimum(resultat.minimum_ecrete,
     new Map(regimes.map((r) => [r.regime, r.coefficient])),
     etrangeresDepuisLeDepart(moteur, carriere, annee) + commencees);
-  if (retraits.size === 0) {
-    return;
-  }
   for (const r of regimes) {
-    r.revision = retraits.get(r.regime) ?? 0.0;
-    r.aujourd_hui = servieALEcheance(r);
+    if (retraits.has(r.regime)) {
+      r.revision = retraits.get(r.regime);
+      r.aujourd_hui = servieALEcheance(r);
+    }
   }
 }
 
@@ -1187,11 +1237,12 @@ export function auCentime(montant) {
  * ensuite par L. 161-23-1.
  * Le versement forfaitaire unique n'en a pas (circulaire).
  * Modifie `regimes` en place, la majoration de chacun en euros de l'échéance,
- * et rend le calcul de la caisse, régime par régime. Voir
- * `majorer_les_petites_pensions` du Python.
+ * et rend le calcul de la caisse, régime par régime. `minimumDesIeg` : ce que la
+ * révision du minimum des industries électriques et gazières retire un jour à une
+ * pension. Voir `majorer_les_petites_pensions` du Python.
  */
 export function majorerLesPetitesPensions(moteur, resultat, datees, regimes, servie,
-  aLEffet, mensuel2019, fin) {
+  aLEffet, mensuel2019, fin, minimumDesIeg = () => 0.0) {
   const petites = new Map((resultat.petites_pensions ?? []).map((p) => [p.regime, p]));
   const ouvertes = [];
   for (const [pension, , debut] of datees) {
@@ -1222,9 +1273,14 @@ export function majorerLesPetitesPensions(moteur, resultat, datees, regimes, ser
         && (pension.capital === null || pension.capital === undefined))
       .map(([pension, a, debut]) => [pension.regime,
         servie.coefficient(pension, a, debut, quand, mensuel2019)[0]]));
+    const revisions = new Map(datees.filter(([pension]) => coefficients.has(pension.regime))
+      .map(([{ regime }, , , montant]) => [regime, minimumDesIeg({ regime,
+        coefficient: coefficients.get(regime), aujourd_hui: montant * coefficients.get(regime) },
+      quand)]));
+    const gagne = [...revisions.values()].reduce((somme, perdue) => somme - perdue, 0.0);
     const retraits = retraitsDuMinimum(resultat.minimum_ecrete, coefficients,
       partsCommencees(resultat.avantages_appliques, duMois).reduce((somme, [code, part]) => somme
-        + part * (aLEffet.get(code) ?? 1.0) * (coefficients.get(code) ?? 0.0), 0.0));
+        + part * (aLEffet.get(code) ?? 1.0) * (coefficients.get(code) ?? 0.0), gagne));
     const servies = new Map();
     for (const [pension, a, debut, montant] of datees) {
       if (!coefficients.has(pension.regime)) {
@@ -1243,7 +1299,7 @@ export function majorerLesPetitesPensions(moteur, resultat, datees, regimes, ser
       const aNouveau = (liquideeANouveauALEcheance(servie, pension, a, debut, montant,
         coefficient, quand, mensuel2019) + bonificationAuPlafondALEcheance(moteur, servie,
         pension, a, debut, coefficient, quand, mensuel2019)
-        - (retraits.get(pension.regime) ?? 0.0)) / 12.0;
+        - (retraits.get(pension.regime) ?? 0.0) - revisions.get(pension.regime)) / 12.0;
       servies.set(pension.regime, [auCentime(mensuelle + aNouveau), coefficient]);
     }
     return servies;
@@ -1344,10 +1400,11 @@ function complementDuRelevement(moteur, carriere, chef, regle, debut, valeurPoin
  * différentiel à qui ne les avait pas faute de la durée requise, le complément
  * au SMIC et aux éléments de ce jour-là ; ils suivent ensuite la valeur du
  * point. Modifie la RCO de `regimes` en place et rend le calcul, ou `null`.
- * Voir `relever_les_exploitants` du Python.
+ * `minimumDesIeg` : voir `majorerLesPetitesPensions`. Voir
+ * `relever_les_exploitants` du Python.
  */
 export function releverLesExploitants(moteur, carriere, resultat, datees, regimes, servie,
-  aLEffet, mensuel2019, fin) {
+  aLEffet, mensuel2019, fin, minimumDesIeg = () => 0.0) {
   const chef = resultat.chef_d_exploitation ?? null;
   if (chef === null || !chef.eligible.tauxPlein || chef.eligible.dureeRequiseAtteinte) {
     return null;
@@ -1375,7 +1432,9 @@ export function releverLesExploitants(moteur, carriere, resultat, datees, regime
     for (const [pension, a, depuis, montant] of datees) {
       if (depuis > due || (pension.capital !== null && pension.capital !== undefined)) continue;
       const coefficient = servie.coefficient(pension, a, depuis, due, mensuel2019)[0];
-      servies.set(pension.regime, [avecLeConjoint(pension, depuis, montant, coefficient, due),
+      servies.set(pension.regime, [avecLeConjoint(pension, depuis, montant, coefficient, due)
+        - minimumDesIeg({ regime: pension.regime, coefficient,
+          aujourd_hui: montant * coefficient }, due),
         (enfants.get(pension.regime) ?? 0.0) * (aLEffet.get(pension.regime) ?? 1.0)
           * coefficient]);
     }
@@ -1461,8 +1520,9 @@ function complementALEcheance(moteur, carriere, resultat, datees, servie, mensue
  */
 export function reviserLeComplement(moteur, carriere, resultat, datees, regimes, servie, fin,
   enfants, complement) {
-  if ((complement?.refait ?? null) === null || !modificationConstatee(carriere, datees,
-    resultat.avantages_appliques, complement.depuis, fin)) {
+  if ((complement?.refait ?? null) === null || !(minimumDesIegRevise(regimes)
+      || modificationConstatee(carriere, datees, resultat.avantages_appliques, complement.depuis,
+        fin))) {
     return;
   }
   const [annee, mois] = fin.split("-").map(Number);
@@ -1896,6 +1956,10 @@ export const TAUX_PLEIN_DE_LA_PMR_DEPUIS = "2002-01-01";
  */
 export const PMR_UNIQUE = "2022-01-01";
 
+/** Si le minimum de pension des industries électriques et gazières a changé depuis la date d'effet. */
+const minimumDesIegRevise = (regimes) => regimes.some(({ regime, revision }) => (
+  regime === minimumIeg.REGIME && revision !== 0.0));
+
 /**
  * Si la situation familiale ou les ressources de l'assuré ont changé depuis la
  * date d'effet `debut` de sa pension des non-salariés agricoles, autrement que
@@ -2002,7 +2066,7 @@ export function reviserLesExploitants(moteur, resultat, datees, regimes, servie,
       pmr = majoree.complement;
     }
   } else if (PMR_DES_PENSIONS_PRISES_AVANT <= debut && (
-    (debut < PMR_UNIQUE && PMR_UNIQUE <= fin)
+    (debut < PMR_UNIQUE && PMR_UNIQUE <= fin) || minimumDesIegRevise(regimes)
     || modificationConstatee(carriere, datees, resultat.avantages_appliques, debut, fin))) {
     const unique = debut < PMR_UNIQUE && PMR_UNIQUE <= fin;
     const servieAuDepart = (exploitant.pmr ?? 0.0) * coefficient;

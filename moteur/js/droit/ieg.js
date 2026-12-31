@@ -83,6 +83,9 @@ function situationDeLAgent(moteur, carriere) {
     : { services: apresLaMiseEnInvalidite(siens, invalide), invalide, ailleurs };
 }
 
+/** Les services de la « durée minimale de services » de l'agent, qui ouvrent aussi son minimum de pension. */
+export const servicesDeLAgent = (moteur, carriere) => situationDeLAgent(moteur, carriere).services;
+
 /**
  * Les premières années d'emploi de ces services, congés de maladie, de maternité et d'accident
  * compris, et l'invalidité quand elles vont jusqu'au dernier emploi, à moins d'un an près, car

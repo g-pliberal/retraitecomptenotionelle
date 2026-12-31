@@ -514,6 +514,34 @@ avantages:
         Un plancher, comme le minimum garanti : il ne coûte que ce qui manque à
         la pension pour l'atteindre, et rien aux pensions au-dessus.
 
+  - code: minimum_pension_ieg
+    libelle: Minimum de pension des industries électriques et gazières
+    famille: minima_de_pension
+    quoi: >-
+      Le plancher des pensions servies depuis juillet 2008 à qui a quinze ans de
+      services dans la branche, 800 euros par mois à l'origine, 900 à trente ans,
+      1 000 à trente-cinq, revalorisés comme les pensions, sous un plafond des
+      ressources de l'année d'avant. Le survivant a le même, partagé comme sa
+      réversion, et sous le même plafond un complément de 4 % de la pension de
+      l'agent.
+    base_legale: [décret n° 46-1541 annexe 3 article 19, décret n° 46-1541 annexe 3 article 23]
+    fiches: [minimum_pension_ieg]
+    creation: 2008
+    fin: null
+    regimes: industries électriques et gazières
+    etat_modele: chiffre
+    ligne_cascade: minimum_pension_ieg
+    sans_chiffre: >-
+      La ligne reste vide quand aucune carrière de la branche de la grille du coût
+      n'a sa pension sous le minimum : il ne porte que 97 pensions de vieillesse
+      sur 136 001 au 1er janvier 2026 (CNIEG, annuaire statistique 2025).
+    cout:
+      mesurable_par: modele
+      note: >-
+        Un plancher : il ne coûte que ce qui manque à la pension pour l'atteindre.
+        La cascade le compte à la date du départ, sur les ressources de l'année
+        d'avant ; il se revoit ensuite chaque année.
+
   - code: minimum_pension_chemins_fer_secondaires
     libelle: Minimum de pension des chemins de fer secondaires
     famille: minima_de_pension

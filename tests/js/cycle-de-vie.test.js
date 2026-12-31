@@ -568,6 +568,24 @@ test("la projection ajoute la majoration pour enfants quand elle commence", () =
   proche(reelDe(niveaux, 2030, 2034), 1.1 * depart);
 });
 
+/**
+ * Le minimum de pension des industries électriques et gazières se paie sur les ressources de
+ * l'année d'avant (annexe 3, article 19, II). Entrée dans la branche à quarante-huit ans, à sept
+ * dixièmes du salaire moyen, l'agente partie en février 2034 ne l'a pas l'année du départ, sur ses
+ * salaires de 2033 ; elle l'a depuis janvier 2035 : les 1 010,74 € de 2026, que les prix portent.
+ */
+test("la projection sert le minimum de la branche quand les salaires sortent des ressources", () => {
+  const { niveaux } = fluxDesSystemes(simulateur, simulateur.simuler(simulateur.carriereSimple({
+    annee_naissance: 1970, sexe: "F", affiliation: "agent_ieg", age_debut: 48,
+    age_liquidation: 64, niveau_salaire: 0.7, jour_naissance: 15,
+  }))).actuel;
+  const minimum = (annee) => 12 * 1010.74 * simulateur.macro.coefficientPrix(2025, annee - 1);
+  inferieur(valeur(niveaux, 2034), 0.95 * minimum(2034));
+  for (const annee of [2035, 2036, 2050]) {
+    proche(valeur(niveaux, annee), minimum(annee), { rel: 2e-3 }, `${annee}`);
+  }
+});
+
 /** Un père né le 15 janvier de cette année, de deux métiers, ses enfants nés à ces jours. */
 function pereDeDeuxMetiers(annee, depart, metiers, naissances) {
   return simulateur.simuler(simulateur.carriereParcours({

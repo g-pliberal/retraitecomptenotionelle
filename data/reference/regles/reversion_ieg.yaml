@@ -6,7 +6,9 @@ intitule: >-
   ou aurait bénéficié l'agent, majoration pour enfant comprise, sans condition d'âge
   ni de ressources ; depuis le 1er juillet 2008, au conjoint dont le mariage précède la
   liquidation, ou a duré deux ans au décès, ou dont un enfant est né (article 24) ;
-  avant, à la veuve, sans condition de durée du mariage.
+  avant, à la veuve, sans condition de durée du mariage. Le complément de 4 % et le
+  minimum de pension, eux sous condition de ressources, sont à la fiche
+  minimum_pension_ieg.
 domaine: reversion
 regimes:
 - ieg
@@ -21,7 +23,7 @@ lit:
   son droit (article 25)
 - les enfants nés de l'union
 - la pension du défunt, servie ou qu'il aurait pu obtenir au jour de son décès, et sa
-  majoration pour enfants
+  majoration pour enfants, sans le minimum de pension qu'il recevait
 ecrit:
 - la pension de réversion du survivant, aux IEG
 dates_qui_decident:
@@ -67,7 +69,8 @@ versions:
       « une pension de réversion égale à la moitié, majoration pour enfant comprise,
       de la pension dont bénéficiait ou aurait bénéficié l'agent au jour de son
       décès », répartie entre conjoints au prorata de la durée de chaque mariage ; un
-      complément de 4 % de la pension sous condition de ressources (article 23)
+      complément de 4 % de la pension sous condition de ressources (article 23 ; fiche
+      minimum_pension_ieg)
     beneficiaire: >-
       les conjoints, conjoints séparés de corps et ex-conjoints non remariés avant le
       décès ; à défaut, les orphelins
@@ -94,12 +97,11 @@ approximations:
     pension » majoration comprise, comme la rédaction de 2008 le précise
   effet: non mesuré
 - ecart: >-
-    ne sont pas portés : le complément de réversion de 4 %, sous condition de
-    ressources (article 23) ; le capital qui remplace la réversion quand l'agent compte
-    dix trimestres de services au plus (article 22, IV) ; le minimum de soixante
-    trimestres après un accident du travail ; la pension d'orphelin ; la condition
-    d'antériorité tient le départ pour la liquidation, et tout enfant déclaré pour un
-    enfant né de l'union ; les montants sont ceux de l'année du décès
+    ne sont pas portés : le capital qui remplace la réversion quand l'agent compte dix
+    trimestres de services au plus (article 22, IV) ; le minimum de soixante trimestres
+    après un accident du travail ; la pension d'orphelin ; la condition d'antériorité
+    tient le départ pour la liquidation, et tout enfant déclaré pour un enfant né de
+    l'union ; les montants sont ceux de l'année du décès
   effet: non mesuré
 - ecart: >-
     l'enfant qui touche la pension d'orphelin, jusqu'à ses vingt et un ans, ou sans limite d'âge s'il
@@ -152,15 +154,21 @@ sources:
       bénéficiaires de pension de réversion, conjoints ou ex-conjoints, suspend leurs
       droits »
     date: 2025-08-06
+  - type: legifrance
+    reference: >-
+      relu le 31 décembre 2026 dans l'index LEGI, pour le complément de 4 % : l'annexe 3,
+      article 23 (LEGIARTI000052046924), de même rédaction depuis le 1er juillet 2008
+    date: 2025-08-06
 code:
   javascript: >-
     moteur/js/regimes.js : Reversions ; moteur/js/droit/reversion.js : reversion,
-    mariageIeg, partDuSurvivant, admisAilleurs, jusquAuRemariage
+    mariageIeg, partDuSurvivant, admisAilleurs, jusquAuRemariage, echeancesDesIeg,
+    reversionRevue
   parametres: >-
     contenu.parametres de chaque version : taux, ex_conjoints, beneficiaire,
     mariage_minimum_annees, majoration_reversible, age_minimum, fiabilite,
     perte_au_remariage
-  tests: [tests/test_reversion.py]
+  tests: [tests/test_reversion.py, tests/test_minimum_pension_ieg.py]
   moteur: >-
     Reversions lit les versions de cette fiche. Le paquet du site porte ses versions.
 historique:
@@ -172,6 +180,12 @@ historique:
   mariages, avec les ex-conjoints non remariés avant le décès (article 22), et la
   suspension de la réversion au remariage du survivant (article 25), depuis le
   1er juillet 2008.
+- >-
+  2026-12-31 — action 193 : le complément de 4 % (article 23) et le minimum de pension
+  (article 19, II), sous condition de ressources, revus chaque année (fiche
+  minimum_pension_ieg). Le conjoint sans ressources d'un agent à 1 000 euros par mois,
+  après dix-sept ans de services, reçoit 1 010,74 euros en 2026, et non plus 500.
 effet: >-
   Tout conjoint d'un agent des IEG : la moitié de sa pension, majoration pour enfants
-  comprise, sans âge ni ressources, partagée avec les ex-conjoints non remariés.
+  comprise, sans âge ni ressources, partagée avec les ex-conjoints non remariés ; et 4 %
+  de plus à qui a peu de ressources.

@@ -61,6 +61,7 @@ import { FICHE_DE_L_AGE_D_AFFILIATION } from "./droit/preparer.js";
 import {
   radiations as radiationsALaLimite, radier as radierALaLimite,
 } from "./droit/limite_age.js";
+import { servi as minimumDesIegServi } from "./droit/minimum_ieg.js";
 import { financer } from "./bilan.js";
 import { COMPOSANTE_GARANTIE } from "./agregats.js";
 import { CaracteristiquesRetraites } from "./caracteristiques.js";
@@ -88,6 +89,7 @@ import * as g from "./gabarit.js";
 import { Fiabilite, nomFiabilite } from "./serie.js";
 import {
   REGLE_FONCTION_PUBLIQUE, REGLE_GENERALE, REGLE_POINT, REGLE_REGIME_SPECIAL, coefficientServi,
+  coefficientsPropres,
 } from "./revalorisation.js";
 import { Incidence, salaireBrutDepuisNet, salaireNetDepuisBrut } from "./remuneration.js";
 import { Simulateur, niveauPourPension } from "./simulateur.js";
@@ -8124,17 +8126,34 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
 
   const nomRegime = fichesDesRegimes(contexte).lie;
 
+  // Le mois où la pension d'un régime a pris effet : celui du départ, s'il n'en dit pas d'autre.
+  const moisDe = (jour) => new DateMois(...jour.split("-").slice(0, 2).map(Number));
+  const effetDe = (code) => {
+    const effet = comparaison.actuel.pensions_par_regime
+      .find((p) => p.regime === code)?.date_effet ?? null;
+    return effet === null ? carriere.dateLiquidation : moisDe(effet);
+  };
+
   const regleEnClair = (regime) => {
     if (regime.regle === REGLE_FONCTION_PUBLIQUE && annee < ANNEE_FIN_PEREQUATION) {
       return "point d'indice jusqu'en 2003, puis coefficients de "
         + "l'article L. 16 du code des pensions";
     }
-    if (regime.regle === REGLE_REGIME_SPECIAL && annee < 2009) {
-      return "taux des fonctionnaires depuis 2009 ; avant, la règle du "
-        + "régime général tient lieu de la péréquation";
+    if (regime.regle === REGLE_REGIME_SPECIAL) {
+      return REGLES_DE_REVALORISATION[regime.regle] + saufCeuxDeSonRegime(regime.regime)
+        + (annee < 2009 ? " ; avant, la règle du régime général tient lieu de la péréquation" : "");
     }
     return REGLES_DE_REVALORISATION[regime.regle] ?? REGLE_PAR_DEFAUT_EN_CLAIR;
   };
+
+  // Au 1er avril 2009, un arrêté a donné 0,4 % à cinq régimes spéciaux, et non le 1 % des
+  // fonctionnaires (fiche `revalorisation_regimes_speciaux`) : la pension prise avant l'a reçu.
+  const saufCeuxDeSonRegime = (code) => (
+    [...coefficientsPropres(contexte.simulateur().scenarioActuel, code)]
+      .filter(([jour]) => effetDe(code).rang < moisDe(jour).rang)
+      .map(([jour, coefficient]) => (
+        `, sauf ${g.pourcentage(coefficient - 1.0)} au ${dateEnClair(jour)}`))
+      .join(""));
 
   const mois = (annuel) => g.eurosCentimes(annuel / MOIS_PAR_AN);
 
@@ -8146,8 +8165,17 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
   // le minimum contributif cède quand les autres pensions augmentent (`revision`).
   // Ce que le régime agricole garantit se refait en entier, et peut aussi monter :
   // la pension majorée de référence (`pmr`) et, à la RCO, le complément différentiel,
-  // qui peut n'avoir commencé qu'en septembre 2023 (`relevement`).
-  const garantieAgricole = (regime) => {
+  // qui peut n'avoir commencé qu'en septembre 2023 (`relevement`). De même le minimum
+  // de pension des industries électriques et gazières, que ses ressources ouvrent ou
+  // ferment d'une année à l'autre (`droit/minimum_ieg.js`).
+  const minimumContributifCede = (regime) => (["msa_rco", "ieg"].includes(regime.regime) ? 0.0
+    : regime.revision ?? 0.0);
+  const garantieRefaite = (regime) => {
+    if (regime.regime === "ieg") {
+      return !regime.revision ? null : { change: -regime.revision,
+        nom: "minimum de pension, revu chaque année sur vos ressources de l'année précédente",
+        hors: "la révision du minimum de pension" };
+    }
     const complement = regime.regime === "msa_rco";
     const ouverts = complement ? regime.relevement ?? 0.0 : 0.0;
     const revision = regime.revision ?? 0.0;
@@ -8181,12 +8209,12 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
     if (regime.minoration > 0) {
       return `${regleEnClair(regime)} <span class="discret">(${retenue(regime)})</span>`;
     }
-    const agricole = garantieAgricole(regime);
-    if (agricole !== null) {
-      return `${regleEnClair(regime)} <span class="discret">(${agricole.change < 0 ? "moins" : "plus"} `
-        + `${mois(Math.abs(agricole.change))} de ${agricole.nom})</span>`;
+    const garantie = garantieRefaite(regime);
+    if (garantie !== null) {
+      return `${regleEnClair(regime)} <span class="discret">(${garantie.change < 0 ? "moins" : "plus"} `
+        + `${mois(Math.abs(garantie.change))} de ${garantie.nom})</span>`;
     }
-    if (regime.regime !== "msa_rco" && (regime.revision ?? 0.0) > 0) {
+    if (minimumContributifCede(regime) > 0) {
       return `${regleEnClair(regime)} <span class="discret">(moins ${mois(regime.revision)} de `
         + `minimum contributif${actuel.majoration_enfants > 0 ? " et de sa majoration" : ""} : vos `
         + "autres pensions ont augmenté depuis, et leur total avec lui est plafonné)</span>";
@@ -8206,10 +8234,7 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
   // Une pension qui n'a pas commencé au départ se lit en euros de sa date, que
   // sa ligne dit ; le total, lui, la compte en euros du départ.
   const nomDate = (code) => {
-    const effet = comparaison.actuel.pensions_par_regime
-      .find((p) => p.regime === code)?.date_effet;
-    if (effet == null) return nomRegime(code);
-    const date = new DateMois(...effet.split("-").slice(0, 2).map(Number));
+    const date = effetDe(code);
     if (date.rang === carriere.dateLiquidation.rang) return nomRegime(code);
     return `${nomRegime(code)} <span class="discret">(commencée en `
       + `${echapper(String(date))} : montant de cette date, en euros de ${date.annee}, que `
@@ -8247,21 +8272,20 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
   const totalDepart = rienDeServi ? 0.0 : depart.total;
   const total = actuel.pension_annuelle;
   // Ce qui n'est pas une revalorisation : la majoration que le départ ne servait pas, ce
-  // que le minimum contributif cède depuis, ce qui se refait de la garantie agricole, et
-  // le minimum vieillesse, dont tout cela prend la place.
-  const agricoles = actuel.regimes.map(garantieAgricole).filter((garantie) => garantie !== null);
-  const revision = actuel.regimes.reduce((somme, r) => somme
-    + (r.regime === "msa_rco" ? 0.0 : r.revision ?? 0.0), 0.0);
+  // que le minimum contributif cède depuis, ce qui se refait des garanties des
+  // régimes, et le minimum vieillesse, dont tout cela prend la place.
+  const garanties = actuel.regimes.map(garantieRefaite).filter((garantie) => garantie !== null);
+  const revision = actuel.regimes.reduce((somme, r) => somme + minimumContributifCede(r), 0.0);
   // Ce que la caisse retient de plus, ou de moins, qu'au départ. Ce n'est pas une
   // revalorisation, mais la pension touchée le porte : l'écart avec les prix se donne avec et
   // sans.
   const retenuDepuis = actuel.regimes.reduce((somme, r) => somme
     + (r.hors_repartition ? 0.0 : r.au_depart * (r.coefficient - coefficientServi(r))), 0.0);
-  const menee = agricoles.reduce((reste, garantie) => reste - garantie.change,
+  const menee = garanties.reduce((reste, garantie) => reste - garantie.change,
     total - actuel.minimum_vieillesse - commencee + revision);
   const sans = [commencee > 0 ? "la majoration commencée depuis" : "",
     revision > 0 ? "la révision du minimum contributif" : "",
-    ...agricoles.map((garantie) => garantie.hors)].filter(Boolean).join(" ni ");
+    ...garanties.map((garantie) => garantie.hors)].filter(Boolean).join(" ni ");
   lignes.push(["<strong>Pension du système actuel</strong>",
     `<strong>${mois(totalDepart)}</strong>`,
     totalDepart > 0 && sans === "" && retenuDepuis === 0.0
@@ -8516,6 +8540,22 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
       + (raisons.length ? `, ${raisons.join(" et ")} dépassant le plafond` : "");
   };
 
+  // Les industries électriques et gazières ajoutent à la réversion 4 % de la pension, et la
+  // portent à un minimum, tant que les ressources du conjoint, « appréciées sur l'année
+  // civile précédente », ne passent pas leur plafond (annexe 3 au statut national,
+  // articles 19, II, et 23) : elles les revoient chaque année depuis juillet 2008.
+  const revueChaqueAnnee = (ligne) => ligne.fiche === "reversion_ieg"
+    && (ligne.plafond > 0 || (ligne.revisions ?? []).length > 0);
+  const deLAnneePrecedente = (ligne) => {
+    if (ligne.plafond <= 0 || (ligne.ressources_retenues <= 0 && reversion.ressources_presumees)) {
+      return null;
+    }
+    const plafond = (ligne.prestation_complementaire ?? 0.0) > 0 ? "du minimum"
+      : `de la prestation complémentaire de 4 %${ligne.minimum > ligne.montant ? " et du minimum" : ""}`;
+    return `ressources de l'année précédente : ${g.euros(ligne.ressources_retenues * coefficient)} `
+      + `par an${ligne.ressources_retenues > ligne.plafond ? `, au-dessus du plafond ${plafond}` : ""}`;
+  };
+
   // L'Agirc-Arrco reverse en entier la majoration pour enfants du défunt, hors
   // du taux, les IEG et la SNCF la moitié ; le régime général majore la
   // réversion de 10 % pour trois enfants, puis de 11,1 % aux petites
@@ -8523,7 +8563,7 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
   // chacune fait, ou quand la seconde commencera.
   const dont = (ligne) => {
     const parts = [];
-    const ressources = examinees(ligne);
+    const ressources = revueChaqueAnnee(ligne) ? deLAnneePrecedente(ligne) : examinees(ligne);
     if (ressources !== null) {
       parts.push(ressources);
     }
@@ -8531,6 +8571,10 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
       const reversee = MAJORATION_REVERSEE[ligne.fiche];
       parts.push(`dont ${g.euros(pourEnfants(ligne.majoration, ligne))} `
         + `de majoration pour enfants${reversee === undefined ? "" : `, ${reversee}`}`);
+    }
+    if ((ligne.prestation_complementaire ?? 0.0) > 0) {
+      parts.push(`dont ${g.euros(mensuel(ligne.prestation_complementaire, ligne.regime))} de `
+        + "prestation complémentaire, 4 % de votre pension");
     }
     if (ligne.majoration_trois_enfants > 0) {
       parts.push(`dont ${g.euros(pourEnfants(ligne.majoration_trois_enfants, ligne))} `
@@ -8582,7 +8626,10 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
     // l'est plus dès son point de départ, ni de celle que ses ressources ne
     // réduisent pas.
     const derniere = ligne.derniere_revision ?? null;
-    if ((ligne.revisions ?? []).length > 0
+    if (revueChaqueAnnee(ligne)) {
+      parts.push(`revue chaque année${ressources === null
+        ? " sur ses ressources de l'année précédente" : ""}`);
+    } else if ((ligne.revisions ?? []).length > 0
         || (ligne.ressources_examinees_au === "date_d_effet"
           && (derniere === null || derniere > ligne.date_effet))) {
       parts.push(derniere === null
@@ -8651,6 +8698,11 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
     .find((pension) => pension.regime === regime)?.abattement_des_points ?? 0.0) >= 1
     ? "que la réversion y ajoute, la caisse y comptant une majoration minimale"
     : "que la décote en retirait, que la réversion reprend");
+  // Le minimum de pension des industries électriques et gazières porte la pension de
+  // l'agent, au départ ou à une échéance ; sa réversion a le sien.
+  const auMinimumDesIeg = !reversion.avant_le_depart && (comparaison.aujourd_hui === null
+    ? comparaison.actuel.pensions_par_regime.some((pension) => (pension.minimum_ieg ?? 0.0) > 0)
+    : minimumDesIegServi(comparaison.actuel, comparaison.aujourd_hui.actuel) >= 0.01);
   const lignes = reversion.regimes.map((ligne) => [
     nomRegime(ligne.regime),
     g.euros(mensuel(ligne.base, ligne.regime)) + (ligne.minimum_contributif > 0
@@ -8664,6 +8716,9 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
       : "") + (ligne.abattement_repris > 0
       ? ` <span class="discret">(et ${g.euros(mensuel(ligne.abattement_repris,
         ligne.regime))} ${reprise(ligne.regime)})</span>`
+      : "") + (ligne.fiche === "reversion_ieg" && auMinimumDesIeg
+      ? ' <span class="discret">(sans votre minimum de pension, que la réversion ne compte '
+        + "pas)</span>"
       : ""),
     ligne.fiche === null ? "—" : g.pourcentage(ligne.taux, false, 0),
     ligne.motif === "servie" ? g.euros(reverse(ligne.montant, ligne)) + dont(ligne)

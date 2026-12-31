@@ -558,11 +558,11 @@ def test_la_grille_sert_trop_a_ses_nouveaux_retraites_de_2024(grille, temoin):
 #: Les avantages du droit qui portent une pension à un minimum, au sens de
 #: l'encadré 1 de la fiche 8 : le minimum contributif, le minimum garanti, la
 #: pension majorée de référence et le complément différentiel des exploitants,
-#: le minimum de la SNCF. Chacun n'est inscrit que s'il relève la pension
-#: (``droit/completer.py``).
+#: les minimums de la SNCF et des industries électriques et gazières. Chacun
+#: n'est inscrit que s'il relève la pension (``droit/completer.py``).
 MINIMA_DE_PENSION = frozenset({"minimum_contributif", "minimum_garanti",
                                "pension_majoree_reference", "complement_differentiel_rco",
-                               "minimum_pension_sncf"})
+                               "minimum_pension_sncf", "minimum_pension_ieg"})
 
 
 #: Les générations que les confrontations datent hors de la grille, qui va de

@@ -117,12 +117,15 @@ export function demandeDeDepart(carriere, nature = "definitive") {
  * et la vaut quand `recalcul` est faux.
  */
 export class Etat {
-  constructor(carriere, journal = null, servies = [], initiales = [], recalcul = true) {
+  constructor(carriere, journal = null, servies = [], initiales = [], recalcul = true,
+    anterieures = []) {
     this.carriere = carriere;
     this.journal = journal;
     this.servies = servies;
     this.initiales = initiales;
     this.recalcul = recalcul;
+    // Les liquidations dont ces pensions servies viennent.
+    this.anterieures = anterieures;
   }
 
   /** Ce que les pensions déjà servies valent, par an, à la date d'effet. */
@@ -138,7 +141,8 @@ export class Etat {
 
   /** Le même état, sur une autre carrière. */
   avecCarriere(carriere) {
-    return new Etat(carriere, this.journal, this.servies, this.initiales, this.recalcul);
+    return new Etat(carriere, this.journal, this.servies, this.initiales, this.recalcul,
+      this.anterieures);
   }
 }
 
@@ -446,7 +450,8 @@ export function liquider(demande, etat, contexte) {
     .map((servie) => servie.date_effet).sort();
   const complements = completer(moteur, releve, ouverture, liquidees, contexte,
     etat.totalServi, etat.initiales, etat.recalcul, nationales, demande.nature,
-    premieres.length > 0 ? premieres[0] : null, etat.serviAuPlafond, etat.servies);
+    premieres.length > 0 ? premieres[0] : null, etat.serviAuPlafond, etat.servies,
+    etat.anterieures);
   // La pension provisoire que la pension complète garde est un droit acquis
   // par cotisation : elle entre au total contributif, comme la pension.
   totalContributif += complements.plancher;

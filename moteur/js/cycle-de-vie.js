@@ -941,22 +941,27 @@ function coefficientActuel(parts, revalorisation, anneeLiquidation, annee) {
 }
 
 /**
- * Ce que la majoration pour enfants ajoute encore, après la fin de `depuis` — ou après un
- * départ à venir, sans elle —, à la pension servie une année, en euros de cette année : un
- * enfant a eu l'âge de compter, un autre n'est plus à charge, et ce que le total des pensions
- * plafonne est révisé (`faireVivre`). Passé l'année qui suit la dernière étape, les prix seuls
- * le mènent.
+ * Ce que les révisions ajoutent encore, après la fin de `depuis` — ou après un départ à venir,
+ * sans elle —, à la pension servie une année, en euros de cette année : un enfant a eu l'âge de
+ * compter, un autre n'est plus à charge, le minimum de pension des industries électriques et
+ * gazières se revoit chaque année sur les ressources de la précédente (`droit/minimum_ieg.js`), et
+ * ce que le total des pensions plafonne est révisé (`faireVivre`). Sans ce minimum, passé l'année
+ * qui suit la dernière étape, les prix seuls le mènent.
  */
-function effetDesEnfants(simulateur, carriere, resultat, depuis = null) {
+function effetDesRevisions(simulateur, carriere, resultat, depuis = null) {
   // Une étape de décembre ne révise les pensions plafonnées qu'en janvier.
   const etapes = resultat.avantages_appliques.flatMap(({ a_venir, a_charge, lue_au: lueAu }) => (
     [a_venir, a_charge].flatMap((dates) => (dates ?? []).slice(1).map(([jour]) => jour))
       .filter((jour) => jour > (depuis === null ? lueAu ?? "" : `${depuis}-11-30`))));
-  if (etapes.length === 0) return () => 0.0;
-  const derniere = Math.max(...etapes.map((jour) => Number(jour.slice(0, 4)))) + 1;
+  const auMinimum = resultat.pensions_par_regime.some((p) => p.annees_du_minimum);
+  if (etapes.length === 0 && !auMinimum) return () => 0.0;
+  const derniere = auMinimum ? Infinity
+    : Math.max(...etapes.map((jour) => Number(jour.slice(0, 4)))) + 1;
   const auDepart = (dates, lueAu) => dates?.filter(([jour], rang) => rang === 0
     || jour <= (lueAu ?? ""));
   const sans = { ...resultat,
+    pensions_par_regime: resultat.pensions_par_regime.map((p) => (p.annees_du_minimum
+      ? { ...p, annees_du_minimum: 0 } : p)),
     avantages_appliques: resultat.avantages_appliques.map((avantage) => ({ ...avantage,
       a_venir: auDepart(avantage.a_venir, avantage.lue_au),
       a_charge: auDepart(avantage.a_charge, avantage.lue_au) })) };
@@ -986,8 +991,9 @@ function effetDesEnfants(simulateur, carriere, resultat, depuis = null) {
  * Pour le cas type n° 2 du COR, ces conventions, cette valeur de service et le
  * taux moyen des entreprises, abaissent le rendement de 0,02 à 0,05 point
  * (note du 10 octobre 2026). La majoration d'un enfant qui n'a pas encore l'âge de
- * compter commence l'année où il l'a (`effetDesEnfants`), et le taux qu'une caisse retient de
- * ses pensions suit celui de chaque année, quand il est déjà fixé (`effetDesMinorations`).
+ * compter commence l'année où il l'a, et le minimum de pension des industries électriques et
+ * gazières se revoit chaque année (`effetDesRevisions`) ; le taux qu'une caisse retient de ses
+ * pensions suit celui de chaque année, quand il est déjà fixé (`effetDesMinorations`).
  */
 export function niveauxActuels(simulateur, comparaison, revalorisation, derniere) {
   const carriere = comparaison.carriere;
@@ -1004,12 +1010,12 @@ export function niveauxActuels(simulateur, comparaison, revalorisation, derniere
   const ancre = Math.max(liquidation, courante);
   const depart = vivante === null ? auDepart(simulateur, resultat) : niveaux.get(ancre);
   const parts = partsConvenues(simulateur, resultat, revalorisation);
-  const enfants = effetDesEnfants(simulateur, carriere, resultat, vivante === null ? null : ancre);
-  const minorations = effetDesMinorations(simulateur, carriere, resultat,
-    vivante === null ? null : ancre);
+  const depuis = vivante === null ? null : ancre;
+  const revisions = effetDesRevisions(simulateur, carriere, resultat, depuis);
+  const minorations = effetDesMinorations(simulateur, carriere, resultat, depuis);
   for (let annee = vivante === null ? ancre : ancre + 1; annee <= derniere; annee += 1) {
     niveaux.set(annee, depart * macro.coefficientPrix(ancre, annee)
-      * coefficientActuel(parts, revalorisation, ancre, annee) + enfants(annee)
+      * coefficientActuel(parts, revalorisation, ancre, annee) + revisions(annee)
       + minorations(annee));
   }
   return niveaux;
@@ -1050,14 +1056,15 @@ export function niveauxNotionnels(simulateur, comparaison, scenario, revalorisat
     const niveaux = new Map([...actuels].filter(([annee]) => annee <= bascule));
     const base = actuels.get(bascule);
     const reindexe = parametres.revalorisation_stock === "reindexe";
-    // Il la garde avec la majoration des enfants qui ont l'âge de compter après elle, et le
-    // taux que sa caisse en retient chaque année.
-    const enfants = effetDesEnfants(simulateur, comparaison.carriere, comparaison.actuel, bascule);
+    // Il la garde avec ce que les échéances y révisent après elle, et le taux que sa caisse en
+    // retient chaque année.
+    const revisions = effetDesRevisions(simulateur, comparaison.carriere, comparaison.actuel,
+      bascule);
     const minorations = effetDesMinorations(simulateur, comparaison.carriere, comparaison.actuel,
       bascule);
     for (let annee = bascule + 1; annee <= derniere; annee += 1) {
       const reel = reindexe ? revalorisation.coefficient(bascule, annee) : 1.0;
-      niveaux.set(annee, (base * macro.coefficientPrix(bascule, annee) + enfants(annee)
+      niveaux.set(annee, (base * macro.coefficientPrix(bascule, annee) + revisions(annee)
         + minorations(annee)) * reel);
     }
     return niveaux;

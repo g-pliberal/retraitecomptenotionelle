@@ -54,6 +54,7 @@ import { foyerEtNet } from "./droit/foyer.js";
 import { ageDeLAspa } from "./droit/invalidite.js";
 import * as limiteAge from "./droit/limite_age.js";
 import * as liquidation from "./droit/liquidation.js";
+import * as minimumIeg from "./droit/minimum_ieg.js";
 import * as lesProgressives from "./droit/progressive.js";
 import * as lesTemporaires from "./droit/temporaire.js";
 
@@ -547,7 +548,9 @@ export function resultatDesDeparts(moteur, carriere, departs, liquidations, cont
   let fiabilite = Fiabilite.CERTIFIEE;
   departs.forEach((depart, rang) => {
     const resultat = liquidations[rang];
-    const regimes = [...resultat.regimes];
+    // Le minimum de pension des industries électriques et gazières se revoit au départ déclaré.
+    const { regimes, avantages: siens } = depart.date.rang < declare.rang
+      ? minimumIeg.sansLui(resultat) : resultat;
     const facteurs = ramener(moteur, depart, declare, regimes);
     const parRegime = new Map(regimes.map((p, i) => [p.regime, facteurs[i]]));
     const nues = regimes.reduce((somme, p) => somme + p.montant, 0.0);
@@ -567,13 +570,14 @@ export function resultatDesDeparts(moteur, carriere, departs, liquidations, cont
         ecretement_du_maximum: (pension.ecretement_du_maximum ?? 0.0) * facteurs[i],
         surcote: (pension.surcote ?? 0.0) * facteurs[i],
         hors_ecretement: (pension.hors_ecretement ?? 0.0) * facteurs[i],
+        ...(pension.minimum_ieg ? { minimum_ieg: pension.minimum_ieg * facteurs[i] } : {}),
       });
       if (isoler && moteur.catalogue.obtenir(pension.regime).hors_repartition) {
         horsRepartition += ramene;
       }
     });
     let majoration = 0.0;
-    for (const servie of resultat.avantages) {
+    for (const servie of siens) {
       const ramenees = (parts) => (parts ?? []).map(
         ([code, part]) => [code, part * (parRegime.has(code) ? parRegime.get(code) : moyen)]);
       const etapes = (du) => (du ?? []).map(([depuis, parts]) => [depuis, ramenees(parts)]);
@@ -626,6 +630,15 @@ export function resultatDesDeparts(moteur, carriere, departs, liquidations, cont
   if (pourEnfants?.a_venir) {
     pourEnfants.detail = detailAuFil(enfantsAuFil, pourEnfants, jourDeclare);
   }
+  const { pensions: portees, avantage: minimum } = minimumIeg.auDepartDeclare(
+    moteur, carriere, pensions, [...avantages.values()]);
+  if (minimum !== null) {
+    const [[regime]] = minimum.par_regime;
+    total += minimum.montant;
+    servis.find((depart) => depart.regimes.includes(regime)).montant += minimum.montant;
+    fiabilite = Math.min(fiabilite, ...portees.map((p) => p.fiabilite));
+    avantages.set(minimum.code, minimum);
+  }
   const foyer = foyerEtNet(
     moteur, carriere.personne, jourDeclare, declare.annee,
     total, (carriere.age_liquidation || 0.0) >= ageDeLAspa(moteur, carriere), contexte,
@@ -639,7 +652,7 @@ export function resultatDesDeparts(moteur, carriere, departs, liquidations, cont
   return {
     pension_annuelle: Math.max(0.0, total - horsRepartition),
     pension_hors_repartition: horsRepartition,
-    pensions_par_regime: pensions,
+    pensions_par_regime: portees,
     trimestres_valides: principale.releve.durees.trimestresAnnonces
       + principale.releve.durees.trimestresEtrangers,
     trimestres_etrangers: principale.releve.durees.trimestresEtrangers,
