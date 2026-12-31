@@ -11388,12 +11388,14 @@ function cout(contexte, regards = null) {
     pibDesAnnees(comptes, anneesToutes),
   );
   const equilibre = solde.premiereAnneeEquilibree(reforme);
-  // Ce que chacun verse l'année de la bascule, en part du PIB : la proposition
-  // avec sa garantie, que l'impôt paie, sans quoi on la dirait moins chère
-  // qu'elle n'est.
-  const verseActuel = solde.annee(bascule).depense("actuel");
-  const verseProposition = solde.annee(bascule).depense(reforme)
-    + c.avenir.annee(bascule).partPib(COMPOSANTE_GARANTIE);
+  // Ce que chacun verse, en part du PIB : la proposition avec sa garantie, que
+  // l'impôt paie, sans quoi on la dirait moins chère qu'elle n'est. L'année est
+  // la première où la baisse des pensions servies est entière : le programme
+  // l'étale par cinquièmes (décision 87), et le calcul la fait d'un coup.
+  const baisseEntiere = bascule + 4;
+  const verseActuel = solde.annee(baisseEntiere).depense("actuel");
+  const verseProposition = solde.annee(baisseEntiere).depense(reforme)
+    + c.avenir.annee(baisseEntiere).partPib(COMPOSANTE_GARANTIE);
   // L'étalon des années projetées, dit sous la carte : ce que vaut un point.
   // Dans une bulle et non dans la phrase : la carte est au plafond de son
   // budget de lecture, et la lecture au survol montre déjà les milliards — la
@@ -11537,9 +11539,8 @@ ont coûté un peu plus qu'elles n'ont rapporté. L'argent vient surtout des
 cotisations, et de plus en plus de l'impôt. Sans rien changer, il manquerait
 ${g.pourcentage(Math.abs(horizon.solde("actuel") / horizon.depense("actuel")), false, 0)}
 de la facture en ${solde.derniereAnnee}. Notre proposition prélèverait moins, et
-verserait moins : ${enMilliards(comptes, verseProposition, bascule)} en
-${bascule}, garantie vieillesse comprise, au lieu de
-${enMilliards(comptes, verseActuel, bascule)}.</div>
+verserait moins : ${g.pourcentage(1 - verseProposition / verseActuel, false, 0)} de
+moins en ${baisseEntiere}, garantie vieillesse comprise.</div>
 
 <div class="fiches reperes">${reperes}</div>
 
@@ -16211,6 +16212,11 @@ function coutDetailLimites(contexte) {
   // rejoindre, sans que les soldes d'avant soient les mêmes.
   const plusEcartee = avenir.projetees().reduce((pire, ligne) =>
     Math.abs(ligne.derive - 1) > Math.abs(pire.derive - 1) ? ligne : pire);
+  // Quatre cinquièmes de la baisse des pensions servies, que le programme
+  // reporte la première année (décision 87) et que le calcul fait d'un coup.
+  const bascule = contexte.base.annee_bascule;
+  const reporte = 0.8 * (solde.annee(bascule).depense("actuel")
+    - solde.annee(bascule).depense("notionnel_liberal"));
   return g.depliant("À lire avant de citer ces chiffres", `
 <p>Une page de chiffres vaut par ce qu'elle laisse de côté. Rien de ce qui
 suit n'est certifié, et ne peut l'être : une projection est une hypothèse,
@@ -16223,6 +16229,12 @@ système : ce que la recette suit, à qui la réversion est servie, ce que le
 coefficient d'équilibre ferait. Restent ici les réserves que le lecteur ne
 peut ni changer ni lire ailleurs.</p>
 <ul class="serree">
+  <li><strong>La baisse des pensions d'aujourd'hui est comptée d'un
+  coup.</strong> Le programme l'étale sur cinq ans, un cinquième par an. La
+  proposition verserait donc davantage que la courbe ne le montre : de l'ordre de
+  ${enMilliards(comptes, reporte, bascule)} la première année, puis de moins en
+  moins jusqu'en ${bascule + 4}. Son déficit et sa dette seraient plus forts
+  d'autant.</li>
   <li><strong>La projection est celle du COR</strong>, scénario de référence,
   avec ses hypothèses : démographie de l'INSEE, productivité, chômage. Ses
   ressources reculent en part de PIB parce que son taux de prélèvement baisse,

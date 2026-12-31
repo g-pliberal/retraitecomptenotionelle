@@ -980,8 +980,7 @@ CHAPEAUX_DES_PAGES = {
               "n'ont rapporté. L'argent vient surtout des cotisations, et de "
               "plus en plus de l'impôt. Sans rien changer, il manquerait … de "
               "la facture en …. Notre proposition prélèverait moins, et "
-              "verserait moins : … Md € en …, garantie vieillesse comprise, au "
-              "lieu de … Md €."),
+              "verserait moins : … de moins en …, garantie vieillesse comprise."),
     "/risque": ("Ce que la retraite vous prend, et ce qu'elle ne rendra pas.",
                 "… par mois prélevés sur un salaire moyen, pour une promesse "
                 "que la loi révise à la baisse depuis trente ans.",
@@ -3362,28 +3361,44 @@ def test_les_comptes_theoriques_disent_les_taux_qu_ils_portent():
 
 def test_la_page_cout_ne_prete_pas_la_theorie_a_la_proposition():
     """La note d'ouverture disait que « notre compte ne dépenserait pas moins »,
-    sur la page où la proposition verse 344 Md€ en 2026 au lieu de 422 : c'est la
-    théorie d'un compte notionnel qui se règle seul, que ni la proposition ni
-    aucune courbe n'applique. L'équilibre de 2055 est celui de la proposition :
-    les comptes théoriques sont excédentaires dès 2026."""
+    sur la page où la proposition verse un cinquième de moins : c'est la théorie
+    d'un compte notionnel qui se règle seul, que ni la proposition ni aucune
+    courbe n'applique. La mesure est celle de 2030, la première année où la
+    baisse des pensions servies est entière (décision 87). L'équilibre de 2055
+    est celui de la proposition : les comptes théoriques sont excédentaires dès
+    2026."""
     page = _sans_balises(rendre("/cout", {})[1])
     for faux in ("ne dépenserait pas moins", "Dépenser moins n'est pas économiser",
                  "En comptes notionnels dès"):
         assert faux not in page, faux
     cout = site().contexte.cout()
-    an = site().contexte.base.annee_bascule
-    pib = pages._pib_de_conversion(site().contexte.comptes(), an)
-    actuel = cout.solde.annee(an).depense("actuel") * pib
-    proposition = pib * (cout.solde.annee(an).depense("notionnel_liberal")
-                         + cout.avenir.annee(an).part_pib(COMPOSANTE_GARANTIE))
-    assert proposition < 0.9 * actuel
+    an = site().contexte.base.annee_bascule + 4
+    actuel = cout.solde.annee(an).depense("actuel")
+    proposition = (cout.solde.annee(an).depense("notionnel_liberal")
+                   + cout.avenir.annee(an).part_pib(COMPOSANTE_GARANTIE))
+    assert 0.15 < 1 - proposition / actuel < 0.25
     en_clair = lambda texte: " ".join(texte.replace("\u202f", " ").split())
     assert en_clair(
         "Notre proposition prélèverait moins, et verserait moins : "
-        f"{pages.milliards(proposition, 0)} en {an}, garantie vieillesse comprise, au lieu de "
-        f"{pages.milliards(actuel, 0)}."
+        f"{g.pourcentage(1 - proposition / actuel, False, 0)} de moins en {an}, garantie "
+        "vieillesse comprise."
     ) in en_clair(page)
     assert re.search(r"Avec notre proposition dès \d{4}, les comptes se rééquilibrent", page)
+
+
+def test_la_page_cout_dit_que_la_baisse_du_stock_y_est_faite_d_un_coup():
+    """Le programme baisse les pensions servies par cinquièmes (décision 87) ; le
+    calcul le fait en une fois. Tant qu'il ne suit pas, la page le dit, avec ce
+    que la première année coûterait de plus : quatre cinquièmes de l'écart."""
+    solde = site().contexte.cout().solde
+    an = site().contexte.base.annee_bascule
+    pib = pages._pib_de_conversion(site().contexte.comptes(), an)
+    ligne = solde.annee(an)
+    reporte = 0.8 * (ligne.depense("actuel") - ligne.depense("notionnel_liberal")) * pib
+    page = " ".join(_sans_balises(rendre("/cout", {})[1]).replace("\u202f", " ").split())
+    assert "La baisse des pensions d'aujourd'hui est comptée d'un coup." in page
+    assert " ".join(f"de l'ordre de {pages.milliards(reporte, 0)} la première année"
+                    .replace("\u202f", " ").split()) in page
 
 
 def test_la_page_cout_dit_ce_qui_separe_les_systemes_3_et_4_sur_le_passe():

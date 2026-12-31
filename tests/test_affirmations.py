@@ -561,6 +561,20 @@ def _(m: Modele):
     assert all(ligne.rapports["notionnel_liberal"] != 1.0 for ligne in observees)
 
 
+@controle("baisse_du_stock_entiere_des_la_bascule")
+def _(m: Modele):
+    """Par cinquièmes (décision 87), la proposition verserait la première année
+    plus de neuf dixièmes de ce que verse le système actuel. Le jour où le
+    calcul suit le programme, ce contrôle tombe, et la réserve de la page Coût
+    s'ôte avec lui."""
+    def part(annee: int) -> float:
+        ligne = m.solde.annee(annee)
+        return ligne.depense("notionnel_liberal") / ligne.depense("actuel")
+    bascule = m.base.annee_bascule
+    assert part(bascule) < 0.8
+    assert part(bascule) == pytest.approx(part(bascule + 4), abs=0.03)
+
+
 @controle("comptes_theoriques_hors_programme")
 def _(m: Modele):
     """Les systèmes 2 et 3 sont le compte pur : ils recalculent toute carrière

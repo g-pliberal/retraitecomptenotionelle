@@ -1265,6 +1265,15 @@ affirmations:
     etat: verifiee
     controle: depense_totale_et_repartition
 
+  - id: cout.baisse_du_stock_d_un_coup
+    page: /cout
+    extrait: "La baisse des pensions d'aujourd'hui est comptée d'un coup."
+    porte: >-
+      dès l'année de la bascule, la dépense de la proposition porte toute la
+      baisse des pensions servies, que le programme étale sur cinq ans
+    etat: verifiee
+    controle: baisse_du_stock_entiere_des_la_bascule
+
   - id: cout.systemes_theoriques
     page: /cout
     extrait: "Les systèmes 2 et 3 sont théoriques"
