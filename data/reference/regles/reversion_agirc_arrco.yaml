@@ -346,8 +346,11 @@ approximations:
 - version: [avant_1990, veufs_1990, agirc_1994, arrco_1996]
   ecart: >-
     pour un décès d'avant 2019, la majoration pour enfants du défunt n'est pas
-    reversée : la fédération la dit réversible, à 60 % « en règle générale » à l'Agirc,
-    et les accords d'alors ne sont pas lus
+    reversée, quand la caisse la reversait : à l'Arrco depuis 1999 en entier, sur les
+    droits de base du défunt, sans son coefficient d'anticipation, à l'Agirc au taux de la
+    réversion, sans ce coefficient non plus si la retraite du défunt a pris effet depuis
+    2012 (guide réglementaire Agirc-Arrco de mars 2016, titre X, X.3.2.3.2, X.3.3.4.2,
+    X.4.1.2, X.4.2.2.2, b, et X.4.2.3.2, b, lu le 31 décembre 2026) ; à corriger
   effet: >-
     la réversion du conjoint d'un parent de trois enfants est sous-estimée de la
     majoration qu'elle reverse ; non mesuré

@@ -33,6 +33,13 @@ export const FICHE_DES_COEFFICIENTS_IRCANTEC = "coefficient_anticipation_ircante
 export const FICHE_DES_COEFFICIENTS_AGIRC_ARRCO = "coefficients_anticipation_agirc_arrco";
 
 /**
+ * La majoration de l'Agirc-Arrco pour enfants nés ou élevés : ses versions disent quels
+ * enfants compte chaque point (`enfantsDesPoints`, à l'acquisition) et sur quels droits
+ * elle se calcule (`regimesSansAnticipation`, une fois les pensions servies).
+ */
+export const FICHE_DES_ENFANTS_NES_OU_ELEVES = "majoration_enfants_agirc_arrco";
+
+/**
  * Dernière année pour laquelle le régime a des paramètres : celle où finit sa
  * dernière ligne de cotisation, 2100 au plus.
  */

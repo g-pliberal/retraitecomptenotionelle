@@ -1548,6 +1548,26 @@ def test_l_echeancier_reverse_la_majoration_de_l_agirc_arrco(saisies):
             sans[regime]["montant"] + avec[regime]["majoration"])
 
 
+@pytest.mark.parametrize("troisieme, reversee", [("2019-06", True), ("2021-06", False)],
+                         ids=["né avant le départ", "né après le départ"])
+def test_la_majoration_reversee_ne_compte_que_les_enfants_nes_au_depart(
+        saisies, troisieme, reversee):
+    """« La qualité d'enfant du participant est observée à la date d'effet de la
+    retraite. Les enfants nés postérieurement à cette date ne sont pas pris en
+    compte » (circulaire Agirc-Arrco 2020-02-DRJ, fiche 4, II.1) : la réversion
+    reprend les majorations « applicables aux droits du participant décédé »
+    (fiche 6, I.1.2.2, 1), et n'en reprend aucune à qui n'avait que deux enfants à
+    son départ, en 2020. Le régime général, lui, majore la réversion de la veuve
+    qui a eu trois enfants, à quelque date que ce soit (R. 353-2)."""
+    lignes = {l["regime"]: l for l in saisies.simuler({
+        "naissance": "1958", "sexe": "H", "liquidation": "62", "conjoint": "1975",
+        "deces": "2031-05", "enfants": "3", "naissances": f"2005,2008,{troisieme}",
+    }).dictionnaire()["reversion"]["regimes"]}
+    assert lignes["regime_general"]["majoration_trois_enfants"] > 0
+    for regime in ("arrco", "agirc_arrco"):
+        assert (lignes[regime]["majoration"] > 0) is reversee
+
+
 # -- la majoration reversée sans le coefficient d'anticipation du défunt --------------
 #
 # Circulaire Agirc-Arrco 2020-02-DRJ du 20 janvier 2020, fiche 6, « Droits de

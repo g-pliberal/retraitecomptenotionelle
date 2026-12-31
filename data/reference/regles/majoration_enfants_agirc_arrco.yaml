@@ -19,13 +19,15 @@ regimes:
 - arrco_cultes
 - arrco_tranche_2
 - arrco_tranche_2_entreprises_nouvelles
+- carcom
 etape: completer_tous_regimes
 face: droit
 etat: approchee
 lit:
 - >-
-  le nombre d'enfants nés ou élevés que la personne déclare, trois au moins, à la date
-  d'effet de la pension
+  les enfants nés ou élevés que la personne déclare, trois au moins, nés à la date d'effet
+  de la pension, sauf à l'Agirc avant 2012 ; pour les points de l'Arrco d'avant 1999 d'une
+  pension prise de 1999 à 2011, les seuls enfants nés avant 1999
 - >-
   les points de chaque régime de la complémentaire, chacun avec l'année où il a été
   acquis et le régime qui l'a inscrit (droit/acquerir.py), et l'année où la majoration
@@ -40,8 +42,9 @@ ecrit:
 - >-
   la majoration pour enfants nés ou élevés de chaque régime de la complémentaire, bornée
   par son plafond, que la majoration pour enfants à charge remplace quand elle est plus
-  forte (fiche majoration_enfants_a_charge_agirc_arrco), que la revalorisation sert à
-  chaque échéance et que la réversion reprend
+  forte, sauf celle des points de l'Arrco d'avant 1999 d'une pension prise de 1999 à 2011,
+  à laquelle elle s'ajoute (fiche majoration_enfants_a_charge_agirc_arrco), que la
+  revalorisation sert à chaque échéance et que la réversion reprend
 dates_qui_decident:
 - liquidation.date_effet
 - periode.debut
@@ -56,6 +59,10 @@ dates_qui_decident:
 # `sans_anticipation`, que le moteur lit ici même (`FichesDatees`), les régimes
 # dont la majoration se calcule sur les droits sans le coefficient
 # d'anticipation, les mêmes dans les versions d'une même date d'effet ;
+# `enfants_nes_avant`, qu'il lit de même, le jour avant lequel sont nés les
+# enfants que comptent les points de ces régimes ;
+# `enfants_nes_a_la_date_d_effet`, qu'il lit de même, les régimes qui ne comptent
+# pas l'enfant né après elle ; sans l'un ni l'autre, tous comptent ;
 # `pourcentage_de_service`, qu'il lit de même, les régimes dont la majoration
 # suit, après la date d'effet, le barème de chaque année de service de la table
 # (`servi_debut`, `servi_fin`) : l'Agirc, pour une retraite liquidée du 1er mars
@@ -113,7 +120,7 @@ versions:
       pas le pourcentage de service
     parametres:
       bareme:
-      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles]
+      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, carcom]
         taux: [0, 0, 0, 0.10, 0.15, 0.20, 0.25, 0.30]
       - regimes: [agirc, agirc_entreprises_nouvelles]
         taux: [0, 0, 0, 0.10, 0.15, 0.20, 0.25, 0.30]
@@ -198,7 +205,7 @@ versions:
       plafond
     parametres:
       bareme:
-      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles]
+      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, carcom]
         taux: [0, 0, 0, 0.10, 0.15, 0.20, 0.25, 0.30]
       - regimes: [agirc, agirc_entreprises_nouvelles]
         taux: [0, 0, 0, 0.10, 0.15, 0.20, 0.25, 0.30]
@@ -266,7 +273,7 @@ versions:
       l'article 6 bis, qui suit ensuite le pourcentage de chaque année ; sans plafond
     parametres:
       bareme:
-      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles]
+      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, carcom]
         taux: [0, 0, 0, 0.10, 0.15, 0.20, 0.25, 0.30]
       - regimes: [agirc, agirc_entreprises_nouvelles]
         taux: [0, 0, 0, 0.096, 0.144, 0.192, 0.24, 0.288]
@@ -333,7 +340,7 @@ versions:
       l'article 6 bis, puis 80 % depuis 1997 ; sans plafond
     parametres:
       bareme:
-      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles]
+      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, carcom]
         taux: [0, 0, 0, 0.10, 0.15, 0.20, 0.25, 0.30]
       - regimes: [agirc, agirc_entreprises_nouvelles]
         taux: [0, 0, 0, 0.085, 0.1275, 0.17, 0.2125, 0.255]
@@ -386,7 +393,7 @@ versions:
       l'article 6 bis ; sans plafond
     parametres:
       bareme:
-      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles]
+      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, carcom]
         taux: [0, 0, 0, 0.10, 0.15, 0.20, 0.25, 0.30]
       - regimes: [agirc, agirc_entreprises_nouvelles]
         taux: [0, 0, 0, 0.08, 0.12, 0.16, 0.20, 0.24]
@@ -421,22 +428,47 @@ versions:
       1947 dans sa rédaction en vigueur à la veille du présent accord »
     lu_le: 2026-11-03
     empreinte: sha256:0186b6b165ad2a5f5f561deb969c6a35c661dc2e1fedbfcdcaa24801f51104c1
+  - reference: >-
+      guide réglementaire Agirc-Arrco, « Mise à jour du: 10 mars 2016 », titre X,
+      « Paiement des allocations », page
+      reglementation.agirc-arrco.eu/guides_html/guide_1/titre_niveau_1_12.html, lue dans sa
+      capture par Common Crawl du 17 janvier 2017 (hors JORF ; le site ne répond plus)
+    article: >-
+      X.4.2.3.1, a, et X.4.2.3.2, a, « Majorations pour enfants nés ou élevés prévues par
+      les anciens règlements de certaines institutions ARRCO » ; X.4.1.2, à l'Agirc
+    en_vigueur: 1999-01-01
+    citation: >-
+      « Seuls « les enfants de l'ouvrant droit » nés avant le 1er janvier 1999, ou élevés
+      pendant neuf ans (avant 16 ans) antérieurement à cette date, sont pris en
+      considération. » ; « Ce calcul doit être effectué sur les droits de base de l'ancien
+      salarié, sans tenir compte des coefficients d'anticipation ou d'ajournement dont ces
+      droits ont pu être affectés. » ; à l'Agirc, « Elle est calculée sur les droits du
+      participant, en tenant compte des coefficients d'anticipation éventuellement
+      appliqués. »
+    lu_le: 2026-12-31
+    empreinte: sha256:d324011d6ad8c869ebb94ba8a318e16a2c2a4fd81935db816bd2dd9561fcd1ea
   bornes:
     liquidation.date_effet: [1999-01-01, 2012-01-01]
     periode.debut: [null, 1999-01-01]
   contenu:
     droit: >-
       les points de l'Arrco d'avant 1999 gardent la majoration du règlement de leur caisse,
-      si ses conditions sont remplies au 31 décembre 1998 ; ceux de l'Agirc, celle de
-      l'article 6 bis de l'annexe I, 8 % pour trois enfants à 24 % pour sept et plus,
-      qu'atteste l'accord de 2011 en la gardant aux droits d'avant 2012 ; aucun plafond
+      si ses conditions sont remplies au 31 décembre 1998 : elle compte les seuls enfants
+      nés avant 1999, et se calcule sur les droits de base, sans le coefficient
+      d'anticipation ; ceux de l'Agirc, celle de l'article 6 bis de l'annexe I, 8 % pour
+      trois enfants à 24 % pour sept et plus, qu'atteste l'accord de 2011 en la gardant aux
+      droits d'avant 2012, sur les droits que le coefficient a réduits ; aucun plafond
     parametres:
       bareme:
-      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles]
+      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, carcom]
         taux: [0, 0, 0, 0.10, 0.15, 0.20, 0.25, 0.30]
       - regimes: [agirc, agirc_entreprises_nouvelles]
         taux: [0, 0, 0, 0.08, 0.12, 0.16, 0.20, 0.24]
-      sans_anticipation: []
+      sans_anticipation: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes,
+        carcom]
+      enfants_nes_avant:
+        jour: "1999-01-01"
+        regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, carcom]
   exemples: aucun trouvé
 - id: regime_unique_points_depuis_1999
   statut: lue
@@ -453,21 +485,45 @@ versions:
       carrière postérieure au 31 décembre 1998. »
     lu_le: 2026-11-03
     empreinte: sha256:0186b6b165ad2a5f5f561deb969c6a35c661dc2e1fedbfcdcaa24801f51104c1
+  - reference: >-
+      guide réglementaire Agirc-Arrco, « Mise à jour du: 10 mars 2016 », titre X,
+      « Paiement des allocations » (la page et la capture de la version des points d'avant
+      1999)
+    article: >-
+      X.4.2.2.1, « Enfants pris en compte pour l'attribution de la majoration pour trois
+      enfants élevés ou plus », et X.4.2.2.2, a, « Modalités de calcul de la majoration pour
+      trois enfants élevés ou plus »
+    en_vigueur: 1999-01-01
+    citation: >-
+      « La majoration est fixée à 5 % pour trois enfants élevés ou plus. Cette majoration
+      s'applique aux droits correspondant aux périodes de carrière postérieures au 31
+      décembre 1998 » ; « La majoration doit être calculée sur les droits de base du
+      participant, sans tenir compte du coefficient d'anticipation dont ces droits ont pu
+      être affectés. » ; « seuls peuvent être pris en compte, pour l'attribution de la
+      majoration pour enfants élevés, les enfants nés ou ayant déjà été élevés pendant neuf
+      ans avant 16 ans à la date d'effet des droits directs »
+    lu_le: 2026-12-31
+    empreinte: sha256:d324011d6ad8c869ebb94ba8a318e16a2c2a4fd81935db816bd2dd9561fcd1ea
   bornes:
     liquidation.date_effet: [1999-01-01, 2012-01-01]
     periode.debut: [1999-01-01, null]
   contenu:
     droit: >-
       5 % sur les points de l'Arrco acquis depuis 1999, pour trois enfants élevés pendant
-      neuf ans avant leurs seize ans ; les points de l'Agirc gardent le barème de l'article
-      6 bis de l'annexe I, 8 à 24 % ; aucun plafond
+      neuf ans avant leurs seize ans, nés à la date d'effet, sur les droits de base, sans le
+      coefficient d'anticipation ; les points de l'Agirc gardent le barème de l'article 6 bis de
+      l'annexe I, 8 à 24 %, sur les droits que le coefficient a réduits ; aucun plafond
     parametres:
       bareme:
-      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes]
+      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes,
+          carcom]
         taux: [0, 0, 0, 0.05]
       - regimes: [agirc, agirc_entreprises_nouvelles]
         taux: [0, 0, 0, 0.08, 0.12, 0.16, 0.20, 0.24]
-      sans_anticipation: []
+      sans_anticipation: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes,
+        carcom]
+      enfants_nes_a_la_date_d_effet: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
+        arrco_cultes, carcom]
   exemples: aucun trouvé
 - id: accord_de_2011_points_d_avant_1999
   statut: lue
@@ -535,6 +591,25 @@ versions:
       pour enfants ; le régime Agirc en tient compte »
     lu_le: 2026-11-03
     empreinte: sha256:9dfcdaf5c2d655737ce3509a28fbebe7143322006f62a3abfe23f361972743b2
+  - reference: >-
+      guide réglementaire Agirc-Arrco, « Mise à jour du: 10 mars 2016 », titre X,
+      « Paiement des allocations » (la page et la capture de la version
+      regime_unique_points_d_avant_1999)
+    article: >-
+      X.3.1.2, « Vérification des conditions à la date d'effet de la retraite », X.3.1.3,
+      « Enfants nés postérieurement à la date d'effet de la retraite », X.3.2.3.1 et X.3.3.4.1
+    en_vigueur: 2012-01-01
+    citation: >-
+      « les majorations sont applicables si les conditions sont remplies à la date d'effet de
+      la retraite, sans considération de la date de naissance ou des dates de la période
+      d'éducation des enfants » ; « les enfants nés postérieurement à cette date ne sont pas
+      pris en compte, quels que soient le type de majoration en cause et le régime concerné » ;
+      à l'Agirc, « Les majorations sont calculées sur les droits du participant, en tenant
+      compte des coefficients d'anticipation éventuellement appliqués » ; à l'Arrco, « sur les
+      droits de base du participant sans tenir compte des coefficients d'anticipation dont les
+      droits directs ont pu être affectés »
+    lu_le: 2026-12-31
+    empreinte: sha256:d324011d6ad8c869ebb94ba8a318e16a2c2a4fd81935db816bd2dd9561fcd1ea
   bornes:
     liquidation.date_effet: [2012-01-01, 2019-01-01]
     periode.debut: [null, 1999-01-01]
@@ -547,18 +622,22 @@ versions:
       l'Arrco calcule la majoration sans le coefficient d'anticipation, l'Agirc avec lui
     conditions: >-
       trois enfants au moins, eus ou élevés pendant neuf ans avant leurs seize ans,
-      appréciés à la date d'effet (annexe A, article 17, 2) ; l'accord exigeait, pour les
+      appréciés à la date d'effet (annexe A, article 17, 2), quelle que soit la période du
+      point, l'enfant né après elle ne comptant pas ; l'accord exigeait, pour les
       droits d'avant 2012, que les conditions soient remplies le 31 décembre 2011
     parametres:
       bareme:
-      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles]
+      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, carcom]
         taux: [0, 0, 0, 0.10, 0.15, 0.20, 0.25, 0.30]
       - regimes: [agirc, agirc_entreprises_nouvelles]
         taux: [0, 0, 0, 0.08, 0.12, 0.16, 0.20, 0.24]
       plafond_majoration_enfants: 1000.0
       plafond_majoration_annee: 2011
       plafond_nes_a_compter_du: 1951-08-02
-      sans_anticipation: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes]
+      sans_anticipation: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes,
+        carcom]
+      enfants_nes_a_la_date_d_effet: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
+        arrco_cultes, carcom, agirc, agirc_entreprises_nouvelles]
   exemples: aucun trouvé
 - id: accord_de_2011_points_de_1999_a_2011
   statut: lue
@@ -579,6 +658,10 @@ versions:
       par Carcept Prev (hors JORF)
     article: « Les modalités d'attribution et de calcul », 2. « Retraite minorée »
     en_vigueur: 2012-01-01
+  - reference: >-
+      guide réglementaire Agirc-Arrco, « Mise à jour du: 10 mars 2016 », titre X (hors JORF)
+    article: X.3.1.2, X.3.1.3, X.3.2.3.1 et X.3.3.4.1
+    en_vigueur: 2012-01-01
   bornes:
     liquidation.date_effet: [2012-01-01, 2019-01-01]
     periode.debut: [1999-01-01, 2012-01-01]
@@ -588,14 +671,18 @@ versions:
       plafond
     parametres:
       bareme:
-      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes]
+      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes,
+          carcom]
         taux: [0, 0, 0, 0.05]
       - regimes: [agirc, agirc_entreprises_nouvelles]
         taux: [0, 0, 0, 0.08, 0.12, 0.16, 0.20, 0.24]
       plafond_majoration_enfants: 1000.0
       plafond_majoration_annee: 2011
       plafond_nes_a_compter_du: 1951-08-02
-      sans_anticipation: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes]
+      sans_anticipation: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes,
+        carcom]
+      enfants_nes_a_la_date_d_effet: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
+        arrco_cultes, carcom, agirc, agirc_entreprises_nouvelles]
   exemples: aucun trouvé
 - id: accord_de_2011_points_depuis_2012
   statut: lue
@@ -616,6 +703,10 @@ versions:
       par Carcept Prev (hors JORF)
     article: « Les modalités d'attribution et de calcul », 2. « Retraite minorée »
     en_vigueur: 2012-01-01
+  - reference: >-
+      guide réglementaire Agirc-Arrco, « Mise à jour du: 10 mars 2016 », titre X (hors JORF)
+    article: X.3.1.2, X.3.1.3, X.3.2.3.1 et X.3.3.4.1
+    en_vigueur: 2012-01-01
   bornes:
     liquidation.date_effet: [2012-01-01, 2019-01-01]
     periode.debut: [2012-01-01, null]
@@ -625,12 +716,15 @@ versions:
     parametres:
       bareme:
       - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes,
-          agirc, agirc_entreprises_nouvelles]
+          carcom, agirc, agirc_entreprises_nouvelles]
         taux: [0, 0, 0, 0.10]
       plafond_majoration_enfants: 1000.0
       plafond_majoration_annee: 2011
       plafond_nes_a_compter_du: 1951-08-02
-      sans_anticipation: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes]
+      sans_anticipation: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes,
+        carcom]
+      enfants_nes_a_la_date_d_effet: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
+        arrco_cultes, carcom, agirc, agirc_entreprises_nouvelles]
   exemples: aucun trouvé
 - id: regime_unifie_points_d_avant_1999
   statut: lue
@@ -693,6 +787,18 @@ versions:
       d'effet de sa retraite » (II.2.2)
     lu_le: 2026-11-03
     empreinte: sha256:524779881a0e4e377382f4b3d8ab9cf0ebd4aa21fe2eca841dd523491f4806ae
+  - reference: >-
+      circulaire Agirc-Arrco n° 2020-02-DRJ du 20 janvier 2020, copie que publie le GISTI
+      (hors JORF),
+      https://gisti.org/IMG/pdf/2020-02-drj_regime_agirc-arrco_reglementation_applicable_aux_individus.pdf
+    article: fiche 4, II.1
+    publie_le: 2020-01-20
+    citation: >-
+      « La qualité d'enfant du participant est observée à la date d'effet de la retraite. Les
+      enfants nés postérieurement à cette date ne sont pas pris en compte, quel que soit le
+      type de majoration en cause. »
+    lu_le: 2026-12-31
+    empreinte: sha256:f150f1d0a313fcf455cd440560c40a32ef53f7a8a7814d65d7bea30ded2fc7ac
   nee_de: KALITEXT000036731682
   bornes:
     liquidation.date_effet: [2019-01-01, null]
@@ -709,7 +815,7 @@ versions:
       plafond de la date d'effet la borne
     parametres:
       bareme:
-      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles]
+      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, carcom]
         taux: [0, 0, 0, 0.10, 0.15, 0.20, 0.25, 0.30]
       - regimes: [agirc, agirc_entreprises_nouvelles]
         taux: [0, 0, 0, 0.08, 0.12, 0.16, 0.20, 0.24]
@@ -717,7 +823,10 @@ versions:
       plafond_majoration_annee: 2025
       plafond_nes_a_compter_du: 1951-08-02
       sans_anticipation: [agirc_arrco, arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
-        arrco_cultes, agirc, agirc_entreprises_nouvelles]
+        arrco_cultes, carcom, agirc, agirc_entreprises_nouvelles]
+      enfants_nes_a_la_date_d_effet: [agirc_arrco, arrco, arrco_tranche_2,
+        arrco_tranche_2_entreprises_nouvelles, arrco_cultes, carcom, agirc,
+        agirc_entreprises_nouvelles]
   exemples: aucun trouvé
 - id: regime_unifie_points_de_1999_a_2011
   statut: lue
@@ -743,6 +852,11 @@ versions:
       applicable aux individus » (hors JORF)
     article: fiche 4, II.2.1 et II.2.2
     publie_le: 2020-01-20
+  - reference: >-
+      circulaire Agirc-Arrco n° 2020-02-DRJ du 20 janvier 2020, copie que publie le GISTI
+      (hors JORF)
+    article: fiche 4, II.1
+    publie_le: 2020-01-20
   nee_de: KALITEXT000036731682
   bornes:
     liquidation.date_effet: [2019-01-01, null]
@@ -751,7 +865,8 @@ versions:
     droit: 5 % sur les points de l'Arrco de 1999 à 2011, 8 à 24 % sur ceux de l'Agirc ; le même plafond
     parametres:
       bareme:
-      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes]
+      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes,
+          carcom]
         taux: [0, 0, 0, 0.05]
       - regimes: [agirc, agirc_entreprises_nouvelles]
         taux: [0, 0, 0, 0.08, 0.12, 0.16, 0.20, 0.24]
@@ -759,7 +874,10 @@ versions:
       plafond_majoration_annee: 2025
       plafond_nes_a_compter_du: 1951-08-02
       sans_anticipation: [agirc_arrco, arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
-        arrco_cultes, agirc, agirc_entreprises_nouvelles]
+        arrco_cultes, carcom, agirc, agirc_entreprises_nouvelles]
+      enfants_nes_a_la_date_d_effet: [agirc_arrco, arrco, arrco_tranche_2,
+        arrco_tranche_2_entreprises_nouvelles, arrco_cultes, carcom, agirc,
+        agirc_entreprises_nouvelles]
   exemples: aucun trouvé
 - id: regime_unifie_points_depuis_2012
   statut: lue
@@ -785,6 +903,11 @@ versions:
       applicable aux individus » (hors JORF)
     article: fiche 4, II.2.1 et II.2.2
     publie_le: 2020-01-20
+  - reference: >-
+      circulaire Agirc-Arrco n° 2020-02-DRJ du 20 janvier 2020, copie que publie le GISTI
+      (hors JORF)
+    article: fiche 4, II.1
+    publie_le: 2020-01-20
   nee_de: KALITEXT000036731682
   bornes:
     liquidation.date_effet: [2019-01-01, null]
@@ -796,13 +919,16 @@ versions:
     parametres:
       bareme:
       - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes,
-          agirc, agirc_entreprises_nouvelles, agirc_arrco]
+          carcom, agirc, agirc_entreprises_nouvelles, agirc_arrco]
         taux: [0, 0, 0, 0.10]
       plafond_majoration_enfants: 2367.48
       plafond_majoration_annee: 2025
       plafond_nes_a_compter_du: 1951-08-02
       sans_anticipation: [agirc_arrco, arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
-        arrco_cultes, agirc, agirc_entreprises_nouvelles]
+        arrco_cultes, carcom, agirc, agirc_entreprises_nouvelles]
+      enfants_nes_a_la_date_d_effet: [agirc_arrco, arrco, arrco_tranche_2,
+        arrco_tranche_2_entreprises_nouvelles, arrco_cultes, carcom, agirc,
+        agirc_entreprises_nouvelles]
   exemples: aucun trouvé
 approximations:
 - version: [reglements_d_avant_le_regime_unique, avenant_a159_avant_le_pourcentage,
@@ -811,32 +937,34 @@ approximations:
     accord du 9 février 1994, article 2 ; COR, séance du 25 mai 2011, document n° 7,
     page 3 ; Cass. soc., 23 novembre 1999, n° 97-18.980
   ecart: >-
-    La majoration que le pourcentage de service réduit, « 10% pour 3 enfants » à « 30%
-    pour 7 enfants et + », n'est lue que dans une source secondaire, le document du COR ;
-    l'accord la renvoie à « l'article 6 bis de l'annexe 1 », dont ni la rédaction d'avant
-    l'avenant A-159 ni celle qu'il a écrite (Bulletin officiel, fascicule Conventions
-    collectives n° 94-18) ne sont publiées en ligne. Le barème de 8 à 24 % que l'article
-    6 bis écrit depuis 2012 pour les points d'avant 2012 en est les 80 %, ce qui la
-    conforte.
+    La majoration que le pourcentage de service réduit, « 10 % pour 3 enfants » à « 30 %
+    pour 7 enfants et au-delà », est lue dans l'article 6 bis de l'annexe I tel que le
+    guide réglementaire Agirc-Arrco de mars 2016 le cite (titre X, X.4.1), pourcentage de
+    service compris, et dans le document du COR ; la rédaction d'avant l'avenant A-159
+    n'est pas publiée en ligne, et le modèle lui prête le même barème. Celui de 8 à 24 %
+    que l'article écrit depuis 2012 pour les points d'avant 2012 en est les 80 %.
   effet: >-
-    si l'article 6 bis d'alors disait autre chose, la majoration de l'Agirc des retraites
-    prenant effet avant 1997 est fausse d'autant ; non mesuré, faute du texte
+    si l'article 6 bis d'avant 1994 disait autre chose, la majoration de l'Agirc des
+    retraites prenant effet avant le 1er mars 1994 est fausse d'autant ; non mesuré, faute
+    du texte
 - version: [reglements_d_avant_le_regime_unique]
   textes: >-
     Cass. soc., 23 novembre 1999, n° 97-18.980, rectifié le 16 décembre 1999 ; question
     écrite n° 40542 de M. Léonce Deprez, JO Assemblée nationale du 24 janvier 2000,
-    page 424
+    page 424 ; guide réglementaire Agirc-Arrco de mars 2016, titre X, X.4.1.2,
+    « Pourcentage de service »
   ecart: >-
     La Cour de cassation juge le pourcentage de service illicite pour les retraites
     liquidées avant le 1er mars 1994, le 23 novembre 1999 ; jusque-là, la caisse l'a
-    appliqué à toutes (la question écrite de janvier 2000 parle de « la diminution
-    rétroactive des majorations familiales de pension des cadres »). Le modèle sert la
-    majoration entière à ces retraites, à toute date, comme l'arrêt le dit, sans lire ce
-    que la caisse a servi de 1995 à l'arrêt, ni si elle a rendu ce qu'elle avait retenu.
+    appliqué à toutes, puis « les institutions ont procédé, au cours du premier trimestre
+    2000, au rétablissement à 100 % du pourcentage de service » (guide). Le modèle sert la
+    majoration entière à ces retraites, à toute date, comme l'arrêt le dit, et non ce que
+    la caisse a servi de 1995 à 1999 ; aucun texte lu ne dit si elle a rendu ce qu'elle
+    avait retenu.
   effet: >-
-    les cadres de trois enfants partis avant le 1er mars 1994 : de 1995 jusqu'à ce que la
-    caisse applique l'arrêt, le modèle leur sert 10 % où la caisse servait 9,6 %, 8,5 %
-    puis 8 % ; non mesuré
+    les cadres de trois enfants partis avant le 1er mars 1994 : de 1995 au premier
+    trimestre 2000, le modèle leur sert 10 % où la caisse servait 9,6 %, 8,5 % puis 8 % ;
+    non mesuré
 - version: [reglements_d_avant_le_regime_unique, avenant_a159_avant_le_pourcentage,
     avenant_a159_service_a_96_pour_cent, avenant_a159_service_a_85_pour_cent,
     avenant_a159_service_a_80_pour_cent, regime_unique_points_d_avant_1999,
@@ -849,7 +977,11 @@ approximations:
     règlement prévoyait la majoration, au barème de l'accord, 10 % pour trois enfants à
     30 % pour sept. Les caisses qui n'en servaient pas n'en doivent aucune, la Camarca
     des salariés agricoles servait 2,5 % par enfant, et les droits qu'aucun compte ne
-    portait avant la liquidation ne prennent que 5 %.
+    portait avant la liquidation ne prennent que 5 %. Il le présume aussi de la Carcom des
+    mineurs, dont aucun texte lu ne dit si elle la servait. Les points de l'UNIRS d'avant
+    1962, qu'il sert à part, n'en portent aucune : son règlement, tel que la Commission
+    européenne le décrit en 1966, ne majore, pour les enfants, que pour l'enfant à charge
+    (regimes/unirs.yaml).
   effet: >-
     surestime la majoration des points d'avant 1999 d'une caisse qui n'en servait pas :
     dans l'exemple du guide n° 9 de mars 2017, 2 000 points de 1988 à 1998 d'une caisse
@@ -857,24 +989,21 @@ approximations:
     population, faute de savoir quelles caisses la servaient
 - version: [reglements_d_avant_le_regime_unique, avenant_a159_avant_le_pourcentage,
     avenant_a159_service_a_96_pour_cent, avenant_a159_service_a_85_pour_cent,
-    avenant_a159_service_a_80_pour_cent, regime_unique_points_d_avant_1999,
-    regime_unique_points_depuis_1999]
+    avenant_a159_service_a_80_pour_cent]
   textes: >-
-    accord du 25 avril 1996 relatif aux régimes de l'Arrco, articles 10 et 11 ; guide des
-    salariés n° 9 de l'Agirc-Arrco, mars 2017 ; circulaire Agirc-Arrco n° 2020-02-DRJ,
-    fiche 4, II.2.1
+    guide réglementaire Agirc-Arrco de mars 2016, titre X, X.4.1.2 et X.4.2
   ecart: >-
-    Pour une pension prenant effet avant le 1er janvier 2012, aucun texte lu ne tranche
-    si la majoration se calcule avant ou après le coefficient d'anticipation : l'accord du
-    25 avril 1996 majore « leur allocation » (article 11) et affecte du coefficient « les
-    points de retraite effectivement inscrits au compte » (article 10) ; le guide n° 9 ne
-    le dit que des retraites de 2012 à 2018, la circulaire 2020-02-DRJ que de celles
-    d'après 2019. Le modèle garde le coefficient : la majoration se calcule sur
-    l'allocation, coefficient compris, comme avant le 3 novembre 2026.
+    Pour une pension de l'Arrco prenant effet avant le 1er janvier 1999, aucun texte lu ne
+    tranche si la majoration se calcule avant ou après le coefficient d'anticipation : le
+    guide ne règle, à l'Arrco, que les allocations « liquidées à partir du 1er janvier
+    1999 » (X.4.2.1), et les règlements des caisses d'avant ne sont pas lus. Le modèle
+    garde le coefficient. À l'Agirc, la question est tranchée : la majoration se calcule
+    « en tenant compte des coefficients d'anticipation » pour toute allocation d'avant
+    2012 (X.4.1.2), ce que fait le modèle.
   effet: >-
-    si la caisse la calculait déjà sans le coefficient, sous-estime la majoration de qui
-    partait avant 2012 sous un coefficient d'anticipation, de la part qu'il retire (12 %
-    à 0,88, 22 % à 0,78) ; non mesuré, faute du texte
+    si les caisses la calculaient déjà sans le coefficient, sous-estime la majoration de
+    l'Arrco de qui partait avant 1999 sous un coefficient d'anticipation, de la part qu'il
+    retire (12 % à 0,88, 22 % à 0,78) ; non mesuré, faute du texte
 - version: [accord_de_2011_points_d_avant_1999, accord_de_2011_points_de_1999_a_2011,
     accord_de_2011_points_depuis_2012, regime_unifie_points_d_avant_1999,
     regime_unifie_points_de_1999_a_2011, regime_unifie_points_depuis_2012]
@@ -900,15 +1029,32 @@ approximations:
     1 028,11 € au lieu de 1 028,12 € à l'Agirc au 1er novembre 2016, 2 071,59 € au lieu
     de 2 071,58 € au 1er janvier 2019.
   effet: un centime par an au plus, sur les seules majorations que le plafond borne
-- version: [regime_unique_points_d_avant_1999]
-  textes: accord du 25 avril 1996, article 2
+- version: [regime_unique_points_d_avant_1999, regime_unique_points_depuis_1999]
+  textes: >-
+    accord du 25 avril 1996, articles 2 et 11 ; guide réglementaire Agirc-Arrco de mars 2016,
+    titre X, X.4.2.2, X.4.2.2.1, a, et X.4.2.3.1, a
   ecart: >-
-    Les droits d'avant 1999 ne prennent la majoration du règlement de leur caisse que
-    « lorsque les conditions d'application de ces majorations seront remplies » au
-    31 décembre 1998 ; le modèle compte les enfants à la date d'effet.
+    Les points de l'Arrco d'avant 1999 comptent les enfants « nés avant le 1er janvier
+    1999, ou élevés pendant neuf ans (avant 16 ans) antérieurement à cette date », ceux
+    d'après les enfants élevés « pendant neuf ans avant l'âge de 16 ans ». Le modèle compte
+    ceux qui sont nés au jour voulu ; il ne sait pas lesquels ont été recueillis, et ne
+    comptent qu'après neuf ans d'éducation, ni si l'enfant dont la naissance n'est pas
+    déclarée, qu'il présume né aux trente ans de l'assuré, est né après.
   effet: >-
-    non mesuré ; les parents d'un troisième enfant né après 1998, partis de 1999 à 2011,
-    reçoivent au modèle la majoration de leurs points d'avant 1999
+    non mesuré ; les parents de trois enfants dont l'un a été recueilli depuis moins de neuf
+    ans, au 1er janvier 1999 pour les points d'avant cette date, au départ pour les autres
+- version: [reglements_d_avant_le_regime_unique, avenant_a159_avant_le_pourcentage,
+    avenant_a159_service_a_96_pour_cent, avenant_a159_service_a_85_pour_cent,
+    avenant_a159_service_a_80_pour_cent, regime_unique_points_d_avant_1999,
+    regime_unique_points_depuis_1999]
+  textes: guide réglementaire Agirc-Arrco de mars 2016, titre X, X.4.1.1, a
+  ecart: >-
+    À l'Agirc, avant 2012, « Les enfants nés postérieurement à la date d'effet de la
+    retraite sont pris en compte », à leur naissance. Le modèle les compte dès la date
+    d'effet ; à l'Arrco avant 1999, où aucun texte lu ne règle le cas, de même.
+  effet: >-
+    surestime, du départ à la naissance, la majoration du retraité d'avant 2012 à qui naît
+    après son départ un troisième enfant ou plus ; non mesuré
 - version: [accord_de_2011_points_d_avant_1999, accord_de_2011_points_de_1999_a_2011,
     accord_de_2011_points_depuis_2012, regime_unifie_points_d_avant_1999,
     regime_unifie_points_de_1999_a_2011, regime_unifie_points_depuis_2012]
@@ -951,7 +1097,7 @@ approximations:
     plafond : 295,21 € au lieu de 259,78 € en 2020 pour la cadre née en 1950 partie en
     2012 à 0,88 (tests/test_reversion.py)
 sources:
-  lu_le: 2026-11-03
+  lu_le: 2026-12-31
   prochaine_relecture: 2027-06-30
   lectures_divergentes:
   - >-
@@ -963,17 +1109,19 @@ sources:
   - >-
     La date des conditions des droits d'avant 2012 : remplies le 31 décembre 2011 selon
     l'accord du 18 mars 2011 (article 7), « appréciée à la date d'effet de la retraite »
-    selon les annexes de 2012 ; le modèle suit les annexes.
+    selon les annexes de 2012 ; le modèle suit les annexes, comme la caisse : « c'est donc à
+    la date d'effet de la retraite et non au terme de chacune des périodes réglementaires
+    qu'est apprécié le nombre d'enfants nés » (guide réglementaire de mars 2016, X.3.1.2).
   a_relire:
   - >-
-    Les règlements des caisses de l'Arrco d'avant 1999, et ceux de la Camarca ; les
-    rédactions d'avant 2012 de l'article 6 bis de l'annexe I de 1947 — celle que l'avenant
-    A-159 du 1er mars 1994 a écrite (Bulletin officiel du ministère, fascicule
-    Conventions collectives n° 94-18, d'après l'arrêté d'extension du 8 novembre 1994,
-    JORFTEXT000000349883) et celle d'avant, qui diraient la majoration de 10 à 30 % que le
-    pourcentage de service réduit — et de l'article 17 de l'annexe A de 1961 : la copie du
-    Medef, que lisait la fiche des coefficients d'anticipation, ne se sert plus
-    (accords.medef.com, « Site introuvable », le 3 novembre 2026).
+    Les règlements des caisses de l'Arrco d'avant 1999, dont ceux de la Camarca et de la
+    Carcom, qui diraient lesquelles servaient une majoration, et avant ou après le
+    coefficient d'anticipation ; la rédaction de l'article 6 bis de l'annexe I de 1947
+    d'avant l'avenant A-159 du 1er mars 1994 (celle qu'il a écrite est citée au guide
+    réglementaire de mars 2016, X.4.1). L'annexe 3 du titre X du guide, « Tableau
+    récapitulatif des modalités d'attribution des majorations pour enfants au titre de
+    l'ARRCO pour les allocations ayant pris effet avant le 1er janvier 2012 », n'est dans
+    aucune des captures de Common Crawl cherchées, de juillet 2016 à juillet 2018.
   - >-
     Les exemples de la caisse ne sont pas au registre des exemples officiels
     (tests/temoins/exemples_officiels.yaml) : Justine, dépliant de mars 2025, que rejoue
@@ -981,27 +1129,16 @@ sources:
     l'Agirc 1 305,60 € ramenés au plafond de 1 028,12 €, que test_agirc_arrco_au_droit.py
     refait sur les données. Les y inscrire, ce que les versions diraient alors.
   - >-
-    Avant 2012, la caisse calculait-elle la majoration avant ou après le coefficient
-    d'anticipation ? Le guide de 2017 ne le dit que de 2012 à 2018 ; une édition du guide
-    d'avant 2012, ou une circulaire de l'Arrco ou de l'Agirc, le dirait.
-  - >-
-    Le guide n° 9 de mars 2017 dit l'assiette des retraites qui prennent effet alors ; le
-    modèle la lit pour toutes celles de 2012 à 2018, que régit la même rédaction des
-    annexes, « applicable aux liquidations d'allocations prenant effet à compter du 1er
-    janvier 2012 » (annexe I, article 6 bis, 2) ; une édition du guide de 2012 la
-    confirmerait.
-  - >-
     L'Agirc de 2012 à 2018, qui « tient compte » du coefficient : s'applique-t-il à la
     majoration avant le plafond, comme le modèle, ou au montant plafonné ? Aucun texte lu
     ne le chiffre ; les deux exemples du guide n° 9 partent au taux plein.
   - >-
-    Ce que la caisse a servi, de 1995 à l'arrêt du 23 novembre 1999, aux cadres partis
-    avant le 1er mars 1994, et si elle leur a rendu ce que le pourcentage de service avait
-    retenu : une circulaire de l'Agirc de 1999 ou 2000 le dirait.
+    Si l'Agirc a rendu aux cadres partis avant le 1er mars 1994 ce que le pourcentage de
+    service avait retenu de 1995 à 1999 : une circulaire de 2000 le dirait.
   - >-
     Le site réglementaire de la caisse (reglementation.agirc-arrco.fr), dont le
-    certificat ne se vérifiait pas le 3 novembre 2026 : y relire l'assiette de la
-    majoration, et si la circulaire 2020-02-DRJ y a une mise à jour.
+    certificat ne se vérifiait pas le 3 novembre 2026 : y relire si la circulaire
+    2020-02-DRJ a une mise à jour.
   - >-
     La circulaire Agirc-Arrco du 7 juillet 2011 (point 3.3.1), qui dirait la
     proratisation et la génération du 2 août 1951 : non retrouvée.
@@ -1102,6 +1239,22 @@ sources:
     date: 2020-01-20
   - type: autre
     reference: >-
+      guide réglementaire Agirc-Arrco, « Mise à jour du: 10 mars 2016 », titre X,
+      « Paiement des allocations », X.3 et X.4, lus en entier dans la capture de la page par
+      Common Crawl du 17 janvier 2017 (sha256
+      d324011d6ad8c869ebb94ba8a318e16a2c2a4fd81935db816bd2dd9561fcd1ea) : à l'Arrco depuis
+      1999, sans le coefficient d'anticipation ; à l'Agirc jusqu'en 2018, avec lui
+    url: http://reglementation.agirc-arrco.eu/guides_html/guide_1/titre_niveau_1_12.html
+    date: 2016-03-10
+  - type: autre
+    reference: >-
+      circulaire Agirc-Arrco n° 2020-02-DRJ, fiche 4, II.1 à II.3, lue dans la copie du
+      GISTI, le fichier de la caisse ne répondant pas le 31 décembre 2026 : l'enfant né
+      après la date d'effet n'est pas pris en compte
+    url: https://gisti.org/IMG/pdf/2020-02-drj_regime_agirc-arrco_reglementation_applicable_aux_individus.pdf
+    date: 2020-01-20
+  - type: autre
+    reference: >-
       Agirc-Arrco, guide des salariés n° 9, « Majorations pour enfants », mars 2017 : le
       plafond au 1er novembre 2016, son champ, l'assiette de chaque régime, et deux
       exemples à effet du 1er avril 2017
@@ -1118,16 +1271,20 @@ referents:
       5 % des points Arrco de 1999 à 2011, 10 % depuis, la génération du 2 août 1951 et
       la minoration de la majoration avec l'allocation concordent au centime ; son
       plafond de 1 000 € par régime au 1er janvier 2012 était juste, le nôtre faux,
-      repris dans les deux moteurs. Depuis le 3 novembre 2026, la minoration ne concorde
-      plus qu'avant 2012 : de 2012 à 2018, OpenFisca minore la majoration de l'Arrco, que
-      la caisse calcule sans le coefficient (guide n° 9) ; l'écart est le sien
+      repris dans les deux moteurs. Depuis le 31 décembre 2026, la minoration ne concorde
+      plus : OpenFisca minore la majoration de l'Arrco, que la caisse calcule
+      sans le coefficient depuis 1999 (guide réglementaire de mars 2016, X.4.2.2.2 et
+      X.3.3.4.1) ; l'écart est le sien
 code:
   moteur: >-
     `acquerir` inscrit chaque point avec le taux de son année d'acquisition et du régime
     qui l'inscrit, que `MajorationsEnfantsPoints.taux` lit au nombre d'enfants dans
     `legislation/majoration_enfants_points.csv` : de 10 à 30 % pour l'Arrco d'avant
     1999, que le modèle présume prévus au règlement de chaque caisse, 5 % de 1999 à
-    2011, de 8 à 24 % pour l'Agirc d'avant 2012, 10 % depuis. `completer` sert à la
+    2011, de 8 à 24 % pour l'Agirc d'avant 2012, 10 % depuis ; ce nombre est celui des
+    enfants nés avant le jour que la version du point nomme (`enfants_nes_avant`), ou à la
+    date d'effet pour les régimes qu'elle nomme (`enfants_nes_a_la_date_d_effet`), sinon de
+    tous (`enfants_des_points`). `completer` sert à la
     pension le taux moyen de ses points, au barème commun ceux que la table ne dit pas,
     sur l'allocation, sans le coefficient d'anticipation pour les régimes que la version
     de la date d'effet nomme (`sans_anticipation`, que `FichesDatees` lit :
@@ -1143,7 +1300,7 @@ code:
     1er janvier 2012, suivis au point de chacun, pour les allocations de 2012 à 2018, le
     plafond du régime unifié depuis 2019, aux seules générations nées depuis 1952.
   javascript: >-
-    moteur/js/droit/acquerir.js : acquerir ; moteur/js/regimes.js :
+    moteur/js/droit/acquerir.js : acquerir, enfantsDesPoints ; moteur/js/regimes.js :
     MajorationsEnfantsPoints, MajorationsEnfantsPoints.taux,
     MajorationsEnfantsPoints.etapes, FichesDatees ; moteur/js/droit/completer.js :
     completer, plafondMajoration, regimeDuPlafond, regimesSansAnticipation,
@@ -1151,20 +1308,23 @@ code:
   parametres: >-
     contenu.parametres de chaque version : bareme, plafond_majoration_enfants,
     plafond_majoration_annee, plafond_nes_a_compter_du, sans_anticipation,
-    pourcentage_de_service ; legislation/majoration_enfants_points.csv : regimes,
+    enfants_nes_avant, enfants_nes_a_la_date_d_effet, pourcentage_de_service ;
+    legislation/majoration_enfants_points.csv : regimes,
     acquis_debut, acquis_fin, servi_debut, servi_fin, bareme, fiabilite ;
     regimes/agirc.yaml, regimes/agirc_arrco.yaml,
     regimes/agirc_entreprises_nouvelles.yaml, regimes/arrco.yaml,
     regimes/arrco_cultes.yaml, regimes/arrco_tranche_2.yaml,
-    regimes/arrco_tranche_2_entreprises_nouvelles.yaml : plafond_majoration_enfants,
-    plafond_majoration_annee, plafond_majoration_regime
+    regimes/arrco_tranche_2_entreprises_nouvelles.yaml, regimes/carcom.yaml :
+    plafond_majoration_enfants, plafond_majoration_annee, plafond_majoration_regime
   tests:
   - tests/test_agirc_arrco_au_droit.py
   - tests/test_majoration_enfants_agirc_1994_a_1996.py
   - tests/test_majoration_enfants_agirc_arrco_avant_coefficient.py
+  - tests/test_majoration_enfants_arrco_1999_2011.py
   - tests/test_destinie.py
   - tests/test_droit.py
   - tests/test_oracle_points_enfants_arrco.py
+  - tests/test_reversion.py
   - tests/test_simulateur.py
   - tests/test_trajectoire.py
   - >-
@@ -1210,6 +1370,18 @@ historique:
   coupée en cinq ; la table sert aux points de l'Agirc d'avant 2012 10 à 30 % jusqu'en
   1994, 96 % de ce barème en 1995, 85 % en 1996, 80 % depuis 1997, et le moteur suit le
   pourcentage après la date d'effet. Le modèle servait 8 % à toute date.
+- >-
+  2026-12-31 — l'Arrco de 1999 à 2011 (action 153, étape 2, note
+  2026-12-31-la-majoration-pour-enfants-de-l-arrco-de-1999-a-2011.md) : le guide
+  réglementaire de mars 2016, X.4.2, calcule la majoration sans le coefficient
+  d'anticipation, pour les points d'avant 1999 comme pour ceux d'après, et ne compte aux
+  premiers que les enfants nés avant 1999. Le modèle gardait le coefficient et comptait
+  tous les enfants. La Carcom, dont les points sont ceux de l'Arrco, suit la même règle,
+  et est présumée prendre de 10 à 30 % avant 1999 : le modèle lui servait 10 % quel que
+  soit le nombre d'enfants, coefficient compris à toute date. L'enfant né après la date
+  d'effet, que le modèle comptait, ne compte plus, à l'Arrco depuis 1999, à l'Agirc depuis
+  2012, au régime unifié (guide, X.4.2.2.1 et X.3.1.3 ; circulaire 2020-02-DRJ, fiche 4,
+  II.1).
 effet: >-
   Parents de trois enfants salariés du privé avant 2019. Le modèle servait 10 %
   à tous les points ; les points Arrco de 1999 à 2011 n'en valent que 5, ceux de
@@ -1229,4 +1401,9 @@ effet: >-
   avant 1995, 9,6 % en 1995, 8,5 % en 1996 : un cadre parti le 1er avril 1995 au double
   du salaire moyen, 6 852,20 € d'Agirc, reçoit 657,81 € de majoration et non 548,18 €,
   puis 8,5 % en 1996 et 8 % depuis 1997, 582,44 € et 548,18 € au point de 1995 ; parti
-  avant le 1er mars 1994, il garde 10 %.
+  avant le 1er mars 1994, il garde 10 %. Depuis le 31 décembre 2026, la majoration de
+  l'Arrco de 1999 à 2011 se calcule aussi sans le coefficient d'anticipation : un non-cadre
+  né en juin 1949, trente-quatre ans de carrière au salaire moyen, parti à soixante ans en
+  2009 avec trois enfants majeurs, reçoit 378,87 € par an et non 295,52 € ; si le troisième
+  est né en 2000, 89,57 € une fois qu'il est majeur, ses points d'avant 1999 ne le comptant
+  pas.

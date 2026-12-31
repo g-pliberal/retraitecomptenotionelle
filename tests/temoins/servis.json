@@ -11047,11 +11047,11 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime",
-      "montant": 470.9092840732711,
+      "montant": 478.9675235428843,
       "par_regime": [
        [
         "arrco",
-        59.093756110496805
+        67.15199558011001
        ],
        [
         "regime_general",
@@ -11073,7 +11073,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 5770.93968591095,
+    "pension_annuelle": 5778.997925380563,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {

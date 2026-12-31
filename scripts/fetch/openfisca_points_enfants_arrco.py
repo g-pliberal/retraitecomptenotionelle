@@ -59,6 +59,16 @@ une chez OpenFisca.
   carrière par enfant à charge » (accord du 8 décembre 1961, annexe A,
   article 17, dans sa rédaction de l'accord du 18 mars 2011).
 
+Et, le 31 décembre 2026, une seconde erreur chez nous, que la confrontation
+ne pouvait pas voir : les deux modèles la partageaient.
+
+* **Le coefficient d'avant 2012, chez l'un et l'autre.** De 1999 à 2011,
+  l'Arrco calcule la majoration pour trois enfants élevés, comme celle des
+  enfants à charge, « sur les droits de base du participant, sans tenir
+  compte du coefficient d'anticipation dont ces droits ont pu être affectés »
+  (guide réglementaire de l'Agirc-Arrco, mise à jour du 10 mars 2016,
+  X.4.2.2.2, a, et X.4.2.1.3, a). Corrigé chez nous ; OpenFisca minore encore.
+
 Le fichier produit, ``tests/temoins/openfisca_points_enfants_arrco.json``,
 est VERSIONNÉ : le test rejoue la confrontation sur un dépôt fraîchement
 cloné, sans installer OpenFisca.
@@ -142,11 +152,11 @@ PROFILS: tuple[dict, ...] = (
      "naissance": 1952, "debut": 1999, "liquidation": 2018, "salaire": 22000.0,
      "enfants": 0, "a_charge": 2,
      "objet": "deux enfants à charge, sans décote : 5 % chacun"},
-    {"code": "un_a_charge_decote_en_2011", "regle": "a_charge",
+    {"code": "un_a_charge_decote_en_2011", "regle": "droits_bruts",
      "naissance": 1948, "debut": 1999, "liquidation": 2011, "salaire": 23000.0,
      "enfants": 0, "a_charge": 1,
      "objet": "un enfant à charge, huit trimestres de décote, avant 2012 : 5 % "
-              "de l'allocation, coefficient compris"},
+              "des droits de base, sans le coefficient"},
     {"code": "deux_a_charge_decote_en_2014", "regle": "droits_bruts",
      "naissance": 1951, "debut": 1999, "liquidation": 2014, "salaire": 22000.0,
      "enfants": 0, "a_charge": 2,
@@ -155,7 +165,7 @@ PROFILS: tuple[dict, ...] = (
     {"code": "trois_enfants_decote_en_2011", "regle": "minoration",
      "naissance": 1948, "debut": 1999, "liquidation": 2011, "salaire": 23000.0,
      "enfants": 3, "a_charge": 0,
-     "objet": "huit trimestres de décote : 0,92 sur l'allocation et sa "
+     "objet": "huit trimestres de décote : 0,92 sur l'allocation, non sur sa "
               "majoration"},
     {"code": "trois_enfants_a_soixante_ans_en_2004", "regle": "minoration",
      "naissance": 1944, "debut": 1999, "liquidation": 2004, "salaire": 22000.0,
@@ -261,9 +271,9 @@ def main(argv: list[str] | None = None) -> int:
         "famille": "les points enfants de l'Arrco et de l'Agirc, et la minoration "
                    "qui les frappe",
         "avertissement": (
-            "Deuxième implémentation, pas une source officielle. Il minore la "
-            "majoration pour enfants à charge du coefficient d'anticipation, quand "
-            "elle porte de 2012 à 2018 sur les droits bruts ; il ne lit son "
+            "Deuxième implémentation, pas une source officielle. Il minore du "
+            "coefficient d'anticipation les majorations pour enfants de l'Arrco, "
+            "que la caisse calcule sans lui depuis 1999 ; il ne lit son "
             "coefficient que par année entière."
         ),
         "perimetre": (

@@ -7265,16 +7265,17 @@ plutôt que déplacer celui qui existe, et l'ordre des groupes.
 ### 153. L'oracle au-delà des carrières simples : ce qu'OpenFisca calcule et que le dépôt ne lui confronte pas — `en cours`
 
 **Reprise, au 31 décembre 2026.** Les deux étapes sont faites, la dernière le
-16 octobre. Le 31 décembre, une erreur prêtée à OpenFisca s'est révélée la
-nôtre : l'assiette de l'Ircantec va jusqu'à huit plafonds dès 1992, comme il
-l'écrit. Elle est corrigée, et une autre trouvée en chemin, qu'OpenFisca ne
-regarde pas : deux employeurs à la fois se partagent un seul plafond. Le compte
-de l'action est donc de vingt-six erreurs chez lui et de cinq chez nous. Restent
-deux décisions du propriétaire : signaler ou non ces erreurs à OpenFisca, et la
-borne du 2 août 1951 (KALI) ; l'action se clôt quand il les aura prises. Avant
-tout signalement, relire chacune des vingt-six dans toutes les rédactions du
-texte qu'elle oppose. Détail : les deux notes du 31 décembre, sous `153/`, puis
-celle des périodes assimilées, du 16 octobre.
+16 octobre. Le 31 décembre, trois erreurs ont été trouvées chez nous et
+corrigées. L'assiette de l'Ircantec va jusqu'à huit plafonds dès 1992, comme
+OpenFisca l'écrit. Deux employeurs à la fois se partagent un seul plafond, ce
+qu'il ne regarde pas. L'Arrco calcule la majoration pour enfants sans le
+coefficient d'anticipation dès 1999, quand les deux modèles la réduisaient. Le
+compte est de vingt-six erreurs chez lui et de six chez nous. Reste une décision
+du propriétaire : les signaler ou non à OpenFisca ; l'action se clôt ensuite.
+Avant tout signalement, relire chacune des vingt-six dans toutes les rédactions
+du texte qu'elle oppose. Une suite, trouvée en chemin : la réversion d'un décès
+d'avant 2019 oublie la majoration pour enfants de l'Agirc et de l'Arrco. Détail :
+les trois notes du 31 décembre, sous `153/`.
 
 **D'où elle vient.** L'action 136 (étape 2). Le 1er octobre 2026, les
 48 profils que l'oracle confrontait à OpenFisca-France-Pension

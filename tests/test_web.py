@@ -1537,8 +1537,9 @@ _NON_RESIDENT_TROIS_ENFANTS = {"naissance": "1960", "liquidation": "62", "enfant
 @pytest.mark.parametrize("ajout", [
     {},
     # Mort en juin 2035, quand sa conjointe a cinquante-cinq ans et son dernier
-    # enfant, né en mai 2023, douze.
-    {"sexe": "H", "naissances": "2005, 2008, 2023-05", "conjoint": "1980",
+    # enfant, né en mai 2021, quatorze. Né après le départ, il n'aurait donné
+    # aucune majoration à l'Agirc-Arrco (circulaire 2020-02-DRJ, fiche 4, II.1).
+    {"sexe": "H", "naissances": "2005, 2008, 2021-05", "conjoint": "1980",
      "deces": "2035-06"},
 ], ids=["trois enfants", "dont un à charge"])
 def test_le_non_resident_ne_paie_rien_sur_les_majorations_pour_enfants_de_la_reversion(

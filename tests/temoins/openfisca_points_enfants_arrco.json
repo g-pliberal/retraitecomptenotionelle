@@ -1,5 +1,5 @@
 {
-  "avertissement": "Deuxième implémentation, pas une source officielle. Il minore la majoration pour enfants à charge du coefficient d'anticipation, quand elle porte de 2012 à 2018 sur les droits bruts ; il ne lit son coefficient que par année entière.",
+  "avertissement": "Deuxième implémentation, pas une source officielle. Il minore du coefficient d'anticipation les majorations pour enfants de l'Arrco, que la caisse calcule sans lui depuis 1999 ; il ne lit son coefficient que par année entière.",
   "convention": {
     "categorie_salarie": "non-cadre du privé, ou cadre (`cadre`)",
     "comparaison": "La majoration de chaque régime telle que la pension la sert : chez OpenFisca, la majoration fois le coefficient d'anticipation ; au dépôt, sa part de la majoration pour enfants.",
@@ -255,7 +255,7 @@
         "enfants": 3,
         "liquidation": 2011,
         "naissance": 1948,
-        "objet": "huit trimestres de décote : 0,92 sur l'allocation et sa majoration",
+        "objet": "huit trimestres de décote : 0,92 sur l'allocation, non sur sa majoration",
         "regle": "minoration",
         "salaire": 23000.0
       }
@@ -359,8 +359,8 @@
         "enfants": 0,
         "liquidation": 2011,
         "naissance": 1948,
-        "objet": "un enfant à charge, huit trimestres de décote, avant 2012 : 5 % de l'allocation, coefficient compris",
-        "regle": "a_charge",
+        "objet": "un enfant à charge, huit trimestres de décote, avant 2012 : 5 % des droits de base, sans le coefficient",
+        "regle": "droits_bruts",
         "salaire": 23000.0
       }
     }

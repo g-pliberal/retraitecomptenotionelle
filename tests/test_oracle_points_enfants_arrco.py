@@ -14,13 +14,15 @@ chacun des deux modèles doit rendre exactement ce que SA règle commande.
   le point. L'écart était le nôtre, corrigé le 16 octobre 2026.
 * **La génération** : aucun plafond avant le 2 août 1951, chez l'un et l'autre.
 * **Les enfants à charge** : 5 % par enfant, la plus forte des deux
-  majorations. Avant 2012, sur l'allocation ; de 2012 à 2018, sur les droits
-  bruts, sans le coefficient : l'écart est celui d'OpenFisca.
+  majorations, sur les droits bruts, sans le coefficient, dès 1999 : l'écart
+  est celui d'OpenFisca.
 * **La minoration** : le coefficient d'anticipation frappe l'allocation, chez
-  l'un et l'autre, et sa majoration avant 2012 ; depuis, la caisse calcule
-  celle de l'Arrco sans lui (guide n° 9 de mars 2017), qu'OpenFisca minore
-  encore : l'écart est le sien. OpenFisca tronque le coefficient à l'année,
-  l'écart que ``tests/test_oracle.py`` tranche déjà.
+  l'un et l'autre. La caisse calcule la majoration de l'Arrco sans lui, avant
+  2012 (guide réglementaire de l'Agirc-Arrco, mise à jour du 10 mars 2016,
+  X.4.2) comme depuis (guide n° 9 de mars 2017) ; OpenFisca la minore encore :
+  l'écart est le sien, et il a été le nôtre avant 2012 jusqu'au 31 décembre
+  2026. OpenFisca tronque le coefficient à l'année, l'écart que
+  ``tests/test_oracle.py`` tranche déjà.
 """
 
 from __future__ import annotations
@@ -243,42 +245,47 @@ def test_aucun_plafond_avant_le_2_aout_1951(temoin, nous):
 
 def test_la_majoration_pour_enfants_a_charge_concorde(temoin, nous):
     """5 % par enfant à charge à la date d'effet, la plus forte des deux
-    majorations. Avant 2012, sur l'allocation : « une majoration de leur
-    allocation égale à 5 % » (accord du 25 avril 1996, article 12), le
-    coefficient compris ; sans décote, la question ne se pose pas. Les deux
-    concordent au centime."""
-    profils = _de_la_regle(temoin, A_CHARGE)
-    assert len(profils) == 2
-    for code, entree in profils:
-        profil, eux, moi = entree["profil"], entree["openfisca"]["arrco"], nous[code]["arrco"]
-        assert eux["points_enfants"] == eux["points_enfants_a_charge"] == pytest.approx(
-            TAUX_PAR_ENFANT_A_CHARGE * profil["a_charge"] * eux["points"]), code
-        assert moi["majoration"] == pytest.approx(_servie(eux), abs=0.01), code
+    majorations. Sans décote, les deux concordent au centime."""
+    (code, entree), = _de_la_regle(temoin, A_CHARGE)
+    profil, eux, moi = entree["profil"], entree["openfisca"]["arrco"], nous[code]["arrco"]
+    assert eux["points_enfants"] == eux["points_enfants_a_charge"] == pytest.approx(
+        TAUX_PAR_ENFANT_A_CHARGE * profil["a_charge"] * eux["points"])
+    assert moi["majoration"] == pytest.approx(_servie(eux), abs=0.01)
 
 
 def test_les_droits_bruts_sont_l_ecart_d_openfisca(temoin, nous):
-    """De 2012 à 2018, la majoration pour enfants à charge est « égale à 5 %
-    des droits bruts de l'ensemble de la carrière par enfant à charge »
-    (accord du 8 décembre 1961, annexe A, article 17, dans sa rédaction de
-    l'accord du 18 mars 2011) : sans le coefficient d'anticipation, que la
-    circulaire n° 2020-02-DRJ écarte en mots depuis 2019. Le dépôt la sert
-    entière au non-cadre né en 1951, parti en 2014 avec deux enfants à charge
-    et huit trimestres de décote ; OpenFisca la minore de 0,92."""
-    (code, entree), = _de_la_regle(temoin, DROITS_BRUTS)
-    eux, moi = entree["openfisca"]["arrco"], nous[code]["arrco"]
-    assert moi["coefficient"] == pytest.approx(
-        eux["coefficient_de_minoration"], abs=SIMPLE_PRECISION) and moi["coefficient"] < 1
-    assert moi["majoration"] == pytest.approx(eux["majoration_pension"], abs=0.01)
-    assert _servie(eux) < moi["majoration"]
+    """La majoration pour enfants à charge ne subit pas le coefficient
+    d'anticipation. De 1999 à 2011, « La majoration pour enfants à charge doit
+    être calculée sur les droits de base du participant, sans tenir compte des
+    coefficients d'anticipation ou d'ajournement » (guide réglementaire de
+    l'Agirc-Arrco, mise à jour du 10 mars 2016, X.4.2.1.3, a) ; de 2012 à 2018,
+    elle est « égale à 5 % des droits bruts de l'ensemble de la carrière par
+    enfant à charge » (accord du 8 décembre 1961, annexe A, article 17, dans sa
+    rédaction de l'accord du 18 mars 2011). Le dépôt la sert entière au
+    non-cadre né en 1948, parti en 2011 avec un enfant à charge, et à celui né
+    en 1951, parti en 2014 avec deux, l'un et l'autre à huit trimestres de
+    décote ; OpenFisca la minore de 0,92."""
+    profils = _de_la_regle(temoin, DROITS_BRUTS)
+    assert {entree["profil"]["liquidation"] for _, entree in profils} == {2011, 2014}
+    for code, entree in profils:
+        eux, moi = entree["openfisca"]["arrco"], nous[code]["arrco"]
+        assert moi["coefficient"] == pytest.approx(
+            eux["coefficient_de_minoration"], abs=SIMPLE_PRECISION) and moi["coefficient"] < 1, code
+        assert moi["majoration"] == pytest.approx(eux["majoration_pension"], abs=0.01), code
+        assert _servie(eux) < moi["majoration"], code
 
 
 # -- la minoration ---------------------------------------------------------------
 
-def test_la_minoration_frappe_l_allocation_et_sa_majoration(temoin, nous):
-    """Le coefficient d'anticipation frappe la majoration pour enfants nés ou
-    élevés avec l'allocation, chez l'un et l'autre : 0,92 pour deux années
-    d'anticipation, 0,78 pour cinq, que le départ à soixante ans en 2004 tire
-    de l'âge. Les deux concordent au centime."""
+def test_la_minoration_frappe_l_allocation_et_non_sa_majoration(temoin, nous):
+    """Le coefficient d'anticipation frappe l'allocation, chez l'un et l'autre :
+    0,92 pour deux années d'anticipation, 0,78 pour cinq, que le départ à
+    soixante ans en 2004 tire de l'âge. OpenFisca en minore aussi la majoration
+    pour trois enfants élevés ; le dépôt la sert entière, comme la caisse : « La
+    majoration doit être calculée sur les droits de base du participant, sans
+    tenir compte du coefficient d'anticipation dont ces droits ont pu être
+    affectés » (guide réglementaire de l'Agirc-Arrco, mise à jour du 10 mars
+    2016, X.4.2.2.2, a, pour les allocations liquidées de 1999 à 2011)."""
     profils = _de_la_regle(temoin, MINORATION)
     assert len(profils) == 2
     coefficients = set()
@@ -286,7 +293,8 @@ def test_la_minoration_frappe_l_allocation_et_sa_majoration(temoin, nous):
         eux, moi = entree["openfisca"]["arrco"], nous[code]["arrco"]
         assert moi["coefficient"] == pytest.approx(
             eux["coefficient_de_minoration"], abs=SIMPLE_PRECISION) and moi["coefficient"] < 1, code
-        assert moi["majoration"] == pytest.approx(_servie(eux), abs=0.01), code
+        assert moi["majoration"] == pytest.approx(eux["majoration_pension"], abs=0.01), code
+        assert _servie(eux) < moi["majoration"], code
         assert moi["pension"] == pytest.approx(
             eux["pension_brute"] * eux["coefficient_de_minoration"], rel=1e-4), code
         coefficients.add(moi["coefficient"])

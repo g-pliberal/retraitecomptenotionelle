@@ -1668,7 +1668,9 @@ referents:
           jusqu'au 30 juin 2005, « le minimum contributif majoré est
           calculé en fonction de la durée d'assurance validée sans
           distinction entre périodes cotisées et non cotisées ». Le
-          dépôt fait la même erreur (`droit/completer.py:266-271`)
+          dépôt suit la caisse : le majoré entier au prorata de la
+          durée d'assurance (fiche minimum_contributif, version
+          majoration_sans_distinction_2004)
         preuve: >-
           https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1518.pdf
       - constat: >-
@@ -1966,18 +1968,22 @@ referents:
           tests/temoins/openfisca_minima.json ;
           tests/test_oracle_minima.py
       - constat: >-
-          Il minore la majoration de l'Arrco et de l'Agirc pour enfants à
-          charge du coefficient d'anticipation, comme l'allocation
+          Il minore les majorations de l'Arrco pour enfants, à charge comme
+          nés ou élevés, du coefficient d'anticipation, avec l'allocation
           (`arrco_pension` : la pension et la majoration, fois le
           coefficient). Au non-cadre né en 1951, parti en 2014 avec deux
           enfants à charge et huit trimestres de décote : 175,09 euros, contre
-          190,32 au dépôt.
+          190,32 au dépôt ; à celui né en 1944, parti à soixante ans en 2004
+          avec trois enfants élevés : 23,69 euros, contre 30,38.
         tranche: >-
-          Accord du 8 décembre 1961, annexe A, article 17, dans sa rédaction
-          de l'accord du 18 mars 2011 : de 2012 à 2018, une majoration « égale
-          à 5 % des droits bruts de l'ensemble de la carrière par enfant à
-          charge » (fiche majoration_enfants_a_charge_agirc_arrco). Le dépôt
-          suit le texte
+          Guide réglementaire de l'Agirc-Arrco, mise à jour du 10 mars 2016,
+          titre X : l'Arrco calcule l'une et l'autre « sur les droits de base
+          du participant, sans tenir compte » du coefficient, de 1999 à 2011
+          (X.4.2.1.3 et X.4.2.2.2) comme depuis 2012 (X.3.3.4.1 et X.3.5.2.1) ;
+          l'Agirc « en tenant compte » de lui, comme OpenFisca. Le dépôt, qui
+          faisait la même erreur avant 2012, suit la caisse depuis le 31
+          décembre 2026 (fiches majoration_enfants_agirc_arrco et
+          majoration_enfants_a_charge_agirc_arrco)
         preuve: >-
           tests/temoins/openfisca_points_enfants_arrco.json ;
           tests/test_oracle_points_enfants_arrco.py
@@ -2399,9 +2405,9 @@ referents:
           Reprise le 8 octobre 2026 : fiche
           majoration_enfants_a_charge_agirc_arrco, dans les deux
           moteurs, à l'Arrco depuis 1999 et à l'Agirc depuis 2012,
-          sur les droits sans le coefficient d'anticipation, et
-          jusqu'aux dix-huit ans de l'enfant, que la revalorisation
-          suit à chaque échéance.
+          sur les droits sans le coefficient d'anticipation — avec
+          lui à l'Agirc jusqu'en 2018 —, et jusqu'aux dix-huit ans
+          de l'enfant, que la revalorisation suit à chaque échéance.
         preuve: >-
           `regimes/regimes_complementaires_prives.py:87-102` (le
           plus avantageux des deux), `:222-233` (Arrco) et

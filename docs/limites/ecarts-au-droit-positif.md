@@ -812,12 +812,11 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   l'enfant à charge de la complémentaire : à qui part avec un enfant de moins de
   dix-huit ans, l'Arrco depuis 1999, l'Agirc depuis 2012 et l'Agirc-Arrco
   servent cinq pour cent par enfant au lieu de la majoration pour enfants nés ou
-  élevés quand c'est plus, jusqu'à ses dix-huit ans (fiche
+  élevés quand c'est plus — en plus de celle des points de l'Arrco d'avant 1999,
+  à qui part avant 2012 —, jusqu'à ses dix-huit ans (fiche
   `majoration_enfants_a_charge_agirc_arrco`) ; l'enfant de dix-huit à vingt-cinq
   ans qui étudie, est apprenti ou cherche un emploi, et l'enfant invalide, n'y
-  sont pas à charge, et la majoration des enfants nés ou élevés à laquelle elle
-  se compare garde le coefficient d'anticipation que la caisse ne lui applique
-  pas.
+  sont pas à charge.
 - **Les trimestres des enfants dans les régimes spéciaux.** La SNCF, la RATP,
   les IEG, la CRPCEN, la Banque de France et la Comédie-Française ont leur
   fiche, lue article par article (`enfants_sncf`, `enfants_ratp`,

@@ -77,16 +77,24 @@ DU_PORTAGE = {
 PREMIER_PLAFOND = r"const PREMIER_PLAFOND_MAJORATION = new DateMois\((\d{4}), (\d{1,2})\);"
 #: Ce que le moteur lit dans la fiche elle-même, à la date d'effet
 #: (`FichesDatees`) : les régimes dont la majoration se calcule sur les droits
-#: sans le coefficient d'anticipation.
-LUS_PAR_LE_MOTEUR = {"sans_anticipation", "pourcentage_de_service"}
+#: sans le coefficient d'anticipation, ceux qui suivent le pourcentage de
+#: service, le jour avant lequel sont nés les enfants que des points comptent, et
+#: les régimes qui ne comptent pas l'enfant né après la date d'effet.
+LUS_PAR_LE_MOTEUR = {"sans_anticipation", "pourcentage_de_service", "enfants_nes_avant",
+                     "enfants_nes_a_la_date_d_effet"}
 #: Les régimes de l'Arrco que la fiche majore.
-ARRCO = {"arrco", "arrco_tranche_2", "arrco_tranche_2_entreprises_nouvelles", "arrco_cultes"}
+ARRCO = {"arrco", "arrco_tranche_2", "arrco_tranche_2_entreprises_nouvelles", "arrco_cultes",
+         "carcom"}
 #: Ce que les textes disent de l'assiette de la majoration, à chaque date
 #: d'effet : le jour où elle change, les régimes calculés sans le coefficient
-#: (``None`` : tous ceux de la fiche), et ce qu'en cite la version. Avant 2012,
+#: (``None`` : tous ceux de la fiche), et ce qu'en cite la version. Avant 1999,
 #: aucun texte lu ne le tranche : le modèle garde le coefficient, et le déclare.
 SANS_ANTICIPATION = (
     (None, set(), None),
+    # Guide réglementaire Agirc-Arrco, mise à jour du 10 mars 2016, X.4.2.2.2, a.
+    (date(1999, 1, 1), ARRCO,
+     "La majoration doit être calculée sur les droits de base du participant, sans tenir compte "
+     "du coefficient d'anticipation dont ces droits ont pu être affectés"),
     # Guide des salariés n° 9, « Majorations pour enfants », mars 2017.
     (date(2012, 1, 1), ARRCO,
      "le régime Arrco ne tient pas compte du coefficient de minoration pour le calcul des "
@@ -348,10 +356,11 @@ def test_le_plafond_du_regime_unifie_est_le_cumul_des_deux_plafonds():
 def test_chaque_version_dit_les_regimes_calcules_sans_le_coefficient():
     """Le portage lit la fiche à la date d'effet (les fiches datées de son
     paquet, ``moteur/donnees.json``) : chaque version nomme les régimes dont
-    la majoration se calcule sur les droits sans le coefficient d'anticipation (``sans_anticipation``) — l'Arrco de 2012 à
-    2018, et non l'Agirc, que le guide n° 9 de mars 2017 dit « en tenir
-    compte » ; tous depuis 2019, selon la circulaire 2020-02-DRJ ; aucun avant
-    2012, qu'aucun texte lu ne tranche et qu'une approximation déclare. Les
+    la majoration se calcule sur les droits sans le coefficient d'anticipation (``sans_anticipation``) — l'Arrco de 1999 à
+    2018, et non l'Agirc, que le guide réglementaire de mars 2016 et le guide n° 9
+    de mars 2017 disent « en tenir compte » ; tous depuis 2019, selon la
+    circulaire 2020-02-DRJ ; aucun avant 1999, qu'aucun texte lu ne tranche à
+    l'Arrco et qu'une approximation déclare. Les
     versions d'une même date d'effet en nomment les mêmes, et l'une d'elles
     cite le texte qui le dit."""
     paquet = Path(__file__).resolve().parents[1] / "moteur" / "donnees.json"

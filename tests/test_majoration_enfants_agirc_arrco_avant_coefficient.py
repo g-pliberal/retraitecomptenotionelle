@@ -8,9 +8,12 @@ appliqués » (circulaire Agirc-Arrco n° 2020-02-DRJ du 20 janvier 2020, fiche 
 II.2.1). De 2012 à 2018, « Lorsque la retraite est minorée : le régime Arrco ne
 tient pas compte du coefficient de minoration pour le calcul des majorations
 pour enfants ; le régime Agirc en tient compte » (guide des salariés n° 9,
-« Majorations pour enfants », mars 2017). Avant 2012, aucun texte lu ne le
-tranche : le modèle garde le coefficient, et la fiche le déclare. Le plafond
-borne la majoration ainsi calculée.
+« Majorations pour enfants », mars 2017). De 1999 à 2011, l'Arrco la calcule
+déjà « sur les droits de base du participant, sans tenir compte du coefficient
+d'anticipation » (guide réglementaire Agirc-Arrco, mise à jour du 10 mars 2016,
+titre X, X.4.2.2.2, a, lu le 31 décembre 2026 ;
+``tests/test_majoration_enfants_arrco_1999_2011.py``). Le plafond borne la
+majoration ainsi calculée.
 
 La majoration se pose comme le guide la pose : « Nombre de points de retraite
 (de la période) × valeur du point × Taux de majoration », sur les points et la
@@ -91,9 +94,10 @@ MAJORATIONS = [
     # Au taux plein, rien ne bouge : 10 % de l'allocation.
     ("unifie_2027", "arrco", None, 0.10, True),
     ("unifie_2027", "agirc_arrco", None, 0.10, True),
-    # Avant 2012, aucun texte lu ne tranche : le modèle garde le coefficient
-    # (accord du 25 avril 1996, article 11 : 5 % « de leur allocation »).
-    ("arrco_2010", "arrco", 0.88, 0.05, False),
+    # L'Arrco de 1999 à 2011 : ses points d'après 1998, à 5 % (accord du
+    # 25 avril 1996, article 11), sans le coefficient (guide réglementaire de
+    # mars 2016, X.4.2.2.2, a).
+    ("arrco_2010", "arrco", 0.88, 0.05, True),
 ]
 
 #: « Le montant du plafond des majorations pour enfants nés ou élevés reste

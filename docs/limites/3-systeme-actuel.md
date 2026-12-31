@@ -1044,10 +1044,12 @@ minoration qui les frappe (`tests/test_oracle_points_enfants_arrco.py`), a
 trouvé une erreur chez nous : le plafond de la majoration pour enfants nés ou
 élevés était, de 2012 à 2018, celui du régime unifié, commun aux deux régimes
 et double de celui de chacun ; il est désormais de <!--chiffre:partout(data/reference/regimes/arrco.yaml:servi.*.plafond_majoration_enfants)-->1 000<!--/--> € par régime au point
-du 1er janvier 2012, dans les deux moteurs. Les taux par période
-d'acquisition, les enfants à charge et le coefficient d'anticipation
-concordent ; son écart est le sien : de 2012 à 2018, il minore du coefficient
-la majoration pour enfants à charge, qui porte sur les droits bruts. La
+du 1er janvier 2012, dans les deux moteurs. Elle en a manqué une autre, que les
+deux modèles faisaient : l'Arrco calcule les majorations pour enfants sans le
+coefficient d'anticipation dès 1999 (guide réglementaire de la caisse, mise à
+jour du 10 mars 2016), ce que le nôtre, qui le gardait avant 2012, ne suit que
+depuis le 31 décembre 2026 ; OpenFisca les en minore encore. Les taux par période
+d'acquisition et le coefficient de l'allocation concordent. La
 septième, le salaire annuel moyen sur des salaires qui varient
 (`tests/test_oracle_salaire_annuel_moyen.py`), n'a rien trouvé chez nous :
 rejouée sous les coefficients et le plafond du dépôt, sa règle rend notre

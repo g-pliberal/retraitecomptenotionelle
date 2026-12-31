@@ -21,9 +21,9 @@ import { plusAns } from "../chronologie.js";
 import { formatFixe, formatG, formatPourcentage } from "../format.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import {
-  MAJORATION_ENFANTS, dateDEffet, derniereAnnee, etapeAu, ligneCotisee, majorationDuConjoint,
-  majorationDuRegime, minorationServie, minoreSesPensions, partsDeLaMajoration,
-  periodeDeLiquidation,
+  FICHE_DES_ENFANTS_NES_OU_ELEVES, MAJORATION_ENFANTS, dateDEffet, derniereAnnee, etapeAu,
+  ligneCotisee, majorationDuConjoint, majorationDuRegime, minorationServie, minoreSesPensions,
+  partsDeLaMajoration, periodeDeLiquidation,
 } from "./commun.js";
 import { pointsGratuits } from "./acquerir.js";
 import { dernieresAnnees, titreDeLaCciParis, trimestresAvpf } from "./compter.js";
@@ -130,26 +130,21 @@ export const PRORATAS_DU_CONJOINT = ["aucun", "duree_requise"];
 /**
  * La majoration de l'Agirc-Arrco pour enfants à charge, que `FichesDatees` lit à
  * la date d'effet (`majorationPourEnfantsACharge`), et les assiettes qu'une
- * version peut nommer : l'allocation servie, ou les droits de l'ensemble de la
- * carrière sans le coefficient d'anticipation.
+ * version peut donner à une allocation : celle qui est servie, ou les droits de
+ * l'ensemble de la carrière sans le coefficient d'anticipation.
  */
 export const FICHE_DES_ENFANTS_A_CHARGE = "majoration_enfants_a_charge_agirc_arrco";
 export const ASSIETTES_DES_ENFANTS_A_CHARGE = ["allocation", "droits_bruts"];
 
 /**
- * La majoration de l'Agirc-Arrco pour enfants nés ou élevés, dont `FichesDatees`
- * lit les versions à la date d'effet (`regimesSansAnticipation`).
- */
-export const FICHE_DES_ENFANTS_NES_OU_ELEVES = "majoration_enfants_agirc_arrco";
-
-/**
  * Les régimes qui calculent la majoration pour enfants nés ou élevés sur les
  * droits « sans tenir compte des coefficients d'anticipation éventuellement
  * appliqués » (circulaire Agirc-Arrco 2020-02-DRJ, fiche 4, II.2.1) pour une
- * pension prenant effet à `dateEffet` (AAAA-MM-JJ) : l'Arrco de 2012 à 2018,
- * toute la complémentaire depuis 2019 (`sans_anticipation`). La version des
- * points acquis à la date d'effet les nomme, comme toutes celles de cette
- * date ; aucun sans la fiche. Voir `regimes_sans_anticipation` du Python.
+ * pension prenant effet à `dateEffet` (AAAA-MM-JJ) : l'Arrco de 1999 à 2018
+ * (guide réglementaire de mars 2016, X.4.2.2.2, X.4.2.3.2 et X.3.3.4.1), toute
+ * la complémentaire depuis 2019 (`sans_anticipation`). La version des points
+ * acquis à la date d'effet les nomme, comme toutes celles de cette date ;
+ * aucun sans la fiche. Voir `regimes_sans_anticipation` du Python.
  */
 export function regimesSansAnticipation(moteur, dateEffet) {
   const version = moteur.fichesDatees.versionAuxDates(FICHE_DES_ENFANTS_NES_OU_ELEVES,
@@ -196,38 +191,59 @@ export function finsDeCharge(carriere, regle, dateEffet) {
 }
 
 /**
+ * La part que les points inscrits depuis l'année `depuis` prennent à la majoration pour
+ * enfants nés ou élevés d'un régime : chaque point y entre au taux de son crédit
+ * (`Droits.points`). Toute la majoration, si aucun point du régime n'a le sien.
+ */
+function partDesPointsDepuis(credits, regime, depuis) {
+  let tous = 0.0;
+  let recents = 0.0;
+  for (const [code, annee, points, taux] of credits) {
+    if (code === regime && taux !== null) {
+      tous += points * taux;
+      recents += annee >= depuis ? points * taux : 0.0;
+    }
+  }
+  return tous > 0.0 ? recents / tous : 1.0;
+}
+
+/**
  * Ce que les enfants à charge à la date d'effet ajoutent à la majoration pour
  * enfants de la complémentaire, date par date : `{enfants, taux, etapes}`, les
  * étapes `[[date, [[régime, part], ...]], ...]` ; `null` quand rien ne s'y
- * ajoute. Voir `majoration_pour_enfants_a_charge` du Python.
+ * ajoute. La plus forte des deux majorations est servie ; de 1999 à 2011, la
+ * comparaison ne porte que sur les points d'après 1998, la majoration que les
+ * anciens règlements donnent aux autres étant « cumulable » avec elle
+ * (`points_en_concurrence_depuis` ; guide réglementaire de mars 2016, X.4.2.1.3).
+ * `credits` : les points de chaque année, `Droits.points`. Voir
+ * `majoration_pour_enfants_a_charge` du Python.
  */
 export function majorationPourEnfantsACharge(moteur, carriere, dateEffet, pensions,
-  anticipations, nesEleves) {
+  anticipations, nesEleves, credits) {
   const version = moteur.fichesDatees.version(FICHE_DES_ENFANTS_A_CHARGE, dateEffet);
   if (version === null || !version.parametres.existe) {
     return null;
   }
   const regle = version.parametres;
-  if (!ASSIETTES_DES_ENFANTS_A_CHARGE.includes(regle.assiette)) {
-    throw new Error(`${FICHE_DES_ENFANTS_A_CHARGE}.${version.id} : assiette inconnue, `
-      + `${JSON.stringify(regle.assiette)}`);
+  for (const { assiette } of regle.allocations) {
+    if (!ASSIETTES_DES_ENFANTS_A_CHARGE.includes(assiette)) {
+      throw new Error(`${FICHE_DES_ENFANTS_A_CHARGE}.${version.id} : assiette inconnue, `
+        + `${JSON.stringify(assiette)}`);
+    }
   }
   const fins = finsDeCharge(carriere, regle, dateEffet);
   if (fins.length === 0) {
     return null;
   }
-  const montants = new Map();
-  for (const pension of pensions) {
-    const regime = moteur.catalogue.obtenir(pension.regime);
-    const periode = periodeDeLiquidation(regime, carriere.dateLiquidation);
-    if (pension.montant > 0.0 && periode !== null
-        && periode.avantages_non_contributifs.includes(MAJORATION_ENFANTS)) {
-      montants.set(pension.regime, pension.montant);
-    }
-  }
-  const coefficients = regle.assiette === "droits_bruts" ? anticipations : new Map();
+  // Les régimes que la version nomme, et eux seuls : l'UNIRS, dont les points
+  // d'avant 1962 sont de « l'ensemble de la carrière », n'en majore aucun pour
+  // les enfants nés ou élevés, et y entre.
+  const montants = new Map(pensions.filter(({ montant }) => montant > 0.0)
+    .map(({ regime, montant }) => [regime, montant]));
+  const enConcurrence = regle.points_en_concurrence_depuis ?? null;
   const allocations = [];
   for (const allocation of regle.allocations) {
+    const coefficients = allocation.assiette === "droits_bruts" ? anticipations : new Map();
     const assiettes = allocation.regimes
       .filter((code) => (montants.get(code) ?? 0.0) > 0.0)
       .map((code) => [code, montants.get(code) / (coefficients.get(code) ?? 1.0)]);
@@ -235,7 +251,10 @@ export function majorationPourEnfantsACharge(moteur, carriere, dateEffet, pensio
     for (const [, assiette] of assiettes) masse += assiette;
     if (masse > 0.0) {
       let nes = 0.0;
-      for (const [code] of assiettes) nes += nesEleves.get(code) ?? 0.0;
+      for (const [code] of assiettes) {
+        nes += (nesEleves.get(code) ?? 0.0) * (enConcurrence === null ? 1.0
+          : partDesPointsDepuis(credits, code, enConcurrence));
+      }
       allocations.push([assiettes, masse, nes]);
     }
   }
@@ -2401,7 +2420,8 @@ function completerAvecLeMinimum(reduits, { mesure = false, planchers = true }, m
 
   // LA MAJORATION POUR ENFANTS À CHARGE de la complémentaire, qui remplace
   // celle des enfants nés ou élevés quand elle est plus forte, tant qu'ils
-  // restent à charge : ce qu'elle y ajoute s'écrit dans la même majoration, et
+  // restent à charge, et de 1999 à 2011 s'ajoute à celle des points de
+  // l'Arrco d'avant 1999 : ce qu'elle y ajoute s'écrit dans la même majoration, et
   // ses étapes disent jusqu'à quand. Voir le Python.
   if (avantagesNonContributifs && carriere.nombre_enfants > 0) {
     const rang = avantages.findIndex((a) => a.code === MAJORATION_ENFANTS);
@@ -2411,7 +2431,7 @@ function completerAvecLeMinimum(reduits, { mesure = false, planchers = true }, m
     }
     const aCharge = majorationPourEnfantsACharge(
       moteur, carriere, dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET,
-      pensions, new Map(liquidees.anticipations ?? []), nesEleves);
+      pensions, new Map(liquidees.anticipations ?? []), nesEleves, droits.points);
     if (aCharge !== null) {
       const ajouts = new Map(aCharge.etapes[0][1]);
       let ajout = 0.0;

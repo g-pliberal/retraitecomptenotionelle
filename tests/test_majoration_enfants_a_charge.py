@@ -4,8 +4,10 @@ Le participant qui a un enfant à charge à la date d'effet de sa retraite
 complémentaire voit son allocation majorée de 5 % par enfant à charge, tant
 qu'il le reste, au lieu de la majoration pour enfants nés ou élevés quand elle
 est plus forte : à l'Arrco depuis 1999, à l'Agirc depuis 2012, à l'Agirc-Arrco
-depuis 2019, sur les droits sans le coefficient d'anticipation depuis 2012
-(fiche ``majoration_enfants_a_charge_agirc_arrco``).
+depuis 2019, sur les droits sans le coefficient d'anticipation, sauf à l'Agirc
+de 2012 à 2018 (fiche ``majoration_enfants_a_charge_agirc_arrco``). Ce que le
+guide réglementaire de mars 2016 dit des années 1999 à 2018 est rejoué dans
+``tests/test_majoration_enfants_arrco_1999_2011.py``.
 """
 
 from __future__ import annotations
@@ -69,15 +71,17 @@ def _pensions(comparaison) -> dict[str, float]:
 # -- la fiche --------------------------------------------------------------------
 
 def test_la_fiche_date_l_arrco_l_agirc_et_le_regime_unifie(saisies):
-    """Rien avant 1999 ; l'Arrco seule, sur l'allocation, jusqu'en 2011 ;
-    l'Arrco et l'Agirc chacune sur ses droits bruts de 2012 à 2018 ; une seule
-    allocation depuis 2019."""
+    """Rien avant 1999 ; l'Arrco seule, sur ses droits bruts, jusqu'en 2011, où
+    seuls les points d'après 1998 mettent les deux majorations en concurrence ;
+    l'Arrco sur ses droits bruts et l'Agirc sur son allocation de 2012 à 2018 ;
+    une seule allocation, sur les droits bruts, depuis 2019."""
     fiches = Simulateur().scenario_actuel.fiches_datees
     nom = completer.FICHE_DES_ENFANTS_A_CHARGE
     assert not fiches.regle(nom, "1998-12-01")["existe"]
     regles = [fiches.regle(nom, date) for date in ("1999-01-01", "2012-01-01", "2019-01-01")]
-    assert [r["assiette"] for r in regles] == ["allocation", "droits_bruts", "droits_bruts"]
-    assert [len(r["allocations"]) for r in regles] == [1, 2, 1]
+    assert [[a["assiette"] for a in r["allocations"]] for r in regles] == [
+        ["droits_bruts"], ["droits_bruts", "allocation"], ["droits_bruts"]]
+    assert [r.get("points_en_concurrence_depuis") for r in regles] == [1999, None, None]
     assert {r["taux_par_enfant"] for r in regles} == {0.05}
     assert {r["age"] for r in regles} == {18}
     assert "agirc" not in regles[0]["allocations"][0]["regimes"]

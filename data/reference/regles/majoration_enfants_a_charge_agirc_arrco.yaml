@@ -4,11 +4,12 @@ intitule: >-
   Le participant qui a un enfant à charge à la date d'effet de sa retraite complémentaire
   voit son allocation majorée de 5 % par enfant à charge, tant qu'il le reste ; elle ne se
   cumule pas avec la majoration pour enfants nés ou élevés, et la plus élevée des deux est
-  servie : à l'Arrco depuis le 1er janvier 1999, à l'Agirc depuis le 1er janvier 2012, à
+  servie, sauf de 1999 à 2011 pour les points d'avant 1999, dont la majoration s'y ajoute :
+  à l'Arrco depuis le 1er janvier 1999, à l'Agirc depuis le 1er janvier 2012, à
   l'Agirc-Arrco depuis 2019.
 domaine: enfants
-regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes, carcom, agirc,
-  agirc_entreprises_nouvelles, agirc_arrco]
+regimes: [unirs, arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes, carcom,
+  agirc, agirc_entreprises_nouvelles, agirc_arrco]
 etape: completer_tous_regimes
 face: droit
 etat: approchee
@@ -17,7 +18,8 @@ lit:
   trente ans de l'assuré, ne font jamais un enfant de moins de dix-huit ans au départ)
 - l'allocation de chaque régime de la complémentaire, et le coefficient d'anticipation qui
   l'a réduite (droit/liquider.py, Pensions.anticipations)
-- la majoration pour enfants nés ou élevés, plafond compris (fiche majoration_enfants_agirc_arrco)
+- la majoration pour enfants nés ou élevés, plafond compris (fiche majoration_enfants_agirc_arrco),
+  et, de 1999 à 2011, la part qu'y prennent les points acquis depuis 1999
 - liquidation.date_effet
 ecrit:
 - la majoration pour enfants de la complémentaire, portée à celle des enfants à charge quand
@@ -30,11 +32,14 @@ dates_qui_decident:
 # Les versions forment un partage de la date d'effet de la pension (§ 4.1). Le
 # moteur (droit/completer.py, `majoration_pour_enfants_a_charge`, et son jumeau)
 # lit : `existe` ; `taux_par_enfant` ; `age`, celui où l'enfant cesse d'être à
-# charge ; `assiette`, `allocation` (l'allocation servie) ou `droits_bruts` (les
-# droits de l'ensemble de la carrière, sans le coefficient d'anticipation) ;
+# charge ; `points_en_concurrence_depuis`, l'année depuis laquelle les points
+# portent une majoration pour enfants nés ou élevés qui ne se cumule pas avec
+# elle, celle des points d'avant s'y ajoutant (sans lui, aucune ne se cumule) ;
 # `allocations`, les régimes dont l'allocation se compare, chacune, à sa
-# majoration pour enfants nés ou élevés. Une assiette que le moteur ne connaît
-# pas l'arrête.
+# majoration pour enfants nés ou élevés, et son `assiette`, `allocation`
+# (l'allocation servie) ou `droits_bruts` (les droits de l'ensemble de la
+# carrière, sans le coefficient d'anticipation). Une assiette que le moteur ne
+# connaît pas l'arrête.
 versions:
 - id: avant_le_regime_unique_de_l_arrco
   statut: supposee
@@ -60,6 +65,25 @@ versions:
   statut: lue
   textes:
   - {reference: "accord du 25 avril 1996 relatif aux régimes complémentaires (Arrco), articles 11 à 13", en_vigueur: 1999-01-01}
+  - &guide_de_2016
+    reference: >-
+      guide réglementaire Agirc-Arrco, « Mise à jour du: 10 mars 2016 », titre X,
+      « Paiement des allocations », page
+      reglementation.agirc-arrco.eu/guides_html/guide_1/titre_niveau_1_12.html, lue dans sa
+      capture par Common Crawl du 17 janvier 2017 (hors JORF ; le site ne répond plus)
+    article: X.4.2.1.3, a, « Modalités de calcul de la majoration pour enfants à charge »
+    en_vigueur: 1999-01-01
+    citation: >-
+      « La majoration est fixée à 5 % par enfant à charge, quel que soit le nombre
+      d'enfants. Elle s'applique à l'ensemble de la carrière du participant, c'est-à-dire
+      aux périodes antérieures et postérieures au 1er janvier 1999. S'agissant des périodes
+      antérieures au 1er janvier 1999, cette majoration est cumulable avec les majorations
+      attribuées pour enfants nés ou élevés prévues par les anciens règlements de certaines
+      institutions ARRCO. La majoration pour enfants à charge doit être calculée sur les
+      droits de base du participant, sans tenir compte des coefficients d'anticipation ou
+      d'ajournement dont ces droits ont pu être affectés »
+    lu_le: 2026-12-31
+    empreinte: sha256:d324011d6ad8c869ebb94ba8a318e16a2c2a4fd81935db816bd2dd9561fcd1ea
   bornes:
     liquidation.date_effet: [1999-01-01, 2012-01-01]
   contenu:
@@ -70,15 +94,21 @@ versions:
       majoration de leur allocation égale à 5 % » (article 12) ; « Les participants ne
       pourront cumuler simultanément le bénéfice des majorations prévues aux articles 11 et
       12 ci-dessus » (article 13), l'article 11 servant 5 % au participant qui a élevé trois
-      enfants, sur la partie de carrière postérieure au 31 décembre 1998
+      enfants, sur la partie de carrière postérieure au 31 décembre 1998, une fois que « le
+      dernier des enfants du participant a cessé d'être à charge » (guide réglementaire,
+      X.4.2.2). Elle porte sur toute la carrière et sur les droits de base, sans le
+      coefficient d'anticipation ; la majoration que les anciens règlements donnent aux
+      points d'avant 1999 pour enfants nés ou élevés s'y ajoute
     beneficiaire: le participant de l'Arrco qui a un enfant à charge à la date d'effet
     parametres:
       existe: true
       taux_par_enfant: 0.05
       age: 18
-      assiette: allocation
+      points_en_concurrence_depuis: 1999
       allocations:
-      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes, carcom]
+      - regimes: [unirs, arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes,
+          carcom]
+        assiette: droits_bruts
   exemples: aucun trouvé
 - id: accord_du_18_mars_2011
   statut: lue
@@ -86,6 +116,14 @@ versions:
   - {reference: "accord du 18 mars 2011 relatif aux retraites complémentaires Agirc et Arrco, articles 7 et 8", en_vigueur: 2012-01-01}
   - {reference: "accord du 8 décembre 1961, annexe A, article 17, 1) et 3)", en_vigueur: 2012-01-01}
   - {reference: "convention collective nationale du 14 mars 1947, annexe I, article 6 bis, 1) et 3)", en_vigueur: 2012-01-01}
+  - <<: *guide_de_2016
+    article: X.3.5.2.1, « Droits directs », et X.3.6
+    en_vigueur: 2012-01-01
+    citation: >-
+      « AGIRC : les majorations sont calculées sur les droits du participant, en tenant
+      compte des coefficients d'anticipation éventuellement appliqués. ARRCO : les
+      majorations sont calculées sur les droits de base du participant, sans tenir compte
+      des coefficients d'anticipation éventuellement appliqués. »
   bornes:
     liquidation.date_effet: [2012-01-01, 2019-01-01]
   contenu:
@@ -98,16 +136,20 @@ versions:
       simultanément des 2 types de majorations ; c'est la majoration la plus élevée qui lui
       est accordée » (annexe A, article 17, et annexe I, article 6 bis, dans les mêmes
       termes) ; l'Agirc la sert « pour toute liquidation d'allocations prenant effet à
-      compter du 1er janvier 2012 » (accord du 18 mars 2011, article 8)
+      compter du 1er janvier 2012 » (accord du 18 mars 2011, article 8), et la calcule « en
+      tenant compte des coefficients d'anticipation », l'Arrco sans eux (guide
+      réglementaire de mars 2016, X.3.5.2.1)
     beneficiaire: le participant de l'Arrco ou de l'Agirc qui a un enfant à charge à la date d'effet
     parametres:
       existe: true
       taux_par_enfant: 0.05
       age: 18
-      assiette: droits_bruts
       allocations:
-      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes, carcom]
+      - regimes: [unirs, arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes,
+          carcom]
+        assiette: droits_bruts
       - regimes: [agirc, agirc_entreprises_nouvelles]
+        assiette: allocation
   exemples: aucun trouvé
 - id: accord_du_17_novembre_2017
   statut: lue
@@ -136,10 +178,10 @@ versions:
       existe: true
       taux_par_enfant: 0.05
       age: 18
-      assiette: droits_bruts
       allocations:
-      - regimes: [agirc_arrco, arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
+      - regimes: [agirc_arrco, unirs, arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
           arrco_cultes, carcom, agirc, agirc_entreprises_nouvelles]
+        assiette: droits_bruts
   exemples: aucun trouvé
 approximations:
 - version: [accord_du_25_avril_1996, accord_du_18_mars_2011, accord_du_17_novembre_2017]
@@ -152,34 +194,32 @@ approximations:
   effet: >-
     sous-estime la majoration du participant dont un enfant de dix-huit à vingt-cinq ans
     étudie au départ, et sa durée
-- version: [accord_du_18_mars_2011]
+- version: [accord_du_25_avril_1996, accord_du_18_mars_2011]
   ecart: >-
-    De 2012 à 2018, « Lorsque la retraite est minorée : le régime Arrco ne tient pas compte
-    du coefficient de minoration pour le calcul des majorations pour enfants ; le régime
-    Agirc en tient compte » (guide des salariés n° 9 de l'Agirc-Arrco, mars 2017) : des
-    deux majorations, peut-être. Le modèle calcule celle des enfants à charge sur les
-    droits bruts, sans le coefficient, à l'Agirc comme à l'Arrco ; celle des enfants nés
-    ou élevés à laquelle il la compare, sans le coefficient à l'Arrco et avec lui à
-    l'Agirc (fiche majoration_enfants_agirc_arrco, depuis le 3 novembre 2026).
-  effet: >-
-    si l'Agirc minorait aussi la majoration pour enfants à charge, la surestime, de la part
-    que le coefficient retire, pour le cadre parti avant le taux plein de 2012 à 2018 avec
-    un enfant à charge ; non mesuré
-- version: [accord_du_25_avril_1996]
-  ecart: >-
-    L'accord de 1996 ne met en concurrence l'enfant à charge qu'avec la majoration de son
-    article 11, sur les points d'après 1998 : celle que les règlements des anciennes caisses
-    servaient aux points d'avant 1999 s'y ajoutait peut-être. Le modèle compare à toute la
-    majoration pour enfants nés ou élevés.
-  effet: non mesuré ; les parents de trois enfants partis de 1999 à 2011 avec un enfant à charge
+    Depuis 2012, ne sont pris en compte que « les enfants nés ou ayant été élevés pendant neuf
+    ans avant le 16ème anniversaire et qui sont à la charge de l'allocataire à la date d'effet
+    de sa retraite » (guide réglementaire de mars 2016, X.3.5.1) : l'enfant recueilli depuis
+    moins de neuf ans n'ouvre rien. Avant 2012, la capture du guide annonce la définition sans
+    la montrer (X.4.2.1.2, a). Le modèle ne sait pas lesquels ont été recueillis, et compte
+    tous ceux que la personne déclare. Il ne porte pas non plus la majoration des déportés et
+    internés, que les droits de base comprennent avant 2012 (X.4.2.1.3, a).
+  effet: surestime la majoration du parent qui déclare un enfant recueilli depuis moins de neuf ans
 sources:
-  lu_le: 2026-10-08
+  lu_le: 2026-12-31
+  lectures_divergentes:
+  - >-
+    L'assiette de l'Agirc de 2012 à 2018 : « 5 % des droits bruts de l'ensemble de la
+    carrière » selon l'article 6 bis de l'annexe I, dans les mêmes termes que l'Arrco ; « sur
+    les droits du participant, en tenant compte des coefficients d'anticipation » selon le
+    guide réglementaire de mars 2016 (X.3.5.2.1), et le guide des salariés n° 9 de mars 2017,
+    « le régime Agirc en tient compte ». Le modèle suit la caisse, qui applique.
   prochaine_relecture: 2027-06-30
   a_relire:
   - >-
-    Lire la définition de l'enfant à charge que le conseil d'administration de l'Arrco et
-    la commission paritaire de l'Agirc donnaient avant 2019, et les règlements des caisses
-    de l'Arrco d'avant le régime unique, que l'index ne porte pas.
+    Lire la définition de l'enfant à charge que le conseil d'administration de l'Arrco
+    donnait avant 2012, que la capture du guide réglementaire annonce sans la montrer
+    (X.4.2.1.2 ; celle de 2012 à 2018, X.5.1.2, est celle de l'accord de 2017), et les
+    règlements des caisses de l'Arrco d'avant le régime unique, que l'index ne porte pas.
   lectures:
   - type: autre
     reference: >-
@@ -212,18 +252,31 @@ sources:
       articles 7 et 8 (l'Agirc, à compter du 1er janvier 2012)
     url: https://www.agirc-arrco.fr/storage/2021/11/liste_accords_paritaires_Agirc_Arrco.pdf
     date: 2026-10-08
+  - type: autre
+    reference: >-
+      guide réglementaire Agirc-Arrco, « Mise à jour du: 10 mars 2016 », titre X,
+      « Paiement des allocations », X.3.5, X.3.6, X.4.2.1 et X.5.1.2, lus dans la capture de
+      la page par Common Crawl du 17 janvier 2017 (sha256
+      d324011d6ad8c869ebb94ba8a318e16a2c2a4fd81935db816bd2dd9561fcd1ea) : 5 % par enfant à
+      charge sur toute la carrière, sans le coefficient d'anticipation à l'Arrco, avec lui à
+      l'Agirc ; avant 2012, cumulable avec les majorations des anciens règlements
+    url: http://reglementation.agirc-arrco.eu/guides_html/guide_1/titre_niveau_1_12.html
+    date: 2016-03-10
 code:
   javascript: >-
-    moteur/js/droit/completer.js : majorationPourEnfantsACharge, completer ;
+    moteur/js/droit/completer.js : majorationPourEnfantsACharge, partDesPointsDepuis,
+    completer ;
     moteur/js/droit/commun.js : partsDeLaMajoration, fusionnerLesCharges ;
     moteur/js/revalorisation.js : faireVivre
   parametres: >-
-    contenu.parametres de chaque version : existe, taux_par_enfant, age, assiette,
-    allocations
-  tests: [tests/test_majoration_enfants_a_charge.py]
+    contenu.parametres de chaque version : existe, taux_par_enfant, age,
+    points_en_concurrence_depuis, allocations
+  tests: [tests/test_majoration_enfants_a_charge.py, tests/test_majoration_enfants_arrco_1999_2011.py,
+    tests/test_oracle_points_enfants_arrco.py]
   moteur: >-
-    majoration_pour_enfants_a_charge compte les enfants à charge ; Pensions en garde les
-    anticipations (anticipations). Le paquet du site porte ses versions.
+    majoration_pour_enfants_a_charge compte les enfants à charge, et lit de chaque
+    allocation ses régimes et son assiette ; Pensions en garde les anticipations
+    (anticipations). Le paquet du site porte ses versions.
 referents:
   openfisca_france_pension:
     equivalent: >-
@@ -232,10 +285,10 @@ referents:
       d'enfants à charge au départ en entrée, sans fin de la charge
     confrontation: >-
       le 16 octobre 2026 (action 153, étape 2 ; tests/test_oracle_points_enfants_arrco.py) :
-      5 % par enfant à charge, la plus forte des deux majorations, et, avant 2012, sur
-      l'allocation coefficient compris, concordent au centime ; de 2012 à 2018, il minore
-      la majoration du coefficient d'anticipation, quand elle porte sur les droits bruts :
-      l'écart est le sien (registre)
+      5 % par enfant à charge, la plus forte des deux majorations, concordent au centime
+      sans décote ; il minore la majoration de l'Arrco du coefficient d'anticipation, quand
+      elle porte sur les droits de base, avant 2012 comme depuis (guide réglementaire de
+      mars 2016, X.4.2.1.3 et X.3.5.2.1) : l'écart est le sien (registre)
   til_pension:
     equivalent: >-
       til_pension/regime.py:246 et :272, au commit c4e0d50 : le plus fort des points des
@@ -251,8 +304,20 @@ historique:
   calcule désormais sans le coefficient d'anticipation à l'Arrco de 2012 à 2018 et partout
   depuis 2019 (action 130) : l'écart que déclarait l'approximation est levé, sauf à
   l'Agirc de 2012 à 2018, que le guide n° 9 laisse ouvert.
+- >-
+  2026-12-31 — le guide réglementaire de l'Agirc-Arrco de mars 2016, titre X (action 153,
+  étape 2, note 2026-12-31-la-majoration-pour-enfants-de-l-arrco-de-1999-a-2011.md) :
+  l'Arrco la calcule sans le coefficient d'anticipation dès 1999, et la cumule jusqu'en
+  2011 avec la majoration que les anciens règlements donnent aux points d'avant 1999 ;
+  l'Agirc, de 2012 à 2018, avec le coefficient ; les points de l'UNIRS d'avant 1962 sont de
+  « l'ensemble de la carrière ». Le modèle faisait l'inverse des trois premiers, et
+  oubliait les derniers.
 effet: >-
   Le salarié du privé qui part avec un enfant de moins de dix-huit ans voit sa complémentaire
   majorée de 5 % par enfant, au lieu de la majoration pour enfants nés ou élevés quand elle
   est plus forte, jusqu'aux dix-huit ans de l'enfant ; à l'Arrco depuis 1999, à l'Agirc depuis
-  2012.
+  2012. Un non-cadre né en juin 1945, parti à soixante ans en 2005 avec deux enfants à charge,
+  reçoit depuis le 31 décembre 2026 425,24 € par an et non 331,69 € ; né en 1949, parti de
+  même en 2009 avec trois enfants dont le dernier est à charge, 523,53 € et non 295,52 €,
+  puis 378,87 €. Un cadre né en 1953, parti à soixante et un ans en 2014 avec un enfant à
+  charge, 296,37 € et non 311,99 €.

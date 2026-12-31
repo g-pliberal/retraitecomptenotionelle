@@ -18,7 +18,8 @@ import {
 import { nomFiabilite, Fiabilite } from "../serie.js";
 import { primesSoumises } from "../primes.js";
 import {
-  SANS_DATE_D_EFFET, ageLegalDeLAssure, dateDEffet, ligneCotisee, periodeDeLiquidation,
+  FICHE_DES_ENFANTS_NES_OU_ELEVES, SANS_DATE_D_EFFET, ageLegalDeLAssure, dateDEffet,
+  ligneCotisee, periodeDeLiquidation,
   porteLesParentsAuFoyer,
 } from "./commun.js";
 import * as compter from "./compter.js";
@@ -1350,6 +1351,30 @@ export class Droits {
 }
 
 /**
+ * Combien d'enfants compte la majoration des points que `regime` a inscrits en `annee`,
+ * selon la version de la fiche. Ceux qui sont nés avant un jour (`enfants_nes_avant`), pour
+ * les points de l'Arrco d'avant 1999 d'une pension prise de 1999 à 2011 : « Seuls « les
+ * enfants de l'ouvrant droit » nés avant le 1er janvier 1999 […] sont pris en
+ * considération » (guide réglementaire Agirc-Arrco de mars 2016, X.4.2.3.1, a). Ceux qui
+ * sont nés à la date d'effet (`enfants_nes_a_la_date_d_effet`) : « les enfants nés
+ * postérieurement à cette date ne sont pas pris en compte » (X.3.1.3). Tous, sinon.
+ */
+export function enfantsDesPoints(moteur, carriere, regime, annee) {
+  const effet = dateDEffet(carriere) ?? SANS_DATE_D_EFFET;
+  const regle = moteur.fichesDatees.versionAuxDates(FICHE_DES_ENFANTS_NES_OU_ELEVES, {
+    "liquidation.date_effet": effet, "periode.debut": `${annee}-01-01`,
+  })?.parametres;
+  const nes = (compte) => carriere.naissancesDesEnfants.filter(([, jour]) => compte(jour)).length;
+  if (regle?.enfants_nes_avant?.regimes.includes(regime)) {
+    return nes((jour) => jour < regle.enfants_nes_avant.jour);
+  }
+  if (regle?.enfants_nes_a_la_date_d_effet?.includes(regime)) {
+    return nes((jour) => jour <= effet);
+  }
+  return carriere.nombre_enfants;
+}
+
+/**
  * L'étape : les points et les cotisations de chaque année, puis la durée
  * qu'un régime plafonne, puis les points attribués sans cotisation.
  * `avecPointsGratuits` à faux retire ces derniers. Voir `acquerir` dans le
@@ -1370,8 +1395,13 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
   const crediter = (code, annee, points, abattu = false) => {
     // Servis à la date d'effet : l'Agirc y prend le pourcentage de service de
     // son année (accord du 9 février 1994, article 2).
-    credits.push([code, annee, points, moteur.majorationsEnfantsPoints.taux(
-      code, annee, carriere.nombre_enfants, anneeLiquidation)]);
+    const tauxPour = (enfants) => moteur.majorationsEnfantsPoints.taux(
+      code, annee, enfants, anneeLiquidation);
+    let taux = tauxPour(carriere.nombre_enfants);
+    if (taux) {
+      taux = tauxPour(enfantsDesPoints(moteur, carriere, code, annee));
+    }
+    credits.push([code, annee, points, taux]);
     if (abattu) {
       abattus.push([code, annee, points]);
     }
