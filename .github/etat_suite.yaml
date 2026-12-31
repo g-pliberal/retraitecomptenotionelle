@@ -1,32 +1,22 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: rouge
-sources: 2545c50b9feb967ccd579f4f2d05b380f71fc967
-date: 2026-12-31T02:48:47Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52886436601
-echecs:
-  - "FAILED tests/test_indice_liquidation.py::test_la_page_sert_aux_fonctionnaires_la_pension_que_la_drees_releve - AssertionError: ('fonction_publique_etat_civile', {2010: 0.023578737871511546, 2011: 0.030073055029740114, 2012: 0.026188519978404434, 2013: 0.027433245785456695, ...})"
-presomptions: rouge
-presomptions_echecs:
-  - "FAILED tests/test_indice_liquidation.py::test_la_page_sert_aux_fonctionnaires_la_pension_que_la_drees_releve - AssertionError: ('fonction_publique_etat_civile', {2010: 0.008987318230062158, 2011: 0.015850404762186132, 2012: 0.01244015108970875, 2013: 0.014168815333596818, ...})"
-  - "FAILED tests/test_diagnostic_carrieres.py::test_cinq_ans_sans_emploi_peuvent_etre_valides - assert 170.86246920868234 == 170.861349 ± 1.7e-04"
-  - "FAILED tests/test_diagnostic_carrieres.py::test_l_eic_compare_des_trimestres_utiles_et_non_des_annees_sans_emploi - assert (32.1, 3.5, 1...8376507634307) == approx((32.1 ...76 ± 1.9e-06))"
-  - "FAILED tests/test_comportements.py::test_les_dates_de_1974_portent_leurs_propres_trimestres_et_pensions - AssertionError: assert [(2038, 164, ...9, 'surcote')] == [(2038, 164, ...0, 'surcote')]"
-  - "FAILED tests/test_calage_cohortes.py::test_le_releve_des_naissances_en_janvier_a_poids_fixes_garde_les_seuls_droits_ouverts - AssertionError: assert (2035, 'explo...ricole', 1972) == (2035, 'explo...ricole', 1973)"
-  - "FAILED tests/test_comportements.py::test_les_releves_conservent_chaque_profil_et_les_46_annees - assert (6 == 6 and -3.479734075 == -2.6 ± 0.4"
-  - "FAILED tests/test_diagnostic_carrieres.py::test_la_ventilation_de_la_revision_retrouve_chaque_annee - assert 0.1034855391650879 == 0.134 ± 0.03"
+etat: vert
+sources: 10a8d26bb347bb46ae1588385e508cac2eec7bb7
+date: 2026-12-31T03:56:06Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/52896295907
+presomptions: vert
 durees:
-  fabrique: 489
-  suite: 449
-  tranche_1: 341
-  tranche_2: 393
-  tranche_3: 328
-  tranche_4: 248
-  tranche_5: 331
-  tranche_6: 413
-  tranche_7: 318
-  tranche_8: 449
-  garde: 1177
+  fabrique: 449
+  suite: 490
+  tranche_1: 302
+  tranche_2: 465
+  tranche_3: 343
+  tranche_4: 382
+  tranche_5: 329
+  tranche_6: 317
+  tranche_7: 490
+  tranche_8: 374
+  garde: 171
 bouge:
   temoins: 289 sur 1064
   plus_grand_ecart: "indexation_pib_nominal, scénario 6 : 26 829 € → 27 068 € par an (+0,89 %)"
