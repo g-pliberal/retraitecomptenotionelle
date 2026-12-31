@@ -552,6 +552,12 @@ du défunt se partage — reste calculable par `convention_reversion="servie"`.
 C'est probablement la décision politiquement la plus lourde du dossier, et elle
 mérite d'être écrite plutôt que déduite.
 
+*Précisé le 31 décembre 2026.* Elle l'est depuis le 7 novembre (décisions 16 à
+28 de `docs/feuille_de_route_programme.md`) : les réversions d'un décès d'avant
+la bascule restent servies jusqu'à leur extinction, ce que la variante
+rétroactive compte depuis ce jour, et un décès d'après n'en ouvre plus de
+publique.
+
 ### 10. Le pilier capitalisé ne porte aucun aléa de marché
 
 Les versements obligatoires du tableau E sont placés sur des titres sans risque

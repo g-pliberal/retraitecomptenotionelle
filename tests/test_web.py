@@ -1415,7 +1415,7 @@ def test_la_reversion_de_la_sncf_paie_sa_cotisation_sous_la_moitie_du_plafond(sa
                 servie * (1 - taux) - 0.007 * plafond / 2,
                 majoration * (1 - taux))
     carte = _bloc(rendre("/simuler", champs)[1], 'id="resultats-reversion"',
-                  "Dans les systèmes 2, 3 et 4")
+                  "Les systèmes 2 et 3")
     cellules = next(c for c in _cellules(carte) if "SNCF" in c[0])
     (votre,), (sa, dont) = _nombres(cellules[1]), _nombres(cellules[3])
     for affiche, attendu in zip((votre, sa, dont), attendus):
@@ -1472,7 +1472,7 @@ def test_le_non_resident_ne_paie_rien_sur_les_majorations_pour_enfants_de_la_rev
     assert trois > 0 and (a_charge > 0) == bool(ajout)
     assert any(ligne["majoration"] > 0 for ligne in reversion["regimes"])
     carte = _bloc(rendre("/simuler", champs)[1], 'id="resultats-reversion"',
-                  "Dans les systèmes 2, 3 et 4")
+                  "Les systèmes 2 et 3")
     cellules = _cellules(carte)[1:]
     attendus = [nette(ligne) for ligne in reversion["regimes"]]
     affiches = [_nombres(cellule[3])[0] for cellule in cellules]
@@ -1504,12 +1504,57 @@ def test_la_majoration_pour_enfant_servie_apres_la_date_d_effet_se_dit():
               "naissances": "2031-02", "conjoint": "1975", "deces": "2030-06",
               "montants": "brut", "unite_revenu": "euros_mois", "salaire": "3500"}
     carte = _bloc(rendre("/simuler", champs)[1], 'id="resultats-reversion"',
-                  "Dans les systèmes 2, 3 et 4")
+                  "Les systèmes 2 et 3")
     cellules = next(c for c in _cellules(carte) if c[0].startswith("Régime général"))
     assert cellules[4] == "juillet 2030"
     assert ("(114 € de plus à partir de mars 2031, majoration pour enfants à charge, "
             "plus rien à partir de mars 2049 ; révisable jusqu'en février 2039)") \
         in cellules[3], cellules[3]
+
+
+@pytest.mark.parametrize("deces, gardee", [("2025-12", True), ("2026-01", False),
+                                          ("2030-06", False)])
+def test_la_carte_dit_ce_que_la_proposition_fait_de_la_reversion(contexte, deces, gardee):
+    """« Décès avant la bascule : réversion du droit actuel » : la décision 16 du
+    programme et sa lecture par le propriétaire, le 7 novembre 2026. La carte
+    disait « aucune réversion » à tous dans la proposition, au conjoint d'un
+    assuré mort en 2025 comme aux autres, quand la page Coût en sert encore 42
+    milliards en 2026 (action 186)."""
+    assert contexte.base.annee_bascule == 2026
+    champs = {"naissance": "1955", "liquidation": "64", "conjoint": "1957", "deces": deces,
+              "montants": "brut", "unite_revenu": "euros_mois", "salaire": "3500"}
+    carte = _texte_du_cumul(_bloc(rendre("/simuler", champs)[1], 'id="resultats-reversion"',
+                                  "Ce que ce montant suppose"))
+    assert "Les systèmes 2 et 3 n'en servent aucune" in carte
+    garde = ("Notre proposition garde celle-ci, comme toutes les réversions d'un décès "
+             "d'avant 2026 : votre conjoint toucherait la même.")
+    fin = ("Notre proposition n'en ouvre plus : elle ne garde que les réversions d'un décès "
+           "d'avant 2026.")
+    assert (garde in carte, fin in carte) == (gardee, not gardee), carte
+
+
+def test_les_pages_disent_que_la_proposition_garde_les_reversions_deja_versees(contexte):
+    """La même décision 16, sur les pages figées. Jusqu'au 31 décembre 2026,
+    l'accueil disait deux fois « aucune réversion », et la page Coût « Seul le
+    système actuel sert la pension de réversion », au-dessus de schémas qui en
+    montraient (action 186)."""
+    pages = {chemin: _texte_du_cumul(rendre(chemin, {})[1])
+             for chemin in ("/", "/cout", "/methode")}
+    for chemin, phrases in {
+        "/": ("Les réversions déjà versées continuent, jusqu'à la mort de ceux qui les touchent",
+              "Celle qui la touche déjà la garde, jusqu'à sa mort. Mais à compter de 2026, un "
+              "décès n'ouvre plus de réversion"),
+        "/cout": ("La proposition garde les réversions déjà versées, et n'en ouvre plus.",),
+        "/methode": ("Le système 4 garde aussi les réversions d'un décès d'avant la bascule, "
+                     "jusqu'à leur extinction, et n'en ouvre plus.",),
+    }.items():
+        for phrase in phrases:
+            assert phrase in pages[chemin], (chemin, phrase)
+    for chemin, texte in pages.items():
+        for phrase in ("sert aucune réversion", "ne sert pas de pension de réversion",
+                       "Seul le système actuel sert la pension de réversion",
+                       "Réversion supprimée", "réversion n'est plus servie"):
+            assert phrase not in texte, (chemin, phrase)
 
 
 @pytest.mark.parametrize("variation, revisions", [
@@ -1546,7 +1591,7 @@ def test_la_carte_dit_les_revisions_de_la_reversion_et_leurs_ressources(variatio
     for ajout, jusqu_a in (({}, "jusqu'à sa retraite"),
                            ({"conjoint_retraite": "2034-03"}, "jusqu'en juin 2034")):
         carte = _bloc(rendre("/simuler", {**champs, **ajout})[1], 'id="resultats-reversion"',
-                      "Dans les systèmes 2, 3 et 4")
+                      "Les systèmes 2 et 3")
         cellules = next(c for c in _cellules(carte) if c[0].startswith("Régime général"))
         assert cellules[4] == "juillet 2030"
         assert cellules[3].startswith("333 € (réduite : avec ses ressources, elle "
@@ -1576,7 +1621,7 @@ def test_la_ligne_ecretee_ne_dit_le_menage_que_forme_a_sa_date_d_effet(depuis, d
               "activite_conjoint": "30000", "nouvelle_union": "pacs",
               "ressources_nouveau_conjoint": "16000", "montants": "brut", **depuis}
     carte = _bloc(rendre("/simuler", champs)[1], 'id="resultats-reversion"',
-                  "Dans les systèmes 2, 3 et 4")
+                  "Les systèmes 2 et 3")
     cellules = next(c for c in _cellules(carte) if c[0].startswith("Régime général"))
     assert cellules[4] == "juillet 2030"
     assert cellules[3].startswith(debut), cellules[3]
@@ -1601,7 +1646,7 @@ def test_la_carte_dit_revisable_la_reversion_que_rien_ne_revise(ajout, jusqu_a):
               "deces": "2030-06", "ressources_conjoint": "30000",
               "activite_conjoint": "30000", "montants": "brut", **ajout}
     carte = _bloc(rendre("/simuler", champs)[1], 'id="resultats-reversion"',
-                  "Dans les systèmes 2, 3 et 4")
+                  "Les systèmes 2 et 3")
     cellules = _cellules(carte)
     general = next(c for c in cellules if c[0].startswith("Régime général"))
     assert ("ressources des trois mois qui précèdent sa date d'effet : 21 000 € "
@@ -1638,7 +1683,7 @@ def test_la_carte_nomme_le_minimum_que_la_reversion_ne_compte_pas(champs, nom):
     relève, morts en juin 1985 ; le salarié de 1955 au minimum contributif,
     mort en mai 2024."""
     carte = _bloc(rendre("/simuler", champs)[1], 'id="resultats-reversion"',
-                  "Dans les systèmes 2, 3 et 4")
+                  "Les systèmes 2 et 3")
     cellules = next(c for c in _cellules(carte) if c[0].startswith("Régime général"))
     assert re.search(rf"\(dont [\d ]+ € {nom}, que la réversion ne compte pas\)",
                      cellules[1]), cellules[1]
@@ -1671,7 +1716,7 @@ def test_la_carte_dit_les_mois_des_ressources_de_la_date_d_effet(ajout, effet, r
               "deces": "2030-06", "ressources_conjoint": "30000",
               "activite_conjoint": "30000", "montants": "brut", **ajout}
     carte = _bloc(rendre("/simuler", champs)[1], 'id="resultats-reversion"',
-                  "Dans les systèmes 2, 3 et 4")
+                  "Les systèmes 2 et 3")
     cellules = next(c for c in _cellules(carte) if c[0].startswith("Régime général"))
     assert cellules[4] == effet
     assert f"({ressources}" in cellules[3], cellules[3]
@@ -1726,7 +1771,7 @@ def test_avant_juillet_2004_la_carte_dit_les_mois_de_la_demande_ou_du_deces(
     champs = {"naissance": "1935", "sexe": "H", "liquidation": "60", "conjoint": "1945-06",
               "deces": "1996-03", "montants": "brut", **ajout}
     corps = rendre("/simuler", champs)[1]
-    carte = _bloc(corps, 'id="resultats-reversion"', "Dans les systèmes 2, 3 et 4")
+    carte = _bloc(corps, 'id="resultats-reversion"', "Les systèmes 2 et 3")
     cellules = next(c for c in _cellules(carte) if c[0].startswith("Régime général"))
     assert cellules[4] == effet
     assert f"({ressources}" in cellules[3], cellules[3]
@@ -3819,15 +3864,45 @@ def test_la_cascade_suit_la_liste_des_systemes():
         f"{set(pages.MARCHES_SYSTEMES) ^ set(pages.SCENARIOS_MONTRES[1:])}"
     )
     # Et l'ordre des marches est celui de la liste, non celui du dictionnaire.
-    libelles = pages._libelles_cascade(site().contexte, 0.1, 0.4)
+    libelles = pages._libelles_cascade(site().contexte, 0.1, 0.4, 0.25)
     rapports = {code: 1.0 for code in pages.SCENARIOS_MONTRES}
     rapports[COMPOSANTE_GARANTIE] = 0.0
-    marches = pages._marches_cascade(1000.0, 0.1, rapports, libelles)
-    attendus = ["Réversion supprimée"] + [
+    marches = pages._marches_cascade(1000.0, 0.1, rapports, libelles, 0.0, 0.25)
+    attendus = ["Fin des nouvelles réversions"] + [
         pages.MARCHES_SYSTEMES[code][0].format(**libelles)
         for code in pages.SCENARIOS_MONTRES[1:]
     ] + ["Garantie vieillesse"]
     assert [marche.libelle for marche in marches] == attendus
+    # Cent de réversion, dont le quart est encore servi : la marche n'en ôte
+    # que les trois autres quarts, en milliards.
+    assert marches[0].valeur == pytest.approx(-0.075)
+
+
+@pytest.mark.parametrize("annee", [2026, 2030, 2050])
+def test_la_cascade_et_les_schemas_de_la_page_cout_disent_la_meme_depense(contexte, annee):
+    """Deux figures d'une même page, une même année, un même total.
+
+    La cascade ôtait toute la réversion quand les schémas en montraient encore
+    42 milliards en 2026 : le modèle garde celles qui sont servies à la bascule
+    (décision 16 du programme, 7 novembre 2026), et la cascade ne le savait
+    pas. Chaque figure avait son test, et aucun ne les comparait : la page a
+    porté les deux totaux du 7 novembre au 31 décembre 2026.
+    """
+    corps = html.unescape(rendre("/cout", {"cascade": str(annee), "flux": str(annee)})[1])
+    lignes = [ligne for ligne in _cellules(_bloc(
+        corps, "Les chiffres de cette cascade", "</table>")) if ligne]
+
+    compte = pages._compte_flux(site().contexte, annee)
+    depenses = compte.ligne.postes_depenses("notionnel_liberal")
+    attendue = (depenses["droits_directs"] + depenses["droits_derives"]
+                + compte.garantie - compte.reprises) * compte.pib / 1000
+    arrivee = next(ligne for ligne in lignes if ligne[0].startswith("La proposition"))
+    assert float(arrivee[-1].replace(",", ".")) == pytest.approx(attendue, abs=0.06)
+    # Et la réversion qu'elle garde est celle que le schéma de l'année dessine.
+    gardee = _milliards_flux(depenses["droits_derives"] * compte.pib)
+    usages = [ligne[-1] for ligne in _cellules(corps)
+              if ligne[:2] == ["Régime unique", "Pensions de réversion"]]
+    assert usages == [gardee]
 
 
 def test_aucune_etiquette_de_cascade_n_ecrit_un_nombre_en_dur(contexte):

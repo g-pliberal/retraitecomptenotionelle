@@ -55,9 +55,10 @@ on interroge.
 
 **Il suit les décisions du programme arrêtées au 10 novembre 2026**
 (`docs/feuille_de_route_programme.md`), et non le site, qui ne les montre pas
-encore toutes : la réversion, le taux d'un salarié du privé avant
-l'intégration de sa complémentaire, l'apport pour un premier logement et la
-baisse des pensions étalée sur cinq ans s'y lisent autrement qu'ici. Ses
+encore toutes : la rente à deux des couples mariés, le taux d'un salarié du
+privé avant l'intégration de sa complémentaire, l'apport pour un premier
+logement et la baisse des pensions étalée sur cinq ans s'y lisent autrement
+qu'ici. Ses
 chiffres de flux et de parts de PIB sont ceux de la page Coût, relus le
 10 novembre 2026. Aucun test ne relit un fichier binaire : il porte sa date
 dans son nom pour cette raison, et se refait quand le programme bouge. Il

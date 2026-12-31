@@ -1,14 +1,14 @@
 # La réversion au scénario 6 : le plan, et le stock gardé au coût
 
-**Reprise, au 9 novembre 2026.** Étapes 1 et 3 faites : le coût du scénario 6
-garde les réversions servies à la bascule jusqu'à extinction (décision 16),
-et la garantie est servie d'office (décision 20,
-`2026-11-09-garantie-d-office.md`). Le site dément encore le stock gardé à
-cinq endroits, déclarés `contredite` (action 186) au catalogue des
-affirmations, dont la cascade de la page Coût, qui tombe court de la
-réversion gardée. Par quoi commencer : l'étape 2, le site qui dit le stock
-gardé, cascade d'abord ; puis le stock au simulateur (4), la rente sur deux
-têtes (5), le décès d'un actif (6), le README (7). Une étape par session.
+**Reprise, au 31 décembre 2026.** Étapes 1, 2 et 3 faites : le coût de la
+proposition garde les réversions servies à la bascule jusqu'à extinction
+(décision 16), le site le dit partout
+(`2026-12-31-site-reversions-gardees.md`), et la garantie est servie d'office
+(décision 20, `2026-11-09-garantie-d-office.md`). Par quoi commencer :
+l'étape 4, qui rattache au scénario 6 du simulateur le montant de la réversion
+d'un décès d'avant la bascule, que la carte dit déjà en mots ; puis la rente
+sur deux têtes (5), le décès d'un actif (6), le README (7). Une étape par
+session.
 
 **La demande.** Le 7 novembre 2026, le propriétaire ouvre une session du
 modèle pour porter au scénario 6, et à lui seul, les décisions 16 à 28 du

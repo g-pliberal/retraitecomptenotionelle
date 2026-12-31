@@ -8383,9 +8383,10 @@ const MAJORATION_REVERSEE = Object.freeze({
 /**
  * La réversion que le conjoint déclaré recevrait (le domaine de la réversion,
  * docs/architecture.md, § 11) : dans le système actuel, régime par régime ;
- * dans les trois autres, rien — les comptes notionnels ne servent que les
- * droits de qui a cotisé, et la proposition supprime la réversion avec les
- * autres avantages. Sans décès déclaré, le décès est supposé juste après le
+ * dans les deux suivants, rien — les comptes notionnels ne servent que les
+ * droits de qui a cotisé ; dans la proposition, celle d'un décès d'avant la
+ * bascule, la même qu'au système actuel, et rien ensuite (décision 16 du
+ * programme). Sans décès déclaré, le décès est supposé juste après le
  * départ, ou cette année pour qui est déjà parti : la réversion porte alors
  * sur la pension même que la page affiche, et dans ses euros.
  */
@@ -8653,6 +8654,14 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
     reserves.push("une demande de réversion le mois qui précède sa date d'effet");
   }
 
+  // Avant la bascule, la réversion du droit actuel, que la proposition garde
+  // jusqu'au décès de qui la touche ; après, aucune.
+  const bascule = comparaison.parametres.annee_bascule;
+  const proposition = Number(reversion.deces.slice(0, 4)) < bascule
+    ? "<strong>Notre proposition garde celle-ci</strong>, comme toutes les réversions d'un "
+      + `décès d'avant ${bascule} : votre conjoint toucherait la même.`
+    : "<strong>Notre proposition n'en ouvre plus</strong> : elle ne garde que les "
+      + `réversions d'un décès d'avant ${bascule}.`;
   return `
 <div class="carte" id="resultats-reversion">
 <h3>La réversion de votre conjoint</h3>
@@ -8661,10 +8670,8 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
 de pension de réversion, en euros de ${saisie.euros} comme les montants
 ci-dessus.</p>${avantLeDepart}
 ${tableau}
-<p>Dans les systèmes 2, 3 et 4, <strong>aucune réversion</strong> : les comptes
-notionnels ne servent que les droits de qui a cotisé, et notre proposition
-supprime la réversion avec les autres avantages qui ne viennent pas d'une
-cotisation.</p>
+<p>Les systèmes 2 et 3 n'en servent aucune : un compte notionnel ne rend que ce
+que chacun a cotisé. ${proposition}</p>
 <p class="discret">Ce que ce montant suppose : ${reserves.join(" ; ")}.</p>
 </div>`;
 }
@@ -13381,11 +13388,15 @@ export const MARCHES_SYSTEMES = {
 const MARCHE_REVERSION = "reversion";
 const MARCHE_REPRISES = "reprises";
 export const MARCHES_HORS_SYSTEMES = {
+  // La proposition garde les réversions servies à la bascule jusqu'à leur
+  // extinction (décision 16 du programme) : la marche n'ôte que celles qui ne
+  // s'ouvrent plus. Elle les ôtait toutes jusqu'au 31 décembre 2026, quand les
+  // schémas de la même page en montraient 42 milliards en 2026.
   [MARCHE_REVERSION]: [
-    "Réversion supprimée",
-    "{reversion} de la masse versée cette année-là, et le premier avantage "
-    + "non contributif du système : les comptes notionnels ne rendent que ce "
-    + "que l'assuré a cotisé",
+    "Fin des nouvelles réversions",
+    "la réversion fait {reversion} de la masse versée cette année-là, et la "
+    + "proposition en sert encore {gardee} : les réversions versées à la "
+    + "bascule, en {bascule}, sont gardées, et il ne s'en ouvre plus",
   ],
   [COMPOSANTE_GARANTIE]: [
     "Garantie vieillesse",
@@ -13402,16 +13413,17 @@ export const MARCHES_HORS_SYSTEMES = {
 /**
  * Ce que les accolades des étiquettes valent cette année-là. Tout nombre qu'une
  * étiquette affiche passe par ici : le taux de la proposition est un réglage
- * que l'adresse porte, et la part de réversion tombe d'un dixième aujourd'hui à
- * un dix-huitième en 2070.
+ * que l'adresse porte, la part de réversion tombe d'un dixième aujourd'hui à
+ * un dix-huitième en 2070, et ce que la proposition en garde, de tout à rien.
  */
-export function libellesCascade(contexte, partDerives, partReprise) {
+export function libellesCascade(contexte, partDerives, partReprise, partGardee) {
   const base = contexte.base;
   const ageLegal = base.age_legal_liberal ?? null;
   return {
     taux: g.pourcentage(base.taux_cotisation_liberal, false, 0),
     bascule: String(base.annee_bascule),
     reversion: g.pourcentage(partDerives, false, 1),
+    gardee: g.pourcentage(partGardee, false, 0),
     reprise: g.pourcentage(partReprise, false, 0),
     et_age: ageLegal === null ? "" : `, départ à ${age(ageLegal)}`,
     glose_age: ageLegal === null ? "" : (
@@ -13456,10 +13468,17 @@ function marcheCascade(code, valeur, libelles) {
  * porte pas les reprises, et le seul emprunt qu'on fasse au modèle est celui
  * qu'on lui fait partout ailleurs dans cette page — un rapport sans dimension,
  * jamais un niveau.
+ *
+ * `partGardee` est la part de la réversion du droit actuel que la proposition
+ * sert encore cette année-là, un avant la bascule. Elle ne va qu'à la
+ * proposition, dernier système de la chaîne ; posée sur la première marche,
+ * elle laisse les autres à la seule part directe, qu'elles décrivent.
  */
-export function marchesCascade(base, partDerives, rapports, libelles, partReprise = 0.0) {
+export function marchesCascade(base, partDerives, rapports, libelles,
+                               partReprise = 0.0, partGardee = 0.0) {
   const directe = base * (1.0 - partDerives);
-  const marches = [marcheCascade(MARCHE_REVERSION, -base * partDerives, libelles)];
+  const marches = [marcheCascade(
+    MARCHE_REVERSION, -base * partDerives * (1.0 - partGardee), libelles)];
   let precedent = 1.0;
   for (const code of SCENARIOS_MONTRES.slice(1)) {
     marches.push(marcheCascade(code, directe * (rapports[code] - precedent), libelles));
@@ -13677,22 +13696,28 @@ function coutDetailCascade(contexte, regards = null) {
   const garantieModele = projetee ? projetee.coutConstants(COMPOSANTE_GARANTIE) : 0.0;
   const partReprise = (projetee && garantieModele)
     ? projetee.reprisesConstants() / garantieModele : 0.0;
-  let arriveeMeur = partDirecte * (ligne.rapports.notionnel_liberal
-    + ligne.rapports[COMPOSANTE_GARANTIE]);
-  arriveeMeur -= partDirecte * ligne.rapports[COMPOSANTE_GARANTIE] * partReprise;
+  // Ce que la proposition sert, la dépense que les courbes et les schémas de
+  // la page comptent, plus sa garantie nette des reprises. Et la part de la
+  // réversion qu'elle garde, lue aux deux mêmes postes du bilan.
+  const arriveeMeur = ligne.depense("notionnel_liberal") * pib
+    + partDirecte * ligne.rapports[COMPOSANTE_GARANTIE] * (1.0 - partReprise);
+  const reversions = (systeme) => ligne.postesDepenses(systeme).droits_derives;
+  const partGardee = reversions("actuel") > 0.0
+    ? reversions("notionnel_liberal") / reversions("actuel") : 0.0;
 
-  const libelles = libellesCascade(contexte, ligne.partDerives, partReprise);
+  const libelles = libellesCascade(contexte, ligne.partDerives, partReprise, partGardee);
   const marches = [
     new g.Marche("Système actuel", depense / 1000, true, "var(--actuel)",
       `${sansNumero(LIBELLES_SYSTEMES.actuel)} : la dépense de retraite `
       + (publie ? `mesurée en ${annee}`
         : `que le compte du COR projette pour ${annee}`)),
   ].concat(
-    marchesCascade(depense, ligne.partDerives, ligne.rapports, libelles, partReprise),
+    marchesCascade(depense, ligne.partDerives, ligne.rapports, libelles, partReprise,
+      partGardee),
     [new g.Marche("La proposition", arriveeMeur / 1000, true, "var(--liberal)",
       `${sansNumero(LIBELLES_SYSTEMES.notionnel_liberal)} : pensions `
-      + "contributives et garantie vieillesse, nette de ce que les successions "
-      + "en rendent")],
+      + "contributives, réversions gardées et garantie vieillesse, nette de ce "
+      + "que les successions en rendent")],
   );
   const figure = g.cascade(
     `De la dépense du système actuel à celle de la proposition en ${annee}, `
@@ -13706,16 +13731,16 @@ function coutDetailCascade(contexte, regards = null) {
     "Année décomposée",
     offertes.map((millesime) => [String(millesime), lienVue(vues, "cascade", millesime)]),
     String(annee));
-  // La phrase sur la cotisation unique ne vaut que tant qu'elle ne déplace
-  // rien, c'est-à-dire avant la bascule.
+  // La phrase sur la cotisation unique et les réversions ne vaut que tant
+  // qu'elles ne déplacent rien, c'est-à-dire avant la bascule.
   const noteBascule = annee < bascule ? `
 <div class="note vigilance"><strong>La cotisation unique ne déplace rien en
 ${annee}, et c'est normal.</strong> Elle ne vaut que pour les droits acquis à
 compter de la bascule, en ${bascule} : aucun retraité de ${annee} n'en a acquis un
 seul sous elle, et sa marche est donc plate. Le chiffre a été calculé, et il
 vaut zéro. C'est la mesure centrale du programme : pour la voir peser, prenez
-une année plus tardive dans le sélecteur ci-dessus. Les reprises sur
-successions sont dans le même cas.</div>
+une année plus tardive dans le sélecteur ci-dessus. La fin des nouvelles
+réversions et les reprises sur successions sont dans le même cas.</div>
 ` : "";
   const sourcePib = publie
     ? `Les milliards sont ceux du PIB que l'INSEE publie pour ${annee}.`
@@ -14545,6 +14570,10 @@ ${milliards}. Les deux schémas sont à la même échelle.`,
   );
 }
 
+/** L'année où la note des réversions gardées s'arrête, entre la bascule et
+ *  l'horizon : la moitié en est éteinte en 2035. */
+const ETAPE_REVERSION_GARDEE = 2040;
+
 /**
  * Recettes et dépenses poste par poste, le système actuel et la proposition :
  * le tableau 2.2 du rapport annuel du COR refait pour deux systèmes, la même
@@ -14684,6 +14713,23 @@ function coutDetailPostes(contexte) {
       + "proposition garde ; et un point de la taxe sur la valeur du terrain, à 2 %, "
       + "qui remplace la taxe foncière, l'autre point allant aux communes."
     : "";
+  // Les réversions que la proposition garde s'éteignent avec ceux qui les
+  // touchent (décision 16 du programme) : ce qu'elle en sert à la bascule, en
+  // chemin et à l'horizon, en face de ce que le système actuel sert.
+  const { solde } = contexte.cout();
+  const reversions = (systeme, millesime) => solde.annee(millesime)
+    .postesDepenses(systeme).droits_derives;
+  const reversionGardee = [annee, ETAPE_REVERSION_GARDEE, solde.derniereAnnee]
+    .filter((millesime, rang) => rang === 0 || millesime > annee)
+    .map((millesime) => {
+      const [gardee, servie] = ["notionnel_liberal", "actuel"]
+        .map((systeme) => reversions(systeme, millesime));
+      const reste = gardee < 0.01 * servie ? "presque plus rien"
+        : enMilliards(comptes, gardee, millesime);
+      return `${reste} en ${millesime}, sur ${enMilliards(comptes, servie, millesime)} au `
+        + "système actuel";
+    })
+    .join(" ; ");
   const sourceMilliards = annee > anneePib
     ? `Les parts de PIB sont celles du compte du COR pour ${annee}, année `
       + `projetée. Le PIB de ${annee} n'est pas publié : les milliards sont `
@@ -14732,8 +14778,8 @@ n'acquièrent de droits à personne.${tvaRemplace}${horsDuTravail} Des transfert
 part qui ne paie pas un droit supprimé : la branche famille finance des droits
 que le compte notionnel ne sert plus, l'assurance chômage des cotisations qu'il
 porte. Côté dépenses, les
-pensions sont recalculées au franc le franc des cotisations, et la réversion
-n'est plus servie, ce que la dernière note détaille. La garantie vieillesse qui remplace l'ASPA est financée par l'impôt,
+pensions sont recalculées au franc le franc des cotisations, et il ne s'ouvre
+plus de réversion, ce que la dernière note détaille. La garantie vieillesse qui remplace l'ASPA est financée par l'impôt,
 hors du compte des cotisants ; la ligne pour mémoire porte ce que la
 trajectoire en compte cette année-là, et le dépliant qui lui est consacré en
 donne quatre lectures sur la distribution de l'enquête. Le pilier
@@ -14760,16 +14806,13 @@ ${coutNoteTva(contexte, annee, ligne, pib, anneePib)}
 
 ${coutNoteRestitution(contexte, annee, pib, anneePib)}
 
-<div class="note"><strong>Seul le système actuel sert la pension de
-réversion.</strong> Une réversion est ce qu'un conjoint survivant reçoit de la
-carrière d'un autre : la première dépense non contributive du système, un
-dixième environ de tout ce qui est versé. Les systèmes notionnels comparés ici
-retirent tous les avantages non contributifs, et celui-là comme les autres :
-ils ne rendent que ce qui a été cotisé, et c'est précisément ce qu'ils servent
-à mesurer. Le système actuel, lui, la sert, puisqu'il est le droit en vigueur.
-Les systèmes qui ne valent que pour l'avenir la servent jusqu'à leur bascule,
-n'étant jusque-là rien d'autre que le système actuel. Ensuite ils ne la
-servent plus, aux veuves d'avant comme à celles d'après.</div>
+<div class="note"><strong>La proposition garde les réversions déjà versées, et
+n'en ouvre plus.</strong> Une réversion est ce qu'un conjoint survivant reçoit
+de la carrière d'un autre : la première dépense non contributive du système, un
+dixième environ de tout ce qui est versé. Les systèmes 2 et 3 n'en servent
+aucune : ils ne rendent que ce qui a été cotisé, et c'est précisément ce qu'ils
+servent à mesurer. La proposition garde celles d'un décès d'avant ${base.annee_bascule},
+jusqu'à la mort de qui les touche : ${reversionGardee}.</div>
 `, "cout-postes");
 }
 
@@ -17509,7 +17552,9 @@ antérieures restant portées au compte aux taux réels ; le pilier capitalisé 
 et une garantie vieillesse, dégressive et servie à 65 ans comme l'ASPA, mais
 individualisée — 800 € par personne, plus 250 € pour qui vit seul, en euros de
 2026 — et financée par l'impôt. La page de simulation en détaille chaque étape,
-et la page Coût compte cette part à part.</p>`);
+et la page Coût compte cette part à part. Le système 4 garde aussi les
+réversions d'un décès d'avant la bascule, jusqu'à leur extinction, et n'en ouvre
+plus.</p>`);
 }
 
 /** La fusion des régimes, et comment une carrière se décrit. */
@@ -18650,10 +18695,11 @@ ${programmeGarantie(contexte)}`, "le-plancher"],
     ["Et si je meurs ? Et mon conjoint ?", `
 <p>Si vous mourez avant votre retraite, <strong>le capital de votre épargne
 retraite revient à vos héritiers</strong>, en entier. La pension de
-répartition, elle, s'éteint avec vous, et notre système ne sert pas de pension
-de réversion : chacun reçoit ce qu'il a cotisé. Pour un conjoint survivant aux
-ressources modestes, c'est la garantie vieillesse qui prend le relais.
-${veuve}.</p>`, ""],
+répartition, elle, s'éteint avec vous. <strong>Les réversions déjà versées
+continuent</strong>, jusqu'à la mort de ceux qui les touchent ; mais à compter
+de ${base.annee_bascule}, un décès n'en ouvre plus : chacun reçoit ce qu'il a
+cotisé. Pour un conjoint survivant aux ressources modestes, c'est la garantie
+vieillesse qui prend le relais. ${veuve}.</p>`, ""],
     ["Mon argent sera-t-il placé en Bourse ?", `
 <p><strong>Non.</strong> La retraite reste une retraite par répartition : les
 cotisations de l'année paient les pensions de l'année, et rien n'est placé.
@@ -19066,10 +19112,11 @@ enfants</h3>
 <p>Disons-le sans détour : c'est le point où notre proposition prend le plus.
 Aujourd'hui, une veuve touche une <strong>pension de réversion</strong> : une
 part de la pension de son mari, jusqu'à sa mort, qu'elle ne rembourse jamais
-et qui ne touche pas à ce que ses enfants hériteront. <strong>Notre système ne
-sert aucune réversion</strong> : chacun reçoit ce qu'il a cotisé, et rien de
-plus. Pour une femme dont la pension propre est petite, la garantie en prend
-la place.</p>
+et qui ne touche pas à ce que ses enfants hériteront. <strong>Celle qui la
+touche déjà la garde</strong>, jusqu'à sa mort. Mais à compter de
+${base.annee_bascule}, un décès n'ouvre plus de réversion : chacun reçoit ce
+qu'il a cotisé, et rien de plus. Pour une femme dont la pension propre est
+petite, la garantie en prend la place.</p>
 <p>Or cette garantie est une avance : la créance s'accumule tant que la veuve
 vit seule, et se reprend à sa mort sur la succession, qui porte le patrimoine
 du couple, et souvent aussi l'avance de son mari, laissée courir jusque-là. <a

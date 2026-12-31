@@ -242,14 +242,13 @@ affirmations:
     etat: verifiee
     controle: garantie_est_une_avance_reprise
 
-  - id: accueil.pas_de_reversion
+  - id: accueil.reversion_gardee
     page: /
-    extrait: "Notre système ne sert aucune réversion"
-    porte: aucun scénario notionnel ne sert de droit dérivé, seul le système actuel en sert
-    # Démentie le 7 novembre 2026 : le scénario 6 garde les réversions servies
-    # à la bascule (décision 16 du programme) ; l'étape du site la récrira.
-    etat: contredite
-    action: 186
+    extrait: "Celle qui la touche déjà la garde"
+    porte: >-
+      les réversions servies à la bascule le restent jusqu'à extinction, et il ne
+      s'en ouvre plus
+    etat: verifiee
     controle: scenario_6_garde_les_reversions_servies
 
   - id: accueil.reprise_premier_euro
@@ -1679,24 +1678,38 @@ affirmations:
     etat: verifiee
     controle: pas_des_generations
 
-  # L'accueil dit la même chose que la limite de la page Coût, avec d'autres
-  # mots, et échappait au catalogue : elle a été prise au filet le
-  # 20 septembre 2026, par une session qui ne touchait pas à cette page. Le
-  # contrôle est le même — c'est la même affirmation sur le modèle.
-  - id: accueil.aucune_reversion
-    page: /
-    extrait: "Notre système ne sert aucune réversion"
-    porte: les scénarios notionnels ne reconduisent pas la réversion
-    etat: contredite
-    action: 186
+  # La note de la page Coût, la réponse de l'accueil et la carte du simulateur
+  # disent la même décision du programme, la 16, avec d'autres mots : le
+  # contrôle est le même.
+  - id: cout.limite_reversion_gardee
+    page: /cout
+    extrait: "La proposition garde les réversions déjà versées, et n'en ouvre plus."
+    porte: >-
+      la proposition sert les réversions de la bascule jusqu'à extinction, les
+      systèmes 2 et 3 aucune
+    etat: verifiee
     controle: scenario_6_garde_les_reversions_servies
 
-  - id: cout.limite_reversion
-    page: /cout
-    extrait: "Seul le système actuel sert la pension de réversion."
-    porte: les scénarios notionnels ne reconduisent pas la réversion
-    etat: contredite
-    action: 186
+  - id: accueil.reversions_continuent
+    page: /
+    extrait: "Les réversions déjà versées continuent"
+    porte: >-
+      les réversions servies à la bascule le restent jusqu'à extinction, et il ne
+      s'en ouvre plus
+    etat: verifiee
+    controle: scenario_6_garde_les_reversions_servies
+
+  - id: accueil.mot_pension_de_reversion
+    page: /
+    extrait: "pension de réversion"
+    porte: le mot que la phrase suivante explique
+    etat: sans_portee
+
+  - id: simuler.reversion_plus_ouverte
+    page: /simuler
+    extrait: "Notre proposition n'en ouvre plus"
+    porte: un décès d'après la bascule n'ouvre pas de réversion dans la proposition
+    etat: verifiee
     controle: scenario_6_garde_les_reversions_servies
 
   - id: cout.limite_reprise
@@ -1723,19 +1736,14 @@ affirmations:
     porte: >-
       chaque marche est l'effet de sa mesure sachant les précédentes, et la
       somme des marches ne dépend pas de leur ordre
-    # Démentie le 7 novembre 2026 : la cascade ne porte pas la réversion que
-    # le scénario 6 garde (décision 16), et sa dernière barre tombe court
-    # d'autant ; l'étape du site de l'action 186 la lui ajoutera.
-    etat: contredite
-    action: 186
+    etat: verifiee
     controle: cascade_somme_exactement
 
   - id: cout.cascade_depense_pas_solde
     page: /cout
     extrait: "Une dépense n'est pas un solde."
     porte: la cascade ne porte que la dépense, et jamais les ressources
-    etat: contredite
-    action: 186
+    etat: verifiee
     controle: cascade_ne_porte_que_la_depense
 
   - id: cout.planchers_encadrent

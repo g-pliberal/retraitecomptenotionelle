@@ -2166,7 +2166,7 @@ def test_la_rubrique_des_reserves_de_la_page_cout_ne_suit_plus_le_patron():
     assert 3 <= liste.count("<li><strong>") <= RESERVES_MAXIMUM, liste.count("<li><strong>")
     # Les réserves déplacées sont lues là où elles se règlent ou se décrivent.
     assert "La recette réagit sur quatre points" in cout[cout.index('id="cout-postes"'):]
-    assert "Seul le système actuel sert la pension de" in cout[cout.index('id="cout-postes"'):]
+    assert "garde les réversions déjà versées" in cout[cout.index('id="cout-postes"'):]
     assert "sans toucher aux écarts entre carrières" in cout[cout.index('id="cout-equilibre"'):]
     simuler = rendre("/simuler", {})[1]
     assert "où ce stock est éteint" in simuler

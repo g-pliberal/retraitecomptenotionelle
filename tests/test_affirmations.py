@@ -2508,22 +2508,32 @@ def _(m: Modele):
 
 @controle("scenario_6_garde_les_reversions_servies")
 def _(m: Modele):
-    """ENCORE CONTREDITE : la proposition garde les réversions servies à la bascule.
+    """La proposition garde les réversions servies à la bascule, et n'en ouvre
+    plus : le programme les garde jusqu'à leur extinction (décision 16), au seul
+    scénario 6 (décision 28).
 
-    Les phrases qui disent qu'elle n'en sert aucune datent du 19 septembre
-    2026. Le 7 novembre, le programme garde les réversions déjà servies
-    jusqu'à leur extinction, au seul scénario 6 (décisions 16 et 28) : le
-    modèle les sert depuis. L'étape du site de l'action 186 récrira ces
-    phrases, et leur extrait tombera avec elles.
+    Les phrases du site l'ont démenti du 7 novembre au 31 décembre 2026 : elles
+    disaient que la proposition n'en servait aucune.
     """
     assert all(not ligne.reversion_servie for ligne in m.solde.annees)
-    ligne = m.solde.annee(m.base.annee_bascule + 4)
-    assert ligne.postes_depenses("actuel")["droits_derives"] > 0
-    assert ligne.postes_depenses("notionnel_liberal")["droits_derives"] > 0
-    # Les scénarios 2 à 5, eux, n'en servent toujours aucune.
+
+    def servie(annee, scenario):
+        return m.solde.annee(annee).postes_depenses(scenario)["droits_derives"]
+
+    # Toutes avant la bascule ; ensuite de moins en moins, chaque année ; plus
+    # rien à l'horizon, quand le système actuel en ouvre toujours.
+    bascule, horizon = m.base.annee_bascule, m.solde.derniere_annee
+    avant = bascule - 1
+    assert servie(avant, "notionnel_liberal") == pytest.approx(servie(avant, "actuel"))
+    parts = [servie(annee, "notionnel_liberal") / servie(annee, "actuel")
+             for annee in range(avant, horizon + 1)]
+    assert all(suivante < part for part, suivante in zip(parts, parts[1:]))
+    assert 0.0 < parts[bascule + 4 - avant] < 1.0
+    assert parts[-1] < 0.01 and servie(horizon, "actuel") > 0.0
+    # Les scénarios 2 à 5, eux, n'en servent aucune.
     for scenario in ("notionnel_retroactif", "notionnel_retroactif_employeur"):
-        assert ligne.postes_depenses(scenario)["droits_derives"] == pytest.approx(
-            0.0, abs=1e-15), scenario
+        assert m.solde.annee(bascule + 4).postes_depenses(scenario)[
+            "droits_derives"] == pytest.approx(0.0, abs=1e-15), scenario
 
 
 # .. la cascade : le compte tombe-t-il juste ? ...............................
@@ -2532,15 +2542,6 @@ def _(m: Modele):
 # somment EXACTEMENT à l'écart des deux totaux, sinon la dernière barre ne
 # retombe pas où elle devrait. Le dessin le montre à l'œil, et un écart d'un
 # millième s'y verrait mal — d'où ces contrôles, qui refont la somme.
-
-
-def _reversion_gardee_meur(ligne, actuel: float) -> float:
-    """La réversion que le scénario 6 garde (décision 16 du programme), de la
-    base ``actuel`` de la cascade : la figure ne la porte pas encore, et sa
-    dernière barre tombe court d'autant, jusqu'à l'étape du site de l'action
-    186. Les deux contrôles de la cascade le tiennent, la phrase qu'ils
-    gardent étant ``contredite`` d'ici là."""
-    return actuel * ligne.part_derives * ligne.part_reversion_gardee
 
 
 def _somme_cascade(marches) -> float:
@@ -2552,22 +2553,25 @@ def _cascade_de(m: Modele, ligne, base: float, part_reprise: float = 0.0):
     """Les marches d'une année, nommées sous les réglages du modèle."""
     return pages._marches_cascade(
         base, ligne.part_derives, ligne.rapports,
-        pages._libelles_cascade(site().contexte, ligne.part_derives, part_reprise),
-        part_reprise)
+        pages._libelles_cascade(site().contexte, ligne.part_derives, part_reprise,
+                                ligne.part_reversion_gardee),
+        part_reprise, ligne.part_reversion_gardee)
 
 
 @controle("cascade_somme_exactement")
 def _(m: Modele):
-    """ENCORE CONTREDITE, jusqu'à l'étape du site de l'action 186 : les marches
-    tombent exactement sur la proposition MOINS la réversion qu'elle garde
-    (:func:`_reversion_gardee_meur`), toute la réversion à l'année observée."""
-    assert _reversion_gardee_meur(m.observe, m.observe.depense_meur("actuel")) > 0.0
+    """Les marches tombent exactement sur la dépense de la proposition, les
+    réversions qu'elle garde comprises (décision 16 du programme) : toutes à
+    l'année observée, une part de moins en moins grande ensuite. La figure les
+    disait supprimées jusqu'au 31 décembre 2026, et sa dernière barre tombait
+    court d'autant : 43 milliards en 2025."""
+    en_route = m.solde.annee(m.base.annee_bascule + 4)
     for ligne, base in ((m.observe, m.observe.depense_meur("actuel")),
+                        (en_route, en_route.depense_meur("actuel")),
                         (m.horizon, m.horizon.depense_meur("actuel"))):
         marches = _cascade_de(m, ligne, base)
         arrivee = (ligne.depense_meur("notionnel_liberal")
-                   + ligne.depense_meur(COMPOSANTE_GARANTIE)
-                   - _reversion_gardee_meur(ligne, base)) / 1000
+                   + ligne.depense_meur(COMPOSANTE_GARANTIE)) / 1000
         assert _proche(base / 1000 + _somme_cascade(marches), arrivee)
         # L'ordre ne change pas le total, et c'est ce que la page affirme :
         # les marches sont additives, non composées.
@@ -2582,8 +2586,7 @@ def _(m: Modele):
     assert 0.0 < part_reprise < 1.0
     marches = _cascade_de(m, horizon, horizon.cout_constants("actuel"), part_reprise)
     arrivee = (horizon.cout_constants("notionnel_liberal")
-               + horizon.garantie_nette_constants()
-               - _reversion_gardee_meur(horizon, horizon.cout_constants("actuel"))) / 1000
+               + horizon.garantie_nette_constants()) / 1000
     depart = horizon.cout_constants("actuel") / 1000
     assert _proche(depart + _somme_cascade(marches), arrivee)
 
@@ -2598,7 +2601,7 @@ def _(m: Modele):
     # Le libellé se DÉDUIT du réglage, comme l'étiquette de la figure : l'écrire
     # ici en toutes lettres referait l'erreur que la figure ne fait plus.
     nom = pages.MARCHES_SYSTEMES["notionnel_liberal"][0].format(
-        **pages._libelles_cascade(site().contexte, m.observe.part_derives, 0.0))
+        **pages._libelles_cascade(site().contexte, m.observe.part_derives, 0.0, 1.0))
     marches = _cascade_de(m, m.observe, m.observe.depense_meur("actuel"))
     taux_unique = next(marche for marche in marches if marche.libelle == nom)
     assert g.signe_cascade(taux_unique.valeur, 1) == g.nombre(0.0, 1)
@@ -2612,18 +2615,14 @@ def _(m: Modele):
 
 @controle("cascade_ne_porte_que_la_depense")
 def _(m: Modele):
-    """Aucune marche ne vient des RESSOURCES, et le total est la dépense —
-    ENCORE CONTREDITE, jusqu'à l'étape du site de l'action 186, de la
-    réversion que la proposition garde (:func:`_reversion_gardee_meur`)."""
+    """Aucune marche ne vient des RESSOURCES, et le total est la dépense."""
     marches = _cascade_de(m, m.observe, m.observe.depense_meur("actuel"))
     depart = m.observe.depense_meur("actuel") / 1000
     assert not _proche(depart, m.observe.ressources_meur() / 1000)
     # La somme rejoint la DÉPENSE de la proposition, jamais son solde : si la
     # cascade portait un côté de recette, elle n'y retomberait pas.
-    gardee = _reversion_gardee_meur(m.observe, m.observe.depense_meur("actuel"))
-    assert gardee > 0.0
     arrivee = (m.observe.depense_meur("notionnel_liberal")
-               + m.observe.depense_meur(COMPOSANTE_GARANTIE) - gardee) / 1000
+               + m.observe.depense_meur(COMPOSANTE_GARANTIE)) / 1000
     assert _proche(depart + _somme_cascade(marches), arrivee)
     assert not _proche(arrivee, m.observe.ressources_de("notionnel_liberal")
                        * m.observe.pib / 1000)

@@ -539,7 +539,8 @@ G(a, L) = Σ_t  (probabilité de survie t années après la liquidation) × (1+�
   revalorisée ; les deux étant identiques, ils se compensent et le diviseur se
   réduit à l'espérance de vie résiduelle. Le résultat est directement lisible.
 - **Pas de réversion**, donc pas de rente sur deux têtes : la demande est
-  explicite sur ce point.
+  explicite sur ce point. La proposition garde seulement celles d'un décès
+  d'avant la bascule, jusqu'à leur extinction, hors de tout compte notionnel.
 
 Les tables elles-mêmes sont décrites au §9.
 
@@ -562,7 +563,7 @@ Sont **supprimés** dans les scénarios notionnels — tous activés par défaut
 | minimum contributif, minimum garanti, ASPA, PMR | supprimer les effets de seuil |
 | majoration pour trois enfants et plus | avantage sans cotisation |
 | majoration de durée d'assurance, AVPF | l'aide doit être versée au moment de la difficulté |
-| pension de réversion | seules les cotisations comptent |
+| pension de réversion | seules les cotisations comptent ; la proposition garde celles d'un décès d'avant la bascule |
 | bonifications, catégorie active | avantage sans cotisation |
 | périodes assimilées (chômage, maladie, service militaire) | pas de cotisation, pas de droit |
 | trimestres assimilés au régime de base | pas de cotisation, pas de droit |
@@ -596,8 +597,8 @@ ligne :
 | majoration pour trois enfants | oui, plafonnée en euros à la complémentaire |
 | majoration de durée d'assurance | oui, attribuée dans un régime |
 | AVPF | oui, salaire forfaitaire au SMIC porté au compte |
-| pension de réversion | **non** — elle ne concerne pas l'assuré lui-même |
-| bonifications, catégorie active | **non** — elles supposent des informations que le modèle n'a pas |
+| pension de réversion | oui, pour le conjoint déclaré, dans une carte à part : elle ne concerne pas l'assuré lui-même |
+| bonifications, catégorie active | oui, pour les statuts classés que la carrière déclare ; les bénéfices de campagne, les services aériens et le dépaysement manquent |
 | périodes assimilées | oui, motif par motif — et ce qu'elles ouvrent en services, à part |
 | carrières longues | oui, pour dire si le droit ouvre la liquidation |
 | décote et surcote | oui, barème propre à la fonction publique compris |

@@ -264,3 +264,45 @@ affirmations:
       recommandation de la garder avec sa condition (action 186,
       décision 128) ; elle quitte l'accueil le 14 novembre, et son
       contrôle, qui ne servait qu'à elle, s'en va.
+
+  # LA RÉVERSION QUE LA PROPOSITION GARDE. Ces trois phrases étaient démenties
+  # depuis le 7 novembre 2026, jour où le scénario 6 a gardé les réversions
+  # servies à la bascule (décision 16 du programme) ; les pages ne l'ont dit
+  # que le 31 décembre (action 186, étape 2 du plan de la page Coût).
+  - id: accueil.pas_de_reversion
+    page: /
+    extrait: "Notre système ne sert aucune réversion"
+    porte: aucun scénario notionnel ne sert de droit dérivé, seul le système actuel en sert
+    etat: contredite
+    action: 186
+    controle: scenario_6_garde_les_reversions_servies
+    retiree_le: 2026-12-31
+    motif: >-
+      fausse des réversions déjà versées, que la proposition garde ; l'accueil
+      dit « Celle qui la touche déjà la garde » (accueil.reversion_gardee)
+
+  - id: accueil.aucune_reversion
+    page: /
+    extrait: "Notre système ne sert aucune réversion"
+    porte: les scénarios notionnels ne reconduisent pas la réversion
+    etat: contredite
+    action: 186
+    controle: scenario_6_garde_les_reversions_servies
+    retiree_le: 2026-12-31
+    motif: >-
+      la même phrase, prise deux fois au catalogue ; l'autre réponse de
+      l'accueil dit « Les réversions déjà versées continuent »
+      (accueil.reversions_continuent)
+
+  - id: cout.limite_reversion
+    page: /cout
+    extrait: "Seul le système actuel sert la pension de réversion."
+    porte: les scénarios notionnels ne reconduisent pas la réversion
+    etat: contredite
+    action: 186
+    controle: scenario_6_garde_les_reversions_servies
+    retiree_le: 2026-12-31
+    motif: >-
+      fausse de la proposition, qui en sert encore 42 milliards d'euros en 2026 ;
+      la note de la page Coût dit « La proposition garde les réversions déjà
+      versées, et n'en ouvre plus. » (cout.limite_reversion_gardee)
