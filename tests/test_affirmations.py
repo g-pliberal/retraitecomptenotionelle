@@ -561,6 +561,23 @@ def _(m: Modele):
     assert all(ligne.rapports["notionnel_liberal"] != 1.0 for ligne in observees)
 
 
+@controle("comptes_theoriques_hors_programme")
+def _(m: Modele):
+    """Les systèmes 2 et 3 sont le compte pur : ils recalculent toute carrière
+    comme s'il avait toujours existé, celles d'avant la bascule comprises, et
+    rien du programme n'y entre — ni garantie, ni rente capitalisée. « Il ne
+    faut jamais les mélanger » (le propriétaire, 31 décembre 2026)."""
+    for ancienne in (m.deja_liquidee.notionnel_retroactif,
+                     m.deja_liquidee.notionnel_retroactif_employeur):
+        assert not _proche(ancienne.pension_annuelle,
+                           m.deja_liquidee.actuel.pension_annuelle, 1e-3)
+    for theorique in (m.smic.notionnel_retroactif, m.smic.notionnel_retroactif_employeur):
+        assert theorique.garantie_vieillesse is None
+        assert theorique.capitalisation is None
+    assert m.smic.notionnel_liberal.garantie_vieillesse.complement > 0
+    assert m.smic.notionnel_liberal.capitalisation is not None
+
+
 @controle("proposition_le_plus_souvent_sous_la_promesse")
 def _(m: Modele):
     """La réponse de l'accueil à « Ma retraite va-t-elle baisser ? ».

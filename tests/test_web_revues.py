@@ -958,12 +958,17 @@ def test_l_accueil_dit_son_principe_puis_six_arguments_sans_jargon():
 #: Ce que chaque page autre que l'accueil et Partager dit d'abord, mot pour
 #: mot, tel que le propriétaire l'a approuvé le 16 novembre 2026 (action 189,
 #: étape 2) : le titre, le chapeau, puis la note « En clair » quand la page en
-#: a une. Les chiffres en sont retirés (``…``) : ils restent calculés.
+#: a une. Les chiffres en sont retirés (``…``) : ils restent calculés. Deux
+#: textes ont changé le 31 décembre, parce que les faits les contredisaient (« il
+#: ne faut pas trop s'attacher à ce que je dis mais plutôt au réel ») : le
+#: chapeau du simulateur prêtait au parti les deux comptes théoriques, et la note
+#: du coût disait que la proposition ne dépenserait pas moins.
 CHAPEAUX_DES_PAGES = {
     "/simuler": ("Votre retraite, calculée en quelques secondes.",
-                 "Ce que les règles d'aujourd'hui vous donnent, et ce que notre "
-                 "compte vous donnerait. Le calcul se fait sur votre appareil : "
-                 "rien n'est envoyé.", None),
+                 "Ce que les règles d'aujourd'hui vous donnent, ce que vos seules "
+                 "cotisations vous donneraient, et ce que donnerait notre "
+                 "proposition. Le calcul se fait sur votre appareil : rien n'est "
+                 "envoyé.", None),
     "/cas-types": ("Treize carrières, sept générations.",
                    "Pour chaque métier et chaque année de naissance, la pension "
                    "avec notre proposition, comparée à celle d'aujourd'hui. "
@@ -974,9 +979,9 @@ CHAPEAUX_DES_PAGES = {
               "En clair. En …, les retraites ont coûté un peu plus qu'elles "
               "n'ont rapporté. L'argent vient surtout des cotisations, et de "
               "plus en plus de l'impôt. Sans rien changer, il manquerait … de "
-              "la facture en …. Notre compte ne dépenserait pas moins : il "
-              "verserait le même argent, partagé autrement, et s'ajusterait "
-              "chaque année au lieu d'attendre une réforme."),
+              "la facture en …. Notre proposition prélèverait moins, et "
+              "verserait moins : … Md € en …, garantie vieillesse comprise, au "
+              "lieu de … Md €."),
     "/risque": ("Ce que la retraite vous prend, et ce qu'elle ne rendra pas.",
                 "… par mois prélevés sur un salaire moyen, pour une promesse "
                 "que la loi révise à la baisse depuis trente ans.",
@@ -3309,3 +3314,154 @@ def test_chaque_mot_du_glossaire_sert_a_une_page():
                             r'|GLOSSAIRE\["([^"]+)"\]', texte))
     appeles = {mot for appel in appels for mot in appel if mot}
     assert sorted(set(mots) - appeles) == []
+
+
+# -- le réel, la théorie, la proposition (action 189, 31 décembre 2026) --------
+#
+# « Il faut bien différencier les différents scénarios. Il ne faut jamais les
+# mélanger » (le propriétaire) : le système 1 décrit le droit, les systèmes 2
+# et 3 sont des calculs purs, le 4 est la proposition du parti. Une page qui
+# prête à l'un ce qui est à l'autre est fausse, même quand la phrase est belle.
+
+
+def _resultats_d_un_salarie_du_prive() -> str:
+    return _sans_balises(rendre("/simuler", {
+        "naissance": "1990", "liquidation": "64", "salaire": "3553",
+        "unite_revenu": "euros_mois", "montants": "brut", "debut": "22"})[1])
+
+
+def test_le_simulateur_ne_dit_pas_notres_les_deux_comptes_theoriques():
+    """Le formulaire annonçait « notre compte depuis 1941 ou à partir de 2026 » :
+    ce sont les systèmes 2 et 3, que personne ne propose, et la variante « à
+    partir de 2026 » n'est plus montrée."""
+    page = _sans_balises(rendre("/simuler", {})[1])
+    assert "notre compte" not in page
+    assert ("calculée de quatre façons : les règles d'aujourd'hui, deux comptes théoriques, et "
+            "notre proposition") in page
+    partage = _sans_balises(rendre("/partager", {})[1])
+    assert "et les nôtres" not in partage
+    assert ("calculée quatre fois : le droit actuel, la théorie et notre "
+            "proposition") in partage
+
+
+def test_les_comptes_theoriques_disent_les_taux_qu_ils_portent():
+    """Leurs étiquettes disaient 11,3 % et 28 % du brut : ce que la paie
+    supporte, contribution d'équilibre générale comprise. Le compte ne porte que
+    les cotisations (décision du 2 octobre 2026), et la page Méthode le disait :
+    25,83 %. Les taux de 2026 d'un salarié du privé sous le plafond : 6,90 et
+    0,40 à la base plus 3,15 à l'Agirc-Arrco pour lui, 8,55, 2,11 et 4,72 pour
+    son employeur."""
+    salarie, employeur = 6.90 + 0.40 + 3.15, 8.55 + 2.11 + 4.72
+    resultats = _resultats_d_un_salarie_du_prive()
+    assert f"{g.nombre(salarie, 2)} % du brut pour un salarié du privé en 2026" in (
+        resultats.replace("\u202f", " ").replace("\u00a0", " "))
+    assert f"{g.nombre(salarie + employeur, 2)} % du brut" in (
+        resultats.replace("\u202f", " ").replace("\u00a0", " "))
+    assert "les 28 % prélevés aujourd'hui" not in resultats
+
+
+def test_la_page_cout_ne_prete_pas_la_theorie_a_la_proposition():
+    """La note d'ouverture disait que « notre compte ne dépenserait pas moins »,
+    sur la page où la proposition verse 344 Md€ en 2026 au lieu de 422 : c'est la
+    théorie d'un compte notionnel qui se règle seul, que ni la proposition ni
+    aucune courbe n'applique. L'équilibre de 2055 est celui de la proposition :
+    les comptes théoriques sont excédentaires dès 2026."""
+    page = _sans_balises(rendre("/cout", {})[1])
+    for faux in ("ne dépenserait pas moins", "Dépenser moins n'est pas économiser",
+                 "En comptes notionnels dès"):
+        assert faux not in page, faux
+    cout = site().contexte.cout()
+    an = site().contexte.base.annee_bascule
+    pib = pages._pib_de_conversion(site().contexte.comptes(), an)
+    actuel = cout.solde.annee(an).depense("actuel") * pib
+    proposition = pib * (cout.solde.annee(an).depense("notionnel_liberal")
+                         + cout.avenir.annee(an).part_pib(COMPOSANTE_GARANTIE))
+    assert proposition < 0.9 * actuel
+    en_clair = lambda texte: " ".join(texte.replace("\u202f", " ").split())
+    assert en_clair(
+        "Notre proposition prélèverait moins, et verserait moins : "
+        f"{pages.milliards(proposition, 0)} en {an}, garantie vieillesse comprise, au lieu de "
+        f"{pages.milliards(actuel, 0)}."
+    ) in en_clair(page)
+    assert re.search(r"Avec notre proposition dès \d{4}, les comptes se rééquilibrent", page)
+
+
+def test_la_page_cout_dit_ce_qui_separe_les_systemes_3_et_4_sur_le_passe():
+    """« Les systèmes 3 et 4 affichent le même montant sur ce passé […] seule la
+    garantie les sépare », sous un tableau qui en montre deux, 6 120 et 7 766
+    Md€ : la proposition garde les réversions, les comptes théoriques non."""
+    cout = site().contexte.cout()
+    ecart = cout.cumul("notionnel_liberal") / cout.cumul("notionnel_retroactif_employeur")
+    assert ecart > 1.1
+    page = _sans_balises(rendre("/cout", {})[1])
+    assert "affichent le même montant sur ce passé" not in page
+    assert ("Ce qui sépare les systèmes 3 et 4 sur ce passé est la réversion : la proposition "
+            "garde celles d'un décès d'avant la bascule") in page
+
+
+def test_les_systemes_2_et_3_sont_dits_theoriques_et_non_le_quatrieme():
+    """Une note rangeait la proposition parmi « des contrefactuels […] qu'aucun
+    droit ne permettrait », puis disait que la proposition du parti est
+    rétroactive. Et la page des carrières types définissait les deux comptes
+    purs par le programme : « ce que déplace chaque ingrédient de la
+    proposition »."""
+    cout = _sans_balises(rendre("/cout", {})[1])
+    assert "Les trois systèmes notionnels comparés ici sont des contrefactuels" not in cout
+    assert "Les systèmes 2 et 3 sont théoriques" in cout
+    assert "Le système 4 est une proposition" in cout
+    types = _sans_balises(rendre("/cas-types", {})[1])
+    assert "chaque ingrédient de" not in types
+    assert "le système stable, lui, n'existe pas" not in types
+    assert ("Les systèmes 2 et 3 sont des calculs théoriques, qu'aucun programme ne propose : "
+            "un compte notionnel pur") in types
+
+
+def test_aucune_page_ne_promet_un_reglage_annuel_que_rien_n_applique():
+    """Le coefficient d'équilibre est la théorie des comptes notionnels et la loi
+    suédoise. Aucune décision du programme ne le retient, et le modèle le
+    calcule sans l'appliquer : le site l'annonçait pourtant « appliqué chaque
+    année »."""
+    accueil = _sans_balises(rendre("/", {})[1])
+    for faux in ("publié et appliqué chaque année", "L'écart se solde chaque année"):
+        assert faux not in accueil, faux
+    risque = _sans_balises(rendre("/risque", {})[1])
+    assert "règle l'écart chaque année" not in risque
+    cout = _sans_balises(rendre("/cout", {})[1])
+    assert "En théorie, un système notionnel n'accumule ni cette dette ni cette réserve" in cout
+
+
+def test_l_accueil_compare_la_garantie_a_l_aspa_sans_l_arrondir_en_mieux():
+    """« La garantie est relevée par rapport à l'ASPA », sous un tableau où un
+    couple à 300 et 300 euros en reçoit 1 000 au lieu de 1 020."""
+    contexte_du_site = site().contexte
+    base = contexte_du_site.base
+    accueil = _sans_balises(rendre("/", {})[1]).replace("\u202f", " ").replace("\u00a0", " ")
+    assert "relevée par rapport à l'ASPA" not in accueil
+    assert "la garantie est relevée dans le même texte" not in accueil
+    seul = base.garantie_vieillesse_mensuelle + base.allocation_isolement_mensuelle
+    couple = 2 * base.garantie_vieillesse_mensuelle
+    # L'ASPA de 2026 : 1 043,59 € par mois pour une personne seule, 1 620,18 €
+    # pour un couple (service-public.gouv.fr, F16871).
+    attendu = (f"La garantie donne {g.euros(seul)} à qui vit seul, contre {g.euros(1043.59)} à "
+               f"l'ASPA, et {g.euros(couple)} à un couple, contre {g.euros(1620.18)}")
+    assert attendu.replace("\u202f", " ").replace("\u00a0", " ") in accueil
+
+
+def test_l_accueil_ne_dit_plus_que_les_reformes_ont_epargne_tous_les_retraites():
+    """L'accueil disait que les réformes « déplacent chaque fois l'effort sur
+    ceux qui n'ont pas encore pris leur retraite ». L'Insee attribue la plus
+    grosse économie à l'indexation sur les prix, qui vaut aussi pour les
+    pensions servies : 3,6 à 6 points de PIB, contre 2,5 aux autres mesures
+    (Insee Analyses n° 17, 2014). Ce que les cinq réformes ont en commun est de
+    changer les règles pour des carrières commencées."""
+    accueil = _sans_balises(rendre("/", {})[1])
+    assert "qui déplacent chaque fois l'effort" not in accueil
+    assert "qui changent les règles en cours de carrière" in accueil
+
+
+def test_l_accueil_nomme_les_cinq_pays_a_comptes_notionnels():
+    """L'OCDE en compte cinq (Pensions at a Glance 2025) ; l'accueil en nommait
+    quatre, et la présentation de novembre cinq."""
+    accueil = _sans_balises(rendre("/", {})[1])
+    assert ("Des comptes notionnels existent déjà en Suède, en Italie, en Pologne, en Lettonie "
+            "et en Norvège") in accueil

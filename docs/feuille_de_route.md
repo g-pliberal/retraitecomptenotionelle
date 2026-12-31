@@ -120,6 +120,13 @@ imprime ceux d'une action. Une action close emporte le dossier de ses notes sous
   modèle —, mais le dépôt ne le simule pas, et c'est le catalogue qui tient
   cet écart visible.
 
+  *Refermé le 31 décembre 2026.* Aucune des 139 décisions du programme ne
+  retient ce réglage annuel, et la 44 l'exclut quand il ferait baisser une
+  pension en euros. Les phrases disent désormais que l'écart se voit chaque année,
+  que la règle est celle de la théorie, et que rien ici ne l'applique ; leurs
+  entrées du catalogue sont `verifiee`. Comment se règle une mauvaise année
+  reste une décision du propriétaire.
+
 - **Convertir les droits acquis à l'âge de départ effectif** — l'action 24,
   abandonnée le 19 septembre 2026. Elle demandait que les droits d'avant la
   bascule soient convertis en capital au diviseur de l'âge où l'assuré part
@@ -8324,17 +8331,17 @@ dans un module du calcul, avec son test, et la page le lit ; le site
 
 **Reprise, au 31 décembre 2026.** Une seule session sur les pages à la fois.
 L'aspect du parti (étapes 4 à 8) est fait, et le texte (étape 2) des neuf
-pages. Le 31 décembre, les pages relues côte à côte : la réversion gardée est
-dite partout, et ce qu'elles se contredisaient (SMIC, solde, femmes et hommes,
-régime unique) est corrigé et tenu par des tests, « une même chose dite à deux
-endroits » de `test_web_revues.py`. Reste ce qui attend le modèle ou une
-décision, par quoi commencer : la décision 89, les pensions qui montent, « En
-bref », la carte « Le taux », que la décision 48 dément, et le nom du site,
-« Retraite à comptes notionnels ». L'étape 3, la copie du parti, n'est pas
-transmise pour l'instant. Notes, sous `189/` :
-`une-meme-chose-a-deux-endroits`, `etape-2-le-texte-pour-l-electeur`,
-`etape-2-les-autres-pages`, `etape-4-la-coquille` à
-`etape-8-trois-gestes-natifs`.
+pages. Le 31 décembre, les pages relues côte à côte : ce qu'elles se
+contredisaient est corrigé, puis ce qui mêlait le droit, la théorie et la
+proposition ; des tests de `test_web_revues.py` tiennent les deux. Reste ce qui
+attend le modèle ou une décision, par quoi commencer : la décision 89, les
+pensions qui montent, « En bref », la carte « Le taux », que la décision 48
+dément, le nom du site, « Retraite à comptes notionnels », et la séparation de
+la théorie et du programme, que le propriétaire tranche. L'étape 3, la copie du parti,
+n'est pas transmise pour l'instant. Notes, sous `189/` :
+`le-reel-la-theorie-la-proposition`, `une-meme-chose-a-deux-endroits`,
+`etape-2-le-texte-pour-l-electeur`, `etape-2-les-autres-pages`,
+`etape-4-la-coquille` à `etape-8-trois-gestes-natifs`.
 
 **D'où elle vient.** Le 8 novembre 2026, le propriétaire : « J'aimerais
 changer le style du site. C'est beaucoup mieux sur cet autre site que j'ai

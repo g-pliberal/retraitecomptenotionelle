@@ -222,10 +222,9 @@ affirmations:
 
   - id: accueil.ecart_se_solde
     page: /
-    extrait: "L'écart se solde chaque année"
-    porte: le coefficient d'équilibre serait appliqué chaque année — le modèle le calcule sans l'appliquer
-    etat: contredite
-    action: 11
+    extrait: "L'écart se voit chaque année"
+    porte: le coefficient d'équilibre est calculé et publié chaque année, sans être appliqué
+    etat: verifiee
     controle: coefficient_calcule_jamais_applique
 
   - id: accueil.une_seule_prestation
@@ -411,10 +410,9 @@ affirmations:
 
   - id: accueil.transition_pilotage
     page: /
-    extrait: "Le chiffre qui ramène l'année à zéro est publié et appliqué chaque année."
-    porte: le coefficient d'équilibre serait appliqué — le modèle le calcule sans l'appliquer
-    etat: contredite
-    action: 11
+    extrait: "Le chiffre qui ramènerait l'année à zéro est publié chaque année"
+    porte: le coefficient d'équilibre est calculé et publié chaque année, sans être appliqué
+    etat: verifiee
     controle: coefficient_calcule_jamais_applique
 
   - id: accueil.transition_regime_unique
@@ -1154,10 +1152,11 @@ affirmations:
 
   - id: cout.depenser_moins
     page: /cout
-    extrait: "Dépenser moins n'est pas économiser."
-    porte: un système notionnel remonterait les pensions jusqu'à l'équilibre — le modèle ne le fait pas
-    etat: contredite
-    action: 11
+    extrait: "Notre proposition n'est pas qu'un compte notionnel."
+    porte: >-
+      la règle d'équilibre est la théorie du compte notionnel : le modèle la
+      calcule, et ne l'applique ni aux comptes théoriques ni à la proposition
+    etat: verifiee
     controle: coefficient_calcule_jamais_applique
 
   - id: cout.vieillesse_survie_entier
@@ -1190,7 +1189,7 @@ affirmations:
 
   - id: cout.recettes_droits_supprimes
     page: /cout
-    extrait: "Deux de ces recettes financent des droits que les systèmes notionnels ne servent pas."
+    extrait: "Deux de ces recettes financent des droits que les systèmes 2 à 4 ne servent pas ici."
     porte: le régime unique ne sert ni l'AVPF, ni les majorations, ni ce que le fonds de solidarité finance, et ces recettes sont retirées
     etat: verifiee
     controle: retrait_des_transferts
@@ -1266,10 +1265,19 @@ affirmations:
     etat: verifiee
     controle: depense_totale_et_repartition
 
+  - id: cout.systemes_theoriques
+    page: /cout
+    extrait: "Les systèmes 2 et 3 sont théoriques"
+    porte: >-
+      les deux comptes purs recalculent toute carrière comme si la règle avait
+      toujours existé, et rien du programme n'y entre
+    etat: verifiee
+    controle: comptes_theoriques_hors_programme
+
   - id: cout.contrefactuels
     page: /cout
-    extrait: "Les trois systèmes notionnels comparés ici sont des contrefactuels"
-    porte: les trois scénarios recalculent les pensions déjà liquidées
+    extrait: "Le système 4 est une proposition"
+    porte: la proposition recalcule aussi les pensions déjà liquidées
     etat: verifiee
     controle: proposition_retroactive
 
@@ -1351,10 +1359,9 @@ affirmations:
 
   - id: cout.notionnel_n_accumule_pas
     page: /cout
-    extrait: "Un système notionnel n'accumule ni cette dette ni cette réserve."
-    porte: un système notionnel se réglerait chaque année — le modèle accumule ses soldes
-    etat: contredite
-    action: 11
+    extrait: "En théorie, un système notionnel n'accumule ni cette dette ni cette réserve."
+    porte: la règle annuelle est la théorie — le modèle ne l'applique pas, et accumule les soldes
+    etat: verifiee
     controle: coefficient_calcule_jamais_applique
 
   - id: cout.dette_publique_observee
@@ -1770,7 +1777,7 @@ affirmations:
 
   - id: cout.garantie_hors_ligne_du_systeme_4
     page: /cout
-    extrait: "ligne du système 4 ne porte que ses pensions contributives"
+    extrait: "La ligne du système 4 ne compte pas la garantie vieillesse."
     porte: >-
       la garantie vieillesse, financée par l'impôt, n'entre pas dans la masse
       du scénario 6 : elle s'y ajoute, et les deux tableaux la portent sur une
@@ -2285,9 +2292,8 @@ affirmations:
   - id: risque.proposition_change
     page: /risque
     extrait: "Ce que nous proposons d'en faire."
-    porte: le compte notionnel ne supprime pas le risque, il le règle par le coefficient
-    etat: contredite
-    action: 11
+    porte: l'écart de chaque année est calculé et publié, et rien ne l'applique
+    etat: verifiee
     controle: coefficient_calcule_jamais_applique
 
   - id: risque.incidence_salariale

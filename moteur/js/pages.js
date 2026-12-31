@@ -278,9 +278,9 @@ export const DESCRIPTIONS = {
     + "pension vaut ce qui a été cotisé, sur un compte à votre nom, en euros, "
     + "avec un plancher pour chacun dès 65 ans — et le simulateur qui le "
     + "chiffre, carrière par carrière.",
-  "/simuler": "Votre retraite selon les règles d'aujourd'hui, et selon notre "
-    + "proposition. Le calcul se fait dans votre navigateur : rien n'est "
-    + "envoyé.",
+  "/simuler": "Votre retraite selon les règles d'aujourd'hui, selon vos "
+    + "seules cotisations, et selon notre proposition. Le calcul se fait dans "
+    + "votre navigateur : rien n'est envoyé.",
   "/cas-types": "Treize métiers, sept générations : ce que chaque pension "
     + "deviendrait avec notre proposition, comparée à celle d'aujourd'hui.",
   "/cout": "Ce que la retraite coûte, qui la paie et ce qui manque, de 1959 à "
@@ -290,8 +290,8 @@ export const DESCRIPTIONS = {
     + "disent pour la France.",
   "/avantages": "Ce que la retraite verse sans que personne l'ait cotisé : "
     + "quels droits, depuis quand, et combien ils coûtent.",
-  "/methode": "Comment votre pension se calcule avec notre compte, en trois "
-    + "opérations, et d'où viennent les chiffres du site.",
+  "/methode": "Comment votre pension se calcule avec un compte à votre nom, "
+    + "en trois opérations, et d'où viennent les chiffres du site.",
   "/partager": "Les chiffres du programme au format des réseaux sociaux, "
     + `1200 × 675, en filigrane ${g.SIGNATURE} : le plancher, le taux, `
     + "le déficit, la SNCF et la RATP, les factures d'énergie, et l'appel au "
@@ -682,13 +682,15 @@ function messageErreur(message) {
  * les réserves qui pèsent sur un chiffre sont répétées à côté de ce chiffre, là
  * où elles servent.
  */
-function bulleDuTitre(saisie) {
+function bulleDuTitre() {
   return g.bulle(
     "Ce que ce formulaire calcule",
     "Votre carrière, calculée de quatre façons : les règles d'aujourd'hui, "
-    + `<a href="${g.lien("/")}">notre compte</a> depuis 1941 ou à partir de `
-    + `${saisie.bascule}, et notre proposition entière. Rien n'est envoyé, et `
-    + "votre saisie ne se garde que dans votre navigateur.",
+    + "deux comptes théoriques, et "
+    + `<a href="${g.lien("/")}">notre proposition</a>. Les deux comptes, que `
+    + "personne ne propose, ne retiennent que vos cotisations, puis y ajoutent "
+    + "celles de votre employeur. Rien n'est envoyé, et votre saisie ne se garde "
+    + "que dans votre navigateur.",
   );
 }
 
@@ -1138,9 +1140,9 @@ export function formulaire(saisie, contexte, comparaison = null) {
     "Le simulateur",
     "Votre retraite, calculée "
     + '<span class="cle-texte">en quelques secondes.</span>',
-    "Ce que les règles d'aujourd'hui vous donnent, et ce que notre compte "
-    + "vous donnerait. Le calcul se fait sur votre appareil : rien n'est "
-    + "envoyé.",
+    "Ce que les règles d'aujourd'hui vous donnent, ce que vos seules "
+    + "cotisations vous donneraient, et ce que donnerait notre proposition. Le "
+    + "calcul se fait sur votre appareil : rien n'est envoyé.",
   );
   // Le formulaire porte TOUT ce dont il dépend, et pas seulement ce qu'il
   // montre : la situation et ce qu'on saisit décident des champs affichés, et
@@ -1154,7 +1156,7 @@ export function formulaire(saisie, contexte, comparaison = null) {
   ${g.cache("situation", saisie.situation)}
   ${g.cache("saisie_par", saisie.saisie_par)}
   ${reglagesSansChamp(saisie)}
-  <h2 class="serif" style="margin-top:0">Votre carrière${bulleDuTitre(saisie)}</h2>
+  <h2 class="serif" style="margin-top:0">Votre carrière${bulleDuTitre()}</h2>
   <p class="consigne" style="margin-top:0.3rem">${consigneDuFormulaire(saisie)}</p>
   ${releveFormulaire(saisie, affiliations)}
   ${basculeSituation(saisie)}
@@ -3492,8 +3494,8 @@ function partager(contexte) {
       "L'appel au simulateur",
       "Le simulateur",
       "Et vous, ça donne combien ?",
-      "Votre carrière, calculée quatre fois : les règles d'aujourd'hui, et "
-      + "les nôtres.",
+      "Votre carrière, calculée quatre fois : le droit actuel, la théorie et "
+      + "notre proposition.",
       "Modèle ouvert, données publiques. Tout se calcule dans votre "
       + "navigateur : rien n'est envoyé.",
       "claire appel",
@@ -7311,7 +7313,11 @@ function resultats(contexte, saisie, comparaison = contexte.simuler(saisie)) {
   };
 
   // La glose porte ce que le titre ne dit plus : DEPUIS QUAND la carrière est
-  // recalculée, et à quel taux. C'est ce qui explique l'ordre des montants.
+  // recalculée, et à quel taux. C'est ce qui explique l'ordre des montants. Les
+  // taux sont ceux que le compte PORTE, lus au régime unique : jusqu'au 31
+  // décembre 2026 la glose disait 11,3 % et 28 %, ce que la paie supporte,
+  // contributions d'équilibre comprises — le compte ne les porte pas.
+  const fusionne = contexte.simulateur(comparaison.parametres).regimeFusionne;
   const scenarios = bloc("actuel", "1. Système de répartition actuel",
     "le droit en vigueur, minima et majorations compris",
     ecarts.actuel, comparaison.tauxRemplacementActuel, 0.0, 0.0,
@@ -7319,14 +7325,19 @@ function resultats(contexte, saisie, comparaison = contexte.simuler(saisie)) {
       montants, constants.actuel),
     bulleConventionAgircArrco(comparaison, contexte.simulateur(comparaison.parametres)))
     + bloc("retroactif", "2. Ce que vous avez cotisé, part salariale seule",
-      "toute la carrière recalculée depuis 1941, sur la seule part "
-      + "salariale — 11,3 % du brut pour un salarié du privé",
+      "calcul théorique : toute la carrière recalculée depuis 1941, sur la "
+      + "seule part salariale — "
+      + `${g.pourcentage(fusionne.taux_cotisation_salarie, false, 2)} du brut `
+      + `pour un salarié du privé en ${fusionne.annee_bascule}, contributions `
+      + "d'équilibre non comprises",
       ecarts.retroactif,
       comparaison.tauxRemplacementRetroactif)
     + bloc("retroactif-employeur",
       "3. Ce que vous avez cotisé, part salariale + patronale",
-      "la même carrière recalculée depuis 1941, les deux parts "
-      + "comprises — les 28 % prélevés aujourd'hui",
+      "calcul théorique : la même carrière recalculée depuis 1941, les deux "
+      + "parts comprises — "
+      + `${g.pourcentage(fusionne.taux_cotisation_retraite, false, 2)} du brut, `
+      + "contributions d'équilibre non comprises",
       ecarts["retroactif-employeur"],
       comparaison.tauxRemplacement("notionnel_retroactif_employeur"))
     + bloc("liberal",
@@ -10712,9 +10723,10 @@ const GRILLES_CAS_TYPES = [
  * n'applique pas, et la clé le dit en tête, non en note de bas de page.
  */
 /**
- * « proposition » sur le système 4, « contrefactuel » sur les autres, rien
- * sur le système actuel : le badge redit là où l'erreur de lecture se produit
- * ce que le préambule a dit.
+ * « proposition » sur le système 4, « théorique » sur les autres, rien sur le
+ * système actuel : le badge redit là où l'erreur de lecture se produit ce que
+ * le préambule a dit. Il disait « contrefactuel », un mot de spécialiste, et la
+ * classe garde ce nom.
  */
 function badgeScenario(scenario) {
   if (scenario === "actuel") {
@@ -10723,7 +10735,7 @@ function badgeScenario(scenario) {
   if (scenario === "notionnel_liberal") {
     return '<span class="badge proposition">proposition</span>';
   }
-  return '<span class="badge contrefactuel">contrefactuel</span>';
+  return '<span class="badge contrefactuel">théorique</span>';
 }
 
 /** Le libellé d'un scénario en tête de ligne, avec son badge. */
@@ -11115,10 +11127,11 @@ chiffre</a>.`)}</div>
 
 <div class="fiches reperes">${reperes}</div>
 
-<p class="discret">Les systèmes 2 et 3 sont des contrefactuels : ils mesurent
-ce que déplace chaque ingrédient de <a href="${g.lien("/")}">la proposition</a>,
-la part patronale, puis le taux unique. Le modèle calcule aussi deux variantes
-qui conservent les droits acquis à la bascule ; le site ne les compare pas.</p>
+<p class="discret">Les systèmes 2 et 3 sont des calculs théoriques, qu'aucun
+programme ne propose : un compte notionnel pur, sur la part salariale seule, puis
+sur les deux parts. Le système 4 est <a href="${g.lien("/")}">la proposition</a>.
+Le modèle calcule aussi deux variantes qui conservent les droits acquis à la
+bascule ; le site ne les compare pas.</p>
 <fieldset class="onglets"><legend>Système affiché</legend>${onglets}</fieldset>
 <div class="panneaux">${panneaux}</div>
 <p class="discret">« Aujourd'hui » n'est pas un point fixe : le système actuel
@@ -11127,8 +11140,8 @@ ${enMilliards(comptes, -comptes.solde(obs), obs)}, et le Conseil d'orientation
 des retraites projette qu'il en manquera
 ${g.pourcentage(-comptes.solde(horizon), false, 2)} en ${horizon},
 ${enMilliards(comptes, -comptes.solde(horizon), horizon)}${auPib(comptes, horizon)}.
-Le choix réel se joue entre le notionnel et un système
-qui dérive ; le système stable, lui, n'existe pas.</p>
+Comparer un calcul au système actuel, c'est donc le comparer à un système
+qui dérive.</p>
 
 <p class="actions"><a class="bouton" href="${g.lien("/simuler")}">Calculer sur ma
 carrière</a><a href="${g.lien("/methode")}">Comment c'est calculé</a></p>
@@ -11375,6 +11388,12 @@ function cout(contexte, regards = null) {
     pibDesAnnees(comptes, anneesToutes),
   );
   const equilibre = solde.premiereAnneeEquilibree(reforme);
+  // Ce que chacun verse l'année de la bascule, en part du PIB : la proposition
+  // avec sa garantie, que l'impôt paie, sans quoi on la dirait moins chère
+  // qu'elle n'est.
+  const verseActuel = solde.annee(bascule).depense("actuel");
+  const verseProposition = solde.annee(bascule).depense(reforme)
+    + c.avenir.annee(bascule).partPib(COMPOSANTE_GARANTIE);
   // L'étalon des années projetées, dit sous la carte : ce que vaut un point.
   // Dans une bulle et non dans la phrase : la carte est au plafond de son
   // budget de lecture, et la lecture au survol montre déjà les milliards — la
@@ -11423,7 +11442,7 @@ function cout(contexte, regards = null) {
 <strong>L'écart va se creuser</strong> : en ${solde.derniereAnnee} il
 manquerait
 ${g.pourcentage(Math.abs(horizon.solde("actuel") / horizon.depense("actuel")), false, 0)}
-de la facture. En comptes notionnels dès ${bascule}, ${retourEquilibre}.${bulleHypothesesCout()}`,
+de la facture. Avec notre proposition dès ${bascule}, ${retourEquilibre}.${bulleHypothesesCout()}`,
     bilan,
     `Sources : DREES jusqu'en ${solde.premiereAnnee - 1}, Conseil
 d'orientation des retraites ensuite — c'est lui qui projette, pas nous. En
@@ -11517,9 +11536,10 @@ ${tete}
 ont coûté un peu plus qu'elles n'ont rapporté. L'argent vient surtout des
 cotisations, et de plus en plus de l'impôt. Sans rien changer, il manquerait
 ${g.pourcentage(Math.abs(horizon.solde("actuel") / horizon.depense("actuel")), false, 0)}
-de la facture en ${solde.derniereAnnee}. Notre compte ne dépenserait pas moins :
-il verserait le même argent, partagé autrement, et s'ajusterait chaque année au
-lieu d'attendre une réforme.</div>
+de la facture en ${solde.derniereAnnee}. Notre proposition prélèverait moins, et
+verserait moins : ${enMilliards(comptes, verseProposition, bascule)} en
+${bascule}, garantie vieillesse comprise, au lieu de
+${enMilliards(comptes, verseActuel, bascule)}.</div>
 
 <div class="fiches reperes">${reperes}</div>
 
@@ -11531,11 +11551,14 @@ ${carteProvenance}
 
 ${carteFlux}
 ${nonCotise}
-<div class="note"><strong>Dépenser moins n'est pas économiser.</strong> Notre
-compte ne laisse pas d'argent
-dormir : il remonte les pensions jusqu'à l'équilibre. La courbe en pointillés
-ne dit donc pas « on dépenserait moins ». Elle dit : <em>avec le même argent,
-on servirait autant, mais réparti autrement entre les carrières</em>.</div>
+<div class="note"><strong>Notre proposition n'est pas qu'un compte
+notionnel.</strong> En théorie, un tel compte verse ce qui rentre, ni plus ni
+moins : une règle y ajuste les pensions chaque année. Aucune courbe d'ici ne
+l'applique. Notre proposition, en pointillés, baisse aussi le prélèvement, de
+${g.pourcentage(TAUX_ACTUEL_TOTAL, false, 0)} du salaire à
+${g.pourcentage(tauxLiberal, false, 0)}, plus
+${g.pourcentage(contexte.base.taux_capitalisation_obligatoire, false, 0)} placés à
+votre nom : elle verse donc moins.</div>
 
 <div class="carte-appel">
 <h2>Et pour vous ?</h2>
@@ -12812,9 +12835,9 @@ la branche famille déclare verser, consolidé du côté des régimes qui
 reçoivent.</p>
 
 <div class="note"><strong>Deux de ces recettes financent des droits que les
-systèmes notionnels ne servent pas.</strong> Ils suppriment l'assurance
-vieillesse des parents au foyer et les majorations pour enfants. Ils
-comptent pourtant, dans les ressources qu'ils supposent inchangées, les
+systèmes 2 à 4 ne servent pas ici.</strong> Leur calcul ne compte ni l'assurance
+vieillesse des parents au foyer, ni les majorations pour enfants. Il
+compte pourtant, dans les ressources qu'il suppose inchangées, les
 ${milliards(comptes.transfertOrganisme("famille", derniere), 1)} de la branche
 famille de ${derniere}, soit
 ${g.pourcentage(supprimeCaisses, false, 2)} du PIB — et, avec les
@@ -13309,13 +13332,12 @@ ${g.tableau(
   )}
 
 
-<p class="discret"><strong>La ligne du système 4 ne porte que ses pensions
-contributives.</strong> La garantie vieillesse est financée par l'impôt et non
-par les cotisations : elle est tenue hors du compte des cotisants, et ne s'y
-trouve donc pas comprise. C'est pour cela que les systèmes 3 et 4 affichent le
-même montant sur ce passé : avant la bascule ils prélèvent les mêmes taux, et
-seule la garantie les sépare. Elle s'y ajoute, ligne suivante, et la dernière
-ligne donne le total.</p>
+<p class="discret"><strong>La ligne du système 4 ne compte pas la garantie
+vieillesse.</strong> Payée par l'impôt et non par les cotisations, elle est tenue
+hors du compte des cotisants : elle s'y ajoute, ligne suivante, et la dernière
+ligne donne le total. Ce qui sépare les systèmes 3 et 4 sur ce passé est la
+réversion : la proposition garde celles d'un décès d'avant la bascule, les deux
+comptes théoriques n'en servent aucune.</p>
 
 <p>Le système 2 aurait coûté ${milliards(c.cumul("notionnel_retroactif"), 0)}
 au lieu de ${milliards(reference, 0)}. Cet écart mesure tout autre chose que l'effet des
@@ -13370,15 +13392,13 @@ ${g.tableau(
 <p class="discret">Le cumul porte sur les seules années projetées, en euros
 constants de ${euros}. Comme sur le passé, la garantie vieillesse s'ajoute à
 la ligne du système 4, et la dernière ligne donne le total, net de ce que les
-successions rendent. <strong>Les trois systèmes notionnels comparés ici sont
-des contrefactuels</strong> : ils supposent
-recalculées les pensions de gens qui les perçoivent depuis trente ans, ce
-qu'aucun droit ne permettrait. Ils répondent à « qu'aurait donné cette règle
-si elle avait toujours été la nôtre ? », pas à « que se passerait-il si on la
-votait demain ? ». Le modèle sait aussi calculer la seconde question — des
-variantes où les droits acquis sont conservés et la règle nouvelle ne vaut que
-pour la suite —, mais le site ne les compare plus : la proposition du parti est
-rétroactive, et c'est elle qu'il s'agit de chiffrer.</p>
+successions rendent. <strong>Les systèmes 2 et 3 sont théoriques</strong> : ils
+répondent à « qu'aurait donné cette règle si elle avait toujours été la
+nôtre ? », pas à « que se passerait-il si on la votait demain ? », et personne ne
+propose de les appliquer. <strong>Le système 4 est une proposition</strong> : elle
+recalcule aussi les pensions déjà servies, à compter de ${avenir.premiereAnneeProjetee}.
+Le modèle sait calculer des variantes où les droits acquis sont conservés et où la
+règle nouvelle ne vaut que pour la suite ; le site ne les compare pas.</p>
 ${coutFourchette(contexte)}
 
 <h3 class="intertitre">Ce qui pousse la dépense, et ce qui la retient</h3>
@@ -14981,10 +15001,11 @@ l'inflation d'ici là. Un chiffre négatif est une réserve : le système a
 encaissé plus qu'il n'a servi, et le stock lui rapporte au lieu de lui coûter. Les deux dernières colonnes refont le calcul avec un
 taux plus bas, puis plus haut, d'un point sur toute la période.</p>
 
-<div class="note"><strong>Un système notionnel n'accumule ni cette dette ni
-cette réserve.</strong> Il se règle chaque année par le coefficient
+<div class="note"><strong>En théorie, un système notionnel n'accumule ni cette
+dette ni cette réserve.</strong> Il se règle chaque année par le coefficient
 d'équilibre, que la section précédente calcule et que cette page n'applique
-jamais. La courbe d'un système qui plonge sous l'axe mesure la marge que ce
+jamais, ni aux systèmes 2 et 3, ni à la proposition. La courbe d'un système qui
+plonge sous l'axe mesure la marge que ce
 coefficient aurait à distribuer, celle d'un système qui monte mesure ce qu'il
 faudrait rogner, ou financer autrement. Le système actuel, lui, ne se règle
 pas : il attend une réforme, et la courbe dit ce que coûte l'attente.</div>
@@ -16598,11 +16619,11 @@ ${cartePrelevement}
 ${cartePromesse}
 
 <div class="note"><strong>Ce que nous proposons d'en faire.</strong> Un
-${g.terme("compte notionnel")} ne crée pas d'argent. Il inscrit chaque euro
-versé sur un compte à votre nom, ramène le prélèvement de 28 % à 18 %, et
-règle l'écart chaque année par un ${g.terme("coefficient d'équilibre")} que
-tout le monde peut lire, au lieu d'une réforme qui tombe sur une génération.
-<a href="${g.lien("/")}">La proposition</a> est chiffrée carrière par
+${g.terme("compte notionnel")} ne crée pas d'argent : il inscrit chaque euro
+versé sur un compte à votre nom. <a href="${g.lien("/")}">Notre proposition</a>
+ramène en plus le prélèvement de 28 % à 18 %, et 5 % placés à votre nom. L'écart
+qui reste se lit chaque année dans un ${g.terme("coefficient d'équilibre")}, au
+lieu de se découvrir à la réforme suivante. Tout est chiffré carrière par
 carrière.</div>
 
 ${g.tranche(`<h2>Pour aller plus loin</h2>
@@ -17234,8 +17255,8 @@ ${calcul}
 
 <p>La pension est donc exactement proportionnelle aux cotisations, et partir tôt
 coûte deux fois : moins de cotisations, et une pension à servir plus longtemps.
-C'est la règle que <a href="${g.lien("/")}">le programme</a> propose,
-et <a href="${g.lien("/cas-types")}">treize carrières types</a> montrent ce
+C'est la règle d'un compte notionnel, que <a href="${g.lien("/")}">notre programme</a>
+reprend, et <a href="${g.lien("/cas-types")}">treize carrières types</a> montrent ce
 qu'elle déplace, génération par génération.</p>
 
 ${carte}
@@ -18468,8 +18489,8 @@ ${g.tranche(`<div class="paire">
 
 ${g.tranche(`<h2>Ce que cela change</h2>
 ${differences}
-<p class="discret">Ce compte existe déjà en Suède, en Italie, en Pologne et en
-Lettonie.</p>`, true)}
+<p class="discret">Des comptes notionnels existent déjà en Suède, en Italie, en
+Pologne, en Lettonie et en Norvège.</p>`, true)}
 
 ${g.tranche(`${programmeQuestions(contexte)}
 
@@ -18505,8 +18526,8 @@ minimum.</p>
   change selon le statut, et l'écart ne vient d'aucune différence de cotisation.
   <a href="${g.lien("/cas-types")}">Treize carrières le mesurent</a>.</li>
   <li><strong>Et personne ne le pilote.</strong> L'équilibre se rattrape par
-  des réformes (1993, 2003, 2010, 2014, 2023), qui déplacent chaque fois
-  l'effort sur ceux qui n'ont pas encore pris leur retraite.
+  des réformes (1993, 2003, 2010, 2014, 2023), qui changent les règles en
+  cours de carrière.
   <a href="${g.lien("/cout")}">Le solde est ici</a>.</li>
 </ul>
 <p>Votre retraite sera-t-elle payée, et que dit la recherche du risque d'une
@@ -18858,7 +18879,7 @@ naissance, sans que personne ne l'ait voté.</p>
   <li><strong>Le taux ne bouge pas.</strong> Fixé une fois, il retire aux actifs
   d'aujourd'hui le moyen de s'accorder des droits que les actifs de demain
   devraient financer.</li>
-  <li><strong>L'écart se solde chaque année</strong>, au lieu de s'accumuler en
+  <li><strong>L'écart se voit chaque année</strong>, au lieu de s'accumuler en
   silence jusqu'à la réforme suivante.</li>
 </ul>`;
 }
@@ -19051,6 +19072,13 @@ export function simulateurCourt(contexte, vers = "/simuler") {
 /** Les foyers du tableau de l'accueil : les pensions mensuelles de chacun. */
 export const FOYERS_GARANTIE = [[300, 300], [300, 1500], [900, 900], [300, 5000], [300]];
 
+/** L'ASPA de l'année de la garantie, par mois : seul, puis en couple. */
+function aspaMensuelle(contexte) {
+  const annee = contexte.base.annee_euros_garantie_vieillesse;
+  const minimum = contexte.simulateur().scenarioActuel.minimumVieillesse;
+  return [minimum.plafond(annee)[0] / 12, minimum.plafondCouple(annee)[0] / 12];
+}
+
 /**
  * Ce que le plancher individualisé change, en cinq lignes : l'argument le
  * plus immédiatement parlant du site, en haut de l'accueil, et non plus dans
@@ -19068,9 +19096,7 @@ export const FOYERS_GARANTIE = [[300, 300], [300, 1500], [900, 900], [300, 5000]
 export function tableauGarantie(contexte) {
   const base = contexte.base;
   const annee = base.annee_euros_garantie_vieillesse;
-  const minimum = contexte.simulateur().scenarioActuel.minimumVieillesse;
-  const seul = minimum.plafond(annee)[0] / 12;
-  const couple = minimum.plafondCouple(annee)[0] / 12;
+  const [seul, couple] = aspaMensuelle(contexte);
   const plancher = base.garantie_vieillesse_mensuelle;
   const isolement = base.allocation_isolement_mensuelle;
   const somme = (pensions) => pensions.reduce((total, p) => total + p, 0);
@@ -19314,8 +19340,8 @@ function programmeTransition(contexte) {
         + "et aucun minimum ne se calcule plus dans le barème de la "
         + "pension."],
       ["5. Le pilotage",
-        "Le chiffre qui ramène l'année à zéro est publié et appliqué "
-        + "chaque année. C'est ce qui remplace les réformes."],
+        "Le chiffre qui ramènerait l'année à zéro est publié chaque année : "
+        + "l'écart se voit, au lieu de se découvrir à la réforme suivante."],
       ["6. Le régime de croisière",
         "La dernière pension dont une part des cotisations a été versée "
         + "aux anciens taux est liquidée une quarantaine d'années après la "
@@ -19552,6 +19578,9 @@ function programmeBlocages(contexte) {
   const auPibDe = `au PIB de ${comptes.pib.derniereAnnee}`;
   const m = MESURES_BLOCAGES;
   const md = (points) => pointsEnMilliards(comptes, Math.abs(points));
+  const plancher = contexte.base.garantie_vieillesse_mensuelle;
+  const isolement = contexte.base.allocation_isolement_mensuelle;
+  const [aspaSeul, aspaCouple] = aspaMensuelle(contexte);
   const pt = (valeur, decimales = 1) => g.nombre(valeur, decimales).replace("-", "−");
   // « 1,9 point », « 2,2 points » : le pluriel à partir de deux.
   const accordPoint = (valeur) => (Math.abs(valeur) < 2 ? "point" : "points");
@@ -19654,8 +19683,8 @@ function programmeBlocages(contexte) {
         "C'est le point que le juge constitutionnel regarderait en premier : une "
         + "pension liquidée est une situation acquise, et la loi qui la touche doit "
         + "le justifier et rester proportionnée. Nous ne retirons que ce qui n'a "
-        + "pas été cotisé, l'indexation sur les prix est conservée, la garantie est "
-        + "relevée dans le même texte. L'objection la plus forte, celle de l'assuré "
+        + "pas été cotisé, l'indexation sur les prix est conservée, et la garantie est "
+        + "dans le même texte. L'objection la plus forte, celle de l'assuré "
         + "parti à l'âge que sa loi lui ouvrait, a été chiffrée : lui prendre le "
         + "diviseur de 65 ans plutôt que celui de son âge coûte "
         + `${pt(m.cout_diviseur_age_legal)} point de PIB par an, `
@@ -19665,8 +19694,10 @@ function programmeBlocages(contexte) {
       ["La garantie vieillesse",
         "Le préambule de 1946 garantit aux vieux travailleurs des moyens "
         + "convenables d'existence, et un compte purement contributif y répond mal.",
-        "La garantie est relevée par rapport à l'ASPA, individualisée, et portée "
-        + "dans la même loi que le régime : le juge lira les deux ensemble."],
+        `La garantie donne ${g.euros(plancher + isolement)} à qui vit seul, contre `
+        + `${g.euros(aspaSeul)} à l'ASPA, et ${g.euros(2 * plancher)} à un couple, `
+        + `contre ${g.euros(aspaCouple)}. Elle regarde chacun, et non le couple, et `
+        + "la même loi porte le régime : le juge lira les deux ensemble."],
       ["Le chemin législatif",
         "Une réforme systémique n'entre pas dans une loi de financement de la "
         + "sécurité sociale, où le Conseil constitutionnel écarte les cavaliers. Il "

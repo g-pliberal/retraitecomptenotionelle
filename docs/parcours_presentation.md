@@ -139,8 +139,8 @@ Comment les lire, et c'est la chose la plus importante de la présentation :
   **financé, <!--chiffre:mesure(simulateur?systeme=1&quoi=finance&montants=net)-->2 328<!--/--> €**, soit <!--chiffre:mesure(simulateur?systeme=1&quoi=financee&montants=net)-->85<!--/--> % de ce qu'il
   promet. Le reste attend des cotisations que personne n'a versées. La barre
   sous la ligne le montre, et la page Pourquoi changer le chiffre.
-- **Les systèmes 2 et 3 ne sont pas des propositions.** Ce sont des
-  contrefactuels : la même carrière recalculée depuis <!--chiffre:mesure(parametre?nom=annee_debut_repartition)-->1941<!--/--> comme si le compte
+- **Les systèmes 2 et 3 ne sont pas des propositions.** Ce sont des calculs
+  théoriques, que personne ne propose : la même carrière recalculée depuis <!--chiffre:mesure(parametre?nom=annee_debut_repartition)-->1941<!--/--> comme si le compte
   avait toujours existé, avec la seule part salariale (2), puis les deux parts
   (3). L'écart entre 2 et 3 mesure exactement une chose : ce que verse
   l'employeur. Ne pas s'attarder sur le 2.
@@ -287,10 +287,11 @@ descend à <!--chiffre:mesure(coefficient?scenario=6&quoi=minimum)-->0,95<!--/--
 il abaisserait les cases d'autant les années où il est sous un, et la page le dit
 dans la phrase qui suit, quelle que soit sa dernière année. C'est le coût de transition du taux unique : pendant trente ans, la caisse paie les
 pensions de l'ancien système avec <!--chiffre:difference(mesure:fiche?exemple=salaire_moyen&quoi=total;mesure:parametre?nom=taux_cotisation_liberal)-->dix<!--/--> points de cotisation en moins. Ce qu'on
-peut dire, et qui est vrai : le système actuel est à <!--chiffre:mesure(coefficient?scenario=1)-->0,84<!--/--> en <!--chiffre:mesure(coefficient?scenario=1&quoi=annee)-->2070<!--/--> et ne se
-règle jamais, la proposition se règle chaque année et son manque se résorbe
-à mesure que les pensions de l'ancien système s'éteignent. La page Coût le
-chiffre. Jusqu'au 20 septembre au matin, la page affirmait l'inverse, en
+peut dire, et qui est vrai : le système actuel est à <!--chiffre:mesure(coefficient?scenario=1)-->0,84<!--/--> en <!--chiffre:mesure(coefficient?scenario=1&quoi=annee)-->2070<!--/--> et
+descend, la proposition remonte, et son manque se résorbe à mesure que les
+pensions de l'ancien système s'éteignent. Ne pas dire qu'elle « se règle chaque
+année » : rien ne l'applique, et aucune décision du programme ne le prévoit. La
+page Coût le chiffre. Jusqu'au 20 septembre au matin, la page affirmait l'inverse, en
 texte fixe ; la phrase est désormais calculée.
 
 ### 4. Coût — trois minutes
@@ -304,9 +305,11 @@ Onglet **Coût**. Trois chiffres en tête, à lire dans l'ordre :
 | Manquant | <!--chiffre:mesure(repere?chemin=/cout&rang=3)-->5,1<!--/--> Md €, soit <!--chiffre:mesure(repere?chemin=/cout&rang=3&quoi=precision)-->1,2<!--/--> % de la facture |
 
 Puis le paragraphe « En clair » : sans rien changer, il manquerait <!--chiffre:mesure(coefficient?scenario=1&en=manque)-->16<!--/--> % de la
-facture en <!--chiffre:mesure(coefficient?scenario=1&quoi=annee)-->2070<!--/-->. Un système en comptes notionnels ne dépenserait pas moins,
-il servirait le même argent réparti autrement, et se réglerait chaque année
-au lieu d'attendre une réforme.
+facture en <!--chiffre:mesure(coefficient?scenario=1&quoi=annee)-->2070<!--/-->. La proposition prélèverait moins, et
+verserait moins : la page donne les deux montants de l'année de la bascule,
+garantie vieillesse comprise. Ce n'est pas la théorie d'un compte notionnel,
+qui verse exactement ce qui rentre : la note sous les trois cartes sépare les
+deux.
 
 Deux graphiques, qui se lisent au survol :
 
