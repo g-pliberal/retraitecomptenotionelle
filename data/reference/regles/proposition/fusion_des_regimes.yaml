@@ -38,10 +38,10 @@ versions:
     (`statut_pivot_cotisations`, régime général et Agirc-Arrco), sur une
     assiette déplafonnée, dont il hérite la répartition entre salarié et
     employeur ; qui cotisait seul cotise seul. Une année de chômage indemnisé
-    n'y passe pas : l'Unédic verse ce qu'elle versait avant. Dans un univers
-    rétroactif, le réglage `fusion_au_plus_defavorable` retire le régime
-    unique ; dans un univers prospectif, où le compte ne s'ouvre qu'à la
-    bascule, il vaut toujours.
+    n'y passe pas : l'Unédic verse ce qu'elle versait avant. Seul l'univers
+    de la proposition l'ajoute (couche `regime_unique`) ; le réglage
+    `fusion_au_plus_defavorable` l'y retire. Dans un scénario théorique,
+    chaque régime prélève après la bascule ce qu'il prélève.
   exemples: aucun trouvé
 sources:
   lu_le: 2026-09-27

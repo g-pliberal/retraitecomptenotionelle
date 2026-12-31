@@ -13,6 +13,10 @@
  *   toujours existé, et aucune pension n'y a été liquidée sous un autre droit ;
  * - « Aucune cotisation, donc aucun droit dans un système notionnel pur » : la
  *   fiche du statut `sans_activite` (`affiliations.yaml`) ;
+ * - LES TAUX de la CNRACL : une retenue de 11,10 % du traitement, et une
+ *   contribution de l'employeur de 34,65 % en 2025, relevée de trois points
+ *   par an jusqu'en 2028 (décret n° 2025-86 du 30 janvier 2025). Un régime
+ *   unique après 2026 est une mesure de la proposition, à 18 % ;
  * - soixante-quatre ans, l'âge légal du droit en vigueur pour les assurés nés à
  *   compter de 1969 (L. 161-17-2 du code de la sécurité sociale), et
  *   soixante-cinq, celui de la proposition, qui ne vaut que pour elle ;
@@ -221,6 +225,27 @@ test("les droits acquis d'un scénario prospectif se convertissent à l'âge lé
     const { diviseur } = simulateur.convertisseur.coefficient(64, BASCULE, null, 1,
       simulateur.convertisseur.populationPourPension(acquis.pension_figee, BASCULE, carriere));
     proche(acquis.capital_a_la_bascule, acquis.pension_figee * diviseur, scenario);
+  }
+});
+
+test("après la bascule, le compte d'un scénario pur reçoit ce que le régime prélève, non le taux d'un régime unique", () => {
+  const comparaison = simulateur.simuler(simulateur.carriereSimple({
+    sexe: "F", annee_naissance: 1975, affiliation: "fonctionnaire_territorial_hospitalier",
+    age_debut: 21, age_liquidation: 64, niveau_salaire: 0.8, part_primes: 0.0,
+  }));
+  /** Ce qu'une année verse au compte, rapporté au traitement. */
+  const taux = (scenario, annee) => {
+    const { cotisation } = comparaison[scenario].compte.cotisations
+      .find((ligne) => ligne.annee === annee);
+    return cotisation / comparaison.carriere.lignes.find((ligne) => ligne.annee === annee).revenu;
+  };
+  for (const [annee, employeur] of [[2027, 0.4065], [2030, 0.4365]]) {
+    for (const [rang, scenarios] of [RETROACTIFS, PROSPECTIFS].entries()) {
+      const [salarial, entier] = scenarios;
+      proche(taux(salarial, annee), 0.1110, `part salariale, ${annee}, ${rang}`);
+      proche(taux(entier, annee), 0.1110 + employeur, `les deux parts, ${annee}, ${rang}`);
+    }
+    proche(taux(PROPOSITION, annee), 0.18, `la proposition, ${annee}`);
   }
 });
 

@@ -10,4 +10,4 @@ id: notionnel_liberal_prospectif
 nom: Notionnel dès {bascule}, 18 % et garantie vieillesse
 numero: 6
 libelle: Comptes notionnels à compter de la bascule, 18 % et garantie vieillesse
-couches: [droit_reel, contributif_seul, valorisation_des_droits_acquis, comptes_notionnels, part_patronale, taux_unique, capitalisation_obligatoire, garantie_vieillesse, age_legal_de_la_proposition]
+couches: [droit_reel, contributif_seul, valorisation_des_droits_acquis, comptes_notionnels, part_patronale, regime_unique, taux_unique, capitalisation_obligatoire, garantie_vieillesse, age_legal_de_la_proposition]

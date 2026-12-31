@@ -745,23 +745,26 @@ export class Simulateur {
 
   /**
    * Un univers de la proposition sur cette carrière, telle quelle : l'âge légal
-   * que l'univers ajoute, c'est à `carriereProposition` de l'appliquer. Une
+   * que l'univers ajoute, c'est à `carriereProposition` de l'appliquer. Le
+   * régime unique ne remplace les autres que dans l'univers qui l'ajoute :
+   * ailleurs, chaque régime prélève après la bascule ce qu'il prélève. Une
    * transition ouvre le compte à la bascule, sur les droits acquis que sa
-   * liquidation fictive valorise, et sur le régime unique toujours ; la
-   * garantie vieillesse se sert après le compte et son pilier, qu'il soit
-   * rétroactif ou ouvert à la bascule (la proposition prospective, action
-   * 161) ; sinon, le compte rétroactif. Voir `simulateur.py`.
+   * liquidation fictive valorise ; la garantie vieillesse se sert après le
+   * compte et son pilier, qu'il soit rétroactif ou ouvert à la bascule (la
+   * proposition prospective, action 161) ; sinon, le compte rétroactif. Voir
+   * `simulateur.py`.
    */
   calculerUnivers(cle, carriere) {
     const calcul = this.calculs[cle];
     const scenario = this.scenarioDe(calcul);
-    const fusionne = this.parametres.fusion_au_plus_defavorable ? this.regimeFusionne : null;
+    const fusionne = calcul.fusion && this.parametres.fusion_au_plus_defavorable
+      ? this.regimeFusionne : null;
     // Avant la bascule, le fonds des mauvaises années n'existe pas : une
     // pension prise plus tôt n'y verse qu'à compter d'elle (`pensionAujourdhui`).
     const fonds = carriere.anneeLiquidation >= this.parametres.annee_bascule
       ? this.tauxDuFonds(calcul) : 0.0;
     if (calcul.prospectif) {
-      const compte = scenario.prospectif(carriere, this.regimeFusionne, calcul.libelle,
+      const compte = scenario.prospectif(carriere, fusionne, calcul.libelle,
         calcul.neutralisations);
       return calcul.garantie
         ? scenario.avecLePilierEtLaGarantie(carriere, compte, fonds) : compte;
