@@ -9,8 +9,8 @@ etape: coordonner_les_affiliations
 face: cotisation
 etat: transcrite
 effet: >-
-  Les cotisations portées au compte après la bascule : elles montent pour les
-  indépendants et les libéraux, qui cotisaient moins et sous plafond.
+  Les cotisations portées au compte de la proposition après la bascule : un seul
+  taux pour tous, sur le revenu entier, au lieu de ceux de chaque régime.
 lit:
 - les périodes des régimes en vigueur l'année de la bascule
 - le statut pivot, dont les taux font celui du régime unique
@@ -27,8 +27,8 @@ versions:
     lu_le: 2026-09-27
   - reference: README.md, le texte de la proposition (docs/architecture.md, § 3.1)
     article: Six résultats à connaître avant de lire les chiffres, 2
-    citation: La fusion augmente les cotisations des indépendants
-    lu_le: 2026-09-27
+    citation: Le régime unique n'appartient qu'à la proposition
+    lu_le: 2026-12-31
   bornes:
     revenu.annee: [null, null]
   contenu: >-

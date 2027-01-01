@@ -4192,10 +4192,14 @@ def test_aucune_etiquette_de_cascade_n_ecrit_un_nombre_en_dur(contexte):
     for code, (libelle, glose) in {**pages.MARCHES_SYSTEMES, **pages.MARCHES_HORS_SYSTEMES}.items():
         assert not chiffre.search(libelle), f"{code} : chiffre en dur dans « {libelle} »"
         assert not chiffre.search(glose), f"{code} : chiffre en dur dans sa glose"
-    # Et le rendu, lui, en porte : les accolades ont bien été remplies.
-    corps = rendre("/cout", {})[1]
+    # Et le rendu, lui, en porte : les accolades ont bien été remplies. Avant
+    # la bascule, la marche de la proposition ne nomme pas un taux que personne
+    # n'a encore cotisé.
     taux = g.pourcentage(contexte.base.taux_cotisation_liberal, decimales=0)
-    assert f"Cotisation unique de {taux}" in corps
+    assert f"Cotisation unique de {taux}" in rendre("/cout", {"cascade": "2050"})[1]
+    avant = rendre("/cout", {})[1]
+    assert f"Cotisation unique de {taux}" not in avant
+    assert "Le compte de la proposition" in avant
 
 
 @pytest.mark.parametrize("chemin", list(TITRES))
@@ -4355,7 +4359,7 @@ def test_la_correction_des_trois_generations_se_retrouve():
     assert "un salarié du privé non cadre" in corps, (
         "la page doit dire sur quelle carrière ces points sont mesurés"
     )
-    for generation, attendu in ((1920, 5.5), (1945, 0.0), (1958, -0.5)):
+    for generation, attendu in ((1920, 5.7), (1945, 0.0), (1958, -0.5)):
         mesure = correction(generation)
         assert round(mesure, 1) == attendu, (
             f"génération {generation} : la page annonce {attendu:+.1f} point(s), "

@@ -11,10 +11,12 @@ CE QU'IL MESURE
 La proposition fond tous les régimes à la bascule en un seul, à 18 %. Ce script
 met en regard ce que donneraient d'autres taux du même régime unique : les
 scénarios 2 à 5, sur le site, laissent à chaque régime son taux ; ici, une
-variante de chacun (``data/reference/variantes/``) empile la couche
-``regime_unique`` de la proposition. Un régime unique change aussi ce qui est
-PRÉLEVÉ — l'artisan cotise 25,8 % au lieu de 9, l'État 15 % du traitement au
-lieu de 82 —, et la recette le suit. Quatre barèmes, pour dire lequel tient :
+variante de chacun (``data/reference/variantes/``) empile les deux couches qui
+tiennent le compte de la proposition, ``regime_unique`` et
+``diviseur_selon_le_niveau_de_vie`` : l'écart entre deux hypothèses ne porte que
+sur le taux. Un régime unique change aussi ce qui est PRÉLEVÉ — l'artisan cotise
+25,8 % au lieu de 9, l'État 15 % du traitement au lieu de 82 —, et la recette le
+suit. Quatre barèmes, pour dire lequel tient :
 
     A  le régime unique du modèle : le taux du statut pivot, déplafonné ;
     B  le statut du salarié du privé généralisé à tous, avec ses tranches et
@@ -127,6 +129,11 @@ class Hypothese:
         return self.bareme[0][1] if self.bareme else 0.0
 
 
+#: Aucun régime unique : les scénarios tels que le site les montre, chaque régime
+#: gardant ses taux. Le témoin de l'étude, que ``test_solde_fusion.py`` lit.
+SANS_REGIME_UNIQUE = Hypothese("0", "chaque régime garde ses taux", None)
+
+
 def hypotheses(simulateur: SimulateurDeDonnees, annee: int) -> dict[str, Hypothese]:
     """Les quatre barèmes, lus dans le catalogue du simulateur, l'année de la
     bascule. Le régime unique du modèle et la moyenne des régimes sont ce que
@@ -187,7 +194,10 @@ def parametres_de(hypothese: Hypothese, parametres: Parametres) -> Parametres:
 
 def simulateur_de(hypothese: Hypothese, parametres: Parametres) -> SimulateurDeDonnees:
     """Le simulateur de l'étude : chaque scénario théorique remplacé par sa
-    variante sous un régime unique, au barème de ``hypothese``."""
+    variante sous un régime unique, au barème de ``hypothese`` ; tel qu'il est,
+    sans régime unique."""
+    if hypothese == SANS_REGIME_UNIQUE:
+        return SimulateurDeDonnees(parametres)
     reference = parametres.racine_donnees / "reference"
     lues = univers.charger(reference / "variantes", reference / "couches", reference / "regles")
     return SimulateurDeDonnees(parametres_de(hypothese, parametres), variantes={

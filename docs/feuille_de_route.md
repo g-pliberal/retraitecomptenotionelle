@@ -165,12 +165,13 @@ imprime ceux d'une action. Une action close emporte le dossier de ses notes sous
   `liquidation` reste disponible en variante, pour que la mesure soit
   reproductible.
 
-- **Porter les contributions d'équilibre de l'Agirc-Arrco au compte
-  notionnel** — l'action 140, abandonnée le 2 octobre 2026 à la demande du
+- **Porter les contributions d'équilibre de l'Agirc-Arrco au compte de la
+  proposition** — l'action 140, abandonnée le 2 octobre 2026 à la demande du
   propriétaire : « je ne veux pas prendre les contributions d'équilibre ; ce
-  ne sont pas des cotisations ».
+  ne sont pas des cotisations ». Les scénarios théoriques, 2 à 5, les portent
+  depuis l'action 199 : ils disent ce que rend tout ce qui est versé.
 
-  *Pourquoi c'est en bas.* Le compte reçoit les cotisations, et toutes leurs
+  *Pourquoi c'est en bas.* Le compte de la proposition reçoit les cotisations, et toutes leurs
   parts, même celles qui n'ouvrent aucun droit : la majoration du taux d'appel
   de l'Agirc-Arrco, la cotisation déplafonnée du régime général. La
   contribution d'équilibre général et la contribution d'équilibre technique,

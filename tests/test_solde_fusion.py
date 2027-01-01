@@ -15,7 +15,7 @@ import pytest
 
 from retraite_notionnelle import cout as C
 from retraite_notionnelle import memoire, pont
-from retraite_notionnelle.config import Parametres
+from retraite_notionnelle.config import POPULATION_PAR_NIVEAU_DE_VIE, Parametres
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
@@ -44,7 +44,7 @@ def resultat_a(hypotheses):
     return solde_fusion.calculer(toutes["A"], Parametres())
 
 
-def test_le_compte_entier_rend_ce_qu_il_encaisse(resultat_a):
+def test_le_compte_entier_rend_ce_qu_il_encaisse():
     """Un compte revalorisé comme la masse des salaires distribue, à taux
     constant, ce qu'il reçoit : c'est ce qui fait d'un régime en comptes
     notionnels un régime équilibré (COR, septième rapport, 27 janvier 2010). Il
@@ -55,13 +55,17 @@ def test_le_compte_entier_rend_ce_qu_il_encaisse(resultat_a):
     des taux voisins de ceux d'aujourd'hui, la dépense du scénario 4 suit donc de
     près ce que son compte crédite la même année. Ce rapport ne se règle nulle
     part, et il borne une erreur d'ensemble, non celle d'un cas : des comptes
-    indexés sur les prix ne rendraient que 67 à 80 % de ce qu'ils encaissent."""
+    indexés sur les prix ne rendraient que 67 à 80 % de ce qu'ils encaissent. Il
+    dépasse un de deux à trois centièmes en 2050, parce que le diviseur est le
+    même pour tous et que les plus gros comptes sont servis plus longtemps."""
+    resultat = solde_fusion.calculer(solde_fusion.SANS_REGIME_UNIQUE, Parametres(),
+                                     conventions=(C.CONVENTION_ASSIETTE,))
     for annee in range(2040, 2071, 5):
-        ligne = resultat_a.cout.solde.annee(annee)
+        ligne = resultat.cout.solde.annee(annee)
         assiette = ligne.ressources / ligne.taux_prelevement
-        taux = resultat_a.cout.avenir.annee(annee).rapports_recettes[solde_fusion.TAUX_EFFECTIF]
+        taux = resultat.cout.avenir.annee(annee).rapports_recettes[solde_fusion.TAUX_EFFECTIF]
         rendu = ligne.depense("notionnel_retroactif_employeur") / (taux * assiette)
-        assert 0.90 <= rendu <= 1.02, (annee, rendu)
+        assert 0.95 <= rendu <= 1.05, (annee, rendu)
 
 
 def test_le_bareme_par_tranches_se_lit_tranche_par_tranche(hypotheses):
@@ -167,10 +171,12 @@ def test_les_scenarios_1_et_6_ne_bougent_pas(resultat_a, reference):
 def test_avant_la_bascule_rien_ne_change(resultat_a):
     """Le régime unique commence à la bascule. Avant elle, l'étude compare des
     comptes tenus comme celui de la proposition, sans les contributions
-    d'équilibre de l'Agirc-Arrco : l'écart entre deux taux ne porte que sur eux.
-    À deux cent-millièmes de PIB près : la cohorte partie en 2025 prend la pension
-    de la génération de la grille, partie après, que le régime unique touche."""
-    reference = memoire.cout(Parametres(contributions_equilibre=False))
+    d'équilibre de l'Agirc-Arrco et au diviseur de chaque niveau de vie : l'écart
+    entre deux taux ne porte que sur eux. À deux cent-millièmes de PIB près : la
+    cohorte partie en 2025 prend la pension de la génération de la grille, partie
+    après, que le régime unique touche."""
+    reference = memoire.cout(Parametres(
+        contributions_equilibre=False, population_conversion=POPULATION_PAR_NIVEAU_DE_VIE))
     for ligne in reference.solde.annees:
         if ligne.annee >= 2026:
             continue

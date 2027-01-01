@@ -6356,7 +6356,7 @@ année.
 | — dont retraités (pension entière acquise) | <!--chiffre:mesure(engagement?quoi=retraites)-->199<!--/--> % |
 | — dont actifs, au prorata de la carrière faite | <!--chiffre:mesure(engagement?quoi=actifs)-->286<!--/--> % |
 | Proposition (système 6) | <!--chiffre:mesure(engagement?scenario=6)-->374<!--/--> % |
-| Notionnel part salariale (système 2) | <!--chiffre:mesure(engagement?scenario=2)-->154<!--/--> % |
+| Notionnel part salariale (système 2) | <!--chiffre:mesure(engagement?scenario=2)-->166<!--/--> % |
 | Publié par Eurostat, tableau 29 | <!--chiffre:mesure(engagement?quoi=publie)-->397<!--/--> % |
 
 La proposition doit moins parce qu'elle promet moins : c'est la même règle qui

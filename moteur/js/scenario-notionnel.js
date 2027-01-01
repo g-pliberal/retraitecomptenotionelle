@@ -19,9 +19,9 @@
  * notionnels peut, à lui seul, retirer quelque chose à des droits déjà ouverts.
  * Voir ``AgeConversionDroitsAcquis``.
  *
- * **Scénario 6, la proposition libérale.** Le scénario 4 jusqu'à la bascule,
- * puis un taux unique de 18 % pour tous — c'est le constructeur qui le porte —,
- * puis une garantie
+ * **Scénario 6, la proposition libérale.** Un compte aux taux réels jusqu'à la
+ * bascule, comme au scénario 4, puis un taux unique de 18 % pour tous — c'est le
+ * constructeur qui le porte —, puis une garantie
  * vieillesse par-dessus : différentielle, individualisée, financée par l'impôt,
  * ouverte à 65 ans comme l'ASPA qu'elle remplace. Elle est gardée à part dans
  * ``garantie_vieillesse``, étape par étape.
@@ -161,7 +161,7 @@ export class ScenarioNotionnel {
   // -- scénario 6 ------------------------------------------------------------
 
   /**
-   * Le scénario 4 jusqu'à la bascule, 18 % ensuite, puis la garantie.
+   * Les taux réels jusqu'à la bascule, 18 % ensuite, puis la garantie.
    *
    * Le compte est celui de `retroactif` : ce qui l'alimente — les taux réels
    * jusqu'à la bascule, 18 % pour tous à compter d'elle — tient aux paramètres

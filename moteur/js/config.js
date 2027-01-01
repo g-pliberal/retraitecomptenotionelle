@@ -217,7 +217,7 @@ export const PARAMETRES_DEFAUT = Object.freeze({
   //: Année d'origine du système par répartition. 1941 = allocation aux vieux
   //: travailleurs salariés, premier mécanisme financé par les cotisations.
   annee_debut_repartition: 1941,
-  //: La première année du régime fusionné : les droits acquis jusqu'à l'année
+  //: La première année de la réforme : les droits acquis jusqu'à l'année
   //: qui la précède suivent les règles actuelles, ceux de l'année de bascule
   //: et des suivantes le compte notionnel. C'est aussi la première année de
   //: cotisation au pilier capitalisé : voir config.py.

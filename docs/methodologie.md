@@ -165,7 +165,7 @@ que <!--chiffre:mesure(conserve?regle=triple_lock_inverse&de=1950&a=1995)-->23,6
 parce que les cotisations d'une carrière se concentrent sur ses dernières
 années : pour un salarié moyen né en 1975, au travail de vingt et un à
 soixante-quatre ans, cette règle porte l'écart du scénario 4 au système actuel
-de <!--chiffre:mesure(ecart?scenario=4&indexation=revalorisation_portee_au_compte&generation=1975&debut=21&depart=64)-->-44,8<!--/--> à <!--chiffre:mesure(ecart?scenario=4&indexation=triple_lock_inverse&generation=1975&debut=21&depart=64)-->-55,3<!--/--> %.
+de <!--chiffre:mesure(ecart?scenario=4&indexation=revalorisation_portee_au_compte&generation=1975&debut=21&depart=64)-->-38,1<!--/--> à <!--chiffre:mesure(ecart?scenario=4&indexation=triple_lock_inverse&generation=1975&debut=21&depart=64)-->-49,8<!--/--> %.
 
 C'est un résultat, pas un défaut : la règle a été appliquée telle qu'énoncée.
 Mais l'interprétation doit en tenir compte. Deux moyens de faire la part des
@@ -200,10 +200,10 @@ que le droit en vigueur a accordé ?**
 Ce que la correction déplace est modeste, et le dire fait partie de la
 correction : les cotisations se concentrent sur les dernières années d'une
 carrière, où les deux règles coïncident. La ligne de référence du scénario
-rétroactif passe de <!--chiffre:mesure(ecart?scenario=2&generation=1920&indexation=prix)-->-91,1<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1920&indexation=revalorisation_portee_au_compte)-->-85,6<!--/--> % pour la génération 1920, de
-<!--chiffre:mesure(ecart?scenario=2&generation=1930&indexation=prix)-->-89,4<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1930&indexation=revalorisation_portee_au_compte)-->-87,7<!--/--> % pour 1930, ne bouge pas pour 1945
-(<!--chiffre:mesure(ecart?scenario=2&generation=1945&indexation=prix)-->-84,6<!--/--> % contre <!--chiffre:mesure(ecart?scenario=2&generation=1945&indexation=revalorisation_portee_au_compte)-->-84,6<!--/--> %), et l'écart s'inverse pour
-les carrières entièrement postérieures à 1987 (<!--chiffre:mesure(ecart?scenario=2&generation=1958&indexation=prix)-->-80,3<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1958&indexation=revalorisation_portee_au_compte)-->-80,8<!--/--> % pour
+rétroactif passe de <!--chiffre:mesure(ecart?scenario=2&generation=1920&indexation=prix)-->-90,7<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1920&indexation=revalorisation_portee_au_compte)-->-85,0<!--/--> % pour la génération 1920, de
+<!--chiffre:mesure(ecart?scenario=2&generation=1930&indexation=prix)-->-88,4<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1930&indexation=revalorisation_portee_au_compte)-->-86,6<!--/--> % pour 1930, ne bouge pas pour 1945
+(<!--chiffre:mesure(ecart?scenario=2&generation=1945&indexation=prix)-->-82,8<!--/--> % contre <!--chiffre:mesure(ecart?scenario=2&generation=1945&indexation=revalorisation_portee_au_compte)-->-82,8<!--/--> %), et l'écart s'inverse pour
+les carrières entièrement postérieures à 1987 (<!--chiffre:mesure(ecart?scenario=2&generation=1958&indexation=prix)-->-78,0<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1958&indexation=revalorisation_portee_au_compte)-->-78,5<!--/--> % pour
 1958) : depuis 1990, les arrêtés revalorisent un peu moins vite que les prix
 (×<!--chiffre:mesure(cumul_indexation?regle=revalorisation_portee_au_compte&de=1990&a=2025)-->1,69<!--/--> contre ×<!--chiffre:mesure(cumul_indexation?regle=prix&de=1990&a=2025)-->1,79<!--/-->), l'indexation légale étant assise sur l'inflation de l'année
 précédente. Le facteur cinq est celui de l'indice cumulé sur 1941-2025, pas
@@ -338,7 +338,7 @@ la fenêtre, ce qui gonfle le coefficient d'une vingtaine de pour cent à cinq a
 ×<!--chiffre:mesure(cumul_indexation?regle=pib_nominal&de=1940&a=2025)-->3 442,3<!--/--> à ×<!--chiffre:mesure(cumul_indexation?regle=pib_nominal&lissage=5&de=1940&a=2025)-->4 152,7<!--/--> dans le tableau plus haut, alors qu'il croît *moins* vite
 que la masse salariale (×<!--chiffre:mesure(cumul_indexation?regle=masse_salariale&de=1940&a=2025)-->3 685,1<!--/-->). Sur une carrière, l'écart entre lissé et non
 lissé retombe à un ou deux points : règle par défaut, génération 1930,
-<!--chiffre:mesure(ecart?scenario=2&generation=1930)-->-84,0<!--/--> % sans lissage, <!--chiffre:mesure(ecart?scenario=2&generation=1930&lissage=3)-->-82,9<!--/--> % à trois ans, <!--chiffre:mesure(ecart?scenario=2&generation=1930&lissage=5)-->-82,0<!--/--> % à cinq.
+<!--chiffre:mesure(ecart?scenario=2&generation=1930)-->-82,7<!--/--> % sans lissage, <!--chiffre:mesure(ecart?scenario=2&generation=1930&lissage=3)-->-81,6<!--/--> % à trois ans, <!--chiffre:mesure(ecart?scenario=2&generation=1930&lissage=5)-->-80,6<!--/--> % à cinq.
 
 Aucun plancher n'est appliqué par défaut : le taux peut être négatif, ce qui est
 la conséquence logique de la règle (`plancher_indexation`).
@@ -359,8 +359,8 @@ fiabilité la plus basse, qui se propage jusqu'au résultat.
 **Le site affiche une fourchette, pas un nombre seul.** Sous les cinq scénarios,
 un bloc rejoue la même carrière sous les trois hypothèses de productivité et
 donne l'amplitude — pour la génération 2000, entrée à <!--chiffre:illustration()-->21<!--/--> ans et partant à
-<!--chiffre:illustration()-->64<!--/--> ans, la pension du scénario 2 va de <!--chiffre:mesure(fourchette?generation=2000&depart=64&debut=21&quoi=basse)-->655<!--/--> € à <!--chiffre:mesure(fourchette?generation=2000&depart=64&debut=21&quoi=haute)-->823<!--/--> € par mois, soit
-<!--chiffre:mesure(fourchette?generation=2000&depart=64&debut=21&quoi=amplitude)-->25,7<!--/--> % d'écart. Il dit aussi combien d'années du compte tombent après la
+<!--chiffre:illustration()-->64<!--/--> ans, la pension du scénario 2 va de <!--chiffre:mesure(fourchette?generation=2000&depart=64&debut=21&quoi=basse)-->731<!--/--> € à <!--chiffre:mesure(fourchette?generation=2000&depart=64&debut=21&quoi=haute)-->919<!--/--> € par mois, soit
+<!--chiffre:mesure(fourchette?generation=2000&depart=64&debut=21&quoi=amplitude)-->25,8<!--/--> % d'écart. Il dit aussi combien d'années du compte tombent après la
 dernière observation : <!--chiffre:mesure(fourchette?generation=2000&depart=64&debut=21&quoi=projetees)-->39<!--/--> sur <!--chiffre:mesure(fourchette?generation=2000&depart=64&debut=21&quoi=annees)-->44<!--/-->, soit <!--chiffre:mesure(fourchette?generation=2000&depart=64&debut=21&quoi=part)-->88,6<!--/--> % du calcul. Quand la liquidation précède cette année-là, le bloc le
 dit et ne montre aucune fourchette — **aucune hypothèse n'entre alors dans le
 chiffre**, et c'est la chose la plus utile qu'on puisse dire à un lecteur qui
@@ -464,7 +464,7 @@ du droit en vigueur, <!--chiffre:mesure(parametre?nom=age_reference_fixe)-->64<!
 règlent qu'elle : prêtés aux scénarios 3 et 5, ils les abaisseraient de trois à
 quatre pour cent. C'est moins que les <!--chiffre:maximum(data/reference/legislation/ages_reference.csv:age_reference)-->67<!--/--> ans du cliquet, et les
 deux scénarios prospectifs dépensent donc davantage qu'avec
-lui. Leurs soldes moyens sont, sous le défaut, de <!--chiffre:mesure(solde_moyen?scenario=3)-->+1,36<!--/--> et <!--chiffre:mesure(solde_moyen?scenario=5)-->−0,24<!--/--> % du
+lui. Leurs soldes moyens sont, sous le défaut, de <!--chiffre:mesure(solde_moyen?scenario=3)-->+1,35<!--/--> et <!--chiffre:mesure(solde_moyen?scenario=5)-->−0,81<!--/--> % du
 PIB, contre <!--chiffre:mesure(solde_moyen?scenario=1)-->−1,13<!--/--> pour le système actuel.
 
 ### Variantes
@@ -494,18 +494,23 @@ G(a, L) = Σ_t  (probabilité de survie t années après la liquidation) × (1+�
   et italien. Une table sexuée est actuariellement exacte mais réduirait la
   pension des femmes de <!--chiffre:mesure(table_mortalite?age=64&annee=2040&quoi=sexe)-->5<!--/--> à <!--chiffre:mesure(table_mortalite?age=64&annee=2000&quoi=sexe)-->9<!--/--> % à capital identique, sur les mêmes dates, et serait contraire au
   principe de non-discrimination. `--table par_sexe` permet de mesurer l'écart.
-- **Table par niveau de vie** par défaut, depuis le 21 septembre 2026, et
-  c'est un choix qui se désactive d'un mot. Une table de population générale
-  — la même espérance de vie pour l'ouvrier et pour le cadre — transfère à
-  qui vit plus longtemps, et qui vit plus longtemps est aussi qui a le plus
-  cotisé : le diviseur commun coûte au régime quatre à cinq dixièmes de point
-  de PIB, et les prend aux modestes. Le modèle rattache donc chaque carrière
-  au vingtile de niveau de vie où son salaire la place (bullet suivant) et
-  lui sert le diviseur de ce vingtile, stock compris : les scénarios
-  rétroactifs recalculent tout le monde ainsi. L'interrupteur est
-  `Parametres.population_conversion` : `None` rend la table commune partout,
-  sur le site sous « Population générale, la même pour tous », et les scripts
-  de mesure la posent pour chiffrer ce que le défaut déplace. Une population
+- **La même table pour tous dans les scénarios 2 à 5, la table du niveau de
+  vie dans la proposition.** Les comptes notionnels qui existent divisent le
+  capital de chacun par la même espérance de vie, et les scénarios théoriques
+  font comme eux. Cette table commune transfère à qui vit plus longtemps, et
+  qui vit plus longtemps est aussi qui a le plus cotisé : à l'échelle du pays,
+  les plus gros comptes se servent plus longtemps, et le compte entier rend un
+  peu plus que ce qu'il encaisse, de deux à trois centièmes au plus fort
+  (`test_le_compte_entier_rend_ce_qu_il_encaisse`). La proposition
+  corrige ce transfert : elle rattache chaque carrière au vingtile de niveau
+  de vie où son salaire la place (bullet suivant) et lui sert le diviseur de
+  ce vingtile, stock compris. C'est une couche à elle,
+  `diviseur_selon_le_niveau_de_vie`. Deux réglages la commandent :
+  `Parametres.population_conversion` pour les scénarios 2 à 5, `None` par
+  défaut, et `population_conversion_liberal` pour la proposition ; le choix
+  « Population de la table » du site vaut pour les deux à la fois. Un
+  troisième, `population_survie`, dit qui vit encore à la page Coût et dans le
+  cycle de vie : c'est un fait, que le diviseur ne change pas. Une population
   nommée s'impose aussi à toute carrière, pour mesurer :
   `population=fonctionnaires_civils_etat` remplace la table par celle des
   pensionnés civils de l'État, dont le Service des retraites de
@@ -544,9 +549,9 @@ G(a, L) = Σ_t  (probabilité de survie t années après la liquidation) × (1+�
   <!--chiffre:mesure(mortalite_population?population=vingtile&cas=profession_liberale&generation=1975&quoi=ecart&abs=1)-->7,3<!--/--> % dans l'autre sens pour le libéral, et sur la vie <!--chiffre:mesure(mortalite_population?population=vingtile&cas=smic_carriere_complete&generation=1975&quoi=transfert&abs=1)-->39 059<!--/--> € retirés
   au premier et <!--chiffre:mesure(mortalite_population?population=vingtile&cas=profession_liberale&generation=1975&quoi=transfert&abs=1)-->60 441<!--/--> € ajoutés au second sous le système actuel — qui
   transfère autant que les autres, n'ayant aucun diviseur pour le savoir.
-  Cette mesure est celle que le défaut applique désormais ; ses chiffres
-  restent ceux de la table commune contre le vingtile, et
-  `scripts/mortalite_population.py` les recalcule en posant la table commune.
+  Cette mesure est celle que la proposition applique ; ses chiffres sont ceux
+  de la table commune contre le vingtile, et `scripts/mortalite_population.py`
+  les recalcule.
   Le rattachement peut aussi se faire **par la pension**
   (`rattachement_niveau_de_vie="pension"`, sur le site « Rattachement au
   niveau de vie ») : le RANG de la pension brute parmi les retraités, lu
@@ -564,9 +569,9 @@ G(a, L) = Σ_t  (probabilité de survie t années après la liquidation) × (1+�
   moyen au onzième, le cadre reste au dix-neuvième, et les régimes à départ
   précoce descendent, leur pension étant plus petite que leur salaire ne
   le laissait croire.
-  Ce que le défaut suppose est écrit avec lui : un salaire n'est pas un niveau
-  de vie de ménage, et le facteur de chaque vingtile est tenu constant dans
-  le temps.
+  Ce que ce diviseur suppose est écrit avec lui : un salaire n'est pas un
+  niveau de vie de ménage, et le facteur de chaque vingtile est tenu constant
+  dans le temps.
 - **ν = 0** par défaut. La rente est actualisée au taux auquel elle sera ensuite
   revalorisée ; les deux étant identiques, ils se compensent et le diviseur se
   réduit à l'espérance de vie résiduelle. Le résultat est directement lisible.
@@ -747,8 +752,14 @@ plafonne à la fiabilité `haute`.
 
 ## 7. La fusion des régimes
 
-À compter de l'année de bascule (2026 par défaut), les régimes disparaissent au
-profit d'un régime unique construit **au cas le plus défavorable** :
+C'est une mesure du programme, et elle ne vaut que pour la proposition, le
+scénario 6 (couche `regime_unique`). Les scénarios 2 à 5 disent ce que rend ce
+que chacun verse : après la bascule, chaque régime y prélève ce qu'il prélevait,
+sur sa propre assiette, aux derniers taux connus.
+
+Dans la proposition, à compter de l'année de bascule (2026 par défaut), les
+régimes disparaissent au profit d'un régime unique construit **au cas le plus
+défavorable** :
 
 | Paramètre | Règle | Valeur 2026 |
 |---|---|---|
@@ -759,8 +770,11 @@ profit d'un régime unique construit **au cas le plus défavorable** :
 | assiette | la plus large | déplafonnée |
 | avantages non contributifs | aucun | — |
 
-**Le taux de cotisation fait exception, et c'est le seul.** Le retenir « au plus
-défavorable » n'aurait pas de sens : un taux plus faible réduit les droits, mais
+**Le taux de cotisation fait exception, et c'est le seul.** Celui de la
+proposition est fixé par le programme (§8). Le régime fusionné en porte aussi un,
+que lisent les études qui comparent la proposition à un régime unique au taux
+d'aujourd'hui (variantes `*_regime_unique`, `scripts/solde_fusion.py`). Le retenir
+« au plus défavorable » n'aurait pas de sens : un taux plus faible réduit les droits, mais
 réduit tout autant les prélèvements. Retenir le maximum n'est pas meilleur : ce
 maximum est aujourd'hui le taux d'équilibre d'une caisse publique
 (<!--chiffre:mesure(fusion?champ=taux_cotisation_retraite&critere=le_plus_eleve)-->41,8<!--/--> %), fixé pour combler un déficit et non pour ouvrir des droits. Le
@@ -771,17 +785,15 @@ retraite complète. Modifiable par `RegleFusion.critere_taux`.
 
 Le régime unique **hérite aussi de la répartition salarié/employeur** de ses
 régimes pivots : <!--chiffre:mesure(fusion?champ=taux_cotisation_salarie)-->10,45<!--/--> % de part salariale sur <!--chiffre:mesure(fusion?champ=taux_cotisation_retraite)-->25,83<!--/--> % en 2026. Ce n'est pas une
-décision de la fusion mais la conséquence de ce qui la compose, et c'est elle
-qui, après la bascule, sépare le scénario 5 du scénario 3. Une exception : un
+décision de la fusion mais la conséquence de ce qui la compose. Une exception : un
 assuré qui n'avait pas d'employeur — artisan, libéral — n'en gagne pas un en
 changeant de régime ; le taux unique lui est alors intégralement personnel.
 
-**Conséquence à connaître.** Ce taux appliqué à une assiette déplafonnée
-augmente fortement les cotisations des indépendants et des professions
-libérales, qui cotisent aujourd'hui à taux plus faible et sur assiette plafonnée.
-Leur pension notionnelle monte en proportion : c'est pour eux la seule ligne du
-tableau des cas types qui progresse. Le résultat est correct, il faut seulement
-savoir qu'il traduit une hausse de prélèvement, pas un cadeau.
+**Conséquence à connaître.** Un taux unique appliqué à une assiette déplafonnée
+change ce que versent les indépendants et les professions libérales, qui
+cotisent aujourd'hui à taux plus faible au-dessus du plafond. Leur pension
+notionnelle suit : le résultat est correct, il faut seulement savoir qu'il
+traduit un prélèvement différent, pas un cadeau.
 
 ---
 
@@ -1241,11 +1253,11 @@ diviseurs diffèrent, la conversion n'est pas neutre.
 
 Pour un salarié né en 1975, entré à <!--chiffre:illustration()-->21<!--/--> ans et partant à <!--chiffre:illustration()-->62<!--/--> ans, l'âge de
 référence est de <!--chiffre:mesure(parametre?nom=age_reference_fixe)-->64<!--/--> ans : les droits acquis sont convertis au diviseur
-`G(64, 2026)`, <!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&quoi=diviseur_conversion)-->24,48<!--/--> années, puis servis à `G(62, 2037)`,
-<!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&quoi=diviseur_service)-->27,46<!--/--> années. L'écart entre les deux, environ <!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&quoi=ecart_diviseurs)-->12<!--/--> %, est retiré de
+`G(64, 2026)`, <!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&quoi=diviseur_conversion)-->23,63<!--/--> années, puis servis à `G(62, 2037)`,
+<!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&quoi=diviseur_service)-->26,60<!--/--> années. L'écart entre les deux, environ <!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&quoi=ecart_diviseurs)-->13<!--/--> %, est retiré de
 droits que le système actuel aurait servis sans décote — l'anticipation est
 payée une seconde fois, sur le passé. La pension du scénario 3 passe de
-<!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&quoi=pension)-->26 259<!--/--> € à <!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&conversion=liquidation&quoi=pension)-->28 060<!--/--> € par an lorsqu'on retient l'autre convention. Un
+<!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&quoi=pension)-->26 496<!--/--> € à <!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&conversion=liquidation&quoi=pension)-->28 334<!--/--> € par an lorsqu'on retient l'autre convention. Un
 départ à l'âge de référence lui-même ne sépare pas les deux : le diviseur est
 alors le même.
 
@@ -1253,9 +1265,9 @@ alors le même.
 raison de fond. Sur une carrière témoin — né en 1975, homme, salarié du privé
 non cadre entré à <!--chiffre:illustration()-->21<!--/--> ans, au salaire moyen et à profil plat, soit trente années
 cotisées avant la bascule et un droit figé de <!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=64&quoi=figee)-->19 477<!--/--> € par an —, le pot vaut
-sous `reference` **<!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=64&quoi=pot)-->476 834<!--/--> € quel que soit l'âge de départ**. Sous
-`liquidation`, le même passé vaudrait **<!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=60&conversion=liquidation&quoi=pot)-->550 433<!--/--> € pour un départ à <!--chiffre:illustration()-->60<!--/--> ans et
-<!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=67&conversion=liquidation&quoi=pot)-->423 771<!--/--> € pour un départ à <!--chiffre:illustration()-->67<!--/--> ans** : <!--chiffre:mesure(droits_acquis_variation?generation=1975&debut=21&conversion=liquidation&quoi=pot&de=67&a=60)-->30<!--/--> % d'écart pour un passé identique,
+sous `reference` **<!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=64&quoi=pot)-->460 197<!--/--> € quel que soit l'âge de départ**. Sous
+`liquidation`, le même passé vaudrait **<!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=60&conversion=liquidation&quoi=pot)-->532 972<!--/--> € pour un départ à <!--chiffre:illustration()-->60<!--/--> ans et
+<!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=67&conversion=liquidation&quoi=pot)-->407 885<!--/--> € pour un départ à <!--chiffre:illustration()-->67<!--/--> ans** : <!--chiffre:mesure(droits_acquis_variation?generation=1975&debut=21&conversion=liquidation&quoi=pot&de=67&a=60)-->31<!--/--> % d'écart pour un passé identique,
 parce que le diviseur qui constitue le pot rétrécit avec l'âge. Un test tient
 ces deux propriétés.
 
@@ -1265,8 +1277,8 @@ respectent quelque chose de différent — l'une le CAPITAL que le passé
 représente, l'autre la RENTE ANNUELLE qu'il promettait —, et la mesure a
 tranché entre elles : sous `liquidation`, le pot rétrécit avec l'âge à peu près
 au rythme où les cotisations nouvelles le remplissent, si bien que sept années
-de travail supplémentaires ne feraient monter le capital total que de <!--chiffre:mesure(droits_acquis_variation?generation=1975&debut=21&conversion=liquidation&quoi=capital&de=60&a=67)-->0,9<!--/--> %
-contre <!--chiffre:mesure(droits_acquis_variation?generation=1975&debut=21&quoi=capital&de=60&a=67)-->27<!--/--> % aujourd'hui. Un compte notionnel promet qu'on retrouve ce qu'on
+de travail supplémentaires ne feraient monter le capital total que de <!--chiffre:mesure(droits_acquis_variation?generation=1975&debut=21&conversion=liquidation&quoi=capital&de=60&a=67)-->1,4<!--/--> %
+contre <!--chiffre:mesure(droits_acquis_variation?generation=1975&debut=21&quoi=capital&de=60&a=67)-->28<!--/--> % aujourd'hui. Un compte notionnel promet qu'on retrouve ce qu'on
 verse ; c'est cette promesse-là que le défaut tient. Le détail de la mesure est
 sous « Ce qui est délibérément en bas » de `feuille_de_route.md`, à l'action 24,
 abandonnée pour ce motif.
@@ -1484,19 +1496,15 @@ militaire et civil le rapport que la Cour mesure entre leurs deux parts.
 `ConstructeurCompte.parts_retraite_seule` la calcule,
 `legislation/contribution_etat_retraite_seule.csv` porte le tableau.
 
-#### Après la bascule, le régime unique tranche
+#### Après la bascule, chaque employeur garde son taux
 
-À compter de la bascule il n'y a plus ni fonction publique ni régimes spéciaux :
-un seul régime, dont le taux est la somme des taux du statut pivot privé (§7).
-Il en **hérite la répartition** salarié/employeur — <!--chiffre:mesure(fusion?champ=taux_cotisation_salarie)-->10,45<!--/--> % de part salariale
-sur <!--chiffre:mesure(fusion?champ=taux_cotisation_retraite)-->25,83<!--/--> % en 2026 — et c'est elle qui sépare le scénario 5 du scénario 3 après
-la bascule. Il n'y a donc, après la bascule, aucune contribution publique à
-retrouver décret par décret : la réforme l'a remplacée.
+Les scénarios 2 à 5 ne fusionnent aucun régime : la fusion est une mesure de la
+proposition (§7). Après la bascule, chaque régime prélève aux derniers taux
+connus, et l'employeur public verse le sien. C'est ce taux, comme avant la
+bascule, qui sépare le scénario 5 du scénario 3 et le scénario 4 du scénario 2.
 
-Une exception, et une seule : un assuré qui n'avait pas d'employeur n'en gagne
-pas un en changeant de régime. Un artisan cotise seul avant la bascule ; il
-cotise seul après, à un taux plus élevé — c'est déjà ce que dit le modèle (§7),
-et la répartition doit le suivre.
+Un assuré qui n'avait pas d'employeur n'en gagne pas un dans la proposition non
+plus : un artisan cotise seul avant la bascule, et seul après, au taux unique.
 
 #### Ce que ces scénarios ne disent pas
 
@@ -1537,12 +1545,14 @@ partir de l'année de bascule (`taux_cotisation_liberal`,
 `source_cotisations = taux_historiques_puis_uniforme`). Avant la bascule, rien
 ne change : ce qui a été cotisé sous le système actuel est porté au compte tel
 qu'il a été prélevé, aux taux réels de chaque régime, salariale et patronale
-confondues — c'est le scénario 4. Une personne née en 1975, entrée à <!--chiffre:illustration()-->21<!--/--> ans et
+confondues, comme au scénario 4, sauf les contributions d'équilibre de
+l'Agirc-Arrco, que ce compte écarte. Une personne née en 1975, entrée à <!--chiffre:illustration()-->21<!--/--> ans et
 partie à <!--chiffre:illustration()-->64<!--/--> ans, cotise donc aux taux réels de chacune de ses années
 jusqu'à la bascule, puis à <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % de <!--chiffre:mesure(parametre?nom=annee_bascule)-->2026<!--/--> à son départ, en 2039. Qui a
-liquidé avant la bascule n'a aucune année à <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % : son compte est
-celui du scénario 4 ; ne l'en séparent que la garantie, les étapes qui y mènent
-et ce que le fonds des mauvaises années retient. Pour les années
+liquidé avant la bascule n'a aucune année à <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % : ne le
+séparent du scénario 4 que ces contributions, le diviseur de son niveau de vie
+(§5), la garantie, les étapes qui mènent à son compte et ce que le fonds des
+mauvaises années retient. Pour les années
 d'après, un fonctionnaire, un artisan et un salarié du privé de même
 rémunération acquièrent le même capital : les statuts qui cotisaient plus de
 <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % descendent sous le scénario 4, ceux qui cotisaient moins remontent,
@@ -1927,7 +1937,7 @@ au diviseur plutôt que substitué à lui, pour que la rente reste comparable au
 centime à la pension notionnelle. Au diviseur du modèle, pour un départ à
 <!--chiffre:illustration()-->64<!--/--> ans en 2040, <!--chiffre:mesure(parametre?nom=frais_encours_rente_capitalisation)-->0,52<!--/--> % par an valent <!--chiffre:mesure(frais_reserve?age=64&annee=2040)-->7<!--/--> % de rente.
 
-`G` est le diviseur du modèle, sur la même table de génération, unisexe et
+`G` est le diviseur de la proposition, sur la même table de génération, unisexe et
 au vingtile de niveau de vie de la carrière par défaut, avec un taux technique nul
 (`taux_technique_rente_capitalisation`) comme dans la plupart des contrats. Les
 deux lignes du scénario 6 partagent alors le **même diviseur** : à capital égal
@@ -2254,7 +2264,7 @@ quater le dit.
 un système notionnel réel relèverait ses pensions jusqu'à l'équilibre, ou les
 abaisserait, par un facteur commun à toutes les pensions de l'année. Un
 coefficient supérieur à un n'est donc pas une économie mais une MARGE, et lire
-les <!--chiffre:mesure(coefficient?scenario=3&annee=2070)-->1,63<!--/--> du scénario 3 en 2070 comme une économie de <!--chiffre:mesure(coefficient?scenario=3&annee=2070&quoi=economie)-->39<!--/--> % est un contresens : à
+les <!--chiffre:mesure(coefficient?scenario=3&annee=2070)-->1,62<!--/--> du scénario 3 en 2070 comme une économie de <!--chiffre:mesure(coefficient?scenario=3&annee=2070&quoi=economie)-->38<!--/--> % est un contresens : à
 prélèvement inchangé, ce système servirait autant que le nôtre, autrement
 réparti entre les carrières. Le facteur étant commun, l'appliquer déplacerait
 les niveaux sans toucher aux écarts, qui sont l'objet du modèle.
@@ -2414,7 +2424,7 @@ de niveau de vie de l'INSEE pour 2012-2016 et 2020-2024, avec l'ensemble de
 l'étude et le niveau de vie moyen de chaque vingtile. Le modèle n'en fait pas
 une table : il cale, sexe par sexe, un facteur sur la force de mortalité de
 la table générale de l'année observée, et le tient constant ailleurs. Elles
-ne servent qu'à la variante `population_conversion` du §5.
+servent au diviseur de la proposition et aux variantes du §5.
 
 **Les années projetées viennent de l'INSEE, année par année, jusqu'en <!--chiffre:maximum(data/reference/mortalite/esperances_vie.csv:annee)-->2125<!--/-->.**
 Ce sont les projections de population **2026**, qui publient les quotients de

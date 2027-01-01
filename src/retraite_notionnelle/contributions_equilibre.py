@@ -8,13 +8,14 @@ l'Agirc de 1997 à 2018, et depuis 2019 la contribution d'équilibre général e
 la contribution d'équilibre technique. Leurs barèmes, leurs textes et ce que le
 dépôt en sait sont dans ``legislation/contributions_equilibre_agirc_arrco.yaml``.
 
-CE QUI LES LIT, ET CE QUI NE LES LIT PAS. Les indicateurs de cycle de vie
-(``moteur/js/cycle-de-vie.js``, par le jumeau de ce module,
-``moteur/js/contributions-equilibre.js``) comptent ce que la paie supporte
-pour la retraite : ils les ajoutent à ce qu'une carrière verse. Le compte
-notionnel ne les porte pas, par la décision du 2 octobre 2026 — ce sont des
-contributions, et non des cotisations —, ni le scénario 1, qu'elles
-n'ouvrent à aucun droit.
+CE QUI LES LIT, ET CE QUI NE LES LIT PAS. Le compte des scénarios 2 à 5 les
+porte (``contributions_equilibre``) : il reçoit tout ce qui est versé pour la
+retraite, que cela ouvre un droit ou non. Celui de la proposition ne les porte
+pas, par la décision du 2 octobre 2026 — ce sont des contributions, et non des
+cotisations —, ni le scénario 1, où elles n'ouvrent aucun droit. Les indicateurs
+de cycle de vie (``moteur/js/cycle-de-vie.js``, par le jumeau de ce module,
+``moteur/js/contributions-equilibre.js``) comptent ce que la paie supporte pour
+la retraite : ils les ajoutent quand le compte ne les a pas déjà.
 
 Ce que verse une carrière, le portage seul le calcule
 (``contributionsDUneCarriere``) : il se lit ligne à ligne, comme le compte le lit

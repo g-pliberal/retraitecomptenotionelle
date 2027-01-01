@@ -35,6 +35,8 @@ from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
 from retraite_notionnelle.castypes import (
     CAS_TYPES, GENERATIONS, GRILLE_DU_COUT, cases_de_la_grille)
 from retraite_notionnelle.config import RACINE_DONNEES, RACINE_PROJET
+from retraite_notionnelle.donnees.simulateur import SimulateurDeDonnees
+from retraite_notionnelle.noyau import univers
 from retraite_notionnelle.types_du_pont.carriere import Carriere as CarriereNue
 
 from facade import Carriere, Simulateur
@@ -174,25 +176,38 @@ BAREMES = (((1.0, 0.2815, 0.1145), (8.0, 0.2215, 0.0904), (None, 0.0240, 0.0040)
            ((None, 0.2290, 0.0950),))
 
 
+def _variantes_du_regime_unique() -> dict[str, dict]:
+    """Les scénarios théoriques 2 et 4 sous un régime unique, tels que l'étude
+    de la fusion les passe au pont : tels quels, ils n'en ont pas, et son
+    barème n'y change rien."""
+    reference = RACINE_DONNEES / "reference"
+    lues = univers.charger(reference / "variantes", reference / "couches", reference / "regles")
+    return SimulateurDeDonnees(Parametres(), variantes={
+        cle: lues[f"{cle}_regime_unique"]
+        for cle in ("notionnel_retroactif", "notionnel_retroactif_employeur")
+    }).univers_de_la_demande
+
+
 def test_le_bareme_du_regime_unique_passe_au_portage_dans_la_demande():
     """Le barème du régime unique (``Parametres.bareme_regime_unique``, action
     161), qu'aucun réglage de référence ne porte, passe au portage dans les
     paramètres de la demande, et en revient sous les types du Python : sous
     chaque barème, le portage rend de chaque case ce que le témoin des valeurs
-    porte, et autre chose que sans lui, dans les scénarios
-    du régime unique."""
+    porte, et autre chose que sans lui, dans les scénarios que l'étude met
+    sous un régime unique (``_variantes_du_regime_unique``)."""
     sous_un_bareme = replace(Parametres(), bareme_regime_unique=BAREMES[0])
     assert pont.parametres_des_donnees(
         _comme_node(pont.parametres_en_donnees(sous_un_bareme))) == sous_un_bareme
     if shutil.which("node") is None:
         pytest.skip("node absent : le pont ne se vérifie pas ici")
-    sans = None
+    sans, fusionnes = None, _variantes_du_regime_unique()
     for bareme in BAREMES:
         simulateur = Simulateur(replace(Parametres(), bareme_regime_unique=bareme))
         demandes = _demandes_des_cases(simulateur)
         if sans is None:
-            sans, _ = pont.carrieres(demandes, SCENARIOS)
-        resultats, echecs = pont.carrieres(demandes, SCENARIOS, parametres=simulateur.parametres)
+            sans, _ = pont.carrieres(demandes, SCENARIOS, univers=fusionnes)
+        resultats, echecs = pont.carrieres(demandes, SCENARIOS, univers=fusionnes,
+                                           parametres=simulateur.parametres)
         assert not echecs
         valeur_figee(f"cases sous le barème {bareme}", resultats)
         for scenario in ("notionnel_retroactif", "notionnel_retroactif_employeur"):
@@ -1280,7 +1295,7 @@ def test_les_lignes_du_compte_d_un_scenario_passent_le_pont_sous_un_bareme():
     """Les scénarios que la demande nomme (``comptes``), la grille du coût rend
     de plus, de chaque case, les lignes de leur compte — ce qu'il porte, année
     par année, et sur quels revenus —, ce que ``scripts/solde_fusion.py`` lit
-    du scénario 4 sous le barème d'un régime unique (action 161) : tel que le
+    du scénario 4 sous un régime unique et son barème (action 161) : tel que le
     témoin des valeurs le porte, sous le modèle comme sous un
     barème, qui ne change que ce que le compte porte après la bascule. Sans
     ``comptes``, aucune ligne."""
@@ -1296,8 +1311,9 @@ def test_les_lignes_du_compte_d_un_scenario_passent_le_pont_sous_un_bareme():
                                 ).pour_la_projection()
         cas = [{"cle": cle, "propositions": {}, "carriere": bati["carriere"]}
                for cle, bati in _carrieres_du_cout(simulateur, CASES_DU_COUT).items()]
-        resultats, echecs = pont.grille_du_cout(cas, scenarios, simulateur.parametres,
-                                                pont.paquet_des_donnees(), comptes=comptes)
+        resultats, echecs = pont.grille_du_cout(
+            cas, scenarios, simulateur.parametres, pont.paquet_des_donnees(),
+            univers=_variantes_du_regime_unique(), comptes=comptes)
         assert not echecs
         valeur_figee(f"comptes de la grille du coût sous le barème {bareme}", resultats)
         assert all(set(lu["comptes"]) == set(comptes) for lu in resultats.values())

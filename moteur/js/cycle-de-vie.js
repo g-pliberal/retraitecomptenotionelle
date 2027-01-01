@@ -541,11 +541,11 @@ function trieesParAnnee(map) {
  * l'État la part que `parametres.contribution_etat` lui rattache, et les
  * contributions d'équilibre de l'Agirc-Arrco.
  *
- * Le compte des scénarios 4 et 5, bâti sans le régime fusionné de la bascule :
- * il porte, chaque année, les taux du droit en vigueur de chaque régime, part
- * patronale comprise. Pour l'État, qui ne cotise pas mais équilibre, le défaut
- * est la part de son taux que la Cour des comptes rattache à la retraite de
- * l'agent lui-même — 44,1 % du traitement d'un civil en 2025 sur 78,28 % versés
+ * C'est le compte du scénario 4 : il porte, chaque année, les taux du droit en
+ * vigueur de chaque régime, part patronale comprise. Pour l'État, qui ne cotise
+ * pas mais équilibre, le défaut est la part de son taux que la Cour des comptes
+ * rattache à la retraite de l'agent lui-même — 44,1 % du traitement d'un civil
+ * en 2025 sur 78,28 % versés
  * (`ContributionEtat.RETRAITE_SEULE`, `config.js`) : le reste paie
  * l'invalidité, les majorations pour enfants, les départs anticipés et la
  * démographie du régime, ce que le COR retire aussi de son rendement interne en

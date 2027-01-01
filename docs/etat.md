@@ -205,11 +205,11 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 | Scénario | Univers | Couches posées sur le droit réel | Fiches ajoutées | Fiches du droit réel sans décision |
 |---|---|---|---|---|
 | 1 | `actuel` | aucune : c'est l'étalon | 0 | — |
-| 2 | `notionnel_retroactif` | `comptes_notionnels` | 5 | 165 sur 418 |
-| 3 | `notionnel_prospectif` | `contributif_seul`, `valorisation_des_droits_acquis`, `comptes_notionnels` | 6 | 165 sur 418 |
-| 4 | `notionnel_retroactif_employeur` | `comptes_notionnels`, `part_patronale` | 5 | 165 sur 418 |
-| 5 | `notionnel_prospectif_employeur` | `contributif_seul`, `valorisation_des_droits_acquis`, `comptes_notionnels`, `part_patronale` | 6 | 165 sur 418 |
-| 6 | `notionnel_liberal` | `comptes_notionnels`, `part_patronale`, `taux_unique`, `capitalisation_obligatoire`, `garantie_vieillesse`, `age_legal_de_la_proposition`, `transition_des_pensions_en_cours`, `fonds_des_mauvaises_annees` | 10 | 165 sur 418 |
+| 2 | `notionnel_retroactif` | `comptes_notionnels` | 4 | 165 sur 418 |
+| 3 | `notionnel_prospectif` | `contributif_seul`, `valorisation_des_droits_acquis`, `comptes_notionnels` | 5 | 165 sur 418 |
+| 4 | `notionnel_retroactif_employeur` | `comptes_notionnels`, `part_patronale` | 4 | 165 sur 418 |
+| 5 | `notionnel_prospectif_employeur` | `contributif_seul`, `valorisation_des_droits_acquis`, `comptes_notionnels`, `part_patronale` | 5 | 165 sur 418 |
+| 6 | `notionnel_liberal` | `comptes_notionnels`, `part_patronale`, `regime_unique`, `diviseur_selon_le_niveau_de_vie`, `taux_unique`, `capitalisation_obligatoire`, `garantie_vieillesse`, `age_legal_de_la_proposition`, `transition_des_pensions_en_cours`, `fonds_des_mauvaises_annees` | 10 | 165 sur 418 |
 
 **La réorganisation** (§ 6.5, § 11). Les registres devenus des vues de la carte : la veille. Restent des registres : la frontière contributive, l'inventaire des régimes.
 

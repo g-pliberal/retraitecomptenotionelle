@@ -472,7 +472,7 @@ class Parametres:
     #: actifs. Mettre 1945 pour partir des ordonnances créant la Sécurité sociale.
     annee_debut_repartition: int = 1941
 
-    #: Année de bascule : la première du régime fusionné. Les droits acquis
+    #: Année de bascule : la première de la réforme. Les droits acquis
     #: jusqu'à l'année qui la PRÉCÈDE sont calculés selon les règles actuelles,
     #: ceux de l'année de bascule et des suivantes selon le compte notionnel —
     #: le compte y bascule dès le 1er janvier (``annee >= annee_bascule``).

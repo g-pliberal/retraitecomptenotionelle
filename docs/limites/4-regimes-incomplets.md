@@ -716,8 +716,8 @@ taux était de <!--chiffre:cellule(data/reference/legislation/contribution_emplo
 la Cour — qui impute cinq points de l'écart avec l'Institut des politiques
 publiques à la seule différence d'année (annexe n° 6) — environ <!--chiffre:illustration()-->39<!--/-->.
 Ce que ce choix déplace est considérable. Sous le taux entier, la fonctionnaire
-de l'exemple du README, née en 1975, aurait <!--chiffre:mesure(ecart?exemple=fonctionnaire&scenario=4&contribution_etat=entiere)-->+41,9<!--/--> % d'écart au système
-actuel dans le scénario 4 ; sous la part de la Cour, <!--chiffre:mesure(ecart?exemple=fonctionnaire&scenario=4)-->−3,4<!--/--> %. Dans la
+de l'exemple du README, née en 1975, aurait <!--chiffre:mesure(ecart?exemple=fonctionnaire&scenario=4&contribution_etat=entiere)-->+92,7<!--/--> % d'écart au système
+actuel dans le scénario 4 ; sous la part de la Cour, <!--chiffre:mesure(ecart?exemple=fonctionnaire&scenario=4)-->+18,8<!--/--> %. Dans la
 proposition, <!--chiffre:mesure(ecart?exemple=fonctionnaire&scenario=6&contribution_etat=entiere)-->+40,3<!--/--> % deviennent <!--chiffre:mesure(ecart?exemple=fonctionnaire&scenario=6)-->−6,4<!--/--> %, et le solde moyen de la proposition
 passe de <!--chiffre:mesure(solde_moyen?scenario=6&contribution_etat=entiere)-->−0,82<!--/--> % à <!--chiffre:mesure(solde_moyen?scenario=6)-->−0,30<!--/--> % du PIB, de <!--chiffre:mesure(solde_moyen?scenario=6&en=milliards&contribution_etat=entiere)-->−25<!--/--> à <!--chiffre:mesure(solde_moyen?scenario=6&en=milliards)-->−9<!--/--> milliards
 d'euros par an, parce que les droits qu'elle reprend à la bascule étaient
@@ -763,16 +763,15 @@ surestimait donc la part patronale des régimes à faible cotisation d'employeur
 et la sous-estimait pour les régimes adossés : ce n'était ni un plancher ni un
 plafond, mais un brouillage.
 
-**Le scénario 5 ne voit presque jamais la contribution publique.** Il n'ouvre
-son compte qu'à la bascule, et à compter de la bascule le régime unique remplace
-tous les régimes : la part patronale y est celle du statut pivot privé, pas
-celle d'un employeur public. Ce que le scénario 5 mesure après 2026 est donc la
-répartition du régime unique, non le financement de la fonction publique — qui,
-par construction, n'existe plus.
+**Le scénario 5 porte la contribution publique à partir de la bascule.** Il
+n'ouvre son compte qu'en <!--chiffre:mesure(parametre?nom=annee_bascule)-->2026<!--/-->, et chaque employeur y verse ensuite son dernier taux
+connu, l'employeur public comme les autres. Un taux d'équilibre y reste un taux
+d'équilibre : il dit ce que l'employeur paie, non ce que l'agent acquiert. Seule
+la proposition remplace ces taux par un taux unique.
 
 ## Le scénario 6, et ce que sa garantie ne voit pas
 
-Le scénario 6 — le scénario 4 jusqu'à la bascule, puis un taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %
+Le scénario 6 — un compte aux taux réels jusqu'à la bascule, puis un taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %
 pour tous, plus une garantie vieillesse individualisée, financée par l'impôt —
 hérite des limites du scénario 4, part patronale inconnue du public comprise :
 ce qui a été cotisé avant la bascule y est porté aux mêmes taux, et estimé là

@@ -42,7 +42,11 @@ from retraite_notionnelle.castypes import (
     poids_effectifs,
     poids_egaux,
 )
-from retraite_notionnelle.config import RACINE_DONNEES, RevalorisationStock
+from retraite_notionnelle.config import (
+    POPULATION_PAR_NIVEAU_DE_VIE,
+    RACINE_DONNEES,
+    RevalorisationStock,
+)
 from retraite_notionnelle.cout import (
     _ponderation,
     CONVENTION_ASSIETTE,
@@ -4501,8 +4505,11 @@ def test_le_systeme_actuel_accumule_une_dette_et_les_notionnels_l_inverse(dette,
     Le système actuel est en déficit chaque année projetée : son stock monte
     d'année en année, culmine à l'horizon, et dépasse ce que les seuls déficits
     additionnés donneraient — c'est l'effet des intérêts. Les deux systèmes
-    notionnels rétroactifs encaissent plus qu'ils ne servent : leur stock est
-    une réserve, négative, et ils n'ont pas de pic.
+    notionnels rétroactifs font d'abord une réserve, un stock négatif, et n'ont
+    pas de pic. Celui qui ne compte que la part du salarié encaisse toujours
+    plus qu'il ne sert ; celui qui compte les deux parts sert, une fois sa
+    réserve faite, à peu près ce qu'il encaisse : à compter de 2042, son solde
+    ne s'écarte plus de l'équilibre d'un demi-point de PIB.
     """
     stocks = [ligne.stock("actuel") for ligne in dette.annees]
     assert all(b > a for a, b in zip(stocks, stocks[1:]))
@@ -4511,9 +4518,12 @@ def test_le_systeme_actuel_accumule_une_dette_et_les_notionnels_l_inverse(dette,
     assert dette.horizon("actuel") > dette.cumul_soldes("actuel") > 0.0
     assert dette.cumul_interets("actuel") > 0.0
     for scenario in ("notionnel_retroactif", "notionnel_retroactif_employeur"):
-        assert solde.premiere_annee_equilibree(scenario) == dette.premiere_annee
         assert dette.horizon(scenario) < 0.0
         assert dette.pic(scenario) is None
+    assert solde.premiere_annee_equilibree("notionnel_retroactif") == dette.premiere_annee
+    for ligne in solde.annees:
+        if ligne.annee >= 2042:
+            assert abs(ligne.solde("notionnel_retroactif_employeur")) < 0.005, ligne.annee
 
 
 def test_un_point_de_taux_deplace_la_dette_dans_le_sens_attendu(cout):
@@ -5259,19 +5269,27 @@ def test_une_cohorte_partie_avant_la_bascule_n_a_ni_taux_unique_ni_pilier():
     assert avant.cotisations == grille.cotisations
 
 
+def _comme_la_proposition() -> Parametres:
+    """Les réglages sous lesquels le compte du scénario 4 est, avant la bascule,
+    celui de la proposition : sans les contributions d'équilibre de
+    l'Agirc-Arrco, et divisé par l'espérance de vie du niveau de vie."""
+    return Parametres(contributions_equilibre=False,
+                      population_conversion=POPULATION_PAR_NIVEAU_DE_VIE)
+
+
 def test_une_cohorte_partie_avant_la_bascule_garde_le_compte_de_la_proposition(monkeypatch):
     """Le salarié moyen né en 1963 part en 2026, ses aînés avant : la
     proposition leur sert son propre compte, aux taux réels jusqu'au départ, et
     non la pension du scénario 4, qui compte de plus les contributions
-    d'équilibre de l'Agirc-Arrco. Sans elles, les deux ne font qu'un ; l'agent
-    de l'État, qui n'en paie pas, ne les distingue pas."""
+    d'équilibre de l'Agirc-Arrco et divise par la table de tous. Tenus de la
+    même façon, les deux ne font qu'un, pour l'agent de l'État aussi."""
     from retraite_notionnelle import cout
 
     monkeypatch.setattr(cout, "generations", lambda: (1963,))
     cas_types = tuple(cas for cas in CAS_TYPES
                       if cas.code in ("salaire_moyen", "fonctionnaire_sedentaire"))
     avec, sans = ({p.code: p for p in cout._pensionnes(Simulateur(parametres), cas_types)[0]}
-                  for parametres in (Parametres(), Parametres(contributions_equilibre=False)))
+                  for parametres in (Parametres(), _comme_la_proposition()))
     for code in ("salaire_moyen", "fonctionnaire_sedentaire"):
         assert avec[code].annee_liquidation >= Parametres().annee_bascule > min(avec[code].departs)
         assert avec[code].autre.pension == pytest.approx(
@@ -5282,17 +5300,17 @@ def test_une_cohorte_partie_avant_la_bascule_garde_le_compte_de_la_proposition(m
 
 
 def test_avant_la_bascule_la_proposition_depense_ce_que_depense_le_scenario_4():
-    """Aucun retraité d'avant la bascule n'a de droit au taux unique : sans les
-    contributions d'équilibre de l'Agirc-Arrco, que le compte de la proposition
-    ne reçoit pas, la dépense contributive des deux scénarios est la même, au
-    centime, chaque année qui la précède ; avec elles, le scénario 4 dépense
-    davantage, et la proposition ne bouge pas. La garantie, financée par
-    l'impôt, est à part. La réversion aussi : le scénario 6 la sert entière
-    avant la bascule, puisqu'il garde celles qu'elle trouve servies (décision
-    16 du programme), et le scénario 4 n'en sert aucune."""
+    """Aucun retraité d'avant la bascule n'a de droit au taux unique : le compte
+    du scénario 4 tenu comme celui de la proposition, sans les contributions
+    d'équilibre de l'Agirc-Arrco et au diviseur de chaque niveau de vie, la
+    dépense contributive des deux est la même, au centime, chaque année qui la
+    précède ; tenu à sa façon, le scénario 4 dépense davantage, et la
+    proposition ne bouge pas. La garantie, financée par l'impôt, est à part. La
+    réversion aussi : le scénario 6 la sert entière avant la bascule, puisqu'il
+    garde celles qu'elle trouve servies (décision 16 du programme), et le
+    scénario 4 n'en sert aucune."""
     bascule = Parametres().annee_bascule
-    sans = memoire.cout(Parametres(contributions_equilibre=False),
-                        convention_recette=CONVENTION_ASSIETTE)
+    sans = memoire.cout(_comme_la_proposition(), convention_recette=CONVENTION_ASSIETTE)
     avec = memoire.cout(Parametres(), convention_recette=CONVENTION_ASSIETTE)
     avant = [ligne for ligne in sans.solde.annees if ligne.annee < bascule]
     assert avant

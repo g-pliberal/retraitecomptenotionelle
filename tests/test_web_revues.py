@@ -3379,25 +3379,21 @@ def test_la_phrase_sur_les_femmes_dit_ce_que_son_tableau_montre():
     assert "tombe en général plus bas" not in texte
 
 
-def test_la_methode_dit_du_regime_unique_ce_que_le_compte_en_lit(contexte, saisies):
-    """« Chaque paramètre est le plus défavorable de l'ensemble », cotisation
-    comprise : elle ne l'est pas, c'est celle d'un salarié du privé, régime
-    général et Agirc-Arrco additionnés, et la proposition prend la sienne. Le
-    système 2 n'en porte que la part salariale, quand la phrase lui prêtait les
-    deux (action 199). Et aucun compte notionnel ne lit les trimestres requis ni
-    l'âge du taux plein qu'elle donnait."""
+def test_la_methode_dit_que_seule_la_proposition_a_un_regime_unique(contexte):
+    """Le régime unique est une mesure du programme : les comptes théoriques, qui
+    disent ce que rend ce que chacun verse, gardent à chaque régime ses
+    cotisations après la bascule. Et aucun compte notionnel ne lit de trimestres
+    requis ni d'âge du taux plein."""
     texte = _sans_balises(rendre("/methode", {})[1])
-    debut = texte.index("La fusion des régimes")
-    fusion = texte[debut:texte.index("Une carrière, plusieurs métiers", debut)]
-    fusionne = saisies.simulateur().regime_fusionne
-    taux, part_salariale = (_sans_balises(g.pourcentage(valeur, False, 2)) for valeur in (
-        fusionne.taux_cotisation_retraite, fusionne.taux_cotisation_salarie))
+    debut = texte.index("Un régime unique, dans la proposition seule")
+    fusion = " ".join(
+        texte[debut:texte.index("Une carrière, plusieurs métiers", debut)].split())
     liberal = _sans_balises(g.pourcentage(contexte.base.taux_cotisation_liberal, False, 0))
-    assert (taux, part_salariale, liberal) == ("25,83 %", "10,45 %", "18 %")
-    assert f"{taux} au système 3" in fusion and f"{liberal} à la proposition" in fusion
-    assert f"le système 2 ne retient que la part salariale, {part_salariale}" in fusion
+    assert liberal == "18 %"
+    assert "Aux systèmes 2 et 3, chaque régime garde ses taux après 2026." in fusion
+    assert f"les remplace par un régime unique : {liberal} du salaire entier" in fusion
     assert "plus défavorable" not in fusion
-    assert "ni trimestres requis ni âge du taux plein" in fusion
+    assert "Aucun de ces comptes n'a de trimestres requis ni d'âge du taux plein" in fusion
 
 
 def test_le_tableau_de_l_accueil_dit_ce_que_devient_l_argent_d_un_mort():
@@ -3527,19 +3523,17 @@ def test_le_simulateur_ne_dit_pas_notres_les_deux_comptes_theoriques():
 
 
 def test_les_comptes_theoriques_disent_les_taux_qu_ils_portent():
-    """Leurs étiquettes disaient 11,3 % et 28 % du brut : ce que la paie
-    supporte, contribution d'équilibre générale comprise. Le compte ne porte que
-    les cotisations (décision du 2 octobre 2026), et la page Méthode le disait :
-    25,83 %. Les taux de 2026 d'un salarié du privé sous le plafond : 6,90 et
-    0,40 à la base plus 3,15 à l'Agirc-Arrco pour lui, 8,55, 2,11 et 4,72 pour
-    son employeur."""
-    salarie, employeur = 6.90 + 0.40 + 3.15, 8.55 + 2.11 + 4.72
-    resultats = _resultats_d_un_salarie_du_prive()
-    assert f"{g.nombre(salarie, 2)} % du brut pour un salarié du privé en 2026" in (
-        resultats.replace("\u202f", " ").replace("\u00a0", " "))
-    assert f"{g.nombre(salarie + employeur, 2)} % du brut" in (
-        resultats.replace("\u202f", " ").replace("\u00a0", " "))
-    assert "les 28 % prélevés aujourd'hui" not in resultats
+    """Le compte porte tout ce que la paie supporte pour la retraite, la
+    contribution d'équilibre générale comprise. Les taux de 2026 d'un salarié du
+    privé sous le plafond : 6,90 et 0,40 à la base, 3,15 à l'Agirc-Arrco et 0,86
+    de contribution d'équilibre pour lui ; 8,55, 2,11, 4,72 et 1,29 pour son
+    employeur."""
+    salarie, employeur = 6.90 + 0.40 + 3.15 + 0.86, 8.55 + 2.11 + 4.72 + 1.29
+    resultats = _resultats_d_un_salarie_du_prive().replace("\u202f", " ").replace("\u00a0", " ")
+    assert (f"{g.nombre(salarie, 1)} % du brut aujourd'hui pour un salarié du privé payé "
+            "sous le plafond") in resultats
+    assert (f"{g.nombre(salarie + employeur, 0)} % du brut aujourd'hui pour ce même "
+            "salarié") in resultats
 
 
 #: L'année où la dernière pension servie devient celle du compte : l'Agirc-Arrco
@@ -3675,8 +3669,11 @@ def test_la_page_cout_dit_ce_qui_separe_les_systemes_3_et_4_sur_le_passe():
     assert ecart > 1.1
     page = _sans_balises(rendre("/cout", {})[1])
     assert "affichent le même montant sur ce passé" not in page
-    assert ("Ce qui sépare les systèmes 3 et 4 sur ce passé est la réversion : la proposition "
-            "garde celles d'un décès d'avant la bascule") in page
+    page = " ".join(page.split())
+    assert ("Trois choses séparent les systèmes 3 et 4 sur ce passé : la proposition garde "
+            "les réversions d'un décès d'avant la bascule") in page
+    assert "son compte ne reçoit pas les contributions d'équilibre de l'Agirc-Arrco" in page
+    assert "il se divise par l'espérance de vie de chaque niveau de vie" in page
 
 
 def test_les_systemes_2_et_3_sont_dits_theoriques_et_non_le_quatrieme():

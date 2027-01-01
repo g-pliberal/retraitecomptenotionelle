@@ -18,8 +18,8 @@ réelle.**
 Sur une pension, l'effet est bien plus petit, parce que les cotisations d'une
 carrière se concentrent sur ses dernières années. Pour un salarié moyen né en
 1975, au travail de vingt et un à soixante-quatre ans, les deux parts au compte,
-l'écart au système actuel est de <!--chiffre:mesure(ecart?scenario=4&indexation=triple_lock_inverse&generation=1975&debut=21&depart=64)-->-55,3<!--/--> % sous cette règle, de <!--chiffre:mesure(ecart?scenario=4&indexation=revalorisation_portee_au_compte&generation=1975&debut=21&depart=64)-->-44,8<!--/--> % sous la revalorisation réellement
-pratiquée et de <!--chiffre:mesure(ecart?scenario=4&generation=1975&debut=21&depart=64)-->-30,2<!--/--> % sous la masse salariale, le défaut.
+l'écart au système actuel est de <!--chiffre:mesure(ecart?scenario=4&indexation=triple_lock_inverse&generation=1975&debut=21&depart=64)-->-49,8<!--/--> % sous cette règle, de <!--chiffre:mesure(ecart?scenario=4&indexation=revalorisation_portee_au_compte&generation=1975&debut=21&depart=64)-->-38,1<!--/--> % sous la revalorisation réellement
+pratiquée et de <!--chiffre:mesure(ecart?scenario=4&generation=1975&debut=21&depart=64)-->-21,7<!--/--> % sous la masse salariale, le défaut.
 
 Pour séparer la règle du reste :
 

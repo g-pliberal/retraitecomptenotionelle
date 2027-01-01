@@ -56,7 +56,7 @@ RESULTATS = (
     "&saisie_par=revenu&naissance=2000-01-01&liquidation=2064-01-01"
     "&debut=2021-01-01&statut=salarie_prive_non_cadre&salaire=2800"
     "&emploi_retraite_employeur=autre&sexe=H&profil=auto&primes=0&enfants=0"
-    "&indexation=masse_salariale&lissage=1&table=unisexe&population=niveau_de_vie"
+    "&indexation=masse_salariale&lissage=1&table=unisexe&population=selon_le_systeme"
     "&rattachement=salaire&part_cotisation=salariale&contribution_etat=retraite_seule"
     "&foyer=seul&projection=cor_reference&esperance_vie=centrale&emploi=cor_2026"
     "&stock=prix&frais=paliers&taux=forwards&bascule=2026&euros=2026"

@@ -46,11 +46,11 @@ n'est plus une limite : c'est un paramètre connu du résultat.
   propre régime ; les 5 % d'hommes les plus aisés vivent sept ans de plus à
   65 ans que les 5 % les plus modestes, d'après l'INSEE. Depuis le
   20 septembre 2026, les deux écarts sont MESURÉS
-  (`scripts/mortalite_population.py`, action 14) — et, depuis le
-  21 septembre 2026, le diviseur par vingtile de niveau de vie est le DÉFAUT
-  du modèle, stock compris, sur tous les chiffres du site ;
-  `population_conversion=None` rend la table commune, et les chiffres
-  ci-dessous sont mesurés contre elle. Pour le fonctionnaire sédentaire né en 1975, la
+  (`scripts/mortalite_population.py`, action 14). La proposition divise le
+  capital de chacun par l'espérance de vie de son vingtile de niveau de vie,
+  stock compris ; les scénarios 2 à 5 gardent la table commune, comme les
+  comptes notionnels qui existent, et les chiffres ci-dessous sont mesurés
+  contre elle. Pour le fonctionnaire sédentaire né en 1975, la
   table de sa population lui donne 1,5 an de rente de plus que la table
   commune, soit 5,7 % de pension notionnelle à capital égal et 54 000 € sur
   la vie sous le système actuel, dont la pension ne bouge pas d'un euro parce
@@ -73,7 +73,7 @@ n'est plus une limite : c'est un paramètre connu du résultat.
   par vingtile baisserait la dépense des scénarios notionnels de 3,5 à
   4,4 %, de deux à cinq dixièmes de point de PIB de solde moyen, parce que les gros capitaux
   sont servis le plus longtemps. La page
-  Coût l'applique depuis lors par les pensions de ses cas types, mais compte
+  Coût l'applique à la proposition par les pensions de ses cas types, mais compte
   encore tout le monde à la mortalité générale : ce sous-compte déplace son
   rapport de masses de moins de 1 %, un dixième de point de PIB au plus en
   2070, et ne se corrigerait proprement qu'avec la distribution des pensions
@@ -202,8 +202,8 @@ n'est plus une limite : c'est un paramètre connu du résultat.
   page **Coût** sont celles d'un système qui ne se pilote pas. Le facteur étant
   commun, l'appliquer déplacerait les niveaux sans toucher aux ÉCARTS ENTRE
   CARRIÈRES, qui sont l'objet du modèle — mais il déplacerait bel et bien les
-  niveaux, et un coefficient de <!--chiffre:mesure(coefficient?scenario=3)-->1,63<!--/--> en 2070 pour le scénario 3 ne se lit donc
-  pas comme une économie de <!--chiffre:mesure(coefficient?scenario=3&quoi=economie)-->39<!--/--> % : il se lit comme la marge dont ce système
+  niveaux, et un coefficient de <!--chiffre:mesure(coefficient?scenario=3)-->1,62<!--/--> en 2070 pour le scénario 3 ne se lit donc
+  pas comme une économie de <!--chiffre:mesure(coefficient?scenario=3&quoi=economie)-->38<!--/--> % : il se lit comme la marge dont ce système
   disposerait pour servir davantage à prélèvement inchangé.
 
 - **Les ressources ne sont pas celles du risque vieillesse, et ne peuvent pas
@@ -224,17 +224,19 @@ n'est plus une limite : c'est un paramètre connu du résultat.
 
 ## Le reste du périmètre
 
-- **Les contributions d'équilibre de l'Agirc-Arrco ne vont pas au compte
-  notionnel, et c'est un choix.** La contribution d'équilibre général et la
-  contribution d'équilibre technique depuis 2019, l'AGFF de 2001 à 2018 et
-  l'ASF avant elle sont prélevées sur les salaires du privé, au salarié et à
-  l'employeur, sans ouvrir de points. Ce ne sont pas des cotisations, mais des
-  contributions que l'accord du 17 novembre 2017 institue « dans une
-  perspective de financement des opérations du régime » (article 37) : le
-  compte, qui reçoit toutes les parts des cotisations — la majoration du taux
-  d'appel, la cotisation déplafonnée du régime général —, ne les reçoit pas, et
-  le taux du régime unique les omet de même. Voir, dans la feuille de route,
-  « Ce qui est délibérément en bas ».
+- **Les contributions d'équilibre de l'Agirc-Arrco vont au compte des
+  scénarios 2 à 5, et non à celui de la proposition.** La contribution
+  d'équilibre général et la contribution d'équilibre technique depuis 2019,
+  l'AGFF de 2001 à 2018 et l'ASF avant elle sont prélevées sur les salaires du
+  privé, au salarié et à l'employeur, sans ouvrir de points. L'accord du
+  17 novembre 2017 les institue « dans une perspective de financement des
+  opérations du régime » (article 37). Un compte théorique porte tout ce qui
+  est versé pour la retraite, que cela ouvre un droit ou non : il porte déjà la
+  majoration du taux d'appel et la cotisation déplafonnée du régime général, et
+  le COR compte aussi ces contributions dans la cotisation retraite d'un salarié
+  du privé. Le compte de la proposition garde la décision du 2 octobre 2026, qui
+  les en écarte. Voir, dans la feuille de route, « Ce qui est délibérément en
+  bas ».
 - **Le chômage aux complémentaires, approché.** Le scénario 1 sert les points
   d'une année chômée sur le salaire d'avant l'interruption, borné à quatre
   plafonds, aux taux d'une année travaillée pour l'allocation d'assurance et à

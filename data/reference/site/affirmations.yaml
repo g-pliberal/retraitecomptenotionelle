@@ -1411,11 +1411,11 @@ affirmations:
 
   - id: cout.autre_lecture
     page: /cout
-    extrait: "L'autre lecture, plus généreuse d'un quart de point de PIB."
+    extrait: "L'autre lecture, plus sévère de deux dixièmes de point de PIB."
     porte: >-
-      l'autre convention de recette rend un solde meilleur d'environ un quart
-      de point, depuis que la convention retenue garde la part de TVA des
-      retraites ; d'environ un point jusqu'au 9 novembre 2026
+      l'autre convention de recette rend un solde moins bon d'environ deux
+      dixièmes de point : ce qu'elle garde des impôts affectés ne compense pas
+      tout à fait la déperdition qu'elle emprunte au système actuel
     etat: verifiee
     controle: autre_convention_de_recette
 
@@ -1847,7 +1847,8 @@ affirmations:
     extrait: "La cotisation unique ne déplace rien en"
     porte: >-
       le taux unique ne vaut que pour les droits acquis à compter de la
-      bascule, et la marche de la cascade est donc nulle à l'année observée
+      bascule : à l'année observée, la cascade ne montre que la marche du
+      compte de la proposition
     etat: verifiee
     controle: cascade_cotisation_unique_sans_effet_avant_la_bascule
 

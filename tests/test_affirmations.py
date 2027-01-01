@@ -912,20 +912,24 @@ def _(m: Modele):
     """La dépense du scénario 6 ne porte pas sa garantie, qui s'y AJOUTE.
 
     Financée par l'impôt, la garantie a quitté la masse contributive le
-    19 septembre 2026. La preuve tient en une égalité : sur le passé observé,
-    le scénario 6 et le scénario 4 prélèvent les mêmes taux et ne diffèrent
-    que par elle — et par la réversion, que le scénario 6 sert entière avant
-    la bascule (décision 16 du programme) : si leurs masses sont égales au
-    centime, celle-ci retirée, c'est que la garantie n'est dans ni l'une ni
-    l'autre. Et elle n'est pas nulle pour autant.
+    19 septembre 2026. Sur le passé observé, le bilan la porte pour mémoire :
+    les droits directs et la réversion, que le scénario 6 sert entière avant la
+    bascule (décision 16 du programme), font seuls sa dépense. Et la réversion
+    retirée, elle reste sous celle du scénario 4, dont le compte reçoit de plus
+    les contributions d'équilibre de l'Agirc-Arrco : la garantie n'y est pas
+    cachée. Elle n'est pas nulle pour autant.
     """
     passe = m.cout.annee(m.cout.derniere_annee)
     gardee = (passe.pensions * passe.part_derives * passe.part_reversion_gardee
               * passe.coefficient_constants)
     assert gardee > 0.0
-    assert passe.cout_constants("notionnel_liberal") == pytest.approx(
-        passe.cout_constants("notionnel_retroactif_employeur") + gardee)
+    assert (passe.cout_constants("notionnel_liberal") - gardee
+            < passe.cout_constants("notionnel_retroactif_employeur"))
     assert passe.cout_constants(COMPOSANTE_GARANTIE) > 0.0
+    observes = m.observe.postes_depenses("notionnel_liberal")
+    assert observes["garantie_vieillesse"] > 0.0
+    assert (observes["droits_directs"] + observes["droits_derives"]
+            == pytest.approx(m.observe.depense("notionnel_liberal")))
     # À l'horizon, le taux unique les sépare — dans l'autre sens : le
     # scénario 6 coûte MOINS, sa garantie restant par-dessus le marché.
     horizon = m.cout.avenir.annee(m.cout.avenir.derniere_annee)
@@ -2541,9 +2545,12 @@ def _(m: Modele):
 
 @controle("autre_convention_de_recette")
 def _(m: Modele):
-    """L'autre lecture est plus GÉNÉREUSE, et d'environ un quart de point de
-    PIB : d'environ un point jusqu'au 9 novembre 2026, où la convention retenue
-    a gardé la part de TVA des retraites (0,36 point), que l'autre n'a jamais
+    """L'autre lecture est plus SÉVÈRE, et d'environ deux dixièmes de point de
+    PIB, depuis que le prélèvement du droit en vigueur, dont elle emprunte la
+    déperdition, compte les contributions d'équilibre de l'Agirc-Arrco et la
+    contribution de l'État entière. Plus généreuse d'un quart de point avant,
+    et d'environ un point jusqu'au 9 novembre 2026, où la convention retenue a
+    gardé la part de TVA des retraites (0,36 point), que l'autre n'a jamais
     retirée, les deux recevant le point de taxe sur la valeur du terrain.
 
     Le contrôle le plus cher du fichier : il recalcule le coût agrégé sous
@@ -2556,7 +2563,7 @@ def _(m: Modele):
     debut, fin = solde.premiere_annee_projetee, solde.derniere_annee
     ecart = (autre.solde_moyen("notionnel_liberal", debut, fin)
              - solde.solde_moyen("notionnel_liberal", debut, fin))
-    assert 0.002 <= ecart <= 0.004, ecart
+    assert -0.003 <= ecart <= -0.001, ecart
 
 
 @controle("postes_somment_aux_totaux")
@@ -2745,7 +2752,8 @@ def _cascade_de(m: Modele, ligne, base: float, part_reprise: float = 0.0):
     return pages._marches_cascade(
         base, ligne.part_derives, ligne.rapports,
         pages._libelles_cascade(site().contexte, ligne.part_derives, part_reprise,
-                                ligne.part_reversion_gardee),
+                                ligne.part_reversion_gardee,
+                                ligne.annee < m.base.annee_bascule),
         part_reprise, ligne.part_reversion_gardee,
         m.cout.avenir.annee(ligne.annee).rapport_baisse_entiere)
 
@@ -2787,22 +2795,26 @@ def _(m: Modele):
 def _(m: Modele):
     bascule = m.base.annee_bascule
     assert m.solde.derniere_annee_observee < bascule
-    # Ce que la marche vaut à l'année observée : rien, au dixième de milliard
-    # que la page écrit près. Aucun retraité de cette année-là n'a acquis un
-    # seul droit sous le taux unique.
+    # À l'année observée, aucun retraité n'a acquis un seul droit sous le taux
+    # unique : la cascade n'en montre pas la marche, et celle du compte de la
+    # proposition, qui n'est pas nourri des contributions d'équilibre, retire.
+    # Que rien d'autre ne les sépare, ``tests/test_cout.py`` le tient au centime.
     # Le libellé se DÉDUIT du réglage, comme l'étiquette de la figure : l'écrire
     # ici en toutes lettres referait l'erreur que la figure ne fait plus.
-    nom = pages.MARCHES_SYSTEMES["notionnel_liberal"][0].format(
-        **pages._libelles_cascade(site().contexte, m.observe.part_derives, 0.0, 1.0))
-    marches = _cascade_de(m, m.observe, m.observe.depense_meur("actuel"))
-    taux_unique = next(marche for marche in marches if marche.libelle == nom)
-    assert g.signe_cascade(taux_unique.valeur, 1) == g.nombre(0.0, 1)
+    def nom(avant_la_bascule: bool) -> str:
+        return pages.MARCHES_SYSTEMES["notionnel_liberal"][0].format(
+            **pages._libelles_cascade(site().contexte, m.observe.part_derives, 0.0, 1.0,
+                                      avant_la_bascule))
+    marches = {marche.libelle: marche.valeur
+               for marche in _cascade_de(m, m.observe, m.observe.depense_meur("actuel"))}
+    assert nom(False) not in marches
+    assert marches[nom(True)] < 0.0
     # Et ce qu'elle vaut à l'horizon, quand toutes les générations sont passées
     # sous elle : la plus lourde des mesures après le recalcul lui-même.
     horizon = m.cout.avenir.annee(m.cout.avenir.derniere_annee)
     loin = _cascade_de(m, horizon, horizon.cout_constants("actuel"))
     assert next(marche for marche in loin
-                if marche.libelle == nom).valeur < -1.0
+                if marche.libelle == nom(False)).valeur < -1.0
 
 
 @controle("cascade_ne_porte_que_la_depense")

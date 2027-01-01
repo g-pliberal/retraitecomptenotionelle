@@ -56,8 +56,9 @@ export const CHAMPS_NOTIONNELS = Object.freeze([
  * PATRONALE. À l'intérieur de chaque paire, l'un est rétroactif et l'autre
  * prospectif, par la transition de la bascule. Le 4 se lit contre le 2, le 5
  * contre le 3, et l'écart mesure exactement ce que l'employeur verse. Le 6 se
- * lit contre le 4 : même compte rétroactif, cotisation entière aux taux réels
- * jusqu'à la bascule, puis un taux unique de 18 % pour tous à compter d'elle,
+ * lit contre le 4 : un compte rétroactif aussi, cotisation entière aux taux réels
+ * jusqu'à la bascule, mais sans les contributions d'équilibre de l'Agirc-Arrco et
+ * sous un diviseur selon le niveau de vie ; puis un taux unique de 18 % pour tous,
  * et une garantie vieillesse individualisée, financée par l'impôt, par-dessus.
  */
 export function scenariosNotionnels(paquet) {
@@ -709,9 +710,9 @@ export class Simulateur {
           },
         );
     this.scenarioEmployeur = this.scenarioDe(this.calculs.notionnel_retroactif_employeur);
-    // Scénario 6 : le compte du scénario 4 jusqu'à la bascule — taux réels,
-    // salariale et patronale confondues —, puis le taux unique de la
-    // proposition, et le pilier capitalisé par-dessus.
+    // Scénario 6 : un compte aux taux réels jusqu'à la bascule, salariale et
+    // patronale confondues, sans les contributions d'équilibre ; puis le taux
+    // unique de la proposition, et le pilier capitalisé par-dessus.
     this.scenarioLiberal = this.scenarioDe(this.calculs.notionnel_liberal);
     this._regimeFusionne = null;
   }

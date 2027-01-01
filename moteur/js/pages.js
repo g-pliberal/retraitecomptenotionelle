@@ -935,7 +935,7 @@ export function champsModelisation(saisie) {
       + "départ rapporte exactement autant qu'un roulement à un an. La page "
       + "Méthode et les limites disent pourquoi."),
     g.champ("bascule", "Année de bascule", saisie.bascule,
-      "passage au régime unique", "number",
+      "l'année où la réforme commence", "number",
       { min: String(ANNEE_MINIMALE), max: String(ANNEE_MAXIMALE) }),
     g.champ("euros", "Euros constants de", saisie.euros,
       "l'année dont les montants prennent le pouvoir d'achat", "number",
@@ -4944,8 +4944,8 @@ const SCENARIOS_DES_BARRES = {
  * Le coefficient d'équilibre ne dépend pas de la carrière — c'est une grandeur
  * du SYSTÈME, un rapport de masses. De la carrière, il ne prend que deux
  * choses : l'année du départ, et la courbe de survie qui dit combien de temps
- * la pension sera servie. C'est donc la même table pour tout le monde, lue à
- * des dates différentes.
+ * la pension sera servie, celle de son niveau de vie. C'est donc la même suite
+ * de coefficients pour tout le monde, lue à des dates différentes.
  *
  * Vide quand le départ précède les comptes du COR, qui commencent en 2002 :
  * afficher un coefficient tiré d'années postérieures au départ, sous un montant
@@ -4963,7 +4963,7 @@ const SCENARIOS_DES_BARRES = {
  * pèsent pas, où elle vaut autre chose et où le régime unique, les pensions de
  * tous n'ayant pas fini de baisser, est au plus creux.
  */
-function financements(contexte, comparaison) {
+export function financements(contexte, comparaison) {
   const carriere = comparaison.carriere;
   const bilan = contexte.bilan();
   // Pour un retraité, la lecture commence aujourd'hui : le montant affiché est
@@ -4972,7 +4972,13 @@ function financements(contexte, comparaison) {
     ? Math.max(carriere.anneeLiquidation, comparaison.parametres.annee_courante)
     : carriere.anneeLiquidation;
   if (debut < bilan.premiereAnnee) return {};
-  const table = comparaison.notionnel_retroactif.conversion.table;
+  // Qui vit encore est un fait, que le diviseur d'un compte ne change pas : la
+  // table est celle de la population où la carrière vit (`rangementSurvie`).
+  const { rangementSurvie } = contexte.simulateur(comparaison.parametres);
+  const { table } = rangementSurvie.coefficient(
+    carriere.age_liquidation, carriere.anneeLiquidation, carriere.sexe, carriere.moisLiquidation,
+    rangementSurvie.populationPourPension(
+      comparaison.actuel.pension_annuelle, carriere.anneeLiquidation, carriere));
   // Le poids d'une année est la part des partants encore en vie EN SON
   // MILIEU : une pension servie du 1er janvier au 31 décembre l'est à une
   // population qui décroît pendant l'année. Une courbe PAR DÉPART : celui de
@@ -7435,10 +7441,9 @@ function resultats(contexte, saisie, comparaison = contexte.simuler(saisie)) {
 
   // La glose porte ce que le titre ne dit plus : DEPUIS QUAND la carrière est
   // recalculée, et à quel taux. C'est ce qui explique l'ordre des montants. Les
-  // taux sont ceux que le compte PORTE, lus au régime unique : jusqu'au 31
-  // décembre 2026 la glose disait 11,3 % et 28 %, ce que la paie supporte,
-  // contributions d'équilibre comprises — le compte ne les porte pas.
-  const fusionne = contexte.simulateur(comparaison.parametres).regimeFusionne;
+  // taux sont ceux que la paie supporte, contributions d'équilibre comprises :
+  // le compte porte les mêmes, et chaque régime garde les siens après la
+  // bascule.
   const scenarios = bloc("actuel", "1. Système de répartition actuel",
     "le droit en vigueur, minima et majorations compris",
     ecarts.actuel, comparaison.tauxRemplacementActuel, 0.0, 0.0,
@@ -7447,23 +7452,22 @@ function resultats(contexte, saisie, comparaison = contexte.simuler(saisie)) {
     bulleConventionAgircArrco(comparaison, contexte.simulateur(comparaison.parametres)))
     + bloc("retroactif", "2. Ce que vous avez cotisé, part salariale seule",
       "calcul théorique : toute la carrière recalculée depuis 1941, sur la "
-      + "seule part salariale — "
-      + `${g.pourcentage(fusionne.taux_cotisation_salarie, false, 2)} du brut `
-      + `pour un salarié du privé en ${fusionne.annee_bascule}, contributions `
-      + "d'équilibre non comprises",
+      + "seule part salariale de chaque régime — "
+      + `${g.pourcentage(TAUX_ACTUEL_SALARIAL, false, 1)} du brut aujourd'hui `
+      + "pour un salarié du privé payé sous le plafond",
       ecarts.retroactif,
       comparaison.tauxRemplacementRetroactif)
     + bloc("retroactif-employeur",
       "3. Ce que vous avez cotisé, part salariale + patronale",
       "calcul théorique : la même carrière recalculée depuis 1941, les deux "
       + "parts comprises — "
-      + `${g.pourcentage(fusionne.taux_cotisation_retraite, false, 2)} du brut, `
-      + "contributions d'équilibre non comprises",
+      + `${g.pourcentage(TAUX_ACTUEL_TOTAL, false, 0)} du brut aujourd'hui pour `
+      + "ce même salarié",
       ecarts["retroactif-employeur"],
       comparaison.tauxRemplacement("notionnel_retroactif_employeur"))
     + bloc("liberal",
       "4. La proposition du Parti libéral français",
-      `le système 3 jusqu'à ${saisie.bascule}, puis `
+      `les cotisations réelles jusqu'à ${saisie.bascule}, puis `
       + `${g.pourcentage(comparaison.parametres.taux_cotisation_liberal, false, 0)} `
       + "pour tous en répartition, "
       + `${g.pourcentage(comparaison.parametres.taux_capitalisation_obligatoire, false, 0)} `
@@ -9349,7 +9353,6 @@ function salaireNet(comparaison, saisie, paquet) {
     g.fiche("avec le système 4", g.euros(apres.net / 12)),
     g.fiche("par mois", eurosSigne(gain, false)),
   ].join("");
-  const sens = gain >= 0 ? "de plus" : "de MOINS";
   const duree = remuneration.annees.length;
   const cumul = remuneration.gainNetCumule;
   const reste = duree > 1
@@ -9414,7 +9417,7 @@ prélèvent la même chose — ils ne changent
 que ce qui est porté au compte. Le système 4, lui, y touche.</p>
 <div class="carte">
   <div class="fiches">${ouverture}</div>
-  <p>Soit <strong>${eurosSigne(gain, false)} ${sens} sur votre fiche de paie</strong>,
+  <p>Soit <strong>${eurosSigne(gain, false)} sur votre fiche de paie</strong>,
   ${sousQuelleHypothese}.${reste}${volontaire}</p>${rendu}
   ${salaireNetDetail(comparaison, remuneration, saisie, paquet)}
 </div>`;
@@ -10202,8 +10205,8 @@ automatiquement.</p>`);
 /**
  * Ce que le système 4 change, et ce que l'impôt y paie.
  *
- * Deux choses, et le bloc les sépare. Le taux unique change ce que le compte
- * reçoit : il se lit dans le capital, contre celui du système 3. La garantie
+ * Deux choses surtout, et le bloc les sépare. Le taux unique change ce que le
+ * compte reçoit : il se lit dans le capital, contre celui du système 3. La garantie
  * vieillesse change ce qui est servi par-dessus : dégressive,
  * individualisée, financée par l'impôt — et c'est elle que le tableau détaille,
  * étape par étape, parce qu'elle est la seule ligne de toute la page qui ne
@@ -10222,7 +10225,8 @@ function garantieVieillesse(comparaison, saisie) {
   const capital4 = comparaison.notionnel_retroactif_employeur.capital_notionnel;
   const taux = g.pourcentage(parametres.taux_cotisation_liberal, false, 0);
   // Les années cotisées à 18 % : celles de la bascule au départ. Avant, le
-  // compte est celui du système 3, et le capital ne s'en écarte pas.
+  // compte reçoit les cotisations réelles, comme celui du système 3, mais pas
+  // les contributions d'équilibre de l'Agirc-Arrco.
   const annees18 = liberal.compte.cotisations
     .filter((c) => c.annee >= bascule && !c.nulle)
     .map((c) => c.annee);
@@ -10242,8 +10246,12 @@ function garantieVieillesse(comparaison, saisie) {
       + `capital vaut ${g.euros(liberal.capital_notionnel)} contre `
       + `${g.euros(capital4)} pour le système 3.`
     : `Ici, la carrière s'achève avant ${bascule} : aucune année n'est `
-      + `cotisée à ${taux}, et le compte est exactement celui du `
-      + `système 3, ${g.euros(liberal.capital_notionnel)}.`;
+      + `cotisée à ${taux}, et le compte vaut `
+      + `${g.euros(liberal.capital_notionnel)}`
+      + (g.euros(liberal.capital_notionnel) === g.euros(capital4)
+        ? ", comme celui du système 3."
+        : `, contre ${g.euros(capital4)} pour le système 3, qui reçoit aussi `
+          + "les contributions d'équilibre de l'Agirc-Arrco.");
   const baseMensuelle = parametres.garantie_vieillesse_mensuelle;
   const isolementMensuel = parametres.allocation_isolement_mensuelle;
   const seul = garantie.situation === "seul";
@@ -10397,8 +10405,11 @@ function garantieVieillesse(comparaison, saisie) {
     + `unique de ${taux}, parts salariale et patronale additionnées, le même `
     + "pour tous les statuts, prélevé une fois sur la rémunération. Ce qui a "
     + `été cotisé avant ${bascule} reste porté au compte tel qu'il a été `
-    + "prélevé, aux taux réels de chaque régime : sur ces années-là, le 4 est "
-    + `le 3. ${tauxUnique}`,
+    + "prélevé, aux taux réels de chaque régime.",
+    "ce compte ne reçoit pas les contributions d'équilibre de l'Agirc-Arrco, "
+    + `qui n'achètent aucun point. ${tauxUnique}`,
+    "son capital se divise par l'espérance de vie de votre niveau de vie, et "
+    + "non par celle de tous.",
     "une garantie vieillesse qui remplace l'ASPA.",
   ];
   if (ageLegal !== null) {
@@ -10412,13 +10423,12 @@ function garantieVieillesse(comparaison, saisie) {
       + `${g.pourcentage(parametres.taux_fonds_mauvaises_annees, false, 0)} de chaque `
       + "pension servie et la tient l'année où la masse salariale recule.");
   }
-  const rangs = differences.length > 2
-    ? ["première", "deuxième", "troisième", "quatrième"] : ["première", "seconde"];
+  const rangs = ["première", "deuxième", "troisième", "quatrième", "cinquième", "sixième"];
   const ceQuiChange = "Il est le système 3 — même compte rétroactif, cotisation "
     + "salariale et patronale confondues, "
     + (ageLegal !== null ? "" : "mêmes âges, ")
-    + "même indexation, même liquidation — à "
-    + `${["", "", "deux", "trois", "quatre"][differences.length]} différences près. `
+    + "même indexation — à "
+    + `${{ 4: "quatre", 5: "cinq", 6: "six" }[differences.length]} différences près. `
     + differences.map((texte, rang) => `La ${rangs[rang]} : ${texte}`).join(" ");
 
   return g.depliant(
@@ -10711,10 +10721,10 @@ function parOrigine(contexte, comparaison) {
       + " dans les quatre systèmes.");
   }
   if (valeurs.has("regime_unifie")) {
-    notes.push(`Depuis ${parametres.annee_bascule}, les comptes n'ont plus qu'un `
-      + "régime, le régime unique : ce qui lui est versé a sa ligne, et chaque "
-      + "régime d'avant ne porte que ce qu'il a encaissé jusque-là. Au système 1, "
-      + "la carrière cotise jusqu'au bout aux mêmes régimes.");
+    notes.push("Au système 4, un régime unique remplace les autres depuis "
+      + `${parametres.annee_bascule} : ce qui lui est versé a sa ligne, et chaque `
+      + "régime d'avant ne porte que ce qu'il a encaissé jusque-là. Dans les trois "
+      + "autres systèmes, la carrière cotise jusqu'au bout aux mêmes régimes.");
   }
   const depart = comparaison.carriereDe("notionnel_liberal").anneeLiquidation;
   if (depart !== annee) {
@@ -10968,7 +10978,9 @@ const GRILLES_CAS_TYPES = [
     "4. La proposition",
     "La proposition du Parti libéral français",
     "La proposition libérale",
-    "Le même compte rétroactif que le système 3 jusqu'à la bascule, puis "
+    "Un compte rétroactif, comme le système 3, mais sans les contributions "
+    + "d'équilibre de l'Agirc-Arrco et divisé par l'espérance de vie de chaque "
+    + "niveau de vie ; à la bascule, "
     + "un taux unique de 18 % (parts salariale et patronale confondues), une "
     + "cotisation obligatoire de 5 % capitalisée par-dessus et une garantie "
     + "vieillesse individualisée, financée par l'impôt. Un fonds des mauvaises "
@@ -13653,9 +13665,11 @@ ${g.tableau(
 <p class="discret"><strong>La ligne du système 4 ne compte pas la garantie
 vieillesse.</strong> Payée par l'impôt et non par les cotisations, elle est tenue
 hors du compte des cotisants : elle s'y ajoute, ligne suivante, et la dernière
-ligne donne le total. Ce qui sépare les systèmes 3 et 4 sur ce passé est la
-réversion : la proposition garde celles d'un décès d'avant la bascule, les deux
-comptes théoriques n'en servent aucune.</p>
+ligne donne le total. Trois choses séparent les systèmes 3 et 4 sur ce passé : la
+proposition garde les réversions d'un décès d'avant la bascule, quand les deux
+comptes théoriques n'en servent aucune ; son compte ne reçoit pas les
+contributions d'équilibre de l'Agirc-Arrco ; il se divise par l'espérance de vie
+de chaque niveau de vie.</p>
 
 <p>Le système 2 aurait coûté ${milliards(c.cumul("notionnel_retroactif"), 0)}
 au lieu de ${milliards(reference, 0)}. Cet écart ne mesure pas l'effet des
@@ -13791,13 +13805,15 @@ export const MARCHES_SYSTEMES = {
   // La marche de la proposition porte AUSSI son âge légal : les deux mesures
   // ne sont pas calculées l'une sans l'autre, et la marche le dit plutôt que
   // de prêter au taux ce que le report fait.
-  notionnel_liberal: [
-    "Cotisation unique de {taux}{et_age}",
-    "un taux unique pour tous les statuts, parts salariale et patronale "
-    + "additionnées, sur les seuls droits acquis à compter de {bascule}"
-    + "{glose_age}",
-  ],
+  // Avant la bascule, personne n'a de droit au taux unique : la marche ne
+  // montre que ce qui sépare le compte de la proposition du précédent.
+  notionnel_liberal: ["{mesure_liberale}", "{glose_liberale}"],
 };
+
+/** Ce que le compte de la proposition a de propre, hors son taux. */
+const COMPTE_DE_LA_PROPOSITION = "son compte ne reçoit pas les contributions "
+  + "d'équilibre de l'Agirc-Arrco, et se divise par l'espérance de vie de chaque "
+  + "niveau de vie";
 
 /** Les quatre marches qui ne sont pas des systèmes, et leur place dans la chaîne. */
 const MARCHE_REVERSION = "reversion";
@@ -13840,21 +13856,29 @@ export const MARCHES_HORS_SYSTEMES = {
  * que l'adresse porte, la part de réversion tombe d'un dixième aujourd'hui à
  * un dix-huitième en 2070, et ce que la proposition en garde, de tout à rien.
  */
-export function libellesCascade(contexte, partDerives, partReprise, partGardee) {
+export function libellesCascade(contexte, partDerives, partReprise, partGardee,
+                                avantLaBascule = false) {
   const base = contexte.base;
   const ageLegal = base.age_legal_liberal ?? null;
+  const taux = g.pourcentage(base.taux_cotisation_liberal, false, 0);
   return {
-    taux: g.pourcentage(base.taux_cotisation_liberal, false, 0),
     bascule: String(base.annee_bascule),
     fin: String(finDesEtapes(contexte)),
     reversion: g.pourcentage(partDerives, false, 1),
     gardee: g.pourcentage(partGardee, false, 0),
     reprise: g.pourcentage(partReprise, false, 0),
-    et_age: ageLegal === null ? "" : `, départ à ${age(ageLegal)}`,
-    glose_age: ageLegal === null ? "" : (
-      ` ; et un âge légal de ${age(ageLegal)} : qui partait plus tôt part `
-      + "plus tard, et touche une pension plus forte moins longtemps"
-    ),
+    mesure_liberale: avantLaBascule ? "Le compte de la proposition"
+      : `Cotisation unique de ${taux}`
+        + (ageLegal === null ? "" : `, départ à ${age(ageLegal)}`),
+    glose_liberale: avantLaBascule
+      ? `${COMPTE_DE_LA_PROPOSITION} ; aucun retraité de cette année-là n'a de `
+        + "droit au taux unique"
+      : "un taux unique pour tous les statuts, parts salariale et patronale "
+        + `additionnées, sur les seuls droits acquis à compter de ${base.annee_bascule} ; `
+        + COMPTE_DE_LA_PROPOSITION
+        + (ageLegal === null ? "" : ` ; et un âge légal de ${age(ageLegal)} : qui `
+          + "partait plus tôt part plus tard, et touche une pension plus forte "
+          + "moins longtemps"),
   };
 }
 
@@ -14140,7 +14164,8 @@ function coutDetailCascade(contexte, regards = null) {
   const partGardee = reversions("actuel") > 0.0
     ? reversions("notionnel_liberal") / reversions("actuel") : 0.0;
 
-  const libelles = libellesCascade(contexte, ligne.partDerives, partReprise, partGardee);
+  const libelles = libellesCascade(contexte, ligne.partDerives, partReprise, partGardee,
+    annee < bascule);
   const marches = [
     new g.Marche("Système actuel", depense / 1000, true, "var(--actuel)",
       `${sansNumero(LIBELLES_SYSTEMES.actuel)} : la dépense de retraite `
@@ -14167,15 +14192,18 @@ function coutDetailCascade(contexte, regards = null) {
     offertes.map((millesime) => [String(millesime), lienVue(vues, "cascade", millesime)]),
     String(annee));
   // La phrase sur la cotisation unique et les réversions ne vaut que tant
-  // qu'elles ne déplacent rien, c'est-à-dire avant la bascule.
+  // qu'elles ne déplacent rien, c'est-à-dire avant la bascule. La marche de la
+  // proposition s'appelle alors par ce qu'elle montre, son compte.
   const noteBascule = annee < bascule ? `
 <div class="note vigilance"><strong>La cotisation unique ne déplace rien en
 ${annee}, et c'est normal.</strong> Elle ne vaut que pour les droits acquis à
 compter de la bascule, en ${bascule} : aucun retraité de ${annee} n'en a acquis un
-seul sous elle, et sa marche est donc plate. Le chiffre a été calculé, et il
-vaut zéro. C'est la mesure centrale du programme : pour la voir peser, prenez
-une année plus tardive dans le sélecteur ci-dessus. La fin des nouvelles
-réversions et les reprises sur successions sont dans le même cas.</div>
+seul sous elle. La marche du compte ne tient qu'à deux règles : il ne reçoit pas
+les contributions d'équilibre de l'Agirc-Arrco, et se divise par l'espérance de
+vie de chaque niveau de vie. La cotisation unique est la mesure centrale du
+programme : pour la voir peser, prenez une année plus tardive dans le sélecteur
+ci-dessus. La fin des nouvelles réversions et les reprises sur successions ne
+déplacent rien non plus.</div>
 ` : "";
   const sourcePib = publie
     ? `Les milliards sont ceux du PIB que l'INSEE publie pour ${annee}.`
@@ -14329,7 +14357,7 @@ dans les impôts et taxes affectés, que la proposition ne reconduit pas, à une
 exception près : la part de TVA qui compense ceux de l'Agirc-Arrco, qu'elle
 garde.</div>
 
-<div class="note"><strong>L'autre lecture, plus généreuse d'un quart de point
+<div class="note"><strong>L'autre lecture, plus sévère de deux dixièmes de point
 de PIB.</strong> Le modèle sait aussi appliquer aux 18 % la DÉPERDITION du système
 actuel : les allègements généraux et les assiettes réduites font qu'un taux
 légal proche de
@@ -14337,11 +14365,11 @@ ${g.pourcentage(0.18 / horizon.rapportsRecettes.notionnel_liberal, false, 0)}
 ne rentre pas en entier. Compter ainsi revient à supposer que la proposition
 garde la même architecture d'exonérations, ce que son texte ne dit pas, et à
 lui laisser du même mouvement les impôts affectés et les subventions
-d'équilibre que la lecture retenue ne reconduit pas. Son solde moyen projeté
-est meilleur d'environ un quart de point de PIB, environ
-${g.milliards(comptes.pib.valeur(anneePib) / 400)} par an au PIB de ${anneePib}. Les
-deux lectures se défendent, elles
-sont toutes deux calculées, et la page a retenu la plus sévère.</div>
+d'équilibre que la lecture retenue ne reconduit pas. Les deux effets se
+compensent presque : son solde moyen projeté est moins bon d'environ deux
+dixièmes de point de PIB, environ
+${g.milliards(comptes.pib.valeur(anneePib) / 500)} par an au PIB de ${anneePib}. Les
+deux lectures se défendent, et elles sont toutes deux calculées.</div>
 
 ${noteLectureCoefficient(reglageProposition(solde, finDesEtapes(contexte)))}
 `, "cout-equilibre");
@@ -17965,7 +17993,7 @@ jusqu'en 1986 et sur les prix seulement depuis 1987. C'est donc elle, plutôt qu
 « Indexation sur les prix », qui revalorise le compte comme le régime général.
 Sur une carrière
 (un salarié du privé non cadre au salaire moyen, entré à 20 ans et parti
-à 62), la correction reste modeste : +5,5 points pour la génération 1920,
+à 62), la correction reste modeste : +5,7 points pour la génération 1920,
 +0,0 pour 1945, -0,5 pour 1958. Les cotisations se concentrent sur les dernières années, là où
 les deux règles coïncident.</p>
 
@@ -18093,9 +18121,12 @@ ni majoration de durée d'assurance, ni AVPF, ni bonifications, ni catégorie
 active, ni périodes assimilées, ni réversion, ni décote ni surcote.</p>
 <p>Une exception : le <strong>système 4</strong>, la
 <a href="${g.lien("/")}">proposition du Parti libéral français</a>, remet un
-plancher, et un seul. C'est le système 3, avec un taux unique de 18 % pour tous
-à compter de la bascule, salariale et patronale additionnées, les années
-antérieures restant portées au compte aux taux réels ; le pilier capitalisé ;
+plancher, et un seul. C'est un compte comme celui du système 3, à ceci près
+qu'il ne reçoit pas les contributions d'équilibre de l'Agirc-Arrco et qu'il se
+divise par l'espérance de vie de chaque niveau de vie. S'y ajoutent un taux
+unique de 18 % pour tous à compter de la bascule, salariale et patronale
+additionnées, les années antérieures restant portées au compte aux taux réels ;
+le pilier capitalisé ;
 et une garantie vieillesse, dégressive et servie à 65 ans comme l'ASPA, mais
 individualisée — 800 € par personne, plus 250 € pour qui vit seul, en euros de
 2026 — et financée par l'impôt. La page de simulation en détaille chaque étape,
@@ -18110,21 +18141,15 @@ dans un fonds qui la tient l'année où elle recule.` : ""}</p>`);
 /** La fusion des régimes, et comment une carrière se décrit. */
 function methodeCarriere(contexte) {
   const base = contexte.base;
-  const fusionne = contexte.simulateur().regimeFusionne;
   const ouverture = base.age_legal_liberal === null || base.age_legal_liberal === undefined
-    ? "" : `, qui n'ouvre la pension qu'à ${age(base.age_legal_liberal)}`;
+    ? "" : `, et n'ouvre la pension qu'à ${age(base.age_legal_liberal)}`;
   return g.depliant("Comment une carrière est décrite", `
-<h3 class="intertitre">La fusion des régimes</h3>
-<p>À compter de ${base.annee_bascule}, un régime unique remplace les régimes par
-répartition en vigueur. Le compte n'en lit que la cotisation, prise sur le
-salaire entier, sans plafond :
-${g.pourcentage(fusionne.taux_cotisation_retraite, false, 2)} au système 3, ce que le
-régime général et l'Agirc-Arrco réunis prélèvent sur un salarié du privé, dont
-le système 2 ne retient que la part salariale,
-${g.pourcentage(fusionne.taux_cotisation_salarie, false, 2)}, et
-${g.pourcentage(base.taux_cotisation_liberal, false, 0)} à la
-proposition${ouverture}. Il n'a ni trimestres requis ni âge du taux plein :
-l'espérance de vie au départ fait seule la pension.</p>
+<h3 class="intertitre">Un régime unique, dans la proposition seule</h3>
+<p>Aux systèmes 2 et 3, chaque régime garde ses taux après ${base.annee_bascule}.
+La proposition, elle, les remplace par un régime unique :
+${g.pourcentage(base.taux_cotisation_liberal, false, 0)} du salaire entier, sans
+plafond${ouverture}. Aucun de ces comptes n'a de trimestres requis ni d'âge du
+taux plein : l'espérance de vie au départ fait seule la pension.</p>
 
 <h3 class="intertitre">Une carrière, plusieurs métiers</h3>
 <p>Une carrière se décrit comme une <strong>suite de métiers</strong> : chacun

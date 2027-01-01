@@ -14,6 +14,7 @@ from retraite_notionnelle.calendrier import date_d_effet
 from retraite_notionnelle.donnees.axes import en_vigueur_au_jour
 from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere, LigneRelevee, Metier
 from retraite_notionnelle.config import (
+    POPULATION_PAR_NIVEAU_DE_VIE,
     RACINE_DONNEES,
     AgeConversionDroitsAcquis,
     ContributionEtat,
@@ -1417,9 +1418,10 @@ def test_le_scenario_6_preleve_18_pour_cent_pour_tous_a_compter_de_la_bascule():
 def test_avant_la_bascule_le_scenario_6_est_le_scenario_4():
     """Qui a liquidé avant la bascule n'a aucune année à 18 % : sans les
     contributions d'équilibre de l'Agirc-Arrco, que le compte de la proposition
-    ne reçoit pas, son compte est exactement celui du scénario 4, et seule la
-    garantie peut l'en séparer."""
-    simulateur = Simulateur(Parametres(contributions_equilibre=False))
+    ne reçoit pas, et sous son diviseur, celui du niveau de vie, son compte est
+    exactement celui du scénario 4, et seule la garantie peut l'en séparer."""
+    simulateur = Simulateur(Parametres(
+        contributions_equilibre=False, population_conversion=POPULATION_PAR_NIVEAU_DE_VIE))
     comparaison = simulateur.simuler(_carriere_modeste(simulateur, 62))
     assert comparaison.carriere.annee_liquidation < simulateur.parametres.annee_bascule
     liberal = comparaison.notionnel_liberal

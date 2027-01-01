@@ -20,7 +20,7 @@ import { fileURLToPath } from "node:url";
 
 import { Contexte } from "../../moteur/js/contexte.js";
 import { diviseurDeCourbe } from "../../moteur/js/conversion.js";
-import { courbeDeSurvie } from "../../moteur/js/pages.js";
+import { courbeDeSurvie, financements } from "../../moteur/js/pages.js";
 import { Saisie } from "../../moteur/js/saisie.js";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -52,3 +52,18 @@ for (const [nom, reglage] of [
     }
   });
 }
+
+test("ce que les comptes paieront d'une pension ne dépend pas du diviseur, mais de qui la touche", () => {
+  // Qui vit encore est un fait, le diviseur une règle : le même pour tous, ou
+  // selon le niveau de vie, il ne change rien aux années où le système actuel
+  // aura une pension à payer. Un cadre les compte plus loin qu'un salarié au
+  // Smic, et la part payée baisse avec les années.
+  const paye = (champs) => financements(contexte,
+    contexte.simuler(Saisie.depuisRequete({ ...BASE, ...champs }))).actuel.coefficient;
+  for (const salaire of ["0.45", "2"]) {
+    const [defaut, ...autres] = ["selon_le_systeme", "niveau_de_vie", "commune"]
+      .map((population) => paye({ salaire, population }));
+    for (const autre of autres) assert.equal(autre, defaut, `à ${salaire} fois le salaire moyen`);
+  }
+  assert.ok(paye({ salaire: "2" }) < paye({ salaire: "0.45" }));
+});
