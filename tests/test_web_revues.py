@@ -1271,7 +1271,7 @@ def test_le_resume_dit_au_retraite_que_sa_pension_serait_recalculee():
     assert "votre retraite est aujourd'hui de 1\u202f600\u202f€ nets par mois" in texte
     assert "celle de votre départ, en avril 2017, revalorisée depuis" in texte
     assert re.search("elle serait recalculée sur ce qui a été cotisé : "
-                     "[0-9\u202f]+€ nets par mois\\.", texte), texte
+                     "[0-9\u202f]+€ nets par mois, aux salaires de 2026\\.", texte), texte
     assert "Pendant que vous travaillez" not in texte
 
 
@@ -1324,7 +1324,8 @@ def test_le_resume_dit_ou_mene_la_pension_recalculee_et_par_ou_elle_passe(contex
         actuel = float(re.search(r"votre retraite est aujourd'hui de (\d+) €", texte)[1])
         compte, debut, bout = map(float, re.search(
             r"Avec notre proposition, elle serait recalculée sur ce qui a été cotisé : (\d+) € "
-            r"bruts par mois\. Vous y passeriez par étapes, en suivant les salaires du pays : "
+            r"bruts par mois, aux salaires de 2026\. "
+            r"Vous y passeriez par étapes, en suivant les salaires du pays : "
             rf"(\d+) € en 2026, (\d+) € en {fin}\.", texte).groups())
         if statut == "fonctionnaire_etat":
             assert debut == pytest.approx(0.99 * 0.8 * actuel + 0.2 * compte, abs=1.0)
@@ -1344,8 +1345,9 @@ def test_le_resume_dit_ce_que_touche_qui_part_avant_que_sa_caisse_n_entre_au_com
     caisse sert, et celle du compte, moins le centième du fonds."""
     corps, texte = _resume(PART_EN_2028)
     compte, debut, bout = map(float, re.search(
-        r"Avec notre proposition, elle serait de (\d+) € bruts par mois\. Vous y passeriez "
-        r"par étapes, en suivant les salaires du pays : (\d+) € en 2028, (\d+) € en 2034\.",
+        r"Avec notre proposition, elle serait de (\d+) € bruts par mois, aux salaires de 2028\. "
+        r"Vous y passeriez par étapes, en suivant les salaires du pays : (\d+) € en 2028, "
+        r"(\d+) € en 2034\.",
         texte).groups())
     tableau = corps[corps.index("Les quatre systèmes, régime par régime, en euros de"):]
     rangees = {ligne.split(" ")[0]: [float(montant.replace(",", "."))
@@ -1358,6 +1360,165 @@ def test_le_resume_dit_ce_que_touche_qui_part_avant_que_sa_caisse_n_entre_au_com
     assert debut / compte == pytest.approx(1 + (servie - 0.99 * au_compte) / total, abs=1e-3)
     assert bout == pytest.approx(compte * _indice_du_compte(contexte, 2028, 2034), abs=1.0)
     assert "Celle de la proposition se lit à compter de 2034" in _sans_balises(corps)
+
+
+#: La courbe de la page Simuler, par le texte que lit une synthèse vocale.
+COURBE = "Votre pension, année après année, en euros par mois"
+
+
+def _points(corps: str, titre: str) -> dict[int, list[float | None]]:
+    """Les points d'un graphique, année par année, lus dans le tableau qui le suit."""
+    tableau = corps[corps.index(f'aria-label="{titre}'):]
+    tableau = tableau[tableau.index('<details class="donnees-graphique">'):]
+    points = {}
+    for rangee in re.findall(r"<tr>.*?</tr>", tableau[:tableau.index("</table>")], re.S):
+        cases = [_lisible(case) for case in re.findall(
+            r"<t[dh][^>]*>(.*?)</t[dh]>", rangee, re.S)]
+        if cases[0].isdigit():
+            points[int(cases[0])] = [
+                None if case == "—" else float(case) for case in cases[1:]]
+    return points
+
+
+def test_la_courbe_passe_par_les_montants_du_resume():
+    """Gilles, le 31 décembre 2026 : « plutôt facile à montrer sur une courbe mais dur
+    à montrer quelque chose d'aussi compliqué dans le simulateur car les gens ne
+    retiennent qu'un chiffre ». À qui la proposition change la pension par étapes, la
+    page montre chaque année, juste sous le résumé : le système actuel, dont la pension
+    suit les prix (L. 161-23-1) et garde donc son pouvoir d'achat, et la proposition.
+    Les montants du résumé sont des points de la courbe, jusqu'à ses 95 ans."""
+    for requete, premiere, naissance in ((PARTI_EN_2017, 2026, 1955), (PART_EN_2028, 2028, 1963)):
+        corps, texte = _resume(requete)
+        visible = _hors_depliants(corps)
+        assert (visible.index('<section class="en-bref"')
+                < visible.index(f'<figure class="graphique" tabindex="0" aria-label="{COURBE}')
+                < visible.index("Quatre calculs pour votre carrière"))
+        actuel = float(re.search(r"votre retraite (?:est aujourd'hui|serait) de (\d+) €", texte)[1])
+        debut, fin, bout = map(float, re.search(
+            rf"(\d+) € en {premiere}, (\d+) € en (\d+)\.", texte).group(1, 3, 2))
+        points = _points(corps, COURBE)
+        assert list(points) == list(range(premiere, naissance + 96))
+        assert {annee: servi for annee, (servi, _) in points.items()} == dict.fromkeys(
+            points, actuel)
+        assert (points[premiere][1], points[fin][1]) == (debut, bout)
+
+
+def test_la_page_dit_de_combien_l_ecart_se_referme():
+    """Une pension qui suit les prix et une autre qui suit les salaires se rapprochent
+    d'année en année : la phrase le dit par l'écart au bout des étapes, puis à 90 ans,
+    lus sur la courbe."""
+    for requete, naissance in ((PARTI_EN_2017, 1955), (PART_EN_2028, 1963)):
+        corps, _ = _resume(requete)
+        points = _points(corps, COURBE)
+        fin, grand_age = 2034, naissance + 90
+        au_bout, a_90_ans = (points[annee][0] - points[annee][1] for annee in (fin, grand_age))
+        assert 0 < a_90_ans < au_bout
+        dits = re.search(rf"L'écart avec le système actuel serait de (\d+) € par mois en {fin}, "
+                         rf"au bout des étapes, et de (\d+) € à 90 ans, en {grand_age}\.",
+                         _lisible(corps))
+        assert [float(dit) for dit in dits.groups()] == pytest.approx([au_bout, a_90_ans], abs=1.0)
+
+
+def test_sans_etapes_la_courbe_se_deplie():
+    """Qui part quand toutes ses caisses sont au compte touche dès son départ le montant
+    du résumé : la courbe attend dans un dépliant, avant celle du cumul. Rien n'y est
+    versé par la proposition avant son âge légal de 65 ans, un an après le départ."""
+    corps, texte = _resume({**SIMULATION_TEMOIN, "montants": "brut"})
+    assert COURBE not in _hors_depliants(corps)
+    assert corps.index('id="annee-par-annee"') < corps.index('id="cumul"')
+    actuel = float(re.search(r"votre retraite serait de (\d+) €", texte)[1])
+    propose = float(re.search(r"Avec notre proposition, elle serait de (\d+) €", texte)[1])
+    points = _points(corps, COURBE)
+    assert points[2039] == [actuel, None]
+    assert points[2040] == [actuel, propose]
+
+
+def test_la_page_dit_quand_la_proposition_verse_davantage():
+    """Une petite pension est portée par l'ASPA dans le système actuel, 1 043,59 € par
+    mois au 1er janvier 2026, et par la garantie vieillesse dans la proposition, 1 050 €
+    pour qui vit seul (décision 100), l'une et l'autre à 65 ans. Partie à 63 ans, elle
+    passe au-dessus l'année où elle les a ; qui les a déjà y est toutes les années."""
+    petite = {"situation": "retraite", "saisie_par": "revenu", "unite_revenu": "moyen",
+              "montants": "brut"}
+    partie = {**petite, "salaire": "0.3", "naissance": "1962-01-01", "debut": "2000-01-01",
+              "liquidation": "2025-02-01"}
+    corps = _resume(partie)[0]
+    points = _points(corps, COURBE)
+    assert points[2026][1] < points[2026][0] < 400
+    assert [points[annee] for annee in (2027, 2057)] == [[1044.0, 1050.0]] * 2
+    assert ("Notre proposition verserait davantage que le système actuel à partir de 2027, "
+            "l'année de vos 65 ans.") in _lisible(corps)
+    agee = {**petite, "salaire": "0.2", "naissance": "1955-01-01", "debut": "1994-01-01",
+            "liquidation": "2020-02-01"}
+    corps = _resume(agee)[0]
+    assert all(points == [1044.0, 1050.0] for points in _points(corps, COURBE).values())
+    assert ("Notre proposition verserait davantage que le système actuel toutes ces années."
+            in _lisible(corps))
+
+
+def test_la_courbe_dit_ce_que_suit_la_complementaire_qu_une_caisse_garde():
+    """La complémentaire de l'artisan n'entre pas au compte avant 2070 : sa caisse la
+    sert à ses règles, et les prix la mènent, pas les salaires (décisions 153 et 154)."""
+    artisan = _lisible(_resume({**SIMULATION_TEMOIN, "statut": "artisan"})[0])
+    salarie = _lisible(_resume(SIMULATION_TEMOIN)[0])
+    gardee = ("Notre proposition suit les salaires du pays, sauf votre complémentaire, qui "
+              "garde les règles de sa caisse.")
+    assert gardee in artisan and gardee not in salarie
+    assert "Notre proposition suit les salaires du pays." in salarie
+
+
+def test_ce_qui_reste_a_part_d_un_maitre_du_prive_est_sa_retraite_additionnelle():
+    """Sa complémentaire, l'Agirc-Arrco, entre au compte en 2030 ; seule reste à part sa
+    retraite additionnelle, un régime de plus (loi du 5 janvier 2005, article 3). La page
+    disait de l'une ce qui ne vaut que pour l'autre."""
+    page = _lisible(_resume({**SIMULATION_TEMOIN, "statut": "maitre_enseignement_prive"})[0])
+    assert ("Notre proposition suit les salaires du pays, sauf votre retraite additionnelle, qui "
+            "garde les règles de sa caisse.") in page
+    assert "Votre retraite additionnelle garde des réserves : au système 4" in page
+    assert not re.search(r"[Vv]otre complémentaire,? (?:qui )?(?:garde|a encore)", page)
+
+
+def test_la_pension_d_une_caisse_qui_reste_a_part_ne_change_pas():
+    """La Banque de France a ses réserves et reste à part (décision 69) : elle sert
+    seule la pension de ses agents, à ses règles. La proposition n'y recalcule rien ; le
+    résumé la disait « recalculée sur ce qui a été cotisé », « par étapes, en suivant les
+    salaires du pays : 3 385 € en 2026, 3 385 € en 2030 »."""
+    banque = {**PARTI_EN_2017, "statut": "agent_banque_de_france"}
+    corps, texte = _resume(banque)
+    page = _lisible(corps)
+    actuel = float(re.search(r"votre retraite est aujourd'hui de (\d+) €", texte)[1])
+    assert ("Avec notre proposition, elle ne changerait pas : votre caisse a ses réserves, et "
+            "garde ses règles.") in texte
+    assert "par étapes" not in texte and "recalculée" not in texte
+    assert COURBE not in _hors_depliants(corps)
+    assert set(map(tuple, _points(corps, COURBE).values())) == {(actuel, actuel)}
+    assert ("Le système actuel suit les prix : la pension garde son pouvoir d'achat, sans plus. "
+            "Notre proposition la laisse à votre caisse, qui garde ses règles.") in page
+    assert "Les deux systèmes verseraient la même pension toutes ces années." in page
+    # Qui y travaille encore : sa caisse la servira, à 65 ans au lieu de 64.
+    actif = _lisible(_resume({**SIMULATION_TEMOIN, "statut": "agent_banque_de_france"})[0])
+    assert "Notre proposition suit les salaires du pays" not in actif
+    for lue in (page, actif):
+        assert "Notre proposition la laisse à votre caisse, qui garde ses règles." in lue
+        assert "Votre caisse garde des réserves : au système 4, elle n'entre pas au compte" in lue
+        # Elle sert la base et la complémentaire à la fois.
+        assert not re.search(r"[Vv]otre complémentaire,? (?:qui )?(?:garde|a encore)", lue)
+        # Ses réserves la paient : ce qui manque au système ne lui manque pas.
+        assert "n'est pas entièrement financée" not in lue
+        assert "n'y mène la vôtre que par étapes" not in lue
+
+
+def test_le_cumul_renvoie_a_la_courbe_pour_ce_que_la_pension_devient():
+    """Le cumul additionne une pension au pouvoir d'achat constant, et disait que le
+    moteur ne simule aucune revalorisation après le départ : il en fait la courbe, sur la
+    même page. À qui va au compte par étapes, il dit qu'il ne les compte pas."""
+    page = _lisible(_resume(SIMULATION_TEMOIN)[0])
+    assert "le moteur ne simulant aucune revalorisation" not in page
+    assert ("que la pension garde son pouvoir d'achat après le départ, sans les hausses à venir "
+            "que montre « Votre pension, année après année ».") in page
+    etapes = "Le système 4 y est compté à son montant d'arrivée, sans les étapes qui y mènent."
+    assert etapes not in page
+    assert etapes in _lisible(_resume(PART_EN_2028)[0])
 
 
 def test_la_fiche_de_paie_dit_quand_vient_le_taux_unique_et_ce_qu_on_touche_d_ici_la():

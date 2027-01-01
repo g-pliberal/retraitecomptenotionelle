@@ -56,7 +56,7 @@ PARCOURS = RACINE / "docs" / "parcours_presentation.md"
 PAGES_DES_SECTIONS = {
     "### 1. Programme — trois minutes": "/",
     "### 2. Simuler — six minutes, c'est le cœur": "/simuler",
-    "### Trois carrières prêtes à cliquer": "/simuler",
+    "### Quatre carrières prêtes à cliquer": "/simuler",
     "### 3. Carrières types — trois minutes": "/cas-types",
     "### 4. Coût — trois minutes": "/cout",
     "### 4 bis. Pourquoi changer — deux minutes, si on a le temps": "/risque",
@@ -359,6 +359,35 @@ def test_le_parcours_dit_les_deux_temps_de_la_fiche_de_paie(parcours):
         _sections(parcours)["### 2. Simuler — six minutes, c'est le cœur"].split())
     assert f"+{plus_tard:.0f} € par mois" in section
     assert re.search(rf"à partir de 2030.{{0,160}}\+{d_ici_la:.0f} €", section)
+
+
+@site_requis
+def test_le_parcours_montre_au_retraite_la_courbe_de_sa_pension(parcours):
+    """Une pension qui va au compte par étapes ne tient pas en un montant (action
+    186) : à qui est déjà à la retraite, le parcours fait ouvrir une carrière et lire
+    la courbe de la page, en trois années. Le résumé écrit la première et la dernière
+    étape, et l'écart à 90 ans ; la courbe les porte aussi."""
+    import mesures_prose
+
+    question = PARCOURS.read_text(encoding="utf-8")
+    question = question[question.index("- **« Et moi, qui suis déjà à la retraite ? »**"):]
+    question = question[:question.index("\n- **«", 1)]
+    mesures = [dict(parse_qsl(mesure)) for mesure in MESURE_SIMULEE.findall(question)]
+    points = {(mesure["systeme"], mesure["annee"]): mesures_prose.simulateur(**mesure)
+              for mesure in mesures}
+    saisies = [{cle: valeur for cle, valeur in mesure.items()
+                if cle not in ("quoi", "systeme", "annee")} for mesure in mesures]
+    adresses = [dict(parse_qsl(html.unescape(trouve.group(2))))
+                for trouve in ADRESSE.finditer(parcours)]
+    assert saisies and all(saisie == adresses[3] for saisie in saisies)
+    page = re.sub(r"(?<=\d)[\u202f ](?=\d{3})", "", _prose(rendre("/simuler", saisies[0])[1]))
+    dits = re.search(r"par étapes, en suivant les salaires du pays : (\d+) € en (\d+), "
+                     r"(\d+) € en (\d+)\..*? et de (\d+) € à 90 ans, en (\d+)\.", page)
+    debut, premiere, bout, fin, ecart, grand_age = dits.groups()
+    assert points[("4", premiere)] == float(debut)
+    assert points[("4", fin)] == float(bout)
+    assert points[("1", grand_age)] - points[("4", grand_age)] == pytest.approx(
+        float(ecart), abs=1.0)
 
 
 def _confronter(qui: str, lignes: list[tuple], rendues: dict) -> None:

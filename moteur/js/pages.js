@@ -88,8 +88,8 @@ import {
 } from "./equilibre.js";
 import { Restitution } from "./restitution.js";
 import {
-  ETAGE_CAPITALISE, ETAGE_NOTIONNEL, ageDEquilibre, fluxDesSystemes, pensionParEtage,
-  referenceDuCompte, revenusAutourDuDepart,
+  ETAGE_CAPITALISE, ETAGE_NOTIONNEL, ageDEquilibre, cheminDuSystemeActuel, fluxDesSystemes,
+  pensionParEtage, referenceDuCompte, revenusAutourDuDepart,
 } from "./cycle-de-vie.js";
 import { Indexation } from "./indexation.js";
 import { echapper, formatFixe, formatG } from "./format.js";
@@ -3294,10 +3294,12 @@ function corpsTrajectoire(contexte, comparaison, saisie) {
     + "retraite dure";
   // Le report se lit sur le graphique ; encore faut-il dire pourquoi la
   // quatrième courbe part plus tard que les autres.
-  const phraseReport = comparaison.departReporte
+  const phraseReport = (comparaison.departReporte
     ? ` La courbe du système 4 part à ${age(departs.notionnel_liberal)}, `
-      + "l'âge légal de la proposition : rien n'est versé avant"
-    : "";
+      + "l'âge légal de la proposition : rien n'est versé avant."
+    : "") + (parEtapes(contexte, comparaison)
+    ? " Le système 4 y est compté à son montant d'arrivée, sans les étapes qui y mènent."
+    : "");
   // Unité brève : le libellé est ancré à gauche de l'axe et déborderait du
   // cadre au-delà d'une poignée de caractères — « milliers d'euros de 2026,
   // cumulés » sortait du viewBox par la gauche, et « k€ 2026 » y perdait encore
@@ -3320,8 +3322,8 @@ function corpsTrajectoire(contexte, comparaison, saisie) {
       + "première : le graphique ne reprend pas les revalorisations que vous "
       + "avez reçues depuis, que détaille le dépliant « Votre pension, de "
       + "votre départ à aujourd'hui », et ne prévoit pas celles à venir."
-    : "que la pension garde son pouvoir d'achat après le départ, le moteur ne "
-      + "simulant aucune revalorisation postérieure à la liquidation.";
+    : "que la pension garde son pouvoir d'achat après le départ, sans les hausses "
+      + "à venir que montre « Votre pension, année après année ».";
   return `
 <p>${ouverture}
 les additionne, année après année, à mesure que le retraité vieillit.${g.bulle(
@@ -3344,7 +3346,7 @@ ${g.graphique(
 <p>Trait vertical : l'espérance de vie à ${age(depart)} —
 <strong>${g.nombre(esperance, 1)} ans</strong>, soit ${g.nombre(ageEsperance, 1)}
 ans d'âge, le nombre par lequel le capital notionnel est divisé.
-${phraseEcart}.${phraseReport}${phraseReport ? "." : ""}${g.bulle(
+${phraseEcart}.${phraseReport}${g.bulle(
     "Une moyenne, et non une échéance",
     "D'après la même table, "
     + `<strong>${vivants(ageEsperance)}</strong> de ceux qui partent à `
@@ -4967,8 +4969,12 @@ const SCENARIOS_DES_BARRES = {
  * ET CELLE DE LA PROPOSITION, QUAND LA PENSION EST TOUT ENTIÈRE AU COMPTE. Celle
  * qui n'y va que par étapes vaut autre chose que le montant affiché tant
  * qu'elles durent : ces années-là ne pèsent pas.
+ *
+ * Vide aussi pour la pension que sert, seule, une caisse provisionnée
+ * (`gardeeParSaCaisse`) : ses réserves la paient, pas les recettes du système.
  */
 function financements(contexte, comparaison) {
+  if (gardeeParSaCaisse(comparaison)) return {};
   const carriere = comparaison.carriere;
   const bilan = contexte.bilan();
   // Pour un retraité, la lecture commence aujourd'hui : le montant affiché est
@@ -6626,8 +6632,33 @@ function finDesEtapes(contexte, comparaison = null) {
     return transitionDuPaquet(contexte).finPour(["agirc_arrco"], contexte.base.annee_bascule - 1);
   }
   return contexte.simulateur(comparaison.parametres).transition.finPour(
-    comparaison.notionnel_liberal.caisses.map(({ caisse }) => caisse),
+    caissesDeLaPension(comparaison).map(({ caisse }) => caisse),
     comparaison.carriereDe("notionnel_liberal").anneeLiquidation);
+}
+
+/** Les caisses qui servent quelque chose de cette pension, sous la proposition. */
+function caissesDeLaPension({ notionnel_liberal: { caisses } }) {
+  return caisses.filter(({ droit, compte }) => droit > 0.0 || compte > 0.0);
+}
+
+/**
+ * Cette pension est-elle tout entière à une caisse qui reste à part, et la sert comme
+ * aujourd'hui ? Celle de la Banque de France (décision 69 du programme).
+ */
+function gardeeParSaCaisse(comparaison) {
+  const caisses = caissesDeLaPension(comparaison);
+  return caisses.length > 0 && caisses.every(({ entree }) => entree === null);
+}
+
+/** Ce qui reste à part de cette carrière, dit à l'assuré : sa complémentaire, le plus
+ *  souvent ; sa caisse, quand elle sert la base et la complémentaire à la fois
+ *  (`gardeeParSaCaisse`) ; et pour un maître du privé, dont l'Agirc-Arrco entre au
+ *  compte, ce qui s'y ajoute. */
+function ceQuiResteAPart(comparaison) {
+  if (gardeeParSaCaisse(comparaison)) return "votre caisse";
+  const restent = caissesDeLaPension(comparaison).filter(({ entree }) => entree === null);
+  return restent.length > 0 && restent.every(({ caisse }) => caisse === "enseignants_prive_additionnel")
+    ? "votre retraite additionnelle" : "votre complémentaire";
 }
 
 /**
@@ -6667,8 +6698,9 @@ function debutDuTauxUnique(comparaison) {
   return ligne === undefined ? null : ligne.annee;
 }
 
-/** Qui est parti avant la bascule : la proposition recalcule sa pension, par étapes. */
-function recalculee(comparaison) {
+/** Qui est parti avant la bascule : la proposition recalcule sa pension, par étapes, ou
+ *  la laisse à sa caisse (`gardeeParSaCaisse`). */
+function dejaServie(comparaison) {
   return comparaison.carriere.anneeLiquidation < comparaison.parametres.annee_bascule;
 }
 
@@ -6772,9 +6804,13 @@ function enBref(contexte, comparaison, saisie, montants, constants, capitaliseVo
   // qu'elle vaut au bout, les salaires du pays l'ayant menée entre-temps.
   const liberal = constants.liberal;
   const plancher = liberal - capitaliseVolontaire;
-  let phraseLiberal = "Avec notre proposition, elle serait "
-    + `${recalculee(comparaison) ? "recalculée sur ce qui a été cotisé : " : "de "}`
-    + `${somme(plancher)} ${accord} par mois`;
+  const bouts = parEtapes(contexte, comparaison) ? boutsDesEtapes(contexte, comparaison) : null;
+  let phraseLiberal = "Avec notre proposition, elle "
+    + (dejaServie(comparaison) && gardeeParSaCaisse(comparaison)
+      ? "ne changerait pas : votre caisse a ses réserves, et garde ses règles"
+      : `serait ${dejaServie(comparaison) ? "recalculée sur ce qui a été cotisé : " : "de "}`
+        + `${somme(plancher)} ${accord} par mois`
+        + `${bouts === null ? "" : `, aux salaires de ${bouts[0][0]}`}`);
   const rendus = g.pourcentage(
     tauxCapitalisationVolontaireApplique(parametres), false, 0);
   if (capitaliseVolontaire > 0.0) {
@@ -6782,8 +6818,8 @@ function enBref(contexte, comparaison, saisie, montants, constants, capitaliseVo
       + `les ${rendus} de cotisation qu'elle vous rend`;
   }
   phraseLiberal += ".";
-  if (parEtapes(contexte, comparaison)) {
-    const [premier, dernier] = boutsDesEtapes(contexte, comparaison).map(
+  if (bouts !== null) {
+    const [premier, dernier] = bouts.map(
       ([annee, montant]) => `${g.euros(montants.pension(montant) / 12)} en ${annee}`);
     phraseLiberal += " Vous y passeriez par étapes, en suivant les salaires du pays : "
       + `${premier}, ${dernier}.`;
@@ -6848,6 +6884,110 @@ function enBref(contexte, comparaison, saisie, montants, constants, capitaliseVo
     + corps
     + `<p class="discret">Montants ${unite}, arrondis à l'euro.${renvoi}</p>`
     + "</section>";
+}
+
+/** Où s'arrête la courbe de la pension, et l'âge où la page y lit l'écart. */
+const AGE_DE_LA_COURBE = 95;
+const GRAND_AGE = 90;
+
+/**
+ * La pension de chaque année, sous le système actuel et sous la proposition : la
+ * courbe que le résumé ne peut pas dire (Gilles, 31 décembre 2026 : « les gens ne
+ * retiennent qu'un chiffre »). L'une suit les prix, et garde son pouvoir d'achat ;
+ * l'autre, les salaires du pays, une fois au compte, où elle ne va que par étapes
+ * (`parEtapes`). Par mois, en euros de la page et dans son mode, jusqu'aux 95 ans
+ * de l'assuré ; les montants du résumé en sont des points, sans l'épargne
+ * volontaire pour la proposition. Une courbe commence quand toutes les pensions de
+ * son système sont servies.
+ *
+ * Sous elle, une phrase : l'année où la proposition passe au-dessus pour de bon,
+ * ou l'écart qui reste à 90 ans. Vide sans pension.
+ */
+function pensionAnneeParAnnee(contexte, comparaison, saisie, montants) {
+  const { carriere, parametres } = comparaison;
+  const { annee_naissance: naissance } = carriere;
+  const simulateur = contexte.simulateur(parametres);
+  const etapes = parEtapes(contexte, comparaison);
+  const fin = finDesEtapes(contexte, comparaison);
+  const derniere = Math.max(naissance + AGE_DE_LA_COURBE, etapes ? fin + 1 : 0);
+  const mensuels = (chemin, annuel) => new Map(chemin.map((ligne) => [ligne.annee,
+    montants.pension(annuel(ligne) * simulateur.macro.coefficientPrix(
+      ligne.annee, parametres.annee_euros_constants)) / 12]));
+  const complete = dernierDepart(comparaison);
+  const actuelle = mensuels(
+    cheminDuSystemeActuel(simulateur, comparaison, derniere)
+      .filter(({ annee }) => complete === null || annee >= complete.annee),
+    ({ pension, minimum }) => pension + minimum);
+  const proposee = mensuels(cheminDeLaProposition(simulateur, comparaison, derniere),
+    ({ pension, garantie, rente, volontaire }) => pension + garantie + rente - volontaire);
+  const communes = [...proposee.keys()].filter((annee) => actuelle.has(annee));
+  if (communes.length < 2 || Math.max(...actuelle.values(), ...proposee.values()) <= 0.0) {
+    return "";
+  }
+  const premiere = Math.min(...actuelle.keys(), ...proposee.keys());
+  const annees = Array.from({ length: derniere - premiere + 1 }, (_, rang) => premiere + rang);
+  const titres = new Map(titresScenarios(saisie));
+  const serie = (cle, points, couleur) => new g.Serie(titres.get(cle),
+    annees.map((annee) => points.get(annee) ?? null), `var(${couleur})`);
+
+  // L'écart se lit à l'euro, comme les points : un demi-euro n'en est pas un.
+  const manque = (annee) => actuelle.get(annee) - proposee.get(annee);
+  const dessous = communes.filter((annee) => manque(annee) >= 0.5);
+  const davantage = "Notre proposition verserait davantage que le système actuel";
+  let lecture;
+  if (communes.every((annee) => Math.abs(manque(annee)) < 0.5)) {
+    lecture = "Les deux systèmes verseraient la même pension toutes ces années.";
+  } else if (dessous.length === 0) {
+    lecture = `${davantage} toutes ces années.`;
+  } else if (dessous[dessous.length - 1] < derniere) {
+    const annee = dessous[dessous.length - 1] + 1;
+    lecture = `${davantage} à partir de ${annee}, l'année de vos ${annee - naissance} ans.`;
+  } else {
+    const depuis = etapes ? fin : communes[0];
+    const grandAge = naissance + GRAND_AGE;
+    lecture = `L'écart avec le système actuel serait de ${g.euros(manque(depuis))} par mois en `
+      + `${depuis}${etapes ? ", au bout des étapes" : ""}`
+      + `${grandAge > depuis ? `, et de ${g.euros(manque(grandAge))} à ${GRAND_AGE} ans, en ${
+        grandAge}` : ""}.`;
+  }
+  const { notionnel_liberal: liberal } = comparaison;
+  const exception = liberal.pension_des_caisses > 0.0
+    ? `, sauf ${ceQuiResteAPart(comparaison)}, qui garde les règles de sa caisse` : "";
+  const regle = gardeeParSaCaisse(comparaison)
+    ? "la laisse à votre caisse, qui garde ses règles"
+    : `suit les salaires du pays${exception}${etapes ? ", une fois passées les étapes" : ""}`;
+  const rente = liberal.rente_capitalisation_obligatoire > liberal.rente_capitalisation_volontaire
+    ? " La rente des 5 % obligatoires est fixe en euros." : "";
+  return `<p>Le système actuel suit les prix : la pension garde son pouvoir d'achat, sans
+plus. Notre proposition ${regle}.${g.bulle(
+    "Ce que ces courbes comptent",
+    `Ce sont des montants ${montants.net ? "nets" : "bruts"}, en euros de ${saisie.euros}. Le `
+    + "système actuel y verse ce qu'il promet, même quand ses recettes n'y suffisent pas. Notre "
+    + "proposition y est sans l'épargne volontaire, avec sa garantie vieillesse dès 65 ans, et "
+    + "une fois retenu ce qui va au fonds des mauvaises années."
+    + `${rente} Au-delà des dernières observations, les prix et les salaires suivent le `
+    + "scénario économique du COR.",
+  )}</p>
+${g.graphique("Votre pension, année après année, en euros par mois", annees,
+    [serie("actuel", actuelle, "--actuel"), serie("notionnel_liberal", proposee, "--liberal")],
+    "€ par mois", false, 0, true, etapes ? fin : null, `${fin} : fin des étapes`, ["1", "4"])}
+<p>${lecture}</p>`;
+}
+
+/**
+ * La même courbe à sa place : sous le résumé, ouverte, pour qui la proposition
+ * change la pension par étapes, et que le montant unique renseigne mal ; sinon
+ * dans un dépliant du bas de la page (`pensionAnneeParAnnee`).
+ */
+function courbeDeLaPension(contexte, comparaison, saisie, montants, ouverte) {
+  if (parEtapes(contexte, comparaison) !== ouverte) return "";
+  const corps = pensionAnneeParAnnee(contexte, comparaison, saisie, montants);
+  if (!corps) return "";
+  const titre = "Votre pension, année après année";
+  return ouverte
+    ? '<section aria-labelledby="annee-par-annee">'
+      + `<h3 class="surtitre" id="annee-par-annee">${titre}</h3>${corps}</section>`
+    : g.depliant(titre, corps, "annee-par-annee");
 }
 
 /**
@@ -7567,7 +7707,7 @@ function resultats(contexte, saisie, comparaison = contexte.simuler(saisie)) {
           + `(${g.pourcentage(tauxRetraitePropose(comparaison.parametres), false, 0)} `
           + "en tout), les uns comme les autres placés sans risque")
       + (comparaison.notionnel_liberal.pension_des_caisses > 0.0
-        ? ", votre complémentaire gardant ses propres règles" : "")
+        ? `, ${ceQuiResteAPart(comparaison)} gardant ses propres règles` : "")
       + " — plus une garantie vieillesse payée par l'impôt",
       ecarts.liberal,
       comparaison.tauxRemplacementTotal("notionnel_liberal"),
@@ -7679,6 +7819,7 @@ ${uniteReference}.</p>`;
 ${lectureDesMontants(contexte, comparaison, saisie)}</h2>
 ${enBref(contexte, comparaison, saisie, montants, constants, capitaliseVolontaire,
     capitalise, finances)}
+${courbeDeLaPension(contexte, comparaison, saisie, montants, true)}
 ${lecture}
 ${revenuDeduit(contexte, comparaison, saisie, montants)}
 <div class="carte">
@@ -7708,6 +7849,7 @@ ${reversionDuConjoint(contexte, comparaison, saisie, montants)}
 voulez voir.</p>
 ${releveControle(controle)}${pensionDAujourdhui(contexte, comparaison, saisie)}
 ${financement(contexte, comparaison, finances, montants)}
+${courbeDeLaPension(contexte, comparaison, saisie, montants, false)}\
 ${trajectoire(contexte, comparaison, saisie)}${avantEtApresLeDepart(contexte, comparaison, saisie)}
 ${partirPlusTotOuPlusTard(contexte, saisie)}${avecOuSansLaReforme(contexte, saisie, montants)}
 ${fourchette(contexte, saisie, comparaison)}
@@ -8613,9 +8755,11 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
     + `<strong>${g.pourcentage(pur - 1.0, true)}</strong> en pouvoir d'achat`
     + (propose === pur ? "."
       : `, et de <strong>${g.pourcentage(propose - 1.0, true)}</strong> dans la proposition.`)
-    + (annee < saisie.bascule
-      ? " La proposition, le système 4, n'y mène la vôtre que par étapes, de "
-        + `${saisie.bascule} à ${finDesEtapes(contexte, comparaison)}.` : "")
+    + (gardeeParSaCaisse(comparaison)
+      ? " La proposition, le système 4, laisse la vôtre à votre caisse, qui garde ses règles."
+      : annee < saisie.bascule
+        ? " La proposition, le système 4, n'y mène la vôtre que par étapes, de "
+          + `${saisie.bascule} à ${finDesEtapes(contexte, comparaison)}.` : "")
     + (aujourdhui.contribution_fonds > 0.0
       ? ` Elle en retient ${g.pourcentage(
         comparaison.parametres.taux_fonds_mauvaises_annees, false, 0)} pour le fonds des `
@@ -9550,7 +9694,7 @@ function salaireNetAttente(comparaison, { entree: surLaFiche, premiere }) {
     ? `, moins la contribution d'équilibre général (CEG), supprimée dès ${premiere.annee}` : "";
   return entree === null ? `
   <p><strong>Vous gardez jusqu'à votre départ vos cotisations
-  d'aujourd'hui</strong>${supprimee} : votre complémentaire a encore des réserves, et le
+  d'aujourd'hui</strong>${supprimee} : ${ceQuiResteAPart(comparaison)} a encore des réserves, et le
   taux unique ne vient que quand elle n'en a plus.</p>` : `
   <p><strong>Le taux unique vient en ${entree}</strong>, quand votre complémentaire,
   ses réserves épuisées, entre au compte. D'ici là, vous gardez vos cotisations
@@ -10440,7 +10584,7 @@ function garantieVieillesse(comparaison, saisie) {
       `${g.pourcentage(parametres.taux_fonds_mauvaises_annees, false, 0)} de d, mis de côté `
       + "pour tenir les pensions l'année où la masse salariale recule",
       `− ${g.eurosCentimes(retenu)} par an`]] : []),
-    ...(aPart > 0.0 ? [["d″) + complémentaire restée à part",
+    ...(aPart > 0.0 ? [[`d″) + ${ceQuiResteAPart(comparaison).slice("votre ".length)} restée à part`,
       "ce que votre caisse, qui garde des réserves, sert elle-même sous ses règles",
       `${g.eurosCentimes(aPart)} par an`]] : []),
     ["e) + rente du pilier capitalisé",
@@ -10580,8 +10724,8 @@ function garantieVieillesse(comparaison, saisie) {
       + "pension servie et la tient l'année où la masse salariale recule.");
   }
   if (aPart > 0.0) {
-    differences.push("votre complémentaire, qui garde des réserves, reste à part et sert "
-      + "elle-même sa pension.");
+    differences.push(`${ceQuiResteAPart(comparaison)}, qui garde des réserves, reste à part `
+      + "et sert elle-même sa pension.");
   }
   const rangs = differences.length > 2
     ? ["première", "deuxième", "troisième", "quatrième", "cinquième"] : ["première", "seconde"];
@@ -10895,16 +11039,16 @@ function parOrigine(contexte, comparaison) {
     notes.push(`À partir de ${bascule}, les comptes n'ont plus qu'un `
       + "régime, le régime unique : ce qui lui est versé a sa ligne, et chaque "
       + "régime d'avant ne porte que ce qu'il a encaissé jusque-là. "
-      + (depuis === null ? "Au système 4, votre complémentaire n'y est pas encore à "
-          + "votre départ, et vos cotisations vont jusqu'au bout aux mêmes régimes, "
+      + (depuis === null ? `Au système 4, ${ceQuiResteAPart(comparaison)} n'y est pas encore `
+          + "à votre départ, et vos cotisations vont jusqu'au bout aux mêmes régimes, "
           + "comme au système 1."
         : (depuis > bascule ? `Au système 4, c'est à partir de ${depuis}, quand votre `
             + "complémentaire y entre. " : "")
           + "Au système 1, la carrière cotise jusqu'au bout aux mêmes régimes."));
   }
   if (aPart.length > 0) {
-    notes.push("Votre complémentaire garde des réserves : au système 4, elle n'entre pas "
-      + "au compte, et sa ligne est la pension qu'elle sert elle-même.");
+    notes.push(`${majuscule(ceQuiResteAPart(comparaison))} garde des réserves : au système 4, `
+      + "elle n'entre pas au compte, et sa ligne est la pension qu'elle sert elle-même.");
   }
   const depart = comparaison.carriereDe("notionnel_liberal").anneeLiquidation;
   if (depart !== annee) {

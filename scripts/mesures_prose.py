@@ -375,10 +375,23 @@ def simulateur(**reglages: str) -> float:
     Sous « Et pendant que vous cotisez », sans ``systeme`` : ``gain_cumule``
     jusqu'au départ, les ``annees`` qui l'en séparent, et ``gain_avant``, ce que
     le salaire gagne tant qu'une caisse de l'assuré n'est pas au compte.
+    ``quoi=courbe`` lit la pension de l'``annee``, sous le ``systeme`` 1 ou 4, sur la
+    courbe « Votre pension, année après année ».
     """
     quoi = reglages.pop("quoi", "pension")
     systeme = reglages.pop("systeme", None)
+    annee = reglages.pop("annee", None)
     page = _page_simulee(tuple(sorted(reglages.items())))
+    if quoi == "courbe":
+        tableau = page.partition('aria-label="Votre pension, année après année')[2]
+        tableau = tableau.partition('<table>')[2].partition("</table>")[0]
+        lignes = [[_texte(case).strip() for case in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", ligne)]
+                  for ligne in tableau.split("<tr>")[1:]]
+        points = {(titre[0], ligne[0]): case for ligne in lignes[1:]
+                  for titre, case in zip(lignes[0][1:], ligne[1:])}
+        if not re.fullmatch(_AFFICHE, points.get((systeme, annee), "")):
+            raise ValueError(f"la courbe ne porte pas de système {systeme} en {annee}")
+        return _affiche(points[systeme, annee])
     if quoi == "gain_avant":
         avant = re.search(rf"à partir de \d{{4}} ?, et ({_AFFICHE}) € d'ici là",
                           _texte(page.partition('id="salaire-net"')[2]))
@@ -405,7 +418,7 @@ def simulateur(**reglages: str) -> float:
            "financee": (_texte(ligne[1]), rf"n'en paient que ({_AFFICHE}) %")}
     if quoi not in lus:
         raise ValueError(f"quoi inconnu « {quoi} » ; il y a {', '.join(lus)}, "
-                         "gain_avant, gain_cumule, annees")
+                         "gain_avant, gain_cumule, annees, courbe")
     trouve = re.search(lus[quoi][1], lus[quoi][0])
     if not trouve:
         raise ValueError(f"la ligne {systeme} de la page n'affiche pas de « {quoi} »")

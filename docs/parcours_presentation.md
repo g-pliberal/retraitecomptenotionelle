@@ -24,7 +24,7 @@ nomme sa ligne.
   navigateur refuse de charger les données en local. Prévoir un partage de
   connexion depuis un téléphone si la salle n'a pas de wifi.
 - **Régler le zoom du navigateur à 125 % ou 150 %** avant de projeter, et
-  tester les trois adresses de la section « Trois carrières prêtes à cliquer »
+  tester les quatre adresses de la section « Quatre carrières prêtes à cliquer »
   une fois, chez soi, pour les avoir dans l'historique.
 - **Tout se calcule dans le navigateur.** Rien n'est envoyé, rien n'est
   conservé : on peut le dire en salle, et taper une vraie carrière sans gêne.
@@ -186,14 +186,15 @@ résultat complet est consultable en JSON.
 
 **L'adresse de la page contient toute la saisie.** Après un calcul, on peut
 la copier et l'envoyer : celui qui l'ouvre retrouve la même simulation.
-C'est ainsi que sont faites les trois adresses ci-dessous.
+C'est ainsi que sont faites les quatre adresses ci-dessous.
 
-### Trois carrières prêtes à cliquer
+### Quatre carrières prêtes à cliquer
 
-Chaque adresse ouvre le simulateur avec la carrière déjà calculée. Toutes
-sont nées en janvier 1975 et partent en janvier 2039 à 64 ans, sauf la
-dernière — et la proposition, dont l'âge légal est de <!--chiffre:mesure(parametre?nom=age_legal_liberal)-->65<!--/--> ans, les fait toutes
-partir un an plus tard : le site le dit sous les résultats. Les montants sont
+Chaque adresse ouvre le simulateur avec la carrière déjà calculée. Les deux
+premières sont nées en janvier 1975 et partent en janvier 2039 à 64 ans, la
+troisième est née en 2000, la quatrième est déjà à la retraite. La proposition,
+dont l'âge légal est de <!--chiffre:mesure(parametre?nom=age_legal_liberal)-->65<!--/--> ans, fait partir les trois premières un an plus
+tard : le site le dit sous les résultats. Les montants sont
 nets, par mois, en euros de <!--chiffre:mesure(parametre?nom=annee_euros_constants)-->2026<!--/-->.
 
 **Au SMIC toute sa vie**, salarié du privé non cadre depuis 1996 à 1 443 €
@@ -246,9 +247,26 @@ septembre 2022, départ en janvier 2064 à 64 ans :
 
 C'est la carrière qui cotise presque entièrement après la bascule : la
 rente capitalisée y pèse le plus, et l'écart entre 3 et 4 est le plus large
-des trois exemples. Rappeler que le système 1 de cette génération est celui
+des quatre exemples. Rappeler que le système 1 de cette génération est celui
 que le Conseil d'orientation des retraites projette en déficit de <!--chiffre:mesure(coefficient?scenario=1&en=manque)-->16<!--/--> % de la
 facture en <!--chiffre:mesure(coefficient?scenario=1&quoi=annee)-->2070<!--/--> : la colonne de référence n'est pas un point fixe.
+
+**Déjà à la retraite**, salarié du privé à 1,2 fois le salaire moyen, parti en
+avril 2017 à 62 ans :
+<https://g-pliberal.github.io/retraitecomptenotionelle/simuler/#situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01>
+
+| Système | Pension nette par mois | Écart |
+|---|---|---|
+| 1. Actuel | <!--chiffre:mesure(simulateur?systeme=1&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->2 250<!--/--> € | référence |
+| 3. Ce qui a été cotisé, deux parts | <!--chiffre:mesure(simulateur?systeme=3&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->1 630<!--/--> € | <!--chiffre:mesure(simulateur?systeme=3&quoi=ecart&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->-27,6<!--/--> % |
+| 4. La proposition | <!--chiffre:mesure(simulateur?systeme=4&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->1 613<!--/--> € | <!--chiffre:mesure(simulateur?systeme=4&quoi=ecart&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->-28,3<!--/--> % |
+
+La ligne 4 donne le montant où sa pension arrive, pas ce qu'on lui verse
+l'année de la réforme : elle y va par étapes. Ne pas s'arrêter à ce chiffre, et
+montrer la courbe **« Votre pension, année après année »**, ouverte juste sous
+le résumé : le système actuel y est plat, la proposition descend jusqu'à la fin
+des étapes, puis remonte avec les salaires. La question viendra : la réponse,
+chiffrée, est plus bas.
 
 Si quelqu'un veut sa propre carrière : le plus exact est son relevé de
 carrière, le PDF d'info-retraite.fr, à déposer en tête du formulaire — le
@@ -426,6 +444,14 @@ vérifiez plutôt que de nous croire.
   relèverait les cases : pour la proposition, il les abaisserait, jusqu'à
   <!--chiffre:mesure(coefficient?scenario=6&quoi=minimum&en=manque)-->14<!--/--> % en <!--chiffre:mesure(coefficient?scenario=6&quoi=annee_minimum)-->2026<!--/-->. Le système actuel, lui, est projeté en déficit de <!--chiffre:mesure(coefficient?scenario=1&en=manque)-->16<!--/--> % de
   la facture en <!--chiffre:mesure(coefficient?scenario=1&quoi=annee)-->2070<!--/-->, sans règle qui le règle.
+- **« Et moi, qui suis déjà à la retraite ? »** La pension est recalculée sur ce qui
+  a été cotisé, et elle y va par étapes, un cinquième par an : la retraite de base
+  de 2026 à 2030, la complémentaire Agirc-Arrco de 2030 à 2034, quand sa caisse
+  entre au compte. Elle suit ensuite les salaires du pays au lieu des prix. Ouvrir
+  la quatrième adresse, et lire la courbe :
+  <!--chiffre:mesure(simulateur?quoi=courbe&systeme=4&annee=2026&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->2 149<!--/--> € nets par mois en 2026, <!--chiffre:mesure(simulateur?quoi=courbe&systeme=4&annee=2034&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->1 763<!--/--> € en 2034, puis <!--chiffre:mesure(simulateur?quoi=courbe&systeme=4&annee=2045&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->1 915<!--/--> € à 90 ans, en 2045,
+  quand le système actuel promet <!--chiffre:mesure(simulateur?quoi=courbe&systeme=1&annee=2045&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->2 250<!--/--> €, prix déduits. L'écart se referme donc
+  avec les années, sans disparaître ici.
 - **« Et les petites pensions ? »** Le plancher : <!--chiffre:mesure(parametre?nom=garantie_vieillesse_mensuelle)-->800<!--/--> € par personne plus
   <!--chiffre:mesure(parametre?nom=allocation_isolement_mensuelle)-->250<!--/--> € pour qui vit seul, dès <!--chiffre:mesure(constante?de=moteur/js/regimes.js&nom=MinimumVieillesse.AGE_OUVERTURE)-->65<!--/--> ans, individualisé, payé par l'impôt.
   Programme, tableau du plancher, et Coût, dépliant « Ce que coûte la

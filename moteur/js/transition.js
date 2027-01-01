@@ -88,14 +88,14 @@ export class Transition {
 
   /**
    * L'année où une pension prise en `depart` a fini de passer au compte, dans
-   * toutes celles de ses `caisses` qui doivent y entrer : la bascule en ouvre le
-   * chemin à qui est parti avant elle, l'entrée de sa caisse aux autres ; le
-   * départ lui-même s'il n'y a pas de chemin à faire.
+   * toutes celles de ses `caisses` qui doivent y entrer, la bascule y faisant
+   * entrer la base ; le départ lui-même, ou la bascule pour qui est parti avant
+   * elle, s'il n'y a pas de chemin à faire. Une pension dont on ne connaît pas
+   * les caisses passe pour une pension de base.
    */
   finPour(caisses, depart) {
     let fin = Math.max(depart, this.bascule);
-    if (depart < this.bascule) fin = this.bascule + this.annees - 1;
-    for (const caisse of caisses) {
+    for (const caisse of caisses.length ? caisses : [null]) {
       const entree = this.entreeDe(caisse);
       if (entree !== null && depart < entree) fin = Math.max(fin, entree + this.annees - 1);
     }

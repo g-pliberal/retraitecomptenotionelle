@@ -224,7 +224,8 @@ import {
 } from "./impot-revenu.js";
 import { agesDeLEstimation } from "./pilote.js";
 import {
-  caissesDeLaProposition, effetDesMinorations, faireVivre, partDejaServie, RevalorisationServie,
+  caissesDeLaProposition, effetDesMinorations, faireVivre, foyerALEcheance, partDejaServie,
+  RevalorisationServie,
 } from "./revalorisation.js";
 import { pensionEtrangereAnnuelle, pensionsEtrangeresServies } from "./droit/etranger.js";
 import { exp, log, pow } from "./libm.js";
@@ -1019,6 +1020,38 @@ export function niveauxActuels(simulateur, comparaison, revalorisation, derniere
       + minorations(annee));
   }
   return niveaux;
+}
+
+/**
+ * Ce que le système actuel verse à cette carrière, une année après l'autre, de
+ * son départ — ou de la bascule, pour qui est parti avant elle — à `derniere` :
+ * la `pension` de ses régimes (`niveauxActuels`), et le `minimum` vieillesse,
+ * l'année où l'étape « foyer et net » le lui doit. Par an, en euros de l'année,
+ * comme `cheminDeLaProposition` (`revalorisation.js`), que la page lui oppose.
+ */
+export function cheminDuSystemeActuel(simulateur, comparaison, derniere) {
+  const { carriere, actuel } = comparaison;
+  const { parametres, macro } = simulateur;
+  const niveaux = niveauxActuels(simulateur, comparaison, new RevalorisationServie(
+    simulateur, parametres.annee_debut_repartition, derniere), derniere);
+  // Le minimum se compte sur toutes les pensions, le RAFP compris : celles du
+  // départ ou d'aujourd'hui, menées comme le total.
+  const ancre = Math.max(carriere.anneeLiquidation, parametres.annee_courante);
+  const vivante = faireVivre(simulateur, carriere, actuel, ancre);
+  const premiere = Math.max(carriere.anneeLiquidation, parametres.annee_bascule);
+  return Array.from({ length: Math.max(0, derniere - premiere + 1) }, (_, rang) => {
+    const annee = premiere + rang;
+    const pension = niveaux.get(annee);
+    const part = niveaux.get(ancre) > 0.0
+      ? pension / niveaux.get(ancre) : macro.coefficientPrix(ancre, annee);
+    const foyer = foyerALEcheance(simulateur, carriere, {
+      annee,
+      majoration_servie: vivante.majoration_servie * part,
+      regimes: vivante.regimes.map(({ regime, aujourd_hui: montant }) => (
+        { regime, aujourd_hui: montant * part })),
+    }, actuel);
+    return { annee, pension, minimum: foyer.minimumVieillesse };
+  });
 }
 
 /**

@@ -88,6 +88,10 @@ succession. Une adresse qui les porte les garde.
 - *La courbe de la pension d'un retraité* dans le simulateur, au lieu d'un seul
   montant : celle d'après.
 
+*Suite, le 1er janvier 2027* : les deux sont faits. Le fonds de 1 % est au calcul
+(`2026-12-31-fonds-des-mauvaises-annees.md`), et la page Simuler montre la pension de chaque
+année (`2027-01-01-courbe-de-la-pension.md`).
+
 ## Ce qui revient au propriétaire
 
 - Les cotisations baissent d'un coup, les pensions par cinquièmes. Faut-il

@@ -201,6 +201,8 @@ test("la transition d'une pension finit la cinquième année de la dernière cai
   assert.equal(fin(2010, "regime_general", "ircantec"), 2059);
   // Une caisse qui n'entre jamais ne la prolonge pas : sa pension ne bouge pas.
   assert.equal(fin(2010, "regime_general", "rci"), 2030);
+  // La Banque de France sert la sienne tout entière, et n'entre pas : rien à parcourir.
+  assert.equal(fin(2010, "banque_de_france"), 2026);
   assert.equal(fin(2010), 2030, "une pension dont aucun régime n'est connu");
   // Qui part après l'entrée de sa caisse n'en a pas.
   assert.equal(fin(2028, "regime_general", "agirc_arrco"), 2034);
