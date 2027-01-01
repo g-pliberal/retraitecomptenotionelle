@@ -25,6 +25,7 @@ def simulateur() -> Simulateur:
     return Simulateur()
 
 
+@pytest.mark.exterieure("Cnav, circulaire n° 2007/5, point 13, exemple 3")
 def test_l_exemple_3_de_la_circulaire_cnav_2007_5(simulateur):
     """Circulaire Cnav n° 2007/5 du 16 janvier 2007, point 13, exemple 3 :
     65 ans en avril 2006, pension au 1er avril 2007, trois trimestres cotisés

@@ -68,6 +68,8 @@ def _calculer(simulateur: Simulateur, metiers: list[Metier], naissance: int,
 
 # -- le minimum garanti sous quinze ans --------------------------------------
 
+@pytest.mark.exterieure(
+    "Service des retraites de l'État, barème de 2026 ; service-public.gouv.fr, fiche F21142")
 def test_le_bareme_de_2026_est_celui_que_le_sre_publie(simulateur):
     """La table « Montant du minimum garanti à compter du 1er janvier 2026 ».
 
@@ -162,6 +164,7 @@ def test_l_age_du_minimum_est_minore_pendant_la_montee_en_charge(simulateur):
     assert "porté au minimum garanti" not in pensions["fonction_publique_etat"].detail
 
 
+@pytest.mark.exterieure("Bulletin officiel, minimum garanti publié de 2006 à 2012")
 def test_les_montants_publies_de_2006_a_2012(simulateur):
     """Les tableaux du Bulletin officiel du service des pensions, cent un montants par an.
 

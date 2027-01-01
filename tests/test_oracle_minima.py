@@ -36,6 +36,8 @@ from retraite_notionnelle.config import Parametres
 from retraite_notionnelle import pont
 from test_oracle_familles import AFFILIATIONS, PRECISION_OPENFISCA, _notre_calcul
 
+pytestmark = pytest.mark.autre_modele("OpenFisca-France-Pension")
+
 TEMOIN = Path(__file__).resolve().parent / "temoins" / "openfisca_minima.json"
 
 BAREME = "bareme"

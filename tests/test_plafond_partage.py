@@ -60,6 +60,8 @@ def _plafond(simulateur, annee: int) -> float:
 # -- les exemples que les caisses publient -----------------------------------------
 
 
+@pytest.mark.exterieure(
+    "Ircantec, « Le calcul des cotisations des salariés à employeurs multiples »")
 @pytest.mark.parametrize("ici, ailleurs, attendus", [
     pytest.param(19_250, 30_500, [178, 28], id="employeur A"),
     pytest.param(30_500, 19_250, [282, 44], id="employeur B"),
@@ -76,6 +78,8 @@ def test_l_exemple_de_l_ircantec(simulateur, ici, ailleurs, attendus):
     assert [round(p) for p in _points(simulateur, carriere, {"ircantec"})] == attendus
 
 
+@pytest.mark.exterieure(
+    "Ircantec, « Le calcul des cotisations des salariés à employeurs multiples »")
 def test_deux_employeurs_de_l_ircantec_font_532_points_et_non_486(simulateur):
     """Le même exemple, les deux employeurs au régime : « Le nombre total de
     points de retraite est de 532 au lieu de 486. »"""
@@ -84,6 +88,7 @@ def test_deux_employeurs_de_l_ircantec_font_532_points_et_non_486(simulateur):
     assert sum(_points(simulateur, carriere, {"ircantec"})) == pytest.approx(532, abs=0.5)
 
 
+@pytest.mark.exterieure("Agirc-Arrco, circulaire 2019-1-DRJ, fiche 3, II.1.2.4")
 def test_l_exemple_de_l_agirc_arrco_en_2019(simulateur):
     """Circulaire 2019-1-DRJ, fiche 3, II.1.2.4 : 1 500 € par mois chez A et
     2 000 € chez B ; la tranche 1 vaut « Plafond mensuel de la sécurité sociale

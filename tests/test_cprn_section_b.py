@@ -146,6 +146,7 @@ def test_le_montant_de_la_classe_1_est_celui_du_decret(parametres, annee, montan
     assert float(parametres[annee]["montant_classe_1"]) == montant
 
 
+@pytest.mark.exterieure("CPRN, page « Mes cotisations », 2026")
 def test_les_huit_classes_de_2026_sont_celles_que_la_caisse_appelle(fiche, parametres):
     """La page « Mes cotisations » de la caisse, 2026 : « 1 2 791,20 € 10 » …
     « 8 22 329,60 € 80 », hors coefficient d'âge."""

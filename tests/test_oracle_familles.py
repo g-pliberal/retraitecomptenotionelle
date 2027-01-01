@@ -36,6 +36,8 @@ from retraite_notionnelle.calendrier import date_d_effet
 from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
 from retraite_notionnelle.config import Parametres
 
+pytestmark = pytest.mark.autre_modele("OpenFisca-France-Pension")
+
 TEMOINS = Path(__file__).resolve().parent / "temoins"
 TEMOIN_TEMPS_PARTIEL_ET_PARENTS = TEMOINS / "openfisca_temps_partiel_et_parents.json"
 TEMOIN_FONCTION_PUBLIQUE = TEMOINS / "openfisca_fonction_publique.json"

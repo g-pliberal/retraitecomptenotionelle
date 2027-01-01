@@ -330,6 +330,7 @@ def test_chaque_table_designee_a_ses_lignes(nom):
         assert parametres <= {l["parametre"] for l in designees}, (nom, version["id"])
 
 
+@pytest.mark.exterieure("CRPN, page « La décote », octobre 2026")
 def test_les_exemples_de_la_caisse_se_lisent_dans_la_table():
     """La caisse, page « La décote » (mise à jour d'octobre 2026) : « Un
     affilié est né en 1967 et fait liquider sa pension au 1er avril 2027. Sa

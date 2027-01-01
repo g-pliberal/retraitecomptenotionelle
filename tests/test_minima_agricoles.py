@@ -256,6 +256,7 @@ def _smic_net_agricole():
     return module
 
 
+@pytest.mark.exterieure("MSA et Cnav, Smic net agricole publié de 2015 à 2026")
 def test_le_smic_net_agricole_se_refait_des_taux_salariaux():
     """La MSA déduit du SMIC brut les taux salariaux d'un non cadre de la
     production agricole — AGRICA à 3,93 % et non 3,15, l'AFNCA à 0,01 % — :
@@ -295,6 +296,7 @@ def test_le_montant_de_2015_que_la_fdsea_ecrit_est_celui_du_calcul():
     assert module.fichier()[2015] == (7.4146, "moyenne")
 
 
+@pytest.mark.exterieure("MSA, séance du COR du 26 janvier 2023")
 def test_les_montants_mensuels_que_la_msa_publie_sortent_des_tables(simulateur):
     """Ce que la MSA et le ministère écrivent par mois, au centime inférieur :
     681,20 € et 541,30 € de PMR au 1er avril 2013, sous un plafond de
@@ -1417,6 +1419,7 @@ def _revisee(simulateur: Simulateur, resultat, vivante, annee: int,
             - base / eligible.surcote - reversion)
 
 
+@pytest.mark.photo
 def test_une_reversion_ouverte_apres_le_depart_revise_la_majoration(simulateur):
     """Veuve en juin 2018, deux ans après son départ : « Toute modification de
     la situation familiale ou du montant des ressources donne lieu à une
@@ -1659,6 +1662,7 @@ def test_les_deux_moteurs_revisent_la_meme_majoration(simulateur):
     assert not ecarts, f"{len(ecarts)} écarts :\n" + "\n".join(ecarts[:20])
 
 
+@pytest.mark.photo
 def test_la_pmr_des_veuves_est_celle_du_temoin():
     """Le 2° de D. 732-110, II, et la réversion retranchée et comptée au
     plafond, au départ et à chaque échéance : le résultat entier des veuves de

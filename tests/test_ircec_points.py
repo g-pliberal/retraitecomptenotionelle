@@ -150,6 +150,7 @@ def test_dix_ans_de_raap_font_la_pension_du_guide_de_2026(simulateur, revenu, pe
 
 # --- L'exercice qui appelle la cotisation --------------------------------------
 
+@pytest.mark.exterieure("IRCEC, guide de 2026, René, photographe")
 def test_la_liquidation_compte_l_exercice_du_depart_sur_le_revenu_d_avant(simulateur):
     """René, photographe, guide de 2026 : pension « à effet du 1er juillet
     2026 », 480 points à la fin de 2025 ; sa cotisation « au titre de l'année
@@ -183,6 +184,7 @@ def test_le_revenu_de_l_annee_du_depart_n_achete_de_points_qu_au_racd(
     assert verse == annees
 
 
+@pytest.mark.exterieure("IRCEC, guide de 2017")
 def test_la_cotisation_de_2017_plafonne_au_plafond_de_2017(simulateur, compte):
     """Guide 2017 : « à hauteur du plafond, fixé à 117 684 euros, soit 5 884
     euros de cotisation », trois plafonds de la sécurité sociale de 2017, sur
@@ -191,6 +193,7 @@ def test_la_cotisation_de_2017_plafonne_au_plafond_de_2017(simulateur, compte):
     assert _points_d_une_annee(simulateur, RAAP, 2016, 200_000.0) == 79
 
 
+@pytest.mark.exterieure("IRCEC, guide de 2017")
 def test_la_derniere_classe_speciale_est_celle_de_2016(simulateur, compte):
     """Guide 2017 : « 449 euros de cotisation au titre de ses revenus perçus en
     2015 » ; c'est la classe spéciale de l'exercice 2016 (décret n° 2015-1802),
@@ -248,6 +251,7 @@ def test_martha_ecrivaine_et_scenariste(compte, annee, raap):
     assert verse[RACD] == pytest.approx(2_000.0)
 
 
+@pytest.mark.exterieure("IRCEC, guide de 2017, Gaston")
 def test_gaston_sous_le_seuil_du_raap_cotise_au_racd_et_au_racl(compte):
     """Guide 2017 : 5 000 € du RACD et 3 000 € du RACL en 2016, 8 000 € en tout,
     sous le seuil du RAAP, 8 703 €. « Au RACD, il cotisera 400 euros (5 000 x 8%) et

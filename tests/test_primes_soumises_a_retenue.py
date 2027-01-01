@@ -246,6 +246,8 @@ def _pompier(simulateur: Simulateur, plages, naissance: int, liquidation: float,
     return _pension(simulateur, carriere, "cnracl")
 
 
+@pytest.mark.exterieure(
+    "CNRACL, « Majoration de pension Prime de feu », exemple 1", pension="cnracl")
 def test_exemple_1_de_la_cnracl_sans_proratisation(simulateur):
     """« Un SPP né le 01/01/1968 [...] perçoit une indemnité de feu au taux de
     25 % [...]. Il est RDC au 01/10/2025 (soit à 57 ans et 9 mois). Il a fait
@@ -258,6 +260,7 @@ def test_exemple_1_de_la_cnracl_sans_proratisation(simulateur):
     assert pension.montant / 12 == pytest.approx(1961.41, abs=0.01)
 
 
+@pytest.mark.exterieure("CNRACL, « Majoration de pension Prime de feu », exemple 2")
 def test_exemple_2_de_la_cnracl_au_prorata_des_jours_de_sapeur_pompier(simulateur):
     """L'exemple 2 : un adjoint administratif devenu sapeur-pompier, qui n'a
     pas la durée requise ; la majoration se proratise, « services accomplis en
@@ -278,6 +281,8 @@ def test_exemple_2_de_la_cnracl_au_prorata_des_jours_de_sapeur_pompier(simulateu
     assert pension.montant == pytest.approx(sr * 0.75 * (1 - 3 * 0.0125) * 167 / 170)
 
 
+@pytest.mark.exterieure(
+    "CNRACL, « Majoration de pension Prime de feu », exemple 4", pension="cnracl")
 def test_exemple_4_de_la_cnracl_le_maximum_sans_autres_services(simulateur):
     """L'exemple 4 : huit trimestres d'adjoint administratif, 150 de
     sapeur-pompier et vingt de bonification, départ au 1er juillet 2027. Les

@@ -36,6 +36,8 @@ from retraite_notionnelle.calendrier import DateMois, date_d_effet
 from retraite_notionnelle.config import Parametres
 from test_oracle_familles import AFFILIATIONS, PRECISION_OPENFISCA, PREFIXES
 
+pytestmark = pytest.mark.autre_modele("OpenFisca-France-Pension")
+
 TEMOIN = (Path(__file__).resolve().parent / "temoins"
           / "openfisca_carriere_longue_fonction_publique.json")
 

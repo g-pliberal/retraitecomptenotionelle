@@ -47,6 +47,7 @@ def _cas_5(simulateur: Simulateur, depart: float = 52.0) -> Carriere:
         age_liquidation=depart, macro=simulateur.macro)
 
 
+@pytest.mark.exterieure("Guide des retraites des ingénieurs du contrôle aérien, cas 5")
 def test_le_cas_5_part_a_cinquante_deux_ans_avec_sa_bonification(simulateur):
     """Quinze ans de services actifs atteints en 2011, avant le 1er juillet :
     la durée reste de quinze ans (décret n° 2011-2103, article 6), et l'âge

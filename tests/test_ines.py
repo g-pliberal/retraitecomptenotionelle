@@ -71,6 +71,8 @@ from facade import Simulateur
 from outils_pont import saisie_du_portage
 from retraite_notionnelle import pont
 
+pytestmark = pytest.mark.autre_modele("Ines (DREES, Insee, Cnaf)")
+
 RACINE = Path(__file__).resolve().parents[1]
 TEMOIN = RACINE / "tests" / "temoins" / "ines.json"
 SCRIPT = RACINE / "scripts" / "fetch" / "ines.py"

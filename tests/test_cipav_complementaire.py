@@ -119,6 +119,7 @@ def test_les_cas_types_de_l_administration_en_2009(simulateur, plafonds, points,
     assert _cotisation(simulateur, carriere, 2009) == pytest.approx(cotisation, abs=0.5)
 
 
+@pytest.mark.exterieure("Ordre des architectes, Les Cahiers de la profession n° 31, page 26")
 def test_l_architecte_aux_70_000_euros_de_2006_cotise_en_classe_7_en_2008(simulateur):
     """L'exemple de l'ordre des architectes (les Cahiers de la profession, n° 31, page 26) :
     70 000 € en 2006 font 6 468 € de complémentaire en 2008, sept fois les 924 € de la classe
@@ -308,6 +309,7 @@ def test_l_annee_dispensee_compte_dans_les_trente_premieres(simulateur):
 
 # --- La valeur du point ----------------------------------------------------------------------
 
+@pytest.mark.exterieure("CNAVPL, séance du COR du 8 avril 2009, document n° 11, page 16")
 def test_le_rendement_est_celui_que_la_cnavpl_donne_de_2000_a_2009(simulateur):
     """« En passant de 16,10 % en 2000 à 9,98 % en 2009, la caisse a opéré une baisse de 38 % »
     (CNAVPL, document n° 11 de la séance du COR du 8 avril 2009, page 16) ; 12,78 % en 2004,

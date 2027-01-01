@@ -89,6 +89,8 @@ def _bornes_du_rci(annee: int, pss: float, date: bool = True) -> list[tuple]:
                   for periode in catalogue_du_portage().obtenir("rci").de_l_annee(annee))
 
 
+@pytest.mark.exterieure(
+    "Cnav, barème « Plafond de cotisations - Régime complémentaire des indépendants »")
 def test_le_plafond_du_rci_est_celui_que_la_caisse_publie(simulateur):
     """Chaque année de 2013 à 2024, la première tranche s'arrête au plafond
     publié et la seconde part de lui, jusqu'à quatre plafonds de la sécurité
@@ -951,6 +953,7 @@ def test_les_deux_moteurs_servent_les_memes_droits_aux_dispenses(deux_moteurs):
 FRANCS_PAR_EURO = 6.55957
 
 
+@pytest.mark.exterieure("Cnav, barème de l'assiette minimale des indépendants")
 def test_l_assiette_minimale_des_artisans_et_commercants_court_depuis_1973(deux_moteurs):
     """« Toutefois, le montant de la cotisation annuelle ne peut être inférieur
     à celui de la cotisation qui serait due au titre d'un revenu égal à 200 fois
@@ -1024,6 +1027,9 @@ def test_le_minimum_s_oppose_a_l_annee_cotisee_au_revenu_nul(simulateur):
 # --- Le revenu cotisé -----------------------------------------------------------
 
 
+@pytest.mark.exterieure(
+    "Assurance retraite, « Détermination des trimestres cotisés au régime des indépendants "
+    "», juin 2023")
 def test_les_trimestres_cotises_de_l_exemple_de_la_caisse(simulateur):
     """L'exemple de la caisse, « Détermination des trimestres cotisés au régime
     des indépendants par année civile » (version du 2 juin 2023) : 1 000 € de

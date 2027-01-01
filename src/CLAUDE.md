@@ -123,6 +123,11 @@ de la proposition, qui s'écrit en couche (`data/CLAUDE.md`).
   pour qui change la grille ou ses poids : il les joue, avec ses contrôles
   contre la DREES, une minute, `test_controle_drees_panorama.py`,
   `test_controle_ancetre.py` et `test_controle_eacr.py`.
+- **Une règle nouvelle du scénario 1** apporte un chiffre qui ne vient pas de
+  nous, ou dit qu'elle n'en a pas (choix du propriétaire, 1er janvier 2027,
+  action 194) : un exemple officiel que sa version cite, ou un test étiqueté
+  `exterieure` (`.claude/rules/tests.md`) ; sinon, `exemples: aucun trouvé`
+  et, dans `exemples_cherches`, où il a été cherché, et quand.
 - **Une fonction écrite des deux côtés** (`scripts/jumeaux_gardees.yaml`) :
   la liste nomme, pour chacune, le fichier Python qui la lit et le test qui
   confronte ses deux exemplaires (`tests/test_jumeaux_au_bit.py`) ; une

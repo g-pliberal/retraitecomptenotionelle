@@ -124,6 +124,7 @@ def test_le_temps_partiel_compte_a_sa_quotite(simulateur):
         assert _trimestres(pension) == 47
 
 
+@pytest.mark.exterieure("CNIEG, page « Durée d'assurance », Monsieur B")
 def test_l_exemple_de_la_caisse(simulateur):
     """CNIEG, « Durée d'assurance », Monsieur B, né le 4 janvier 1956, parti le 1er février 2016 :
     un an de service militaire, « services civils (SC) : 31 ans, 2 mois et 15 jours dont 1 an et

@@ -71,6 +71,7 @@ def test_le_salaire_median_est_celui_de_l_arrete():
     assert sum(median.values()) == 524_647
 
 
+@pytest.mark.exterieure("Cnav, circulaire n° 2025/11, point 2.4")
 def test_le_montant_forfaitaire_est_celui_des_exemples_de_la_caisse():
     """Circulaire Cnav 2025/11, § 2.4 : des jumeaux nés en 1990, 12 554 € ×
     298/365 = 10 249,567, soit 10 250 € ; une première naissance en 2002,
@@ -125,6 +126,7 @@ def test_le_forfait_ne_vaut_que_pour_un_conge_debute_avant_2012():
         == [[1951, 129]]
 
 
+@pytest.mark.exterieure("Cnav, circulaire n° 2025/11, points 2.4.1.4 et 2.4.2")
 def test_l_ecretement_est_celui_des_exemples_de_la_caisse():
     """Circulaire Cnav 2025/11, § 2.4.1.4 et 2.4.2. Avant 2005, le total peut
     passer le plafond : en 2002, 25 000 + 6 331 = 31 331 €, pour un plafond de

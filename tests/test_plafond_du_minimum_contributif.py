@@ -210,6 +210,7 @@ def test_la_surcote_parentale_y_compte(simulateur):
     assert mere.total == pytest.approx(sans_enfant.total, abs=0.01)
 
 
+@pytest.mark.photo
 def test_sous_le_plafond_le_minimum_est_entier(simulateur):
     """Trente ans dans le privé, douze à la territoriale : le minimum garanti n'y fait que
     4 063 €, et le minimum contributif s'ajoute en entier."""

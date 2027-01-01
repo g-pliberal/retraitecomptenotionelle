@@ -217,6 +217,7 @@ def test_les_seuils_de_la_csg_par_parts(pensions, revenu, parts, tranche):
     assert pensions.tranche(float(revenu), float(parts)).libelle == tranche
 
 
+@pytest.mark.exterieure("Agirc-Arrco, calculette fiscale de 2026")
 @pytest.mark.parametrize("revenu, parts, tranche", [
     (14790, 1.25, "exonéré"), (14791, 1.25, "taux réduit"),
     (30004, 1.25, "taux médian"), (30005, 1.25, "taux plein"),

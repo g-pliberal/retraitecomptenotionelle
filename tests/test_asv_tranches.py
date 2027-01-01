@@ -161,6 +161,7 @@ CONSULTATION = dict(zip(range(1974, 1994), (
     22, 27, 30, 32, 34, 38, 40, 46, 55, 60, 65, 70, 75, 80, 85, 85, 85, 90, 90, 100)))
 
 
+@pytest.mark.exterieure("CARMF, rapport du directeur de 2012, pages 68 et 76")
 @pytest.mark.parametrize("naissance,mois,francs", [
     *((depart - 65, 1, francs) for depart, francs in CONSULTATION.items()),
     (1929, 1, 100.0),      # partie en 1994

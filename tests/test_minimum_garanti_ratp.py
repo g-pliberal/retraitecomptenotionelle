@@ -72,6 +72,7 @@ def _servi(pension) -> bool:
     return "porté au minimum garanti" in pension.detail
 
 
+@pytest.mark.exterieure("Cour des comptes, juillet 2019, tableau n° 5")
 @pytest.mark.parametrize("entree, trimestres, part", [
     ((1992, 10), 100, 1.0), ((1997, 10), 80, 0.80), ((2002, 10), 60, 0.60), ((1982, 10), 140, 1.0)])
 def test_le_montant_que_la_cour_des_comptes_releve(simulateur, entree, trimestres, part):
@@ -82,6 +83,7 @@ def test_le_montant_que_la_cour_des_comptes_releve(simulateur, entree, trimestre
     assert pension.montant == pytest.approx(12 * part * EN_OCTOBRE_2017, abs=0.15)
 
 
+@pytest.mark.exterieure("Bulletin officiel, minimum garanti publié de 2006 à 2012")
 @pytest.mark.parametrize("annee", [2007, 2008, 2010, 2012])
 def test_les_montants_du_bulletin_officiel(simulateur, annee):
     """Vingt-cinq ans et davantage, à soixante ans, un 1er janvier ; en 2007 et en janvier 2008, sous

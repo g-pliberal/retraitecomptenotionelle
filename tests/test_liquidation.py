@@ -219,6 +219,7 @@ def test_avant_2007_le_minimum_vieillesse_tient_en_deux_etages(simulateur):
         assert _erreurs(_etape("foyer_et_net").valider(foyer_.donnees(), "foyer")) == []
 
 
+@pytest.mark.exterieure("Cnav, barème de l'Aspa d'une personne seule")
 def test_l_aspa_d_une_personne_seule_suit_le_bareme_de_la_cnav_les_annees_que_la_table_taisait(
         simulateur):
     """Action 178, étape 5. La table d'une personne seule sautait 2008, 2013 et
@@ -657,6 +658,7 @@ def _ecarts(obtenu, attendu, chemin: str, ecarts: list[str]) -> None:
         ecarts.append(f"{chemin} : python={attendu} js={obtenu}")
 
 
+@pytest.mark.photo
 def test_la_liquidation_et_le_journal_sont_ceux_du_temoin():
     """Pour une requête sur cinq des témoins, chaque étape de la liquidation
     écrit la donnée que le témoin des sorties fige, le journal a les mêmes

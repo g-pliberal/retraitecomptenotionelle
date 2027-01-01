@@ -50,3 +50,20 @@ de `tests/`, en plus de `CLAUDE.md`, qui dit le test d'abord.
   `pousser.sh` refuse d'envoyer un commit qui change le code sans toucher aux
   tests, sauf s'il le déclare par une ligne `Sans-test: <raison>` de son
   message — un remaniement, un commentaire.
+- **Un test dit ce qu'il prouve, par son étiquette** (choix du propriétaire,
+  1er janvier 2027, action 194 ; `scripts/etiquettes.py`, qui les compte pour
+  le tableau de bord). Un test vert dit que le calcul rend ce que nous
+  attendions, non que nous attendions juste.
+  - `@pytest.mark.exterieure("<qui, où, quand>")` : la valeur attendue est
+    celle qu'une caisse ou une administration publie pour le même cas ;
+    `pension="<régime>"` en plus quand c'est la pension entière d'un régime, en
+    euros. Un exemple transposé, un article de loi n'en sont pas.
+  - `autre_modele("<lequel>")` : un accord rassure, un désaccord dit où
+    relire. Un désaccord reste une question ouverte tant que quelqu'un d'autre
+    que son auteur n'a pas relu le texte.
+  - `photo` : la valeur attendue est sortie du modèle, même recopiée à la main.
+  - Sans marque, c'est notre lecture du texte, ou la mécanique : rien à écrire,
+    et rien n'est prouvé.
+
+  Avant un test de plus sur une règle déjà écrite, une pension entière que la
+  caisse publie ; aucun test neuf sur un cas rare d'un régime fermé.

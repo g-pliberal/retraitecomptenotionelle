@@ -1734,6 +1734,8 @@ def test_les_regimes_speciaux_majorent_par_enfant_au_dela_de_trois(simulateur):
     assert taux("mineur", 5, annee_naissance=1950)["mines"] == pytest.approx(0.10)
 
 
+@pytest.mark.exterieure(
+    "Agirc-Arrco, dépliant « Décrypter la majoration pour enfants », mars 2025")
 def test_la_majoration_agirc_arrco_suit_la_periode_d_acquisition(simulateur):
     """Chaque point à son taux, celui de son année d'acquisition.
 
@@ -2020,6 +2022,7 @@ def test_les_complementaires_sont_calculees_en_points(simulateur, salarie_moyen)
     assert pensions["arrco"].montant > 0
 
 
+@pytest.mark.exterieure("Agirc-Arrco, calculateur public et relevés de carrière")
 def test_les_points_d_un_regime_fusionne_sont_convertis(simulateur):
     """Un régime fermé ne sert plus ses points : son successeur les sert.
 
@@ -2255,6 +2258,7 @@ def test_les_neutralisations_ne_commandent_rien(simulateur):
     )
 
 
+@pytest.mark.exterieure("Agirc-Arrco, rendement de 2025")
 def test_rendement_instantane_reproduit_le_repere_publie(simulateur):
     """Agirc-Arrco 2025 : le régime publie un rendement de 5,61 %.
 
@@ -2620,6 +2624,7 @@ def test_valeur_du_point_des_liberaux_est_sourcee(simulateur):
     assert simulateur.scenario_actuel.valeurs_point.achat("cnavpl", 2025) is None
 
 
+@pytest.mark.exterieure("Insee, valeur de service du point Agirc et Arrco depuis 2001")
 def test_valeur_du_point_agirc_arrco_est_recoupee_par_l_insee(simulateur):
     """Deux transcriptions publiques indépendantes, et elles concordent.
 
@@ -2759,6 +2764,7 @@ def test_les_salaires_anciens_sont_revalorises_sur_les_salaires(simulateur):
     )
 
 
+@pytest.mark.exterieure("Cnav, circulaires de revalorisation des salaires portés au compte")
 def test_les_coefficients_de_revalorisation_reproduisent_les_circulaires(simulateur):
     """Le contrôle qui compte : ce que la CAISSE a publié, colonne par colonne.
 
@@ -2815,6 +2821,7 @@ def test_les_coefficients_de_revalorisation_reproduisent_les_circulaires(simulat
             == pytest.approx(lu), perception
 
 
+@pytest.mark.exterieure("Cnav, circulaires de revalorisation des salaires portés au compte")
 def test_la_reconstruction_entre_colonnes_reste_dans_sa_derive(simulateur):
     """Ce que coûte une année de liquidation SANS colonne publiée.
 
@@ -3136,6 +3143,7 @@ def test_l_age_d_annulation_de_la_decote_suit_la_generation(simulateur):
 # -- abattement propre aux complémentaires -----------------------------------
 
 
+@pytest.mark.exterieure("Agirc-Arrco, exemple du coefficient d'anticipation, né en 1959")
 def test_les_coefficients_d_anticipation_sont_ceux_de_l_agirc_arrco():
     """Le barème du régime, et non la décote du régime de base.
 
@@ -5115,6 +5123,7 @@ def test_le_ballet_de_l_opera_a_l_age_d_annulation_que_le_v_ecrit(simulateur):
         assert coefficient == pytest.approx(taux), (annee, mois)
         assert age == pytest.approx(annulation), (annee, mois)
 
+@pytest.mark.exterieure("CRPCEN, page « La décote »")
 def test_la_crpcen_rend_la_table_de_decote_qu_elle_publie(simulateur):
     """La page « La décote » de la CRPCEN, génération par génération.
 
@@ -5190,6 +5199,7 @@ def test_la_crpcen_liquide_les_dix_meilleures_annees_ecretees(simulateur):
     assert 1.1 < hausse / un < 1.3
 
 
+@pytest.mark.exterieure("CNIEG, circulaire n° 2024/15, exemple 1")
 def test_l_agent_des_ieg_qui_ouvre_son_droit_avant_2025_garde_les_regles_d_avant(simulateur):
     """Deux règles que la CNIEG applique, et que le moteur ne suivait pas.
 
@@ -5435,6 +5445,7 @@ def test_apres_l_age_du_taux_plein_la_duree_est_majoree(simulateur):
     assert "× 150/150, 133 trimestres majorés" in detail(1940, 68, 35, "commercant")
 
 
+@pytest.mark.exterieure("Cnav, circulaire n° 2004/20, point 45")
 def test_depuis_2004_la_duree_majoree_regarde_tous_les_regimes(simulateur):
     """Depuis 2004, la majoration n'est due que « tant qu'ils n'ont pas
     accompli dans le régime général et, le cas échéant, dans un ou plusieurs
@@ -5729,6 +5740,8 @@ def test_l_age_agirc_arrco_de_2011_a_2018_est_celui_de_la_caisse(simulateur):
     assert arrco(1954, 62 + 1 / 12).detail.endswith(
         "coefficient d'anticipation 0.8050")
 
+@pytest.mark.exterieure(
+    "MSA, « Réforme de la retraite des exploitants : 25 meilleures années », section 3")
 def test_la_reforme_agricole_rend_l_exemple_de_la_msa(simulateur):
     """L'exemple de la MSA (« Réforme de la retraite des exploitants : 25
     meilleures années », section 3). Un salarié agricole de 1984 à 1993,
@@ -5791,6 +5804,7 @@ def test_la_reforme_agricole_rend_l_exemple_de_la_msa(simulateur):
         if p.regime == "msa_salaries").detail
 
 
+@pytest.mark.exterieure("Cnav, circulaire n° 2004/29, deux exemples")
 def test_les_regimes_alignes_hors_liquidation_unique_se_partagent_les_annees(simulateur):
     """R. 173-4-3, depuis les pensions de 2004 : le polypensionné du régime
     général, des salariés agricoles et des artisans et commerçants que la
@@ -7861,6 +7875,7 @@ def test_la_garantie_minimale_vaut_pour_une_annee_de_chomage(simulateur):
                              PartCotisation.TOTALE)[0] == 0
 
 
+@pytest.mark.exterieure("Agirc, circulaires de la garantie minimale de points")
 @pytest.mark.parametrize("annee, mensuelle, salariale, source", [
     (1999, 308.63 / 6.55957, None,
      "ASH n° 2164 du 28 avril 2000 : le niveau de 1999, gardé au premier trimestre 2000"),
@@ -7899,6 +7914,7 @@ def test_le_prix_de_la_garantie_suit_les_montants_publies(simulateur, annee, men
     assert 120 * reference * appel / 12 == pytest.approx(mensuelle, abs=0.015), source
 
 
+@pytest.mark.exterieure("Agirc, circulaires de la garantie minimale de points")
 @pytest.mark.parametrize("annee, mensuelle, salariale, source", [
     (2002, 622.50 / 12, 19.45,
      "ASH n° 2243 du 28 décembre 2001 : 622,50 € par an, 51,88 € par mois ; UCANSS"),
@@ -10019,6 +10035,7 @@ def test_la_super_active_suit_les_memes_marches_cinq_ans_plus_tard(simulateur):
     assert _actif(simulateur, 1976, "fonctionnaire_etat_super_actif", 55.0)[0] == 172
 
 
+@pytest.mark.exterieure("Cour des comptes, tableau n° 20 sur les départs anticipés")
 def test_avant_la_reforme_l_emploi_classe_garde_l_ancienne_table(simulateur):
     """« Celle applicable avant l'entrée en vigueur du présent XXIV ».
 

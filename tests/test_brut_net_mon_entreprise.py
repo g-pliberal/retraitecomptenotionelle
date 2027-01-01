@@ -98,6 +98,7 @@ def test_le_temoin_porte_la_situation_attendue(cas):
     assert all(c["sante"] == 20.0 for c in cas)
 
 
+@pytest.mark.exterieure("Urssaf, simulateur mon-entreprise.urssaf.fr, 2026")
 def test_le_net_de_la_fiche_est_celui_de_l_urssaf(cas):
     """Au centime, Agirc-Arrco comprise : la complémentaire santé, la CSG sur sa part patronale et, pour un cadre, la
     CSG sur la prévoyance de 1,50 % de la tranche 1 sont dans la fiche."""
@@ -159,6 +160,7 @@ def test_le_lecteur_peut_dire_sa_propre_mutuelle():
     assert defaut["net"] - sienne["net"] == pytest.approx(15 + 15 * 0.097, abs=1e-6)
 
 
+@pytest.mark.exterieure("Urssaf, simulateur mon-entreprise.urssaf.fr, 2026")
 def test_un_net_de_fiche_de_paie_remonte_a_son_brut(cas):
     """Le net à payer de l'Urssaf remonte au brut d'où il vient, au centime :
     1 957,05 € à 2 500 €."""

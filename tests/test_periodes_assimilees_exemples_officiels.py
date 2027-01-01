@@ -151,6 +151,7 @@ def _assimilees(donnees: dict) -> dict[int, int]:
     return {a["annee"]: a["trimestres"] for a in donnees["assimilees"]}
 
 
+@pytest.mark.exterieure("Cnav, circulaire n° 2016-41, annexe, exemples 1 à 4")
 def test_les_trimestres_garantis_du_contrat_sont_ceux_de_la_circulaire_2016_41():
     """D. 373-3, annexe de la circulaire 2016-41 : les exemples 1 à 3 donnent
     la durée du contrat, année par année ; le quatrième, du 1er octobre 2014
@@ -166,6 +167,7 @@ def test_les_trimestres_garantis_du_contrat_sont_ceux_de_la_circulaire_2016_41()
         2014: 1, 2015: 4, 2016: 3}
 
 
+@pytest.mark.exterieure("Cnav, circulaires n° 2016-41 et n° 2024-18")
 @pytest.mark.parametrize("nom", list(EXEMPLES))
 def test_l_exemple_publie_est_reproduit(simulateur, nom):
     """Les trimestres assimilés de chaque année, et ce que l'année valide en
@@ -179,6 +181,7 @@ def test_l_exemple_publie_est_reproduit(simulateur, nom):
                                      lambda a, annee=annee: a == annee) == attendu, annee
 
 
+@pytest.mark.exterieure("Cnav, circulaire n° 2016-41, exemple 4")
 def test_le_complement_de_l_apprenti_n_est_pas_cotise(simulateur):
     """Exemple 4 de la 2016-41 : « 0 cotisé et 1 complémentaire », « 3 cotisés
     et 1 complémentaire », « 3 cotisés et 0 complémentaire »."""
@@ -189,6 +192,7 @@ def test_le_complement_de_l_apprenti_n_est_pas_cotise(simulateur):
     assert cotises == {2014: 0, 2015: 3, 2016: 3}
 
 
+@pytest.mark.exterieure("Cnav, circulaires n° 2016-41 et n° 2024-18")
 def test_le_portage_rejoue_les_memes_exemples(simulateur):
     """Le portage écrit, pour chaque exemple, les durées du Python, et donc
     les trimestres de la circulaire."""

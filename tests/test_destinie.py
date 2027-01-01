@@ -74,6 +74,8 @@ import pytest
 from outils_pont import servi_et_fige
 from retraite_notionnelle import pont
 
+pytestmark = pytest.mark.autre_modele("Destinie 2 (Insee)")
+
 RACINE = Path(__file__).resolve().parents[1]
 TEMOIN = RACINE / "tests" / "temoins" / "destinie_2.json"
 SCRIPT = RACINE / "scripts" / "fetch" / "destinie_2.py"
@@ -453,6 +455,7 @@ def test_le_scenario_1_concorde_avec_destinie_ou_son_ecart_est_explique(ecarts):
     assert not ecarts_hors, "\n".join(ecarts_hors)
 
 
+@pytest.mark.photo
 def test_le_temoin_des_servis_fige_chaque_cas(temoin):
     """Ce que le portage sert à chaque cas du témoin de Destinie, réversion et
     majoration de chaque régime comprises, se confronte au témoin des servis,

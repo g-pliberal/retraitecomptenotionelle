@@ -103,6 +103,8 @@ from facade import Simulateur
 
 from outils_pont import Saisies
 
+pytestmark = pytest.mark.autre_modele("TRAJECTOiRE 3.3.2 (DREES)")
+
 RACINE = Path(__file__).resolve().parents[1]
 TEMOIN = RACINE / "tests" / "temoins" / "trajectoire.json"
 SCRIPT = RACINE / "scripts" / "fetch" / "trajectoire.py"

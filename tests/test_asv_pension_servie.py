@@ -274,6 +274,7 @@ def test_la_pension_du_medecin_liquidee_depuis_2011_suit_le_decret(
     assert servie.aujourd_hui == pytest.approx(servie.au_depart * rapport, abs=0.02)
 
 
+@pytest.mark.exterieure("CARCDSF, mémento 2025 des sages-femmes et valeur du point de 2026")
 @pytest.mark.parametrize("annee,avant_2006", [
     (2011, 6.10),
     (2012, 6.10 * 1.021),  # le 1er avril 2012, le coefficient de L. 161-23-1

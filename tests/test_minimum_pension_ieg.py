@@ -84,6 +84,7 @@ def _servie(simulateur, carriere, resultat, annee: int, regime: str = "ieg") -> 
 # -- les montants que la caisse publie ------------------------------------------
 
 
+@pytest.mark.exterieure("CNIEG, page « Minimum de retraite »")
 @pytest.mark.parametrize("naissance, publies", [
     # « 1 001,73 euros » : la valeur du 1er janvier 2025, dans l'exemple de la page.
     (1963, {17: 1001.73}),
@@ -105,6 +106,7 @@ def test_le_minimum_est_celui_que_la_caisse_publie(simulateur, naissance, publie
             f", porté au minimum de pension par + {minimum.montant:,.2f} €")
 
 
+@pytest.mark.exterieure("CNIEG, page « Minimum de retraite »")
 def test_l_exemple_de_la_caisse(simulateur):
     """L'assuré de la page « Minimum de retraite » : dix-sept ans de services, seul, une retraite de 500
     euros depuis le 1er février 2015, sans autre ressource. Elle est portée à « 1 001,73 euros » en 2025, et
@@ -434,6 +436,7 @@ def _survivant(simulateur, pensions: dict[str, float], deces: str = "2026-03-10"
     return {ligne.regime: ligne for ligne in rendue.regimes}
 
 
+@pytest.mark.exterieure("CNIEG, page « Minimum de retraite »")
 def test_l_exemple_de_reversion_de_la_caisse(simulateur):
     """« Un assuré, comptant 17 ans de durée de services », avait 1 000 euros de pension : la réversion est
     de 540 euros avec la « prestation complémentaire de réversion » de 4 %, et le minimum la porte à

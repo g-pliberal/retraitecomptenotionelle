@@ -336,6 +336,7 @@ def _reference_mensuelle(simulateur, depart, francs_par_mois, age=62):
     return float(trouve.group(1).replace(",", "")) / 12 / PARITE
 
 
+@pytest.mark.exterieure("Caisse de prévoyance sociale de Polynésie, pension au plafond")
 @pytest.mark.parametrize("depart, pension", [
     # Conseil d'orientation et de suivi des retraites (COSR), rapports de 2020
     # et de 2021, « Montant plafond retraite TA (35 ans) », source CPS : 70 % de

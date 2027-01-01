@@ -44,6 +44,8 @@ from test_oracle_familles import (
     _notre_calcul,
 )
 
+pytestmark = pytest.mark.autre_modele("OpenFisca-France-Pension")
+
 TEMOIN = Path(__file__).resolve().parent / "temoins" / "openfisca_categorie_active.json"
 
 AGE_ANTICIPE = "age_anticipe"

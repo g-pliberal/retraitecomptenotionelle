@@ -159,6 +159,7 @@ def test_cinquante_et_un_ans_pour_le_survivant_d_un_deces_d_avant_2009(
     assert (ligne[4], ligne[5]) == attendu
 
 
+@pytest.mark.exterieure("service-public.gouv.fr, fiche F13104, 1er janvier 2026")
 def test_le_plafond_de_2026_est_celui_que_publie_service_public(simulateur):
     """« 25 001,60 € si vous vivez seul » : service-public.gouv.fr, fiche
     F13104, Pension de réversion de l'Assurance retraite, vérifiée le 1er
@@ -757,6 +758,7 @@ BAREME_DU_PLAFOND = [
 ]
 
 
+@pytest.mark.exterieure("Cnav, barème du plafond de ressources du ménage, 2005 à 2026")
 @pytest.mark.parametrize("annee, seul, couple", BAREME_DU_PLAFOND)
 def test_le_plafond_du_menage_est_celui_du_bareme_de_la_cnav(simulateur, annee, seul,
                                                              couple):
@@ -1007,6 +1009,7 @@ def test_la_crpcen_reverse_la_moitie_sous_la_condition_de_mariage(
     assert ligne[2:4] == ((10000.0, "servie") if servie else (0.0, "mariage"))
 
 
+@pytest.mark.exterieure("info-retraite.fr, simulateur de réversion, 21 novembre 2026")
 def test_le_fspoeie_reverse_la_moitie_comme_le_simulateur_d_info_retraite(simulateur):
     """Décret n° 2004-1056, article 25, I : « Les conjoints ont droit à une
     pension égale à 50 % de la pension obtenue par l'intéressé », sans âge ni
@@ -1499,6 +1502,7 @@ def test_la_periodicite_ne_date_ni_un_deces_d_avant_2019_ni_celui_d_un_actif(sim
     assert ligne.date_effet == "2024-06-01"
 
 
+@pytest.mark.exterieure("info-retraite.fr, simulateur de réversion, 21 novembre 2026")
 def test_la_complementaire_des_cultes_reverse_comme_l_agirc_arrco(simulateur):
     """L. 921-1 affilie les ministres des cultes rémunérés à une institution
     de l'Agirc-Arrco, dont l'accord règle la réversion : 60 % des points. Le
@@ -3533,6 +3537,7 @@ def test_avant_le_15_novembre_1990_la_limite_revue_lit_la_reversion_servie(
     assert ligne.reduction_du_cumul == pytest.approx(reduction)
 
 
+@pytest.mark.exterieure("Cnav, circulaire n° 105/90, paragraphe 13")
 def test_l_exemple_de_la_circulaire_105_90(simulateur):
     """Circulaire Cnav n° 105/90, § 13 : la réversion court depuis le 1er
     janvier 1989, la retraite personnelle, 50 000 F, depuis le 1er août 1990 ;
@@ -5480,6 +5485,7 @@ def test_le_conjoint_marie_avant_1998_compte_le_mariage_dissous_avant_juillet_19
         assert lignes["regime_general"]["part"] == pytest.approx(sien / (sien + 276))
 
 
+@pytest.mark.exterieure("Agirc-Arrco, guide salariés n° 8, février 2020")
 def test_l_exemple_du_conjoint_et_de_l_ex_conjoint_du_guide_salaries(saisies):
     """Guide salariés n° 8 de l'Agirc-Arrco, « La réversion », février 2020, « Calcul de la réversion
     pour un conjoint et un ex-conjoint » : morte le 26 janvier 2020, mariée du 4 juillet 1976 au 10

@@ -286,6 +286,7 @@ def test_sans_salaire_au_regime_general_les_siens(s):
 
 # -- la durée (circulaire, point 3) ---------------------------------------------------------------
 
+@pytest.mark.exterieure("Cnav, circulaire n° 2007/3, point 3, exemples 1 à 3")
 @pytest.mark.parametrize("prive, special, retenus", [
     ((1981, 2005), (1976, 1980), 20),  # exemple 1 : 100 et 20 trimestres, 20/156
     ((1970, 2005), (1961, 1969), 12),  # exemple 2 : 144 et 36, « 156 - 144 = 12 trimestres »

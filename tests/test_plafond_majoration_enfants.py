@@ -153,6 +153,7 @@ def test_le_cas_du_conseil_d_etat():
         pension, majoration, traitement, surcote, hors_du_plafond=True) == pytest.approx(10.4)
 
 
+@pytest.mark.autre_modele("Destinie 2 (Insee)")
 @pytest.mark.parametrize(("naissance", "depart", "enfants"),
                          [(1955, 62.0, 8), (1955, 62.0, 3), (1950, 67.0, 3)])
 def test_avant_2021_le_modele_rejoue_destinie_2(simulateur, naissance, depart, enfants):

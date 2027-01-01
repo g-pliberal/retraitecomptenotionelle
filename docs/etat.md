@@ -34,6 +34,39 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 - Découpées en versions : **361 sur 421**, soit 1796 versions, dont 257 supposées ; le partage des versions se contrôle sur chacune.
 - Réformes du calendrier : 141, dont 18 déclarées non appliquées.
 
+**Ce que l'extérieur prouve** (`scripts/etiquettes.py`, action 194). Un test vert dit que le calcul rend ce que nous attendions, non que nous attendions juste. Ne compte ici que ce que quelqu'un d'autre a publié pour le même cas : une caisse, une administration, une statistique.
+
+**58 pensions entières** comparées à celles que quelqu'un d'autre publie, 55 retrouvées ; 40 en euros, dans des régimes qui servent 49 % des pensions que la DREES recense, et 18 en part du salaire de base : celles-là éprouvent le taux et la durée, non le salaire de référence.
+
+| Régime | Pensions servies | Comparées en euros | En part du salaire | Retrouvées |
+|---|---|---|---|---|
+| Régime général de la Sécurité sociale (Cnav) | 14 744 736 | 2 | 15 | 16 |
+| Retraite complémentaire Agirc-Arrco | 12 795 748 | **aucune** |  |  |
+| Retraite complémentaire des agents non titulaires de l'État et des collectivités publiques (Ircantec) | 2 108 941 | **aucune** |  |  |
+| Pensions civiles et militaires de retraite (Service des retraites de l'État) | 2 018 190 | 1 | 3 | 4 |
+| Régime des salariés agricoles (MSA) | 1 678 770 | **aucune** |  |  |
+| Régime des fonctionnaires territoriaux et hospitaliers (CNRACL) | 1 393 246 | 2 |  | 2 |
+| Régime complémentaire des indépendants | 1 202 469 | **aucune** |  |  |
+| Régime des non-salariés agricoles (MSA) | 1 023 064 | **aucune** |  |  |
+| Retraite complémentaire obligatoire des non-salariés agricoles | 616 621 | **aucune** |  |  |
+| Retraite additionnelle de la fonction publique | 603 362 | 17 |  | 15 |
+| Régime de base des professions libérales (CNAVPL) | 460 991 | **aucune** |  |  |
+| complémentaires des libéraux | 424 386 | 5 |  | 5 |
+| Régime spécial de retraite du personnel de la SNCF (CPRPF) | 186 110 | **aucune** |  |  |
+| Régime des industries électriques et gazières (CNIEG) | 136 781 | 1 |  | 1 |
+| Régime spécial des mines (CANSSM) | 86 133 | 1 |  | 1 |
+| Régime des clercs et employés de notaires (CRPCEN) | 70 377 | **aucune** |  |  |
+| Régime des marins (ENIM) | 62 598 | **aucune** |  |  |
+| Régime de retraite des ouvriers de l'État (FSPOEIE) | 62 155 | **aucune** |  |  |
+| Régime spécial de retraite du personnel de la RATP (CRP RATP) | 39 206 | 1 |  | 1 |
+| Régime des cultes (CAVIMAC) | 28 968 | **aucune** |  |  |
+| Régime de base des avocats (CNBF) | 16 590 | 1 |  | 1 |
+| Complémentaire des avocats (CNBF) | 15 731 | **aucune** |  |  |
+| Régime spécial de retraite de la Banque de France | 14 769 | **aucune** |  |  |
+| hors de l'enquête de la DREES |  | 9 |  | 9 |
+
+**140 tests** sur 8 865 comparent au moins un morceau d'une pension à un tel chiffre ; 151 l'opposent à un autre modèle, qui peut se tromper avec nous, et 24 à une photo de ses propres résultats. Les autres tiennent notre lecture des textes, les données, la page Coût ou le programme : ils empêchent de casser une pension, ils ne la prouvent pas.
+
 **La carte de justesse** (`src/retraite_notionnelle/noyau/justesse.py`, action 194). L'état de la carte des règles, ci-dessus, est un mot que la fiche déclare ; celui-ci se calcule depuis les preuves, et personne ne l'écrit. Une partie est une règle sur une période : une version de fiche, ou la fiche entière tant qu'elle n'est pas découpée. Elle est prouvée quand son texte est lu avec sa trace et qu'une grille indépendante — des valeurs attendues posées depuis le seul texte, sans lire le code, sur chaque seuil de la règle — est verte ; un exemple officiel, un autre moteur ou le simulateur d'une caisse en sont des témoins, qui ne prouvent pas seuls.
 
 **22 parties prouvées sur 1856**, dont 10 avec témoin et 12 au texte seul. 19 fausses (section 2), 1255 approchées, 440 non vérifiées, 120 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.

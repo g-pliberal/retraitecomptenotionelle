@@ -90,6 +90,8 @@ from retraite_notionnelle.config import Parametres
 from retraite_notionnelle.donnees.regimes import CatalogueRegimes
 from retraite_notionnelle.donnees.chargement import Fiabilite, SerieAnnuelle
 
+pytestmark = pytest.mark.autre_modele("OpenFisca-France-Pension")
+
 TEMOINS = Path(__file__).resolve().parent / "temoins"
 TEMOIN = TEMOINS / "openfisca_regime_general.json"
 TEMOIN_FONCTION_PUBLIQUE = TEMOINS / "openfisca_fonction_publique.json"
@@ -1668,6 +1670,7 @@ def nos_pensions_alignees(oracle) -> dict:
     return _nos_pensions_alignees(_profils(oracle))
 
 
+@pytest.mark.lecture
 def test_la_msa_des_salaries_agricoles_reproduit_le_regime_general(
         oracle, nos_calculs, nos_pensions_alignees):
     """Le régime des salariés agricoles, opposé à l'oracle du régime général.
@@ -1700,6 +1703,7 @@ def test_la_msa_des_salaries_agricoles_reproduit_le_regime_general(
         assert nous["montant"] <= entree["openfisca"]["pension_brute"], code
 
 
+@pytest.mark.lecture
 def test_les_regimes_alignes_des_independants_liquident_avec_leur_successeur(
         oracle, nos_calculs, nos_pensions_alignees):
     """L'artisan et le commerçant rendent la pension du régime général.
@@ -1794,6 +1798,7 @@ def test_avant_1973_des_points_hors_de_la_pension_alignee(
     assert entres_avant == 5
 
 
+@pytest.mark.lecture
 def test_la_cesure_a_la_succession_reste_mesurable(oracle, nos_pensions_alignees):
     """Ce que la correction a déplacé, gardé comme variante pour le mesurer.
 
@@ -2824,6 +2829,7 @@ SERVICES_LIQUIDES_DES_EXEMPLES = {
 }
 
 
+@pytest.mark.exterieure("CNIEG, circulaire n° 2024/15 ; CRPCEN, brochure")
 @pytest.mark.parametrize("ident", SERVICES_LIQUIDES_DES_EXEMPLES)
 def test_les_exemples_des_regimes_speciaux_liquident_les_trimestres_publies(ident):
     """Monsieur A totalise 159 trimestres (circulaire CNIEG 2024/15), Jean 156
@@ -2838,6 +2844,7 @@ def test_les_exemples_des_regimes_speciaux_liquident_les_trimestres_publies(iden
     assert (int(lu.group(1)), int(lu.group(2))) == SERVICES_LIQUIDES_DES_EXEMPLES[ident]
 
 
+@pytest.mark.exterieure("tests/temoins/exemples_officiels.yaml, chaque exemple avec sa source")
 @pytest.mark.parametrize("exemple", _charger_exemples(), ids=lambda e: e["id"])
 def test_les_exemples_publies_par_les_caisses_sont_reproduits(exemple):
     """Chaque exemple est une carrière minuscule dont la réponse est écrite
@@ -2856,6 +2863,7 @@ def test_les_exemples_publies_par_les_caisses_sont_reproduits(exemple):
     assert not problemes, problemes
 
 
+@pytest.mark.lecture
 def test_un_ecart_connu_entre_et_ne_change_pas_en_silence():
     """Le mécanisme de l'écart connu, sur un exemple réel qu'on fausse.
 
@@ -2885,6 +2893,7 @@ def test_un_ecart_connu_entre_et_ne_change_pas_en_silence():
     assert cle == "taux_liquidation" and "corrigé" in pourquoi
 
 
+@pytest.mark.lecture
 def test_le_temoin_des_exemples_officiels_est_source():
     """Chaque exemple dit qui l'a publié, où, et quand il a été vérifié.
 
@@ -2938,6 +2947,7 @@ def test_le_temoin_des_exemples_officiels_est_source():
         assert exemple["id"] in carte.exemples_de(regle), (exemple["id"], regle["id"])
 
 
+@pytest.mark.lecture
 def test_l_age_legal_se_mesure_a_la_date_d_effet_de_la_pension():
     """``age_legal_a_l_effet`` : l'âge que le droit oppose à une pension
     prenant effet au mois de la liquidation, que l'assuré l'ait atteint ou non.
@@ -2954,6 +2964,7 @@ def test_l_age_legal_se_mesure_a_la_date_d_effet_de_la_pension():
     assert _confronter(cas("2011-12", 60 + 9 / 12))
 
 
+@pytest.mark.lecture
 def test_la_duree_requise_se_mesure_a_la_date_d_effet_de_la_pension():
     """``duree_requise_a_l_effet`` : la durée que le droit en vigueur à la date
     d'effet oppose à une pension du régime général, que l'assuré puisse ou non
@@ -2971,6 +2982,7 @@ def test_la_duree_requise_se_mesure_a_la_date_d_effet_de_la_pension():
     assert _confronter(cas("1940-01-15", "2003-02", 157))
 
 
+@pytest.mark.lecture
 def test_l_escalier_de_1993_vaut_des_le_28_aout_1993():
     """R. 351-45, II, créé par le décret n° 93-1022 (rédaction du 28 août 1993,
     LEGIARTI000006749449), sans disposition qui en diffère l'application :
@@ -2985,6 +2997,7 @@ def test_l_escalier_de_1993_vaut_des_le_28_aout_1993():
     assert not _confronter(cas("1993-08", 150))
 
 
+@pytest.mark.lecture
 def test_le_taux_et_la_proratisation_se_mesurent_sur_un_releve_entier():
     """``pension_base_sur_sam`` et ``trimestres_valides`` se lisent aussi d'un
     relevé année par année (``releve_entier``), que la grille du taux et de la

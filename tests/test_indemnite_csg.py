@@ -60,6 +60,7 @@ def _ligne(fiche, code: str, employeur: bool = False) -> float:
 # -- l'indemnité, contre ses textes -------------------------------------------
 
 
+@pytest.mark.exterieure("Circulaire du 15 janvier 2018 sur l'indemnité compensatrice, VI")
 def test_le_reexamen_de_2019_rejoue_l_exemple_de_la_circulaire(table):
     """« un adjoint administratif principal […] ayant perçu une rémunération
     brute annuelle 2017 de 23 500 € et bénéficiant d'une indemnité

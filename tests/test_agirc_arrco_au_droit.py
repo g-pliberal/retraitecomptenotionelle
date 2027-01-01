@@ -321,6 +321,7 @@ def test_ce_que_le_modele_fait_autrement_la_fiche_le_declare(nom, version, champ
                for a in fiche.get("approximations") or []), (nom, version, cite)
 
 
+@pytest.mark.exterieure("Agirc-Arrco, guide salariés n° 9, mars 2017")
 def test_le_plafond_de_novembre_2016_est_celui_du_guide():
     """« Au 1er novembre 2016, le plafonnement annuel est fixé à 1 031,15 €
     pour le régime Arrco et à 1 028,12 € pour le régime Agirc » (guide n° 9
@@ -393,6 +394,7 @@ def _taux(code: str, annee: int, enfants: int, service: int = 2017) -> float:
     return bareme[min(enfants, len(bareme) - 1)]
 
 
+@pytest.mark.exterieure("Agirc-Arrco, guide salariés n° 9, mars 2017")
 def test_les_exemples_du_guide_de_2017_tombent_sur_le_bareme():
     """Le guide n° 9 de l'Agirc-Arrco (mars 2017), trois enfants, retraite au
     1er avril 2017. À l'Arrco, au point de 1,2513 euro : 786,04 points de 2012

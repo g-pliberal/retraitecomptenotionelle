@@ -256,6 +256,7 @@ def test_le_releve_prolonge_reprend_le_temps_plein_puis_la_quotite_declaree(simu
 
 # -- les services et la pension ----------------------------------------------------------
 
+@pytest.mark.exterieure("Service des retraites de l'État, exemple du temps partiel")
 def test_les_services_comptent_la_quotite_et_la_duree_d_assurance_non(simulateur):
     """L'exemple du SRE : trente-neuf ans dont dix à 80 % font 148 trimestres
     de services au lieu de 156 (L. 11, 1°), sans rien ôter à la durée

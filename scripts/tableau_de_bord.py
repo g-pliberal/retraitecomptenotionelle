@@ -58,6 +58,7 @@ from retraite_notionnelle.noyau import univers as univers_de_droit
 
 RACINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RACINE / "scripts"))
+import etiquettes  # noqa: E402
 from reprise import EN_COURS, TITRE_D_ACTION  # noqa: E402
 
 PAGE = RACINE / "docs" / "etat.md"
@@ -252,6 +253,63 @@ def loi_modifiee(sans_reponse: dict[str, list[dict]], cliquet: dict) -> str:
             f"{milliers(cliquet.get('sans_un_mot') or 0)} et "
             f"{milliers(cliquet.get('citees_sans_reponse') or 0)} au plus "
             "(`python scripts/textes.py --sans-reponse`).")
+
+
+def preuves_exterieures(pensions: dict[str, list[int]], tests: dict[str, int],
+                        noms: dict[str, tuple[str, str]], retraites: dict[str, float],
+                        caisses: dict[str, list[str]] = CAISSES) -> list[str]:
+    """Ce que l'extérieur prouve (action 194) : les pensions entières comparées
+    à un montant publié, régime par régime et pesées par les pensions servies,
+    puis les tests qui s'appuient sur un tel chiffre. Le nombre de tests verts
+    n'y est pas : il ne dit pas si le calcul est vrai."""
+    groupes = {"liberal": [0, 0, 0], "hors": [0, 0, 0]}
+    for code, vus in pensions.items():
+        if code not in caisses:
+            groupe = groupes["liberal" if noms[code][1] == "liberal" else "hors"]
+            groupe[:] = [a + b for a, b in zip(groupe, vus)]
+    lignes = [(somme_ordonnee(retraites.get(c, 0) for c in cs), noms[code][0],
+               pensions.get(code, [0, 0, 0])) for code, cs in caisses.items()]
+    lignes.append((somme_ordonnee(retraites.get(c, 0) for c in MELEES),
+                   "complémentaires des libéraux", groupes["liberal"]))
+    lignes.sort(key=lambda x: -x[0])
+    euros, parts, retrouvees = (
+        somme_ordonnee(x[2][i] for x in lignes) + groupes["hors"][i] for i in range(3))
+    atteintes = somme_ordonnee(x[0] for x in lignes if x[2][0])
+
+    def rangee(nom: str, poids: str, vus: list[int]) -> str:
+        en_euros, en_part, retrouvee = vus
+        return (f"| {nom} | {poids} | {en_euros or '**aucune**'} | {en_part or ''} "
+                f"| {retrouvee if en_euros or en_part else ''} |")
+
+    L = [
+        "**Ce que l'extérieur prouve** (`scripts/etiquettes.py`, action 194). Un test vert dit "
+        "que le calcul rend ce que nous attendions, non que nous attendions juste. Ne compte "
+        "ici que ce que quelqu'un d'autre a publié pour le même cas : une caisse, une "
+        "administration, une statistique.",
+        "",
+        f"**{euros + parts} pensions entières** comparées à celles que quelqu'un d'autre publie, "
+        f"{retrouvees} retrouvées ; {euros} en euros, dans des régimes qui servent "
+        f"{pct(atteintes, somme_ordonnee(x[0] for x in lignes))} des pensions que la DREES "
+        f"recense, et {parts} en part du salaire de base : celles-là éprouvent le taux et la "
+        "durée, non le salaire de référence.",
+        "",
+        "| Régime | Pensions servies | Comparées en euros | En part du salaire | Retrouvées |",
+        "|---|---|---|---|---|",
+    ]
+    L += [rangee(nom, milliers(poids), vus) for poids, nom, vus in lignes]
+    if any(groupes["hors"]):
+        L.append(rangee("hors de l'enquête de la DREES", "", groupes["hors"]))
+    L += [
+        "",
+        f"**{tests.get('exterieure', 0)} tests** sur {milliers(somme_ordonnee(tests.values()))} "
+        "comparent au moins un morceau d'une pension à un tel chiffre ; "
+        f"{tests.get('autre_modele', 0)} l'opposent à un autre modèle, qui peut se tromper avec "
+        f"nous, et {tests.get('photo', 0)} à une photo de ses propres résultats. Les autres "
+        "tiennent notre lecture des textes, les données, la page Coût ou le programme : ils "
+        "empêchent de casser une pension, ils ne la prouvent pas.",
+        "",
+    ]
+    return L
 
 
 def carte_de_justesse(calcules: dict, lignes: list[dict]) -> list[str]:
@@ -628,6 +686,11 @@ def page() -> str:
     w(f"- Réformes du calendrier : {len(reformes)}, dont {len(non_appliquees)} déclarées "
       "non appliquées.")
     w("")
+    marques = etiquettes.lire()
+    L.extend(preuves_exterieures(
+        etiquettes.pensions_entieres(exemples, marques),
+        collections.Counter(e.etiquette for e in marques),
+        {r["code"]: (r["nom"], r["famille"]) for r in inventaire}, eff, caisses))
     L.extend(carte_de_justesse(justes, familles_justes))
     L.extend(filets_de_la_carte())
     w(f"**La loi, rédaction par rédaction** (`data/reference/textes/`, § 6.6) : "

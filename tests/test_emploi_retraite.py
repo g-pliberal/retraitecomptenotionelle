@@ -258,6 +258,7 @@ def test_la_reduction_du_depassement_attend_avril_2017(simulateur):
     assert apres and {(s[1], s[2]) for s in apres} == {(cumul.REDUITE, cumul.REDUCTION_2015)}
 
 
+@pytest.mark.exterieure("Cnav, circulaire n° 2017/41, point 2.10")
 @pytest.mark.parametrize("metier, pensions, revenu, premier_mois", [
     ("salarie_prive_non_cadre", {"regime_general": 10800.0, "arrco": 9600.0},
      12 * 1000 / 0.9825, 4),
@@ -290,6 +291,7 @@ def test_la_reduction_du_depassement_vaut_aussi_pour_la_premiere_pension_d_avant
     assert apres == {(cumul.REDUITE, cumul.REDUCTION_2015, "depassement", 331.57)}
 
 
+@pytest.mark.exterieure("Cnav, circulaire n° 2017/41, point 2.4.2")
 @pytest.mark.parametrize("autre_metier, pensions", [
     ("fonctionnaire_etat", {"arrco": 9600.0, "fonction_publique_etat": 18000.0}),
     ("fonctionnaire_territorial_hospitalier", {"arrco": 9600.0, "cnracl": 18000.0}),

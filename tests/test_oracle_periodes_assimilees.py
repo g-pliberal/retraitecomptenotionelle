@@ -40,6 +40,8 @@ from retraite_notionnelle.config import Parametres
 
 from facade import Carriere, Simulateur, liquider, releve
 
+pytestmark = pytest.mark.autre_modele("OpenFisca-France-Pension")
+
 RACINE = Path(__file__).resolve().parents[1]
 TEMOIN = RACINE / "tests" / "temoins" / "openfisca_periodes_assimilees.json"
 MINIMUM_CONTRIBUTIF = RACINE / "data" / "reference" / "legislation" / "minimum_contributif.csv"

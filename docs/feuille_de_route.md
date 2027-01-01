@@ -8593,17 +8593,18 @@ Il a validé la maquette des caisses et choisi de l'intégrer au site.
 
 ### 194. La carte de justesse : l'état de chaque partie du simulateur calculé depuis ses preuves, puis prouvé régime par régime — `en cours`
 
-**Reprise, au 26 décembre 2026.** La carte de justesse est au tableau de
-bord (`docs/etat.md`, section 1). Le propriétaire a choisi la traçabilité
-totale : chaque règle renvoie à son texte ; restent 145 versions qui nomment
-un texte sans le citer. Le contrôle mathématique des règles ne laisse plus de
-question sans réponse. Des règles pouvaient être faussées sans qu'aucun test
-s'en aperçoive : les vingt-cinq premières de la liste ont maintenant le leur
-(`194/2026-12-26-seize-regles-que-rien-ne-gardait.md`) ; les suivantes portent
-surtout sur des caisses fermées ou minuscules. Le propriétaire décide si
-l'Agirc-Arrco se présume demandée avant le régime général. Lire
-`194/2026-12-06-textes-des-regles-presumees.md`, puis
-`194/2026-12-06-inventaire-de-la-tracabilite.md`.
+**Reprise, au 1er janvier 2027.** Le propriétaire a choisi de faire passer les
+chiffres extérieurs avant tout nouveau test. Chaque test dit maintenant ce
+qu'il prouve, et le tableau de bord (`docs/etat.md`, section 1) montre, régime
+par régime, les pensions entières comparées à celles que les caisses publient.
+L'Agirc-Arrco et plusieurs grands régimes n'en ont aucune. La suite est de les
+comparer un régime à la fois, le régime général d'abord ; le propriétaire
+décide du rythme après ce premier bilan. Commencer par
+`194/2027-01-01-ce-que-prouvent-les-tests.md` : il donne l'ordre des régimes et
+la consigne. Restent aussi 145 versions de règles qui nomment un texte sans le
+citer (`194/2026-12-06-inventaire-de-la-tracabilite.md`), et une question au
+propriétaire : l'Agirc-Arrco se présume-t-elle demandée avant le régime
+général ?
 
 **D'où elle vient.** Le 20 novembre 2026, le propriétaire : « j'ai
 l'impression qu'on tourne en rond en découvrant des problèmes par hasard »,

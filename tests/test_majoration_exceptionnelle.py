@@ -91,6 +91,7 @@ def _petite(regime: str, validee: int, cotisee: int, maximum: int,
                          cotises_tous_regimes=cotisee if tous_regimes is None else tous_regimes)
 
 
+@pytest.mark.exterieure("Cnav, circulaire n° 2023-21, points 3.1 et 3.2.2")
 def test_la_majoration_theorique_et_le_plafond_suivent_les_durees(simulateur):
     """Circulaire, 3.1, exemple 1 : « 100 x 160/167 = 95,80 euros » ; 3.2.2 :
     « 847,57 x 160/167 = 812,04 euros », « 847,57 x 167/167 = 847,57 euros »
@@ -104,6 +105,7 @@ def test_la_majoration_theorique_et_le_plafond_suivent_les_durees(simulateur):
     assert plafond["regime_general"].plafond == 847.57
 
 
+@pytest.mark.exterieure("Cnav, circulaire n° 2023-21, point 3.2.5, exemple 1")
 def test_une_pension_au_dessus_du_plafond_n_est_pas_majoree(simulateur):
     """Circulaire, 3.2.5, exemple 1 : 167 trimestres dont 160 cotisés, une
     retraite de 910,94 € ; « (910,94 + 95,80) – 847,57 = 159,17 euros »,
@@ -114,6 +116,7 @@ def test_une_pension_au_dessus_du_plafond_n_est_pas_majoree(simulateur):
     assert majoration.servie == 0.0
 
 
+@pytest.mark.exterieure("Cnav, circulaire n° 2023-21, point 3.2.5, exemple 3")
 def test_la_liquidation_unique_majore_sous_le_plafond(simulateur):
     """Circulaire, 3.2.5, exemple 3 : liquidation unique, 170 trimestres dont
     146 cotisés, 710,94 € ; « 100 x (146/167) = 87,42 euros », retenue
@@ -124,6 +127,8 @@ def test_la_liquidation_unique_majore_sous_le_plafond(simulateur):
     assert majoration.servie == 87.42
 
 
+@pytest.mark.exterieure(
+    "Cnav, circulaire n° 2023-21, point 3.2.5, exemple 2, et point 3.3.4, exemple 1")
 def test_chaque_regime_d_avant_la_liquidation_unique_doit_sa_part(simulateur):
     """Circulaire, 3.2.5, exemple 2, et 3.3.4, exemple 1 : le régime général,
     120 trimestres dont 115 cotisés, 740 € ; l'ex-RSI, 55 dont 50, 250 € ;
@@ -141,6 +146,7 @@ def test_chaque_regime_d_avant_la_liquidation_unique_doit_sa_part(simulateur):
     assert independants.servie == 30.30
 
 
+@pytest.mark.exterieure("Cnav, circulaire n° 2023-21, point 3.3.4, exemple 2")
 def test_le_plafond_du_regime_rogne_ce_qui_le_depasse(simulateur):
     """Circulaire, 3.3.4, exemple 2 : liquidation unique, 150 trimestres dont
     147 cotisés, 710,94 € ; 170 € de la CIPAV et 300 € de complémentaires ;
@@ -317,6 +323,7 @@ CAS = [
 ]
 
 
+@pytest.mark.photo
 def test_le_journal_de_la_majoration_est_celui_du_temoin():
     """Le journal de l'échéancier — l'événement du 1er septembre 2023, sa
     composante, la pension de l'échéance — est celui que le témoin des sorties

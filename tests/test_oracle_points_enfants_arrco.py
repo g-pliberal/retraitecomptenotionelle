@@ -39,6 +39,8 @@ from retraite_notionnelle.config import Parametres
 
 from facade import Carriere, Simulateur, liquider
 
+pytestmark = pytest.mark.autre_modele("OpenFisca-France-Pension")
+
 TEMOIN = Path(__file__).resolve().parent / "temoins" / "openfisca_points_enfants_arrco.json"
 
 NES_OU_ELEVES = "nes_ou_eleves"

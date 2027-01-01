@@ -1190,6 +1190,7 @@ SAISIES = [
 ]
 
 
+@pytest.mark.photo
 def test_le_portage_construit_la_chronologie_figee():
     """Pour chaque saisie, la chronologie que le portage construit
     (``comparer-chronologie.mjs``) — ou le refus, avec ses mots — est celle

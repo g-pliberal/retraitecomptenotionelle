@@ -1065,6 +1065,7 @@ def test_sans_imputabilite_au_service_aucune_rente(s):
     assert _rente(s.scenario_actuel.calculer(_radiee(s, 1960, 50.0))) is None
 
 
+@pytest.mark.photo
 def test_a_50_pour_cent_la_rente_entiere_sous_le_traitement(s):
     # Relecture sur Fable 5.2. La même, invalide de service à 50 % : son
     # avantage n'est pas relevé, 16 287,25 € ; sa rente, 50 % de 34 379,88 €,
@@ -1099,6 +1100,7 @@ def test_avant_septembre_2005_aucune_rente(s):
 # le constat sur une carrière exigeante.
 
 
+@pytest.mark.photo
 def test_l_attentat_ne_releve_rien_que_la_rente_ne_comble_deja(s):
     # Née en janvier 1955, maîtresse à huit fois le salaire de référence de 40
     # à 50 ans, puis à 1,3 fois jusqu'à sa radiation à 60 ans, en février

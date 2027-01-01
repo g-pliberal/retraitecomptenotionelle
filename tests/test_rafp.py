@@ -35,6 +35,7 @@ def saisies() -> Saisies:
     return Saisies(Simulateur)
 
 
+@pytest.mark.exterieure("Assemblée nationale, question écrite n° 92389")
 def test_le_bareme_de_2015_ne_vaut_que_depuis_le_1er_mars_2015():
     """« Jusqu'à la fin du mois de février 2015, la surcote s'appliquait à
     partir d'un âge pivot de 60 ans » : à 64 ans, 1,18 en février 2015, 1,08
@@ -50,6 +51,7 @@ def test_le_bareme_de_2015_ne_vaut_que_depuis_le_1er_mars_2015():
     assert liquider.majoration_rafp(75.0, fevrier) == 2.08
 
 
+@pytest.mark.exterieure("ERAFP, simulateur de la prestation")
 def test_le_coefficient_se_prend_au_mois_sans_arrondi():
     """Entre deux âges entiers, au prorata des mois révolus : 62 ans et 9 mois
     valent 1,03 et 64 ans et 6 mois 1,10, comme le simulateur ; 68 ans et 4
@@ -64,6 +66,7 @@ def test_le_coefficient_se_prend_au_mois_sans_arrondi():
     assert liquider.majoration_rafp(62.5, DateMois(2014, 9)) == pytest.approx(1.105)
 
 
+@pytest.mark.exterieure("ERAFP, simulateur de la prestation")
 def test_la_conversion_en_capital_change_au_1er_janvier_2022():
     """Le barème de 2005, confirmé en 2015, jusqu'au 31 décembre 2021 : 24,62 à
     62 ans ; celui de la délibération du 16 décembre 2021 depuis : 27,11. Au

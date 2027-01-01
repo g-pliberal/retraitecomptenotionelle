@@ -122,6 +122,7 @@ def test_l_age_du_parent_d_un_ou_de_deux_enfants_suit_sa_generation(simulateur, 
         assert lus == pytest.approx(AGES[generation]), mois
 
 
+@pytest.mark.exterieure("CNIEG, circulaire n° 2024/11, paragraphes 2 et 3")
 @pytest.mark.parametrize("naissance, entree, enfants, actifs, age, ouverture", [
     # Madame A, un enfant, quinze ans de services en février 2018 : « 61 ans […] le 17 juin 2022 ».
     ((1961, 6, 17), (2003, 3), ("1990-05-10",), 0, 61, (2022, 6)),
@@ -257,6 +258,7 @@ def test_le_parent_de_trois_enfants_part_a_tout_age(simulateur, agente, age):
     assert _ouverture(simulateur, *agente)[0] == pytest.approx(age)
 
 
+@pytest.mark.exterieure("CNIEG, circulaire n° 2024/10, paragraphe 3, et n° 2024/15, paragraphe 7")
 @pytest.mark.parametrize("agente, depart, mois, parametres, taux", [
     # Partie avant 2017 : « ceux en vigueur à sa DOD, soit au 21 juin 2011. […] 156 trimestres et le
     # taux de décote est de 0,125 %. Son âge d'annulation de la décote est fixé à 58 ans (57 ans au
@@ -521,6 +523,7 @@ def _majoration(simulateur, enfants, invalides, depart=(2030, 1), entree=(1990, 
                  if avantage.code == "majoration_enfants"), None)
 
 
+@pytest.mark.exterieure("CNIEG, circulaire n° 2024/02, exemples de Monsieur A à Monsieur L")
 @pytest.mark.parametrize("enfants, invalides, taux", [
     # Monsieur A à Monsieur G, « pour les familles de trois enfants au plus ».
     (1, 1, 0.10), (2, 1, 0.10), (2, 2, 0.15), (3, 0, 0.10), (3, 1, 0.15), (3, 2, 0.20), (3, 3, 0.25),

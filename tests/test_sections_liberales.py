@@ -1038,6 +1038,7 @@ def test_la_cipav_ne_majore_que_les_trente_premieres_annees_dans_les_deux_moteur
     assert pension(controle)["detail"].endswith("coefficient de majoration 1.0500")
 
 
+@pytest.mark.photo
 def test_la_cipav_majore_le_report_depuis_2008_dans_les_deux_moteurs():
     """Ligne 15 de la file des corrections (action 130) : l'article 3.15 des
     statuts de 2006 vaut depuis le 1er janvier 2008, où tombent les deux
@@ -1343,6 +1344,7 @@ def test_la_valeur_de_service_de_la_cnavpl_est_celle_qu_elle_publie(
     assert lue is not None and lue[0] == pytest.approx(valeur)
 
 
+@pytest.mark.exterieure("CNAVPL, page « Comprendre sa retraite », paramètres de 2025")
 @pytest.mark.parametrize("revenu,points", [(20_000, 238.6), (80_000, 565.5)])
 def test_les_points_des_exemples_de_la_cnavpl(simulateur, revenu, points):
     """Page « Comprendre sa retraite » de la CNAVPL, paramètres de 2025 : « Revenu
@@ -1971,6 +1973,7 @@ def test_la_complementaire_reste_au_depart_quand_nul_texte_lu_ne_la_reporte(
     assert servi["departs"] == []
 
 
+@pytest.mark.photo
 def test_la_date_d_effet_au_trimestre_civil_se_pose_a_la_main(effets_des_liberaux):
     """Les cas posés des fiches. La pension ne change que de date quand son
     coefficient ne bouge pas : l'officier ministériel, un mois de trop ; le

@@ -142,6 +142,7 @@ CAS = [
 ]
 
 
+@pytest.mark.exterieure("COR, séance du 8 avril 2009, document n° 11 bis")
 def test_avant_le_7_juin_2009_une_seule_valeur_pour_toutes_les_generations(simulateur):
     """Né en janvier 1943, entré à 30 ans, parti à 65 ans : 35 années, la
     « retraite forfaitaire acquise après 35 années de cotisation » de 2008, à

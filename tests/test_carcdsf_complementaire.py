@@ -172,6 +172,7 @@ def test_la_valeur_de_service_est_celle_que_la_caisse_ecrit(annee, service):
     assert _valeurs("valeur_service")[annee] == pytest.approx(service, abs=1e-4)
 
 
+@pytest.mark.exterieure("CARCDSF, mémentos de 2020, 2024 et 2025")
 @pytest.mark.parametrize("annee, revenu, pass_, points", [
     (2020, None, 41136, 40.54),    # mémento 2020 : « 18 181 € / 448,40 € = 40,54 points »
     (2024, None, 46368, 40.12),    # mémento 2024 : « 20 782 € / 518 € = 40,12 points »

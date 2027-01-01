@@ -134,6 +134,7 @@ def test_la_carriere_longue_s_ouvre_a_la_premiere_date_dont_le_texte_l_ouvre(
     ]
 
 
+@pytest.mark.exterieure("Cnav, circulaire n° 2023-14, point 9.2, exemple 2")
 def test_la_clause_de_sauvegarde_de_2023_garde_l_age_de_la_redaction_d_avant(simulateur):
     """Décret n° 2023-436, article 8 : les nés du 1er septembre 1961 au
     31 décembre 1963 qui justifient, avant le 1er septembre 2023, de la durée

@@ -86,6 +86,7 @@ def _foyer_de_la_brochure(situation: str, enfants: int) -> Foyer:
                  vit_seul=situation == "parent_isole")
 
 
+@pytest.mark.exterieure("DGFiP, brochure pratique de l'impôt sur les revenus de 2023 et de 2024")
 def test_les_tableaux_de_la_brochure_pratique_sont_reproduits(baremes):
     """Chaque case des tableaux « impôt suivant le nombre de parts » de la
     brochure pratique — plafonnement du quotient familial et décote compris,
@@ -135,6 +136,8 @@ def _calcul(exemple: dict, baremes):
     return {cle: getattr(calcul, cle) for cle in calcul.__dataclass_fields__}
 
 
+@pytest.mark.exterieure(
+    "Exemples de tests/temoins/exemples_impot_revenu.yaml, chacun avec sa source")
 @pytest.mark.parametrize("exemple", _exemples(), ids=lambda e: e["id"])
 def test_les_exemples_officiels_sont_reproduits(exemple, baremes):
     """Chaque grandeur publiée, à l'unité près de sa monnaie ; un écart connu
@@ -185,6 +188,7 @@ def _foyer_du_temoin(description: dict) -> dict:
             "vit_seul": bool(description.get("case_t"))}
 
 
+@pytest.mark.exterieure("DGFiP, calculette de l'impôt, code M des revenus de 2019 à 2025")
 def test_le_calcul_officiel_de_la_dgfip_confirme_le_calcul(baremes):
     """Quarante-sept foyers, des revenus de 2019 à ceux de 2025, calculés par
     la calculette de la DGFiP, son code M publié exécuté par Mlang
@@ -208,6 +212,7 @@ def test_le_calcul_officiel_de_la_dgfip_confirme_le_calcul(baremes):
     assert not ecarts, f"{len(ecarts)} écarts au calcul officiel : {ecarts[:10]}"
 
 
+@pytest.mark.exterieure("DGFiP, calculette de l'impôt, code M des revenus de 2019 à 2025")
 def test_le_portage_rend_l_impot_du_calcul_officiel():
     """Le site calcule l'impôt en JavaScript (note de décision 0007) : ses 329
     impôts sont ceux de la calculette de la DGFiP, à l'euro."""
@@ -259,6 +264,7 @@ def _desaccord(code: str, annee: int, grandeur: str) -> bool:
                for c, annees, grandeurs, _ in DESACCORDS_OPENFISCA)
 
 
+@pytest.mark.autre_modele("OpenFisca-France")
 def test_openfisca_france_confirme_le_calcul(baremes):
     """Quinze foyers, de 2002 à 2018 : depuis les revenus de 2019, le calcul
     officiel de la DGFiP fait foi (§ 3). Concordent : les parts, le revenu net
@@ -469,6 +475,7 @@ def test_le_seuil_de_mise_en_recouvrement(baremes):
         assert calcul.mis_en_recouvrement is recouvre
 
 
+@pytest.mark.exterieure("impots.gouv.fr, simulateur de 2019, interrogé le 21 novembre 2026")
 def test_l_annee_blanche_efface_l_impot_des_revenus_de_2018(baremes):
     """Le crédit d'impôt « modernisation du recouvrement » (loi n° 2016-1917,
     art. 60, II, décalé d'un an par l'ordonnance n° 2017-1390) efface l'impôt

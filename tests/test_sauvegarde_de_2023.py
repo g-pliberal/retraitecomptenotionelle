@@ -55,6 +55,7 @@ def _pension(resultat, regime: str):
     return next(p for p in resultat.pensions_par_regime if p.regime == regime)
 
 
+@pytest.mark.exterieure("Cnav, circulaire n° 2023-14, point 9.2, exemple 1")
 def test_l_exemple_1_de_la_circulaire_part_au_taux_plein_sur_168_trimestres(simulateur):
     """« Assuré né le 4/02/1962. Il réunit uniquement 168 trimestres cotisés au
     30/06/2023. […] A sa demande, il peut obtenir une RACL à effet du
@@ -76,6 +77,7 @@ def test_l_exemple_1_de_la_circulaire_part_au_taux_plein_sur_168_trimestres(simu
     assert "anticipation" not in _pension(resultat, "arrco").detail
 
 
+@pytest.mark.exterieure("Cnav, circulaire n° 2023-14, point 9.2, exemple 2")
 def test_l_exemple_2_de_la_circulaire_part_a_soixante_ans(simulateur):
     """« Assurée née le 13/10/1963. Elle réunit 168 trimestres cotisés au
     30/06/2023 et 4 trimestres de majoration de durée d'assurance pour enfant.
@@ -97,6 +99,7 @@ def test_l_exemple_2_de_la_circulaire_part_a_soixante_ans(simulateur):
     assert _pension(resultat, "regime_general").detail.endswith("taux 50.000% × 170/170")
 
 
+@pytest.mark.exterieure("Cnav, circulaire n° 2023-14, point 9.2, exemple 3")
 def test_l_exemple_3_de_la_circulaire_n_a_pas_la_clause(simulateur):
     """« Assurée née le 4/02/1963. Elle réunit uniquement 164 trimestres
     cotisés au titre de son activité au 30/06/2023 et 4 trimestres d'AVPF. […]

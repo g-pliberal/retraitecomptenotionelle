@@ -720,6 +720,7 @@ def test_une_carriere_commencee_hors_de_france_peut_venir_tard_en_france():
     assert saisie_du_portage(APRES_L_ESPAGNE).debut > 42
 
 
+@pytest.mark.photo
 def test_la_pension_nationale_est_servie_quand_son_minimum_l_emporte(saisies, simulateur):
     """Une carrière française complète, et cinq ans en Allemagne : la pension
     proratisée gagne la surcote des vingt trimestres allemands, mais son
@@ -758,6 +759,7 @@ def test_la_pension_proratisee_est_portee_au_minimum_international(saisies, simu
     assert pension.montant == pytest.approx(majore * 85 / 185 + nue * 0.1, abs=0.01)
 
 
+@pytest.mark.photo
 def test_une_convention_a_calcul_separe_garde_le_minimum_de_toute_pension(saisies):
     """La convention franco-sénégalaise ne compare rien : sa pension, au taux
     que les périodes sénégalaises ouvrent, est portée au minimum de toute

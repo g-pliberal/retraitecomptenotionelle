@@ -163,6 +163,7 @@ def test_le_minimum_en_soixantiemes_commence_aux_pensions_d_apres_le_30_juin_197
     assert regle("1974-07-01") == regle("1974-07-02")
 
 
+@pytest.mark.photo
 def test_la_renumerotation_du_12_mai_1976_ne_change_rien_au_regime_general(simulateur):
     """Décret n° 76-404 du 10 mai 1976, article 4 (Journal officiel du 12 mai
     1976, p. 2832) : « Les articles 70-2 et 70-3 actuels du décret susvisé du
@@ -399,6 +400,7 @@ CAS = [
 ]
 
 
+@pytest.mark.photo
 def test_la_pension_minimum_est_celle_du_temoin():
     """Chaque étape de la liquidation, la pension minimum comprise, écrit la
     donnée que le témoin des sorties fige (action 161, étape 8c)."""

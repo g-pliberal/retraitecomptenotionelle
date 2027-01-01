@@ -298,6 +298,7 @@ def _requetes() -> list[dict]:
     return [temoins[nom]["requete"] for nom in noms if nom in retenus]
 
 
+@pytest.mark.photo
 def test_chaque_etape_ecrit_ce_que_le_temoin_fige():
     """Pour une requête sur cinq des témoins, chaque étape — la coordination,
     les durées, les droits — et le relevé écrivent la donnée que le témoin des

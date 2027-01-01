@@ -358,6 +358,7 @@ CAS = [
 ]
 
 
+@pytest.mark.photo
 def test_le_journal_du_maximum_est_celui_du_temoin():
     """Le journal de l'échéancier — les composantes et leur formule — est celui
     que le témoin des sorties fige (action 161, étape 8c)."""

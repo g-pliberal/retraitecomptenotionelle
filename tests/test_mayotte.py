@@ -1567,6 +1567,8 @@ def _petite_carriere(naissance: int, mois: int, debut: int, trimestres: int, age
                                   jour_naissance=15)
 
 
+@pytest.mark.exterieure(
+    "Cnav, « Minimum contributif - Mayotte », retraite de décembre 2013", pension="cssm_mayotte")
 def test_le_minimum_de_2013_porte_la_pension_a_282_75_euros_par_mois(simulateur):
     """Exemple de la Cnav : retraite au 1er décembre 2013, 50 trimestres à
     Mayotte, 104 requis, l'âge du taux plein atteint ; « 588,12 × 50 ÷ 104 =
@@ -1580,6 +1582,8 @@ def test_le_minimum_de_2013_porte_la_pension_a_282_75_euros_par_mois(simulateur)
     assert "minimum de Mayotte" in mayotte.detail
 
 
+@pytest.mark.exterieure(
+    "Cnav, « Minimum contributif - Mayotte », retraites de 2021", pension="cssm_mayotte")
 @pytest.mark.parametrize("trimestres, cnav_mensuel", [
     # M. Y : 50 trimestres sur 124, du tiers à la moitié.
     (50, 439.32),

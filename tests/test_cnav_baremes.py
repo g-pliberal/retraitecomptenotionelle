@@ -19,6 +19,8 @@ import pytest
 from retraite_notionnelle.donnees.regimes import lire_fiche_de_regime
 from outils_fiches import periodes_ecrites
 
+pytestmark = pytest.mark.exterieure("Cnav, barèmes de la base « Législation »")
+
 RACINE = Path(__file__).resolve().parents[1]
 REGIMES = RACINE / "data" / "reference" / "regimes"
 
@@ -891,6 +893,7 @@ def _recuperateur(nom: str):
     return module
 
 
+@pytest.mark.lecture
 def test_une_edition_du_bareme_des_coefficients_se_lit_salaires_seuls():
     """Une édition du barème range ses coefficients sous des titres : ceux
     des salaires, depuis 1947, et ceux des cotisations d'avant 1947, que le
@@ -908,6 +911,7 @@ def test_une_edition_du_bareme_des_coefficients_se_lit_salaires_seuls():
     assert module.coefficients_du_bareme(contenu) == {2023: 1.053, 2022: 1.103, 1947: 165.572}
 
 
+@pytest.mark.lecture
 def test_une_edition_du_bareme_qui_contredit_sa_circulaire_arrete_l_ecriture():
     """Chaque édition du barème (`BAREMES`, une par date d'effet) redit la
     colonne de sa circulaire, depuis 1947 : une valeur qui s'en écarte arrête
@@ -1200,6 +1204,7 @@ def test_le_plafond_de_la_reversion_du_rci_est_celui_de_la_caisse():
 # -- Mayotte ----------------------------------------------------------------------
 
 
+@pytest.mark.lecture
 def test_un_bareme_de_mayotte_se_lit_par_date():
     """Les barèmes de Mayotte rangent une valeur par ligne, datée d'un jour,
     d'une période dont seul compte le début, ou d'une année ; un montant écrit

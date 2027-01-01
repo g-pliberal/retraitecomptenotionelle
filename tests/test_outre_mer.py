@@ -305,6 +305,8 @@ def test_l_annee_exoneree_n_ouvre_aucun_droit(simulateur):
     assert pension("", 0.0) > pension("reunion", 0.0)
 
 
+@pytest.mark.exterieure(
+    "Assurance retraite, « Activité outre-mer débutée jusqu'au 31/12/2016 », juin 2023")
 def test_l_abattement_de_moitie_ouvre_des_droits_sur_le_revenu_entier(simulateur):
     """L'exemple de la caisse, « Activité outre-mer débutée jusqu'au 31/12/2016 -
     Abattement DOM 50 % Exonération génératrice de droits » (version du 2 juin

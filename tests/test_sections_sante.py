@@ -1318,6 +1318,7 @@ def test_la_carmf_dispense_sans_points_les_deux_premieres_annees_d_exercice(
     assert carmf["montant"] == pytest.approx(DEBUTS_A_LA_CARMF[cle], abs=0.005)
 
 
+@pytest.mark.photo
 def test_la_dispense_de_la_carmf_retire_2_270_euros_a_la_medecin_de_26_ans(
         debuts_a_la_carmf):
     """Au cas posé, les cotisations revalorisées tombent de 990 652 € à
@@ -1455,6 +1456,7 @@ def test_la_carcdsf_dispense_la_part_proportionnelle_des_deux_premieres_annees(
     assert carcdsf["montant"] == pytest.approx(DEBUTS_A_LA_CARCDSF[cle], abs=0.005)
 
 
+@pytest.mark.photo
 def test_la_dispense_de_la_carcdsf_retire_741_euros_a_la_dentiste_de_26_ans(
         debuts_a_la_carcdsf):
     """Au cas posé, les cotisations revalorisées tombent de 843 851 € à
@@ -1471,6 +1473,7 @@ def test_la_dispense_de_la_carcdsf_retire_741_euros_a_la_dentiste_de_26_ans(
     assert pensions["cnavpl"]["montant"] == pytest.approx(31_730.21, abs=0.005)
 
 
+@pytest.mark.photo
 def test_le_compte_ne_porte_que_le_forfait_des_deux_premieres_annees_de_la_dentiste():
     """« Dispensés de la cotisation proportionnelle » : la dentiste installée
     le 1er janvier 2027 ne verse à la complémentaire, en 2027, que la
@@ -1564,6 +1567,7 @@ def test_la_carmf_exempte_sans_points_passe_le_semestre_des_75_ans(
     assert carmf["montant"] == pytest.approx(DEPARTS_PASSE_75_ANS[cle], abs=0.005)
 
 
+@pytest.mark.photo
 def test_l_exemption_de_la_carmf_retire_300_euros_a_la_medecin_de_76_ans(
         departs_passe_75_ans):
     """Au cas posé, les cotisations revalorisées tombent de 324 444 € à
@@ -1811,6 +1815,7 @@ def exercices_courts_a_l_asv():
             for cle, servi in servis.items()}
 
 
+@pytest.mark.photo
 def test_l_asv_n_est_pas_attribuee_au_medecin_qui_a_exerce_moins_d_un_an(
         exercices_courts_a_l_asv):
     """Ligne 17 de la file des corrections (action 130) : la prestation « est
@@ -2347,6 +2352,7 @@ def _valeurs_du_point_de_la_carmf() -> dict:
                 for ligne in lignes if ligne["regime"] == "carmf_complementaire"}
 
 
+@pytest.mark.exterieure("CARMF, chronologie, table des rendements, pages 95 et 96")
 def test_le_forfait_de_la_carmf_achete_quatre_points_jusqu_en_1995():
     """Chronologie de la CARMF, page 20 : « Avant 1991 la cotisation du régime
     complémentaire est uniquement forfaitaire et rapporte 4 points ». Le point

@@ -197,6 +197,7 @@ def test_la_pension_attendue_est_celle_de_qui_a_quitte_son_emploi(simulateur, na
 REGIS = ((TABLEAU_B, (1999, 3)), (SEDENTAIRE, (2011, 8)), (TABLEAU_A, (2018, 5)))
 
 
+@pytest.mark.exterieure("CRP RATP, lettre aux actifs n° 14")
 def test_regis_l_exemple_de_la_caisse(simulateur):
     """Né en avril 1974, entré en mars 1999 : douze ans et cinq mois au tableau B, six ans et neuf mois
     sédentaire, puis le tableau A. S'il quitte l'entreprise le 1er septembre 2025, la caisse lui ouvre son

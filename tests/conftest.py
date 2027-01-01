@@ -68,6 +68,10 @@ NIVEAUX = {
     "controle": "les confrontations, la certification, la prose, les registres, l'outillage",
 }
 
+#: Ce qu'un test prouve, qu'il dit lui-même par l'une de ces marques :
+#: ``scripts/etiquettes.py`` les définit, les lit et les compte (action 194).
+ETIQUETTES = ("exterieure", "autre_modele", "photo", "lecture")
+
 #: Les témoins, le site et les agrégats : niveau ``complet``.
 COMPLETS = {
     # Le site : ses pages, figées en témoins et rejouées par le portage
@@ -475,6 +479,9 @@ def pytest_configure(config):
         "markers", "site: le filet du site, après une retouche des pages ou de la saisie")
     config.addinivalue_line(
         "markers", "court: ce qui tient sous la seconde, pages comprises, avant un envoi")
+    for nom in ETIQUETTES:
+        config.addinivalue_line(
+            "markers", f"{nom}: ce que le test prouve (scripts/etiquettes.py)")
     if _les_courts_seuls(config):
         os.environ.setdefault(fabrique.DE_FRONT, "1")
     if os.environ.get(PRESOMPTIONS_DECALEES):

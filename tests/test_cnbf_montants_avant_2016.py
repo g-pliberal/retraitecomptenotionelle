@@ -158,6 +158,7 @@ def test_a_mi_chemin_la_pension_est_la_moyenne_geometrique_des_deux_montants(s):
         30_000 / FRANC * prix(s, 1978, 1996) * 16_336 * prix(s, 2014, 1996)), abs=0.01)
 
 
+@pytest.mark.exterieure("CNBF, barème du 16 janvier 2015", pension="cnbf")
 @pytest.mark.parametrize("annee, inscription, depart, euros", [
     (1953, 19.75, 61.25, 16_336),   # effet au 1er juillet 2014
     (1954, 20.25, 61.6, 16_499),    # effet au 1er octobre 2015

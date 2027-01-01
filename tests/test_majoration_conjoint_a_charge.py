@@ -214,6 +214,7 @@ CAS = [
 ]
 
 
+@pytest.mark.photo
 def test_la_majoration_est_celle_du_temoin():
     """Le résultat entier, aujourd'hui compris, est celui que le témoin des
     sorties fige (action 161, étape 8c)."""

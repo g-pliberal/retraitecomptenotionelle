@@ -103,6 +103,7 @@ def test_de_2018_a_2022_les_clefs_que_la_cnav_applique():
     assert rapport_validation_micro(table, "cipav", 2022) is None
 
 
+@pytest.mark.exterieure("service-public.gouv.fr, fiche F23369")
 @pytest.mark.parametrize("statut,activite,chiffre_d_affaires,trimestres,avant", [
     # 12 100 € de ventes : 3 619 € de revenu cotisé, deux trimestres, quand le
     # revenu abattu, 3 509 €, n'en validait qu'un.
@@ -124,6 +125,7 @@ def test_les_exemples_de_service_public_en_2026(macro, statut, activite,
     assert sans.trimestres_valides == avant
 
 
+@pytest.mark.exterieure("Cnav, circulaire n° 2024-23, point 4")
 def test_l_exemple_de_la_circulaire_en_2023(macro):
     """6 220 € de ventes en 2023 : 1 802,82 € de revenu cotisé, un trimestre
     (circulaire Cnav n° 2024-23, point 4)."""
@@ -131,6 +133,7 @@ def test_l_exemple_de_la_circulaire_en_2023(macro):
                   2023).trimestres_valides == 1
 
 
+@pytest.mark.exterieure("service-public.gouv.fr, fiche F23369, 14 octobre 2026")
 @pytest.mark.parametrize("seuil,trimestres", [
     (2_792.0, 1), (5_584.0, 2), (8_376.0, 3), (11_168.0, 4)])
 def test_les_seuils_de_la_cipav_en_2026(macro, seuil, trimestres):
@@ -477,6 +480,7 @@ def test_le_compte_porte_le_forfait_verse(simulateur, statut, activite, annee, b
         chiffre_d_affaires * (part_base + part_complementaire), rel=1e-9)
 
 
+@pytest.mark.exterieure("Cnav, circulaire n° 2025-20, annexe 1, exemple 1")
 def test_l_exemple_de_la_circulaire_en_2020(macro, simulateur):
     """6 032 € de prestations de services en 2020 : 1 327 € de forfait, dont
     535,58 € au régime de base et 211,12 € au RCI ; 3 019,72 € de revenu
@@ -564,6 +568,7 @@ def test_le_revenu_annuel_moyen_porte_le_revenu_cotise(simulateur):
             2023, carriere.annee_liquidation, carriere.mois_liquidation), rel=1e-3)
 
 
+@pytest.mark.exterieure("service-public.gouv.fr, fiche F23369")
 @pytest.mark.parametrize("activite,trimestres,revenu_cotise", [
     # « (224,63 € + 106,88 € + 122,96 € + 192,48 €) / 17,87 % = 3 620,31 » :
     # la fiche arrondit chaque forfait trimestriel à l'euro, le modèle prend
@@ -631,6 +636,7 @@ def _acquis(simulateur, affiliation, activite, chiffre_d_affaires, annee):
     return points, cotisations
 
 
+@pytest.mark.exterieure("service-public.gouv.fr, fiche F23369")
 @pytest.mark.parametrize("activite,chiffre_d_affaires,annee,points_du_forfait", [
     # « (102,10 € + 48,58 € + 55,89 € + 87,49 €) / 21,726 € = 13,53 » : 12 100 €
     # de ventes en 2026, 19,75 % de chaque forfait trimestriel (service-public,

@@ -180,6 +180,7 @@ def test_la_pension_est_le_produit_des_points_par_la_valeur_du_point(simulateur)
     assert pension.montant == pytest.approx(24 * 20.16, abs=0.01), pension.detail
 
 
+@pytest.mark.exterieure("CARPIMKO, page « Cumul emploi-retraite »")
 def test_l_annee_de_cumul_de_la_caisse_vaut_8_points_a_21_28_euros(simulateur):
     """« 8 points/an. Valeur du point 21,28 € », écrit la caisse de l'année
     2025 au seul forfait (page « Cumul emploi-retraite »). Née en janvier 1959,
@@ -189,6 +190,8 @@ def test_l_annee_de_cumul_de_la_caisse_vaut_8_points_a_21_28_euros(simulateur):
     assert pension.montant == pytest.approx(8 * 21.28, abs=0.01), pension.detail
 
 
+@pytest.mark.exterieure(
+    "CARPIMKO, page « Cumul emploi-retraite »", pension="carpimko_complementaire")
 def test_la_carriere_que_la_caisse_donne_en_exemple(simulateur):
     """« Pascal a cotisé pendant 42 ans à la CARPIMKO, avec un revenu constant
     de 47 429 € (revenu moyen d'un auxiliaire médical en 2021). Il demande sa
@@ -244,6 +247,7 @@ def test_le_rendement_est_celui_que_la_cnavpl_ecrit(annee, rendement):
         assert service == 18.0
 
 
+@pytest.mark.exterieure("CNAVPL, séance du COR du 8 avril 2009, document n° 11")
 def test_le_rendement_est_de_30_pour_cent_a_la_fin_des_annees_1980(simulateur):
     """Même phrase de la CNAVPL. Avant 2000, la valeur du point n'est pas
     publiée : le modèle ramène celle de 2000 par les prix, sur le prix d'achat du

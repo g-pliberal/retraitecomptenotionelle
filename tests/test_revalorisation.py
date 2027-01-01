@@ -284,6 +284,7 @@ def test_la_pension_menee_recoit_le_relevement_de_novembre(simulateur):
         pytest.approx(1.3498 / 1.2841, rel=1e-12))
 
 
+@pytest.mark.exterieure("Agirc-Arrco, circulaire 2020-02-DRJ, fiche 1, I.2")
 def test_les_pensions_de_2018_passent_au_point_unifie_sans_changer(simulateur):
     """L'exemple de la circulaire Agirc-Arrco 2020-02-DRJ (fiche 1, I.2) : 6 000 €
     de pensions au 31 décembre 2018, 2 400 € de l'Agirc et 3 600 € de l'Arrco,
@@ -589,6 +590,7 @@ def _pouvoir_d_achat(simulateur, cas_type: str, composition: dict, generation: i
     return net(annee) / net(depart) / prix - 1
 
 
+@pytest.mark.exterieure("COR, rapport annuel de juin 2026, figure 3.14")
 def test_le_pouvoir_d_achat_du_non_cadre_du_cor_est_retrouve(simulateur, cor):
     """Figure 3.14 du rapport de juin 2026 : entre son départ et 2026, le
     non-cadre a perdu 6,2 % de pouvoir d'achat s'il est né en 1937 (parti en
@@ -609,6 +611,7 @@ def test_le_pouvoir_d_achat_du_non_cadre_du_cor_est_retrouve(simulateur, cor):
         assert refait == pytest.approx(publie, abs=1e-3), generation
 
 
+@pytest.mark.exterieure("COR, rapport annuel de juin 2026, figure 3.14")
 def test_le_non_cadre_de_1952_se_suit_annee_apres_annee(simulateur, cor):
     """Les quinze années de la génération 1952, à trois dixièmes de point.
 

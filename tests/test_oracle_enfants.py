@@ -43,6 +43,8 @@ from test_oracle_familles import (
     _notre_calcul,
 )
 
+pytestmark = pytest.mark.autre_modele("OpenFisca-France-Pension")
+
 TEMOIN = Path(__file__).resolve().parent / "temoins" / "openfisca_enfants.json"
 
 AU_DELA = "au_dela_de_trois"

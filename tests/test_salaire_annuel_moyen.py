@@ -180,6 +180,8 @@ def test_les_artisans_et_commercants_ont_leur_table(simulateur):
     assert liquider.nombre_d_annees_retenues(actuel, salarie, carriere, 1948) == 25
 
 
+@pytest.mark.exterieure(
+    "Cnav, circulaire n° 2025/33, assiette de l'assurance vieillesse des parents au foyer")
 def test_l_assiette_de_l_avpf_est_celle_de_la_cnav(simulateur):
     """R. 381-3 : 169 heures par mois du SMIC du 1er juillet précédent, que la
     Cnav publie depuis la naissance de l'AVPF, le 1er juillet 1972 — 1 715,35 €
