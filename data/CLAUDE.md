@@ -30,6 +30,8 @@ règle du scénario 1 ne s'écrit qu'en suivant `docs/veille_droit.md`.
   posées sur le droit réel. Ce qu'une couche ajoute a sa fiche : celle d'un
   compte notionnel théorique dans `data/reference/regles/theorie/`, qui cite
   `docs/comptes_notionnels.md` et une source publique, et ne dit rien d'un
-  parti ; celle de la proposition dans `data/reference/regles/proposition/`,
-  qui cite le README. Une variante s'écrit en couche, jamais dans le code, et
-  le moteur refuse ce qu'il ne sait pas calculer (`noyau/calcul_notionnel.py`).
+  parti. Ce qui n'est qu'à la proposition — son univers, ses couches, ses
+  fiches, qui citent le README — est sous les mêmes noms dans
+  `proposition/data/reference/` (`proposition/CLAUDE.md`), et rien d'ici n'en
+  a besoin. Une variante s'écrit en couche, jamais dans le code, et le moteur
+  refuse ce qu'il ne sait pas calculer (`noyau/calcul_notionnel.py`).

@@ -163,7 +163,7 @@ test("une proposition se branche sous le nom qu'on lui donne, et rend les mêmes
 test("le moteur n'en branche qu'une, reconnue à chaque pièce que la fabrique ajoute au compte", () => {
   const univers = (id) => paquet.univers.find((u) => u.id === id);
   // Ni la bascule ni le régime unique n'en font une : l'étude des barèmes
-  // (`scripts/solde_fusion.py`) pose les deux sur les scénarios théoriques.
+  // (`proposition/scripts/solde_fusion.py`) pose les deux sur les scénarios théoriques.
   const pieces = Object.entries(univers(DU_PARTI).calcul)
     .filter(([nom, valeur]) => typeof valeur === "boolean" && !["prospectif", "fusion"].includes(nom));
   assert.ok(pieces.length >= 5);

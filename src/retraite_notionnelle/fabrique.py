@@ -42,17 +42,17 @@ DE_FRONT = "FABRIQUE_DE_FRONT"
 #: étape 5), sauf le texte des pages, dont il ne prend qu'un extrait ; le
 #: chiffrage aussi, le coût faisant simuler sa grille au portage.
 ETAPES: dict[str, tuple[str, ...]] = {
-    "paquet": ("src", "data", "scripts", "moteur/donnees.json", "moteur/js",
+    "paquet": ("src", "data", "proposition/data", "scripts", "moteur/donnees.json", "moteur/js",
                ":(exclude)moteur/js/pages.js"),
-    "témoins": ("src", "data", "scripts", "moteur", "index.html",
+    "témoins": ("src", "data", "proposition/data", "scripts", "moteur", "index.html",
                 "tests/temoins/simulations.json", "tests/temoins/pages.json",
                 "tests/temoins/servis.json"),
-    "chiffrage": ("src", "data", "scripts", "moteur/js", ":(exclude)moteur/js/pages.js",
-                  "docs/chiffrage_plf.md", "docs/chiffrage_plf.csv"),
-    "pages": ("src", "data", "scripts", "moteur", "index.html", "simuler", "cout", "risque",
-              "partager", "saviez-vous", "regimes", "cas-types", "avantages", "methode",
-              "sitemap.xml", "neutre"),
-    "prose": ("src", "data", "scripts", "moteur", "index.html", "tests", "docs",
+    "chiffrage": ("src", "data", "proposition", "scripts", "moteur/js",
+                  ":(exclude)moteur/js/pages.js"),
+    "pages": ("src", "data", "proposition/data", "scripts", "moteur", "index.html", "simuler",
+              "cout", "risque", "partager", "saviez-vous", "regimes", "cas-types", "avantages",
+              "methode", "sitemap.xml", "neutre"),
+    "prose": ("src", "data", "proposition", "scripts", "moteur", "index.html", "tests", "docs",
               "README.md", "CLAUDE.md", ".claude/rules"),
 }
 

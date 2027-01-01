@@ -80,8 +80,8 @@ au compte à la bascule ; une complémentaire n'y entre qu'une fois ses réserve
 épuisées. D'ici là, elle garde ses cotisations, sans la CEG ni la CET, et sert
 ses pensions à ses règles, les anciennes et les nouvelles, sans l'argent de
 l'État. À son entrée, ses cotisants passent à <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %, et ses pensions vont par
-cinquièmes à celles du compte, puis suivent la masse salariale. La règle est une
-fiche, `data/reference/regles/proposition/transition_des_pensions_en_cours.yaml` ;
+cinquièmes à celles du compte, puis suivent la masse salariale. La règle est une fiche
+(`proposition/data/reference/regles/proposition/transition_des_pensions_en_cours.yaml`) ;
 son calcul est dans `moteur/js/transition.js` et `moteur/js/revalorisation.js`.
 Ce qu'elle laisse de côté :
 
@@ -108,8 +108,8 @@ Ce qu'elle laisse de côté :
   telles quelles.
 
 **Le fonds des mauvaises années, dans la proposition.** Il reçoit un centième de
-chaque pension que l'indice du compte revalorise, et ne paie que l'année où cet
-indice recule (`data/reference/regles/proposition/fonds_des_mauvaises_annees.yaml`).
+chaque pension que l'indice du compte revalorise, et ne paie que l'année où cet indice
+recule (`proposition/data/reference/regles/proposition/fonds_des_mauvaises_annees.yaml`).
 Sur les hypothèses de la page l'indice ne recule jamais après la bascule : elle
 montre un fonds qui grossit, et le recul qu'il comblerait, non une crise. Son
 argent est à côté du régime, dont la dépense, le solde et la dette sont ceux

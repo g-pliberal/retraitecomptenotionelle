@@ -2,14 +2,14 @@
  * Les univers de la proposition sur le portage : ce que le moteur calcule d'un
  * univers que la fabrication a résolu (`calculNotionnel`, `calculerUnivers`).
  *
- * La proposition PROSPECTIVE (`scripts/proposition_prospective.py`, action
+ * La proposition PROSPECTIVE (`proposition/scripts/proposition_prospective.py`, action
  * 161) est le scénario 5 à 18 %, le pilier capitalisé et la garantie
  * vieillesse par-dessus : « une retraite déjà liquidée à la bascule ne bouge
  * pas ; un actif voit ses droits d'avant la bascule figés […] ; son compte est
  * alimenté à 18 % ensuite ; le pilier capitalisé et la garantie vieillesse
  * s'ajoutent comme dans le scénario 6, la garantie valant aussi pour le
  * stock ». Son univers n'entre pas au paquet
- * (`data/reference/variantes/`) : le pont le passe dans la demande, son calcul
+ * (`proposition/data/reference/variantes/`) : le pont le passe dans la demande, son calcul
  * à la place de celui du scénario 6. On le résout ici comme la fabrication le
  * résout, du scénario 6 et de la transition du scénario 5 :
  * `tests/test_univers.py` tient que c'est bien ce que la fabrication en tire.

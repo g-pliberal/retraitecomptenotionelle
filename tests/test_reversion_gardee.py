@@ -1,6 +1,6 @@
 """Les réversions déjà servies à la bascule, gardées jusqu'à extinction.
 
-Décision 16 du programme (``docs/feuille_de_route_programme.md``) : « on garde
+Décision 16 du programme (``proposition/docs/feuille_de_route_programme.md``) : « on garde
 les réversions déjà servies jusqu'à extinction », au seul scénario 6
 (décision 28) ; les scénarios 2 à 5 ne servent que les parts contributives.
 Le propriétaire a précisé le 7 novembre 2026 que ces réversions se

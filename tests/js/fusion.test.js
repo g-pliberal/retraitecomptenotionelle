@@ -9,7 +9,7 @@
  * pivot, « modifiable par `RegleFusion.critere_taux` ». Le moteur du site ne
  * fusionne que sous la règle par défaut (`simulateur.js`) ; les autres
  * critères ne tournaient qu'en Python, pour la prose (`mesures_prose.py`,
- * « fusion?critere=… ») et pour l'étude `scripts/solde_fusion.py`.
+ * « fusion?critere=… ») et pour l'étude `proposition/scripts/solde_fusion.py`.
  *
  * Aucune valeur attendue ne vient du moteur : le catalogue ci-dessous tient
  * en sept régimes dont chaque taux est rond, et chaque attendu se pose de

@@ -1,8 +1,8 @@
 """Le fonds des mauvaises années : 1 % de chaque pension de la proposition.
 
 Décisions 73, 107, 138 et 147 du programme
-(``docs/feuille_de_route_programme.md``), fiche
-``data/reference/regles/proposition/fonds_des_mauvaises_annees.yaml``. Les
+(``proposition/docs/feuille_de_route_programme.md``), fiche
+``proposition/data/reference/regles/proposition/fonds_des_mauvaises_annees.yaml``. Les
 essais du moteur sont écrits sur le portage, dans
 ``tests/js/fonds-des-mauvaises-annees.test.js`` ; ce fichier les joue seuls dans
 la suite rapide, et tient ce que le coût agrégé, qui s'écrit en Python, en

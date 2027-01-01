@@ -6,7 +6,7 @@ L'Urssaf en compense l'Agirc-Arrco « à l'euro près », par une fraction de TV
 qui lui est affectée pour cela (rapport à la Commission des comptes de la
 sécurité sociale d'octobre 2026, synthèse, p. 15). C'est « la part existante »
 de TVA que la décision 79 du programme gardait aux retraites, et que la 155 coupe
-dès la bascule (``docs/feuille_de_route_programme.md``) ; le régime général n'en
+dès la bascule (``proposition/docs/feuille_de_route_programme.md``) ; le régime général n'en
 reçoit aucune pour la retraite.
 
 AUCUNE SOURCE LUE N'EN PUBLIE LE MONTANT pour l'Agirc-Arrco seule. Le rapport

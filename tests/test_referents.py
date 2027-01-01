@@ -215,12 +215,18 @@ def test_ce_qu_un_modele_fait_mieux_dit_sa_preuve_et_son_chantier(referents):
                     f"{modele['id']} : « {point['quoi'][:40]}… » {point['etat']} sans raison")
 
 
+def _fiches() -> list[Path]:
+    """Les fiches de règles, celles de la proposition avec les autres."""
+    return sorted(chemin for racine in (RACINE, RACINE / "proposition")
+                  for chemin in (racine / "data" / "reference" / "regles").rglob("*.yaml"))
+
+
 def test_un_point_coupe_dit_son_chantier_et_la_fiche_qui_le_declare(referents):
     """La coupe du 14 octobre 2026 (action 138) : un point léger ou nul n'est
     pas fait, mais déclaré. Il garde l'étape d'où il vient ; quand c'est une
     règle, il nomme la fiche de la carte qui le déclare, et celle-ci ne se dit
     pas conforme, puisqu'elle ne le sert pas."""
-    fiches = {f.stem: f for f in (RACINE / "data" / "reference" / "regles").rglob("*.yaml")}
+    fiches = {f.stem: f for f in _fiches()}
     for modele in referents:
         for point in modele.get("fait_mieux", []):
             if point["etat"] != "coupe":
@@ -266,7 +272,7 @@ def test_tout_code_du_registre_des_sources_est_un_modele_du_registre(referents):
 def test_tout_modele_qu_une_fiche_nomme_est_au_registre(par_id):
     """Le champ `referents` d'une fiche dit sa correspondance avec chaque autre
     modèle (contrat de la fiche) : il le nomme par son identifiant d'ici."""
-    for chemin in sorted((RACINE / "data" / "reference" / "regles").rglob("*.yaml")):
+    for chemin in _fiches():
         fiche = yaml.safe_load(chemin.read_text(encoding="utf-8"))
         if not isinstance(fiche, dict):
             continue

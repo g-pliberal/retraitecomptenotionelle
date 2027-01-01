@@ -109,7 +109,7 @@ def test_le_pont_rend_des_cases_ce_que_le_temoin_des_valeurs_porte():
 
 def _univers_des_variantes() -> dict:
     """La proposition prospective, à la place du scénario 6
-    (``scripts/proposition_prospective.py``, action 161), telle que le pont la
+    (``proposition/scripts/proposition_prospective.py``, action 161), telle que le pont la
     passe au portage dans la demande : son calcul tel que la fabrication le
     résout (``Simulateur.univers_de_la_demande``), la façade ne recevant pas de
     variante."""
@@ -180,8 +180,7 @@ def _variantes_du_regime_unique() -> dict[str, dict]:
     """Les scénarios théoriques 2 et 4 sous un régime unique, tels que l'étude
     de la fusion les passe au pont : tels quels, ils n'en ont pas, et son
     barème n'y change rien."""
-    reference = RACINE_DONNEES / "reference"
-    lues = univers.charger(reference / "variantes", reference / "couches", reference / "regles")
+    lues = univers.charger(univers.VARIANTES)
     return SimulateurDeDonnees(Parametres(), variantes={
         cle: lues[f"{cle}_regime_unique"]
         for cle in ("notionnel_retroactif", "notionnel_retroactif_employeur")
@@ -1298,7 +1297,7 @@ def test_les_parametres_du_cout_passent_le_pont():
 def test_les_lignes_du_compte_d_un_scenario_passent_le_pont_sous_un_bareme():
     """Les scénarios que la demande nomme (``comptes``), la grille du coût rend
     de plus, de chaque case, les lignes de leur compte — ce qu'il porte, année
-    par année, et sur quels revenus —, ce que ``scripts/solde_fusion.py`` lit
+    par année, et sur quels revenus —, ce que ``proposition/scripts/solde_fusion.py`` lit
     du scénario 4 sous un régime unique et son barème (action 161) : tel que le
     témoin des valeurs le porte, sous le modèle comme sous un
     barème, qui ne change que ce que le compte porte après la bascule. Sans
@@ -1387,7 +1386,7 @@ def test_le_cout_date_et_bat_sa_grille_par_le_portage_sans_les_jumeaux(memoire_i
 
 def test_le_cout_d_une_variante_simule_sa_grille_par_le_portage(memoire_isolee, monkeypatch):
     """Le coût sous une variante d'une étude — la proposition prospective,
-    ``scripts/proposition_prospective.py`` — simule sa grille par le portage,
+    ``proposition/scripts/proposition_prospective.py`` — simule sa grille par le portage,
     la variante dans la demande (action 161) : couple pour couple, chaque
     nombre sous son type, ce que le témoin des valeurs porte ; et autre chose que le coût du scénario 6, sur
     une génération partie avant la bascule comme sur une autre, après."""
@@ -1414,7 +1413,7 @@ def test_le_cout_d_une_variante_simule_sa_grille_par_le_portage(memoire_isolee, 
 def test_le_cout_sous_la_regle_du_stock_simule_sa_grille_par_le_portage(memoire_isolee,
                                                                          monkeypatch):
     """Le coût sous la règle du stock à l'âge légal
-    (``Parametres.stock_age_legal``, ``scripts/stock_age_legal.py``) simule sa
+    (``Parametres.stock_age_legal``, ``proposition/scripts/stock_age_legal.py``) simule sa
     grille par le portage, la règle dans les paramètres de la demande
     (action 161) : couple pour couple, chaque nombre sous son type, ce que le
     témoin des valeurs porte ; et autre
@@ -2541,8 +2540,9 @@ def test_les_scripts_ne_lisent_plus_le_salaire_moyen_au_moteur_python():
     """``scenarios_meres``, ``estimation_officielle`` et
     ``fetch/destinie_2`` demandent le salaire moyen au pont
     (:func:`pont.salaires_moyens`), non à ``carriere.py``."""
-    for nom in ("scenarios_meres.py", "estimation_officielle.py", "fetch/destinie_2.py"):
-        arbre = ast.parse((RACINE_PROJET / "scripts" / nom).read_text(encoding="utf-8"))
+    for nom in ("proposition/scripts/scenarios_meres.py", "scripts/estimation_officielle.py",
+                "scripts/fetch/destinie_2.py"):
+        arbre = ast.parse((RACINE_PROJET / nom).read_text(encoding="utf-8"))
         importes = {alias.name for noeud in ast.walk(arbre)
                     if isinstance(noeud, ast.ImportFrom) for alias in noeud.names}
         assert "salaire_moyen_annuel" not in importes, nom

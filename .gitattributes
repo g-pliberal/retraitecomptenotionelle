@@ -104,7 +104,7 @@ moteur/donnees.json            -merge refaire=scripts/construire_donnees.py
 tests/temoins/pages.json       -merge
 data/derive/equilibre.json     -merge refaire=scripts/construire_donnees.py
 data/derive/agregats.json      -merge refaire=scripts/construire_donnees.py
-docs/chiffrage_plf.csv         -merge
+proposition/docs/chiffrage_plf.csv -merge
 docs/etat.md                   -merge
 data/reference/regimes/inventaire.yaml -merge
 .github/etat_suite.yaml        -merge

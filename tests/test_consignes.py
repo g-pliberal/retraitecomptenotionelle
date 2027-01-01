@@ -53,6 +53,8 @@ PORTEES = {
     ".claude/rules/tests.md": {"prose.md"},
     "docs/methodologie.md": {"prose.md"},
     "docs/poste.md": {"prose.md"},
+    "proposition/LISEZ-MOI.md": {"prose.md"},
+    "proposition/docs/chiffrage_plf.md": {"prose.md"},
     "data/reference/prose/zones.yaml": {"prose.md"},
     "docs/feuille_de_route.md": {"prose.md", "documentation.md"},
     "docs/feuille_de_route/135/2026-11-11-plateforme-claude.md": {
@@ -70,6 +72,7 @@ PORTEES = {
     "moteur/js/pages.js": set(),
     "scripts/pousser.sh": set(),
     "data/sources.yaml": set(),
+    "proposition/data/reference/univers/notionnel_liberal.yaml": set(),
     "moteur/polices/README.md": set(),
 }
 

@@ -83,6 +83,7 @@ class Etape:
     """Un script de fabrication, et ce qu'il écrit."""
 
     nom: str
+    #: Son chemin, de la racine du dépôt.
     script: str
     #: Ses arguments pour écrire, et pour vérifier sans rien écrire.
     ecrire: tuple[str, ...]
@@ -90,18 +91,18 @@ class Etape:
     ecrit: str
 
 
-INVENTAIRE = Etape("inventaire", "construire_inventaire.py", (), ("--verifier",),
+INVENTAIRE = Etape("inventaire", "scripts/construire_inventaire.py", (), ("--verifier",),
                    "data/reference/regimes/inventaire.yaml")
-REGIMES = Etape("régimes", "construire_regimes_md.py", (), ("--verifier",),
+REGIMES = Etape("régimes", "scripts/construire_regimes_md.py", (), ("--verifier",),
                 "docs/regimes.md")
-PAQUET = Etape("paquet", "construire_donnees.py", (), ("--verifier",),
+PAQUET = Etape("paquet", "scripts/construire_donnees.py", (), ("--verifier",),
                "moteur/donnees.json, data/derive/equilibre.json, "
                "data/derive/agregats.json, data/derive/calibrations_mortalite.json")
 #: Ce que l'accueil cite, que le modèle refait (action 163) : avant les
 #: témoins, qui rendent l'accueil.
-ACCUEIL = Etape("accueil", "mesures_accueil.py", (), ("--verifier",),
+ACCUEIL = Etape("accueil", "proposition/scripts/mesures_accueil.py", (), ("--verifier",),
                 "moteur/js/pages.js (MESURES_BLOCAGES)")
-TEMOINS = Etape("témoins", "construire_temoins.py", (), ("--verifier",),
+TEMOINS = Etape("témoins", "scripts/construire_temoins.py", (), ("--verifier",),
                 "tests/temoins/simulations.json, tests/temoins/pages.json, "
                 "tests/temoins/servis.json, tests/temoins/sorties.json, "
                 "tests/temoins/valeurs.json, tests/temoins/droit.json")
@@ -109,7 +110,7 @@ TEMOINS = Etape("témoins", "construire_temoins.py", (), ("--verifier",),
 #: ``moteur/page.html`` autour du rendu de chacune pour ses réglages par défaut,
 #: et le plan du site. Elles lisent le paquet et les mesures de l'accueil, comme
 #: les témoins : après eux.
-PAGES = Etape("pages", "construire_pages.py", (), ("--verifier",),
+PAGES = Etape("pages", "scripts/construire_pages.py", (), ("--verifier",),
               "index.html, simuler/index.html, cout/index.html, risque/index.html, "
               "partager/index.html, saviez-vous/index.html, regimes/index.html, "
               "cas-types/index.html, "
@@ -118,20 +119,20 @@ PAGES = Etape("pages", "construire_pages.py", (), ("--verifier",),
               "neutre/saviez-vous/index.html, neutre/regimes/index.html, "
               "neutre/cas-types/index.html, neutre/avantages/index.html, "
               "neutre/methode/index.html")
-CHIFFRAGE = Etape("chiffrage", "chiffrage_plf.py", (), ("--verifier",),
-                  "docs/chiffrage_plf.md, docs/chiffrage_plf.csv")
-TABLEAUX = Etape("tableaux", "construire_tableaux_md.py", (), ("--verifier",),
+CHIFFRAGE = Etape("chiffrage", "proposition/scripts/chiffrage_plf.py", (), ("--verifier",),
+                  "proposition/docs/chiffrage_plf.md, proposition/docs/chiffrage_plf.csv")
+TABLEAUX = Etape("tableaux", "scripts/construire_tableaux_md.py", (), ("--verifier",),
                  "les blocs produits du README")
-TABLEAU_DE_BORD = Etape("tableau de bord", "tableau_de_bord.py", (), ("--verifier",),
+TABLEAU_DE_BORD = Etape("tableau de bord", "scripts/tableau_de_bord.py", (), ("--verifier",),
                         "docs/etat.md")
-PROSE = Etape("prose", "verifier_prose.py", ("--corriger",), (),
+PROSE = Etape("prose", "scripts/verifier_prose.py", ("--corriger",), (),
               "les chiffres ancrés des documents")
 #: Les bornes des cliquets du droit daté, abaissées à leur compte du jour
 #: (geste 7 du diagnostic de la suite du 2 décembre 2026).
-CLIQUETS = Etape("cliquets", "abaisser_cliquets.py", (), ("--verifier",),
+CLIQUETS = Etape("cliquets", "scripts/abaisser_cliquets.py", (), ("--verifier",),
                  "tests/test_cliquets_du_droit_date.py et "
                  "tests/cliquets_du_droit_date/par_regime.yaml (les bornes qui baissent)")
-CONSERVATION = Etape("conservation", "conservation.py", (), (),
+CONSERVATION = Etape("conservation", "scripts/conservation.py", (), (),
                      "rien : un contrôle")
 
 #: Les trois temps : chacun est une liste de branches, et une branche une suite
@@ -145,7 +146,7 @@ TEMPS: tuple[tuple[tuple[Etape, ...], ...], ...] = (
 )
 #: Les chiffres ancrés qui se lisent, un poids, un décompte. Sous un nom à eux :
 #: le contrôle entier de la prose reste à passer.
-PETITS_CHIFFRES = Etape("petits chiffres", "verifier_prose.py", ("--legers",), (),
+PETITS_CHIFFRES = Etape("petits chiffres", "scripts/verifier_prose.py", ("--legers",), (),
                         "les chiffres ancrés qui se lisent sans rien calculer")
 #: Ce que ``--legers`` relance : ce qui se refait en quelques secondes.
 TEMPS_LEGERS: tuple[tuple[tuple[Etape, ...], ...], ...] = (
@@ -187,7 +188,7 @@ def lancer(etape: Etape, verifier: bool) -> Issue:
         return Issue(etape, 0, 0.0, "inchangé depuis la dernière fabrication", True)
     arguments = etape.verifier if verifier else etape.ecrire
     debut = time.perf_counter()
-    fini = subprocess.run([sys.executable, str(RACINE / "scripts" / etape.script),
+    fini = subprocess.run([sys.executable, str(RACINE / etape.script),
                            *arguments], cwd=RACINE, capture_output=True, text=True)
     return Issue(etape, fini.returncode, time.perf_counter() - debut,
                  (fini.stdout + fini.stderr).strip(), True)
@@ -265,7 +266,7 @@ def calculs_d_avance():
         for etape, priorite, arguments in A_BLANC:
             lancees.append(subprocess.Popen(
                 ["nice", "-n", str(priorite), sys.executable,
-                 str(RACINE / "scripts" / etape.script), *arguments],
+                 str(RACINE / etape.script), *arguments],
                 cwd=RACINE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                 # Un groupe à lui, que l'on arrête avec ses calculs, et non une
                 # session : Linux partage les cœurs entre sessions sans lire

@@ -1,6 +1,6 @@
 """Les complémentaires sous les décisions 36 à 48, 154 et 155 : vivre de ses réserves, puis entrer au compte.
 
-LES DÉCISIONS (``docs/feuille_de_route_programme.md``, action 186). Une caisse
+LES DÉCISIONS (``proposition/docs/feuille_de_route_programme.md``, action 186). Une caisse
 garde ses cotisations et ses pensions tant qu'elle a de l'argent, puis entre
 dans la retraite de base, qui est le compte (154) : l'année où ses réserves
 s'épuisent, pas avant, « dans l'ordre mathématique démontré par notre modèle »
@@ -13,7 +13,7 @@ retraités (39).
 CE QUE CE MODULE CALCULE. Pour chaque caisse, de l'année de la bascule à 2070,
 ses réserves en fin d'année, en part de PIB, et l'année où elles passent sous
 zéro : celle de son entrée, que la table de la transition porte
-(``data/reference/regles/proposition/transition_des_pensions_en_cours.yaml``)
+(``proposition/data/reference/regles/proposition/transition_des_pensions_en_cours.yaml``)
 et qu'un test y relit. Il part de la trajectoire que le COR projette à
 législation inchangée (``comptes_complementaires.csv``, juin 2024), et en
 retire ce que les décisions coupent :

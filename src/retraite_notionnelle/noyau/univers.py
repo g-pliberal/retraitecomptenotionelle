@@ -6,7 +6,12 @@ Un fichier par univers dans ``data/reference/univers/``, un par couche dans
 ``data/reference/couches/``. Le droit réel n'a pas de fichier : c'est la carte
 des règles (``data/reference/regles/``), que chaque couche garde, neutralise ou
 complète des fiches de la théorie des comptes notionnels (``regles/theorie/``) et
-de celles de la proposition (``regles/proposition/``).
+de celles de la proposition.
+
+Ce que la proposition ajoute — son univers, ses couches, ses fiches, les
+variantes de ses études — se lit à part, sous les mêmes noms, dans
+``proposition/data/reference/`` : sans ce dossier restent le droit réel et les
+comptes notionnels purs (action 200, étape 2).
 
 Une couche fait six choses (liste ``operations_de_couche`` du vocabulaire), et
 chacune vise une fiche nommée ou un sélecteur (liste ``selecteurs``) :
@@ -46,18 +51,28 @@ from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
-from ..config import RACINE_DONNEES, RACINE_PROJET, Parametres
+from ..config import RACINE_DONNEES, RACINE_PROJET, RACINE_PROPOSITION, Parametres
 from ..donnees.chargement import charger_yaml
 from . import carte, contrats, vocabulaire
 from ..somme import somme_ordonnee
 
-UNIVERS = RACINE_DONNEES / "reference" / "univers"
-COUCHES = RACINE_DONNEES / "reference" / "couches"
+#: Un dossier de couches ou d'univers, ou plusieurs qui se complètent.
+Dossiers = Path | tuple[Path, ...]
+
+
+def dossiers(sorte: str, racine: Path = RACINE_DONNEES) -> tuple[Path, ...]:
+    """Où se lisent les ``univers``, les ``couches`` ou les ``variantes`` : sous la
+    racine des données, puis dans le dossier de la proposition."""
+    return racine / "reference" / sorte, RACINE_PROPOSITION / "data" / "reference" / sorte
+
+
+UNIVERS = dossiers("univers")
+COUCHES = dossiers("couches")
 #: Les univers d'une étude, sous le même contrat : aucun n'est un scénario du
 #: site ni n'entre au paquet ; l'étude en fait calculer un à la place de celui
 #: qu'il remplace (``Simulateur(variantes=…)``), et le pont passe son calcul au
 #: portage dans la demande (action 161).
-VARIANTES = RACINE_DONNEES / "reference" / "variantes"
+VARIANTES = dossiers("variantes")
 #: La couche du bas de chaque pile : la carte des règles elle-même.
 DROIT_REEL = "droit_reel"
 #: Le ``depuis`` d'une couche qui agit depuis toujours.
@@ -217,26 +232,45 @@ class Univers:
 
 # -- lecture -------------------------------------------------------------------
 
-def couches(dossier: Path = COUCHES) -> dict[str, dict]:
+def _par_nom(ou: Dossiers) -> dict[str, dict]:
+    """Chaque fichier, sous son nom, dans l'ordre alphabétique."""
+    chemins = sorted((c for dossier in ((ou,) if isinstance(ou, Path) else ou)
+                      for c in dossier.glob("*.yaml")), key=lambda c: c.stem)
+    doubles = {c.stem for c, suivant in zip(chemins, chemins[1:]) if c.stem == suivant.stem}
+    if doubles:
+        raise ValueError(f"deux fichiers pour un nom : {', '.join(sorted(doubles))}")
+    return {c.stem: charger_yaml(c) for c in chemins}
+
+
+def couches(dossier: Dossiers = COUCHES) -> dict[str, dict]:
     """Chaque couche sous le nom de son fichier."""
-    return {chemin.stem: charger_yaml(chemin) for chemin in sorted(dossier.glob("*.yaml"))}
+    return _par_nom(dossier)
 
 
-def univers_declares(dossier: Path = UNIVERS) -> dict[str, dict]:
+def univers_declares(dossier: Dossiers = UNIVERS) -> dict[str, dict]:
     """Chaque univers sous le nom de son fichier."""
-    return {chemin.stem: charger_yaml(chemin) for chemin in sorted(dossier.glob("*.yaml"))}
+    return _par_nom(dossier)
 
 
-def charger(dossier: Path = UNIVERS, dossier_couches: Path = COUCHES,
-            regles: Path = carte.REGLES) -> dict[str, Univers]:
+def charger(dossier: Dossiers = UNIVERS, dossier_couches: Dossiers = COUCHES,
+            regles: Path = carte.REGLES,
+            fiches_proposees: Path = carte.PROPOSITION) -> dict[str, Univers]:
     """Les univers, leur pile résolue, dans l'ordre de leurs numéros. Ce qui ne
     tient pas l'arrête : un moteur ne calcule pas un univers mal formé."""
-    return dict(_charger(dossier, dossier_couches, regles))
+    return dict(_charger(dossier, dossier_couches, regles, fiches_proposees))
+
+
+def charger_sous(racine: Path, sorte: str = "univers") -> dict[str, Univers]:
+    """Les ``univers``, ou les ``variantes``, lus sous une autre racine de données ;
+    ce qui est à la proposition, dans son dossier."""
+    return charger(dossiers(sorte, racine), dossiers("couches", racine),
+                   racine / "reference" / "regles")
 
 
 @lru_cache(maxsize=8)
-def _charger(dossier: Path, dossier_couches: Path, regles: Path) -> tuple[tuple[str, Univers], ...]:
-    erreurs = erreurs_de_structure(dossier, dossier_couches, regles)
+def _charger(dossier: Dossiers, dossier_couches: Dossiers, regles: Path,
+             fiches_proposees: Path) -> tuple[tuple[str, Univers], ...]:
+    erreurs = erreurs_de_structure(dossier, dossier_couches, regles, fiches_proposees)
     if erreurs:
         raise ValueError("univers mal formés :\n" + "\n".join(erreurs))
     lues = {nom: Couche.lue(donnee) for nom, donnee in couches(dossier_couches).items()}
@@ -252,11 +286,10 @@ def _charger(dossier: Path, dossier_couches: Path, regles: Path) -> tuple[tuple[
     return tuple((u.id, u) for u in tous)
 
 
-def de_la_proposition(dossier: Path = UNIVERS, dossier_couches: Path = COUCHES,
-                      regles: Path = carte.REGLES) -> tuple[Univers, ...]:
-    """Les univers de la proposition : tous, sauf le droit réel."""
-    return tuple(u for u in charger(dossier, dossier_couches, regles).values()
-                 if not u.est_le_droit_reel)
+def notionnels() -> tuple[Univers, ...]:
+    """Les univers des comptes notionnels, ceux de la théorie puis celui de la
+    proposition : tous, sauf le droit réel."""
+    return tuple(u for u in charger().values() if not u.est_le_droit_reel)
 
 
 # -- ce qu'une opération atteint ------------------------------------------------
@@ -292,7 +325,8 @@ def sans_decision(univers: Univers, fiches: dict[str, dict] | None = None) -> li
 
 # -- contrôle ------------------------------------------------------------------
 
-def constats(dossier: Path = UNIVERS, dossier_couches: Path = COUCHES) -> list[contrats.Constat]:
+def constats(dossier: Dossiers = UNIVERS,
+             dossier_couches: Dossiers = COUCHES) -> list[contrats.Constat]:
     """Ce que le contrat C.4 dit de chaque couche et de chaque univers."""
     validateur = contrats.Validateur("univers")
     sortie: list[contrats.Constat] = []
@@ -310,8 +344,9 @@ def _chemins(dossier: Path) -> dict[str, Path]:
     return {chemin.stem: chemin for chemin in sorted(dossier.glob("*.yaml"))}
 
 
-def erreurs_de_structure(dossier: Path = UNIVERS, dossier_couches: Path = COUCHES,
-                         regles: Path = carte.REGLES) -> list[str]:
+def erreurs_de_structure(dossier: Dossiers = UNIVERS, dossier_couches: Dossiers = COUCHES,
+                         regles: Path = carte.REGLES,
+                         fiches_proposees: Path = carte.PROPOSITION) -> list[str]:
     """Ce qui empêche de résoudre les piles : rien, si elles tiennent.
 
     Le contrat C.4 sans erreur ni manque ; chaque fichier nommé de son
@@ -323,8 +358,7 @@ def erreurs_de_structure(dossier: Path = UNIVERS, dossier_couches: Path = COUCHE
     """
     erreurs = [str(c) for c in constats(dossier, dossier_couches)]
     droit_reel = _chemins(regles)
-    ajoutables = {**_chemins(regles / carte.THEORIE.name),
-                  **_chemins(regles / carte.PROPOSITION.name)}
+    ajoutables = {**_chemins(regles / carte.THEORIE.name), **_chemins(fiches_proposees)}
     brutes = couches(dossier_couches)
     for nom, donnee in brutes.items():
         if donnee.get("id") != nom:
@@ -370,7 +404,8 @@ def _erreurs_de_couche(couche: Couche, droit_reel: dict, ajoutables: dict) -> li
             erreurs.append(f"{operation} : aucune fiche de la carte ne s'appelle ainsi")
         if operation.operation in AJOUTS and operation.fiche not in ajoutables:
             erreurs.append(f"{operation} : n'ajoute qu'une fiche de la théorie ou de la "
-                           "proposition (data/reference/regles/theorie/, proposition/)")
+                           "proposition (data/reference/regles/theorie/, "
+                           "proposition/data/reference/regles/proposition/)")
         if operation.operation == "changer_un_parametre":
             erreurs += _erreurs_de_changement(operation, {**droit_reel, **ajoutables})
         elif operation.parametre is not None or operation.valeur is not None:
@@ -562,8 +597,8 @@ def erreurs_de_la_theorie(nom: str, fiche: dict, texte: str) -> list[str]:
     return erreurs
 
 
-def controler(dossier: Path = UNIVERS, dossier_couches: Path = COUCHES,
-              regles: Path = carte.REGLES,
+def controler(dossier: Dossiers = UNIVERS, dossier_couches: Dossiers = COUCHES,
+              regles: Path = carte.REGLES, fiches_proposees: Path = carte.PROPOSITION,
               proposition: Path = TEXTE_DE_LA_PROPOSITION,
               theorie: Path = TEXTE_DE_LA_THEORIE) -> list[str]:
     """Ce qui ne va pas dans les univers : rien, s'ils tiennent.
@@ -571,13 +606,14 @@ def controler(dossier: Path = UNIVERS, dossier_couches: Path = COUCHES,
     Ce qu':func:`erreurs_de_structure` exige ; deux couches d'un univers qui
     ne décident pas autrement la même fiche ; une fiche qu'un sélecteur
     excepte, et qu'il atteint ; chaque passage cité entre guillemets par un
-    motif de couche, ou par une fiche de la proposition qui cite le README,
-    retrouvé mot pour mot dans le texte de la proposition (§ 3.1, § 3.2) : une
-    déduction n'est pas une lecture ; et, pour chaque fiche de la théorie, ce
-    qu':func:`erreurs_de_la_theorie` demande.
+    motif de couche, retrouvé mot pour mot dans le texte de la théorie ou dans
+    celui de la proposition, et par une fiche de la proposition qui cite le
+    README, dans ce dernier (§ 3.1, § 3.2) : une déduction n'est pas une lecture ;
+    et, pour chaque fiche de la théorie, ce qu':func:`erreurs_de_la_theorie`
+    demande.
     """
-    erreurs = erreurs_de_structure(dossier, dossier_couches, regles)
-    fiches = {**carte.fiches(regles), **carte.fiches_ajoutees(regles)}
+    erreurs = erreurs_de_structure(dossier, dossier_couches, regles, fiches_proposees)
+    fiches = {**carte.fiches(regles), **carte.fiches_ajoutees(regles, fiches_proposees)}
     brutes = couches(dossier_couches)
     for nom, donnee in univers_declares(dossier).items():
         pile = [c for c in donnee.get("couches") or [DROIT_REEL] if c != DROIT_REEL]
@@ -593,16 +629,15 @@ def controler(dossier: Path = UNIVERS, dossier_couches: Path = COUCHES,
             erreurs += [f"couche {nom} : sauf {fiche} : le sélecteur {{{sorte}: {valeur}}} "
                         "ne l'atteint pas"
                         for fiche in operation.sauf if fiche in fiches and fiche not in atteintes]
-    texte = texte_cite(proposition)
-    for nom, donnee in couches(dossier_couches).items():
+    du_modele, du_parti = texte_cite(theorie), texte_cite(proposition)
+    for nom, donnee in brutes.items():
         for operation in donnee.get("operations") or ():
-            for passage in citations(operation.get("motif")):
-                if passage not in texte:
-                    erreurs.append(f"couche {nom} : « {passage} » n'est pas dans {proposition.name}")
-    for nom, fiche in carte.fiches_de_la_proposition(regles / carte.PROPOSITION.name).items():
+            erreurs += [f"couche {nom} : « {passage} » n'est ni dans {theorie.name} ni dans "
+                        f"{proposition.name}" for passage in citations(operation.get("motif"))
+                        if passage not in du_modele and passage not in du_parti]
+    for nom, fiche in carte.fiches_de_la_proposition(fiches_proposees).items():
         erreurs += [f"fiche {nom} : {e}"
-                    for e in _passages_introuvables(fiche, proposition.name, texte)]
-    texte = texte_cite(theorie)
+                    for e in _passages_introuvables(fiche, proposition.name, du_parti)]
     for nom, fiche in carte.fiches_de_la_theorie(regles / carte.THEORIE.name).items():
-        erreurs += erreurs_de_la_theorie(nom, fiche, texte)
+        erreurs += erreurs_de_la_theorie(nom, fiche, du_modele)
     return erreurs

@@ -104,9 +104,9 @@ comme les types que le pont échange.
   page a changé. Seules les pages dont le formulaire est le sujet le figent
   entier (`FORMULAIRE_ENTIER`) ; les autres n'en gardent que la balise.
 - **Les mesures que l'accueil cite** (`MESURES_BLOCAGES`, dans `pages.js`) ne
-  s'écrivent pas à la main : `scripts/mesures_accueil.py` les refait comme
-  leurs tests, et GitHub les récrit à chaque fabrique (action 163). Une mesure
-  de plus s'y déclare, avec sa précision et son calcul.
+  s'écrivent pas à la main : `proposition/scripts/mesures_accueil.py` les
+  refait comme leurs tests, et GitHub les récrit à chaque fabrique (action
+  163). Une mesure de plus s'y déclare, avec sa précision et son calcul.
 - **Ce qu'un écran montre se vérifie dans un vrai navigateur** :
   `tests/test_ecrans.py` pilote Chromium à plusieurs largeurs, du plus petit
   téléphone au bureau — rien ne déborde ni ne défile en largeur, une légende

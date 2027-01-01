@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dessine l'image d'aperçu de partage, ``moteur/apercu.png``.
 
-    python scripts/fabriquer_apercu.py
+    python proposition/scripts/fabriquer_apercu.py
 
 Collée dans un réseau social ou une messagerie, l'adresse d'une page du site
 s'affiche avec une image : celle-ci, la même pour les neuf pages, que
@@ -36,7 +36,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-RACINE = Path(__file__).resolve().parents[1]
+RACINE = Path(__file__).resolve().parents[2]
 ACCUEIL = RACINE / "index.html"
 FEUILLE = RACINE / "moteur" / "style.css"
 POLICES = RACINE / "moteur" / "polices"

@@ -3,7 +3,7 @@
  * parti (le scénario 6) met de côté, et elle seule.
  *
  * Les valeurs attendues sont posées à la main depuis les décisions du
- * propriétaire (`docs/feuille_de_route_programme.md`), jamais lues au moteur :
+ * propriétaire (`proposition/docs/feuille_de_route_programme.md`), jamais lues au moteur :
  *
  * - 147 : « il y a une contribution sur 1% de la pension qui sert à alimenter un
  *   fond en cas de baisse. On utilise seulement l'argent de ce fond […]. Si cela

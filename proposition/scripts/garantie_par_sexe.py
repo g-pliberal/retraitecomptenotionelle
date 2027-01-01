@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Ce que le déplacement UNIFORME de la distribution cache, mesuré.
 
-    python scripts/garantie_par_sexe.py
-    python scripts/garantie_par_sexe.py --json garantie_sexe.json
+    python proposition/scripts/garantie_par_sexe.py
+    python proposition/scripts/garantie_par_sexe.py --json garantie_sexe.json
 
 CE QU'IL MESURE
 ---------------
@@ -97,7 +97,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from retraite_notionnelle.somme import somme_ordonnee
 from retraite_notionnelle import memoire, pont  # noqa: E402

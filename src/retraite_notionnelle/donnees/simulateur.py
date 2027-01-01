@@ -44,8 +44,8 @@ DONNEES = frozenset({
 
 #: Les cinq scénarios notionnels, dans l'ordre où ils s'affichent, avec le
 #: numéro et le titre sous lesquels le tableau, la page et l'API les citent :
-#: les univers de la proposition (``data/reference/univers/``, § 4.8), dont
-#: chacun est une pile de couches posée sur le droit réel.
+#: les univers que ``noyau/univers.py`` lit (§ 4.8), dont chacun est une pile de
+#: couches posée sur le droit réel.
 #:
 #: Deux paires, puis un sixième. 2 et 3 ne portent au compte que la part
 #: SALARIALE de la cotisation, 4 et 5 y ajoutent la couche de la part
@@ -57,7 +57,7 @@ DONNEES = frozenset({
 #: bascule, puis un taux unique de 18 % pour tous à compter d'elle, et une
 #: garantie vieillesse individualisée, financée par l'impôt, par-dessus.
 SCENARIOS_NOTIONNELS = tuple((u.id, u.numero, u.nom)
-                             for u in univers_de_droit.de_la_proposition())
+                             for u in univers_de_droit.notionnels())
 
 
 
@@ -74,7 +74,7 @@ class SimulateurDeDonnees:
                 "Lancer le simulateur depuis la racine du dépôt, ou renseigner "
                 "Parametres(racine_donnees=...)."
             )
-        #: Les univers d'une étude (``data/reference/variantes/``), chacun à la
+        #: Les univers d'une étude (``proposition/data/reference/variantes/``), chacun à la
         #: place de l'univers de la proposition dont il porte la clé : le
         #: paquet ne les porte pas, et le pont passe leur calcul au portage
         #: dans la demande (:attr:`univers_de_la_demande`, action 161).
@@ -228,20 +228,19 @@ class SimulateurDeDonnees:
         """Ce que le droit a servi aux pensions liquidées, date d'effet par date d'effet."""
         return RevalorisationsPensions(self.parametres.racine_donnees)
 
-    # -- les univers de la proposition ---------------------------------------
+    # -- les univers ---------------------------------------------------------
 
     @cached_property
     def univers(self) -> dict[str, univers_de_droit.Univers]:
         """Les six scénarios, chacun un univers de droit (docs/architecture.md,
-        § 4.8), lus sous la racine des données du simulateur ; une variante
-        d'une étude à la place de celui qu'elle remplace, sous sa clé."""
-        reference = self.parametres.racine_donnees / "reference"
-        lus = univers_de_droit.charger(reference / "univers", reference / "couches",
-                                       reference / "regles")
+        § 4.8), lus sous la racine des données du simulateur, celui de la
+        proposition dans son dossier ; une variante d'une étude à la place de
+        celui qu'elle remplace, sous sa clé."""
+        lus = univers_de_droit.charger_sous(self.parametres.racine_donnees)
         for cle in self.variantes:
             if cle not in lus or lus[cle].est_le_droit_reel:
                 raise ValueError(f"la variante {self.variantes[cle].id} ne remplace aucun "
-                                 f"univers de la proposition : {cle}")
+                                 f"univers notionnel : {cle}")
         return {cle: self.variantes.get(cle, u) for cle, u in lus.items()}
 
     @property

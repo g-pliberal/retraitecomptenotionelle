@@ -1,8 +1,8 @@
 """La transition de la proposition, caisse par caisse, la règle du scénario 6.
 
 Décisions 37, 40, 87, 109, 113, 129, 153, 154 et 155 du programme
-(``docs/feuille_de_route_programme.md``), fiche
-``data/reference/regles/proposition/transition_des_pensions_en_cours.yaml``.
+(``proposition/docs/feuille_de_route_programme.md``), fiche
+``proposition/data/reference/regles/proposition/transition_des_pensions_en_cours.yaml``.
 Les essais du moteur sont écrits sur le portage, dans
 ``tests/js/transition-des-pensions-en-cours.test.js`` ; ce fichier les joue
 seuls dans la suite rapide, et tient ce que le coût agrégé, qui s'écrit en
@@ -310,7 +310,7 @@ def test_chaque_complementaire_a_son_sort():
             code = catalogue[code].integre_dans
         return code
 
-    transition = transition_des_pensions_en_cours(RACINE_DONNEES)
+    transition = transition_des_pensions_en_cours()
     assert transition["annees_de_baisse"] == 5
     a_part = set(transition["caisses_a_part"])
     assert a_part <= set(catalogue.codes)

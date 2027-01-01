@@ -5,7 +5,7 @@ la règle d'avant baisse les pensions en cours d'un coup, quand le modèle étal
 la baisse, α = 1 retire au scénario 6 ce que le nombre de retraités par
 cotisant lui demande, et la crise de l'emploi passe par la variante d'emploi
 que la page Coût sait déjà faire. Puis l'étude de
-``scripts/indexation_scenario_6.py``, sur ce qu'elle établit par
+``proposition/scripts/indexation_scenario_6.py``, sur ce qu'elle établit par
 construction.
 """
 
@@ -77,7 +77,7 @@ def test_la_masse_du_stock_est_celle_des_prix_fois_le_chemin_d_un_euro():
     sa masse sous une voie est sa masse sous les prix, fois ce que devient un
     euro de la bascule. L'étude sépare ainsi le stock des nouvelles sans
     recalculer le stock seul sous chaque voie."""
-    sys.path.insert(0, str(RACINE / "scripts"))
+    sys.path.insert(0, str(RACINE / "proposition" / "scripts"))
     import indexation_scenario_6 as script
 
     voies, trajectoires = I.charger()
@@ -94,7 +94,7 @@ def test_sous_la_voie_1_decidee_le_cout_suit_la_prime_que_la_reserve_fixe():
     """La voie 1 décidée revalorise le stock sur sa prime, sa réserve et sa
     dette, que la masse du stock mesure : la masse du stock sous elle est sa
     masse sous les prix, fois le chemin d'un euro que le module calcule."""
-    sys.path.insert(0, str(RACINE / "scripts"))
+    sys.path.insert(0, str(RACINE / "proposition" / "scripts"))
     import indexation_scenario_6 as script
 
     voies, trajectoires = I.charger()
@@ -134,7 +134,7 @@ LUS = {("voie_2", "cor"), ("decidee", "cor"), ("regle", "cor"), ("voie_3", "cor"
 
 @pytest.fixture(scope="module")
 def etude():
-    sys.path.insert(0, str(RACINE / "scripts"))
+    sys.path.insert(0, str(RACINE / "proposition" / "scripts"))
     import indexation_scenario_6 as script
 
     return script.etudier(seulement=LUS)

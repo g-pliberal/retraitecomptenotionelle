@@ -1,10 +1,10 @@
-# La proposition rétroactive (docs/architecture.md, § 4.8) : une autre loi,
-# appliquée depuis l'origine, « comme si la règle avait toujours existé ».
-# Posée au-dessus d'une transition, elle n'agit qu'à compter de sa date : c'est
-# la proposition prospective.
+# Les comptes notionnels (docs/comptes_notionnels.md ; docs/architecture.md,
+# § 4.8) : une autre loi, appliquée depuis l'origine, comme si elle avait
+# toujours existé. Posée au-dessus d'une transition, elle n'agit qu'à compter
+# de sa date : ce sont les scénarios prospectifs.
 #
 # Ce qu'elle neutralise, elle le neutralise par l'étape que la fiche dit
-# appliquer, ou par son nom quand le texte de la proposition la nomme. Une
+# appliquer, ou par son nom quand le texte de la théorie la nomme. Une
 # fiche du droit réel qui ne dit pas encore son étape n'est atteinte que par
 # son nom : la carte la montre alors sans décision. Ce qu'elle garde par son
 # nom dans une étape qu'elle neutralise, son sélecteur l'excepte (`sauf`).
@@ -93,13 +93,13 @@ operations:
 - operation: garder
   vise: rafp_assiette_plafond
   motif: >-
-    « Une réforme de la répartition ne l'atteint pas — il est donc retiré des
-    six totaux et servi à l'identique, à son propre barème, affiché à côté »
+    « Une réforme de la répartition ne l'atteint pas ; elle est servie à l'identique et
+    affichée à côté »
 - operation: garder
   vise: rafp_majoration_capital
   motif: >-
-    « Une réforme de la répartition ne l'atteint pas — il est donc retiré des
-    six totaux et servi à l'identique, à son propre barème, affiché à côté »
+    « Une réforme de la répartition ne l'atteint pas ; elle est servie à l'identique et
+    affichée à côté »
 - operation: garder
   vise: assiette_minimale_agricole
   motif: le compte reçoit la cotisation que le régime prélève, sur l'assiette que la règle fixe

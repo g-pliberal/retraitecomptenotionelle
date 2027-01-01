@@ -3,7 +3,7 @@
 LA DÉCISION. Le programme remplace la taxe foncière par une taxe annuelle sur
 la valeur du terrain, à 2 %, dont un point va aux retraites et l'autre aux
 communes, à la place de la taxe foncière (décisions 9 et 80 de
-``docs/feuille_de_route_programme.md``, action 186). Elle entre en vigueur
+``proposition/docs/feuille_de_route_programme.md``, action 186). Elle entre en vigueur
 dans les mois qui suivent le vote (décision 81) : le coût la compte dès la
 bascule. L'étude est ``docs/feuille_de_route/186/2026-11-07-recettes-tva-lvt.md``.
 

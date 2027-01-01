@@ -389,7 +389,7 @@ def test_une_fiche_complete_est_mure(tmp_path):
     """La fiche A.1 de l'architecture, posée seule dans une carte : ni erreur,
     ni manque."""
     _ecrire(tmp_path, _fiche_de_l_annexe_a())
-    assert carte.controler(tmp_path) == []
+    assert carte.controler(tmp_path, tmp_path / "aucune") == []
     assert carte.manques(tmp_path) == {}
 
 
@@ -404,7 +404,7 @@ def test_le_controle_dit_ce_qui_ne_tient_pas(tmp_path):
                           {"fiche": relation["id"], "role": "elle-même"}]
     relation["remplacee_par"] = "chimere"
     _ecrire(tmp_path, relation)
-    erreurs = carte.controler(tmp_path)
+    erreurs = carte.controler(tmp_path, tmp_path / "aucune")
     assert any(e.startswith("mal_nommee :") for e in erreurs), erreurs
     assert any("« licorne »" in e for e in erreurs), erreurs
     assert any(f"« {relation['id']} »" in e for e in erreurs), erreurs

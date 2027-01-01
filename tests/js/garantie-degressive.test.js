@@ -1,7 +1,7 @@
 /**
  * La garantie vieillesse dégressive du scénario 6 (action 186, chantier 3).
  *
- * Décision 100 du programme (`docs/feuille_de_route_programme.md`), le 9
+ * Décision 100 du programme (`proposition/docs/feuille_de_route_programme.md`), le 9
  * novembre 2026 : « Jusqu'à la moitié du plancher (525 € seul, 400 € en
  * couple), la pension est retirée en entier, comme aujourd'hui ; au-delà, de
  * moitié seulement, et le complément s'éteint à une fois et demie le plancher

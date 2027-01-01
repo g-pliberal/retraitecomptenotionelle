@@ -3,8 +3,9 @@
 Depuis Python 3.12, ``sum()`` additionne les flottants en somme compensée ;
 sous 3.11, de gauche à droite. Les fichiers fabriqués en différaient au
 dernier chiffre, et une session sous 3.13 voyait périmé ce que GitHub, sous
-3.11, venait de fabriquer (action 148, étape 1). ``src/`` et ``scripts/``
-additionnent par :func:`retraite_notionnelle.somme.somme_ordonnee`. Seuls les scripts
+3.11, venait de fabriquer (action 148, étape 1). ``src/``, ``scripts/`` et
+``proposition/scripts/`` additionnent par
+:func:`retraite_notionnelle.somme.somme_ordonnee`. Seuls les scripts
 de ``scripts/fetch/``, autonomes, qui lisent les sources et ne fabriquent
 rien de ce que GitHub refait, gardent ``sum()``.
 """
@@ -29,7 +30,7 @@ def _appels_de_sum(chemin: Path) -> list[int]:
 
 def test_aucun_sum_dans_le_code_qui_fabrique():
     fautes = []
-    for dossier in ("src", "scripts"):
+    for dossier in ("src", "scripts", "proposition/scripts"):
         for chemin in sorted((RACINE / dossier).rglob("*.py")):
             relatif = chemin.relative_to(RACINE)
             if relatif.parts[:2] == ("scripts", "fetch"):

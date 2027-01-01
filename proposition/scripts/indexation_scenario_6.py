@@ -6,7 +6,7 @@ masse salariale) et 49 (rendue au plus vite) laissent un nœud : la règle du
 stock baisse en euros dès que l'inflation reste sous la hausse du nombre de
 retraités par cotisant, et sa dette ne se rend pas. Le propriétaire demande
 trois voies neuves, chiffrées au modèle, avec la règle d'avant pour comparer
-(``data/reference/etudes/indexation_scenario_6.yaml``) :
+(``proposition/data/reference/etudes/indexation_scenario_6.yaml``) :
 
 1. une prime payée d'avance par le stock, mise en réserve, qui paie son
    plancher ;
@@ -51,7 +51,7 @@ la réserve et les primes à venir suffisent, ou seulement quand la réserve seu
 suffit (``--seuil``). Sa réserve se mesure sur la masse du stock sous les prix,
 que le coût donne, la même sous les trois trajectoires.
 
-Usage : ``python scripts/indexation_scenario_6.py`` (une quarantaine de
+Usage : ``python proposition/scripts/indexation_scenario_6.py`` (une quarantaine de
 calculs du coût, six secondes chacun, la grille gardée), ``--annees`` pour
 chaque année de 2026 à 2070, ``--csv chemin`` pour tout écrire.
 ``--decidee`` n'imprime que la voie 1 décidée.
@@ -65,7 +65,7 @@ import sys
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
-RACINE = Path(__file__).resolve().parents[1]
+RACINE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE / "src"))
 
 from retraite_notionnelle import indexation_programme as I  # noqa: E402

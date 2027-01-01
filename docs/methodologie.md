@@ -110,7 +110,7 @@ l'indice du compte (§5). Trois règles en découlent, et le scénario décide :
   suit l'indice du compte. Jusque-là, elle sert ses pensions à ses règles,
   celles d'avant la bascule comme celles d'après, et garde ses cotisations.
   C'est la transition de la proposition, et d'elle seule
-  (`data/reference/regles/proposition/transition_des_pensions_en_cours.yaml`).
+  (`proposition/data/reference/regles/proposition/transition_des_pensions_en_cours.yaml`).
 
 Une pension qui suit la masse salariale baisse en euros l'année où celle-ci
 recule. La proposition, et elle seule, a pour cela un **fonds des mauvaises
@@ -121,7 +121,7 @@ placé au même indice, et compté à part : le régime dépense autant avec ou 
 lui. La garantie vieillesse complète la pension qui reste après la retenue. Sur
 les hypothèses du site, l'indice ne recule jamais après la bascule : le fonds
 reçoit, et ne paie rien
-(`data/reference/regles/proposition/fonds_des_mauvaises_annees.yaml`).
+(`proposition/data/reference/regles/proposition/fonds_des_mauvaises_annees.yaml`).
 
 Le montant affiché en tête de chaque scénario reste celui du départ, dans les
 euros de l'année choisie.
@@ -771,9 +771,9 @@ défavorable** :
 **Le taux de cotisation fait exception, et c'est le seul.** Celui de la
 proposition est fixé par le programme (§8). Le régime fusionné en porte aussi un,
 que lisent les études qui comparent la proposition à un régime unique au taux
-d'aujourd'hui (variantes `*_regime_unique`, `scripts/solde_fusion.py`). Le retenir
-« au plus défavorable » n'aurait pas de sens : un taux plus faible réduit les droits, mais
-réduit tout autant les prélèvements. Retenir le maximum n'est pas meilleur : ce
+d'aujourd'hui (variantes `*_regime_unique`, `proposition/scripts/solde_fusion.py`). Le
+retenir « au plus défavorable » n'aurait pas de sens : un taux plus faible réduit les
+droits, mais réduit tout autant les prélèvements. Retenir le maximum n'est pas meilleur : ce
 maximum est aujourd'hui le taux d'équilibre d'une caisse publique
 (<!--chiffre:mesure(fusion?champ=taux_cotisation_retraite&critere=le_plus_eleve)-->41,8<!--/--> %), fixé pour combler un déficit et non pour ouvrir des droits. Le
 régime fusionné retient donc la **somme des taux d'un statut pivot** — régime

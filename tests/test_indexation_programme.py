@@ -428,7 +428,7 @@ def test_une_seule_part_se_mesure(projection):
 # -- sur le modèle : la voie 1 décidée -------------------------------------------
 #
 # Un stock qui fond de 7 % par an : les propriétés qui suivent tiennent pour
-# toute survie, le coût donnant la sienne (``scripts/indexation_scenario_6.py``).
+# toute survie, le coût donnant la sienne (``proposition/scripts/indexation_scenario_6.py``).
 SURVIE = tuple((annee, 0.93 ** (annee - 2026)) for annee in range(2026, 2071))
 
 

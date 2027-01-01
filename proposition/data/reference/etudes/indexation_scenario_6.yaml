@@ -1,6 +1,6 @@
 # L'INDEXATION DES PENSIONS SERVIES DU SCÉNARIO 6, ET LES TROIS VOIES DU STOCK
 # ------------------------------------------------------------------------------
-# L'étude de scripts/indexation_scenario_6.py (action 186, chantier 5). Ce
+# L'étude de proposition/scripts/indexation_scenario_6.py (action 186, chantier 5). Ce
 # fichier n'est pas un univers de droit : il ne touche pas le moteur d'une
 # carrière, seulement ce que le coût fait des pensions du scénario 6 une fois
 # liquidées (src/retraite_notionnelle/indexation_programme.py). Il n'entre ni
@@ -9,7 +9,7 @@
 # 153, fiche transition_des_pensions_en_cours), qui a remplacé ce que l'étude
 # compare. Les voies gardent leur règle : la baisse d'un coup, à la bascule.
 #
-# CE QUI EST DÉCIDÉ (docs/feuille_de_route_programme.md, « Ce qui est décidé »)
+# CE QUI EST DÉCIDÉ (proposition/docs/feuille_de_route_programme.md, « Ce qui est décidé »)
 #   41 : α = 1, les retraités portent toute la hausse du nombre de retraités
 #        par cotisant. Les pensions nouvelles suivent la masse salariale par
 #        retraité ; celles du stock, les prix moins cette hausse.

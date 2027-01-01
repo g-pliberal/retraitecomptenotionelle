@@ -4,6 +4,8 @@ paths:
   - "CLAUDE.md"
   - ".claude/rules/**"
   - "docs/**"
+  - "proposition/*.md"
+  - "proposition/docs/**"
   - "data/reference/prose/**"
 ---
 
@@ -11,9 +13,9 @@ paths:
 
 Claude Code charge cette règle à la première lecture ou écriture d'un
 document — `README.md`, un `CLAUDE.md`, une règle de `.claude/rules/`, un
-fichier de `docs/` — ou du zonage, `data/reference/prose/`, en plus de
-`CLAUDE.md`. Ce qu'une étape écrit de sa documentation, et où :
-`documentation.md`.
+fichier de `docs/` ou de `proposition/docs/` — ou du zonage,
+`data/reference/prose/`, en plus de `CLAUDE.md`. Ce qu'une étape écrit de sa
+documentation, et où : `documentation.md`.
 
 - **La prose** : chaque document a son régime, déclaré dans
   `data/reference/prose/zones.yaml` — `etat` (tout chiffre y est ancré sur une
@@ -22,8 +24,8 @@ fichier de `docs/` — ou du zonage, `data/reference/prose/`, en plus de
   (`docs/fraicheur.md`). Un récit ne s'écrit pas au milieu d'un état : il va
   dans la feuille de route ou une archive. Après toute modification de la
   prose : `python scripts/verifier_prose.py --corriger`. Les tableaux de
-  `docs/chiffrage_plf.md` s'écrivent par `python scripts/chiffrage_plf.py`,
-  jamais à la main.
+  `proposition/docs/chiffrage_plf.md` s'écrivent par
+  `python proposition/scripts/chiffrage_plf.py`, jamais à la main.
 - **Rien ne se perd** (`docs/architecture.md`, § 12) : un récit ne se réécrit
   pas, et un déplacement de fichiers se vérifie avant d'être commité, par
   `python scripts/conservation.py --depuis HEAD`. Une seule session déplace

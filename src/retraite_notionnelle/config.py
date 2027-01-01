@@ -27,6 +27,10 @@ from pathlib import Path
 
 RACINE_PROJET = Path(__file__).resolve().parents[2]
 RACINE_DONNEES = RACINE_PROJET / "data"
+#: Ce qui n'est qu'au parti, bâti comme le dépôt (``data/``, ``docs/``,
+#: ``scripts/``) : sa proposition se pose sur la théorie, qui se lit sans elle
+#: (``proposition/LISEZ-MOI.md``, action 200).
+RACINE_PROPOSITION = RACINE_PROJET / "proposition"
 
 
 #: Fenêtre de lissage de la règle italienne, en années. Ce n'est pas un défaut
@@ -280,7 +284,7 @@ class StockAgeLegal(str, Enum):
     comptes notionnels, au diviseur de l'âge du départ, plus long à 60 ans
     qu'à 65 : l'assuré parti à 60 ans en 2010, à l'âge que sa loi lui ouvrait,
     se voit compter après coup quatre années de rente de plus. C'est la parade
-    à ce grief que ``scripts/stock_age_legal.py`` chiffre (action 161), et
+    à ce grief que ``proposition/scripts/stock_age_legal.py`` chiffre (action 161), et
     l'âge de référence y est l'âge légal de la proposition,
     ``Parametres.age_legal_liberal``. ``None``, le défaut, ne convertit rien.
 
@@ -713,7 +717,7 @@ class Parametres:
 
     #: Le stock à l'âge légal : ``None``, le défaut, ne convertit rien ;
     #: ``DROIT_COMMUN``, ``TOUT_DROIT`` et ``ACQUIS`` sont les variantes que
-    #: ``scripts/stock_age_legal.py`` chiffre (action 161), et qu'aucun
+    #: ``proposition/scripts/stock_age_legal.py`` chiffre (action 161), et qu'aucun
     #: réglage du site ne porte. Voir :class:`StockAgeLegal`.
     stock_age_legal: StockAgeLegal | None = None
 
@@ -738,7 +742,7 @@ class Parametres:
     #: prélève le taux du régime fusionné ; une suite de tranches ``(haute,
     #: taux, taux_salarie)``, la borne haute en plafonds annuels de la Sécurité
     #: sociale (``None`` : sans plafond), prélève par tranches, sur le revenu de
-    #: l'année ramené à douze mois — les barèmes que ``scripts/solde_fusion.py``
+    #: l'année ramené à douze mois — les barèmes que ``proposition/scripts/solde_fusion.py``
     #: chiffre (action 161), et qu'aucun réglage du site ne porte. Voir
     #: ``moteur.compte.taux_du_bareme``.
     bareme_regime_unique: tuple[tuple[float | None, float, float], ...] | None = None
@@ -804,7 +808,7 @@ class Parametres:
     #: qu'on lise d'où il vient. Les 18 % et les 5 % capitalisés suivent la
     #: même clé : 4,95 + 1,38 pour l'assuré, 13,05 + 3,62 pour l'employeur.
     #:
-    #: **Pourquoi celui-là**, et ``scripts/partage_taux_unique.py`` le mesure
+    #: **Pourquoi celui-là**, et ``proposition/scripts/partage_taux_unique.py`` le mesure
     #: (action 56 de la feuille de route) : c'est le seul partage dont la
     #: baisse arrive en entier le lendemain de la réforme, sans hypothèse
     #: d'incidence, et le seul qui rende quelque chose au voisinage du SMIC.

@@ -80,9 +80,12 @@ RACINE = Path(__file__).resolve().parents[1]
 PAQUET = "src/retraite_notionnelle/"
 PORTAGE = "moteur/js/"
 INDEX = "index.html"
-REGLES = "data/reference/regles/"
+#: Les fiches de règles, et celles de la proposition, dans son dossier.
+REGLES = ("data/reference/regles/", "proposition/data/reference/regles/")
 COUT = "src/retraite_notionnelle/cout.py"
 REGENERER = "scripts/regenerer.py"
+#: Le Python dont ``--couverture`` mesure les lignes exécutées.
+PYTHON_MESURE = ("src/", "scripts/", "proposition/scripts/")
 MESURE = RACINE / ".cache" / "jumeaux" / "couverture.json"
 #: Les fichiers de règles du moteur Python, que le retrait supprime (action 161,
 #: étape 6) : ses trois dossiers, et six fichiers à la racine du paquet. Une
@@ -127,7 +130,7 @@ JETON = re.compile(r"(?<![\w/.-])((?:\.\.?/)*(?:[\w-]+/)*[\w-]+\.(?:py|mjs|js))\
                    r"|(?<![\w.])(retraite_notionnelle(?:\.\w+)+)")
 ANCRE = re.compile(r"<!--chiffre:(.*?)-->")
 DE = re.compile(r"[?&(]de=([^&)]+)")
-ETAPE = re.compile(r'Etape\(\s*"[^"]*",\s*"([\w.]+\.py)"')
+ETAPE = re.compile(r'Etape\(\s*"[^"]*",\s*"([\w./]+\.py)"')
 
 
 def _ligne(debuts: list[int], position: int) -> int:
@@ -175,15 +178,18 @@ class Module:
     #: Le nom qu'un import lui donne : ``retraite_notionnelle.droit.liquider``,
     #: ``construire_donnees``, ``fetch.lecture_pdf``, ``outils_web``.
     nom: str
-    #: ``modele`` (``src/``), ``script`` (``scripts/`` et les hooks) ou ``test``.
+    #: ``modele`` (``src/``), ``script`` (``scripts/``, ceux de la proposition et
+    #: les hooks) ou ``test``.
     sorte: str
 
 
 #: Où un import se cherche, comme ``sys.path`` le ferait : un script ou un test
 #: se lance depuis son dossier (``None``), puis ajoute ceux des scripts et des
 #: sources ; un module du paquet ne voit que ``src/``.
-CHEMINS_D_IMPORT = {"modele": ("src",), "script": (None, "scripts", "scripts/fetch", "src"),
-                    "test": (None, "tests", "scripts", "scripts/fetch", "src")}
+CHEMINS_D_IMPORT = {
+    "modele": ("src",),
+    "script": (None, "scripts", "scripts/fetch", "proposition/scripts", "src"),
+    "test": (None, "tests", "scripts", "scripts/fetch", "proposition/scripts", "src")}
 
 
 def modules_python(fichiers: list[str]) -> dict[str, Module]:
@@ -198,7 +204,7 @@ def modules_python(fichiers: list[str]) -> dict[str, Module]:
                 nom = nom[:-1]
         elif morceaux[0] == "scripts":
             nom, sorte = morceaux[1:], "script"
-        elif morceaux[:2] == [".claude", "hooks"]:
+        elif morceaux[:2] in ([".claude", "hooks"], ["proposition", "scripts"]):
             nom, sorte = morceaux[2:], "script"
         elif morceaux[0] == "tests":
             nom, sorte = morceaux[1:], "test"
@@ -789,8 +795,7 @@ class Carte:
         self.ancres, self.ancres_mortes = ancres(racine, self.fichiers, self.resolveur)
         jumeaux = {p.python for p in self.paires} | {p.javascript for p in self.paires}
         self.mentions = mentions(racine, self.fichiers, self.resolveur, jumeaux)
-        fabrique = [REGENERER] + [f"scripts/{nom}" for nom in
-                                  ETAPE.findall(_lire(racine, REGENERER))]
+        fabrique = [REGENERER] + ETAPE.findall(_lire(racine, REGENERER))
         self.fabrique = self.python.fermeture(c for c in fabrique if c in self.python.modules)
         self.cout = self.python.fermeture([COUT]) if COUT in self.python.modules else set()
         self.par_chemin: dict[str, list[Renvoi]] = defaultdict(list)
@@ -967,7 +972,7 @@ class Sonde:
     def __init__(self, dossier: str | Path):
         self.dossier = Path(dossier)
         self.vues: dict[str, set[int]] = defaultdict(set)
-        self.prefixes = (str(RACINE / "src") + os.sep, str(RACINE / "scripts") + os.sep)
+        self.prefixes = tuple(str(RACINE / d) + os.sep for d in PYTHON_MESURE)
 
     def demarrer(self) -> "Sonde":
         surveillance = sys.monitoring
@@ -1077,7 +1082,7 @@ def lire_la_sonde(dossier: Path, fichiers: list[str], racine: Path = RACINE) -> 
             continue
     sortie = {}
     for relatif in fichiers:
-        if relatif.endswith(".py") and relatif.startswith(("src/", "scripts/")):
+        if relatif.endswith(".py") and relatif.startswith(PYTHON_MESURE):
             executables = lignes_executables(_lire(racine, relatif), relatif)
             sortie[relatif] = {"executables": sorted(executables),
                                "executees": sorted(vues[relatif] & executables)}

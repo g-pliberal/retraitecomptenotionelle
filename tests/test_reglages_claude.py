@@ -295,8 +295,8 @@ def test_les_skills_fournis_hors_sujet_ne_s_annoncent_plus():
 
 
 def test_le_skill_des_presentations_reste_annonce():
-    """`docs/presentation_adherents_*.pptx` : le dépôt s'en sert."""
-    assert list((RACINE / "docs").glob("presentation_adherents_*.pptx"))
+    """`proposition/docs/presentation_adherents_*.pptx` : le dépôt s'en sert."""
+    assert list((RACINE / "proposition" / "docs").glob("presentation_adherents_*.pptx"))
     assert f"anthropic-skills:{SKILL_DU_COMPTE_GARDE}" not in REGLAGES.get("skillOverrides", {})
 
 

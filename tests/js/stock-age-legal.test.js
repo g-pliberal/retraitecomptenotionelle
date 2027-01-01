@@ -1,6 +1,6 @@
 /**
  * Le stock à l'âge légal (`stock_age_legal`, action 161) : la parade que
- * `scripts/stock_age_legal.py` chiffre au grief d'une pension déjà liquidée
+ * `proposition/scripts/stock_age_legal.py` chiffre au grief d'une pension déjà liquidée
  * que le compte rétroactif ferait payer de l'âge de son départ, quand cet âge
  * était celui que sa loi lui ouvrait. Le défaut, `null`, ne touche rien.
  *

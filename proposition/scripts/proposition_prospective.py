@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """La proposition à 18 %, PROSPECTIVE : le stock intact, les droits acquis figés.
 
-    python scripts/proposition_prospective.py
-    python scripts/proposition_prospective.py --json p.json
+    python proposition/scripts/proposition_prospective.py
+    python proposition/scripts/proposition_prospective.py --json p.json
 
 CE QU'ELLE EST
 --------------
@@ -33,7 +33,7 @@ coût est imprimé à part.
 CE QU'IL EMPRUNTE
 -----------------
 La variante est un univers, la pile du scénario 5 et les couches de la
-proposition (``data/reference/variantes/``) : le simulateur de l'étude la
+proposition (``proposition/data/reference/variantes/``) : le simulateur de l'étude la
 calcule à la place du scénario 6, et le pont la passe au portage dans la
 demande, qui simule la grille du coût et les cas types (action 161). L'étude
 ne remplace que la liste ``cout.CLES_PROSPECTIVES``, une fonction du coût,
@@ -49,7 +49,7 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from retraite_notionnelle import cout as C  # noqa: E402
 from retraite_notionnelle import memoire, pont  # noqa: E402
@@ -64,7 +64,7 @@ from retraite_notionnelle.donnees.simulateur import SimulateurDeDonnees  # noqa:
 
 LIBERAL = "notionnel_liberal"
 #: La variante, le scénario 5 à 18 % : son univers, sous
-#: ``data/reference/variantes/``, que l'étude calcule à la place du scénario 6.
+#: ``proposition/data/reference/variantes/``, que l'étude calcule à la place du scénario 6.
 PROSPECTIVE = "notionnel_liberal_prospectif"
 ANNEES_AFFICHEES: tuple[int, ...] = (2026, 2030, 2040, 2050, 2060, 2070)
 CAS_AFFICHES: tuple[str, ...] = (
@@ -78,9 +78,7 @@ def simulateur(parametres: Parametres) -> SimulateurDeDonnees:
     """Le simulateur de l'étude : la proposition prospective à la place du
     scénario 6, lue sous les données de ``parametres``. Le pont passe son
     calcul au portage dans la demande (``SimulateurDeDonnees.univers_de_la_demande``)."""
-    reference = parametres.racine_donnees / "reference"
-    variante = univers.charger(reference / "variantes", reference / "couches",
-                               reference / "regles")[PROSPECTIVE]
+    variante = univers.charger_sous(parametres.racine_donnees, "variantes")[PROSPECTIVE]
     return SimulateurDeDonnees(parametres, variantes={LIBERAL: variante})
 
 

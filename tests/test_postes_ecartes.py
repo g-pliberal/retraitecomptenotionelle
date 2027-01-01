@@ -16,7 +16,7 @@ import pytest
 from retraite_notionnelle import cout as C
 from retraite_notionnelle.config import Parametres
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "proposition" / "scripts"))
 
 import postes_ecartes  # noqa: E402
 

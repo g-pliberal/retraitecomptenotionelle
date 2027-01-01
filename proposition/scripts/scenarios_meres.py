@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Ce que les enfants font à la pension d'une mère, scénario 1 contre scénario 6.
 
-    python scripts/scenarios_meres.py                     # génération 1966, 0,9 SMPT
-    python scripts/scenarios_meres.py --generation 1980
-    python scripts/scenarios_meres.py --niveau 0.6 --affiliation salarie_prive_non_cadre
-    python scripts/scenarios_meres.py --csv sortie.csv
+    python proposition/scripts/scenarios_meres.py                     # génération 1966, 0,9 SMPT
+    python proposition/scripts/scenarios_meres.py --generation 1980
+    python proposition/scripts/scenarios_meres.py --niveau 0.6 --affiliation salarie_prive_non_cadre
+    python proposition/scripts/scenarios_meres.py --csv sortie.csv
 
 CE QU'IL MESURE
 ---------------
@@ -75,7 +75,7 @@ from functools import cached_property
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from retraite_notionnelle.somme import somme_ordonnee
 from retraite_notionnelle import Parametres, pont  # noqa: E402

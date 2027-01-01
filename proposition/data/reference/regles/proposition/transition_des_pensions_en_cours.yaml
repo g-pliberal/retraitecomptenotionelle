@@ -36,47 +36,47 @@ versions:
     citation: >-
       Dès que sa caisse est entrée au compte, une pension suit la masse salariale
     lu_le: 2027-01-01
-  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+  - reference: proposition/docs/feuille_de_route_programme.md, les décisions du propriétaire
     article: décision 154, du 31 décembre 2026, une caisse après l'autre
     citation: >-
       Pour les caisses sans réserves, on coupe tout de suite. C'est uniquement la
       retraite de base qui baisse en 5 ans.
     lu_le: 2027-01-01
-  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+  - reference: proposition/docs/feuille_de_route_programme.md, les décisions du propriétaire
     article: décision 37, du 7 novembre 2026, l'entrée d'une caisse
     citation: >-
       Les caisses se rattachent au régime général dès lors qu'elles n'ont plus
       de réserve, pas avant
     lu_le: 2027-01-01
-  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+  - reference: proposition/docs/feuille_de_route_programme.md, les décisions du propriétaire
     article: décision 40, du 7 novembre 2026, les cotisations
     citation: >-
       On garde les cotisations telles quelles tant que la complémentaire n'a pas
       été intégrée dans le régime général. Quand ça bascule dans le régime
       général, les cotisations seront à 18%.
     lu_le: 2027-01-01
-  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+  - reference: proposition/docs/feuille_de_route_programme.md, les décisions du propriétaire
     article: décision 36, du 7 novembre 2026, la CEG et la CET
     citation: On supprime dès maintenant la CEG et la CET.
     lu_le: 2027-01-01
-  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+  - reference: proposition/docs/feuille_de_route_programme.md, les décisions du propriétaire
     article: décision 156, du 1er janvier 2027, les 5 % épargnés
     citation: « Quand il passe à 18 %, en 2030 »
     lu_le: 2027-01-01
-  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+  - reference: proposition/docs/feuille_de_route_programme.md, les décisions du propriétaire
     article: décisions 87 et 109, des 7 et 13 novembre 2026, la baisse par cinquièmes
     citation: Un cinquième en 2026, la baisse entière en 2030
     lu_le: 2026-12-31
-  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+  - reference: proposition/docs/feuille_de_route_programme.md, les décisions du propriétaire
     article: décision 113, du 13 novembre 2026, les pensions que le compte relève
     citation: La règle joue dans les deux sens.
     lu_le: 2026-12-31
-  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+  - reference: proposition/docs/feuille_de_route_programme.md, les décisions du propriétaire
     article: décision 129, du 13 novembre 2026, ce dont la baisse se compte
     citation: >-
       La baisse montrée à un retraité est celle de ce qu'il touche en 2026
     lu_le: 2026-12-31
-  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+  - reference: proposition/docs/feuille_de_route_programme.md, les décisions du propriétaire
     article: décision 153, du 31 décembre 2026, l'indexation
     citation: >-
       Les régimes qui adoptent le système notionnel à valeur actuarielle passent
@@ -156,7 +156,7 @@ sources:
     date: 2027-01-01
   - type: autre
     reference: >-
-      docs/feuille_de_route_programme.md, décisions 2, 3, 27, 36 à 40, 69 à 72, 87,
+      proposition/docs/feuille_de_route_programme.md, décisions 2, 3, 27, 36 à 40, 69 à 72, 87,
       109, 113, 129 et 153 à 156
     date: 2027-01-01
 code:

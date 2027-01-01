@@ -1,7 +1,7 @@
 # Contrat C.9 — la surface publique du site (docs/architecture.md, annexe C).
 # Ce qu'un hôte ou un lien extérieur peut tenir pour stable : les adresses,
 # les paramètres d'une simulation, ce qu'elle rend, les variables de thème.
-# `docs/integration-partiliberalfrancais.md` le dit à l'hôte d'aujourd'hui.
+# `proposition/docs/integration-partiliberalfrancais.md` le dit à l'hôte d'aujourd'hui.
 
 contrat: surface_publique
 schema_version: 1

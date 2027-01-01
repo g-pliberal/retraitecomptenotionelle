@@ -20,7 +20,7 @@ from retraite_notionnelle.config import Parametres
 
 from facade import Simulateur
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "proposition" / "scripts"))
 
 import garantie_par_sexe  # noqa: E402
 

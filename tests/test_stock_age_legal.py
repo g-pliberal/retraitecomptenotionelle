@@ -16,7 +16,7 @@ from retraite_notionnelle import cout as C
 from retraite_notionnelle import memoire, pont
 from retraite_notionnelle.config import Parametres, StockAgeLegal
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "proposition" / "scripts"))
 
 import stock_age_legal  # noqa: E402
 

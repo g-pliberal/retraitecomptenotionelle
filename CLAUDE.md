@@ -132,13 +132,13 @@ qu'elle dure. D'où sept règles.
 
 - **Les consignes d'une zone sont dans son dossier** : `src/CLAUDE.md`, le
   modèle ; `moteur/CLAUDE.md`, son portage et le site ; `data/CLAUDE.md`, les
-  données et la proposition. Celles qui tiennent à des fichiers épars sont des
-  règles de `.claude/rules/` : `prose.md`, les documents, leurs chiffres et
-  leur conservation ; `documentation.md`, la feuille de route, ses notes,
-  l'architecture et les limites ; `tests.md`, la suite. Claude Code charge
-  chacune à la première lecture ou écriture d'un fichier de sa zone, avec ses
-  listes de contrôle. Un Grep, une commande composée, un script ne la chargent
-  pas : qui ne travaille que par eux la lit d'abord.
+  données et la théorie ; `proposition/CLAUDE.md`, le parti. Celles des
+  fichiers épars sont des règles, `.claude/rules/` : `prose.md`, les documents,
+  leurs chiffres et leur conservation ; `documentation.md`, la feuille de
+  route, ses notes, l'architecture et les limites ; `tests.md`, la suite.
+  Claude Code charge chacune à la première lecture ou écriture d'un fichier de
+  sa zone, avec ses listes de contrôle. Un Grep, une commande composée, un
+  script ne la chargent pas : qui ne travaille que par eux la lit d'abord.
 - **Mise en route** : `pip install -e '.[dev]'`. Sans lui, `python -m pytest`
   ne trouve ni pytest ni le paquet. Une session web n'a pas à le lancer : le
   hook `SessionStart` (`.claude/hooks/session-start.sh`, action 33 de la

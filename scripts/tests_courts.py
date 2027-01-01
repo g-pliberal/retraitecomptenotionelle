@@ -38,7 +38,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 #: Ce dont un changement déplace un résultat ou une page.
-CALCUL_ET_PAGES = ("src", "data", "moteur", ":(exclude)*.md")
+CALCUL_ET_PAGES = ("src", "data", "proposition/data", "moteur", ":(exclude)*.md")
 #: Ce que GitHub refait, d'après ``.gitattributes`` : sans le paquet, dont la
 #: session répond, ni ce que la suite lit pour se choisir.
 FABRIQUES = (":(attr:-merge)", ":(attr:merge=cles)", ":(attr:merge=ensembles)",

@@ -2,7 +2,7 @@
  * Le barème du régime unique (`bareme_regime_unique`, action 161) : ce que le
  * régime unique prélève après la bascule, par tranches du plafond de la
  * Sécurité sociale, à la place du taux du statut pivot que la fusion retient —
- * les barèmes B, C et D que `scripts/solde_fusion.py` chiffre. Le défaut,
+ * les barèmes B, C et D que `proposition/scripts/solde_fusion.py` chiffre. Le défaut,
  * `null`, garde le taux du régime fusionné.
  *
  * Un barème est une suite de tranches `[haute, taux, tauxSalarie]` : la borne
@@ -42,7 +42,7 @@ const DEPLAFONNE = [[null, 0.25, 0.125]];
 const ANNEE = 2030;
 
 
-//: Le paquet de l'étude `scripts/solde_fusion.py` : les régimes y fusionnent à la
+//: Le paquet de l'étude `proposition/scripts/solde_fusion.py` : les régimes y fusionnent à la
 //: bascule sous les scénarios 2 à 5 aussi. Livré, le paquet ne les fusionne que
 //: sous la proposition, à 18 %, que le barème ne touche pas.
 const PAQUET_FUSIONNE = {

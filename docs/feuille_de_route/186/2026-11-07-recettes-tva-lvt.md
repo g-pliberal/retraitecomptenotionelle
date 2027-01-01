@@ -78,7 +78,7 @@ La TVA finance donc les premières années, la LVT ensuite, si elle se fait.
 *Lire les chiffres.* Chaque chiffre porte son origine. **(modèle)** est une
 sortie du modèle du dépôt au commit `e98667e`. Elle vient de deux sources. La
 première est la série annuelle du chiffrage de la proposition,
-[`docs/chiffrage_plf.csv`](../../chiffrage_plf.csv), variante rétroactive,
+[`docs/chiffrage_plf.csv`](../../../proposition/docs/chiffrage_plf.csv), variante rétroactive,
 colonne `solde_regime_plus_garantie_pib`. La seconde est le rendement d'un
 point de TVA que lit [`donnees/tva.py`](../../../src/retraite_notionnelle/donnees/tva.py)
 dans [`assiette_tva.csv`](../../../data/reference/macro/assiette_tva.csv),

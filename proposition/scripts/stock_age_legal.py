@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Ce que coûte de ne pas faire payer l'âge à qui est parti à l'âge légal de sa génération.
 
-    python scripts/stock_age_legal.py            # les trois variantes, solde et cas types
-    python scripts/stock_age_legal.py --json s.json
+    python proposition/scripts/stock_age_legal.py            # les trois variantes, solde et cas types
+    python proposition/scripts/stock_age_legal.py --json s.json
 
 LA QUESTION
 -----------
@@ -59,7 +59,7 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from retraite_notionnelle import cout as C  # noqa: E402
 from retraite_notionnelle import memoire, pont  # noqa: E402

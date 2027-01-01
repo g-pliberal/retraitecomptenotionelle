@@ -218,7 +218,8 @@ def test_tout_document_du_depot_est_declare(zonage):
     sur_disque = {"README.md", "CLAUDE.md"} | {
         c.relative_to(RACINE).as_posix()
         for dossier in (RACINE / "docs", RACINE / "docs" / "archives",
-                        RACINE / "docs" / "limites")
+                        RACINE / "docs" / "limites", RACINE / "proposition",
+                        RACINE / "proposition" / "docs")
         for c in dossier.glob("*.md")
     } | set(verifier_prose.consignes())
     assert not sur_disque - connus, (
@@ -713,11 +714,11 @@ def test_le_cout_du_travail_s_affiche_a_la_demande_et_hors_de_la_page():
 def test_le_chiffrage_plf_n_est_pas_perime():
     """Un chiffrage budgétaire est le document qu'on oublie de relire.
 
-    `docs/chiffrage_plf.md` porte les dépenses, les recettes et le solde de la
+    `proposition/docs/chiffrage_plf.md` porte les dépenses, les recettes et le solde de la
     proposition année par année, et sa prose est datée — régime `recit`. Ses
     tableaux, eux, sont ceux que le modèle calcule aujourd'hui : une
     modification du modèle les déplace, et personne ne pense à rouvrir un avis
-    rendu. `scripts/chiffrage_plf.py --verifier` le refuse, document et série
+    rendu. `proposition/scripts/chiffrage_plf.py --verifier` le refuse, document et série
     annuelle comprises.
 
     Le contrôle coûte deux exécutions de `calculer_cout` — la variante
@@ -730,7 +731,7 @@ def test_le_chiffrage_plf_n_est_pas_perime():
         pytest.skip("chiffrage inchangé depuis la dernière fabrication")
 
     rendu = subprocess.run(
-        [sys.executable, "-X", "utf8", "scripts/chiffrage_plf.py", "--verifier"],
+        [sys.executable, "-X", "utf8", "proposition/scripts/chiffrage_plf.py", "--verifier"],
         cwd=RACINE, capture_output=True, text=True, encoding="utf-8")
     assert rendu.returncode == 0, rendu.stdout + rendu.stderr
 
@@ -1064,6 +1065,7 @@ def test_aucun_paragraphe_n_est_repete_a_la_suite():
     for chemin in [RACINE / "README.md", RACINE / "CLAUDE.md",
                    *sorted((RACINE / "docs").glob("*.md")),
                    *sorted((RACINE / "docs" / "limites").glob("*.md")),
+                   *sorted((RACINE / "proposition").rglob("*.md")),
                    *(RACINE / c for c in verifier_prose.consignes())]:
         paragraphes = [p.strip() for p in
                        re.split(r"\n\s*\n", chemin.read_text(encoding="utf-8"))]

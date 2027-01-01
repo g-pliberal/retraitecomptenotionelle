@@ -16,10 +16,11 @@ de bord compte : une fiche mûrit à mesure qu'on la complète, sans que rien
 bloque (§ 9.2).
 
 Les fiches que les couches des univers ajoutent (§ 4.8) sont des fiches comme les
-autres, dans deux sous-dossiers : ``theorie/``, les règles du compte notionnel,
-qui ne sont la proposition de personne (action 200), et ``proposition/``, celles
-de la proposition. Même contrat, même partage, et aucun nom qu'une autre fiche
-porte déjà. :func:`fiches` ne rend que celles du droit réel, que la veille relit.
+autres, à part : dans le sous-dossier ``theorie/``, les règles du compte
+notionnel, qui ne sont la proposition de personne (action 200) ; dans le dossier
+du parti, ``proposition/``, celles de sa proposition. Même contrat, même partage,
+et aucun nom qu'une autre fiche porte déjà. :func:`fiches` ne rend que celles du
+droit réel, que la veille relit.
 """
 
 from __future__ import annotations
@@ -27,15 +28,15 @@ from __future__ import annotations
 from datetime import date, datetime
 from pathlib import Path
 
-from ..config import RACINE_DONNEES
+from ..config import RACINE_DONNEES, RACINE_PROPOSITION
 from ..donnees.chargement import charger_yaml
 from . import contrats, partage, renvois, vocabulaire
 
 REGLES = RACINE_DONNEES / "reference" / "regles"
 #: Les fiches que les couches ajoutent au droit réel : la théorie des comptes
-#: notionnels, et la proposition, qui s'appuie sur elle.
+#: notionnels, et la proposition, qui s'appuie sur elle, dans son dossier.
 THEORIE = REGLES / "theorie"
-PROPOSITION = REGLES / "proposition"
+PROPOSITION = RACINE_PROPOSITION / "data" / "reference" / "regles" / "proposition"
 
 
 def fiches(dossier: Path = REGLES) -> dict[str, dict]:
@@ -55,10 +56,11 @@ def fiches_de_la_proposition(dossier: Path = PROPOSITION) -> dict[str, dict]:
     return fiches(dossier)
 
 
-def fiches_ajoutees(regles: Path = REGLES) -> dict[str, dict]:
+def fiches_ajoutees(regles: Path = REGLES, fiches_proposees: Path = PROPOSITION
+                    ) -> dict[str, dict]:
     """Toutes les fiches qu'une couche peut ajouter au droit réel : la théorie,
     puis la proposition."""
-    return {**fiches(regles / THEORIE.name), **fiches(regles / PROPOSITION.name)}
+    return {**fiches(regles / THEORIE.name), **fiches(fiches_proposees)}
 
 
 def est_relation(fiche: dict) -> bool:
@@ -104,7 +106,7 @@ def manques(dossier: Path = REGLES) -> dict[str, list[str]]:
     return par_fiche
 
 
-def controler(dossier: Path = REGLES) -> list[str]:
+def controler(dossier: Path = REGLES, fiches_proposees: Path = PROPOSITION) -> list[str]:
     """Ce qui ne va pas dans la carte : rien, si elle tient.
 
     Chaque fiche porte le nom de son fichier et suit son contrat sans erreur ;
@@ -114,18 +116,19 @@ def controler(dossier: Path = REGLES) -> list[str]:
     présomptions que le vocabulaire nomme (§ 5.6). Les fiches de la théorie et
     celles de la proposition suivent les mêmes règles, et ne reprennent aucun
     nom déjà pris : une couche les vise par leur nom. La théorie ne s'appuie
-    que sur le droit réel ; la proposition, sur les deux.
+    que sur le droit réel ; la proposition, sur les deux, et le reste tient
+    sans elle.
     """
     connues = fiches(dossier)
     erreurs = _controler(dossier, connues, connues)
     porteurs = dict.fromkeys(connues, "une fiche du droit réel")
-    for sorte, possesseur in ((THEORIE.name, "une fiche de la théorie"),
-                              (PROPOSITION.name, "une fiche de la proposition")):
-        ajoutees = fiches(dossier / sorte)
-        erreurs += [f"{sorte}/{nom} : porte le nom d'{porteurs[nom]}"
+    for a_part, possesseur in ((dossier / THEORIE.name, "une fiche de la théorie"),
+                               (fiches_proposees, "une fiche de la proposition")):
+        ajoutees = fiches(a_part)
+        erreurs += [f"{a_part.name}/{nom} : porte le nom d'{porteurs[nom]}"
                     for nom in sorted(set(ajoutees) & set(porteurs))]
         connues = {**connues, **ajoutees}
-        erreurs += [f"{sorte}/{e}" for e in _controler(dossier / sorte, ajoutees, connues)]
+        erreurs += [f"{a_part.name}/{e}" for e in _controler(a_part, ajoutees, connues)]
         porteurs.update(dict.fromkeys(ajoutees, possesseur))
     return erreurs
 

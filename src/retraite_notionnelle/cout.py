@@ -315,7 +315,7 @@ CONVENTIONS_REVERSION: tuple[str, ...] = (
 
 #: LE SCÉNARIO 6 GARDE LES RÉVERSIONS DÉJÀ SERVIES JUSQU'À EXTINCTION, sous la
 #: convention ``supprimee`` : le programme l'a décidé le 7 novembre 2026
-#: (décisions 16 et 28 de ``docs/feuille_de_route_programme.md``). Avant la
+#: (décisions 16 et 28 de ``proposition/docs/feuille_de_route_programme.md``). Avant la
 #: bascule, il sert donc toute la réversion du droit actuel, puis la part du
 #: stock qui vit encore (:mod:`.reversion_gardee`) ; les décès d'après la
 #: bascule n'y ouvrent plus de réversion publique. Les scénarios 2 à 5, qui
@@ -2889,7 +2889,7 @@ def _pensionnes(simulateur: SimulateurDeDonnees, cas_types: tuple[CasType, ...],
         # Ce que la proposition sert à une cohorte partie avant la bascule :
         # la pension du scénario dont elle part, le 4, ou le 5 quand on la
         # range parmi les réformes prospectives — ce que fait
-        # `scripts/proposition_prospective.py`. Lu à l'appel, comme la liste.
+        # `proposition/scripts/proposition_prospective.py`. Lu à l'appel, comme la liste.
         depart_avant = ("notionnel_prospectif_employeur"
                         if "notionnel_liberal" in CLES_PROSPECTIVES
                         else "notionnel_retroactif_employeur")
@@ -3405,7 +3405,7 @@ CLES_REVALORISEES: frozenset[str] = frozenset(
 #: revalorisée sur les prix de 2010 à 2025, quoi qu'il advienne en 2026, et un
 #: test tient l'égalité des courbes avant la bascule.
 CLES_PROSPECTIVES: frozenset[str] = frozenset(
-    u.id for u in univers_de_droit.de_la_proposition() if u.transition is not None
+    u.id for u in univers_de_droit.notionnels() if u.transition is not None
 )
 
 #: Les quatre règles qu'une pension SERVIE suit, selon le système : les prix,
@@ -3636,7 +3636,7 @@ def _masses(pensionnes: list[Pensionne], population: Population | CohortesServie
     # La règle du scénario 6 est celle que `regle_revalorisation` lui donne,
     # la même fonction décidant pour la masse et pour l'engagement : celle du
     # stock des réformes prospectives dès qu'on la range parmi elles — ce que
-    # fait `scripts/proposition_prospective.py`. Lue à l'appel, comme la liste.
+    # fait `proposition/scripts/proposition_prospective.py`. Lue à l'appel, comme la liste.
     regle_liberale = regle_revalorisation("notionnel_liberal")
     # Les survivants de chaque cohorte : ceux de la pyramide, répartis entre
     # ses cas types au rythme de leur population (:func:`_survies_alignees`).

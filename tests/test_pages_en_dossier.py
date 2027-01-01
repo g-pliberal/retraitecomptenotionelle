@@ -181,10 +181,10 @@ def test_l_image_d_apercu_porte_la_charte_du_parti():
     """L'image d'aperçu est l'affiche de l'accueil : depuis le 8 novembre 2026,
     elle porte la charte du parti, comme le bandeau — le fond pétrole, le logo
     et le nom du parti, le nom du site, le titre en Jost (la page que
-    ``scripts/fabriquer_apercu.py`` fait dessiner)."""
+    ``proposition/scripts/fabriquer_apercu.py`` fait dessiner)."""
     import importlib.util
     specification = importlib.util.spec_from_file_location(
-        "fabriquer_apercu", RACINE / "scripts" / "fabriquer_apercu.py")
+        "fabriquer_apercu", RACINE / "proposition" / "scripts" / "fabriquer_apercu.py")
     module = importlib.util.module_from_spec(specification)
     specification.loader.exec_module(module)
     assert module.couleurs()["fond"] == "#003340"
@@ -330,7 +330,7 @@ def test_la_remise_a_l_hote_nomme_chaque_dossier_de_page():
     26 décembre 2026, tous ses dossiers de page manquaient, et la remise elle-même
     oubliait le dernier venu, ``regimes/`` : ni dans ce qu'il faut copier, ni dans
     les adresses, ni dans ce qu'il faut ouvrir pour vérifier."""
-    remise = _page("docs/integration-partiliberalfrancais.md")
+    remise = _page("proposition/docs/integration-partiliberalfrancais.md")
     for debut, fin in (
             ("**La copie doit contenir les dossiers des pages**", "\n3. "),
             ("## Les adresses stables", "\n### "),

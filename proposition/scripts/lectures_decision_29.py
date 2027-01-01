@@ -1,7 +1,7 @@
 """Les lectures de la décision 29, la dépense suivant le taux cotisé (action 186, chantier 1).
 
 Le 7 novembre 2026, le propriétaire a décidé : « on baisse seulement de moitié
-le déficit » (``docs/feuille_de_route_programme.md``, décision 29). La phrase
+le déficit » (``proposition/docs/feuille_de_route_programme.md``, décision 29). La phrase
 se lit de deux façons :
 
 - **lecture A** : la moitié de ce que la baisse des pensions économise va au
@@ -54,7 +54,7 @@ les deux autres conventions le reçoivent de chaque année (``Annee.lvt``). La p
 de TVA gardée (``Annee.tva_gardee``, décision 79) est nulle depuis que l'État la
 reprend à la bascule (décision 155).
 
-Usage : ``python scripts/lectures_decision_29.py`` (une quinzaine de calculs
+Usage : ``python proposition/scripts/lectures_decision_29.py`` (une quinzaine de calculs
 du coût, une demi-minute chacun sans mémoire) : les taux sous les trois
 conventions, puis le détail de l'une (``--convention``, la page Coût par
 défaut) ; ``--cas-types`` pour la pension de quelques cas types sous chaque
@@ -69,7 +69,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable, Mapping
 
-RACINE = Path(__file__).resolve().parents[1]
+RACINE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE / "src"))
 
 from retraite_notionnelle.somme import somme_ordonnee  # noqa: E402

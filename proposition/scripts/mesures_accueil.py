@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Les mesures que l'accueil cite, écrites par le modèle et non à la main.
 
-    python scripts/mesures_accueil.py             # récrit MESURES_BLOCAGES
-    python scripts/mesures_accueil.py --verifier  # échoue si une valeur a vieilli
+    python proposition/scripts/mesures_accueil.py             # récrit MESURES_BLOCAGES
+    python proposition/scripts/mesures_accueil.py --verifier  # échoue si une valeur a vieilli
 
 ``MESURES_BLOCAGES`` (``moteur/js/pages.js``) porte ce que les points de
 blocage de l'accueil citent : le solde, la dette et le coefficient du coût par
@@ -23,7 +23,7 @@ import re
 import sys
 from pathlib import Path
 
-RACINE = Path(__file__).resolve().parents[1]
+RACINE = Path(__file__).resolve().parents[2]
 PAGES = RACINE / "moteur" / "js" / "pages.js"
 DEBUT = "export const MESURES_BLOCAGES = {"
 
@@ -52,7 +52,7 @@ def etudes(parametres) -> dict[str, functools.partial]:
     """Les études que les mesures lisent, une demi-minute chacune : la mémoire
     les garde, et elles ne se lisent pas l'une l'autre. Le coût central vient le
     dernier : le paquet et le chiffrage le font au même moment."""
-    sys.path.insert(0, str(RACINE / "scripts"))
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     import proposition_prospective
     import solde_fusion
     import stock_age_legal
@@ -151,8 +151,8 @@ def main() -> int:
     voulu = reecrire(texte, mesures())
     if arguments.verifier:
         if voulu != texte:
-            print("MESURES_BLOCAGES a vieilli : lancer python scripts/mesures_accueil.py",
-                  file=sys.stderr)
+            print("MESURES_BLOCAGES a vieilli : lancer python "
+                  "proposition/scripts/mesures_accueil.py", file=sys.stderr)
             return 1
         print("les mesures de l'accueil sont à jour")
         return 0

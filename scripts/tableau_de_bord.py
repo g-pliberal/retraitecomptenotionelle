@@ -795,12 +795,13 @@ def page() -> str:
                      for u in tous_les_univers.values() if not u.est_le_droit_reel}
     w("**La théorie et la proposition, en univers de droit** (§ 4.8 et 8) : chaque scénario est une "
       "pile de couches posée sur le droit réel, que l'univers déclare "
-      "(`data/reference/univers/`, `data/reference/couches/`) ; le simulateur en tire ses "
-      "scénarios, et le paquet du site les porte résolus. "
+      "(`data/reference/univers/`, `data/reference/couches/`, et le dossier de la proposition, "
+      "`proposition/`) ; le simulateur en tire ses scénarios, et le paquet du site les porte "
+      "résolus. "
       f"{len(fiches_de_la_theorie)} fiches de la théorie "
       "(`data/reference/regles/theorie/`) et "
       f"{len(fiches_de_la_proposition)} de la proposition "
-      "(`data/reference/regles/proposition/`) décrivent ce que les couches ajoutent, "
+      "(`proposition/data/reference/regles/proposition/`) décrivent ce que les couches ajoutent, "
       "chacune en citant son texte. Les fiches du droit réel qu'aucune couche d'un univers ne garde, "
       "ne remplace ni ne neutralise sont ses domaines sans décision (section 3).")
     w("")
@@ -931,7 +932,7 @@ def page() -> str:
     communes = sorted(set.intersection(*map(set, sans_decision.values())))
     avec_etape = [f for f in communes if fiches_du_droit_reel[f].get("etape")]
     w(f"- **Les domaines sans décision** (§ 8) : {len(communes)} fiches du droit réel "
-      f"qu'aucun des {len(sans_decision)} univers de la proposition ne décide. "
+      f"qu'aucun des {len(sans_decision)} univers notionnels ne décide. "
       + (f"{len(avec_etape)} disent leur étape, et c'est une décision qui manque : "
          + ", ".join(f"`{f}`" for f in avec_etape) + ". " if avec_etape else "")
       + f"Les {len(communes) - len(avec_etape)} autres ne disent pas encore leur étape, "
@@ -1002,9 +1003,10 @@ def page() -> str:
 def a_la_main(fichier: str) -> bool:
     """De la prose, un registre, une fiche de la carte ou une entrée du journal
     de veille, écrits à la main."""
-    return (fichier.endswith(".md") and fichier != "docs/chiffrage_plf.md"
+    return (fichier.endswith(".md") and fichier != "proposition/docs/chiffrage_plf.md"
             or fichier in REGISTRES
             or fichier.startswith(("data/reference/regles/",
+                                   "proposition/data/reference/regles/",
                                    "data/reference/legislation/journal_de_veille/")))
 
 

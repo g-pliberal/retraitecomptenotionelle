@@ -35,7 +35,7 @@
  *
  * Dans ces deux lectures, `univers` porte les variantes d'une étude, que le
  * paquet ne porte pas — la proposition prospective, à la place du scénario 6
- * (`data/reference/variantes/`, action 161) : chacune, sous sa clé, son
+ * (`proposition/data/reference/variantes/`, action 161) : chacune, sous sa clé, son
  * calcul tel que la fabrication le résout (`CalculNotionnel.donnees`), à la
  * place de celui du paquet (`simulateurSous`).
  * - `carrieres_des_saisies` : `{cas: [{cle, requete, prolonger}]}` — chaque
@@ -299,7 +299,7 @@ function carrieres({ cas, scenarios, univers = {}, parametres = null }) {
       rentes_volontaires: parScenario(scenarios,
         (scenario) => comparaison.renteCapitaliseeVolontaire(scenario)),
       // La pension de l'étalon et de chaque scénario, hors du pilier, en euros
-      // constants : ce que `scripts/stock_age_legal.py` lit de ses cas types.
+      // constants : ce que `proposition/scripts/stock_age_legal.py` lit de ses cas types.
       pensions_euros_constants: parScenario(["actuel", ...scenarios],
         (scenario) => comparaison.enEurosConstants(comparaison[scenario].pension_annuelle,
           scenario)),
@@ -433,7 +433,7 @@ function sousLesUnivers(retenus, univers) {
   const sansUnivers = Object.keys(univers)
     .filter((cle) => !paquet.univers.some((u) => u.id === cle && u.calcul !== null));
   if (sansUnivers.length > 0) {
-    throw new Error(`variantes qui ne remplacent aucun univers de la proposition : `
+    throw new Error(`variantes qui ne remplacent aucun univers notionnel : `
       + sansUnivers.join(", "));
   }
   return new Simulateur({
@@ -1264,7 +1264,7 @@ function parcourue(simulateur, carriere) {
 /**
  * Les règles que les sondes de la prose et les mesures de l'accueil appelaient
  * une à une au moteur Python (`scripts/mesures_prose.py`,
- * `scripts/solde_fusion.py` ; action 161, lot A), sous le nom de leur jumeau :
+ * `proposition/scripts/solde_fusion.py` ; action 161, lot A), sous le nom de leur jumeau :
  * elles s'ajoutent aux fonctions du droit, et `pont.droit` les fait appeler
  * sur le simulateur de la demande, sous ses paramètres.
  */

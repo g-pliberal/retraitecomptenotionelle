@@ -31,6 +31,7 @@ from retraite_notionnelle import memoire
 _CODE_HORS_DU_MODELE = memoire._code_hors_du_modele
 
 RACINE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RACINE / "proposition" / "scripts"))
 sys.path.insert(0, str(RACINE / "scripts"))
 
 import notes_lighthouse as lighthouse  # noqa: E402
@@ -1664,7 +1665,7 @@ def test_le_hook_de_demarrage_affiche_la_garde_rouge(tmp_path):
 
 def test_chaque_etape_a_son_script_et_sait_verifier():
     for etape in regenerer.etapes():
-        script = RACINE / "scripts" / etape.script
+        script = RACINE / etape.script
         assert script.is_file(), etape.script
         for argument in etape.verifier:
             assert argument in script.read_text(encoding="utf-8"), (etape.script, argument)
@@ -1686,7 +1687,7 @@ def test_l_ordre_suit_ce_que_chaque_etape_lit():
     # Les cliquets s'abaissent après l'inventaire et avant les chiffres ancrés,
     # qui peuvent les citer (geste 7 du diagnostic du 2 décembre 2026).
     assert (regenerer.CLIQUETS,) in milieu
-    assert regenerer.CLIQUETS.script == "abaisser_cliquets.py"
+    assert regenerer.CLIQUETS.script == "scripts/abaisser_cliquets.py"
     assert dernier == ((regenerer.PAGES, regenerer.TABLEAU_DE_BORD, regenerer.PROSE,
                         regenerer.CONSERVATION),)
     assert regenerer.etapes(regenerer.TEMPS_PROSE) == [
@@ -2307,6 +2308,25 @@ def test_un_calcul_ecrit_hors_du_modele_se_garde_sous_son_code(
     assert memoire_isolee._code_hors_du_modele(memoire_isolee.nom) == ()
 
 
+def test_un_calcul_porte_le_code_des_scripts_qu_il_importe(monkeypatch, tmp_path):
+    """Le code d'un calcul écrit dans un test comprend celui des scripts qu'il
+    importe, où qu'ils soient : ceux du modèle dans ``scripts/``, ceux du parti
+    dans ``proposition/scripts/``. Sans quoi une étude retouchée servirait son
+    ancien résultat."""
+    import time
+
+    import retraite_notionnelle
+
+    monkeypatch.setattr(retraite_notionnelle, "CHARGE_A", time.time() + 3600)
+    fichier = tmp_path / "test_factice.py"
+    texte = "import bilan_compte\nimport solde_fusion\n\n\ndef calcul():\n    return 1\n"
+    fichier.write_text(texte, encoding="utf-8")
+    espace = {"__name__": "test_factice"}
+    exec(compile(texte.replace("import", "#import"), str(fichier), "exec"), espace)
+    lus = {nom for nom, _ in _CODE_HORS_DU_MODELE(espace["calcul"])}
+    assert {"scripts/bilan_compte.py", "proposition/scripts/solde_fusion.py"} <= lus
+
+
 def test_un_calcul_se_garde_sous_les_fichiers_qu_il_lit(
         monkeypatch, memoire_isolee, tmp_path):
     """Un calcul qui lit un fichier hors des sources, que l'empreinte de la
@@ -2475,7 +2495,8 @@ def test_l_empreinte_d_une_fiche_ignore_sa_seule_documentation():
     d'autre."""
     import yaml
 
-    fiches = sorted((memoire.RACINE_PROJET / "data" / "reference" / "regles").rglob("*.yaml"))
+    fiches = [fiche for racine in (RACINE, RACINE / "proposition")
+              for fiche in sorted((racine / "data" / "reference" / "regles").rglob("*.yaml"))]
     assert len(fiches) > 100
     for fiche in fiches:
         contenu = fiche.read_bytes()

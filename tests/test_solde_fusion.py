@@ -17,7 +17,7 @@ from retraite_notionnelle import cout as C
 from retraite_notionnelle import memoire, pont
 from retraite_notionnelle.config import Parametres
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "proposition" / "scripts"))
 
 import solde_fusion  # noqa: E402
 from facade import Simulateur, compte  # noqa: E402

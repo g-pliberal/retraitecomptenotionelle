@@ -55,7 +55,7 @@ l'employeur garde les mêmes 16,67 et l'assuré ne porte plus que **6,33**. Les
 18 % et les 5 % capitalisés suivent la même clé : 4,95 + 1,38 pour l'assuré,
 13,05 + 3,62 pour l'employeur.
 
-Le partage a été MESURÉ avant d'être choisi — ``scripts/partage_taux_unique.py``
+Le partage a été MESURÉ avant d'être choisi — ``proposition/scripts/partage_taux_unique.py``
 met les quatre partages possibles en regard, et l'action 56 de la feuille de
 route en tire la décision. Ce qui l'emporte tient en trois traits. La baisse
 arrive **le lendemain** de la réforme, en entier, sans rien supposer de ce

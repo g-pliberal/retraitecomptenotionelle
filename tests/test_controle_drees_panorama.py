@@ -44,6 +44,7 @@ from retraite_notionnelle import controle_eacr
 from retraite_notionnelle.castypes import GRILLE_DU_COUT
 from retraite_notionnelle.config import RACINE_DONNEES, Parametres
 from retraite_notionnelle.donnees.population import CarrieresIncompletes
+from retraite_notionnelle.noyau import carte
 
 RACINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RACINE / "scripts"))
@@ -2210,8 +2211,7 @@ def test_le_pilier_sert_en_rente_ce_que_le_per_laisse_sortir_en_capital(temoin):
     assert "sortie en capital (compartiments 1 et 2)" in sortie
     assert _publie(temoin, "29_tableau_1", "compartiment_3").startswith(
         "Compartiment 3 – Versements obligatoires")
-    fiche = yaml.safe_load((RACINE_DONNEES / "reference" / "regles" / "proposition"
-                            / "capitalisation_obligatoire.yaml").read_text(encoding="utf-8"))
+    fiche = carte.fiches_de_la_proposition()["capitalisation_obligatoire"]
     intitule = " ".join(fiche["intitule"].split())
     assert "servis en rente viagère" in intitule
     assert "RVT" not in json.dumps(fiche, ensure_ascii=False, default=str)

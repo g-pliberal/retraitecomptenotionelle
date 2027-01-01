@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Le partage des 23 points entre le salarié et l'employeur : qui gagne quoi, et quand.
 
-    python scripts/partage_taux_unique.py                  # les quatre partages, salarié non cadre
-    python scripts/partage_taux_unique.py --volontaire     # le net après les 5 % rendus, placés
-    python scripts/partage_taux_unique.py --niveaux 1 1.3 2 # d'autres niveaux, en SMIC
-    python scripts/partage_taux_unique.py --statut salarie_prive_cadre
+    python proposition/scripts/partage_taux_unique.py                  # les quatre partages, salarié non cadre
+    python proposition/scripts/partage_taux_unique.py --volontaire     # le net après les 5 % rendus, placés
+    python proposition/scripts/partage_taux_unique.py --niveaux 1 1.3 2 # d'autres niveaux, en SMIC
+    python proposition/scripts/partage_taux_unique.py --statut salarie_prive_cadre
 
 LA QUESTION
 -----------

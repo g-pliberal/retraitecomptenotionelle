@@ -1,6 +1,6 @@
 """Le partage des 23 points entre le salarié et l'employeur, lu sur la fiche de paie du portage.
 
-`scripts/partage_taux_unique.py` a servi à trancher le partage le 20 septembre
+`proposition/scripts/partage_taux_unique.py` a servi à trancher le partage le 20 septembre
 2026 (le partage A, ``Parametres.part_salariale_taux_unique``). La fiche de paie
 qu'il lit est celle de ``moteur/js/remuneration.js``, que le pont sert
 (``pont.fiches_de_paie``) : le moteur Python n'y calcule rien (action 161,
@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "proposition" / "scripts"))
 
 import partage_taux_unique as P  # noqa: E402
 

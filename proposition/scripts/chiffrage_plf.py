@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Le chiffrage budgétaire de la proposition, année par année, pour un PLF.
 
-    python scripts/chiffrage_plf.py             # réécrit le document et la série
-    python scripts/chiffrage_plf.py --verifier  # échoue s'ils sont périmés
+    python proposition/scripts/chiffrage_plf.py             # réécrit le document et la série
+    python proposition/scripts/chiffrage_plf.py --verifier  # échoue s'ils sont périmés
 
 CE QU'IL PRODUIT
 ----------------
-``docs/chiffrage_plf.md`` porte la prose — les conventions de lecture, la
+``proposition/docs/chiffrage_plf.md`` porte la prose — les conventions de lecture, la
 pondération du recensement, les hypothèses fragiles —, et ce script y écrit
 entre repères tout ce qui est un chiffre : le fait central, le tableau des
 arbitrages, les quatre tableaux annuels, les prélèvements et les agrégats. La
-série annuelle complète part dans ``docs/chiffrage_plf.csv``, séparateur ``;``
+série annuelle complète part dans ``proposition/docs/chiffrage_plf.csv``, séparateur ``;``
 et virgule décimale, pour un tableur.
 
 POURQUOI UN SCRIPT ET NON UNE PROSE ÉCRITE À LA MAIN
@@ -30,7 +30,7 @@ unique affectée à la retraite — sous ses deux formes :
 
 - **rétroactive**, la convention par défaut du dépôt : toutes les pensions,
   déjà liquidées comprises, sont recalculées en comptes notionnels depuis 1941 ;
-- **prospective**, empruntée à ``scripts/proposition_prospective.py`` : les
+- **prospective**, empruntée à ``proposition/scripts/proposition_prospective.py`` : les
   droits acquis sont figés à la bascule, et aucune pension en cours ne bouge.
 
 L'écart entre les deux est le premier fait budgétaire du dossier, et c'est
@@ -49,9 +49,9 @@ import argparse
 import sys
 from pathlib import Path
 
-RACINE = Path(__file__).resolve().parents[1]
+RACINE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE / "src"))
-sys.path.insert(0, str(RACINE / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import proposition_prospective  # noqa: E402
 from proposition_prospective import PropositionProspective  # noqa: E402
@@ -62,8 +62,8 @@ from retraite_notionnelle.config import Parametres  # noqa: E402
 
 LIBERAL = "notionnel_liberal"
 
-DOCUMENT = "docs/chiffrage_plf.md"
-SERIE = "docs/chiffrage_plf.csv"
+DOCUMENT = "proposition/docs/chiffrage_plf.md"
+SERIE = "proposition/docs/chiffrage_plf.csv"
 
 #: L'horizon du triennal budgétaire d'un PLF, puis la trajectoire longue. Les
 #: années annuelles s'arrêtent à 2040 parce qu'au-delà un tableau annuel ne se
@@ -638,7 +638,7 @@ def main(argv: list[str] | None = None) -> int:
     if arguments.verifier:
         if perimes:
             print("périmé : " + ", ".join(perimes)
-                  + " — lancer python scripts/chiffrage_plf.py")
+                  + " — lancer python proposition/scripts/chiffrage_plf.py")
             return 1
         print("le chiffrage est à jour")
         return 0

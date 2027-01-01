@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Les postes que la proposition n'encaisse pas, reconduits un par un.
 
-    python scripts/postes_ecartes.py
-    python scripts/postes_ecartes.py --json postes.json
+    python proposition/scripts/postes_ecartes.py
+    python proposition/scripts/postes_ecartes.py --json postes.json
 
 CE QU'IL MESURE
 ---------------
@@ -71,7 +71,7 @@ import sys
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from retraite_notionnelle.somme import somme_ordonnee
 from retraite_notionnelle import cout as C  # noqa: E402

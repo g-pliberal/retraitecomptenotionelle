@@ -79,7 +79,7 @@ def test_la_tva_de_l_agirc_arrco_vaut_7_4_puis_11_1_milliards(
         compensation: CompensationAgircArrco):
     """Le calcul de la note, refait sur la source : 7,4 Md€ en 2025, 11,1 en
     2026, 10,6 en 2027. Et non « de l'ordre de 7 Md€ », 0,23 point de PIB,
-    que comptait ``scripts/lectures_decision_29.py`` avant la lecture du
+    que comptait ``proposition/scripts/lectures_decision_29.py`` avant la lecture du
     rapport."""
     assert compensation.montant(2025) / 1000.0 == pytest.approx(7.4, abs=0.05)
     assert compensation.montant(2026) / 1000.0 == pytest.approx(11.1, abs=0.05)

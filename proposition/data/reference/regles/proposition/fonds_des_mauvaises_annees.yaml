@@ -30,7 +30,7 @@ versions:
       L'année où la masse salariale recule et ferait baisser les pensions en
       euros, il comble la baisse avec ce qu'il a, et rien d'autre
     lu_le: 2026-12-31
-  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+  - reference: proposition/docs/feuille_de_route_programme.md, les décisions du propriétaire
     article: décision 147, des 17 et 21 novembre 2026, un fonds et rien au-delà
     citation: >-
       il y a une contribution sur 1% de la pension qui sert à alimenter un fond
@@ -38,20 +38,20 @@ versions:
       baisse plus que le montant du fond, cela signifie que c'est une baisse
       structurelle
     lu_le: 2026-12-31
-  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+  - reference: proposition/docs/feuille_de_route_programme.md, les décisions du propriétaire
     article: décision 158, du 1er janvier 2027, la retenue ne s'arrête pas
     citation: « Non, la garder toujours »
     lu_le: 2027-01-01
-  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+  - reference: proposition/docs/feuille_de_route_programme.md, les décisions du propriétaire
     article: décision 138, du 13 novembre 2026, les pensions qui y versent
     citation: >-
       « Toutes les pensions », celles d'aujourd'hui et celles à venir
     lu_le: 2026-12-31
-  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+  - reference: proposition/docs/feuille_de_route_programme.md, les décisions du propriétaire
     article: décision 107, du 10 novembre 2026, le taux
     citation: « J'avais dit 1% de prime. »
     lu_le: 2026-12-31
-  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+  - reference: proposition/docs/feuille_de_route_programme.md, les décisions du propriétaire
     article: décision 73, du 7 novembre 2026, la retenue et le placement
     citation: >-
       une prime retenue sur elles dès la bascule alimente une réserve, placée au
@@ -99,7 +99,7 @@ sources:
     date: 2026-12-31
   - type: autre
     reference: >-
-      docs/feuille_de_route_programme.md, décisions 16, 44, 46, 49, 73, 75 à 77,
+      proposition/docs/feuille_de_route_programme.md, décisions 16, 44, 46, 49, 73, 75 à 77,
       107, 133, 138, 147, 158 et 159
     date: 2027-01-01
 code:

@@ -117,7 +117,7 @@ fichiers:
   # avec le propriétaire : ses décisions, ce qui est écarté, ses chantiers. Un
   # journal, comme la feuille de route du modèle : elle dit ce que l'on
   # voulait le jour où on l'a écrite, et ses ordres de grandeur sont datés.
-  docs/feuille_de_route_programme.md:
+  proposition/docs/feuille_de_route_programme.md:
     defaut: recit
 
   # ------------------------------------------------------------------------
@@ -153,15 +153,15 @@ fichiers:
 
   # ------------------------------------------------------------------------
   # Le chiffrage budgétaire : une prose DATÉE autour de tableaux que
-  # `scripts/chiffrage_plf.py` recalcule. Le régime est donc `recit` — le
-  # document raconte ce que ces chiffres voulaient dire le 22 septembre 2026,
-  # et le rafraîchir serait réécrire un avis rendu — mais aucun chiffre n'y est
-  # pour autant un souvenir : tous sont dans des blocs produits, que
-  # `test_le_chiffrage_plf_n_est_pas_perime` refuse de laisser vieillir. C'est
-  # le partage que `blocs_produits` sert ailleurs, appliqué à un document
-  # entier.
+  # `proposition/scripts/chiffrage_plf.py` recalcule. Le régime est donc
+  # `recit` — le document raconte ce que ces chiffres voulaient dire le
+  # 22 septembre 2026, et le rafraîchir serait réécrire un avis rendu —, mais
+  # aucun chiffre n'y est pour autant un souvenir : tous sont dans des blocs
+  # produits, que `test_le_chiffrage_plf_n_est_pas_perime` refuse de laisser
+  # vieillir. C'est le partage que `blocs_produits` sert ailleurs, appliqué à
+  # un document entier.
   # ------------------------------------------------------------------------
-  docs/chiffrage_plf.md:
+  proposition/docs/chiffrage_plf.md:
     defaut: recit
     blocs_produits:
       - fait_central
@@ -461,7 +461,7 @@ fichiers:
   # périmée est pire qu'aucune remise : elle est écrite pour être suivie. Son
   # unique chiffre, le poids du paquet, y est donc ancré — il disait 2,9 Mo
   # bruts et 310 Ko compressés pour 3 049 et 346.
-  docs/integration-partiliberalfrancais.md:
+  proposition/docs/integration-partiliberalfrancais.md:
     defaut: etat
     sections:
       # Deux relevés datés, pris dans le navigateur et par requête directe, que
@@ -477,7 +477,7 @@ fichiers:
   # 8 octobre 2026, il était aussi gelé par `scripts/conservation.py` : chaque
   # chiffre qui bougeait sur une page faisait rougir l'un ou l'autre test, et
   # la suite ne reverdissait qu'en acceptant des pertes (action 135).
-  docs/parcours_presentation.md:
+  proposition/docs/parcours_presentation.md:
     defaut: tenu
     test: tests/test_parcours.py
   # Une revue de littérature datée : ses chiffres sont ceux des sources à
@@ -511,6 +511,13 @@ fichiers:
   moteur/CLAUDE.md:
     defaut: etat
   data/CLAUDE.md:
+    defaut: etat
+  proposition/CLAUDE.md:
+    defaut: etat
+  # Le mode d'emploi du dossier du parti (action 200, étape 2) : ce qu'il
+  # porte, comment il se branche, ce qui est à la proposition et reste
+  # ailleurs. `tests/test_dossier_de_la_proposition.py` tient ses chemins.
+  proposition/LISEZ-MOI.md:
     defaut: etat
   # Les règles à portée de chemin, que Claude Code ne charge qu'à la lecture ou
   # à l'écriture d'un fichier qui répond à leur champ `paths` (action 135,

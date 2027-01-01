@@ -345,7 +345,7 @@ supprimer tous ferait tomber cet argument pour d'autres mesures.
 - **Le modèle ne sait pas chiffrer les droits familiaux** de la population :
   un seul de ses treize cas types a des enfants, et il en a deux. Le dépôt a
   pourtant un calcul voisin de la piste,
-  [scenarios_meres.py](../../../scripts/scenarios_meres.py) `--vie-entiere` :
+  [scenarios_meres.py](../../../proposition/scripts/scenarios_meres.py) `--vie-entiere` :
   ce que la branche famille verse aujourd'hui à la retraite par naissance,
   environ 16 400 € en 2024, porté au compte à la naissance, vaut environ
   72 € de pension par mois et par enfant pour une mère née en 1990 (dépôt).
@@ -460,7 +460,7 @@ naissance.
 ### La répartition : trois cas types de la génération 1990
 
 Pensions mensuelles en euros de 2026, départ en 2054 ; la colonne F1 est la
-pension du scénario 6, pilier compris ([scenarios_meres.py](../../../scripts/scenarios_meres.py),
+pension du scénario 6, pilier compris ([scenarios_meres.py](../../../proposition/scripts/scenarios_meres.py),
 dépôt) ; les autres s'y ajoutent (à côté). Les droits nouveaux vont à la
 mère.
 

@@ -11,7 +11,7 @@ from retraite_notionnelle import cout as C
 from retraite_notionnelle.config import Parametres
 from retraite_notionnelle.noyau import univers
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "proposition" / "scripts"))
 
 import proposition_prospective  # noqa: E402
 
@@ -103,8 +103,7 @@ def test_le_contexte_rend_ses_attributs():
     assert C.CLES_PROSPECTIVES == avant
     simulateur = proposition_prospective.simulateur(PARAMETRES)
     assert simulateur.univers[proposition_prospective.LIBERAL].id == "notionnel_liberal_prospectif"
-    reference = PARAMETRES.racine_donnees / "reference"
-    lus = univers.charger(reference / "univers", reference / "couches", reference / "regles")
+    lus = univers.charger_sous(PARAMETRES.racine_donnees)
     assert lus[proposition_prospective.LIBERAL].id == proposition_prospective.LIBERAL
 
 

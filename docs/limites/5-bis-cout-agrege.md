@@ -214,7 +214,7 @@ le 19 septembre 2026 :
 
    **Le scénario 6 garde les réversions servies à sa bascule, jusqu'à leur
    extinction.** Le programme l'a décidé le 7 novembre 2026 (décisions 16 et
-   28 de `docs/feuille_de_route_programme.md`) : ces réversions restent
+   28 de `proposition/docs/feuille_de_route_programme.md`) : ces réversions restent
    servies, revalorisées sur les prix comme aujourd'hui, et les décès d'après
    la bascule n'en ouvrent plus de publique. La règle se lit « décès avant la
    bascule : réversion du droit actuel » : rétroactif, le scénario sert donc

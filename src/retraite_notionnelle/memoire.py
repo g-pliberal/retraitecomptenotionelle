@@ -124,11 +124,12 @@ ATTENTE_MAX = 30 * 60
 #: Ce dont un calcul du modèle dépend, tel que git le voit : le modèle et ses
 #: données, et le portage, par lequel le coût fait simuler sa grille (action
 #: 161, étape 5) — son moteur, et la fabrique du paquet du jour, qu'il lit
-#: (``pont.paquet_des_donnees``). Ce que git ignore n'en est pas : ``data/brut``,
+#: (``pont.paquet_des_donnees``). Les données de la proposition en sont, comme
+#: celles du modèle. Ce que git ignore n'en est pas : ``data/brut``,
 #: les téléchargements, ne se lit que par les scripts de récupération. Les
 #: autres scripts n'en sont plus : un calcul qui y est écrit porte son code dans
 #: sa clé (:func:`_code_hors_du_modele`).
-SOURCES = ("src", "data", "moteur/js", "scripts/construire_donnees.py")
+SOURCES = ("src", "data", "proposition/data", "moteur/js", "scripts/construire_donnees.py")
 #: Ce que git voit sous les sources et qu'aucun calcul gardé ne lit : la veille,
 #: les registres, la prose, le catalogue du site, les textes, l'outillage du
 #: site et des tests ; et, partout, les consignes de Claude Code
@@ -224,7 +225,8 @@ _CHAMPS_DOCUMENTAIRES = frozenset(champ.encode() for champ in CHAMPS_DOCUMENTAIR
 def est_une_fiche(chemin: str) -> bool:
     """Une fiche de la carte des règles, dont l'empreinte ne lit pas la
     documentation (:data:`CHAMPS_DOCUMENTAIRES`)."""
-    return chemin.startswith("data/reference/regles/") and chemin.endswith(".yaml")
+    return (chemin.removeprefix("proposition/").startswith("data/reference/regles/")
+            and chemin.endswith(".yaml"))
 
 
 def _sources() -> list[bytes] | None:
@@ -346,10 +348,11 @@ def _code_hors_du_modele(calcul) -> tuple | None:
 
     Écrit dans ``src/`` : rien, l'empreinte le couvre. Écrit dans un script ou
     un test : son fichier et, de proche en proche, ceux qu'il importe ou nomme
-    (« x.py ») à côté de lui ou dans ``scripts/``, chacun avec l'empreinte de
-    son texte. ``None``, et le calcul se fait sans mémoire, si ce code ne se
-    lit pas, ou si l'un de ces fichiers a changé depuis le chargement du
-    modèle : le code qui tourne n'est peut-être plus celui que son texte dit.
+    (« x.py ») à côté de lui, dans ``scripts/`` ou dans
+    ``proposition/scripts/``, chacun avec l'empreinte de son texte. ``None``, et
+    le calcul se fait sans mémoire, si ce code ne se lit pas, ou si l'un de ces
+    fichiers a changé depuis le chargement du modèle : le code qui tourne n'est
+    peut-être plus celui que son texte dit.
     """
     from . import CHARGE_A
 
@@ -364,7 +367,7 @@ def _code_hors_du_modele(calcul) -> tuple | None:
     fichier = Path(code.co_filename).resolve()
     if fichier.is_relative_to((RACINE_PROJET / "src").resolve()):
         return ()
-    scripts = RACINE_PROJET / "scripts"
+    scripts = (RACINE_PROJET / "scripts", RACINE_PROJET / "proposition" / "scripts")
     vus: dict[Path, str] = {}
     a_voir = [fichier]
     try:
@@ -376,7 +379,7 @@ def _code_hors_du_modele(calcul) -> tuple | None:
                 return None
             vus[courant] = hashlib.sha256(courant.read_bytes()).hexdigest()[:16]
             for cite in _noms_cites(courant):
-                for dossier in (courant.parent, scripts):
+                for dossier in (courant.parent, *scripts):
                     voisin = dossier / f"{cite}.py"
                     if voisin.is_file():
                         a_voir.append(voisin.resolve())

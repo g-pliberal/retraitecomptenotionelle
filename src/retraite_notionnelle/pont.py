@@ -60,7 +60,7 @@ fait appeler chacune au portage (:func:`droit`), et relit ce qu'elle rend
 sous le type de son jumeau (:data:`LECTURES_DU_DROIT`).
 
 Les sondes de la prose et les mesures de l'accueil, enfin
-(``scripts/mesures_prose.py``, ``scripts/solde_fusion.py``) : la carrière
+(``scripts/mesures_prose.py``, ``proposition/scripts/solde_fusion.py``) : la carrière
 qu'elles bâtissaient et simulaient, et les règles qu'elles appelaient une à
 une — l'indexation, la conversion, la fusion, la garantie, le pilier —, se
 demandent au même pont du droit (:data:`LECTURES_DES_SONDES`), sous les
@@ -69,7 +69,7 @@ paramètres de chaque mesure.
 La garantie d'une population, de même, que le coût fait et que le site refait
 sur d'autres cas : le barème appliqué à la distribution des pensions ne
 s'écrit qu'en JavaScript (``moteur/js/garantie.js``, note de décision 0007),
-et le coût, l'effet retour et ``scripts/garantie_par_sexe.py`` le demandent
+et le coût, l'effet retour et ``proposition/scripts/garantie_par_sexe.py`` le demandent
 par lot (:func:`garantie`), leurs distributions passées en données.
 
 L'impôt sur le revenu, enfin, que le site calcule sur la carrière du lecteur
@@ -747,7 +747,7 @@ def grille_du_cout(cas: list[dict], scenarios, parametres, paquet: bytes | None 
     action 161). ``comptes`` nomme les scénarios dont chaque case rend de plus
     les lignes du compte, sous ``comptes`` — ce qu'il porte, année par année,
     et sur quels revenus : le compte du scénario 4 sous le barème d'un régime
-    unique, que ``scripts/solde_fusion.py`` lit (action 161). ``capitaux``
+    unique, que ``proposition/scripts/solde_fusion.py`` lit (action 161). ``capitaux``
     nomme ceux dont chaque case rend, sous ``capitaux``, le capital du compte
     à la liquidation et ce qu'en portent les droits acquis à la bascule, que
     ``scripts/mortalite_population.py`` lit (:func:`_capitaux_du_compte`).
@@ -1555,7 +1555,7 @@ def pilier_des_donnees(pilier: dict) -> dict:
 
 #: Ce que rendent les règles que les sondes de la prose et les mesures de
 #: l'accueil appelaient une à une au moteur Python (``scripts/mesures_prose.py``,
-#: ``scripts/solde_fusion.py`` ; action 161, lot A), sur le simulateur de la
+#: ``proposition/scripts/solde_fusion.py`` ; action 161, lot A), sur le simulateur de la
 #: demande : elles s'ajoutent aux lectures du droit (``FONCTIONS_DES_SONDES``
 #: de ``pont.mjs``).
 LECTURES_DES_SONDES = {
@@ -3367,7 +3367,7 @@ REGLES_DE_LA_FACADE: dict[str, tuple[str, ...]] = {
     "reversion": ("_cumuler", "mois_de_mariage"),
     # Hors de ``droit/`` : ``revalorisation.js``, à la racine du portage.
     "revalorisation": ("majorations_forfaitaires",),
-    # Le barème par tranches du régime unique, que ``scripts/solde_fusion.py``
+    # Le barème par tranches du régime unique, que ``proposition/scripts/solde_fusion.py``
     # chiffre : ``compte.js``, à la racine du portage.
     "compte": ("taux_du_bareme",),
 }

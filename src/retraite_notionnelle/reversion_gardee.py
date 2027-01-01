@@ -2,7 +2,7 @@
 
 LA DÉCISION. Le 7 novembre 2026, le programme garde « les réversions déjà
 servies jusqu'à extinction » (décision 16 de
-``docs/feuille_de_route_programme.md``), au seul scénario 6 (décision 28) :
+``proposition/docs/feuille_de_route_programme.md``), au seul scénario 6 (décision 28) :
 les scénarios 2 à 5, qui montrent ce que l'on a cotisé, n'en servent aucune.
 Le propriétaire a précisé, le même jour, deux lectures
 (``docs/feuille_de_route/186/2026-11-07-reversion-scenario-6-plan.md``) :

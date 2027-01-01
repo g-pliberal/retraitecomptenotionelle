@@ -67,7 +67,7 @@ const PARTI = {
   // Sans balises `og:`, WhatsApp, X, LinkedIn ou Facebook ne montrent d'une page
   // partagée qu'un lien nu, et la rubrique « Faire connaître » partage des
   // adresses que personne ne voit. L'image, la même pour toutes les pages, est
-  // l'affiche de l'accueil, que `scripts/fabriquer_apercu.py` dessine au format
+  // l'affiche de l'accueil, que `proposition/scripts/fabriquer_apercu.py` dessine au format
   // d'une grande image d'aperçu. Elle est prise sur la copie du parti, comme
   // l'adresse canonique : le partage renvoie au site du parti, jamais à GitHub
   // Pages (décision du propriétaire, 28 octobre 2026). L'aperçu ne s'affiche

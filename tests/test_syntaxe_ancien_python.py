@@ -20,7 +20,7 @@ from pathlib import Path
 import pytest
 
 RACINE = Path(__file__).resolve().parent.parent
-DOSSIERS = ("scripts", "src", "tests", "moteur", "docs", ".claude")
+DOSSIERS = ("scripts", "src", "tests", "moteur", "docs", "proposition", ".claude")
 
 
 def _sources() -> list[Path]:

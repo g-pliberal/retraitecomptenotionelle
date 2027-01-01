@@ -5,7 +5,7 @@
     python scripts/lectures_du_modele.py --json    # en entier
 
 La mémoire des calculs (``retraite_notionnelle.memoire``) s'indexe sur ce que
-git voit sous ``src/`` et ``data/``, hors de ce qu'aucun calcul gardé ne lit
+git voit sous ``src/``, ``data/`` et ``proposition/data/``, hors de ce qu'aucun calcul gardé ne lit
 (``HORS_DU_MODELE``). Ce script le relève : dans un processus neuf, sans
 mémoire, il bâtit le paquet des données par la fabrique, fait simuler au
 portage deux carrières par statut d'affiliation, calcule le coût agrégé et le
@@ -44,7 +44,7 @@ def hors_du_modele(chemin: str) -> bool:
     """Un fichier ou un dossier des sources que l'empreinte ignore."""
     from retraite_notionnelle.memoire import du_modele
 
-    return (chemin.startswith(("src/", "data/"))
+    return (chemin.startswith(("src/", "data/", "proposition/data/"))
             and not (du_modele(chemin) and du_modele(chemin.rstrip("/") + "/_")))
 
 

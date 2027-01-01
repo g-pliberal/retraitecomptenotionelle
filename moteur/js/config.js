@@ -133,7 +133,7 @@ export const AgeConversionDroitsAcquis = Object.freeze({
 /**
  * Le stock à l'âge légal (`stock_age_legal`) : la pension de qui est parti à
  * l'âge que sa loi lui ouvrait, convertie sans lui faire payer cet âge — les
- * variantes que `scripts/stock_age_legal.py` chiffre (action 161). `null`, le
+ * variantes que `proposition/scripts/stock_age_legal.py` chiffre (action 161). `null`, le
  * défaut, ne convertit rien. ``DROIT_COMMUN`` et ``TOUT_DROIT`` : dans les
  * scénarios rétroactifs, une pension liquidée avant la bascule, à l'âge légal
  * ou après mais avant l'âge de référence, se divise au diviseur de l'âge de
@@ -311,7 +311,7 @@ export const PARAMETRES_DEFAUT = Object.freeze({
   age_conversion_droits_acquis: AgeConversionDroitsAcquis.REFERENCE,
   //: Le stock à l'âge légal : `null`, le défaut, ne convertit rien ;
   //: `droit_commun`, `tout_droit` et `acquis` sont les variantes que
-  //: `scripts/stock_age_legal.py` chiffre (`StockAgeLegal`). Voir config.py.
+  //: `proposition/scripts/stock_age_legal.py` chiffre (`StockAgeLegal`). Voir config.py.
   stock_age_legal: null,
   //: Table de génération plutôt que table du moment.
   table_generation: true,
@@ -325,7 +325,7 @@ export const PARAMETRES_DEFAUT = Object.freeze({
   //: le taux du régime fusionné ; une suite de tranches `[haute, taux,
   //: tauxSalarie]`, la borne haute en plafonds de la Sécurité sociale (`null` :
   //: sans plafond), prélève par tranches — les barèmes que
-  //: `scripts/solde_fusion.py` chiffre (`tauxDuBareme`, compte.js). Voir config.py.
+  //: `proposition/scripts/solde_fusion.py` chiffre (`tauxDuBareme`, compte.js). Voir config.py.
   bareme_regime_unique: null,
 
   // --- Scénario « système actuel » ------------------------------------------

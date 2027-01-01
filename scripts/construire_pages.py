@@ -15,7 +15,7 @@ Lighthouse, avant que rien ne s'affiche. Chaque page a désormais son adresse
 déjà son contenu : le serveur l'envoie tel quel, il s'affiche avec la feuille
 de style et les polices, et se lit sans un octet de script. Tout serveur
 statique le sert à ``…/cout/`` sans réglage, ce que la copie du site du parti
-exige (``docs/integration-partiliberalfrancais.md``).
+exige (``proposition/docs/integration-partiliberalfrancais.md``).
 
 Ce qu'il écrit
 --------------

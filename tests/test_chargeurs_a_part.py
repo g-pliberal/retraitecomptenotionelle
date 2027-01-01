@@ -107,12 +107,14 @@ def test_la_facade_et_le_cout_de_la_memoire_prennent_le_simulateur_de_donnees():
 #: 1 et 2 de ``2026-11-16-le-tri-des-scripts-et-des-modules.md``), hors de
 #: ``mesures_prose`` et de ``lectures_du_modele``, qui simulaient encore.
 SCRIPTS_SUR_LES_DONNEES = (
-    "age_conjoncturel", "age_depart_csp", "controle_eacr", "cout_age_depart",
-    "cout_avantages", "cycle_de_vie", "estimation_officielle", "facteurs_depense",
-    "flux_fonction_publique", "garantie_par_sexe", "indexation_scenario_6",
-    "mesures_accueil", "mortalite_population", "part_minimum_contributif",
-    "proposition_prospective", "sensibilite_comptes", "solde_fusion",
-    "stock_age_legal", "tableau_de_bord")
+    *(f"scripts/{nom}.py" for nom in (
+        "age_conjoncturel", "age_depart_csp", "controle_eacr", "cout_age_depart",
+        "cout_avantages", "cycle_de_vie", "estimation_officielle", "facteurs_depense",
+        "flux_fonction_publique", "mortalite_population", "part_minimum_contributif",
+        "sensibilite_comptes", "tableau_de_bord")),
+    *(f"proposition/scripts/{nom}.py" for nom in (
+        "garantie_par_sexe", "indexation_scenario_6", "mesures_accueil",
+        "proposition_prospective", "solde_fusion", "stock_age_legal")))
 
 #: Les modules de ``src/`` que ces scripts appellent, et qui bâtissaient le
 #: simulateur Python pour n'en lire que les données.
@@ -125,7 +127,7 @@ def test_les_scripts_de_donnees_batissent_le_simulateur_de_donnees():
     simulateur Python ; la mémoire bâtit le simulateur de données pour le
     coût des avantages aussi."""
     python = re.compile(r"retraite_notionnelle\.simulateur import|from \.simulateur import")
-    fichiers = ([f"scripts/{s}.py" for s in SCRIPTS_SUR_LES_DONNEES]
+    fichiers = ([*SCRIPTS_SUR_LES_DONNEES]
                 + [f"src/retraite_notionnelle/{m}.py" for m in MODULES_SUR_LES_DONNEES])
     fautes = {f: m.group(0) for f in fichiers
               for m in [python.search((RACINE / f).read_text(encoding="utf-8"))] if m}
@@ -142,8 +144,10 @@ def test_les_scripts_de_donnees_batissent_le_simulateur_de_donnees():
 #: ses cas types et le premier âge surcoté, ses jumeaux Python retirés ;
 #: ``lectures_du_modele`` relève ce que lit le moteur JavaScript.
 SCRIPTS_QUI_NE_LISENT_QUE_DES_DONNEES = (
-    "fetch/trajectoire", "grille_large", "lectures_decision_29", "lectures_du_modele",
-    "mesurer_surcote", "mesures_prose", "recours_aspa", "scenarios_meres")
+    "scripts/fetch/trajectoire.py", "scripts/grille_large.py",
+    "proposition/scripts/lectures_decision_29.py", "scripts/lectures_du_modele.py",
+    "scripts/mesurer_surcote.py", "scripts/mesures_prose.py", "scripts/recours_aspa.py",
+    "proposition/scripts/scenarios_meres.py")
 
 
 def test_les_derniers_lecteurs_ne_batissent_plus_le_simulateur_python():
@@ -151,8 +155,7 @@ def test_les_derniers_lecteurs_ne_batissent_plus_le_simulateur_python():
     Python ; ils bâtissent le simulateur de données seules."""
     python = re.compile(r"\bimport\b[^\n]*\bSimulateur\b|\bSimulateur\(")
     fautes = {s: m.group(0) for s in SCRIPTS_QUI_NE_LISENT_QUE_DES_DONNEES
-              for m in [python.search((RACINE / f"scripts/{s}.py").read_text(
-                  encoding="utf-8"))] if m}
+              for m in [python.search((RACINE / s).read_text(encoding="utf-8"))] if m}
     assert fautes == {}
 
 

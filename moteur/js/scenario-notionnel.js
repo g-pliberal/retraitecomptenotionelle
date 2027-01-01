@@ -107,7 +107,7 @@ export class ScenarioNotionnel {
    * Sous `stock_age_legal` `DROIT_COMMUN` ou `TOUT_DROIT`, l'âge légal de la
    * proposition (`age_legal_liberal`), dont cette règle est la parade, pour une
    * pension liquidée avant la bascule, à l'âge légal ou après mais avant lui :
-   * le stock à l'âge légal, que `scripts/stock_age_legal.py` chiffre
+   * le stock à l'âge légal, que `proposition/scripts/stock_age_legal.py` chiffre
    * (action 161). Qui est parti avant l'âge légal garde son diviseur ;
    * après la bascule, la règle est connue avant le choix, et le diviseur de
    * l'âge effectif reste la règle. Voir le Python.
@@ -264,7 +264,7 @@ export class ScenarioNotionnel {
    * Le pilier capitalisé, puis la garantie vieillesse, sur un compte déjà
    * calculé : rétroactif au scénario 6 (`liberal`), ouvert à la bascule dans
    * la proposition prospective, dont la garantie vaut aussi pour la pension
-   * liquidée avant elle (`scripts/proposition_prospective.py`, action 161).
+   * liquidée avant elle (`proposition/scripts/proposition_prospective.py`, action 161).
    * La garantie est différentielle, individualisée, servie en dernier, et
    * gardée à part pour que l'on sache ce qui vient de l'impôt. Voir le Python.
    *

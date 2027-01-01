@@ -1,5 +1,5 @@
 # Le scénario 3 sous un régime unique après la bascule, l'étude de
-# scripts/solde_fusion.py : la pile du scénario, et la couche de la proposition
+# proposition/scripts/solde_fusion.py : la pile du scénario, et la couche de la proposition
 # qui fond tous les régimes en un. Elle n'est pas un scénario du site et n'entre
 # pas au paquet : l'étude la fait calculer à la place du scénario, dont elle
 # porte le numéro.

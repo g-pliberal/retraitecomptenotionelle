@@ -28,7 +28,7 @@ décision, des versions de l'architecture (``docs/architecture/versions/``,
 gelées dès leur fichier écrit) et des archives — hors les actions de la
 feuille de route encore en cours, qui vivent, comme leurs notes
 (``docs/feuille_de_route/<action>/``, gelées avec l'action close sous
-``docs/archives/``), et les tableaux que ``scripts/chiffrage_plf.py``
+``docs/archives/``), et les tableaux que ``proposition/scripts/chiffrage_plf.py``
 réécrit —, et l'identifiant de chaque entrée des registres. Un récit est
 gelé : s'il manque, il a été perdu ou réécrit. Une section d'état, elle,
 change avec le dépôt, et l'historique git garde ses versions. Un document
@@ -128,7 +128,7 @@ ETATS_DE_LA_VEILLE = {"conforme": "conforme", "transcrite": "transcrit",
 
 #: Les documents dont les tableaux sont écrits par un script : leurs tableaux
 #: changent avec le modèle, leur prose non.
-TABLEAUX_PRODUITS = {"docs/chiffrage_plf.md"}
+TABLEAUX_PRODUITS = {"proposition/docs/chiffrage_plf.md"}
 
 ANCRE = re.compile(r"(<!--chiffre:[^>]*-->).*?(<!--/-->)", re.DOTALL)
 
@@ -150,12 +150,12 @@ class Arbre:
         self.revision, self.racine = revision, racine
 
     def documents(self) -> list[str]:
-        """Les documents : ``CLAUDE.md``, ``README.md``, ``docs/`` et les
-        consignes, celles des dossiers et les règles à portée de chemin
-        (``verifier_prose.consignes``)."""
+        """Les documents : ``CLAUDE.md``, ``README.md``, ``docs/``, ce que le
+        dossier de la proposition en porte, et les consignes, celles des dossiers
+        et les règles à portée de chemin (``verifier_prose.consignes``)."""
         if self.revision is None:
             chemins = [p.relative_to(self.racine).as_posix()
-                       for motif in ("*.md", "docs/**/*.md")
+                       for motif in ("*.md", "docs/**/*.md", "proposition/**/*.md")
                        for p in self.racine.glob(motif)]
             chemins += consignes(self.racine)
         else:
@@ -163,7 +163,8 @@ class Arbre:
                 ["git", "ls-tree", "-r", "--name-only", self.revision],
                 cwd=self.racine, capture_output=True, text=True, check=True).stdout
             chemins = [c for c in sortie.splitlines() if c.endswith(".md")
-                       and ("/" not in c or c.startswith("docs/") or consigne(c))]
+                       and ("/" not in c or c.startswith(("docs/", "proposition/"))
+                            or consigne(c))]
         return sorted(set(chemins))
 
     def fichiers(self, dossier: str) -> list[str]:
@@ -266,7 +267,7 @@ def geles(arbre: Arbre) -> dict[str, dict[str, list[str]]]:
     route et ce qu'un script écrit : les tableaux, et tout bloc que
     ``zones.yaml`` déclare produit (``blocs_produits``), repères compris. Un
     tableau collé à son repère ``<!-- nom:debut -->`` ne commence pas par une
-    barre : ceux de ``docs/chiffrage_plf.md`` étaient gelés, et la première
+    barre : ceux de ``proposition/docs/chiffrage_plf.md`` étaient gelés, et la première
     correction du modèle qui déplaçait leurs chiffres les disait perdus.
     Une zone ``tenu`` n'est pas un récit, et ne se gèle pas : son test la
     tient. Mais seulement si ce test existe et nomme le document

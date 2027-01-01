@@ -1290,6 +1290,7 @@ def compter_dettes() -> int:
     total = 0
     for fichier in (sorted(RACINE.glob("*.md")) + sorted((RACINE / "docs").glob("*.md"))
                     + sorted((RACINE / "docs" / "limites").glob("*.md"))
+                    + sorted((RACINE / "proposition").rglob("*.md"))
                     + [RACINE / chemin for chemin in consignes()]):
         texte = fichier.read_text(encoding="utf-8")
         citations = _blocs_de_code(texte)

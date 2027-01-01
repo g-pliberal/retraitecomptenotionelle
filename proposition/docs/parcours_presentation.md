@@ -33,7 +33,7 @@ nomme sa ligne.
 
 ## Un diaporama pour les adhérents, hors ligne
 
-`docs/presentation_adherents_novembre_2026.pptx` n'est pas ce parcours : il
+`proposition/docs/presentation_adherents_novembre_2026.pptx` n'est pas ce parcours : il
 explique la réforme elle-même à des adhérents qui la découvrent, sans montrer
 le site. Trente diapositives, en six chapitres qu'un sommaire annonce :
 pourquoi changer (le constat, le schéma des flux d'aujourd'hui, la dépense de
@@ -47,7 +47,7 @@ disent quoi dire, et quoi ne pas dire. Il ne dépend d'aucun réseau. Ouvrir en
 mode présentateur pour lire les notes.
 
 **La version à montrer est la dernière** :
-`docs/presentation_adherents_corrigee_1er_janvier_2027.pptx`, vingt-sept
+`proposition/docs/presentation_adherents_corrigee_1er_janvier_2027.pptx`, vingt-sept
 diapositives. C'est celle de la réunion du 17 novembre, dont les chiffres
 et les notes ont été refaits sur le modèle au 1er janvier 2027 et sur les
 décisions prises ce jour-là (note `186/2027-01-01-presentation-refaite.md`, qui
@@ -55,14 +55,14 @@ dit d'où vient chaque chiffre). Les deux autres, ci-dessus et ci-dessous,
 datent du 10 novembre.
 
 **Une version de dix minutes**,
-`docs/presentation_adherents_10_minutes_novembre_2026.pptx`, en garde neuf
+`proposition/docs/presentation_adherents_10_minutes_novembre_2026.pptx`, en garde neuf
 diapositives : les quatre idées, le constat, les trois gestes, l'exemple
 chiffré, la revalorisation, les pensions en cours, les parts de PIB avant et
 après. Sous chacune, le texte à dire, minuté, puis ce qu'il faut répondre si
 on interroge.
 
 **Il suit les décisions du programme arrêtées au 10 novembre 2026**
-(`docs/feuille_de_route_programme.md`), et non le site, qui ne les montre pas
+(`proposition/docs/feuille_de_route_programme.md`), et non le site, qui ne les montre pas
 encore toutes : la rente à deux des couples mariés et l'apport pour un premier
 logement n'y sont pas. Comme la version de dix minutes, il date d'avant le
 calcul du 1er janvier 2027, où les recettes suivent le calendrier des caisses

@@ -3,7 +3,7 @@
  * ce que chaque caisse encaisse et sert avant d'entrer au compte, et après.
  *
  * Les valeurs attendues sont posées à la main depuis les décisions du
- * propriétaire (`docs/feuille_de_route_programme.md`), jamais lues au moteur :
+ * propriétaire (`proposition/docs/feuille_de_route_programme.md`), jamais lues au moteur :
  *
  * - 154 : « on ferme les régimes quand ils n'ont plus d'argent » ; « C'est
  *   uniquement la retraite de base qui baisse en 5 ans » ; « on passe au fur et

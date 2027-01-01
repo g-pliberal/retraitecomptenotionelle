@@ -369,10 +369,10 @@ Carrières types et pour Coût quand `CAS_TYPES` en compte treize. Puis les
 témoins de pages (`scripts/construire_temoins.py`,
 `tests/temoins/pages.json`), le catalogue des affirmations
 (`data/reference/site/affirmations.yaml`, `tests/test_affirmations.py`), le
-parcours de présentation (`docs/parcours_presentation.md`,
+parcours de présentation (`proposition/docs/parcours_presentation.md`,
 `tests/test_parcours.py`), les tests du site (`test_web.py`,
 `test_web_revues.py`), et la table des adresses de
-`docs/integration-partiliberalfrancais.md`, dont l'accueil renvoie aux « sept
+`proposition/docs/integration-partiliberalfrancais.md`, dont l'accueil renvoie aux « sept
 autres pages ».
 
 **Ce qui est à faire**, dans l'ordre, chaque étape valant seule :
@@ -384,7 +384,7 @@ autres pages ».
    comparateur (un profil, deux ou trois années de naissance, le sexe) ; un
    tableau sous chaque graphique (`donneesDuGraphique`) ; et ce que toute page
    demande : témoins de pages, catalogue des affirmations, tests du site, et
-   l'adresse dans `docs/integration-partiliberalfrancais.md`, qui promet de
+   l'adresse dans `proposition/docs/integration-partiliberalfrancais.md`, qui promet de
    dire toute adresse.
 3. Le net : la série des prélèvements sur les pensions depuis leur création,
    ses fiches, puis le cumul net.
@@ -573,7 +573,7 @@ un réglage change le modèle, un regard ne vaut que pour sa page
    compte notionnel ne les touchent pas. À la surface publique (annexe C.9),
    `entree` gagne `candidats`, au défaut « oui » : une ancienne adresse rend
    les mêmes six résultats, plus le bloc ; `sortie` grandit par la règle
-   additive, et `docs/integration-partiliberalfrancais.md` le dit à l'hôte
+   additive, et `proposition/docs/integration-partiliberalfrancais.md` le dit à l'hôte
    avant la mise en ligne, puisque ses pages changeront sans qu'il ait rien
    fait.
 6. *Au simulateur*, sous les six scénarios, un bloc à part : pour chaque
@@ -877,7 +877,7 @@ bascule ancienne, ou si la saisie s'arrête à 2019.
 
 **D'où elle vient.** Le même audit, du 23 octobre 2026. Le site ne montre plus
 les scénarios 3 et 5 (`pages.js:149-162`), mais le README, la méthodologie, la
-page Coût, `scripts/proposition_prospective.py` et le JSON les portent. Le
+page Coût, `proposition/scripts/proposition_prospective.py` et le JSON les portent. Le
 Python et le JavaScript y concordent au bit ; aucun test ne tient ce qui suit.
 
 **Fait le 31 décembre 2026, par l'action 199.** Les points 1, 2, 3 et 5 sont
@@ -1239,11 +1239,11 @@ couvrent ce qui suit.
    25,8 % —, et leur recette reste celle du droit en vigueur
    (`CLES_RECETTES`, `cout.py:229-239` ; `cout.py:1444-1448`). Le README écrit
    « leur recette ne bouge pas » (ligne 1064) et `test_cout.py:3548-3573` le
-   tient ; `scripts/solde_fusion.py` dit « La page ne le compte pas ». Solde
+   tient ; `proposition/scripts/solde_fusion.py` dit « La page ne le compte pas ». Solde
    moyen 2026-2070, de la page au régime unique : scénario 2, +7,97 à +7,14 ;
    3, +1,55 à +0,66 ; 4, +2,09 à +1,26 ; 5, −0,04 à −0,93. L'accueil dit que
    les 18 % coûtent 2,3 points de PIB par an (`pages.js:16484`,
-   `scripts/mesures_accueil.py:76`), la page Coût et le README 3,1. Mesuré le
+   `proposition/scripts/mesures_accueil.py:76`), la page Coût et le README 3,1. Mesuré le
    20 septembre 2026, puis archivé sans suite.
 3. **Les engagements du bilan « à la suédoise » comptent la réversion des
    notionnels**, qui n'en servent pas : la masse de chaque système y est
@@ -1953,7 +1953,7 @@ elle n'est pas récrite. Aucun plan n'est commencé.
 2. **Le chiffrage budgétaire tient à treize carrières types.** L'action 194,
    à son étape D, doit contrôler les cas types et les totaux contre les
    statistiques ; l'action 152 situe les cas types dans l'EIR. Ce qui
-   manque : la fiche de proposition et la prose de `docs/chiffrage_plf.md`
+   manque : la fiche de proposition et la prose de `proposition/docs/chiffrage_plf.md`
    récrites en ordre de grandeur, avec une fourchette tirée des arbitrages
    ouverts et sans date de retour à l'équilibre. Fini quand aucun document
    public ne cite plus de solde au milliard près ni d'année d'équilibre.
@@ -3916,7 +3916,7 @@ présomptions qu'une simulation emploie : la chronologie les liste, la sortie
 publique (C.9) les portera. Un régime spécial absent de la table des
 services est présumé pouvoir pensionner : c'est une hypothèse sur le droit
 (§ 4.7), pas sur la personne, et elle attend sa version supposée. Et
-`scripts/scenarios_meres.py` place le premier enfant à vingt-huit ans en se
+`proposition/scripts/scenarios_meres.py` place le premier enfant à vingt-huit ans en se
 disant l'hypothèse du scénario 1, qui présume trente : sa grille est à relire
 contre la présomption. Le repère `phase-3` n'est pas posé : comme les
 précédents, il attend l'accord du propriétaire. La phase 4 suit :
@@ -4141,7 +4141,7 @@ avant et après.
    la part patronale, le 5 est le 3 plus la même. Le prospectif est le
    rétroactif posé sur la transition, et une couche d'un seul calcul, « au
    contributif seul », sert la liquidation fictive de la bascule. Neuf fiches
-   de la proposition (`data/reference/regles/proposition/`) citent le README
+   de la proposition (`proposition/data/reference/regles/proposition/`) citent le README
    mot pour mot et nomment leur code. `noyau/univers.py` tient le contrat C.4
    et les règles de la pile. `scenarios/univers.py` dit ce que le moteur en
    tire, et refuse ce qu'il ne sait pas faire. Le simulateur bâtit les
@@ -4185,12 +4185,12 @@ les fiches, reste aux tests (`univers.controler`).
   cotisation, par les périodes des régimes. Quand elles diront leur face, ou
   seront coupées en deux, une couche en gardera la cotisation par sélecteur.
 - **La variante prospective de la proposition**
-  (`scripts/proposition_prospective.py`) ne remplace plus de méthode le temps
+  (`proposition/scripts/proposition_prospective.py`) ne remplace plus de méthode le temps
   d'un calcul, depuis le 2 novembre 2026 (action 161, sous-étape 3 ; sa note,
   `161/2026-11-02-la-proposition-prospective-en-univers.md`) : les deux
   moteurs servent le pilier capitalisé, puis la garantie vieillesse, sur un
   compte ouvert à la bascule, et la variante est un univers en données
-  (`data/reference/variantes/notionnel_liberal_prospectif.yaml`), que le
+  (`proposition/data/reference/variantes/notionnel_liberal_prospectif.yaml`), que le
   portage calcule. Reste qu'elle n'est pas un scénario du site et n'entre pas
   au paquet : la comparaison et la page Coût ne la montrent pas.
 - **Le pilote et les pages lisent encore les univers par leur identifiant** :
@@ -4311,7 +4311,7 @@ se réécrit pas, quelle que soit la phase.
 - Il a tenu les déplacements des phases 1, 2 et 6.
 - Le 26 septembre, pendant la phase 4, il a refusé la réécriture d'un
   récit : la liste des fichiers observés le 17 septembre, dans
-  `docs/integration-partiliberalfrancais.md`, à laquelle une mise à jour
+  `proposition/docs/integration-partiliberalfrancais.md`, à laquelle une mise à jour
   ajoutait `moteur/js/droit/*.js`, qui n'existait pas encore.
 
 Sa référence se refige désormais à la fin de chaque domaine, pour protéger
@@ -5540,7 +5540,7 @@ témoins, et la suite complète est passée sur chacune :
   circulaire CNIEG n° 2024/15, Monsieur A, entre au témoin, et le modèle le
   rend ; `regimes_speciaux_par_generation` repasse `conforme`.
 - **En chemin, le filet de conservation** (`docs/architecture.md`, § 12)
-  gelait les tableaux que `scripts/chiffrage_plf.py` réécrit, collés à leur
+  gelait les tableaux que `proposition/scripts/chiffrage_plf.py` réécrit, collés à leur
   repère : la première correction les disait perdus. Il lit désormais les
   `blocs_produits` de `zones.yaml`, et sa référence est refigée sans rien
   perdre.
@@ -8322,7 +8322,7 @@ pont passe par elle, les témoins identiques à l'octet. Au propriétaire, à
 l'étape 6 : la diffusion.
 
 **D'où elle vient.** Le 7 novembre 2026, le propriétaire ouvre le chantier 9
-du programme (`docs/feuille_de_route_programme.md`), le site et le
+du programme (`proposition/docs/feuille_de_route_programme.md`), le site et le
 simulateur, et tranche (décisions 34 et 35) : « Je pense qu'on doit garder le
 simulateur pour les adhérents et pas pour la version publique de notre
 programme. Pour l'instant, on garde le simulateur sur le site mais la bonne
@@ -8392,7 +8392,7 @@ c'est lui qu'on vise ! »
 3. au mainteneur de la copie du parti : recopier le dépôt entier — au
    26 décembre 2026, la copie n'a ni les pages ni les polices, et le simulateur
    n'y répond pas —, puis retirer `plf-theme.css`, qui imposerait un thème
-   sombre à la page claire (`docs/integration-partiliberalfrancais.md`). Le
+   sombre à la page claire (`proposition/docs/integration-partiliberalfrancais.md`). Le
    propriétaire, prévenu le jour même : « C'est pas grave ça », puis « on ne
    transmet pas pour l'instant ». Ne rien envoyer, ni l'en relancer.
 
@@ -8812,14 +8812,13 @@ sans prendre en compte le côté humain des négociations. »
 
 **Reprise, au 1er janvier 2027.** Le propriétaire veut que la théorie puisse être reprise
 par tous, sans lien avec un parti. Il a choisi deux maisons : un outil neutre, et un petit
-projet du parti qui s'appuie dessus. La frontière se trace d'abord dans ce dépôt ; rien ne
-déménage et aucune licence ne change sans un second accord de sa part. Le calcul tourne sans
-la proposition, la théorie a son propre texte, et le site se fabrique en deux éditions :
-celle du parti, et une neutre, dans `neutre/`, que rien n'annonce encore. Reste à réunir
-dans un même dossier les fichiers du parti, données, documents et scripts, sans rien changer
-au site. Viendra alors la question à poser au propriétaire : le nom de l'outil neutre, qui le
-tient, sa licence et son adresse. Note :
-`200/2027-01-01-etape-4-les-deux-editions.md`.
+projet du parti qui s'appuie dessus. La frontière est tracée dans ce dépôt : le calcul
+tourne sans la proposition, la théorie a son propre texte, les fichiers du parti tiennent
+dans `proposition/`, et le site se fabrique en deux éditions, celle du parti et une neutre,
+dans `neutre/`, que rien n'annonce encore. La suite attend un second accord du
+propriétaire : donner au parti son propre projet, et à l'outil neutre un nom, un
+responsable, une licence et une adresse. Rien ne déménage avant.
+Note : `200/2027-01-01-etape-2-le-dossier-du-parti.md`.
 
 **D'où elle vient.** Le 31 décembre 2026, le propriétaire : « J'aimerais qu'on puisse
 séparer tout ce qui est théorique de tout ce qui est proposition du parti. En effet,
@@ -8842,7 +8841,8 @@ et ce que les autres pages disent de « notre proposition ».
 **Les étapes :**
 
 1. nettoyer le calcul : il tourne sans la proposition, et rien ne change sur le site ;
-2. ranger : un dossier réunit ce qui est au parti, environ 80 fichiers ;
+2. ranger : un dossier, `proposition/`, réunit ce qui est au parti (fait le
+   1er janvier 2027, hors les notes de l'action 186, que l'étape 5 emportera) ;
 3. écrire la théorie : les fiches de théorie pure, rangées sous `regles/proposition/` et
    tirées du texte de la proposition, reçoivent leur propre texte et des sources publiques
    (fait le 1er janvier 2027 pour cinq ; la sixième, la fusion des régimes, est à la
@@ -8859,6 +8859,3 @@ et ce que les autres pages disent de « notre proposition ».
 6. ouvrir, de même : le nom, le responsable et la licence, `data/` comprise, qui n'en a
    pas ; un guide pour contribuer ; un formulaire pour signaler une erreur. Les erreurs
    trouvées chez les autres modèles ne leur sont envoyées que sur un oui explicite.
-
-Les étapes 2 et 4 attendent que la session de l'action 199 ait fini avec les couches, les
-fiches et les pages.

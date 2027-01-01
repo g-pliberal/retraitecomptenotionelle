@@ -231,7 +231,7 @@ def test_la_transition_fait_entrer_chaque_caisse_a_l_annee_projetee(projections)
     l'Agirc-Arrco, 2042 pour les avocats, 2055 pour l'Ircantec, comme dans la
     note de la décision. La complémentaire agricole tombe à la bascule même :
     absorbée avec les régimes de base, elle n'y a pas de ligne."""
-    a_part = transition_des_pensions_en_cours(RACINE_DONNEES)["caisses_a_part"]
+    a_part = transition_des_pensions_en_cours()["caisses_a_part"]
     lues = {caisse.code: a_part[caisse.regime] for caisse in ic.CAISSES
             if caisse.regime != "msa_rco"}
     assert lues == {"agirc_arrco": 2030, "cnbf_complementaire": 2042, "ircantec": 2055,

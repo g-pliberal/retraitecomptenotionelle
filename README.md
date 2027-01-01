@@ -122,7 +122,7 @@ Scénario                                                          Courants   Co
 > crédit au compte notionnel ; le partage inverse le ferait monter,
 > mais des années plus tard et amputé du quart par la CSG et les autres
 > branches. `part_salariale_taux_unique` le rend réglable, et
-> `scripts/partage_taux_unique.py` chiffre les quatre partages possibles aux
+> `proposition/scripts/partage_taux_unique.py` chiffre les quatre partages possibles aux
 > deux horizons.
 >
 > Restent **cinq points rendus**, et c'est la question que tout le monde pose
@@ -205,7 +205,7 @@ Scénario                                                          Courants   Co
 Le site du Parti libéral français le sert aussi, sous
 [partiliberalfrancais.fr/retraite/](https://partiliberalfrancais.fr/retraite/) :
 la même page, copiée telle quelle. Ce que ce site doit savoir du simulateur —
-peu de chose — est dans `docs/integration-partiliberalfrancais.md`.
+peu de chose — est dans `proposition/docs/integration-partiliberalfrancais.md`.
 
 Le dossier `neutre/` en porte une seconde édition, sans le parti ni sa proposition : le
 système actuel et les deux comptes théoriques, pour qui voudrait reprendre l'outil. Elle
@@ -1157,7 +1157,7 @@ moyen du scénario s'établit à <!--chiffre:mesure(solde_moyen?scenario=6)-->�
 contre <!--chiffre:mesure(solde_moyen?scenario=1)-->−1,13<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=1&en=milliards)-->−34<!--/--> Md€, pour le système actuel : le déficit des
 premières décennies, plus petit que sans cette recette, laisse la place à
 un excédent. Son coefficient descend à <!--chiffre:mesure(coefficient?scenario=6&quoi=minimum)-->0,86<!--/--> au plus bas,
-en <!--chiffre:mesure(coefficient?scenario=6&quoi=annee_minimum)-->2026<!--/-->, et atteint <!--chiffre:mesure(coefficient?scenario=6)-->1,086<!--/--> en 2070 ; `docs/chiffrage_plf.md` chiffre
+en <!--chiffre:mesure(coefficient?scenario=6&quoi=annee_minimum)-->2026<!--/-->, et atteint <!--chiffre:mesure(coefficient?scenario=6)-->1,086<!--/--> en 2070 ; `proposition/docs/chiffrage_plf.md` chiffre
 ce déficit année par année. Les quatre autres scénarios notionnels ne changent que ce qui est PORTÉ
 AU COMPTE, non ce qui est PRÉLEVÉ : l'employeur verse sa part dans tous les
 cas, et leur recette ne bouge pas.
@@ -1466,6 +1466,12 @@ src/retraite_notionnelle/
     site.py                     le site lu depuis le Python, par node : ses
                                 pages et ses modules, pour les tests et la prose
 
+proposition/                    ce qui n'est qu'au parti, rangé comme à la racine : le
+                                scénario 6, ses couches et ses fiches (data/), ses
+                                études (scripts/), ses documents (docs/), dont le
+                                chiffrage de la proposition, année par année ;
+                                le mode d'emploi est dans LISEZ-MOI.md
+
 index.html                      l'accueil du site, écrit tout fait par scripts/construire_pages.py
 simuler/ cout/ risque/ ...      les neuf autres pages, chacune son index.html, faite de même
 sitemap.xml                     le plan du site, que lisent les moteurs de recherche
@@ -1482,9 +1488,8 @@ docs/
   carte_du_depot.md             la vue d'ensemble, en schémas, et où suivre l'avancement
   methodologie.md               ce que le modèle calcule, et pourquoi ainsi
   limites.md                    ce qu'il ne calcule pas, et ce qui reste à certifier
+  comptes_notionnels.md         la théorie : ce qu'est un compte notionnel, et d'où vient chaque règle
   veille_droit.md               comment le scénario 1 reste le droit applicable : le registre, le script, la règle
-  chiffrage_plf.md              dépenses, recettes et solde de la proposition, année par année,
-                                et les hypothèses fragiles (tableaux produits par script)
 
 tests/                          les tests : python -m pytest, et -m rapide en travaillant
   temoins/                      chiffres et pages figés depuis le JavaScript du site,

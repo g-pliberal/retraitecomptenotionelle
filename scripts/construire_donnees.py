@@ -3226,7 +3226,7 @@ def construire(bilan: bytes, agregats: bytes) -> bytes:
         "univers": _univers(),
         # L'entrée de chaque caisse au compte de la proposition, et les années que ses
         # pensions mettent à le rejoindre (`Transition`, `transition.js`).
-        "transition_des_pensions_en_cours": transition_des_pensions_en_cours(DONNEES),
+        "transition_des_pensions_en_cours": transition_des_pensions_en_cours(),
         "services_ouvrant_pension": _services_ouvrant_pension(),
         "surcote_parentale": _surcote_parentale(),
         "majoration_enfants_points": _majoration_enfants_points(),

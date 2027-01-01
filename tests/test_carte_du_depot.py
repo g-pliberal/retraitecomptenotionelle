@@ -97,9 +97,10 @@ def test_les_pages_de_la_carte_sont_celles_du_site():
 
 def test_chaque_scenario_porte_les_couches_de_son_univers():
     univers = {}
-    for chemin in sorted((RACINE / "data" / "reference" / "univers").glob("*.yaml")):
-        donnees = yaml.safe_load(chemin.read_text(encoding="utf-8"))
-        univers[donnees["numero"]] = donnees["couches"]
+    for racine in (RACINE, RACINE / "proposition"):
+        for chemin in sorted((racine / "data" / "reference" / "univers").glob("*.yaml")):
+            donnees = yaml.safe_load(chemin.read_text(encoding="utf-8"))
+            univers[donnees["numero"]] = donnees["couches"]
     tableau = _tableau(_texte(), "Couche")
     numeros = [int(re.match(r"\d+", cellule).group(0)) for cellule in tableau[0][1:]]
     assert numeros == sorted(univers), (

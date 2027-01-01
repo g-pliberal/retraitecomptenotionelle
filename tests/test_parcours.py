@@ -1,6 +1,6 @@
 """Le parcours de présentation dit-il ce que le site affiche ?
 
-`docs/parcours_presentation.md` est le document qu'on suit pour parler en
+`proposition/docs/parcours_presentation.md` est le document qu'on suit pour parler en
 public. Il a porté pendant deux jours les chiffres d'une matinée, gelés dans
 une zone `recit` que `verifier_prose.py` ne relit pas — le régime est juste
 pour un procès-verbal, il ne l'est pas pour un mode d'emploi. Le modèle a
@@ -47,7 +47,7 @@ RACINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RACINE / "scripts"))
 #: Le document que ce test tient, et lui seul : `zones.yaml` le dit `tenu` par
 #: ce fichier, qui doit le nommer, sans quoi la conservation le regèle.
-PARCOURS = RACINE / "docs" / "parcours_presentation.md"
+PARCOURS = RACINE / "proposition" / "docs" / "parcours_presentation.md"
 
 #: La section du parcours, par son titre, et la page dont elle parle. Une
 #: section absente de cette table n'est pas contrôlée : elle ne décrit pas une

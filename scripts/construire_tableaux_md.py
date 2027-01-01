@@ -226,10 +226,10 @@ def simulation(exemple: str) -> dict:
 
 def _titres() -> list[tuple[str, int, str]]:
     """Les scénarios notionnels, dans l'ordre : leur clé, leur numéro et leur
-    nom, que les univers de la proposition écrivent en données."""
+    nom, que leurs univers écrivent en données."""
     from retraite_notionnelle.noyau import univers
 
-    return [(u.id, u.numero, u.nom) for u in univers.de_la_proposition()]
+    return [(u.id, u.numero, u.nom) for u in univers.notionnels()]
 
 
 class _Tableau:

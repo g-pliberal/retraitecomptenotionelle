@@ -20675,8 +20675,8 @@ supprimons un impôt, avec de l'argent que la retraite n'encaisse plus.</p>`;
  * coefficient de 0,92, une variante prospective à −3,9.
  *
  * Depuis le 17 octobre 2026, elles ne s'écrivent plus à la main :
- * ``scripts/mesures_accueil.py`` les refait comme leurs tests, et GitHub les
- * récrit à chaque fabrique, avant les témoins (action 163). Ce que les
+ * ``proposition/scripts/mesures_accueil.py`` les refait comme leurs tests, et
+ * GitHub les récrit à chaque fabrique, avant les témoins (action 163). Ce que les
  * commentaires ci-dessous racontent de leurs valeurs s'arrête à ce jour ;
  * l'histoire qui suit est celle que git garde.
  */

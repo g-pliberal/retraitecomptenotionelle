@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """Le solde 2026-2070 des scénarios 2 à 6 sous quatre régimes uniques.
 
-    python scripts/solde_fusion.py                      # A à D, les deux conventions
-    python scripts/solde_fusion.py --hypotheses A B     # les deux qui se ressemblent
-    python scripts/solde_fusion.py --convention rapport # tout reconduit sauf le taux
-    python scripts/solde_fusion.py --json solde.json    # la série complète, année par année
+    python proposition/scripts/solde_fusion.py                      # A à D, les deux conventions
+    python proposition/scripts/solde_fusion.py --hypotheses A B     # les deux qui se ressemblent
+    python proposition/scripts/solde_fusion.py --convention rapport # tout reconduit sauf le taux
+    python proposition/scripts/solde_fusion.py --json solde.json    # la série complète, année par année
 
 CE QU'IL MESURE
 ---------------
 La proposition fond tous les régimes à la bascule en un seul, à 18 %. Ce script
 met en regard ce que donneraient d'autres taux du même régime unique. Les
 scénarios 2 à 5, sur le site, laissent à chaque régime son taux ; ici, une
-variante de chacun (``data/reference/variantes/``) empile la couche
+variante de chacun (``proposition/data/reference/variantes/``) empile la couche
 ``regime_unique`` de la proposition. Un régime unique change aussi ce qui est
 PRÉLEVÉ — l'artisan cotise 25,8 % au lieu de 9, l'État 15 % du traitement au lieu
 de 82 —, et la recette le suit. Quatre barèmes, pour dire lequel tient :
@@ -79,7 +79,7 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from retraite_notionnelle import cout as C  # noqa: E402
 from retraite_notionnelle import memoire, pont  # noqa: E402
@@ -196,8 +196,7 @@ def simulateur_de(hypothese: Hypothese, parametres: Parametres) -> SimulateurDeD
     sans régime unique."""
     if hypothese == SANS_REGIME_UNIQUE:
         return SimulateurDeDonnees(parametres)
-    reference = parametres.racine_donnees / "reference"
-    lues = univers.charger(reference / "variantes", reference / "couches", reference / "regles")
+    lues = univers.charger_sous(parametres.racine_donnees, "variantes")
     return SimulateurDeDonnees(parametres_de(hypothese, parametres), variantes={
         cle: lues[f"{cle}_regime_unique"] for cle in SCENARIOS_FUSION})
 

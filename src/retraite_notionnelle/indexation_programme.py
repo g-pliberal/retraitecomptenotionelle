@@ -1,6 +1,7 @@
 """L'indexation des pensions servies du programme, pour le seul scénario 6.
 
-Action 186, chantier 5. Le propriétaire a décidé (``docs/feuille_de_route_programme.md``) :
+Action 186, chantier 5. Le propriétaire a décidé
+(``proposition/docs/feuille_de_route_programme.md``) :
 
 - **41** : α = 1, les retraités portent toute la hausse du nombre de retraités
   par cotisant. Les pensions nouvelles suivent la masse salariale par
@@ -25,7 +26,7 @@ Le nœud : la règle du stock baisse en euros dès que l'inflation reste sous la
 hausse du nombre de retraités par cotisant, et sa dette ne se rend pas. Trois
 voies neuves ont été chiffrées au modèle, avec la règle d'avant pour comparer,
 et le propriétaire a pris la première. Elles sont écrites en données
-(``data/reference/etudes/indexation_scenario_6.yaml``) ; ce module en fait des
+(``proposition/data/reference/etudes/indexation_scenario_6.yaml``) ; ce module en fait des
 coefficients, et ``cout.calculer_cout`` les reçoit par son option
 ``indexation_liberale``, sans quoi rien ne change.
 
@@ -78,13 +79,14 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Callable, Mapping, Sequence
 
-from .config import RACINE_DONNEES
+from .config import RACINE_DONNEES, RACINE_PROPOSITION
 from .donnees.chargement import charger_yaml
 from .donnees.population import Population
 from .somme import somme_ordonnee
 
-#: Le fichier des voies et des trajectoires, sous ``data/``.
-FICHIER = Path("reference") / "etudes" / "indexation_scenario_6.yaml"
+#: Le fichier des voies et des trajectoires.
+FICHIER = (RACINE_PROPOSITION / "data" / "reference" / "etudes"
+           / "indexation_scenario_6.yaml")
 
 BASES = ("prix", "masse_salariale", "masse_salariale_par_retraite")
 PLANCHERS = ("aucun", "sans_rattrapage", "dette", "reserve")
@@ -465,9 +467,9 @@ class Trajectoire:
         return "centrale" if self.emploi is None else f"emploi_{self.id}"
 
 
-def charger(racine: Path = RACINE_DONNEES) -> tuple[dict[str, Voie], dict[str, Trajectoire]]:
+def charger() -> tuple[dict[str, Voie], dict[str, Trajectoire]]:
     """Les voies et les trajectoires de l'étude, dans l'ordre du fichier."""
-    donnees = charger_yaml(Path(racine) / FICHIER)
+    donnees = charger_yaml(FICHIER)
     voies = {
         nom: Voie(id=nom, libelle=voie["libelle"], note=voie.get("note", ""),
                   nouvelles=_regle(voie["nouvelles"]), stock=_regle(voie["stock"]))
@@ -590,7 +592,7 @@ class IndexationLiberale:
         que :meth:`RevalorisationServie.pour_la_proposition`, qui pose la
         proposition à part."""
         racine = simulateur.parametres.racine_donnees
-        trajectoires = charger(racine)[1] if self.voie.stock.crise_assuree else {}
+        trajectoires = charger()[1] if self.voie.stock.crise_assuree else {}
         centrale = copy.copy(revalorisation)
         centrale._proposition = PensionsDuProgramme(
             revalorisation.proposition, self, simulateur.macro,

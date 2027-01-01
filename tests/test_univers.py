@@ -1,12 +1,13 @@
-"""Les univers de droit : la proposition, écrite en couches sur le droit réel.
+"""Les univers de droit : les comptes notionnels, écrits en couches sur le droit réel.
 
 ``docs/architecture.md``, § 4.8 et annexe C.4. Chaque scénario est un univers
 (``data/reference/univers/``), une pile de couches (``data/reference/couches/``)
-posée sur la carte des règles. Ce test tient le contrat et les règles de la
-pile ; il fixe ce que le moteur tire de chaque univers, qui est ce que le
-simulateur calculait avant la phase 7 ; il montre ce que le moteur refuse ; et
-il fabrique, pour chaque univers de la proposition, la liste des fiches du
-droit réel qu'aucune couche ne décide (§ 4.8, § 6.7).
+posée sur la carte des règles ; l'univers de la proposition et ses couches sont
+dans son dossier, sous les mêmes noms (``tests/test_dossier_de_la_proposition.py``).
+Ce test tient le contrat et les règles de la pile ; il fixe ce que le moteur tire
+de chaque univers, qui est ce que le simulateur calculait avant la phase 7 ; il
+montre ce que le moteur refuse ; et il fabrique, pour chaque univers notionnel, la
+liste des fiches du droit réel qu'aucune couche ne décide (§ 4.8, § 6.7).
 """
 
 from __future__ import annotations
@@ -31,9 +32,9 @@ from outils_fiches import periodes_ecrites
 
 RACINE = Path(__file__).resolve().parents[1]
 REFERENCE = RACINE_DONNEES / "reference"
-PROPOSITION = ("notionnel_retroactif", "notionnel_prospectif",
-               "notionnel_retroactif_employeur", "notionnel_prospectif_employeur",
-               "notionnel_liberal")
+NOTIONNELS = ("notionnel_retroactif", "notionnel_prospectif",
+              "notionnel_retroactif_employeur", "notionnel_prospectif_employeur",
+              "notionnel_liberal")
 #: Ce que la liquidation fictive des droits acquis neutralise : ce que le texte
 #: de la proposition retire — « Ni majorations enfants, ni MDA, ni AVPF, ni
 #: bonifications, ni réversion, ni trimestres gratuits » —, et la décote, qui
@@ -56,9 +57,11 @@ def calculs(tous):
 
 
 def _copie(tmp_path: Path) -> tuple[Path, Path]:
-    """Les univers et les couches, copiés pour qu'un test les fausse."""
-    shutil.copytree(REFERENCE / "univers", tmp_path / "univers")
-    shutil.copytree(REFERENCE / "couches", tmp_path / "couches")
+    """Les univers et les couches, ceux de la proposition avec les autres, copiés
+    pour qu'un test les fausse."""
+    for sorte in ("univers", "couches"):
+        for dossier in univers.dossiers(sorte):
+            shutil.copytree(dossier, tmp_path / sorte, dirs_exist_ok=True)
     return tmp_path / "univers", tmp_path / "couches"
 
 
@@ -78,16 +81,16 @@ def test_les_univers_tiennent():
 
 
 def test_les_six_scenarios_sont_six_univers(tous):
-    """Le droit réel, puis les cinq univers de la proposition, dans l'ordre de
-    leurs numéros ; la liste que le tableau, la page et l'API citent en est
-    tirée."""
+    """Le droit réel, puis les quatre comptes purs et la proposition, dans
+    l'ordre de leurs numéros ; la liste que le tableau, la page et l'API citent
+    en est tirée."""
     from retraite_notionnelle.donnees.simulateur import SCENARIOS_NOTIONNELS
 
-    assert list(tous) == ["actuel", *PROPOSITION]
+    assert list(tous) == ["actuel", *NOTIONNELS]
     assert [u.numero for u in tous.values()] == [1, 2, 3, 4, 5, 6]
     assert tous["actuel"].est_le_droit_reel and tous["actuel"].couches == ("droit_reel",)
     assert SCENARIOS_NOTIONNELS == tuple((u.id, u.numero, u.nom)
-                                         for u in univers.de_la_proposition())
+                                         for u in univers.notionnels())
 
 
 def test_les_couches_se_composent_comme_les_scenarios(tous):
@@ -215,14 +218,14 @@ def test_le_compte_garde_les_regles_de_cotisation_qu_il_applique():
 
 # -- les fiches sans décision ------------------------------------------------------
 
-def test_chaque_univers_de_la_proposition_liste_ses_fiches_sans_decision(tous):
-    """Pour chaque univers de la proposition, les fiches du droit réel
-    qu'aucune couche ne garde, ne remplace ni ne neutralise : les domaines
-    sans décision (§ 8). Aucune n'est décidée, toutes sont du droit réel ;
-    le droit réel n'en a pas, il est la carte."""
+def test_chaque_univers_notionnel_liste_ses_fiches_sans_decision(tous):
+    """Pour chaque univers notionnel, les fiches du droit réel qu'aucune couche
+    ne garde, ne remplace ni ne neutralise : les domaines sans décision (§ 8).
+    Aucune n'est décidée, toutes sont du droit réel ; le droit réel n'en a pas,
+    il est la carte."""
     fiches = carte.fiches()
     assert univers.sans_decision(tous["actuel"]) == []
-    for cle in PROPOSITION:
+    for cle in NOTIONNELS:
         reste = univers.sans_decision(tous[cle])
         assert reste and set(reste) <= set(fiches), cle
         decidees = set()
@@ -235,7 +238,8 @@ def test_chaque_univers_de_la_proposition_liste_ses_fiches_sans_decision(tous):
 def test_une_fiche_ajoutee_au_droit_reel_apparait_sans_decision(tmp_path):
     """Une fiche ajoutée demain au droit réel apparaît d'elle-même dans la
     liste, au lieu de se glisser sans qu'on le voie dans les scénarios 2, 4 et
-    6 ; si elle dit une étape que la proposition neutralise, elle est décidée."""
+    6 ; si elle dit une étape que les comptes notionnels neutralisent, elle est
+    décidée."""
     regles = tmp_path / "regles"
     shutil.copytree(carte.REGLES, regles)
     fiche = yaml.safe_load((carte.REGLES / "reversion.yaml").read_text(encoding="utf-8"))
@@ -244,8 +248,8 @@ def test_une_fiche_ajoutee_au_droit_reel_apparait_sans_decision(tmp_path):
     fiche.pop("etape", None)
     for nom, etape in (("regle_de_demain", None), ("decote_de_demain", "liquider_chaque_regime")):
         _ecrire(regles, {**fiche, "id": nom, **({"etape": etape} if etape else {})})
-    tous = univers.charger(REFERENCE / "univers", REFERENCE / "couches", regles)
-    for cle in PROPOSITION:
+    tous = univers.charger(regles=regles)
+    for cle in NOTIONNELS:
         reste = univers.sans_decision(tous[cle], carte.fiches(regles))
         assert "regle_de_demain" in reste and "decote_de_demain" not in reste, cle
 
@@ -350,7 +354,8 @@ def test_la_pile_a_ses_regles(tmp_path):
 def test_une_couche_dit_ce_qu_elle_vise(tmp_path):
     """Une fiche que la carte n'a pas, un sélecteur inconnu, la contributivité
     hors d'un calcul, un paramètre que la fiche ne lit pas, une date qui n'est
-    pas nommée, une citation qui n'est pas dans le texte de la proposition."""
+    pas nommée, une citation qui n'est ni dans le texte de la théorie ni dans
+    celui de la proposition."""
     dossier, couches = _copie(tmp_path)
     _ecrire(couches, {"schema_version": 1, "id": "fautive", "nom": "Fautive",
                       "depuis": {"date": "bascule", "valeur": {"parametre": "annee_bascule"}},
@@ -368,7 +373,8 @@ def test_une_couche_dit_ce_qu_elle_vise(tmp_path):
                      "la contributivité ne se résout pas en fiches",
                      "ne lit pas « age_legal_liberal »",
                      "« bascule » n'est pas une date nommée",
-                     "« une promesse que la proposition ne fait pas » n'est pas dans README.md"):
+                     "« une promesse que la proposition ne fait pas » n'est ni dans "
+                     "comptes_notionnels.md ni dans README.md"):
         assert fragment in erreurs, fragment
 
 
@@ -436,7 +442,7 @@ def _prospective() -> univers.Univers:
 
 
 def test_la_proposition_prospective_est_le_scenario_5_a_18_pour_cent(tous):
-    """La variante de ``scripts/proposition_prospective.py`` : « elle est le
+    """La variante de ``proposition/scripts/proposition_prospective.py`` : « elle est le
     scénario 5 à 18 % », le pilier capitalisé et la garantie vieillesse
     s'ajoutant « comme dans le scénario 6 » — la pile du scénario 5, puis les
     couches que le scénario 6 pose sur la part patronale, des couches qui
@@ -444,8 +450,8 @@ def test_la_proposition_prospective_est_le_scenario_5_a_18_pour_cent(tous):
     transition des pensions en cours, une réforme qui commence à la bascule
     leur laissant leur droit, et le fonds qui prend sur elles. Le moteur
     en tire le compte et les paramètres du scénario 6, la transition et la
-    liquidation fictive du scénario 5. Elle se tient hors de
-    ``data/reference/univers/`` : elle n'est pas un scénario du site, et
+    liquidation fictive du scénario 5. Elle est parmi les ``variantes/`` du
+    dossier, et non ses ``univers/`` : elle n'est pas un scénario du site, et
     n'entre pas au paquet ; le pont passe son calcul au portage dans la
     demande, tel que ``tests/js/univers.test.js`` le résout."""
     assert univers.controler(univers.VARIANTES) == []
@@ -479,13 +485,13 @@ def test_une_variante_tient_la_place_de_son_univers_le_temps_d_une_etude():
     passe au pont son calcul tel que la fabrication le résout, sous la clé de
     l'univers qu'il remplace, et le portage le prend à sa place
     (``tests/js/univers.test.js``). Une variante qui ne remplace aucun univers
-    de la proposition arrête le portage."""
+    notionnel arrête le portage."""
     from retraite_notionnelle import pont
 
     calcul = moteur.calcul_notionnel(_prospective(), None).donnees()
     for cle in ("notionnel_inconnu", "actuel"):
         with pytest.raises(RuntimeError,
-                           match=f"ne remplacent aucun univers de la proposition : {cle}"):
+                           match=f"ne remplacent aucun univers notionnel : {cle}"):
             pont.carrieres([], ["notionnel_liberal"], univers={cle: calcul})
 
 

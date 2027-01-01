@@ -11,10 +11,10 @@ Ce n'est pas une page du site : le simulateur ne la charge pas et n'y renvoie
 nulle part. Elle reste juste d'elle-même. Ses chiffres sont ancrés, et GitHub
 les recalcule à chaque envoi ; `tests/test_carte_du_depot.py` vérifie que les
 fichiers qu'elle cite existent, que ses adresses sont celles du site et que
-ses scénarios sont ceux de `data/reference/univers/`. Un fichier renommé, une
-page ou une couche de plus, et ce test demande à la carte de suivre.
+ses scénarios sont ceux des univers de droit (partie 3). Un fichier renommé,
+une page ou une couche de plus, et ce test demande à la carte de suivre.
 
-## Les cinq zones
+## Les six zones
 
 | Zone | Où | Ce qu'on y trouve |
 |---|---|---|
@@ -22,6 +22,7 @@ page ou une couche de plus, et ce test demande à la carte de suivre.
 | Modèle | `src/` | Le coût, que seule la fabrique calcule, en Python ; ce que le Python garde du moteur, les chargeurs du paquet et les types du pont (note de décision 0006) ; les règles du moteur d'une carrière n'y sont plus, le JavaScript seul les écrit (action 161). Consignes : `src/CLAUDE.md`. |
 | Site | `index.html` et un dossier par page (`cout/`…), `moteur/` | Les dix pages toutes faites, le moteur d'une carrière en JavaScript, qui fait foi, le texte des pages, la feuille de style : des fichiers servis tels quels, sans rien à construire. Consignes : `moteur/CLAUDE.md`. |
 | Atelier | `scripts/`, `tests/`, `.github/` | Ce qui fabrique et vérifie : le paquet de données, les témoins, les tests, la publication. |
+| Proposition | `proposition/` | Ce qui n'est qu'au parti, rangé comme à la racine : le scénario 6, ses couches et ses fiches, ses études, ses documents. Les scénarios 1 à 5 se lisent sans lui. Mode d'emploi : `proposition/LISEZ-MOI.md`. |
 | Hors du dépôt | | Les sources officielles, les visiteurs du site, et les sessions Claude qui font le travail. |
 
 Dans les schémas, le bord d'une boîte dit sa zone : vert pour les données,
@@ -175,11 +176,12 @@ Chaque scénario est un univers de droit (`data/reference/univers/`) : le droit
 réel, sur lequel se posent des couches (`data/reference/couches/`) qui
 retirent, remplacent ou ajoutent des règles. Les scénarios 2 à 5 sont des
 comptes notionnels théoriques, sans rien d'un programme ; le 6 est la
-proposition du parti. Le calcul ne la connaît pas par son nom : elle se
-branche, une autre peut prendre sa place, et sans elle il rend les mêmes
-scénarios 1 à 5. Ce qu'une couche ajoute a sa fiche, sous
-`data/reference/regles/theorie/` ou sous `data/reference/regles/proposition/`,
-et chacune cite son propre texte. Une variante s'écrit en couche, jamais dans
+proposition du parti, dont l'univers, les couches et les fiches sont à part,
+sous les mêmes noms, dans `proposition/data/reference/`. Le calcul ne la
+connaît pas par son nom : elle se branche, une autre peut prendre sa place, et
+sans elle il rend les mêmes scénarios 1 à 5. Ce qu'une couche ajoute a sa
+fiche — celles de la théorie sont dans `data/reference/regles/theorie/` —, et
+chacune cite son propre texte. Une variante s'écrit en couche, jamais dans
 le code, et le moteur refuse ce qu'il ne sait pas calculer.
 
 | Couche, dans l'ordre où elle se pose | 1 actuel | 2 rétroactif | 3 prospectif | 4 rétroactif et patronal | 5 prospectif et patronal | 6 proposition |
@@ -329,9 +331,10 @@ officiels, sont dans la partie 1 du tableau de bord.
 | comment le scénario 1 reste le droit en vigueur | `docs/veille_droit.md`, et `data/reference/legislation/journal_de_veille/` | `python scripts/veille_droit.py` |
 | ce que veulent dire régime, caisse, cotisant, retraité | `docs/definitions.md` | |
 | ce qu'est un compte notionnel, et d'où vient chaque règle des scénarios 2 à 5 | `docs/comptes_notionnels.md` | |
-| combien coûte la proposition | `docs/chiffrage_plf.md`, fabriqué | `python scripts/chiffrage_plf.py` |
+| ce qui n'est qu'au parti, et comment il se branche | `proposition/LISEZ-MOI.md` | |
+| combien coûte la proposition | `proposition/docs/chiffrage_plf.md`, fabriqué | `python proposition/scripts/chiffrage_plf.py` |
 | si la suite de tests est verte | `.github/etat_suite.yaml` | |
-| les règles que suivent les sessions | `CLAUDE.md`, puis `src/CLAUDE.md`, `moteur/CLAUDE.md`, `data/CLAUDE.md` et les règles de `.claude/rules/` | |
+| les règles que suivent les sessions | `CLAUDE.md`, puis `src/CLAUDE.md`, `moteur/CLAUDE.md`, `data/CLAUDE.md`, `proposition/CLAUDE.md` et les règles de `.claude/rules/` | |
 | ce qui a été fait et clos | `docs/archives/` | |
 
 ## Le vocabulaire du dépôt

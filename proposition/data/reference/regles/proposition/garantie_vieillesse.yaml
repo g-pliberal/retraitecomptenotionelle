@@ -47,7 +47,7 @@ versions:
       celle des retraités qui résident en France, les seuls que la garantie
       sert, comme l'ASPA qu'elle remplace
     lu_le: 2026-10-01
-  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+  - reference: proposition/docs/feuille_de_route_programme.md, les décisions du propriétaire
     article: décision 100, du 9 novembre 2026, la forme suédoise
     citation: >-
       Jusqu'à la moitié du plancher (525 € seul, 400 € en couple), la pension
@@ -55,23 +55,23 @@ versions:
       et le complément s'éteint à une fois et demie le plancher (1 575 €,
       1 200 €).
     lu_le: 2026-11-09
-  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+  - reference: proposition/docs/feuille_de_route_programme.md, les décisions du propriétaire
     article: décision 102, du 9 novembre 2026, l'isolement
     citation: >-
       Le plancher d'une personne seule reste 1 050 €, et la forme dégressive
       s'y applique en entier, comme la Suède le fait de ses deux barèmes.
     lu_le: 2026-11-09
-  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+  - reference: proposition/docs/feuille_de_route_programme.md, les décisions du propriétaire
     article: décision 101, du 9 novembre 2026, la reprise sur la succession
     citation: >-
       Tout ce que la garantie verse est repris sur la succession, avec
       intérêts, supplément compris
     lu_le: 2026-11-09
-  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+  - reference: proposition/docs/feuille_de_route_programme.md, les décisions du propriétaire
     article: décision 20, du 7 novembre 2026, le recours
     citation: La garantie vieillesse est servie d'office
     lu_le: 2026-11-09
-  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+  - reference: proposition/docs/feuille_de_route_programme.md, les décisions du propriétaire
     article: décision 160, du 1er janvier 2027, les territoires d'outre-mer
     citation: >-
       Non, comme l'ASPA […] On baisse celle de Saint-Pierre et Miquelon pour
@@ -125,10 +125,10 @@ sources:
     reference: README.md, le texte de la proposition
     date: 2026-09-27
   - type: autre
-    reference: docs/feuille_de_route_programme.md, décisions 100 à 102
+    reference: proposition/docs/feuille_de_route_programme.md, décisions 100 à 102
     date: 2026-11-09
   - type: autre
-    reference: docs/feuille_de_route_programme.md, décision 160
+    reference: proposition/docs/feuille_de_route_programme.md, décision 160
     date: 2027-01-01
 code:
   javascript:

@@ -591,10 +591,13 @@ proposition se branche à côté d'eux, et se débranche.** Le calcul la reconna
 à ce qu'elle ajoute au compte — une garantie vieillesse, un pilier capitalisé,
 un âge légal, le passage des caisses au compte, un fonds —, jamais à son nom ;
 il en tient une, celle du parti ou celle d'un autre, et sans elle il rend les
-mêmes scénarios 1 à 5 (`tests/js/proposition-branchee.test.js`). Leurs fiches
-sont rangées de même : celles de la théorie dans `regles/theorie/`, qui ne
-s'appuient que sur le droit réel, celles de la proposition dans
-`regles/proposition/`, qui peuvent s'appuyer sur les deux.
+mêmes scénarios 1 à 5 (`tests/js/proposition-branchee.test.js`). Les fichiers
+sont rangés de même : les fiches de la théorie dans `regles/theorie/`, qui ne
+s'appuient que sur le droit réel ; ce qui n'est qu'à la proposition — son
+univers, ses couches, ses fiches, qui peuvent s'appuyer sur les deux, les
+variantes de ses études — sous les mêmes noms dans `proposition/`, un dossier
+qui répète l'arborescence du dépôt. Le modèle lit les deux, et se passe du
+second (`tests/test_dossier_de_la_proposition.py`).
 
 Un univers s'écrit comme une **couche nommée**, posée sur le droit réel, qui
 reste intact. Une couche fait six choses :
@@ -1594,9 +1597,13 @@ grossit pas quand les domaines s'ajoutent.
   paquet sans la proposition, et rend les mêmes scénarios 1 à 5.
 - **Ce que d'autres utilisent** — les adresses du site, les paramètres d'une
   simulation dans l'adresse, les variables de thème qu'un hôte redéfinit — est
-  la surface publique (annexe C). `docs/integration-partiliberalfrancais.md`
+  la surface publique (annexe C). `proposition/docs/integration-partiliberalfrancais.md`
   promet déjà à un hôte que ces adresses « ne changeront pas sans que ce
   fichier le dise ».
+- **Ce qui n'est qu'au parti** tient dans `proposition/` (action 200,
+  étape 2) : données, études et documents. Son `LISEZ-MOI.md` dit comment la
+  proposition se branche, et ce qui est à elle et reste ailleurs : son texte,
+  le `README.md`, son édition du site, et sa part du calcul du coût.
 
 ---
 
@@ -2490,9 +2497,9 @@ Ce que les deux fiches montrent :
 | (nouveau) `docs/etat.md` | le tableau de bord, fabriqué à chaque changement (§ 9.1) |
 | `docs/fraicheur.md` | une note de décision ; le contrôle des chiffres, allégé |
 | `docs/veille_droit.md` | la procédure de veille, raccourcie |
-| `docs/regimes.md`, `docs/chiffrage_plf.md`, `docs/chiffrage_plf.csv` | inchangés : déjà produits par script |
+| `docs/regimes.md`, `proposition/docs/chiffrage_plf.md`, `proposition/docs/chiffrage_plf.csv` | inchangés : déjà produits par script |
 | `docs/frontiere_contributive.md`, `docs/avantages_non_contributifs.md` | des vues, fabriquées à partir des faces et des neutralisations des fiches |
-| `docs/integration-partiliberalfrancais.md` | inchangé ; ses adresses stables sont la surface publique (annexe C) |
+| `proposition/docs/integration-partiliberalfrancais.md` | inchangé ; ses adresses stables sont la surface publique (annexe C) |
 | les autres fichiers de `docs/` | inchangés, chacun déclaré état ou récit |
 
 **Les données**
@@ -2518,7 +2525,7 @@ Ce que les deux fiches montrent :
 | Aujourd'hui | Demain |
 |---|---|
 | `src/retraite_notionnelle/scenarios/actuel.py` | découpé en étapes dans `src/retraite_notionnelle/droit/` : l'acquisition depuis la phase 4 (`coordonner`, `compter`, `acquerir`, `releve`), la liquidation depuis la phase 5 (`ouvrir`, `liquider`, `completer`, `foyer`, et `liquidation`, qui les enchaîne) ; il ne garde que le moteur, `ScenarioActuel`, et reprend les tables du droit en vigueur de `src/retraite_notionnelle/donnees/tables_du_droit.py` (action 161), dont les règles de la carrière longue sont détachées sous `droit/carriere_longue.py` ; ses commentaires suivent leur code |
-| `src/retraite_notionnelle/scenarios/notionnel.py`, `moteur/` (compte, conversion, capitalisation, fusion, indexation, âge de référence), `garantie.py`, `restitution.py` | les fiches et les couches des univers de la proposition, depuis la phase 7 : les univers dans `data/reference/univers/`, les couches dans `data/reference/couches/`, les fiches de la proposition dans `data/reference/regles/proposition/`, celles de la théorie dans `data/reference/regles/theorie/` depuis l'action 200, qui citent chacune son texte et nomment leur code ; `noyau/univers.py` tient la pile, `noyau/calcul_notionnel.py` dit ce que le moteur en tire, et le code reste où il est. `restitution.py` n'a pas encore sa fiche |
+| `src/retraite_notionnelle/scenarios/notionnel.py`, `moteur/` (compte, conversion, capitalisation, fusion, indexation, âge de référence), `garantie.py`, `restitution.py` | les fiches et les couches des univers de la proposition, depuis la phase 7 : les univers dans `data/reference/univers/`, les couches dans `data/reference/couches/`, les fiches de la théorie dans `data/reference/regles/theorie/`, et ce qui n'est qu'à la proposition sous les mêmes noms dans `proposition/data/reference/` depuis l'action 200 ; les fiches citent chacune son texte et nomment leur code ; `noyau/univers.py` tient la pile, `noyau/calcul_notionnel.py` dit ce que le moteur en tire, et le code reste où il est. `restitution.py` n'a pas encore sa fiche |
 | `src/retraite_notionnelle/carriere.py` | la chronologie datée et le réseau de personnes : `chronologie.py` depuis la phase 3, dont la carrière n'est plus que la vue — celle que les étapes de l'acquisition lisent encore (phase 4), jusqu'à ce qu'elles lisent la chronologie elle-même ; le lecteur du relevé, `moteur/js/releve-lu.js`, continue de l'alimenter |
 | `src/retraite_notionnelle/calendrier.py` | inchangé : le mois et ses arrondis (§ 4.6) |
 | `src/retraite_notionnelle/revalorisation.py` | l'étape « faire vivre » (`faire_vivre`, depuis la phase 5) |

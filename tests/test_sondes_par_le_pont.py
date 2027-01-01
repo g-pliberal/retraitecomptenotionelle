@@ -2,7 +2,7 @@
 
 Le moteur d'une carrière n'aura qu'un exemplaire, en JavaScript (action 161) :
 ``scripts/mesures_prose.py``, que ``verifier_prose.py`` lance à chaque envoi,
-et ``scripts/mesures_accueil.py`` cessent d'y entrer (lot A, seconde ligne).
+et ``proposition/scripts/mesures_accueil.py`` cessent d'y entrer (lot A, seconde ligne).
 Chaque règle qu'une sonde appelait une à une se demande au portage par le
 pont (``pont.droit``), sous le nom de son jumeau Python ; ce fichier dit ce
 que chacune rend, par le chiffre que la prose publie ou que le texte fixe, et
@@ -364,7 +364,7 @@ def test_les_baremes_de_la_fusion_se_lisent_sans_le_moteur_python(tmp_path):
     script.write_text(textwrap.dedent(f'''\
         import json
         import sys
-        sys.path.insert(0, {str(RACINE / "scripts")!r})
+        sys.path.insert(0, {str(RACINE / "proposition" / "scripts")!r})
         import solde_fusion
         from retraite_notionnelle.config import Parametres
         from retraite_notionnelle.donnees.simulateur import SimulateurDeDonnees
