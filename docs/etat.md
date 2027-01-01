@@ -29,7 +29,7 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 
 - Confrontées à au moins un exemple officiel : **86 sur 421** (289 exemples : 279 reproduits, 10 en écart connu, section 2).
 - Citées dans le code par leur identifiant : **256 sur 421**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
-- Désignées par les interrupteurs des fichiers de régime : **76 sur 421**, par 1 205 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
+- Désignées par les interrupteurs des fichiers de régime : **76 sur 421**, par 1 209 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
 - Mûres, sans rien qui manque à leur contrat : **325 sur 421**. Une fiche tirée d'un registre ne sait pas encore son domaine, ses régimes, son étape ni ses versions : ce qui lui manque est à faire (section 3).
 - Découpées en versions : **361 sur 421**, soit 1796 versions, dont 257 supposées ; le partage des versions se contrôle sur chacune.
 - Réformes du calendrier : 141, dont 18 déclarées non appliquées.
@@ -181,7 +181,7 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 | `atelier_du_tableau_a` | seconde partie | `bonification_emplois_actifs_ratp` | anneesBonifiees (moteur/js/droit/sncf_ratp.js), qui lit dans la fiche bonification_emplois_actifs_ratp l'emploi tableau_a, sans ses parties ; son fait entrera à l'étape `preparer_la_chronologie` |
 | `residence_en_france` | en France, là où finit la carrière | `residence_et_minimum_vieillesse` | foyer_et_net (moteur/js/droit/foyer.js), qui ne sert l'allocation de solidarité aux personnes âgées qu'à qui réside en France, et, dans une collectivité d'outre-mer, le minimum qu'elle sert (moteur/js/droit/outre_mer.js, collectiviteDeResidence) ; son fait entrera à l'étape `preparer_la_chronologie` |
 
-**Le relevé des droits** (§ 7.2 et 7.6) : pour chaque demande, quatre étapes le construisent, une par module dans `moteur/js/droit/`, chacune écrivant la donnée que son schéma décrit (`data/reference/etapes/`) ; la liquidation du scénario 1 ne lit que lui. Les relevés des 13 cas types, à chacune de leurs générations — 91 relevés —, comptent 23 083 lignes, dont 782 citent la fiche qui les écrit (3 %) et 14 sa version.
+**Le relevé des droits** (§ 7.2 et 7.6) : pour chaque demande, quatre étapes le construisent, une par module dans `moteur/js/droit/`, chacune écrivant la donnée que son schéma décrit (`data/reference/etapes/`) ; la liquidation du scénario 1 ne lit que lui. Les relevés des 13 cas types, à chacune de leurs générations — 91 relevés —, comptent 23 080 lignes, dont 782 citent la fiche qui les écrit (3 %) et 14 sa version.
 
 | Étape | Module | Ce qu'elle écrit | Fiches qui disent l'appliquer |
 |---|---|---|---|

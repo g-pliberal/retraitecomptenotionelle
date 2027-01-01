@@ -1,25 +1,22 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: rouge
-sources: aacc515d8e41400dd5c0f577f4bdc7f706478561
-date: 2027-01-01T04:51:51Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53088720990
-echecs:
-  - "FAILED tests/test_diagnostic_liquidations.py::test_tous_les_departs_de_2035_a_2045_et_les_deux_sens_de_correction - assert 104 == 102"
-  - "FAILED tests/test_chiffrage_plf.py::test_le_pilier_obligatoire_ne_se_prend_que_sur_qui_verse_le_taux_unique - AssertionError: 2030"
+etat: vert
+sources: f7aa9c63b85a2b6ac4157dfe7f2de3ca7496e698
+date: 2027-01-01T05:01:51Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53090609564
 presomptions: vert
 durees:
-  fabrique: 798
+  fabrique: 201
   suite: 342
-  tranche_1: 87
-  tranche_2: 241
-  tranche_3: 261
-  tranche_4: 195
-  tranche_5: 301
-  tranche_6: 226
-  tranche_7: 179
-  tranche_8: 342
-  garde: 277
+  tranche_1: 342
+  tranche_2: 226
+  tranche_3: 116
+  tranche_4: 326
+  tranche_5: 237
+  tranche_6: 303
+  tranche_7: 158
+  tranche_8: 148
+  garde: 248
 bouge:
   temoins: 22 sur 1076
   plus_grand_ecart: "statut_profession_liberale_1945, scénario 6 : 8 758 € → 5 904 € par an (−32,59 %)"
