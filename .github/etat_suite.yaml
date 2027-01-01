@@ -1,22 +1,22 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: a8c182773a233f2779f3f33d308ec1070cd7b5c1
-date: 2027-01-01T00:58:18Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53063335490
+sources: 1760defc9f23ea1c87d61e4c54c1d06578c0ed76
+date: 2027-01-01T01:05:52Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53064101862
 presomptions: vert
 durees:
-  fabrique: 514
-  suite: 272
-  tranche_1: 87
-  tranche_2: 235
-  tranche_3: 174
-  tranche_4: 221
-  tranche_5: 213
-  tranche_6: 115
-  tranche_7: 272
-  tranche_8: 219
-  garde: 287
+  fabrique: 488
+  suite: 286
+  tranche_1: 103
+  tranche_2: 210
+  tranche_3: 223
+  tranche_4: 177
+  tranche_5: 172
+  tranche_6: 121
+  tranche_7: 286
+  tranche_8: 186
+  garde: 218
 bouge:
   temoins: 11 sur 1075
   plus_grand_ecart: "statut_salarie_nouvelle_caledonie_1955, scénario 1 : 25 618 € → 29 097 € par an (+13,58 %)"

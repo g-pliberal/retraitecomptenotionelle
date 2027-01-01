@@ -3,380 +3,380 @@
 # dernière qui en avait une, et sous la garde des présomptions, ses tests
 # rapides seuls : écrit par GitHub (scripts/durees_suite.py), jamais à la
 # main. Action 135.
-tests/test_abattement_nrco.py	2	1	2
-tests/test_adresses_navigateur.py	52	47
-tests/test_affiliation_a_dix_huit_ans.py	9	6	8
-tests/test_affirmations.py	145	37
-tests/test_age_conjoncturel.py	25	11
-tests/test_age_depart_csp.py	14	0
-tests/test_age_des_ieg_selon_les_services_actifs.py	5	6	7
-tests/test_age_du_taux_plein.py	6	4	7
-tests/test_age_du_taux_plein_banque_de_france.py	1	0	1
-tests/test_ages_au_mois.py	3	2	1
-tests/test_agirc_arrco_au_droit.py	6	6	7
-tests/test_agirc_arrco_outre_mer.py	0	0	1
-tests/test_agregats.py	390	15
-tests/test_allocation_des_liberaux.py	1	1	1
+tests/test_abattement_nrco.py	2	2	2
+tests/test_adresses_navigateur.py	70	62
+tests/test_affiliation_a_dix_huit_ans.py	8	7	6
+tests/test_affirmations.py	231	36
+tests/test_age_conjoncturel.py	13	9
+tests/test_age_depart_csp.py	20	0
+tests/test_age_des_ieg_selon_les_services_actifs.py	6	5	4
+tests/test_age_du_taux_plein.py	5	4	5
+tests/test_age_du_taux_plein_banque_de_france.py	1	1	1
+tests/test_ages_au_mois.py	2	2	1
+tests/test_agirc_arrco_au_droit.py	7	6	10
+tests/test_agirc_arrco_outre_mer.py	1	0	1
+tests/test_agregats.py	531	13
+tests/test_allocation_des_liberaux.py	0	0	1
 tests/test_annee_du_changement.py	2	1	2
-tests/test_anticipation_agirc_arrco.py	2	3	3
-tests/test_arrco_avant_21_ans.py	1	1	2
-tests/test_assiette_minimale_ieg.py	4	3	4
-tests/test_assurance_volontaire_formulaire.py	5	4	7
+tests/test_anticipation_agirc_arrco.py	2	2	2
+tests/test_arrco_avant_21_ans.py	1	1	1
+tests/test_assiette_minimale_ieg.py	4	5	2
+tests/test_assurance_volontaire_formulaire.py	5	6	5
 tests/test_asv_pension_servie.py	1	1	1
 tests/test_asv_tranches.py	1	1	1
 tests/test_atc_icna_allocation.py	2	2	0
-tests/test_avantages.py	74	76	16
-tests/test_avertissements.py	3	3	2
-tests/test_avocats_avant_2004.py	3	3	5
-tests/test_avocats_depuis_2004.py	2	2	1
+tests/test_avantages.py	127	80	12
+tests/test_avertissements.py	2	2	2
+tests/test_avocats_avant_2004.py	4	3	2
+tests/test_avocats_depuis_2004.py	2	1	1
 tests/test_avocats_regime_de_base.py	2	2	1
-tests/test_avpf_de_tous_les_metiers.py	1	1	1
-tests/test_axes_des_regimes.py	11	10	9
-tests/test_bareme_indices.py	6	7	9
-tests/test_bilan_compte.py	123	21	15
-tests/test_bloc_caisse.py	4	4	3
-tests/test_bonifications_emplois.py	5	4	8
-tests/test_bonifications_sncf_ratp.py	5	5	5
-tests/test_brut_net_mon_entreprise.py	2	2	2
+tests/test_avpf_de_tous_les_metiers.py	1	1	0
+tests/test_axes_des_regimes.py	17	9	9
+tests/test_bareme_indices.py	8	5	7
+tests/test_bilan_compte.py	96	19	12
+tests/test_bloc_caisse.py	2	3	2
+tests/test_bonifications_emplois.py	7	3	5
+tests/test_bonifications_sncf_ratp.py	6	5	5
+tests/test_brut_net_mon_entreprise.py	3	2	2
 tests/test_cafat_anticipation.py	1	1	1
-tests/test_caisses_du_pacifique.py	0	1	0
-tests/test_calage_cohortes.py	184	46
-tests/test_capitalisation.py	13	7	6
-tests/test_carcdsf_complementaire.py	3	2	3
+tests/test_calage_cohortes.py	211	47
+tests/test_capitalisation.py	9	7	6
+tests/test_carcdsf_complementaire.py	2	2	2
 tests/test_carcom.py	1	1	1
-tests/test_carpimko_complementaire.py	4	6	4
-tests/test_carriere_longue_versions.py	4	6	2
-tests/test_carte.py	27	13	36
+tests/test_carpimko_complementaire.py	5	5	4
+tests/test_carriere_longue_versions.py	5	4	3
+tests/test_carte.py	21	19	25
 tests/test_cas_chiffres_clr.py	1	0	1
-tests/test_categorie_active_banque_de_france.py	6	4	7
-tests/test_cavamac_au_texte.py	1	1	1
-tests/test_cci_paris.py	2	1	2
-tests/test_cci_roubaix.py	0	0	1
-tests/test_chainage_grilles.py	1	1	1
-tests/test_chargeurs_a_part.py	2	3	4
+tests/test_categorie_active_banque_de_france.py	7	4	6
+tests/test_cavamac_au_texte.py	2	1	1
+tests/test_cci_paris.py	2	1	1
+tests/test_cci_roubaix.py	1	1	1
+tests/test_chainage_grilles.py	2	2	1
+tests/test_chargeurs_a_part.py	3	3	3
 tests/test_chemins_fer_secondaires.py	1	1	1
-tests/test_chiffrage_plf.py	86	0
-tests/test_chiffres_observes.py	0	0	1
+tests/test_chiffrage_plf.py	90	0
 tests/test_chomage_complementaires.py	1	1	1
-tests/test_chomage_et_conge_des_fonctionnaires.py	7	8	8
-tests/test_chomeurs_de_1982.py	1	1	1
-tests/test_cliquets_du_droit_date.py	4	3	3
+tests/test_chomage_et_conge_des_fonctionnaires.py	7	7	6
+tests/test_chomeurs_de_1982.py	1	1	0
+tests/test_chronologie.py	1	0	0
+tests/test_cliquets_du_droit_date.py	3	3	2
 tests/test_cnav_baremes.py	1	1	1
-tests/test_cnav_legislation.py	11	15	6
+tests/test_cnav_legislation.py	17	15	4
 tests/test_cnbf_complementaire.py	1	1	1
-tests/test_cnracl.py	3	2	3
-tests/test_code_des_pensions_de_1964.py	2	1	2
-tests/test_coefficients_agirc_1947.py	2	2	1
-tests/test_cohortes_servies.py	2	1	2
-tests/test_compagnie_generale_eaux.py	0	1	1
-tests/test_compensation_agirc_arrco.py	1	0	1
-tests/test_complementaire_generalisee_en_1973.py	0	1	0
-tests/test_complementaires_liberales_a_leur_age.py	1	1	1
-tests/test_comportements.py	145	39
+tests/test_cnracl.py	2	2	2
+tests/test_code_des_pensions_de_1964.py	2	1	1
+tests/test_coefficients_agirc_1947.py	2	2	2
+tests/test_cohortes_servies.py	2	2	1
+tests/test_compagnie_generale_eaux.py	1	0	0
+tests/test_compensation_agirc_arrco.py	0	0	1
+tests/test_complementaires_liberales_a_leur_age.py	1	0	0
+tests/test_comportements.py	86	29
 tests/test_conservation.py	5	3
-tests/test_consignes.py	0	0	1
-tests/test_constats.py	1	1	1
+tests/test_consignes.py	1	0	0
+tests/test_constats.py	1	0	1
 tests/test_contributions_equilibre.py	1	1	0
-tests/test_controle_ancetre.py	203	138	0
-tests/test_controle_drees_panorama.py	165	78	140
-tests/test_controle_du_releve.py	8	6	7
-tests/test_controle_eacr.py	4	2	0
-tests/test_coordination_regimes_speciaux.py	12	18	16
-tests/test_couches_du_droit.py	2	3	3
-tests/test_coupures_au_mois.py	3	3	1
-tests/test_cout.py	1121	162	16
-tests/test_cout_age_depart.py	391	98
-tests/test_cout_naissances.py	56	0	0
-tests/test_cprn_colmar_metz.py	1	1	1
-tests/test_cprn_section_b.py	2	2	1
-tests/test_cps_polynesie.py	0	0	1
-tests/test_crpcen_part_vieillesse.py	0	0	1
+tests/test_controle_ancetre.py	121	114	0
+tests/test_controle_drees_panorama.py	225	65	106
+tests/test_controle_du_releve.py	11	5	5
+tests/test_controle_eacr.py	3	2	0
+tests/test_coordination_regimes_speciaux.py	19	19	11
+tests/test_couches_du_droit.py	2	3	2
+tests/test_coupures_au_mois.py	2	2	1
+tests/test_cout.py	1173	197	11
+tests/test_cout_age_depart.py	600	103
+tests/test_cout_naissances.py	42	0	0
+tests/test_cprn_colmar_metz.py	1	1	0
+tests/test_cprn_section_b.py	2	1	2
+tests/test_cps_polynesie.py	1	0	1
+tests/test_crpcen_part_vieillesse.py	1	0	0
 tests/test_crpn_annees_sans_vol.py	3	1	0
-tests/test_crpn_bonification_enfants.py	1	1	0
+tests/test_crpn_bonification_enfants.py	2	2	0
 tests/test_crpn_decote_2012.py	1	1	0
-tests/test_crpn_limite_des_annuites.py	1	0	0
+tests/test_crpn_limite_des_annuites.py	1	1	0
 tests/test_crpn_majoration_temporaire.py	1	1	0
-tests/test_crpn_ouverture_de_1984.py	2	1	0
+tests/test_crpn_ouverture_de_1984.py	1	1	0
 tests/test_crpn_ouverture_du_droit.py	1	1	0
 tests/test_crpn_talon.py	1	1	1
 tests/test_crpn_tranches_du_salaire.py	1	1	0
-tests/test_crpn_vingt_cinq_meilleures.py	1	2	0
-tests/test_cultes.py	1	1	1
+tests/test_crpn_vingt_cinq_meilleures.py	2	3	0
+tests/test_cultes.py	1	1	0
 tests/test_cultes_au_droit.py	3	3	3
-tests/test_cumul_activites.py	15	25	15
-tests/test_cycle_de_vie_portage.py	1	1	0
-tests/test_cycle_de_vie_references.py	22	15
-tests/test_cycle_de_vie_script.py	85	120
-tests/test_debut_majoration_enfants.py	3	2	2
-tests/test_decompte_des_services.py	2	2	2
-tests/test_depart_des_parents_ieg.py	9	8	9
-tests/test_departs.py	2	1	6
-tests/test_destinie.py	3	2
-tests/test_diagnostic_carrieres.py	44	59
-tests/test_diagnostic_departs.py	36	30
+tests/test_cumul_activites.py	15	18	7
+tests/test_cycle_de_vie_portage.py	1	2	0
+tests/test_cycle_de_vie_references.py	25	16
+tests/test_cycle_de_vie_script.py	132	131
+tests/test_debut_majoration_enfants.py	2	2	2
+tests/test_decompte_des_services.py	2	2	1
+tests/test_decote_banque_de_france.py	1	0	0
+tests/test_depart_des_parents_ieg.py	5	6	6
+tests/test_departs.py	2	1	3
+tests/test_destinie.py	2	2
+tests/test_diagnostic_carrieres.py	65	63
+tests/test_diagnostic_departs.py	48	22
 tests/test_diagnostic_droits_trajectoire.py	2	3	2
-tests/test_diagnostic_ecart.py	19	4
-tests/test_diagnostic_liquidations.py	29	49
+tests/test_diagnostic_ecart.py	16	3
+tests/test_diagnostic_liquidations.py	41	52
 tests/test_diagnostic_perimetre.py	0	0	1
-tests/test_diagnostic_raccord_mortalite.py	3	3	3
-tests/test_dila_index.py	2	0
+tests/test_diagnostic_raccord_mortalite.py	4	3	2
+tests/test_dila_index.py	1	1
 tests/test_dila_kali.py	1	1	0
-tests/test_direction_banque_de_france.py	4	2	2
-tests/test_donnees.py	23	42
-tests/test_drees_panorama.py	2	1
-tests/test_drees_panorama_eic.py	1	1	0
-tests/test_drees_panorama_series.py	2	2	0
-tests/test_drees_panorama_solde.py	5	8	1
-tests/test_droit.py	17	15	1
-tests/test_droit_fige.py	18	14	15
-tests/test_droits_contrefactuels.py	4	3	3
-tests/test_du_resultat_aux_fiches.py	94	93	39
-tests/test_duree_des_regimes_speciaux.py	0	0	1
+tests/test_direction_banque_de_france.py	4	3	2
+tests/test_donnees.py	38	43
+tests/test_drees_panorama.py	4	3
+tests/test_drees_panorama_eic.py	3	3	0
+tests/test_drees_panorama_series.py	1	1	0
+tests/test_drees_panorama_solde.py	8	8	2
+tests/test_droit.py	21	12	1
+tests/test_droit_fige.py	16	9	14
+tests/test_droits_contrefactuels.py	5	3	2
+tests/test_du_resultat_aux_fiches.py	112	130	26
+tests/test_duree_des_regimes_speciaux.py	1	0	0
 tests/test_duree_du_cumul_integral.py	1	1	1
-tests/test_duree_lue_a_soixante_ans.py	4	3	4
+tests/test_duree_lue_a_soixante_ans.py	3	3	2
 tests/test_duree_opposee_aux_regimes_en_points.py	0	0	1
-tests/test_duree_requise.py	3	3	3
-tests/test_durees_echelon.py	0	0	1
-tests/test_ecrans.py	457	379
-tests/test_effectifs_ircantec.py	94	9
-tests/test_effectifs_rci.py	8	8
+tests/test_duree_requise.py	4	3	2
+tests/test_durees_echelon.py	0	1	0
+tests/test_ecrans.py	507	494
+tests/test_effectifs_ircantec.py	106	13
+tests/test_effectifs_rci.py	5	6
 tests/test_effet_retour.py	1	1
-tests/test_elus_locaux.py	2	2	1
-tests/test_emploi_retraite.py	7	11	6
-tests/test_emploi_sncf_ratp.py	29	26	30
+tests/test_elus_locaux.py	3	2	1
+tests/test_emploi_retraite.py	13	12	7
+tests/test_emploi_sncf_ratp.py	18	22	18
 tests/test_enfants_exploitants_et_cultes.py	1	1	0
-tests/test_estimation_du_site.py	127	110
-tests/test_estimation_officielle.py	7	11
-tests/test_etranger.py	10	9	8
-tests/test_exemptions_de_decote_ieg.py	2	1	1
+tests/test_estimation_du_site.py	79	89
+tests/test_estimation_officielle.py	12	12
+tests/test_etranger.py	12	11	6
+tests/test_exemptions_de_decote_ieg.py	1	1	1
 tests/test_exonerations_agirc_arrco.py	1	1	0
-tests/test_facade.py	8	6	4
-tests/test_facteurs_depense.py	319	40	18
-tests/test_fiche_date_d_entree.py	3	2	2
-tests/test_fiche_des_liberaux.py	9	7	6
-tests/test_filets.py	14	23	1
-tests/test_flux_fonction_publique.py	33	23
-tests/test_fonction_publique_etat.py	3	2	3
+tests/test_facade.py	5	5	5
+tests/test_facteurs_depense.py	351	47	12
+tests/test_fiche_date_d_entree.py	3	2	1
+tests/test_fiche_des_liberaux.py	7	5	5
+tests/test_filets.py	24	25	1
+tests/test_flux_fonction_publique.py	36	18
+tests/test_fonction_publique_etat.py	3	2	2
 tests/test_fonds_des_mauvaises_annees.py	1	2	1
 tests/test_forfait_agricole_d_avant_1986.py	1	1	0
-tests/test_forfait_des_liberaux_annee_partielle.py	1	1	0
-tests/test_forfait_gradue_de_la_cnbf_dans_les_droits.py	1	1	0
+tests/test_forfait_des_liberaux_annee_partielle.py	0	1	0
+tests/test_forfait_gradue_de_la_cnbf_dans_les_droits.py	1	0	0
 tests/test_formulaire.py	1	1
 tests/test_frontiere_contributive.py	1	1
-tests/test_frontieres_au_jour.py	1	1	2
+tests/test_frontieres_au_jour.py	1	1	1
 tests/test_fspoeie_decote_2008.py	1	1	0
-tests/test_garantie_par_sexe.py	165	0
-tests/test_gestionnaires.py	6	5	5
-tests/test_grille_large.py	1116	592
-tests/test_grilles_etat.py	1	1	0
-tests/test_grilles_etat_legi.py	4	3	2
-tests/test_grilles_legi.py	2	3	3
-tests/test_grilles_militaires.py	6	4	3
+tests/test_garantie_par_sexe.py	196	1
+tests/test_gestionnaires.py	5	5	5
+tests/test_grille_large.py	864	532
+tests/test_grilles_etat.py	1	1	1
+tests/test_grilles_etat_legi.py	5	3	2
+tests/test_grilles_legi.py	3	3	2
+tests/test_grilles_militaires.py	6	5	4
 tests/test_handicap_et_invalidite_des_theatres.py	1	0	1
-tests/test_hook_bash.py	2	2
-tests/test_hook_tdd.py	1	1
-tests/test_icna.py	2	1	1
-tests/test_ieg.py	3	5	4
-tests/test_impot_revenu.py	2	1	1
-tests/test_indemnite_csg.py	0	1	0
-tests/test_independants.py	24	19	18
-tests/test_indexation_programme.py	1	0	1
-tests/test_indexation_scenario_6.py	861	13
-tests/test_indice_liquidation.py	52	7	108
-tests/test_integration_complementaires_baisse.py	41	1
-tests/test_interpenetration.py	3	2	2
-tests/test_invalidite.py	26	18	16
-tests/test_ipacte.py	0	0	1
-tests/test_ircantec.py	11	10	6
-tests/test_ircec_auteurs.py	2	2	2
-tests/test_jumeaux.py	49	89
-tests/test_jumeaux_au_bit.py	43	24	30
-tests/test_justesse.py	28	40	25
-tests/test_le_portage_seul.py	9	12	0
+tests/test_hook_bash.py	2	3
+tests/test_hook_lecture.py	1	0
+tests/test_hook_tdd.py	2	1
+tests/test_icna.py	1	1	1
+tests/test_ieg.py	4	6	3
+tests/test_impot_revenu.py	1	1	1
+tests/test_indemnite_csg.py	1	1	0
+tests/test_independants.py	34	17	14
+tests/test_indexation_programme.py	1	0	0
+tests/test_indexation_scenario_6.py	521	12
+tests/test_indice_liquidation.py	55	6	83
+tests/test_integration_complementaires_baisse.py	45	1
+tests/test_interpenetration.py	3	2	3
+tests/test_invalidite.py	26	20	20
+tests/test_ircantec.py	14	9	7
+tests/test_ircantec_taux_de_cotisation.py	1	0	1
+tests/test_ircec_auteurs.py	2	3	1
+tests/test_jumeaux.py	52	69
+tests/test_jumeaux_au_bit.py	45	25	29
+tests/test_justesse.py	32	33	30
+tests/test_le_portage_seul.py	15	14	0
 tests/test_lecture_pdf.py	2	2
-tests/test_lectures_decision_29.py	11	8	0
+tests/test_lectures_decision_29.py	12	9	0
+tests/test_leviers.py	1	0	0
 tests/test_liberaux_partis_avant_1983.py	1	1	1
-tests/test_libm.py	2	1	2
-tests/test_limite_age.py	6	5	7
-tests/test_liquidation.py	19	14	2
-tests/test_listes_officielles.py	1	0	0
-tests/test_lodeom.py	2	2	1
-tests/test_majoration_conjoint_a_charge.py	2	2	1
-tests/test_majoration_conjoints_commercants.py	1	1	2
+tests/test_libm.py	1	1	1
+tests/test_limite_age.py	7	5	6
+tests/test_liquidation.py	21	14	1
+tests/test_listes_officielles.py	0	0	1
+tests/test_lodeom.py	2	2	0
+tests/test_majoration_apres_age_crpcen.py	0	1	0
+tests/test_majoration_conjoint_a_charge.py	3	3	1
+tests/test_majoration_conjoints_commercants.py	2	1	1
 tests/test_majoration_enfants_a_charge.py	2	2	1
-tests/test_majoration_enfants_arrco_1999_2011.py	2	2	2
-tests/test_majoration_exceptionnelle.py	9	13	7
-tests/test_marins.py	9	7	13
-tests/test_mayotte.py	12	12	2
-tests/test_mayotte_trimestres_1987_2002.py	1	1	1
-tests/test_micro_social.py	2	3	3
-tests/test_mines.py	0	0	1
-tests/test_minima_agricoles.py	7	7	7
-tests/test_minimum_contributif.py	1	1	0
-tests/test_minimum_garanti_banque_de_france.py	1	1	1
+tests/test_majoration_enfants_arrco_1999_2011.py	2	3	2
+tests/test_majoration_exceptionnelle.py	16	14	8
+tests/test_marins.py	10	8	11
+tests/test_mayotte.py	14	13	1
+tests/test_mayotte_trimestres_1987_2002.py	1	0	1
+tests/test_micro_social.py	3	3	3
+tests/test_mines.py	0	1	0
+tests/test_minima_agricoles.py	7	9	6
+tests/test_minimum_contributif.py	1	2	0
+tests/test_minimum_garanti_banque_de_france.py	1	0	1
 tests/test_minimum_garanti_des_theatres.py	1	1	1
-tests/test_minimum_garanti_ratp.py	1	1	1
-tests/test_minimum_outre_mer.py	7	7	9
-tests/test_minimum_pension_ieg.py	3	3	3
-tests/test_minimum_pension_sncf.py	2	2	1
-tests/test_minoration_clr.py	14	12	10
-tests/test_minoration_des_sections_liberales.py	1	1	1
-tests/test_mortalite_population.py	28	33	13
-tests/test_mortalite_reversion.py	55	9
-tests/test_moteur.py	3	4	3
+tests/test_minimum_garanti_ratp.py	0	1	1
+tests/test_minimum_outre_mer.py	10	5	7
+tests/test_minimum_pension_ieg.py	2	2	2
+tests/test_minimum_pension_sncf.py	2	2	2
+tests/test_minoration_clr.py	16	12	13
+tests/test_minoration_des_sections_liberales.py	2	1	1
+tests/test_mortalite_population.py	16	26	16
+tests/test_mortalite_reversion.py	83	9
+tests/test_moteur.py	4	4	2
 tests/test_moteur_a_part.py	1	1	1
-tests/test_net_pensions.py	4	5	7
-tests/test_niveaux.py	12	9	6
+tests/test_net_avant_l_affiliation.py	1	1	0
+tests/test_net_pensions.py	4	6	5
+tests/test_niveaux.py	11	6	6
 tests/test_non_titulaires_avant_l_ircantec.py	0	1	1
-tests/test_oracle.py	52	32	21
+tests/test_oracle.py	37	30	23
 tests/test_oracle_carriere_longue_fonction_publique.py	1	1
 tests/test_oracle_categorie_active.py	1	1
 tests/test_oracle_enfants.py	1	1
 tests/test_oracle_familles.py	1	1
-tests/test_oracle_minima.py	3	1
-tests/test_oracle_periodes_assimilees.py	2	1
+tests/test_oracle_minima.py	2	1
+tests/test_oracle_periodes_assimilees.py	1	1
 tests/test_oracle_salaire_annuel_moyen.py	1	1
-tests/test_outillage.py	319	29
-tests/test_outre_mer.py	1	1	1
-tests/test_ouverture_des_liberaux.py	2	3	2
-tests/test_ouverture_du_droit_sncf_ratp.py	88	118	88
-tests/test_page_caisses.py	7	10	12
-tests/test_pages_en_dossier.py	5	2	3
-tests/test_parallele.py	2	2	2
-tests/test_parcours.py	9	12	0
-tests/test_parents_trois_enfants.py	2	1	1
-tests/test_part_minimum_contributif.py	4	5
+tests/test_outillage.py	344	34
+tests/test_outre_mer.py	1	0	1
+tests/test_ouverture_des_liberaux.py	3	3	2
+tests/test_ouverture_du_droit_sncf_ratp.py	91	97	89
+tests/test_page_caisses.py	6	8	9
+tests/test_pages_en_dossier.py	4	3	2
+tests/test_parallele.py	1	2	2
+tests/test_parcours.py	10	10	0
+tests/test_parents_trois_enfants.py	1	1	1
+tests/test_part_minimum_contributif.py	6	6
 tests/test_pcv_sante.py	2	2	1
-tests/test_pension_cnracl.py	18	4	16
-tests/test_pension_ircantec.py	88	5
-tests/test_pension_maximale.py	45	33	34
+tests/test_pension_cnracl.py	9	3	9
+tests/test_pension_ircantec.py	70	4
+tests/test_pension_maximale.py	48	34	39
 tests/test_pension_minimum_avant_1983.py	2	2	1
-tests/test_pension_rci.py	32	5
-tests/test_pensions_de_l_etat_de_1948.py	1	1	3
-tests/test_pensions_moyennes.py	0	1	1
-tests/test_perimetre.py	120	6
-tests/test_periodes_assimilees.py	2	2	1
-tests/test_periodes_assimilees_exemples_officiels.py	2	2	1
-tests/test_phrases_des_fiches.py	1	1	1
-tests/test_plafond_du_minimum_contributif.py	1	1	2
-tests/test_plafond_majoration_enfants.py	26	19	25
-tests/test_plafond_partage.py	2	1	1
-tests/test_plafond_pension_majoree_regimes_speciaux.py	3	2	2
-tests/test_poids_par_groupe.py	26	5	158
-tests/test_points_cafat.py	2	1	0
-tests/test_points_des_liberaux_invalides.py	3	3	4
-tests/test_pont.py	176	259	51
-tests/test_port_de_strasbourg.py	3	2	4
-tests/test_pousser.py	24	17
-tests/test_pre_rendu.py	1	2	1
-tests/test_prelevements_historiques.py	2	3	0
+tests/test_pension_rci.py	37	5
+tests/test_pensions_de_l_etat_de_1948.py	1	1	1
+tests/test_pensions_moyennes.py	1	0	1
+tests/test_perimetre.py	132	5
+tests/test_periodes_assimilees.py	3	1	1
+tests/test_periodes_assimilees_exemples_officiels.py	1	1	0
+tests/test_phrases_des_fiches.py	1	1	0
+tests/test_plafond_du_minimum_contributif.py	1	1	1
+tests/test_plafond_majoration_enfants.py	15	15	16
+tests/test_plafond_partage.py	2	1	2
+tests/test_plafond_pension_majoree_regimes_speciaux.py	3	2	3
+tests/test_poids_par_groupe.py	30	5	106
+tests/test_points_cafat.py	1	1	0
+tests/test_points_des_liberaux_invalides.py	4	4	3
+tests/test_pont.py	287	274	38
+tests/test_port_de_strasbourg.py	4	2	3
+tests/test_pousser.py	21	25
+tests/test_pre_rendu.py	2	2	1
+tests/test_prelevements_historiques.py	3	3	0
 tests/test_primes_soumises_a_retenue.py	2	1	1
 tests/test_priorite_enfants.py	1	1	2
-tests/test_projection_activite.py	69	5
-tests/test_proposition_prospective.py	118	13
-tests/test_prose.py	66	55	1
-tests/test_prose_ancres.py	13	9	10
-tests/test_python_seul_debranche.py	1	1	2
+tests/test_projection_activite.py	52	4
+tests/test_proposition_prospective.py	89	14
+tests/test_prose.py	75	51	0
+tests/test_prose_ancres.py	10	10	7
+tests/test_python_seul_debranche.py	1	1	1
 tests/test_rafp.py	0	0	2
-tests/test_ravgdt.py	9	5	5
-tests/test_reclassements.py	32	20	0
-tests/test_references_comportements.py	1	0	0
-tests/test_referents.py	61	51	1
+tests/test_ravgdt.py	6	5	5
+tests/test_reclassements.py	30	20	0
+tests/test_references_comportements.py	1	0	1
+tests/test_referents.py	83	45	0
 tests/test_regimes_des_elus.py	1	0	1
-tests/test_regimes_des_maitres_du_prive.py	2	3	1
-tests/test_regle_de_chacun.py	104	127
-tests/test_relecture_zone_grise.py	5	3	0
-tests/test_releve_lu.py	13	12	14
-tests/test_releve_prolonge.py	1	1	2
-tests/test_remuneration.py	3	3	4
-tests/test_renvois_dates_au_jour.py	4	6	3
-tests/test_retablissement.py	1	1	1
-tests/test_retenue_des_regimes_speciaux.py	30	27	48
-tests/test_retour_crpcen_ieg.py	1	1	0
-tests/test_retraite_progressive.py	38	27	25
-tests/test_retrep_moteur.py	8	6	5
-tests/test_retrep_versions.py	1	2	1
-tests/test_revalorisation.py	6	3	5
-tests/test_revalorisation_du_jour.py	2	2	2
-tests/test_reversion.py	49	40	52
-tests/test_reversion_agirc_arrco_avant_2019.py	5	8	5
-tests/test_reversion_agirc_avant_soixante_ans.py	2	2	3
-tests/test_reversion_autonome.py	89	6
-tests/test_reversion_differee.py	8	5
-tests/test_reversion_regimes.py	15	13
-tests/test_saisie_assimilees.py	1	1	0
-tests/test_saisie_de_l_adresse.py	7	6	6
-tests/test_saisie_de_l_outre_mer.py	4	4	2
+tests/test_regimes_des_maitres_du_prive.py	2	3	2
+tests/test_regle_de_chacun.py	140	107
+tests/test_relecture_zone_grise.py	3	3	0
+tests/test_releve_lu.py	8	10	11
+tests/test_releve_prolonge.py	1	2	2
+tests/test_remuneration.py	3	3	2
+tests/test_renvois_dates_au_jour.py	6	7	5
+tests/test_retablissement.py	1	0	1
+tests/test_retenue_des_regimes_speciaux.py	44	25	35
+tests/test_retraite_progressive.py	42	34	29
+tests/test_retrep_moteur.py	6	5	5
+tests/test_retrep_versions.py	1	1	1
+tests/test_revalorisation.py	7	5	4
+tests/test_revalorisation_du_jour.py	2	2	1
+tests/test_reversion.py	66	36	38
+tests/test_reversion_agirc_arrco_avant_2019.py	7	7	4
+tests/test_reversion_agirc_avant_soixante_ans.py	3	1	2
+tests/test_reversion_autonome.py	122	6
+tests/test_reversion_differee.py	9	6
+tests/test_reversion_regimes.py	10	11
+tests/test_saisie_assimilees.py	2	1	0
+tests/test_saisie_de_l_adresse.py	5	6	6
+tests/test_saisie_de_l_outre_mer.py	7	3	3
 tests/test_saisie_de_la_lodeom.py	2	2	0
-tests/test_saisie_de_la_reversion_agricole.py	3	2	1
-tests/test_saisie_des_dispenses.py	1	1	0
-tests/test_saisie_du_collaborateur.py	2	2	1
+tests/test_saisie_de_la_reversion_agricole.py	4	4	1
+tests/test_saisie_des_dispenses.py	0	1	0
+tests/test_saisie_du_collaborateur.py	3	2	1
 tests/test_salaire_annuel_moyen.py	5	5	4
-tests/test_sam_indemnites_de_maternite.py	4	5	5
-tests/test_scenarios_meres.py	6	6
-tests/test_scenarios_purs.py	3	4	0
-tests/test_sections_juridiques.py	3	2	6
-tests/test_sections_liberales.py	20	21	19
-tests/test_sections_sante.py	13	7	9
+tests/test_sam_indemnites_de_maternite.py	4	4	3
+tests/test_scenarios_meres.py	7	7
+tests/test_scenarios_purs.py	4	5	0
+tests/test_sections_juridiques.py	3	3	4
+tests/test_sections_liberales.py	12	17	13
+tests/test_sections_sante.py	9	7	7
 tests/test_service_agirc_arrco.py	1	1	1
-tests/test_service_national_fonction_publique.py	1	1	2
-tests/test_service_national_regimes_speciaux.py	4	7	7
-tests/test_services_actifs_des_ieg.py	91	75	122
-tests/test_services_au_mois.py	2	2	2
-tests/test_services_des_emplois_classes.py	2	2	2
-tests/test_services_des_theatres_et_des_mines.py	0	0	1
+tests/test_service_national_fonction_publique.py	1	1	1
+tests/test_service_national_regimes_speciaux.py	7	6	4
+tests/test_services_actifs_des_ieg.py	127	65	95
+tests/test_services_au_mois.py	3	2	2
+tests/test_services_des_emplois_classes.py	3	2	2
+tests/test_services_fonction_publique.py	1	0	0
 tests/test_services_passes.py	1	0	0
-tests/test_servis_figes.py	12	9	11
-tests/test_simulateur.py	73	68	65
-tests/test_simulateurs.py	14	19
+tests/test_servis_figes.py	15	8	12
+tests/test_simulateur.py	46	55	54
+tests/test_simulateurs.py	23	21
 tests/test_site.py	1	1
-tests/test_sncf_ratp.py	10	11	10
-tests/test_solde_fusion.py	173	42
-tests/test_somme.py	3	3	4
-tests/test_sondes_par_le_pont.py	4	4	6
-tests/test_sorties_figees.py	4	2	2
-tests/test_source_locale.py	7	5
-tests/test_sources_a_explorer.py	2	3
-tests/test_sre_jaune_ministeres.py	1	1
-tests/test_stock_age_legal.py	216	11
+tests/test_sncf_ratp.py	13	12	7
+tests/test_solde_fusion.py	192	34
+tests/test_somme.py	3	5	5
+tests/test_sondes_par_le_pont.py	4	5	4
+tests/test_sorties_figees.py	3	3	3
+tests/test_source_locale.py	8	7
+tests/test_sources_a_explorer.py	3	2
+tests/test_sre_jaune_ministeres.py	2	1
+tests/test_stock_age_legal.py	264	13
 tests/test_surcote_banque_de_france.py	1	0	0
-tests/test_surcote_regimes_speciaux.py	4	3	5
-tests/test_surcote_sans_bonifications.py	1	1	1
-tests/test_syntaxe_ancien_python.py	2	3	3
-tests/test_tables_de_version.py	2	2	1
+tests/test_surcote_regimes_speciaux.py	5	3	3
+tests/test_surcote_sans_bonifications.py	0	1	1
+tests/test_syntaxe_ancien_python.py	4	5	4
+tests/test_tables_de_version.py	2	3	1
 tests/test_taux_des_maitres_du_prive.py	1	1	1
 tests/test_taux_moyens.py	1	1	1
-tests/test_taux_plein_a_soixante_cinq_ans.py	1	2	3
-tests/test_taux_plein_par_categorie.py	1	2	1
-tests/test_temps_partiel.py	1	1	0
-tests/test_tests_courts.py	11	10	13
-tests/test_textes.py	3	3	2
-tests/test_textes_apportes.py	61	50	65
-tests/test_tirages_stables.py	4	3	2
-tests/test_trajectoire.py	12	6
-tests/test_transition_des_pensions_en_cours.py	1	1	1
-tests/test_trimestres_utiles.py	2	2	2
-tests/test_unirs_non_cadres_avant_1962.py	2	2	1
-tests/test_univers.py	6	6	8
-tests/test_valeurs_figees.py	4	5	6
-tests/test_ventilation_complementaires.py	61	0
-tests/test_verification.py	1	1
+tests/test_taux_plein_a_soixante_cinq_ans.py	1	2	2
+tests/test_taux_plein_par_categorie.py	2	2	1
+tests/test_temps_partiel.py	1	0	0
+tests/test_tests_courts.py	13	10	11
+tests/test_textes.py	3	2	1
+tests/test_textes_apportes.py	38	42	41
+tests/test_tirages_stables.py	3	2	1
+tests/test_trajectoire.py	8	6
+tests/test_transition_des_pensions_en_cours.py	1	2	1
+tests/test_trimestres_utiles.py	3	2	2
+tests/test_unirs_non_cadres_avant_1962.py	3	1	2
+tests/test_univers.py	9	5	7
+tests/test_valeurs_figees.py	5	4	6
+tests/test_ventilation_complementaires.py	52	0
+tests/test_verification.py	1	0
 tests/test_verifier_flux_reversion.py	1	1	2
-tests/test_verifier_mortalite_reversion.py	2	1	1
-tests/test_verifier_salaires.py	2	2	2
-tests/test_versements_uniques.py	1	1	0
-tests/test_versions.py	6	6	5
-tests/test_vocabulaire.py	1	1	0
-tests/test_web.py	256	347	0
-tests/test_web_revues.py	351	93	2
-tests/test_web_saisie.py	200	164
+tests/test_verifier_mortalite_reversion.py	2	1	2
+tests/test_verifier_salaires.py	2	2	1
+tests/test_versements_uniques.py	2	1	0
+tests/test_versions.py	8	6	7
+tests/test_web.py	271	291	0
+tests/test_web_revues.py	209	74	2
+tests/test_web_saisie.py	280	141
 # Les tests dont un cas passe la seconde : `-m court` joue tous les autres
 # (tests/conftest.py).
 tests/test_adresses_navigateur.py::test_une_adresse_mene_ou_le_lecteur_l_attend
 tests/test_affiliation_a_dix_huit_ans.py::test_les_resultats_disent_ou_vont_ses_premieres_annees
 tests/test_affirmations.py::test_le_controle_passe
 tests/test_age_conjoncturel.py::test_les_departs_de_la_grille_se_datent_au_portage_sans_les_jumeaux
-tests/test_age_des_ieg_selon_les_services_actifs.py::test_l_age_suit_les_annees_de_services_actifs
 tests/test_age_du_taux_plein.py::test_la_fiche_porte_cinq_versions_bornees_par_leurs_textes
 tests/test_ages_au_mois.py::test_le_salarie_a_le_taux_plein_a_l_age_du_1_de_l_351_8
 tests/test_agirc_arrco_au_droit.py::test_chaque_version_dit_les_regimes_calcules_sans_le_coefficient
@@ -394,7 +394,6 @@ tests/test_avantages.py::test_le_cout_par_carriere_passe_par_le_portage_sans_le_
 tests/test_avantages.py::test_les_renvois_a_la_carte_existent
 tests/test_avantages.py::test_les_retraites_de_moins_de_soixante_ans_confrontes_au_jaune_pensions_2027
 tests/test_avantages.py::test_tout_code_declare_par_une_fiche_a_sa_ligne_d_inventaire
-tests/test_avertissements.py::test_chaque_test_qui_avertit_existe
 tests/test_axes_des_regimes.py::test_chaque_ligne_ne_porte_que_les_champs_de_son_bloc
 tests/test_axes_des_regimes.py::test_les_lignes_de_liquidation_ne_se_chevauchent_jamais
 tests/test_axes_des_regimes.py::test_les_regimes_calcules_sont_ecrits_en_quatre_blocs
@@ -411,8 +410,10 @@ tests/test_capitalisation.py::test_les_regimes_de_frais_s_ordonnent_sur_la_rente
 tests/test_carriere_longue_versions.py::test_la_table_par_date_decimale_est_la_vue_des_versions
 tests/test_carriere_longue_versions.py::test_les_couches_remplacent_la_fiche
 tests/test_carte.py::test_la_carte_tient
+tests/test_carte.py::test_la_veille_montre_des_l_inscription_la_fiche_qui_doit_une_reponse
 tests/test_carte.py::test_le_code_de_chaque_fiche_tient
 tests/test_carte.py::test_les_fiches_lues_au_droit_sont_mures
+tests/test_carte.py::test_toute_reforme_recente_a_sa_fiche
 tests/test_carte.py::test_une_fiche_ne_lit_que_des_presomptions_nommees
 tests/test_categorie_active_banque_de_france.py::test_la_question_ne_parait_qu_a_l_agent_de_la_banque
 tests/test_chargeurs_a_part.py::test_le_simulateur_de_donnees_se_lit_sans_le_moteur_python
@@ -437,7 +438,6 @@ tests/test_controle_drees_panorama.py::test_la_grille_porte_au_minimum_trop_de_n
 tests/test_controle_drees_panorama.py::test_la_grille_sert_trop_a_ses_nouveaux_retraites_de_2024
 tests/test_controle_drees_panorama.py::test_la_pension_de_la_cnracl_suit_celle_de_chaque_annee
 tests/test_controle_drees_panorama.py::test_le_taux_de_remplacement_median_du_prive_est_celui_du_salarie_au_smic
-tests/test_controle_du_releve.py::test_l_annee_du_depart_se_controle_sous_le_plafond_du_calcul
 tests/test_controle_du_releve.py::test_le_releve_se_controle_annee_par_annee_au_seuil_du_trimestre
 tests/test_controle_du_releve.py::test_un_releve_d_accord_le_dit_et_sans_trimestres_ne_se_controle_pas
 tests/test_controle_eacr.py::test_la_grille_compte_ses_retraites_au_31_decembre
@@ -456,20 +456,21 @@ tests/test_cout.py::test_la_page_cout_suit_la_fecondite_et_les_migrations
 tests/test_cout.py::test_la_page_ne_sert_pas_le_minimum_vieillesse
 tests/test_cout.py::test_la_recette_pese_les_cotisants_et_la_depense_les_retraites
 tests/test_cout.py::test_la_survie_d_un_cas_type_est_celle_du_vingtile_de_son_diviseur
+tests/test_cout.py::test_le_plafond_de_l_axe_est_lu_sur_les_variantes
 tests/test_cout.py::test_le_portage_bat_toute_la_grille_du_cout
 tests/test_cout.py::test_nee_toute_l_annee_chaque_cohorte_part_le_mois_que_lui_donne_son_droit
+tests/test_cout_age_depart.py::test_le_contrefactuel_ne_touche_ni_les_fiches_ni_les_hors_champ
 tests/test_cout_age_depart.py::test_le_plafond_de_decote_ne_mord_sur_aucune_liquidation_ouverte
 tests/test_crpn_annees_sans_vol.py::test_les_annees_sans_vol_des_navigants_comptent_comme_le_texte_l_ecrit
 tests/test_crpn_bonification_enfants.py::test_la_bonification_pour_enfants_des_navigants_est_celle_du_texte
 tests/test_crpn_decote_2012.py::test_la_decote_des_navigants_de_2012_a_2021_est_celle_du_texte
+tests/test_crpn_limite_des_annuites.py::test_la_limite_des_annuites_des_navigants_est_celle_du_texte
 tests/test_crpn_majoration_temporaire.py::test_la_majoration_des_navigants_est_servie_comme_le_texte_le_dit
 tests/test_crpn_ouverture_de_1984.py::test_l_ouverture_des_navigants_de_1984_est_celle_du_texte
-tests/test_crpn_ouverture_du_droit.py::test_l_ouverture_du_droit_des_navigants_est_celle_du_texte
 tests/test_crpn_tranches_du_salaire.py::test_le_salaire_moyen_des_navigants_se_coupe_comme_le_texte_l_ecrit
 tests/test_crpn_vingt_cinq_meilleures.py::test_les_annuites_au_dela_de_vingt_cinq_comptent_comme_le_texte_l_ecrit
 tests/test_cultes_au_droit.py::test_chaque_version_nait_du_texte_qui_la_coupe
 tests/test_cultes_au_droit.py::test_les_periodes_portent_ce_que_chaque_version_lit
-tests/test_cumul_activites.py::test_depuis_octobre_1950_l_activite_accessoire_n_ouvre_rien_au_regime_general
 tests/test_cumul_activites.py::test_l_activite_accessoire_d_avant_2015_n_ouvre_rien_au_regime_general
 tests/test_cumul_activites.py::test_la_page_dit_l_activite_ajoutee
 tests/test_cumul_activites.py::test_la_page_dit_le_plafond_partage
@@ -508,6 +509,7 @@ tests/test_donnees.py::test_la_loi_prend_le_relais_au_dernier_quotient_observe
 tests/test_donnees.py::test_la_queue_raccordee_rend_les_quotients_de_l_ined_de_99_a_104_ans
 tests/test_donnees.py::test_le_journal_de_veille_est_tenu
 tests/test_donnees.py::test_les_tables_observees_reproduisent_les_esperances_publiees
+tests/test_drees_panorama_eic.py::test_le_chomage_de_la_generation_1966_est_entre_celui_des_femmes_et_des_hommes
 tests/test_drees_panorama_eic.py::test_les_partis_a_67_ans_sont_le_complement_du_tableau_2
 tests/test_drees_panorama_series.py::test_la_serie_de_la_cnav_redonne_les_annees_du_tableau_2
 tests/test_drees_panorama_solde.py::test_chaque_citation_du_temoin_est_dans_le_pdf
@@ -531,6 +533,7 @@ tests/test_duree_requise.py::test_chaque_droit_contrefactuel_garde_la_version_d_
 tests/test_ecrans.py::test_aucune_page_ne_deborde_en_largeur
 tests/test_ecrans.py::test_ce_qui_est_peint_garde_sa_place_quand_la_suite_de_la_page_arrive
 tests/test_ecrans.py::test_chaque_page_se_peint_avec_son_seul_style
+tests/test_ecrans.py::test_chaque_reglage_de_l_affichage_s_applique_aussitot
 tests/test_ecrans.py::test_l_accueil_se_compose_sur_une_seule_echelle
 tests/test_ecrans.py::test_l_adresse_d_une_carte_ne_se_coupe_que_faute_de_place
 tests/test_ecrans.py::test_la_feuille_entiere_devient_effective_meme_sans_son_onload
@@ -539,7 +542,6 @@ tests/test_ecrans.py::test_le_nom_de_chaque_regime_se_lit_a_cote_de_son_disque
 tests/test_ecrans.py::test_le_style_d_une_page_ne_tient_pas_aux_boites_que_chromium_donne_aux_mots
 tests/test_ecrans.py::test_les_onglets_tiennent_sur_une_rangee_au_bureau
 tests/test_ecrans.py::test_les_regimes_non_calcules_suivent_le_metier_choisi
-tests/test_ecrans.py::test_les_reglages_de_l_affichage_suivent_le_lecteur_sur_les_neuf_pages
 tests/test_ecrans.py::test_un_navigateur_muet_a_son_premier_lancement_est_relance_sur_un_profil_neuf
 tests/test_ecrans.py::test_un_navigateur_toujours_muet_n_est_relance_qu_une_fois
 tests/test_ecrans.py::test_une_bulle_du_glossaire_est_tenue_par_le_navigateur
@@ -590,10 +592,10 @@ tests/test_estimation_du_site.py::test_une_carriere_qui_ne_valide_plus_n_a_le_ta
 tests/test_estimation_du_site.py::test_une_carriere_qui_ne_valide_plus_part_a_l_age_ou_la_carriere_longue_l_ouvre
 tests/test_estimation_du_site.py::test_une_duree_de_services_ouvre_le_droit_le_mois_ou_elle_est_reunie
 tests/test_estimation_officielle.py::test_la_ligne_de_commande_imprime_le_rapport
-tests/test_estimation_officielle.py::test_le_modele_est_ramene_aux_euros_de_la_page
 tests/test_estimation_officielle.py::test_le_plafond_dit_quel_releve_on_a_lu
 tests/test_estimation_officielle.py::test_les_revenus_a_venir_poursuivent_la_derniere_annee
 tests/test_estimation_officielle.py::test_une_annee_mal_lue_se_corrige_a_la_main
+tests/test_etranger.py::test_la_saisie_lit_la_carriere_hors_de_france_et_la_rend_a_l_adresse
 tests/test_etranger.py::test_le_portage_liquide_les_memes_carrieres_hors_de_france
 tests/test_etranger.py::test_le_portage_lit_les_memes_faits
 tests/test_exonerations_agirc_arrco.py::test_les_deux_moteurs_servent_les_memes_coefficients
@@ -648,7 +650,6 @@ tests/test_grille_large.py::test_les_carrieres_des_femmes_suivent_la_duree_de_le
 tests/test_grille_large.py::test_les_carrieres_pleines_entrent_au_premier_trimestre_de_leur_cinquieme
 tests/test_grille_large.py::test_les_carrieres_pleines_entrent_selon_leur_generation
 tests/test_grille_large.py::test_les_carrieres_statutaires_comptent_a_leur_duree
-tests/test_grille_large.py::test_les_classes_de_nature_plus_fines_tiennent_chaque_part_a_un_trentieme_pres
 tests/test_grille_large.py::test_les_departs_avec_decote_attendent_comme_ceux_des_nes_en_1953
 tests/test_grille_large.py::test_les_femmes_qui_completent_leur_duree_pesent_la_part_de_l_eir
 tests/test_grille_large.py::test_les_invalides_et_les_inaptes_attendent_comme_ceux_des_nes_en_1953
@@ -674,10 +675,10 @@ tests/test_grille_large.py::test_une_part_des_carrieres_incompletes_part_avec_un
 tests/test_grille_large.py::test_une_part_du_bas_reste_au_smic_toute_la_carriere
 tests/test_grilles_etat_legi.py::test_les_grilles_de_l_etat_lues_au_legi_redonnent_celles_du_noyau_rh
 tests/test_grilles_legi.py::test_les_chercheurs_du_developpement_durable_en_2017_suivent_le_decret_2018_917
+tests/test_grilles_militaires.py::test_les_grilles_des_militaires_redonnent_celles_du_noyau_rh
 tests/test_ieg.py::test_l_age_des_sedentaires_est_celui_de_la_surcote
 tests/test_ieg.py::test_la_diminution_de_l_age_de_reference_est_celle_de_chaque_version
 tests/test_ieg.py::test_la_duree_requise_est_celle_de_chaque_version
-tests/test_independants.py::test_les_deux_moteurs_servent_les_memes_points_d_avant_1973
 tests/test_independants.py::test_les_deux_moteurs_servent_les_memes_points_d_invalidite
 tests/test_independants.py::test_les_points_du_rci_suivent_le_plafond_propre
 tests/test_indexation_scenario_6.py::test_l_etude_ne_chiffre_que_ce_qu_on_lui_demande
@@ -709,6 +710,7 @@ tests/test_majoration_conjoint_a_charge.py::test_la_majoration_est_celle_du_temo
 tests/test_majoration_enfants_a_charge.py::test_la_majoration_est_celle_du_temoin
 tests/test_majoration_exceptionnelle.py::test_l_echeancier_l_inscrit_a_sa_date_et_la_reversion_ne_la_lit_pas
 tests/test_majoration_exceptionnelle.py::test_le_journal_de_la_majoration_est_celui_du_temoin
+tests/test_marins.py::test_au_jour_pres_chaque_ligne_de_liquidation_porte_ce_que_la_version_lit
 tests/test_marins.py::test_depuis_2010_la_grille_du_1er_avril_vaut_de_janvier_a_mars_et_la_fiche_le_dit
 tests/test_mayotte.py::test_de_2012_a_2018_l_independant_de_mayotte_cotise_a_la_somme_des_deux_parts
 tests/test_mayotte.py::test_l_independant_de_mayotte_cotise_sous_le_plafond_de_sa_caisse
@@ -720,7 +722,6 @@ tests/test_minima_agricoles.py::test_les_deux_moteurs_revisent_la_meme_majoratio
 tests/test_minima_agricoles.py::test_les_deux_moteurs_servent_les_memes_minima_agricoles
 tests/test_minimum_contributif.py::test_le_minimum_contributif_suit_les_textes
 tests/test_minimum_outre_mer.py::test_la_page_dit_quel_minimum_est_servi_la_ou_l_on_reside
-tests/test_minimum_outre_mer.py::test_la_page_ne_parle_pas_des_collectivites_a_qui_vit_en_metropole
 tests/test_minimum_pension_sncf.py::test_les_deux_moteurs_servent_le_meme_minimum_de_pension
 tests/test_minoration_clr.py::test_les_pensions_de_la_clr_suivent_ses_textes
 tests/test_mortalite_population.py::test_chaque_couple_a_le_vingtile_que_la_page_donne_a_sa_carriere
@@ -744,6 +745,8 @@ tests/test_oracle_familles.py::test_le_temps_partiel_garde_la_duree_et_reduit_le
 tests/test_oracle_minima.py::test_le_temoin_suit_sa_convention_de_traduction
 tests/test_oracle_periodes_assimilees.py::test_le_temoin_suit_sa_convention_de_traduction
 tests/test_outillage.py::test_l_empreinte_d_une_fiche_ignore_sa_seule_documentation
+tests/test_outillage.py::test_les_durees_de_la_suite_se_publient_avec_le_verdict
+tests/test_outillage.py::test_une_garde_rouge_s_ecrit_a_part_du_verdict_de_la_suite
 tests/test_ouverture_des_liberaux.py::test_la_page_dit_au_liberal_quand_l_allocation_anticipee_s_ouvre
 tests/test_ouverture_du_droit_sncf_ratp.py::test_l_age_a_attendre_se_dit_aussi_a_qui_reste_dans_l_entreprise
 tests/test_ouverture_du_droit_sncf_ratp.py::test_les_resultats_disent_au_pere_un_depart_que_le_calcul_ne_sert_qu_a_la_mere
@@ -771,9 +774,9 @@ tests/test_periodes_assimilees_exemples_officiels.py::test_le_portage_rejoue_les
 tests/test_plafond_majoration_enfants.py::test_sans_la_fiche_la_majoration_n_est_pas_bornee
 tests/test_plafond_majoration_enfants.py::test_un_plafond_inconnu_arrete_le_calcul
 tests/test_poids_par_groupe.py::test_la_page_pese_chaque_annee_passee_a_ses_comptes
-tests/test_points_cafat.py::test_les_points_de_la_cafat_suivent_ses_textes
 tests/test_pont.py::test_des_donnees_d_ailleurs_ont_leur_paquet
 tests/test_pont.py::test_des_donnees_d_ailleurs_se_calculent_sur_leur_paquet
+tests/test_pont.py::test_l_histoire_du_droit_demande_ses_regles_au_portage_par_lot
 tests/test_pont.py::test_la_grille_des_carrieres_types_se_date_au_portage_sans_les_jumeaux
 tests/test_pont.py::test_la_grille_du_cout_passe_le_pont
 tests/test_pont.py::test_la_table_des_types_relit_chaque_temoin_ecrit_comme_node_l_ecrirait
@@ -800,8 +803,13 @@ tests/test_pont.py::test_une_saisie_par_la_pension_passe_le_pont_par_la_carriere
 tests/test_pont.py::test_une_variante_passe_au_portage_dans_la_demande
 tests/test_pousser.py::test_il_refuse_deux_chantiers_verts_seuls_et_rouges_reunis
 tests/test_pousser.py::test_il_refuse_une_feuille_de_route_qui_ne_tient_pas_ses_regles
+tests/test_pousser.py::test_l_atelier_ne_lance_aucune_maintenance
 tests/test_pousser.py::test_le_filet_ne_se_joue_pas_pour_la_seule_documentation
+tests/test_pousser.py::test_le_travail_va_sur_main_et_pas_sur_la_branche
 tests/test_pousser.py::test_les_tests_courts_se_jouent_avec_le_filet
+tests/test_pousser.py::test_sans_rien_a_publier_le_script_se_tait
+tests/test_pousser.py::test_un_paquet_a_moitie_ecrit_par_un_hook_interrompu_se_refait
+tests/test_pousser.py::test_un_paquet_qui_n_a_pas_pu_etre_refait_ne_part_pas
 tests/test_projection_activite.py::test_projection_autonome_reproduit_le_csv
 tests/test_proposition_prospective.py::test_le_stock_est_intact_et_les_actifs_recoivent_18_pour_cent
 tests/test_proposition_prospective.py::test_les_cinq_autres_systemes_ne_bougent_pas
@@ -829,15 +837,12 @@ tests/test_retraite_progressive.py::test_la_regle_se_lit_dans_la_fiche_et_nulle_
 tests/test_retraite_progressive.py::test_sans_la_fiche_le_calcul_s_arrete
 tests/test_retrep_versions.py::test_la_fiche_tient_dans_la_carte
 tests/test_revalorisation.py::test_le_cadre_du_cor_est_retrouve_a_un_tiers_de_point
-tests/test_reversion.py::test_avant_1974_la_pension_eue_reste_celle_du_deces
+tests/test_revalorisation.py::test_le_non_cadre_de_1952_se_suit_annee_apres_annee
 tests/test_reversion.py::test_la_duree_s_arrete_au_trimestre_qui_precede_le_deces
 tests/test_reversion.py::test_la_page_dit_la_reversion_d_un_assure_mort_avant_son_depart
 tests/test_reversion.py::test_la_page_dit_le_cumul_et_les_majorations_forfaitaires
 tests/test_reversion.py::test_la_page_dit_le_menage_du_conjoint
 tests/test_reversion.py::test_la_page_montre_la_reversion_du_conjoint_declare
-tests/test_reversion.py::test_la_pension_eue_prend_les_regles_de_la_date_d_effet_de_la_reversion
-tests/test_reversion.py::test_la_saisie_refuse_ce_qui_ne_tient_pas
-tests/test_reversion.py::test_le_fonctionnaire_mort_en_activite_sans_coefficient_de_minoration
 tests/test_reversion.py::test_les_deux_moteurs_disent_si_le_plafond_est_celui_du_menage
 tests/test_reversion.py::test_les_deux_moteurs_examinent_la_demande_puis_le_deces
 tests/test_reversion.py::test_les_deux_moteurs_retiennent_les_trois_ou_douze_mois_de_la_date_d_effet
@@ -846,7 +851,6 @@ tests/test_reversion.py::test_les_deux_moteurs_revisent_la_reversion_avant_sa_re
 tests/test_reversion.py::test_les_deux_moteurs_revoient_la_reversion_a_sa_retraite
 tests/test_reversion.py::test_les_deux_moteurs_servent_la_meme_majoration_pour_enfant
 tests/test_reversion.py::test_mort_avant_son_depart_la_reversion_lit_la_pension_qu_il_eut_obtenue
-tests/test_reversion.py::test_sans_decote_ni_coefficient_d_anticipation
 tests/test_reversion_agirc_arrco_avant_2019.py::test_la_page_dit_quand_la_pension_du_defunt_borne_la_reversion
 tests/test_reversion_autonome.py::test_projection_immediate_reproduit_les_46_services
 tests/test_reversion_differee.py::test_projection_sans_regimes_sur_les_46_exercices
@@ -868,6 +872,7 @@ tests/test_scenarios_meres.py::test_la_grille_passe_par_le_portage_sans_le_moteu
 tests/test_scenarios_meres.py::test_le_scenario_6_ne_sert_rien_au_titre_des_enfants
 tests/test_scenarios_meres.py::test_le_script_ecrit_son_csv
 tests/test_scenarios_purs.py::test_les_scenarios_purs_sont_le_compte_et_rien_d_autre
+tests/test_sections_juridiques.py::test_chaque_version_de_la_cprn_est_portee_par_le_modele
 tests/test_sections_liberales.py::test_chaque_article_du_decret_2026_418_est_rapporte_a_la_fiche_de_sa_regle
 tests/test_sections_liberales.py::test_chaque_pension_minoree_porte_les_ages_et_le_taux_de_sa_version
 tests/test_sections_liberales.py::test_chaque_version_de_la_majoration_pour_enfants_des_sections_est_portee
@@ -881,17 +886,12 @@ tests/test_services_actifs_des_ieg.py::test_les_resultats_disent_au_pere_un_depa
 tests/test_services_actifs_des_ieg.py::test_les_resultats_disent_les_services_actifs_que_le_calcul_prete
 tests/test_services_actifs_des_ieg.py::test_les_resultats_le_disent_au_pere_d_un_enfant_invalide
 tests/test_servis_figes.py::test_le_portage_resert_chaque_servi_fige_a_l_octet
-tests/test_simulateur.py::test_jusqu_en_juin_2011_les_fonctionnaires_gardaient_les_portes_de_l_ancien_l_25_bis
-tests/test_simulateur.py::test_l_annee_d_installation_n_entre_pas_dans_le_revenu_moyen_agricole
+tests/test_simulateur.py::test_avant_novembre_2012_la_duree_d_assurance_passait_de_huit_trimestres_la_duree_requise
 tests/test_simulateur.py::test_l_annee_du_deces_du_chef_d_exploitation_se_cotise_au_prorata
 tests/test_simulateur.py::test_l_artisan_ne_au_dernier_trimestre_a_l_option_des_quatre_trimestres_a_dix_huit_ans
 tests/test_simulateur.py::test_l_exercice_1952_ne_preleve_que_la_moitie_de_la_cotisation_annuelle
 tests/test_simulateur.py::test_la_cotisation_de_rco_du_chef_a_deux_parts_depuis_2026
-tests/test_simulateur.py::test_la_duree_qui_proratise_s_arrete_au_trimestre_civil_qui_precede_l_effet
-tests/test_simulateur.py::test_la_part_retraite_seule_est_celle_de_la_cour_l_annee_mesuree
-tests/test_simulateur.py::test_la_part_retraite_seule_ne_touche_que_l_etat_et_la_part_patronale
 tests/test_simulateur.py::test_la_pension_agricole_de_1986_a_2025_majore_les_points_de_chef_de_1952_a_1972
-tests/test_simulateur.py::test_la_pension_agricole_de_2026_majore_les_points_de_chef_de_1952_a_1972
 tests/test_simulateur.py::test_la_pension_ne_fait_plus_de_marche_au_milieu_de_l_annee
 tests/test_simulateur.py::test_la_seconde_part_de_rco_ne_touche_ni_les_annees_d_avant_ni_le_collaborateur
 tests/test_simulateur.py::test_le_compte_notionnel_ne_porte_que_ce_qu_un_tiers_verse
@@ -960,6 +960,7 @@ tests/test_web.py::test_la_complementaire_d_une_premiere_pension_de_2027_perd_ce
 tests/test_web.py::test_la_complementaire_est_servie_entiere_quand_la_base_absorbe_la_reduction
 tests/test_web.py::test_la_composition_du_systeme_actuel_dit_ce_que_chaque_regime_sert
 tests/test_web.py::test_la_composition_se_tait_tant_qu_une_pension_reste_a_venir
+tests/test_web.py::test_la_correction_des_trois_generations_se_retrouve
 tests/test_web.py::test_la_cotisation_de_la_sncf_reste_sur_son_regime_integre
 tests/test_web.py::test_la_garantie_vieillesse_que_l_impot_finance_se_dit_sous_les_etages
 tests/test_web.py::test_la_ligne_de_la_proposition_fait_ses_montants
@@ -970,7 +971,6 @@ tests/test_web.py::test_la_page_dit_la_regle_du_marin_qui_travaille_apres_son_de
 tests/test_web.py::test_la_page_dit_le_cumul_entier_du_non_officier_de_moins_de_vingt_cinq_ans
 tests/test_web.py::test_la_page_dit_le_plafond_de_la_pension_militaire_de_2027
 tests/test_web.py::test_la_page_dit_le_sort_de_la_pension_publique_et_celui_des_autres
-tests/test_web.py::test_la_page_dit_que_la_pension_militaire_n_eteint_pas_les_droits
 tests/test_web.py::test_la_page_montre_la_pension_par_etage_en_part_du_dernier_revenu
 tests/test_web.py::test_la_page_montre_les_deux_pensions_du_militaire_devenu_fonctionnaire
 tests/test_web.py::test_la_pension_etrangere_de_qui_reside_en_france_dit_ses_prelevements
@@ -1002,9 +1002,9 @@ tests/test_web.py::test_les_chaines_de_calcul_se_refont_depuis_l_ecran
 tests/test_web.py::test_les_metiers_forment_des_groupes_de_champs_nommes
 tests/test_web.py::test_les_pages_au_hasard_calculent_et_refusent_comme_le_modele
 tests/test_web.py::test_les_refus_de_saisie_disent_le_mot_du_modele
+tests/test_web.py::test_les_selecteurs_du_resume_vocal_existent_dans_le_html
 tests/test_web.py::test_sans_fiche_de_paie_le_depliant_ne_dit_ni_le_net_ni_l_impot
 tests/test_web.py::test_simulation_affiche_les_quatre_systemes
-tests/test_web.py::test_simulation_en_dictionnaire
 tests/test_web.py::test_toute_formule_affichee_retrouve_le_montant_de_sa_ligne
 tests/test_web_revues.py::test_aucun_lien_ne_remplace_le_lecteur_par_une_ancre
 tests/test_web_revues.py::test_aucune_adresse_du_site_ne_porte_deux_croisillons
@@ -1017,10 +1017,8 @@ tests/test_web_revues.py::test_la_bascule_ecrit_ses_deux_etats_et_dit_lequel_s_a
 tests/test_web_revues.py::test_la_bascule_net_brut_decrit_la_meme_carriere
 tests/test_web_revues.py::test_la_cle_de_lecture_ne_dement_jamais_les_chiffres_qu_elle_explique
 tests/test_web_revues.py::test_la_complementaire_paie_sa_cotisation_maladie_sur_la_page
-tests/test_web_revues.py::test_la_page_risque_chiffre_le_prelevement_depuis_le_modele
 tests/test_web_revues.py::test_la_phrase_du_reglage_tient_quel_que_soit_le_signe
 tests/test_web_revues.py::test_la_vue_des_resultats_est_a_l_euro
-tests/test_web_revues.py::test_le_chemin_de_la_pension_dit_le_plancher_que_les_majorations_ne_relevent_pas
 tests/test_web_revues.py::test_le_jargon_du_relecteur_porte_sa_definition
 tests/test_web_revues.py::test_le_mode_des_montants_voyage_dans_l_adresse
 tests/test_web_revues.py::test_le_resume_des_resultats_redit_les_chiffres_des_barres
