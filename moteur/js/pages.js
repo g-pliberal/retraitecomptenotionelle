@@ -1205,7 +1205,8 @@ function exConjointFormulaire(saisie, rang) {
           + "entre lui et votre conjoint au prorata de la durée de chaque mariage, "
           + "comptée en mois ; remarié avant votre décès, il n'en reçoit rien dans "
           + "la fonction publique et aux complémentaires, ni au régime général "
-          + "avant juillet 2004."
+          + "avant juillet 2004. À l'Agirc-Arrco, un divorce d'avant juillet 1980 "
+          + "ne retire rien au conjoint épousé avant le 13 janvier 1998."
         : ""),
     g.champ(`ex${rang}_mariage`, "Votre mariage", ex.mariage ?? "", "« 1985-06 »", "text",
       date),
@@ -1237,9 +1238,10 @@ function conjointFormulaire(saisie, contexte) {
     g.champ("mariage", "Date du mariage", saisie.mariage,
       `facultatif : présumé à vos ${presomptions.mariage_des_conjoints.valeur} ans`,
       "text", { autocomplete: "off", spellcheck: "false" },
-      "Elle ne décide qu'aux marges : la durée du mariage qu'exigeait le régime "
-      + "général avant juillet 2004, et l'antériorité du mariage que la fonction "
-      + "publique demande quand aucun enfant n'en est né."),
+      "Elle fixe sa part quand vous avez un précédent conjoint. Sinon, elle ne décide "
+      + "qu'aux marges : la durée du mariage qu'exigeait le régime général avant "
+      + "juillet 2004, et l'antériorité du mariage que la fonction publique demande "
+      + "quand aucun enfant n'en est né."),
     g.champ("ressources_conjoint", "Ses ressources",
       saisie.ressources_conjoint === null ? "" : nombreBrut(saisie.ressources_conjoint),
       "facultatif : en euros bruts par an, sa retraite et 3 % de ses biens compris",
@@ -8849,7 +8851,9 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
     // Partagée avec les précédents conjoints, la ligne dit sa part ; arrêtée par
     // l'union nouvelle du survivant, jusqu'à quand.
     if (ligne.part < 1) {
-      parts.push(`sa part, ${g.pourcentage(ligne.part, false, 0)}, au prorata des mariages`);
+      parts.push(`sa part, ${g.pourcentage(ligne.part, false, 0)}, au prorata des mariages`
+        + (ligne.part_avec_un_ancien_mariage
+          ? ", celui dissous avant juillet 1980 compté avec le sien" : ""));
     }
     if (ligne.fin !== null) {
       parts.push(`jusqu'en ${mois(ligne.fin)}, que son union nouvelle arrête`);

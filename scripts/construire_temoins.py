@@ -2386,6 +2386,13 @@ def _cas() -> list[dict]:
         "activite_conjoint": "60000", "activite_conjoint_fin": "2021-03"}))
     cas.append(("reversion_agirc_d_une_cadre_active", {
         **cadre_morte, "naissance": "1956-03-15", "conjoint": "1969-01-15"}))
+    # Le 1er janvier 2027, un cadre marié trois fois : au conjoint épousé avant 1998,
+    # l'Agirc et l'Arrco comptent aussi le mariage dissous avant juillet 1980.
+    cas.append(("reversion_agirc_arrco_trois_conjoints", {
+        "naissance": "1940", "liquidation": "60", "statut": "salarie_prive_cadre",
+        "salaire": "2", "deces": "2016-05", "conjoint": "1950", "mariage": "1992-06",
+        "ex1": "1941", "ex1_mariage": "1962-06", "ex1_divorce": "1975-06",
+        "ex2": "1945", "ex2_mariage": "1980-09", "ex2_divorce": "1990-09"}))
 
     # Les carrières LUES sur un relevé, plutôt que reconstituées.
     cas.extend(_cas_releve())

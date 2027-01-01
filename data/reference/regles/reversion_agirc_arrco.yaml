@@ -56,9 +56,11 @@ dates_qui_decident:
 # activité, liquidée depuis ce jour, suit les règles de l'Arrco.
 # `invalidite_sans_age`, que l'invalidité du survivant lève la condition d'âge,
 # « quel que soit la date du décès », dit la fédération ; `ex_conjoints`, les
-# précédents conjoints qui partagent la réversion, et `entiere_au_conjoint`, les
-# dates qui la laissent entière au conjoint survivant. `sans_abattement` prend les
-# 60 % sans le coefficient d'anticipation du défunt, et
+# précédents conjoints qui partagent la réversion ; `entiere_au_conjoint`, les dates
+# qui comptent au conjoint survivant, avec son mariage, ceux que le défunt avait
+# dissous avant, et lui laissent la réversion entière sans autre précédent conjoint ;
+# `mois_de_mariage_au_moins`, ce que compte un mariage plus court. `sans_abattement`
+# prend les 60 % sans le coefficient d'anticipation du défunt, et
 # `au_plus_la_pension_du_defunt` les borne à la retraite qu'il touchait. De sa
 # majoration pour enfants, l'Arrco reverse
 # `majoration_reversible_arrco` aux réversions prenant effet depuis
@@ -155,9 +157,41 @@ versions:
       survivant bénéficie d'une réversion complète non proratisée s'il remplit les deux
       conditions suivantes : son mariage avec le participant décédé doit avoir été contracté
       avant le 13 janvier 1998, le divorce du participant décédé avec un précédent conjoint
-      doit être intervenu avant le 1er juillet 1980. »
+      doit être intervenu avant le 1er juillet 1980. » ; « Il n'est donc pas tenu compte des
+      mariages que le participant avait contractés avec des conjoints décédés ou remariés à la
+      date d'effet de la liquidation de la première allocation de réversion. » ; « Dans
+      l'hypothèse où la durée du mariage est inférieure à un mois, il convient de considérer
+      que la durée est au moins égale à un mois. »
     lu_le: 2026-12-31
     empreinte: sha256:a6c090f1ee8f5cdf4d1c6c9556b05f3834639f4a5efb54d4c732c2f51d1d14e8
+  - &partage_a_trois_avant_2019
+    reference: >-
+      convention collective nationale de retraite et de prévoyance des cadres du 14 mars 1947,
+      « Textes mis à jour au 18 février 2015 »,
+      http://www.lpa-association.fr/upload/contenu/CCN_14mars1947.pdf (hors JORF) ; de même,
+      pour les deux régimes, la fiche pratique « Pension de réversion, règles de partage » de
+      « Retraite complémentaire Agirc-Arrco », 2e trimestre 2006,
+      https://gisti.org/IMG/pdf/la_pension_de_reversion.pdf (sha256
+      5a4b708950242b3a1497101c6ce439d7d18abc448aec1580bf855440f47e57c6) ; gardées au dossier
+      du projet, sources/agirc-arrco/
+    article: annexe I, article 13 quinquiès, § 2 (page 44, selon sa pagination)
+    citation: >-
+      « Au titre du décès d'un participant survenu après le 30 juin 1980, en cas de coexistence
+      d'un conjoint survivant et d'un ou plusieurs conjoints divorcés non remariés à la date
+      d'effet de la première liquidation d'une des allocations de réversion », chacun reçoit la
+      sienne au « rapport entre la durée de son mariage avec le participant décédé et la durée
+      globale des mariages dudit participant avec les ayants droit concernés » ; « en cas de
+      coexistence d'un conjoint survivant marié avant le 13 janvier 1998 et de
+      conjoints divorcés, l'un divorcé avant le 1er juillet 1980 et l'autre après le 30 juin
+      1980, le montant de l'allocation servie au conjoint survivant est déterminé selon les
+      modalités de calcul prévues à l'article 12, puis affecté du rapport entre, d'une part, la
+      somme des durées des mariages du participant décédé avec le conjoint survivant et avec le
+      conjoint divorcé avant le 1er juillet 1980 et, d'autre part, la durée globale des mariages
+      dudit participant » ; « Ces dispositions sont applicables aux demandes d'allocations de
+      réversion présentées à partir du 18 décembre 1997, et aux allocations de réversion prenant
+      effet le 1er janvier 1998 ou postérieurement »
+    lu_le: 2027-01-01
+    empreinte: sha256:a7310522e0c6a380eec4a8fd1ede1d226b0165b281dfdd076947aab2ffa503bd
   - &majoration_agirc_avant_2019
     reference: >-
       guide réglementaire Agirc-Arrco, « Mise à jour du: 10 mars 2016 », titre X, « Paiement
@@ -249,6 +283,7 @@ versions:
       au_plus_la_pension_du_defunt: true
       ex_conjoints: non_remaries
       entiere_au_conjoint: {marie_avant: "1998-01-13", precedent_dissous_avant: "1980-07-01"}
+      mois_de_mariage_au_moins: 1
       age_minimum_veuve: 50
       age_minimum_veuf: 65
       age_minimum_minore: null
@@ -265,7 +300,10 @@ versions:
   exemples: aucun trouvé
   exemples_cherches: &cherches_avant_2019 >-
     le 31 décembre 2026 : le guide réglementaire Agirc-Arrco de mars 2016, titres VIII et X,
-    et les fiches B110 et C180 des éditions GERESO : aucun calcul chiffré d'une réversion
+    et les fiches B110 et C180 des éditions GERESO : aucun calcul chiffré d'une réversion ;
+    le 1er janvier 2027, la fiche pratique du 2e trimestre 2006 en donne un (page 23), du
+    conjoint épousé deux fois, que le modèle ne sert pas, et se trompe d'un an : elle compte
+    44 mois du 26 juin 2001 au 23 mars 2006, qui en font 56
 - id: veufs_1990
   statut: lue
   textes:
@@ -273,6 +311,7 @@ versions:
   - *arrco_avant_juillet_1996_gereso
   - *agirc_avant_mars_1994
   - *partage_avant_2019
+  - *partage_a_trois_avant_2019
   - *majoration_agirc_avant_2019
   - *majoration_arrco_avant_2019
   - *capital_avant_2019
@@ -295,6 +334,7 @@ versions:
       au_plus_la_pension_du_defunt: true
       ex_conjoints: non_remaries
       entiere_au_conjoint: {marie_avant: "1998-01-13", precedent_dissous_avant: "1980-07-01"}
+      mois_de_mariage_au_moins: 1
       age_minimum_veuve: 50
       age_minimum_veuf: 65
       age_minimum_minore: null
@@ -375,6 +415,7 @@ versions:
     lu_le: 2026-12-31
     empreinte: sha256:a7310522e0c6a380eec4a8fd1ede1d226b0165b281dfdd076947aab2ffa503bd
   - *partage_avant_2019
+  - *partage_a_trois_avant_2019
   - *majoration_agirc_avant_2019
   - *majoration_arrco_avant_2019
   - *capital_avant_2019
@@ -398,6 +439,7 @@ versions:
       au_plus_la_pension_du_defunt: true
       ex_conjoints: non_remaries
       entiere_au_conjoint: {marie_avant: "1998-01-13", precedent_dissous_avant: "1980-07-01"}
+      mois_de_mariage_au_moins: 1
       age_minimum_arrco: 50
       age_minimum_agirc: 60
       age_minimum_minore: 55
@@ -442,6 +484,7 @@ versions:
   - *agirc_depuis_mars_1994
   - *convention_de_1947
   - *partage_avant_2019
+  - *partage_a_trois_avant_2019
   - *majoration_agirc_avant_2019
   - *majoration_arrco_avant_2019
   - *capital_avant_2019
@@ -465,6 +508,7 @@ versions:
       au_plus_la_pension_du_defunt: true
       ex_conjoints: non_remaries
       entiere_au_conjoint: {marie_avant: "1998-01-13", precedent_dissous_avant: "1980-07-01"}
+      mois_de_mariage_au_moins: 1
       age_minimum_arrco: 55
       age_minimum_agirc: 60
       age_minimum_minore: 55
@@ -490,6 +534,19 @@ versions:
   - {id: KALIARTI000047205218, article: "accord national interprofessionnel du 17 novembre 2017, article 106", en_vigueur: 2021-01-01, lu_le: 2026-11-21}
   - {id: KALIARTI000036731861, article: "accord national interprofessionnel du 17 novembre 2017, article 107", en_vigueur: 2019-01-01, lu_le: 2026-11-21}
   - {id: KALIARTI000036731971, article: "accord national interprofessionnel du 17 novembre 2017, article 116", en_vigueur: 2019-01-01, lu_le: 2026-11-21}
+  - id: KALIARTI000036731968
+    article: accord national interprofessionnel du 17 novembre 2017, article 113
+    en_vigueur: 2019-01-01
+    citation: >-
+      « en cas de coexistence d'un conjoint survivant marié avant le 13 janvier 1998 et de
+      conjoints divorcés, l'un divorcé avant le 1er juillet 1980 et l'autre après le 30 juin
+      1980, le montant de l'allocation servie au conjoint survivant est déterminé selon les
+      modalités de calcul prévues à l'article 109 puis affecté du rapport entre, d'une part, la
+      somme des durées des mariages du participant décédé avec le conjoint survivant et avec le
+      conjoint divorcé avant le 1er juillet 1980 et, d'autre part, la durée globale des mariages
+      dudit participant »
+    lu_le: 2027-01-01
+  - {id: KALIARTI000049404090, article: "accord national interprofessionnel du 17 novembre 2017, article 113, au même partage", en_vigueur: 2023-12-14, lu_le: 2027-01-01}
   - id: LEGIARTI000047452643
     article: code de la sécurité sociale, L. 921-1
     en_vigueur: 2023-09-01
@@ -548,7 +605,9 @@ versions:
   - reference: >-
       la même circulaire, dans la copie que publie le GISTI,
       https://www.gisti.org/IMG/pdf/2020-02-drj_regime_agirc-arrco_reglementation_applicable_aux_individus.pdf
-    article: fiche 6, « Droits de réversion », I.1.2.1, « Droits »
+    article: >-
+      fiche 6, « Droits de réversion », I.1.2.1, « Droits », II.2.2, « Cas particuliers », et
+      II.3, « Conditions d'application »
     citation: >-
       « En cas de réversion d'allocataire, l'allocation est déterminée sans qu'il soit tenu
       compte ni des coefficients d'abattement définitifs, ni des coefficients temporaires de
@@ -556,7 +615,14 @@ versions:
       affectés. » ; « Toutefois, le nombre de points attribués au conjoint survivant ne peut
       pas dépasser celui inscrit au compte du participant décédé compte tenu éventuellement
       du coefficient d'anticipation appliqué aux droits lors de la liquidation de la retraite
-      de ce dernier »
+      de ce dernier » ; « S'il existe un conjoint divorcé avant le 1er juillet 1980 et un autre
+      conjoint divorcé après le 30 juin 1980, le conjoint survivant (marié avant le 13 janvier
+      1998) bénéficie d'une allocation calculée à partir du rapport : durée totale des mariages
+      du participant diminuée de la durée du mariage dissous par divorce après le 30 juin 1980
+      [sur] durée totale des mariages » ; « Il n'est donc pas tenu compte des mariages que le
+      participant avait contractés avec des conjoints décédés ou remariés » ; « Dans l'hypothèse
+      où la durée du mariage est inférieure à un mois, il convient de considérer que la durée
+      est au moins égale à un mois. »
     lu_le: 2026-12-31
     empreinte: sha256:f150f1d0a313fcf455cd440560c40a32ef53f7a8a7814d65d7bea30ded2fc7ac
   bornes:
@@ -580,8 +646,9 @@ versions:
     conditions: >-
       cinquante-cinq ans, ou aucun âge avec deux enfants à charge ou en invalidité ;
       entre conjoint et ex-conjoints, un partage au prorata de la durée des mariages,
-      sauf au conjoint marié avant le 13 janvier 1998 quand le mariage précédent du
-      défunt a été dissous avant le 1er juillet 1980, qui la reçoit entière ;
+      sauf au conjoint marié avant le 13 janvier 1998, à qui compte aussi le mariage
+      que le défunt avait dissous avant le 1er juillet 1980 : il la reçoit entière, sauf
+      la part d'un conjoint divorcé depuis ;
       l'ex-conjoint seul reçoit la part de la durée de son mariage dans la durée
       d'assurance du défunt, plafonnée à 172 trimestres par l'article 112 dans sa
       rédaction de 2019, à 169 trimestres depuis décembre 2023, 170 depuis octobre 2025,
@@ -594,6 +661,7 @@ versions:
       au_plus_la_pension_du_defunt: true
       ex_conjoints: non_remaries
       entiere_au_conjoint: {marie_avant: "1998-01-13", precedent_dissous_avant: "1980-07-01"}
+      mois_de_mariage_au_moins: 1
       age_minimum: 55
       age_minimum_minore: null
       perte_au_remariage: [mariage]
@@ -806,15 +874,17 @@ approximations:
     par enfant, jusqu'à la fin de la charge ; non mesuré
 - ecart: >-
     le partage au prorata des mariages lit les précédents conjoints que la saisie
-    déclare, deux au plus, non remariés au décès ; la réversion de l'ex-conjoint seul
-    n'est pas calculée, que l'article 112 rapporte à la durée d'assurance du défunt, et
-    le guide de 2016 à la même durée, « dans la limite » de 154 trimestres en 2005 à 166
-    depuis 2015 (VIII.4.7.1.2) ; le conjoint marié avant le 13 janvier 1998 partage avec
-    les deux précédents quand le défunt a divorcé une fois avant juillet 1980 et une fois
-    après, quand le texte lui donne la somme des durées de son mariage et du mariage dissous
-    avant juillet 1980, rapportée à celle des trois (convention du 14 mars 1947, annexe I,
-    article 13 quinquiès, § 2 ; accord du 17 novembre 2017, article 113) ; le remariage du
-    survivant éteint la réversion au mois qui le suit
+    déclare, deux au plus, et les tient pour vivants ; il s'arrête à leur remariage d'avant
+    le décès, quand la caisse en juge « à la date d'effet de la première liquidation d'une
+    des allocations de réversion » ; la date d'un mariage ou d'un divorce dite par son mois
+    ou son année tombe à leur premier jour : « 1998 » passe avant le 13 janvier 1998, et
+    « 1980 » avant le 1er juillet ; la réversion de l'ex-conjoint seul n'est pas calculée,
+    que l'article 112 rapporte à la durée d'assurance du défunt, et le guide de 2016 à la
+    même durée, « dans la limite » de 154 trimestres en 2005 à 166 depuis 2015
+    (VIII.4.7.1.2) ; le conjoint que le défunt avait épousé deux fois compte son seul
+    dernier mariage, quand la caisse compte « la durée totale de ses différents mariages »
+    (VIII.4.7.1.5, 1, b ; circulaire 2020-02-DRJ, fiche 6, II.3) ; le remariage du survivant
+    éteint la réversion au mois qui le suit
   effet: non mesuré
 - ecart: >-
     l'invalidité du survivant lève l'âge depuis le mois qui suit sa reconnaissance, et
@@ -942,7 +1012,9 @@ sources:
       décembre 2026, sha256 261e999c1f3b3dfef3f1e4ff946ae12d3251faf2168b8006cd8210b307b7ea93 :
       à l'Agirc d'un décès de mars 1994 à 2018, « Le taux de minoration appliqué est définitif,
       sauf si le conjoint ou l'ex-conjoint obtient par la suite la pension de réversion de la
-      Sécurité sociale. Dans ce cas, le nouveau taux appliqué sera de 60 %. »
+      Sécurité sociale. Dans ce cas, le nouveau taux appliqué sera de 60 %. » ; et le calcul d'un
+      veuf et d'un ex-conjoint, mariés 75 et 150 mois, 762,84 et 1 525,68 € pour 3 000 points,
+      que tests/test_reversion.py reprend
     date: 2020-02-01
     url: https://www.lourmel.com/wp-content/uploads/2021/03/Pension_Reversion_2020.pdf
   - type: autre
@@ -1057,12 +1129,13 @@ code:
   javascript: >-
     moteur/js/droit/reversion.js : reversion, deLAgirc, ageAgircArrco, aLAge,
     ouvertureAgircArrco, premierJourServi, partReversible, repriseDuCoefficient,
-    partDuSurvivant, admisAilleurs, entiereAuConjoint, jusquAuRemariage, periodeSuivante,
+    partDuSurvivant, admisAilleurs, comptesAuConjoint, jusquAuRemariage, periodeSuivante,
     allocationDuDefunt ;
     moteur/js/regimes.js : Reversions ; moteur/js/echeancier.js : Echeancier._pensionsAuDeces,
     avecSonPlafond ; moteur/js/pages.js : majorationReversee
   parametres: >-
     contenu.parametres de chaque version : taux, ex_conjoints, entiere_au_conjoint,
+    mois_de_mariage_au_moins,
     age_minimum_veuve, age_minimum_veuf, age_minimum_minore, perte_au_remariage,
     invalidite_sans_age, deux_enfants_a_charge_moins_de_ans, fiabilite,
     age_minimum_arrco, age_minimum_agirc, age_minimum, majoration_reversible,
@@ -1136,6 +1209,14 @@ historique:
   Celle de l'assuré mort en activité avant 2019, liquidée depuis le 1er décembre 2023, suit
   les règles de l'Arrco (`regles_de_l_arrco_aux_actifs_depuis`). Note
   docs/feuille_de_route/153/2027-01-01-la-reversion-de-l-agirc-des-cinquante-cinq-ans.md.
+- >-
+  2027-01-01 — action 153, le même jour : le conjoint marié avant le 13 janvier 1998 compte
+  avec son mariage celui que le défunt avait dissous avant juillet 1980, quand un autre
+  précédent conjoint a divorcé depuis (article 13 quinquiès, § 2, de l'annexe I à la convention
+  du 14 mars 1947 ; article 113 de l'accord de 2017) ; il partageait avec les deux au seul
+  prorata du sien, et même avec le premier quand le second, remarié, n'avait plus de droit. Un
+  mariage de moins d'un mois en compte un (`mois_de_mariage_au_moins`). Note
+  docs/feuille_de_route/153/2027-01-01-le-partage-de-la-reversion-entre-trois-conjoints.md.
 effet: >-
   Tout conjoint, ou ex-conjoint marié, d'un salarié ou ancien salarié du privé qui
   décède. Le modèle la calcule pour le conjoint que la saisie déclare, sur les droits du
@@ -1148,4 +1229,8 @@ effet: >-
   3 977,02 € au lieu de 3 560,37 €. Depuis le 1er janvier 2027, le conjoint, né en mars
   1963, de cette cadre morte en 2016 reçoit de l'Agirc ses 2 353,43 € par an dès avril 2018,
   et non avril 2023 ; celui, né en janvier 1969, d'une cadre morte en activité en mai 2016,
-  8 345,65 € dès février 2024, au lieu de 7 941,69 € dès février 2029.
+  8 345,65 € dès février 2024, au lieu de 7 941,69 € dès février 2029. Et le conjoint,
+  épousé en juin 1992, d'un cadre né en 1940, payé deux fois le salaire moyen, parti à
+  soixante ans, mort en mai 2016 et marié déjà de juin 1962 à juin 1975, puis de septembre
+  1980 à septembre 1990, reçoit de l'Agirc et de l'Arrco 6 910,38 € par an au lieu de
+  4 476,93 € ; il y perd au régime général la majoration de 11,1 %, 442,34 €.

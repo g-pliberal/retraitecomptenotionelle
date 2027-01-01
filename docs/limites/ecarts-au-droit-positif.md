@@ -43,7 +43,9 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   sous son plafond. Depuis le même jour, la réversion de chaque régime se
   partage avec les précédents conjoints que la saisie déclare, deux au plus,
   au prorata des mariages en mois (L. 353-3, R. 353-4), avec les seuls non
-  remariés là où le texte le dit, et s'éteint au mois qui suit l'union
+  remariés là où le texte le dit — à l'Agirc-Arrco, le conjoint épousé avant
+  le 13 janvier 1998 y compte aussi, depuis le 1er janvier 2027, le mariage
+  dissous avant juillet 1980 —, et s'éteint au mois qui suit l'union
   nouvelle du survivant dans les régimes qui la retirent (L. 46 du code des
   pensions, Agirc-Arrco, Ircantec, IEG, RAFP) ; la SNCF ne sert rien au
   survivant en concubinage au décès, et l'union qu'il forme ensuite, sans

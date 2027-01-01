@@ -164,7 +164,7 @@ export class ReversionRegime {
     revision_effet = null, reduction_de_la_revision = 0.0, revisions = [],
     ressources_des_revisions = [], releves_du_salaire_minimal = [],
     derniere_revision = null, orphelins = [], abattement_repris = 0.0,
-    regles_de_l_arrco = false }) {
+    regles_de_l_arrco = false, part_avec_un_ancien_mariage = false }) {
     this.regime = regime;
     this.base = base;
     this.montant = montant;
@@ -280,6 +280,9 @@ export class ReversionRegime {
     // La réversion de l'Agirc que l'Arrco règle, celle d'un assuré mort en
     // activité avant 2019 et liquidée depuis décembre 2023 (`ouvertureAgircArrco`).
     this.regles_de_l_arrco = regles_de_l_arrco;
+    // Un mariage que le défunt avait dissous compte-t-il au survivant avec le
+    // sien, dans `part` (`comptesAuConjoint`, à l'Agirc-Arrco).
+    this.part_avec_un_ancien_mariage = part_avec_un_ancien_mariage;
     Object.freeze(this);
   }
 
@@ -329,6 +332,7 @@ export class ReversionRegime {
         ? { orphelins: this.orphelins.map(([date, montant]) => ({ date, montant })) } : {}),
       ...(this.abattement_repris > 0 ? { abattement_repris: this.abattement_repris } : {}),
       ...(this.regles_de_l_arrco ? { regles_de_l_arrco: true } : {}),
+      ...(this.part_avec_un_ancien_mariage ? { part_avec_un_ancien_mariage: true } : {}),
     };
   }
 }
@@ -432,21 +436,32 @@ export function moisDeMariage(debut, fin) {
 /**
  * La part du conjoint survivant dans la réversion d'un régime : la durée de son
  * mariage, jusqu'au décès, rapportée à celle de tous les mariages dont les
- * conjoints y ont droit — les précédents que `admis` retient. Quand la version
+ * conjoints y ont droit — les précédents que `admis` retient —, chacune comptée
+ * pour `mois_de_mariage_au_moins` au moins quand la version en dit un. Quand elle
  * le dit (`partage: parts_egales`), une part égale à chacun, quelle que soit la
  * durée des mariages : aux ouvriers de l'État avant 1979, « la pension est
  * divisée en parts égales entre la veuve et la femme divorcée » (décret
  * n° 65-836, article 19, II, de 1965). Quand la version le dit
  * (`part_minimale_du_survivant`), le prorata ne lui laisse pas moins : la
  * veuve du fonctionnaire garde au moins la moitié depuis la loi de décembre
- * 1966 qui récrit L. 45.
+ * 1966 qui récrit L. 45. Quand elle le dit (`entiere_au_conjoint`), d'anciens
+ * mariages comptent avec le sien (`comptesAuConjoint`).
  */
-function partDuSurvivant(carriere, conjoint, deces, admis, partage, minimum = null) {
+function partDuSurvivant(carriere, conjoint, deces, admis, parametres = {}) {
+  const { partage, part_minimale_du_survivant: minimum } = parametres;
+  const compte = (debut, fin) => Math.max(moisDeMariage(debut, fin),
+    Number(parametres.mois_de_mariage_au_moins ?? 0));
+  const siens = comptesAuConjoint(parametres, conjoint);
   let autres = 0;
+  let ajoutes = 0;
   let admises = 0;
   for (const ex of carriere.exConjoints) {
     if (admis(ex)) {
-      autres += moisDeMariage(ex.mariage, ex.divorce);
+      if (siens(ex)) {
+        ajoutes += compte(ex.mariage, ex.divorce);
+      } else {
+        autres += compte(ex.mariage, ex.divorce);
+      }
       admises += 1;
     }
   }
@@ -456,7 +471,7 @@ function partDuSurvivant(carriere, conjoint, deces, admis, partage, minimum = nu
   if (!autres) {
     return 1.0;
   }
-  const propre = moisDeMariage(conjoint.mariage, deces);
+  const propre = compte(conjoint.mariage, deces) + ajoutes;
   const part = propre / (propre + autres);
   return minimum === null || minimum === undefined ? part : Math.max(part, Number(minimum));
 }
@@ -507,22 +522,20 @@ function admisAilleurs(parametres, deces) {
 }
 
 /**
- * La réversion entière au conjoint survivant, malgré les précédents conjoints,
- * quand la version le dit (`entiere_au_conjoint`) : à l'Agirc-Arrco, le
- * conjoint marié avant le 13 janvier 1998, quand le mariage précédent du
- * défunt a été dissous avant le 1er juillet 1980. Voir `_entiere_au_conjoint`
- * du Python.
+ * Les mariages du défunt qui comptent au conjoint survivant avec le sien, quand la version le dit
+ * (`entiere_au_conjoint`) : à l'Agirc-Arrco, au conjoint marié avant le 13 janvier 1998, ceux que
+ * le défunt avait dissous avant le 1er juillet 1980. Sans autre précédent conjoint, la réversion
+ * lui revient entière ; avec un conjoint divorcé depuis, il en a « la somme des durées des mariages
+ * du participant décédé avec le conjoint survivant et avec le conjoint divorcé avant le 1er juillet
+ * 1980 », rapportée à « la durée globale des mariages » (convention du 14 mars 1947, annexe I,
+ * article 13 quinquiès, § 2 ; accord du 17 novembre 2017, article 113).
  */
-function entiereAuConjoint(parametres, carriere, conjoint) {
+function comptesAuConjoint(parametres, conjoint) {
   const regle = parametres.entiere_au_conjoint;
-  if (!regle || carriere.exConjoints.length === 0
-      || conjoint.mariage === null || conjoint.mariage === undefined) {
-    return false;
+  if (!regle || !conjoint.mariage || conjoint.mariage >= regle.marie_avant) {
+    return () => false;
   }
-  const dernierDivorce = carriere.exConjoints.reduce(
-    (dernier, ex) => (ex.divorce > dernier ? ex.divorce : dernier), "");
-  return conjoint.mariage < regle.marie_avant
-    && dernierDivorce < regle.precedent_dissous_avant;
+  return (ex) => ex.divorce < regle.precedent_dissous_avant;
 }
 
 /**
@@ -2633,9 +2646,8 @@ function reversionDesRegimes(echeancesIeg, moteur, pensions, carriere, annee, de
     const taux = Number(parametres.taux);
     // La part du survivant, partagée avec les précédents conjoints au prorata
     // des mariages, et la ligne arrêtée par son union nouvelle.
-    const part = entiereAuConjoint(parametres, carriere, conjoint) ? 1.0
-      : partDuSurvivant(carriere, conjoint, deces, admisAilleurs(parametres, deces),
-        parametres.partage, parametres.part_minimale_du_survivant);
+    const admis = admisAilleurs(parametres, deces);
+    const part = partDuSurvivant(carriere, conjoint, deces, admis, parametres);
     if (MOITIE_SOUS_CONDITION_DE_MARIAGE.includes(fiche.id)) {
       const effet = parametres.mariage_avant_l_evenement
         && marieAvantLEvenement(moteur, regime, carriere, conjoint, avantLeDepart) ? lendemain
@@ -2813,7 +2825,9 @@ function reversionDesRegimes(echeancesIeg, moteur, pensions, carriere, annee, de
       const motif = montant < auTaux(taux, regles, dateEffet)[0] - 0.01 ? "minoree" : "servie";
       const ouverte = jusquAuRemariage(ligne(regime, base, montant, servie ? motif : "mariage",
         fiche, version, tauxServi, dateEffet, fiabilite, majoration)
-        .avec({ part, abattement_repris: repris, regles_de_l_arrco: regles !== regime }),
+        .avec({ part, abattement_repris: repris, regles_de_l_arrco: regles !== regime,
+          part_avec_un_ancien_mariage: carriere.exConjoints.some((ex) => admis(ex)
+            && comptesAuConjoint(parametres, conjoint)(ex)) }),
       parametres, conjoint);
       if (pleinDepuis === null || (ouverte.fin !== null && ouverte.fin <= pleinDepuis)) {
         return ouverte;

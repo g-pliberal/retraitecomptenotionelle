@@ -897,6 +897,10 @@ class ReversionRegime:
     #: activité avant 2019 et liquidée depuis décembre 2023 (avenant n° 19 du 14
     #: décembre 2023) : la majoration pour enfants s'y reverse en entier.
     regles_de_l_arrco: bool = False
+    #: Un mariage que le défunt avait dissous compte-t-il au survivant avec le
+    #: sien, dans ``part`` : à l'Agirc-Arrco, celui d'avant juillet 1980, au
+    #: conjoint marié avant le 13 janvier 1998.
+    part_avec_un_ancien_mariage: bool = False
 
     def donnees(self) -> dict:
         return {"regime": self.regime, "base": self.base, "taux": self.taux,
@@ -945,7 +949,9 @@ class ReversionRegime:
                    if self.orphelins else {}),
                 **({"abattement_repris": self.abattement_repris}
                    if self.abattement_repris else {}),
-                **({"regles_de_l_arrco": True} if self.regles_de_l_arrco else {})}
+                **({"regles_de_l_arrco": True} if self.regles_de_l_arrco else {}),
+                **({"part_avec_un_ancien_mariage": True}
+                   if self.part_avec_un_ancien_mariage else {})}
 
 
 @dataclass(frozen=True)

@@ -5440,6 +5440,74 @@ def test_le_conjoint_marie_avant_1998_garde_l_agirc_arrco_entiere(saisies):
     assert apres["arrco"] == pytest.approx(299 / (299 + 217))
 
 
+#: Marié de juin 1962 à juin 1975, 156 mois, puis de septembre 1980 à septembre 1990, 120 mois,
+#: et depuis juin 1992 au conjoint qui lui survit.
+TROIS_CONJOINTS = {"naissance": "1940", "liquidation": "60", "conjoint": "1950",
+                   "mariage": "1992-06", "ex1": "1941", "ex1_mariage": "1962-06",
+                   "ex1_divorce": "1975-06", "ex2": "1945", "ex2_mariage": "1980-09",
+                   "ex2_divorce": "1990-09"}
+
+
+@pytest.mark.parametrize("champs, mois, ajoutes, autres", [
+    ({}, 287, 156, 120),
+    # Remarié, le premier ou le second n'a plus de droit : les mariages des ayants droit seuls
+    # se comptent.
+    ({"ex1_remariage": "1980-01"}, 287, 0, 120), ({"ex2_remariage": "1995-01"}, 287, 156, 0),
+    # Les deux divorces d'avant juillet 1980 : le conjoint reçoit tout.
+    ({"ex1_divorce": "1970-06", "ex2_mariage": "1972-09", "ex2_divorce": "1979-09"}, 287, 180, 0),
+    # Un mariage ou un divorce, de part et d'autre du jour que dit le texte.
+    ({"mariage": "1998-01-12"}, 219, 156, 120), ({"mariage": "1998-01-13"}, 219, 0, 276),
+    ({"ex1_divorce": "1980-06-30"}, 287, 216, 120), ({"ex1_divorce": "1980-07-01"}, 287, 0, 337),
+    # Un mariage de vingt jours compte un mois, à celui qui partage comme à celui qui s'ajoute.
+    ({"ex1_remariage": "1980-01", "ex2_divorce": "1980-09-21"}, 287, 0, 1),
+    ({"ex1_divorce": "1962-06-21"}, 287, 1, 120)])
+@pytest.mark.parametrize("deces, version", [("2016-05", "arrco_1996"), ("2020-05", "accord_2017")])
+def test_le_conjoint_marie_avant_1998_compte_le_mariage_dissous_avant_juillet_1980(
+        saisies, deces, version, champs, mois, ajoutes, autres):
+    """« en cas de coexistence d'un conjoint survivant marié avant le 13 janvier 1998 et de
+    conjoints divorcés, l'un divorcé avant le 1er juillet 1980 et l'autre après le 30 juin 1980, le
+    montant de l'allocation servie au conjoint survivant est [...] affecté du rapport entre, d'une
+    part, la somme des durées des mariages du participant décédé avec le conjoint survivant et avec
+    le conjoint divorcé avant le 1er juillet 1980 et, d'autre part, la durée globale des mariages
+    dudit participant » (convention du 14 mars 1947, annexe I, article 13 quinquiès, § 2 ; accord du
+    17 novembre 2017, article 113)."""
+    sien = mois + (48 if deces == "2020-05" else 0)
+    lignes = {l["regime"]: l
+              for l in _sortie(saisies, {**TROIS_CONJOINTS, "deces": deces, **champs})["regimes"]}
+    assert lignes["arrco"]["version"] == version
+    assert lignes["arrco"]["part"] == pytest.approx((sien + ajoutes) / (sien + ajoutes + autres))
+    if not champs:
+        assert lignes["regime_general"]["part"] == pytest.approx(sien / (sien + 276))
+
+
+def test_l_exemple_du_conjoint_et_de_l_ex_conjoint_du_guide_salaries(saisies):
+    """Guide salariés n° 8 de l'Agirc-Arrco, « La réversion », février 2020, « Calcul de la réversion
+    pour un conjoint et un ex-conjoint » : morte le 26 janvier 2020, mariée du 4 juillet 1976 au 10
+    janvier 1989, puis depuis le 20 octobre 2013, la retraitée laisse 150 mois du premier mariage et
+    75 du second. « 3 000 » points « × 60 % × 1,2714 × 75 / 225 » font 762,84 € au veuf."""
+    ligne = next(l for l in _sortie(saisies, {
+        "sexe": "F", "naissance": "1952", "liquidation": "62", "conjoint": "1952",
+        "mariage": "2013-10-20", "deces": "2020-01-26", "ex1": "1952",
+        "ex1_mariage": "1976-07-04", "ex1_divorce": "1989-01-10"})["regimes"]
+        if l["regime"] == "arrco")
+    assert ligne["date_effet"] == "2020-02-01"
+    assert ligne["part"] == pytest.approx(75 / 225)
+    sans_majoration = ligne["montant"] - ligne["majoration"]
+    assert sans_majoration == pytest.approx(762.84 / (3_000 * 1.2714) * ligne["base"])
+
+
+@pytest.mark.parametrize("deces", ["2016-05-25", "2020-05-25"])
+def test_le_mariage_de_moins_d_un_mois_en_compte_un_a_l_agirc_arrco(saisies, deces):
+    """« Dans l'hypothèse où la durée du mariage est inférieure à un mois, il convient de considérer
+    que la durée est au moins égale à un mois. » (guide réglementaire de mars 2016, VIII.4.7.1.5, 1,
+    b ; circulaire 2020-02-DRJ, fiche 6, II.3). Marié quinze jours avant le décès, le conjoint
+    partage avec un précédent conjoint marié 180 mois."""
+    requete = {**PARTAGE, "naissance": "1940", "liquidation": "60", "deces": deces,
+               "mariage": f"{deces[:8]}10"}
+    parts = {l["regime"]: l["part"] for l in _sortie(saisies, requete)["regimes"]}
+    assert parts["arrco"] == pytest.approx(1 / 181)
+
+
 def test_le_precedent_conjoint_remarie_partage_le_rafp_mais_pas_la_pension_civile(
         saisies):
     """Le conjoint divorcé remarié « perd son droit à pension » civile (L. 46
@@ -5562,6 +5630,26 @@ def test_la_page_dit_le_partage_et_le_remariage():
     assert 'name="ex1_mariage" value="1980-06"' in page
     assert 'name="ex1_profit"' in page
     assert "aucun précédent mariage" not in page
+
+
+def test_la_page_dit_le_mariage_qui_compte_avec_celui_du_conjoint():
+    """79 % à l'Arrco et 51 % au régime général : la ligne de l'Arrco dit pourquoi, et la saisie que
+    le divorce d'avant juillet 1980 ne retire rien au conjoint épousé avant 1998."""
+    from retraite_notionnelle.web.site import rendre
+
+    _, page = rendre("/simuler", {**TROIS_CONJOINTS, "deces": "2016-05"})
+    tableau = page[page.index('id="resultats-reversion"'):].split("</table>")[0]
+    lignes = [" ".join(re.sub(r"<[^>]+>", " ", ligne).split())
+              for ligne in tableau.split("<tr>")[1:]]
+    arrco, = [ligne for ligne in lignes if "(Arrco)" in ligne]
+    general, = [ligne for ligne in lignes if "égime général" in ligne and "sa part" in ligne]
+    avec_le_sien = ", celui dissous avant juillet 1980 compté avec le sien"
+    assert "sa part, 79 %, au prorata des mariages" + avec_le_sien in arrco
+    assert "sa part, 51 %, au prorata des mariages" in general and avec_le_sien not in general
+    assert ("À l'Agirc-Arrco, un divorce d'avant juillet 1980 ne retire rien au conjoint épousé "
+            "avant le 13 janvier 1998.") in page.replace("&#39;", "'").replace("&#x27;", "'")
+    _, seul = rendre("/simuler", {**TROIS_CONJOINTS, "deces": "2016-05", "ex1_remariage": "1980-01"})
+    assert avec_le_sien not in seul
 
 
 
