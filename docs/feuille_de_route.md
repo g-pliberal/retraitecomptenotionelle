@@ -8599,10 +8599,11 @@ qu'il prouve, et le tableau de bord (`docs/etat.md`, section 1) compte, régime
 par régime, les pensions entières comparées à celles qu'on publie. Le régime
 général est fait : vingt pensions publiées, aucune erreur chez nous
 (`194/2027-01-01-regime-general-pensions-publiees.md`). Le propriétaire décide
-du rythme des autres régimes. Le prochain est l'Agirc-Arrco : commencer par la
-carrière au Smic, à qui le ministère donne 345 € par mois et le modèle 308 €.
-L'ordre et la consigne sont dans `194/2027-01-01-ce-que-prouvent-les-tests.md`.
-Restent aussi 145 versions de règles qui nomment un texte sans le citer
+du rythme des autres régimes. Le prochain est l'Agirc-Arrco : pour une carrière
+au Smic, le ministère publie 337 € par mois et le modèle rend 295 €, parce qu'il
+compte le taux minimal de cotisation et non le taux moyen des entreprises. L'ordre
+et la consigne sont dans `194/2027-01-01-ce-que-prouvent-les-tests.md`. Restent
+aussi 145 versions de règles qui nomment un texte sans le citer
 (`194/2026-12-06-inventaire-de-la-tracabilite.md`), et une question au
 propriétaire : l'Agirc-Arrco se présume-t-elle demandée avant le régime
 général ?

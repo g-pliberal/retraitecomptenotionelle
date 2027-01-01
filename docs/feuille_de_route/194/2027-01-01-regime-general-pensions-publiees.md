@@ -44,9 +44,15 @@ la sécurité sociale, l'un de 2029, l'autre sans le salaire ni le statut ; les
 exemples du dossier de presse de janvier 2023, dont la loi a changé.
 
 **Pour l'Agirc-Arrco, commencer par là.** La même carrière complète au Smic y
-reçoit, selon la Direction de la sécurité sociale, 322 à 337 € par mois avant la
-réforme et 345 € en décembre 2023 ; le modèle rend 291 à 295 €, puis 308 €, soit
-9 à 12 % de moins. Hypothèse à vérifier : le ministère compte les taux de
-cotisation moyens de l'Arrco, et nous le taux minimal obligatoire. L'estimation de 2013
-donne aussi, aux mêmes six dates, la pension de l'État, l'Arrco, l'Agirc, et les
-capitaux de l'Ircantec et du RAFP.
+reçoit 337 € par mois en 2023, avant la réforme, selon la Direction de la sécurité
+sociale (cas type 8) ; le modèle rend 295 €, 12 % de moins. La cause est vérifiée :
+le simulateur prête à chacun le taux minimal de l'accord, 4 % sur la tranche 1
+jusqu'en 1995, quand les entreprises cotisaient à 5,42 % en moyenne. Aux taux
+moyens, ceux de la page Coût (`Parametres.conventions_cor`), il rend 343 €, à 2 %
+près du montant publié. Le choix attend le propriétaire au registre des modèles
+(chantier 138.13, « à trancher ») ; ce chiffre extérieur penche pour le taux
+moyen, tant que l'assuré n'a pas donné ses points. Il touche toutes les pensions
+des salariés du privé, et davantage les cadres : 8 % contre 13,9 % sur la tranche B.
+
+L'estimation de 2013 donne aussi, aux mêmes six dates, la pension de l'État,
+l'Arrco, l'Agirc, et les capitaux de l'Ircantec et du RAFP.
