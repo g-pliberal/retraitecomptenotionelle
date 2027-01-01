@@ -37,8 +37,9 @@ import { fileURLToPath } from "node:url";
 import { PARAMETRES_DEFAUT } from "../moteur/js/config.js";
 import { Contexte } from "../moteur/js/contexte.js";
 import {
-  ageDEquilibre, ageDePartDeVieConstante, balayageDUneCarriere, Convention, conventionApresImpot,
-  conventionCor, fluxDesSystemes, indicateursDesSystemes, pensionParEtage, referenceDuCompte,
+  GENERATIONS_BILAN_DE_VIE, ageDEquilibre, ageDePartDeVieConstante, balayageDUneCarriere,
+  bilanDeVieParGeneration, Convention, conventionApresImpot, conventionCor, fluxDesSystemes,
+  indicateursDesSystemes, pensionParEtage, referenceDuCompte,
 } from "../moteur/js/cycle-de-vie.js";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -152,7 +153,22 @@ function equilibre({ generations, cas }) {
            cas_types: resultats, echecs };
 }
 
-const MODES = { grille, etages, ages, equilibre };
+function bilan_vie({ cas, generations, annee_reference }) {
+  const simulateur = contexte.simulateur({ ...PARAMETRES_DEFAUT, conventions_cor: true });
+  const lesGenerations = generations && generations.length ? generations : GENERATIONS_BILAN_DE_VIE;
+  return parCase(cas, ({ options }) => bilanDeVieParGeneration(
+    simulateur,
+    (generation, age) => carriere(simulateur, { ...options, annee_naissance: generation }, age),
+    lesGenerations,
+    "actuel",
+    options.age_liquidation ?? 64.0,
+  ).map((b) => ({
+    ...b.dictionnaire(),
+    euros: b.enEurosNiveauDeVie(simulateur.macro, annee_reference ?? 2026),
+  })));
+}
+
+const MODES = { grille, etages, ages, equilibre, bilan_vie };
 const [mode] = Object.keys(demande);
 if (Object.keys(demande).length !== 1 || !(mode in MODES)) {
   throw new Error(`demande attendue : une seule de ${Object.keys(MODES).join(", ")}`);

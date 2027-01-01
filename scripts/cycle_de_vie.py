@@ -504,6 +504,47 @@ def _imprimer_l_equilibre(arguments) -> None:
                                         encoding="utf-8")
 
 
+def _imprimer_le_bilan_de_vie(arguments) -> None:
+    generations = ([int(g) for g in arguments.generations.split(",") if g]
+                   if arguments.generations else [1948, 1955, 1965, 1975, 1990, 2005])
+    cas_demandes = [
+        {"cle": cas.code, "options": cas.options(1975, 64.0)}
+        for cas in CAS_TYPES
+    ]
+    entree = json.dumps({
+        "bilan_vie": {
+            "cas": cas_demandes,
+            "generations": generations,
+            "annee_reference": Parametres().annee_courante,
+        }
+    }).encode("utf-8")
+    sortie = subprocess.run(
+        ["node", str(RACINE / "scripts" / "cycle_de_vie.mjs")],
+        input=entree, capture_output=True, check=True,
+    ).stdout.decode("utf-8")
+    donnees = json.loads(sortie)
+    for cas in CAS_TYPES:
+        lignes = donnees["resultats"].get(cas.code) or []
+        if not lignes:
+            continue
+        print(f"\n=== {cas.libelle} (niveau de vie 2026) ===")
+        print(f"{'Gén.':>6} {'Départ':>7} {'Trav.':>6} {'Retr.':>6} "
+              f"{'Sal. nets':>11} {'Retr. nette':>11} {'Total vie':>11} "
+              f"{'/an trav.':>10} {'Cotis.':>10} {'Retour':>8}")
+        for b in lignes:
+            e = b["euros"]
+            retour = f"{b['retour_sur_effort'] * 100:6.1f} %" if b["retour_sur_effort"] else "—"
+            par_an = f"{e['gain_par_annee_travaillee']:9,.0f}€" if e["gain_par_annee_travaillee"] else "—"
+            print(f"{b['generation']:>6} {b['age_depart']:>6.2f}a "
+                  f"{b['duree_carriere']:>5.1f}a {b['duree_retraite']:>5.1f}a "
+                  f"{e['salaires_nets']:10,.0f}€ {e['retraite_nette']:10,.0f}€ "
+                  f"{e['total_vie_net']:10,.0f}€ {par_an:>10} "
+                  f"{e['cotisations_retraite']:9,.0f}€ {retour:>8}")
+    if arguments.json:
+        Path(arguments.json).write_text(json.dumps(donnees, ensure_ascii=False, indent=1),
+                                        encoding="utf-8")
+
+
 def main(argv: list[str] | None = None) -> int:
     analyseur = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     analyseur.add_argument("--cor", action="store_true",
@@ -524,10 +565,16 @@ def main(argv: list[str] | None = None) -> int:
                            help="les âges d'équilibre de chaque génération et des cas types")
     analyseur.add_argument("--etages", action="store_true",
                            help="la pension du départ par étage, en part du dernier revenu")
+    analyseur.add_argument("--bilan-vie", action="store_true",
+                           help="salaires nets + retraite nette cumulés sur toute la vie, "
+                                "de la génération 1948 à la génération 2005")
     analyseur.add_argument("--impot", nargs="?", const="prix", choices=INDEXATIONS,
                            help="après impôt sur le revenu, le barème projeté sur les prix "
                                 "(par défaut) ou sur le salaire moyen")
     arguments = analyseur.parse_args(argv)
+    if arguments.bilan_vie:
+        _imprimer_le_bilan_de_vie(arguments)
+        return 0
     if arguments.equilibre:
         _imprimer_l_equilibre(arguments)
         return 0

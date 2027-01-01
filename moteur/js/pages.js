@@ -90,8 +90,8 @@ import {
 } from "./equilibre.js";
 import { Restitution } from "./restitution.js";
 import {
-  ETAGE_CAPITALISE, ETAGE_NOTIONNEL, ageDEquilibre, cheminDuSystemeActuel, fluxDesSystemes,
-  pensionParEtage, referenceDuCompte, revenusAutourDuDepart,
+  ETAGE_CAPITALISE, ETAGE_NOTIONNEL, ageDEquilibre, bilanDeVie, cheminDuSystemeActuel,
+  fluxDesSystemes, pensionParEtage, referenceDuCompte, revenusAutourDuDepart,
 } from "./cycle-de-vie.js";
 import { EDITION } from "./edition.js";
 import { Indexation } from "./indexation.js";
@@ -8023,7 +8023,7 @@ ${releveControle(controle)}${pensionDAujourdhui(contexte, comparaison, saisie)}
 ${financement(contexte, comparaison, finances, montants)}
 ${courbeDeLaPension(contexte, comparaison, saisie, montants, false)}\
 ${trajectoire(contexte, comparaison, saisie)}${avantEtApresLeDepart(contexte, comparaison, saisie)}
-${partirPlusTotOuPlusTard(contexte, saisie)}${avecOuSansLaReforme(contexte, saisie, montants)}
+${toutCeQuOnGagneSurUneVie(contexte, comparaison, saisie)}${partirPlusTotOuPlusTard(contexte, saisie)}${avecOuSansLaReforme(contexte, saisie, montants)}
 ${fourchette(contexte, saisie, comparaison)}
 ${decomposition(contexte, saisie, comparaison)}
 ${contributionEmployeur(comparaison)}
@@ -8181,6 +8181,122 @@ votre revenu de chaque année, de dix ans avant le départ à dix ans après.${g
   )}</p>
 ${etages}${ajout}
 ${revenus}`);
+}
+
+/**
+ * Tout ce qu'une vie rapporte (salaires nets cumulés + retraite nette espérée
+ * cumulée), pour la carrière simulée, puis pour le même parcours rejoué des
+ * baby-boomers (1948) aux jeunes générations (2005), chacune au taux plein de
+ * son droit.
+ */
+function toutCeQuOnGagneSurUneVie(contexte, comparaison, saisie) {
+  if (saisie.parPension) return "";
+  const simulateur = contexte.simulateur(comparaison.parametres);
+  let monBilan;
+  try {
+    monBilan = bilanDeVie(simulateur, comparaison, "actuel");
+  } catch (erreur) {
+    if (fauteDeProgramme(erreur)) throw erreur;
+    return "";
+  }
+  if (monBilan === null) return "";
+
+  const anneeRef = saisie.euros;
+  const mien = monBilan.enEurosNiveauDeVie(simulateur.macro, anneeRef);
+  const enAns = (v) => `${g.nombre(v, 1)}${"\u202f"}ans`;
+  const ouTiret = (v, rendu) => (v === null || !Number.isFinite(v) ? "—" : rendu(v));
+  const apresImpotPhrase = mien.total_vie_apres_impot === null
+    ? "" : ` (${g.euros(mien.total_vie_apres_impot)} après impôt sur le revenu)`;
+
+  const serie = contexte.bilanDeVieGenerations(saisie);
+  let comparaisonGenerations = "";
+  if (serie.length >= 2) {
+    const annees = serie.map((b) => b.generation);
+    const convertis = serie.map((b) => ({
+      bilan: b,
+      euros: b.enEurosNiveauDeVie(simulateur.macro, anneeRef),
+    }));
+    const salairesK = convertis.map(({ euros: e }) => Math.round(e.salaires_nets / 1000));
+    const retraitesK = convertis.map(({ euros: e }) => Math.round(e.retraite_nette / 1000));
+    const repere = annees.includes(saisie.naissance) ? saisie.naissance : null;
+
+    const trace = g.graphique(
+      `Salaires nets et retraite nette cumulés sur la vie, au niveau de vie de ${anneeRef}`,
+      annees,
+      [
+        new g.Serie("Salaires nets", salairesK, "var(--actuel)"),
+        new g.Serie("Retraite nette", retraitesK, "var(--liberal)"),
+      ],
+      "milliers d'euros",
+      true,
+      0,
+      true,
+      repere,
+      repere === null ? "" : "Votre génération",
+      [],
+      "Génération",
+    );
+
+    const etiquetteGen = (gen) => {
+      if (gen === saisie.naissance) return `${gen} (vous)`;
+      if (gen === 1948) return "1948 (baby-boom)";
+      if (gen === 2005) return "2005 (gén. Z)";
+      return String(gen);
+    };
+
+    const tableau = g.tableau(
+      [
+        "Génération",
+        "Départ",
+        "Travail / retraite",
+        "Salaires nets",
+        "Retraite nette",
+        "Total sur la vie",
+        "Par an travaillé",
+        "Cotisations retraite",
+        "Retour",
+      ],
+      convertis.map(({ bilan: b, euros: e }) => [
+        echapper(etiquetteGen(b.generation)),
+        age(b.age_depart),
+        `${g.nombre(b.duree_carriere, 1)} / ${enAns(b.duree_retraite)}`,
+        g.euros(e.salaires_nets),
+        g.euros(e.retraite_nette),
+        g.euros(e.total_vie_net),
+        ouTiret(e.gain_par_annee_travaillee, (v) => g.euros(v)),
+        g.euros(e.cotisations_retraite),
+        ouTiret(b.retour_sur_effort, (v) => g.pourcentage(v, false, 1)),
+      ]),
+      ["", "nombre", "nombre", "nombre", "nombre", "nombre", "nombre", "nombre", "nombre"],
+      `Le même métier d'une génération à l'autre, chacune au taux plein (niveau de vie de ${anneeRef})`,
+      true,
+    );
+    comparaisonGenerations = `${trace}${tableau}`;
+  }
+
+  return g.depliant("Tout ce qu'on gagne sur une vie : d'une génération à l'autre", `
+<p>Sur votre carrière (${enAns(monBilan.duree_carriere)} travaillés,
+${enAns(monBilan.duree_retraite)} de retraite espérés), le système actuel laisse
+${g.euros(mien.salaires_nets)} de salaires nets et ${g.euros(mien.retraite_nette)}
+de retraite nette, soit ${g.euros(mien.total_vie_net)} gagnés sur toute la
+vie${apresImpotPhrase}, pour ${g.euros(mien.cotisations_retraite)} de cotisations
+retraite versées par vous et votre employeur.${g.bulle(
+    "Comment ces montants sont comptés",
+    "Chaque année travaillée apporte le salaire net laissé par les cotisations "
+    + "salariales, la CSG et la CRDS réellement en vigueur cette année-là ; chaque "
+    + "année de retraite apporte la pension du système 1 revalorisée selon le droit, "
+    + "nette des prélèvements de son année et pesée par la survie projetée par "
+    + "l'INSEE pour votre génération et votre sexe. Pour comparer équitablement un "
+    + "baby-boomer et un jeune actif sans mêler à la retraite l'enrichissement "
+    + "général du pays depuis 1970, chaque année est rapportée au salaire moyen de "
+    + `son époque, puis exprimée en euros au niveau de vie de ${anneeRef}. La colonne `
+    + "« Retour » rapporte le total gagné sur la vie (salaires nets + retraite nette) "
+    + "à la somme des salaires nets et de toutes les cotisations retraite (salariales "
+    + "et patronales) : au-dessus de 100 %, la retraite nette dépasse toutes les "
+    + "cotisations versées, avant même de compter les impôts affectés et le déficit "
+    + "du système.",
+  )}</p>
+${comparaisonGenerations}`, "bilan-de-vie");
 }
 
 /**

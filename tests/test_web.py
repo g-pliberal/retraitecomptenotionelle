@@ -7487,3 +7487,18 @@ def test_la_page_ne_dit_aucune_prestation_temporaire_a_qui_n_en_a_pas(page):
                  debut="30", liquidation="57")
     assert not re.search(r'<div class="note"><strong>Un[e]? (?:allocation|avantage) temporaire',
                          corps)
+
+
+def test_la_page_montre_tout_ce_qu_on_gagne_sur_une_vie_par_generation(page):
+    options = dict(naissance="1982", sexe="H", statut="salarie_prive_non_cadre",
+                   debut="22", liquidation="64", unite_revenu="moyen", salaire="1.0",
+                   profil="ascendant")
+    for corps in (
+        page("/simuler", **options),
+        site("neutre").rendre("/simuler", options)[1],
+    ):
+        texte = html.unescape(corps)
+        assert "Tout ce qu'on gagne sur une vie" in texte
+        for attendu in ("Salaires nets", "Retraite nette", "Total sur la vie", "1948", "1982", "2005"):
+            assert attendu in texte, attendu
+        assert 'id="bilan-de-vie"' in corps

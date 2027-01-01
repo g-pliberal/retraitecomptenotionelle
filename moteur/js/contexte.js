@@ -31,7 +31,9 @@ import { dureeOpposee, ouvrir } from "./droit/ouvrir.js";
 import { construire } from "./droit/releve.js";
 import { euros } from "./format.js";
 import { DEPARTS_DE_L_ESTIMATION, agesDeLEstimation } from "./pilote.js";
-import { agesBalayes, depart as departDuCycle } from "./cycle-de-vie.js";
+import {
+  GENERATIONS_BILAN_DE_VIE, agesBalayes, bilanDeVieParGeneration, depart as departDuCycle,
+} from "./cycle-de-vie.js";
 import {
   AUTRE_ETAT, Echelle, ErreurSaisie, NIVEAU_MAXIMAL, NIVEAU_MINIMAL,
   Saisie, refus,
@@ -437,6 +439,71 @@ export class Contexte {
     } catch (erreur) {
       // Comme `departsDeLEstimation` : une carrière refusée à l'un des âges
       // tait le bloc ; une faute de programme remonte.
+      if (erreur instanceof TypeError || erreur instanceof ReferenceError
+          || erreur instanceof RangeError || erreur instanceof SyntaxError) {
+        throw erreur;
+      }
+      return [];
+    }
+  }
+
+  /**
+   * Le bilan complet d'une vie (`Salaires nets + Retraite nette`) de la carrière
+   * saisie, rejouée à travers les générations repères (1948 à 2005) et la
+   * génération saisie, chacune au taux plein de son droit. Rend `[]` quand la
+   * saisie fixe des années calendaires (relevé, interruptions datées…) ou n'a
+   * pas de fiche de paie.
+   */
+  bilanDeVieGenerations(saisie) {
+    const nonVide = (v) => typeof v === "string" && v.trim() !== "";
+    if (saisie.parPension || saisie.releveActif
+        || nonVide(saisie.interruptions) || nonVide(saisie.temps_partiel)
+        || nonVide(saisie.naissances_enfants) || Boolean(saisie.deces)
+        || Boolean(saisie.retraite_progressive) || nonVide(saisie.emploi_retraite)
+        || (saisie.demandes && saisie.demandes.length > 0) || Boolean(saisie.invalidite)
+        || Boolean(saisie.radiation_invalidite) || nonVide(saisie.etranger)
+        || nonVide(saisie.periodes_assimilees)
+        || nonVide(saisie.assurance_volontaire)
+        || nonVide(saisie.outre_mer)) {
+      return [];
+    }
+    try {
+      const parametres = { ...saisie.parametres(this.base), conventions_cor: true };
+      const simulateur = this.simulateur(parametres);
+      const parcours = saisie.parcours(this.echelle(saisie));
+      const dispenses = saisie.dispensesAnalysees(dispensesConnues(this.paquet));
+      const generations = [...new Set([...GENERATIONS_BILAN_DE_VIE, saisie.naissance])]
+        .sort((a, b) => a - b);
+      return bilanDeVieParGeneration(
+        simulateur,
+        (generation, age) => {
+          const metiers = parcours
+            .filter((m, rang) => rang === 0 || m.age_debut < age)
+            .map((m) => ({
+              ...m,
+              age_fin: m.age_fin !== null && m.age_fin > age ? null : m.age_fin,
+            }));
+          const carriere = simulateur.carriereParcours({
+            annee_naissance: generation,
+            mois_naissance: saisie.naissance_mois,
+            jour_naissance: saisie.jourDeclare,
+            sexe: saisie.sexe,
+            metiers,
+            age_liquidation: age,
+            profil_carriere: saisie.profil,
+            nombre_enfants: saisie.enfants,
+            dispenses,
+            part_primes: saisie.primes,
+            identifiant: "assuré",
+          });
+          verifierStatutsOuverts(simulateur.affiliations, carriere, metiers);
+          return carriere;
+        },
+        generations,
+        "actuel",
+        saisie.liquidation,
+      );
+    } catch (erreur) {
       if (erreur instanceof TypeError || erreur instanceof ReferenceError
           || erreur instanceof RangeError || erreur instanceof SyntaxError) {
         throw erreur;
