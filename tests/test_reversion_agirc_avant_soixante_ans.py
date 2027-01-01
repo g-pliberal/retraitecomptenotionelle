@@ -321,12 +321,12 @@ def test_au_taux_plein_l_actif_laisse_en_plus_sa_majoration_entiere(
 
 # -- les mêmes règles sur des carrières entières ---------------------------------------------
 
-#: Une cadre née en 1950, mère de trois enfants, partie en 2012 et morte en mai 2016 : 8 345,20
+#: Une cadre née en 1950, mère de trois enfants, partie en 2012 et morte en mai 2016 : 14 606,32
 #: points de l'Agirc, que la formule de sa pension affiche, à 0,4352 € en 2016, et 8 % de
 #: majoration, sans son coefficient de 0,88 (``tests/test_reversion_agirc_arrco_avant_2019.py``).
 MORTE_EN_2016 = {**CADRE_AUX_TROIS_ENFANTS, "naissance": "1950-03-15", "salaire": "2",
                  "interruptions": "1985:2012:sans_activite", "deces": "2016-05"}
-SES_DROITS = 8_345.20 * 0.4352
+SES_DROITS = 14_606.32 * 0.4352
 
 
 def _reversion(saisies, champs):

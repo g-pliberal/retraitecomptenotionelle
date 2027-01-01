@@ -33,6 +33,8 @@ from pathlib import Path
 
 import pytest
 
+from outils_pont import droit_au_taux_minimal
+from retraite_notionnelle import pont
 from retraite_notionnelle.calendrier import DateMois
 from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
 from retraite_notionnelle.config import Parametres
@@ -105,24 +107,23 @@ def carriere(profil: dict) -> Carriere:
                     nombre_enfants=len(enfants), naissances_enfants=enfants)
 
 
-def _le_droit(simulateur: Simulateur, profil: dict) -> dict:
+def _le_droit(resultat: dict) -> dict:
     """Ce que le scénario 1 rend, régime par régime : la pension, son
     coefficient d'anticipation, sa part de la majoration pour enfants."""
-    resultat = simulateur.scenario_actuel.calculer(carriere(profil))
     parts: dict[str, float] = {}
-    for avantage in resultat.avantages_appliques:
-        if avantage.code == "majoration_enfants":
-            for code, part in avantage.par_regime:
+    for avantage in resultat["avantages_appliques"]:
+        if avantage["code"] == "majoration_enfants":
+            for code, part in avantage["par_regime"]:
                 parts[code] = parts.get(code, 0.0) + part
     sortie = {}
     for regime, codes in REGIMES.items():
-        pensions = [p for p in resultat.pensions_par_regime
-                    if p.regime in codes and p.montant > 0]
+        pensions = [p for p in resultat["pensions_par_regime"]
+                    if p["regime"] in codes and p["montant"] > 0]
         if not pensions:
             continue
-        lecture = _COEFFICIENT.search(pensions[0].detail)
+        lecture = _COEFFICIENT.search(pensions[0]["detail"])
         sortie[regime] = {
-            "pension": sum(p.montant for p in pensions),
+            "pension": sum(p["montant"] for p in pensions),
             "coefficient": float(lecture.group(1)) if lecture else 1.0,
             "majoration": sum(parts.get(code, 0.0) for code in codes),
         }
@@ -130,10 +131,14 @@ def _le_droit(simulateur: Simulateur, profil: dict) -> dict:
 
 
 @pytest.fixture(scope="module")
-def nous(temoin, simulateur) -> dict[str, dict]:
-    """Le calcul du dépôt pour chaque profil, fait une fois."""
-    return {code: _le_droit(simulateur, entree["profil"])
-            for code, entree in temoin["profils"].items()}
+def nous(temoin) -> dict[str, dict]:
+    """Le calcul du dépôt pour chaque profil, fait une fois, les entreprises au
+    taux obligatoire : le seul qu'OpenFisca connaisse."""
+    lus, refus = droit_au_taux_minimal({
+        code: ("scenario_actuel.calculer", pont.MOTEUR, carriere(entree["profil"]))
+        for code, entree in temoin["profils"].items()})
+    assert refus == {}, refus
+    return {code: _le_droit(resultat) for code, resultat in lus.items()}
 
 
 def _de_la_regle(temoin: dict, *regles: str) -> list[tuple[str, dict]]:

@@ -233,13 +233,14 @@ fiches:
       (`cycle_de_vie.py`) et aux cas types.
     etape: 4
     confrontation: >-
-      Le taux de remplacement médian du privé (graphique 4) est celui du
-      cas type au SMIC à deux points près ; le salaire moyen et le
-      fonctionnaire sédentaire en sont sous la médiane, et l'écart entre
+      Le taux de remplacement médian du privé (graphique 4) tombe entre
+      ceux des cas types au salaire moyen et au SMIC, comme le salaire
+      médian entre les deux ; le fonctionnaire sédentaire est sous la
+      médiane du public, et l'écart entre
       femmes et hommes de la grille (graphique 3) n'est que le tiers ou
       la moitié du publié : écarts déclarés.
     confronte_par:
-      - test_le_taux_de_remplacement_median_du_prive_est_celui_du_salarie_au_smic
+      - test_le_taux_de_remplacement_median_du_prive_est_entre_le_smic_et_le_salaire_moyen
       - test_l_ecart_entre_femmes_et_hommes_de_la_grille_est_bien_moindre
   "07":
     titre: "La pension des nouveaux retraités"

@@ -837,10 +837,10 @@ def test_la_duree_reconstituee_perd_quinze_points_par_annee_secondaire(simulateu
     forfait, divisés par seize (D. 732-110, III) — sans la minoration, elle
     dépasserait la durée agricole et y serait ramenée. Servie depuis février
     2014, quand la PMR ne demande plus de durée minimale (D. 732-109). Salarié
-    au quart du salaire moyen : ses pensions restent sous le plafond tous
+    au cinquième du salaire moyen : ses pensions restent sous le plafond tous
     régimes de la PMR, qui ne l'écrête pas (L. 732-54-3)."""
 
-    metiers = [Metier("salarie_prive_non_cadre", 20.0, niveau_salaire=0.25),
+    metiers = [Metier("salarie_prive_non_cadre", 20.0, niveau_salaire=0.2),
                Metier("exploitant_agricole", 54.0, niveau_salaire=0.3, cumul=True,
                       age_fin=59.0),
                Metier("exploitant_agricole", 59.0, niveau_salaire=0.3)]

@@ -150,9 +150,11 @@ def test_la_revalorisation_du_jour_du_depart_n_est_pas_servie_au_regime_general(
     """Une pension du régime général prenant effet le 1er janvier 2019 est
     calculée sur des salaires déjà revalorisés ce jour-là : elle ne reçoit pas
     en plus les 0,3 % du 1er janvier 2019. Sa première revalorisation est celle
-    de 2020. L'assuré est né le 1er janvier 1957 : il a 62 ans ce jour-là."""
+    de 2020, 1 % : aux neuf dixièmes du salaire moyen, ses pensions de décembre
+    2019 font moins de 2 000 € par mois (loi n° 2019-1446, article 81). L'assuré
+    est né le 1er janvier 1957 : il a 62 ans ce jour-là."""
     comparaison = _retraite(simulateur, annee_naissance=1957, sexe="H",
-                            affiliation="salarie_prive_non_cadre",
+                            affiliation="salarie_prive_non_cadre", niveau_salaire=0.9,
                             age_debut=20, age_liquidation=62, jour_naissance=1)
     assert str(comparaison.carriere.date_liquidation) == "janvier 2019"
     base = next(r for r in comparaison.aujourd_hui.actuel.regimes

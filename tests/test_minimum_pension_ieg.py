@@ -295,8 +295,8 @@ def test_le_plafond_du_minimum_contributif_le_compte(simulateur):
     portées le cas échéant au minimum de pension, n'excède pas un montant fixé par décret » (L. 173-2) :
     1 128,96 € en février 2015. Avec les 855,81 € de la branche, il ne reste que de quoi l'atteindre."""
     carriere, resultat, pensions, minimum = _liquider(simulateur, 1953, 62.0, [
-        Metier(affiliation="salarie_prive_non_cadre", age_debut=20.0, niveau_salaire=0.25),
-        *_agent(debut=30.0, fin=47.0, salaire=0.2, apres="salarie_prive_non_cadre", salaire_apres=0.25)])
+        Metier(affiliation="salarie_prive_non_cadre", age_debut=20.0, niveau_salaire=0.22),
+        *_agent(debut=30.0, fin=47.0, salaire=0.2, apres="salarie_prive_non_cadre", salaire_apres=0.22)])
     assert pensions["ieg"].montant / 12 == pytest.approx(_minimum(2015, 2), abs=0.01)
     contributif = next(a for a in resultat.avantages_appliques if a.code == "minimum_contributif")
     assert contributif.montant > 0
@@ -309,7 +309,7 @@ def test_le_minimum_contributif_est_revise_quand_celui_de_la_branche_s_ouvre(sim
     pensions au plafond. En 2016, il a le premier : le second cède ce qui passe ce plafond, « revalorisé »,
     de 0,1 %."""
     carriere, resultat, pensions, minimum = _liquider(simulateur, 1953, 62.0, [
-        Metier(affiliation="salarie_prive_non_cadre", age_debut=20.75, niveau_salaire=0.3),
+        Metier(affiliation="salarie_prive_non_cadre", age_debut=20.75, niveau_salaire=0.25),
         Metier(affiliation="agent_ieg", age_debut=45.0, niveau_salaire=0.55)])
     assert minimum is None
     assert pensions["ieg"].montant / 12 < _minimum(2015, 2) - 50

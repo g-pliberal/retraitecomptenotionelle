@@ -76,12 +76,17 @@ def test_un_ecart_attendu_de_points_n_est_pas_un_accord_a_un_demi_pour_cent(audi
     assert q["minimum"]["points_aa_a_0_5_pct"] == ""
 
 
-def test_les_deux_conventions_de_points_sur_les_carrieres_simples_de_la_version_3(audit):
-    """Refaire les points sur les mêmes salaires, aux deux séries de taux du témoin.
+def test_les_points_des_carrieres_simples_de_la_version_3_sont_au_taux_moyen(audit):
+    """Refaire les points sur les mêmes salaires, au taux moyen du témoin : ceux de
+    TRAJECTOiRE, et les nôtres depuis le 1er janvier 2027. La mesure du 30 décembre
+    2026, gardée telle quelle, disait les nôtres au taux obligatoire : aucun des 33
+    comptes à un demi-point près (action 194).
 
     Reprendre la sélection du contrôle de la version 1. Une seule tranche,
     sans Agirc, ni chômage, ni AVPF, ni année partagée. Les noms de caisse
-    peuvent contenir des espaces en version 3.
+    peuvent contenir des espaces en version 3. Depuis 2019, TRAJECTOiRE garde
+    la moyenne des entreprises restées au-dessus du taux unique, 6,61 %, et le
+    dépôt prend ce taux, 6,20 % : il en a jusqu'à 1,1 % de moins.
     """
     import test_trajectoire as droit
 
@@ -106,28 +111,40 @@ def test_les_deux_conventions_de_points_sur_les_carrieres_simples_de_la_version_
                 or code.startswith(("cor_1_", "cor_3_", "cor_4_", "cor_10_", "rg_cadre"))
                 or not droit.montants_confrontes(cas)):
             continue
-        moyen = minimal = 0.0
+        moyen = unique = 0.0
         for an, revenu, *_ in droit._annees_cnav(cas):
             tarifs = achats["Arrco" if an < 2019 else "Agirc-Arrco"]
             assiette = min(revenu, parametres[an]["pss"])
             prix = tarifs[max(a for a in tarifs if a <= an)]
             moyen += assiette * parametres[an]["txCotARRCOsalempl_t1"] / prix
-            minimal += assiette * parametres[an]["txCotMIN_ARRCOsalempl_t1"] / prix
+            unique += assiette * parametres[an][
+                "txCotARRCOsalempl_t1" if an < 2019 else "txCotMIN_ARRCOsalempl_t1"] / prix
         depot = droit.mesures_du_depot(saisies, cas["requete"])
         simules = sum(p for r, p in depot["points"].items() if r in droit.COMPLEMENTAIRES)
         assert sum(points.values()) == pytest.approx(moyen, rel=0.005), code
-        assert simules == pytest.approx(minimal, rel=0.005), code
-        assert abs(minimal / moyen - 1) > 0.005
+        assert simules == pytest.approx(unique, rel=0.005), code
+        assert 0.988 < simules / sum(points.values()) < 1.002, code
         ligne, = [l for l in observations if l["cas"] == code]
         assert float(ligne["points_cout"]) == pytest.approx(moyen, rel=0.005)
-        assert float(ligne["points_individuel"]) == pytest.approx(simules)
+        assert float(ligne["points_individuel"]) < 0.9 * simules
         controles.append(code)
     assert len(controles) == 14
 
 
-def test_le_rejeu_du_cadre_distingue_les_tranches_et_le_reglage_de_projection(audit):
+def test_le_rejeu_du_cadre_rejoint_le_reglage_de_projection(audit):
+    """Avant 2019, le simulateur et la page Coût ont les mêmes points : la moyenne des
+    entreprises. La mesure du 30 décembre 2026 les disait à 20 % l'un de l'autre."""
     document = json.loads(audit.comparaison.TEMOIN.read_text(encoding="utf-8"))
     document["cas"] = {c: document["cas"][c] for c in ("rg_cadre", "cor_3_1964")}
     points = [{k: str(v) for k, v in ligne.items()} for ligne in audit.points(document)]
     assert [l["regime"] for l in points] == ["agirc_arrco", "arrco", "agirc"]
-    assert points == [l for l in _lire("points") if l["cas"] in document["cas"]]
+    mesures = [l for l in _lire("points") if l["cas"] in document["cas"]]
+    fixes = ("cas", "regime", "points_trajectoire", "points_cout", "ecart_cout_pct")
+    assert [[l[c] for c in fixes] for l in points] == [[l[c] for c in fixes] for l in mesures]
+    for avant, apres in zip(mesures, points):
+        individuel, cout = float(apres["points_individuel"]), float(apres["points_cout"])
+        assert float(avant["points_individuel"]) < 0.88 * cout, apres["regime"]
+        if apres["regime"] == "agirc_arrco":     # né en 1964 : le taux unique depuis 2019
+            assert 0.98 * cout < individuel < cout
+        else:
+            assert individuel == pytest.approx(cout, rel=1e-6), apres["regime"]

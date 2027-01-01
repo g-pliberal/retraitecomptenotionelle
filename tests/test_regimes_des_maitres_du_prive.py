@@ -209,15 +209,19 @@ def test_la_pension_du_maitre_recrute_en_2017_est_celle_d_un_contractuel_public(
 def test_la_pension_du_maitre_d_avant_2017_vient_des_regimes_d_un_cadre(s):
     """Né en 1963, maître depuis ses vingt-quatre ans : la pension du régime général du
     cadre du privé au même salaire ; aux mêmes régimes complémentaires, plus de points, à
-    des taux plus hauts que les minimums de l'accord (décret n° 80-6, chiffrés dans
-    `test_taux_des_maitres_du_prive.py`) ; et le régime additionnel par-dessus."""
+    des taux plus hauts que la moyenne des entreprises (décret n° 80-6, chiffrés dans
+    `test_taux_des_maitres_du_prive.py`) — de beaucoup sous le plafond, 6,1 % puis 8 %
+    contre 5,4 à 6,6 %, de peu au-dessus, 16 % contre 13,9 % en 1988 et autant depuis
+    1999 ; et le régime additionnel par-dessus."""
     maitre = _pensions(s, _carriere(s, [Metier(MAITRE, 24.0, 1.0)], 1963, 67.0))
     cadre = _pensions(s, _carriere(s, [Metier("salarie_prive_cadre", 24.0, 1.0)], 1963, 67.0))
     assert set(cadre) == {"regime_general", "arrco", "agirc", "agirc_arrco"}
     assert maitre.pop(ADDITIONNEL) > 0
     assert set(maitre) == set(cadre)
     assert maitre.pop("regime_general") == pytest.approx(cadre.pop("regime_general"))
-    assert all(maitre[code] > 1.1 * cadre[code] for code in cadre)
+    assert maitre["arrco"] > 1.2 * cadre["arrco"]
+    assert maitre["agirc_arrco"] > 1.2 * cadre["agirc_arrco"]
+    assert 1.02 * cadre["agirc"] < maitre["agirc"] < 1.05 * cadre["agirc"]
 
 
 def test_le_maitre_cadre_a_la_garantie_minimale_de_points(s):

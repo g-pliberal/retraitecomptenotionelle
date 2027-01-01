@@ -41,7 +41,7 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 | Régime | Pensions servies | Comparées en euros | En part du salaire | Retrouvées |
 |---|---|---|---|---|
 | Régime général de la Sécurité sociale (Cnav) | 14 744 736 | 43 | 21 | 57 |
-| Retraite complémentaire Agirc-Arrco | 12 795 748 | 2 |  | 2 |
+| Retraite complémentaire Agirc-Arrco | 12 795 748 | 47 |  | 37 |
 | Retraite complémentaire des agents non titulaires de l'État et des collectivités publiques (Ircantec) | 2 108 941 | **aucune** |  |  |
 | Pensions civiles et militaires de retraite (Service des retraites de l'État) | 2 018 190 | 1 | 3 | 4 |
 | Régime des salariés agricoles (MSA) | 1 678 770 | **aucune** |  |  |
@@ -63,9 +63,9 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 | Régime de base des avocats (CNBF) | 16 590 | 1 |  | 1 |
 | Complémentaire des avocats (CNBF) | 15 731 | **aucune** |  |  |
 | Régime spécial de retraite de la Banque de France | 14 769 | **aucune** |  |  |
-| hors de l'enquête de la DREES |  | 54 |  | 44 |
+| hors de l'enquête de la DREES |  | 9 |  | 9 |
 
-**140 tests** sur 8 905 comparent au moins un morceau d'une pension à un tel chiffre ; 151 l'opposent à un autre modèle, qui peut se tromper avec nous, et 24 à une photo de ses propres résultats. Les autres tiennent notre lecture des textes, les données, la page Coût ou le programme : ils empêchent de casser une pension, ils ne la prouvent pas.
+**140 tests** sur 8 906 comparent au moins un morceau d'une pension à un tel chiffre ; 151 l'opposent à un autre modèle, qui peut se tromper avec nous, et 24 à une photo de ses propres résultats. Les autres tiennent notre lecture des textes, les données, la page Coût ou le programme : ils empêchent de casser une pension, ils ne la prouvent pas.
 
 **La carte de justesse** (`src/retraite_notionnelle/noyau/justesse.py`, action 194). L'état de la carte des règles, ci-dessus, est un mot que la fiche déclare ; celui-ci se calcule depuis les preuves, et personne ne l'écrit. Une partie est une règle sur une période : une version de fiche, ou la fiche entière tant qu'elle n'est pas découpée. Elle est prouvée quand son texte est lu avec sa trace et qu'une grille indépendante — des valeurs attendues posées depuis le seul texte, sans lire le code, sur chaque seuil de la règle — est verte ; un exemple officiel, un autre moteur ou le simulateur d'une caisse en sont des témoins, qui ne prouvent pas seuls.
 
