@@ -335,6 +335,13 @@ versions:
       annees_sans_trimestre: exclues
   exemples:
   - sp_f21552_taux_plein_170
+  - dss_2023_carriere_au_smic
+  - gip_2013_regime_general_2015
+  - gip_2013_regime_general_2016
+  - gip_2013_regime_general_2017
+  - gip_2013_regime_general_2018
+  - gip_2013_regime_general_2019
+  - gip_2013_regime_general_2020
 approximations:
 - version: [dix_dernieres_annees_avant_soixante_ans, dix_dernieres_annees_1948]
   ecart: >-

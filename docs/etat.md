@@ -27,7 +27,7 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 | manquantes | 1 |
 | à vérifier | 2 |
 
-- Confrontées à au moins un exemple officiel : **86 sur 421** (289 exemples : 279 reproduits, 10 en écart connu, section 2).
+- Confrontées à au moins un exemple officiel : **86 sur 421** (308 exemples : 298 reproduits, 10 en écart connu, section 2).
 - Citées dans le code par leur identifiant : **256 sur 421**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
 - Désignées par les interrupteurs des fichiers de régime : **76 sur 421**, par 1 235 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
 - Mûres, sans rien qui manque à leur contrat : **325 sur 421**. Une fiche tirée d'un registre ne sait pas encore son domaine, ses régimes, son étape ni ses versions : ce qui lui manque est à faire (section 3).
@@ -36,11 +36,11 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 
 **Ce que l'extérieur prouve** (`scripts/etiquettes.py`, action 194). Un test vert dit que le calcul rend ce que nous attendions, non que nous attendions juste. Ne compte ici que ce que quelqu'un d'autre a publié pour le même cas : une caisse, une administration, une statistique.
 
-**58 pensions entières** comparées à celles que quelqu'un d'autre publie, 55 retrouvées ; 40 en euros, dans des régimes qui servent 49 % des pensions que la DREES recense, et 18 en part du salaire de base : celles-là éprouvent le taux et la durée, non le salaire de référence.
+**76 pensions entières** comparées à celles que quelqu'un d'autre publie, 73 retrouvées ; 52 en euros, dans des régimes qui servent 49 % des pensions que la DREES recense, et 24 en part du salaire de base : celles-là éprouvent le taux et la durée, non le salaire de référence.
 
 | Régime | Pensions servies | Comparées en euros | En part du salaire | Retrouvées |
 |---|---|---|---|---|
-| Régime général de la Sécurité sociale (Cnav) | 14 744 736 | 2 | 15 | 16 |
+| Régime général de la Sécurité sociale (Cnav) | 14 744 736 | 14 | 21 | 34 |
 | Retraite complémentaire Agirc-Arrco | 12 795 748 | **aucune** |  |  |
 | Retraite complémentaire des agents non titulaires de l'État et des collectivités publiques (Ircantec) | 2 108 941 | **aucune** |  |  |
 | Pensions civiles et militaires de retraite (Service des retraites de l'État) | 2 018 190 | 1 | 3 | 4 |
@@ -65,24 +65,24 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 | Régime spécial de retraite de la Banque de France | 14 769 | **aucune** |  |  |
 | hors de l'enquête de la DREES |  | 9 |  | 9 |
 
-**140 tests** sur 8 865 comparent au moins un morceau d'une pension à un tel chiffre ; 151 l'opposent à un autre modèle, qui peut se tromper avec nous, et 24 à une photo de ses propres résultats. Les autres tiennent notre lecture des textes, les données, la page Coût ou le programme : ils empêchent de casser une pension, ils ne la prouvent pas.
+**140 tests** sur 8 868 comparent au moins un morceau d'une pension à un tel chiffre ; 151 l'opposent à un autre modèle, qui peut se tromper avec nous, et 24 à une photo de ses propres résultats. Les autres tiennent notre lecture des textes, les données, la page Coût ou le programme : ils empêchent de casser une pension, ils ne la prouvent pas.
 
 **La carte de justesse** (`src/retraite_notionnelle/noyau/justesse.py`, action 194). L'état de la carte des règles, ci-dessus, est un mot que la fiche déclare ; celui-ci se calcule depuis les preuves, et personne ne l'écrit. Une partie est une règle sur une période : une version de fiche, ou la fiche entière tant qu'elle n'est pas découpée. Elle est prouvée quand son texte est lu avec sa trace et qu'une grille indépendante — des valeurs attendues posées depuis le seul texte, sans lire le code, sur chaque seuil de la règle — est verte ; un exemple officiel, un autre moteur ou le simulateur d'une caisse en sont des témoins, qui ne prouvent pas seuls.
 
-**22 parties prouvées sur 1856**, dont 10 avec témoin et 12 au texte seul. 19 fausses (section 2), 1255 approchées, 440 non vérifiées, 120 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
+**22 parties prouvées sur 1856**, dont 12 avec témoin et 10 au texte seul. 19 fausses (section 2), 1255 approchées, 440 non vérifiées, 120 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
 
 | Famille de régimes | Parties | Prouvées | Fausses | Approchées | Non vérifiées | Hors champ | Texte tracé | Témoignées par un exemple officiel |
 |---|---|---|---|---|---|---|---|---|
-| salariés du privé, régimes de base | 489 | 22 | 6 | 277 | 105 | 79 | 361 | 54 |
+| salariés du privé, régimes de base | 489 | 22 | 6 | 277 | 105 | 79 | 361 | 57 |
 | salariés du privé, complémentaires | 236 | 13 | 1 | 161 | 56 | 5 | 159 | 25 |
 | fonction publique | 367 | 13 | 8 | 233 | 95 | 18 | 272 | 40 |
-| artisans, commerçants et autres non-salariés | 275 | 20 | 4 | 172 | 59 | 20 | 196 | 46 |
-| régimes agricoles | 300 | 22 | 6 | 190 | 69 | 13 | 214 | 49 |
+| artisans, commerçants et autres non-salariés | 275 | 20 | 4 | 172 | 59 | 20 | 196 | 49 |
+| régimes agricoles | 300 | 22 | 6 | 190 | 69 | 13 | 214 | 52 |
 | libéraux et avocats | 412 | 13 | 0 | 294 | 82 | 23 | 288 | 37 |
-| régimes spéciaux | 694 | 22 | 1 | 473 | 182 | 16 | 554 | 51 |
+| régimes spéciaux | 694 | 22 | 1 | 473 | 182 | 16 | 554 | 54 |
 | retraite additionnelle, en capitalisation | 40 | 5 | 3 | 11 | 10 | 11 | 33 | 13 |
 | sans famille | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| toute la carte | 1856 | 22 | 19 | 1255 | 440 | 120 | 1407 | 123 |
+| toute la carte | 1856 | 22 | 19 | 1255 | 440 | 120 | 1407 | 126 |
 
 Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1856 parties, 257 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 57 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 46 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
 
@@ -248,7 +248,7 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 
 **Ce qui est hors de la page Coût.** La réversion, par exemple, pèse 10,4 % de la masse des prestations en 2024 (COR) : le modèle en calcule une pour une personne (scénario 1), mais la page Coût n'en connaît que cette part publiée, qu'elle ne calcule pas.
 
-**La feuille de route** compte 200 actions : 141 fait, 33 en cours, 22 à faire, 2 archivée, 2 abandonnée. Les closes sont dans son archive, `docs/archives/feuille_de_route.md` ; ce qui reste à faire est ailleurs, dispersé.
+**La feuille de route** compte 201 actions : 141 fait, 34 en cours, 22 à faire, 2 archivée, 2 abandonnée. Les closes sont dans son archive, `docs/archives/feuille_de_route.md` ; ce qui reste à faire est ailleurs, dispersé.
 
 ## 2. Ce qui ne va pas encore
 
@@ -664,7 +664,7 @@ Et 48 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 
 ## 3. Ce qui reste à faire, et par quoi commencer
 
-- **Les 33 actions en cours** de la feuille de route :
+- **Les 34 actions en cours** de la feuille de route :
   - 47. La garantie vieillesse est une avance : la reprise sur succession, sa règle et son chiffrage
   - 89. Dépouiller les 260 sources officielles remises le 22 septembre 2026
   - 129. Le taux de l'État ramené à sa part « retraite seule » : un réglage, puis le défaut
@@ -698,6 +698,7 @@ Et 48 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
   - 197. Le coût réglé sur chaque année, et non sur une seule
   - 198. Les règles du scénario 1 écrites en Catala, une à une
   - 199. Le compte notionnel vérifié de bout en bout : les règles fausses corrigées, les choix soumis au propriétaire
+  - 200. L'outil neutre et la proposition du parti : deux maisons, en deux temps
 - **Les sources à exploiter** : 6 à explorer sur 332 (127 explorées, 198 épuisées). 1 d'entre elles visent un régime partiel, et pourraient le compléter :
   - Régime général de la Sécurité sociale (Cnav) : 1 source(s) (legifrance_css_vieillesse)
   - et 4 sources sans régime désigné.

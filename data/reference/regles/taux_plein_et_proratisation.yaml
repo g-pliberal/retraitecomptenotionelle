@@ -155,6 +155,17 @@ exemples:
 - sp_f21552_taux_plein_170
 - sp_f21552_67_ans_158
 - sp_f21552_65_ans_158
+- sp_f21552_deux_caisses_170
+- sp_f21552_deux_caisses_67_ans_158
+- mph_1966_taux_plein_172
+- mph_1966_67_ans_150
+- mph_1963_decote_deux_trimestres
+- gip_2013_regime_general_2015
+- gip_2013_regime_general_2016
+- gip_2013_regime_general_2017
+- gip_2013_regime_general_2018
+- gip_2013_regime_general_2019
+- gip_2013_regime_general_2020
 dates_qui_decident:
 - liquidation.date_effet
 versions:
@@ -352,12 +363,13 @@ versions:
       valeur: trimestres
       de: assure
       date: liquidation.date_effet
-  exemples: aucun trouvé
-  exemples_cherches: >-
-    le 21 novembre 2026, dans les exemples officiels du dépôt
-    (tests/temoins/exemples_officiels.yaml) : aucun ne prend effet de 2004 à 2025 avec
-    une pension proratisée ; la circulaire Cnav n° 2004/29, citée par la fiche, n'a pas
-    été relue pour en chercher un
+  exemples:
+  - gip_2013_regime_general_2015
+  - gip_2013_regime_general_2016
+  - gip_2013_regime_general_2017
+  - gip_2013_regime_general_2018
+  - gip_2013_regime_general_2019
+  - gip_2013_regime_general_2020
 - id: decret_de_2025
   statut: lue
   nee_de: LEGIARTI000053335582
@@ -415,6 +427,11 @@ versions:
   - sp_f21552_taux_plein_170
   - sp_f21552_67_ans_158
   - sp_f21552_65_ans_158
+  - sp_f21552_deux_caisses_170
+  - sp_f21552_deux_caisses_67_ans_158
+  - mph_1966_taux_plein_172
+  - mph_1966_67_ans_150
+  - mph_1963_decote_deux_trimestres
 code:
   interrupteurs:
     duree_proratisation_par_generation: true

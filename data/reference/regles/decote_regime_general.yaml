@@ -216,6 +216,10 @@ versions:
       valeur: coefficient
   exemples:
   - cnav_2026_07_decote_1961
+  - cnav_2025_decote_neuf_trimestres
+  - gip_2013_regime_general_2015
+  - gip_2013_regime_general_2016
+  - gip_2013_regime_general_2017
 - id: decret_de_2025
   statut: lue
   nee_de: LEGIARTI000053335645
@@ -256,11 +260,8 @@ versions:
       % pour aucune pension de la version
     parametres:
       coefficient: 0.0125
-  exemples: aucun trouvé
-  exemples_cherches: >-
-    le 21 novembre 2026, dans les exemples officiels du dépôt
-    (tests/temoins/exemples_officiels.yaml) : aucun ne prend effet de janvier à
-    juillet 2026 ; l'exemple 1 de la circulaire 2026-07 prend effet en 2024
+  exemples:
+  - mph_1963_decote_deux_trimestres
 - id: decret_de_2026
   statut: lue
   nee_de: LEGIARTI000054589995

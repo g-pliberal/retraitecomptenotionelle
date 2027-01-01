@@ -245,6 +245,16 @@
 # exemple qui passait ne devient donc pas « écart connu » en silence. Le
 # tableau de bord, docs/etat.md, compte et liste ces écarts.
 #
+# UN MONTANT QUE SA SOURCE NE DONNE QU'À PEU PRÈS porte un champ de plus : une
+# estimation écrite avant le départ, qui suppose la suite, ou un cas type
+# donné à l'euro. `a_pres` dit la précision de la source, en pour cent, trois
+# au plus, et pourquoi ; elle ne vaut que pour les montants entiers
+# (`pension_regime_general_mensuelle`, `pensions_annuelles_des_regimes`) :
+#
+#   a_pres: {pourcent: 0.1, parce_que: "la source arrondit à l'euro"}
+#
+# La précision se lit dans la source, jamais dans l'écart du modèle.
+#
 # Ce que la confrontation a trouvé, et quand, est raconté dans
 # docs/limites.md, § « Ce que disent les exemples publiés par les caisses ».
 
@@ -306,11 +316,16 @@ exemples:
     attendu: {taux_liquidation: 0.5, pension_base_sur_sam: 0.4647058823529412}
 
   - id: sp_f21552_65_ans_158
-    source: {editeur: "service-public.gouv.fr", reference: "fiche F21552, Montant de la pension de retraite du salarié du secteur privé", verifie_le: "2026-09-01"}
+    source: {editeur: "service-public.gouv.fr", reference: "fiche F19666, Retraite du salarié : qu'est-ce que la décote ?, sur la carrière de la fiche F21552, qui écrit 42,5 %", verifie_le: "2027-01-01"}
     enonce: >-
       Né en 1964, départ à 65 ans avec 158 trimestres : 12 trimestres
-      manquent jusqu'à 170, 8 jusqu'à 67 ans ; taux réduit à 45 %, pension =
-      revenu annuel moyen × 45 % × 158/170.
+      manquent jusqu'à 170, 8 jusqu'à 67 ans. « Le nombre de trimestres
+      manquants retenu par l'Assurance retraite est le plus petit des 2
+      nombres » (fiche F19666, et R. 351-27) : 8, donc 45 %, et une pension
+      de revenu annuel moyen × 45 % × 158/170. La fiche F21552 donne cette
+      carrière en exemple à 42,5 %, comme si les 12 comptaient : elle
+      contredit le décret et l'autre fiche du même site, et le témoin ne la
+      suit pas.
     carriere: {naissance: "1964-01-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2029-01", trimestres_valides: 158, niveau_salaire: 1.5}
     attendu: {taux_liquidation: 0.45, pension_base_sur_sam: 0.41823529411764704}
 
@@ -335,6 +350,43 @@ exemples:
       profil_carriere: plat
       interruptions: {2000: chomage_indemnise, 2001: chomage_indemnise, 2002: chomage_indemnise, 2003: chomage_indemnise, 2004: chomage_indemnise, 2005: chomage_indemnise, 2006: chomage_indemnise, 2007: chomage_indemnise, 2026: chomage_indemnise}
     attendu: {trimestres_valides: 170, trimestres_requis: 170, taux_liquidation: 0.5, pension_regime_general_mensuelle: 873.53}
+
+  - id: sp_f21552_minimum_contributif_2027
+    source: {editeur: "service-public.gouv.fr", reference: "fiche F21552, Montant de la pension de retraite du salarié du secteur privé", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1964, départ avant 67 ans avec les 170 trimestres exigés, dont 135
+      cotisés : la pension « ne peut pas être inférieur[e] à 787,14 € +
+      [(940,81 € - 787,14 €) x 135 / 170] = 909,17 € brut par mois ». La
+      carrière de l'exemple de 2026 (sp_a15703), un an de chômage de plus.
+    carriere:
+      naissance: "1964-01"
+      sexe: H
+      affiliation: salarie_prive_non_cadre
+      liquidation: "2027-02"
+      debut: "1984-08"
+      niveau_salaire: 0.45
+      profil_carriere: plat
+      interruptions: {2000: chomage_indemnise, 2001: chomage_indemnise, 2002: chomage_indemnise, 2003: chomage_indemnise, 2004: chomage_indemnise, 2005: chomage_indemnise, 2006: chomage_indemnise, 2007: chomage_indemnise, 2026: chomage_indemnise}
+    attendu: {trimestres_valides: 170, trimestres_requis: 170, taux_liquidation: 0.5, pension_regime_general_mensuelle: 909.17}
+
+  - id: sp_f21552_deux_caisses_170
+    source: {editeur: "service-public.gouv.fr", reference: "fiche F21552, Montant de la pension de retraite du salarié du secteur privé", verifie_le: "2027-01-01"}
+    enonce: >-
+      Départ avant 67 ans avec 170 trimestres, dont 120 au régime général et 50
+      dans une autre caisse : 38 400 € x 50 % x (120 / 170) = 13 552,94 € par an.
+      La carrière est posée : trente ans salarié, puis fonctionnaire.
+    carriere: {naissance: "1964-05-15", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2027-03", releve_par_statut: [[1984, 2013, salarie_prive_non_cadre, 20000, 4], [2014, 2025, fonctionnaire_etat, 24000, 4], [2026, 2026, fonctionnaire_etat, 24000, 2]]}
+    attendu: {trimestres_valides: 170, trimestres_requis: 170, pension_base_sur_sam: 0.35294117647058826}
+
+  - id: sp_f21552_deux_caisses_67_ans_158
+    source: {editeur: "service-public.gouv.fr", reference: "fiche F21552, Montant de la pension de retraite du salarié du secteur privé", verifie_le: "2027-01-01"}
+    enonce: >-
+      Départ à 67 ans avec 158 trimestres, dont 120 au régime général et 38
+      dans une autre caisse : le taux reste de 50 %, 38 400 € x 50 % x
+      (120 / 170) = 13 552,94 € par an. La carrière est posée, comme la
+      précédente.
+    carriere: {naissance: "1964-01-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2031-01", releve_par_statut: [[1984, 2013, salarie_prive_non_cadre, 20000, 4], [2014, 2022, fonctionnaire_etat, 24000, 4], [2023, 2023, fonctionnaire_etat, 24000, 2]]}
+    attendu: {trimestres_valides: 158, trimestres_requis: 170, pension_base_sur_sam: 0.35294117647058826}
 
   # Le minimum contributif daté (fiche minimum_contributif) : de juillet 2005 à
   # mars 2009, la majoration au prorata de la durée cotisée, sans seuil, aux
@@ -4306,3 +4358,188 @@ exemples:
       CFP, 70 % de la moyenne des 180 meilleurs mois des 240 derniers, 248 600 F ; 143 trimestres, la durée suffisante de 2020, à 60 ans et demi.
     carriere: {naissance: "1959-06", sexe: H, affiliation: salarie_polynesie, liquidation: "2020-01", releve_par_statut: [[1984, 1984, salarie_polynesie, 16089.6, 3], [1985, 1985, salarie_polynesie, 18561.67], [1986, 1986, salarie_polynesie, 18855.0], [1987, 1987, salarie_polynesie, 18855.0], [1988, 1988, salarie_polynesie, 18996.59], [1989, 1989, salarie_polynesie, 19702.62], [1990, 1990, salarie_polynesie, 20136.94], [1991, 1991, salarie_polynesie, 20170.63], [1992, 1992, salarie_polynesie, 20587.65], [1993, 1993, salarie_polynesie, 21044.69], [1994, 1994, salarie_polynesie, 21044.69], [1995, 1995, salarie_polynesie, 21481.83], [1996, 1996, salarie_polynesie, 21922.08], [1997, 1997, salarie_polynesie, 22123.2], [1998, 1998, salarie_polynesie, 22223.76], [1999, 1999, salarie_polynesie, 22626.0], [2000, 2000, salarie_polynesie, 22827.12], [2001, 2001, salarie_polynesie, 23028.24], [2002, 2002, salarie_polynesie, 23028.24], [2003, 2003, salarie_polynesie, 23430.48], [2004, 2004, salarie_polynesie, 23832.72], [2005, 2005, salarie_polynesie, 23832.72], [2006, 2006, salarie_polynesie, 24134.4], [2007, 2007, salarie_polynesie, 24134.4], [2008, 2008, salarie_polynesie, 24436.08], [2009, 2009, salarie_polynesie, 24737.76], [2010, 2010, salarie_polynesie, 24737.76], [2011, 2011, salarie_polynesie, 24737.76], [2012, 2012, salarie_polynesie, 24737.76], [2013, 2013, salarie_polynesie, 24737.76], [2014, 2014, salarie_polynesie, 25542.24], [2015, 2015, salarie_polynesie, 25642.8], [2016, 2016, salarie_polynesie, 25743.36], [2017, 2017, salarie_polynesie, 25843.92], [2018, 2018, salarie_polynesie, 25944.48], [2019, 2019, salarie_polynesie, 26045.04]]}
     attendu: {pensions_annuelles_des_regimes: {cps_polynesie: 17499.45}}
+
+  # ---- Le régime général, en euros, avec la carrière (action 194) ----------
+  # Ce que le régime général verse, en euros, à une carrière que la source
+  # publie aussi : la pension entière, et non un taux ou une durée. Cherchées
+  # le 1er janvier 2027, dans les publications de l'État et des caisses.
+  #
+  # Le GIP Info Retraite, aujourd'hui l'Union Retraite, a remis au Conseil
+  # d'orientation des retraites une estimation indicative globale entière, d'un
+  # assuré fictif : son relevé de carrière, et six dates de départ. Elle est de
+  # juin 2013, et suppose la suite : le dernier revenu reconduit, et des
+  # revalorisations. Celle de 2014 a été nulle : une hausse de 1,7 % supposée
+  # cette année-là rend à elle seule l'écart, moins de 0,1 % près. La décote, la
+  # surcote, la durée et les années retenues sont les mêmes aux six dates.
+  - id: gip_2013_regime_general_2015
+    source: {editeur: "Union Retraite", reference: "GIP Info Retraite, Présentation des estimations indicatives globales, annexe 6 (estimation de juin 2013), document n° 2 de la séance du Conseil d'orientation des retraites du 25 septembre 2013", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en août 1953, salarié et fonctionnaire de l'État à la fois : 156
+      trimestres, dont 49 au régime général, au 1er janvier 2015. S'il part ce
+      jour-là, le régime général lui verserait 1 799 € brut par an. Relevé en
+      francs jusqu'en 1986 ; les traitements, que l'estimation ne publie pas,
+      sont posés, et ne comptent ici que pour la durée.
+    carriere: {naissance: "1953-08", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2015-01", releve_par_statut: [[1971, 1971, salarie_prive_non_cadre, 193.61, 2], [1972, 1972, salarie_prive_non_cadre, 473.81, 3], [1973, 1973, salarie_prive_non_cadre, 585.71, 4], [1974, 1974, salarie_prive_non_cadre, 89.79, 0], [1978, 1978, salarie_prive_non_cadre, 1800.42, 4], [1980, 1980, salarie_prive_non_cadre, 3294.42, 4], [1981, 1981, salarie_prive_non_cadre, 4221.47, 4], [1983, 1983, salarie_prive_non_cadre, 273.8, 0], [1986, 1986, salarie_prive_non_cadre, 906.46, 1], [2008, 2008, salarie_prive_non_cadre, 5712, 3], [2009, 2009, salarie_prive_non_cadre, 17669, 4], [2010, 2010, salarie_prive_non_cadre, 17829, 4], [2011, 2011, salarie_prive_non_cadre, 27130, 4], [2012, 2014, salarie_prive_non_cadre, 27204, 4], [1976, 1977, fonctionnaire_etat, 30000, 2], [1982, 1982, fonctionnaire_etat, 30000, 3], [1983, 2014, fonctionnaire_etat, 30000, 4]]}
+    attendu: {trimestres_valides: 156, pensions_annuelles_des_regimes: {regime_general: 1799}}
+    a_pres: {pourcent: 2, parce_que: "une estimation de juin 2013, qui suppose les revenus et les revalorisations des années suivantes"}
+
+  - id: gip_2013_regime_general_2016
+    source: {editeur: "Union Retraite", reference: "GIP Info Retraite, Présentation des estimations indicatives globales, annexe 6 (estimation de juin 2013), document n° 2 de la séance du Conseil d'orientation des retraites du 25 septembre 2013", verifie_le: "2027-01-01"}
+    enonce: >-
+      La même estimation, pour un départ au 1er janvier 2016, avec quatre
+      trimestres de plus et une décote réduite d'autant : 2 197 € brut par an.
+    carriere: {naissance: "1953-08", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2016-01", releve_par_statut: [[1971, 1971, salarie_prive_non_cadre, 193.61, 2], [1972, 1972, salarie_prive_non_cadre, 473.81, 3], [1973, 1973, salarie_prive_non_cadre, 585.71, 4], [1974, 1974, salarie_prive_non_cadre, 89.79, 0], [1978, 1978, salarie_prive_non_cadre, 1800.42, 4], [1980, 1980, salarie_prive_non_cadre, 3294.42, 4], [1981, 1981, salarie_prive_non_cadre, 4221.47, 4], [1983, 1983, salarie_prive_non_cadre, 273.8, 0], [1986, 1986, salarie_prive_non_cadre, 906.46, 1], [2008, 2008, salarie_prive_non_cadre, 5712, 3], [2009, 2009, salarie_prive_non_cadre, 17669, 4], [2010, 2010, salarie_prive_non_cadre, 17829, 4], [2011, 2011, salarie_prive_non_cadre, 27130, 4], [2012, 2015, salarie_prive_non_cadre, 27204, 4], [1976, 1977, fonctionnaire_etat, 30000, 2], [1982, 1982, fonctionnaire_etat, 30000, 3], [1983, 2015, fonctionnaire_etat, 30000, 4]]}
+    attendu: {trimestres_valides: 160, pensions_annuelles_des_regimes: {regime_general: 2197}}
+    a_pres: {pourcent: 2, parce_que: "une estimation de juin 2013, qui suppose les revenus et les revalorisations des années suivantes"}
+
+  - id: gip_2013_regime_general_2017
+    source: {editeur: "Union Retraite", reference: "GIP Info Retraite, Présentation des estimations indicatives globales, annexe 6 (estimation de juin 2013), document n° 2 de la séance du Conseil d'orientation des retraites du 25 septembre 2013", verifie_le: "2027-01-01"}
+    enonce: >-
+      La même estimation, pour un départ au 1er janvier 2017, à un trimestre de
+      la durée requise : 2 629 € brut par an.
+    carriere: {naissance: "1953-08", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2017-01", releve_par_statut: [[1971, 1971, salarie_prive_non_cadre, 193.61, 2], [1972, 1972, salarie_prive_non_cadre, 473.81, 3], [1973, 1973, salarie_prive_non_cadre, 585.71, 4], [1974, 1974, salarie_prive_non_cadre, 89.79, 0], [1978, 1978, salarie_prive_non_cadre, 1800.42, 4], [1980, 1980, salarie_prive_non_cadre, 3294.42, 4], [1981, 1981, salarie_prive_non_cadre, 4221.47, 4], [1983, 1983, salarie_prive_non_cadre, 273.8, 0], [1986, 1986, salarie_prive_non_cadre, 906.46, 1], [2008, 2008, salarie_prive_non_cadre, 5712, 3], [2009, 2009, salarie_prive_non_cadre, 17669, 4], [2010, 2010, salarie_prive_non_cadre, 17829, 4], [2011, 2011, salarie_prive_non_cadre, 27130, 4], [2012, 2016, salarie_prive_non_cadre, 27204, 4], [1976, 1977, fonctionnaire_etat, 30000, 2], [1982, 1982, fonctionnaire_etat, 30000, 3], [1983, 2016, fonctionnaire_etat, 30000, 4]]}
+    attendu: {trimestres_valides: 164, pensions_annuelles_des_regimes: {regime_general: 2629}}
+    a_pres: {pourcent: 2, parce_que: "une estimation de juin 2013, qui suppose les revenus et les revalorisations des années suivantes"}
+
+  - id: gip_2013_regime_general_2018
+    source: {editeur: "Union Retraite", reference: "GIP Info Retraite, Présentation des estimations indicatives globales, annexe 6 (estimation de juin 2013), document n° 2 de la séance du Conseil d'orientation des retraites du 25 septembre 2013", verifie_le: "2027-01-01"}
+    enonce: >-
+      La même estimation, pour un départ au 1er janvier 2018, la durée requise
+      dépassée de trois trimestres : 3 095 € brut par an, surcote comprise.
+    carriere: {naissance: "1953-08", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2018-01", releve_par_statut: [[1971, 1971, salarie_prive_non_cadre, 193.61, 2], [1972, 1972, salarie_prive_non_cadre, 473.81, 3], [1973, 1973, salarie_prive_non_cadre, 585.71, 4], [1974, 1974, salarie_prive_non_cadre, 89.79, 0], [1978, 1978, salarie_prive_non_cadre, 1800.42, 4], [1980, 1980, salarie_prive_non_cadre, 3294.42, 4], [1981, 1981, salarie_prive_non_cadre, 4221.47, 4], [1983, 1983, salarie_prive_non_cadre, 273.8, 0], [1986, 1986, salarie_prive_non_cadre, 906.46, 1], [2008, 2008, salarie_prive_non_cadre, 5712, 3], [2009, 2009, salarie_prive_non_cadre, 17669, 4], [2010, 2010, salarie_prive_non_cadre, 17829, 4], [2011, 2011, salarie_prive_non_cadre, 27130, 4], [2012, 2017, salarie_prive_non_cadre, 27204, 4], [1976, 1977, fonctionnaire_etat, 30000, 2], [1982, 1982, fonctionnaire_etat, 30000, 3], [1983, 2017, fonctionnaire_etat, 30000, 4]]}
+    attendu: {trimestres_valides: 168, pensions_annuelles_des_regimes: {regime_general: 3095}}
+    a_pres: {pourcent: 2, parce_que: "une estimation de juin 2013, qui suppose les revenus et les revalorisations des années suivantes"}
+
+  - id: gip_2013_regime_general_2019
+    source: {editeur: "Union Retraite", reference: "GIP Info Retraite, Présentation des estimations indicatives globales, annexe 6 (estimation de juin 2013), document n° 2 de la séance du Conseil d'orientation des retraites du 25 septembre 2013", verifie_le: "2027-01-01"}
+    enonce: >-
+      La même estimation, pour un départ au 1er janvier 2019, avec sept
+      trimestres de surcote : 3 594 € brut par an.
+    carriere: {naissance: "1953-08", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2019-01", releve_par_statut: [[1971, 1971, salarie_prive_non_cadre, 193.61, 2], [1972, 1972, salarie_prive_non_cadre, 473.81, 3], [1973, 1973, salarie_prive_non_cadre, 585.71, 4], [1974, 1974, salarie_prive_non_cadre, 89.79, 0], [1978, 1978, salarie_prive_non_cadre, 1800.42, 4], [1980, 1980, salarie_prive_non_cadre, 3294.42, 4], [1981, 1981, salarie_prive_non_cadre, 4221.47, 4], [1983, 1983, salarie_prive_non_cadre, 273.8, 0], [1986, 1986, salarie_prive_non_cadre, 906.46, 1], [2008, 2008, salarie_prive_non_cadre, 5712, 3], [2009, 2009, salarie_prive_non_cadre, 17669, 4], [2010, 2010, salarie_prive_non_cadre, 17829, 4], [2011, 2011, salarie_prive_non_cadre, 27130, 4], [2012, 2018, salarie_prive_non_cadre, 27204, 4], [1976, 1977, fonctionnaire_etat, 30000, 2], [1982, 1982, fonctionnaire_etat, 30000, 3], [1983, 2018, fonctionnaire_etat, 30000, 4]]}
+    attendu: {trimestres_valides: 172, pensions_annuelles_des_regimes: {regime_general: 3594}}
+    a_pres: {pourcent: 2, parce_que: "une estimation de juin 2013, qui suppose les revenus et les revalorisations des années suivantes"}
+
+  - id: gip_2013_regime_general_2020
+    source: {editeur: "Union Retraite", reference: "GIP Info Retraite, Présentation des estimations indicatives globales, annexe 6 (estimation de juin 2013), document n° 2 de la séance du Conseil d'orientation des retraites du 25 septembre 2013", verifie_le: "2027-01-01"}
+    enonce: >-
+      La même estimation, pour un départ au 1er janvier 2020, avec onze
+      trimestres de surcote : 4 128 € brut par an.
+    carriere: {naissance: "1953-08", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2020-01", releve_par_statut: [[1971, 1971, salarie_prive_non_cadre, 193.61, 2], [1972, 1972, salarie_prive_non_cadre, 473.81, 3], [1973, 1973, salarie_prive_non_cadre, 585.71, 4], [1974, 1974, salarie_prive_non_cadre, 89.79, 0], [1978, 1978, salarie_prive_non_cadre, 1800.42, 4], [1980, 1980, salarie_prive_non_cadre, 3294.42, 4], [1981, 1981, salarie_prive_non_cadre, 4221.47, 4], [1983, 1983, salarie_prive_non_cadre, 273.8, 0], [1986, 1986, salarie_prive_non_cadre, 906.46, 1], [2008, 2008, salarie_prive_non_cadre, 5712, 3], [2009, 2009, salarie_prive_non_cadre, 17669, 4], [2010, 2010, salarie_prive_non_cadre, 17829, 4], [2011, 2011, salarie_prive_non_cadre, 27130, 4], [2012, 2019, salarie_prive_non_cadre, 27204, 4], [1976, 1977, fonctionnaire_etat, 30000, 2], [1982, 1982, fonctionnaire_etat, 30000, 3], [1983, 2019, fonctionnaire_etat, 30000, 4]]}
+    attendu: {trimestres_valides: 176, pensions_annuelles_des_regimes: {regime_general: 4128}}
+    a_pres: {pourcent: 2, parce_que: "une estimation de juin 2013, qui suppose les revenus et les revalorisations des années suivantes"}
+
+  # La Direction de la sécurité sociale a joint au projet de réforme de 2023
+  # des carrières types, et leur pension en euros par mois. Elle ne publie pas
+  # le salaire de chaque année : c'est ici le Smic d'un temps complet, payé 39
+  # heures jusqu'au passage aux 35 heures, puis la garantie mensuelle de
+  # rémunération (la cinquième) jusqu'à sa fin, le 30 juin 2005.
+  - id: dss_2023_carriere_au_smic
+    source: {editeur: "Direction de la sécurité sociale", reference: "Rapport sur les objectifs et les effets du projet de réforme des retraites, janvier 2023, page 46", verifie_le: "2027-01-01"}
+    enonce: >-
+      « En 2023, le même salarié ne verra pas sa pension de base relevée du
+      MICO, celle-ci atteignant 781 € bruts (le MICO majoré étant de 748 €) » :
+      un salarié à temps complet, payé au Smic toute une carrière complète. Né
+      en juin 1961 et parti le 1er juillet 2023, avant la réforme : ces dates
+      sont posées.
+    carriere: {naissance: "1961-06", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2023-07", releve_entier: [[1981, 2583], [1982, 6080], [1983, 6816], [1984, 7460], [1985, 7930], [1986, 8201], [1987, 8532], [1988, 8766], [1989, 9131], [1990, 9522], [1991, 9986], [1992, 10381], [1993, 10649], [1994, 10881], [1995, 11213], [1996, 11615], [1997, 11955], [1998, 12313], [1999, 12512], [2000, 12790], [2001, 13254], [2002, 13689], [2003, 13962], [2004, 14221], [2005, 14492], [2006, 14833], [2007, 15206], [2008, 15664], [2009, 15952], [2010, 16125], [2011, 16409], [2012, 16944], [2013, 17163], [2014, 17345], [2015, 17490], [2016, 17599], [2017, 17763], [2018, 17982], [2019, 18255], [2020, 18473], [2021, 18760], [2022, 19744], [2023, 20815]]}
+    attendu: {trimestres_requis: 168, taux_liquidation: 0.5, pension_regime_general_mensuelle: 781}
+    a_pres: {pourcent: 0.5, parce_que: "la source ne dit ni le salaire de chaque année, ni la garantie qu'il a suivie au passage aux 35 heures"}
+
+  - id: dss_2023_80_pour_cent_du_smic
+    source: {editeur: "Direction de la sécurité sociale", reference: "Rapport sur les objectifs et les effets du projet de réforme des retraites, janvier 2023, page 46", verifie_le: "2027-01-01"}
+    enonce: >-
+      « Pour un salarié ayant effectué une carrière complète rémunérée à 80 % du
+      SMIC liquidant en 2023 », la pension est relevée au minimum contributif
+      majoré, 748 € par mois. Mêmes dates que la carrière précédente.
+    carriere: {naissance: "1961-06", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2023-07", releve_entier: [[1981, 2067], [1982, 4864], [1983, 5453], [1984, 5968], [1985, 6344], [1986, 6561], [1987, 6826], [1988, 7013], [1989, 7305], [1990, 7618], [1991, 7989], [1992, 8305], [1993, 8519], [1994, 8705], [1995, 8971], [1996, 9292], [1997, 9564], [1998, 9850], [1999, 10010], [2000, 10232], [2001, 10603], [2002, 10951], [2003, 11170], [2004, 11377], [2005, 11593], [2006, 11866], [2007, 12165], [2008, 12531], [2009, 12762], [2010, 12900], [2011, 13127], [2012, 13555], [2013, 13730], [2014, 13876], [2015, 13992], [2016, 14080], [2017, 14211], [2018, 14385], [2019, 14604], [2020, 14778], [2021, 15008], [2022, 15795], [2023, 16652]]}
+    attendu: {trimestres_requis: 168, taux_liquidation: 0.5, pension_regime_general_mensuelle: 748}
+    a_pres: {pourcent: 0.1, parce_que: "un cas type, dont la source arrondit chaque montant à l'euro"}
+
+  - id: dss_2023_cas_type_8_salariee_au_smic
+    source: {editeur: "Direction de la sécurité sociale", reference: "Rapport sur les objectifs et les effets du projet de réforme des retraites, janvier 2023, cas type 8, page 75", verifie_le: "2027-01-01"}
+    enonce: >-
+      Née en septembre 1961, au Smic toute sa carrière de salariée, sans
+      interruption. Après la réforme, elle décale son départ de trois mois, et
+      « la pension de base […] sera augmentée de 66 € » : 781 + 66 = 847 € par
+      mois, le nouveau minimum contributif majoré.
+    carriere: {naissance: "1961-09-01", sexe: F, affiliation: salarie_prive_non_cadre, liquidation: "2023-12", releve_entier: [[1981, 1722], [1982, 6080], [1983, 6816], [1984, 7460], [1985, 7930], [1986, 8201], [1987, 8532], [1988, 8766], [1989, 9131], [1990, 9522], [1991, 9986], [1992, 10381], [1993, 10649], [1994, 10881], [1995, 11213], [1996, 11615], [1997, 11955], [1998, 12313], [1999, 12512], [2000, 12790], [2001, 13254], [2002, 13689], [2003, 13962], [2004, 14221], [2005, 14492], [2006, 14833], [2007, 15206], [2008, 15664], [2009, 15952], [2010, 16125], [2011, 16409], [2012, 16944], [2013, 17163], [2014, 17345], [2015, 17490], [2016, 17599], [2017, 17763], [2018, 17982], [2019, 18255], [2020, 18473], [2021, 18760], [2022, 19744], [2023, 20815]]}
+    attendu: {trimestres_requis: 169, taux_liquidation: 0.5, pension_regime_general_mensuelle: 847}
+    a_pres: {pourcent: 0.1, parce_que: "un cas type, dont la source arrondit chaque montant à l'euro"}
+
+  - id: dss_2023_cas_type_9_periodes_de_chomage
+    source: {editeur: "Direction de la sécurité sociale", reference: "Rapport sur les objectifs et les effets du projet de réforme des retraites, janvier 2023, cas type 9, page 76", verifie_le: "2027-01-01"}
+    enonce: >-
+      Née en septembre 1961, au Smic, au chômage à plusieurs reprises : la durée
+      requise, 169 trimestres, mais 120 cotisés. Après la réforme, 718 € de
+      pension de base et 90 € de minimum contributif majoré, 808 € par mois. La
+      source ne date pas le chômage ; il est posé en douze années, qui
+      laissent 121 trimestres cotisés et non 120, soit 0,82 € de plus.
+    carriere:
+      naissance: "1961-09-01"
+      sexe: F
+      affiliation: salarie_prive_non_cadre
+      liquidation: "2023-12"
+      debut: "1981-10"
+      niveau_salaire: 0.45
+      profil_carriere: plat
+      interruptions: {1984: chomage_indemnise, 1985: chomage_indemnise, 1990: chomage_indemnise, 1991: chomage_indemnise, 1995: chomage_indemnise, 1996: chomage_indemnise, 2001: chomage_indemnise, 2002: chomage_indemnise, 2009: chomage_indemnise, 2010: chomage_indemnise, 2014: chomage_indemnise, 2015: chomage_indemnise}
+    attendu: {trimestres_valides: 169, trimestres_requis: 169, taux_liquidation: 0.5, pension_regime_general_mensuelle: 808}
+    a_pres: {pourcent: 0.1, parce_que: "un cas type, dont la source arrondit chaque montant à l'euro"}
+
+  - id: dss_2023_cas_type_10_commercant
+    source: {editeur: "Direction de la sécurité sociale", reference: "Rapport sur les objectifs et les effets du projet de réforme des retraites, janvier 2023, cas type 10, page 77", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en septembre 1961, commerçant toute sa carrière, à un revenu égal au
+      Smic. Sa pension de base se calcule comme celle d'un salarié : 781 €, et
+      66 € de minimum contributif majoré après la réforme, 847 € par mois.
+    carriere: {naissance: "1961-09-01", sexe: H, affiliation: commercant, liquidation: "2023-12", releve_entier: [[1981, 1722], [1982, 6080], [1983, 6816], [1984, 7460], [1985, 7930], [1986, 8201], [1987, 8532], [1988, 8766], [1989, 9131], [1990, 9522], [1991, 9986], [1992, 10381], [1993, 10649], [1994, 10881], [1995, 11213], [1996, 11615], [1997, 11955], [1998, 12313], [1999, 12512], [2000, 12790], [2001, 13254], [2002, 13689], [2003, 13962], [2004, 14221], [2005, 14492], [2006, 14833], [2007, 15206], [2008, 15664], [2009, 15952], [2010, 16125], [2011, 16409], [2012, 16944], [2013, 17163], [2014, 17345], [2015, 17490], [2016, 17599], [2017, 17763], [2018, 17982], [2019, 18255], [2020, 18473], [2021, 18760], [2022, 19744], [2023, 20815]]}
+    attendu: {trimestres_requis: 169, taux_liquidation: 0.5, pension_regime_general_mensuelle: 847}
+    a_pres: {pourcent: 0.1, parce_que: "un cas type, dont la source arrondit chaque montant à l'euro"}
+
+  # Deux pages lues le même jour : celle du portail public Mon parcours
+  # handicap, et une actualité de l'Assurance retraite.
+  - id: mph_1966_taux_plein_172
+    source: {editeur: "Mon parcours handicap", reference: "page « Comment connaître le montant de votre retraite ? », retraite de base d'un salarié", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1966, parti à l'âge légal, 63 ans et 3 mois, avec les 172 trimestres
+      requis et un revenu annuel moyen de 39 300 € : 39 300 € × 50 % ×
+      172/172 = 19 650 € par an.
+    carriere: {naissance: "1966-05-15", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2029-09", trimestres_valides: 172}
+    attendu: {trimestres_requis: 172, age_ouverture: 63.25, taux_liquidation: 0.5, pension_base_sur_sam: 0.5}
+
+  - id: mph_1966_67_ans_150
+    source: {editeur: "Mon parcours handicap", reference: "page « Comment connaître le montant de votre retraite ? », retraite de base d'un salarié", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1966, parti à l'âge du taux plein automatique, 67 ans, avec 150
+      trimestres sur 172 : 39 300 € × 50 % × 150/172 = 17 136 € par an.
+    carriere: {naissance: "1966-05-15", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2033-06", trimestres_valides: 150}
+    attendu: {trimestres_requis: 172, taux_liquidation: 0.5, pension_base_sur_sam: 0.436046511627907}
+
+  - id: mph_1963_decote_deux_trimestres
+    source: {editeur: "Mon parcours handicap", reference: "page « Comment connaître le montant de votre retraite ? », retraite de base d'un salarié", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1963, parti à l'âge légal, 62 ans et 9 mois, avec 168 trimestres sur
+      170 : il en manque 2, le taux est de 48,75 %, et 39 300 € × 48,75 % ×
+      168/170 = 18 933,35 € par an.
+    carriere: {naissance: "1963-05-15", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2026-03", trimestres_valides: 168}
+    attendu: {trimestres_requis: 170, age_ouverture: 62.75, taux_liquidation: 0.4875, pension_base_sur_sam: 0.4817647058823529}
+
+  - id: mph_surcote_quatre_trimestres
+    source: {editeur: "Mon parcours handicap", reference: "page « Comment connaître le montant de votre retraite ? », retraite de base d'un salarié", verifie_le: "2027-01-01"}
+    enonce: >-
+      Âge légal atteint en mai 2025, durée requise acquise ; il travaille jusqu'au
+      30 juin 2026. « Les 4 trimestres civils travaillés et cotisés entre le
+      01/07/2025 et le 30/06/2026 vous donnent droit à une surcote de :
+      4 × 1,25 % = 5 % ». La génération est posée : né en novembre 1962.
+    carriere: {naissance: "1962-11-15", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2026-07", debut: "1982-01"}
+    attendu: {taux_liquidation: 0.525, pension_base_sur_sam: 0.525}
+
+  - id: cnav_2025_decote_neuf_trimestres
+    source: {editeur: "Cnav", reference: "lassuranceretraite.fr, actualité de 2025 « La décote, quels effets ? », exemple", verifie_le: "2027-01-01"}
+    enonce: >-
+      Salariée née le 8 novembre 1961, 169 trimestres requis. Elle part à 62 ans
+      et 4 mois, le 1er avril 2024, avec 160 trimestres : il en manque 9, et 18
+      jusqu'à 67 ans. Le plus petit des deux est retenu, et le taux est de
+      44,375 %.
+    carriere: {naissance: "1961-11-08", sexe: F, affiliation: salarie_prive_non_cadre, liquidation: "2024-04", trimestres_valides: 160}
+    attendu: {trimestres_requis: 169, taux_liquidation: 0.44375}

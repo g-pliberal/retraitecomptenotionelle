@@ -2696,8 +2696,17 @@ TOLERANCES = {
 }
 
 
-def _concorde(cle: str, mesure, valeur) -> bool:
-    """La mesure du modèle vaut-elle la valeur écrite au témoin ?"""
+#: Les montants qu'un exemple peut publier à peu près (``a_pres``).
+MONTANTS_ENTIERS = ("pension_regime_general_mensuelle", "pensions_annuelles_des_regimes")
+
+
+def _concorde(cle: str, mesure, valeur, a_pres: float | None = None) -> bool:
+    """La mesure du modèle vaut-elle la valeur écrite au témoin ? ``a_pres``,
+    en pour cent, est la précision d'un montant que sa source estime."""
+    if a_pres and cle in MONTANTS_ENTIERS:
+        mesures, valeurs = (mesure, valeur) if isinstance(valeur, dict) else ({0: mesure}, {0: valeur})
+        return all(mesures.get(regime, 0.0) == pytest.approx(montant, rel=a_pres / 100)
+                   for regime, montant in valeurs.items())
     if cle in ("liquidation_ouverte", "non_ouverte_un_trimestre_plus_tot"):
         return mesure is bool(valeur)
     if cle in ("date_age_legal", "date_effet_au_plus_tot", "cumul_integral_depuis"):
@@ -2804,11 +2813,12 @@ def _confronter(exemple: dict) -> list[tuple]:
     """
     carriere, resultat = _carriere_exemple(exemple)
     declares = (exemple.get("ecart_connu") or {}).get("modele") or {}
+    a_pres = (exemple.get("a_pres") or {}).get("pourcent")
     problemes = []
     for cle, valeur in exemple["attendu"].items():
         mesure = _mesurer(exemple, carriere, resultat, cle)
         if cle not in declares:
-            if not _concorde(cle, mesure, valeur):
+            if not _concorde(cle, mesure, valeur, a_pres):
                 problemes.append((cle, mesure, "au lieu de la valeur publiée", valeur))
         elif _concorde(cle, mesure, valeur):
             problemes.append((cle, mesure, "est la valeur publiée : l'écart connu est "
@@ -2894,6 +2904,28 @@ def test_un_ecart_connu_entre_et_ne_change_pas_en_silence():
 
 
 @pytest.mark.lecture
+def test_un_montant_publie_a_peu_pres_se_compare_a_la_precision_de_sa_source():
+    """Une estimation écrite deux ans avant le départ, un cas type donné à
+    l'euro : la source n'a pas la précision du modèle. ``a_pres`` dit à combien
+    de pour cent près elle se compare, et le reste de l'exemple, sa durée ou
+    son taux, se compare toujours à l'égalité."""
+    import copy
+
+    vrai = next(e for e in _charger_exemples() if e["id"] == "sp_a15703_minimum_contributif_2026")
+    estime = copy.deepcopy(vrai)
+    estime["attendu"]["pension_regime_general_mensuelle"] = 870  # 0,4 % sous le montant publié
+    assert _confronter(estime)
+    estime["a_pres"] = {"pourcent": 0.5, "parce_que": "une estimation"}
+    assert not _confronter(estime)
+    estime["a_pres"]["pourcent"] = 0.3
+    assert _confronter(estime)
+    estime["a_pres"]["pourcent"] = 0.5
+    estime["attendu"]["taux_liquidation"] = 0.4999
+    ((cle, *_),) = _confronter(estime)
+    assert cle == "taux_liquidation"
+
+
+@pytest.mark.lecture
 def test_le_temoin_des_exemples_officiels_est_source():
     """Chaque exemple dit qui l'a publié, où, et quand il a été vérifié.
 
@@ -2927,12 +2959,19 @@ def test_le_temoin_des_exemples_officiels_est_source():
             "CRPN", "CPRN", "CRP RATP", "IRCEC", "Gouvernement de la Nouvelle-Calédonie",
             "Caisse locale de retraites de Nouvelle-Calédonie",
             "Conseil d'orientation et de suivi des retraites de Polynésie française",
-            "Ministère de la justice",
+            "Ministère de la justice", "Mon parcours handicap",
         ), exemple["id"]
         assert len(source["reference"].split()) >= 4, exemple["id"]
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", source["verifie_le"]), exemple["id"]
         assert len(exemple["enonce"].split()) >= 12, exemple["id"]
         assert exemple["attendu"], exemple["id"]
+        if "a_pres" in exemple:
+            # La précision de la source, non celle qui arrange : jamais plus de
+            # trois pour cent, avec sa raison, et sur un montant.
+            assert set(exemple["a_pres"]) == {"pourcent", "parce_que"}, exemple["id"]
+            assert 0 < exemple["a_pres"]["pourcent"] <= 3, exemple["id"]
+            assert len(exemple["a_pres"]["parce_que"].split()) >= 8, exemple["id"]
+            assert set(exemple["attendu"]) & set(MONTANTS_ENTIERS), exemple["id"]
         ecart = exemple.get("ecart_connu")
         if ecart is None:
             continue

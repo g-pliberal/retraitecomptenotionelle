@@ -733,7 +733,9 @@ versions:
       ecretement: true
       cumul_des_minima: false
       duree_tous_regimes: true
-  exemples: aucun trouvé
+  exemples:
+  - dss_2023_80_pour_cent_du_smic
+  - dss_2023_carriere_au_smic
 - id: avpf_et_ava_2023
   statut: lue
   textes:
@@ -803,6 +805,10 @@ versions:
       duree_tous_regimes: true
   exemples:
   - sp_a15703_minimum_contributif_2026
+  - sp_f21552_minimum_contributif_2027
+  - dss_2023_cas_type_8_salariee_au_smic
+  - dss_2023_cas_type_9_periodes_de_chomage
+  - dss_2023_cas_type_10_commercant
 approximations:
 - ecart: >-
     la durée tous régimes est la somme des durées d'assurance que le modèle compte à
@@ -1231,6 +1237,12 @@ historique:
 exemples:
 - cnav_2005_30_minimum_majore_monopensionne
 - sp_a15703_minimum_contributif_2026
+- dss_2023_80_pour_cent_du_smic
+- dss_2023_carriere_au_smic
+- sp_f21552_minimum_contributif_2027
+- dss_2023_cas_type_8_salariee_au_smic
+- dss_2023_cas_type_9_periodes_de_chomage
+- dss_2023_cas_type_10_commercant
 effet: >-
   Petites pensions au taux plein. Le majoré de 2004 sortait 7,9 % trop haut et celui de
   2019 4,7 %, faute des montants servis ; le majoré et l'écrêtement étaient servis à

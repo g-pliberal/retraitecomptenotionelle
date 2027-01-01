@@ -8595,14 +8595,15 @@ Il a validé la maquette des caisses et choisi de l'intégrer au site.
 
 **Reprise, au 1er janvier 2027.** Le propriétaire a choisi de faire passer les
 chiffres extérieurs avant tout nouveau test. Chaque test dit maintenant ce
-qu'il prouve, et le tableau de bord (`docs/etat.md`, section 1) montre, régime
-par régime, les pensions entières comparées à celles que les caisses publient.
-L'Agirc-Arrco et plusieurs grands régimes n'en ont aucune. La suite est de les
-comparer un régime à la fois, le régime général d'abord ; le propriétaire
-décide du rythme après ce premier bilan. Commencer par
-`194/2027-01-01-ce-que-prouvent-les-tests.md` : il donne l'ordre des régimes et
-la consigne. Restent aussi 145 versions de règles qui nomment un texte sans le
-citer (`194/2026-12-06-inventaire-de-la-tracabilite.md`), et une question au
+qu'il prouve, et le tableau de bord (`docs/etat.md`, section 1) compte, régime
+par régime, les pensions entières comparées à celles qu'on publie. Le régime
+général est fait : vingt pensions publiées, aucune erreur chez nous
+(`194/2027-01-01-regime-general-pensions-publiees.md`). Le propriétaire décide
+du rythme des autres régimes. Le prochain est l'Agirc-Arrco : commencer par la
+carrière au Smic, à qui le ministère donne 345 € par mois et le modèle 308 €.
+L'ordre et la consigne sont dans `194/2027-01-01-ce-que-prouvent-les-tests.md`.
+Restent aussi 145 versions de règles qui nomment un texte sans le citer
+(`194/2026-12-06-inventaire-de-la-tracabilite.md`), et une question au
 propriétaire : l'Agirc-Arrco se présume-t-elle demandée avant le régime
 général ?
 

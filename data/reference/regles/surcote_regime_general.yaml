@@ -93,6 +93,10 @@ exemples:
 - cnav_2018_04_surcote_un_taux
 - cnav_2018_04_surcote_deux_taux
 - cnav_2018_04_surcote_trois_taux
+- mph_surcote_quatre_trimestres
+- gip_2013_regime_general_2018
+- gip_2013_regime_general_2019
+- gip_2013_regime_general_2020
 versions:
 - id: sans_surcote
   statut: supposee
@@ -294,6 +298,10 @@ versions:
   - cnav_2018_04_surcote_un_taux
   - cnav_2018_04_surcote_deux_taux
   - cnav_2018_04_surcote_trois_taux
+  - mph_surcote_quatre_trimestres
+  - gip_2013_regime_general_2018
+  - gip_2013_regime_general_2019
+  - gip_2013_regime_general_2020
 textes_sans_effet:
 - id: LEGIARTI000023397575
   article: D. 351-1-4 CSS
