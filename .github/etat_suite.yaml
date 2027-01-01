@@ -1,22 +1,22 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: 89f6a0e49a739b762b5ed33468e5582dc75af2ec
-date: 2027-01-01T16:23:25Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53163344781
+sources: e630d73f3fdfdfb29890e1e3dd205f7ce83ca020
+date: 2027-01-01T16:28:39Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53164570473
 presomptions: vert
 durees:
-  fabrique: 891
-  suite: 480
-  tranche_1: 469
-  tranche_2: 292
-  tranche_3: 480
-  tranche_4: 423
-  tranche_5: 331
-  tranche_6: 337
-  tranche_7: 416
-  tranche_8: 412
-  garde: 169
+  fabrique: 649
+  suite: 540
+  tranche_1: 395
+  tranche_2: 473
+  tranche_3: 359
+  tranche_4: 329
+  tranche_5: 525
+  tranche_6: 484
+  tranche_7: 265
+  tranche_8: 540
+  garde: 266
 bouge:
   temoins: 29 sur 1076
   plus_grand_ecart: "invalidite_datee_substituee_a_62_ans, scénario 5 : 12 153 € → 17 647 € par an (+45,20 %)"
