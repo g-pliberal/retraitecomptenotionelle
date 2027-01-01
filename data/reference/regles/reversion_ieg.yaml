@@ -38,6 +38,7 @@ versions:
   statut: lue
   textes:
   - {id: LEGIARTI000006632496, article: "annexe 3 au statut national, article 6", en_vigueur: 1946-06-01, citation: "une prestation pension dite de réversibilité égale à 50 % de la prestation pension"}
+  - {id: LEGIARTI000006632496, article: "annexe 3 au statut national, article 7", en_vigueur: 1946-06-01, lu_le: 2026-12-31, citation: "Les prestations pensions prévues à la présente annexe sont payées par trimestre d'avance (1er janvier, 1er avril, 1er juillet, 1er octobre) et sont acquises aux ayants droit en cas de décès du pensionné en cours de trimestre."}
   nee_de: LEGIARTI000006632496
   bornes:
     liquidation.date_effet: [null, 2008-07-01]
@@ -47,6 +48,10 @@ versions:
       pension » dont aurait pu bénéficier ou dont bénéficiait l'agent
     beneficiaire: la veuve, qui perd tout droit en cas de remariage
     conditions: aucune durée du mariage
+    lecture: >-
+      les pensions, « payées par trimestre d'avance », « sont acquises aux ayants droit en cas de décès
+      du pensionné en cours de trimestre » (article 7) : la réversion commence donc au trimestre
+      suivant, comme l'article 22 l'écrit en 2008
     parametres:
       taux: 0.50
       ex_conjoints: aucun
@@ -54,23 +59,63 @@ versions:
       mariage_minimum_annees: null
       majoration_reversible: 0.50
       age_minimum: null
+      effet_au_trimestre_suivant: true
       fiabilite: moyenne
   exemples: aucun trouvé
 - id: conjoints_2008
   statut: lue
   textes:
   - {id: LEGIARTI000019226006, article: "annexe 3 au statut national, articles 22 à 25", en_vigueur: 2008-06-30, citation: "une pension de réversion égale à la moitié, majoration pour enfant comprise, de la pension dont bénéficiait ou aurait bénéficié l'agent au jour de son décès"}
-  - {id: LEGIARTI000052046924, article: "annexe 3 au statut national, articles 22 à 25", en_vigueur: 2025-08-06, citation: "une pension de réversion égale à la moitié, majoration pour enfant comprise, de la pension dont bénéficiait ou aurait bénéficié l'agent au jour de son décès"}
+  - {id: LEGIARTI000020085612, article: "annexe 3 au statut national, article 22, I", en_vigueur: 2009-01-01, lu_le: 2026-12-31, citation: "la pension de réversion prend effet soit le premier jour du mois suivant le décès pour les agents en activité, soit le premier jour du trimestre suivant le décès de l'ouvrant droit pour les agents titulaires d'une pension vieillesse ou d'une pension d'invalidité"}
+  - {id: LEGIARTI000023733902, article: "annexe 3 au statut national, article 22, I", en_vigueur: 2011-03-21, lu_le: 2026-12-31, citation: "la pension de réversion prend effet soit le premier jour du mois suivant le décès pour les agents en activité, soit le premier jour du trimestre suivant le décès de l'ouvrant droit pour les agents titulaires d'une pension vieillesse ou d'une pension d'invalidité"}
+  - {id: LEGIARTI000024588157, article: "annexe 3 au statut national, article 22, I", en_vigueur: 2011-09-26, lu_le: 2026-12-31, citation: "la pension de réversion prend effet soit le premier jour du mois suivant le décès pour les agents en activité, soit le premier jour du trimestre suivant le décès de l'ouvrant droit pour les agents titulaires d'une pension vieillesse ou d'une pension d'invalidité"}
   nee_de: LEGIARTI000019226006
   bornes:
-    liquidation.date_effet: [2008-07-01, null]
+    liquidation.date_effet: [2008-07-01, 2013-04-01]
   contenu:
     droit: >-
       « une pension de réversion égale à la moitié, majoration pour enfant comprise,
       de la pension dont bénéficiait ou aurait bénéficié l'agent au jour de son
       décès », répartie entre conjoints au prorata de la durée de chaque mariage ; un
       complément de 4 % de la pension sous condition de ressources (article 23 ; fiche
-      minimum_pension_ieg)
+      minimum_pension_ieg). Elle commence « soit le premier jour du mois suivant le décès pour les
+      agents en activité, soit le premier jour du trimestre suivant » pour les titulaires d'une
+      pension de vieillesse ou d'invalidité, payées d'avance au trimestre (article 40)
+    beneficiaire: >-
+      les conjoints, conjoints séparés de corps et ex-conjoints non remariés avant le
+      décès ; à défaut, les orphelins
+    conditions: >-
+      « au jour du décès de l'agent le mariage [a] duré au moins deux ans si celui-ci
+      a été contracté postérieurement à la liquidation de la pension sauf dans les cas
+      où un enfant est né de l'union » (article 24) ; le remariage suspend le droit
+      (article 25)
+    parametres:
+      taux: 0.50
+      ex_conjoints: non_remaries
+      beneficiaire: conjoint
+      mariage_minimum_annees: 2
+      majoration_reversible: 0.50
+      age_minimum: null
+      effet_au_trimestre_suivant: true
+      perte_au_remariage: [mariage]
+      fiabilite: haute
+  exemples: aucun trouvé
+- id: conjoints_2013
+  statut: lue
+  textes:
+  - {id: LEGIARTI000026950690, article: "annexe 3 au statut national, article 22, I", en_vigueur: 2013-04-01, lu_le: 2026-12-31, citation: "la pension de réversion prend effet le premier jour du mois suivant le décès"}
+  - {id: LEGIARTI000052046924, article: "annexe 3 au statut national, articles 22 à 25", en_vigueur: 2025-08-06, citation: "une pension de réversion égale à la moitié, majoration pour enfant comprise, de la pension dont bénéficiait ou aurait bénéficié l'agent au jour de son décès"}
+  nee_de: LEGIARTI000026950690
+  bornes:
+    liquidation.date_effet: [2013-04-01, null]
+  contenu:
+    droit: >-
+      « une pension de réversion égale à la moitié, majoration pour enfant comprise,
+      de la pension dont bénéficiait ou aurait bénéficié l'agent au jour de son
+      décès », répartie entre conjoints au prorata de la durée de chaque mariage ; un
+      complément de 4 % de la pension sous condition de ressources (article 23 ; fiche
+      minimum_pension_ieg). Elle commence « le premier jour du mois suivant le décès » pour tous,
+      les pensions étant payées au mois (article 40)
     beneficiaire: >-
       les conjoints, conjoints séparés de corps et ex-conjoints non remariés avant le
       décès ; à défaut, les orphelins
@@ -110,7 +155,7 @@ approximations:
   effet: >-
     le veuf d'une agente née en mars 1960, dont le seul enfant est invalide de naissance, reçoit en
     février 2026 une réversion de 21 763 euros par an, dont 1 978 que la pension de l'enfant retirerait
-- version: [conjoints_2008]
+- version: [conjoints_2008, conjoints_2013]
   ecart: >-
     le partage au prorata des mariages (article 22, I) lit les précédents conjoints
     que la saisie déclare, deux au plus, non remariés au décès, sans leur opposer la
@@ -159,15 +204,22 @@ sources:
       relu le 31 décembre 2026 dans l'index LEGI, pour le complément de 4 % : l'annexe 3,
       article 23 (LEGIARTI000052046924), de même rédaction depuis le 1er juillet 2008
     date: 2025-08-06
+  - type: legifrance
+    reference: >-
+      relus le 31 décembre 2026 dans l'index LEGI, pour le jour où la réversion commence : les
+      articles 22, I, et 40 de l'annexe 3 dans leurs rédactions de 2008 à 2025, et l'article 7 de
+      celle de 1946 ; les pensions sont payées « par trimestre d'avance » jusqu'au 31 mars 2013, « par
+      mois d'avance » depuis
+    date: 2025-08-06
 code:
   javascript: >-
     moteur/js/regimes.js : Reversions ; moteur/js/droit/reversion.js : reversion,
     mariageIeg, partDuSurvivant, admisAilleurs, jusquAuRemariage, echeancesDesIeg,
-    reversionRevue
+    reversionRevue, trimestreSuivant, invaliditeDesIegAuDeces
   parametres: >-
     contenu.parametres de chaque version : taux, ex_conjoints, beneficiaire,
     mariage_minimum_annees, majoration_reversible, age_minimum, fiabilite,
-    perte_au_remariage
+    perte_au_remariage, effet_au_trimestre_suivant
   tests: [tests/test_reversion.py, tests/test_minimum_pension_ieg.py]
   moteur: >-
     Reversions lit les versions de cette fiche. Le paquet du site porte ses versions.
@@ -185,6 +237,10 @@ historique:
   (article 19, II), sous condition de ressources, revus chaque année (fiche
   minimum_pension_ieg). Le conjoint sans ressources d'un agent à 1 000 euros par mois,
   après dix-sept ans de services, reçoit 1 010,74 euros en 2026, et non plus 500.
+- >-
+  2027-01-01 — action 193 : jusqu'au 31 mars 2013, la réversion d'un retraité ou d'un invalide
+  commence au trimestre qui suit son décès, et non au mois suivant : sa pension, payée d'avance,
+  restait acquise jusque-là. Mort le 10 août 2008, il laisse une réversion au 1er octobre.
 effet: >-
   Tout conjoint d'un agent des IEG : la moitié de sa pension, majoration pour enfants
   comprise, sans âge ni ressources, partagée avec les ex-conjoints non remariés ; et 4 %

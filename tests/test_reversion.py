@@ -1183,7 +1183,7 @@ def test_les_ieg_reversent_la_moitie_sous_la_condition_de_l_article_24(
     réversion."""
     carriere = _carriere(simulateur, 1950, 62.0, "1960", deces, mariage=mariage)
     ligne, = _lignes(simulateur, carriere, [("ieg", 30000.0)], int(deces[:4]))
-    assert (ligne[0], ligne[4]) == ("ieg", "conjoints_2008")
+    assert (ligne[0], ligne[4]) == ("ieg", "conjoints_2008" if deces < "2013-03" else "conjoints_2013")
     assert ligne[2:4] == ((15000.0 + 1200.0, "servie") if servie else (0.0, "mariage"))
 
 
@@ -1194,8 +1194,62 @@ def test_avant_2008_la_veuve_des_ieg_a_la_moitie_de_la_pension(simulateur):
     carriere = _carriere(simulateur, 1922, 57.0, "1924", "1987-05-10")
     ligne, = reversion(simulateur.scenario_actuel, [("ieg", 10000.0, HAUTE)], carriere,
                        1987, majorations={"ieg": 1000.0}).regimes
-    assert (ligne.version, ligne.date_effet) == ("veuves_1946", "1987-06-01")
+    assert (ligne.version, ligne.date_effet) == ("veuves_1946", "1987-07-01")
     assert (ligne.montant, ligne.majoration) == (5000.0 + 500.0, 500.0)
+
+
+@pytest.mark.parametrize("deces, version, effet", [
+    # « payées par trimestre d'avance (1er janvier, 1er avril, 1er juillet, 1er octobre) et [...] acquises aux
+    # ayants droit en cas de décès du pensionné en cours de trimestre » (1946, article 7).
+    ("1987-04-01", "veuves_1946", "1987-07-01"),
+    ("2008-05-20", "veuves_1946", "2008-07-01"),
+    # « soit le premier jour du trimestre suivant le décès de l'ouvrant droit pour les agents titulaires d'une
+    # pension vieillesse ou d'une pension d'invalidité » (article 22, I, de juillet 2008 à mars 2013).
+    ("2008-06-30", "conjoints_2008", "2008-07-01"),
+    ("2008-08-10", "conjoints_2008", "2008-10-01"),
+    ("2011-11-30", "conjoints_2008", "2012-01-01"),
+    ("2013-01-15", "conjoints_2008", "2013-04-01"),
+    # « le premier jour du mois suivant le décès », depuis le 1er avril 2013.
+    ("2013-03-31", "conjoints_2013", "2013-04-01"),
+    ("2013-04-15", "conjoints_2013", "2013-05-01"),
+    ("2026-01-02", "conjoints_2013", "2026-02-01"),
+])
+def test_jusqu_en_mars_2013_le_conjoint_d_un_retraite_des_ieg_attend_le_trimestre(
+        simulateur, deces, version, effet):
+    """Annexe 3 au statut national, article 22, I : la pension du retraité était payée au trimestre, d'avance, et
+    restait acquise à sa mort ; la réversion commence quand il finit."""
+    carriere = _carriere(simulateur, 1925, 57.0, "1927", deces, mariage="1950-06")
+    ligne, = _lignes(simulateur, carriere, [("ieg", 10000.0)], int(deces[:4]))
+    assert ligne[4:] == (version, effet)
+
+
+@pytest.mark.parametrize("deces, effet", [
+    ("2007-05-10", "2007-06-01"), ("2010-05-10", "2010-06-01"), ("2014-05-10", "2014-06-01")])
+def test_la_reversion_d_un_agent_des_ieg_en_activite_commence_le_mois_suivant(simulateur, deces, effet):
+    """« soit le premier jour du mois suivant le décès pour les agents en activité » (article 22, I)."""
+    carriere = _carriere(simulateur, 1960, 62.0, "1962", deces, mariage="1985-06")
+    ligne, = reversion(simulateur.scenario_actuel, [("ieg", 10000.0, HAUTE)], carriere, int(deces[:4]),
+                       avant_le_depart=True).regimes
+    assert ligne.date_effet == effet
+
+
+@pytest.mark.parametrize("emploi, deces, effet", [
+    ("agent_ieg", "2010-05-10", "2010-07-01"),
+    ("agent_ieg", "2014-05-10", "2014-06-01"),
+    # L'invalidité d'un salarié du privé n'est pas payée par la branche, qu'il a quittée.
+    ("salarie_prive_non_cadre", "2010-05-10", "2010-06-01"),
+])
+def test_la_reversion_d_un_invalide_des_ieg_attend_aussi_le_trimestre(simulateur, emploi, deces, effet):
+    """« ou d'une pension d'invalidité » (article 22, I) : l'agent mis en invalidité en 2006 la touchait par
+    trimestre d'avance."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1960, mois_naissance=3, jour_naissance=15, sexe="H", age_liquidation=62.0,
+        macro=simulateur.macro, deces=deces, metiers=[Metier("agent_ieg", 20.0, 1.0), Metier(emploi, 40.0, 1.0)],
+        interruptions=dict.fromkeys(range(2006, int(deces[:4]) + 1), "invalidite"),
+        conjoint={"naissance": "1962-06-15", "sexe": "F", "mariage": "1985-06-14"})
+    ligne, = reversion(simulateur.scenario_actuel, [("ieg", 10000.0, HAUTE)], carriere, int(deces[:4]),
+                       avant_le_depart=True).regimes
+    assert ligne.date_effet == effet
 
 
 def test_les_ieg_reversent_la_majoration_pour_enfants_a_moitie(simulateur):

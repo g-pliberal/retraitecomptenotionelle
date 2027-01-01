@@ -52,6 +52,7 @@ import {
 import {
   anneesDExercice, maximumDesPensions, valeurDuPoint, valeurPointFiche,
 } from "./liquider.js";
+import { situationDeLAgent } from "./ieg.js";
 import * as minimumIeg from "./minimum_ieg.js";
 
 /** La version du schéma que `Reversion.donnees` suit. */
@@ -2347,6 +2348,16 @@ function dernierChangement(conjoint, lignes) {
   ].map((jour) => Number(jour?.slice(0, 4) ?? 0)));
 }
 
+/** La carrière de l'agent mort avant son départ, arrêtée à son décès : ses mois entiers d'avant. */
+function avantSonDeces(carriere, deces) {
+  const mois = chrono.moisDe(deces);
+  return carriere.arreteeAuDeces(mois, mois);
+}
+
+/** La branche des industries électriques et gazières servait-elle à l'agent une pension d'invalidité à son décès ? */
+const invaliditeDesIegAuDeces = (moteur, carriere, deces) => (
+  situationDeLAgent(moteur, avantSonDeces(carriere, deces)).invalide !== null);
+
 /**
  * Ce que la branche des industries électriques et gazières sert au survivant, à la date d'effet de sa
  * réversion, puis chaque année où cela change : elle y ajoute 4 % de la pension de l'agent (annexe 3 au
@@ -2368,10 +2379,8 @@ function echeancesDesIeg(moteur, rendue, carriere, releves) {
   const { conjoint } = carriere;
   const { annee, deces } = rendue;
   const { date_effet: effet, fin } = ligne;
-  // Les services de l'agent mort avant son départ s'arrêtent à son décès : ses mois entiers d'avant.
-  const duDeces = new DateMois(Number(deces.slice(0, 4)), Number(deces.slice(5, 7)));
   const annees = minimumIeg.anneesDuMinimum(moteur,
-    rendue.avant_le_depart ? carriere.arreteeAuDeces(duDeces, duDeces) : carriere);
+    rendue.avant_le_depart ? avantSonDeces(carriere, deces) : carriere);
   const autres = rendue.regimes.filter((autre) => autre !== ligne);
   const retraites = rendue.ressources
     - Math.min(rendue.ressources, Number(conjoint.revenus_d_activite ?? 0.0));
@@ -2709,8 +2718,12 @@ function reversionDesRegimes(echeancesIeg, moteur, pensions, carriere, annee, de
           * part * releve
         : 0.0;
       const montant = servie ? entiere * part + majoration : 0.0;
+      // Payé « par trimestre d'avance », le retraité ou l'invalide des IEG garde celui où il meurt.
+      const debut = parametres.effet_au_trimestre_suivant
+        && (!avantLeDepart || invaliditeDesIegAuDeces(moteur, carriere, deces))
+        ? trimestreSuivant(deces) : lendemain;
       const reversee = sansJouissanceAuDeces(jusquAuRemariage(ligne(regime, base, montant,
-        servie ? motif : "mariage", fiche, version, taux, lendemain, fiabiliteLigne, majoration)
+        servie ? motif : "mariage", fiche, version, taux, debut, fiabiliteLigne, majoration)
         .avec({ part, minimum: minimum * part }), parametres, conjoint), parametres, conjoint,
       deces);
       lignes.set(regime, fiche.id === "reversion_ieg" ? reversionRevue(reversee, echeancesIeg)
