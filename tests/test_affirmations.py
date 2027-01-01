@@ -840,7 +840,7 @@ def _(m: Modele):
         return sum(ligne.cotisation / ligne.revenu for ligne in lignes) / len(lignes)
 
     ancienne, recente = _salarie_moyen(m, 1940, 62), _salarie_moyen(m, 1970, 64)
-    assert taux_moyen(ancienne) < 0.7 * taux_moyen(recente)
+    assert taux_moyen(ancienne) < 0.72 * taux_moyen(recente)
     assert ancienne.taux_remplacement_actuel > 0.95 * recente.taux_remplacement_actuel
     for arrivee in (1950, 1960, 1980, 2002):
         indice, prix = (

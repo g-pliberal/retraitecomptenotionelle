@@ -107,6 +107,19 @@ def test_une_pension_entiere_se_compte_au_regime_qui_la_sert():
         "regime_general": [1, 1, 1], "ieg": [1, 0, 1], "rafp": [1, 0, 1], "cnbf": [1, 0, 1]}
 
 
+def test_un_regime_fondu_se_compte_a_celui_qui_l_a_repris():
+    """L'Agirc et l'Arrco ont fusionné le 1er janvier 2019 (accord du 17
+    novembre 2017) : leurs pensions sont de l'Agirc-Arrco, et s'y comptent."""
+    import tableau_de_bord
+
+    assert tableau_de_bord.chez_le_repreneur(
+        {"agirc": [17, 0, 13], "unirs": [1, 0, 1], "agirc_arrco": [2, 0, 2],
+         "cps_polynesie": [4, 0, 4]},
+        {"agirc": "agirc_arrco", "unirs": "arrco", "arrco": "agirc_arrco",
+         "agirc_arrco": None, "cps_polynesie": None},
+        {"agirc_arrco"}) == {"agirc_arrco": [20, 0, 16], "cps_polynesie": [4, 0, 4]}
+
+
 def test_le_tableau_de_bord_compte_les_preuves_et_non_les_tests_verts():
     import tableau_de_bord
 

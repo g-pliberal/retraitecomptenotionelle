@@ -40,7 +40,10 @@ notionnel n'en porte rien : rien n'a été versé.
 Quatre (3a, 3d, 4a, 4d), de 2,3 à 5,4 % plus bas chez nous à l'Arrco : elle
 compte entières les années d'avant 21 ans, quand la circulaire dit 75 %. Deux
 (2e, 2f), plus hauts à l'Agirc : elle laisse de côté la garantie minimale de
-points ; sans elle, nos 87 € en font 37,5.
+points ; sans elle, nos 87 € en font 37,5. La carte de justesse range pourtant
+les deux règles parmi les fausses : tout écart à un chiffre publié l'y met, même
+quand le texte nous donne raison. Ne pas les « corriger » pour rejoindre la
+maquette.
 
 **Les carrières montantes.** La source ne dit pas comment leur salaire monte,
 mais elle en publie quatre chiffres : le dernier salaire et trois moyennes. Une

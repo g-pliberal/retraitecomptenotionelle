@@ -559,16 +559,16 @@ def test_le_taux_de_cotisation_du_prive_est_celui_de_trajectoire(
     la paie supporte ; et, comme lui depuis le 1er janvier 2027, le taux
     contractuel moyen des entreprises à l'Arrco, 5,42 % jusqu'en 1993 quand le
     minimum est de 4 %. Le taux de cotisation du dépôt est le sien à un pour
-    cent près, et toujours un peu dessous : TRAJECTOiRE garde 6,61 % depuis
-    2019, le dépôt le taux unique de 6,20 %. Au minimum, il était de 3 à 5 %
-    sous le sien."""
+    cent et demi près, et toujours un peu dessous, d'autant plus que la carrière
+    est récente : TRAJECTOiRE garde 6,61 % depuis 2019, le dépôt le taux unique
+    de 6,20 %. Au minimum, il était de 3 à 5 % sous le sien."""
     for cle, lus in flux_trajectoire.items():
         if not cle.startswith(PRIVE_NON_CADRE):
             continue
         indicateurs = trajectoire["cas"][cle]["trajectoire"]["indicateurs"]
         publie = indicateurs["txAnnuite"] / indicateurs["txRecuperation"]
         rapport = _taux_de_cotisation(lus["indicateurs"]) / publie
-        assert 0.99 <= rapport <= 1.0, (cle, rapport)
+        assert 0.985 <= rapport <= 1.0, (cle, rapport)
 
 
 #: Les fonctionnaires de l'État des cas types du COR et du témoin de Destinie.

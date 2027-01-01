@@ -478,23 +478,25 @@ def test_le_tableau_4_de_la_fiche_5_est_le_tableau_3_2_du_cor(temoin):
 # --- Fiche 6 : les écarts de pension entre générations ----------------------
 
 
-def test_le_taux_de_remplacement_median_du_prive_est_celui_du_salarie_au_smic(etages, temoin):
+def test_le_taux_de_remplacement_median_du_prive_est_entre_le_smic_et_le_salaire_moyen(
+        etages, temoin):
     """Graphique 4 de la fiche 6 : le taux de remplacement net médian des
     anciens salariés à carrière complète, 78,8 % pour la génération 1940 et
     76,2 % pour 1950 dans le privé, 76,3 % et 72,1 % dans le public — la
     pension nette rapportée au salaire net des cinq années qui précèdent la
     dernière (encadré 1). Celui des cas types, au départ, rapporté au dernier
-    revenu : le salarié au SMIC tient la médiane du privé à deux points et
-    demi près. Le demi-point est l'UNIRS de 1958 à 1961, comptée à 4 % depuis
-    le 3 décembre 2026 : le salarié né en 1940 y cotise dès ses 18 ans, quand
-    le règlement n'affiliait qu'« au plus tôt à partir du 21e anniversaire »
-    (CEE 1967, p. 50), borne que le modèle ne lit pas encore.
+    revenu. Le salarié médian gagne plus que le SMIC et moins que le salaire
+    moyen, et le taux baisse quand le salaire monte : la médiane publiée doit
+    tomber entre les deux, et elle y tombe, à 3,7 points au-dessus du salaire
+    moyen dans les deux générations, à 8,8 et 4,2 points sous le SMIC.
 
-    ÉCART DÉCLARÉ. Le salarié au salaire moyen en est à 8 à 11 points en
-    dessous, et le fonctionnaire sédentaire à 4 à 9 points sous celle du
-    public : la médiane est celle de salaires plus bas que le salaire moyen,
-    rapportés à des salaires de fin de carrière, et la part des primes du
-    sédentaire, qui n'entrent pas dans sa pension, dépasse celle de l'agent
+    Jusqu'au 1er janvier 2027, le salarié au SMIC lui-même était à la médiane,
+    et le salarié moyen de 8 à 11 points en dessous : le dépôt prêtait à toutes
+    les entreprises le taux minimal de l'Arrco (action 194).
+
+    ÉCART DÉCLARÉ. Le fonctionnaire sédentaire est de 3 à 9 points sous la
+    médiane du public : des salaires de fin de carrière, et la part des primes
+    du sédentaire, qui n'entrent pas dans sa pension, dépasse celle de l'agent
     médian."""
     for generation in (1940, 1950):
         prive = _publie(temoin, "06_graphique_4", str(generation), "prive")
@@ -503,8 +505,9 @@ def test_le_taux_de_remplacement_median_du_prive_est_celui_du_salarie_au_smic(et
         def net(code: str) -> float:
             return 100 * etages[f"{code}|{generation}"]["actuel"]["remplacement_net"]
 
-        assert abs(net("smic_carriere_complete") - prive) < 2.5, generation
-        assert 8.0 < prive - net("salaire_moyen") < 11.0, generation
+        assert net("salaire_moyen") < prive < net("smic_carriere_complete"), generation
+        assert 3.0 < prive - net("salaire_moyen") < 4.5, generation
+        assert 3.5 < net("smic_carriere_complete") - prive < 9.5, generation
         assert 3.0 < public - net("fonctionnaire_sedentaire") < 9.0, generation
 
 

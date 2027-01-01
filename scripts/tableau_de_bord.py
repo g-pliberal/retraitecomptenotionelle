@@ -255,6 +255,21 @@ def loi_modifiee(sans_reponse: dict[str, list[dict]], cliquet: dict) -> str:
             "(`python scripts/textes.py --sans-reponse`).")
 
 
+def chez_le_repreneur(pensions: dict[str, list[int]], integre_dans: dict[str, str | None],
+                      caisses: set[str]) -> dict[str, list[int]]:
+    """Les pensions d'un régime fondu dans un autre, comptées à celui de
+    ``caisses`` qui l'a repris (``integre_dans``, de l'inventaire) ; un régime
+    qu'aucun n'a repris garde les siennes."""
+    sortie: dict[str, list[int]] = {}
+    for code, vus in pensions.items():
+        repreneur = code
+        while repreneur and repreneur not in caisses:
+            repreneur = integre_dans.get(repreneur)
+        compte = sortie.setdefault(repreneur or code, [0, 0, 0])
+        compte[:] = [a + b for a, b in zip(compte, vus)]
+    return sortie
+
+
 def preuves_exterieures(pensions: dict[str, list[int]], tests: dict[str, int],
                         noms: dict[str, tuple[str, str]], retraites: dict[str, float],
                         caisses: dict[str, list[str]] = CAISSES) -> list[str]:
@@ -688,7 +703,9 @@ def page() -> str:
     w("")
     marques = etiquettes.lire()
     L.extend(preuves_exterieures(
-        etiquettes.pensions_entieres(exemples, marques),
+        chez_le_repreneur(etiquettes.pensions_entieres(exemples, marques),
+                          {r["code"]: r["integre_dans"] for r in inventaire},
+                          set(caisses)),
         collections.Counter(e.etiquette for e in marques),
         {r["code"]: (r["nom"], r["famille"]) for r in inventaire}, eff, caisses))
     L.extend(carte_de_justesse(justes, familles_justes))

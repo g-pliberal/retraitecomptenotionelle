@@ -175,13 +175,20 @@ def test_depuis_2006_les_annees_de_la_chambre_sont_retablies_au_droit_commun(s, 
     pension au 1er février 2006 : le régime spécial a pris fin, ses années sont
     rétablies au régime général et aux complémentaires, comme celles d'un
     salarié du privé (décret n° 2006-1748) ; la chambre n'y ajoute que sa
-    prestation complémentaire (dispositif, article 9)."""
-    agent = _annees(STATUT, 1970, 2006, plafonds)
-    salarie = _annees(PRIVE, 1970, 2006, plafonds)
-    pensions = _pensions(s, 1946, agent)
-    attendu = _pensions(s, 1946, salarie)
-    assert {c: round(p.montant, 2) for c, p in pensions.items() if c != REGIME} == {
-        c: round(p.montant, 2) for c, p in attendu.items()}
+    prestation complémentaire (dispositif, article 9).
+
+    L'Arrco les compte au taux obligatoire de l'accord, comme celles du salarié
+    agricole : aucun texte lu ne dit que la chambre en ait choisi un autre, et la
+    moyenne des entreprises du privé n'est pas la sienne."""
+    pensions = _pensions(s, 1946, _annees(STATUT, 1970, 2006, plafonds))
+    salarie = _pensions(s, 1946, _annees(PRIVE, 1970, 2006, plafonds))
+    agricole = _pensions(s, 1946, _annees("salarie_agricole", 1970, 2006, plafonds))
+    complementaires = set(pensions) - {REGIME, "regime_general"}
+    assert complementaires == set(agricole) - {"msa_salaries"} >= {"arrco"}
+    assert pensions["regime_general"].montant == pytest.approx(salarie["regime_general"].montant)
+    for code in complementaires:
+        assert pensions[code].montant == pytest.approx(agricole[code].montant), code
+    assert pensions["arrco"].montant < 0.8 * salarie["arrco"].montant
     assert "prestation complémentaire" in pensions[REGIME].detail
 
 

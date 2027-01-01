@@ -195,7 +195,7 @@ def test_la_pension_versee_en_capital_n_y_compte_pas(
 def test_le_supplement_de_l_aide_soignante_y_compte(simulateur):
     """Il fait partie de sa pension, après le minimum garanti qui ne le lit pas : 10 % du
     traitement (décret n° 2003-1306, article 18-1)."""
-    servi = _liquide(simulateur, 1957, 62.0, (PRIVE, 20.0, 0.3), ("aide_soignant", 44.0, 0.4))
+    servi = _liquide(simulateur, 1957, 62.0, (PRIVE, 20.0, 0.25), ("aide_soignant", 44.0, 0.4))
     assert servi.pensions["cnracl"] == pytest.approx(5507.83 + 3624.59 + 1693.15, abs=0.02)
     assert servi.total == pytest.approx(PLAFOND_2019, abs=0.01)
 
@@ -250,7 +250,7 @@ def test_la_fraction_d_avant_1998_des_cultes_y_compte_sans_sa_surcote(simulateur
 
 
 @pytest.mark.parametrize("metiers, enfants", [
-    (((ETAT, 20.0, 0.8), (PRIVE, 40.0, 0.3)), ()),
+    (((ETAT, 20.0, 0.8), (PRIVE, 40.0, 0.25)), ()),
     (((PRIVE, 20.0, 0.24), (ETAT, 24.0, 0.4), (PRIVE, 40.0, 0.24)), (1985, 1987, 1989))])
 def test_la_pension_de_l_ex_invalide_atteint_le_plafond(simulateur, metiers, enfants):
     """Invalide de 2009 à ses soixante-deux ans, en avril 2022 : sa pension du régime général ne
@@ -297,10 +297,10 @@ def test_l_autre_regime_sert_alors_ce_qui_reste_sous_le_plafond(simulateur):
     laisserait au régime général moins que la pension provisoire de mai 2012, dont les salaires
     ont déjà les 2,1 % d'avril : il sert celle-ci, revalorisée de 1,3 % en 2013, avec ses 13,75 %
     de surcote, et le minimum des salariés agricoles amène le total au plafond."""
-    servi = _liquide(simulateur, 1949, 65.0, (ETAT, 19.0, 1.25), (PRIVE, 35 + 8 / 12, 0.2),
+    servi = _liquide(simulateur, 1949, 65.0, (ETAT, 19.0, 1.24), (PRIVE, 35 + 8 / 12, 0.2),
                      ("salarie_agricole", 41 + 8 / 12, 0.2), mois=5,
                      progressive={"age": 63.0, "quotite": 0.8})
-    surcote = (0.2125 * (24247.53 * 0.75 * 67 + 6732.77 * 0.50 * 88)
+    surcote = (0.2125 * (24053.55 * 0.75 * 67 + 6732.77 * 0.50 * 88)
                + 1.013 * 0.1375 * 5383.02 * 0.50 * 24) / 161
     assert servi.total == pytest.approx(PLAFOND_2014 + surcote, abs=0.02)
 
@@ -312,11 +312,11 @@ def test_la_pension_provisoire_y_compte_sans_sa_propre_surcote(simulateur):
     elle que le plafond ne compte pas, et non les 26,25 % de la pension complète, qui n'est pas
     servie."""
     servi = _liquide(simulateur, 1947, 66.0, (PRIVE, 20.0, 0.18), ("personnel_opera", 36.0, 0.5),
-                     ("salarie_agricole", 44.0, 0.35), mois=4,
+                     ("salarie_agricole", 44.0, 0.3), mois=4,
                      progressive={"age": 63.0, "quotite": 0.8})
     provisoire = 0.1125 * 3848.24 * 0.50 * 65 / 158 / 3006.78
     surcote = (servi.pensions["regime_general"] * provisoire
-               + 0.2625 * 11916.41 * 0.50 * 89 / 158)
+               + 0.2625 * 10214.07 * 0.50 * 89 / 158)
     assert servi.total == pytest.approx(PLAFOND_2013 + surcote, abs=0.02)
 
 
@@ -328,14 +328,14 @@ def test_la_revision_ne_retire_rien_a_la_pension_servie_a_son_plancher():
         "naissance": "1947-04-01", "sexe": "F", "liquidation": "2013-04", "unite_revenu": "moyen",
         "debut": "1967-04", "statut": PRIVE, "salaire": "0.18", "metier2_debut": "1983-04",
         "metier2_statut": "personnel_opera", "metier2_salaire": "0.5", "metier3_debut": "1991-04",
-        "metier3_statut": "salarie_agricole", "metier3_salaire": "0.35", "progressive": "2010-04",
+        "metier3_statut": "salarie_agricole", "metier3_salaire": "0.3", "progressive": "2010-04",
         "quotite": "80"}
     revisee = Saisies().simuler({
         **assure, "pension_etrangere1_pays": "SN", "pension_etrangere1": "150",
         "pension_etrangere1_debut": "2015-01"})
     agricole = next(
         p for p in revisee.actuel.pensions_par_regime if p.regime == "msa_salaries").montant
-    minimum = agricole - 1.2625 * 11916.41 * 0.50 * 89 / 158
+    minimum = agricole - 1.2625 * 10214.07 * 0.50 * 89 / 158
     servies = {r.regime: r for r in revisee.aujourd_hui.actuel.regimes}
     assert minimum > 40
     assert servies["msa_salaries"].revision == pytest.approx(

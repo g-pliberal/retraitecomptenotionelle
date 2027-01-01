@@ -75,14 +75,15 @@ def test_l_unirs_ne_prend_rien_au_salaire_avant_21_ans(plafonds):
 
 def test_l_arrco_ne_prend_rien_au_salaire_avant_21_ans_ni_apres_65_ans(plafonds):
     """En 1967, à la moitié du plafond : le né en janvier 1949 (18 ans) et le
-    né en janvier 1900 (67 ans) gardent 1,6 % du salaire face au né en janvier
-    1930 (37 ans), affilié."""
+    né en janvier 1900 (67 ans) gardent 2,17 % du salaire face au né en janvier
+    1930 (37 ans), affilié : les 40 % du salarié sur les 5,4157 % que les
+    entreprises cotisaient en moyenne (série de la DREES dans TRAJECTOiRE)."""
     annees = range(1967, 1968)
     revenus = {1967: 0.5 * plafonds[1967]}
     affilie = _nets(1930, 1, annees, revenus)
     for naissance in (1949, 1900):
         assert _nets(naissance, 1, annees, revenus)[1967] - affilie[1967] == pytest.approx(
-            0.04 * 0.40 * revenus[1967], abs=0.01), naissance
+            0.054157 * 0.40 * revenus[1967], abs=0.01), naissance
 
 
 def test_les_services_passes_ne_prennent_rien_au_salaire(plafonds):

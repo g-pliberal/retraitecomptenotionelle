@@ -384,32 +384,32 @@ def _general(simulateur, carriere, resultat, annee):
 def test_la_majoration_qui_commence_revise_le_minimum_contributif(simulateur):
     """« Elle est révisée lorsque le montant des avantages personnels de retraite a
     varié » (code de la sécurité sociale, R. 173-8). Au départ, le total des pensions
-    est au plafond, 14 890,56 € par an en 2022, dont 1 019,62 € de minimum et sa
+    est au plafond, 14 890,56 € par an en 2022, dont 897,34 € de minimum et sa
     majoration de 10 %. En septembre 2024, la pension de l'État gagne 828,22 € : le
-    minimum tombe à (1 121,58 - 828,22) / 1,1 = 266,69 €, et le total ne bouge pas.
+    minimum tombe à (987,07 - 828,22) / 1,1 = 144,41 €, et le total ne bouge pas.
     La majoration exceptionnelle de 2023, sous le plafond de 1 352,23 € par mois,
     revalorisé de 5,3 % en janvier 2024, se mesure à ce même total : 1 423,90 - 1 369,63."""
     carriere, resultat = _au_minimum(
         simulateur, ("fonctionnaire_etat", 20, 1.0), ("salarie_prive_non_cadre", 35, 0.3))
     [minimum] = [a for a in resultat.avantages_appliques if a.code == "minimum_contributif"]
     assert resultat.pension_annuelle == pytest.approx(14890.56, abs=0.01)
-    assert minimum.montant == pytest.approx(1019.62, abs=0.01)
+    assert minimum.montant == pytest.approx(897.34, abs=0.01)
     avant, apres = (_general(simulateur, carriere, resultat, annee) for annee in (2023, 2024))
     assert avant.revision == 0.0
-    assert apres.revision == pytest.approx((1019.62 - 266.69) * 1.1 * apres.coefficient, abs=0.01)
+    assert apres.revision == pytest.approx((897.34 - 144.41) * 1.1 * apres.coefficient, abs=0.01)
     assert apres.majoration / 12 == pytest.approx(54.27, abs=0.02)
 
 
 def test_la_majoration_qui_commence_revise_celle_de_septembre_2023(simulateur):
     """« La majoration [...] est révisée lorsque le montant des avantages personnels de
     retraite a varié » (décret n° 2023-754, article 3) : la pension de l'État gagne
-    940,76 € par an, plus que les 251,70 € du minimum contributif et de sa majoration ;
+    922,32 € par an, plus que les 137,98 € du minimum contributif et de sa majoration ;
     il cesse, et le total passe le plafond où la majoration exceptionnelle s'arrêtait."""
     carriere, resultat = _au_minimum(
-        simulateur, ("salarie_prive_non_cadre", 20, 0.3), ("fonctionnaire_etat", 51, 1.02))
+        simulateur, ("salarie_prive_non_cadre", 20, 0.3), ("fonctionnaire_etat", 51, 1.0))
     avant, apres = (_general(simulateur, carriere, resultat, annee) for annee in (2023, 2024))
     assert avant.revision == 0.0 and avant.majoration > 0.0
-    assert apres.revision == pytest.approx(251.70 * apres.coefficient, abs=0.01)
+    assert apres.revision == pytest.approx(137.98 * apres.coefficient, abs=0.01)
     assert apres.majoration == 0.0
 
 
@@ -477,7 +477,7 @@ def test_la_majoration_qui_commence_revise_le_complement_de_l_exploitant(simulat
 
 def test_le_complement_revise_ne_compte_pas_la_pension_versee_en_capital(simulateur):
     """Le plafond du complément différentiel porte sur les pensions « servies à l'assuré »
-    (code rural, L. 732-63, V) : la complémentaire du privé, 81,76 € par an et 10 % pour les
+    (code rural, L. 732-63, V) : la complémentaire du privé, 98,58 € par an et 10 % pour les
     enfants, qu'un versement unique a remplacée au départ, n'en est pas une. Le troisième
     enfant du gazier a neuf ans en juin 2024 : en 2025, ses autres pensions sont revenues, à
     un demi-point près, au plafond que le relèvement de septembre 2023 leur a donné, 85 % de
@@ -486,7 +486,7 @@ def test_le_complement_revise_ne_compte_pas_la_pension_versee_en_capital(simulat
         simulateur, 1956, 67, "2015-06-20", ("agent_ieg", 30, 0.6),
         ("salarie_prive_non_cadre", 41, 0.5), ("exploitant_agricole", 42, 0.2))
     [capital] = [p for p in resultat.pensions_par_regime if p.capital is not None]
-    assert (capital.regime, capital.montant) == ("arrco", pytest.approx(81.76, abs=0.01))
+    assert (capital.regime, capital.montant) == ("arrco", pytest.approx(98.58, abs=0.01))
     total, pensions = _servi(simulateur, carriere, resultat, 2025)
     assert pensions["msa_rco"].relevement > 0.0 and pensions["msa_rco"].revision > 0.0
     assert total - pensions["arrco"].aujourd_hui * 1.1 == pytest.approx(

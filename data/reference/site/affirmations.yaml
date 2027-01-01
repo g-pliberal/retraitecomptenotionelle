@@ -1097,8 +1097,8 @@ affirmations:
     extrait: "elles ont cotisé à des taux plus bas que les suivantes"
     porte: >-
       au système 2, les deux générations les plus anciennes de la grille perdent
-      le plus ; le salarié moyen né en 1940 a cotisé à un taux d'un tiers plus bas
-      que celui né en 1970, pour une pension du système actuel à peu près aussi
+      le plus ; le salarié moyen né en 1940 a cotisé à un taux de près de 30 % plus
+      bas que celui né en 1970, pour une pension du système actuel à peu près aussi
       élevée au regard de son salaire, et l'indice du compte a dépassé les prix
     etat: verifiee
     controle: generations_anciennes_cotisaient_moins
