@@ -1,9 +1,9 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: 0c6504e7c3e5e6cb67ab0e9a703d77fc95191afc
-date: 2027-01-01T02:23:08Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53073156381
+sources: ab165e5a06b1fc670e86588a48a8e4de032d1c27
+date: 2027-01-01T02:26:26Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53073976401
 echecs:
   - "FAILED tests/test_web.py::test_le_portage_javascript_retrouve_les_chiffres_du_modele - AssertionError: TAP version 13"
   - "FAILED tests/test_simulateur.py::test_le_minimum_de_la_sncf_se_compare_a_la_pension_qui_porte_les_deux_surcotes - assert 18466.729552271576 < (16731.2175 * 1.1)"
@@ -14,17 +14,17 @@ presomptions_echecs:
   - "FAILED tests/test_simulateur.py::test_le_minimum_de_la_sncf_se_compare_a_la_pension_qui_porte_les_deux_surcotes - assert 18466.729552271576 < (16731.2175 * 1.1)"
   - "FAILED tests/test_simulateur.py::test_le_marin_cotise_et_liquide_sur_le_forfait_de_sa_categorie - assert 31100.895 == 31394.17643985 ± 0.0313942"
 durees:
-  fabrique: 513
-  suite: 301
-  tranche_1: 56
-  tranche_2: 167
-  tranche_3: 219
-  tranche_4: 184
-  tranche_5: 290
-  tranche_6: 301
-  tranche_7: 210
-  tranche_8: 191
-  garde: 282
+  fabrique: 505
+  suite: 230
+  tranche_1: 73
+  tranche_2: 165
+  tranche_3: 198
+  tranche_4: 228
+  tranche_5: 195
+  tranche_6: 208
+  tranche_7: 230
+  tranche_8: 159
+  garde: 234
 bouge:
-  temoins: 74 sur 1075
+  temoins: 74 sur 1076
   plus_grand_ecart: "statut_marin, scénario 1 : 50 634 € → 45 519 € par an (−10,10 %)"
