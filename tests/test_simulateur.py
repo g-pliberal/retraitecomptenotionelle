@@ -4234,7 +4234,7 @@ def test_le_minimum_de_la_sncf_se_compare_a_la_pension_qui_porte_les_deux_surcot
     assert base * 1.10 < minimum
     assert "minimum_pension_sncf" in servis and "surcote_parentale" not in servis
     # Sous le minimum avec sa seule surcote ordinaire, au-dessus avec les deux : la pension.
-    servie, base, servis = liquider_l_agente(0.43)
+    servie, base, servis = liquider_l_agente(0.44)
     assert base * 1.05 < minimum < base * 1.10
     assert servie == pytest.approx(base * 1.10, abs=0.02)
     assert "surcote_parentale" in servis and "minimum_pension_sncf" not in servis
@@ -4931,11 +4931,10 @@ def test_le_marin_cotise_et_liquide_sur_le_forfait_de_sa_categorie(simulateur):
     assert cotisation.assiette_retenue == pytest.approx(41467.86)
     actuel = simulateur.scenario_actuel.calculer(carriere)
     assert "150/150" in actuel.pensions_par_regime[0].detail
-    # 2 % par annuité, 37,5 annuités : 75 % du forfait de la dernière année de
-    # mer, 2024 — né le 1er janvier 1965, le marin part en janvier 2025 —,
-    # ramené en euros de 2025.
-    forfait_depart = forfait[0] * simulateur.macro.coefficient_prix(2024, 2025)
-    assert actuel.pension_annuelle == pytest.approx(0.75 * forfait_depart, rel=1e-6)
+    # 2 % par annuité, 37,5 annuités : 75 % du forfait de sa catégorie le jour où
+    # la pension commence. Né le 1er janvier 1965, le marin part en janvier 2025 :
+    # la grille du 1er avril 2024 vaut encore, et rien ne s'y ajoute.
+    assert actuel.pension_annuelle == pytest.approx(0.75 * forfait[0], rel=1e-6)
 
 
 def test_les_points_carmf_d_avant_1991_valent_un_tiers_de_plus(simulateur):

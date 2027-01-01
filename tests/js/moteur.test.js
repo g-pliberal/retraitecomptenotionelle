@@ -367,18 +367,20 @@ test("le salaire des marins ne compte que pour moitié au-delà du plafond de R.
   proche(abattreAuDelaDuPlafond(100000, 98298.1376, 0.5), 99149.0688);
   assert.equal(abattreAuDelaDuPlafond(76867.05, 98298.1376, 0.5), 76867.05);
 
-  // Le marin de vingtième catégorie parti le 1er juillet 2045 : son forfait
-  // passe le plafond, que le point sans décret au-delà de 2027 garde à
-  // 98 298,1376 €. Il liquide 98 298,1376 + (121 749,59 − 98 298,1376) / 2.
+  // Le marin de vingtième catégorie parti le 1er juillet 2045 : ses 76 867,05 €
+  // de 2026, portés par les hausses des pensions (code des transports, L. 5553-5),
+  // passent le plafond, que le point sans décret au-delà de 2027 garde à
+  // 98 298,1376 €. Il liquide ce plafond et la moitié de ce qui le dépasse.
   const carriere = simulateur.carriereSimple({
     annee_naissance: 1990, sexe: "H", affiliation: "marin", age_debut: 20,
     age_liquidation: 55.5, niveau_salaire: 4.0, profil_carriere: "plat", jour_naissance: 1,
   });
-  const forfait = scenario.grilles.forfait(
+  const [, categorie] = scenario.grilles.forfait(
     "marins", 2045, carriere.ligne(2045).revenuAnnualise,
     (a) => salaireMoyenAnnuel(scenario.macro, a));
-  assert.equal(forfait[1], 20);
-  const attendu = 98298.1376 + (forfait[0] - 98298.1376) / 2;
+  assert.equal(categorie, 20);
+  const [hausses] = scenario.revalorisationsPensions.generale("2026-04-01", "2045-04-01", false, 0);
+  const attendu = 98298.1376 + (76867.05 * hausses - 98298.1376) / 2;
   const pension = scenario.calculer(carriere).pensions_par_regime
     .find((p) => p.regime === "marins");
   assert.ok(pension.detail.startsWith(`SR ${formatFixe(attendu, 2, true)} €`), pension.detail);

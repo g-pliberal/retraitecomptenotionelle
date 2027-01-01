@@ -2015,8 +2015,14 @@ def test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l
         # effectifs et le RCI calé sans déformer les autres caisses : la garantie
         # passe de 37 591 à 37 985 au 15 ; avant, 6 630,87 et 30 960,57 au 15,
         # 6 637,18 et 30 858,29 au 1er.
-        15: ((6_581, 6_681), (31_324, 31_384)),   # mesuré : 6 631,12 et 31 354,25
-        1: ((6_587, 6_687), (31_220, 31_280)),    # mesuré : 6 637,41 et 31 249,66
+        # Remesuré le 1er janvier 2027, les départs d'un 1er janvier dans les
+        # régimes spéciaux sans l'année de prix ni la hausse du jour (action
+        # 193) : leurs pensions du système actuel baissent, et la garantie passe
+        # de 37 985 à 37 959 au 15, de 37 887 à 37 821 au 1er, où ces départs
+        # sont plus nombreux ; avant, 6 631,12 et 31 354,25 au 15, 6 637,41 et
+        # 31 249,66 au 1er.
+        15: ((6_581, 6_681), (31_297, 31_357)),   # mesuré : 6 631,36 et 31 327,28
+        1: ((6_588, 6_688), (31_153, 31_213)),    # mesuré : 6 637,88 et 31 183,32
     }[jour]
     assert bas_minima < minima < haut_minima
     assert bas_net < en_courants - minima < haut_net

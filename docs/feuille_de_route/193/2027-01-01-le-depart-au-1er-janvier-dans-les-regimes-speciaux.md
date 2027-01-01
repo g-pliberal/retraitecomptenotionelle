@@ -54,20 +54,37 @@ de ces régimes y baisse d'environ 1,6 %.
 Le code est dans `moteur/js/droit/dernier_salaire.js` ; la règle, dans la fiche `dernier_salaire_regimes_speciaux` ; les tests, dans
 `tests/test_dernier_salaire_regimes_speciaux.py`.
 
-**Reste** :
+**Reste**, laissé de côté pour finir cet envoi.
 
-- à l'Opéra, à la Comédie-Française et à la Seita, les pensions d'avant 2009 suivaient le traitement des fonctionnaires. Le modèle leur
-  donne les hausses du régime général : parti
-  en 1990, le retraité a aujourd'hui environ 9 % de trop. À corriger à la suite ;
-- la réversion qui commence un 1er janvier, après un décès de décembre : reçoit-elle la hausse du jour ? L'instruction vise aussi les
-  pensions « de droit dérivé », mais le défunt, lui, touchait déjà la sienne ;
-- les fonctionnaires, dont un autre chantier reprend la même règle, et le minimum garanti que plusieurs régimes spéciaux servent, qui
-  comptait la hausse du jour deux fois ;
-- les pensions de réforme de la SNCF et de la RATP suivent depuis avril 2014 les pensions d'invalidité, avec une hausse au 1er avril. Le
-  modèle leur donne celle des autres retraités ;
-- la grille des marins du 1er septembre 2008 et celles d'avant 1993 qui ne sont pas du 1er juillet, absentes de la table. Et leurs
-  cotisations d'après 2026, que le modèle fait encore suivre les salaires ;
-- à demander à la Comédie-Française : la revalorisation des six derniers salaires vaut-elle pour tous, ou pour les seuls artistes ?
-  Dans le second cas, les autres agents partis le 1er janvier 2024 auraient 5 % de moins ;
-- à demander à la CNIEG : un tract syndical de juillet 2022 annonçait les 4 % aux départs du second semestre 2022. La loi ne le dit
-  pas, et deux retraités de la caisse disent ne pas les avoir reçus.
+*Des règles que le modèle n'a pas encore.*
+
+- *La réversion des retraités payés par trimestre d'avance.* Le trimestre entamé restait acquis à la famille, et la réversion ne
+  commençait qu'au trimestre suivant. Le modèle la fait commencer le mois d'après. C'était la règle des électriciens et gaziers
+  jusqu'en mars 2013, de la SNCF jusqu'en décembre 2015, et de l'Agirc et de l'Arrco jusqu'en décembre 2013. L'écart est de deux
+  mensualités au plus par décès, et ne concerne que ces décès passés. Fin 2024, 35 000 personnes ne recevaient de la caisse des
+  électriciens et gaziers qu'une réversion, et 64 000 de celle de la SNCF ; le dépôt ne dit pas combien l'ont depuis ces années-là. Le
+  code de ces deux caisses est commencé sur la branche `attente/reversion-payee-au-trimestre` ; sa note dit ce qui manque avant
+  l'envoi.
+- *Les veufs d'avant juillet 2008.* Chez les électriciens et gaziers comme à la SNCF, le veuf d'une agente n'avait la réversion qu'à
+  soixante ans (Sénat, rapport n° 314 de 2006-2007, annexe 1). Le modèle la lui donne à tout âge. Nombre inconnu.
+- *Les pensions d'avant 2009 à l'Opéra, à la Comédie-Française et à la Seita* suivaient le traitement des fonctionnaires (décrets
+  n° 68-382, article 17, n° 68-960, article 15, et n° 62-766, article 140). Le modèle leur donne les hausses du régime général : parti
+  en 1990, le retraité a aujourd'hui environ 9 % de trop. Ces trois caisses versaient 8 500 pensions en 2024, dont 6 100 à la Seita ;
+  seules celles d'avant 2009 sont touchées.
+- *Les pensions de réforme de la SNCF et de la RATP* suivent depuis avril 2014 les pensions d'invalidité, avec une hausse au 1er avril.
+  Le modèle leur donne celle des autres retraités. Nombre inconnu.
+- *Les marins* (62 600 retraités) : la grille du 1er septembre 2008, et celles d'avant 1993 qui ne sont pas du 1er juillet, manquent à
+  la table. Leurs cotisations d'après 2026 suivent encore les salaires dans le modèle, quand la loi les fait suivre les prix.
+- *La hausse des pensions du 1er janvier 2027* est de 1,8 % (instruction du 23 décembre 2026). Le modèle en est resté à la prévision,
+  1,75 % : il manque 75 centimes par mois à une pension de 1 500 €. Tous les retraités sont concernés.
+- *Les fonctionnaires* ont la même question ; un autre chantier s'en charge, avec le minimum garanti que plusieurs régimes spéciaux
+  servent, et qui comptait la hausse du jour deux fois.
+
+*Des questions à poser.*
+
+- La réversion qui commence un 1er janvier, après un décès de décembre, reçoit-elle la hausse du jour ? L'instruction vise aussi les
+  pensions « de droit dérivé », mais le défunt, lui, touchait déjà la sienne.
+- À la Comédie-Française (440 pensions) : la revalorisation des six derniers salaires vaut-elle pour tous, ou pour les seuls
+  artistes ? Dans le second cas, les autres agents partis le 1er janvier 2024 auraient 5 % de moins.
+- À la CNIEG : un tract syndical de juillet 2022 annonçait les 4 % aux départs du second semestre 2022. La loi ne le dit pas, et deux
+  retraités de la caisse disent ne pas les avoir reçus.
