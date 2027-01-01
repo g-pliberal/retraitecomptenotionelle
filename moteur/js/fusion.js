@@ -1,7 +1,8 @@
 /**
  * Fusion de tous les régimes sur le cas le plus défavorable.
  *
- * À compter de
+ * C'est une mesure de la proposition, que les scénarios 2 à 5 n'empruntent pas
+ * (couche `regime_unique`) : à compter de
  * l'année de bascule, les régimes disparaissent au profit d'un régime unique
  * dont chaque paramètre est, paramètre par paramètre, le plus défavorable à
  * l'assuré : âge d'ouverture et âge du taux plein les plus élevés, durée

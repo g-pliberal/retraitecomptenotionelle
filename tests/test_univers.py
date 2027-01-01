@@ -93,13 +93,17 @@ def test_les_six_scenarios_sont_six_univers(tous):
 def test_les_couches_se_composent_comme_les_scenarios(tous):
     """Le scénario 4 est le 2 plus la part patronale, le 5 est le 3 plus la
     même part ; le 6 est le 4 jusqu'à la bascule, puis ses propres règles
-    (§ 4.8). Le prospectif est le rétroactif posé sur la transition, et la
-    couche du seul calcul est juste sous elle."""
+    (§ 4.8), dont le régime unique est la première : aucun scénario théorique
+    ne l'emprunte. Le prospectif est le rétroactif posé sur la transition, et
+    la couche du seul calcul est juste sous elle."""
     assert tous["notionnel_retroactif_employeur"].couches == (
         *tous["notionnel_retroactif"].couches, "part_patronale")
     assert tous["notionnel_prospectif_employeur"].couches == (
         *tous["notionnel_prospectif"].couches, "part_patronale")
-    assert tous["notionnel_liberal"].couches[:3] == tous["notionnel_retroactif_employeur"].couches
+    assert tous["notionnel_liberal"].couches[:4] == (
+        *tous["notionnel_retroactif_employeur"].couches, "regime_unique")
+    assert [cle for cle, u in tous.items() if "regime_unique" in u.couches] == [
+        "notionnel_liberal"]
     assert tous["notionnel_prospectif"].couches == (
         "droit_reel", "contributif_seul", "valorisation_des_droits_acquis",
         *tous["notionnel_retroactif"].couches[1:])
@@ -108,8 +112,8 @@ def test_les_couches_se_composent_comme_les_scenarios(tous):
 def test_chaque_univers_se_calcule_comme_sa_pile_le_dit(calculs):
     """Ce que le moteur tire de chaque univers : le compte et ses paramètres,
     la transition et ce que sa liquidation fictive neutralise, et, pour la
-    proposition seule, le pilier, la garantie, l'âge légal et le chemin des
-    pensions en cours."""
+    proposition seule, le régime unique, le pilier, la garantie, l'âge légal et
+    le chemin des pensions en cours."""
     totale = (("part_cotisation", PartCotisation.TOTALE),)
     attendus = {
         "notionnel_retroactif": (False, (), False, frozenset()),
@@ -126,8 +130,8 @@ def test_chaque_univers_se_calcule_comme_sa_pile_le_dit(calculs):
         calcul = calculs[cle]
         assert (calcul.prospectif, calcul.modifications, calcul.neutralisations) == (
             prospectif, modifications, neutralisations), cle
-        assert (calcul.capitalisation, calcul.garantie, calcul.age_legal,
-                calcul.transition) == (proposition,) * 4, cle
+        assert (calcul.fusion, calcul.capitalisation, calcul.garantie, calcul.age_legal,
+                calcul.transition) == (proposition,) * 5, cle
 
 
 def test_un_parametre_qui_se_lit_ailleurs_suit_son_reglage(tous):
@@ -450,6 +454,7 @@ def test_la_proposition_prospective_est_le_scenario_5_a_18_pour_cent(tous):
         "transition_des_pensions_en_cours", "fonds_des_mauvaises_annees")
     assert prospective.couches == (*tous["notionnel_prospectif_employeur"].couches,
                                    *tous["notionnel_liberal"].couches[3:-2])
+    assert "regime_unique" in prospective.couches
     assert prospective.numero == tous["notionnel_liberal"].numero
     assert prospective.id not in tous
     calcul = moteur.calcul_notionnel(prospective, Parametres())

@@ -434,36 +434,26 @@ test("la convention par défaut est celle de l'OCDE", () => {
 // -- ce que chaque système verse et reçoit ---------------------------------------
 
 /**
- * Ils changent ce qui est porté au compte, pas ce que la paie supporte :
- * ce que verse le scénario 1 jusqu'à la bascule, le taux du régime fusionné
- * ensuite. Pour un agent de l'État parti après elle, c'est moins que la part
- * de la contribution de l'État que le scénario 1 rattache à sa retraite.
+ * Ils changent ce qui est porté au compte, pas ce que la paie supporte : ce que
+ * verse le scénario 1, avant la bascule comme après. Un régime unique et son
+ * taux sont des mesures de la proposition.
  */
-test("les scénarios 2 à 5 versent ce que prélève le compte du scénario 4", () => {
+test("les scénarios 2 à 5 versent ce que verse le scénario 1, que le compte du scénario 4 porte", () => {
   const comparaison = comparaisonDe(simulateur, 1980, { affiliation: "fonctionnaire_etat" });
   const flux = fluxDesSystemes(simulateur, comparaison);
   const compte = new Map(comparaison.notionnel_retroactif_employeur.compte.cotisations
     .map((ligne) => [ligne.annee, ligne.cotisation]));
-  const bascule = simulateur.parametres.annee_bascule;
-  for (const scenario of SCENARIOS.slice(1, 5)) {
+  auPlus(simulateur.parametres.annee_bascule, Math.max(...compte.keys()));
+  for (const scenario of SCENARIOS.slice(0, 5)) {
     assert.deepStrictEqual(flux[scenario].cotisations,
-      new Map([...compte].filter(([, m]) => m)));
-  }
-  for (const [annee, montant] of flux.actuel.cotisations) {
-    if (annee < bascule) {
-      proche(valeur(flux.notionnel_retroactif.cotisations, annee), montant);
-    } else {
-      inferieur(valeur(flux.notionnel_retroactif.cotisations, annee), montant);
-    }
+      new Map([...compte].filter(([, m]) => m)), scenario);
   }
 });
 
 /**
- * Le compte ne porte pas les contributions d'équilibre de l'Agirc-Arrco ;
- * la paie les supporte. Le scénario 1 les verse toute la carrière, en plus
- * de ce que le compte prélève ; les scénarios 2 à 5 jusqu'à la bascule
- * seulement, où le régime fusionné remplace la complémentaire et ses
- * contributions.
+ * Le compte ne porte pas les contributions d'équilibre de l'Agirc-Arrco ; la
+ * paie les supporte. Les cinq premiers scénarios les versent toute la carrière,
+ * avant la bascule comme après, en plus de ce que le compte prélève.
  */
 test("le salarié du privé verse aussi les contributions d'équilibre", () => {
   const flux = fluxDesSystemes(simulateur, partiEn2044());
@@ -478,12 +468,12 @@ test("le salarié du privé verse aussi les contributions d'équilibre", () => {
   for (const [annee, montant] of equilibre) {
     proche(valeur(flux.actuel.cotisations, annee), valeur(sans, annee) + montant);
   }
-  const reforme = new Map(partiEn2044().notionnel_retroactif_employeur.compte.cotisations
+  const porte = new Map(partiEn2044().notionnel_retroactif_employeur.compte.cotisations
     .map((ligne) => [ligne.annee, ligne.cotisation]));
   for (const scenario of SCENARIOS.slice(1, 5)) {
     for (const [annee, montant] of flux[scenario].cotisations) {
-      const avant = annee < bascule ? (equilibre.get(annee) ?? 0.0) : 0.0;
-      proche(montant, valeur(reforme, annee) + avant, {}, `${scenario}, ${annee}`);
+      proche(montant, valeur(porte, annee) + (equilibre.get(annee) ?? 0.0), {},
+        `${scenario}, ${annee}`);
     }
   }
 });

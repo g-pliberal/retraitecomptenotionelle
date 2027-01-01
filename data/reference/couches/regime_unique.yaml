@@ -1,0 +1,9 @@
+# Le régime unique de la proposition : tous les régimes fondus en un à la bascule,
+# au taux que la couche `taux_unique` lui donne. Un scénario théorique ne
+# l'empile pas : chaque régime y prélève ce qu'il prélève.
+schema_version: 1
+id: regime_unique
+nom: Un régime unique à compter de la bascule
+operations:
+- operation: ajouter
+  vise: fusion_des_regimes

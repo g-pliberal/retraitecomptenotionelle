@@ -20,8 +20,6 @@ operations:
   vise: coefficient_de_conversion
 - operation: ajouter
   vise: age_de_reference
-- operation: ajouter
-  vise: fusion_des_regimes
 - operation: neutraliser
   vise: {etape: compter_les_durees}
   motif: >-

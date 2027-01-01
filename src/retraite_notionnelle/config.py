@@ -727,9 +727,10 @@ class Parametres:
     # sans jamais l'atteindre.
 
     # --- Fusion des régimes -------------------------------------------------
-    #: À compter de ``annee_bascule``, tous les régimes sont remplacés par un
-    #: régime unique dont les paramètres sont les plus défavorables de
-    #: l'ensemble des régimes existants.
+    #: Dans la proposition, à compter de ``annee_bascule``, tous les régimes sont
+    #: remplacés par un régime unique dont les paramètres sont les plus
+    #: défavorables de l'ensemble des régimes existants. Les scénarios 2 à 5
+    #: gardent à chaque régime ses taux et son assiette.
     fusion_au_plus_defavorable: bool = True
 
     #: Le barème du régime unique après la bascule : ``None``, le défaut,

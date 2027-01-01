@@ -938,7 +938,7 @@ export function champsModelisation(saisie) {
       + "départ rapporte exactement autant qu'un roulement à un an. La page "
       + "Méthode et les limites disent pourquoi."),
     g.champ("bascule", "Année de bascule", saisie.bascule,
-      "passage au régime unique", "number",
+      "l'année où la réforme commence", "number",
       { min: String(ANNEE_MINIMALE), max: String(ANNEE_MAXIMALE) }),
     g.champ("euros", "Euros constants de", saisie.euros,
       "l'année dont les montants prennent le pouvoir d'achat", "number",
@@ -7675,7 +7675,8 @@ function resultats(contexte, saisie, comparaison = contexte.simuler(saisie)) {
 
   // La glose porte ce que le titre ne dit plus : DEPUIS QUAND la carrière est
   // recalculée, et à quel taux. C'est ce qui explique l'ordre des montants. Les
-  // taux sont ceux que le compte PORTE, lus au régime unique : jusqu'au 31
+  // taux sont ceux que le compte d'un salarié du privé PORTE, le régime général
+  // et l'Agirc-Arrco réunis, que le régime unique additionne : jusqu'au 31
   // décembre 2026 la glose disait 11,3 % et 28 %, ce que la paie supporte,
   // contributions d'équilibre comprises — le compte ne les porte pas.
   const fusionne = contexte.simulateur(comparaison.parametres).regimeFusionne;
@@ -11092,16 +11093,11 @@ function parOrigine(contexte, comparaison) {
   }
   if (valeurs.has("regime_unifie")) {
     const depuis = debutDuTauxUnique(comparaison);
-    const { annee_bascule: bascule } = parametres;
-    notes.push(`À partir de ${bascule}, les comptes n'ont plus qu'un `
-      + "régime, le régime unique : ce qui lui est versé a sa ligne, et chaque "
-      + "régime d'avant ne porte que ce qu'il a encaissé jusque-là. "
-      + (depuis === null ? `Au système 4, ${ceQuiResteAPart(comparaison)} n'y est pas encore `
-          + "à votre départ, et vos cotisations vont jusqu'au bout aux mêmes régimes, "
-          + "comme au système 1."
-        : (depuis > bascule ? `Au système 4, c'est à partir de ${depuis}, quand votre `
-            + "complémentaire y entre. " : "")
-          + "Au système 1, la carrière cotise jusqu'au bout aux mêmes régimes."));
+    notes.push(`Au système 4, un régime unique remplace les autres à partir de ${depuis}`
+      + (depuis > parametres.annee_bascule ? ", quand votre complémentaire y entre" : "")
+      + " : ce qui lui est versé a sa ligne, et chaque régime d'avant ne porte que ce "
+      + "qu'il a encaissé jusque-là. Dans les trois autres systèmes, la carrière cotise "
+      + "jusqu'au bout aux mêmes régimes.");
   }
   if (aPart.length > 0) {
     notes.push(`${majuscule(ceQuiResteAPart(comparaison))} garde des réserves : au système 4, `
@@ -18079,8 +18075,8 @@ function methode(contexte) {
 
   const calcul = g.points([
     ["1. On inscrit",
-      "Chaque cotisation retraite réellement versée, au premier euro et sans "
-      + "plafond."],
+      "Chaque cotisation retraite réellement versée, au taux de votre régime "
+      + "cette année-là."],
     ["2. On revalorise",
       "Chaque année, le compte grossit au rythme des salaires du pays."],
     ["3. On divise",
@@ -18539,25 +18535,19 @@ ${g.pourcentage(fonds, false, 0)} de chaque pension que la masse salariale reval
 dans un fonds qui la tient l'année où elle recule.` : ""}</p>`);
 }
 
-/** La fusion des régimes, et comment une carrière se décrit. */
+/** Le régime unique de la proposition, et comment une carrière se décrit. */
 function methodeCarriere(contexte) {
   const base = contexte.base;
-  const fusionne = contexte.simulateur().regimeFusionne;
   const ouverture = base.age_legal_liberal === null || base.age_legal_liberal === undefined
-    ? "" : `, qui n'ouvre la pension qu'à ${age(base.age_legal_liberal)}`;
+    ? "" : `, et n'ouvre la pension qu'à ${age(base.age_legal_liberal)}`;
   return g.depliant("Comment une carrière est décrite", `
-<h3 class="intertitre">La fusion des régimes</h3>
-<p>À compter de ${base.annee_bascule}, un régime unique remplace les régimes par
-répartition en vigueur. Dans la proposition, une complémentaire qui a des réserves
-n'y entre qu'une fois celles-ci épuisées : ${entreesDesCaisses(contexte)}. Le compte n'en
-lit que la cotisation, prise sur le salaire entier, sans plafond :
-${g.pourcentage(fusionne.taux_cotisation_retraite, false, 2)} au système 3, ce que le
-régime général et l'Agirc-Arrco réunis prélèvent sur un salarié du privé, dont
-le système 2 ne retient que la part salariale,
-${g.pourcentage(fusionne.taux_cotisation_salarie, false, 2)}, et, une fois
-toutes les caisses entrées, ${g.pourcentage(base.taux_cotisation_liberal, false, 0)} à la
-proposition${ouverture}. Il n'a ni trimestres requis ni âge du taux plein :
-l'espérance de vie au départ fait seule la pension.</p>
+<h3 class="intertitre">Un régime unique, dans la proposition seule</h3>
+<p>Aux systèmes 2 et 3, chaque régime garde ses taux après ${base.annee_bascule}, les derniers
+connus. La proposition, elle, les remplace par un régime unique :
+${g.pourcentage(base.taux_cotisation_liberal, false, 0)} du salaire entier, sans
+plafond${ouverture}. Une complémentaire qui a des réserves n'y entre qu'une fois celles-ci
+épuisées : ${entreesDesCaisses(contexte)}. Aucun de ces comptes n'a de trimestres requis ni
+d'âge du taux plein : l'espérance de vie au départ fait seule la pension.</p>
 
 <h3 class="intertitre">Une carrière, plusieurs métiers</h3>
 <p>Une carrière se décrit comme une <strong>suite de métiers</strong> : chacun

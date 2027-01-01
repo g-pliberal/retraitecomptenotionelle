@@ -1066,12 +1066,12 @@ def test_le_scenario_5_reste_inferieur_au_scenario_4(entiere):
             < comparaison.notionnel_retroactif_employeur.pension_annuelle)
 
 
-def test_le_regime_unique_herite_de_la_repartition_de_ses_pivots(simulateur):
-    """Après la bascule, plus de fonction publique : un seul régime, un seul taux.
-
-    Son taux est celui du statut pivot privé, et il en hérite la répartition.
-    C'est elle, et non une contribution publique retrouvée décret par décret,
-    qui sépare le scénario 5 du scénario 3 après la bascule.
+def test_apres_la_bascule_l_agent_de_l_etat_garde_la_retenue_de_son_regime(simulateur):
+    """Après la bascule, la fonction publique existe encore dans les scénarios
+    théoriques : l'agent verse 11,10 % de son traitement (D. 61-1 du code des
+    pensions) — les trois quarts de sa paie ici —, et la contribution de l'État
+    sépare le scénario 5 du scénario 3. Le régime unique, dont le taux est celui
+    du privé, est une mesure de la proposition.
     """
     fusionne = simulateur.regime_fusionne
     carriere = simulateur.carriere_simple(
@@ -1084,9 +1084,8 @@ def test_le_regime_unique_herite_de_la_repartition_de_ses_pivots(simulateur):
                      if c.annee == 2030)
     totale = next(c for c in comparaison.notionnel_prospectif_employeur.compte.cotisations
                   if c.annee == 2030)
-    assert salariale.taux_effectif == pytest.approx(fusionne.taux_cotisation_salarie)
-    assert totale.taux_effectif == pytest.approx(fusionne.taux_cotisation_retraite)
-    assert totale.taux_effectif > salariale.taux_effectif
+    assert salariale.taux_effectif == pytest.approx(0.75 * 0.1110)
+    assert totale.taux_effectif > fusionne.taux_cotisation_retraite
 
 
 def test_le_repli_est_compte_quand_aucune_serie_n_existe(simulateur):

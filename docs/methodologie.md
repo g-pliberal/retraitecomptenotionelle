@@ -363,7 +363,7 @@ fiabilité la plus basse, qui se propage jusqu'au résultat.
 un bloc rejoue la même carrière sous les trois hypothèses de productivité et
 donne l'amplitude — pour la génération 2000, entrée à <!--chiffre:illustration()-->21<!--/--> ans et partant à
 <!--chiffre:illustration()-->64<!--/--> ans, la pension du scénario 2 va de <!--chiffre:mesure(fourchette?generation=2000&depart=64&debut=21&quoi=basse)-->655<!--/--> € à <!--chiffre:mesure(fourchette?generation=2000&depart=64&debut=21&quoi=haute)-->823<!--/--> € par mois, soit
-<!--chiffre:mesure(fourchette?generation=2000&depart=64&debut=21&quoi=amplitude)-->25,7<!--/--> % d'écart. Il dit aussi combien d'années du compte tombent après la
+<!--chiffre:mesure(fourchette?generation=2000&depart=64&debut=21&quoi=amplitude)-->25,6<!--/--> % d'écart. Il dit aussi combien d'années du compte tombent après la
 dernière observation : <!--chiffre:mesure(fourchette?generation=2000&depart=64&debut=21&quoi=projetees)-->39<!--/--> sur <!--chiffre:mesure(fourchette?generation=2000&depart=64&debut=21&quoi=annees)-->44<!--/-->, soit <!--chiffre:mesure(fourchette?generation=2000&depart=64&debut=21&quoi=part)-->88,6<!--/--> % du calcul. Quand la liquidation précède cette année-là, le bloc le
 dit et ne montre aucune fourchette — **aucune hypothèse n'entre alors dans le
 chiffre**, et c'est la chose la plus utile qu'on puisse dire à un lecteur qui
@@ -467,7 +467,7 @@ du droit en vigueur, <!--chiffre:mesure(parametre?nom=age_reference_fixe)-->64<!
 règlent qu'elle : prêtés aux scénarios 3 et 5, ils les abaisseraient de trois à
 quatre pour cent. C'est moins que les <!--chiffre:maximum(data/reference/legislation/ages_reference.csv:age_reference)-->67<!--/--> ans du cliquet, et les
 deux scénarios prospectifs dépensent donc davantage qu'avec
-lui. Leurs soldes moyens sont, sous le défaut, de <!--chiffre:mesure(solde_moyen?scenario=3)-->+1,36<!--/--> et <!--chiffre:mesure(solde_moyen?scenario=5)-->−0,23<!--/--> % du
+lui. Leurs soldes moyens sont, sous le défaut, de <!--chiffre:mesure(solde_moyen?scenario=3)-->+1,47<!--/--> et <!--chiffre:mesure(solde_moyen?scenario=5)-->−0,50<!--/--> % du
 PIB, contre <!--chiffre:mesure(solde_moyen?scenario=1)-->−1,13<!--/--> pour le système actuel.
 
 ### Variantes
@@ -750,8 +750,14 @@ plafonne à la fiabilité `haute`.
 
 ## 7. La fusion des régimes
 
-À compter de l'année de bascule (2026 par défaut), les régimes disparaissent au
-profit d'un régime unique construit **au cas le plus défavorable** :
+C'est une mesure du programme, et elle ne vaut que pour la proposition, le
+scénario 6 (couche `regime_unique`). Les scénarios 2 à 5 disent ce que rend ce
+que chacun verse : après la bascule, chaque régime y prélève ce qu'il prélevait,
+sur sa propre assiette, aux derniers taux connus.
+
+Dans la proposition, à compter de l'année de bascule (2026 par défaut), les
+régimes disparaissent au profit d'un régime unique construit **au cas le plus
+défavorable** :
 
 | Paramètre | Règle | Valeur 2026 |
 |---|---|---|
@@ -762,8 +768,11 @@ profit d'un régime unique construit **au cas le plus défavorable** :
 | assiette | la plus large | déplafonnée |
 | avantages non contributifs | aucun | — |
 
-**Le taux de cotisation fait exception, et c'est le seul.** Le retenir « au plus
-défavorable » n'aurait pas de sens : un taux plus faible réduit les droits, mais
+**Le taux de cotisation fait exception, et c'est le seul.** Celui de la
+proposition est fixé par le programme (§8). Le régime fusionné en porte aussi un,
+que lisent les études qui comparent la proposition à un régime unique au taux
+d'aujourd'hui (variantes `*_regime_unique`, `scripts/solde_fusion.py`). Le retenir
+« au plus défavorable » n'aurait pas de sens : un taux plus faible réduit les droits, mais
 réduit tout autant les prélèvements. Retenir le maximum n'est pas meilleur : ce
 maximum est aujourd'hui le taux d'équilibre d'une caisse publique
 (<!--chiffre:mesure(fusion?champ=taux_cotisation_retraite&critere=le_plus_eleve)-->41,8<!--/--> %), fixé pour combler un déficit et non pour ouvrir des droits. Le
@@ -774,17 +783,15 @@ retraite complète. Modifiable par `RegleFusion.critere_taux`.
 
 Le régime unique **hérite aussi de la répartition salarié/employeur** de ses
 régimes pivots : <!--chiffre:mesure(fusion?champ=taux_cotisation_salarie)-->10,45<!--/--> % de part salariale sur <!--chiffre:mesure(fusion?champ=taux_cotisation_retraite)-->25,83<!--/--> % en 2026. Ce n'est pas une
-décision de la fusion mais la conséquence de ce qui la compose, et c'est elle
-qui, après la bascule, sépare le scénario 5 du scénario 3. Une exception : un
+décision de la fusion mais la conséquence de ce qui la compose. Une exception : un
 assuré qui n'avait pas d'employeur — artisan, libéral — n'en gagne pas un en
 changeant de régime ; le taux unique lui est alors intégralement personnel.
 
-**Conséquence à connaître.** Ce taux appliqué à une assiette déplafonnée
-augmente fortement les cotisations des indépendants et des professions
-libérales, qui cotisent aujourd'hui à taux plus faible et sur assiette plafonnée.
-Leur pension notionnelle monte en proportion : c'est pour eux la seule ligne du
-tableau des cas types qui progresse. Le résultat est correct, il faut seulement
-savoir qu'il traduit une hausse de prélèvement, pas un cadeau.
+**Conséquence à connaître.** Un taux unique appliqué à une assiette déplafonnée
+change ce que versent les indépendants et les professions libérales, qui
+cotisent aujourd'hui à taux plus faible au-dessus du plafond. Leur pension
+notionnelle suit : le résultat est correct, il faut seulement savoir qu'il
+traduit un prélèvement différent, pas un cadeau.
 
 ---
 
@@ -1248,7 +1255,7 @@ référence est de <!--chiffre:mesure(parametre?nom=age_reference_fixe)-->64<!--
 <!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&quoi=diviseur_service)-->27,46<!--/--> années. L'écart entre les deux, environ <!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&quoi=ecart_diviseurs)-->12<!--/--> %, est retiré de
 droits que le système actuel aurait servis sans décote — l'anticipation est
 payée une seconde fois, sur le passé. La pension du scénario 3 passe de
-<!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&quoi=pension)-->26 259<!--/--> € à <!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&conversion=liquidation&quoi=pension)-->28 060<!--/--> € par an lorsqu'on retient l'autre convention. Un
+<!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&quoi=pension)-->26 258<!--/--> € à <!--chiffre:mesure(droits_acquis?generation=1975&debut=21&depart=62&conversion=liquidation&quoi=pension)-->28 059<!--/--> € par an lorsqu'on retient l'autre convention. Un
 départ à l'âge de référence lui-même ne sépare pas les deux : le diviseur est
 alors le même.
 
@@ -1543,19 +1550,15 @@ militaire et civil le rapport que la Cour mesure entre leurs deux parts.
 `ConstructeurCompte.parts_retraite_seule` la calcule,
 `legislation/contribution_etat_retraite_seule.csv` porte le tableau.
 
-#### Après la bascule, le régime unique tranche
+#### Après la bascule, chaque employeur garde son taux
 
-À compter de la bascule il n'y a plus ni fonction publique ni régimes spéciaux :
-un seul régime, dont le taux est la somme des taux du statut pivot privé (§7).
-Il en **hérite la répartition** salarié/employeur — <!--chiffre:mesure(fusion?champ=taux_cotisation_salarie)-->10,45<!--/--> % de part salariale
-sur <!--chiffre:mesure(fusion?champ=taux_cotisation_retraite)-->25,83<!--/--> % en 2026 — et c'est elle qui sépare le scénario 5 du scénario 3 après
-la bascule. Il n'y a donc, après la bascule, aucune contribution publique à
-retrouver décret par décret : la réforme l'a remplacée.
+Les scénarios 2 à 5 ne fusionnent aucun régime : la fusion est une mesure de la
+proposition (§7). Après la bascule, chaque régime prélève aux derniers taux
+connus, et l'employeur public verse le sien. C'est ce taux, comme avant la
+bascule, qui sépare le scénario 5 du scénario 3 et le scénario 4 du scénario 2.
 
-Une exception, et une seule : un assuré qui n'avait pas d'employeur n'en gagne
-pas un en changeant de régime. Un artisan cotise seul avant la bascule ; il
-cotise seul après, à un taux plus élevé — c'est déjà ce que dit le modèle (§7),
-et la répartition doit le suivre.
+Un assuré qui n'avait pas d'employeur n'en gagne pas un dans la proposition non
+plus : un artisan cotise seul avant la bascule, et seul après, au taux unique.
 
 #### Ce que ces scénarios ne disent pas
 
@@ -2317,7 +2320,7 @@ quater le dit.
 un système notionnel réel relèverait ses pensions jusqu'à l'équilibre, ou les
 abaisserait, par un facteur commun à toutes les pensions de l'année. Un
 coefficient supérieur à un n'est donc pas une économie mais une MARGE, et lire
-les <!--chiffre:mesure(coefficient?scenario=3&annee=2070)-->1,63<!--/--> du scénario 3 en 2070 comme une économie de <!--chiffre:mesure(coefficient?scenario=3&annee=2070&quoi=economie)-->39<!--/--> % est un contresens : à
+les <!--chiffre:mesure(coefficient?scenario=3&annee=2070)-->1,69<!--/--> du scénario 3 en 2070 comme une économie de <!--chiffre:mesure(coefficient?scenario=3&annee=2070&quoi=economie)-->41<!--/--> % est un contresens : à
 prélèvement inchangé, ce système servirait autant que le nôtre, autrement
 réparti entre les carrières. Le facteur étant commun, l'appliquer déplacerait
 les niveaux sans toucher aux écarts, qui sont l'objet du modèle.

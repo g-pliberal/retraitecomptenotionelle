@@ -135,7 +135,7 @@ tout en euros d'aujourd'hui, par mois. Ce que l'exemple donne :
 | Système | Pension nette par mois | Écart au système actuel |
 |---|---|---|
 | 1. Système de répartition actuel | <!--chiffre:mesure(simulateur?systeme=1&montants=net)-->2 730<!--/--> € | référence |
-| 2. Ce que vous avez cotisé, part salariale seule | <!--chiffre:mesure(simulateur?systeme=2&montants=net)-->667<!--/--> € | <!--chiffre:mesure(simulateur?systeme=2&quoi=ecart&montants=net)-->-75,6<!--/--> % |
+| 2. Ce que vous avez cotisé, part salariale seule | <!--chiffre:mesure(simulateur?systeme=2&montants=net)-->666<!--/--> € | <!--chiffre:mesure(simulateur?systeme=2&quoi=ecart&montants=net)-->-75,6<!--/--> % |
 | 3. Ce que vous avez cotisé, part salariale + patronale | <!--chiffre:mesure(simulateur?systeme=3&montants=net)-->1 647<!--/--> € | <!--chiffre:mesure(simulateur?systeme=3&quoi=ecart&montants=net)-->-39,7<!--/--> % |
 | 4. La proposition du Parti libéral français | <!--chiffre:mesure(simulateur?systeme=4&montants=net)-->1 976<!--/--> € | <!--chiffre:mesure(simulateur?systeme=4&quoi=ecart&montants=net)-->-27,6<!--/--> % |
 
@@ -220,7 +220,7 @@ l'impôt », sous les résultats, en donne la règle.
 | Système | Pension nette par mois | Écart |
 |---|---|---|
 | 1. Actuel | <!--chiffre:mesure(simulateur?systeme=1&naissance=1975-01-01&debut=1998-09-01&statut=fonctionnaire_etat&salaire=3000&unite_revenu=euros_mois&montants=net&liquidation=2039-01-01)-->2 730<!--/--> € | référence |
-| 3. Ce qui a été cotisé, deux parts | <!--chiffre:mesure(simulateur?systeme=3&naissance=1975-01-01&debut=1998-09-01&statut=fonctionnaire_etat&salaire=3000&unite_revenu=euros_mois&montants=net&liquidation=2039-01-01)-->2 344<!--/--> € | <!--chiffre:mesure(simulateur?systeme=3&quoi=ecart&naissance=1975-01-01&debut=1998-09-01&statut=fonctionnaire_etat&salaire=3000&unite_revenu=euros_mois&montants=net&liquidation=2039-01-01)-->-14,2<!--/--> % |
+| 3. Ce qui a été cotisé, deux parts | <!--chiffre:mesure(simulateur?systeme=3&naissance=1975-01-01&debut=1998-09-01&statut=fonctionnaire_etat&salaire=3000&unite_revenu=euros_mois&montants=net&liquidation=2039-01-01)-->3 049<!--/--> € | <!--chiffre:mesure(simulateur?systeme=3&quoi=ecart&naissance=1975-01-01&debut=1998-09-01&statut=fonctionnaire_etat&salaire=3000&unite_revenu=euros_mois&montants=net&liquidation=2039-01-01)-->11,7<!--/--> % |
 | 4. La proposition | <!--chiffre:mesure(simulateur?systeme=4&naissance=1975-01-01&debut=1998-09-01&statut=fonctionnaire_etat&salaire=3000&unite_revenu=euros_mois&montants=net&liquidation=2039-01-01)-->2 515<!--/--> € | <!--chiffre:mesure(simulateur?systeme=4&quoi=ecart&naissance=1975-01-01&debut=1998-09-01&statut=fonctionnaire_etat&salaire=3000&unite_revenu=euros_mois&montants=net&liquidation=2039-01-01)-->-7,9<!--/--> % |
 
 C'est le cas qu'on attend au tournant, et il faut savoir le dire : l'État
@@ -229,10 +229,11 @@ privé verse (jusqu'à <!--chiffre:cellule(data/reference/legislation/contributi
 cotisation : il paie toutes les pensions de l'année, celles de La Poste et
 d'Orange, l'invalidité, les majorations pour enfants, les départs anticipés.
 Le compte n'en reçoit que la part que la Cour des comptes rattache à la
-retraite de l'agent lui-même, un peu plus de la moitié, et la pension reste
-alors sous celle que le régime sert. Si la salle demande ce que donnerait le taux entier : le compte recevait tout
-jusqu'au 24 septembre 2026, et la pension passait au-dessus de celle du
-régime ; c'était porter au compte de l'agent ce que l'État verse pour
+retraite de l'agent lui-même, un peu plus de la moitié. C'est encore bien plus
+que ce qu'un employeur privé verse, et le compte rend ici plus que le régime ne
+sert. La proposition ne garde pas ce taux après 2026 : elle ramène tout le
+monde au même. Si la salle demande ce que donnerait le taux entier : plus
+encore, mais ce serait porter au compte de l'agent ce que l'État verse pour
 d'autres.
 
 **Née en 2000, salariée du privé au salaire moyen**, 2 751 € net, entrée en
@@ -246,8 +247,8 @@ septembre 2022, départ en janvier 2064 à 64 ans :
 | 4. La proposition | <!--chiffre:mesure(simulateur?systeme=4&naissance=2000-01-01&debut=2022-09-01&statut=salarie_prive_non_cadre&salaire=2751&unite_revenu=euros_mois&montants=net&liquidation=2064-01-01)-->1 888<!--/--> € | <!--chiffre:mesure(simulateur?systeme=4&quoi=ecart&naissance=2000-01-01&debut=2022-09-01&statut=salarie_prive_non_cadre&salaire=2751&unite_revenu=euros_mois&montants=net&liquidation=2064-01-01)-->-24,3<!--/--> % |
 
 C'est la carrière qui cotise presque entièrement après la bascule : la
-rente capitalisée y pèse le plus, et l'écart entre 3 et 4 est le plus large
-des quatre exemples. Rappeler que le système 1 de cette génération est celui
+rente capitalisée y pèse le plus, et c'est des quatre exemples celui où le
+système 4 devance le plus le 3. Rappeler que le système 1 de cette génération est celui
 que le Conseil d'orientation des retraites projette en déficit de <!--chiffre:mesure(coefficient?scenario=1&en=manque)-->16<!--/--> % de la
 facture en <!--chiffre:mesure(coefficient?scenario=1&quoi=annee)-->2070<!--/--> : la colonne de référence n'est pas un point fixe.
 

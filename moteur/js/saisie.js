@@ -616,8 +616,8 @@ export const DISPOSITIFS_D_INSERTION = [
 ];
 
 /**
- * Bornes des deux années que l'utilisateur peut choisir : celle de la bascule
- * au régime unique, et celle des euros constants dans lesquels les montants
+ * Bornes des deux années que l'utilisateur peut choisir : celle où la réforme
+ * commence, et celle des euros constants dans lesquels les montants
  * sont exprimés. Elles étaient déclarées sur les champs du formulaire, donc
  * opposables au navigateur seulement : une adresse forgée à la main les
  * franchissait sans rien déclencher, et « ?euros=9999 » faisait afficher au

@@ -1,0 +1,11 @@
+# Le scénario 3 sous un régime unique après la bascule, l'étude de
+# scripts/solde_fusion.py : la pile du scénario, et la couche de la proposition
+# qui fond tous les régimes en un. Elle n'est pas un scénario du site et n'entre
+# pas au paquet : l'étude la fait calculer à la place du scénario, dont elle
+# porte le numéro.
+schema_version: 1
+id: notionnel_prospectif_regime_unique
+nom: Notionnel dès {bascule}, part salariale, sous un régime unique
+numero: 3
+libelle: Comptes notionnels à compter de la bascule, sous un régime unique
+couches: [droit_reel, contributif_seul, valorisation_des_droits_acquis, comptes_notionnels, regime_unique]

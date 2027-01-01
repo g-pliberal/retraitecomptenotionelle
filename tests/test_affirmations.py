@@ -529,17 +529,30 @@ def _(m: Modele):
     accepte — dix fois le salaire moyen —, parce que c'est la seule où la
     question se posait : en deçà de 9,2 fois le salaire moyen, aucun plafond
     n'a jamais mordu. AVANT, en revanche, les bornes des fiches rognent
-    toujours, et elles le doivent : c'est ce que l'assuré a vraiment versé. Dans
-    la proposition, l'Agirc-Arrco garde les siennes jusqu'à son entrée au compte,
-    en 2030 (décision 154) ; dans le système 3, la bascule les lève pour tous.
+    toujours, et elles le doivent : c'est ce que l'assuré a vraiment versé.
+    L'Agirc-Arrco garde les siennes jusqu'à son entrée au compte, en 2030
+    (décision 154). Seule la proposition les lève : les systèmes 2 et 3 gardent
+    celles de chaque régime.
     """
     assert m.base.plafond_assiette_en_pass is None
-    for scenario, debut in (("notionnel_liberal", 2030),
-                            ("notionnel_retroactif_employeur", m.base.annee_bascule)):
-        apres = [c for c in getattr(m.haut_revenu, scenario).compte.cotisations
-                 if c.annee >= debut and not c.nulle]
-        assert apres
-        assert all(c.assiette_retenue >= c.revenu - 1.0 for c in apres), scenario
+    apres = [c for c in m.haut_revenu.notionnel_liberal.compte.cotisations
+             if c.annee >= 2030 and not c.nulle]
+    assert apres
+    assert all(c.assiette_retenue >= c.revenu - 1.0 for c in apres)
+
+
+@controle("cotisations_au_taux_du_regime")
+def _(m: Modele):
+    """Quatre ans après la bascule, la part salariale qui entre au compte est
+    celle que chaque régime prélève : 6,90 et 0,40 % à la base (D. 242-4 du code
+    de la sécurité sociale), 3,15 % à l'Agirc-Arrco pour un salarié sous le
+    plafond ; 11,10 % du seul traitement (D. 61-1 du code des pensions), soit
+    les quatre cinquièmes de la paie de cette fonctionnaire.
+    """
+    for comparaison, taux in ((m.defaut, 0.1045), (m.fonctionnaire, 0.8 * 0.1110)):
+        (annee,) = [c for c in comparaison.notionnel_retroactif.compte.cotisations
+                    if c.annee == 2030]
+        assert _proche(annee.taux_effectif, taux)
 
 
 # .. la bascule, le taux unique, le régime unique ...........................

@@ -42,13 +42,10 @@
  * d'équilibre de l'Agirc-Arrco — l'ASF, l'AGFF, la CET de l'Agirc, la CEG et la
  * CET —, que le compte ne porte pas, mais que la paie supporte pour la retraite
  * complémentaire (`cotisationsVersees`, `contributions-equilibre.js`). Les
- * scénarios 2 à 5 ne diffèrent entre eux que par ce qui est porté au compte, non
- * par ce que la paie supporte : l'employeur verse toujours sa part, elle finance
- * toujours le système, elle n'ouvre plus de droit à celui qui la voit passer.
- * Ils versent donc tous ce que prélève le compte du scénario 4, et jusqu'à la
- * bascule les contributions d'équilibre (`cotisationsReformees`) : ce que verse
- * le scénario 1 jusqu'à elle, puis le taux du régime fusionné, qu'ils prélèvent
- * pour tous et qui remplace la complémentaire et ses contributions. Le 6 verse
+ * scénarios 2 à 5 versent ce que verse le scénario 1, toute la carrière : ils
+ * changent ce qui est porté au compte, non ce que la paie supporte ; l'employeur
+ * verse toujours sa part, même quand elle n'ouvre plus de droit à celui qui la
+ * voit passer. Le 6 verse
  * ce que verse le scénario 1 jusqu'à la bascule, puis son taux unique et les
  * deux parts de son pilier capitalisé, puisque la rente qu'il sert entre dans ce
  * qu'il reçoit (`cotisationsLiberales`). Ce que les régimes provisionnés — le
@@ -541,15 +538,14 @@ function trieesParAnnee(map) {
  * l'État la part que `parametres.contribution_etat` lui rattache, et les
  * contributions d'équilibre de l'Agirc-Arrco.
  *
- * Le compte des scénarios 4 et 5, bâti sans le régime fusionné de la bascule :
- * il porte, chaque année, les taux du droit en vigueur de chaque régime, part
- * patronale comprise. Pour l'État, qui ne cotise pas mais équilibre, le défaut
- * est la part de son taux que la Cour des comptes rattache à la retraite de
- * l'agent lui-même — 44,1 % du traitement d'un civil en 2025 sur 78,28 % versés
- * (`ContributionEtat.RETRAITE_SEULE`, `config.js`) : le reste paie
- * l'invalidité, les majorations pour enfants, les départs anticipés et la
- * démographie du régime, ce que le COR retire aussi de son rendement interne en
- * n'y comptant que les cotisations, « sans les autres ressources telles que les
+ * C'est le compte du scénario 4 : il porte, chaque année, les taux du droit en
+ * vigueur de chaque régime, part patronale comprise. Pour l'État, qui ne cotise
+ * pas mais équilibre, le défaut est la part de son taux que la Cour des comptes
+ * rattache à la retraite de l'agent lui-même — 44,1 % du traitement d'un civil
+ * en 2025 sur 78,28 % versés (`ContributionEtat.RETRAITE_SEULE`, `config.js`) :
+ * le reste paie l'invalidité, les majorations pour enfants, les départs anticipés
+ * et la démographie du régime, ce que le COR retire aussi de son rendement interne
+ * en n'y comptant que les cotisations, « sans les autres ressources telles que les
  * impôts et taxes affectés et les transferts ». Le COR et TRAJECTOiRE ne
  * comptent, pour l'État, que la retenue de l'agent ; la recette de la page Coût,
  * le taux entier (`TAUX_REELS`, `cout.py`). Ce que les régimes provisionnés
@@ -568,27 +564,6 @@ export function cotisationsVersees(simulateur, carriere) {
   return parAnnee([
     ...compte.cotisations.map((ligne) => [ligne.annee, ligne.cotisation]),
     ...trieesParAnnee(contributionsDUneCarriere(simulateur, carriere)),
-  ]);
-}
-
-/**
- * Ce que versent les scénarios 2 à 5 : ce que prélève le compte du scénario 4,
- * part patronale comprise — les taux du droit en vigueur jusqu'à la bascule,
- * ceux de `cotisationsVersees`, puis le taux du régime fusionné, celui du
- * statut pivot, que la réforme prélève pour tous. Un agent de l'État n'y verse
- * plus, après la bascule, que ce taux-là : la contribution d'équilibre de l'État
- * ne finance plus ses droits. Les contributions d'équilibre de l'Agirc-Arrco
- * s'y ajoutent jusqu'à la bascule, où la paie les supportait ; après elle, le
- * régime fusionné remplace la complémentaire, et son taux les omet, comme celui
- * du scénario 6.
- */
-export function cotisationsReformees(simulateur, comparaison) {
-  const compte = comparaison.notionnel_retroactif_employeur.compte;
-  const bascule = simulateur.parametres.annee_bascule;
-  const equilibre = contributionsDUneCarriere(simulateur, comparaison.carriere);
-  return parAnnee([
-    ...compte.cotisations.map((ligne) => [ligne.annee, ligne.cotisation]),
-    ...trieesParAnnee(equilibre).filter(([annee]) => annee < bascule),
   ]);
 }
 
@@ -1199,11 +1174,10 @@ export function fluxDesSystemes(simulateur, comparaison, { nets = false, impot =
   };
 
   const systemes = { actuel: flux("actuel", versees, actuels) };
-  const reformees = cotisationsReformees(simulateur, comparaison);
   for (const [scenario] of comparaison.scenarios) {
     const cotisations = simulateur.calculs[scenario].garantie
       ? cotisationsLiberales(simulateur, versees, comparaison[scenario])
-      : reformees;
+      : versees;
     systemes[scenario] = flux(scenario, cotisations, niveauxNotionnels(
       simulateur, comparaison, scenario, revalorisation, actuels, derniere));
   }

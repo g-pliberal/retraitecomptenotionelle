@@ -2137,12 +2137,12 @@ affirmations:
     etat: verifiee
     controle: la_masse_salariale_reduit_l_ecart
 
-  - id: methode.premier_euro_sans_plafond
+  - id: methode.taux_du_regime
     page: /methode
-    extrait: "Chaque cotisation retraite réellement versée, au premier euro et sans plafond."
-    porte: après la bascule, l'assiette du compte est le revenu entier, sans borne haute ni basse
+    extrait: "Chaque cotisation retraite réellement versée, au taux de votre régime cette année-là."
+    porte: le compte reçoit, avant comme après la bascule, ce que le régime de l'assuré prélève
     etat: verifiee
-    controle: assiette_deplafonnee_apres_la_bascule
+    controle: cotisations_au_taux_du_regime
 
   - id: methode.triple_lock
     page: /methode

@@ -8,14 +8,13 @@
 
 CE QU'IL MESURE
 ---------------
-La page Coût confronte chaque système aux ressources du système actuel, et
-ne fait suivre la recette au TAUX que pour le scénario 6, qui pose 18 %. Les
-scénarios 2 à 5, eux, fusionnent tous les régimes à la bascule dans un régime
-unique dont ``moteur/fusion.py`` retient le taux du statut pivot privé — et
-ce régime unique change aussi ce qui est PRÉLEVÉ : l'artisan cotise 25,8 %
-au lieu de 9, l'État 15 % du traitement au lieu de 82. La page ne le compte
-pas. Ce script le compte, et refait le solde sous quatre barèmes du régime
-unique, pour dire lequel tient :
+La proposition fond tous les régimes à la bascule en un seul, à 18 %. Ce script
+met en regard ce que donneraient d'autres taux du même régime unique. Les
+scénarios 2 à 5, sur le site, laissent à chaque régime son taux ; ici, une
+variante de chacun (``data/reference/variantes/``) empile la couche
+``regime_unique`` de la proposition. Un régime unique change aussi ce qui est
+PRÉLEVÉ — l'artisan cotise 25,8 % au lieu de 9, l'État 15 % du traitement au lieu
+de 82 —, et la recette le suit. Quatre barèmes, pour dire lequel tient :
 
     A  le régime unique du modèle : le taux du statut pivot, déplafonné ;
     B  le statut du salarié du privé généralisé à tous, avec ses tranches et
@@ -90,6 +89,7 @@ from retraite_notionnelle.donnees.depenses import DepensesRetraite  # noqa: E402
 from retraite_notionnelle.donnees.equilibre import ComptesRetraite  # noqa: E402
 from retraite_notionnelle.donnees.population import Population  # noqa: E402
 from retraite_notionnelle.donnees.simulateur import SimulateurDeDonnees  # noqa: E402
+from retraite_notionnelle.noyau import univers  # noqa: E402
 
 #: Les scénarios dont le régime unique fixe le taux après la bascule.
 SCENARIOS_FUSION: tuple[str, ...] = (
@@ -125,6 +125,11 @@ class Hypothese:
     def taux_affiche(self) -> float:
         """Le taux de la première tranche, celui que le plus grand nombre paie."""
         return self.bareme[0][1] if self.bareme else 0.0
+
+
+#: Aucun régime unique : les scénarios tels que le site les montre, chaque régime
+#: gardant ses taux. Le témoin de l'étude, que ``test_solde_fusion.py`` lit.
+SANS_REGIME_UNIQUE = Hypothese("0", "chaque régime garde ses taux", None)
 
 
 def hypotheses(simulateur: SimulateurDeDonnees, annee: int) -> dict[str, Hypothese]:
@@ -183,6 +188,18 @@ def parametres_de(hypothese: Hypothese, parametres: Parametres) -> Parametres:
     unique (``Parametres.bareme_regime_unique``, action 161), ou aucun, sous A,
     le régime unique du modèle."""
     return dataclasses.replace(parametres, bareme_regime_unique=hypothese.bareme)
+
+
+def simulateur_de(hypothese: Hypothese, parametres: Parametres) -> SimulateurDeDonnees:
+    """Le simulateur de l'étude : chaque scénario théorique remplacé par sa
+    variante sous un régime unique, au barème de ``hypothese`` ; tel qu'il est,
+    sans régime unique."""
+    if hypothese == SANS_REGIME_UNIQUE:
+        return SimulateurDeDonnees(parametres)
+    reference = parametres.racine_donnees / "reference"
+    lues = univers.charger(reference / "variantes", reference / "couches", reference / "regles")
+    return SimulateurDeDonnees(parametres_de(hypothese, parametres), variantes={
+        cle: lues[f"{cle}_regime_unique"] for cle in SCENARIOS_FUSION})
 
 
 class RegimeUniqueVariante:
@@ -358,7 +375,7 @@ def _calculer(hypothese: Hypothese, parametres: Parametres,
     racine = parametres.racine_donnees
     depenses, population = DepensesRetraite(racine), Population(racine)
     comptes, assiette = ComptesRetraite(racine), AssietteActivite(racine)
-    simulateur = SimulateurDeDonnees(parametres_de(hypothese, parametres))
+    simulateur = simulateur_de(hypothese, parametres)
     with RegimeUniqueVariante(hypothese) as variante:
         cout = C.calculer_cout(simulateur, depenses, population, comptes,
                                assiette=assiette)

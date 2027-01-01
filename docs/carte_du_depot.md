@@ -77,7 +77,7 @@ jumeaux Python sont partis (action 161). Les témoins le tiennent :
 complètes, que le portage refait à l'octet (`tests/test_pont.py`), et
 <!--chiffre:entrees(tests/temoins/pages.json:)-->88<!--/--> pages figées, que
 `node --test` rejoue ;
-<!--chiffre:portage(valeurs)-->204 035<!--/--> nombres comparés, dont
+<!--chiffre:portage(valeurs)-->203 954<!--/--> nombres comparés, dont
 <!--chiffre:portage(identiques)-->100,0<!--/--> % identiques au bit près.
 
 Une exception, voulue : le coût pour toute la population ne se calcule qu'en
@@ -183,6 +183,7 @@ le code, et le moteur refuse ce qu'il ne sait pas calculer.
 | `valorisation_des_droits_acquis` : le droit réel jusqu'à la bascule, puis ses droits convertis en capital | | | ● | | ● | |
 | `comptes_notionnels` : les cotisations portées au compte, revalorisées, puis converties en rente | | ● | ● | ● | ● | ● |
 | `part_patronale` : la cotisation de l'employeur portée au compte avec celle du salarié | | | | ● | ● | ● |
+| `regime_unique` : tous les régimes fondus en un à la bascule ; aux scénarios 2 à 5, chacun garde ses taux | | | | | | ● |
 | `taux_unique` : <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % pour tous, à compter de la bascule | | | | | | ● |
 | `capitalisation_obligatoire` : <!--chiffre:mesure(parametre?nom=taux_capitalisation_obligatoire)-->5<!--/--> points obligatoires et <!--chiffre:mesure(parametre?nom=taux_capitalisation_volontaire)-->5<!--/--> volontaires, capitalisés | | | | | | ● |
 | `garantie_vieillesse` : la garantie qui remplace le minimum vieillesse | | | | | | ● |

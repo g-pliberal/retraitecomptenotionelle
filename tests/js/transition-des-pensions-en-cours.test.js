@@ -325,13 +325,13 @@ test("la fiche que le site affiche est celle de la réforme finie, sur le salair
     artisan.reference.droitEnVigueur.retraiteSalarie, "l'artisan");
 });
 
-test("les autres systèmes gardent le taux unique dès 2026 : la transition n'est qu'à la proposition", () => {
+test("les autres systèmes gardent chaque caisse et ses taux : la transition n'est qu'à la proposition", () => {
   const { notionnel_retroactif: deux, notionnel_retroactif_employeur: quatre } = simple(
     "salarie_prive_non_cadre");
   for (const { compte } of [deux, quatre]) {
-    for (const annee of [2026, 2029]) {
+    for (const annee of [2026, 2029, 2030, 2039]) {
       const { regimes } = compte.cotisations.find((c) => c.annee === annee);
-      assert.deepEqual(regimes, ["regime_unifie"], String(annee));
+      assert.deepEqual(regimes, ["regime_general", "agirc_arrco"], String(annee));
     }
   }
 });

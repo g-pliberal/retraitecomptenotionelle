@@ -98,18 +98,24 @@ cotisation que les régimes de l'assuré prélevaient alors, sur leurs assiettes
 à leurs taux. Les scénarios 2 et 4 remontent à 1941, quand la retraite des
 salariés du privé est passée en répartition. Une année sans cotisation n'ajoute
 rien, sauf ce qu'un tiers a versé pour l'assuré, comme l'Unédic pour la retraite
-complémentaire d'un chômeur indemnisé. De ce que verse l'État employeur, les
-scénarios 4 et 5 ne retiennent que la part que la Cour des comptes rattache à la
-retraite de l'agent lui-même : le reste équilibre un régime, et n'est la
-cotisation de personne.
+complémentaire d'un chômeur indemnisé.
+
+Une cotisation se calcule sur la rémunération d'une personne, et se verse pour
+elle à son régime. Ce qui équilibre un régime n'est la cotisation de personne, et
+reste hors du compte. De ce que verse l'État employeur, les scénarios 4 et 5 ne
+retiennent donc que la part que la Cour des comptes rattache à la retraite de
+l'agent lui-même. Les contributions d'équilibre de la complémentaire du privé
+(CEG et CET) restent dehors aussi, parce qu'elles n'ouvrent aucun point. Elles se
+prélèvent pourtant sur la paie, et le COR les compte dans la cotisation d'un
+salarié : c'est une convention du modèle.
 
 La retraite additionnelle de la fonction publique (RAFP) reste hors du compte,
 parce qu'elle est placée. Une réforme de la répartition ne l'atteint pas ; elle
 est servie à l'identique et affichée à côté.
 
-À partir de la bascule, le modèle applique encore à chaque assuré le taux d'un
-salarié du privé, quel que soit son régime. C'est une convention provisoire, et
-non une règle de la théorie, qui demande les cotisations réellement versées.
+À partir de la bascule, chaque régime continue de prélever à ses taux, les
+derniers connus et les hausses déjà fixées par un texte. Le calcul des pensions
+change, non les cotisations.
 
 ### La revalorisation du compte
 

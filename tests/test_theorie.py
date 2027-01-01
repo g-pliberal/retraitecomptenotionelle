@@ -36,10 +36,6 @@ LOIS = RACINE_DONNEES / "reference" / "comptes_notionnels_etrangers.yaml"
 #: la part salariale seule ou les deux parts.
 PURS = ("notionnel_retroactif", "notionnel_prospectif",
         "notionnel_retroactif_employeur", "notionnel_prospectif_employeur")
-#: Ce que les comptes purs empruntent encore à la proposition, et qui doit en
-#: sortir : le même taux pour tous à la bascule, quand la théorie demande les
-#: cotisations réellement versées à chaque régime (action 199).
-EMPRUNTS = {"fusion_des_regimes"}
 #: Ce qui n'est pas de la théorie, et qu'aucun de ses textes ne nomme.
 D_UN_PARTI = re.compile(
     r"parti libéral|libéral français|\bPLF\b|\bla proposition\b|\bdu parti\b|"
@@ -53,12 +49,11 @@ def theorie() -> dict[str, dict]:
 
 
 def test_les_comptes_purs_n_ajoutent_que_la_theorie(theorie):
-    """Les scénarios 2 à 5 n'empruntent rien à la proposition, hors ce qui est
-    déclaré ; et la proposition s'ajoute à la théorie sans la refaire."""
+    """Les scénarios 2 à 5 n'empruntent rien à la proposition, et chaque fiche de
+    la théorie sert ; la proposition s'ajoute à la théorie sans la refaire."""
     tous = univers.charger()
     ajoutees = {f for cle in PURS for f in tous[cle].ajoutees}
-    assert ajoutees - set(theorie) <= EMPRUNTS
-    assert set(theorie) <= ajoutees, "une fiche de la théorie ne sert aucun compte pur"
+    assert ajoutees == set(theorie)
     assert not set(theorie) & set(carte.fiches_de_la_proposition())
 
 

@@ -1634,7 +1634,8 @@ def test_le_detail_de_la_proposition_dit_les_annees_au_taux_unique_et_la_caisse_
     assert ("Ici, les années 2030 à 2039 sont cotisées à 18 % ; celles d'avant 2030 le sont aux "
             "taux réels") in corps
     assert "le système 3 jusqu'à 2030, puis 18 % en répartition" in corps
-    assert "Au système 4, c'est à partir de 2030, quand votre complémentaire y entre." in corps
+    assert ("Au système 4, un régime unique remplace les autres à partir de 2030, quand votre "
+            "complémentaire y entre : ce qui lui est versé a sa ligne") in corps
 
     artisan = rendre("/simuler", {**SIMULATION_TEMOIN, "statut": "artisan",
                                   "liquidation": "2040-01-01"})[1]
@@ -3742,25 +3743,21 @@ def test_la_phrase_sur_les_femmes_dit_ce_que_son_tableau_montre():
     assert "tombe en général plus bas" not in texte
 
 
-def test_la_methode_dit_du_regime_unique_ce_que_le_compte_en_lit(contexte, saisies):
-    """« Chaque paramètre est le plus défavorable de l'ensemble », cotisation
-    comprise : elle ne l'est pas, c'est celle d'un salarié du privé, régime
-    général et Agirc-Arrco additionnés, et la proposition prend la sienne. Le
-    système 2 n'en porte que la part salariale, quand la phrase lui prêtait les
-    deux (action 199). Et aucun compte notionnel ne lit les trimestres requis ni
-    l'âge du taux plein qu'elle donnait."""
+def test_la_methode_dit_que_seule_la_proposition_a_un_regime_unique(contexte):
+    """Le régime unique est une mesure du programme : les comptes théoriques, qui
+    disent ce que rend ce que chacun verse, gardent à chaque régime ses
+    cotisations après la bascule. Et aucun compte notionnel ne lit de trimestres
+    requis ni d'âge du taux plein."""
     texte = _sans_balises(rendre("/methode", {})[1])
-    debut = texte.index("La fusion des régimes")
-    fusion = texte[debut:texte.index("Une carrière, plusieurs métiers", debut)]
-    fusionne = saisies.simulateur().regime_fusionne
-    taux, part_salariale = (_sans_balises(g.pourcentage(valeur, False, 2)) for valeur in (
-        fusionne.taux_cotisation_retraite, fusionne.taux_cotisation_salarie))
+    debut = texte.index("Un régime unique, dans la proposition seule")
+    fusion = " ".join(
+        texte[debut:texte.index("Une carrière, plusieurs métiers", debut)].split())
     liberal = _sans_balises(g.pourcentage(contexte.base.taux_cotisation_liberal, False, 0))
-    assert (taux, part_salariale, liberal) == ("25,83 %", "10,45 %", "18 %")
-    assert f"{taux} au système 3" in fusion and f"{liberal} à la proposition" in fusion
-    assert f"le système 2 ne retient que la part salariale, {part_salariale}" in fusion
+    assert liberal == "18 %"
+    assert "Aux systèmes 2 et 3, chaque régime garde ses taux après 2026" in fusion
+    assert f"les remplace par un régime unique : {liberal} du salaire entier" in fusion
     assert "plus défavorable" not in fusion
-    assert "ni trimestres requis ni âge du taux plein" in fusion
+    assert "Aucun de ces comptes n'a de trimestres requis ni d'âge du taux plein" in fusion
 
 
 def test_le_tableau_de_l_accueil_dit_ce_que_devient_l_argent_d_un_mort():
@@ -4056,7 +4053,7 @@ def test_la_methode_et_les_carrieres_types_disent_quand_vient_le_taux_unique():
     assert "La proposition ajoute, à compter de 2026" not in methode
     assert ("La proposition ajoute, dès que la cotisation passe à 18 %, en 2026 pour un "
             "fonctionnaire, en 2030 pour un salarié du privé, une cotisation de 5 %") in methode
-    assert ("une complémentaire qui a des réserves n'y entre qu'une fois celles-ci épuisées : "
+    assert ("Une complémentaire qui a des réserves n'y entre qu'une fois celles-ci épuisées : "
             "l'Agirc-Arrco en 2030, la caisse des avocats en 2042, l'Ircantec des contractuels "
             "publics en 2055, les caisses des indépendants, des libéraux et des navigants après "
             "2070") in methode

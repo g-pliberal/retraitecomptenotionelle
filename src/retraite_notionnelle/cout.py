@@ -2935,16 +2935,12 @@ def _pensionnes(simulateur: SimulateurDeDonnees, cas_types: tuple[CasType, ...],
             validations=tuple(None if c is None else c["trimestres_valides"] for c in cohortes),
             conditions=tuple(None if c is None else c["conditions"] for c in cohortes),
             cotisations={
-                # Ce que le droit en vigueur prélève sur la carrière, année par
-                # année et sans bascule : le dénominateur du rapport de
-                # recettes. Il ne peut pas être le compte du scénario 4.
-                # Celui-là fusionne les régimes à la bascule et prélève ensuite
-                # le taux du statut pivot privé pour TOUT LE MONDE : c'est déjà
-                # une réforme, et la comparer au scénario 6 reviendrait à
-                # comparer deux réformes. Ce qu'il faut est ce que le DROIT EN
-                # VIGUEUR prélèverait, régime par régime, sur les mêmes
-                # carrières et jusqu'en 2070 — c'est-à-dire le même compte
-                # SANS régime fusionné.
+                # Ce que le droit en vigueur prélève sur la carrière, régime par
+                # régime, année par année et jusqu'en 2070 : le dénominateur du
+                # rapport de recettes. C'est le compte du scénario 4, à la
+                # contribution de l'État près : la recette compte son taux
+                # entier, le compte la seule part que la Cour des comptes
+                # rattache à la retraite de l'agent (``contribution_etat``).
                 TAUX_REELS: dict(simulee["prelevement"]),
                 # Les revenus d'activité aux âges du droit en vigueur ; ceux
                 # de la proposition sont dans ses volets.

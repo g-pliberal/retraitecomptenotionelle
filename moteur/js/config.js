@@ -319,6 +319,7 @@ export const PARAMETRES_DEFAUT = Object.freeze({
   // (AGE_TERMINAL), pas un paramètre de simulation.
 
   // --- Fusion des régimes ---------------------------------------------------
+  //: Dans la proposition seule ; les scénarios 2 à 5 gardent chaque régime.
   fusion_au_plus_defavorable: true,
   //: Le barème du régime unique après la bascule : `null`, le défaut, prélève
   //: le taux du régime fusionné ; une suite de tranches `[haute, taux,

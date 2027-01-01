@@ -602,9 +602,12 @@ def test_l_ecart_des_scenarios_prospectifs_se_creuse_sans_retour(avenir):
         # pas plus de dix pour cent de plus que le système qu'elle remplace.
         sommet = max(lignes, key=lambda l: l.rapports[scenario])
         assert sommet.rapports[scenario] < 1.10, scenario
-        # Et il est borné dans le temps : au plus trois pas de grille — la
-        # bosse d'emploi du COR s'achève en 2040, et le sommet avec elle.
-        assert sommet.annee <= avenir.annee_bascule + 3 * PAS_GENERATIONS, scenario
+        # Et il est borné dans le temps : au plus quatre pas de grille. La bosse
+        # d'emploi du COR s'achève en 2040, et le sommet du scénario 5 vient trois
+        # ans après depuis que chaque régime garde ses taux après la bascule
+        # (1er janvier 2027) : le compte des agents publics, qui reçoit la
+        # contribution de leur employeur, grossit plus longtemps.
+        assert sommet.annee <= avenir.annee_bascule + 4 * PAS_GENERATIONS, scenario
         # La décroissance se lit d'un PAS DE GRILLE à l'autre, et non d'une
         # année à l'autre : la grille échantillonne une génération sur cinq,
         # et la courbe ondule d'un ou deux dixièmes de point à l'intérieur du

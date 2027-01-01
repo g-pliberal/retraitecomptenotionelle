@@ -65,7 +65,7 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 | Régime spécial de retraite de la Banque de France | 14 769 | **aucune** |  |  |
 | hors de l'enquête de la DREES |  | 9 |  | 9 |
 
-**140 tests** sur 8 887 comparent au moins un morceau d'une pension à un tel chiffre ; 151 l'opposent à un autre modèle, qui peut se tromper avec nous, et 24 à une photo de ses propres résultats. Les autres tiennent notre lecture des textes, les données, la page Coût ou le programme : ils empêchent de casser une pension, ils ne la prouvent pas.
+**140 tests** sur 8 893 comparent au moins un morceau d'une pension à un tel chiffre ; 151 l'opposent à un autre modèle, qui peut se tromper avec nous, et 24 à une photo de ses propres résultats. Les autres tiennent notre lecture des textes, les données, la page Coût ou le programme : ils empêchent de casser une pension, ils ne la prouvent pas.
 
 **La carte de justesse** (`src/retraite_notionnelle/noyau/justesse.py`, action 194). L'état de la carte des règles, ci-dessus, est un mot que la fiche déclare ; celui-ci se calcule depuis les preuves, et personne ne l'écrit. Une partie est une règle sur une période : une version de fiche, ou la fiche entière tant qu'elle n'est pas découpée. Elle est prouvée quand son texte est lu avec sa trace et qu'une grille indépendante — des valeurs attendues posées depuis le seul texte, sans lire le code, sur chaque seuil de la règle — est verte ; un exemple officiel, un autre moteur ou le simulateur d'une caisse en sont des témoins, qui ne prouvent pas seuls.
 
@@ -238,11 +238,11 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 | Scénario | Univers | Couches posées sur le droit réel | Fiches ajoutées | Fiches du droit réel sans décision |
 |---|---|---|---|---|
 | 1 | `actuel` | aucune : c'est l'étalon | 0 | — |
-| 2 | `notionnel_retroactif` | `comptes_notionnels` | 5 | 166 sur 421 |
-| 3 | `notionnel_prospectif` | `contributif_seul`, `valorisation_des_droits_acquis`, `comptes_notionnels` | 6 | 166 sur 421 |
-| 4 | `notionnel_retroactif_employeur` | `comptes_notionnels`, `part_patronale` | 5 | 166 sur 421 |
-| 5 | `notionnel_prospectif_employeur` | `contributif_seul`, `valorisation_des_droits_acquis`, `comptes_notionnels`, `part_patronale` | 6 | 166 sur 421 |
-| 6 | `notionnel_liberal` | `comptes_notionnels`, `part_patronale`, `taux_unique`, `capitalisation_obligatoire`, `garantie_vieillesse`, `age_legal_de_la_proposition`, `transition_des_pensions_en_cours`, `fonds_des_mauvaises_annees` | 10 | 166 sur 421 |
+| 2 | `notionnel_retroactif` | `comptes_notionnels` | 4 | 166 sur 421 |
+| 3 | `notionnel_prospectif` | `contributif_seul`, `valorisation_des_droits_acquis`, `comptes_notionnels` | 5 | 166 sur 421 |
+| 4 | `notionnel_retroactif_employeur` | `comptes_notionnels`, `part_patronale` | 4 | 166 sur 421 |
+| 5 | `notionnel_prospectif_employeur` | `contributif_seul`, `valorisation_des_droits_acquis`, `comptes_notionnels`, `part_patronale` | 5 | 166 sur 421 |
+| 6 | `notionnel_liberal` | `comptes_notionnels`, `part_patronale`, `regime_unique`, `taux_unique`, `capitalisation_obligatoire`, `garantie_vieillesse`, `age_legal_de_la_proposition`, `transition_des_pensions_en_cours`, `fonds_des_mauvaises_annees` | 10 | 166 sur 421 |
 
 **La réorganisation** (§ 6.5, § 11). Les registres devenus des vues de la carte : la veille. Restent des registres : la frontière contributive, l'inventaire des régimes.
 
