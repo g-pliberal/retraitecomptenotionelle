@@ -877,7 +877,7 @@ le modèle fait rejoindre l'ASPA de 2028 à 2035 (fiches
 `complement_retraite_de_solidarite_nouvelle_caledonie`,
 `allocation_complementaire_de_retraite_polynesie`,
 `allocation_speciale_personnes_agees_mayotte`, `aspa_saint_pierre_et_miquelon`).
-Wallis-et-Futuna sert dès 60 ans, sous condition de ressources, une aide aux personnes
+Wallis-et-Futuna sert, sous condition d'âge et de ressources, une aide aux personnes
 âgées (délibération 91/AT/05 du 8 décembre 2005), que le modèle ne calcule pas : la
 délibération de 2023 qui en fixe le montant n'est pas trouvée. Ses limites :
 
