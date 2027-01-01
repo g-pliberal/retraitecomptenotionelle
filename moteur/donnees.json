@@ -52636,7 +52636,7 @@ null
 "fermeture":2018,
 "gestionnaires":["arrco"],
 "integre_dans":"agirc_arrco",
-"manque":"L'affiliation n'est obligatoire pour tous que depuis la loi du 29 décembre 1972. La pension prise depuis 1973 n'en change pas, la loi validant les services antérieurs (art. 5) ; le statut « salarié non cadre » est celui de l'entreprise couverte, et le non-cadre d'un secteur non couvert choisit le statut salarie_prive_non_cadre_generalise_en_1973, dont le compte notionnel ne porte rien avant 1973 (fiche services_passes_generalisation_1973). Le cadre n'est affilié qu'en 1974, 1975 ou 1976 selon son taux de tranche B (protocole du 6 juin 1973) : ses années de 1961 à 1973 sont des services passés, validés à une pension prise depuis 1974, convention du taux de 8 % de l'Agirc (fiche services_passes_cadres_1974). Le non-cadre n'est affilié qu'à 21 ans jusqu'en 1973 (accord de 1961, annexe I, art. 4 ; avenant n° 7, effet au 1er janvier 1974) : ses années d'avant ne donnent rien, ni la validation à 75 % des services d'avant 21 ans que le régime unique de l'Arrco applique aux services passés, non lue pour ces années-là.",
+"manque":"L'affiliation n'est obligatoire pour tous que depuis la loi du 29 décembre 1972. La pension prise depuis 1973 n'en change pas, la loi validant les services antérieurs (art. 5) ; le statut « salarié non cadre » est celui de l'entreprise couverte, et le non-cadre d'un secteur non couvert choisit le statut salarie_prive_non_cadre_generalise_en_1973, dont le compte notionnel ne porte rien avant 1973 (fiche services_passes_generalisation_1973). Le cadre n'est affilié qu'en 1974, 1975 ou 1976 selon son taux de tranche B (protocole du 6 juin 1973) : ses années de 1961 à 1973 sont des services passés, validés à une pension prise depuis 1974, convention du taux de 8 % de l'Agirc (fiche services_passes_cadres_1974). Le non-cadre n'est affilié qu'à 21 ans jusqu'en 1973 (accord de 1961, annexe I, art. 4 ; avenant n° 7, effet au 1er janvier 1974) : ses années d'avant, non cotisées, sont des services passés validés aux trois quarts (circulaire n° 98-15 ; fiche services_passes_unirs). Le taux de ces lignes est le minimum de l'accord ; le salarié du privé cotise à celui de son entreprise, pris à la moyenne (fiche taux_des_entreprises_agirc_arrco).",
 "nom":"Retraite complémentaire des salariés (Arrco)",
 "population":"Salariés du secteur privé, tranche 1",
 "raison_hors_champ":"",
@@ -52683,6 +52683,7 @@ null
 "statuts":[
 "salarie_prive_non_cadre",
 "salarie_prive_non_cadre_generalise_en_1973",
+"salarie_prive_non_cadre_entreprise_recente",
 "agent_cci_roubaix",
 "agent_cci_paris",
 "agent_compagnie_generale_eaux",

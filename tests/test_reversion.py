@@ -1603,7 +1603,10 @@ CADRE_AUX_TROIS_ENFANTS = {
 POINT_AGIRC_EN_2020 = 0.4378 * 1.2714 / 1.2588
 
 #: Chaque cas : ce qu'il change à ``CADRE_AUX_TROIS_ENFANTS`` ; les points de
-#: l'Agirc que la formule affiche ; le coefficient d'anticipation, lu à la table
+#: l'Agirc que la formule affiche, et que redonnent hors du moteur, au centième,
+#: le salaire de chaque année, le plafond, le taux moyen des entreprises et le
+#: salaire de référence (calcul posé le 1er janvier 2027, comme les points de
+#: l'Arrco) ; le coefficient d'anticipation, lu à la table
 #: de la convention du 14 mars 1947, annexe I, article 6, § 1er ; la majoration
 #: reversée, en euros de 2020 ; celle de l'Arrco, quand elle se pose à la main.
 #: Le taux : « pour les périodes antérieures au 1er janvier 2012 [...] 8 % pour 3
@@ -1619,31 +1622,31 @@ MAJORATION_REVERSEE = {
     # l'Agirc sont d'avant 2012, à 8 %, et ceux de l'Arrco d'avant 1999, à 10 %.
     # Partie le 1er avril 2012, à 62 ans et 2 semaines, « moins 3 ans » de 65 ans,
     # 0,88 ; née avant le 2 août 1951, sans plafond. Avec le coefficient :
-    # 259,78 € ; sans lui : 8 % × 8 345,20 × 0,442182 = 295,21 €.
+    # 454,69 € ; sans lui : 8 % × 14 606,32 × 0,442182 = 516,69 €.
     "née en 1950, sans plafond": (
         {"naissance": "1950-03-15", "conjoint": "1950", "salaire": "2",
          "interruptions": "1985:2012:sans_activite"},
-        8_345.20, 0.88, 0.08 * 8_345.20 * POINT_AGIRC_EN_2020,
+        14_606.32, 0.88, 0.08 * 14_606.32 * POINT_AGIRC_EN_2020,
         # La majoration de l'Arrco, de 2012 à 2018, se calcule déjà sans le
-        # coefficient (guide n° 9) : 10 % × 1 649,20 × 1,2714 = 209,68 €.
-        0.10 * 1_649.20 * 1.2714),
-    # Née le 15 mars 1952, sans activité de 1991 à 2014, partie le 1er avril
+        # coefficient (guide n° 9) : 10 % × 2 137,43 × 1,2714 = 271,75 €.
+        0.10 * 2_137.43 * 1.2714),
+    # Née le 15 mars 1952, sans activité de 1983 à 2014, partie le 1er avril
     # 2014, à 3 ans 8 mois et demi de 65 ans et 9 mois, l'âge que le modèle lit
     # pour 1952 : « moins 3 ans 3 trimestres », 0,8425. Avec le
-    # coefficient, 8 % × 32 693,28 × 0,4352 × 0,8425 = 958,97 €, sous le plafond de
-    # 1 028,11 € ; sans lui, 1 138,25 €, au-delà : 1 044,61 € en 2020, au lieu de
-    # 974,36 €.
+    # coefficient, 8 % × 33 069,90 × 0,4352 × 0,8425 = 970,02 €, sous le plafond de
+    # 1 028,11 € ; sans lui, 1 151,36 €, au-delà : 1 044,61 € en 2020, au lieu de
+    # 985,58 €.
     "née en 1952, au plafond sans le coefficient": (
         {"naissance": "1952-03-15", "conjoint": "1952", "salaire": "6",
-         "interruptions": "1991:2014:sans_activite"},
-        32_693.28, 0.8425, 1_000.0 * POINT_AGIRC_EN_2020 / 0.4233,
-        0.10 * 2_101.77 * 1.2714),
+         "interruptions": "1983:2014:sans_activite"},
+        33_069.90, 0.8425, 1_000.0 * POINT_AGIRC_EN_2020 / 0.4233,
+        0.10 * 1_595.49 * 1.2714),
     # Sans activité de 2000 à 2014 : au plafond avec le coefficient comme sans
-    # lui (8 % × 65 611,76 × 0,4352 × 0,8425 = 1 924,56 €) ; rien ne change.
+    # lui (8 % × 99 630,63 × 0,4352 × 0,8425 = 2 922,41 €) ; rien ne change.
     "née en 1952, au plafond avec le coefficient": (
         {"naissance": "1952-03-15", "conjoint": "1952", "salaire": "6",
          "interruptions": "2000:2014:sans_activite"},
-        65_611.76, 0.8425, 1_000.0 * POINT_AGIRC_EN_2020 / 0.4233, None),
+        99_630.63, 0.8425, 1_000.0 * POINT_AGIRC_EN_2020 / 0.4233, None),
 }
 
 
