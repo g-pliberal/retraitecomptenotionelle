@@ -193,11 +193,12 @@ code:
     Les revalorisations que le montant du départ contient
     déjà ne s'y ajoutent plus (`departDesRevalorisations`) : des salaires portés au compte,
     celles que la colonne en vigueur leur a données ; d'une valeur que la caisse date du
-    mois, celle du jour. Au régime spécial, tout autre montant reçoit ensuite celle du jour
-    : un dernier traitement, une valeur lue à l'année, des salaires que le modèle ne
-    revalorise pas jusqu'au départ (clercs partis avant février 1977, chambre de commerce de
-    Paris depuis 2006). Ailleurs, un dernier traitement ne reçoit que celles d'après le
-    départ, et un montant lu à l'année, celles d'après le 1er janvier. `faire_vivre` mène
+    mois, celle du jour. Au régime spécial, la fiche `dernier_salaire_regimes_speciaux` dit
+    si la pension tirée d'un dernier salaire reçoit celle du jour ; tout autre montant la
+    reçoit : une valeur lue à l'année, des salaires que le modèle ne revalorise pas jusqu'au
+    départ (clercs partis avant février 1977, chambre de commerce de Paris depuis 2006).
+    Ailleurs, un dernier traitement ne reçoit que celles d'après le départ, et un montant lu à
+    l'année, celles d'après le 1er janvier. `faire_vivre` mène
     ainsi la pension de départ jusqu'à l'année demandée, et `pension_aujourd_hui` sert au
     simulateur la pension d'aujourd'hui.
   javascript: >-

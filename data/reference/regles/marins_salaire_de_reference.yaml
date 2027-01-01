@@ -503,7 +503,7 @@ approximations:
     83,6 % du plafond (1988) de 1985 à 2004, sur une grille de fiabilité haute cette
     année-là ; le plafond du modèle est plus bas que celui du droit après un relèvement
     du point en cours d'année. En projection, sous le point gardé et la grille portée par
-    le salaire moyen, la vingtième catégorie le passe en 2037
+    les hausses des pensions, la vingtième catégorie le passe en avril 2041
 - version: [code_de_1968]
   textes: décret n° 85-1148, article 3, rédactions du 21 décembre 1993 et du 19 juillet 1994 ; R. 11, 3°
   ecart: >-
@@ -570,7 +570,9 @@ approximations:
     1990, 1992, 1995, 2008, et sans doute 1975, 1988 et 1991, qu'un arrêté d'automne, non
     lu, majore aussi) : le forfait de l'année fait l'assiette des cotisations du marin et
     le salaire de référence de la pension qui prend effet cette année-là, au montant du
-    1er juillet. La grille est lue
+    1er juillet. La pension qui commence de janvier à mars, depuis 2009, ou un 1er janvier,
+    avant 1993, prend celui de l'année d'avant, en vigueur ce jour-là (fiche
+    dernier_salaire_regimes_speciaux). La grille est lue
     au Journal officiel, en euros au centime : de 1948 à 2004, les décrets (1948 à 1971)
     et les arrêtés (1973 à 2004) sur les fac-similés du Journal officiel imprimé, lus le
     29 novembre 2026 et transcrits (`textes/apportes/*_salaires_forfaitaires_marins.md`) ;
@@ -590,11 +592,10 @@ approximations:
     décret n° 51-326, non lu, a pu changer avant le 1er juillet
   effet: >-
     mesuré là où la grille en vigueur et celle du 1er juillet sont l'une et l'autre lues.
-    Depuis 2010, la grille prend effet au 1er avril : de janvier à mars, le forfait du
-    modèle passe celui en vigueur de la majoration de l'année, 5,6 % au plus (2023), sur
-    la pension qui prend effet ces mois-là et sur les cotisations de ces mois. En 1995, le
-    seul montant que l'index garde d'une grille de premier semestre : la 13e catégorie du
-    1er janvier 1995, « 14 733,03 » F par mois (arrêté du 31 janvier 1995,
+    Depuis 2010, la grille prend effet au 1er avril : de janvier à mars, le forfait dont le
+    modèle tire les cotisations passe celui en vigueur de la majoration de l'année, 5,6 % au
+    plus (2023). En 1995, le seul montant que l'index garde d'une grille de premier semestre :
+    la 13e catégorie du 1er janvier 1995, « 14 733,03 » F par mois (arrêté du 31 janvier 1995,
     JORFARTI000002373607), 176 796,36 F par an, soit 26 952,43 €, quand le modèle prend
     27 087,19 € — 177 680,32 F, la grille de l'arrêté du 30 juin 1995, qui modifie les
     forfaits « pour compter du 1er juillet 1995, conformément au tableau ci-joint »
@@ -622,7 +623,7 @@ effet: >-
   celui de l'indice brut 100, l'indice majoré 208 depuis 2024 (article 7 du décret
   n° 85-1148), et non de l'indice majoré 100 ; le plafond, 98 298,14 € en 2026, aucune
   catégorie ne l'a atteint de 1985 à 2026, sur les grilles lues ; en projection, la
-  vingtième catégorie le passe en 2037. Depuis le 24 novembre 2026, la règle d'avant 1968 est lue : de 1948 à
+  vingtième catégorie le passe en 2041. Depuis le 24 novembre 2026, la règle d'avant 1968 est lue : de 1948 à
   1968, la dernière catégorie tenue un an, abattue au-delà de 4,8 traitements de l'indice
   100 (non appliqué, faute de la série) ; de 1941 à 1947, une pension de base et un
   supplément, que le modèle ne sert pas, sans effet sur les carrières que le site saisit,
@@ -868,6 +869,14 @@ historique:
   6 août 1978 : la grille du 1er juillet 1978, 15 220,23 F pour la 1re catégorie, soit
   2 320,31 € au lieu de 2 351,42 € estimés (-1,3 % sur toute la grille). Reste sans
   grille lue 1951. Aucune règle de calcul ne change.
+- >-
+  2026-12-31 — action 193 : la pension prend le salaire forfaitaire en vigueur le jour où elle
+  commence (fiche dernier_salaire_regimes_speciaux), et non celui de l'année : le marin parti de
+  janvier à mars avait déjà la hausse du 1er avril. Après 2026, la dernière grille suit les hausses
+  des pensions, comme L. 5553-5 le veut, et non le salaire moyen : né en juin 1985, au salaire
+  moyen, et parti à soixante ans, le marin a 12 % de pension de moins ; et la vingtième catégorie
+  ne passe le plafond qu'en 2041, non en 2037. Les cotisations gardent le salaire forfaitaire de
+  l'année, et le salaire moyen après 2026.
 code:
   moteur: >-
     La période des marins liquide le dernier salaire (`salaire_reference`) :

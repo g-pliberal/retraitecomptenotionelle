@@ -79,7 +79,9 @@ versions:
       régimes spéciaux gardent 1,01. Le minimum de pension des industries électriques et
       gazières le confirme : 800 euros au 1er juillet 2008, « revalorisé conformément aux
       dispositions de l'article 20 », la caisse en publie 1 010,74 au 1er janvier 2026 ; la
-      série les donne au centime près avec 1,004, et 1 016,78 avec 1,01
+      série les donne au centime près avec 1,004, et 1 016,78 avec 1,01. La pension qui
+      commence le jour d'une hausse ne la reçoit pas, sauf le 1er juillet 2022 (fiche
+      dernier_salaire_regimes_speciaux)
     parametres:
       regimes: [ieg, sncf, ratp, opera_de_paris, comedie_francaise]
       coefficients: {'2009-04-01': 1.004}
@@ -91,6 +93,13 @@ approximations:
     agents en activité, que le dépôt n'a pas ; il a, depuis le 31 décembre 2026, le salaire
     national de base des industries électriques et gazières depuis 2005
     (legislation/salaire_national_de_base_ieg.csv), qui n'est pas lu ici
+  effet: non mesuré
+- version: [taux_des_fonctionnaires_2009]
+  ecart: >-
+    depuis avril 2014, les pensions de réforme de la SNCF et de la RATP sont revalorisées « dans les
+    conditions fixées à l'article L. 341-6 du code de la sécurité sociale » (décret n° 2008-639,
+    article 30, LEGIARTI000029165205 ; décret n° 2008-637, article 42, LEGIARTI000029137517), comme
+    les pensions d'invalidité, le 1er avril ; le modèle leur donne les hausses des autres
   effet: non mesuré
 - version: [taux_des_fonctionnaires_2009]
   ecart: >-

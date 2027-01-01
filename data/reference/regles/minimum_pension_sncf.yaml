@@ -218,8 +218,9 @@ approximations:
 - version: [anciennete_2008, taux_plein_2017]
   ecart: >-
     le minimum d'une année est celui qu'elle a au 31 décembre, revalorisé par
-    l'article 30 jusqu'à la date d'effet : de juillet à novembre 2008, celui de
-    décembre, 0,4 % au-dessus des 3 367,02 € du texte ; de janvier à septembre 2014,
+    l'article 30 jusqu'à la date d'effet, ou ramené avant les hausses qui la suivent : de
+    juillet à novembre 2008, celui de décembre sans la hausse de septembre, que la pension
+    reçoit ensuite, à 0,4 % près des 3 367,02 € du texte ; de janvier à septembre 2014,
     celui d'octobre, 0,3 % au-dessus du minimum de 2008 revalorisé ; la révision des
     montants de 2008 « pour tenir compte d'éventuelles augmentations générales de
     salaire intervenant au deuxième semestre de l'année 2008 » (article 36, c) n'est
@@ -377,6 +378,12 @@ historique:
   service national et le congé parental (action 193, relecture) ; seuls les mois travaillés
   l'étaient : l'agent né en janvier 1955, entré en 1985 à 30 % du salaire moyen, malade toute
   l'année 2000 et parti en février 2010, a le minimum, 13 653 € par an, et non 4 996 €.
+- >-
+  2027-01-01 — la hausse d'un même jour ne compte plus deux fois (action 193) : le minimum du
+  1er janvier la contenait, et la pension servie l'ajoutait. Parti le 1er janvier 2024, le
+  cheminot au minimum touchait 1 466 € par mois ; il en touche 1 392, comme son collègue parti en
+  décembre. De même en 2008 : parti en juillet, il a en décembre les 1 126,46 € du décret. L'agent
+  mort avant son départ n'a pas de pension servie : son minimum garde la hausse du jour.
 effet: >-
   Les petites pensions d'ancienneté de la SNCF — l'agent à 30 % du salaire moyen
   parti à cinquante-cinq ans en 2010 passe de 6 461 € à 13 653 € par an — et, par

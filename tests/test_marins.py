@@ -375,17 +375,23 @@ def test_la_portion_au_dela_du_plafond_ne_compte_que_pour_moitie():
 def test_le_marin_qui_passe_le_plafond_liquide_un_salaire_abattu(simulateur):
     """Un marin né le 1er janvier 1990, à quatre fois le salaire moyen, part à
     cinquante-cinq ans et demi, le 1er juillet 2045 : vingtième catégorie. Son
-    forfait, la grille de 2026 portée par le salaire moyen, passe le plafond, que
-    le point, sans décret au-delà de 2027, garde à 98 298,1376 € : il liquide le
-    plafond et la moitié de ce qui le dépasse, et le détail le dit."""
+    forfait, la grille de 2026 portée par les hausses des pensions (code des
+    transports, L. 5553-5), passe le plafond, que le point, sans décret au-delà
+    de 2027, garde à 98 298,1376 € : il liquide le plafond et la moitié de ce qui
+    le dépasse, et le détail le dit."""
     from facade import SALAIRE_MOYEN
 
     carriere = simulateur.carriere_simple(
         annee_naissance=1990, sexe="H", affiliation="marin", age_debut=20,
         age_liquidation=55.5, niveau_salaire=4.0, profil_carriere="plat", jour_naissance=1)
     ligne = carriere.ligne(2045)
-    forfait, categorie, _ = simulateur.scenario_actuel.grilles.forfait(
+    _, categorie, _ = simulateur.scenario_actuel.grilles.forfait(
         "marins", 2045, ligne.revenu_annualise, SALAIRE_MOYEN)
+    [en_2026] = [float(l["montant_annuel"]) for l in _lignes("regimes/salaires_forfaitaires.csv")
+                 if (l["regime"], l["annee"], l["categorie"]) == ("marins", "2026", "20")]
+    hausses, _ = simulateur.scenario_actuel.revalorisations_pensions.generale(
+        date(2026, 4, 1), date(2045, 4, 1), False, 0.0)
+    forfait = en_2026 * hausses
     assert categorie == 20 and forfait > 98298.1376
     attendu = 98298.1376 + (forfait - 98298.1376) / 2
     pension = next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
@@ -682,11 +688,13 @@ def test_avant_1985_les_seuils_de_l_indice_100_se_lisent_sur_la_grille_lue(simul
 def test_depuis_2010_la_grille_du_1er_avril_vaut_de_janvier_a_mars_et_la_fiche_le_dit():
     """Depuis 2009, chaque arrêté prend effet au 1er avril (l'index JORF : le
     1er avril 2009, JORFARTI000020481126, puis chaque année) ; le modèle, qui n'a
-    qu'une grille par année, celle du 1er juillet, la prend aussi de janvier à mars,
-    où celle de l'année d'avant reste en vigueur — en 2009, celle du 1er septembre
-    2008, que la grille du dépôt ne porte pas : la mesure part de 2010. L'écart est
-    la majoration de l'année, 5,6 % au plus, en 2023 : 13 821,60 € pour la
-    1re catégorie, contre 13 088,64 € (arrêtés de 2023 et de 2022). La fiche le dit."""
+    qu'une grille par année, celle du 1er juillet, en tire aussi les cotisations de
+    janvier à mars, où celle de l'année d'avant reste en vigueur — en 2009, celle du
+    1er septembre 2008, que la grille du dépôt ne porte pas : la mesure part de 2010.
+    L'écart est la majoration de l'année, 5,6 % au plus, en 2023 : 13 821,60 € pour la
+    1re catégorie, contre 13 088,64 € (arrêtés de 2023 et de 2022). La fiche le dit.
+    La pension, elle, prend la grille en vigueur le jour où elle commence
+    (`tests/test_dernier_salaire_regimes_speciaux.py`)."""
     majorations = {annee: max(_grille(annee)[c] / _grille(annee - 1)[c] - 1
                               for c in range(1, 21))
                    for annee in range(2010, 2027)}

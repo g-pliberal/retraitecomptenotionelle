@@ -40,6 +40,7 @@ import {
 import * as coordonner from "./coordonner.js";
 import { REGIMES_CODE_DES_PENSIONS, REGIMES_RENVOYANT_AU_CODE } from "./coordonner.js";
 import * as cultes from "./cultes.js";
+import * as dernierSalaire from "./dernier_salaire.js";
 import { refusFauteDeServices } from "./anciennete.js";
 import { familleDuRegime } from "./etranger.js";
 import * as ieg from "./ieg.js";
@@ -3983,8 +3984,8 @@ function salairesPortesAuCompte(periode) {
  * - Une valeur que la caisse date du mois contient celle du jour : le trimestre des mines, et la
  *   fraction d'autres pensions du régime additionnel des maîtres (R. 914-140 du code de
  *   l'éducation). Lue à l'année, elle vaut au 1er janvier.
- * - Un dernier traitement ne reçoit rien d'avant le départ.
- * - Au régime spécial, la hausse du jour même s'ajoute aux deux derniers.
+ * - Un dernier traitement ne reçoit rien d'avant le départ ; au régime spécial, sa fiche dit si la hausse du jour
+ *   même s'y ajoute (`dernier_salaire.js`).
  */
 export function departDesRevalorisations(moteur, pension, effet) {
   const code = pension.regime;
@@ -4004,7 +4005,7 @@ export function departDesRevalorisations(moteur, pension, effet) {
     return special ? [jour, true] : [dateIso(effet.annee, 1, 1), false];
   }
   if (!salairesPortesAuCompte(periode)) {
-    return [jour, special];
+    return special ? dernierSalaire.departDeLaPension(moteur, periode, effet) : [jour, false];
   }
   if (periode.salaires_reellement_percus
       || coordonner.fermeAuDroitCommun(moteur, code, effet.annee)) {
@@ -4044,8 +4045,8 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
       moteur, membre, carriere.dateLiquidation)));
   // Les coefficients des arrêtés ne valent que pour un salaire PORTÉ AU
   // COMPTE (`salairesPortesAuCompte`). Le traitement d'un FONCTIONNAIRE suit
-  // le point d'indice (`auDernierPoint`) — l'agent garde son indice — ; les autres
-  // régimes à dernier salaire restent sur les prix, avec la réserve de `docs/limites.md`.
+  // le point d'indice (`auDernierPoint`) — l'agent garde son indice — ; celui d'un
+  // régime spécial, les pensions (`dernier_salaire.js`) ; les banques restent sur les prix.
   const porteAuCompte = salairesPortesAuCompte(periode);
   const suitLePoint = !porteAuCompte
     && moteur.catalogue.contient(code)
@@ -4393,6 +4394,21 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     }
     return somme / poids;
   } else if (auDernierTraitement) {
+    // À temps plein, le traitement d'une année d'avant celle du départ ; `undefined` sans ligne de ce régime.
+    const aTempsPlein = (annee) => {
+      const parts = parAnnee.get(annee)?.[2];
+      if (parts === undefined) {
+        return undefined;
+      }
+      const lignes = enFinDAnnee([...parts.keys()]);
+      const fraction = partCouverte(lignes, (ligne) => parts.get(ligne)[0]);
+      const plein = lignes.reduce((total, ligne) => total + parts.get(ligne)[1], 0.0);
+      return borner(fraction > 0 ? plein / fraction : plein, annee, 1.0);
+    };
+    // LE DERNIER SALAIRE D'UN RÉGIME SPÉCIAL, celui de ces `lignes`, mené jusqu'à la pension quand elle attend
+    // (`dernier_salaire.js`) ; `null` au fonctionnaire, dont le traitement suit le point d'indice.
+    const pourLaPension = (lignes, salaireDe) => (suitLePoint ? null : dernierSalaire.pourLaPension(
+      moteur, code, carriere, periode, lignes, salaireDe, new DateMois(anneeLiquidation, moisLiquidation)));
     // Le traitement des six derniers mois est celui EN VIGUEUR au départ.
     // L'année de la liquidation est incomplète — l'assuré n'y a travaillé que
     // quelques mois —, mais c'est bien son traitement que liquide le régime :
@@ -4417,7 +4433,8 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
           moteur.macro.plafond_securite_sociale.valeur(anneeLiquidation),
         );
       }
-      return traitement * (auDernierPoint(anneeLiquidation, [derniere]) ?? 1.0);
+      return pourLaPension([derniere], (annee) => (annee === anneeLiquidation ? traitement : aTempsPlein(annee)))
+        ?? traitement * (auDernierPoint(anneeLiquidation, [derniere]) ?? 1.0);
     }
     // SANS LIGNE L'ANNÉE DU DÉPART, LE TRAITEMENT RESTE À TEMPS PLEIN : celui
     // de la dernière année, rendu à sa quotité et à l'année pleine — le
@@ -4427,14 +4444,9 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
       return 0.0;
     }
     const derniereAnnee = anneesDesRevenus[anneesDesRevenus.length - 1];
-    const [, , parts] = parAnnee.get(derniereAnnee);
-    const enDernier = enFinDAnnee([...parts.keys()]);
-    const fractionDerniere = partCouverte(enDernier, (ligne) => parts.get(ligne)[0]);
-    const plein = enDernier.reduce((total, ligne) => total + parts.get(ligne)[1], 0.0);
-    const traitement = borner(
-      fractionDerniere > 0 ? plein / fractionDerniere : plein, derniereAnnee, 1.0);
-    return traitement * (auDernierPoint(derniereAnnee, enDernier)
-      ?? revaloriser(derniereAnnee, anneeLiquidation));
+    const enDernier = enFinDAnnee([...parAnnee.get(derniereAnnee)[2].keys()]);
+    return pourLaPension(enDernier, aTempsPlein) ?? aTempsPlein(derniereAnnee)
+      * (auDernierPoint(derniereAnnee, enDernier) ?? revaloriser(derniereAnnee, anneeLiquidation));
   } else {
     retenus = revenus;
   }

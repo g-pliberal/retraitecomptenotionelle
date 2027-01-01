@@ -1,0 +1,310 @@
+schema_version: 1
+id: dernier_salaire_regimes_speciaux
+intitule: >-
+  Le dernier salaire des régimes spéciaux, le jour où la pension commence : la pension qui
+  suit les services se calcule sur ce que l'agent touchait, sans rien y ajouter ; celle qui
+  attend, sur un salaire que les hausses des pensions ont mené jusqu'à elle ; celle du marin,
+  sur le salaire forfaitaire en vigueur ce jour-là. Depuis 2009, une pension qui commence le
+  jour d'une hausse ne la reçoit pas, sauf le 1er juillet 2022.
+domaine: salaire_de_reference
+regimes: [ieg, sncf, ratp, banque_de_france, opera_de_paris, comedie_francaise, seita, port_strasbourg, marins, cci_paris]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- le dernier salaire de l'agent, à temps plein, et le dernier mois de ses services, congé compris
+- la date d'effet de sa pension, ou celle de sa mort quand il est mort avant elle
+- les hausses des pensions du régime
+- la grille des salaires forfaitaires des marins
+ecrit:
+- le salaire de référence des régimes qui liquident sur le dernier salaire
+- le jour après lequel les hausses des pensions s'ajoutent à la pension servie
+dates_qui_decident:
+- liquidation.date_effet
+# LA HAUSSE DU JOUR (`hausse_du_jour`) : la pension servie prend-elle la hausse du jour où elle commence ? Quand
+# elle la prend, le salaire d'une pension différée s'arrête à la veille : la même hausse ne compte qu'une fois.
+# LA GRILLE DES MARINS (`grille_des_marins`) : la table (regimes/salaires_forfaitaires.csv) tient pour chaque année
+# la grille en vigueur au 1er juillet. Elle sert aux pensions qui commencent à partir du mois `des_le_mois` de cette
+# année, celle d'avant jusque-là, et contient les hausses venues jusqu'au jour `hausses_jusqu_au`.
+# CHAQUE SALAIRE (`chaque_salaire`) : les régimes qui revalorisent chacun des six derniers salaires, de son échéance
+# à la pension, qu'elle suive les services ou qu'elle attende.
+versions:
+- id: hausse_du_jour_avant_1993
+  statut: supposee
+  hypothese: >-
+    avant 2009, chaque règlement faisait suivre à la pension les salaires des agents en
+    activité : une hausse du jour du départ, qui est celle des salaires de ce jour, porte donc
+    aussi la pension qui commence. Le modèle n'a pas ces hausses de salaire, et prend celles des
+    pensions du régime général (fiche revalorisation_regimes_speciaux). Aux industries électriques
+    et gazières, à la SNCF et à la RATP, la pension différée n'existe que depuis 2008, et la règle
+    de 2008 est prêtée aux pensions d'avant ; à l'Opéra, les artistes l'ont depuis 1980 (article 11)
+  fiabilite: >-
+    basse : ni les règlements d'avant 2008 des industries électriques et gazières, de la SNCF et
+    de la RATP, ni les hausses générales de salaire de ces entreprises ne sont lus
+  textes:
+  - {id: LEGIARTI000006765561, article: "décret n° 68-382 (Opéra de Paris), article 15", en_vigueur: 1974-05-18, lu_le: 2026-12-31, citation: "Ces rémunérations sont revalorisées avant toute comparaison des rétributions perçues, en ce qui concerne le personnel artistique pour la période séparant la date de leur échéance de celle de la liquidation de la pension"}
+  - {id: LEGIARTI000006765443, article: "décret n° 68-960 (Comédie-Française), article 13", en_vigueur: 1974-05-28, lu_le: 2026-12-31, citation: "Ces rémunérations sont revalorisées, avant toute comparaison des rétributions perçues en ce qui concerne les artistes aux appointements pour la période séparant la date de leur échéance de celle de la liquidation de la pension"}
+  - {id: LEGIARTI000006791987, article: "code des pensions de retraite des marins, R. 11", en_vigueur: 1968-03-31, lu_le: 2026-12-31, citation: "La pension d'ancienneté proportionnelle ou spéciale est calculée d'après le salaire forfaitaire correspondant, en application de l'article L. 42, à la catégorie dans laquelle l'intéressé s'est trouvé classé"}
+  bornes:
+    liquidation.date_effet: [null, 1993-01-01]
+  contenu:
+    droit: >-
+      la pension suit les salaires des agents en activité ; le marin a le salaire forfaitaire
+      de sa catégorie
+    conditions: >-
+      les grilles des marins commençaient à des dates diverses, du 1er janvier au 1er juillet,
+      et il y en avait plusieurs par an, que la table n'a pas : le départ de l'année y prend la
+      grille de l'année, celui du 1er janvier celle d'avant
+    parametres:
+      hausse_du_jour: true
+      grille_des_marins: {des_le_mois: 2, hausses_jusqu_au: "07-01"}
+      chaque_salaire: &chaque_salaire [opera_de_paris, comedie_francaise]
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 31 décembre 2026
+- id: hausse_du_jour_de_1993_a_2008
+  statut: supposee
+  hypothese: >-
+    comme avant 1993 : les pensions suivent les salaires des agents en activité, et le modèle
+    prend celles du régime général à leur place
+  fiabilite: basse, pour la même raison ; haute pour les marins, dont les grilles sont lues
+  textes:
+  - {id: LEGIARTI000006791987, article: "code des pensions de retraite des marins, R. 11", en_vigueur: 1968-03-31, lu_le: 2026-12-31, citation: "La pension d'ancienneté proportionnelle ou spéciale est calculée d'après le salaire forfaitaire correspondant, en application de l'article L. 42, à la catégorie dans laquelle l'intéressé s'est trouvé classé"}
+  - {id: LEGIARTI000006765562, article: "décret n° 68-382 (Opéra de Paris), article 15", en_vigueur: 1995-09-01, lu_le: 2026-12-31, citation: "Les rémunérations mentionnées au premier alinéa sont revalorisées avant toute comparaison des rétributions perçues, pour la période séparant la date de leur échéance de celle de la liquidation de la pension, dans la même proportion que la somme du traitement brut correspondant à l'indice 405 brut"}
+  - {id: LEGIARTI000006324874, article: "décret n° 62-766 (Seita), article 140", en_vigueur: 1995-02-02, lu_le: 2026-12-31, citation: "Les pensions liquidées pour les bénéficiaires du présent régime sont revalorisées conformément à l'évolution de la valeur du point (mesures générales) servant de base au calcul des traitements bruts des fonctionnaires de l'Etat."}
+  - {id: LEGIARTI000019108274, article: "décret n° 2008-639 (SNCF), article 30", en_vigueur: 2008-07-01, lu_le: 2026-12-31, citation: "Cette revalorisation intervient au 1er janvier de chaque année et s'applique aux pensions dont la date d'effet est au plus tard ce même 1er janvier."}
+  bornes:
+    liquidation.date_effet: [1993-01-01, 2009-01-01]
+  contenu:
+    droit: >-
+      la pension suit les salaires des agents en activité ; le marin a le salaire forfaitaire
+      de sa catégorie, que l'arrêté de l'année fixe « pour compter du 1er janvier » ; à l'Opéra et
+      à la Comédie-Française, chacun des six derniers salaires suit le traitement d'un indice de la
+      fonction publique, de son échéance à la pension
+    parametres:
+      hausse_du_jour: true
+      grille_des_marins: {des_le_mois: 1, hausses_jusqu_au: "07-01"}
+      chaque_salaire: *chaque_salaire
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 31 décembre 2026
+- id: comme_les_pensions_2009
+  statut: lue
+  textes:
+  - {id: LEGIARTI000019226006, article: "annexe 3 au statut national du personnel des industries électriques et gazières, article 18", en_vigueur: 2008-06-30, lu_le: 2026-12-31, citation: "Lorsque la liquidation de la pension n'est pas concomitante à la cessation définitive de l'activité, la rémunération, au sens des alinéas précédents, est revalorisée, pendant la période comprise entre la date de cette cessation et la date d'effet de la pension, conformément aux dispositions de l'article 20 de la présente annexe."}
+  - {id: LEGIARTI000019108316, article: "décret n° 2008-639 (SNCF), article 14, V", en_vigueur: 2008-07-01, lu_le: 2026-12-31, citation: "Lorsque la liquidation de la pension n'est pas concomitante à la cessation définitive de l'activité, la rémunération, au sens des I à IV ci-dessus, est revalorisée, pendant la période comprise entre la date de cette cessation et la date d'effet de la pension, conformément aux dispositions de l'article 30."}
+  - {id: LEGIARTI000054622812, article: "décret n° 2008-639 (SNCF), article 14, V", en_vigueur: 2026-08-07, lu_le: 2026-12-31, citation: "la rémunération, au sens, selon le cas, des I à IV ou du IV bis du présent article, est revalorisée, pendant la période comprise entre la date de cette cessation et la date d'effet de la pension, conformément aux dispositions de l'article 30"}
+  - {id: LEGIARTI000019104833, article: "décret n° 2008-637 (RATP), article 22", en_vigueur: 2008-07-01, lu_le: 2026-12-31, citation: "Lorsque la liquidation de la pension n'est pas concomitante à la cessation des fonctions, la rémunération définie au présent article est revalorisée, pendant la période comprise entre la date de cessation des fonctions et la date de mise en paiement de la pension, conformément aux dispositions de l'article 42."}
+  - {id: LEGIARTI000050710698, article: "décret n° 2008-637 (RATP), article 22, III", en_vigueur: 2024-12-04, lu_le: 2026-12-31, citation: "la rémunération définie au I ou le montant obtenu en application du II est revalorisé, pendant la période comprise entre la date de cessation définitive de l'activité et la date de mise en paiement de la pension, selon les modalités prévues à l'article 42"}
+  - {id: LEGIARTI000019138606, article: "décret n° 68-382 (Opéra de Paris), article 15", en_vigueur: 2008-07-05, lu_le: 2026-12-31, citation: "Les rémunérations mentionnées au premier alinéa sont revalorisées avant toute comparaison des rétributions perçues, pour la période séparant la date de leur échéance de celle de la liquidation de la pension conformément aux dispositions de l'article 17 ci-après."}
+  - {id: LEGIARTI000019122587, article: "décret n° 68-960 (Comédie-Française), article 13", en_vigueur: 2008-07-05, lu_le: 2026-12-31, citation: "Ces rémunérations sont revalorisées, avant toute comparaison des rétributions perçues en ce qui concerne les artistes aux appointements pour la période séparant la date de leur échéance de celle de la liquidation de la pension conformément aux dispositions de l'article 15 ci-après"}
+  - {id: LEGIARTI000047909725, article: "décret n° 2007-262 (Banque de France), annexe, article 30", en_vigueur: 2025-01-01, lu_le: 2026-12-31, citation: "La pension est basée sur la dernière rémunération cotisable afférente à l'emploi, niveau et échelon effectivement occupés par l'agent depuis six mois au moins au moment de la cessation des services valables pour la retraite"}
+  - {id: LEGIARTI000006324635, article: "décret n° 62-766 (Seita), article 117", en_vigueur: 1962-07-11, lu_le: 2026-12-31, citation: "Les émoluments de base sont égaux à une fraction du traitement statutaire le plus élevé acquis par l'agent au cours d'une durée consécutive de trois ans."}
+  - {id: LEGIARTI000019818813, article: "décret n° 62-766 (Seita), article 140", en_vigueur: 2009-01-01, lu_le: 2026-12-31, citation: "Les pensions liquidées pour les bénéficiaires du présent régime sont revalorisées conformément aux règles définies à l'article L. 16 du code des pensions civiles et militaires de retraite."}
+  - {id: LEGIARTI000036392406, article: "code des transports (marins), L. 5553-5", en_vigueur: 2018-01-01, lu_le: 2026-12-31, citation: "Le montant des salaires forfaitaires est révisé au 1er avril de chaque année en application du coefficient mentionné à l'article L. 161-25 du code de la sécurité sociale."}
+  - {id: LEGIARTI000029165205, article: "décret n° 2008-639 (SNCF), article 30", en_vigueur: 2014-06-29, lu_le: 2026-12-31, citation: "Les pensions sont revalorisées du taux et à la date prévus pour les fonctionnaires de l'Etat en application de l'article L. 16 du code des pensions civiles et militaires de retraite, à l'exception des pensions de réforme"}
+  - {id: LEGIARTI000020085612, article: "annexe 3 au statut national du personnel des industries électriques et gazières, article 20", en_vigueur: 2009-01-01, lu_le: 2026-12-31, citation: "A compter du 1er janvier 2009, les pensions sont revalorisées du taux et à la date prévus pour les fonctionnaires de l'Etat en application de l'article L. 16 du code des pensions civiles et militaires de retraite"}
+  - {id: LEGIARTI000052046924, article: "annexe 3 au statut national du personnel des industries électriques et gazières, article 18", en_vigueur: 2025-08-06, lu_le: 2026-12-31, citation: "est revalorisée, pendant la période comprise entre la date de cette cessation et la date d'effet de la pension, conformément aux dispositions de l'article 20 de la présente annexe"}
+  nee_de: LEGIARTI000020085612
+  bornes:
+    liquidation.date_effet: [2009-01-01, null]
+  contenu:
+    droit: >-
+      depuis 2009, les pensions en cours sont revalorisées « du taux et à la date » de celles des
+      fonctionnaires ; l'instruction que le ministère adresse chaque année aux caisses, dont celles
+      de ces régimes, vise les pensions « liquidées avec entrée en jouissance antérieure » au jour
+      de la hausse (sources). La pension qui commence ce jour-là ne la reçoit donc pas
+    conditions: >-
+      le salaire n'est revalorisé que si la pension ne suit pas la fin des services, « pendant la
+      période comprise entre » l'une et l'autre ; à l'Opéra et à la Comédie-Française, chaque
+      salaire l'est dès son échéance, même au lendemain des services. L'agent en congé de maladie, de
+      maternité ou parental n'a pas cessé « définitivement » son activité : il garde son poste, et rien
+      n'attend. L'invalide, lui, l'a cessée. L'agent mort en service a le salaire du jour de sa mort ;
+      l'ancien agent mort avant sa pension, un salaire mené à ce jour. La Banque de France, la Seita
+      et le port de Strasbourg n'ont pas de règle lue pour la pension qui attend : celle des trois
+      premiers règlements leur est prêtée. Le personnel de la caisse des mines suit le code des
+      pensions (fiche dernier_traitement_fonction_publique)
+    lecture: >-
+      partir un 1er janvier, au lendemain de son dernier jour, fait donc perdre la hausse de ce
+      jour : 5,3 % en 2024. La hausse du jour même est « comprise entre » les deux dates pour une
+      pension qui attend, puisque la pension servie ne la donne pas ; sans quoi l'ancien agent qui
+      attend un mois de plus la perdrait. Celle du lendemain de son dernier jour y est aussi : elle
+      suit la cessation de l'activité. La CNRACL lit ainsi la même phrase du code des pensions :
+      « si la pension est due à compter de la date de revalorisation, le traitement servant au calcul
+      de la pension bénéficie de la revalorisation des pensions » (sources). La SNCF avait écrit le
+      contraire en juillet 2008 : la hausse « s'applique aux pensions dont la date d'effet est au plus
+      tard ce même 1er janvier » (article 30). La phrase a disparu le 1er janvier 2009, avant toute
+      hausse. À la Comédie-Française, « ces rémunérations » sont celles des artistes et des autres
+      personnels : « en ce qui concerne les artistes » ne porte que sur la comparaison, qu'eux seuls
+      ont, de leurs trois meilleures années. L'Opéra, qui avait la même phrase, l'a récrite ainsi en 1995
+    parametres:
+      hausse_du_jour: false
+      grille_des_marins: {des_le_mois: 4, hausses_jusqu_au: "04-01"}
+      chaque_salaire: *chaque_salaire
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    les sites de la CNIEG, de la CPRPF, de la CRP RATP et de l'ENIM, le 31 décembre 2026 ; aucun ne
+    chiffre un départ au 1er janvier
+- id: loi_du_16_aout_2022
+  statut: lue
+  textes:
+  - {id: LEGIARTI000046188473, article: "loi n° 2022-1158 du 16 août 2022, article 9, I", en_vigueur: 2022-08-18, lu_le: 2026-12-31, citation: "les montants des prestations, allocations ou aides individuelles ainsi que les éléments intervenant dans leur calcul ou conditionnant l'ouverture du droit sont revalorisés, le 1er juillet 2022, par application d'un coefficient égal à 1,04"}
+  nee_de: LEGIARTI000046188473
+  exception_de: comme_les_pensions_2009
+  bornes:
+    liquidation.date_effet: [2022-07-01, 2022-08-01]
+  contenu:
+    droit: >-
+      « les montants des prestations […] sont revalorisés, le 1er juillet 2022 » : à la différence
+      de l'instruction annuelle, la loi ne demande pas que la pension ait commencé avant
+    lecture: >-
+      la pension qui commence le 1er juillet 2022 a donc les 4 %. Le ministère de la Fonction
+      publique l'a confirmé pour les fonctionnaires partis ce jour-là. Les départs suivants de 2022
+      ne les ont pas : « la lecture faite par les caisses » (question écrite n° 02711 au Sénat), et
+      deux retraités de la CNIEG partis en octobre et en novembre 2022 le disent (sources)
+    parametres:
+      hausse_du_jour: true
+      grille_des_marins: {des_le_mois: 4, hausses_jusqu_au: "04-01"}
+      chaque_salaire: *chaque_salaire
+  exemples: aucun trouvé
+  exemples_cherches: le site de la CNIEG et la revue de la CFDT Retraités, le 31 décembre 2026
+approximations:
+- version: [hausse_du_jour_avant_1993, hausse_du_jour_de_1993_a_2008]
+  ecart: >-
+    avant 2009, les hausses du salaire d'une pension différée et de la pension servie sont celles du
+    régime général, et non des salaires de l'entreprise, ni du point d'indice à l'Opéra, à la
+    Comédie-Française et à la Seita
+  effet: non mesuré
+- version: [hausse_du_jour_avant_1993]
+  ecart: >-
+    la table des marins n'a qu'une grille par an, celle du 1er juillet : le départ de février à juin
+    prend une grille qui n'a pas toujours commencé, celui du 1er janvier la grille d'avant et la
+    hausse que le régime général a donnée ce jour-là
+  effet: 3 % environ de la pension prise au premier semestre 1985, dans un sens ou dans l'autre
+- version: [hausse_du_jour_de_1993_a_2008, comme_les_pensions_2009]
+  ecart: >-
+    la grille des marins du 1er septembre 2008, 0,8 % au-dessus de celle de janvier (arrêté,
+    JORFARTI000019428703), n'est pas dans la table
+  effet: 0,8 % des pensions de marins prises d'octobre 2008 à mars 2009
+- version: [comme_les_pensions_2009]
+  ecart: >-
+    la Comédie-Française : à lire que seuls les artistes ont des salaires revalorisés, les autres
+    personnels n'auraient pas la hausse du jour par leurs six derniers salaires
+  effet: 5 % de moins à qui part le 1er janvier 2024, 45 491 euros de salaire au lieu de 47 902
+- version: [comme_les_pensions_2009, loi_du_16_aout_2022]
+  ecart: >-
+    en congé, l'agent a le salaire de son poste, que le modèle fait suivre au salaire moyen, sans
+    avancement
+  effet: non mesuré
+- version: [comme_les_pensions_2009]
+  ecart: >-
+    après 2026, la dernière grille des marins suit les prix pour la pension, mais le salaire moyen
+    pour les cotisations, que le même article L. 5553-5 vise aussi
+  effet: 14 % de cotisations de trop en 2045, pour une pension calculée juste
+- version: [hausse_du_jour_avant_1993, hausse_du_jour_de_1993_a_2008, loi_du_16_aout_2022]
+  ecart: >-
+    le minimum garanti, que servent la Banque de France, l'Opéra, la Comédie-Française et la RATP,
+    contient la hausse du jour, que la pension servie ajoute encore (fiche minimum_garanti)
+  effet: 4 % de trop au retraité de l'Opéra au minimum, parti le 1er juillet 2022
+- version: [comme_les_pensions_2009, loi_du_16_aout_2022]
+  ecart: >-
+    la hausse du lendemain de la cessation se lit aussi autrement : le code des pensions part de la
+    radiation, qui est ce lendemain, et la CNRACL n'y compte pas la hausse de ce jour. L'agent sorti
+    un 31 décembre, qui attend sa pension, perdrait alors celle du 1er janvier
+  effet: 5,3 % du salaire de qui est sorti le 31 décembre 2023, rien à qui est sorti un autre mois
+- ecart: >-
+    la Banque de France, la Seita, le port de Strasbourg et la chambre de commerce de Paris : aucun
+    texte lu ne dit comment se revalorise le salaire d'une pension qui attend
+  effet: non mesuré
+sources:
+  lu_le: 2026-12-31
+  prochaine_relecture: 2027-01-31
+  a_relire:
+  - >-
+    Le site juris-cnracl, fermé du 1er au 3 janvier 2027 : son tableau des dates de radiation et de
+    revalorisation, lu ici par un extrait de moteur de recherche, dit qu'une radiation du 2 au 30
+    décembre ou du 1er janvier n'ouvre pas la revalorisation du 1er janvier.
+  - >-
+    Un tract de FO (FNEM, juillet 2022) écrit que la direction de la sécurité sociale aurait dit au
+    conseil de la CNIEG, le 23 juin 2022, que les départs du second semestre 2022 profiteraient de la
+    hausse de juillet. La loi ne le dit pas, et deux retraités de la caisse disent le contraire ; à
+    demander à la CNIEG.
+  - >-
+    Les règlements d'avant 2008 des industries électriques et gazières, de la SNCF et de la RATP, et
+    ce qu'ils disaient d'une pension différée.
+  lectures:
+  - type: autre
+    reference: >-
+      instruction interministérielle n° DSS/SD3A/2022/280 du 23 décembre 2022 (Bulletin officiel Santé
+      n° 2022/26, p. 268 à 271, NOR MTRS2236283J), opposable, adressée aux caisses de base, dont celles
+      de la SNCF, de la RATP, des industries électriques et gazières, de l'Opéra, de la
+      Comédie-Française, de la Banque de France, des mines et des marins : « Les pensions de vieillesse
+      de base, de droit direct ou de droit dérivé, revalorisées dans les conditions prévues par
+      l'article L. 161-23-1 du code de la sécurité sociale et liquidées avec entrée en jouissance
+      antérieure au 1er janvier 2023 »
+    date: 2026-12-31
+    url: https://www.lemediasocial.fr/hulkStatic/EL/ELI/2023/01/fc43b910f-9d6f-4890-8e48-44148acaf42a/sharp_/ANX/instr-revalo-pensions-vieillesse.pdf
+  - type: autre
+    reference: >-
+      les mêmes instructions pour 2026 (n° DSS/3A/DB/6BRS/2025/174 du 15 décembre 2025, NOR
+      TRSS2534292J) et pour 2027 (n° DSS/3A/DB/6BRS/2026/190 du 23 décembre 2026, NOR TRSS2634011J)
+    date: 2026-12-31
+    url: https://bulletins-officiels.social.gouv.fr
+  - type: autre
+    reference: >-
+      CFDT Retraités, réponses aux lecteurs : la CNRACL répond à un agent parti le 1er janvier 2024 que
+      « la revalorisation concerne uniquement les pensions liquidées au plus tard le 1er décembre 2023 » ;
+      le ministère de la Fonction publique, que « les fonctionnaires radiés des cadres le 1er juillet
+      2022 […] bénéficient de la revalorisation de leur pension de 4 % »
+    date: 2026-12-31
+    url: https://xn--cfdt-retraits-mhb.fr/Les-fonctionnaires-retraites-au-1er-juillet-ne-seront-pas-penalises
+  - type: autre
+    reference: >-
+      CNRACL, juris-cnracl, « Fonctionnaire radié des cadres sans liquidation immédiate de sa pension »,
+      lu le 24 septembre 2026 pour la fiche pension_differee_fonction_publique
+    date: 2026-09-24
+    url: https://www.juris-cnracl.retraites.fr/pension-normale/la-determination-du-traitement-de-base
+  - type: autre
+    reference: >-
+      Sénat, question écrite n° 02711 (réponse du ministère du Travail, JO Sénat du 16 novembre 2023,
+      p. 6482) : les départs du 1er août au 31 décembre 2022
+    date: 2026-12-31
+    url: https://www.senat.fr/questions/base/2022/qSEQ220902711.html
+  - type: autre
+    reference: >-
+      ENIM, « Revalorisation du montant des salaires forfaitaires », lu par des extraits de moteur de
+      recherche, le site refusant l'accès direct : la grille du 1er avril 2025 sert aux « pensions
+      liquidées pour la 1ère fois à compter du 1er avril » et aux cotisations des périodes de travail
+      depuis ce jour. Le marin parti de janvier à mars a donc la grille d'avant
+    date: 2026-12-31
+    url: https://www.enim.eu/actualites/revalorisation-du-montant-salaires-forfaitaires
+  - type: jorf
+    reference: >-
+      les arrêtés des salaires forfaitaires des marins, dans l'index JORF et leurs transcriptions
+      (textes/apportes) : « pour compter du 1er janvier » de 1993 à 2008, le 1er juillet 1995 à part,
+      « à compter du 1er avril » de 2009 (JORFARTI000020481126) à 2026 (JORFARTI000053743024)
+    date: 2026-12-31
+effet: >-
+  Le départ d'un 1er janvier, et toute pension qu'un ancien agent attend. Au salaire moyen depuis
+  ses vingt ans, l'électricien né en décembre 1961 et parti le 1er janvier 2024 a 3 014 euros par
+  mois au départ, et 3 108 en 2026 ; né en mars 1963 et sorti de la branche à cinquante ans, il a
+  2 186 euros en avril 2025.
+code:
+  javascript: >-
+    moteur/js/droit/dernier_salaire.js : pourLaPension, lendemainDesServices, pendantLAttente, attend,
+    departDeLaPension, prendLaHausseDuJour ; moteur/js/droit/liquider.js : salaireDeReference,
+    departDesRevalorisations ; moteur/js/droit/salaire_minimal_ieg.js : mesurer ;
+    moteur/js/droit/completer.js : minimumDePensionSncf ; moteur/js/regimes.js :
+    SalairesForfaitaires.deLaCategorie
+  parametres: >-
+    contenu.parametres de chaque version : hausse_du_jour, grille_des_marins, chaque_salaire ;
+    regimes/salaires_forfaitaires.csv
+  tests: [tests/test_dernier_salaire_regimes_speciaux.py, tests/test_marins.py]
+  moteur: >-
+    FichesDatees lit la version de la date d'effet, ou celle du décès pour l'agent mort avant sa
+    pension. L'étape « liquider » en tire le salaire de référence ; la pension servie, le jour après
+    lequel ses hausses commencent. Le salaire minimal des industries électriques et gazières et le
+    minimum de pension de la SNCF lisent la même règle.
+historique:
+- >-
+  2026-12-31 — la fiche naît (action 193). Le modèle ajoutait au dernier salaire une année de prix au
+  départ d'un 1er janvier, et les prix année par année à celui d'une pension qui attend ; il ajoutait
+  ensuite à la pension la hausse du jour où elle commence. Le marin prenait la grille de l'année.

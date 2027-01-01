@@ -8526,7 +8526,7 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
-**Reprise, au 31 décembre 2026.** La page « Les régimes de retraite »
+**Reprise, au 1er janvier 2027.** La page « Les régimes de retraite »
 (`regimes/`) a 110 fiches. Lire d'abord `docs/definitions.md`. Reste : artisans
 morts avant 2013 (réversion), d'avant 1973 (appel, inapte) ; plafond du
 minimum contributif (première note) ; mines (deuxième) ; minimum garanti
@@ -8534,8 +8534,8 @@ minimum contributif (première note) ; mines (deuxième) ; minimum garanti
 réforme SNCF et RATP (cinquième) ; carrière longue (septième) ; enfants SNCF et
 RATP, exploitants (huitième) ; revalorisation (neuvième et dixième) ; écarts
 connus, recherche en pause (treizième) ; IEG : question à la caisse,
-chômage, foyer ; dernier salaire des régimes spéciaux (dernière) ;
-invalidité, régimes spéciaux (dix-huitième) ; Kerialis
+chômage, foyer ; régimes spéciaux : pensions d'avant 2009, réversion
+(dernière), invalidité (dix-huitième) ; Kerialis
 (dix-neuvième) ; navigants (vingt-deuxième) ;
 cotisations 2027 ; chômage des maîtres du privé après 1994 ; réforme
 calédonienne ; fiches d'une seule année ; pensions moyennes hors DREES ; port
@@ -8567,7 +8567,8 @@ de Strasbourg ; sénateurs ; notaire d'Alsace-Moselle ; règles CNRACL. Notes :
 `193/2026-12-28-la-decote-complementaire-des-artisans.md`,
 `193/2026-12-31-le-minimum-des-electriciens-et-gaziers.md`,
 `193/2026-12-31-le-salaire-minimal-des-electriciens-et-gaziers.md`,
-`193/2026-12-31-le-dernier-traitement-au-point-du-dernier-jour.md`.
+`193/2026-12-31-le-dernier-traitement-au-point-du-dernier-jour.md`,
+`193/2027-01-01-le-depart-au-1er-janvier-dans-les-regimes-speciaux.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

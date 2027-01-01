@@ -12,10 +12,10 @@
 import { DateMois } from "../calendrier.js";
 import { anneeDe, moisDe } from "../chronologie.js";
 import { formatFixe, formatG } from "../format.js";
-import { dateIso, generaleDuRegime, menerAuMois } from "../revalorisation.js";
+import { dateIso, menerAuMois } from "../revalorisation.js";
 import { fiabiliteDepuisTexte } from "../serie.js";
 import { SANS_DATE_D_EFFET, dateDEffet } from "./commun.js";
-import * as coordonner from "./coordonner.js";
+import * as dernierSalaire from "./dernier_salaire.js";
 import * as ieg from "./ieg.js";
 import { INVALIDITE, rangDeLaDuree } from "./regimes_speciaux.js";
 
@@ -36,19 +36,6 @@ function ancienneteDe(regle, services, fin, detention) {
     ...derniers.map(([annees, coefficient]) => [annees + Math.max(0, a - annee), coefficient])];
   return echelons.findLast(([annees]) => annees === 0
     || rangDeLaDuree(services, annees) <= fin - detention)[1];
-}
-
-/**
- * Quand la pension « n'est pas concomitante à la cessation définitive de l'activité », le salaire de l'agent est
- * revalorisé de l'une à l'autre comme les pensions (articles 18 et 20), dès le `lendemain`, un rang de mois, de
- * ses services. La hausse du jour du départ n'y est pas : la pension servie la prend elle-même
- * (`departDesRevalorisations`), sauf au décès, d'où la réversion la lit.
- */
-function revalorisation(moteur, carriere, lendemain) {
-  const [du, au] = [DateMois.depuisRang(lendemain),
-    carriere.dateLiquidation.plusMois(carriere.au_deces ? 0 : -1)];
-  return generaleDuRegime(moteur, REGIME, dateIso(du.annee, du.mois, 1), dateIso(au.annee, au.mois, 1),
-    true, 0)[0];
 }
 
 /** L'agent a-t-il droit au salaire minimal pour sa propre pension ? `assurance`, `requis`, … : voir `mesurer`. */
@@ -99,13 +86,12 @@ export function mesurer(moteur, periode, liquidee, salaire, lu) {
     return null;
   }
   const depart = carriere.dateLiquidation;
-  const lendemain = Math.max(...services.map(
-    ({ annee, debut, mois }) => new DateMois(annee, debut).rang + mois));
-  const attendue = lendemain < depart.rang
-    || (carriere.au_deces && !coordonner.mortEnService(moteur, REGIME, liquidee));
+  const lendemain = DateMois.depuisRang(Math.max(...services.map(
+    ({ annee, debut, mois }) => new DateMois(annee, debut).rang + mois)));
+  const attendue = dernierSalaire.attend(moteur, REGIME, liquidee, lendemain, depart);
   const differee = attendue && agent.invalide === null;
   // Le dernier mois payé, celui du décès pour l'agent mort en service.
-  const fin = carriere.au_deces && !attendue ? depart.rang : lendemain - 1;
+  const fin = carriere.au_deces && !attendue ? depart.rang : lendemain.rang - 1;
   const { annee, mois } = DateMois.depuisRang(fin);
   const anciennete = ancienneteDe(regle, services, fin,
     agent.invalide !== null || carriere.au_deces ? 0 : regle.detention_en_mois);
@@ -115,7 +101,7 @@ export function mesurer(moteur, periode, liquidee, salaire, lu) {
   const lue = auJour(bases, dateIso(annee, mois, 1)) ?? premiere;
   const base = lue[1] * moteur.macro.coefficientRevalorisationSalaires(
     Math.max(anneeDe(premiere[0]), Math.min(annee, anneeDe(bases.at(-1)[0]))), annee)
-    * (attendue ? revalorisation(moteur, carriere, lendemain) : 1);
+    * (attendue ? dernierSalaire.pendantLAttente(moteur, REGIME, carriere, lendemain, depart) : 1);
   const coefficientAu = (jour) => auJour(regle.coefficients,
     differee ? dateIso(annee, mois, 1) : jour)[1];
   const salaireDe = (coefficient, deBase) => regle.mois_de_salaire * deBase * coefficient / 100

@@ -35,8 +35,9 @@ sources:
     revalorisation et payé plus tard ne la reçoit pas ici, quand celui qui est payé ce
     jour-là la reçoit : L. 25 ne dit pas si « la période comprise entre » les deux dates
     contient son premier jour ; à lire sur le site de la CNRACL. L'annexe du
-    décret n° 2007-262 de la Banque de France n'écrit pas la règle, et son agent
-    parti avant l'âge garde la revalorisation des salaires ; la lire en entier.
+    décret n° 2007-262 de la Banque de France, lue en entier, n'écrit pas la règle :
+    son agent parti avant l'âge a celle des régimes spéciaux (fiche
+    dernier_salaire_regimes_speciaux).
   lectures:
   - type: legifrance
     reference: >-

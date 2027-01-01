@@ -21,6 +21,7 @@ février 2014, 1 145,95 € en 2017, 1 160,04 € en 2018, 1 177,44 € en 2019,
 
 from __future__ import annotations
 
+from math import prod
 from types import SimpleNamespace
 
 import pytest
@@ -122,9 +123,16 @@ def test_celle_d_un_regime_special_y_compte_pour_ses_trimestres_d_avant_l_age_le
     """R. 173-7 n'écarte que les trimestres cotisés « après l'âge mentionné au premier alinéa de
     l'article L. 351-1 », soixante-deux ans pour qui est né en 1957. Dix-huit ans à l'Opéra puis
     dans le privé, départ à soixante-cinq ans : dix-huit trimestres de surcote à l'Opéra, dont six
-    d'avant ses soixante-deux ans, qui comptent."""
-    servi = _liquide(simulateur, 1957, 65.0, ("personnel_opera", 20.0, 0.7), (PRIVE, 38.0, 0.3))
-    opera = 23113.23 * 0.75 * 72 / 150
+    d'avant ses soixante-deux ans, qui comptent.
+
+    Ses 16 338,47 € de 1994 suivent les hausses des pensions jusqu'en janvier 2022 (décret
+    n° 68-382, article 15) : celles du régime général, sauf en avril 2009, 1,004 et non 1,01."""
+    servi = _liquide(simulateur, 1957, 65.0, ("personnel_opera", 20.0, 0.75), (PRIVE, 38.0, 0.3))
+    de_1995_a_2008 = prod((1.012, 1.005, 1.02, 1.012, 1.011, 1.012, 1.005, 1.022, 1.022, 1.015,
+                           1.017, 1.02, 1.018, 1.018, 1.011, 1.008))
+    de_2009_a_2022 = prod((1.004, 1.009, 1.021, 1.021, 1.013, 1.001, 1.008, 1.003, 1.01, 1.004,
+                           1.011))
+    opera = 16338.47 * de_1995_a_2008 * de_2009_a_2022 * 0.75 * 72 / 150
     general = 11193.22 * 0.50 * 108 / 166
     assert servi.pensions["opera_de_paris"] == pytest.approx(opera * 1.225, abs=0.02)
     assert servi.total == pytest.approx(PLAFOND_2022 + opera * 0.15 + general * 0.1375, abs=0.03)

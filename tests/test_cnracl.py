@@ -386,10 +386,28 @@ def test_la_cnracl_et_le_fspoeie_ont_la_meme_regle(simulateur, affiliation, code
     assert en_2026 == pytest.approx(en_2012 * revalorisations, rel=1e-12)
 
 
-def test_ni_la_carriere_complete_ni_la_banque_de_france_ne_bougent(simulateur):
-    """Qui liquide en sortant de service n'a pas de pension différée ; la
-    Banque de France n'est pas au code des pensions, et son règlement n'écrit
-    pas la règle. Et une pension payée avant 2004 relève de la péréquation."""
+def test_l_ancien_agent_de_la_banque_de_france_a_un_salaire_mene_par_les_pensions(simulateur):
+    """Le règlement de la Banque de France n'écrit pas ce que devient le
+    salaire d'une pension différée : la règle de la SNCF, de la RATP et des
+    industries électriques et gazières lui est prêtée, et non plus les prix
+    de chaque année (fiche `dernier_salaire_regimes_speciaux`). Sorti fin
+    2011, il part le 1er janvier 2026."""
+    actuel = simulateur.scenario_actuel
+    banque = Carriere.depuis_parcours(
+        annee_naissance=1962, sexe="H", age_liquidation=64, macro=simulateur.macro,
+        metiers=[Metier(affiliation="agent_banque_de_france", age_debut=22),
+                 Metier(affiliation="salarie_prive_non_cadre", age_debut=50)])
+    periode = simulateur.catalogue["banque_de_france"].a_la_date(date_d_effet(banque))
+    ligne = next(l for l in banque.lignes if l.annee == 2011)
+    hausses = (1.021 * 1.013 * 1.001 * 1.008 * 1.003 * 1.01 * 1.004 * 1.011 * 1.04 * 1.008 * 1.053 * 1.022
+               * 1.009)
+    assert liquider.salaire_de_reference(actuel, "banque_de_france", banque, periode, 2026, False
+    ) == pytest.approx(liquider.assiette_de_reference(actuel, periode, ligne_de(banque, ligne)) * hausses)
+
+
+def test_ni_la_carriere_complete_ni_la_pension_d_avant_2004_ne_bougent(simulateur):
+    """Qui liquide en sortant de service n'a pas de pension différée ; une
+    pension payée avant 2004 relève de la péréquation."""
     actuel = simulateur.scenario_actuel
     complete = Carriere.depuis_parcours(
         annee_naissance=1962, sexe="H", age_liquidation=64, macro=simulateur.macro,
@@ -400,16 +418,6 @@ def test_ni_la_carriere_complete_ni_la_banque_de_france_ne_bougent(simulateur):
         "fonction_publique_etat", complete, periode, 2026, False
     ) == pytest.approx(liquider.assiette_de_reference(actuel, periode, ligne_de(complete, ligne))
                        * point(2025, 12) / point_moyen(2025))
-    banque = Carriere.depuis_parcours(
-        annee_naissance=1962, sexe="H", age_liquidation=64, macro=simulateur.macro,
-        metiers=[Metier(affiliation="agent_banque_de_france", age_debut=22),
-                 Metier(affiliation="salarie_prive_non_cadre", age_debut=50)])
-    periode_bdf = simulateur.catalogue["banque_de_france"].a_la_date(date_d_effet(banque))
-    ligne_bdf = next(l for l in banque.lignes if l.annee == 2011)
-    assert liquider.salaire_de_reference(actuel,
-        "banque_de_france", banque, periode_bdf, 2026, False
-    ) == pytest.approx(liquider.assiette_de_reference(actuel, periode_bdf, ligne_de(banque, ligne_bdf))
-                       * simulateur.macro.coefficient_revalorisation_salaires(2011, 2026))
     ancienne = Carriere.depuis_parcours(
         annee_naissance=1940, sexe="H", age_liquidation=61, macro=simulateur.macro,
         jour_naissance=1,

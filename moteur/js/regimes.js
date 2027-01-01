@@ -4116,29 +4116,36 @@ export class SalairesForfaitaires {
     }
   }
 
-  /** @returns {[number, number, number]|null} forfait, catégorie, fiabilité. */
-  forfait(regime, annee, revenuAnnuel, indiceSalaire) {
+  /**
+   * La grille de l'année, et ce par quoi la multiplier : 1, ou le rapport des salaires moyens quand c'est la plus
+   * proche, faute d'une grille de cette année-là. `null` sans aucune grille.
+   */
+  _grille(regime, annee, indiceSalaire) {
     const grilles = this._table.get(regime);
     if (!grilles || grilles.size === 0) {
       return null;
     }
-    let grille;
-    let coefficient = 1.0;
-    let horsGrille = false;
     if (grilles.has(annee)) {
-      grille = grilles.get(annee);
-    } else {
-      let proche = null;
-      for (const a of grilles.keys()) {
-        if (proche === null || Math.abs(a - annee) < Math.abs(proche - annee)
-            || (Math.abs(a - annee) === Math.abs(proche - annee) && a < proche)) {
-          proche = a;
-        }
-      }
-      grille = grilles.get(proche);
-      coefficient = indiceSalaire(annee) / indiceSalaire(proche);
-      horsGrille = true;
+      return { grille: grilles.get(annee), coefficient: 1.0, horsGrille: false };
     }
+    let proche = null;
+    for (const a of grilles.keys()) {
+      if (proche === null || Math.abs(a - annee) < Math.abs(proche - annee)
+          || (Math.abs(a - annee) === Math.abs(proche - annee) && a < proche)) {
+        proche = a;
+      }
+    }
+    return { grille: grilles.get(proche),
+      coefficient: indiceSalaire(annee) / indiceSalaire(proche), horsGrille: true };
+  }
+
+  /** @returns {[number, number, number]|null} forfait, catégorie, fiabilité. */
+  forfait(regime, annee, revenuAnnuel, indiceSalaire) {
+    const lue = this._grille(regime, annee, indiceSalaire);
+    if (lue === null) {
+      return null;
+    }
+    const { grille, coefficient, horsGrille } = lue;
     let meilleur = null;
     for (const [categorie, montant, fiabilite] of grille) {
       const ecart = Math.abs(montant * coefficient - revenuAnnuel);
@@ -4151,6 +4158,17 @@ export class SalairesForfaitaires {
       meilleur[2] * coefficient, meilleur[1],
       horsGrille ? Fiabilite.ESTIMEE : meilleur[3],
     ];
+  }
+
+  /** Le forfait de cette catégorie dans la grille de l'année, ou la plus proche, comme `forfait` la lit. */
+  deLaCategorie(regime, annee, categorie, indiceSalaire) {
+    const { grille, coefficient } = this._grille(regime, annee, indiceSalaire);
+    return grille.find(([code]) => code === categorie)[1] * coefficient;
+  }
+
+  /** L'année de la dernière grille publiée. */
+  derniereAnnee(regime) {
+    return Math.max(...this._table.get(regime).keys());
   }
 }
 

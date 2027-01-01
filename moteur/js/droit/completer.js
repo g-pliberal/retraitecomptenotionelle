@@ -19,6 +19,7 @@ import { DateMois, MOIS_PAR_AN } from "../calendrier.js";
 import { AFFILIATIONS_AGRICOLES } from "../carriere.js";
 import { plusAns } from "../chronologie.js";
 import { formatFixe, formatG, formatPourcentage } from "../format.js";
+import { dateIso } from "../revalorisation.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import {
   FICHE_DES_ENFANTS_NES_OU_ELEVES, MAJORATION_ENFANTS, dateDEffet, derniereAnnee, etapeAu,
@@ -27,6 +28,7 @@ import {
 } from "./commun.js";
 import { pointsGratuits } from "./acquerir.js";
 import { dernieresAnnees, titreDeLaCciParis, trimestresAvpf } from "./compter.js";
+import * as dernierSalaire from "./dernier_salaire.js";
 import * as etranger from "./etranger.js";
 import { plancherDeLaSubstitution, substitution } from "./invalidite.js";
 import * as liquider from "./liquider.js";
@@ -981,21 +983,26 @@ function minimumVieillesse(moteur, nom, annee) {
 /**
  * Le minimum de pension ANNUEL de la SNCF à la date d'effet `annee` et `mois`,
  * et sa fiabilité, `[montant, fiabilité]` : l'ancre de l'année que le décret
- * n° 2008-639 écrit (article 15, IV), revalorisée depuis le 31 décembre de la
- * sienne comme les pensions de l'État (article 30) ; `null` avant le 1er
- * juillet 2008. Voir `minimum_de_pension_sncf` du Python.
+ * n° 2008-639 écrit (article 15, IV), menée par les hausses des pensions de
+ * l'État (article 30) du 31 décembre de la sienne à ce jour, ou ramenée avant
+ * elles ; `null` avant le 1er juillet 2008. La hausse de ce jour n'y est pas
+ * quand la pension servie la prend elle-même, ce que ne fait pas celle de l'agent
+ * mort avant elle (`auDeces`).
  */
-export function minimumDePensionSncf(moteur, annee, mois) {
+export function minimumDePensionSncf(moteur, annee, mois, auDeces) {
   const ancre = moteur.reversions.minimumPensionSncf(annee);
   if (ancre === null) {
     return null;
   }
-  const [depuis, montant, fiabilite] = ancre;
-  const [coefficient, fiabiliteDuCoefficient] = moteur.revalorisationsPensions.generale(
-    `${String(depuis).padStart(4, "0")}-12-31`,
-    `${String(annee).padStart(4, "0")}-${String(mois).padStart(2, "0")}-01`,
-    false, montant / 12);
-  return [montant * coefficient, Math.min(fiabilite, fiabiliteDuCoefficient)];
+  const [anneeDeLAncre, montant, fiabilite] = ancre;
+  const effet = new DateMois(annee, mois);
+  const jour = !auDeces && dernierSalaire.prendLaHausseDuJour(moteur, effet)
+    ? effet.plusMois(-1) : effet;
+  const [au, ecrit] = [dateIso(jour.annee, jour.mois, 1), dateIso(anneeDeLAncre, 12, 31)];
+  const [hausses, fiabiliteDesHausses] = moteur.revalorisationsPensions.generale(
+    ...(au < ecrit ? [au, ecrit] : [ecrit, au]), false, montant / 12);
+  return [au < ecrit ? montant / hausses : montant * hausses,
+    Math.min(fiabilite, fiabiliteDesHausses)];
 }
 
 /**
@@ -2033,7 +2040,8 @@ function completerAvecLeMinimum(reduits, { mesure = false, planchers = true }, m
     // calcule sur lui. Voir le Python.
     let releveSncf = 0.0;
     const partsSncf = [];
-    const plancher = minimumDePensionSncf(moteur, anneeLiquidation, carriere.moisLiquidation);
+    const plancher = minimumDePensionSncf(moteur, anneeLiquidation, carriere.moisLiquidation,
+      carriere.au_deces);
     for (const eligible of ouverts) {
       const pension = pensions[eligible.indice];
       const parentale = surcoteParentale(eligible.indice, pension);

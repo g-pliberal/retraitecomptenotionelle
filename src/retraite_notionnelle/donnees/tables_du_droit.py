@@ -1008,7 +1008,7 @@ class FichesDatees:
             "cnavpl_montant_allocation",
             "pension_chemins_fer_secondaires", "minimum_pension_chemins_fer_secondaires",
             "enfants_chemins_fer_secondaires", "revalorisation_chemins_fer_secondaires",
-            "revalorisation_regimes_speciaux",
+            "revalorisation_regimes_speciaux", "dernier_salaire_regimes_speciaux",
             "ravgdt_allocation_viagere", "ravgdt_age_et_reduction",
             "carcdsf_minoration_age_seul", "abattement_nrco", "ravgdt_rente_ou_capital",
             "organic_conjoints_prestations", "taux_complementaires_des_maitres_du_prive",
