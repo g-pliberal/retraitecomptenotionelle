@@ -245,6 +245,7 @@ from pathlib import Path
 
 from .calendrier import DateMois
 from .donnees.chargement import Fiabilite, charger_yaml
+from .donnees.forfaits_verses import charger_forfaits_verses
 from .donnees.indemnite_csg import charger_indemnite_csg
 from .donnees.macro import REGIME_DE_MAYOTTE
 from .donnees.prelevements_historiques import FAMILLE_PAR_DEFAUT, famille_de_la_fiche
@@ -1796,6 +1797,7 @@ def bloc_droit_en_vigueur(catalogue, affiliations, statut: str, annee: int,
                 else annee_entree.annee if isinstance(annee_entree, DateMois)
                 else int(annee_entree))
     verses = charger_taux_verses(catalogue.racine)
+    forfaits = charger_forfaits_verses(catalogue.racine)
     composantes: list[ComposanteRetraite] = []
     for code in affiliations.regimes(statut, annee, annee_entree):
         if code not in catalogue:
@@ -1812,7 +1814,8 @@ def bloc_droit_en_vigueur(catalogue, affiliations, statut: str, annee: int,
         forfait_salarie = forfait_employeur = 0.0
         classes: tuple[Classe, ...] = ()
         part_des_classes = 1.0
-        for periode in regime.de_l_annee(annee):
+        periodes = regime.de_l_annee(annee)
+        for periode in periodes:
             basse, haute = periode.bornes_assiette_en_pass()
             # Les bornes en euros, qui priment : le plafond propre du RCI de
             # l'année, les tranches que la CNBF et la CARPIMKO fixent en euros.
@@ -1850,17 +1853,23 @@ def bloc_droit_en_vigueur(catalogue, affiliations, statut: str, annee: int,
                     continue
             # LE FORFAIT, dû quel que soit le revenu : la cotisation de
             # croisière de la CNBF, celles de la CARMF, de la CAVP, de la
-            # CARCDSF, de la CARPIMKO et des PCV, ramenées par les prix.
-            if periode.cotisation_forfaitaire_euros:
+            # CARCDSF, de la CARPIMKO et des PCV, ramenées par les prix ; ou la
+            # somme que la profession a versée cette année-là, comme au compte.
+            verse = (forfaits.de(code, annee, statut) if periode is periodes[0] else None)
+            if verse is not None or periode.cotisation_forfaitaire_euros:
                 rejoint = periode.cotisation_forfaitaire_rejoint
-                forfait = _exige_la_macro(macro, code, periode).montant_entre_deux_lus(
-                    periode.cotisation_forfaitaire_euros,
-                    periode.cotisation_forfaitaire_annee or annee,
-                    rejoint and (rejoint[0], rejoint[1][-1]), annee)
+                forfait = verse[0] if verse is not None else (
+                    _exige_la_macro(macro, code, periode).montant_entre_deux_lus(
+                        periode.cotisation_forfaitaire_euros,
+                        periode.cotisation_forfaitaire_annee or annee,
+                        rejoint and (rejoint[0], rejoint[1][-1]), annee))
                 if paie_seul:
                     forfait += periode.prise_en_charge(forfait, 0.0)
                 forfait_salarie += forfait * part * due
                 forfait_employeur += forfait * (1.0 - part) * due
+            # La remise forfaitaire de 1991 à 1995, ôtée de la cotisation de l'assuré.
+            if periode is periodes[0]:
+                forfait_salarie -= forfaits.remise(code, annee, statut) * due
             traitement = 1.0 - part_primes if periode.assiette == "hors_primes" else 1.0
             # L'artisan et le commerçant, au régime général depuis 2018, paient
             # leur barème propre (D. 633-3), comme le compte le leur porte.

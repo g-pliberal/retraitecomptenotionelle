@@ -573,10 +573,11 @@ def test_le_salaire_net_de_l_annee_courante_est_celui_de_la_fiche(
                               "salarie_prive_non_cadre", courante, bruts[courante])
     assert nets[courante] == pytest.approx(fiche.net, rel=1e-12)
     # La complémentaire santé, que la fiche porte depuis 2016 (L. 911-7), et
-    # la CSG sur sa part patronale mises à part : 1995 retirait plus.
+    # la CSG sur sa part patronale mises à part : 1996 retirait plus. En 1995,
+    # la remise de 42 F par mois courait encore, jusqu'en août.
     sante = next(l for l in fiche.lignes if l.code == "complementaire_sante")
     sans_sante = nets[courante] + sante.salarie + sante.employeur * 0.097
-    assert nets[1995] / bruts[1995] < sans_sante / bruts[courante]
+    assert nets[1996] / bruts[1996] < sans_sante / bruts[courante]
 
 
 #: Les postes de la fiche d'un indépendant que l'histoire refait.

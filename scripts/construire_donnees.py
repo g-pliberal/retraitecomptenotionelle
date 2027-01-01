@@ -83,7 +83,8 @@ from retraite_notionnelle.donnees.mortalite import (  # noqa: E402
     serialiser_calibrations,
 )
 from retraite_notionnelle.noyau import univers as univers_de_droit  # noqa: E402
-from retraite_notionnelle.donnees import droits_contrefactuels, taux_verses  # noqa: E402
+from retraite_notionnelle.donnees import (  # noqa: E402
+    droits_contrefactuels, forfaits_verses, taux_verses)
 from retraite_notionnelle.noyau import vocabulaire  # noqa: E402
 from retraite_notionnelle.lignes import json_en_lignes  # noqa: E402
 from retraite_notionnelle.remuneration import charger_prelevements  # noqa: E402
@@ -140,7 +141,7 @@ CALIBRATIONS = DONNEES / "derive" / "calibrations_mortalite.json"
 #: qu'un site en cache ne lise pas un paquet qu'il ne comprend pas : le site
 #: attend la sienne (``VERSION_PAQUET``, ``moteur/js/contexte.js``), et redemande
 #: au serveur un paquet qui n'a pas celle-là, depuis le 11 octobre 2026.
-VERSION = 57
+VERSION = 58
 
 
 def _serie(serie: SerieAnnuelle) -> dict:
@@ -3191,9 +3192,12 @@ def construire(bilan: bytes, agregats: bytes) -> bytes:
         "contribution_employeur_public": _contribution_employeur_public(),
         "contribution_employeur_militaires": _contribution_employeur_militaires(),
         "contribution_etat_retraite_seule": _contribution_etat_retraite_seule(),
-        # Ce que chaque régime a prélevé, l'année coupée par un texte comprise : le
-        # compte seul le lit (`TauxVerses`, action 182).
+        # Ce que chaque régime a prélevé, l'année coupée par un texte comprise, la
+        # somme fixe de chaque profession et la remise de chaque assuré : le compte et
+        # la fiche de paie les lisent (`TauxVerses`, action 182 ; `ForfaitsVerses`, 199).
         "taux_verses": taux_verses.pour_le_paquet(DONNEES),
+        "forfaits_verses": forfaits_verses.pour_le_paquet(DONNEES),
+        "remise_forfaitaire": forfaits_verses.remises(DONNEES),
         "minimum_contributif": _minimum_contributif(),
         "minimum_de_mayotte": _minimum_de_mayotte(),
         "revalorisation_de_mayotte": _revalorisation_de_mayotte(),

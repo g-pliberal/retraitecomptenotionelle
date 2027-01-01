@@ -204,9 +204,9 @@ Ce que la correction déplace est modeste, et le dire fait partie de la
 correction : les cotisations se concentrent sur les dernières années d'une
 carrière, où les deux règles coïncident. La ligne de référence du scénario
 rétroactif passe de <!--chiffre:mesure(ecart?scenario=2&generation=1920&indexation=prix)-->-91,1<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1920&indexation=revalorisation_portee_au_compte)-->-85,6<!--/--> % pour la génération 1920, de
-<!--chiffre:mesure(ecart?scenario=2&generation=1930&indexation=prix)-->-89,5<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1930&indexation=revalorisation_portee_au_compte)-->-87,7<!--/--> % pour 1930, ne bouge pas pour 1945
-(<!--chiffre:mesure(ecart?scenario=2&generation=1945&indexation=prix)-->-84,6<!--/--> % contre <!--chiffre:mesure(ecart?scenario=2&generation=1945&indexation=revalorisation_portee_au_compte)-->-84,6<!--/--> %), et l'écart s'inverse pour
-les carrières entièrement postérieures à 1987 (<!--chiffre:mesure(ecart?scenario=2&generation=1958&indexation=prix)-->-80,3<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1958&indexation=revalorisation_portee_au_compte)-->-80,8<!--/--> % pour
+<!--chiffre:mesure(ecart?scenario=2&generation=1930&indexation=prix)-->-89,5<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1930&indexation=revalorisation_portee_au_compte)-->-87,8<!--/--> % pour 1930, ne bouge pas pour 1945
+(<!--chiffre:mesure(ecart?scenario=2&generation=1945&indexation=prix)-->-84,7<!--/--> % contre <!--chiffre:mesure(ecart?scenario=2&generation=1945&indexation=revalorisation_portee_au_compte)-->-84,7<!--/--> %), et l'écart s'inverse pour
+les carrières entièrement postérieures à 1987 (<!--chiffre:mesure(ecart?scenario=2&generation=1958&indexation=prix)-->-80,4<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1958&indexation=revalorisation_portee_au_compte)-->-80,9<!--/--> % pour
 1958) : depuis 1990, les arrêtés revalorisent un peu moins vite que les prix
 (×<!--chiffre:mesure(cumul_indexation?regle=revalorisation_portee_au_compte&de=1990&a=2025)-->1,69<!--/--> contre ×<!--chiffre:mesure(cumul_indexation?regle=prix&de=1990&a=2025)-->1,79<!--/-->), l'indexation légale étant assise sur l'inflation de l'année
 précédente. Le facteur cinq est celui de l'indice cumulé sur 1941-2025, pas
@@ -1469,15 +1469,33 @@ Elle porte aussi les taux qu'aucune fiche n'a :
   et <!--chiffre:cellule(data/reference/legislation/taux_verses.csv:employeur?regime=cafat_nouvelle_caledonie&date_effet=2009-04-01)-->9,8<!--/--> % depuis avril 2009 ;
 - le **collaborateur de l'exploitant agricole**, qui cotise sur un forfait à ses
   propres taux, et qui ne devait avant 1994 que l'assurance vieillesse
-  individuelle, sans points.
+  individuelle, sans points ;
+- la contribution de l'**Opéra** depuis février 1982 et de la **Comédie-Française**
+  depuis 1984 : <!--chiffre:cellule(data/reference/legislation/taux_verses.csv:employeur?regime=opera_de_paris&date_effet=1983-01-01)-->7,2<!--/--> % du traitement, puis <!--chiffre:cellule(data/reference/legislation/taux_verses.csv:employeur?regime=opera_de_paris&date_effet=1991-02-01)-->8,8<!--/--> % en février 1991.
 
 L'exploitant agricole n'a pas de taux changé en cours d'année : sa fiche porte
 depuis 1993 la somme de ses trois cotisations et, jusqu'en 2013, de celle de
-son département à son taux moyen. Deux choses restent approchées. Une ligne qui
-ne compte que les mois d'avant un départ, ou d'après une embauche, reçoit la
-moyenne de l'année entière. Et la remise forfaitaire de <!--chiffre:illustration()-->42<!--/--> francs par mois,
-déduite de février 1991 à la mi-1995 de la cotisation de chaque assuré (loi n° 91-73,
-article 28), n'est pas ôtée.
+son département à son taux moyen. Une chose reste approchée : une ligne qui ne
+compte que les mois d'avant un départ, ou d'après une embauche, reçoit la moyenne
+de l'année entière.
+
+**La remise de 1991 à 1995.** De février 1991 à août 1995, chaque assuré déduisait
+<!--chiffre:cellule(data/reference/legislation/remise_forfaitaire.csv:montant_mensuel?regime=regime_general)-->42<!--/--> francs par mois de sa cotisation vieillesse (loi n° 91-73, article 28),
+moins s'il travaillait à temps partiel. La table `legislation/remise_forfaitaire.csv`
+nomme les <!--chiffre:lignes_csv(data/reference/legislation/remise_forfaitaire.csv)-->21<!--/--> régimes qui l'appliquaient, d'après le texte de chacun. Le compte
+l'ôte, et la fiche de paie avec lui.
+
+**Avant 2004, un libéral versait une somme, non un taux.** Chaque section de la
+caisse des professions libérales appelait la même somme à tous les siens : en 1985,
+<!--chiffre:cellule(data/reference/legislation/forfaits_verses.csv:montant?regime=cnavpl&profession=medecins&annee=1985)-->8 572<!--/--> francs au médecin, <!--chiffre:cellule(data/reference/legislation/forfaits_verses.csv:montant?regime=cnavpl&profession=architectes&annee=1985)-->9 600<!--/--> à l'architecte, qu'ils gagnent peu ou beaucoup. Depuis
+1993 s'y ajoutait <!--chiffre:illustration()-->1,4<!--/--> % du revenu de l'avant-dernière année. La table
+`legislation/forfaits_verses.csv` donne la somme de chaque profession et de chaque
+année, d'après les décrets annuels depuis 1984 ; avant, seule la caisse des médecins
+publie la sienne, depuis 1949, et les autres professions sont estimées au même
+rapport qu'en 1984. Le modèle prêtait auparavant à tous <!--chiffre:illustration()-->8,5<!--/--> % du revenu jusqu'à
+cinq plafonds, bien plus qu'un libéral aisé n'a versé, et moins qu'un libéral
+modeste. Le système actuel n'en dépend pas : il compte pour ces années les
+trimestres, quelle que soit la somme.
 
 ### Scénarios 4 et 5 — les mêmes, part patronale comprise
 
@@ -2333,7 +2351,7 @@ d'attendre une réforme.
 
 ### Sources
 
-`data/sources.yaml` recense les <!--chiffre:entrees(data/sources.yaml:institutions.*.jeux)-->326<!--/--> jeux de données des
+`data/sources.yaml` recense les <!--chiffre:entrees(data/sources.yaml:institutions.*.jeux)-->328<!--/--> jeux de données des
 <!--chiffre:entrees(data/sources.yaml:institutions)-->45<!--/--> institutions, avec pour chacun l'URL, le mode
 d'accès et l'état d'intégration.
 

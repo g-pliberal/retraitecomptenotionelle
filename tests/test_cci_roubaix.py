@@ -147,9 +147,10 @@ def test_la_retenue_de_1995_est_de_7_35_sur_25_75(s):
         releve=[LigneRelevee(a, STATUT, 20000.0, 4) for a in range(1960, 1998)],
         age_liquidation=60, macro=s.macro, mois_naissance=3, jour_naissance=15)
     detail = s.constructeur.cotisation_annuelle(carriere, 1995)
-    # Le compte, sous les réglages par défaut, ne porte que la part de l'agent.
+    # Le compte, sous les réglages par défaut, ne porte que la part de l'agent, moins
+    # la remise de 42 F par mois, jusqu'en août (article 17 du même décret).
     assert dict(detail.par_regime)[REGIME] == pytest.approx(
-        detail.assiette_retenue * 0.0735, rel=1e-5)
+        detail.assiette_retenue * 0.0735 - 8 * 42 / 6.55957, rel=1e-5)
 
 
 # -- les enfants (décret n° 98-183, art. 5, 4° et septième alinéa) ---------------

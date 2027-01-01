@@ -1898,7 +1898,10 @@ def test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l
     # 9,80 le 26 décembre 2026, et 9,78 avant : le sixième des services actifs
     # (fiche bonification_services_classes_ieg) relève les pensions des
     # électriciens et des gaziers dans le système actuel ; facteur, 0,7157.
-    assert 11.0 < garantie.beneficiaires / allocataires < 11.8
+    # 11,81 le 1er janvier 2027, et 11,79 avant : les libéraux aisés d'avant 2004, le
+    # personnel de deux théâtres et tous les assurés de 1991 à 1995 avaient versé
+    # moins qu'on ne leur prêtait (action 199) ; la garantie complète davantage.
+    assert 11.0 < garantie.beneficiaires / allocataires < 11.9
     # 9,90 le 31 décembre 2026 : chaque génération pèse ses propres effectifs,
     # et la page compte plus de retraités, 14,54 millions en 2024.
     assert 9.4 < garantie.beneficiaires / personnes < 10.0
@@ -2031,8 +2034,13 @@ def test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l
         # ont davantage au compte, et la garantie passe de 37 792 à 37 704 au 15 ;
         # avant, 31 160,68 au 15 et 31 015,35 au 1er, ce jeu-là décalé du même
         # écart, non remesuré.
-        15: ((6_581, 6_681), (31_043, 31_103)),   # mesuré : 6 630,94 et 31 072,91
-        1: ((6_587, 6_687), (30_898, 30_958)),    # estimé : 6 637,49 et 30 927,58
+        # Remesuré le même jour, les libéraux d'avant 2004 à leur vraie somme, la
+        # remise de 42 F et les théâtres (action 199) : les libéraux aisés ont moins
+        # au compte, et la garantie passe de 37 704 à 38 066 au 15 ; avant,
+        # 31 072,91 au 15 et 30 927,58 au 1er, ce jeu-là décalé du même écart, non
+        # remesuré.
+        15: ((6_581, 6_681), (31_405, 31_465)),   # mesuré : 6 630,94 et 31 434,67
+        1: ((6_587, 6_687), (31_259, 31_319)),    # estimé : 6 637,49 et 31 289,34
     }[jour]
     assert bas_minima < minima < haut_minima
     assert bas_net < en_courants - minima < haut_net

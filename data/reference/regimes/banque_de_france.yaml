@@ -300,10 +300,63 @@ liquidation:
       à confirmer.
 cotisation:
   - du: 1930-01-01
+    au: 1984-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.06    # [DÉDUIT] la retenue des autres régimes spéciaux
+    perimetre_taux: agent_seul
+    notes: >-
+      6 %, PAR DÉDUCTION. Le règlement d'avant 1984 n'est pas dans l'index de la
+      DILA. Le 30 décembre 1983, quatre décrets qui se suivent relèvent la retenue de
+      quatre régimes : la Comédie-Française (n° 83-1192) et l'Opéra (n° 83-1195)
+      passent de 6 à 7 %, la CNRACL (n° 83-1193) et la Banque (n° 83-1194, qui écrit
+      « la cotisation de 7 p. 100 retenue sur le traitement fixe de tous les agents
+      titulaires ») sont à 7 % le même jour. La fiche portait 7,85 %, le taux de
+      1991, à toutes ces années.
+  - du: 1984-01-01
+    au: 1987-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.07
+    perimetre_taux: agent_seul
+    notes: >-
+      7 % à compter du 1er janvier 1984 (décret n° 83-1194, article 2,
+      LEGIARTI000006485070 ; règlement annexé au décret n° 68-300, article 2,
+      LEGIARTI000006766396). Le taux d'une année est celui du 1er janvier ; les
+      changements tombés en cours d'année sont dans `legislation/taux_verses.csv`.
+  - du: 1987-01-01
+    au: 1988-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.077
+    perimetre_taux: agent_seul
+    notes: >-
+      7,7 % à compter du 1er août 1986 (décret n° 86-884, article 2,
+      LEGIARTI000006769466 ; règlement, article 2, LEGIARTI000006766397).
+  - du: 1988-01-01
+    au: 1989-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.079
+    perimetre_taux: agent_seul
+    notes: >-
+      7,9 %, le « relèvement temporaire » du décret n° 87-474 du 30 juin 1987, dont
+      l'annexe n'est pas reproduite : le taux est celui des autres régimes spéciaux, que
+      le décret n° 88-900 prolonge au 1er juillet 1988 (article 2,
+      LEGIARTI000006773198).
+  - du: 1989-01-01
+    au: 1992-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.089
+    perimetre_taux: agent_seul
+    notes: >-
+      8,9 % à compter du 1er janvier 1989 (décret n° 88-1214, article 2,
+      LEGIARTI000006773682 ; règlement, article 2, LEGIARTI000006766398), jusqu'au
+      31 janvier 1991.
+  - du: 1992-01-01
     au: 2007-01-01
     assiette: hors_primes
     taux_cotisation_retraite: 0.0785
     perimetre_taux: agent_seul
+    notes: >-
+      7,85 % à compter du 1er février 1991 (décret n° 91-240, articles 1er et 3,
+      LEGIARTI000006775762).
   - du: 2007-01-01
     au: 2008-01-01
     assiette: hors_primes

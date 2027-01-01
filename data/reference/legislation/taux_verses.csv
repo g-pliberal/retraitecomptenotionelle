@@ -156,8 +156,7 @@ cnracl,1986-08-01,7.7,,,,,haute,"tableau des taux de la CNRACL (juris-cnracl.ret
 cnracl,1987-07-01,7.9,,,,,haute,"tableau des taux de la CNRACL (juris-cnracl.retraites.fr) ; loi n° 87-516, article 4"
 cnracl,1988-01-01,,,,,,haute,la fiche reprend
 cnracl,1991-01-01,8.9,19.7,,,,haute,tableau des taux de la CNRACL (juris-cnracl.retraites.fr)
-cnracl,1991-02-01,7.85,19.7,,,,haute,"loi n° 91-73, article 25 (L. 61)"
-cnracl,1991-07-01,7.85,21.3,,,,haute,"décret n° 91-613, article 19 (LEGIARTI000006776005) ; le tableau de la CNRACL range cette hausse au 1er février"
+cnracl,1991-02-01,7.85,21.3,,,,haute,"décret n° 91-159, articles 2 et 8 (LEGIARTI000006775716) ; la même date au tableau de la CNRACL"
 cnracl,1992-01-01,,,,,,haute,la fiche reprend
 cnracl,2012-01-01,8.39,27.3,,,,haute,tableau des taux de la CNRACL (juris-cnracl.retraites.fr)
 cnracl,2012-11-01,8.49,27.4,,,,haute,tableau des taux de la CNRACL (juris-cnracl.retraites.fr) ; décrets n° 2012-847 et n° 2012-1525
@@ -193,20 +192,44 @@ ratp,1988-01-01,,,,,,haute,la fiche reprend
 ratp,1991-01-01,8.9,,,,,haute,le taux de la fiche au 1er janvier
 ratp,1991-02-01,7.85,,,,,haute,décret n° 91-226 (LEGIARTI000006775746)
 ratp,1992-01-01,,,,,,haute,la fiche reprend
-opera_de_paris,1986-01-01,7,,,,,haute,le taux de la fiche au 1er janvier
-opera_de_paris,1986-08-01,7.7,,,,,haute,décret n° 86-889 (JORFTEXT000000332246)
-opera_de_paris,1987-07-01,7.9,,,,,haute,décret n° 87-471 (JORFTEXT000000700925)
-opera_de_paris,1988-01-01,,,,,,haute,la fiche reprend
-opera_de_paris,1991-01-01,8.9,,,,,haute,le taux de la fiche au 1er janvier
-opera_de_paris,1991-02-01,7.85,,,,,haute,décret n° 91-159 (JORFTEXT000000882246)
+opera_de_paris,1982-01-01,,7.2,,,,moyenne,"décret n° 68-382, article 4, 2° (LEGIARTI000006765531) : la contribution du théâtre, 7,20 % depuis le 24 février 1982 ; janvier et février supposés au même taux"
+opera_de_paris,1983-01-01,,7.2,,,,haute,"décret n° 68-382, article 4, 2° (LEGIARTI000006765531) : la contribution du théâtre"
+opera_de_paris,1986-01-01,7,7.2,,,,haute,le taux de la fiche au 1er janvier
+opera_de_paris,1986-08-01,7.7,7.2,,,,haute,décret n° 86-889 (JORFTEXT000000332246)
+opera_de_paris,1987-07-01,7.9,7.2,,,,haute,décret n° 87-471 (JORFTEXT000000700925)
+opera_de_paris,1988-01-01,,7.2,,,,haute,"la fiche reprend pour la retenue ; la contribution du théâtre reste à 7,20 %"
+opera_de_paris,1991-01-01,8.9,7.2,,,,haute,le taux de la fiche au 1er janvier
+opera_de_paris,1991-02-01,7.85,8.8,,,,haute,"décret n° 91-159, articles 3 et 8 (LEGIARTI000006775717)"
 opera_de_paris,1992-01-01,,,,,,haute,la fiche reprend
-comedie_francaise,1986-01-01,7,,,,,haute,le taux de la fiche au 1er janvier
-comedie_francaise,1986-08-01,7.7,,,,,haute,décret n° 86-888 (JORFTEXT000000881940)
-comedie_francaise,1987-07-01,7.9,,,,,haute,décret n° 87-471 (JORFTEXT000000700925)
-comedie_francaise,1988-01-01,,,,,,haute,la fiche reprend
-comedie_francaise,1991-01-01,8.9,,,,,haute,le taux de la fiche au 1er janvier
-comedie_francaise,1991-02-01,7.85,,,,,haute,décret n° 91-159 (JORFTEXT000000882246)
+comedie_francaise,1984-01-01,,7.2,,,,haute,"décret n° 68-960, article 4, 2° (LEGIARTI000006765424) : la contribution du théâtre"
+comedie_francaise,1986-01-01,7,7.2,,,,haute,le taux de la fiche au 1er janvier
+comedie_francaise,1986-08-01,7.7,7.2,,,,haute,décret n° 86-888 (JORFTEXT000000881940)
+comedie_francaise,1987-07-01,7.9,7.2,,,,haute,décret n° 87-471 (JORFTEXT000000700925)
+comedie_francaise,1988-01-01,,7.2,,,,haute,"la fiche reprend pour la retenue ; la contribution du théâtre reste à 7,20 %"
+comedie_francaise,1991-01-01,8.9,7.2,,,,haute,le taux de la fiche au 1er janvier
+comedie_francaise,1991-02-01,7.85,8.8,,,,haute,"décret n° 91-159, articles 3 et 8 (LEGIARTI000006775717)"
 comedie_francaise,1992-01-01,,,,,,haute,la fiche reprend
+banque_de_france,1986-01-01,7,,,,,haute,le taux de la fiche au 1er janvier
+banque_de_france,1986-08-01,7.7,,,,,haute,"décret n° 86-884, article 2 (LEGIARTI000006769466) ; le taux, LEGIARTI000006766397"
+banque_de_france,1987-07-01,7.9,,,,,moyenne,"décret n° 87-474 du 30 juin 1987, « relèvement temporaire » dont l'annexe n'est pas reproduite : le taux et le jour des autres régimes spéciaux"
+banque_de_france,1988-01-01,,,,,,haute,la fiche reprend
+banque_de_france,1991-01-01,8.9,,,,,haute,le taux de la fiche au 1er janvier
+banque_de_france,1991-02-01,7.85,,,,,haute,"décret n° 91-240, articles 1er et 3 (LEGIARTI000006775762)"
+banque_de_france,1992-01-01,,,,,,haute,la fiche reprend
+canssm_personnel,1986-01-01,7,,,,,moyenne,le taux de la fiche au 1er janvier
+canssm_personnel,1986-08-01,7.7,,,,,moyenne,"la retenue de l'État, que la fiche lui suppose jusqu'en 1991"
+canssm_personnel,1987-07-01,7.9,,,,,moyenne,"la retenue de l'État, que la fiche lui suppose jusqu'en 1991"
+canssm_personnel,1988-01-01,,,,,,haute,la fiche reprend
+canssm_personnel,1991-01-01,8.9,,,,,moyenne,le taux de la fiche au 1er janvier
+canssm_personnel,1991-02-01,7.85,,,,,haute,"décret n° 91-159, articles 5 et 8 (LEGIARTI000006775719)"
+canssm_personnel,1992-01-01,,,,,,haute,la fiche reprend
+port_strasbourg,1986-01-01,7,,,,,moyenne,le taux de la fiche au 1er janvier
+port_strasbourg,1986-08-01,7.7,,,,,moyenne,"la retenue des fonctionnaires, que la fiche lui déduit"
+port_strasbourg,1987-07-01,7.9,,,,,moyenne,"la retenue des fonctionnaires, que la fiche lui déduit"
+port_strasbourg,1988-01-01,,,,,,haute,la fiche reprend
+port_strasbourg,1991-01-01,8.9,,,,,moyenne,le taux de la fiche au 1er janvier
+port_strasbourg,1991-02-01,7.85,,,,,moyenne,"la retenue des fonctionnaires, que la fiche lui déduit"
+port_strasbourg,1992-01-01,,,,,,haute,la fiche reprend
 chemins_fer_secondaires,1954-01-01,6,,,,,haute,le taux de la fiche au 1er janvier
 chemins_fer_secondaires,1954-10-01,7,,,,,haute,décret n° 54-953 (JORFTEXT000000673682)
 chemins_fer_secondaires,1955-04-05,6,,,,,haute,"loi n° 55-359, article 49"
@@ -271,7 +294,7 @@ crpcen,1984-01-01,9.67,8.18,,,,haute,"décret n° 84-66 (LEGIARTI000006763546) :
 crpcen,1985-10-12,10,8.85,,,,haute,"décret n° 85-1093 (LEGIARTI000006768804) : 15,50 et 21,45 %, moins la maladie"
 crpcen,1986-08-01,10.7,8.85,,,,haute,"décret n° 86-896 (LEGIARTI000006769482) : 16,20 %, moins la maladie"
 crpcen,1987-07-01,10.9,8.85,,,,haute,"décret n° 87-467 (LEGIARTI000006770393) : 16,80 %, moins 5,90 % de maladie (décret n° 87-453, article 1er)"
-crpcen,1991-07-01,9.85,10.45,,,,haute,"décret n° 91-613, article 4 (LEGIARTI000006775954) : 16,65 et 23,05 %, moins la maladie"
+crpcen,1991-02-01,9.85,10.45,,,,haute,"décret n° 91-159, articles 1er et 8 (LEGIARTI000006775715) : 15,75 et 23,05 %, moins 5,90 et 12,60 % de maladie ; 16,65 moins 6,80 % depuis juillet (décret n° 91-613, article 4, LEGIARTI000006775954)"
 crpcen,1992-01-01,9.85,10.25,,,,haute,"D. 242-3 : la maladie de l'employeur passe de 12,60 à 12,80 %"
 crpcen,2010-01-01,11.48,12.4,,,,haute,"LEGIARTI000021640333 : 12,23 et 25,20 %, moins la maladie"
 crpcen,2011-04-16,12.48,16.15,,,,haute,"LEGIARTI000023865016 : 13,23 et 28,95 %, moins la maladie"

@@ -288,8 +288,9 @@ cotisation:
     perimetre_taux: agent_seul
     notes: >-
       7,85 % à compter du 1er février 1991 (décret n° 91-159, JORFTEXT000000882246, puis
-      n° 91-613, article 7, LEGIARTI000006775968), jusqu'à la fin de 2013. La remise de
-      42 F par mois, née avec la CSG, n'est pas comptée, comme à la fonction publique.
+      n° 91-613, article 7, LEGIARTI000006775968), jusqu'à la fin de 2013. Le
+      compte notionnel ôte la remise de 42 F par mois, née avec la CSG :
+      `legislation/remise_forfaitaire.csv`.
   - du: 2014-01-01
     au: 2015-01-01
     assiette: hors_primes

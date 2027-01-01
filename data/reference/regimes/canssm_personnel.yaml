@@ -274,7 +274,7 @@ cotisation:
     taux_cotisation_retraite: 0.06    # [HYPOTHÈSE] la retenue de l'État (L. 61)
     perimetre_taux: agent_seul
     notes: >-
-      [HYPOTHÈSE] La retenue de l'agent d'avant le 1er juillet 1991 n'est
+      [HYPOTHÈSE] La retenue de l'agent d'avant le 1er février 1991 n'est
       lue dans aucun texte publié : le statut la fixait, et l'index DILA ne
       porte aucun texte d'avant 1991 qui la chiffre pour ce personnel. La
       fiche suppose la série de l'article L. 61 du code des pensions que la
@@ -283,8 +283,9 @@ cotisation:
       à 1991. Deux faits la rendent vraisemblable : le renvoi du statut au
       code, et le décret n° 91-613, qui donne au personnel de la caisse les
       7,85 % de l'État et la remise forfaitaire des fonctionnaires
-      (article 17, JORFARTI000001760110), cinq mois après la baisse de
-      8,9 % à 7,85 % de la retenue de l'État au 1er février 1991.
+      (article 17, JORFARTI000001760110), comme le décret n° 91-159 le
+      1er février 1991, le jour où la retenue de l'État baisse de 8,9 % à
+      7,85 %.
   - du: 1984-01-01
     au: 1987-01-01
     assiette: hors_primes
@@ -306,9 +307,10 @@ cotisation:
     taux_cotisation_retraite: 0.089   # [HYPOTHÈSE] L. 61 de l'État
     perimetre_taux: agent_seul
     notes: >-
-      [HYPOTHÈSE] 1991 garde le taux du 1er janvier : les 7,85 % du décret
-      n° 91-613 ne valent qu'au 1er juillet 1991, et la retenue d'avant,
-      supposée celle de l'État, était de 8,9 % au 1er janvier.
+      [HYPOTHÈSE] 1991 garde le taux du 1er janvier, supposé celui de l'État. Les
+      7,85 % valent dès le 1er février 1991 (décret n° 91-159, articles 5 et 8,
+      LEGIARTI000006775719, puis décret n° 91-613) : le compte notionnel lit ce
+      changement dans `legislation/taux_verses.csv`.
   - du: 1992-01-01
     au: 2009-01-01
     assiette: hors_primes
@@ -340,9 +342,9 @@ cotisation:
       a monté sa retenue de 7,85 % à 11,10 % de 2011 à 2020 ; la caisse,
       non. ASSIETTE : les « cotisations précomptées sur les traitements
       statutaires » (statut, article 40) ; les primes de l'article 35 n'y
-      entrent pas. La remise forfaitaire de 1991, qui réduisait la retenue
-      des petits traitements (décret n° 91-613, article 17), n'est pas
-      servie, comme à l'État. LA CONTRIBUTION DE L'EMPLOYEUR est portée à
+      entrent pas. Le compte notionnel ôte la remise forfaitaire de 42 F par
+      mois, de février 1991 à août 1995 (décret n° 91-613, article 17) :
+      `legislation/remise_forfaitaire.csv`. LA CONTRIBUTION DE L'EMPLOYEUR est portée à
       part, dans `legislation/contribution_employeur_public.csv` :
       aucune avant 2007, 33 % en 2007, 50 % en 2008, 60,14 % en 2009, 50 %
       depuis 2010. Exemple : sur le traitement de 42 748,85 € que le moteur

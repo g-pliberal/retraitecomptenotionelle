@@ -40,7 +40,10 @@ import { Simulateur } from "../../moteur/js/simulateur.js";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const paquet = JSON.parse(readFileSync(join(RACINE, "moteur", "donnees.json"), "utf8"));
-const simulateur = new Simulateur(paquet, { ...PARAMETRES_DEFAUT });
+// Les taux seuls : la remise de 42 F par mois, de 1991 à 1995, a son propre test
+// (`remise-forfaitaire.test.js`).
+const simulateur = new Simulateur({ ...paquet, remise_forfaitaire: {} },
+  { ...PARAMETRES_DEFAUT });
 
 const ASSURE = "notionnel_retroactif";
 const TOTAL = "notionnel_retroactif_employeur";

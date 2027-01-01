@@ -44,20 +44,21 @@ test("installé avant juillet, le second semestre ; après, ses mois", () => {
 });
 
 /**
- * L'ASV que la fiche de paie de l'année prélève au médecin de secteur 1, en
- * euros de 1985 : 205,81 € pour une année entière, de 1972 à 1980
- * (`regimes/asv_conventionnes.yaml`), le reste à l'assurance maladie.
+ * L'ASV que la fiche de paie de l'année prélève au médecin de secteur 1 : sa part,
+ * le tiers du total, le reste à l'assurance maladie. Trente consultations par an,
+ * appelées à 60 % : à 20 F, 360 F l'année en 1972, soit 54,88 € ; à 22 F, 396 F en
+ * 1973, soit 60,37 € (CARMF, Chronologie des chiffres 2017, pages 15 et 29 ; décret
+ * n° 72-968, articles 6 et 10).
  */
 function asvDuMedecin(annee, { macro, catalogue, affiliations, baremePrelevements } = simulateur) {
   const fiche = ficheDepuisBrut(baremePrelevements, macro, catalogue, affiliations,
     "medecin_liberal", annee, 60_000);
-  return fiche.lignes.find((ligne) => ligne.code === "asv_conventionnes").salarie
-    / macro.coefficientPrix(1985, annee);
+  return fiche.lignes.find((ligne) => ligne.code === "asv_conventionnes").salarie;
 }
 
 test("la fiche de paie du médecin prélève un semestre en 1972, l'année entière en 1973", () => {
-  assert.ok(Math.abs(asvDuMedecin(1972) - 205.81 / 2) < 0.01, `${asvDuMedecin(1972)}`);
-  assert.ok(Math.abs(asvDuMedecin(1973) - 205.81) < 0.01, `${asvDuMedecin(1973)}`);
+  assert.ok(Math.abs(asvDuMedecin(1972) - 54.88 / 2) < 0.01, `${asvDuMedecin(1972)}`);
+  assert.ok(Math.abs(asvDuMedecin(1973) - 60.37) < 0.01, `${asvDuMedecin(1973)}`);
 });
 
 test("au revenu annualisé d'une ligne, la fiche prélève la part de ses mois depuis juillet", () => {

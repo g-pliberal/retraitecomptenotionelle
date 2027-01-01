@@ -19,7 +19,7 @@ import {
 } from "./carriere.js";
 import {
   ClassesCotisation, ContributionsEmployeurPubliques, PartRetraiteSeuleEtat,
-  CotisationsDesCultes, FichesDatees, SalairesForfaitaires, TauxVerses, ValeursPoint,
+  CotisationsDesCultes, FichesDatees, ForfaitsVerses, SalairesForfaitaires, TauxVerses, ValeursPoint,
 } from "./regimes.js";
 import { Fiabilite } from "./serie.js";
 import { REGIME_DE_MAYOTTE } from "./macro.js";
@@ -122,6 +122,8 @@ export class ConstructeurCompte {
     this.contributionsPubliques = new ContributionsEmployeurPubliques(macro.paquet);
     // Ce que chaque régime a prélevé, au jour de chaque changement de taux.
     this.tauxVerses = new TauxVerses(macro.paquet);
+    // Et les sommes fixes que les professions libérales ont versées.
+    this.forfaitsVerses = new ForfaitsVerses(macro.paquet);
     this.classes = new ClassesCotisation(macro.paquet);
     this.grilles = new SalairesForfaitaires(macro.paquet);
     this.cotisationsCultes = new CotisationsDesCultes(macro.paquet);
@@ -957,9 +959,16 @@ export class ConstructeurCompte {
         // chirurgiens-dentistes appelle 3 210,60 € en 2026, qui ouvrent six
         // points, PLUS 11,35 % du revenu. Le forfait est dû quel que soit le
         // revenu et ne s'annule donc pas avec l'assiette.
+        // Là où la table des sommes versées dit celle de la profession, c'est elle
+        // qui compte : la base des libéraux jusqu'en 2003, l'ASV du médecin.
         let forfait = 0.0;
+        const verse = periode === tranches[0]
+          ? this.forfaitsVerses.de(code, annee, ligne.affiliation) : null;
+        if (verse !== null) {
+          fiabilite = Math.min(fiabilite, verse[1]);
+        }
         const forfaitDeLAnnee = forfaitDeLExercice(
-          this.macro, periode, annee, carriere, ligne);
+          this.macro, periode, annee, carriere, ligne, verse?.[0]);
         if (forfaitDeLAnnee !== null) {
           // L'année partielle : le forfait au prorata des mois, sauf là où le
           // régime le veut entier (`forfait_entier_l_annee_partielle` : la
@@ -1030,6 +1039,15 @@ export class ConstructeurCompte {
           priseEnCharge = periode.priseEnCharge(forfait, assiette * taux);
           montant += priseEnCharge;
           patronale += priseEnCharge;
+        }
+
+        // LA REMISE FORFAITAIRE que l'assuré déduisait de sa cotisation de
+        // février 1991 à août 1995, au prorata de son temps de travail, et sans
+        // passer ce qu'il verse.
+        if (ligne.cotise && periode === tranches[0]) {
+          montant -= Math.min(Math.max(montant - patronale, 0.0),
+            this.forfaitsVerses.remise(code, annee, ligne.affiliation)
+              * part * Math.min(ligne.quotite, partage));
         }
 
         // LA COTISATION DÉPLAFONNÉE. Au-dessus du plafond, le régime général

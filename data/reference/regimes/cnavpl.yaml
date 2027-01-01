@@ -142,16 +142,16 @@ liquidation:
       3 novembre 2026. Elle disait soixante-cinq ans sans anticipation ;
       les complémentaires, ouvertes à soixante ans, ouvraient la base avec
       elles, sans coefficient.
-      CE QUI RESTE CONVENTIONNEL EST LA COTISATION, non la pension. La
-      cotisation de base était forfaitaire jusqu'en 1992 ; le 1er janvier
-      1993 (loi n° 91-73 du 18 janvier 1991), « une fraction de la
-      cotisation du régime de base est devenue proportionnelle aux revenus,
-      dans la limite de 5 fois le plafond de la sécurité sociale ». Faute de
-      la série des forfaits, le compte notionnel prélève ici 8,5 % du revenu
-      BORNÉ À CINQ PLAFONDS — le plafond que le régime s'est lui-même donné
-      en 1993. C'est une convention, et elle est nommée : elle ne touche que
-      le scénario notionnel, la pension du système actuel ne dépendant plus,
-      pour ces années, que des trimestres.
+      LA COTISATION était la même somme pour tous les membres d'une
+      profession jusqu'en 1992 ; le 1er janvier 1993 (loi n° 91-73 du
+      18 janvier 1991), « une fraction de la cotisation du régime de base est
+      devenue proportionnelle aux revenus, dans la limite de 5 fois le plafond
+      de la sécurité sociale ». Le compte notionnel porte l'une et l'autre
+      depuis le 1er janvier 2027 (action 199) ; il prélevait auparavant 8,5 %
+      du revenu jusqu'à cinq plafonds, faute de la série des sommes : cinq fois
+      trop au médecin de 1980 payé trois salaires moyens. La pension du système
+      actuel n'en dépend pas : elle ne compte, pour ces années, que les
+      trimestres.
   - du: 2004-01-01
     au: 2010-04-01
     age_ouverture: 62
@@ -358,13 +358,42 @@ liquidation:
       2023 ; la CAVAMAC la décrit pour « les générations nées à partir
       du 1er avril 1965 ».
 cotisation:
+  # UNE SOMME FIXE, ET NON UN TAUX, jusqu'en 2003 : celle que le décret de l'année donnait à
+  # chaque section professionnelle, la même à tous les revenus. Elle est, profession par
+  # profession, dans `legislation/forfaits_verses.csv`, que le compte notionnel et la fiche
+  # de paie lisent.
   - du: 1949-01-01
-    au: 2004-01-01
+    au: 1993-01-01
     # Les points du libéral que son incapacité exonère : fiche `cnavpl_points_d_incapacite`.
-    points_invalidite: {par: trimestre_valide, motifs: [invalidite, maladie], maladie_mois: 6,
-      proportionnels: false, forfait: 100, liquidation_depuis: 1983-01-01, sans_autre_activite: true}
+    points_invalidite: &incapacite_avant_2004 {par: trimestre_valide, motifs: [invalidite, maladie],
+      maladie_mois: 6, proportionnels: false, forfait: 100, liquidation_depuis: 1983-01-01,
+      sans_autre_activite: true}
     assiette: plafonnee_5_pass
-    taux_cotisation_retraite: 0.085
+    taux_cotisation_retraite: 0.0
+    points_par_trimestre_valide: 100
+  # DEPUIS 1993, 1,4 % EN PLUS, sur les revenus de l'avant-dernière année, « dans la limite de
+  # cinq fois le plafond » (D. 642-3, LEGIARTI000006738113) ; le taux est à chaque décret annuel,
+  # de 1994 (LEGIARTI000006777582) à 2003 (LEGIARTI000006226333).
+  - du: 1993-01-01
+    au: 2002-01-01
+    points_invalidite: *incapacite_avant_2004
+    assiette: plafonnee_5_pass
+    assiette_annee_de_revenu: &avant_derniere_annee
+      {medecin_liberal: 2, medecin_liberal_secteur_2: 2, chirurgien_dentiste_ou_sage_femme: 2,
+       sage_femme: 2, pharmacien: 2, biologiste_liberal: 2, auxiliaire_medical: 2, veterinaire: 2,
+       agent_general_assurance: 2, expert_comptable: 2, notaire: 2, notaire_alsace_moselle: 2,
+       officier_ministeriel: 2, profession_liberale: 2, liberal_non_reglemente: 2}
+    taux_cotisation_retraite: 0.014
+    points_par_trimestre_valide: 100
+  # En 2002 et 2003, « exonérées du paiement du quart de la cotisation forfaitaire […] les
+  # femmes ayant accouché durant l'année » (L. 642-3, LEGIARTI000006743776).
+  - du: 2002-01-01
+    au: 2004-01-01
+    points_invalidite: *incapacite_avant_2004
+    assiette: plafonnee_5_pass
+    assiette_annee_de_revenu: *avant_derniere_annee
+    taux_cotisation_retraite: 0.014
+    reduction_du_forfait_a_l_accouchement: 0.25
     points_par_trimestre_valide: 100
   - du: 2004-01-01
     au: 2010-01-01

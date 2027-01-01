@@ -18,6 +18,7 @@ from retraite_notionnelle.donnees.chargement import (
     SerieAnnuelle,
     charger_serie_annuelle,
 )
+from retraite_notionnelle.donnees import forfaits_verses
 from retraite_notionnelle.donnees.depenses import DepensesRetraite
 from retraite_notionnelle.donnees.effectifs import EffectifsRetraites
 from retraite_notionnelle.donnees.equilibre import ComptesRetraite
@@ -1203,12 +1204,17 @@ def test_taux_de_cotisation_plausibles(catalogue):
     cotisation — les années d'avant 1958 de l'UNIRS (fiche
     ``services_passes_unirs``).
 
+    Un régime dont CHAQUE PROFESSION a sa somme, une par an, la tient de
+    ``legislation/forfaits_verses.csv`` : la base des professions libérales
+    d'avant 2004 (action 199). Il lui faut alors toutes les années de sa ligne.
+
     Un régime SANS RETENUE, enfin, que l'employeur paie de son budget : la
     pension des ministres des cultes d'Alsace-Moselle, qu'aucun texte lu ne
     finance par une retenue sur le traitement (fiche
     ``cultes_alsace_moselle_pension``, ``lectures_divergentes``) ; celle du port
     de Strasbourg avant 1984, par déduction (``test_port_de_strasbourg.py``).
     """
+    sommes = forfaits_verses.charger(RACINE_DONNEES)
     for regime in catalogue:
         for ligne in regime.cotisation:
             forfait = ligne["cotisation_forfaitaire_euros"] or 0.0
@@ -1222,6 +1228,13 @@ def test_taux_de_cotisation_plausibles(catalogue):
                     and ligne["du"] < regime.creation):
                 continue
             if ligne["taux_cotisation_retraite"] == 0.0:
+                if regime.code in sommes:
+                    annees = set(range(ligne["du"], ligne["au"]))
+                    for profession, serie in sommes[regime.code].items():
+                        assert annees <= set(serie), (
+                            f"{regime.code} {ligne['du']} : {profession} sans somme "
+                            f"en {sorted(annees - set(serie))}")
+                    continue
                 assert forfait > 0.0 or ligne["cotisation_par_classes"], (
                     f"{regime.code} {ligne['du']} : taux nul sans forfait "
                     f"ni grille de classes"

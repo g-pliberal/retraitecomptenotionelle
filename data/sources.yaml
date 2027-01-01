@@ -6262,17 +6262,55 @@ institutions:
         statut_integration: saisi
         cible: data/reference/legislation/taux_verses.csv
         note: >-
-          Vingt régimes, chaque ligne avec son texte, lus un à un dans l'index
-          LEGI du dépôt le 1er janvier 2027. Trois familles viennent d'ailleurs :
+          Vingt-trois régimes, chaque ligne avec son texte, lus un à un dans
+          l'index LEGI du dépôt le 1er janvier 2027, puis recoupés avec les
+          3 210 articles de cet index qui fixent un taux de cotisation
+          vieillesse. Trois familles viennent d'ailleurs :
           la CNRACL, de son propre tableau des taux
           (juris-cnracl.retraites.fr) ; la CAFAT, des délibérations de la
           Nouvelle-Calédonie que nomme la fiche du régime ; les taux du marin
           d'avant 1984, des textes que nomme la fiche du régime. Ce que la
           table ajoute aux fiches : la date des changements tombés en cours
           d'année, que la règle du 1er janvier renvoie à l'année suivante, et la
-          contribution de l'armateur, de l'étude de notaire et de l'exploitant
-          minier sur tout le salaire. `tests/test_taux_verses.py` la recoupe avec
+          contribution de l'armateur, de l'étude de notaire, des deux théâtres
+          nationaux d'avant 1992 et de l'exploitant minier sur tout le salaire.
+          `tests/test_taux_verses.py` la recoupe avec
           les fiches et la série des employeurs publics à chaque 1er janvier.
+
+      - id: dila_legi_forfaits_verses
+        titre: >-
+          Les cotisations fixes de la retraite de base des professions libérales
+          et de l'ASV du médecin, en somme par an, de 1949 à 2011
+        url: https://www.carmf.fr/doc/publications/chronologie/2017/chronologie_carmf_2017_web.pdf
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/legislation/forfaits_verses.csv
+        note: >-
+          Trois sources. Les décrets annuels qui fixent la cotisation forfaitaire
+          de chaque section professionnelle, lus dans l'index LEGI du dépôt :
+          1984 à 2003, sauf 1989 et 1996, les deux années qui manquent à
+          l'index. La « Chronologie des chiffres » de la CARMF, édition 2017,
+          pour le médecin : la base depuis 1949, l'ASV depuis 1972. Là où les
+          deux existent elles disent la même somme :
+          `tests/test_forfaits_verses.py`.
+          Et le rapport n° 111 du Sénat (1975-1976), pages 14 et 16, pour les
+          artistes, libéraux jusqu'en 1976
+          (https://www.senat.fr/rap/1975-1976/i1975_1976_0111.pdf).
+
+      - id: dila_legi_remise_forfaitaire
+        titre: >-
+          La remise forfaitaire de 42 F par mois sur la cotisation vieillesse
+          de l'assuré, de février 1991 à août 1995, régime par régime
+        url: https://echanges.dila.gouv.fr/OPENDATA/
+        acces: api
+        statut_integration: saisi
+        cible: data/reference/legislation/remise_forfaitaire.csv
+        note: >-
+          Loi n° 91-73 du 18 janvier 1991, article 28, et les décrets qui
+          l'étendent à chaque régime, lus dans l'index LEGI du dépôt le
+          1er janvier 2027. Chaque ligne nomme le texte qui ouvre la remise au
+          régime ; sa fin est aux lois n° 95-882, article 5, et n° 95-885,
+          article 8.
 
       - id: dila_legi_taux_independants
         titre: >-

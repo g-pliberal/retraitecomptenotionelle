@@ -1,0 +1,43 @@
+# La remise forfaitaire sur la cotisation vieillesse de l'assuré, 1991 à 1995.
+# source_id: dila_legi_remise_forfaitaire
+#
+# CE QU'ELLE EST. La contribution sociale généralisée, née le 1er février 1991, s'est
+# accompagnée de deux baisses : 1,05 point de cotisation vieillesse, que portent
+# `taux_verses.csv` et les fiches, et une somme que chaque assuré déduisait de ce qui lui
+# restait à verser, 42 F par mois à temps plein (loi n° 91-73 du 18 janvier 1991, articles
+# 25 et 28). Elle a pris fin au 1er septembre 1995 : lois n° 95-882 du 4 août 1995, article
+# 5 (LEGIARTI000006757266), et, pour les agents de l'État, n° 95-885, article 8
+# (LEGIARTI000006696477). Le compte notionnel porte ce qui a été VERSÉ : il l'ôte.
+#
+# COMMENT ELLE SE LIT. `montant_mensuel` est dû chaque mois civil, du mois de `date_effet`
+# à celui de `date_fin` compris, réduit à proportion du temps de travail. L'artisan, le
+# commerçant et l'exploitant agricole ont la même somme par an, 504 F. `sauf` : les statuts
+# du régime qui ne l'ont pas, qui cotise à titre volontaire (« redevables, à titre
+# obligatoire ») et le collaborateur de l'exploitant (« les chefs d'exploitation »).
+#
+# QUI N'Y EST PAS. Les libéraux et les avocats, que le décret n° 91-91 ne nomme pas ; les
+# cultes, « dont la cotisation est forfaitaire » (article 4) ; les caisses du Pacifique, de
+# Mayotte et de Saint-Pierre-et-Miquelon ; la Seita, le port de Strasbourg et les
+# assemblées, dont aucun texte lu ne la donne.
+regime,date_effet,date_fin,montant_mensuel,monnaie,sauf,fiabilite,texte
+regime_general,1991-02-01,1995-08-31,42,F,assure_volontaire_expatrie,haute,"décret n° 91-91 du 23 janvier 1991, article 4 (LEGIARTI000006775704)"
+msa_salaries,1991-02-01,1995-08-31,42,F,,haute,"décret n° 91-91 du 23 janvier 1991, article 4 (LEGIARTI000006775704)"
+cancava,1991-02-01,1995-08-31,42,F,conjoint_collaborateur_artisan,haute,"décret n° 91-91 du 23 janvier 1991, article 6 (LEGIARTI000006775707) : 504 F par an"
+organic,1991-02-01,1995-08-31,42,F,conjoint_collaborateur_commercant,haute,"décret n° 91-91 du 23 janvier 1991, article 6 (LEGIARTI000006775707) : 504 F par an"
+msa_non_salaries,1991-02-01,1995-08-31,42,F,collaborateur_agricole,haute,"décret n° 91-91 du 23 janvier 1991, article 7 (LEGIARTI000006775708) : 504 F par an"
+fonction_publique_etat,1991-02-01,1995-08-31,42,F,,haute,"loi n° 91-73, article 25 (LEGIARTI000006696476) ; décret n° 91-189 du 21 février 1991 (LEGIARTI000006461001)"
+cnracl,1991-02-01,1995-08-31,42,F,,haute,"décret n° 91-159 du 12 février 1991, articles 7 et 8 (LEGIARTI000006775721) ; décret n° 91-613, article 17 (LEGIARTI000006776002)"
+fspoeie,1991-02-01,1995-08-31,42,F,,haute,"décret n° 91-239 du 1er mars 1991, article 2 (LEGIARTI000006775767)"
+ieg,1991-02-01,1995-08-31,42,F,,haute,"décret n° 91-159 du 12 février 1991, articles 7 et 8 (LEGIARTI000006775721) ; décret n° 91-613, article 17 (LEGIARTI000006776002)"
+sncf,1991-02-01,1995-08-31,42,F,,haute,"décret n° 84-34, article 3 bis (LEGIARTI000006766308) ; décret n° 91-613, article 17 (LEGIARTI000006776002)"
+ratp,1991-02-01,1995-08-31,42,F,,haute,"décret n° 91-226 du 27 février 1991, article 2 (LEGIARTI000006775748)"
+banque_de_france,1991-02-01,1995-08-31,42,F,,haute,"décret n° 91-240 du 1er mars 1991, article 2 (LEGIARTI000006775763) ; décret n° 91-613, article 17 (LEGIARTI000006776002)"
+opera_de_paris,1991-02-01,1995-08-31,42,F,,haute,"décret n° 91-159 du 12 février 1991, articles 7 et 8 (LEGIARTI000006775721) ; décret n° 91-613, article 17 (LEGIARTI000006776002)"
+comedie_francaise,1991-02-01,1995-08-31,42,F,,haute,"décret n° 91-159 du 12 février 1991, articles 7 et 8 (LEGIARTI000006775721) ; décret n° 91-613, article 17 (LEGIARTI000006776002)"
+chemins_fer_secondaires,1991-02-01,1995-08-31,42,F,,haute,"décret n° 91-227 du 27 février 1991, articles 2 et 4 (LEGIARTI000006775752) ; décret n° 91-613, article 17 (LEGIARTI000006776002)"
+mines,1991-02-01,1995-08-31,42,F,,haute,"décret n° 91-159 du 12 février 1991, article 7 (LEGIARTI000006775721) ; décret n° 46-2769, article 90 (LEGIARTI000006764893)"
+canssm_personnel,1991-02-01,1995-08-31,42,F,,haute,"décret n° 91-159 du 12 février 1991, articles 5, 7 et 8 (LEGIARTI000006775721) ; décret n° 91-613, article 17 (LEGIARTI000006776002)"
+marins,1991-02-01,1995-08-31,42,F,,haute,"décret n° 91-301 du 4 mars 1991, article 2 (LEGIARTI000006775784) : un trentième par jour de service"
+crpcen,1991-02-01,1995-08-31,42,F,,haute,"décret n° 91-159 du 12 février 1991, articles 1er, 7 et 8 (LEGIARTI000006775721) ; décret n° 91-613, article 17 (LEGIARTI000006776002)"
+cci_paris,1991-02-01,1995-08-31,42,F,,haute,"décret n° 91-613 du 28 juin 1991, articles 17 et 19 (LEGIARTI000006776002)"
+cci_roubaix,1992-09-19,1995-08-31,42,F,,haute,"décret n° 91-613, article 17, rédaction du 19 septembre 1992 (LEGIARTI000006776003)"

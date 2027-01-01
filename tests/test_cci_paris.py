@@ -211,9 +211,10 @@ def test_la_retenue_de_1995_est_de_8_35_sur_27_93(s):
         releve=[LigneRelevee(a, STATUT, 30000.0, 4) for a in range(1965, 2000)],
         age_liquidation=60, macro=s.macro, mois_naissance=1, jour_naissance=15)
     detail = s.constructeur.cotisation_annuelle(carriere, 1995)
-    # Le compte, sous les réglages par défaut, ne porte que la part de l'agent.
+    # Le compte, sous les réglages par défaut, ne porte que la part de l'agent, moins
+    # la remise de 42 F par mois, jusqu'en août (décret n° 91-613, articles 17 et 19).
     assert dict(detail.par_regime)[REGIME] == pytest.approx(
-        detail.assiette_retenue * 0.0835, rel=1e-3)
+        detail.assiette_retenue * 0.0835 - 8 * 42 / 6.55957, rel=1e-3)
 
 
 # -- les départs avant soixante ans, le titre B à soixante ans (étape 2) ----------

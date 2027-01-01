@@ -312,8 +312,8 @@ cotisation:
     notes: >-
       Décret n° 91-226 du 27 février 1991, article 1er (LEGIARTI000006775746) : « fixé à
       7,85 p. 100 ». Le taux d'une année est celui du 1er janvier, comme à
-      `fonction_publique_etat`. La remise de 42 F par mois (article 2), née avec la CSG,
-      n'est pas comptée, comme à la fonction publique.
+      `fonction_publique_etat`. Le compte notionnel ôte la remise de 42 F par mois
+      (article 2), née avec la CSG : `legislation/remise_forfaitaire.csv`.
   - du: 2006-01-01
     au: 2014-01-01
     assiette: hors_primes

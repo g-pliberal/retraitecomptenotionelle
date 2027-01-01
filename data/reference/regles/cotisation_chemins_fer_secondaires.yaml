@@ -588,7 +588,9 @@ versions:
     droit: >-
       sur les rémunérations versées depuis le 1er février 1991 : l'agent 8,25 %, moins
       une remise forfaitaire de 42 F par mois au temps plein, réduite à proportion du
-      traitement ; l'exploitant 14,6 %
+      traitement ; l'exploitant 14,6 %. La remise dure jusqu'au 31 août 1995 (décret
+      n° 91-613, article 17 ; loi n° 95-882, article 5) : le compte notionnel l'ôte
+      (`legislation/remise_forfaitaire.csv`)
     parametres:
       taux_agent: 0.0825
       remise_forfaitaire_francs_par_mois: 42
@@ -680,21 +682,10 @@ approximations:
     calculé à la main : un salaire de 30 000 F en 1938 dépasse de 6 000 F le plafond ;
     le rachat de cette année coûte à l'agent au moins 840 F (6 % de sa part, 7 % de
     l'exploitant, 1 % de l'État, la part des pouvoirs concédants n'étant pas lue)
-- version: [decret_de_fevrier_1991, taux_des_regimes_speciaux_de_1991]
-  ecart: >-
-    la remise forfaitaire de 42 F par mois n'est pas portée ; l'index ne dit pas jusqu'à
-    quand elle a duré, l'article 2 du décret n° 91-227 n'y ayant de rédaction que
-    jusqu'au 1er juillet 1991
-  effet: >-
-    504 F par an au temps plein, soit 6 % de la retenue d'un agent payé 100 000 F
-    (8 250 F)
 sources:
   lu_le: 2026-11-30
   prochaine_relecture: 2027-05-31
-  a_relire:
-  - >-
-    La remise forfaitaire de 42 F par mois (loi n° 91-73, article 28) : sa durée après
-    le 1er juillet 1991.
+  a_relire: []
   lectures:
   - type: jorf
     reference: >-

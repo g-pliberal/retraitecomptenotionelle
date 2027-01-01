@@ -175,9 +175,11 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   et l'auteur dramatique ont la retraite de base des libéraux, et leur
   cotisation était un forfait : 970 F en 1975 à la section des arts graphiques
   et plastiques, 1 668 F à celle des musiciens (rapport du Sénat n° 111,
-  1975-1976). Le modèle leur prélève la cotisation conventionnelle de la fiche
-  `cnavpl`, <!--chiffre:valeur(data/reference/regimes/cnavpl.yaml:cotisation.du=1949-01-01.taux_cotisation_retraite*100)-->8,5<!--/--> %
-  du revenu : la pension n'en dépend pas, le compte notionnel si. Il compte l'année 1957 entière au compositeur et l'année 1960 entière à
+  1975-1976). Le compte notionnel porte cette somme et, faute des autres années,
+  celle du médecin au même rapport qu'en 1975
+  (`legislation/forfaits_verses.csv`) ; il n'applique pas les dispenses des petits
+  revenus, entières jusqu'à 6 000 F de droits d'auteur par an, de moitié jusqu'à
+  8 500 F. La pension n'en dépend pas. Le modèle compte l'année 1957 entière au compositeur et l'année 1960 entière à
   l'auteur dramatique, les décrets n° 57-388 et n° 60-636 n'étant pas lus, et
   n'affilie ni l'un ni l'autre avant : la section que le décret n° 49-457 leur
   donnait en 1949 n'a, semble-t-il, jamais servi. À la complémentaire, la

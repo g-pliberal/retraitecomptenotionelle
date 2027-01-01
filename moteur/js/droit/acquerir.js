@@ -409,9 +409,22 @@ const palierAtteint = (paliers, valeur) => paliers.filter(([seuil]) => seuil <= 
  * (`reduction_du_forfait_a_l_accouchement`, L. 652-8). Sans carrière, le
  * forfait de croisière. Il suit les prix depuis `cotisation_forfaitaire_annee`,
  * ou va au barème lu ensuite (`cotisation_forfaitaire_rejoint`) :
- * `montantEntreDeuxLus`. `null` : aucun forfait.
+ * `montantEntreDeuxLus`. `verse`, la somme que la caisse a appelée cette
+ * année-là quand la table la dit (`ForfaitsVerses`), remplace celui de la fiche.
+ * `null` : aucun forfait.
  */
-export function forfaitDeLExercice(macro, periode, annee, carriere = null, ligne = null) {
+export function forfaitDeLExercice(macro, periode, annee, carriere = null, ligne = null,
+  verse = null) {
+  const forfait = verse ?? forfaitDeLaFiche(macro, periode, annee, carriere, ligne);
+  const remise = periode.reduction_du_forfait_a_l_accouchement;
+  return forfait !== null && remise && carriere !== null && carriere.sexe === "F"
+      && carriere.naissancesDesEnfants.some(
+        ([, naissance]) => Number(String(naissance).slice(0, 4)) === annee)
+    ? forfait * (1 - remise) : forfait;
+}
+
+/** Le forfait que la fiche écrit, avant toute remise : voir `forfaitDeLExercice`. */
+function forfaitDeLaFiche(macro, periode, annee, carriere, ligne) {
   let montant = periode.cotisation_forfaitaire_euros ?? null;
   if (montant === null) {
     return null;
@@ -437,15 +450,8 @@ export function forfaitDeLExercice(macro, periode, annee, carriere = null, ligne
     }
   }
   const rejoint = periode.cotisation_forfaitaire_rejoint ?? null;
-  let forfait = macro.montantEntreDeuxLus(montant, periode.cotisation_forfaitaire_annee || annee,
+  return macro.montantEntreDeuxLus(montant, periode.cotisation_forfaitaire_annee || annee,
     rejoint && { annee: rejoint.annee, euros: duBareme(rejoint.par_annee_d_exercice) }, annee);
-  const remise = periode.reduction_du_forfait_a_l_accouchement;
-  if (remise && carriere !== null && carriere.sexe === "F"
-      && carriere.naissancesDesEnfants.some(
-        ([, naissance]) => Number(String(naissance).slice(0, 4)) === annee)) {
-    forfait *= 1 - remise;
-  }
-  return forfait;
 }
 
 /**

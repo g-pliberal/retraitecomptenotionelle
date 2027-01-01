@@ -8782,15 +8782,15 @@ pour être juste à la fin. » Trois garde-fous l'accompagnent, convenus le mêm
 
 **Reprise, au 1er janvier 2027.** Le calcul du compte notionnel a été refait à part et
 confronté aux systèmes réels : les opérations sont justes, onze règles fausses sont
-corrigées. Le compte reçoit maintenant les taux que chaque régime a prélevés, à la date
-de chaque changement ; la note `199/2027-01-01-les-taux-reellement-verses.md` en donne
-l'effet et ce qui reste : une remise forfaitaire de 1991 à 1995, puis les cotisations
-fixes des professions libérales d'avant 2004. Commencer par là. Cinq questions attendent
-le propriétaire : garder ou non le régime unique après 2026 dans les scénarios
-théoriques, y compter les contributions d'équilibre de l'Agirc-Arrco, y donner le même
-diviseur à tous, compter les cotisations payées par l'État ou la Sécurité sociale, donner
-à chaque système son propre taux de CSG. Les trois premières sont prêtes sur la branche
-`attente/scenarios-purs` : garder ce qu'il retient, retirer le reste, publier.
+corrigées. Le compte reçoit les taux et les sommes que chaque régime a prélevés, à la date
+de chaque changement ; deux notes du 1er janvier en donnent l'effet. Le propriétaire a
+tranché cinq questions ce jour-là ; trois réponses restent à écrire, dans cet ordre. Après
+2026, les scénarios 2 à 5 gardent à chaque régime ses vrais taux, au lieu du régime unique
+(premier commit de la branche `attente/scenarios-purs` ; les deux autres choix qu'elle
+porte sont refusés). Le compte reçoit les cotisations que l'État ou la Sécurité sociale
+versent pour les parents au foyer, les chômeurs et les malades (essai sur la branche
+`attente/cotisations-de-tiers`). Le net de chaque système se calcule à son propre taux de
+CSG.
 
 **D'où elle vient.** Le 31 décembre 2026, le propriétaire : « Sur les calculs en
 eux-mêmes, je ne souhaiterais aucune erreur. J'ai aujourd'hui des doutes sur ce que je

@@ -46,7 +46,7 @@
 
 import { tauxCapitalisationVolontaireApplique } from "./config.js";
 import {
-  ContributionsEmployeurPubliques, PartRetraiteSeuleEtat, TauxVerses, classesCotisation,
+  ContributionsEmployeurPubliques, ForfaitsVerses, PartRetraiteSeuleEtat, TauxVerses, classesCotisation,
 } from "./regimes.js";
 import { primesSoumises } from "./primes.js";
 import { indemniteCsg } from "./indemnite_csg.js";
@@ -1134,6 +1134,7 @@ export function blocDroitEnVigueur(catalogue, affiliations, statut, annee,
   // tiers en secteur 1.
   const paieSeul = affiliations.sansPriseEnCharge(statut, annee);
   const verses = new TauxVerses(catalogue.paquet);
+  const forfaitsVerses = new ForfaitsVerses(catalogue.paquet);
   const composantes = [];
   // L'année d'entrée dans le statut, qui tient lieu de premier serment à la
   // classe d'office et aux 115 % du notaire ; sans elle, l'année même.
@@ -1158,7 +1159,8 @@ export function blocDroitEnVigueur(catalogue, affiliations, statut, annee,
     let forfaitEmployeur = 0;
     let classes = [];
     let partDesClasses = 1;
-    for (const periode of affiliations.tranches(regime, annee, statut)) {
+    const periodes = affiliations.tranches(regime, annee, statut);
+    for (const periode of periodes) {
       const affiliee = partAffiliee === null ? partObligatoire(periode, annee)
         : partAffiliee(code, periode);
       if (affiliee === 0) {
@@ -1198,16 +1200,22 @@ export function blocDroitEnVigueur(catalogue, affiliations, statut, annee,
       }
       // LE FORFAIT, dû quel que soit le revenu : la cotisation de la CNBF,
       // graduée sur la ligne d'une carrière, celles de la CARMF, de la CAVP,
-      // de la CARCDSF, de la CARPIMKO et des PCV, ramenées par les prix.
-      if (periode.cotisation_forfaitaire_euros) {
+      // de la CARCDSF, de la CARPIMKO et des PCV, ramenées par les prix ; ou la
+      // somme que la profession a versée cette année-là, comme au compte.
+      const verse = periode === periodes[0] ? forfaitsVerses.de(code, annee, statut) : null;
+      if (verse !== null || periode.cotisation_forfaitaire_euros) {
         const prix = exigeLaMacro(macro, code, annee);
-        let forfait = partAffiliee?.forfait?.(prix, periode)
+        let forfait = verse?.[0] ?? partAffiliee?.forfait?.(prix, periode)
           ?? forfaitDeLExercice(prix, periode, annee);
         if (paieSeul) {
           forfait += periode.priseEnCharge(forfait, 0);
         }
         forfaitSalarie += forfait * part * affiliee;
         forfaitEmployeur += forfait * (1 - part) * affiliee;
+      }
+      // La remise forfaitaire de 1991 à 1995, ôtée de la cotisation de l'assuré.
+      if (periode === periodes[0]) {
+        forfaitSalarie -= forfaitsVerses.remise(code, annee, statut) * affiliee;
       }
       const traitement = periode.assiette === "hors_primes" ? 1 - partPrimes : 1;
       // L'artisan et le commerçant, au régime général depuis 2018, paient leur

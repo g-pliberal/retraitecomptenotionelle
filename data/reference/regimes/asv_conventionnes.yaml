@@ -324,6 +324,10 @@ liquidation:
       juillet 2026 (LEGIARTI000054437501, III, article 2) écrit « après
       l'âge de 62 ans » ; la fiche retient 62 ans sur toute la période.
 cotisation:
+  # LA SOMME DE CHAQUE ANNÉE, DE 1972 À 2011, telle que la CARMF l'a appelée, est dans
+  # `legislation/forfaits_verses.csv` : le compte notionnel et la fiche de paie lisent celle-là.
+  # Les forfaits écrits ici, ramenés d'une année par les prix, s'en écartent de 30 % au plus (1981) et
+  # ne servent plus, jusqu'en 2011, à aucun montant.
   - du: 1972-01-01
     au: 1981-01-01
     # Les années de l'allocation d'invalidité, « assimilées à des années d'exercice et de
@@ -468,16 +472,20 @@ cotisation:
     points_invalidite: *annee_d_invalidite_avant_1994
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.000000
-    part_assurance_maladie_forfait: 0.5
-    part_assurance_maladie_taux: 0.5
+    part_assurance_maladie_forfait: 0.666667
+    part_assurance_maladie_taux: 0.666667
     cotisation_forfaitaire_euros: 660.61
     cotisation_forfaitaire_annee: 1993
     points_par_trimestre_valide: 7.54
     notes: >-
-      LA PART DU MÉDECIN PASSE À LA MOITIÉ. Du 30 mars 1993 au 8 juillet
-      1994 la cotisation des caisses « est égale à la cotisation exigible
-      des bénéficiaires pratiquant les tarifs conventionnels pour les
-      médecins » (D. 645-3, LEGIARTI000006738167). D. 645-2 portait la
+      LES CAISSES ONT PAYÉ LE DOUBLE DU MÉDECIN, cette année-là comme les
+      autres : 86,66 consultations quand il en payait 43,3332, 129,99 en
+      tout (CARMF, Chronologie des chiffres 2017, page 29). Le texte en
+      vigueur du 30 mars 1993 au 8 juillet 1994 disait pourtant leur
+      cotisation « égale à la cotisation exigible des bénéficiaires
+      pratiquant les tarifs conventionnels pour les médecins » (D. 645-3,
+      LEGIARTI000006738167), et la fiche a tenu cette égalité jusqu'au
+      1er janvier 2027. D. 645-2 portait la
       cotisation du médecin, et non le total, à « quarante-cinq fois la
       valeur […] du tarif de la consultation » (LEGIARTI000006738373), que
       le décret n° 94-564 a remplacée après coup : « Pour l'exercice 1993 et
@@ -486,9 +494,7 @@ cotisation:
       janvier 1993 du tarif de la consultation », « appelée à concurrence de
       100 p. 100 » (décret n° 72-968, article 6, LEGIARTI000006765957 ; la
       loi n° 96-452, article 33, valide ces appels) : 43,3332 × 100 F =
-      4 333,32 F = 660,61 € pour le médecin, et autant pour les caisses :
-      le décret de 1994 ne dit pas ce qu'elles doivent pour 1993, et la
-      fiche garde l'égalité du texte en vigueur cette année-là.
+      4 333,32 F = 660,61 € pour le médecin.
       Jusqu'au 14 novembre 2026 la fiche prenait quarante-cinq consultations
       pour le total et en donnait la moitié au médecin, 343,01 € (action
       130). POINTS : «
@@ -498,11 +504,6 @@ cotisation:
       LEGIARTI000024871109) — soit 7,54 points par trimestre validé, sans
       égard au revenu. VALEUR DE SERVICE :
       celle du jour, à `servi`.
-      LA PART DES CAISSES À L'ÉGALITÉ : du 30 mars 1993 au 8 juillet 1994,
-      D. 645-3 fixe la cotisation des caisses « égale à la cotisation
-      exigible des bénéficiaires pratiquant les tarifs conventionnels pour
-      les médecins » (LEGIARTI000006738167), et non au double : la moitié
-      du total, que la fiche porte sur toute l'année 1993.
   - du: 1994-01-01
     au: 1995-01-01
     points_invalidite: &annee_d_invalidite {par: trimestre_valide, proportionnels: false,
@@ -1216,5 +1217,5 @@ caisse:
     Ses médecins retraités montent vite : {retraites_premiere_annee} en
     {premiere_annee}, {retraites} en {annee}, à cotisants presque égaux.
   simulateur: >-
-    Une partie des cotisations d'avant 2012 et de 2017 à 2024 est estimée.
+    Une partie des cotisations de 2017 à 2024 est estimée.
   chiffres: {suivi: caisse}

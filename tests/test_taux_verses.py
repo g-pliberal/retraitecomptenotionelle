@@ -37,7 +37,19 @@ A_LA_MAIN = (
     # Deux changements la même année : la CNRACL en 1983, le 25 janvier.
     ("cnracl", 1980, None, 12.0, None, None),
     ("cnracl", 1983, None, (12.5 * 24 / 31 + 10.7 * 7 / 31 + 10.7 * 11) / 12, None, None),
-    ("cnracl", 1991, 7.9375, 20.5, None, None),
+    # Le décret n° 91-159 du 12 février 1991 vaut « à compter du 1er février 1991 »
+    # (article 8) : la CNRACL (article 2), les clercs de notaire, 15,75 et 23,05 %
+    # moins 5,90 et 12,60 de maladie (article 1er), le personnel de la caisse des
+    # mines (article 5), les théâtres, dont la contribution passe de 7,20 à 8,80 %.
+    ("cnracl", 1991, 7.9375, (19.7 + 21.3 * 11) / 12, None, None),
+    ("crpcen", 1991, (10.9 + 9.85 * 11) / 12, (8.85 + 10.45 * 11) / 12, None, None),
+    ("canssm_personnel", 1991, 7.9375, None, None, None),
+    ("opera_de_paris", 1990, None, 7.2, None, None),
+    ("opera_de_paris", 1991, 7.9375, (7.2 + 8.8 * 11) / 12, None, None),
+    ("comedie_francaise", 1986, (7 * 7 + 7.7 * 5) / 12, 7.2, None, None),
+    # La Banque de France : décrets n° 86-884, article 2, et n° 91-240, article 3.
+    ("banque_de_france", 1986, (7 * 7 + 7.7 * 5) / 12, None, None, None),
+    ("banque_de_france", 1991, 7.9375, None, None, None),
     # Le premier prélèvement de la CAFAT, le 1er septembre 1961 ; 1983 en deux
     # moitiés, 5,75 puis 8,50 %.
     ("cafat_nouvelle_caledonie", 1960, 0.0, 0.0, None, None),

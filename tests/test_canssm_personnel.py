@@ -120,10 +120,13 @@ def test_entre_apres_le_1er_mai_2005_au_regime_general(s):
 @pytest.mark.parametrize("annee", [1995, 2016, 2017])
 def test_la_retenue_de_l_agent_est_de_7_85(s, annee):
     """7,85 % du traitement (décret n° 91-613, art. 14, II), quand l'État
-    prélève 9,94 % en 2016 et 10,29 % en 2017."""
+    prélève 9,94 % en 2016 et 10,29 % en 2017 ; moins 42 F par mois jusqu'en
+    août 1995 (article 17)."""
     c = _carriere(s, 1955, [(STATUT, 20)], 62)
     detail = s.constructeur.cotisation_annuelle(c, annee)
-    assert dict(detail.par_regime)[REGIME] == pytest.approx(detail.assiette_retenue * 0.0785)
+    remise = round(8 * 42 / 6.55957, 2) if annee == 1995 else 0.0
+    assert dict(detail.par_regime)[REGIME] == pytest.approx(
+        detail.assiette_retenue * 0.0785 - remise)
 
 
 @pytest.mark.parametrize("annee, taux", [

@@ -342,8 +342,8 @@ cotisation:
       7,85 % à compter du 1er février 1991 (décret n° 91-225, JORFTEXT000000534779, puis
       n° 91-613, JORFARTI000002339129), encore au décret n° 2007-1056, article 2, VI,
       jusqu'à la fin de 2013 (LEGIARTI000006778562, LEGIARTI000023733082). La fiche
-      portait 8,92 % de 2009 à 2017. La remise de 42 F par mois, née avec la CSG, n'est
-      pas comptée, comme à la fonction publique.
+      portait 8,92 % de 2009 à 2017. Le compte notionnel ôte la remise de 42 F par
+      mois, née avec la CSG : `legislation/remise_forfaitaire.csv`.
   - du: 2014-01-01
     au: 2015-01-01
     assiette: hors_primes

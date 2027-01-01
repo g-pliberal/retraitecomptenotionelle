@@ -4863,6 +4863,38 @@ export class TauxVerses {
 }
 
 /**
+ * Les cotisations fixes que chaque profession a versées, en somme par an
+ * (`legislation/forfaits_verses.csv`, action 199) : la retraite de base des
+ * professions libérales jusqu'en 2003, l'ASV du médecin jusqu'en 2011 ; et ce qu'on
+ * a remis à chaque assuré de 1991 à 1995 (`legislation/remise_forfaitaire.csv`).
+ */
+export class ForfaitsVerses {
+  constructor(paquet) {
+    this._table = paquet.forfaits_verses ?? {};
+    this._remises = paquet.remise_forfaitaire ?? {};
+  }
+
+  /**
+   * La somme due pour une année pleine, en euros, et sa fiabilité ; `null` où
+   * la fiche du régime parle.
+   * @returns {[number, number]|null}
+   */
+  de(regime, annee, affiliation) {
+    const table = this._table[regime];
+    const serie = table?.montants[table.professions[affiliation]] ?? [];
+    const lu = serie.find(([a]) => a === annee);
+    return lu === undefined ? null : [lu[1], lu[2]];
+  }
+
+  /** Ce que l'assuré à temps plein déduisait de sa cotisation cette année-là, en euros. */
+  remise(regime, annee, affiliation) {
+    const lue = this._remises[regime];
+    return lue === undefined || lue.sauf.includes(affiliation) ? 0.0
+      : lue.montants.find(([a]) => a === annee)?.[1] ?? 0.0;
+  }
+}
+
+/**
  * Ce que paie la contribution de l'État employeur, poste par poste.
  *
  * Portage de ``PartRetraiteSeuleEtat``. La Cour des comptes a décomposé le
