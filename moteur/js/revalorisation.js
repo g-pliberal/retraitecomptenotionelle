@@ -1668,7 +1668,7 @@ export function actuelAujourdhui(simulateur, carriere, resultat, annee = null) {
   return aujourdHui(vivante, foyerALEcheance(simulateur, carriere, vivante, resultat), resultat);
 }
 
-/** Ce qu'un retraité touche aujourd'hui, dans chacun des six systèmes. */
+/** Ce qu'un retraité touche aujourd'hui, dans chacun des systèmes. */
 export class PensionAujourdhui {
   constructor(champs) {
     Object.assign(this, champs);
@@ -1679,7 +1679,7 @@ export class PensionAujourdhui {
   }
 
   pensionTotale(scenario) {
-    if (scenario === "notionnel_liberal") {
+    if (scenario === this._proposition) {
       return this.notionnels[scenario] + this.rente_capitalisee;
     }
     return this.pension(scenario);
@@ -1687,9 +1687,10 @@ export class PensionAujourdhui {
 }
 
 /**
- * Les six systèmes servis l'année courante, pour qui a déjà liquidé.
+ * Les systèmes servis l'année courante, pour qui a déjà liquidé.
  * `actuelServi` est le système 1 à l'échéance, quand l'échéancier l'a déjà mené
- * jusque-là : il n'est pas refait.
+ * jusque-là : il n'est pas refait. La garantie vieillesse, la rente du pilier et
+ * le fonds des mauvaises années n'y sont que si une proposition les ajoute.
  */
 export function pensionAujourdhui(simulateur, comparaison, actuelServi = null) {
   const parametres = simulateur.parametres;
@@ -1739,12 +1740,15 @@ export function pensionAujourdhui(simulateur, comparaison, actuelServi = null) {
     coefficients[cle] = reel;
   }
 
-  const liberal = comparaison.notionnel_liberal;
+  const scenarios = { annee, actuel, notionnels, coefficients_notionnels: coefficients };
+  const cle = simulateur.cleProposition;
+  const calcul = simulateur.calculs[cle];
+  if (!calcul?.garantie) return new PensionAujourdhui(scenarios);
+  const liberal = comparaison[cle];
   // La CIBLE de la transition, ce que le retraité touche une fois toutes ses
   // caisses entrées au compte, moins ce que le fonds des mauvaises années en
   // retient. Le chemin qui y mène, par cinquièmes, est dans `niveauxNotionnels`
   // (`cycle-de-vie.js`). Avant la bascule, ni l'un ni l'autre n'a commencé.
-  const calcul = simulateur.calculs.notionnel_liberal;
   const { depuis, caisses } = caissesDeLaProposition(
     simulateur, comparaison, revalorisation, Math.min(annee, bascule));
   const cible = revalorisation.parLaProposition(caisses, liquidation, annee, {
@@ -1758,15 +1762,13 @@ export function pensionAujourdhui(simulateur, comparaison, actuelServi = null) {
   const rente = liberal.rente_capitalisation_obligatoire;
   const volontaire = liberal.rente_capitalisation_volontaire;
   const garantie = garantieALEcheance(simulateur, carriere, annee, contributiveAujourdhui + rente);
-  notionnels.notionnel_liberal = contributiveAujourdhui + garantie.complement;
-  coefficients.notionnel_liberal = auDepart > 0.0
+  notionnels[cle] = contributiveAujourdhui + garantie.complement;
+  coefficients[cle] = auDepart > 0.0
     ? contributiveAujourdhui / auDepart / versAujourdhui : 1.0;
 
   return new PensionAujourdhui({
-    annee,
-    actuel,
-    notionnels,
-    coefficients_notionnels: coefficients,
+    ...scenarios,
+    _proposition: cle,
     garantie_vieillesse: garantie.complement,
     rente_capitalisee: rente,
     rente_capitalisee_volontaire: volontaire,
@@ -1815,15 +1817,15 @@ function garantieALEcheance(simulateur, carriere, annee, servies) {
  * ce chemin y mène par étapes, en suivant l'indice du compte.
  */
 export function cheminDeLaProposition(simulateur, comparaison, derniere) {
-  const { macro } = simulateur;
-  const carriere = comparaison.carriereDe("notionnel_liberal");
+  const { macro, cleProposition } = simulateur;
+  const carriere = comparaison.carriereDe(cleProposition);
   const {
     rente_capitalisation_obligatoire: rente = 0.0, rente_capitalisation_volontaire: volontaire = 0.0,
-  } = comparaison.notionnel_liberal;
+  } = comparaison[cleProposition];
   const revalorisation = new RevalorisationServie(
     simulateur, simulateur.parametres.annee_debut_repartition, derniere);
   const { depuis, caisses } = caissesDeLaProposition(simulateur, comparaison, revalorisation);
-  const fonds = simulateur.tauxDuFonds(simulateur.calculs.notionnel_liberal);
+  const fonds = simulateur.tauxDuFonds(simulateur.calculs[cleProposition]);
   return Array.from({ length: Math.max(0, derniere - depuis + 1) }, (_, rang) => {
     const annee = depuis + rang;
     const prix = macro.coefficientPrix(depuis, annee);
@@ -1851,9 +1853,9 @@ export function cheminDeLaProposition(simulateur, comparaison, derniere) {
  */
 export function caissesDeLaProposition(simulateur, comparaison, revalorisation,
   quand = simulateur.transition.bascule) {
-  const { macro, transition, parametres } = simulateur;
-  const { caisses } = comparaison.notionnel_liberal;
-  const depart = comparaison.carriereDe("notionnel_liberal").anneeLiquidation;
+  const { macro, transition, parametres, cleProposition } = simulateur;
+  const { caisses } = comparaison[cleProposition];
+  const depart = comparaison.carriereDe(cleProposition).anneeLiquidation;
   if (depart >= quand) return { depuis: depart, caisses };
   const vers = macro.coefficientPrix(depart, quand) * revalorisation.coefficient(depart, quand);
   const menees = new Map(caisses.map((c) => [c.caisse, { ...c, compte: c.compte * vers }]));

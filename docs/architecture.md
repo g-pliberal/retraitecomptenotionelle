@@ -567,13 +567,20 @@ Un **univers** est une suite de jeux de versions dans le temps, reliés par des
 règles de transition. Chaque scénario en est un :
 
 - **le droit réel** (scénario 1) ;
-- **la proposition rétroactive** (scénarios 2 et 4) : une autre loi, appliquée
-  depuis l'origine, « comme si la règle avait toujours existé » ;
-- **la proposition prospective** (scénarios 3 et 5) : le droit réel jusqu'à la
-  bascule, puis une règle de transition — la valorisation des droits acquis —
-  et la nouvelle loi ;
-- **la proposition libérale** (scénario 6) : le compte rétroactif du
+- **le compte notionnel rétroactif** (scénarios 2 et 4) : une autre loi,
+  appliquée depuis l'origine, « comme si la règle avait toujours existé » ;
+- **le compte notionnel prospectif** (scénarios 3 et 5) : le droit réel jusqu'à
+  la bascule, puis une règle de transition — la valorisation des droits acquis
+  — et la nouvelle loi ;
+- **la proposition du parti** (scénario 6) : le compte rétroactif du
   scénario 4 jusqu'à la bascule, puis ses propres règles.
+
+Les scénarios 2 à 5 sont purs : aucune règle d'un programme n'y entre. **Une
+proposition se branche à côté d'eux, et se débranche.** Le calcul la reconnaît
+à ce qu'elle ajoute au compte — une garantie vieillesse, un pilier capitalisé,
+un âge légal, le passage des caisses au compte, un fonds —, jamais à son nom ;
+il en tient une, celle du parti ou celle d'un autre, et sans elle il rend les
+mêmes scénarios 1 à 5 (`tests/js/proposition-branchee.test.js`).
 
 Un univers s'écrit comme une **couche nommée**, posée sur le droit réel, qui
 reste intact. Une couche fait six choses :
@@ -604,9 +611,8 @@ aussi : on peut toujours en changer l'hypothèse.
 - Une couche dit **depuis quand** elle agit, et sur quelle date elle le lit :
   la date d'effet de la pension, la date d'un fait, ou l'échéance.
 - Une **transition** coupe le temps de l'univers : les couches posées
-  au-dessus d'elle n'agissent qu'à compter de sa date. La proposition
-  prospective est ainsi la rétroactive posée sur la valorisation des droits
-  acquis.
+  au-dessus d'elle n'agissent qu'à compter de sa date. Le compte prospectif
+  est ainsi le rétroactif posé sur la valorisation des droits acquis.
 - Une fiche **neutralisée** n'accorde rien, et les relations qui la visent
   passent à leur possibilité suivante (§ 6.4). Si toutes le sont, la relation
   n'accorde rien : c'est voulu, ce n'est pas une erreur.
@@ -616,7 +622,7 @@ aussi : on peut toujours en changer l'hypothèse.
   où elle se pose dans sa pile, d'ordinaire juste sous la transition ; le
   calcul voit toutes les couches d'en dessous.
 - **Aucune règle ne passe d'un univers à l'autre en silence.** Pour chaque
-  univers de la proposition, un test liste les fiches du droit réel qu'aucune
+  univers de compte notionnel, un test liste les fiches du droit réel qu'aucune
   couche ne garde, ne remplace ni ne neutralise, par leur nom ou par un
   sélecteur. Ce sont les domaines sans décision (§ 8). Une fiche ajoutée
   demain au droit réel y apparaît d'elle-même, au lieu de se glisser sans

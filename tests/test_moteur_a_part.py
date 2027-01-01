@@ -100,6 +100,14 @@ def test_aucun_import_du_calcul_n_a_de_cible_calculee():
     assert {nom(chemin): n for chemin in modules_du_calcul() if (n := calcules(chemin))} == {}
 
 
+def test_aucun_module_du_calcul_ne_nomme_la_proposition():
+    """La nommer la rendrait indispensable : le calcul la reconnaît à ce qu'elle
+    ajoute au compte, et qui la retire garde les scénarios purs (action 200,
+    ``tests/js/proposition-branchee.test.js``)."""
+    assert [nom(chemin) for chemin in modules_du_calcul()
+            if "notionnel_liberal" in chemin.read_text(encoding="utf-8")] == []
+
+
 def test_le_pont_ne_tire_rien_du_site():
     """Le pont fait calculer le moteur par node pour la fabrique : premier client
     qui n'est pas le site, il ne charge rien de lui."""

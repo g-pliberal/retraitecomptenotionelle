@@ -166,10 +166,13 @@ porte d'autres réglages rend la référence, sous un encadré qui le dit.
 ## 3. Six scénarios, un seul droit réel
 
 Chaque scénario est un univers de droit (`data/reference/univers/`) : le droit
-réel, sur lequel la proposition pose des couches (`data/reference/couches/`)
-qui retirent, remplacent ou ajoutent des règles. Une variante de la
-proposition s'écrit en couche, jamais dans le code, et le moteur refuse ce
-qu'il ne sait pas calculer.
+réel, sur lequel se posent des couches (`data/reference/couches/`) qui
+retirent, remplacent ou ajoutent des règles. Les scénarios 2 à 5 sont des
+comptes notionnels théoriques, sans rien d'un programme ; le 6 est la
+proposition du parti. Le calcul ne la connaît pas par son nom : elle se
+branche, une autre peut prendre sa place, et sans elle il rend les mêmes
+scénarios 1 à 5. Une variante s'écrit en couche, jamais dans le code, et le
+moteur refuse ce qu'il ne sait pas calculer.
 
 | Couche, dans l'ordre où elle se pose | 1 actuel | 2 rétroactif | 3 prospectif | 4 rétroactif et patronal | 5 prospectif et patronal | 6 proposition |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|

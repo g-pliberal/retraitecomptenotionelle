@@ -8802,3 +8802,56 @@ sans prendre en compte le côté humain des négociations. »
    convention, choix —, et les erreurs corrigées (faite le 31 décembre 2026) ;
 2. ce que le propriétaire retient des trois choix, appliqué aux scénarios 2 à 5 ;
 3. les défauts encore ouverts des actions 165, 166 et 168 qui touchent au compte.
+
+### 200. L'outil neutre et la proposition du parti : deux maisons, en deux temps — `en cours`
+
+**Reprise, au 1er janvier 2027.** Le propriétaire veut que la théorie puisse être reprise
+par tous, sans lien avec un parti. Il a choisi deux maisons : un outil neutre, et un petit
+projet du parti qui s'appuie dessus. La frontière se trace d'abord dans ce dépôt, aux
+étapes 1 à 4 ; rien ne déménage et aucune licence ne change sans un second accord de sa
+part. L'étape 1 est presque faite : le calcul d'une pension tourne sans la proposition, et
+rend alors les mêmes scénarios 1 à 5. Commencer par ce qui lui manque, la fiche de paie :
+`remunerationDeLaCarriere` (`remuneration.js`) écrit celle de la proposition même quand le
+paquet n'en porte pas. Attendre que l'action 199, qui travaille dans ce fichier, l'ait
+rendu. L'étape 3, le texte de la théorie, ne croise personne. Note :
+`200/2027-01-01-etape-1-la-proposition-se-branche.md`.
+
+**D'où elle vient.** Le 31 décembre 2026, le propriétaire : « J'aimerais qu'on puisse
+séparer tout ce qui est théorique de tout ce qui est proposition du parti. En effet,
+j'aimerais que tout ce qui est théorique puisse être repris par tout le monde sans
+forcément être attaché à un parti. Par exemple, une association, un think tank ou des
+journalistes pourraient réutiliser le simulateur pour leur site internet. Ou bien, on
+pourrait dire s'entraider entre plusieurs projets open source en se donnant chacun ses
+erreurs et en s'entraident tous sans lier un parti politique à cela. » Une étude lui a été
+remise le même jour. Le 1er janvier 2027, entre une maison à deux éditions et deux
+maisons, il choisit « Deux maisons, en deux temps », sous cette explication : « Je trace
+la frontière dans le projet actuel (étapes 1 à 4). L'outil neutre ne déménage, à son
+propre nom, qu'après un second accord de ta part. »
+
+**Qui a quoi.** À l'outil neutre : le système actuel, les comptes théoriques (scénarios 2
+à 5), les données, les fiches de règles, les exemples de contrôle et le registre des
+autres modèles. Au parti : le scénario 6, ses couches et ses fiches, la feuille de route
+du programme, le chiffrage, les présentations, le logo, les pages Programme et Partager,
+et ce que les autres pages disent de « notre proposition ».
+
+**Les étapes :**
+
+1. nettoyer le calcul : il tourne sans la proposition, et rien ne change sur le site ;
+2. ranger : un dossier réunit ce qui est au parti, environ 80 fichiers ;
+3. écrire la théorie : les six fiches de théorie pure rangées sous `regles/proposition/`,
+   dont la source est le texte de la proposition, reçoivent leur propre texte et des
+   sources publiques ; une page Méthode neutre ;
+4. fabriquer deux éditions du site : la neutre, qui s'ouvre sur le simulateur, avec le
+   système actuel et les comptes théoriques, et celle du parti, inchangée. Un contrôle
+   tient qu'aucun mot du parti n'entre dans la première, et que les scénarios 1 à 5 sont
+   les mêmes au centime dans les deux ;
+5. sortir le parti, après le second accord : son propre projet, et le calcul du coût coupé
+   en deux. Avant : l'accord du parti, à qui la licence du code est aujourd'hui, et un
+   juriste, sur ce qu'une association peut fournir à un parti (loi n° 88-227 du 11 mars
+   1988, article 11-4) ;
+6. ouvrir, de même : le nom, le responsable et la licence, `data/` comprise, qui n'en a
+   pas ; un guide pour contribuer ; un formulaire pour signaler une erreur. Les erreurs
+   trouvées chez les autres modèles ne leur sont envoyées que sur un oui explicite.
+
+Les étapes 2 et 4 attendent que les sessions des actions 199 et 189 aient fini avec les
+couches, les fiches et les pages.

@@ -231,17 +231,12 @@ import { pensionEtrangereAnnuelle, pensionsEtrangeresServies } from "./droit/etr
 import { exp, log, pow } from "./libm.js";
 
 /**
- * Les six systèmes, dans l'ordre de la comparaison : les attributs de
- * `Comparaison` (`simulateur.js`).
+ * Les systèmes d'une comparaison (`simulateur.js`), dans son ordre : le droit en
+ * vigueur, puis chaque scénario notionnel que le paquet porte.
  */
-export const SCENARIOS = Object.freeze([
-  "actuel",
-  "notionnel_retroactif",
-  "notionnel_prospectif",
-  "notionnel_retroactif_employeur",
-  "notionnel_prospectif_employeur",
-  "notionnel_liberal",
-]);
+export function systemesDe(comparaison) {
+  return ["actuel", ...comparaison.scenarios.map(([cle]) => cle)];
+}
 
 /**
  * Le taux réel auquel l'OCDE actualise le patrimoine retraite (*Pensions at a
@@ -1129,7 +1124,7 @@ export function niveauxNotionnels(simulateur, comparaison, scenario, revalorisat
 }
 
 /**
- * Les deux flux d'une carrière sous chacun des six systèmes, un `Flux` par
+ * Les deux flux d'une carrière sous chacun des systèmes, un `Flux` par
  * scénario ; avec `nets`, leurs revenus nets aussi (`revenusNets`), qu'une
  * fiche de paie par année coûte, sur la fiche du droit en vigueur, ou sur celle
  * de la proposition pour le scénario 6 ; avec `impot`, l'indexation du barème de
@@ -1139,7 +1134,7 @@ export function niveauxNotionnels(simulateur, comparaison, scenario, revalorisat
 export function fluxDesSystemes(simulateur, comparaison, { nets = false, impot = null } = {}) {
   const carriere = comparaison.carriere;
   let derniere = -Infinity;
-  for (const scenario of SCENARIOS) {
+  for (const scenario of systemesDe(comparaison)) {
     derniere = Math.max(derniere, derniereAnneeDe(comparaison.carriereDe(scenario)));
   }
   // La règle des pensions notionnelles servies, jusqu'à `derniere` : celle du
@@ -1205,7 +1200,7 @@ export function fluxDesSystemes(simulateur, comparaison, { nets = false, impot =
 
   const systemes = { actuel: flux("actuel", versees, actuels) };
   const reformees = cotisationsReformees(simulateur, comparaison);
-  for (const scenario of SCENARIOS.slice(1)) {
+  for (const [scenario] of comparaison.scenarios) {
     const cotisations = simulateur.calculs[scenario].garantie
       ? cotisationsLiberales(simulateur, versees, comparaison[scenario])
       : reformees;
@@ -1440,7 +1435,7 @@ export function partsAssujetties(simulateur, resultat, anneeLiquidation = null, 
  * leurs pensions peut atteindre.
  */
 function anneesDesPensions(comparaison) {
-  const carrieres = SCENARIOS.map((scenario) => comparaison.carriereDe(scenario));
+  const carrieres = systemesDe(comparaison).map((scenario) => comparaison.carriereDe(scenario));
   const premiere = Math.min(...carrieres.map((c) => c.anneeLiquidation));
   const derniere = Math.max(...carrieres.map(derniereAnneeDe));
   return Array.from({ length: derniere - premiere + 1 }, (_, rang) => premiere + rang);
@@ -1573,7 +1568,7 @@ export function partsExonerees(simulateur, comparaison) {
   const bascule = simulateur.parametres.annee_bascule;
   const parts = { actuel: actuelle };
   const gardees = new Set();
-  for (const scenario of SCENARIOS.slice(1)) {
+  for (const [scenario] of comparaison.scenarios) {
     parts[scenario] = new Map();
     if (!(simulateur.calculs[scenario].prospectif
       && comparaison.carriereDe(scenario).anneeLiquidation < bascule)) continue;
@@ -1593,7 +1588,7 @@ export function partsExonerees(simulateur, comparaison) {
   // l'impôt exonère déjà : la part qui reste imposable en France, `1 - part`,
   // perd la part que la convention lui retire.
   const publique = partPubliqueDuDepart(simulateur, resultat);
-  for (const scenario of SCENARIOS) {
+  for (const scenario of systemesDe(comparaison)) {
     const garde = scenario === "actuel" || gardees.has(scenario);
     const retiree = partRetireeParLaConvention(convention, garde ? publique : 0.0);
     if (retiree <= 0.0) continue;

@@ -115,7 +115,7 @@ LIBELLES = {
     "notionnel_liberal": "6. Proposition libérale",
 }
 
-#: Les six systèmes, dans l'ordre du portage (``SCENARIOS``, cycle-de-vie.js).
+#: Les six systèmes, dans l'ordre du portage (``systemesDe``, cycle-de-vie.js).
 SCENARIOS = tuple(LIBELLES)
 
 #: Le programme qui calcule ce que le script imprime.

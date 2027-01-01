@@ -44,7 +44,7 @@ import {
   indicateursDesSystemes, majorationExoneree, minimumVieillesse, partDeVie,
   partsImposablesParAnnee, PensionParEtage, pensionAuDepart, pensionParEtage, pensionsEsperees,
   prelevementsParAnnee, referenceDuCompte, remplacementApresImpot, rendementInterne, revenusAutourDuDepart,
-  revenusDActivite, revenusImposables, revenusNets, SCENARIOS, tauxDePrelevement,
+  revenusDActivite, revenusImposables, revenusNets, tauxDePrelevement,
 } from "../../moteur/js/cycle-de-vie.js";
 import { ageTauxPleinDroit } from "../../moteur/js/droit/ouvrir.js";
 import {
@@ -60,6 +60,10 @@ const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const paquet = JSON.parse(readFileSync(join(RACINE, "moteur/donnees.json"), "utf8"));
 const contexte = new Contexte(paquet);
 const simulateur = contexte.simulateur();
+
+/** Les six systèmes du paquet, dans l'ordre de la comparaison. */
+const SCENARIOS = ["actuel", "notionnel_retroactif", "notionnel_prospectif",
+  "notionnel_retroactif_employeur", "notionnel_prospectif_employeur", "notionnel_liberal"];
 
 // -- ce que le Python écrit sans y penser --------------------------------------
 

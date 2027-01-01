@@ -37,20 +37,30 @@ import {
 } from "./serie.js";
 import { Transition } from "./transition.js";
 
-/**
- * Les résultats notionnels qu'une comparaison sait porter, un par univers de
- * la proposition : un univers de plus demande de savoir l'afficher.
- */
-export const CHAMPS_NOTIONNELS = Object.freeze([
-  "notionnel_retroactif", "notionnel_prospectif", "notionnel_retroactif_employeur",
-  "notionnel_prospectif_employeur", "notionnel_liberal",
-]);
+/** Ce qu'une proposition ajoute au compte, et qu'aucun scénario pur ne porte
+ *  (`noyau/calcul_notionnel.py`). */
+const AJOUTS = Object.freeze(["garantie", "capitalisation", "age_legal", "transition", "fonds"]);
 
 /**
- * Les cinq scénarios notionnels, dans l'ordre où ils s'affichent, avec le
- * numéro et le titre sous lesquels le tableau, la page et l'API les citent :
- * les univers de la proposition que le paquet porte (docs/architecture.md,
- * § 4.8), dont chacun est une pile de couches posée sur le droit réel.
+ * La clé de la proposition que le paquet branche à côté des scénarios purs,
+ * `null` s'il n'en porte pas. Le calcul la reconnaît à ce qu'elle ajoute au
+ * compte, jamais à son nom : chacun peut brancher la sienne, ou s'en passer
+ * (action 200). Il n'en tient qu'une, parce qu'une comparaison n'a qu'une place
+ * pour un départ reporté, une garantie servie et une fiche de paie proposée.
+ */
+function propositionBranchee(calculs) {
+  const cles = Object.keys(calculs).filter((cle) => AJOUTS.some((ajout) => calculs[cle][ajout]));
+  if (cles.length > 1) {
+    throw new Error(`univers ${cles.join(", ")} : le moteur ne branche qu'une seule proposition`);
+  }
+  return cles[0] ?? null;
+}
+
+/**
+ * Les scénarios notionnels que le paquet porte, dans l'ordre où ils
+ * s'affichent, avec le numéro et le titre sous lesquels le tableau, la page et
+ * l'API les citent : chacun est un univers (docs/architecture.md, § 4.8), une
+ * pile de couches posée sur le droit réel.
  *
  * Deux paires, puis un sixième : 2 et 3 ne portent au compte que la part
  * SALARIALE de la cotisation, 4 et 5 y ajoutent la couche de la part
@@ -95,16 +105,19 @@ export class Comparaison {
     dernierRevenuAnnualise = 0.0, remuneration = null, niveauInverse = null,
     aujourdhui = null, coefficientEurosAujourdhui = 1.0,
     carriereLiberal = null, coefficientEurosConstantsLiberal = null,
-    dernierRevenuAnnualiseLiberal = null,
+    dernierRevenuAnnualiseLiberal = null, proposition = null,
   }) {
     this.carriere = carriere;
     this.actuel = actuel;
-    //: Les cinq scénarios notionnels, `[clé, numéro, titre]`, dans l'ordre où
-    //: ils s'affichent : voir `scenariosNotionnels`.
+    //: Les scénarios notionnels, `[clé, numéro, titre]`, dans l'ordre où ils
+    //: s'affichent : voir `scenariosNotionnels`. Le résultat de chacun est
+    //: sous sa clé.
     this.scenarios = scenarios;
-    for (const cle of CHAMPS_NOTIONNELS) {
+    for (const [cle] of scenarios) {
       this[cle] = notionnels[cle];
     }
+    //: Celui qui est une proposition, `null` sans elle : `propositionBranchee`.
+    this._proposition = proposition;
     this.regime_fusionne = regimeFusionne;
     this.parametres = parametres;
     //: Coefficient de passage des euros de l'année de liquidation aux euros
@@ -157,7 +170,7 @@ export class Comparaison {
   }
 
   _reporte(scenario) {
-    return scenario === "notionnel_liberal" && this.departReporte;
+    return scenario === this._proposition && this.departReporte;
   }
 
   /** La carrière sur laquelle ce scénario est calculé. */
@@ -305,6 +318,7 @@ export class Comparaison {
   /** Forme sérialisable, pour un export ou une comparaison. */
   dictionnaire() {
     const carriere = this.carriere;
+    const proposition = this._proposition;
     const ecart = this.notionnel_retroactif.ecart_age;
     const conversion = this.notionnel_retroactif.conversion;
     return {
@@ -379,14 +393,16 @@ export class Comparaison {
       },
       // Le départ de la proposition, qui n'est celui des autres que tant que
       // son âge légal ne le reporte pas.
-      liquidation_liberal: {
-        reportee: this.departReporte,
-        age_legal: this.parametres.age_legal_liberal,
-        age_liquidation: this.carriereDe("notionnel_liberal").age_liquidation,
-        annee_liquidation: this.carriereDe("notionnel_liberal").anneeLiquidation,
-        mois_liquidation: this.carriereDe("notionnel_liberal").moisLiquidation,
-        coefficient_euros_constants: this.coefficientDe("notionnel_liberal"),
-      },
+      ...(proposition === null ? {} : {
+        liquidation_liberal: {
+          reportee: this.departReporte,
+          age_legal: this.parametres.age_legal_liberal,
+          age_liquidation: this.carriereDe(proposition).age_liquidation,
+          annee_liquidation: this.carriereDe(proposition).anneeLiquidation,
+          mois_liquidation: this.carriereDe(proposition).moisLiquidation,
+          coefficient_euros_constants: this.coefficientDe(proposition),
+        },
+      }),
       contribution_employeur: {
         total: this.contributionEmployeur.total,
         employeur: this.contributionEmployeur.employeur,
@@ -453,14 +469,16 @@ function resumeAujourdhui(aujourdhui) {
     },
     notionnels: { ...aujourdhui.notionnels },
     coefficients_notionnels: { ...aujourdhui.coefficients_notionnels },
-    garantie_vieillesse: aujourdhui.garantie_vieillesse,
-    rente_capitalisee: aujourdhui.rente_capitalisee,
-    rente_capitalisee_volontaire: aujourdhui.rente_capitalisee_volontaire,
-    ...(aujourdhui.contribution_fonds > 0.0
-      ? { contribution_fonds: aujourdhui.contribution_fonds } : {}),
-    garantie_ouverte: aujourdhui.garantie_ouverte,
-    plancher_garantie: aujourdhui.plancher_garantie,
-    ressources_garantie: aujourdhui.ressources_garantie,
+    ...(aujourdhui.garantie_vieillesse === undefined ? {} : {
+      garantie_vieillesse: aujourdhui.garantie_vieillesse,
+      rente_capitalisee: aujourdhui.rente_capitalisee,
+      rente_capitalisee_volontaire: aujourdhui.rente_capitalisee_volontaire,
+      ...(aujourdhui.contribution_fonds > 0.0
+        ? { contribution_fonds: aujourdhui.contribution_fonds } : {}),
+      garantie_ouverte: aujourdhui.garantie_ouverte,
+      plancher_garantie: aujourdhui.plancher_garantie,
+      ressources_garantie: aujourdhui.ressources_garantie,
+    }),
   };
 }
 
@@ -664,19 +682,22 @@ export class Simulateur {
       parametres,
     );
 
-    // Les cinq scénarios de la proposition, chacun un univers de droit, tels
-    // que la fabrication les a résolus (docs/architecture.md, § 4.8 et 13.5).
+    // Les scénarios notionnels, chacun un univers de droit, tels que la
+    // fabrication les a résolus (docs/architecture.md, § 4.8 et 13.5).
     // Ils ne diffèrent que par ce qui alimente le compte : mêmes données, même
     // indexation, même liquidation. Chacun se construit donc en dérivant les
     // paramètres, ce qui garantit qu'aucune autre différence ne peut s'y
     // glisser à l'insu du lecteur ; deux univers qui changent les mêmes
     // paramètres partagent le même compte, comme 2 et 3, ou 4 et 5.
     this.scenarios = scenariosNotionnels(paquet);
-    // Le sort de chaque caisse sous la proposition, seul univers à l'ajouter.
-    this.transition = new Transition(
-      paquet.transition_des_pensions_en_cours, this.catalogue, parametres.annee_bascule);
     this.calculs = Object.fromEntries(paquet.univers.filter((u) => u.calcul !== null)
       .map((u) => [u.id, calculNotionnel(u.calcul, parametres)]));
+    this.cleProposition = propositionBranchee(this.calculs);
+    // Le sort de chaque caisse sous la proposition, que le paquet ne dit que
+    // pour elle : celle qui l'ajoute sans l'y trouver s'arrête ici.
+    const sort = paquet.transition_des_pensions_en_cours;
+    this.transition = sort || this.calculs[this.cleProposition]?.transition
+      ? new Transition(sort, this.catalogue, parametres.annee_bascule) : null;
     this._constructeurs = new Map();
     this._scenarios = new Map();
     this.scenarioNotionnel = this.scenarioDe(this.calculs.notionnel_retroactif);
@@ -708,7 +729,8 @@ export class Simulateur {
     // salariale et patronale confondues —, puis le taux unique de la
     // proposition dès que la caisse de l'assuré y entre, et le pilier
     // capitalisé par-dessus.
-    this.scenarioLiberal = this.scenarioDe(this.calculs.notionnel_liberal);
+    this.scenarioLiberal = this.cleProposition === null
+      ? null : this.scenarioDe(this.calculs[this.cleProposition]);
     this._regimeFusionne = null;
   }
 
@@ -873,11 +895,12 @@ export class Simulateur {
    * effet à compter du 1er janvier de la bascule ; un départ plus précoce est
    * reporté à l'âge légal, et la carrière poursuivie jusque-là
    * (`Carriere.prolongee`). Rend la carrière elle-même dans tous les autres
-   * cas. Voir `simulateur.py`.
+   * cas, et sans proposition qui ajoute un âge légal. Voir `simulateur.py`.
    */
   carriereProposition(carriere) {
     const ageLegal = this.parametres.age_legal_liberal;
-    if (ageLegal === null || ageLegal === undefined
+    if (!this.calculs[this.cleProposition]?.age_legal
+        || ageLegal === null || ageLegal === undefined
         || carriere.age_liquidation === null) {
       return carriere;
     }
@@ -894,10 +917,10 @@ export class Simulateur {
    * génération de la grille.
    */
   proposition(carriere) {
-    return this.calculerUnivers("notionnel_liberal", carriere);
+    return this.calculerUnivers(this.cleProposition, carriere);
   }
 
-  /** Calcule les six scénarios pour une carrière. */
+  /** Calcule le droit en vigueur et chaque scénario du paquet pour une carrière. */
   simuler(carriere) {
     this._verifierFiabilite(carriere);
     // Le chômage cesse d'être indemnisé au taux plein (L. 5421-4 du code du
@@ -918,14 +941,10 @@ export class Simulateur {
     // a liquidé avant l'année courante, fait vivre les pensions jusque-là. Tout
     // s'inscrit à son journal.
     const echeancier = this.echeancier(carriere);
-    // Les cinq autres sont les univers de la proposition, dans l'ordre de leurs
-    // numéros ; celui qui ajoute l'âge légal part à cet âge.
+    // Les autres sont les univers du paquet, dans l'ordre de leurs numéros ;
+    // celui qui ajoute l'âge légal part à cet âge.
     const notionnels = {};
     for (const [cle, calcul] of Object.entries(this.calculs)) {
-      if (!CHAMPS_NOTIONNELS.includes(cle)) {
-        throw new Error(`univers ${cle} : la comparaison ne connaît que `
-          + `${CHAMPS_NOTIONNELS.join(", ")}, et ne sait pas encore en afficher un autre`);
-      }
       const sienne = calcul.age_legal ? proposition : bornee;
       notionnels[cle] = this.calculerUnivers(cle, sienne,
         sienne === bornee ? echeancier.auDepart : null);
@@ -954,6 +973,7 @@ export class Simulateur {
       dernierRevenuAnnualiseLiberal: reporte
         ? dernierRevenuAnnualise(proposition, this.macro)
         : null,
+      proposition: this.cleProposition,
     });
     comparaison.journal = echeancier.journal;
     comparaison.reversion = echeancier.reversion;

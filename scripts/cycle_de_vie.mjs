@@ -39,7 +39,6 @@ import { Contexte } from "../moteur/js/contexte.js";
 import {
   ageDEquilibre, ageDePartDeVieConstante, balayageDUneCarriere, Convention, conventionApresImpot,
   conventionCor, fluxDesSystemes, indicateursDesSystemes, pensionParEtage, referenceDuCompte,
-  SCENARIOS,
 } from "../moteur/js/cycle-de-vie.js";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -95,7 +94,7 @@ function etages({ cas, impot }) {
   return parCase(cas, ({ options }) => {
     const comparaison = simulateur.simuler(carriere(simulateur, options));
     const systemes = fluxDesSystemes(simulateur, comparaison, { nets: true, impot });
-    return Object.fromEntries(SCENARIOS.map((scenario) => [scenario,
+    return Object.fromEntries(Object.keys(systemes).map((scenario) => [scenario,
       pensionParEtage(simulateur, comparaison, scenario, systemes).dictionnaire()]));
   });
 }
@@ -108,7 +107,7 @@ function ages({ cas, cor, impot, pas }) {
     return balayageDUneCarriere(simulateur, batir, age, cor, pas, impot).map((depart) => ({
       age: depart.age,
       annee: depart.annee,
-      ...Object.fromEntries(SCENARIOS.map((scenario) => [scenario, {
+      ...Object.fromEntries(Object.keys(depart.indicateurs).map((scenario) => [scenario, {
         ...depart.indicateurs[scenario].dictionnaire(),
         pension_nette: depart.pensions_nettes[scenario],
         pension_aspa: depart.pensions_aspa[scenario],

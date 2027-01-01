@@ -60,6 +60,11 @@ comme les types que le pont échange.
   calcul et n'en importe aucun, même à la demande, et `pont.mjs` n'en charge
   rien. Une mise en forme que le calcul écrit aussi va dans `format.js`, que
   le gabarit reprend ; un module neuf du site s'ajoute à `SITE`.
+- **Le calcul ne nomme pas la proposition** (action 200) : il la reconnaît à ce
+  qu'elle ajoute au compte (`propositionBranchee`, `simulateur.js`), lit sa clé
+  dans `simulateur.cleProposition`, `null` quand le paquet n'en porte pas, et
+  rend sans elle les mêmes scénarios 1 à 5
+  (`tests/js/proposition-branchee.test.js`). Seul le site la nomme.
 - **Le démarrage n'importe que de quoi animer la page** (action 174, étape 5) :
   `routeur.js`, `adresses.js`, `cles.js`, `gabarit.js`, `format.js`,
   `calendrier.js`. La saisie, le contexte, le texte des pages et la lecture du
