@@ -133,6 +133,7 @@ manque de 2026 à 5 Md€, et la dette de 2070 à 13 % du PIB, la TVA gardée.
   25,83 %, ils porteraient le total à 30,83 %, contre 28 % aujourd'hui. La
   présentation de novembre laissait ce calendrier « à préciser ». Posé le soir
   même ; en attendant, ils commencent à l'entrée de la caisse.
+  *Suite, le 1er janvier 2027* : « Quand il passe à 18 %, en 2030 » (décision 156).
 - Un versement de l'État reste dans le calcul : la cotisation que les allègements
   effacent à la retraite de base, 24 à 31 Md€ par an, qu'il avait gardée le
   9 novembre (96). La TVA de l'Agirc-Arrco, qu'il vient de couper, est de même

@@ -939,6 +939,13 @@ Le 31 décembre 2026, en revenant sur ses décisions :
      modèle, avec la 154 : 63 Md€ manquent en 2026 au lieu de 100, mais
      l'équilibre vient en 2061 au lieu de 2056, et la dette de 2070 fait 48 % du
      PIB au lieu de 31 (même note). Pas encore au modèle.
+156. **Les 5 % épargnés commencent quand la cotisation passe à 18 %** : « Quand
+     il passe à 18 %, en 2030 », le 1er janvier 2027, pour un salarié du privé.
+     D'ici là il verse 25,83 %, et jamais plus que les 28 % d'aujourd'hui. Étendu
+     aux autres par la même règle : dès 2026 pour qui n'a pas de complémentaire à
+     part, comme les fonctionnaires ; à l'entrée de leur caisse pour les avocats,
+     les contractuels du public, les indépendants, les libéraux et les navigants.
+     Pas encore au modèle.
 
 ## Ce qui est écarté
 
