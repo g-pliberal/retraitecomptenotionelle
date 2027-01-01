@@ -259,10 +259,17 @@ refus se retire du calcul et des textes.
   la pension servie. À son propre taux, le salarié moyen né en 1975 toucherait
   1 699 € nets par mois au scénario 4, et non 1 667, et 1 857 au scénario 6, et
   non 1 823. À soumettre au propriétaire.
-- Les scénarios 2 à 5 ne créditent rien des cotisations que la branche famille et le
-  fonds de solidarité versent pour les parents au foyer, les chômeurs et les malades.
-  C'est la consigne de départ ; la Suède, la Pologne et la Lettonie les créditent. À
-  mesurer, puis à soumettre au propriétaire.
+- Les scénarios 2 à 5 ne créditent rien des cotisations que la branche famille verse
+  pour les parents au foyer (R. 381-3 : 169 heures de Smic par mois, aux taux du régime
+  général) et que le fonds de solidarité versait pour les chômeurs (R. 135-16 : 90 % de
+  1 820 heures) et les malades : 20,9 Md€ en 2025, 0,70 % du PIB. C'est la consigne de
+  départ. La Suède, la Pologne et la Lettonie les créditent, et la proposition les garde
+  (décisions 57, 97 et 99). Mesuré au scénario 4, pension brute par mois, né en 1975,
+  parti à 64 ans : trois ans au foyer au salaire moyen, 2 149 € et 2 212 avec elles ;
+  deux ans de chômage, 2 214 et 2 248 ; dix ans au foyer au Smic, deux enfants, 1 022 et
+  1 259, soit un écart au système actuel de −37,1 % et de −22,5 %, contre −24,8 % sans
+  interruption. À l'échelle du pays, 6 % de la dépense du scénario 4 à terme. À
+  soumettre au propriétaire.
 
 ## Où c'est écrit
 
