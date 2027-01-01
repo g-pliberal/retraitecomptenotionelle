@@ -84,18 +84,18 @@ effet: >-
   le 7 juillet 2025 (1,25 %), lendemains de la publication de deux arrêtés sans date
   d'effet propre, que ses périodes coupent au jour (`date_effet`, docs/architecture.md,
   § 4.6) ; le moteur les servait en 2019 et en 2026, jusqu'à 10 points d'écart aux
-  liquidations de septembre à décembre 2018 et de juillet à décembre 2025. Un écart y
-  reste, qui attend ce que le modèle ne sait pas encore faire : jusqu'au 4 septembre 2018,
-  seuls les points acquis jusqu'à la fin de l'année, puis, depuis 2012, du trimestre du
-  65e anniversaire, étaient majorés ; le moteur, qui ne garde pas les points année par
-  année, les majore tous, non mesuré. Avant 2017, la CARMF ne majore pas le départ
+  liquidations de septembre à décembre 2018 et de juillet à décembre 2025. Jusqu'au
+  4 septembre 2018, seuls les points acquis jusqu'à la fin de l'année, puis, depuis le
+  24 février 2012, du trimestre du 65e anniversaire, sont majorés ; le modèle les majorait
+  tous jusqu'au 1er janvier 2027 : né en 1948, au double du salaire moyen et parti à 70 ans,
+  46 135 € par an, puis 43 835 €. Avant 2017, la CARMF ne majore pas le départ
   après 65 ans, comme sa propre table le dit (« Avant réforme », 100 % de 65 à 70 ans) :
   l'article 32 et son « différé » supposent la cessation, et la fiche du régime, qui
   les servait de 2000 à 2016 sans plafond, ne les sert plus depuis le 16 octobre 2026.
   Reste à lire la rédaction d'origine de l'article 32 des statuts de la CARMF, publiée au
-  Bulletin officiel ; l'article 3.15 des statuts de la Cipav de 2006, au même Bulletin, se
-  relit par différence, sûr depuis 2008, non tranché en 2007, où l'arrêté du 3 octobre
-  2006 garde deux articles des statuts de 1979 (`sources.a_relire`).
+  Bulletin officiel. L'article 3.15 des statuts de la Cipav est lu, depuis le 1er janvier
+  2027, dans ceux que la caisse a consolidés au 25 novembre 2014 : il vaut dès 2007, année
+  où nul ne comptait encore trente ans d'affiliation à un régime né en 1979.
 domaine: decote_surcote
 lit:
 - >-
@@ -160,19 +160,16 @@ versions:
 - id: cipav_2007
   statut: supposee
   hypothese: >-
-    point non tranché (E12, après R-E12). Lecture A : l'article 3.15 des statuts de 2006
-    vaut dès le 1er janvier 2007, comme de 2008 à 2021. Lecture B : l'arrêté du 3 octobre
-    2006 laisse en vigueur jusqu'au 1er janvier 2008 les articles 16 et 17, alinéa 2, des
-    statuts de 1979, et approuve des « dispositions transitoires », au seul Bulletin
-    officiel : ils peuvent régler le report de 2007 ; le modèle, qui ne majore rien, suit
-    une lecture B où ils ne majorent pas. L'article 17 en vigueur en 2007 est celui de
-    1979 modifié par les arrêtés du 5 mai 1981 (« art. 8, 11 et 17 »), du 17 juin 1985 (« art. 4, 9, 12, 13, 17, 17-bis et 21 »), du 9 mars 1987 (« art. 8, 13, 17 et 17-bis ») et du 29 juillet 2003 (« art. 9, 11, 13, 15, 17 et 17 bis »), et peut-être du 4 mai 1982 (« une modification ») et du 13 août 1987 (son titre seul), qui ne disent pas l'article, tous publiés en entier au seul Bulletin officiel. Sous la lecture A, si les
-    « trente années d'affiliation » se comptent depuis la première année du régime,
-    1979, une pension de 2007 n'en a que vingt-huit (1979 à 2006) : rien n'est dû, 0 €,
-    comme le modèle sert ; les CARMF, ASV et CARPIMKO, rien (version précédente)
+    à la Cipav, l'article 3.15 des statuts de 2006 vaut dès le 1er janvier 2007 : ce que
+    l'arrêté du 3 octobre 2006 garde jusqu'au 1er janvier 2008 des statuts de 1979, l'article
+    16 et l'article 17, alinéa 2, répond aux articles 3.16 et 3.19 des nouveaux, que leur
+    préambule excepte de même : la date d'effet et le versement de la pension et de la
+    réversion, non le report. Les « trente années d'affiliation » se comptent depuis la première année du régime, 1979 : une pension de
+    2007 n'en a que vingt-huit (1979 à 2006), rien n'est dû, 0 €, comme le modèle sert ; les
+    CARMF, ASV et CARPIMKO, rien (version précédente) ; la CAVEC et la CPRN, rien, leurs
+    statuts d'alors n'étant pas lus
   fiabilite: >-
-    faible : ni les statuts de 2006, ni leurs dispositions transitoires, ni ceux de 1979
-    ne sont lus (question 22)
+    haute pour la Cipav, au texte ; faible pour la CAVEC et la CPRN
   nee_de: JORFARTI000002050100
   textes:
   - id: JORFARTI000002050100
@@ -187,6 +184,14 @@ versions:
       régime d'assurance vieillesse complémentaire est abrogé à compter du 1er janvier
       2007, à l'exception de l'article 16 et de l'article 17, alinéa 2, qui seront abrogés
       le 1er janvier 2008. »
+  - reference: >-
+      « Statuts CIPAV au 25/11/2014 », consolidés par la caisse, préambule
+    lu_le: 2027-01-01
+    empreinte: SHA-256 2282d5384959b68ce3e2756e27166a0c4c3f391a2287bfba32eb494197be7fdc
+    citation: >-
+      « L'ensemble des dispositions du nouveau régime de retraite complémentaire est mis en
+      œuvre depuis le 1er janvier 2007, à l'exception des articles 3.16 et 3.19, entrés en
+      application au 1er janvier 2008 »
   bornes:
     liquidation.date_effet: [2007-01-01, 2008-01-01]
   contenu:
@@ -194,9 +199,8 @@ versions:
       surcote_par_trimestre: {carmf_complementaire: 0.0, asv_conventionnes: 0.0, carpimko_complementaire: 0.0,
         cavec_complementaire: 0.0, cavp_complementaire: 0.0, cprn_complementaire: 0.0}
     droit: >-
-      non tranché à la Cipav : la majoration de 2008 à 2021 (lecture A), ou ce que les
-      articles 16 et 17, alinéa 2, de 1979 et les dispositions transitoires disent
-      (lecture B, non lue) ; rien à la CARMF, à l'ASV ni à la CARPIMKO ; à la CAVEC, rien (supposée) ; à la CAVP, rien ; à la CPRN, rien (supposée)
+      à la Cipav, la majoration de 2008 à 2021, que nul n'atteint en 2007, faute de trente
+      années d'affiliation ; rien à la CARMF, à l'ASV ni à la CARPIMKO ; à la CAVEC, rien (supposée) ; à la CAVP, rien ; à la CPRN, rien (supposée)
   exemples: aucun trouvé
 - id: cipav_de_2008
   statut: supposee
@@ -262,8 +266,8 @@ versions:
       surcote_affiliation_minimale_trimestres: {cipav_complementaire: 120}
       points_majores:
         cipav_complementaire: >-
-          ceux des trente premières années de cotisation à la Cipav, comptées selon
-          l'article 3.6 (non lu)
+          ceux des trente premières années de cotisation à la Cipav, années d'exonération
+          ou de réduction de cotisation comprises (article 3.6)
     droit: >-
       à la Cipav, 5 % par année entière de report au-delà de 65 ans, d'un à cinq ans,
       avec trente années d'affiliation, sur les points des trente premières années ;
@@ -318,8 +322,8 @@ versions:
       surcote_affiliation_minimale_trimestres: {cipav_complementaire: 120}
       points_majores:
         cipav_complementaire: >-
-          ceux des trente premières années de cotisation à la Cipav, comptées selon
-          l'article 3.6 (non lu)
+          ceux des trente premières années de cotisation à la Cipav, années d'exonération
+          ou de réduction de cotisation comprises (article 3.6)
         cavec_complementaire: >-
           ceux du compte arrêté au 31 décembre de l'année du 65e anniversaire ; non ceux
           des cotisations versées pendant la prorogation
@@ -386,8 +390,8 @@ versions:
       surcote_affiliation_minimale_trimestres: {cipav_complementaire: 120}
       points_majores:
         cipav_complementaire: >-
-          ceux des trente premières années de cotisation à la Cipav, comptées selon
-          l'article 3.6 (non lu)
+          ceux des trente premières années de cotisation à la Cipav, années d'exonération
+          ou de réduction de cotisation comprises (article 3.6)
         cavec_complementaire: >-
           ceux du compte arrêté au 31 décembre de l'année du 65e anniversaire ; non ceux
           des cotisations versées pendant la prorogation
@@ -444,8 +448,8 @@ versions:
       surcote_affiliation_minimale_trimestres: {cipav_complementaire: 120}
       points_majores:
         cipav_complementaire: >-
-          ceux des trente premières années de cotisation à la Cipav, comptées selon
-          l'article 3.6 (non lu)
+          ceux des trente premières années de cotisation à la Cipav, années d'exonération
+          ou de réduction de cotisation comprises (article 3.6)
         cavec_complementaire: >-
           ceux du compte arrêté à la fin du trimestre du 65e anniversaire ; non ceux des
           cotisations versées au-delà
@@ -506,8 +510,8 @@ versions:
       surcote_affiliation_minimale_trimestres: {cipav_complementaire: 120}
       points_majores:
         cipav_complementaire: >-
-          ceux des trente premières années de cotisation à la Cipav, comptées selon
-          l'article 3.6 (non lu)
+          ceux des trente premières années de cotisation à la Cipav, années d'exonération
+          ou de réduction de cotisation comprises (article 3.6)
         cavec_complementaire: >-
           ceux du compte arrêté à la fin du trimestre du 65e anniversaire ; non ceux des
           cotisations versées au-delà
@@ -580,8 +584,8 @@ versions:
       surcote_affiliation_minimale_trimestres: {cipav_complementaire: 120}
       points_majores:
         cipav_complementaire: >-
-          ceux des trente premières années de cotisation à la Cipav, comptées selon
-          l'article 3.6 (non lu)
+          ceux des trente premières années de cotisation à la Cipav, années d'exonération
+          ou de réduction de cotisation comprises (article 3.6)
         cavec_complementaire: >-
           ceux du compte arrêté à la fin du trimestre du 65e anniversaire ; non ceux des
           cotisations versées au-delà
@@ -703,8 +707,8 @@ versions:
       surcote_affiliation_minimale_trimestres: {cipav_complementaire: 120}
       points_majores:
         cipav_complementaire: >-
-          ceux des trente premières années de cotisation à la Cipav, comptées selon
-          l'article 3.6 (non lu)
+          ceux des trente premières années de cotisation à la Cipav, années d'exonération
+          ou de réduction de cotisation comprises (article 3.6)
         cavec_complementaire: >-
           ceux du compte arrêté à la fin du trimestre du 65e anniversaire ; non ceux des
           cotisations versées au-delà
@@ -782,8 +786,8 @@ versions:
       surcote_affiliation_minimale_trimestres: {cipav_complementaire: 120}
       points_majores:
         cipav_complementaire: >-
-          ceux des trente premières années de cotisation à la Cipav, comptées selon
-          l'article 3.6 (non lu)
+          ceux des trente premières années de cotisation à la Cipav, années d'exonération
+          ou de réduction de cotisation comprises (article 3.6)
         cavec_complementaire: >-
           ceux du compte arrêté à la fin du trimestre du 65e anniversaire ; non ceux des
           cotisations versées au-delà
@@ -850,8 +854,8 @@ versions:
       surcote_affiliation_minimale_trimestres: {cipav_complementaire: 120}
       points_majores:
         cipav_complementaire: >-
-          ceux des trente premières années de cotisation à la Cipav, comptées selon
-          l'article 3.6 (non lu)
+          ceux des trente premières années de cotisation à la Cipav, années d'exonération
+          ou de réduction de cotisation comprises (article 3.6)
         cavec_complementaire: >-
           ceux du compte arrêté à la fin du trimestre du 65e anniversaire ; non ceux des
           cotisations versées au-delà
@@ -917,8 +921,8 @@ versions:
       surcote_affiliation_minimale_trimestres: {cipav_complementaire: 120}
       points_majores:
         cipav_complementaire: >-
-          ceux des trente premières années de cotisation à la Cipav, comptées selon
-          l'article 3.6 (non lu)
+          ceux des trente premières années de cotisation à la Cipav, années d'exonération
+          ou de réduction de cotisation comprises (article 3.6)
         cavec_complementaire: >-
           tous ceux acquis par cotisations et rachat, arrêtés à la date de liquidation
       surcote_trimestres_cotises: {cprn_complementaire: true}
@@ -992,8 +996,8 @@ versions:
       surcote_affiliation_minimale_trimestres: {cipav_complementaire: 120}
       points_majores:
         cipav_complementaire: >-
-          ceux des trente premières années de cotisation à la Cipav, comptées selon
-          l'article 3.6 (non lu)
+          ceux des trente premières années de cotisation à la Cipav, années d'exonération
+          ou de réduction de cotisation comprises (article 3.6)
         cavec_complementaire: >-
           tous ceux acquis par cotisations et rachat, arrêtés à la date de liquidation
       surcote_trimestres_cotises: {cprn_complementaire: true}
@@ -1417,18 +1421,18 @@ approximations:
     22 676,9445 − 22 676,9445 / 1,1375 = 2 741,17 € de majoration : servis de trop sous
     la lecture A, rien sous la lecture B. Au 1er octobre 2007, il sert 19 185,66 € sans
     majoration ; sous la lecture B, dix trimestres pleins, 19 185,6574 × 0,125 =
-    2 398,21 € par an au plus servis en moins (le texte de 2008 ne majore que les points
-    arrêtés au 31 décembre de l'année du 65e anniversaire, le modèle tous)
-- version: [cavec_statuts_de_2008, cavp_statuts_de_2011, cavec_fevrier_2012, cprn_2014,
-    carpimko_octobre_2015, carmf_asv_2017, carmf_asv_mars_2017, cprn_juin_2017]
+    2 398,21 € par an au plus servis en moins. Essais d'avant le 1er janvier 2027, quand le
+    modèle majorait tous les points : depuis, ceux d'après 2005 ne le sont plus
+- version: [cavec_fevrier_2012, cprn_2014, carpimko_octobre_2015, carmf_asv_2017,
+    carmf_asv_mars_2017, cprn_juin_2017]
   regime: cavec_complementaire
-  textes: statuts de 2008, article 3.14, et sa rédaction de l'arrêté du 9 février 2012
+  textes: statuts, article 3.14, dans la rédaction de l'arrêté du 9 février 2012
   ecart: >-
-    Déjà déclaré (`effet`, `sources.a_relire`), redit à ses versions : du 2 mars 2008 au
-    4 septembre 2018, seuls les points arrêtés au 31 décembre de l'année du 65e
-    anniversaire, puis, depuis le 24 février 2012, à la fin de son trimestre, sont
-    majorés ; le moteur, qui ne garde pas les points année par année, les majore tous.
-  effet: non mesuré ; nul pour qui cesse de cotiser avant la fin de l'année, ou du trimestre, de ses 65 ans
+    du 24 février 2012 au 4 septembre 2018, la majoration porte sur le compte arrêté « à la
+    fin du trimestre » du 65e anniversaire, sans que le texte dise ce que l'année en cours y
+    apporte : le modèle y compte ses points à proportion des mois écoulés
+    (`surcote_compte_arrete`)
+  effet: non mesuré ; 25 % au plus d'une fraction des points d'une année
 - version: [cavp_statuts_de_2011]
   regime: cavp_complementaire
   textes: arrêté du 23 juin 2011, annexe, article 12 et tableau annexé à l'article 15
@@ -1463,15 +1467,16 @@ approximations:
     propriétaire du 13 novembre 2026) : le décompte des trente premières années de
     cotisation, dont le modèle majore seuls les points depuis le 14 novembre 2026
     (`surcote_premieres_annees` ; jusque-là il les majorait tous, depuis 2013). Le texte
-    ne dit pas si une première année incomplète en est une, et l'article 3.6 d'avant
-    2023, qui définissait ces années, n'est pas lu : le modèle compte trente ans de date
-    à date depuis la première cotisation, l'année où ils s'achèvent prise en entier —
+    ne dit pas si une première année incomplète en est une : le modèle compte trente ans de
+    date à date depuis la première cotisation, l'année où ils s'achèvent prise en entier —
     les trente premières années civiles cotisées, et une de plus quand la première est
-    partielle. Il ne compte ni les années d'avant 1979, cotisées au régime auquel celui
-    de 1979 se substitue (non lu), ni une année d'exonération sans cotisation, qui
-    avanceraient la fin des trente années.
+    partielle. Il ne compte pas les années d'avant 1979, cotisées au régime auquel celui
+    de 1979 se substitue (non lu), qui avanceraient la fin des trente années ; il compte,
+    depuis le 1er janvier 2027, l'année de début dispensée de cotisation, comme l'article
+    3.6 le veut : « les années au titre desquelles l'adhérent a obtenu une exonération ou une
+    réduction de cotisation sont prises en compte » (statuts consolidés au 25 novembre 2014).
   effet: >-
-    sous les deux autres décomptes d'une première année partielle, le modèle majore
+    mesuré avant que les classes de la Cipav soient corrigées, le 1er janvier 2027 : sous les deux autres décomptes d'une première année partielle, le modèle majore
     encore trop : née le 10 mars 1957, pension au 1er janvier 2026, 4,87 € par an (1980
     à 2009) ou 27,83 € (1979 à 2008) ; née le 10 mars 1959, pension au 1er juillet 2027,
     11,51 € ou 30,19 € ; compté depuis l'affiliation à la caisse (1971 pour la pension
@@ -1497,17 +1502,6 @@ approximations:
     vingt-neuf années étant toutes des trente premières. L'erreur corrigée : née le
     10 mars 1945, pension au 1er janvier 2012, 9 791,17 € servis, 10 210,60 € depuis,
     419,43 € par an servis en moins
-- version: [cipav_2007]
-  regime: cipav_complementaire
-  textes: arrêté du 3 octobre 2006 (JORFARTI000002050100)
-  ecart: >-
-    Point non tranché : le modèle ne majore rien en 2007 ; la lecture A majore, la
-    lecture B dépend de textes non lus.
-  effet: >-
-    pension au 1er janvier 2007, un an de report : 0 € (lecture B, si les textes de 1979
-    ne majorent rien) ; sous la lecture A, 0 € si les trente années d'affiliation se
-    comptent depuis 1979 (vingt-huit années, 1979 à 2006), sinon 136,19 € à 347,40 € par
-    an servis en moins, selon le décompte des trente années
 - version: [avant_2007]
   regime: cipav_complementaire
   textes: >-
@@ -1562,12 +1556,13 @@ sources:
   prochaine_relecture: 2026-12-31
   a_relire:
   - >-
-    CAVEC : jusqu'au 4 septembre 2018, ne majorer que les points acquis jusqu'à la fin de
-    l'année du 65e anniversaire, puis, depuis 2012, de son trimestre, quand le moteur
-    gardera les points année par année. Et la date d'effet : « La retraite est liquidée à
-    dater du premier jour du trimestre civil suivant la demande » (statuts approuvés par
-    l'arrêté du 20 août 2018, article 14), quand le moteur la liquide au premier jour du
-    mois, comme le régime de base ; lire si la caisse le fait toujours, et depuis quand.
+    La date d'effet au premier jour du trimestre civil, que le moteur ne sert ni à l'une ni à
+    l'autre : la CAVEC depuis ses statuts de 2008 (article 3.15, puis partie 2, article 14, en
+    2018 : « La retraite est liquidée à dater du premier jour du trimestre civil suivant la
+    demande »), et encore au règlement de 2026 (article 1.1.5) ; la Cipav jusqu'au 31 décembre
+    2007 (les Cahiers de la profession, n° 28). Le champ existe
+    (`effet_au_trimestre_civil`) : voir la note
+    `docs/feuille_de_route/191/2027-01-01-classes-de-la-cipav-et-compte-arrete-de-la-cavec.md`.
   - >-
     Cipav, l'article 3.15 relu au Journal officiel par différence (action 130, E11,
     6 novembre 2026), la réserve de 2006 écrite (E12, après R-E12). L'arrêté du 3 octobre
@@ -1596,12 +1591,13 @@ sources:
     s'applique uniquement aux points acquis au titre des trente premières années de
     cotisation à la C•I•P•A•V », avec les mots « , telles qu'elles sont définies à
     l'article 3.6 », à une place que l'arrêté de 2023 ne montre pas ; en 2022, le premier
-    alinéa de 2023. Qu'il s'applique dès le 1er janvier 2007 n'est pas prouvé : les
-    articles 16 et 17, alinéa 2, de 1979, en vigueur toute l'année 2007, et les
-    dispositions transitoires, non lus, peuvent régler le report de cette année-là, ou
-    les points acquis avant 2007. L'article 3.6 n'est pas lu dans ces rédactions : le
-    décompte des trente années, avant 2023, reste ouvert ; quatre décomptes sont chiffrés,
-    les trois de la première année du régime (de 1979 à 2008, de 1980 à 2009, de 1979 à
+    alinéa de 2023. TOUT CELA EST LU, le 1er janvier 2027, dans les statuts que la caisse a
+    consolidés au 25 novembre 2014 : l'article 3.15 y est celui qu'on avait relu par
+    différence, « telles qu'elles sont définies à l'article 3.6 » en fin d'alinéa ; il vaut
+    depuis le 1er janvier 2007 (préambule) ; et l'article 3.6 prend en compte, parmi les
+    trente années, celles d'une exonération ou d'une réduction de cotisation. Les montants
+    qui suivent sont d'avant la correction des classes de la Cipav, le même jour ; quatre
+    décomptes sont chiffrés, les trois de la première année du régime (de 1979 à 2008, de 1980 à 2009, de 1979 à
     2009) et celui que nomme R-E12, depuis l'affiliation à la caisse (à 22 ans dans les
     cas posés). Cas posés : libérale de la Cipav au double du salaire moyen depuis
     22 ans, en euros de 2026, un an entier de report au-delà de 65 ans ; 0,05 × 0,062 =
@@ -1637,7 +1633,8 @@ sources:
     entière du régime, les trente années vont de 1979 à 2008, et la correction sert
     419,43 €. La réserve, qui reste : les
     dispositions transitoires de 2006, non lues, peuvent borner les points majorés
-    (question 22). (3) EN 2007, POINT NON TRANCHÉ. Née le 10 mars 1940, libérale depuis
+    (question 22). (3) EN 2007, POINT TRANCHÉ le 1er janvier 2027,
+    la lecture A comptée depuis 1979 : rien n'est dû. Le chiffrage d'alors. Née le 10 mars 1940, libérale depuis
     mars 1962, pension au 1er janvier 2007 (66 ans et 9 mois ; 65 ans le 10 mars 2005) :
     le modèle sert 112 063,7981 × 0,062 = 6 947,96 €, sans majoration, les cotisations
     de 1979 (1 410,1318 €) à 2006. Lecture A, l'article 3.15 de 2006 dès le 1er janvier
@@ -1675,6 +1672,20 @@ sources:
     laquelle la caisse applique (docs/architecture.md, § 3.3) ; le moteur suit les textes :
     depuis 2024, sa période de `cprn_complementaire` ne porte plus de borne d'âge.
   lectures:
+  - type: autre
+    reference: >-
+      Cipav, « Statuts CIPAV au 25/11/2014 », consolidés par la caisse, SHA-256
+      2282d5384959b68ce3e2756e27166a0c4c3f391a2287bfba32eb494197be7fdc : préambule,
+      articles 3.6, 3.13, 3.15, 3.16 et 3.19 ; les Cahiers de la profession, ordre des
+      architectes, n° 28 (la réforme de 2007 et la date d'effet)
+    date: 2027-01-01
+  - type: jorf
+    reference: >-
+      CAVEC, article 3.14 dans ses trois rédactions : arrêtés du 22 février 2008
+      (JORFARTI000018197778, « arrêté au 31 décembre de l'année du 65e anniversaire »), du 9
+      février 2012 (JORFARTI000025395367, « à la fin du trimestre ») et du 20 août 2018
+      (JORFARTI000037363871, tous les points) ; l'article 3.15 de 2008, la date d'effet
+    date: 2027-01-01
   - type: legifrance
     reference: >-
       action 184, étape 6, les rédactions en vigueur ou à venir que la fiche n'avait pas
@@ -2156,13 +2167,16 @@ code:
     `surcote_age_maximum`, le second taux valant du premier jour du trimestre civil qui
     suit `surcote_palier_age` (`liquider._trimestre_civil_suivant`). `surcote_premieres_annees` (la Cipav, trente) ne
     majore que les cotisations de ces premières années de cotisation au régime, une de
-    plus quand la première est partielle (`liquider.premieres_annees_majorees`) : le
+    plus quand la première est partielle (`liquider.premieres_annees_majorees`) ;
+    `surcote_compte_arrete` (la CAVEC, `annee` puis `trimestre`) ne majore que les points
+    acquis à la fin de l'année, ou du trimestre, où tombe l'âge du report : le
     coefficient affiché est celui de la pension entière, et le détail nomme les années
     majorées.
   javascript: >-
     moteur/js/droit/liquider.js : liquiderChaqueRegime, abattementPoints, surcotePoints,
     ageDeLaDureeAtteinte, moisDeLaDureeRequise, trimestresCotisesApres,
-    premieresAnneesMajorees, trimestreCivilSuivant ; moteur/js/droit/compter.js : trimestresDesLignesEntre ;
+    premieresAnneesMajorees, compteArreteMajore, acquisJusque, majorationDuReport,
+    trimestreCivilSuivant ; moteur/js/droit/compter.js : trimestresDesLignesEntre ;
     moteur/js/droit/ouvrir.js :
     ageTauxPlein, ageOuvertureCommun ; moteur/js/regimes.js :
     AgesRegimes.ageSurcoteMaximum
@@ -2175,7 +2189,7 @@ code:
     surcote_trimestres_maximum, surcote_pas_trimestres, surcote_palier_age,
     surcote_par_trimestre_apres_palier, surcote_trimestres_cotises,
     surcote_depuis_l_age_legal, surcote_du_trimestre_civil_suivant,
-    surcote_premieres_annees, du, age_table,
+    surcote_premieres_annees, surcote_compte_arrete, du, age_table,
     age_taux_plein ;
     legislation/ages_regimes.csv : age_surcote_maximum ;
     contenu.parametres de chaque version : surcote_par_trimestre, surcote_pas_trimestres,
@@ -2184,5 +2198,6 @@ code:
     surcote_par_trimestre_apres_palier, surcote_age_maximum, surcote_trimestres_cotises,
     surcote_depuis_l_age_legal, surcote_du_trimestre_civil_suivant
   tests: [tests/test_simulateur.py, tests/test_sections_sante.py,
+    tests/test_cavec_complementaire.py, tests/test_cipav_complementaire.py,
     tests/test_sections_liberales.py, tests/test_oracle.py, tests/js/moteur.test.js,
     tests/temoins/simulations.json]

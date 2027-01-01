@@ -744,6 +744,12 @@ class PeriodeRegime:
     #: titre des trente premières années de cotisation » (statuts, article
     #: 3.15 ; décret n° 79-262, article 5-2, II). ``None`` : tous les points.
     surcote_premieres_annees: int | None
+    #: ``par_age_seul`` ne majore que les points du compte arrêté à la fin de
+    #: l'année (``annee``), ou du trimestre civil (``trimestre``), où tombe
+    #: l'anniversaire de ``surcote_age_debut`` : la CAVEC de 2008 à 2018 (statuts,
+    #: article 3.14, arrêtés du 22 février 2008 et du 9 février 2012). ``None`` :
+    #: tous les points.
+    surcote_compte_arrete: str | None
     #: Les années d'exercice dans le régime, de date à date, sans lesquelles
     #: la prestation n'est pas attribuée : l'ASV des médecins, « pendant au
     #: moins un an » (décret n° 72-968, article 7). ``None`` : sans condition.
@@ -1396,7 +1402,9 @@ class PeriodeRegime:
     #: la CARPV, « Les vétérinaires qui avaient été dispensés de cotisations pour
     #: les quatre premiers trimestres de leur activité libérale lors de leur
     #: inscription à la caisse entre 1997 et 2005 » (statuts captés en 2013, article
-    #: 8 bis). ``None`` : aucun. Voir ``acquerir``.
+    #: 8 bis) ; la Cipav jusqu'en 2006 et la CAVEC jusqu'en 2007, « 4 premiers
+    #: trimestres d'exercice, avant 30 ans » (Conseil d'orientation des retraites, 8
+    #: avril 2009, document n° 11, annexe 3). ``None`` : aucun. Voir ``acquerir``.
     premiers_trimestres_dispenses: tuple[int, int, int, int] | None = None
     #: LA COTISATION APPELÉE L'ANNÉE SUIVANTE : le revenu de l'année est celui
     #: qu'appelle l'exercice d'après, à son plafond, à sa classe et à son prix
@@ -1443,9 +1451,14 @@ class PeriodeRegime:
     #: le 1er juillet 2026 (décret n° 49-579, articles 4, I, et 4-1, II). Sans
     #: condition d'âge et pour la seule part proportionnelle, ``(2, None, 2012,
     #: "proportionnelle")`` — la CARCDSF (statuts de 2011, article 11 ; décret
-    #: n° 50-28, article 3-1). ``None`` : aucune dispense. Voir
-    #: ``acquerir.dispense_de_debut``.
-    dispense_de_debut: tuple[int, float | None, int, str | None] | None = None
+    #: n° 50-28, article 3-1). Les deux derniers termes : l'année se compte du
+    #: trimestre civil où l'affiliation prend effet, ``(1, None, 2009, None, True,
+    #: None)`` — la Cipav de 2009 à 2018 (guides de la caisse ; statuts, article
+    #: 1.4) ; un revenu au plafond de la Sécurité sociale fait tomber la dispense,
+    #: ``(1, None, 2019, None, None, True)`` — la Cipav de 2019 (guide, page 45).
+    #: ``None`` : aucune dispense. Voir ``acquerir.dispense_de_debut``.
+    dispense_de_debut: tuple[
+        int, float | None, int, str | None, bool | None, bool | None] | None = None
     #: L'EXEMPTION DE DROIT PASSÉ UN ÂGE, sans points : l'âge, et la première
     #: année de cotisation que la fiche exempte, ``(75, 2027)`` — la CARMF
     #: depuis le 1er juillet 2026 (décret n° 49-579, articles 4, II, et 4-1,
@@ -2966,6 +2979,10 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         None if p.get("surcote_premieres_annees") is None
         else int(p["surcote_premieres_annees"])
     ),
+    "surcote_compte_arrete": lambda p, lieu: (
+        None if p.get("surcote_compte_arrete") is None
+        else str(p["surcote_compte_arrete"])
+    ),
     "exercice_minimum_annees": lambda p, lieu: (
         None if p.get("exercice_minimum_annees") is None
         else int(p["exercice_minimum_annees"])
@@ -3142,7 +3159,9 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
               None if p["dispense_de_debut"].get("avant_l_age") is None
               else float(p["dispense_de_debut"]["avant_l_age"]),
               int(p["dispense_de_debut"]["depuis"]),
-              p["dispense_de_debut"].get("part"))
+              p["dispense_de_debut"].get("part"),
+              bool(p["dispense_de_debut"].get("au_trimestre_civil")) or None,
+              bool(p["dispense_de_debut"].get("sous_le_plafond")) or None)
     ),
     "exemption_passe_l_age": lambda p, lieu: (
         None if p.get("exemption_passe_l_age") is None

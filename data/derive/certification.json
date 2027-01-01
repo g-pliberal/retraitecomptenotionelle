@@ -2829,26 +2829,26 @@
    "verifiee_le": "2026-12-02"
   },
   "valeurs_point_cipav_estimees": {
-   "ajoutees": 0,
+   "ajoutees": 10,
    "colonne": "valeur",
    "corrigees": 0,
-   "empreinte": "3f2f47af7ebb8c8c",
-   "identiques": 10,
+   "empreinte": "7182d8397f3b55ca",
+   "identiques": 4,
    "niveau": "estimee",
-   "source": "Cotisation de la classe de référence ramenée au rapport des plafonds pour les exercices sans décret lu ; valeur de service de 2011 à 2014 lue chez des tiers qui citent la caisse",
-   "valeurs": 10,
-   "verifiee_le": "2026-11-20"
+   "source": "Valeur de service : de 2000 à 2008, rendement du graphique de la CNAVPL (COR, 8 avril 2009, document n° 11), multiplié par le prix ; de 2011 à 2014, lue chez des tiers qui citent la caisse ; 2010, entre les deux, à croissance constante",
+   "valeurs": 14,
+   "verifiee_le": "2027-01-01"
   },
   "valeurs_point_cipav_saisies": {
-   "ajoutees": 0,
+   "ajoutees": 1,
    "colonne": "valeur",
-   "corrigees": 0,
-   "empreinte": "afb949586251cc60",
+   "corrigees": 6,
+   "empreinte": "38ef687d9f353691",
    "identiques": 54,
    "niveau": "moyenne",
-   "source": "Décret n° 79-262, article 2 (points des classes, coût d'acquisition du point), décrets annuels des cotisations, fiches pratiques de la Cipav de 2018 à 2026 (valeur de service)",
-   "valeurs": 54,
-   "verifiee_le": "2026-11-20"
+   "source": "Décret n° 79-262, article 2 (points des classes, coût d'acquisition du point), décrets annuels des cotisations, guide de 2009 et fiches pratiques de 2018 à 2026 de la Cipav (valeur de service)",
+   "valeurs": 61,
+   "verifiee_le": "2027-01-01"
   },
   "valeurs_point_cnavpl": {
    "ajoutees": 0,

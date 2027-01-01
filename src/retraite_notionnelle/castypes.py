@@ -627,12 +627,14 @@ CAS_TYPES: tuple[CasType, ...] = (
         code="profession_liberale",
         libelle="Profession libérale",
         affiliation="profession_liberale",
-        age_debut=27, age_liquidation=66, niveau_salaire=1.5,
+        age_debut=27, age_liquidation=66, niveau_salaire=1.9,
         caisses=("cnavpl",),
         commentaire="Régime de base CNAVPL et complémentaire Cipav, la section par "
-                    "défaut, à 1,5 salaire moyen depuis le 20 novembre 2026 : à 2,5, "
-                    "la complémentaire comptée en points le portait au-dessus des "
-                    "carrières complètes que la DREES observe (3 220 € par mois). "
+                    "défaut, à 1,9 salaire moyen depuis le 1er janvier 2027 : il y "
+                    "touche 2 282 € par mois en 2024, sept dixièmes des carrières "
+                    "complètes que la DREES observe (3 220 €), comme il le faisait à "
+                    "1,5 quand la Cipav était servie trop haut ; il en touchait la "
+                    "moitié une fois ses classes corrigées. "
                     "Un libéral d'une section spécialisée — auxiliaires "
                     "médicaux, pharmaciens, notaires — aurait un complémentaire "
                     "différent, et celui-là n'est pas paramétré. Il a porté "

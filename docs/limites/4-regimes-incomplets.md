@@ -342,11 +342,20 @@ forfait se partage l'année du départ (le modèle le compte entier).
 
 **Celle de la Cipav aussi** : l'article 2 du décret n° 79-262 donne les points
 de chaque classe, et `scripts/fetch/cipav_points.py` en tire le prix du point
-de 1979 à 2026. Deux réserves : la conversion de 2013, les points d'avant
+de 1979 à 2026. Cinq réserves. La conversion de 2013, les points d'avant
 multipliés par dix, et la valeur de service de 2011 à 2014 ne sont lues que
-chez des tiers qui citent la caisse ; avant 2011 la valeur de service n'est
-pas connue, et une pension prise plus tôt lit celle de 2011 ramenée par les
-prix.
+chez des tiers qui citent la caisse. De 2000 à 2008, cette valeur se déduit du
+rendement que la CNAVPL publiait en 2009 ; une pension prise plus tôt lit celle
+de 2000 ramenée par les prix. Les bornes de revenu des classes ne sont lues que
+depuis 2008 : avant, celles de 2008 y sont ramenées par les plafonds. Les
+débutants de moins de trente ans sont dispensés d'office jusqu'en 2006, comme la
+caisse le faisait, quand ses statuts voulaient qu'ils le demandent. Et la pension
+prise avant soixante-cinq ans était, jusqu'en 2006, réduite quelle que soit la
+durée : le modèle ne la réduit qu'à qui n'a pas celle du taux plein.
+
+**À la CAVEC, et à la Cipav jusqu'en 2007, la pension ne prend effet qu'au premier
+jour d'un trimestre civil** : le modèle la sert dès le premier jour du mois, deux
+mois trop tôt au plus.
 
 **Celle de la CARPV aussi** : chaque classe ouvre ses points, 16 en classe B,
 achetés depuis 2001 au prix de l'année, que la caisse publiait jusqu'en 2015 et

@@ -59,6 +59,7 @@
 
 cipav_complementaire:
   reference: classe 1 (quatre points) jusqu'en 2012, classe A (36 points) ensuite
+  bornes_au_plafond_du_revenu: true
   epoques:
   # Décret n° 79-262, article 2, version de 1979 (LEGIARTI000006767473) :
   # « six classes de cotisation », classe 1 à 4 points, 2 à 8, 3 à 12, 5 à
@@ -85,16 +86,23 @@ cipav_complementaire:
   # « Décret du 3 septembre 1991 portant délégation de signature », paru au
   # même Journal officiel du 5 septembre : ses hausses sont celles que le
   # sommaire du n° 91-864 annonce (géomètres 11,01 %, chirurgiens-dentistes
-  # 14,74 %, les autres de 3,85 à 5 %). Ceux de 1979 à 1983 (n° 79-372,
-  # 80-404, 81-831, 82-678, 83-651) et de 1989 (n° 89-313) n'ont dans les
-  # index que leur titre ou leur sommaire : leur texte n'est qu'au fac-similé
-  # du Journal officiel, non lu.
+  # 14,74 %, les autres de 3,85 à 5 %). Ceux de 1979 à 1983 et de 1989 n'ont
+  # dans les index que leur titre ou leur sommaire : leur texte est au fac-similé
+  # (`data/reference/textes/apportes/`), et ceux de 1979 à 1983 chiffrent les six
+  # classes. Le rectificatif du décret n° 82-678 (JO du 7 septembre 1982, page
+  # 2726) n'est pas lu.
   montants:
+      1979: {montant: 1240, monnaie: FRF, texte: JORFTEXT000000702959, decret: "n° 79-372, art. 1er, au fac-similé"}
+      1980: {montant: 1360, monnaie: FRF, texte: JORFTEXT000000518282, decret: "n° 80-404, art. 1er, au fac-similé"}
+      1981: {montant: 1548, monnaie: FRF, texte: JORFTEXT000000701112, decret: "n° 81-831, art. 1er, au fac-similé"}
+      1982: {montant: 1764, monnaie: FRF, texte: JORFTEXT000000686796, decret: "n° 82-678, art. 1er, au fac-similé"}
+      1983: {montant: 1904, monnaie: FRF, texte: JORFTEXT000000686082, decret: "n° 83-651, art. 1er, au fac-similé"}
       1984: {montant: 2038, monnaie: FRF, texte: LEGIARTI000006767456, decret: "n° 84-442, art. 1"}
       1985: {montant: 2180, monnaie: FRF, texte: LEGIARTI000006768801, decret: "n° 85-1092, art. 1"}
       1986: {montant: 2288, monnaie: FRF, texte: LEGIARTI000006769506, decret: "n° 86-1022, art. 1"}
       1987: {montant: 2360, monnaie: FRF, texte: LEGIARTI000006769918, decret: "n° 87-296, art. 1"}
       1988: {montant: 2440, monnaie: FRF, texte: LEGIARTI000006770752, decret: "n° 88-94, art. 1"}
+      1989: {montant: 2540, monnaie: FRF, texte: JORFTEXT000000522924, decret: "n° 89-313, art. 1er, au fac-similé"}
       1990: {montant: 2640, monnaie: FRF, texte: LEGIARTI000006774899, decret: "n° 90-311, art. 1"}
       1991: {montant: 2772, monnaie: FRF, texte: JORFARTI000001376516, decret: "n° 91-864, art. 1"}
       1992: {montant: 2870, monnaie: FRF, texte: LEGIARTI000006776246, decret: "n° 92-326, art. 1"}
@@ -129,13 +137,41 @@ cipav_complementaire:
       2021: {montant: 1457, texte: LEGIARTI000043802982, decret: "n° 2021-945, art. 4"}
       2022: {montant: 1527, texte: LEGIARTI000046809720, decret: "n° 2022-1633, art. 7"}
   bornes:
-    # Guide pratique 2019 de la Cipav, page 17, « VOS REVENUS NETS
-    # D'ACTIVITÉS INDÉPENDANTES (2018 PUIS 2019) », et fiche pratique 2022,
-    # dont la grille entière est dans classes_cotisation.csv : les mêmes
-    # bornes. Les exercices 2020 et 2021, entre deux millésimes publiés
-    # égaux, prennent celles de 2019 ramenées au plafond, qui n'a pas bougé
-    # de 2020 à 2022 : à 1,5 % près les mêmes.
+    # 2008 : le guide de la caisse, « REVENUS PROFESSIONNELS NETS NON SALARIÉS
+    # 2006 », que recopie un affilié (free-work.com, « CIPAV : années
+    # antérieures », 6 septembre 2018) ; l'ordre des architectes y met de même
+    # 70 000 € en classe 7, à 6 468 € (les Cahiers de la profession, n° 31,
+    # page 26). 2009 : la Direction de la sécurité sociale (COR, séance du 8
+    # avril 2009, document n° 11 bis, page 3, « Revenu de référence : N-2 ») et
+    # le guide de la caisse, page 8. 2010 : le « Guide retraite de l'architecte »
+    # de l'ordre, annexe 2. 2013 : le Syndicat français des ostéopathes, 18 mars
+    # 2013, qui cite la caisse. 2014 : la fiche G 91 de GERESO. De 2015 à 2022 :
+    # les guides de la caisse, sans changement (celui de 2016 n'est pas lu, entre
+    # deux années égales) ; la grille entière de 2022 est dans
+    # classes_cotisation.csv. 2011 et 2012 ne sont pas lues : elles prennent la
+    # plus proche de leurs voisines, à 1,1 % l'une de l'autre.
+    #
+    # LA PREMIÈRE BORNE TOMBE EN 2014 de 41 050 à 26 420 €, les autres ne bougent
+    # presque pas : qui gagne entre les deux passe de la classe A à la classe B.
+    #
+    # AVANT 2008, aucune borne lue : celles de 2008 suivent le plafond de l'année
+    # du revenu (31 068 € en 2006), et restent estimées. De 2008 à 2015, elles ont
+    # pris 3,7 %, et ce plafond-là 19 : si elles l'ont toujours suivi de loin, la
+    # convention les met trop bas avant.
+    2008: [39810, 47509, 55757, 64006, 80063]
+    2009: [40605, 48459, 56870, 65285, 81665]
+    2010: [40605, 48460, 56870, 65285, 81665]
+    2011: [40605, 48460, 56870, 65285, 81665]
+    2012: [41050, 48990, 57500, 66000, 82560]
+    2013: [41050, 48990, 57500, 66000, 82560, 102560, 122560]
+    2014: [26420, 48990, 57500, 66000, 82560, 102560, 122560]
+    2015: [26580, 49280, 57850, 66400, 83060, 103180, 123300]
+    2016: [26580, 49280, 57850, 66400, 83060, 103180, 123300]
+    2017: [26580, 49280, 57850, 66400, 83060, 103180, 123300]
+    2018: [26580, 49280, 57850, 66400, 83060, 103180, 123300]
     2019: [26580, 49280, 57850, 66400, 83060, 103180, 123300]
+    2020: [26580, 49280, 57850, 66400, 83060, 103180, 123300]
+    2021: [26580, 49280, 57850, 66400, 83060, 103180, 123300]
 
 cavec_complementaire:
   reference: classe 4 (48 points) jusqu'en 2008, classe A (48 points) ensuite
@@ -601,9 +637,9 @@ cavom_complementaire:
 # ---------------------------------------------------
 # `annee_de_revenu` : l'exercice range l'assuré sur le revenu de l'année
 # qu'il précède de `decalage` ans (1, l'année précédente ; 2,
-# l'avant-dernière), le revenu que la carrière porte dans ce régime cette
-# année-là, nul s'il n'y était pas. Hors de ces bornes, l'année même : c'est
-# le cas d'un texte qui n'est pas lu (Cipav avant 2016, CAVEC avant 2008).
+# l'avant-dernière), ce que l'assuré a gagné dans ce régime cette année-là,
+# fût-elle incomplète, et rien s'il n'y était pas. Hors de ces bornes, le
+# revenu de l'année même, rapporté à l'année entière.
 # `classe_de_debut` : les `annees` premières années civiles d'activité dans le
 # régime, la première comprise, l'assuré cotise dans la classe de rang
 # `rang` (0, la première de la grille), quel que soit son revenu.
@@ -642,18 +678,31 @@ cprn_section_b:
 
 regles:
   cipav_complementaire:
+    # Statuts de 2006 (arrêté du 3 octobre 2006, en vigueur le 1er janvier 2007),
+    # article 3.4, lu dans ceux que la caisse consolide en 2014 : « son revenu
+    # professionnel de l'avant-dernière année », et la classe 1 d'office « jusqu'au
+    # premier jour de la deuxième année civile qui suit le début de l'activité ».
+    # La caisse la dit « calculée sur les revenus nets professionnels non salariés
+    # de deux ans avant et n'est pas régularisée » (les Cahiers de la profession,
+    # n° 41, 2e trimestre 2011, page 21). La Cour de cassation a jugé qu'elle
+    # devait l'être (2e civ., 25 janvier 2018, n° 17-10.833 et 17-11.343) : le
+    # modèle suit la caisse. Avant 2007, les statuts ne sont pas lus : la même
+    # année, que la CNAVPL dit de règle dans les complémentaires libérales (COR, 8
+    # avril 2009, document n° 11, annexe 2) et sur laquelle les bornes de 2008,
+    # ramenées, sont construites.
+    #
     # Statuts approuvés par l'arrêté du 18 décembre 2015, en vigueur le 1er
     # janvier 2016, article 3.4 (JORFARTI000031680320) : classe provisoire
     # sur l'avant-dernière année, « ajustée » dès que le revenu de la dernière
-    # est connu ; « inscrit d'office en classe A jusqu'au premier jour de la
-    # deuxième année civile qui suit le début de l'activité ». Depuis 2021,
-    # la régularisation se fait sur le revenu de l'année même (fiche pratique
-    # de 2021), et la classe A de début n'est plus que provisionnelle (arrêté
-    # du 16 mars 2021, JORFARTI000043302736).
+    # est connu ; la classe A de début, comme avant. Depuis 2021, la
+    # régularisation se fait sur le revenu de l'année même (fiche pratique de
+    # 2021), et la classe A de début n'est plus que provisionnelle (arrêté du 16
+    # mars 2021, JORFARTI000043302736).
     annee_de_revenu:
+    - {debut: 1979, fin: 2015, decalage: 2}
     - {debut: 2016, fin: 2020, decalage: 1}
     classe_de_debut:
-    - {debut: 2016, fin: 2020, rang: 0, annees: 2}
+    - {debut: 2007, fin: 2020, rang: 0, annees: 2}
   cavec_complementaire:
     # Statuts de 2008 (arrêté du 22 février 2008, article 3.4,
     # JORFARTI000018197778) : le revenu « de l'avant-dernière année ». Statuts

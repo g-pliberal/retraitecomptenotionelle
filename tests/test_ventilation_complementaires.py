@@ -144,7 +144,11 @@ def test_la_part_de_l_ircantec_et_les_deux_trajectoires_au_cor(monkeypatch, aven
         if nom.startswith("part"):
             assert moyenne < 0.09 and abs(fin) < 0.12  # points de pourcentage
         else:
-            assert moyenne < 1 and abs(fin) < 1.15  # écarts relatifs en %
+            # Écarts relatifs en %. 1,18 et −1,17 le 1er janvier 2027, 0,71 et 0,79 avant :
+            # aux bornes de classes que la Cipav publie (action 191), ses retraités d'hier
+            # touchent moins que ceux de demain, et l'Agirc-Arrco, qui partage avec elle
+            # l'enveloppe des complémentaires, monte un peu moins.
+            assert moyenne < 1.3 and abs(fin) < 1.3
     for bilan in (avant, apres):
         for caisse in (AA, IRC):
             euros = bilan[f"évolution {caisse} en euros constants (%)"]

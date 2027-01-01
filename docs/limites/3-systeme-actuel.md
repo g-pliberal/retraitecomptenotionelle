@@ -65,7 +65,9 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   sont : soixante-dix ans chez les médecins et, jusqu'en 2023, les notaires,
   vingt trimestres à la CAVEC et à la CARPIMKO, douze à la CAVP, années
   pleines seulement à la CIPAV, depuis 2008, sur les seuls points de ses
-  trente premières années de cotisation, et à la CARMF d'avant 2017. Rien n'est servi
+  trente premières années de cotisation, et à la CARMF d'avant 2017. À la CAVEC,
+  jusqu'au 4 septembre 2018, seuls se majorent les points acquis avant la fin de
+  l'année, puis du trimestre, des soixante-cinq ans. Rien n'est servi
   avant le texte qui date chaque règle, et les taux que les fiches
   reportaient en arrière sans texte — <!--chiffre:illustration()-->0,75<!--/--> % à la CARPIMKO, <!--chiffre:illustration()-->1<!--/--> % à la CPRN —
   sont ceux des arrêtés. Ce que la fiche ne porte pas est dit dans ses
@@ -272,7 +274,9 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   déduire les remises sur le tabac (réponse du ministre du 5 novembre 2019,
   question n° 16900).
 - **Accre et Acre** — le modèle n'applique aux indépendants aucune exonération
-  de début d'activité : il porte au compte leurs cotisations entières.
+  de début d'activité : il porte au compte leurs cotisations entières, sauf à la
+  complémentaire de la Cipav, dont la première année de qui s'affilie en 2019
+  sous le plafond n'a ni cotisation ni point.
   L'Accre, puis l'Acre depuis 2019, exonère pourtant leur retraite de base,
   entière sous les trois quarts du plafond et dégressive jusqu'au plafond
   (barème « Plafonds d'exonération des cotisations des travailleurs

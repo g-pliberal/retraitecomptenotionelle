@@ -25,6 +25,7 @@ ans le 1er mars 1983.
 
 from __future__ import annotations
 
+import re
 import shutil
 from pathlib import Path
 
@@ -116,22 +117,28 @@ def test_la_periode_de_1983_cotise_toute_l_annee(simulateur):
 # -- la CAVEC ------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("naissance,mois,effet,coefficient", [
+@pytest.mark.parametrize("naissance,mois,effet,taux,apres_le_compte", [
     # Quatre trimestres pleins après soixante-cinq ans : 1,25 % chacun
     # jusqu'au 4 septembre 2018, 0,75 % ensuite ; 1,25 % de nouveau depuis le
-    # 7 juillet 2025.
-    (1952, 8, "2018-09-01", 1.05),
-    (1952, 9, "2018-10-01", 1.03),
-    (1959, 6, "2025-07-01", 1.03),
-    (1959, 7, "2025-08-01", 1.05),
+    # 7 juillet 2025. Jusqu'au 4 septembre 2018, sur le seul compte arrêté au 30
+    # septembre 2017 : n'en sont pas les points de la classe D, 444 par an pour
+    # les 46 869 et 47 585 € de 2015 et 2016, de trois mois de 2017 et de huit de
+    # 2018.
+    (1952, 8, "2018-09-01", 0.05, 444 * 11 / 12),
+    (1952, 9, "2018-10-01", 0.03, 0),
+    (1959, 6, "2025-07-01", 0.03, 0),
+    (1959, 7, "2025-08-01", 0.05, 0),
 ])
 def test_la_cavec_majore_le_report_au_taux_de_la_date_d_effet(
-        simulateur, naissance, mois, effet, coefficient):
+        simulateur, naissance, mois, effet, taux, apres_le_compte):
     date, _, pensions = _calculer(simulateur, "expert_comptable", naissance, mois,
                                   66.0, 30.0)
     assert date == effet
-    assert _coefficient(pensions["cavec_complementaire"].detail) == pytest.approx(
-        coefficient)
+    pension = pensions["cavec_complementaire"]
+    points, service = (float(nombre.replace(",", "")) for nombre in re.match(
+        r"([\d,.]+) points × valeur de service ([\d.]+) €", pension.detail).groups())
+    assert pension.montant == pytest.approx(
+        (points + taux * (points - apres_le_compte)) * service, abs=0.05), pension.detail
 
 
 def test_la_cavec_majore_pour_trois_enfants_depuis_le_7_juillet_2025(simulateur):

@@ -13,7 +13,7 @@
  */
 
 import { premierDuMois } from "../axes.js";
-import { DateMois, MOIS_PAR_AN, moisTravailles } from "../calendrier.js";
+import { DateMois, MOIS_PAR_AN, NOMS_DE_MOIS, moisTravailles } from "../calendrier.js";
 import {
   abattementOutreMer, dernierMoisDe, dureeServie, enFinDAnnee, finDeLaLigne, partCouverte,
   revenuCotise, salaireMoyenAnnuel,
@@ -1029,17 +1029,18 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           }
         }
         // LE REPORT NE MAJORE QUE LES PREMIÈRES ANNÉES de cotisation à la
-        // Cipav : voir `premieresAnneesMajorees`. Le coefficient affiché est
-        // celui de la pension entière.
+        // Cipav, que LE COMPTE ARRÊTÉ à 65 ans à la CAVEC : voir
+        // `premieresAnneesMajorees` et `compteArreteMajore`. Le coefficient
+        // affiché est celui de la pension entière.
         if (abattement > 1.0 && montant > 0
-            && (rendementDesCotisations !== null || serviceDesPoints !== null)
-            && periode.surcote_premieres_annees !== null
-            && periode.surcote_premieres_annees !== undefined) {
-          majorees = premieresAnneesMajorees(
-            moteur, periode, carriere, droits.cotisations, code, droits.points);
+            && (rendementDesCotisations !== null || serviceDesPoints !== null)) {
+          majorees = compteArreteMajore(
+            moteur, periode, carriere, droits.cotisations, code, droits.points)
+            ?? premieresAnneesMajorees(
+              moteur, periode, carriere, droits.cotisations, code, droits.points);
           if (majorees !== null) {
-            const part = Math.min(1.0, (majorees[0] * (rendementDesCotisations ?? 0.0)
-              + majorees[3] * (serviceDesPoints ?? 0.0)) / montant);
+            const part = Math.min(1.0, (majorees.cotisations * (rendementDesCotisations ?? 0.0)
+              + majorees.points * (serviceDesPoints ?? 0.0)) / montant);
             abattement = 1.0 + (abattement - 1.0) * part;
           }
         }
@@ -1077,9 +1078,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       }
       if (majorees !== null) {
         detail += ", la majoration portant sur "
-          + (majorees[3] > 0 ? "les seuls points des " : "les seules cotisations des ")
-          + `${periode.surcote_premieres_annees} premières années, de ${majorees[1]} `
-          + `à ${majorees[2]}`;
+          + (majorees.points > 0 ? "les seuls points " : "les seules cotisations ")
+          + majorees.lesquels;
       }
       if (abattusALAge !== null) {
         detail += `, dont ${formatFixe(abattusALAge[0], 2, true)} points de la tranche C `
@@ -7962,12 +7962,7 @@ export function majorationDuReport(moteur, periode, carriere, droits, code,
     return null;
   }
   const trimestres = Math.floor((ageLiquidation - age) * 4 + 1e-9);
-  const lignesDuRegime = (annee) => carriere.lignesDe(annee).filter((ligne) => ligne.cotise
-    && coordonner.regimesDe(
-      moteur, ligne, ligne.annee,
-      moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
-      ligne.revenu, moteur.macro.plafond_securite_sociale.valeur(ligne.annee),
-    ).includes(code));
+  const lignesDuRegime = (annee) => lignesAuRegime(moteur, carriere, code, carriere.lignesDe(annee));
   // Les douze derniers mois de salaire au régime, chacun sous le plafond.
   const annees = [...new Set([...droits.cotisations, ...droits.points ?? []]
     .filter(([regime]) => regime === code).map(([, annee]) => annee))].sort((a, b) => b - a);
@@ -7987,42 +7982,13 @@ export function majorationDuReport(moteur, periode, carriere, droits, code,
     }
   }
   // La pension des points acquis à l'âge : l'année de l'anniversaire au
-  // prorata des mois qui le précèdent.
-  // Les mois travaillés de l'année d'entrée sont ses derniers, ceux des
-  // autres années ses premiers, sauf ceux d'un métier qui en suit ou en précède un
-  // autre, placés ; le mois de l'anniversaire compte « autant de
+  // prorata des mois qui le précèdent ; le mois de l'anniversaire compte « autant de
   // 30e […] que de jours entre le 1er de ce mois et la date anniversaire ».
   const anniversaire = carriere.moisDeLAnniversaire(age);
-  const siennes = lignesDuRegime(anniversaire.annee);
-  const travaille = Math.min(1.0, siennes.reduce((somme, ligne) => somme + ligne.fraction_annee, 0.0));
-  const avant = anniversaire.mois - 1 + ((carriere.jourDeNaissance ?? 1) - 1) / 30;
-  const moisTravailles = MOIS_PAR_AN * travaille;
-  const places = siennes.flatMap((ligne) => ligne.mois_des_statuts);
-  const premier = anniversaire.annee === carriere.premiereAnnee ? MOIS_PAR_AN - moisTravailles : 0.0;
-  const avantTravailles = (places.length > 0
-    ? places.map(([, debut, mois]) => [debut - 1, mois]) : [[premier, moisTravailles]])
-    .reduce((somme, [debut, mois]) => somme + Math.max(0.0, Math.min(mois, avant - debut)), 0.0);
-  const partDeLAnnee = (annee) => {
-    if (annee < anniversaire.annee) {
-      return 1.0;
-    }
-    if (annee > anniversaire.annee || travaille <= 0) {
-      return 0.0;
-    }
-    return Math.min(1.0, avantTravailles / moisTravailles);
-  };
-  let cotisationsALAge = 0.0;
-  for (const [regime, annee, montant] of droits.cotisations) {
-    if (regime === code) {
-      cotisationsALAge += montant * partDeLAnnee(annee);
-    }
-  }
-  let pointsALAge = 0.0;
-  for (const [regime, annee, acquis] of droits.points ?? []) {
-    if (regime === code) {
-      pointsALAge += acquis * partDeLAnnee(annee);
-    }
-  }
+  const [cotisationsALAge, pointsALAge] = acquisJusque(
+    droits.cotisations, droits.points ?? [], code, anniversaire.annee,
+    partDesPremiersMois(carriere, lignesDuRegime(anniversaire.annee), anniversaire.annee,
+      anniversaire.mois - 1 + ((carriere.jourDeNaissance ?? 1) - 1) / 30));
   const pensionALAge = cotisationsALAge * (rendement ?? 0.0) + pointsALAge * (service ?? 0.0);
   const parTaux = parametres.par_trimestre * trimestres * salaire;
   const plafond = parametres.plafond_de_la_pension_a_l_age * pensionALAge;
@@ -8031,6 +7997,45 @@ export function majorationDuReport(moteur, periode, carriere, droits, code,
     parTrimestre: parametres.par_trimestre,
     montant: Math.min(parTaux, plafond), plafonnee: plafond < parTaux,
   };
+}
+
+/**
+ * Ce qu'un régime a inscrit jusqu'à une année, dont on ne prend que cette part.
+ * @returns {[number, number]} cotisations, points.
+ */
+function acquisJusque(cotisations, points, code, annee, part) {
+  return [cotisations, points].map((droits) => droits
+    .filter(([regime, de]) => regime === code && de <= annee)
+    .reduce((somme, [, de, inscrit]) => somme + inscrit * (de < annee ? 1.0 : part), 0.0));
+}
+
+/**
+ * La part des droits d'une année que portent les mois travaillés de ses `premiers` mois. Les
+ * mois de ces lignes sont les derniers de l'année d'entrée et les premiers des autres, sauf ceux
+ * d'un métier qui en suit ou en précède un autre, placés ; l'année du départ n'en retient que
+ * ceux d'avant.
+ */
+function partDesPremiersMois(carriere, lignes, annee, premiers) {
+  const mois = (part) => MOIS_PAR_AN * Math.min(1.0, lignes.reduce(
+    (somme, ligne) => somme + part(ligne), 0.0));
+  const travailles = mois((ligne) => ligne.fraction_annee);
+  const retenus = mois((ligne) => carriere.partRetenueLigne(ligne));
+  const places = lignes.flatMap((ligne) => ligne.mois_des_statuts);
+  const debutant = annee === carriere.premiereAnnee ? MOIS_PAR_AN - travailles : 0.0;
+  const avant = (places.length > 0
+    ? places.map(([, debut, duree]) => [debut - 1, duree]) : [[debutant, travailles]])
+    .reduce((somme, [debut, duree]) => somme
+      + Math.max(0.0, Math.min(duree, premiers - debut)), 0.0);
+  return retenus > 0 ? Math.min(1.0, avant / retenus) : 0.0;
+}
+
+/** Celles de ces lignes qui cotisent à ce régime. */
+function lignesAuRegime(moteur, carriere, code, lignes) {
+  return lignes.filter((ligne) => ligne.cotise && coordonner.regimesDe(
+    moteur, ligne, ligne.annee,
+    moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
+    ligne.revenu, moteur.macro.plafond_securite_sociale.valeur(ligne.annee),
+  ).includes(code));
 }
 
 /**
@@ -8044,45 +8049,67 @@ export function majorationDuReport(moteur, periode, carriere, droits, code,
  * l'année où ils s'achèvent prise en entier — une année de plus quand la
  * première est partielle. Les années se comptent sur les cotisations et sur
  * les points que le régime a inscrits, selon que l'année a un prix du point
- * ou non. Rend `null` quand toutes les années en sont, sinon [les
- * cotisations majorées, la première année, la dernière, les points majorés].
+ * ou non, et sur celles que la caisse a dispensées : « les années au titre
+ * desquelles l'adhérent a obtenu une exonération ou une réduction de cotisation
+ * sont prises en compte » (statuts, article 3.6). Rend `null` quand toutes les
+ * années en sont, sinon les `cotisations` et les `points` majorés, et `lesquels`.
  */
 export function premieresAnneesMajorees(moteur, periode, carriere, cotisations, code,
   points = []) {
-  const annees = [...new Set(
-    [...cotisations, ...points].filter(([regime]) => regime === code).map(([, annee]) => annee),
-  )].sort((a, b) => a - b);
+  if (!periode.surcote_premieres_annees) {
+    return null;
+  }
+  const siennes = lignesAuRegime(moteur, carriere, code, carriere.lignes)
+    .filter((ligne) => carriere.partRetenueLigne(ligne) > 0.0);
+  const annees = [...new Set([
+    ...[...cotisations, ...points].filter(([regime]) => regime === code).map(([, annee]) => annee),
+    ...siennes.map((ligne) => ligne.annee),
+  ])].sort((a, b) => a - b);
   if (annees.length === 0) {
     return null;
   }
-  let part = 0.0;
-  for (const ligne of carriere.lignesDe(annees[0])) {
-    if (ligne.cotise && coordonner.regimesDe(
-      moteur, ligne, ligne.annee,
-      moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
-      ligne.revenu, moteur.macro.plafond_securite_sociale.valeur(ligne.annee),
-    ).includes(code)) {
-      part += ligne.fraction_annee;
-    }
-  }
+  const part = siennes.filter((ligne) => ligne.annee === annees[0])
+    .reduce((somme, ligne) => somme + ligne.fraction_annee, 0.0);
   const nombre = periode.surcote_premieres_annees + (part < 1.0 - 1e-9 ? 1 : 0);
   if (annees.length <= nombre) {
     return null;
   }
   const derniere = annees[nombre - 1];
-  let majorees = 0.0;
-  for (const [regime, annee, montant] of cotisations) {
-    if (regime === code && annee <= derniere) {
-      majorees += montant;
-    }
+  const [majorees, pointsMajores] = acquisJusque(cotisations, points, code, derniere, 1.0);
+  return {
+    cotisations: majorees,
+    points: pointsMajores,
+    lesquels: `des ${periode.surcote_premieres_annees} premières années, de ${annees[0]} à ${derniere}`,
+  };
+}
+
+/**
+ * Les points que le report majore quand la période ne majore que le compte arrêté à l'âge
+ * (`surcote_compte_arrete`) : à la CAVEC, « au compte de points arrêté au 31 décembre de
+ * l'année du 65e anniversaire » (statuts de 2008, article 3.14), puis « à la fin du
+ * trimestre » (arrêté du 9 février 2012), « les points provenant des cotisations versées »
+ * ensuite ne bénéficiant pas « de cette majoration ». Même retour que
+ * `premieresAnneesMajorees`, `null` quand le compte n'a rien reçu ensuite.
+ */
+export function compteArreteMajore(moteur, periode, carriere, cotisations, code, points = []) {
+  if (!periode.surcote_compte_arrete) {
+    return null;
   }
-  let pointsMajores = 0.0;
-  for (const [regime, annee, acquis] of points) {
-    if (regime === code && annee <= derniere) {
-      pointsMajores += acquis;
-    }
+  const { annee, mois } = carriere.moisDeLAnniversaire(periode.surcote_age_debut);
+  const dernier = periode.surcote_compte_arrete === "annee" ? 12 : Math.ceil(mois / 3) * 3;
+  const part = partDesPremiersMois(carriere,
+    lignesAuRegime(moteur, carriere, code, carriere.lignesDe(annee)), annee, dernier);
+  if (![...cotisations, ...points].some(([regime, de]) => regime === code
+      && (de > annee || (de === annee && part < 1.0 - 1e-9)))) {
+    return null;
   }
-  return [majorees, annees[0], derniere, pointsMajores];
+  const [majorees, pointsMajores] = acquisJusque(cotisations, points, code, annee, part);
+  return {
+    cotisations: majorees,
+    points: pointsMajores,
+    lesquels: `acquis au ${dernier === 6 || dernier === 9 ? 30 : 31} `
+      + `${NOMS_DE_MOIS[dernier - 1]} ${annee}`,
+  };
 }
 
 /** Les deux majorations du IV de l'article 16, le 1° puis le 2° — voir `surcotePoints`. */

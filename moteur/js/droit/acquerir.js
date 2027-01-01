@@ -224,15 +224,38 @@ export function assietteDeLExercice(macro, periode, carriere, ligne, base, part,
  * L'ANNÉE OÙ LE RÉGIME DEVIENT OBLIGATOIRE (`obligatoire_depuis`, l'ASV des
  * médecins en 1972) : ses mois depuis ce jour, à leur date quand un métier y succède à un
  * autre, sinon `partDepuis`. Enfin sans LES PREMIERS TRIMESTRES DISPENSÉS
- * (`premiers_trimestres_dispenses`, la CARPV) : `partHorsDispense`. Les points
- * (`acquerirLesDroits`) et le compte (`ConstructeurCompte`) la lisent tous deux.
+ * (`premiers_trimestres_dispenses`, la CARPV, la Cipav et la CAVEC) :
+ * `partHorsDispense`. Les points (`acquerirLesDroits`) et le compte
+ * (`ConstructeurCompte`) la lisent tous deux, et nomment le régime `code`, dont
+ * la dispense compte l'entrée.
  *
  * @returns {number}
  */
-export function partDeLExercice(periode, carriere, ligne, part) {
+export function partDeLExercice(periode, carriere, ligne, part, moteur = null, code = null) {
   const due = partDue(periode, carriere, ligne, part);
   const dispense = periode.premiers_trimestres_dispenses;
-  return dispense && ligne.cotise ? partHorsDispense(dispense, carriere, ligne, due) : due;
+  return dispense && ligne.cotise && code !== null
+    ? partHorsDispense(dispense, carriere, ligne, due, entreeAuRegime(moteur, carriere, code))
+    : due;
+}
+
+/**
+ * La date d'entrée au régime : la première entrée dans un statut qu'il affilie, `null` sans
+ * aucune. Passer de l'un à l'autre ne recommence rien.
+ */
+function entreeAuRegime(moteur, carriere, code) {
+  let premiere = null;
+  for (const ligne of carriere.lignes) {
+    if (!ligne.cotise || !moteur.affiliations.periodes(ligne.affiliation).some(
+      (tranche) => (tranche.regimes ?? []).includes(code))) {
+      continue;
+    }
+    const entree = carriere.dateEntree(ligne.affiliation);
+    if (entree !== null && (premiere === null || entree.rang < premiere.rang)) {
+      premiere = entree;
+    }
+  }
+  return premiere;
 }
 
 /**
@@ -243,14 +266,15 @@ export function partDeLExercice(periode, carriere, ligne, part) {
  * ou au suivant (`partAuTrimestreCivil`). Quand la dispense « prend fin en cours d'année, la
  * cotisation est calculée au prorata du nombre de trimestres restant à courir » (article 4) :
  * les mois d'après, à leur date quand un métier y succède à un autre, sinon comptés de
- * janvier, comme `tranchesDeLaLigne` le fait d'une activité menée de front.
+ * janvier, comme `tranchesDeLaLigne` le fait d'une activité menée de front. À la Cipav et à la
+ * CAVEC, la caisse nationale dit l'âge, trente ans, et l'effet, « Pas de points » (Conseil
+ * d'orientation des retraites, 8 avril 2009, document n° 11, annexe 3).
  */
-export function partHorsDispense(regle, carriere, ligne, part) {
-  const entree = carriere.dateEntree(ligne.affiliation);
+function partHorsDispense(regle, carriere, ligne, part, entree) {
   if (entree === null) {
     return part;
   }
-  const effet = entree.plusMois((13 - entree.mois) % 3);
+  const effet = trimestreCivilOuvert(entree);
   if (effet.annee < regle.affilies_depuis || effet.annee >= regle.affilies_avant
       || effet.rang >= carriere.dateDeLAge(regle.avant_l_age).rang) {
     return part;
@@ -261,6 +285,11 @@ export function partHorsDispense(regle, carriere, ligne, part) {
   }
   const avant = partAvantLeMois(ligne, dispenses + 1);
   return avant === null ? Math.max(0.0, part - dispenses / 12) : part * (1 - avant);
+}
+
+/** Le premier mois du trimestre civil que ce mois ouvre, sinon celui du suivant. */
+function trimestreCivilOuvert(date) {
+  return date.plusMois((13 - date.mois) % 3);
 }
 
 /** Ce que l'année doit, dispense à part : voir `partDeLExercice`. */
@@ -436,23 +465,26 @@ export function forfaitDeLExercice(macro, periode, annee, carriere = null, ligne
  * années civiles de leur exercice » (décret n° 50-28, article 3-1 ; statuts
  * approuvés par l'arrêté du 13 avril 2011, article 11, puis 13), ce qui
  * entraîne « la suppression […] des droits correspondants » (article 3-5 ;
- * statuts, article 16, puis 18). Jumeau de `dispense_de_debut`.
+ * statuts, article 16, puis 18). À la Cipav, de 2009 à 2018, à tout âge, « En
+ * 1re année d'activité : une réduction de 100 % vous est attribuée » (guide de
+ * 2018, page 38) : l'année où prend effet l'affiliation, le « premier jour du
+ * trimestre civil suivant la date de début » (statuts, article 1.4 ;
+ * `au_trimestre_civil`). En 2019, la caisse n'en dispense que les bénéficiaires
+ * de l'Acre, et l'annule au revenu « supérieur » au plafond de l'année (guide de
+ * 2019, page 45 ; `sous_le_plafond`). Le micro-entrepreneur
+ * n'y a pas part, ses points étant proportionnels « aux cotisations
+ * effectivement réglées » (article 3.12 bis). Jumeau de `dispense_de_debut`.
  */
-export function dispenseDeDebut(affiliations, periode, carriere, code, ligne) {
+export function dispenseDeDebut(moteur, periode, carriere, code, ligne) {
   const regle = periode.dispense_de_debut;
-  if (!regle || !ligne.cotise || ligne.annee < regle.depuis) {
+  if (!regle || !ligne.cotise || ligne.micro || ligne.annee < regle.depuis
+      || (regle.sous_le_plafond
+        && ligne.revenu > moteur.macro.plafond_securite_sociale.valeur(ligne.annee))) {
     return null;
   }
-  let debut = null;
-  for (const autre of carriere.lignes) {
-    if (!autre.cotise || !affiliations.periodes(autre.affiliation).some(
-      (tranche) => (tranche.regimes ?? []).includes(code))) {
-      continue;
-    }
-    const entree = carriere.dateEntree(autre.affiliation);
-    if (entree !== null && (debut === null || entree.rang < debut.rang)) {
-      debut = entree;
-    }
+  let debut = entreeAuRegime(moteur, carriere, code);
+  if (debut !== null && regle.au_trimestre_civil) {
+    debut = trimestreCivilOuvert(debut);
   }
   if (debut === null || ligne.annee >= debut.annee + regle.annees) {
     return null;
@@ -1698,7 +1730,7 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
       for (const [tranche, periode] of tranches.entries()) {
         // L'ANNÉE DE CESSATION DUE ENTIÈRE, celle où le régime devient
         // obligatoire : voir `partDeLExercice`.
-        const part = partDeLExercice(periode, carriere, ligne, partDeLaLigne);
+        const part = partDeLExercice(periode, carriere, ligne, partDeLaLigne, moteur, code);
         // LE REVENU APPELÉ L'ANNÉE SUIVANTE, et celui de l'année du départ,
         // qui ne l'est pas : voir `exerciceDAppel`.
         const appel = exerciceDAppel(periode, carriere, ligne);
@@ -1707,8 +1739,7 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
         }
         // LA DISPENSE DE DÉBUT D'EXERCICE : ni cotisation ni points, ou la
         // seule part proportionnelle, plus bas. Voir `dispenseDeDebut`.
-        const dispensee = dispenseDeDebut(
-          moteur.affiliations, periode, carriere, code, ligne);
+        const dispensee = dispenseDeDebut(moteur, periode, carriere, code, ligne);
         // L'EXEMPTION PASSÉ UN ÂGE, de même. Voir `exemptionPasseLAge`.
         if (dispensee === "entiere" || exemptionPasseLAge(periode, carriere, ligne)) {
           continue;

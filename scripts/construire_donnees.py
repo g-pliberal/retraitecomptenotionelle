@@ -987,7 +987,8 @@ def _champs_du_paquet(p) -> dict:
                 # laboratoire : absent, l'année entière.
                 **({"obligatoire_depuis": p.obligatoire_depuis}
                    if p.obligatoire_depuis else {}),
-                # La CARPV de 1997 à 2012 : absent, aucun trimestre dispensé.
+                # La CARPV de 1997 à 2012, la Cipav et la CAVEC jusqu'en
+                # 2007 : absent, aucun trimestre dispensé.
                 **({"premiers_trimestres_dispenses": dict(zip(
                        ("trimestres", "affilies_depuis", "affilies_avant", "avant_l_age"),
                        p.premiers_trimestres_dispenses))}
@@ -1028,12 +1029,15 @@ def _champs_du_paquet(p) -> dict:
                        in p.assiette_de_debut_en_bases_mensuelles}}
                    if p.assiette_de_debut_en_bases_mensuelles else {}),
                 # La période de la CARMF de 2026, celles de la CARCDSF
-                # depuis 2012 : absente, aucune dispense de début
-                # d'exercice ; sans `avant_l_age`, aucune condition d'âge ;
-                # sans `part`, toute la cotisation.
+                # depuis 2012, celles de la Cipav de 2009 à 2019 : absente,
+                # aucune dispense de début d'exercice ; sans `avant_l_age`,
+                # aucune condition d'âge ; sans `part`, toute la cotisation ;
+                # sans `au_trimestre_civil`, dès le mois de l'entrée ; sans
+                # `sous_le_plafond`, quel que soit le revenu.
                 **({"dispense_de_debut": {
                        cle: valeur for cle, valeur in zip(
-                           ("annees", "avant_l_age", "depuis", "part"),
+                           ("annees", "avant_l_age", "depuis", "part",
+                            "au_trimestre_civil", "sous_le_plafond"),
                            p.dispense_de_debut) if valeur is not None}}
                    if p.dispense_de_debut else {}),
                 # La période de la CARMF de 2026 : absente, aucune
@@ -1146,6 +1150,8 @@ def _regles_des_sections(p) -> dict:
             p.surcote_du_trimestre_civil_suivant or None,
         # Le report de la Cipav, sur les points des trente premières années.
         "surcote_premieres_annees": p.surcote_premieres_annees,
+        # Celui de la CAVEC de 2008 à 2018, sur le compte arrêté à 65 ans.
+        "surcote_compte_arrete": p.surcote_compte_arrete,
         # L'ASV des médecins, attribuée après un an d'exercice au moins.
         "exercice_minimum_annees": p.exercice_minimum_annees,
         # Mayotte de 1992 à 2002 : aucune pension sous vingt trimestres.

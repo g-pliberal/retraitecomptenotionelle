@@ -106,7 +106,7 @@ liquidation:
       plein que la durée ouvrait dès l'âge légal. Le taux de l'abattement
       d'avant 2008, lui, n'est pas connu.
   - du: 2008-01-01
-    au: 2018-09-05
+    au: 2012-02-24
     age_ouverture: 60
     age_taux_plein: 65
     duree_requise_trimestres: null
@@ -119,6 +119,7 @@ liquidation:
     surcote_points: surcote_par_age_seul
     surcote_age_debut: 65
     surcote_trimestres_maximum: 20
+    surcote_compte_arrete: annee
     notes: >-
       COTISATION PAR CLASSES depuis l'origine : « institué en 1953, ce
       régime fonctionnait selon un système de points avec cotisations
@@ -163,6 +164,12 @@ liquidation:
       delà du 65e anniversaire est majoré de 1,25 % par trimestre plein
       de prorogation dans la limite de 25 % », soit vingt trimestres.
       Rien n'est lu avant 2008, et la fiche ne sert rien avant.
+      LA MAJORATION NE PORTE QUE SUR LE COMPTE ARRÊTÉ (`surcote_compte_arrete`) :
+      « La majoration s'applique au compte de points arrêté au 31 décembre de
+      l'année du 65e anniversaire. Les points provenant des cotisations versées
+      pendant cette période de prorogation ne bénéficient pas de cette
+      majoration » (même article). Jusqu'au 1er janvier 2027, le modèle
+      majorait aussi les points des années d'après (action 191).
       LA DURÉE N'Y ANNULE RIEN, ET LE MOTEUR L'IGNORAIT. La note le disait
       depuis la passe des professions juridiques, mais la période laissait
       `decote_annulee_par_la_duree` à sa valeur par défaut : le moteur
@@ -173,6 +180,29 @@ liquidation:
       texte l'écrit : elle ne joue que pour qui liquide avant l'âge légal
       — carrière longue, handicap —, et le règlement ne prévoit alors
       aucune dispense, l'abattement court jusqu'à 65 ans.
+  - du: 2012-02-24
+    au: 2018-09-05
+    age_ouverture: 60
+    age_taux_plein: 65
+    duree_requise_trimestres: null
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    avantages_non_contributifs: [reversion]
+    decote_par_trimestre: 0.0125
+    decote_annulee_par_la_duree: cavec_minoration_age_seul
+    surcote_par_trimestre: 0.0125
+    surcote_points: surcote_par_age_seul
+    surcote_age_debut: 65
+    surcote_trimestres_maximum: 20
+    surcote_compte_arrete: trimestre
+    notes: >-
+      Les règles de 2008, le compte que la majoration porte arrêté plus tôt :
+      « les mots : « au 31 décembre de l'année » sont remplacés par les mots :
+      « à la fin du trimestre » », et n'en ont pas le bénéfice les points
+      « provenant des cotisations versées au-delà de la fin du trimestre du 65e
+      anniversaire » (arrêté du 9 février 2012, article 3.14,
+      JORFARTI000025395367, en vigueur le 24 février 2012). L'année de
+      l'anniversaire y compte pour ses mois d'avant la fin de ce trimestre.
   - du: 2018-09-05
     au: 2025-07-07
     age_ouverture: 60
@@ -302,11 +332,26 @@ cotisation:
     assiette: plafonnee_4_pass
     taux_cotisation_retraite: 0.0
     cotisation_par_classes: cotisation_par_classes_liberales
+    premiers_trimestres_dispenses: {trimestres: 4, affilies_depuis: 1957, affilies_avant: 2008, avant_l_age: 30}
+    notes: >-
+      LES DÉBUTANTS DE MOINS DE TRENTE ANS N'ONT NI COTISATION NI POINT leurs
+      quatre premiers trimestres (`premiers_trimestres_dispenses`) : « 1ère
+      année d'activité salariée ou non salariée, avant 30 ans : exonération —
+      Pas de points » (Conseil d'orientation des retraites, 8 avril 2009,
+      document n° 11, annexe 3). L'arrêté du 22 février 2008 n'exonère plus que
+      l'incapacité et l'invalidité (statuts, article 3.8) : la ligne du Conseil
+      ne peut décrire que les statuts d'avant, qui ne sont pas lus. Le décret
+      n° 53-506 permettait, depuis le 31 décembre 1956, jusqu'à trois années,
+      avant trente-cinq ans (article 4, LEGIARTI000006770092). SUPPOSÉ : que
+      cette règle vaille pour tous les affiliés de 1957 à 2007, que « 1ère année »
+      fasse quatre trimestres civils, comme à la Cipav, et que nul n'ait été
+      salarié dans la profession avant de s'affilier.
   - du: 2008-01-01
     au: 2019-01-01
     assiette: plafonnee_4_pass
     taux_cotisation_retraite: 0.0
     cotisation_par_classes: cotisation_par_classes_liberales
+    premiers_trimestres_dispenses: {trimestres: 4, affilies_depuis: 1957, affilies_avant: 2008, avant_l_age: 30}
   - du: 2019-01-01
     au: 2026-01-01
     assiette: plafonnee_4_pass

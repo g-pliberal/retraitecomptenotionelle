@@ -2048,6 +2048,8 @@ def test_la_page_dit_la_complementaire_servie_au_trimestre_civil():
 #: n° 2012-1522 dit la réforme « sans impact pour les points attribués au
 #: titre des périodes antérieures » (JORFTEXT000026863128), le facteur dix
 #: n'est lu que chez un cabinet (Neovia), réserve que la fiche du régime porte.
+#: Installé depuis trois ans au moins : ni la dispense de la première année ni la
+#: classe des débuts n'y jouent (`test_cipav_complementaire.py`).
 POINTS_DE_LA_CIPAV_AU_TEXTE = {
     (2000, 10_000.0): 4 * 10,
     (2012, 10_000.0): 4 * 10,
@@ -2057,22 +2059,12 @@ POINTS_DE_LA_CIPAV_AU_TEXTE = {
 }
 
 
-def _carriere_de_la_cipav(annees_et_revenus):
-    from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
-
-    return Carriere.depuis_lignes(
-        1959, "H", [AnneeCarriere(annee=annee, affiliation="profession_liberale",
-                                  revenu=revenu, trimestres_valides=4)
-                    for annee, revenu in annees_et_revenus],
-        age_liquidation=67)
-
-
 @pytest.mark.parametrize("annee,revenu", sorted(POINTS_DE_LA_CIPAV_AU_TEXTE))
 def test_la_cipav_inscrit_les_points_de_la_classe_du_decret(simulateur, annee, revenu):
     """Une année de cotisation à la complémentaire de la Cipav inscrit les
     points que l'article 2 du décret n° 79-262 attache à sa classe, et non
     une cotisation à servir au rendement de l'année du départ."""
-    carriere = _carriere_de_la_cipav([(annee, revenu)])
+    carriere = _carriere_au_revenu_constant("profession_liberale", annee, revenu)
     points = releve.construire(simulateur.scenario_actuel, carriere).droits.points
     assert _points_de_l_annee(points, "cipav_complementaire", annee) == pytest.approx(
         POINTS_DE_LA_CIPAV_AU_TEXTE[annee, revenu], abs=0.01)
@@ -2085,7 +2077,13 @@ def test_la_cipav_sert_les_points_acquis_a_la_valeur_de_service(simulateur):
     en classe 1 puis A, prises à 67 ans en 2026 : (40 + 40 + 36) × 2,89 €.
     Le moteur portait ces cotisations aux prix et les servait à 6,10 % :
     230,29 €, un tiers de moins."""
-    carriere = _carriere_de_la_cipav([(2000, 10_000.0), (2012, 10_000.0), (2014, 10_000.0)])
+    from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
+
+    carriere = Carriere.depuis_lignes(
+        1959, "H", [AnneeCarriere(annee=annee, affiliation="profession_liberale",
+                                  revenu=10_000.0, trimestres_valides=4)
+                    for annee in (2000, 2012, 2014)],
+        age_liquidation=67)
     resultat = simulateur.scenario_actuel.calculer(carriere)
     pension = {p.regime: p for p in resultat.pensions_par_regime}["cipav_complementaire"]
     assert pension.montant == pytest.approx((40 + 40 + 36) * 2.89, abs=0.01), pension.detail

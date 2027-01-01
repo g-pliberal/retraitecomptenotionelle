@@ -1373,6 +1373,20 @@ champs_periode:
       première est partielle. `null` : tous les points se majorent.
     defaut: null
 
+  surcote_compte_arrete:
+    description: >-
+      `par_age_seul` seulement : ne majorer que les points acquis à la fin de
+      l'année (`annee`), ou du trimestre civil (`trimestre`), où tombe
+      l'anniversaire de `surcote_age_debut`. À la CAVEC, « La majoration
+      s'applique au compte de points arrêté au 31 décembre de l'année du 65e
+      anniversaire. Les points provenant des cotisations versées pendant cette
+      période de prorogation ne bénéficient pas de cette majoration » (statuts,
+      arrêté du 22 février 2008, article 3.14) ; « à la fin du trimestre »
+      depuis l'arrêté du 9 février 2012, et jusqu'à celui du 20 août 2018.
+      `null` : tous les points se majorent.
+    valeurs: ["annee", "trimestre"]
+    defaut: null
+
   surcote_trimestres_cotises:
     description: >-
       Avec `surcote_points` en `par_age_seul` seulement : ne compter que les
@@ -1980,7 +1994,15 @@ champs_periode:
       2026 ; avant, statuts approuvés par l'arrêté du 13 avril 2011, article
       11, puis 13, depuis le 1er juillet 2011), ce qui entraîne « la
       suppression […] des droits correspondants » (article 3-5 ; statuts,
-      article 16, puis 18). `null` : aucune dispense.
+      article 16, puis 18). `au_trimestre_civil` : l'exercice débute au jour où
+      l'affiliation prend effet, le premier du trimestre civil que l'activité
+      ouvre ou du suivant, et rien n'est dû avant. À la Cipav, affilié de 2009 à
+      2018, à tout âge : « En 1re année d'activité : une réduction de 100 % vous
+      est attribuée » (guide de 2018, page 38). `sous_le_plafond` : la dispense
+      tombe si le revenu de l'année atteint le plafond de la Sécurité sociale, la
+      Cipav de 2019, qui n'en dispense que les bénéficiaires de l'Acre (guide de
+      2019, page 45). Le micro-entrepreneur, qui cotise au premier euro, n'est
+      jamais dispensé. `null` : aucune dispense.
     defaut: null
 
   exemption_passe_l_age:
@@ -2297,7 +2319,10 @@ champs_periode:
       points : `trimestres`, leur nombre ; `affilies_depuis` et `affilies_avant`,
       les années où l'affiliation de qui en bénéficie prend effet, au trimestre que
       l'installation ouvre ou au suivant ; `avant_l_age`, l'âge qu'il n'a pas
-      encore ce jour-là. La CARPV : « Les vétérinaires qui avaient été dispensés de
+      encore ce jour-là. La Cipav et la CAVEC jusqu'à leurs statuts de 2007 et de
+      2008 : « 4 premiers trimestres d'exercice, avant 30 ans : dispenses — Pas de
+      points » (Conseil d'orientation des retraites, 8 avril 2009, document n° 11,
+      annexe 3). La CARPV : « Les vétérinaires qui avaient été dispensés de
       cotisations pour les quatre premiers trimestres de leur activité libérale
       lors de leur inscription à la caisse entre 1997 et 2005 » (statuts captés en
       2013, titre II, article 8 bis), l'âge étant SUPPOSÉ. L'année où la dispense

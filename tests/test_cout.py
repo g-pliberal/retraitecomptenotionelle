@@ -3774,10 +3774,15 @@ def test_le_taux_moyen_que_le_rapport_implique_est_celui_que_le_cor_publie(cout:
     des fonctionnaires, dont l'employeur verse 74 % du traitement, et des
     non-salariés, qui cotisent moins : le taux moyen qu'elle implique doit
     donc TOMBER AUTOUR de ce chiffre, un peu au-dessus, et jamais loin.
+
+    À partir de 2032 : l'Agirc-Arrco entre au compte en 2030, et la grille, qui
+    avance par cinq générations, étale cette marche de 2028 à 2031
+    (`_rapports_recettes`). Le taux monte de 21,5 à 24,9 % sur ces quatre
+    années, puis se tient entre 26 et 27 %.
     """
     bascule = Parametres().annee_bascule
-    lignes = [l for l in cout.solde.annees if l.annee >= bascule + 5]
-    assert lignes
+    lignes = [l for l in cout.solde.annees if l.annee >= bascule + 6]
+    assert lignes and lignes[0].annee == 2032
     for ligne in lignes:
         taux_implique = 0.18 / ligne.rapports_recettes["notionnel_liberal"]
         assert 0.25 < taux_implique < 0.34, (ligne.annee, taux_implique)

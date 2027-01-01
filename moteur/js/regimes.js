@@ -4196,10 +4196,12 @@ export class ClassesCotisation {
 
   /**
    * Le revenu sur lequel l'exercice range l'assuré, et la classe que le début
-   * d'activité impose. `revenu`, celui de l'année même, est comme celui d'une autre
-   * rapporté à l'année entière, et seule la cotisation suit les mois : la règle que le
-   * code écrit depuis 2012 pour les cotisations provisionnelles des indépendants
-   * (D. 131-2, puis R. 131-3-1). La CARPV d'avant 1997 range par l'âge, sans égard au
+   * d'activité impose. `revenu`, celui de l'année même, est rapporté à l'année entière, et
+   * seule la cotisation suit les mois ; celui d'une année passée est ce qui s'y est gagné,
+   * l'eût-on exercée en partie : les statuts disent « son revenu professionnel de
+   * l'avant-dernière année » (Cipav et CAVEC, article 3.4), et l'année entière n'est écrite
+   * que pour les cotisations provisionnelles du régime de base, depuis 2012 (D. 131-2, puis
+   * R. 131-3-1). La CARPV d'avant 1997 range par l'âge, sans égard au
    * revenu : le plein tarif de `de` à `a` ans compris (rang 0), le tarif réduit avant
    * et après (rang 1).
    * @returns {[number, number|null]}
@@ -4232,7 +4234,7 @@ export class ClassesCotisation {
     let total = 0;
     for (const l of carriere.lignesDe(annee - decalage.decalage)) {
       if (l.affiliation === affiliation && l.cotise) {
-        total += l.revenuAnnualise;
+        total += l.revenu;
       }
     }
     return [total, null];

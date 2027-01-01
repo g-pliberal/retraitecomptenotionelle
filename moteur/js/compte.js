@@ -747,7 +747,8 @@ export class ConstructeurCompte {
         // délimite l'assiette de l'année entière.
         const part = acquisitionCommune && (moisDObligation(periode, annee) !== null
             || periode.premiers_trimestres_dispenses)
-          ? partDeLaLigne : partDeLExercice(periode, carriere, ligne, partDeLaLigne);
+          ? partDeLaLigne
+          : partDeLExercice(periode, carriere, ligne, partDeLaLigne, this, code);
         // LE REVENU APPELÉ L'ANNÉE SUIVANTE : le compte porte la cotisation à
         // l'année du revenu, au plafond, à la classe et au prix du point de
         // l'exercice, et rien de l'année du départ, que la caisse n'appelle
@@ -762,7 +763,7 @@ export class ConstructeurCompte {
         // commun, le régime ne fait que délimiter l'assiette, et reste.
         // Voir `dispenseDeDebut`.
         const dispensee = acquisitionCommune ? null
-          : dispenseDeDebut(this.affiliations, periode, carriere, code, ligne);
+          : dispenseDeDebut(this, periode, carriere, code, ligne);
         // L'EXEMPTION PASSÉ UN ÂGE, de même. Voir `exemptionPasseLAge`.
         if (dispensee === "entiere" || (!acquisitionCommune
             && exemptionPasseLAge(periode, carriere, ligne))) {
