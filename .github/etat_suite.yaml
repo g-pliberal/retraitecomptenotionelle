@@ -1,26 +1,22 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: rouge
-sources: a0eb05a9d338a066aa8705c63ab96dbba7c8097f
-date: 2027-01-01T11:30:44Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53130680326
-echecs:
-  - "FAILED tests/test_somme.py::test_aucun_sum_dans_le_code_qui_fabrique - AssertionError: sum() additionne autrement sous Python 3.12 et après : employer somme_ordonnee() — src/retraite_notionnelle/donnees/taux_verses.py:127"
-presomptions: rouge
-presomptions_echecs:
-  - "FAILED tests/test_somme.py::test_aucun_sum_dans_le_code_qui_fabrique - AssertionError: sum() additionne autrement sous Python 3.12 et après : employer somme_ordonnee() — src/retraite_notionnelle/donnees/taux_verses.py:127"
+etat: vert
+sources: 0ed1567efe0a5deed2a623198e51192981dbd057
+date: 2027-01-01T11:45:41Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53131918697
+presomptions: vert
 durees:
-  fabrique: 824
-  suite: 601
-  tranche_1: 320
-  tranche_2: 259
-  tranche_3: 299
-  tranche_4: 312
-  tranche_5: 314
-  tranche_6: 516
-  tranche_7: 409
-  tranche_8: 601
-  garde: 297
+  fabrique: 852
+  suite: 525
+  tranche_1: 482
+  tranche_2: 427
+  tranche_3: 378
+  tranche_4: 394
+  tranche_5: 525
+  tranche_6: 357
+  tranche_7: 393
+  tranche_8: 292
+  garde: 258
 bouge:
   temoins: 833 sur 1076
   plus_grand_ecart: "statut_collaborateur_agricole_1925, scénario 2 : 1 110 € → 69 € par an (−93,78 %)"
