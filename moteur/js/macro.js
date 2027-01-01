@@ -638,7 +638,7 @@ export class DonneesMacro {
       return parLesPrix;
     }
     const ecart = rejoint.euros / (montant * this.coefficientPrix(depart, rejoint.annee));
-    return parLesPrix * ecart ** ((annee - depart) / (rejoint.annee - depart));
+    return parLesPrix * pow(ecart, (annee - depart) / (rejoint.annee - depart));
   }
 
   /**
