@@ -235,8 +235,8 @@ export const ORGANISMES = [
     explication: "L'Unédic paie les points de retraite complémentaire des "
       + "chômeurs indemnisés, et le compte notionnel du dépôt porte ce qu'elle "
       + "verse : le chômage indemnisé est la seule période non travaillée "
-      + "qu'il crédite, parce que c'est la seule que quelqu'un paie. Cette "
-      + "recette est donc la sienne, dans tous les scénarios.",
+      + "qu'il crédite. Cette recette est donc la sienne, dans tous les "
+      + "scénarios.",
     droitSupprime: false,
   },
   {

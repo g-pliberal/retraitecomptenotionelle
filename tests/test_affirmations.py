@@ -41,6 +41,7 @@ import re
 from dataclasses import fields, replace
 from functools import cached_property
 from pathlib import Path
+from statistics import median
 
 import pytest
 import yaml
@@ -496,11 +497,13 @@ def _(m: Modele):
 @controle("interruption_ne_coute_que_ses_cotisations")
 def _(m: Modele):
     pleine = {c.annee: c for c in m.defaut.notionnel_retroactif.compte.cotisations}
-    hachee = m.simuler_requete(interruptions="2005:2007:education_enfant").notionnel_retroactif
+    hachee = m.simuler_requete(interruptions="2035:2037:education_enfant").notionnel_retroactif
     trouee = {c.annee: c for c in hachee.compte.cotisations}
     assert set(trouee) == set(pleine)
+    # Des années de la carrière : l'exemple du site a commencé en 2021.
+    assert not any(pleine[annee].nulle for annee in (2035, 2036, 2037))
     for annee, cotisation in trouee.items():
-        if 2005 <= annee <= 2007:
+        if 2035 <= annee <= 2037:
             assert cotisation.nulle
         else:
             assert _proche(cotisation.cotisation, pleine[annee].cotisation)
@@ -742,6 +745,37 @@ def _(m: Modele):
         assert _proche(ligne.coefficient(scenario) * ligne.depense(scenario),
                        ligne.ressources_de(scenario))
     assert not _proche(ligne.coefficient("actuel"), 1.0, 1e-3)
+
+
+@controle("generations_anciennes_cotisaient_moins")
+def _(m: Modele):
+    """La note du système 2 : qui perd le plus, et pourquoi.
+
+    Les générations les plus anciennes perdent le plus parce qu'elles ont cotisé
+    moins, pour une pension à peu près aussi élevée au regard du salaire.
+    L'indice du compte n'y est pour rien : il a couru plus vite que les prix.
+    """
+    par_generation: dict[int, list[float]] = {}
+    for comparaison in m.grille_cas_types.resultats.values():
+        par_generation.setdefault(comparaison.carriere.annee_naissance, []).append(
+            comparaison.variation("notionnel_retroactif"))
+    medianes = {annee: median(ecarts) for annee, ecarts in par_generation.items()}
+    assert sorted(medianes, key=medianes.get)[:2] == sorted(medianes)[:2], medianes
+
+    def taux_moyen(comparaison) -> float:
+        lignes = [ligne for ligne in comparaison.notionnel_retroactif.compte.cotisations
+                  if ligne.revenu > 0]
+        return sum(ligne.cotisation / ligne.revenu for ligne in lignes) / len(lignes)
+
+    ancienne, recente = _salarie_moyen(m, 1940, 62), _salarie_moyen(m, 1970, 64)
+    assert taux_moyen(ancienne) < 0.7 * taux_moyen(recente)
+    assert ancienne.taux_remplacement_actuel > 0.95 * recente.taux_remplacement_actuel
+    for arrivee in (1950, 1960, 1980, 2002):
+        indice, prix = (
+            du_portage("indexation.coefficient", 1941, arrivee,
+                       parametres=replace(m.base, mode_indexation=mode))
+            for mode in (ModeIndexation.MASSE_SALARIALE, ModeIndexation.PRIX))
+        assert indice > prix, arrivee
 
 
 @controle("quatre_systemes_meme_carriere")
@@ -2238,6 +2272,44 @@ def _(m: Modele):
         assert normaliser(g.nombre(bilan.ratio_equilibre, 2)) in cout
 
 
+@controle("d_autres_cotisent_pour_qui_ne_travaille_pas")
+def _(m: Modele):
+    """La branche famille et le fonds de solidarité cotisent, chaque année
+    connue, et le compte n'en reçoit rien : les années d'un parent au foyer y
+    sont nulles, quand le système actuel y porte un salaire."""
+    comptes = m.contexte.comptes()
+    for annee in range(2011, comptes.derniere_annee_observee + 1):
+        for poste in ("cnaf_avpf", "fsv_cotisations"):
+            assert comptes.transfert(poste, annee) > 0, (poste, annee)
+    au_foyer = m.simuler_requete(interruptions="2035:2037:education_enfant")
+    absences = {ligne.annee for ligne in au_foyer.carriere.lignes if ligne.revenu_avpf > 0}
+    assert absences == {2035, 2036, 2037}
+    for cle in ("notionnel_retroactif", "notionnel_retroactif_employeur"):
+        assert absences == {ligne.annee for ligne in getattr(au_foyer, cle).compte.cotisations
+                            if ligne.nulle}, cle
+
+
+@controle("systeme_2_ne_porte_que_la_part_salariale")
+def _(m: Modele):
+    """Le système 3 est le système 2 plus la part patronale, et coûte plus : la
+    règle qui revalorise les deux comptes est la même."""
+    une, deux = m.defaut.notionnel_retroactif.compte, m.defaut.notionnel_retroactif_employeur.compte
+    for seule, entiere in zip(une.cotisations, deux.cotisations, strict=True):
+        assert seule.annee == entiere.annee
+        assert _proche(seule.cotisation, entiere.cotisation - entiere.part_employeur)
+    assert m.cout.cumul("notionnel_retroactif") < m.cout.cumul(
+        "notionnel_retroactif_employeur") < m.cout.cumul("actuel")
+
+
+@controle("systemes_theoriques_accumulent_une_reserve")
+def _(m: Modele):
+    cout = TEMOINS_PAR_NOM["cout"]["texte"]
+    for scenario in ("notionnel_retroactif", "notionnel_retroactif_employeur"):
+        stock = m.cout.dette.horizon(scenario)
+        assert stock < 0, (scenario, stock)
+        assert normaliser(g.pourcentage(-stock, decimales=0)) in cout
+
+
 @controle("deficit_se_creuse")
 def _(m: Modele):
     """Le solde du système actuel se creuse, et les pages écrivent ses nombres."""
@@ -3133,14 +3205,40 @@ def _(m: Modele):
 # .. la méthode : l'indexation ..............................................
 
 
-@controle("indexation_domine_l_ecart")
+def _salarie_moyen(m: Modele, naissance: int, depart: int, **reglages):
+    """Un salarié moyen du privé, au travail depuis ses 21 ans."""
+    return m.simuler_requete(
+        unite_revenu="moyen", salaire="1", statut="salarie_prive_non_cadre",
+        naissance=f"{naissance}-01-01", debut=f"{naissance + 21}-01-01",
+        liquidation=f"{naissance + depart}-01-01", **reglages)
+
+
+@controle("ce_qui_entre_au_compte_pese_le_plus")
 def _(m: Modele):
-    cumuls = m.cumuls
-    assert max(cumuls.values()) / min(cumuls.values()) > 10
-    pratiquee = m.simuler_requete(indexation="revalorisation_portee_au_compte")
-    prix = m.simuler_requete(indexation="prix")
-    assert abs(pratiquee.variation("notionnel_retroactif")
-               - prix.variation("notionnel_retroactif")) < 0.10
+    """Une part ou les deux, puis la règle : les trois écarts que la page écrit."""
+    def baisse(scenario, regle="masse_salariale"):
+        return -_salarie_moyen(m, 1975, 64, indexation=regle).variation(scenario)
+
+    une_part = baisse("notionnel_retroactif")
+    les_deux = baisse("notionnel_retroactif_employeur")
+    par_regle = {regle.value: baisse("notionnel_retroactif_employeur", regle.value)
+                 for regle in ModeIndexation}
+    la_plus_severe = max(par_regle.values())
+    assert la_plus_severe == par_regle["triple_lock_inverse"]
+    assert une_part - les_deux > la_plus_severe - les_deux > 0
+    methode = TEMOINS_PAR_NOM["methode"]["texte"]
+    for ecart in (une_part, les_deux, la_plus_severe):
+        assert normaliser(g.pourcentage(ecart, decimales=0)) in methode, ecart
+
+
+@controle("la_masse_salariale_reduit_l_ecart")
+def _(m: Modele):
+    for naissance in range(1930, 2001, 10):
+        for scenario in ("notionnel_retroactif", "notionnel_retroactif_employeur"):
+            retenue, pratiquee = (
+                _salarie_moyen(m, naissance, 64, indexation=regle).variation(scenario)
+                for regle in ("masse_salariale", "revalorisation_portee_au_compte"))
+            assert retenue > pratiquee, (naissance, scenario)
 
 
 @controle("triple_lock_est_un_minimum")

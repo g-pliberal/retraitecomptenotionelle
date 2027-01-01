@@ -263,20 +263,18 @@ certifié de 1950 à 2025 par `scripts/verifier_donnees.py`. Les vingt années
 1930-1949 sont estimées — les comptes nationaux ne remontent pas plus haut, et
 aucune série d'emploi salarié ne couvre la guerre : elles reprennent la
 variation du salaire moyen, c'est-à-dire supposent l'emploi salarié constant.
-Au-delà de 2025, la projection reconduit le salaire moyen nominal, l'emploi
-salarié étant supposé constant : le COR ne publie pas d'hypothèse d'emploi long
-terme dont on puisse se réclamer, et ses hypothèses de population active ont
-changé deux fois en deux ans.
+Au-delà de 2025, la projection compose le salaire moyen nominal et l'emploi du
+scénario de référence du COR de juin 2026 (`emploi_projete.csv`), constant après
+2070, où il s'arrête ; la trajectoire `constant` garde l'emploi d'aujourd'hui.
 
 Sur 1941-2025 la règle vaut ×3 685, onze fois les prix : l'emploi salarié a été
 multiplié par 2,14 depuis 1950, et cette croissance s'ajoute chaque année à
-celle des salaires. C'est de loin la plus généreuse des règles disponibles.
+celle des salaires. C'est, avec le PIB nominal, lissé ou non, l'une des trois
+règles les plus généreuses.
 
-Une incohérence de périmètre, qu'il faut connaître : ce taux est le rendement du
-système **entier**, alors que les scénarios 2 et 3 ne portent au compte que la
-part salariale de la cotisation. Adosser un rendement collectif à une cotisation
-partielle mélange deux périmètres ; les scénarios 4 et 5, qui portent la
-cotisation entière, sont ceux auxquels cette règle se compare sans biais.
+C'est un taux : il vaut pour chaque euro de cotisation, que le compte n'en
+reçoive que la part salariale, aux scénarios 2 et 3, ou les deux parts, aux
+scénarios 4 et 5. Ce qui sépare les deux est la part patronale, pas la règle.
 
 ### L'assiette la plus large : le PIB nominal
 

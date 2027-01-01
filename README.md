@@ -175,12 +175,11 @@ Scénario                                                          Courants   Co
 > reste après cette retenue : son plancher est entier.
 
 > **Le scénario 2 n'est pas une proposition de réforme**, et l'écart qu'il
-> affiche ne mesure pas l'effet des comptes notionnels. Deux raisons, et aucune
-> des deux n'est le passage au notionnel. La première : il ne porte au compte
-> que la part salariale — un système notionnel réel serait alimenté par la
-> cotisation entière, et c'est le scénario 4 qui la porte. La seconde, plus
-> lourde encore : la règle d'indexation retenue, voir
-> [« La règle d'indexation domine tout le reste »](#1-la-règle-dindexation-domine-tout-le-reste)
+> affiche ne mesure pas l'effet des comptes notionnels : il ne porte au compte
+> que la part salariale, quand un système notionnel réel serait alimenté par la
+> cotisation entière. C'est le scénario 4 qui la porte. La règle d'indexation
+> ne creuse pas cet écart, celle du modèle le réduit : voir
+> [« Ce qui entre au compte, puis la règle qui le revalorise »](#1-ce-qui-entre-au-compte-puis-la-règle-qui-le-revalorise)
 > plus bas. Le modèle permet de séparer ces effets ; c'est même son principal
 > résultat.
 
@@ -200,7 +199,7 @@ de référence s'exécutent **dans votre navigateur**. Aucune donnée saisie ne
 quitte votre machine, puisqu'il n'y a pas de serveur de calcul. Lire une page transfère son
 texte et de quoi l'animer : <!--chiffre:poids_comprime(moteur/style.css + moteur/js/routeur.js + moteur/js/adresses.js + moteur/js/cles.js + moteur/js/gabarit.js + moteur/js/format.js + moteur/js/calendrier.js + index.html)-->172<!--/--> Ko compressés
 (<!--chiffre:poids(moteur/style.css + moteur/js/routeur.js + moteur/js/adresses.js + moteur/js/cles.js + moteur/js/gabarit.js + moteur/js/format.js + moteur/js/calendrier.js + index.html)-->560<!--/--> Ko bruts) pour l'accueil. Le premier calcul y ajoute
-le moteur, <!--chiffre:poids_comprime(moteur/js/*.js + moteur/js/droit/*.js - moteur/js/routeur.js - moteur/js/adresses.js - moteur/js/cles.js - moteur/js/gabarit.js - moteur/js/format.js - moteur/js/calendrier.js - moteur/js/lecture-pdf.js - moteur/js/releve-lu.js)-->1377<!--/--> Ko compressés, et le paquet
+le moteur, <!--chiffre:poids_comprime(moteur/js/*.js + moteur/js/droit/*.js - moteur/js/routeur.js - moteur/js/adresses.js - moteur/js/cles.js - moteur/js/gabarit.js - moteur/js/format.js - moteur/js/calendrier.js - moteur/js/lecture-pdf.js - moteur/js/releve-lu.js)-->1378<!--/--> Ko compressés, et le paquet
 de données, <!--chiffre:poids_comprime(moteur/donnees.json)-->886<!--/--> Ko compressés (<!--chiffre:poids(moteur/donnees.json)-->5 797<!--/--> Ko bruts) ; le tout prend quelques dixièmes
 de seconde, et les chargements suivants sont immédiats.
 
@@ -447,7 +446,22 @@ print(simulateur.simuler(carriere).tableau())
 
 ## Six résultats à connaître avant de lire les chiffres
 
-### 1. La règle d'indexation domine tout le reste
+### 1. Ce qui entre au compte, puis la règle qui le revalorise
+
+Deux choses font l'écart entre un compte notionnel et le système actuel, et la
+première pèse le plus. Pour un salarié moyen du privé né en 1975, au travail de
+vingt et un à soixante-quatre ans :
+
+| Ce qui entre au compte | Règle | Écart au système actuel |
+|---|---|---|
+| La part salariale (scénario 2) | masse salariale, le défaut | <!--chiffre:mesure(ecart?scenario=2&generation=1975&debut=21&depart=64)-->-71,8<!--/--> % |
+| Les deux parts (scénario 4) | masse salariale, le défaut | **<!--chiffre:mesure(ecart?scenario=4&generation=1975&debut=21&depart=64)-->-30,2<!--/--> %** |
+| Les deux parts | revalorisation réellement pratiquée | <!--chiffre:mesure(ecart?scenario=4&indexation=revalorisation_portee_au_compte&generation=1975&debut=21&depart=64)-->-44,8<!--/--> % |
+| Les deux parts | triple lock inversé, la plus sévère | <!--chiffre:mesure(ecart?scenario=4&indexation=triple_lock_inverse&generation=1975&debut=21&depart=64)-->-55,3<!--/--> % |
+
+La règle par défaut réduit donc l'écart, elle ne le creuse pas : elle rend plus
+que la revalorisation que les arrêtés ont appliquée aux salaires. Ce qui reste
+est ce que le système actuel sert au-delà des cotisations.
 
 Le modèle revalorise **par défaut les comptes sur la croissance de la masse
 salariale** — le taux d'équilibre de la répartition, celui que la théorie des
@@ -476,19 +490,22 @@ productivité qui l'emporte.
 | PIB nominal lissé sur 5 ans (Italie) | ×4 152,7 | ×322,2 | 1 288,8 % |
 <!-- indexation:fin -->
 
-Un euro cotisé en 1940 ne conserve donc, en 2025, que <!--chiffre:mesure(conserve?regle=triple_lock_inverse)-->1,5<!--/--> % de sa valeur réelle. Dans le
-scénario rétroactif, **l'essentiel de la baisse affichée vient de la règle
-d'indexation, pas du passage aux comptes notionnels**.
+Sous le triple lock inversé, un euro cotisé en 1940 ne conserve donc, en 2025, que <!--chiffre:mesure(conserve?regle=triple_lock_inverse)-->1,5<!--/--> % de sa valeur réelle. Sur une
+pension, l'effet est bien plus petit, parce que les cotisations d'une carrière
+se concentrent sur ses dernières années : à part salariale seule, le salarié
+moyen du premier tableau passe de <!--chiffre:mesure(ecart?scenario=2&indexation=revalorisation_portee_au_compte&generation=1975&debut=21&depart=64)-->-77,7<!--/--> % sous la revalorisation
+réellement pratiquée à <!--chiffre:mesure(ecart?scenario=2&indexation=triple_lock_inverse&generation=1975&debut=21&depart=64)-->-81,9<!--/--> % sous cette règle.
 
-C'est la règle telle qu'énoncée, appliquée sans correctif. Pour séparer les deux
-effets : `indexation=triple_lock_inverse_nominal` (règle homogène, toujours
-austère) ou `indexation=revalorisation_portee_au_compte` (effet propre des
-comptes notionnels). Chaque simulation web affiche cette décomposition d'office.
+C'est la règle telle qu'énoncée, appliquée sans correctif. Pour mesurer ce
+qu'elle ajoute : `indexation=triple_lock_inverse_nominal` (règle homogène,
+toujours austère) ou `indexation=revalorisation_portee_au_compte` (la
+revalorisation du système actuel). Chaque simulation web affiche cette
+décomposition d'office.
 
-La dernière ligne du tableau est la seule qui ne soit pas une hypothèse : c'est
-le coefficient que les arrêtés annuels ont réellement appliqué aux salaires
-portés au compte, celui dont le scénario 1 se sert pour son salaire de
-référence. Il vaut ×<!--chiffre:mesure(cumul_indexation?regle=revalorisation_portee_au_compte&de=1940&a=2025)-->1 538<!--/-->, près de cinq fois les prix, parce que le régime
+La revalorisation réellement pratiquée est la seule ligne du tableau qui ne soit
+pas une hypothèse : c'est le coefficient que les arrêtés annuels ont appliqué
+aux salaires portés au compte, celui dont le scénario 1 se sert pour son salaire
+de référence. Il vaut ×<!--chiffre:mesure(cumul_indexation?regle=revalorisation_portee_au_compte&de=1940&a=2025)-->1 538<!--/-->, près de cinq fois les prix, parce que le régime
 général a revalorisé sur les **salaires** jusqu'en 1986 et sur les prix
 seulement depuis 1987. Ce README, la documentation et le site ont longtemps
 désigné `indexation=prix` comme la règle qui neutralise l'indexation :
@@ -566,14 +583,12 @@ doublé depuis 1950, et cette croissance-là s'ajoute chaque année à celle des
 salaires. Avec le PIB nominal, lissé ou non, c'est l'une des trois règles les
 plus généreuses du tableau — une règle d'équilibre, pas une règle d'austérité.
 
-Deux réserves, à lire avant de s'en servir :
+Deux choses à savoir avant de s'en servir :
 
-- **elle crédite le compte d'un rendement collectif, alors que les scénarios 2
-  et 3 n'y versent qu'une cotisation partielle.** Le taux d'équilibre est celui
-  du système entier ; y adosser la seule part salariale mélange deux périmètres.
-  C'est aux scénarios 4 et 5, qui portent la cotisation entière, qu'elle se
-  compare sans biais — et, pour le salarié du privé du tableau précédent,
-  l'écart au système actuel y passe de <!--chiffre:mesure(ecart?scenario=2&generation=1930)-->-84<!--/--> % à <!--chiffre:mesure(ecart?scenario=4&generation=1930)-->-57<!--/--> % pour la
+- **c'est un taux : il vaut pour chaque euro de cotisation**, que le compte n'en
+  reçoive que la part salariale (scénarios 2 et 3) ou les deux parts (4 et 5).
+  D'un cas à l'autre, seul change ce qui entre au compte : pour le salarié du
+  privé du tableau précédent, l'écart au système actuel passe de <!--chiffre:mesure(ecart?scenario=2&generation=1930)-->-84<!--/--> % à <!--chiffre:mesure(ecart?scenario=4&generation=1930)-->-57<!--/--> % pour la
   génération 1930, de <!--chiffre:mesure(ecart?scenario=2&generation=1945)-->-78<!--/--> % à <!--chiffre:mesure(ecart?scenario=4&generation=1945)-->-43<!--/--> % pour 1945 ;
 - **1930-1949 est estimé**, faute de comptes nationaux : ces vingt années
   supposent l'emploi salarié constant et reprennent la variation du salaire
@@ -618,17 +633,18 @@ lissage, <!--chiffre:mesure(ecart?scenario=2&generation=1930&lissage=3)-->-82,9<
 
 Et un résultat qui recadre tout le reste : même sous la règle par défaut, la masse
 salariale, le scénario rétroactif reste loin sous le système actuel — de <!--chiffre:mesure(ecart?scenario=2&generation=1990)-->-73<!--/--> % (génération 1990) à <!--chiffre:mesure(ecart?scenario=2&generation=1930)-->-84<!--/--> % (1930) au
-scénario 2, de <!--chiffre:mesure(ecart?scenario=4&generation=1990)-->-34<!--/--> % à <!--chiffre:mesure(ecart?scenario=4&generation=1930)-->-57<!--/--> % avec la cotisation entière au scénario 4. L'indexation explique
-donc une part importante de l'écart, mais pas la totalité : le reste tient à ce
-que le système actuel sert plus qu'un compte strictement contributif.
+scénario 2, de <!--chiffre:mesure(ecart?scenario=4&generation=1990)-->-34<!--/--> % à <!--chiffre:mesure(ecart?scenario=4&generation=1930)-->-57<!--/--> % avec la cotisation entière au scénario 4. L'indexation
+n'explique pas cet écart, qu'elle réduit : il tient d'abord à la part patronale
+que le scénario 2 laisse de côté, puis à ce que le système actuel sert au-delà
+des cotisations, même revalorisées comme la masse salariale.
 
 ### 2. La fusion augmente les cotisations des indépendants
 
 Le régime unique applique <!--chiffre:mesure(fusion?champ=taux_cotisation_retraite)-->25,83<!--/--> % sur assiette déplafonnée. Pour les professions
 libérales et les indépendants, qui cotisent aujourd'hui moins et sous plafond,
-c'est une forte hausse de prélèvement — et donc de pension. C'est la seule ligne
-du tableau des cas types qui progresse ; le résultat est correct, mais il traduit
-un effort contributif accru, pas un avantage accordé.
+c'est une forte hausse de prélèvement — et donc de la pension que leur compte
+sert : un effort contributif accru, pas un avantage accordé. Cette pension reste
+sous celle du système actuel à toutes les générations de la grille des cas types.
 
 ### 3. La part patronale pèse plus lourd que la part salariale
 
@@ -804,8 +820,7 @@ bascule était avancée avant la dernière année observée.
 
 L'écart du scénario 2 ne mesure pas, lui non plus, l'effet des comptes
 notionnels : il mesure la part salariale seule — le scénario 4, qui ajoute la
-part patronale, coûte <!--chiffre:mesure(surcout_passe?scenario=4&base=2)-->141<!--/--> % de plus — et la règle d'indexation, dont le résultat
-1 ci-dessus montre qu'elle domine tout. Le scénario 6 est ici le scénario 4,
+part patronale, coûte <!--chiffre:mesure(surcout_passe?scenario=4&base=2)-->141<!--/--> % de plus. Le scénario 6 est ici le scénario 4,
 et sa garantie vieillesse s'y ajoute : aucune pension servie avant 2026 n'a une année
 cotisée à <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %.
 
@@ -1086,7 +1101,8 @@ année de 2013 à 2024, à part constante des ressources avant et sur tout
 l'horizon projeté — <!--chiffre:mesure(recette?quoi=retrait&annee=2025)-->1,05<!--/--> % du PIB en 2025, <!--chiffre:mesure(recette?quoi=retrait&annee=2025&en=milliards)-->31<!--/--> Md€. Ils gardent celle de l'assurance
 chômage : pendant un chômage indemnisé, leur compte porte les cotisations
 complémentaires qu'elle verse — la seule période non travaillée qu'il
-crédite, parce que c'est la seule que quelqu'un paie. Le modèle la leur
+crédite, par choix de calcul : la branche famille et le fonds de solidarité
+cotisent aussi, et leur compte n'en reçoit rien. Le modèle la leur
 retirait aussi jusqu'au 23 septembre 2026, au motif qu'une année de chômage
 ne portait rien au compte, quand elle y portait ces cotisations depuis
 toujours. Les scénarios 3 et 5 ne les perdent qu'à la bascule : avant elle, ils

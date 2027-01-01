@@ -115,6 +115,38 @@ moyenne née en 1975, elle rendait 23,52 au lieu de 25,74. Un test le tient dés
 | Au salaire moyen | 46 → 57 % | 5 → 11 % | 2 177 → 2 170 € | 1 785 → 1 796 € |
 | Cadre, à deux fois ce salaire | 40 → 58 % | 5 → 15 % | 3 491 → 3 476 € | 3 143 → 3 170 € |
 
+## À part aussi, neuf phrases fausses sur le compte
+
+Le calcul corrigé, les phrases qui l'expliquaient restaient fausses, sur le site, au
+README et dans `docs/`. Elles ont été relues une à une ; aucune pension ne bouge.
+
+- « L'essentiel de l'écart vient de la règle d'indexation » (Méthode, Coût, README).
+  Même la règle la plus sévère n'ajoute que trois à quatorze points à l'écart d'une
+  carrière, et la masse salariale le réduit. Salarié moyen né en 1975, les deux parts
+  au compte : −30 % sous la masse salariale, −45 % sous la revalorisation réellement
+  pratiquée, −55 % sous le triple lock inversé ; −72 % à part salariale seule. Le
+  contrôle de cette phrase ne comparait que les règles entre elles.
+- « Une incohérence : un rendement collectif sur une cotisation partielle » (Simuler,
+  Méthode, README). Un rendement est un taux : il vaut pour chaque euro versé.
+- « Des cotisations revalorisées à un taux très inférieur à la hausse des prix »
+  (grille du système 2). De 1941 à 1960, l'indice fait ×45 et les prix ×21,5. Les
+  générations anciennes perdent le plus parce qu'elles ont cotisé à des taux d'un
+  tiers plus bas, pour une pension à peu près aussi élevée au regard du salaire.
+- « La fiche de paie prélève exactement ce que le compte encaisse » (Simuler). Il y
+  manque la contribution d'équilibre, 1 005 € par an au salaire moyen : le choix 2.
+- « Le chômage indemnisé est la seule période que quelqu'un paie » (Coût, README). En
+  2025, la branche famille verse 5,0 Md€ pour les parents au foyer, le fonds de
+  solidarité 15,9 Md€ pour les chômeurs et les malades.
+- « Leur réserve rembourserait la dette plusieurs fois » (Coût) : 535 % du PIB au
+  système 2 en 2070, mais 119 % au système 3.
+- « 25,83 % aux systèmes 2 et 3 » (Méthode) : le système 2 n'en retient que 10,45 %.
+- « Tous les montants du site sont bruts » (pilier capitalisé) : ils sont nets.
+- « La seule ligne des cas types qui progresse » (README, indépendants) : aucune ne
+  dépasse le système actuel.
+
+Un contrôle ne contrôlait plus rien, celui d'« Une carrière hachée n'est plus punie
+deux fois » : il interrompait de 2005 à 2007 une carrière qui commence en 2021.
+
 ## Le contrôle à l'échelle du pays
 
 Un compte notionnel rend ce qu'il encaisse, aux comptes près de ceux qui meurent
@@ -227,6 +259,10 @@ refus se retire du calcul et des textes.
   la pension servie. À son propre taux, le salarié moyen né en 1975 toucherait
   1 699 € nets par mois au scénario 4, et non 1 667, et 1 857 au scénario 6, et
   non 1 823. À soumettre au propriétaire.
+- Les scénarios 2 à 5 ne créditent rien des cotisations que la branche famille et le
+  fonds de solidarité versent pour les parents au foyer, les chômeurs et les malades.
+  C'est la consigne de départ ; la Suède, la Pologne et la Lettonie les créditent. À
+  mesurer, puis à soumettre au propriétaire.
 
 ## Où c'est écrit
 

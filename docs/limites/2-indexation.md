@@ -1,4 +1,4 @@
-# 2. La règle d'indexation domine le scénario rétroactif
+# 2. La règle d'indexation, et ce qu'elle déplace
 
 Le modèle revalorise par défaut sur la croissance de la masse salariale — le
 taux d'équilibre de la répartition. Ce qui suit décrit la règle demandée, le
@@ -15,11 +15,13 @@ Sur 1941-2025, les comptes sont revalorisés ×<!--chiffre:mesure(cumul_indexati
 par <!--chiffre:mesure(cumul_indexation?regle=prix&de=1940&a=2025)-->322,2<!--/--> : **un euro cotisé en 1940 conserve, en 2025, <!--chiffre:mesure(conserve?regle=triple_lock_inverse)-->1,5<!--/--> % de sa valeur
 réelle.**
 
-Conséquence : dans le scénario rétroactif, l'essentiel de la baisse affichée
-vient de la règle d'indexation, pas du passage aux comptes notionnels. Les deux
-effets ne sont pas séparables par lecture directe du tableau.
+Sur une pension, l'effet est bien plus petit, parce que les cotisations d'une
+carrière se concentrent sur ses dernières années. Pour un salarié moyen né en
+1975, au travail de vingt et un à soixante-quatre ans, les deux parts au compte,
+l'écart au système actuel est de <!--chiffre:mesure(ecart?scenario=4&indexation=triple_lock_inverse&generation=1975&debut=21&depart=64)-->-55,3<!--/--> % sous cette règle, de <!--chiffre:mesure(ecart?scenario=4&indexation=revalorisation_portee_au_compte&generation=1975&debut=21&depart=64)-->-44,8<!--/--> % sous la revalorisation réellement
+pratiquée et de <!--chiffre:mesure(ecart?scenario=4&generation=1975&debut=21&depart=64)-->-30,2<!--/--> % sous la masse salariale, le défaut.
 
-Pour les distinguer :
+Pour séparer la règle du reste :
 
 Comparer, sur la même carrière, la règle « triple lock inversé, tout en
 nominal » et la règle « revalorisation portée au compte » — le sélecteur

@@ -3145,11 +3145,10 @@ def _depliant(corps: str, titre: str) -> str:
 
 
 def test_la_methode_dit_ce_que_le_modele_compte(page):
-    """Quatre phrases de Méthode et sources ne disaient plus ce que fait le
-    modèle (action 173, étape 10). La carte de l'indexation prêtait son tableau
-    à « une cotisation de 1950 », quand il cumule les taux d'une somme versée en
-    1940. Le dépliant des sources recensait « trente institutions », et en
-    nommait trente, quand le manifeste en cite 42, que la fiche du haut compte.
+    """Trois phrases de Méthode et sources ne disaient plus ce que fait le
+    modèle (action 173, étape 10). Le dépliant des sources recensait « trente
+    institutions », et en nommait trente, quand le manifeste en cite 42, que la
+    fiche du haut compte.
     Celui du pilier finissait sur une garantie vieillesse qui « ne regarde pas
     cette rente », quand il venait de dire, comme le modèle, qu'elle la reprend
     euro pour euro (`garantie_compte_la_rente_volontaire`). Et la proposition
@@ -3159,9 +3158,6 @@ def test_la_methode_dit_ce_que_le_modele_compte(page):
     from retraite_notionnelle.donnees.chargement import compter_institutions
 
     corps = page("/methode")
-    texte = _prose(corps)
-    assert f"une cotisation de {pages.ANNEE_VERSEMENT_COMPARE} conserve" in texte
-
     sources = _depliant(corps, "D&#x27;où viennent les chiffres, et comment on arbitre")
     assert re.findall(r"(\w+) institutions (?:sont recensées|citées)", sources) == [
         str(compter_institutions(RACINE_DONNEES))]
@@ -3358,17 +3354,20 @@ def test_la_phrase_sur_les_femmes_dit_ce_que_son_tableau_montre():
 def test_la_methode_dit_du_regime_unique_ce_que_le_compte_en_lit(contexte, saisies):
     """« Chaque paramètre est le plus défavorable de l'ensemble », cotisation
     comprise : elle ne l'est pas, c'est celle d'un salarié du privé, régime
-    général et Agirc-Arrco additionnés, et la proposition prend la sienne. Et
-    aucun compte notionnel ne lit les trimestres requis ni l'âge du taux plein
-    que la phrase donnait."""
+    général et Agirc-Arrco additionnés, et la proposition prend la sienne. Le
+    système 2 n'en porte que la part salariale, quand la phrase lui prêtait les
+    deux (action 199). Et aucun compte notionnel ne lit les trimestres requis ni
+    l'âge du taux plein qu'elle donnait."""
     texte = _sans_balises(rendre("/methode", {})[1])
     debut = texte.index("La fusion des régimes")
     fusion = texte[debut:texte.index("Une carrière, plusieurs métiers", debut)]
-    taux = _sans_balises(g.pourcentage(
-        saisies.simulateur().regime_fusionne.taux_cotisation_retraite, False, 2))
+    fusionne = saisies.simulateur().regime_fusionne
+    taux, part_salariale = (_sans_balises(g.pourcentage(valeur, False, 2)) for valeur in (
+        fusionne.taux_cotisation_retraite, fusionne.taux_cotisation_salarie))
     liberal = _sans_balises(g.pourcentage(contexte.base.taux_cotisation_liberal, False, 0))
-    assert taux == "25,83 %" and liberal == "18 %"
-    assert f"{taux} aux systèmes 2 et 3" in fusion and f"{liberal} à la proposition" in fusion
+    assert (taux, part_salariale, liberal) == ("25,83 %", "10,45 %", "18 %")
+    assert f"{taux} au système 3" in fusion and f"{liberal} à la proposition" in fusion
+    assert f"le système 2 ne retient que la part salariale, {part_salariale}" in fusion
     assert "plus défavorable" not in fusion
     assert "ni trimestres requis ni âge du taux plein" in fusion
 

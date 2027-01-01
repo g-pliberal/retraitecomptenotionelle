@@ -1058,6 +1058,20 @@ affirmations:
     etat: verifiee
     controle: note_du_coefficient_suit_son_signe
 
+  # La note de la grille du système 2 imputait ces pertes à une revalorisation
+  # « très inférieure à la hausse des prix » jusqu'au 31 décembre 2026 : c'était
+  # le triple lock inversé, et l'indice du compte dépasse les prix (action 199).
+  - id: cas_types.generations_anciennes_cotisaient_moins
+    page: /cas-types
+    extrait: "elles ont cotisé à des taux plus bas que les suivantes"
+    porte: >-
+      au système 2, les deux générations les plus anciennes de la grille perdent
+      le plus ; le salarié moyen né en 1940 a cotisé à un taux d'un tiers plus bas
+      que celui né en 1970, pour une pension du système actuel à peu près aussi
+      élevée au regard de son salaire, et l'indice du compte a dépassé les prix
+    etat: verifiee
+    controle: generations_anciennes_cotisaient_moins
+
   # Une affirmation sur le MONDE, mise en regard de la grille le 13 octobre
   # 2026 (action 159, étape 8) : la DREES, que cite le jaune « Pensions »
   # annexé au PLF 2027, a refait la pension des fonctionnaires de l'État de la
@@ -1243,6 +1257,35 @@ affirmations:
     porte: le régime unique ne sert ni l'AVPF, ni les majorations, ni ce que le fonds de solidarité finance, et ces recettes sont retirées
     etat: verifiee
     controle: retrait_des_transferts
+
+  # La page disait du chômage indemnisé « c'est la seule [période] que quelqu'un
+  # paie » jusqu'au 31 décembre 2026, à côté du tableau de ce que la branche
+  # famille et le fonds de solidarité versent (action 199).
+  - id: cout.d_autres_cotisent_pour_qui_ne_travaille_pas
+    page: /cout
+    extrait: "la branche famille et le fonds de solidarité cotisent aussi"
+    porte: >-
+      les comptes de la Sécurité sociale portent chaque année des cotisations de
+      la branche famille pour les parents au foyer et du fonds de solidarité pour
+      les chômeurs et les malades, et le compte notionnel n'en crédite aucune
+    etat: verifiee
+    controle: d_autres_cotisent_pour_qui_ne_travaille_pas
+
+  - id: cout.systeme_2_part_salariale_seule
+    page: /cout
+    extrait: "Cet écart ne mesure pas l'effet des comptes notionnels"
+    porte: >-
+      le système 3 ne diffère du système 2 que par la part patronale qu'il ajoute
+      au compte, et le surcoût du passé en vient tout entier
+    etat: verifiee
+    controle: systeme_2_ne_porte_que_la_part_salariale
+
+  - id: cout.reserves_des_systemes_theoriques
+    page: /cout
+    extrait: "viendrait en déduction de cette dette"
+    porte: les stocks des systèmes 2 et 3 sont des réserves à la dernière année projetée, et la page écrit les deux
+    etat: verifiee
+    controle: systemes_theoriques_accumulent_une_reserve
 
   - id: cout.coefficient_retire
     page: /cout
@@ -2040,12 +2083,30 @@ affirmations:
   # Méthode
   # ------------------------------------------------------------------------
 
+  # La page disait « C'est de là que vient l'essentiel de l'écart affiché par
+  # les systèmes notionnels », de la règle d'indexation, jusqu'au 31 décembre
+  # 2026. Même le triple lock inversé n'ajoute que trois à quatorze points à
+  # l'écart d'une carrière ; la masse salariale, la règle du simulateur, le
+  # réduit. Le contrôle ne comparait que des règles entre elles, jamais l'écart
+  # que la phrase expliquait (action 199).
   - id: methode.essentiel_de_l_ecart
     page: /methode
-    extrait: "C'est de là que vient l'essentiel de l'écart affiché par les systèmes notionnels"
-    porte: l'écart entre règles d'indexation dépasse de loin l'effet propre des comptes
+    extrait: "Ce qui entre au compte, puis la règle qui le revalorise."
+    porte: >-
+      pour un salarié moyen né en 1975, l'écart au système actuel se déplace plus
+      en passant de la part salariale aux deux parts qu'en passant de la règle du
+      simulateur à la plus sévère du tableau ; la page écrit les trois écarts
     etat: verifiee
-    controle: indexation_domine_l_ecart
+    controle: ce_qui_entre_au_compte_pese_le_plus
+
+  - id: methode.la_regle_reduit_l_ecart
+    page: /methode
+    extrait: "elle réduit l'écart au système actuel, elle ne le creuse pas"
+    porte: >-
+      la masse salariale laisse un écart plus petit que la revalorisation que
+      les arrêtés ont réellement pratiquée, des générations 1930 à 2000
+    etat: verifiee
+    controle: la_masse_salariale_reduit_l_ecart
 
   - id: methode.premier_euro_sans_plafond
     page: /methode

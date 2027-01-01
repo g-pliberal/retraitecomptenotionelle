@@ -8770,17 +8770,18 @@ pour être juste à la fin. » Trois garde-fous l'accompagnent, convenus le mêm
 
 ### 199. Le compte notionnel vérifié de bout en bout : les règles fausses corrigées, les choix soumis au propriétaire — `en cours`
 
-**Reprise, au 31 décembre 2026.** Le calcul du compte notionnel a été refait dans un
+**Reprise, au 1er janvier 2027.** Le calcul du compte notionnel a été refait dans un
 calcul séparé, puis confronté aux systèmes réels et au Conseil d'orientation des
-retraites. Les opérations sont justes. Onze règles étaient fausses et sont corrigées ;
-la note `199/2026-12-31-le-compte-notionnel-verifie.md` donne l'avant et l'après. Trois
-choix attendent le propriétaire, pour les scénarios théoriques, les numéros 2 à 5 :
-y garder ou non le régime unique après 2026, y compter ou non les contributions
-d'équilibre de l'Agirc-Arrco, y donner ou non le même diviseur à tous. Les trois sont
-prêts sur la branche `attente/scenarios-purs`, textes compris. Commencer par sa réponse :
-garder ce qu'il retient, retirer le reste, et publier. Une question reste à lui poser,
-le taux de CSG des montants nets ; les défauts encore ouverts, que la note énumère,
-viennent ensuite.
+retraites. Les opérations sont justes. Onze règles étaient fausses, avec neuf phrases
+du site et du README ; tout est corrigé, et la note
+`199/2026-12-31-le-compte-notionnel-verifie.md` donne l'avant et l'après. Trois choix
+attendent le propriétaire, pour les scénarios théoriques, les numéros 2 à 5 : y garder
+ou non le régime unique après 2026, y compter ou non les contributions d'équilibre de
+l'Agirc-Arrco, y donner ou non le même diviseur à tous. Les trois sont prêts sur la
+branche `attente/scenarios-purs`, textes compris. Commencer par sa réponse : garder ce
+qu'il retient, retirer le reste, publier. Deux questions restent à lui poser : le taux
+de CSG des montants nets, et les cotisations versées pour les parents au foyer, les
+chômeurs et les malades.
 
 **D'où elle vient.** Le 31 décembre 2026, le propriétaire : « Sur les calculs en
 eux-mêmes, je ne souhaiterais aucune erreur. J'ai aujourd'hui des doutes sur ce que je

@@ -25,7 +25,7 @@ mène à la partie qui porte ce numéro.
 - [Paramètres du scénario 1, et ce qu'ils valent](limites/parametres.md)
 - [Écarts avec le droit positif dans le scénario 1](limites/ecarts-au-droit-positif.md)
 - [1. État de certification des données](limites/1-certification.md)
-- [2. La règle d'indexation domine le scénario rétroactif](limites/2-indexation.md)
+- [2. La règle d'indexation, et ce qu'elle déplace](limites/2-indexation.md)
 - [3. Le scénario « système actuel » est une approximation](limites/3-systeme-actuel.md)
 - [4. Régimes incomplets, et de combien](limites/4-regimes-incomplets.md)
 - [5. Ce que le modèle ne calcule pas, et pourquoi](limites/5-hors-du-modele.md)

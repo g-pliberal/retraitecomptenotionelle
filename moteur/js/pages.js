@@ -9649,8 +9649,7 @@ ${salaireNetPerimetre(remuneration)}
 <p class="discret">Taux hors retraite : millésime ${remuneration.millesimeBareme},
 appliqué tel quel aux années à venir — le modèle ne prévoit pas la prochaine loi
 de financement. Fiabilité : ${g.fiabiliteEnClair(nomFiabilite(remuneration.fiabilite))}. Les taux de
-retraite, eux, sont ceux des fiches de régime : la fiche de paie prélève
-exactement ce que le compte notionnel encaisse.</p>`;
+retraite, eux, sont ceux des fiches de régime.</p>`;
 }
 
 /** Ce que le modèle tient fixe — et, pour le public, pourquoi il le doit. */
@@ -10498,12 +10497,11 @@ cotisations ont été multipliées entre leur versement et la liquidation.${g.bu
     + "la croissance de la masse salariale, c'est-à-dire le rendement qu'un "
     + "système en répartition peut servir sans changer son taux de cotisation. "
     + "C'est la seule règle du tableau qui repose sur un argument théorique et "
-    + "non sur un choix, et la plus généreuse — elle vaut salaire moyen + "
-    + "emploi salarié, et l'emploi salarié a doublé depuis 1950. Son "
-    + "incohérence, à garder en tête : elle crédite le compte du rendement que "
-    + "le système ENTIER dégage, quand le système 2 n'y verse que la "
-    + "part salariale ; c'est au système 3 qu'elle se compare sans "
-    + "biais. La deuxième ligne n'est pas une hypothèse mais un relevé — le "
+    + "non sur un choix, et l'une des plus généreuses — elle vaut salaire moyen "
+    + "+ emploi salarié, et l'emploi salarié a doublé depuis 1950. C'est un "
+    + "taux : il vaut pour chaque euro versé, que le compte n'en reçoive que la "
+    + "part salariale ou les deux. "
+    + "La deuxième ligne n'est pas une hypothèse mais un relevé — le "
     + "coefficient que les arrêtés ont réellement appliqué, celui dont le "
     + "système 1 se sert : l'écart entre elle et le système actuel mesure "
     + "l'effet propre des comptes notionnels, et tout ce qui sépare les autres "
@@ -10975,9 +10973,9 @@ const GRILLES_CAS_TYPES = [
     "2. Part salariale seule",
     "Le compte notionnel sur la seule part salariale",
     "Compte notionnel, part salariale seule, carrière recalculée depuis 1941",
-    "Les générations anciennes sont les plus touchées : leurs cotisations, "
-    + "versées quand l'inflation dépassait la productivité, ont été "
-    + "revalorisées à un taux très inférieur à la hausse des prix.",
+    "Les générations anciennes sont les plus touchées : elles ont cotisé à "
+    + "des taux plus bas que les suivantes, pour une pension à peu près aussi "
+    + "élevée au regard du salaire.",
   ],
   [
     "notionnel_retroactif_employeur",
@@ -13158,8 +13156,10 @@ ${g.pourcentage(partSupprimee, false, 1)} des ressources en tout. L'assurance
 chômage, elle, paie ce que le compte notionnel porte : pendant un chômage
 indemnisé, il crédite les cotisations complémentaires qu'elle verse, les
 ${milliards(comptes.transfertOrganisme("chomage", derniere), 1)} de ${derniere},
-et c'est la seule période non travaillée qu'il crédite, parce que c'est la
-seule que quelqu'un paie. Cette recette-là reste à tous. <strong>Le
+et cette recette-là reste à tous. C'est la seule période non travaillée qu'il
+crédite, et c'est un choix de calcul : la branche famille et le fonds de
+solidarité cotisent aussi, pour les parents au foyer, les chômeurs et les
+malades. <strong>Le
 coefficient d'équilibre retire les deux autres</strong> : année
 par année là où on les connaît, à part constante des ressources avant et
 après, jusqu'à l'horizon du COR. Sans ce retrait, la proposition afficherait
@@ -13647,13 +13647,14 @@ réversion : la proposition garde celles d'un décès d'avant la bascule, les de
 comptes théoriques n'en servent aucune.</p>
 
 <p>Le système 2 aurait coûté ${milliards(c.cumul("notionnel_retroactif"), 0)}
-au lieu de ${milliards(reference, 0)}. Cet écart mesure tout autre chose que l'effet des
-comptes notionnels. Il mesure deux choses qui n'ont rien à voir avec eux : ce
-système ne porte au compte que la <strong>part salariale</strong> de la
-cotisation, là où le système 3 y ajoute la part patronale et coûte
-${milliards(c.cumul("notionnel_retroactif_employeur"), 0)}, et il applique une
-<a href="${g.lien("/methode", "indexation")}">règle d'indexation</a> dont la page
-Méthode montre qu'elle domine tout le reste.</p>
+au lieu de ${milliards(reference, 0)}. Cet écart ne mesure pas l'effet des
+comptes notionnels : ce système ne porte au compte que la
+<strong>part salariale</strong> de la cotisation. Le système 3, qui y ajoute la
+part patronale, aurait coûté
+${milliards(c.cumul("notionnel_retroactif_employeur"), 0)} : ce qui le sépare
+encore du système actuel est ce que celui-ci a servi au-delà des cotisations,
+<a href="${g.lien("/methode", "indexation")}">revalorisées</a> comme la masse
+salariale.</p>
 
 <h3 class="intertitre">Ce qu'ils coûteraient d'ici ${avenir.derniereAnnee}</h3>
 <p>Le système actuel de ce tableau est <strong>celui du Conseil d'orientation
@@ -15641,10 +15642,12 @@ site ne modélise pas. La dette est donc tenue à plat, en part du PIB, à son
 niveau de ${anneeDette}, et seule la retraite la déplace. Une dette qui
 monterait, ou baisserait, pour d'autres raisons décalerait les deux courbes
 d'un même bloc sans changer leur écart. Les systèmes 2 et 3 ne sont pas
-tracés : leur réserve, posée sous cette dette, dessinerait un pays qui l'a
-remboursée plusieurs fois, ce qu'aucun système notionnel ne ferait puisque le
-coefficient d'équilibre rend cette marge aux pensions ; et son échelle
-écraserait l'écart qui compte. Leur stock est dans le tableau.</div>
+tracés : la réserve qu'ils accumuleraient d'ici ${fin},
+${g.pourcentage(-dette.horizon("notionnel_retroactif"), false, 0)} et
+${g.pourcentage(-dette.horizon("notionnel_retroactif_employeur"), false, 0)} du
+PIB, viendrait en déduction de cette dette, ce qu'aucun système notionnel ne
+ferait puisque le coefficient d'équilibre rend cette marge aux pensions. Leur
+stock est dans le tableau.</div>
 `;
 }
 
@@ -17592,6 +17595,12 @@ principales :</p>
   );
 }
 
+/** La carrière où la page Méthode mesure ce qui décide du résultat. */
+const CARRIERE_DE_LA_METHODE = {
+  unite_revenu: "moyen", salaire: "1", naissance: "1975-01-01", debut: "1996-01-01",
+  liquidation: "2039-01-01", statut: "salarie_prive_non_cadre",
+};
+
 /**
  * Comment une pension est calculée, et ce qui décide du résultat.
  *
@@ -17599,10 +17608,11 @@ principales :</p>
  * besoin d'un ordre de lecture. Elle alignait huit sections de même poids, et
  * rien n'y disait laquelle compte.
  *
- * Une seule compte, et la page le dit maintenant en tête : LA RÈGLE
- * D'INDEXATION DOMINE TOUT LE RESTE. C'est elle qui explique l'essentiel de
- * l'écart affiché par les scénarios rétroactifs, et non le passage aux comptes
- * notionnels. Elle est donc seule visible ; le reste est replié.
+ * Une seule est visible, ce qui décide du résultat ; le reste est replié. La
+ * page disait jusqu'au 31 décembre 2026 que la règle d'indexation dominait tout
+ * et faisait l'essentiel de l'écart au système actuel. Même la plus sévère n'y
+ * ajoute que trois à quatorze points, et la masse salariale le réduit : la page
+ * mesure désormais sur une carrière ce qu'elle dit.
  */
 function methode(contexte) {
   const cumuls = cumulsIndexation(contexte);
@@ -17619,8 +17629,10 @@ function methode(contexte) {
     // lignes, et la ligne « Indexation sur les prix » le donne, à 100 %.
     return [libelle, `×${g.nombre(valeur, 1)}`, conserve];
   });
-  const conserveLitteral = g.pourcentage(
-    cumuls.get(REGLES_COMPAREES[0][0]) / prix, false, 1);
+  // De combien le compte verse moins que le système actuel, sous une règle.
+  const moins = (scenario, indexation = DEFAUTS.indexation) => g.pourcentage(
+    -contexte.simuler(Saisie.depuisRequete({ ...CARRIERE_DE_LA_METHODE, indexation }))
+      .variation(scenario), false, 0);
   const revalPratiquee = cumuls.get("Revalorisation réellement pratiquée");
   const masseSalariale = cumuls.get("Masse salariale (règle d'équilibre)");
   const loterie = loterieDeCohorte(contexte);
@@ -17645,17 +17657,16 @@ function methode(contexte) {
     true,
   );
 
-  // L'année de la cotisation est celle du cumul du tableau : une somme versée
-  // en 1940, revalorisée de 1941 à 2025. La phrase disait « 1950 ».
   const carte = g.cle(
     "Qu'est-ce qui décide du résultat ?",
-    `La règle de revalorisation, et de très loin. Selon celle qu'on
-retient, une cotisation de ${ANNEE_VERSEMENT_COMPARE} conserve ${conserveLitteral} de sa valeur, ou
-onze fois plus. <strong>C'est de là que vient l'essentiel de l'écart affiché par
-les systèmes notionnels</strong>, bien plus que du passage aux comptes notionnels.`,
+    `Ce qui entre au compte, puis la règle qui le revalorise. Face au système
+actuel, un salarié moyen né en 1975 perd ${moins("notionnel_retroactif")} avec la part
+salariale seule, ${moins("notionnel_retroactif_employeur")} avec les deux parts,
+${moins("notionnel_retroactif_employeur", ModeIndexation.TRIPLE_LOCK_INVERSE)} sous la
+règle la plus sévère.`,
     tableauIndexation,
-    `Le simulateur applique par défaut la masse salariale, et les huit autres à
-un clic, dans ses options.`,
+    `Le simulateur applique la masse salariale : elle réduit l'écart au système
+actuel, elle ne le creuse pas. Les huit autres sont dans ses options.`,
   );
 
   const tete = g.affiche(
@@ -17913,8 +17924,8 @@ forwards d'aujourd'hui, n'est pas chiffré. L'adossement le réduit sans le
 supprimer : il ne porte plus que sur les versements à venir et, au-delà de
 trente ans d'horizon, sur le replacement du bout de courbe. Les versements
 déjà faits, eux, sont bloqués jusqu'au départ. Il ne calcule aucune fiscalité :
-tous les montants du site sont bruts, ici comme ailleurs, alors que les
-versements au plan sont déductibles et la rente imposable.</p>`,
+les versements au plan sont déductibles et la rente imposable, et le pilier est
+compté brut.</p>`,
     "capitalisation",
   );
 }
@@ -17955,9 +17966,8 @@ polonais et lettons ; la Suède et l'Italie s'en approchent, par le revenu moyen
 et par le PIB nominal lissé sur cinq ans. Sur 1941-2025 il
 vaut ×${g.nombre(masseSalariale, 0)}, onze fois les prix : l'emploi salarié a
 doublé depuis 1950, et cette croissance-là s'ajoute chaque année à celle des
-salaires. Une réserve : ce rendement est celui du système ENTIER, alors que
-le système 2 ne porte au compte que la part salariale de la cotisation.
-C'est au système 3 qu'il faut le comparer.</p>
+salaires. C'est un taux : il vaut pour chaque euro cotisé, aux systèmes 2
+et 3.</p>
 
 <p><strong>Le PIB nominal</strong> pousse la même idée à l'assiette la plus
 large : il gagne ce que la masse salariale perd quand la valeur ajoutée se
@@ -18097,9 +18107,11 @@ function methodeCarriere(contexte) {
 <p>À compter de ${base.annee_bascule}, un régime unique remplace les régimes par
 répartition en vigueur. Le compte n'en lit que la cotisation, prise sur le
 salaire entier, sans plafond :
-${g.pourcentage(fusionne.taux_cotisation_retraite, false, 2)} aux systèmes 2 et 3,
-ce que le régime général et l'Agirc-Arrco réunis prélèvent sur un salarié du
-privé, et ${g.pourcentage(base.taux_cotisation_liberal, false, 0)} à la
+${g.pourcentage(fusionne.taux_cotisation_retraite, false, 2)} au système 3, ce que le
+régime général et l'Agirc-Arrco réunis prélèvent sur un salarié du privé, dont
+le système 2 ne retient que la part salariale,
+${g.pourcentage(fusionne.taux_cotisation_salarie, false, 2)}, et
+${g.pourcentage(base.taux_cotisation_liberal, false, 0)} à la
 proposition${ouverture}. Il n'a ni trimestres requis ni âge du taux plein :
 l'espérance de vie au départ fait seule la pension.</p>
 
