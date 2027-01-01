@@ -2523,8 +2523,10 @@ const MARGE_BAS_SANKEY = 6;
 // comparés. Les autres prennent la leur à la même échelle. 240 jusqu'au
 // 9 novembre 2026 : la proposition a gagné un nœud, « Terrain et TVA », et
 // ses deux schémas ne tenaient plus ensemble dans un écran de bureau
-// (`test_les_schemas_qu_une_carte_compare_se_voient_ensemble`).
-export const HAUTEUR_SANKEY = 180;
+// (`test_les_schemas_qu_une_carte_compare_se_voient_ensemble`). 180 jusqu'au
+// 1er janvier 2027 : son pilier capitalisé, 8 Md€ en 2026 au lieu de 64, est
+// devenu plus mince que son étiquette, et prend plus de place que son épaisseur.
+export const HAUTEUR_SANKEY = 160;
 // Ce qui sépare une étiquette de son nœud.
 const RETRAIT_SANKEY = 8;
 

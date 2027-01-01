@@ -21,7 +21,7 @@ ecrit:
 - la cotisation de chaque année, et ce que le compte en porte
 - la pension servie chaque année à compter de la bascule
 - la première année du pilier capitalisé
-dates_qui_decident: [periode.annee, liquidation.date_effet, pension.echeance]
+dates_qui_decident: [revenu.annee, liquidation.date_effet, pension.echeance]
 versions:
 - id: transition_des_pensions_en_cours_proposition
   textes:

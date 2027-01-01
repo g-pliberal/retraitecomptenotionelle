@@ -25,6 +25,6 @@ tests/test_referents.py::test_nos_retraites_ouvre_decote_et_surcote_comme_le_dep
 tests/test_donnees.py tests/test_registres_ranges.py
 # Ce que la suite rapide était seule à garder avant l'envoi d'un calcul, et que
 # les tests courts, qui la remplacent, n'ont pas, passant la seconde (29 décembre
-# 2026, action 135) : le rangement des tests, et le code que chaque fiche nomme,
-# tombé deux fois le 4 décembre.
-tests/test_niveaux.py tests/test_carte.py::test_le_code_de_chaque_fiche_tient
+# 2026, action 135) : le rangement des tests, le code que chaque fiche nomme,
+# tombé deux fois le 4 décembre, et son contrat, tombé le 1er janvier 2027.
+tests/test_niveaux.py tests/test_carte.py::test_le_code_de_chaque_fiche_tient tests/test_carte.py::test_la_carte_tient
