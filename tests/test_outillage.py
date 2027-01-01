@@ -1671,15 +1671,18 @@ def test_chaque_etape_a_son_script_et_sait_verifier():
 
 
 def test_l_ordre_suit_ce_que_chaque_etape_lit():
-    """L'inventaire avant tout ; les témoins après le paquet, dont ils rendent
-    les pages, et après les mesures de l'accueil, qu'ils rendent aussi
+    """L'inventaire avant tout ; les tableaux du README après le paquet, sur
+    lequel le pont les calcule (action 194 : lancés de front, ils gardaient les
+    chiffres du paquet d'avant) ; les témoins après le paquet aussi, dont ils
+    rendent les pages, et après les mesures de l'accueil, qu'ils rendent aussi
     (action 163) ; les pages toutes faites, qui rendent le site avec le même
     paquet et les mêmes mesures (action 174) ; le tableau de bord, qui compte
     les témoins, puis les chiffres ancrés, qui sondent tout, à la fin, et le
     contrôle de conservation en dernier."""
     premier, milieu, dernier = regenerer.TEMPS
     assert regenerer.INVENTAIRE in premier[0]
-    assert (regenerer.PAQUET, regenerer.ACCUEIL, regenerer.TEMOINS) in milieu
+    assert (regenerer.PAQUET, regenerer.TABLEAUX, regenerer.ACCUEIL,
+            regenerer.TEMOINS) in milieu
     # Les cliquets s'abaissent après l'inventaire et avant les chiffres ancrés,
     # qui peuvent les citer (geste 7 du diagnostic du 2 décembre 2026).
     assert (regenerer.CLIQUETS,) in milieu
@@ -1722,13 +1725,13 @@ def _simuler(monkeypatch, echecs: set[str]) -> list[tuple[str, bool]]:
 
 
 def test_une_ecriture_qui_echoue_arrete_ce_qui_la_lit(monkeypatch, capsys):
-    """Le paquet échoue : les témoins, qui le lisent, ne se lancent pas, ni le
-    dernier temps ; le chiffrage et les tableaux, qui ne le lisent pas, oui."""
+    """Le paquet échoue : les tableaux et les témoins, qui le lisent, ne se
+    lancent pas, ni le dernier temps ; le chiffrage, qui ne le lit pas, oui."""
     lancees = _simuler(monkeypatch, {"paquet"})
     assert regenerer.regenerer(sequentiel=True) == 1
     noms = [nom for nom, _ in lancees]
-    assert "paquet" in noms and "chiffrage" in noms and "tableaux" in noms
-    assert "témoins" not in noms and "prose" not in noms
+    assert "paquet" in noms and "chiffrage" in noms
+    assert "tableaux" not in noms and "témoins" not in noms and "prose" not in noms
     assert "paquet : en échec" in capsys.readouterr().err
 
 
