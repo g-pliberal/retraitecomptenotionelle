@@ -32,22 +32,16 @@ import { faireVivre, menerAuMois } from "../../moteur/js/revalorisation.js";
 import { Simulateur } from "../../moteur/js/simulateur.js";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const FICHE = "clr_nouvelle_caledonie_revalorisation_des_pensions";
+const STATUT = "fonctionnaire_pacifique";
 const REGIME = "fonctionnaires_pacifique";
-const paquet = JSON.parse(readFileSync(join(RACINE, "moteur", "donnees.json"), "utf8"));
-// Le minimum de la caisse se compte au point de cette fiche : il part avec elle.
-const { [FICHE]: _, clr_nouvelle_caledonie_minimum_de_pension: __, ...autresFiches
-} = paquet.fiches_datees;
-
-/** Le moteur, puis le même sans la fiche : le point de l'État, puis le régime général. */
-const [simulateur, sansLaFiche] = [paquet, { ...paquet, fiches_datees: autresFiches }]
-  .map((donnees) => new Simulateur(donnees, { ...PARAMETRES_DEFAUT }));
+const simulateur = new Simulateur(
+  JSON.parse(readFileSync(join(RACINE, "moteur", "donnees.json"), "utf8")), { ...PARAMETRES_DEFAUT });
 
 /** Un fonctionnaire calédonien, né le 1er d'un mois, qui peut quitter le service avant l'âge. */
 function fonctionnaire({ ne, mois = 1, depart, quitte = null, niveau = 1.0 }) {
   return Carriere.depuisParcours({
     annee_naissance: ne, mois_naissance: mois, jour_naissance: 1, sexe: "H",
-    metiers: [{ affiliation: "fonctionnaire_pacifique", age_debut: 22, niveau_salaire: niveau },
+    metiers: [{ affiliation: STATUT, age_debut: 22, niveau_salaire: niveau },
       ...(quitte === null ? []
         : [{ affiliation: "sans_activite", age_debut: quitte, niveau_salaire: 0.0 }])],
     age_liquidation: depart, macro: simulateur.macro,
@@ -58,7 +52,18 @@ const proche = (valeur, attendu, message, rel = 1e-12) => assert.ok(
   Math.abs(valeur - attendu) <= rel * Math.abs(attendu),
   `${message} : ${valeur} au lieu de ${attendu}`);
 
-const pensionDe = (resultat) => resultat.pensions_par_regime.find((p) => p.regime === REGIME);
+/**
+ * Le traitement que la caisse liquide, au centime où le détail de la pension l'écrit, est celui que
+ * l'emploi paie dans sa dernière année, mené du point moyen de cette année-là à un autre.
+ */
+function liquideAuPoint(carriere, point, moyen, message) {
+  const { detail } = simulateur.scenarioActuel.calculer(carriere).pensions_par_regime
+    .find((p) => p.regime === REGIME);
+  const { revenu, fraction_annee: part } = carriere.lignes
+    .findLast(({ affiliation }) => affiliation === STATUT);
+  proche(Number(/^SR ([\d,.]+) €/.exec(detail)[1].replaceAll(",", "")),
+    revenu / part * point / moyen, message, 1e-6);
+}
 
 /** La pension servie à la fin de l'année. */
 function servie(carriere, annee) {
@@ -116,26 +121,20 @@ test("après la dernière valeur lue, elle suit les prix, comme les autres pensi
 
 test("le traitement d'un départ de janvier 2023 n'a pas les 3,5 % de l'État", () => {
   // La dernière année entière est 2022, que la caisse liquide au point du départ : 56,2323
-  // en Nouvelle-Calédonie en 2022 comme en janvier 2023, 58,2004 pour l'État.
-  const carriere = fonctionnaire({ ne: 1963, depart: 60 });
-  const [avec, sans] = [simulateur, sansLaFiche]
-    .map((s) => pensionDe(s.scenarioActuel.calculer(carriere)).montant);
-  proche(avec, sans * 56.2323 / 58.2004, "parti le 1er janvier 2023");
+  // en Nouvelle-Calédonie en 2022 comme en janvier 2023.
+  liquideAuPoint(fonctionnaire({ ne: 1963, depart: 60 }), 56.2323, 56.2323,
+    "parti le 1er janvier 2023");
 });
 
 test("le traitement de l'année porte déjà ses hausses, au prorata de leurs mois", () => {
   // Parti en janvier, il liquide son dernier traitement au point du départ ; ce qu'il a touché
   // l'année d'avant l'a été au point moyen de cette année-là, six mois à 56,2323 puis six à
-  // 56,7946 en 2023, un mois à 55,8969 puis onze à 56,2323 en 2017. L'État compte la hausse
-  // entière, du 1er janvier au 1er janvier.
-  for (const [ne, point, moyen, deLEtat] of [
-    [1964, 56.7946, (6 * 56.2323 + 6 * 56.7946) / 12, 59.0734 / 58.2004],
-    [1958, 56.2323, (55.8969 + 11 * 56.2323) / 12, 56.2323 / 55.8969],
+  // 56,7946 en 2023, un mois à 55,8969 puis onze à 56,2323 en 2017.
+  for (const [ne, point, moyen] of [
+    [1964, 56.7946, (6 * 56.2323 + 6 * 56.7946) / 12],
+    [1958, 56.2323, (55.8969 + 11 * 56.2323) / 12],
   ]) {
-    const carriere = fonctionnaire({ ne, depart: 60 });
-    const [avec, sans] = [simulateur, sansLaFiche]
-      .map((s) => pensionDe(s.scenarioActuel.calculer(carriere)).montant);
-    proche(avec, sans / deLEtat * point / moyen, `parti en janvier ${ne + 60}`);
+    liquideAuPoint(fonctionnaire({ ne, depart: 60 }), point, moyen, `parti en janvier ${ne + 60}`);
   }
 });
 
@@ -148,23 +147,19 @@ test("parti en cours d'année, il liquide au point du jour, non au point moyen d
   for (const [ne, mois, point, moyen] of [
     [1963, 6, 56.2323, en2023], [1963, 7, 56.7946, en2023], [1945, 12, 53.7110, en2005],
   ]) {
-    const carriere = fonctionnaire({ ne, mois, depart: 60 });
-    const [avec, sans] = [simulateur, sansLaFiche]
-      .map((s) => pensionDe(s.scenarioActuel.calculer(carriere)).montant);
-    proche(avec, sans * point / moyen, `parti en ${mois}/${ne + 60}`);
+    liquideAuPoint(fonctionnaire({ ne, mois, depart: 60 }), point, moyen,
+      `parti en ${mois}/${ne + 60}`);
   }
 });
 
 test("la pension différée se liquide au point calédonien du départ", () => {
   // Il quitte le service à 48 ans et ne prend sa pension qu'à 59 : son traitement de la
   // dernière année, au point de 55,5635, se liquide au point du jour où elle commence, hausse
-  // de juillet 2023 comprise dès ce mois ; celui de l'État, au 1er janvier. Au double du
-  // salaire moyen, sa pension reste au-dessus du minimum de la caisse.
-  for (const [ne, mois, point, deLEtat] of [[1967, 1, 56.7946, 59.0734],
-    [1964, 6, 56.2323, 58.2004], [1964, 7, 56.7946, 58.2004], [1964, 12, 56.7946, 58.2004]]) {
-    const carriere = fonctionnaire({ ne, mois, quitte: 48, depart: 59, niveau: 2.0 });
-    const [avec, sans] = [simulateur, sansLaFiche]
-      .map((s) => pensionDe(s.scenarioActuel.calculer(carriere)).montant);
-    proche(avec, sans * point / deLEtat, `parti en ${mois}/${ne + 59}`);
+  // de juillet 2023 comprise dès ce mois. Au double du salaire moyen, sa pension reste au-dessus
+  // du minimum de la caisse.
+  for (const [ne, mois, point] of [
+    [1967, 1, 56.7946], [1964, 6, 56.2323], [1964, 7, 56.7946], [1964, 12, 56.7946]]) {
+    liquideAuPoint(fonctionnaire({ ne, mois, quitte: 48, depart: 59, niveau: 2.0 }), point, 55.5635,
+      `parti en ${mois}/${ne + 59}`);
   }
 });

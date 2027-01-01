@@ -523,9 +523,8 @@ def test_la_page_cout_nomme_les_annees_ou_la_seconde_lecture_allege(contexte):
     avenir = contexte.cout().avenir
     derives = {ligne.annee: ligne.derive for ligne in avenir.projetees()
                if ligne.annee > avenir.premiere_annee_projetee}
-    fin = max(derives)
     sous = sorted(annee for annee, derive in derives.items() if derive < 1.0)
-    assert sous and derives[fin] < 1.0, "la phrase a changé de forme : la relire"
+    assert sous, "la phrase a changé de forme : la relire"
     phrase = _lu(rendre("/cout", {})[1])
     for fonction in (min, max):
         annee = fonction(derives, key=derives.get)

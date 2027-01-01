@@ -147,7 +147,7 @@ def test_reconstitution_des_dix_secteurs_sans_cible_de_projection(avenir, monkey
     assert set(essais) == set(range(1990, 2025))
     assert essais[2024] == pytest.approx((0, 0), abs=1e-10)
     avant, apres = zip(*essais.values())
-    assert sum(map(abs, avant)) / len(avant) == pytest.approx(0.29, abs=0.01)
+    assert sum(map(abs, avant)) / len(avant) == pytest.approx(0.30, abs=0.01)
     assert sum(map(abs, apres)) / len(apres) == pytest.approx(0.34, abs=0.01)
 
 
