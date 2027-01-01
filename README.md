@@ -199,8 +199,8 @@ de référence s'exécutent **dans votre navigateur**. Aucune donnée saisie ne
 quitte votre machine, puisqu'il n'y a pas de serveur de calcul. Lire une page transfère son
 texte et de quoi l'animer : <!--chiffre:poids_comprime(moteur/style.css + moteur/js/routeur.js + moteur/js/adresses.js + moteur/js/cles.js + moteur/js/gabarit.js + moteur/js/format.js + moteur/js/calendrier.js + index.html)-->172<!--/--> Ko compressés
 (<!--chiffre:poids(moteur/style.css + moteur/js/routeur.js + moteur/js/adresses.js + moteur/js/cles.js + moteur/js/gabarit.js + moteur/js/format.js + moteur/js/calendrier.js + index.html)-->560<!--/--> Ko bruts) pour l'accueil. Le premier calcul y ajoute
-le moteur, <!--chiffre:poids_comprime(moteur/js/*.js + moteur/js/droit/*.js - moteur/js/routeur.js - moteur/js/adresses.js - moteur/js/cles.js - moteur/js/gabarit.js - moteur/js/format.js - moteur/js/calendrier.js - moteur/js/lecture-pdf.js - moteur/js/releve-lu.js)-->1377<!--/--> Ko compressés, et le paquet
-de données, <!--chiffre:poids_comprime(moteur/donnees.json)-->888<!--/--> Ko compressés (<!--chiffre:poids(moteur/donnees.json)-->5 802<!--/--> Ko bruts) ; le tout prend quelques dixièmes
+le moteur, <!--chiffre:poids_comprime(moteur/js/*.js + moteur/js/droit/*.js - moteur/js/routeur.js - moteur/js/adresses.js - moteur/js/cles.js - moteur/js/gabarit.js - moteur/js/format.js - moteur/js/calendrier.js - moteur/js/lecture-pdf.js - moteur/js/releve-lu.js)-->1381<!--/--> Ko compressés, et le paquet
+de données, <!--chiffre:poids_comprime(moteur/donnees.json)-->890<!--/--> Ko compressés (<!--chiffre:poids(moteur/donnees.json)-->5 808<!--/--> Ko bruts) ; le tout prend quelques dixièmes
 de seconde, et les chargements suivants sont immédiats.
 
 Neuf pages, en deux voix. Celles de l'électeur d'abord : **Programme**,
@@ -245,7 +245,7 @@ Chaque page est écrite toute faite, et ne charge qu'au premier calcul
 `moteur/js/`, le moteur qui calcule, en JavaScript et sans aucune bibliothèque,
 ce qui dépend de ce que le lecteur saisit — sa carrière, ses droits et sa
 pension —, et `moteur/donnees.json`
-(<!--chiffre:poids(moteur/donnees.json)-->5 802<!--/--> Ko — les séries, les
+(<!--chiffre:poids(moteur/donnees.json)-->5 808<!--/--> Ko — les séries, les
 tables de mortalité observées de 1899 à 2024, la pyramide des âges de 1962 à
 2070, les <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=modelise|partiel)-->90<!--/--> fiches de régime, et ce que le Python a calculé une fois pour toutes
 sous les réglages de référence : le coût et les carrières types, que les pages
@@ -265,12 +265,12 @@ poids de ce qu'on voulait exécuter.
 Le risque d'un portage, c'est qu'il déplace un chiffre sans que rien n'échoue.
 Il est traité de front : **le JavaScript de `moteur/js/` fait foi**, et
 `scripts/construire_temoins.py` fige depuis lui
-<!--chiffre:entrees(tests/temoins/simulations.json:)-->1072<!--/--> simulations complètes, et depuis le site
+<!--chiffre:entrees(tests/temoins/simulations.json:)-->1075<!--/--> simulations complètes, et depuis le site
 <!--chiffre:entrees(tests/temoins/pages.json:)-->87<!--/--> rendus de page, dans `tests/temoins/`.
 Le moteur Python, qui garde ses jumeaux jusqu'à leur retrait, refait chaque
 simulation et doit la retrouver au bit près (`tests/test_pont.py`) ;
 `node --test` rejoue les simulations côté JavaScript et les compare valeur par valeur —
-<!--chiffre:portage(valeurs)-->203 171<!--/--> nombres,
+<!--chiffre:portage(valeurs)-->203 959<!--/--> nombres,
 dont <!--chiffre:portage(identiques)-->100,0<!--/--> % identiques
 au bit près, l'écart relatif maximal étant de <!--chiffre:portage(pire)-->0,0<!--/--> · 10⁻¹⁵ (un *ulp*, la précision d'un flottant, vaut 2 · 10⁻¹⁶). Les
 deux moteurs ne diffèrent plus d'un *ulp* : le JavaScript calcule
@@ -402,7 +402,7 @@ print(simulateur.simuler(carriere).tableau())
 | Exigence | Réalisation |
 |---|---|
 | Comptes notionnels rétroactifs depuis l'origine de la répartition | Origine 1941 (AVTS), paramétrable à 1945 |
-| Chaque réforme laisse une trace dans chaque fiche | Un calendrier central des réformes (`data/reference/legislation/reformes.yaml`, <!--chiffre:entrees(data/reference/legislation/reformes.yaml:reformes)-->140<!--/--> entrées de 1945 à 2026) et, par régime, les articles de code ou de décret qui portent ses paramètres (`regimes/pivots.yaml`) ; `scripts/calendrier_regimes.py` lit leurs versions dans l'index LEGI et les confronte aux périodes des fiches, et un test impose que toute réforme touchant un régime soit coupée, absorbée par un drapeau par génération, ou déclarée non appliquée avec sa raison |
+| Chaque réforme laisse une trace dans chaque fiche | Un calendrier central des réformes (`data/reference/legislation/reformes.yaml`, <!--chiffre:entrees(data/reference/legislation/reformes.yaml:reformes)-->141<!--/--> entrées de 1945 à 2026) et, par régime, les articles de code ou de décret qui portent ses paramètres (`regimes/pivots.yaml`) ; `scripts/calendrier_regimes.py` lit leurs versions dans l'index LEGI et les confronte aux périodes des fiches, et un test impose que toute réforme touchant un régime soit coupée, absorbée par un drapeau par génération, ou déclarée non appliquée avec sa raison |
 | Tous les régimes, actuels **et** disparus | <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=modelise|partiel)-->90<!--/--> régimes calculés : AGIRC, ARRCO, CANCAVA, ORGANIC, RSI, mines, SEITA, chemins de fer secondaires… — et un [inventaire](docs/regimes.md) de **<!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->140<!--/--> lignes** — tous les régimes obligatoires ayant existé depuis 1930, calculés ou non —, ancré sur `R. 711-1`, qui dit ce qui manque à chacun et pourquoi ; un test le tient aligné sur le catalogue, et ses tableaux sont produits par script |
 | Départ trop tôt = pension réduite | Âge de référence à **<!--chiffre:mesure(parametre?nom=age_reference_fixe)-->64<!--/--> ans** — l'âge légal du droit en vigueur — à partir de la bascule ; avant elle, un **cliquet** que l'abaissement de 1982 ne fait pas redescendre |
 | Régimes à départ précoce traités au même étalon | L'agent de conduite de l'exemple, parti à <!--chiffre:mesure(constante?de=mesures_prose&nom=EXEMPLES.sncf.depart)-->50<!--/--> ans en 2005, compte <!--chiffre:mesure(avance?exemple=sncf)-->15<!--/--> ans d'anticipation ; après la bascule, un départ de l'Opéra à <!--chiffre:illustration()-->40<!--/--> ans se mesure à un âge de référence de <!--chiffre:mesure(parametre?nom=age_reference_fixe)-->64<!--/--> ans |
@@ -440,7 +440,7 @@ print(simulateur.simuler(carriere).tableau())
 | Salaires revalorisés par la circulaire, pas par une règle | Les coefficients qui revalorisent les salaires portés au compte sont LUS dans les circulaires de la Cnav — dix colonnes publiées, perceptions depuis 1930 : la règle « les salaires jusqu'en 1986, les prix depuis » les sur-revaluait, et le salaire de référence retient les N *meilleures* années — changer les coefficients change lesquelles |
 | Deux durées là où le droit en a deux | La durée requise pour le taux plein (L. 161-17-3) et la durée maximale prise en compte par la proratisation (R. 351-6), que le modèle confondait |
 | Points convertis à leur vraie unité | Les coefficients des fusions sont LUS dans les accords — un point Arrco vaut un point Agirc-Arrco, un point Agirc en vaut <!--chiffre:cellule(data/reference/regimes/conversions_points.csv:coefficient?regime=agirc)-->0,347791548<!--/-->, le rapport de leurs valeurs de service au 31 décembre 2018 —, et l'unification Arrco de 1999 est traitée comme le changement d'unité qu'elle est |
-| Portage vérifié, pas cru sur parole | Le site rejoue <!--chiffre:entrees(tests/temoins/simulations.json:)-->1072<!--/--> simulations témoins figées depuis son moteur, que le modèle Python refait au bit près — chaque statut d’affiliation à six générations, née en 1925, 1935, 1945, 1955, 1965 et 1975, pour que les règles anciennes de chaque régime soient visitées autant que les récentes, et une fois né un 20 septembre, pour que chacun lise la naissance au jour ; un test oblige ce balayage à couvrir tous les statuts et toutes ces générations |
+| Portage vérifié, pas cru sur parole | Le site rejoue <!--chiffre:entrees(tests/temoins/simulations.json:)-->1075<!--/--> simulations témoins figées depuis son moteur, que le modèle Python refait au bit près — chaque statut d’affiliation à six générations, née en 1925, 1935, 1945, 1955, 1965 et 1975, pour que les règles anciennes de chaque régime soient visitées autant que les récentes, et une fois né un 20 septembre, pour que chacun lise la naissance au jour ; un test oblige ce balayage à couvrir tous les statuts et toutes ces générations |
 
 ---
 
@@ -800,12 +800,12 @@ de chaque cas type :
 | Système | Cumul 1959-2024, euros de 2026 | Écart |
 |---|---|---|
 | 1. Système actuel | <!--chiffre:mesure(cumul_passe?scenario=1)-->13 767<!--/--> Md € | réf. |
-| 2. Notionnel rétroactif, part salariale | <!--chiffre:mesure(cumul_passe?scenario=2)-->2 566<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=2)-->−81,4<!--/--> % |
+| 2. Notionnel rétroactif, part salariale | <!--chiffre:mesure(cumul_passe?scenario=2)-->2 569<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=2)-->−81,3<!--/--> % |
 | 3. Notionnel dès 2026, part salariale | <!--chiffre:mesure(cumul_passe?scenario=3)-->13 767<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=3)-->+0,0<!--/--> % |
-| 4. Notionnel rétroactif, salariale + patronale | <!--chiffre:mesure(cumul_passe?scenario=4)-->6 175<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=4)-->−55,1<!--/--> % |
+| 4. Notionnel rétroactif, salariale + patronale | <!--chiffre:mesure(cumul_passe?scenario=4)-->6 183<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=4)-->−55,1<!--/--> % |
 | 5. Notionnel dès 2026, salariale + patronale | <!--chiffre:mesure(cumul_passe?scenario=5)-->13 767<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=5)-->+0,0<!--/--> % |
-| 6. Notionnel rétroactif, <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % dès 2026, garantie vieillesse | <!--chiffre:mesure(cumul_passe?scenario=6)-->7 821<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=6)-->−43,2<!--/--> % |
-| *s'ajoute au 6 : sa garantie vieillesse, payée par l'impôt, lue sur la distribution des pensions* | *<!--chiffre:mesure(cumul_passe?scenario=garantie)-->3 126<!--/--> Md €* | |
+| 6. Notionnel rétroactif, <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % dès 2026, garantie vieillesse | <!--chiffre:mesure(cumul_passe?scenario=6)-->7 829<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=6)-->−43,1<!--/--> % |
+| *s'ajoute au 6 : sa garantie vieillesse, payée par l'impôt, lue sur la distribution des pensions* | *<!--chiffre:mesure(cumul_passe?scenario=garantie)-->3 125<!--/--> Md €* | |
 
 **Les scénarios 3 et 5 coûtent exactement ce que coûte le système actuel**, et
 ce n'est pas un défaut du calcul : leur bascule est fixée à 2026, aucune pension
@@ -831,7 +831,7 @@ cette année-là, selon les comptes de la DREES, ou ce que le COR lui projette
 (`docs/limites.md` § 5 ter) : l'agent de
 conduite pèse <!--chiffre:mesure(poids?cas=agent_sncf_conduite)-->1,1<!--/--> % et non <!--chiffre:mesure(poids?cas=agent_sncf_conduite&ponderation=egale)-->5,3<!--/--> %, les quatre carrières du privé <!--chiffre:mesure(poids?cas=smic_carriere_complete|salaire_moyen|cadre|carriere_interrompue)-->43<!--/--> % à elles
 quatre. Ce que la convention égalitaire valait est désormais mesuré plutôt
-qu'argumenté — elle donne <!--chiffre:mesure(ecart_passe?scenario=2&ponderation=egale)-->−83,1<!--/--> % au scénario 2 contre <!--chiffre:mesure(ecart_passe?scenario=2)-->−81,4<!--/--> %, et <!--chiffre:mesure(ecart_passe?scenario=4&ponderation=egale)-->−60,8<!--/--> % au
+qu'argumenté — elle donne <!--chiffre:mesure(ecart_passe?scenario=2&ponderation=egale)-->−83,0<!--/--> % au scénario 2 contre <!--chiffre:mesure(ecart_passe?scenario=2)-->−81,3<!--/--> %, et <!--chiffre:mesure(ecart_passe?scenario=4&ponderation=egale)-->−60,8<!--/--> % au
 scénario 4 contre <!--chiffre:mesure(ecart_passe?scenario=4)-->−55,1<!--/--> %. Le biais allait dans le sens qu'on annonçait : la
 surreprésentation des départs très précoces faisait des deux scénarios un
 plancher, de peu pour le scénario 2, où les carrières du privé, que le compte
@@ -1022,7 +1022,7 @@ contrôle et non identité.
 | 3. Notionnel dès 2026, part salariale | <!--chiffre:mesure(solde?scenario=3&annee=2025)-->−0,17<!--/--> %, <!--chiffre:mesure(solde?scenario=3&annee=2025&en=milliards)-->−5,1<!--/--> Md€ | <!--chiffre:mesure(solde_moyen?scenario=3)-->+1,36<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=3&en=milliards)-->+41<!--/--> Md€ | **<!--chiffre:mesure(coefficient?scenario=3)-->1,63<!--/-->** |
 | 4. Notionnel rétroactif, salariale + patronale | <!--chiffre:mesure(solde?scenario=4&annee=2025)-->+3,98<!--/--> %, <!--chiffre:mesure(solde?scenario=4&annee=2025&en=milliards)-->+119<!--/--> Md€ | <!--chiffre:mesure(solde_moyen?scenario=4)-->+1,69<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=4&en=milliards)-->+50<!--/--> Md€ | <!--chiffre:mesure(coefficient?scenario=4)-->1,14<!--/--> |
 | 5. Notionnel dès 2026, salariale + patronale | <!--chiffre:mesure(solde?scenario=5&annee=2025)-->−0,17<!--/--> %, <!--chiffre:mesure(solde?scenario=5&annee=2025&en=milliards)-->−5,1<!--/--> Md€ | <!--chiffre:mesure(solde_moyen?scenario=5)-->−0,24<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=5&en=milliards)-->−7,2<!--/--> Md€ | <!--chiffre:mesure(coefficient?scenario=5)-->1,05<!--/--> |
-| 6. Notionnel rétroactif, <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % dès 2026, garantie vieillesse | <!--chiffre:mesure(solde?scenario=6&annee=2025)-->+2,52<!--/--> %, <!--chiffre:mesure(solde?scenario=6&annee=2025&en=milliards)-->+76<!--/--> Md€ | **<!--chiffre:mesure(solde_moyen?scenario=6)-->−0,30<!--/--> %**, <!--chiffre:mesure(solde_moyen?scenario=6&en=milliards)-->−8,9<!--/--> Md€ | **<!--chiffre:mesure(coefficient?scenario=6)-->1,19<!--/-->** |
+| 6. Notionnel rétroactif, <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % dès 2026, garantie vieillesse | <!--chiffre:mesure(solde?scenario=6&annee=2025)-->+2,52<!--/--> %, <!--chiffre:mesure(solde?scenario=6&annee=2025&en=milliards)-->+75<!--/--> Md€ | **<!--chiffre:mesure(solde_moyen?scenario=6)-->−0,30<!--/--> %**, <!--chiffre:mesure(solde_moyen?scenario=6&en=milliards)-->−8,9<!--/--> Md€ | **<!--chiffre:mesure(coefficient?scenario=6)-->1,19<!--/-->** |
 
 Les milliards sont ceux de 2025 pour le solde de 2025, et la même part du PIB
 de 2025 pour la moyenne des années projetées : c'est la règle de la page Coût,
@@ -1041,7 +1041,7 @@ bas, « La recette suit aussi le TAUX »). L'âge légal de <!--chiffre:mesure(p
 en faisant cotiser la moitié de ceux qu'il fait attendre, la part que le recul
 de 60 à <!--chiffre:illustration()-->62<!--/--> ans a mise en emploi en 2010 : `docs/limites.md` dit ce qu'il en
 serait si tous travaillaient, ou aucun. Le solde cumulé du scénario en
-2070 est de <!--chiffre:mesure(dette?scenario=6)-->31<!--/--> % du PIB, <!--chiffre:mesure(dette?scenario=6&en=milliards)-->929<!--/--> Md€ — une dette quand il est positif, une
+2070 est de <!--chiffre:mesure(dette?scenario=6)-->31<!--/--> % du PIB, <!--chiffre:mesure(dette?scenario=6&en=milliards)-->928<!--/--> Md€ — une dette quand il est positif, une
 réserve quand il est négatif —, contre une dette de <!--chiffre:mesure(dette?scenario=1)-->66<!--/--> % pour le
 système actuel, <!--chiffre:mesure(dette?scenario=1&en=milliards)-->1 970<!--/--> Md€.
 
@@ -1053,9 +1053,9 @@ l'erreur s'annule dans ce rapport. C'est l'hypothèse des chiffres ci-dessus.
 
 Si l'écart tient tout entier au système actuel, il faut corriger le rapport
 chaque année (`docs/limites.md`, § 5 ter). La correction vaut
-<!--chiffre:mesure(derive_cor?annee=2050)-->−1,3<!--/--> % en 2050 et <!--chiffre:mesure(derive_cor?annee=2070)-->−0,01<!--/--> % en 2070.
+<!--chiffre:mesure(derive_cor?annee=2050)-->−1,3<!--/--> % en 2050 et <!--chiffre:mesure(derive_cor?annee=2070)-->+0,00<!--/--> % en 2070.
 Dans cette seconde lecture, les pensions contributives de la proposition
-coûtent <!--chiffre:mesure(part_pib?scenario=6&annee=2070&borne=haute)-->8,188<!--/--> % du PIB en 2070
+coûtent <!--chiffre:mesure(part_pib?scenario=6&annee=2070&borne=haute)-->8,189<!--/--> % du PIB en 2070
 (<!--chiffre:mesure(part_pib?scenario=6&annee=2070)-->8,189<!--/--> % dans la première lecture). La dépense diminue sur la plupart des
 années. Le solde moyen sur 2026-2070 s'améliore donc, à <!--chiffre:mesure(solde_moyen?scenario=6&borne=haute)-->−0,23<!--/--> % du PIB
 (<!--chiffre:mesure(solde_moyen?scenario=6)-->−0,30<!--/--> % dans la première lecture). La dette nette en 2070 atteint
