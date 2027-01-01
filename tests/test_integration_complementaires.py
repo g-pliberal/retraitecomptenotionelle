@@ -1,15 +1,15 @@
-"""Les complémentaires sous les décisions 36 à 48 : chaque caisse projetée
-jusqu'à l'épuisement de ses réserves, qui est l'année de son intégration.
+"""Les complémentaires sous les décisions 36 à 48, 154 et 155 : chaque caisse
+projetée jusqu'à l'épuisement de ses réserves, qui est l'année de son entrée au
+compte.
 
 Action 186, chantier 6, étape 1
-(``docs/feuille_de_route/186/2026-11-07-complementaires-au-modele.md``), et
-étape 1 bis, la baisse des pensions avant l'intégration
-(``…/2026-11-07-complementaires-baisse-avant-integration.md``) : ici, sans la
-baisse (``baisses={}``) ou sous une baisse posée à la main ; celle que le
-modèle calcule, dans ``test_integration_complementaires_baisse.py``. Les
-valeurs attendues viennent des sources — le tableau 2.3 du rapport du COR de
-juin 2026, les assiettes du Chiffr'Agirc-Arrco 2026, les fiches du COR de
-juin 2024 — ou d'un calcul posé à la main, écrit dans le test.
+(``docs/feuille_de_route/186/2026-11-07-complementaires-au-modele.md``), puis
+les recettes au rythme des caisses
+(``…/2026-12-31-recettes-au-rythme-des-caisses.md``). Les valeurs attendues
+viennent des sources — le tableau 2.3 du rapport du COR de juin 2026, les
+assiettes du Chiffr'Agirc-Arrco 2026, les fiches du COR de juin 2024, le
+rapport à la Commission des comptes de la sécurité sociale d'octobre 2026 — ou
+d'un calcul posé à la main, écrit dans le test.
 """
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ import pytest
 
 from retraite_notionnelle.config import RACINE_DONNEES
 from retraite_notionnelle import integration_complementaires as ic
+from retraite_notionnelle.donnees.transition import transition_des_pensions_en_cours
 
 REGIMES = RACINE_DONNEES / "reference" / "regimes"
 
@@ -126,15 +127,17 @@ def test_la_ceg_et_la_cet_rapportent_pres_de_18_md_en_2024():
         18_030 / 93_986, abs=1e-4)
 
 
-def test_la_tranche_2_ramenee_a_18_pourcent_retire_pres_de_4_3_md_de_plus():
-    """Décision 139 : « 18 % partout ». Au-dessus du plafond, l'Agirc-Arrco
-    prélève 21,59 % (17 % × 127 %), plus que les 18 % promis ; elle ramène sa
-    tranche 2 à 18 % dès la bascule. À la main, sur les assiettes de 2024 :
-    3,59 % de 119 878 M€, 4 304 M€ ; avec la CEG et la CET, 22 334 M€ retirés
-    sur 93 986 M€ prélevés : 23,76 %."""
-    pertes = ic.contributions_supprimees_agirc_arrco(RACINE_DONNEES)
-    assert pertes.tranche_2_meur == pytest.approx(4_304, abs=2)
-    assert pertes.part == pytest.approx(22_334 / 93_986, abs=1e-4)
+def test_la_tva_retiree_ne_compte_pas_la_ceg_deux_fois():
+    """Décision 155 : la TVA que l'État verse à l'Agirc-Arrco s'arrête en 2026.
+    Elle compense 6,01 points de cotisation patronale, dont 1,29 de CEG, que la
+    décision 36 supprime déjà : elle ne lui retire en plus que 4,72 ÷ 6,01 de
+    son montant. À la main, en 2026 : 11 142 M€ de compensation, 8 751 M€, sur
+    un PIB de 3 070 Md€ (2 991 en 2025, + 2,6 %), 0,285 %. Au-delà de 2027, la
+    dernière année publiée, la part de PIB de 2027 : 8 335 M€ sur 3 152 Md€,
+    0,264 %."""
+    assert ic.tva_retiree(RACINE_DONNEES, 2026) == pytest.approx(0.00285, abs=0.00001)
+    assert ic.tva_retiree(RACINE_DONNEES, 2027) == pytest.approx(0.00264, abs=0.00001)
+    assert ic.tva_retiree(RACINE_DONNEES, 2040) == ic.tva_retiree(RACINE_DONNEES, 2027)
 
 
 # --- La projection --------------------------------------------------------
@@ -142,9 +145,7 @@ def test_la_tranche_2_ramenee_a_18_pourcent_retire_pres_de_4_3_md_de_plus():
 
 @pytest.fixture(scope="module")
 def projections():
-    """Sans la baisse des pensions avant l'intégration : les années les plus
-    précoces que les décisions 36 à 48 permettent."""
-    return ic.projeter_les_caisses(RACINE_DONNEES, baisses={})
+    return ic.projeter_les_caisses(RACINE_DONNEES)
 
 
 def test_la_complementaire_agricole_privee_des_droits_sur_les_alcools_rejoint_en_2026(projections):
@@ -155,27 +156,33 @@ def test_la_complementaire_agricole_privee_des_droits_sur_les_alcools_rejoint_en
     assert projections["msa_exploitants_complementaire"].annee_integration == 2026
 
 
-def test_l_agirc_arrco_sans_ceg_ni_cet_et_a_18_pourcent_rejoint_en_2030(projections):
+def test_l_agirc_arrco_sans_ceg_ni_cet_ni_tva_rejoint_en_2030(projections):
     """À la main, en part de PIB : 113,6 Md€ fin 2025 sur 2 991 Md€ de PIB,
-    3,80 % ; la CEG, la CET et la tranche 2 ramenée à 18 % (décision 139)
-    coûtent 23,76 % de ses cotisations, de sa compensation et des transferts
-    de l'Unédic et du FSV, 0,79 % du PIB par an, quand la CEG et la CET seules
-    en coûtaient 0,63 % et l'épuisaient en 2032 (fin 2030, 0,78 % ; fin 2031,
-    0,15 %). Les 0,16 point de plus par an, portés au rendement de 3 % que le
-    COR prête à ses réserves, font 0,16 × (1 + 1,03 + 1,06 + 1,09 + 1,13),
-    0,85 % du PIB fin 2030 : plus que les 0,78 % qui restaient. Fin 2026,
-    3,22 − 0,16, 3,06 % ; 2029, 1,39 − 0,67, 0,72 % ; 2030, sous zéro."""
+    3,80 % ; la CEG et la CET (décision 36) coûtent 19,18 % de ses cotisations,
+    de sa compensation et des transferts de l'Unédic et du FSV, 0,63 % du PIB
+    par an, et l'épuisent seules en 2032 (fin 2026, 3,22 % ; fin 2029, 1,39 % ;
+    fin 2030, 0,78 % ; fin 2031, 0,15 %). La TVA coupée en 2026 (décision 155)
+    en retire encore 0,285 % la première année, 0,264 % ensuite : fin 2026,
+    2,93 % ; au rendement de 3 % que le COR prête à ses réserves, fin 2029,
+    0,285 × 1,093 + 0,264 × (1,061 + 1,03 + 1), soit 1,13 % de moins, 0,26 % ;
+    fin 2030, 1,43 % de moins, et les réserves sont sous zéro."""
     agirc_arrco = projections["agirc_arrco"]
     assert agirc_arrco.annee_integration == 2030
-    assert agirc_arrco.reserves[2026] == pytest.approx(0.0306, abs=0.0005)
-    assert agirc_arrco.reserves[2029] == pytest.approx(0.0072, abs=0.0010)
+    assert agirc_arrco.reserves[2026] == pytest.approx(0.0293, abs=0.0005)
+    assert agirc_arrco.reserves[2029] == pytest.approx(0.0026, abs=0.0010)
+
+
+def test_avec_sa_tva_l_agirc_arrco_tiendrait_deux_ans_de_plus():
+    """La présentation du propriétaire du 17 novembre 2026 la faisait entrer
+    vers 2032, sa TVA gardée : l'année où la CEG et la CET l'épuisent seules."""
+    gardee = ic.projeter_les_caisses(RACINE_DONNEES, tva_gardee=True)
+    assert gardee["agirc_arrco"].annee_integration == 2032
 
 
 def test_ses_seules_reserves_techniques_l_integreraient_plus_tot(projections):
     """92,1 Md€ de réserves techniques, le fonds de roulement mis à part (COR
     2026, note du tableau 2.3) : 21,5 Md€ de moins, plus d'un an de pertes."""
-    techniques = ic.projeter_les_caisses(RACINE_DONNEES, reserves_techniques=True,
-                                         baisses={})
+    techniques = ic.projeter_les_caisses(RACINE_DONNEES, reserves_techniques=True)
     assert (techniques["agirc_arrco"].annee_integration
             < projections["agirc_arrco"].annee_integration)
 
@@ -210,62 +217,26 @@ def test_garder_les_droits_sur_les_alcools_sauverait_la_complementaire_agricole(
     """L'autre lecture de la décision 48 (« une complémentaire ne perd que la
     CEG et la CET ») : la caisse garde son impôt, et le COR la projette
     excédentaire jusqu'en 2070 (0,49 % du PIB de réserves)."""
-    projections = ic.projeter_les_caisses(RACINE_DONNEES, impots_affectes_gardes=True,
-                                          baisses={})
+    projections = ic.projeter_les_caisses(RACINE_DONNEES, impots_affectes_gardes=True)
     assert projections["msa_exploitants_complementaire"].annee_integration is None
 
 
-# --- La baisse des pensions avant l'intégration (étape 1 bis) ---------------
+# --- La table de la transition ---------------------------------------------
 
 
-def _baisse_posee(taux):
-    """Une baisse posée à la main : ``taux`` des pensions servies à la bascule,
-    qui font toute la dépense de la caisse jusqu'en 2070."""
-    return ic.BaisseDuStock(taux=taux, part_du_stock={a: 1.0 for a in range(2026, ic.FIN + 1)})
-
-
-def test_la_baisse_se_fait_par_cinquiemes_et_n_aide_la_complementaire_agricole_qu_un_peu():
-    """À la main, en 2026, sur le compte du COR de juin 2024 et ses 0,4 Md€ de
-    réserves de fin 2025 (2 991 Md€ de PIB) : 0,03760 % du PIB de ressources,
-    1,125 Md€, dont 50,1 % d'impôts affectés (48 % en 2023, 53 % en 2030,
-    interpolés), 0,564 Md€, perdus (décision 67) ; 0,03629 % de dépenses,
-    1,085 Md€. Sans baisse : 0,4 + 1,125 − 0,564 − 1,085 = − 0,124 Md€.
-    Ses pensions baissées de 40 % par cinquièmes (décisions 2 et 3), 2026 n'en
-    voit qu'un cinquième, 0,2 × 0,4 × 1,085 = 0,087 Md€ : − 0,037 Md€ fin
-    2026, et elle rejoint le régime général dès 2026."""
-    caisse = "msa_exploitants_complementaire"
-    projections = ic.projeter_les_caisses(RACINE_DONNEES, baisses={caisse: _baisse_posee(0.40)})
-    rco = projections[caisse]
-    assert rco.annee_integration == 2026
-    assert rco.reserves[2026] * 2_991 == pytest.approx(-0.037, abs=0.005)
-    assert rco.depenses[2026] * 2_991 == pytest.approx(1.085 - 0.087, abs=0.002)
-    assert rco.economies[2026] * 2_991 == pytest.approx(0.087, abs=0.002)
-
-
-def test_la_meme_baisse_d_un_coup_sauverait_2026():
-    """La même baisse de 40 %, d'un coup à la bascule (``annees_de_baisse=1``),
-    comme la page Coût la fait : 0,4 × 1,085 = 0,434 Md€ économisés en 2026,
-    − 0,124 + 0,434 = + 0,310 Md€ fin 2026 : la caisse tient l'année. Le
-    propriétaire a choisi les cinquièmes le 7 novembre 2026."""
-    caisse = "msa_exploitants_complementaire"
-    projections = ic.projeter_les_caisses(RACINE_DONNEES, baisses={caisse: _baisse_posee(0.40)},
-                                          annees_de_baisse=1)
-    rco = projections[caisse]
-    assert rco.annee_integration != 2026
-    assert rco.reserves[2026] * 2_991 == pytest.approx(0.310, abs=0.005)
-
-
-def test_la_baisse_ne_touche_que_les_pensions_servies_a_la_bascule():
-    """Le propriétaire, le 7 novembre 2026 : la baisse ne porte que sur les
-    pensions déjà servies, non sur celles que la caisse liquide ensuite à ses
-    règles. À la main, en 2030, cinquième année, la baisse entière : 30 % de
-    la part de la dépense que le stock fait encore, posée à 0,5, soit 15 % de
-    la dépense de l'Ircantec cette année-là."""
-    sans = ic.projeter_les_caisses(RACINE_DONNEES, baisses={})["ircantec"]
-    baisse = ic.BaisseDuStock(taux=0.30, part_du_stock={a: 0.5 for a in range(2026, ic.FIN + 1)})
-    avec = ic.projeter_les_caisses(RACINE_DONNEES, baisses={"ircantec": baisse})["ircantec"]
-    assert avec.depenses[2030] == pytest.approx(0.85 * sans.depenses[2030], rel=1e-12)
-    assert avec.depenses[2026] == pytest.approx((1.0 - 0.2 * 0.15) * sans.depenses[2026], rel=1e-12)
-    assert avec.recettes[2026] == pytest.approx(sans.recettes[2026], rel=1e-12)
-    assert avec.reserves[2026] - sans.reserves[2026] == pytest.approx(
-        0.2 * 0.15 * sans.depenses[2026], rel=1e-9)
+def test_la_transition_fait_entrer_chaque_caisse_a_l_annee_projetee(projections):
+    """Décision 154 : une caisse garde ses cotisations et ses pensions tant
+    qu'elle a de l'argent, puis entre au compte. La table de la transition porte
+    les années où les réserves s'épuisent, celles d'ici : 2030 pour
+    l'Agirc-Arrco, 2042 pour les avocats, 2055 pour l'Ircantec, comme dans la
+    note de la décision. La complémentaire agricole tombe à la bascule même :
+    absorbée avec les régimes de base, elle n'y a pas de ligne."""
+    a_part = transition_des_pensions_en_cours(RACINE_DONNEES)["caisses_a_part"]
+    lues = {caisse.code: a_part[caisse.regime] for caisse in ic.CAISSES
+            if caisse.regime != "msa_rco"}
+    assert lues == {"agirc_arrco": 2030, "cnbf_complementaire": 2042, "ircantec": 2055,
+                    "rci_complementaire": None, "cnavpl_complementaire": None, "crpnpac": None}
+    projetees = {caisse: projection.annee_integration
+                 for caisse, projection in projections.items()}
+    assert lues | {"msa_exploitants_complementaire": 2026} == projetees
+    assert "msa_rco" not in a_part

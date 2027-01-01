@@ -170,7 +170,7 @@ CHAMPS_COUT_ANNUEL = (
 CHAMPS_AVENIR_ANNUEL = (
     "annee", "projete", "base", "coefficient_constants", "pib", "dependance",
     "facteur_assiette_liberal", "part_derives", "reversion_servie",
-    "reforme_en_vigueur", "part_stock", "rapport_baisse_entiere", "base_modele",
+    "reforme_en_vigueur", "part_stock", "rapport_au_compte", "base_modele",
     "facteur_reversion", "tetes", "salaire_reel", "derive",
 )
 #: Les champs de ``cout.GarantieProjetee``, et ceux de ``cout.PilierAnnuel``
@@ -184,7 +184,7 @@ CHAMPS_GARANTIE = (
     "duree_veuvage",
 )
 CHAMPS_PILIER = (
-    "annee", "frais_versement", "frais_gestion", "encours", "rentes_brutes", "rentes",
+    "annee", "taux", "frais_versement", "frais_gestion", "encours", "rentes_brutes", "rentes",
     "frais_accumulation", "frais_rentes", "frais", "taux_frais_encours",
 )
 #: Ceux de ``cout.FondsAnnuel``, le fonds des mauvaises années.

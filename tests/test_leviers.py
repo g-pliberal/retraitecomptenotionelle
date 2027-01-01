@@ -349,21 +349,24 @@ def test_le_tax_gap_du_systeme_actuel_est_celui_du_cor(cor):
         assert 0.0 <= modele.pension_gap - ecarts["pension_gap"][str(fin)] < 0.005, fin
 
 
-def test_la_proposition_finit_en_excedent_avec_ses_deux_recettes():
+def test_la_proposition_finit_en_excedent_avec_sa_taxe_sur_le_terrain():
     """La proposition, qui suit son compte, finissait sa trajectoire à
-    l'équilibre. Avec la part de TVA gardée et le point de taxe sur la valeur
-    du terrain (décisions 79 à 81 du programme, au coût depuis le 9 novembre
-    2026), elle la finit en excédent : en 2070, chaque levier joue dans le
-    sens du relâchement. Son manque est celui de la transition : tous cotisent
-    18 % dès 2026, et les pensions déjà servies ne rejoignent le compte que par
-    cinquièmes, l'Agirc-Arrco à compter de 2030 (décisions 111, 87 et 43). Il
-    vaut un peu plus de deux points de prélèvement jusqu'en 2050, encore un
-    demi-point sur 2026-2070, où le système actuel en demande près de trois."""
+    l'équilibre. Avec le point de taxe sur la valeur du terrain (décisions 80 et
+    81 du programme, au coût depuis le 9 novembre 2026), elle la finit en
+    excédent : en 2070, chaque levier joue dans le sens du relâchement. Son
+    manque est celui de la transition : l'argent de l'État cesse d'un coup en
+    2026, les cotisations du privé passent d'un coup à 18 % en 2030, et les
+    pensions ne rejoignent le compte que par cinquièmes après chacune de ces
+    dates (décisions 154 et 87). Il vaut près de trois points de prélèvement
+    jusqu'en 2050, moins de deux sur 2026-2070, où le système actuel en demande
+    près de trois. En 2029, les cotisations du privé étant encore là, il n'y en a
+    plus."""
     liberal = _leviers("notionnel_liberal")
     fin = liberal.annuels[2070]
     assert fin.pension > 0.0 and fin.prelevement < 0.0 and fin.age < 0.0
     debut = liberal.annuels[2026]
     assert debut.pension < 0.0 and debut.prelevement > 0.0 and debut.age > 0.0
-    assert 0.02 < liberal.horizons[2050].tax_gap < 0.025
-    assert 0.0 < liberal.horizons[2070].tax_gap < 0.01
+    assert abs(liberal.annuels[2029].prelevement) < 0.002 < liberal.annuels[2030].prelevement
+    assert 0.025 < liberal.horizons[2050].tax_gap < 0.03
+    assert 0.015 < liberal.horizons[2070].tax_gap < 0.02
     assert _leviers("actuel").horizons[2070].tax_gap > 0.025

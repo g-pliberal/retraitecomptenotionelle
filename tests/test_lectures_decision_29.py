@@ -155,9 +155,10 @@ def test_des_recettes_nouvelles_baissent_le_taux_de_chaque_lecture():
     assert etude.trajectoire(0.20)[0].solde == pytest.approx(-0.06 + 0.08)
 
 
-# La part de TVA gardée et le point de LVT sont au modèle (décisions 79 à 81) :
-# la base de la page Coût les porte déjà dans les recettes de la proposition,
-# les deux autres conventions les reçoivent de l'année.
+# Le point de LVT est au modèle (décisions 80 et 81), et la part de TVA sous la
+# variante qui la garde (79, avant la 155) : la base de la page Coût les porte déjà
+# dans les recettes de la proposition, les deux autres conventions les reçoivent de
+# l'année.
 
 
 def _annee_avec_recettes(**champs) -> Annee:
@@ -175,7 +176,7 @@ def _annee_avec_recettes(**champs) -> Annee:
     ("page_cout", 0.0),
     # Toutes les recettes du droit en vigueur gardées : la TVA en est, la LVT s'ajoute.
     ("recettes_gardees", 0.013),
-    # Les impôts affectés supprimés, sauf la part de TVA gardée : les deux s'ajoutent.
+    # Les impôts affectés supprimés, sauf la TVA de la variante : les deux s'ajoutent.
     ("impots_supprimes", 0.015),
 ])
 def test_les_recettes_du_modele_ne_se_comptent_qu_une_fois(convention, en_plus):

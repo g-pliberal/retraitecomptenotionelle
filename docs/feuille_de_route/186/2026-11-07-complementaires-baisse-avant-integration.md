@@ -1,11 +1,10 @@
 # La baisse des pensions avant l'intégration : les complémentaires que l'État règle, et l'ordre refait
 
-**Reprise, au 13 novembre 2026.** L'étape est faite, et le propriétaire a
-tranché le 13 novembre ce qui restait. Les pensions des libéraux que le compte
-relève montent, payées par leur caisse (décision 113). Toutes les pensions
-servies baissent par cinquièmes, sur la page Coût aussi (décision 109). Reste
-une session du modèle pour chacune ; le plan est dans
-`2026-11-07-complementaires-au-modele.md`.
+**Sans objet depuis le 1er janvier 2027.** Une caisse à part garde désormais ses
+pensions jusqu'à son entrée au compte (décision 154) : la baisse que cette note
+mène avant l'intégration ne se fait plus, et ses années d'entrée non plus. Ce qui
+vaut est dans `2027-01-01-recettes-au-calcul.md`. Les pensions que le compte
+relève montent toujours, mais à l'entrée de leur caisse (décision 113).
 
 *Le 7 novembre 2026, une session du modèle mène l'étape 1 bis du portage des
 décisions du chantier 6 : la baisse que les décisions 2, 3 et 43 imposent dès

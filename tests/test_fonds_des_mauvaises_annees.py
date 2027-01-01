@@ -27,7 +27,7 @@ from retraite_notionnelle.cout import (
 from retraite_notionnelle.donnees.population import Population
 from retraite_notionnelle.revalorisation_servie import RevalorisationServie
 from test_transition_des_pensions_en_cours import (
-    SOUS_LE_COR, _du_depart, _par_tete, _parti_en_2010, _sans_node)
+    SOUS_LE_COR, _du_depart, _par_tete, _parti_en_2010, _prive_en_2010, _sans_node)
 
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -71,7 +71,7 @@ def test_le_fonds_retient_un_centieme_et_le_regime_depense_autant(cadre):
     regarde les 910,80 € qui restent. Rien avant la bascule."""
     _, _, _, reel = cadre
     droit, compte = _du_depart(cadre, "regime_general")
-    pensionne = _parti_en_2010({"regime_general": 1.0}, 1000 / droit, 600 / compte)
+    pensionne = _parti_en_2010({"regime_general": 1.0}, 1000 / droit, {None: 600 / compte})
     for annee, niveau in ((2026, 920), (2028, 760), (2030, 600), (2050, 600)):
         masses, servie = _par_tete(pensionne, cadre, annee), niveau * reel(2026, annee)
         assert masses["notionnel_liberal"] == pytest.approx(servie, rel=1e-9), annee
@@ -83,19 +83,15 @@ def test_le_fonds_retient_un_centieme_et_le_regime_depense_autant(cadre):
 
 
 def test_une_caisse_a_part_n_y_verse_rien(cadre):
-    """Trois quarts de régime général, un quart d'Agirc-Arrco, à parts de 750 €
-    et 250 € en 2026 : le fonds ne prend que sur les premiers jusqu'en 2029,
-    et sur tout à compter de 2030, quand l'Agirc-Arrco entre au compte."""
+    """750 € du régime général et 250 € de l'Agirc-Arrco en 2026 : le fonds ne
+    prend que sur les premiers jusqu'en 2029, quand ils ont fait quatre des cinq
+    pas vers les 500 € du compte, et sur tout à compter de 2030, quand
+    l'Agirc-Arrco y entre."""
     _, _, _, reel = cadre
-    (general, compte), (points, _) = (_du_depart(cadre, regime)
-                                      for regime in ("regime_general", "agirc_arrco"))
-    au_depart = 750 / general + 250 / points
-    pensionne = _parti_en_2010({"regime_general": 750 / general / au_depart,
-                                "agirc_arrco": 250 / points / au_depart},
-                               au_depart, 600 / compte)
+    pensionne = _prive_en_2010(cadre)
     en_2029 = _par_tete(pensionne, cadre, 2029)
     assert en_2029[MASSE_FONDS_RECU] == pytest.approx(
-        0.01 * 0.75 * 680 * reel(2026, 2029), rel=1e-9)
+        0.01 * 550 * reel(2026, 2029), rel=1e-9)
     en_2030 = _par_tete(pensionne, cadre, 2030)
     assert en_2030[MASSE_FONDS_RECU] == pytest.approx(
         0.01 * en_2030["notionnel_liberal"], rel=1e-9)
@@ -126,7 +122,8 @@ def test_l_annee_d_une_baisse_le_fonds_paie_et_le_regime_non():
     cadre = _cadre(2015)
     simulateur, _, revalorisation, reel = cadre
     droit = revalorisation.coefficient_historique("regime_general", 2010, 2015)
-    pensionne = _parti_en_2010({"regime_general": 1.0}, 1000 / droit, 1000 / reel(2010, 2015))
+    pensionne = _parti_en_2010({"regime_general": 1.0}, 1000 / droit,
+                               {None: 1000 / reel(2010, 2015)})
     pensionne = replace(pensionne, bascule=2015)
     prix = simulateur.macro.coefficient_prix(2019, 2020)
     baisse = reel(2019, 2020) * prix

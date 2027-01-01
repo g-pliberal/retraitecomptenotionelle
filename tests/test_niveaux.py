@@ -122,7 +122,7 @@ GARDES_DU_SITE = (
     ("test_web_revues.py", "test_la_navigation_met_l_electeur_d_abord"),
     ("test_web_revues.py", "test_droits_non_cotises_disent_ce_que_le_moteur_sert"),
     ("test_formulaire.py", "test_la_saisie_n_est_gardee_que_par_le_navigateur"),
-    ("test_solde_fusion.py", "test_l_accueil_cite_les_deux_recettes_hors_du_travail"),
+    ("test_solde_fusion.py", "test_l_accueil_cite_la_taxe_sur_la_valeur_du_terrain"),
     ("test_ecrans.py", "test_aucune_page_ne_se_decale_en_se_chargeant"),
     ("test_ecrans.py", "test_le_nom_de_chaque_regime_se_lit_a_cote_de_son_disque"),
 )

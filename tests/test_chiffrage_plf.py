@@ -65,6 +65,22 @@ def test_les_prelevements_ne_comptent_pas_les_depenses_de_l_etat(retro):
                                           abs=1e-5)
 
 
+def test_le_pilier_obligatoire_ne_se_prend_que_sur_qui_verse_le_taux_unique(retro):
+    """Les 5 % viennent avec les 18 % (décision 156 du programme) : en 2026, chez les
+    seuls fonctionnaires, agriculteurs et agents des régimes spéciaux, un huitième
+    des revenus d'activité ; en 2030 chez les salariés du privé, quatre cinquièmes
+    avec eux. Le chiffrage les prenait sur toute l'assiette dès 2026, 80 Md € au
+    lieu de 8, et comptait avec eux les cotisations qu'une caisse encore à part
+    garde au-delà du taux unique."""
+    for annee, part in ((2026, 0.12), (2029, 0.12), (2030, 0.82), (2070, 0.93)):
+        solde = retro.solde[annee]
+        assiette = solde.ressources / solde.taux_prelevement * solde.facteur_assiette
+        assert retro.pilier_obligatoire(annee) / (0.05 * assiette) == pytest.approx(
+            part, abs=0.01), annee
+    lignes = chiffrage_plf.tableau_prelevements(retro).split("\n")
+    assert "| Cotisations (sc. 6) | Pilier obligatoire 5 % (sc. 6) | LVT (sc. 6) |" in lignes[0]
+
+
 def test_le_tableau_f_cumule_les_ecarts_des_tableaux_annuels(retro):
     """L'économie cumulée est la somme des écarts annuels que les tableaux A et
     B affichent, en part de PIB, ramenés aux euros constants — la base du COR,

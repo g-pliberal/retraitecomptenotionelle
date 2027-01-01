@@ -947,6 +947,12 @@ Le 31 décembre 2026, en revenant sur ses décisions :
      les contractuels du public, les indépendants, les libéraux et les navigants.
      Pas encore au modèle.
 
+     *Suite des 154, 155 et 156, le même jour* : au modèle (note
+     `186/2027-01-01-recettes-au-calcul.md`). Il manque 56 Md€ en 2026 au lieu de
+     100 ; l'équilibre vient en 2063 au lieu de 2056, et la dette de 2070 fait
+     57 % du PIB au lieu de 31. C'est un peu moins bon que la mesure faite à côté,
+     qui ne comptait à part que l'Agirc-Arrco.
+
 ## Ce qui est écarté
 
 - **Une transition sans baisse nominale des pensions en cours** — bâtir le
@@ -2766,6 +2772,10 @@ aucun. Rien n'est gelé.
 *Suite du chantier 6, le 31 décembre 2026* : la page Coût baisse le stock par
 cinquièmes, comme les complémentaires (note
 `186/2026-12-31-transition-des-pensions-en-cours.md`).
+
+*Suite du chantier 6, le 1er janvier 2027* : au modèle, chaque complémentaire garde
+ses cotisations et ses pensions jusqu'à l'épuisement de ses réserves, puis entre au
+compte (décisions 154 à 156, note `186/2027-01-01-recettes-au-calcul.md`).
 
 ## Comment s'en servir
 

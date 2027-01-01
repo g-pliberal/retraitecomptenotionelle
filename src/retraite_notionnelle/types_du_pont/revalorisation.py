@@ -218,6 +218,10 @@ class Revalorisee:
     #: La majoration des enfants qui ont eu depuis le départ l'âge que leur régime
     #: demande, en euros de l'échéance.
     majoration_commencee: float = 0.0
+    #: Les deux majorations pour enfants à l'échéance, chaque part au régime qui la
+    #: sert : ce que chaque caisse paie, sous la proposition, avant d'entrer au
+    #: compte.
+    majorations_par_regime: tuple[tuple[str, float], ...] = ()
 
     @property
     def majoration_servie(self) -> float:

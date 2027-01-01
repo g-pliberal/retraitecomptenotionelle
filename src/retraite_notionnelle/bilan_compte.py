@@ -72,10 +72,11 @@ from .cout import (
     Pensionne,
     SoldeAnnuel,
     _DEMI_TRANCHE,
+    caisses_de_la_cohorte,
     coefficient_historique,
     coefficient_servi,
-    coefficients_de_la_proposition,
     regle_revalorisation,
+    servi_par_la_proposition,
 )
 from .donnees.population import (AGE_MINIMAL, CohortesServies, Population,
                                  effectif_de_l_annee)
@@ -199,18 +200,19 @@ def profils_par_age(pensionnes: Sequence[Pensionne], population: Population | Co
                 montant = volet.pension if liberal else pensionne.pension_sous(cle, decalage)
                 if montant <= 0.0:
                     continue
-                servie = _servie(cle, regles[cle], pensionne, revalorisation, depart, annee,
-                                 montant)
+                servie = _servie(cle, regles[cle], pensionne, decalage, revalorisation, depart,
+                                 annee, montant)
                 pensions[cle][age] = (pensions[cle].get(age, 0.0) + part_retraites
                                       * effectif * completude * servie)
     return {cle: ProfilParAge(annee, cotisations[cle], pensions[cle]) for cle in cles}
 
 
-def _servie(cle: str, regle: str, pensionne: Pensionne, revalorisation: RevalorisationServie,
-            depart: int, annee: int, montant: float) -> float:
+def _servie(cle: str, regle: str, pensionne: Pensionne, decalage: int,
+            revalorisation: RevalorisationServie, depart: int, annee: int,
+            montant: float) -> float:
     """Ce qu'est devenue en ``annee`` une pension de ``montant`` liquidée en
-    ``depart``, sous la règle du système : celle de l'engagement
-    (:func:`cout.calculer_engagements`)."""
+    ``depart`` par la cohorte née ``decalage`` ans après la grille, sous la règle
+    du système : celle de l'engagement (:func:`cout.calculer_engagements`)."""
     if cle == "actuel":
         return montant * coefficient_servi(pensionne.parts_regimes, revalorisation, depart, annee)
     if regle == REGLE_PRIX:
@@ -218,9 +220,9 @@ def _servie(cle: str, regle: str, pensionne: Pensionne, revalorisation: Revalori
     if regle == REGLE_COMPTE:
         return montant * revalorisation.coefficient(depart, annee)
     if regle == REGLE_TRANSITION:
-        du_droit, du_compte, *_ = coefficients_de_la_proposition(
-            pensionne.parts_regimes, revalorisation, depart, annee)
-        return (du_droit * pensionne.pensions["actuel"] if du_droit else 0.0) + du_compte * montant
+        return servi_par_la_proposition(
+            caisses_de_la_cohorte(pensionne, decalage, revalorisation), revalorisation, depart,
+            annee).paye
     if regle == REGLE_PROSPECTIVE:
         return (montant * revalorisation.coefficient_stock(depart, annee)
                 * coefficient_historique(pensionne.parts_regimes, revalorisation, depart,

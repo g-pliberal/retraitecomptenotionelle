@@ -138,15 +138,18 @@ class AssietteTva:
 
 
 class TvaGardee:
-    """La part de TVA qui va déjà aux retraites, et que la proposition garde.
+    """La part de TVA qui va déjà aux retraites, et que la proposition gardait.
 
     LA DÉCISION. « On laisse la TVA à 20 % et on officialise la part affectée
     aux retraites » (décision 79 du programme, action 186) : aucun taux ne
-    monte, et la fraction de TVA que les retraites reçoivent aujourd'hui reste
-    une recette de la proposition, quand elle retire les autres impôts
-    affectés. Elle S'AJOUTE aux 18 % que la proposition prélève sur toute
-    l'assiette, et à ce que l'État verse pour les allègements (décision 96) :
-    le propriétaire l'a tranché le 9 novembre 2026.
+    monte, et la fraction de TVA que les retraites reçoivent aujourd'hui
+    restait une recette de la proposition, quand elle retire les autres impôts
+    affectés. LA 155 L'ABROGE, le 31 décembre 2026 : l'argent de l'État cesse
+    pour toutes les caisses à la bascule, l'Agirc-Arrco comprise, qui n'a plus
+    de réserves dès 2030. Ce n'est plus qu'une variante
+    (``Parametres.tva_des_retraites_gardee``) ; elle s'y ajoute aux 18 % que la
+    proposition prélève sur toute l'assiette, et à ce que l'État verse pour les
+    allègements (décision 96).
 
     CE QU'EST CETTE PART. L'article L. 131-8 du code de la sécurité sociale
     (9°, en vigueur au 1er février 2026) affecte 29,05 % de la TVA à la

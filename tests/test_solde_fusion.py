@@ -151,9 +151,8 @@ def test_sous_a_le_taux_effectif_est_celui_du_regime_unique(resultat_a, hypothes
 
 def test_les_scenarios_1_et_6_ne_bougent_pas(resultat_a, reference):
     """À la TVA à taux unique près, que les variantes tiennent hors de la
-    comparaison, et aux deux recettes hors du travail de la proposition près —
-    la part de TVA gardée et le point de taxe sur la valeur du terrain : le
-    scénario 6 y perd exactement ce qu'elles apportaient à son régime."""
+    comparaison, et au point de taxe sur la valeur du terrain près : le scénario 6
+    y perd exactement ce qu'il apportait à son régime."""
     for convention in solde_fusion.CONVENTIONS:
         lectures = resultat_a.lectures[convention]
         for scenario in ("actuel", "notionnel_liberal"):
@@ -202,8 +201,8 @@ def test_le_contexte_rend_ses_attributs(hypotheses):
         assert C.CLES_RECETTES != avant[1]
         assert C._pensionnes is not avant[2]
         # La TVA à taux unique n'est pas un taux de cotisation : les variantes
-        # la laissent hors de la comparaison, comme la part de TVA gardée et
-        # le point de taxe sur la valeur du terrain.
+        # la laissent hors de la comparaison, comme le point de taxe sur la
+        # valeur du terrain.
         assert C.SoldeAnnuel._tva_affectee is not avant[5]
         assert C.SoldeAnnuel.recettes_affectees_de is not avant[6]
     assert (C._simulations, C.CLES_RECETTES, C._pensionnes,
@@ -278,11 +277,12 @@ def test_l_accueil_cite_le_solde_la_dette_et_le_coefficient_du_cout_par_defaut(r
         == m["coefficient_2070"]
 
 
-def test_l_accueil_cite_les_deux_recettes_hors_du_travail(reference):
-    """La part de TVA gardée et le point de taxe sur la valeur du terrain
-    (décisions 79 à 81 du programme), en moyenne sur 2026-2070 : 0,34 et 1,31
-    point de PIB, 1,6 ensemble. L'accueil les nomme, et dit le solde et la
-    dette qu'elles laissent."""
+def test_l_accueil_cite_la_taxe_sur_la_valeur_du_terrain(reference):
+    """Le point de taxe sur la valeur du terrain (décisions 80 et 81 du programme)
+    est la seule recette de la proposition hors du travail, depuis que l'État
+    reprend dès la bascule la part de TVA des retraites (décision 155) : 1,31 point
+    de PIB en moyenne sur 2026-2070. L'accueil le nomme, et dit le solde et la dette
+    qu'il laisse."""
     from retraite_notionnelle.web.site import disponible, module, rendre
 
     if not disponible():
@@ -291,11 +291,9 @@ def test_l_accueil_cite_les_deux_recettes_hors_du_travail(reference):
     annees = [ligne for ligne in reference.solde.annees if 2026 <= ligne.annee <= C.HORIZON]
     moyenne = sum(ligne.recettes_affectees_de("notionnel_liberal")
                   for ligne in annees) / len(annees)
-    assert round(moyenne * 100, 1) == m["recettes_hors_travail"] == 1.6
+    assert round(moyenne * 100, 1) == m["recettes_hors_travail"] == 1.3
     corps = rendre("/", {})[1]
-    assert "un point de taxe sur la valeur du terrain" in corps
-    assert "la part de TVA qui va déjà aux retraites" in corps
-    assert "1,6 point de PIB par an" in corps
+    assert "la part de TVA qui va déjà aux retraites" not in corps
     # Un excédent et des réserves jusqu'au 31 décembre 2026, un déficit et une
     # dette depuis que les pensions servies à la bascule baissent par étapes et
     # suivent la masse salariale (décisions 87 et 153). L'espace avant « % » est
@@ -305,9 +303,9 @@ def test_l_accueil_cite_les_deux_recettes_hors_du_travail(reference):
     assert f"un déficit de {-solde} point par an".replace(".", ",") in corps
     assert re.search(rf"avec une dette de {dette}\s% du PIB, contre une dette de", corps)
     assert "un excédent de" not in corps and "des réserves de" not in corps
-    # Leur part du coût des 18 % se dit pour ce qu'elle est : « l'essentiel »
-    # était de trop quand elle est tombée de deux tiers à moins de trois
-    # cinquièmes.
-    assert 0.5 < m["recettes_hors_travail"] / m["cout_18_pour_cent"] < 0.6
-    assert "Deux recettes hors du travail en paient plus de la moitié" in corps
+    # Sa part du coût des 18 % se dit pour ce qu'elle est : « plus de la moitié »
+    # est de trop depuis qu'elle est seule à les payer.
+    assert 0.4 < m["recettes_hors_travail"] / m["cout_18_pour_cent"] < 0.5
+    assert re.search(r"Un point de taxe sur la valeur\s+du terrain en paie une part, 1,3 point "
+                     r"de PIB par an", corps)
 

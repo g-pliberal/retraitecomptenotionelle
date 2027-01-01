@@ -380,9 +380,10 @@ def test_le_cout_sous_chaque_variante_est_celui_du_modele(table, contexte, montr
     quand la fécondité ou les migrations baissent ; la proposition ne bouge
     presque pas à l'horizon : son diviseur absorbe la longévité, et ses comptes
     et ses pensions, indexés sur la masse salariale de la variante, suivent le
-    PIB sous la fécondité et les migrations. Ce qui en reste, moins d'un
-    dixième de point, est le stock liquidé avant la bascule, qui garde les
-    prix."""
+    PIB sous la fécondité et les migrations. Ce qui en reste, un dixième de
+    point, est surtout ce que servent les caisses encore à part en 2070, les
+    indépendants et les libéraux, dont les pensions gardent les prix : 0,07 point
+    avant qu'elles n'attendent leur tour (décision 154), 0,13 depuis."""
     figee = getattr(table, composante)
     assert tuple(figee.hypotheses) == ("basse", "centrale", "haute")
     assert tuple(figee.annees) == tuple(module("pages").ANNEES_ESPERANCE_VIE)
@@ -406,7 +407,7 @@ def test_le_cout_sous_chaque_variante_est_celui_du_modele(table, contexte, montr
     else:
         assert actuel == sorted(actuel, reverse=True)
         assert liberal == sorted(liberal, reverse=True)
-    assert max(liberal) - min(liberal) < 0.001
+    assert max(liberal) - min(liberal) < 0.0015
     with pytest.raises(ErreurSite, match="absent de la table figée"):
         figee.solde("tres_haute", "actuel")
     with pytest.raises(ErreurSite, match="absent de la table figée"):

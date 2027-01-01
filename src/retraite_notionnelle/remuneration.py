@@ -2531,6 +2531,12 @@ class RemunerationActif:
     #: Part de ce que l'employeur libère qui remonte dans l'assiette, sous
     #: ``Incidence.PARTAGEE``. La page en a besoin pour écrire « la moitié ».
     part_rendue_aux_salaires: float = 0.0
+    #: La première année où l'assuré verse le taux unique et les 5 % capitalisés,
+    #: toutes ses caisses entrées au compte ; ``None`` s'il part avant.
+    entree: int | None = None
+    #: La première année d'activité sous la réforme finie ; ``None`` quand
+    #: ``annees[0]`` l'est déjà, ou que l'assuré part avant.
+    cible: AnneeComparee | None = None
 
     @property
     def csg_rendue(self) -> float:
@@ -2553,9 +2559,15 @@ class RemunerationActif:
         return self.reference.indemnite_csg / 12.0
 
     @property
-    def reference(self) -> AnneeComparee:
-        """La première année pleine sous le nouveau système : celle qu'on affiche."""
+    def premiere(self) -> AnneeComparee:
+        """La première année d'activité, telle que la proposition la fait : au
+        taux d'aujourd'hui tant qu'une caisse de l'assuré reste à part."""
         return self.annees[0]
+
+    @property
+    def reference(self) -> AnneeComparee:
+        """Celle qu'on affiche : la même année, sous la réforme finie."""
+        return self.premiere if self.cible is None else self.cible
 
     @property
     def gain_net_mensuel(self) -> float:

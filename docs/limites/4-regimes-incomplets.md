@@ -721,7 +721,7 @@ Ce que ce choix déplace est considérable. Sous le taux entier, la fonctionnair
 de l'exemple du README, née en 1975, aurait <!--chiffre:mesure(ecart?exemple=fonctionnaire&scenario=4&contribution_etat=entiere)-->+41,9<!--/--> % d'écart au système
 actuel dans le scénario 4 ; sous la part de la Cour, <!--chiffre:mesure(ecart?exemple=fonctionnaire&scenario=4)-->−3,4<!--/--> %. Dans la
 proposition, <!--chiffre:mesure(ecart?exemple=fonctionnaire&scenario=6&contribution_etat=entiere)-->+40,3<!--/--> % deviennent <!--chiffre:mesure(ecart?exemple=fonctionnaire&scenario=6)-->−6,4<!--/--> %, et le solde moyen de la proposition
-passe de <!--chiffre:mesure(solde_moyen?scenario=6&contribution_etat=entiere)-->−0,82<!--/--> % à <!--chiffre:mesure(solde_moyen?scenario=6)-->−0,30<!--/--> % du PIB, de <!--chiffre:mesure(solde_moyen?scenario=6&en=milliards&contribution_etat=entiere)-->−25<!--/--> à <!--chiffre:mesure(solde_moyen?scenario=6&en=milliards)-->−9<!--/--> milliards
+passe de <!--chiffre:mesure(solde_moyen?scenario=6&contribution_etat=entiere)-->−1,29<!--/--> % à <!--chiffre:mesure(solde_moyen?scenario=6)-->−0,77<!--/--> % du PIB, de <!--chiffre:mesure(solde_moyen?scenario=6&en=milliards&contribution_etat=entiere)-->−39<!--/--> à <!--chiffre:mesure(solde_moyen?scenario=6&en=milliards)-->−23<!--/--> milliards
 d'euros par an, parce que les droits qu'elle reprend à la bascule étaient
 gonflés de ce qui payait d'autres pensions. Le privé, la CNRACL, le scénario 1
 et la part salariale ne bougent pas, ni les années d'avant 1995, où le compte
@@ -774,10 +774,10 @@ par construction, n'existe plus.
 
 ## Le scénario 6, et ce que sa garantie ne voit pas
 
-Le scénario 6 — le scénario 4 jusqu'à la bascule, puis un taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %
-pour tous, plus une garantie vieillesse individualisée, financée par l'impôt —
-hérite des limites du scénario 4, part patronale inconnue du public comprise :
-ce qui a été cotisé avant la bascule y est porté aux mêmes taux, et estimé là
+Le scénario 6 — le scénario 4, puis un taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % pour qui a toutes
+ses caisses au compte, plus une garantie vieillesse individualisée, financée par
+l'impôt — hérite des limites du scénario 4, part patronale inconnue du public
+comprise : ce qui a été cotisé d'ici là y est porté aux mêmes taux, et estimé là
 où le 4 l'estime. Il en ajoute d'autres, que les paragraphes suivants
 prennent une à une.
 
@@ -866,8 +866,8 @@ interrégimes de 2020, déplacée du facteur que la grille donne : la pension
 moyenne que la garantie regarde, rapportée à celle du système actuel en 2020.
 Ce facteur vaut <!--chiffre:mesure(garantie?annee=2020&quoi=facteur)-->0,62<!--/--> en 2020 et <!--chiffre:mesure(garantie?annee=2070&quoi=facteur)-->0,94<!--/--> en 2070. La garantie coûte
 <!--chiffre:mesure(part_pib?scenario=garantie&annee=2026)-->0,92<!--/--> % du PIB en 2026 — <!--chiffre:mesure(cout_annee?scenario=garantie&annee=2026)-->28<!--/--> milliards d'euros de 2026, <!--chiffre:mesure(garantie?annee=2026&quoi=beneficiaires)-->6,7<!--/--> millions de
-bénéficiaires — et <!--chiffre:mesure(part_pib?scenario=garantie&annee=2070)-->0,99<!--/--> % en 2070 — <!--chiffre:mesure(cout_annee?scenario=garantie&annee=2070)-->39<!--/--> milliards, <!--chiffre:mesure(garantie?annee=2070&quoi=beneficiaires)-->9,3<!--/--> millions —, soit
-<!--chiffre:mesure(cumul_avenir?scenario=garantie)-->1646<!--/--> milliards constants cumulés sur la projection ; le passé, où le même
+bénéficiaires — et <!--chiffre:mesure(part_pib?scenario=garantie&annee=2070)-->1,00<!--/--> % en 2070 — <!--chiffre:mesure(cout_annee?scenario=garantie&annee=2070)-->39<!--/--> milliards, <!--chiffre:mesure(garantie?annee=2070&quoi=beneficiaires)-->9,3<!--/--> millions —, soit
+<!--chiffre:mesure(cumul_avenir?scenario=garantie)-->1613<!--/--> milliards constants cumulés sur la projection ; le passé, où le même
 déplacement est appliqué à rebours, en porte <!--chiffre:mesure(cumul_passe?scenario=garantie)-->3 125<!--/--> depuis 1959. Ces chiffres
 sont bruts des reprises sur succession ; la sous-section qui suit dit comment
 chacun a été établi.
@@ -900,9 +900,9 @@ salaire relatif, avancé au rythme du salaire moyen. C'est une convention, et
 elle est la même pour toutes les carrières, qu'elles viennent d'un profil,
 d'un parcours ou d'un relevé : un relevé n'a pas de profil à prolonger. Elle
 fait travailler l'agent de conduite, l'agent des IEG ou le militaire dans
-leur statut jusqu'à l'âge légal, là où beaucoup en changeraient ; mais à
-compter de la bascule tout le monde cotise au même taux unique sur le même
-revenu, et c'est le revenu seul qui compte. C'est TOUTE la dernière année qui
+leur statut jusqu'à l'âge légal, là où beaucoup en changeraient ; mais, sans
+complémentaire à part, ils cotisent au taux unique dès la bascule, et c'est le
+revenu seul qui compte. C'est TOUTE la dernière année qui
 se prolonge : l'activité principale et chaque activité cumulée qui court
 encore au départ, chacune à son revenu — jusqu'au 23 septembre 2026, seule la
 dernière ligne de l'année le faisait, et le salarié qui exerçait aussi en
@@ -951,23 +951,23 @@ plafond. Les trois portent sur le secteur privé et sur un report de 60 à
 la proposition fait attendre jusqu'à <!--chiffre:mesure(parametre?nom=age_legal_liberal)-->65<!--/--> ans.
 
 C'est de cette part que dépend l'essentiel de ce que l'âge légal fait au
-solde. Le solde moyen de la proposition est de <!--chiffre:mesure(solde_moyen?scenario=6)-->−0,30<!--/--> point de PIB quand
-la moitié des reportés travaillent, de <!--chiffre:mesure(solde_moyen?scenario=6&emploi_reportes=1)-->−0,16<!--/--> quand tous le font, de
-<!--chiffre:mesure(solde_moyen?scenario=6&emploi_reportes=0)-->−0,44<!--/--> quand aucun, contre <!--chiffre:mesure(solde_moyen?scenario=6&age_legal=aucun)-->−0,57<!--/--> sans âge légal et <!--chiffre:mesure(solde_moyen?scenario=1)-->−1,13<!--/--> pour le système
+solde. Le solde moyen de la proposition est de <!--chiffre:mesure(solde_moyen?scenario=6)-->−0,77<!--/--> point de PIB quand
+la moitié des reportés travaillent, de <!--chiffre:mesure(solde_moyen?scenario=6&emploi_reportes=1)-->−0,63<!--/--> quand tous le font, de
+<!--chiffre:mesure(solde_moyen?scenario=6&emploi_reportes=0)-->−0,90<!--/--> quand aucun, contre <!--chiffre:mesure(solde_moyen?scenario=6&age_legal=aucun)-->−1,05<!--/--> sans âge légal et <!--chiffre:mesure(solde_moyen?scenario=1)-->−1,13<!--/--> pour le système
 actuel : sans emploi, le report n'épargne guère que des années de pension, et
-sert ensuite des pensions plus fortes. Deux recettes hors du travail couvrent
-l'essentiel de ce qui reste, depuis le 9 novembre 2026 — la part de TVA qui
-va déjà aux retraites, gardée, et un point de taxe sur la valeur du terrain ;
-la TVA à taux unique du 23 au 24 septembre 2026 est retirée —, et le solde
-s'accumule, en dette quand il est positif, en réserve quand il est négatif :
-celui de la proposition en 2070 est de <!--chiffre:mesure(dette?scenario=6)-->31<!--/--> % du
-PIB quand la moitié des reportés travaillent, de <!--chiffre:mesure(dette?scenario=6&emploi_reportes=1)-->22<!--/--> % quand tous le font,
-de <!--chiffre:mesure(dette?scenario=6&emploi_reportes=0)-->41<!--/--> % quand aucun, contre <!--chiffre:mesure(dette?scenario=1)-->66<!--/--> % pour le système actuel et <!--chiffre:mesure(dette?scenario=6&age_legal=aucun)-->52<!--/--> % pour
-la proposition sans âge légal. L'ampleur de son avantage sur le système actuel
-tient donc à ce que les reportés travaillent. Elle serait bien moindre si le
-compte d'un fonctionnaire d'État recevait le taux de l'État entier, et non sa
-seule part « retraite » : la dette atteindrait alors
-<!--chiffre:mesure(dette?scenario=6&emploi_reportes=0&contribution_etat=entiere)-->76<!--/--> % si aucun ne travaillait.
+sert ensuite des pensions plus fortes. Une recette hors du travail couvre une
+part de ce qui reste, depuis le 9 novembre 2026 : un point de taxe sur la valeur
+du terrain. La part de TVA qui va déjà aux retraites, gardée elle aussi jusqu'au
+31 décembre, leur est retirée dès la bascule. Les déficits s'accumulent en une
+dette : celle de la proposition en 2070 est de <!--chiffre:mesure(dette?scenario=6)-->57<!--/--> % du
+PIB quand la moitié des reportés travaillent, de <!--chiffre:mesure(dette?scenario=6&emploi_reportes=1)-->48<!--/--> % quand tous le font,
+de <!--chiffre:mesure(dette?scenario=6&emploi_reportes=0)-->67<!--/--> % quand aucun, contre <!--chiffre:mesure(dette?scenario=1)-->66<!--/--> % pour le système actuel et <!--chiffre:mesure(dette?scenario=6&age_legal=aucun)-->78<!--/--> % pour
+la proposition sans âge légal. Son avantage sur le système actuel tient donc à
+ce que les reportés travaillent : si aucun ne travaillait, elle finirait aussi
+endettée que lui. Et il s'effacerait si le compte d'un fonctionnaire d'État
+recevait le taux de l'État entier, et non sa seule part « retraite » : la dette
+atteindrait alors
+<!--chiffre:mesure(dette?scenario=6&emploi_reportes=0&contribution_etat=entiere)-->102<!--/--> % si aucun ne travaillait.
 
 **Le PIB ne bouge pas.** Plus d'emploi ferait plus de production, et le modèle
 garde le PIB que le COR projette aux âges d'aujourd'hui. Toutes les parts de

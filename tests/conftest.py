@@ -97,9 +97,9 @@ COMPLETS = {
     # L'indexation du programme pour le scénario 6, sous chaque voie et chaque
     # trajectoire : une quarantaine de calculs du coût (action 186, chantier 5).
     "test_indexation_scenario_6.py",
-    # La baisse des pensions des complémentaires que l'État règle, lue au coût
-    # du scénario 6, cas type par cas type (action 186, chantier 6, étape 1 bis).
-    "test_integration_complementaires_baisse.py",
+    # Les recettes de la proposition, au calendrier de ses caisses, lues au coût
+    # du scénario 6 (action 186, décisions 154 à 156).
+    "test_recettes_de_la_transition.py",
     # La dépense de la page Coût jusqu'en 2070, refaite pièce par pièce : ses
     # calages, ses départs, ses deux complémentaires, sa réversion, et les
     # études qui en décomposent l'écart au COR (action 197).
@@ -419,7 +419,7 @@ SITE = {
     ("test_web_revues.py", "test_la_navigation_met_l_electeur_d_abord"),
     ("test_web_revues.py", "test_droits_non_cotises_disent_ce_que_le_moteur_sert"),
     ("test_formulaire.py", "test_la_saisie_n_est_gardee_que_par_le_navigateur"),
-    ("test_solde_fusion.py", "test_l_accueil_cite_les_deux_recettes_hors_du_travail"),
+    ("test_solde_fusion.py", "test_l_accueil_cite_la_taxe_sur_la_valeur_du_terrain"),
     ("test_ecrans.py", "test_aucune_page_ne_se_decale_en_se_chargeant"),
     ("test_ecrans.py", "test_ce_qui_est_peint_garde_sa_place_quand_la_suite_de_la_page_arrive"),
     ("test_ecrans.py", "test_le_nom_de_chaque_regime_se_lit_a_cote_de_son_disque"),

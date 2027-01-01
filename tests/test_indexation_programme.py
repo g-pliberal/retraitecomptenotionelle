@@ -16,7 +16,7 @@ from dataclasses import replace
 import pytest
 
 from retraite_notionnelle import indexation_programme as I
-from retraite_notionnelle.cout import coefficients_de_la_proposition
+from retraite_notionnelle.cout import CaisseDeLaProposition, servi_par_la_proposition
 
 
 # -- le plancher, sur l'exemple du propriétaire ---------------------------------
@@ -339,10 +339,13 @@ def _servies(voie: str, trajectoire: str, projection):
 
 def _sert(servies, liquidation: int, annee: int) -> float:
     """Ce que la voie sert en ``annee`` d'un euro que le compte a liquidé en
-    ``liquidation``, tel que le coût le lit ; du droit, elle ne sert rien."""
-    du_droit, du_compte, *_ = coefficients_de_la_proposition({}, servies, liquidation, annee)
-    assert du_droit == 0.0
-    return du_compte
+    ``liquidation``, tel que le coût le lit ; de ce qu'une caisse servait
+    elle-même, rien, fût-elle restée à part sous la règle du modèle."""
+    if annee >= 2026:
+        d_une_caisse = (CaisseDeLaProposition("agirc_arrco", droit=1.0, compte=0.0),)
+        assert servi_par_la_proposition(d_une_caisse, servies, liquidation, annee).paye == 0.0
+    du_compte = (CaisseDeLaProposition(None, droit=0.0, compte=1.0),)
+    return servi_par_la_proposition(du_compte, servies, liquidation, annee).paye
 
 
 def test_la_regle_d_avant_gele_le_stock_aux_prix_et_garde_les_nouvelles_du_modele(projection):

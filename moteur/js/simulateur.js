@@ -35,6 +35,7 @@ import {
 import {
   DonneeInsuffisante, Fiabilite, fiabiliteDepuisTexte, nomFiabilite,
 } from "./serie.js";
+import { Transition } from "./transition.js";
 
 /**
  * Les résultats notionnels qu'une comparaison sait porter, un par univers de
@@ -671,6 +672,9 @@ export class Simulateur {
     // glisser à l'insu du lecteur ; deux univers qui changent les mêmes
     // paramètres partagent le même compte, comme 2 et 3, ou 4 et 5.
     this.scenarios = scenariosNotionnels(paquet);
+    // Le sort de chaque caisse sous la proposition, seul univers à l'ajouter.
+    this.transition = new Transition(
+      paquet.transition_des_pensions_en_cours, this.catalogue, parametres.annee_bascule);
     this.calculs = Object.fromEntries(paquet.univers.filter((u) => u.calcul !== null)
       .map((u) => [u.id, calculNotionnel(u.calcul, parametres)]));
     this._constructeurs = new Map();
@@ -702,7 +706,8 @@ export class Simulateur {
     this.scenarioEmployeur = this.scenarioDe(this.calculs.notionnel_retroactif_employeur);
     // Scénario 6 : le compte du scénario 4 jusqu'à la bascule — taux réels,
     // salariale et patronale confondues —, puis le taux unique de la
-    // proposition, et le pilier capitalisé par-dessus.
+    // proposition dès que la caisse de l'assuré y entre, et le pilier
+    // capitalisé par-dessus.
     this.scenarioLiberal = this.scenarioDe(this.calculs.notionnel_liberal);
     this._regimeFusionne = null;
   }
@@ -712,14 +717,16 @@ export class Simulateur {
    * couches changent.
    */
   constructeurDe(calcul) {
-    if (Object.keys(calcul.modifications).length === 0) {
+    if (Object.keys(calcul.modifications).length === 0 && !calcul.transition) {
       return this.constructeur;
     }
-    const cle = cleDesModifications(calcul.modifications);
+    const cle = JSON.stringify([cleDesModifications(calcul.modifications),
+      Boolean(calcul.transition)]);
     if (!this._constructeurs.has(cle)) {
       this._constructeurs.set(cle, new ConstructeurCompte(
         this.macro, this.catalogue, this.affiliations, this.indexation,
         { ...this.parametres, ...calcul.modifications },
+        calcul.transition ? this.transition : null,
       ));
     }
     return this._constructeurs.get(cle);
@@ -727,17 +734,19 @@ export class Simulateur {
 
   /**
    * Le scénario notionnel d'un univers. Le pilier capitalisé n'est construit
-   * que pour l'univers qui l'ajoute : les autres ne le reçoivent pas, et ne
-   * peuvent donc pas le servir par inadvertance.
+   * que pour l'univers qui l'ajoute, et la transition des caisses de même : les
+   * autres ne les reçoivent pas, et ne peuvent donc pas les servir par
+   * inadvertance.
    */
   scenarioDe(calcul) {
     const cle = JSON.stringify([cleDesModifications(calcul.modifications),
-      calcul.capitalisation]);
+      calcul.capitalisation, Boolean(calcul.transition)]);
     if (!this._scenarios.has(cle)) {
       this._scenarios.set(cle, new ScenarioNotionnel(
         this.constructeurDe(calcul), this.convertisseur, this.ageReference,
         this.scenarioActuel, this.parametres,
         calcul.capitalisation ? this.constructeurCapitalisation : null,
+        calcul.transition ? this.transition : null,
       ));
     }
     return this._scenarios.get(cle);
@@ -750,9 +759,11 @@ export class Simulateur {
    * liquidation fictive valorise, et sur le régime unique toujours ; la
    * garantie vieillesse se sert après le compte et son pilier, qu'il soit
    * rétroactif ou ouvert à la bascule (la proposition prospective, action
-   * 161) ; sinon, le compte rétroactif. Voir `simulateur.py`.
+   * 161) ; sinon, le compte rétroactif. Voir `simulateur.py`. `actuel` est le
+   * scénario 1 de cette même carrière, quand l'appelant l'a déjà : la
+   * proposition y lit ce que sert une caisse restée à part.
    */
-  calculerUnivers(cle, carriere) {
+  calculerUnivers(cle, carriere, actuel = null) {
     const calcul = this.calculs[cle];
     const scenario = this.scenarioDe(calcul);
     const fusionne = this.parametres.fusion_au_plus_defavorable ? this.regimeFusionne : null;
@@ -767,7 +778,7 @@ export class Simulateur {
         ? scenario.avecLePilierEtLaGarantie(carriere, compte, fonds) : compte;
     }
     if (calcul.garantie) {
-      return scenario.liberal(carriere, fusionne, calcul.libelle, fonds);
+      return scenario.liberal(carriere, fusionne, calcul.libelle, fonds, actuel);
     }
     return scenario.retroactif(carriere, fusionne, calcul.libelle);
   }
@@ -915,7 +926,9 @@ export class Simulateur {
         throw new Error(`univers ${cle} : la comparaison ne connaît que `
           + `${CHAMPS_NOTIONNELS.join(", ")}, et ne sait pas encore en afficher un autre`);
       }
-      notionnels[cle] = this.calculerUnivers(cle, calcul.age_legal ? proposition : bornee);
+      const sienne = calcul.age_legal ? proposition : bornee;
+      notionnels[cle] = this.calculerUnivers(cle, sienne,
+        sienne === bornee ? echeancier.auDepart : null);
     }
     const comparaison = new Comparaison({
       carriere,
@@ -930,7 +943,7 @@ export class Simulateur {
       dernierRevenuAnnualise: dernierRevenuAnnualise(carriere, this.macro),
       remuneration: remunerationDeLaCarriere(
         carriere, this.macro, this.catalogue, this.affiliations,
-        this.parametres, this.baremePrelevements, this.paquet,
+        this.parametres, this.baremePrelevements, this.paquet, this.transition,
       ),
       carriereLiberal: reporte ? proposition : null,
       coefficientEurosConstantsLiberal: reporte

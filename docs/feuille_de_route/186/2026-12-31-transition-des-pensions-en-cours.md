@@ -93,5 +93,9 @@ succession. Une adresse qui les porte les garde.
 - Les cotisations baissent d'un coup, les pensions par cinquièmes. Faut-il
   étaler aussi la baisse des cotisations, pour ne pas emprunter 100 Md€ la
   première année ?
+  *Suite, le 1er janvier 2027* : il a répondu par une autre règle, les recettes de
+  chaque caisse au même calendrier que ses pensions (décisions 154 à 156). Elle est
+  au modèle, et change les chiffres de cette note
+  (`2027-01-01-recettes-au-calcul.md`).
 - Les réversions déjà versées suivent-elles la masse salariale, comme les autres
   pensions en cours (153), ou restent-elles sur les prix ?

@@ -198,8 +198,9 @@ class Chiffrage:
         return self.solde[annee].tva_garantie(LIBERAL)
 
     def tva_gardee(self, annee: int) -> float:
-        """La part de TVA qui va déjà aux retraites, que la proposition garde
-        (décision 79 du programme), en part de PIB."""
+        """La part de TVA qui va déjà aux retraites, sous la variante où la
+        proposition la garde (``Parametres.tva_des_retraites_gardee``), en part de
+        PIB : zéro par défaut, l'État la reprenant à la bascule (décision 155)."""
         return self.solde[annee].tva_gardee_de(LIBERAL)
 
     def lvt(self, annee: int) -> float:
@@ -269,11 +270,20 @@ class Chiffrage:
         constitue un capital au nom de chacun. Il est chiffré ici parce qu'un
         PLF raisonne en taux de prélèvements obligatoires, et que la
         proposition rend ces cinq points obligatoires. Les cinq points
-        VOLONTAIRES n'y sont pas : ils ne sont pas imposés.
+        VOLONTAIRES n'y sont pas : ils ne sont pas imposés. Ils viennent avec le
+        taux unique (décision 156 du programme) : seule compte l'assiette de qui a
+        toutes ses caisses au compte, la part que la grille en donne
+        (``PilierAnnuel.taux``, rapporté au taux qu'elle prélève).
         """
-        taux = self.parametres.taux_capitalisation_obligatoire
-        cotisations = self.poste_recette(annee, "cotisations", LIBERAL)
-        return cotisations * taux / self.parametres.taux_cotisation_liberal
+        impose = self.parametres.taux_capitalisation_obligatoire
+        applique = impose + self.parametres.taux_capitalisation_volontaire_applique
+        pilier = self.avenir[annee].pilier
+        if pilier is None:
+            return 0.0
+        assiette = ((self.poste_recette(annee, "cotisations", LIBERAL)
+                     - self.poste_recette(annee, "cotisations_au_dela", LIBERAL))
+                    / self.parametres.taux_cotisation_liberal)
+        return assiette * pilier.taux * impose / applique
 
     def prelevements_actuels(self, annee: int) -> float:
         """Ce que le système actuel prélève : les cotisations et les impôts affectés.
@@ -295,18 +305,19 @@ class Chiffrage:
     def prelevements_proposes(self, annee: int) -> float:
         """Ce que la proposition prélève : ses cotisations, son pilier, ses impôts.
 
-        La part de TVA qu'elle garde et son point de taxe sur la valeur du
-        terrain en sont : ce sont des prélèvements obligatoires, et le système
-        actuel compte bien ses impôts affectés dans les siens. La TVA à taux
-        unique aussi, sous la variante qui la porte, pour ce qu'elle rapporte
-        DE PLUS que les quatre taux d'aujourd'hui.
+        Son point de taxe sur la valeur du terrain en est : c'est un prélèvement
+        obligatoire, et le système actuel compte bien ses impôts affectés dans
+        les siens. La part de TVA des retraites aussi, sous la variante qui la
+        garde, et la TVA à taux unique, sous celle qui la porte, pour ce qu'elle
+        rapporte DE PLUS que les quatre taux d'aujourd'hui.
         """
         return (self.poste_recette(annee, "cotisations", LIBERAL)
                 + self.pilier_obligatoire(annee) + self.tva(annee)
                 + self.impots_gardes_et_lvt(annee))
 
     def impots_gardes_et_lvt(self, annee: int) -> float:
-        """La part de TVA gardée et le point de LVT, ensemble, en part de PIB."""
+        """Le point de LVT et, sous la variante qui la garde, la part de TVA, en
+        part de PIB."""
         return self.tva_gardee(annee) + self.lvt(annee)
 
 
@@ -358,9 +369,9 @@ def tableau_fait_central(retro: Chiffrage, prosp: Chiffrage) -> str:
 
     Le point de taxe sur la valeur du terrain (décision 80 du programme) est
     à part pour la même raison : c'est une recette que la proposition ajoute.
-    La part de TVA qu'elle garde (décision 79) n'a pas de ligne : c'est un
-    impôt affecté qu'elle ne retire pas, et la ligne des impôts retirés en
-    est diminuée d'autant.
+    La part de TVA des retraites n'a pas de ligne : sous la variante où la
+    proposition la garde, c'est un impôt affecté qu'elle ne retire pas, et la
+    ligne des impôts retirés en est diminuée d'autant.
     """
     an = PREMIERE_ANNEE
     tva = retro.tva(an)
@@ -380,7 +391,7 @@ def tableau_fait_central(retro: Chiffrage, prosp: Chiffrage) -> str:
         f"| En {an} | Points de PIB | Milliards d'euros |",
         "|---|---:|---:|",
         ligne("Recettes retirées au système de retraite", recettes),
-        ligne("dont cotisations, au taux unique", retro.retire(an, "cotisations")),
+        ligne("dont cotisations", retro.retire(an, "cotisations")),
         ligne("dont impôts et taxes affectés" + (
                   ", hors la part de TVA gardée" if retro.tva_gardee(an) > 0.0 else ""),
               retro.retire(an, "impots_et_taxes") - retro.retire(an, "impots_tva") - lvt),
@@ -403,8 +414,8 @@ def tableau_fait_central(retro: Chiffrage, prosp: Chiffrage) -> str:
 def tableau_arbitrages(retro: Chiffrage, prosp: Chiffrage) -> str:
     """Ce que chaque arbitrage ouvert déplace, en points de PIB de l'année de bascule."""
     an = PREMIERE_ANNEE
-    # Les impôts affectés que la proposition retire : la part de TVA qu'elle
-    # garde n'est plus à arbitrer.
+    # Les impôts affectés que la proposition retire, la part de TVA comprise, sauf
+    # sous la variante qui la garde.
     impots = retro.poste_recette(an, "impots_et_taxes", "actuel") - retro.tva_gardee(an)
     lvt = retro.lvt(an)
     subventions = retro.poste_recette(an, "subventions_equilibre", "actuel")
@@ -450,13 +461,15 @@ def tableau_prelevements(retro: Chiffrage) -> str:
     avec_tva = retro.parametres.taux_tva_liberal > 0.0
     taux_tva = _taux_tva(retro.parametres.taux_tva_liberal)
     colonne_tva = f"| TVA {taux_tva} % (sc. 6) " if avec_tva else ""
-    # La part de TVA gardée et le point de LVT ont leur colonne, qui se tait
-    # sous une variante qui renonce aux deux.
+    # Le point de LVT a sa colonne, avec la part de TVA sous la variante qui la
+    # garde ; elle se tait sous une variante qui renonce aux deux.
     avec_impots = any(retro.impots_gardes_et_lvt(annee) > 0.0 for annee in ANNEES_PRELEVEMENTS)
-    colonne_impots = "| TVA gardée et LVT (sc. 6) " if avec_impots else ""
+    gardee = "TVA gardée et " if any(
+        retro.tva_gardee(annee) > 0.0 for annee in ANNEES_PRELEVEMENTS) else ""
+    colonne_impots = f"| {gardee}LVT (sc. 6) " if avec_impots else ""
     lignes = [
         "| Année | Cotisations (sc. 1) | Impôts et taxes affectés (sc. 1) "
-        "| **Prélèvements sc. 1** | Cotisations 18 % (sc. 6) "
+        "| **Prélèvements sc. 1** | Cotisations (sc. 6) "
         f"| Pilier obligatoire 5 % (sc. 6) {colonne_tva}{colonne_impots}"
         "| **Prélèvements sc. 6** | Écart "
         "| Versé par l'État au sc. 1, hors prélèvements |",

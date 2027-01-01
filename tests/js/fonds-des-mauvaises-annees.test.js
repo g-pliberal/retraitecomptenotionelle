@@ -43,7 +43,14 @@ const proche = (lu, attendu, message, rel = 1e-9) => assert.ok(
   Math.abs(lu - attendu) <= Math.max(1e-9, rel * Math.abs(attendu)),
   `${message} : ${lu} au lieu de ${attendu}`);
 const hausses = (depuis, ...taux) => new Map(taux.map((t, rang) => [depuis + 1 + rang, t]));
-const seule = (regime) => new Map([[regime, 1000]]);
+/** L'indice du compte de `depuis` à `jusqua`, en euros constants. */
+function indice(depuis, jusqua) {
+  let produit = 1.0;
+  for (let annee = depuis + 1; annee <= jusqua; annee += 1) {
+    produit *= 1.0 + simulateur.indexation.taux(annee).taux;
+  }
+  return produit / simulateur.macro.coefficientPrix(depuis, jusqua);
+}
 
 test("tant que l'indice monte, rien ne sort : le fonds gagne 1 % d'une année de pensions par an", () => {
   // Placé comme la masse salariale, qui mène aussi les pensions : ce qu'il a
@@ -128,20 +135,25 @@ test("la seule baisse depuis 1946, en 2020, aurait été comblée par une réfor
 });
 
 test("chaque caisse n'y verse qu'une fois entrée au compte", () => {
-  const sert = (regime, annee, entiere = false) => servie.pensionEnCours(
-    seule(regime), 1000, 600, annee, { entiere, fonds: 0.01 });
+  // Une pension que sa caisse sert 1 000 € en 2026, et que le compte aurait servie 600.
+  const lue = (caisse, annee, entiere = false) => servie.parLaProposition(
+    [{ caisse, droit: 1000, compte: 600 }], 2010, annee, { entiere, fonds: 0.01 });
+  const sert = (...choix) => lue(...choix).pension;
   // Au régime général, dès la bascule : 920 € en 2026, dont 9,20 € au fonds.
   proche(sert("regime_general", 2026), 910.8, "2026");
-  proche(sert("regime_general", 2030), 0.99 * servie.pensionEnCours(
-    seule("regime_general"), 1000, 600, 2030), "2030");
+  proche(lue("regime_general", 2026).contribution, 9.2, "au fonds");
+  proche(sert("regime_general", 2030), 0.99 * 600 * indice(2026, 2030), "2030");
   // L'Agirc-Arrco, à son entrée, en 2030.
   assert.equal(sert("agirc_arrco", 2029), 1000);
-  proche(sert("agirc_arrco", 2030), 0.99 * 920, "Agirc-Arrco 2030");
+  proche(sert("agirc_arrco", 2030), 0.99 * (0.8 * 1000 + 0.2 * 600 * indice(2026, 2030)),
+    "Agirc-Arrco 2030");
   // Restée à part, jamais.
-  assert.equal(sert("ircantec", 2060), 600);
-  // La cible, baisse faite : l'Agirc-Arrco y est entrée, l'Ircantec non.
+  assert.equal(sert("ircantec", 2054), 1000);
+  assert.equal(sert("rci", 2070), 1000);
+  // La cible, transition finie : l'Agirc-Arrco et l'Ircantec y sont entrées, le RCI non.
   proche(sert("agirc_arrco", 2026, true), 594, "cible");
-  assert.equal(sert("ircantec", 2026, true), 600);
+  proche(sert("ircantec", 2026, true), 594, "cible de l'Ircantec");
+  assert.equal(sert("rci", 2026, true), 1000);
 });
 
 const salarie = (naissance, depart, niveau = 1.0) => simulateur.simuler(simulateur.carriereSimple({
@@ -150,7 +162,8 @@ const salarie = (naissance, depart, niveau = 1.0) => simulateur.simuler(simulate
 }));
 
 test("une pension prise après la bascule verse 1 % dès le premier jour, et les autres systèmes n'en savent rien", () => {
-  const futur = salarie(1964, 65);
+  // Parti en 2031, l'Agirc-Arrco entrée : tout vient du compte.
+  const futur = salarie(1966, 65);
   const proposition = futur.notionnel_liberal;
   const duCompte = proposition.capital_notionnel / proposition.conversion.diviseur;
   proche(proposition.contribution_fonds, 0.01 * duCompte, "la contribution");
@@ -164,7 +177,24 @@ test("une pension prise après la bascule verse 1 % dès le premier jour, et les
   }
   // Chaque année servie est ce que le fonds en laisse.
   const { niveaux } = fluxDesSystemes(simulateur, futur).notionnel_liberal;
-  proche(niveaux.get(2029), proposition.pension_totale, "2029");
+  proche(niveaux.get(2031), proposition.pension_totale, "2031");
+});
+
+test("d'un départ d'avant l'entrée de sa caisse, il ne retient d'abord que sur la base", () => {
+  const parti = salarie(1964, 65);
+  const { caisses } = parti.notionnel_liberal;
+  const { compte: base } = caisses.find((c) => c.caisse === null);
+  const { droit, compte } = caisses.find((c) => c.caisse === "agirc_arrco");
+  const { niveaux } = fluxDesSystemes(simulateur, parti).notionnel_liberal;
+  proche(niveaux.get(2029), 0.99 * base + droit, "2029");
+  proche(parti.notionnel_liberal.contribution_fonds, 0.01 * (base + compte), "la cible");
+  // De l'indépendant, il ne retient jamais rien sur la complémentaire.
+  const artisan = simulateur.simuler(simulateur.carriereSimple({
+    sexe: "H", annee_naissance: 1975, affiliation: "artisan",
+    age_debut: 20, age_liquidation: 65, niveau_salaire: 1.0,
+  })).notionnel_liberal;
+  proche(artisan.contribution_fonds,
+    0.01 * artisan.caisses.find((c) => c.caisse === null).compte, "l'artisan");
 });
 
 test("la garantie regarde la pension que le fonds laisse : son plancher reste entier", () => {
@@ -193,7 +223,7 @@ test("d'un retraité d'avant la bascule, le fonds retient 1 % de ce que la propo
   proche(aujourdhui.notionnels.notionnel_liberal - aujourdhui.garantie_vieillesse, 0.99 * compte,
     "la cible");
   proche(aujourdhui.contribution_fonds, 0.01 * compte, "ce que le fonds en retient");
-  // En 2025, la pension du droit ; en 2034, la dernière caisse a fait sa baisse.
+  // En 2025, la pension du droit ; en 2034, la dernière caisse est au compte.
   const flux = fluxDesSystemes(simulateur, retraite);
   const proposition = flux.notionnel_liberal.niveaux;
   assert.equal(proposition.get(2025), flux.actuel.niveaux.get(2025));
@@ -201,7 +231,5 @@ test("d'un retraité d'avant la bascule, le fonds retient 1 % de ce que la propo
   for (let annee = 2027; annee <= 2034; annee += 1) {
     mene *= 1.0 + simulateur.indexation.taux(annee).taux;
   }
-  // La part de l'Agirc-Arrco a gardé les prix jusqu'en 2030 : 2034 est un peu sous la cible menée.
-  const lu = proposition.get(2034) / mene;
-  assert.ok(lu > 0.985 && lu <= 1.0, `2034 : ${lu}`);
+  proche(proposition.get(2034), mene, "2034");
 });

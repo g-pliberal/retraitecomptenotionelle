@@ -185,13 +185,35 @@ def test_le_pont_rend_la_simulation_d_une_carriere_d_un_seul_statut():
     assert set(lus["a"]["diviseurs"]) == set(resultat["scenarios"]) - {"actuel"}
     assert lus["a"]["diviseurs"]["notionnel_retroactif"] == resultat["conversion"]["diviseur"]
     droit_en_vigueur = remuneration["droit_en_vigueur"]
-    # 25,5 % jusqu'au 21 novembre 2026, quand la baisse de CSG comptait la
-    # part de TVA gardée et la CTA parmi les impôts partagés (``restitution.py``).
-    assert round(remuneration["gain_net"] / droit_en_vigueur["net"] * 100, 1) == 24.7
+    # 25,5 % jusqu'au 21 novembre 2026, quand la baisse de CSG comptait la CTA
+    # parmi les impôts partagés (``restitution.py``), et 24,7 % tant que la
+    # proposition gardait la part de TVA des retraites (décision 155).
+    assert round(remuneration["gain_net"] / droit_en_vigueur["net"] * 100, 1) == 25.4
     assert remuneration["gain_net"] == remuneration["proposition"]["net"] - droit_en_vigueur["net"]
     assert droit_en_vigueur["retraite_salarie"] > 0 and droit_en_vigueur["retraite_employeur"] > 0
     assert droit_en_vigueur["net"] < droit_en_vigueur["brut"]
     assert remuneration["indemnite_csg_mensuelle"] > 0
+
+
+def test_le_pont_rend_ce_qu_un_salarie_du_prive_verse_avant_le_taux_unique():
+    """Jusqu'à l'entrée de l'Agirc-Arrco au compte, en 2030, la proposition garde
+    au salarié du privé sa cotisation, sans la CEG : 27,98 % moins 2,15 points
+    sous le plafond en 2026, quand la fiche de référence est à 18 % et 5 %."""
+    salarie = pont.CarriereSimple({
+        "annee_naissance": 1985, "sexe": "H", "affiliation": "salarie_prive_non_cadre",
+        "age_debut": 22, "age_liquidation": 65})
+    fiche = _rendu({"a": ("simulateur.simuler", pont.SIMULATEUR, salarie)})["a"]["remuneration"]
+
+    def taux(lue):
+        return (lue["retraite_salarie"] + lue["retraite_employeur"]) / lue["brut"]
+
+    assert fiche["annee"] == 2026 and fiche["entree"] == 2030
+    assert taux(fiche["avant_l_entree"]) == pytest.approx(0.2798 - 0.0215)
+    assert taux(fiche["proposition"]) == pytest.approx(0.18 + 0.05)
+    # Le fonctionnaire est au taux unique dès la bascule : rien avant.
+    fonctionnaire = _rendu({"a": ("simulateur.simuler", pont.SIMULATEUR, FONCTIONNAIRE)})
+    fonctionnaire = fonctionnaire["a"]["remuneration"]
+    assert fonctionnaire["entree"] == 2026 and fonctionnaire["avant_l_entree"] is None
 
 
 def test_le_pont_rend_une_simulation_sans_fiche_de_paie_pour_qui_a_liquide():

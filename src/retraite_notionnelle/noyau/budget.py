@@ -15,7 +15,9 @@ liquidation la reprend d'ici.
 #: liquidation du départ. Quand les régimes liquident à des dates différentes
 #: (``droit/departs.py``), chaque départ ouvre ses pensions et fait les siens : le
 #: nombre vaut pour chacun, comme pour la pension qu'un assuré mort avant son
-#: départ « eût obtenue », liquidée à son décès (``echeancier.py``). Chaque témoin écrit les siens
+#: départ « eût obtenue », liquidée à son décès (``echeancier.py``), et pour celles que
+#: les caisses gardées à leurs règles par la proposition ouvrent au départ qu'elle
+#: reporte à son âge légal. Chaque témoin écrit les siens
 #: (``tests/temoins/simulations.json``), le portage les refait, et un test
 #: refuse qu'un seul dépasse ce nombre, par départ.
 APPELS_DECLARES = 6

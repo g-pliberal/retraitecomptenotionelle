@@ -100,13 +100,13 @@ l'indice du compte (§5). Trois règles en découlent, et le scénario décide :
 - dans les scénarios **3 et 5**, la réforme commence à la bascule : les pensions
   liquidées à compter d'elle suivent l'indice du compte, celles qui l'étaient
   déjà gardent les prix que le droit leur promet ;
-- dans la proposition (**6**), les pensions liquidées à compter de la bascule
-  suivent l'indice du compte. Celles qui l'étaient déjà vont par cinquièmes de
-  ce que le droit en sert à ce que le compte en aurait servi, et suivent
-  l'indice du compte dès que leur caisse y entre : à la bascule pour les régimes
-  de base, en 2030 pour l'Agirc-Arrco, qui ne baisse les siennes qu'à partir de
-  là. Une caisse qui a encore des réserves garde sa règle. C'est la transition
-  de la proposition, et d'elle seule
+- dans la proposition (**6**), chaque caisse entre au compte à sa date : les
+  régimes de base à la bascule, une complémentaire quand ses réserves sont
+  épuisées, l'Agirc-Arrco en 2030. Ce que la caisse sert va alors, par
+  cinquièmes, de ce que le droit en sert à ce que le compte en aurait servi, et
+  suit l'indice du compte. Jusque-là, elle sert ses pensions à ses règles,
+  celles d'avant la bascule comme celles d'après, et garde ses cotisations.
+  C'est la transition de la proposition, et d'elle seule
   (`data/reference/regles/proposition/transition_des_pensions_en_cours.yaml`).
 
 Une pension qui suit la masse salariale baisse en euros l'année où celle-ci
@@ -1520,32 +1520,35 @@ pas parmi les scénarios 2 à 5 parce qu'elle ne répond pas à la même questio
 elle ne mesure plus ce qui a été versé, mais ce qu'une réforme choisirait de
 reconnaître. C'est précisément la question que pose le scénario 6.
 
-### Scénario 6 — la proposition libérale : un taux unique dès la bascule, un pilier capitalisé, et une garantie vieillesse
+### Scénario 6 — la proposition libérale : un taux unique, caisse par caisse, un pilier capitalisé, et une garantie vieillesse
 
 Le scénario 6 est la proposition du Parti libéral français. C'est **exactement
 le scénario 4** — compte rétroactif depuis l'origine de la répartition,
 cotisation salariale et patronale confondues, même âge de référence, même
 indexation, même coefficient de conversion — à six différences près, qui sont
 les termes de la proposition : le taux unique, la garantie vieillesse, le pilier
-capitalisé, l'âge légal de départ, et, au § 3, la transition des pensions déjà
-servies et le fonds des mauvaises années.
+capitalisé, l'âge légal de départ, et, au § 3, la transition caisse par caisse
+et le fonds des mauvaises années.
 
-**Un taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %, à compter de la bascule.** Parts salariale et
-patronale additionnées, le même pour tous les statuts, prélevé une fois sur la
-rémunération — comme le taux d'acquisition commun ci-dessus, mais seulement à
-partir de l'année de bascule (`taux_cotisation_liberal`,
-`source_cotisations = taux_historiques_puis_uniforme`). Avant la bascule, rien
-ne change : ce qui a été cotisé sous le système actuel est porté au compte tel
-qu'il a été prélevé, aux taux réels de chaque régime, salariale et patronale
-confondues — c'est le scénario 4. Une personne née en 1975, entrée à <!--chiffre:illustration()-->21<!--/--> ans et
-partie à <!--chiffre:illustration()-->64<!--/--> ans, cotise donc aux taux réels de chacune de ses années
-jusqu'à la bascule, puis à <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % de <!--chiffre:mesure(parametre?nom=annee_bascule)-->2026<!--/--> à son départ, en 2039. Qui a
-liquidé avant la bascule n'a aucune année à <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % : son compte est
-celui du scénario 4 ; ne l'en séparent que la garantie, les étapes qui y mènent
-et ce que le fonds des mauvaises années retient. Pour les années
-d'après, un fonctionnaire, un artisan et un salarié du privé de même
-rémunération acquièrent le même capital : les statuts qui cotisaient plus de
-<!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % descendent sous le scénario 4, ceux qui cotisaient moins remontent,
+**Un taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %, quand toutes les caisses de l'assuré sont au
+compte.** Parts salariale et patronale additionnées, le même pour tous les
+statuts, prélevé une fois sur la rémunération — comme le taux d'acquisition
+commun ci-dessus, mais à compter de cette année-là (`taux_cotisation_liberal`,
+`source_cotisations = taux_historiques_puis_uniforme`). Un fonctionnaire, un
+agriculteur, un agent de régime spécial n'ont pas de complémentaire à part :
+pour eux, c'est <!--chiffre:mesure(parametre?nom=annee_bascule)-->2026<!--/-->. Un salarié du privé attend l'Agirc-Arrco, en 2030. Jusque-là,
+rien ne change à ce qui s'inscrit : ce qui est cotisé est porté au compte tel
+qu'il est prélevé, aux taux réels de chaque régime, salariale et patronale
+confondues — c'est le scénario 4. La CEG et la CET, qui n'ouvrent pas de droits
+et n'entrent dans aucun compte, cessent dès la bascule. Une personne née en
+1975, entrée à <!--chiffre:illustration()-->21<!--/--> ans et partie à <!--chiffre:illustration()-->64<!--/--> ans, toujours salariée du privé, cotise
+donc aux taux réels de chacune de ses années jusqu'en 2029, puis à <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %
+jusqu'à son départ. Qui a liquidé avant la bascule n'a aucune année à <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % :
+son compte est celui du scénario 4 ; ne l'en séparent que la garantie, les
+étapes qui y mènent et ce que le fonds des mauvaises années retient. Une fois
+leurs caisses au compte, un fonctionnaire, un artisan et un salarié du privé de
+même rémunération acquièrent le même capital : les statuts qui cotisaient plus
+de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % descendent sous le scénario 4, ceux qui cotisaient moins remontent,
 d'autant plus que la carrière est récente.
 
 **Une garantie vieillesse, avancée par l'impôt.** Elle remplace l'ASPA et en
@@ -1670,8 +1673,9 @@ silence à une pension de répartition. Le code le tient à part
 (`ResultatNotionnel.capitalisation`), et la somme des deux n'existe que sous un
 nom qui le dit (`pension_totale`).
 
-**Ce qui l'alimente.** DEUX cotisations, prélevées à compter de l'année de
-bascule (`annee_bascule`, <!--chiffre:mesure(parametre?nom=annee_bascule)-->2026<!--/-->) sur la **même assiette** que la
+**Ce qui l'alimente.** DEUX cotisations, prélevées dès que l'assuré passe au
+taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % — en <!--chiffre:mesure(parametre?nom=annee_bascule)-->2026<!--/--> pour un fonctionnaire, en 2030 pour un salarié
+du privé, jamais pour qui part avant —, sur la **même assiette** que la
 cotisation notionnelle de l'année, et **en plus** d'elle.
 
 La première est obligatoire : <!--chiffre:mesure(parametre?nom=taux_capitalisation_obligatoire)-->5<!--/--> % (`taux_capitalisation_obligatoire`). L'effort
@@ -2221,7 +2225,7 @@ branche vieillesse dans sa version en vigueur au 1er février 2026, et le
 **forfait social**, que l'article L. 241-3, 1° lui donne en entier — ensemble
 <!--chiffre:mesure(restitution?quoi=part_du_poste&annee=2024)-->28<!--/--> % du poste en 2024, entre <!--chiffre:mesure(restitution?quoi=part_du_poste&annee=2019)-->27<!--/--> % en 2019 et <!--chiffre:mesure(restitution?quoi=part_du_poste&annee=2020)-->29<!--/--> % en 2020. Ils sont
 supprimés. Le solde revient par une baisse de la CSG sur les revenus
-d'activité, de <!--chiffre:mesure(restitution?quoi=points_csg&annee=2026)-->0,6<!--/--> point en 2026.
+d'activité, de <!--chiffre:mesure(restitution?quoi=points_csg&annee=2026)-->1,0<!--/--> point en 2026.
 
 Et il faut dire ce que cette baisse n'est pas. **La CSG sur les revenus
 d'activité ne finance aujourd'hui aucune retraite** : ses <!--chiffre:illustration()-->9,20<!--/--> points vont à la

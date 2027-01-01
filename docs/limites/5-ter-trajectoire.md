@@ -75,24 +75,37 @@ désormais CALCULÉ, section « Le solde, et non le coût » de la même page, �
 partir des ressources que le COR publie ; il n'est toujours pas appliqué, et le
 § 5 dit ce que cette distinction coûte.
 
-**La transition des pensions en cours, dans la proposition.** Une pension déjà
-servie à la bascule passe de ce que le droit sert à ce que le compte servirait
-par cinquièmes, et chaque caisse n'entre au compte qu'une fois ses réserves
-épuisées ; ses pensions suivent alors la masse salariale. La règle est une
-fiche, `data/reference/regles/proposition/transition_des_pensions_en_cours.yaml`,
-et son calcul est dans `moteur/js/revalorisation.js`. Ce qu'elle laisse de côté
-va surtout dans un sens : la proposition coûterait un peu plus que la page ne le
-dit. Jusqu'à son entrée, le programme laisse à une caisse ses règles pour les
-pensions qu'elle ouvre et ses cotisations pour les actifs qu'elle assure ; le
-calcul sert au compte toute pension nouvelle et fait cotiser tout le monde au
-taux unique dès la bascule. Les réserves qu'une caisse emploie d'ici là ne
-couvrent rien du déficit compté. L'année où chacune entre est écrite dans la
-fiche, pour la bascule de référence : un test la relit dans la projection des
-réserves (`test_la_transition_fait_entrer_chaque_caisse_a_l_annee_projetee`), mais
-elle ne bouge ni avec les variantes de population ni avec un réglage. Quand
-plusieurs caisses servent une même pension, l'écart entre le droit et le compte
-se partage entre elles à proportion de ce que chacune sert. Et les réversions
-déjà versées restent sur les prix : la proposition les garde telles quelles.
+**La transition de la proposition, caisse par caisse.** La retraite de base passe
+au compte à la bascule ; une complémentaire n'y entre qu'une fois ses réserves
+épuisées. D'ici là, elle garde ses cotisations, sans la CEG ni la CET, et sert
+ses pensions à ses règles, les anciennes et les nouvelles, sans l'argent de
+l'État. À son entrée, ses cotisants passent à <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %, et ses pensions vont par
+cinquièmes à celles du compte, puis suivent la masse salariale. La règle est une
+fiche, `data/reference/regles/proposition/transition_des_pensions_en_cours.yaml` ;
+son calcul est dans `moteur/js/transition.js` et `moteur/js/revalorisation.js`.
+Ce qu'elle laisse de côté :
+
+- **Les réserves ne couvrent rien du déficit compté.** Jusqu'en 2029, près d'un
+  point de PIB par an de ce déficit est celui de l'Agirc-Arrco, que ses réserves
+  paient. La dette affichée ignore les réserves de tous les systèmes : elle le
+  compte comme un emprunt, et celle de la proposition en est plus haute d'autant.
+- **L'année d'entrée est écrite dans la fiche**, pour la bascule de référence. Un
+  test la relit dans la projection des réserves
+  (`test_la_transition_fait_entrer_chaque_caisse_a_l_annee_projetee`), mais elle
+  ne bouge ni avec les variantes de population ni avec un réglage.
+- **Deux caisses manquent à la grille, une autre y pèse trop.** Aucune carrière
+  type n'est celle d'un avocat ou d'un navigant : ce que leurs caisses encaissent
+  et versent à part, moins d'un vingtième de point de PIB, n'est compté d'aucun
+  côté. Et les contractuels publics donnent à l'Ircantec plus de deux fois le
+  poids que le COR lui compte : la dépense de la proposition en est plus haute,
+  de deux milliards d'euros par an au plus, jusqu'à son entrée en 2055. La
+  ventilation par caisse des avantages (§ 5 bis) corrige ce poids ; les rapports
+  de masses dont le coût est tiré gardent celui de la grille.
+- **Qui a plusieurs complémentaires attend la dernière.** Il ne passe à
+  <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % que quand toutes ses caisses sont au compte, et garde d'ici là les
+  cotisations de chacune.
+- **Les réversions déjà versées restent sur les prix** : la proposition les garde
+  telles quelles.
 
 **Le fonds des mauvaises années, dans la proposition.** Il reçoit un centième de
 chaque pension que l'indice du compte revalorise, et ne paie que l'année où cet
@@ -540,11 +553,11 @@ projetée. Le rapport de masses varie ainsi de <!--chiffre:mesure(derive_cor?ann
 **La seconde lecture améliore le solde moyen.** Elle réduit la dépense
 de la proposition quatre années sur cinq, et chaque année de 2042 à 2069.
 En 2070, les pensions contributives représentent
-<!--chiffre:mesure(part_pib?scenario=6&annee=2070&borne=haute)-->8,189<!--/--> % du PIB (<!--chiffre:mesure(part_pib?scenario=6&annee=2070)-->8,189<!--/--> % dans la première lecture).
-Sur 2026-2070, le solde moyen atteint <!--chiffre:mesure(solde_moyen?scenario=6&borne=haute)-->−0,23<!--/--> % du PIB
-(<!--chiffre:mesure(solde_moyen?scenario=6)-->−0,30<!--/--> % dans la première lecture). En 2070, le coefficient d'équilibre
-est de <!--chiffre:mesure(coefficient?scenario=6&borne=haute)-->1,193<!--/--> (<!--chiffre:mesure(coefficient?scenario=6)-->1,193<!--/-->) et la dette nette de
-<!--chiffre:mesure(dette?scenario=6&borne=haute)-->27<!--/--> % du PIB (<!--chiffre:mesure(dette?scenario=6)-->31<!--/--> %). Le signe négatif correspond à une réserve,
+<!--chiffre:mesure(part_pib?scenario=6&annee=2070&borne=haute)-->8,808<!--/--> % du PIB (<!--chiffre:mesure(part_pib?scenario=6&annee=2070)-->8,808<!--/--> % dans la première lecture).
+Sur 2026-2070, le solde moyen atteint <!--chiffre:mesure(solde_moyen?scenario=6&borne=haute)-->−0,69<!--/--> % du PIB
+(<!--chiffre:mesure(solde_moyen?scenario=6)-->−0,77<!--/--> % dans la première lecture). En 2070, le coefficient d'équilibre
+est de <!--chiffre:mesure(coefficient?scenario=6&borne=haute)-->1,088<!--/--> (<!--chiffre:mesure(coefficient?scenario=6)-->1,088<!--/-->) et la dette nette de
+<!--chiffre:mesure(dette?scenario=6&borne=haute)-->53<!--/--> % du PIB (<!--chiffre:mesure(dette?scenario=6)-->57<!--/--> %). Le signe négatif correspond à une réserve,
 plus importante dans la seconde lecture. Les deux colonnes de la page Coût
 gardent la même dépense du système actuel et la même garantie vieillesse,
 calculée à partir de la distribution des pensions.

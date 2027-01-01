@@ -1,10 +1,12 @@
 schema_version: 1
 id: transition_des_pensions_en_cours
-nom: La transition des pensions déjà servies à la bascule, par cinquièmes
+nom: La transition, caisse par caisse, des cotisations et des pensions
 depuis:
   date: pension.echeance
   valeur: {parametre: annee_bascule}
 operations:
 - operation: ajouter
   vise: transition_des_pensions_en_cours
-  motif: « Les pensions déjà servies passent par cinquièmes, de 2026 à 2030 »
+  motif: >-
+    « Une complémentaire qui a des réserves garde ses cotisations et ses pensions
+    jusqu'à ce qu'elles s'épuisent ; elle entre alors au compte »

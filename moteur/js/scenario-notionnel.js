@@ -20,8 +20,9 @@
  * Voir ``AgeConversionDroitsAcquis``.
  *
  * **Scénario 6, la proposition libérale.** Le scénario 4 jusqu'à la bascule,
- * puis un taux unique de 18 % pour tous — c'est le constructeur qui le porte —,
- * puis une garantie
+ * puis un taux unique de 18 % — c'est le constructeur qui le porte — dès que
+ * la caisse complémentaire de l'assuré n'a plus de réserves, sa pension de cette
+ * caisse passant alors au compte (`transition.js`) ; puis une garantie
  * vieillesse par-dessus : différentielle, individualisée, financée par l'impôt,
  * ouverte à 65 ans comme l'ASPA qu'elle remplace. Elle est gardée à part dans
  * ``garantie_vieillesse``, étape par étape.
@@ -33,7 +34,7 @@ import {
   AgeConversionDroitsAcquis, SituationFoyer, StockAgeLegal, TableConversion,
 } from "./config.js";
 import {
-  SANS_DATE_D_EFFET, dateDEffet, minorationServie, passageDeMinoration,
+  SANS_DATE_D_EFFET, dateDEffet, minorationServie, partsDeLaMajoration, passageDeMinoration,
 } from "./droit/commun.js";
 import { departs } from "./droit/departs.js";
 import { pensionsEtrangeresServies } from "./droit/etranger.js";
@@ -57,7 +58,7 @@ const A_LA_BASCULE = new WeakMap();
 /** Produit les deux variantes de comptes notionnels. */
 export class ScenarioNotionnel {
   constructor(constructeur, convertisseur, ageReference, scenarioActuel, parametres,
-              capitalisation = null) {
+              capitalisation = null, transition = null) {
     this.constructeur = constructeur;
     this.convertisseur = convertisseur;
     this.ageReference = ageReference;
@@ -67,6 +68,8 @@ export class ScenarioNotionnel {
     // scénarios ne le reçoivent pas, et ne peuvent donc pas le servir par
     // inadvertance.
     this.capitalisation = capitalisation;
+    // La transition des caisses, de même (`transition.js`).
+    this.transition = transition;
     // La règle du stock est facultative ; un nom que le moteur ne connaît pas
     // est une faute de programme, qui doit remonter.
     const regle = parametres.stock_age_legal ?? null;
@@ -164,15 +167,96 @@ export class ScenarioNotionnel {
    * Le scénario 4 jusqu'à la bascule, 18 % ensuite, puis la garantie.
    *
    * Le compte est celui de `retroactif` : ce qui l'alimente — les taux réels
-   * jusqu'à la bascule, 18 % pour tous à compter d'elle — tient aux paramètres
-   * du constructeur. Ce que cette méthode ajoute est le pilier et la garantie
-   * (`avecLePilierEtLaGarantie`).
+   * jusqu'à la bascule, 18 % à compter d'elle, ou de l'entrée de sa caisse —
+   * tient au constructeur. Ce que cette méthode ajoute est ce que chaque caisse
+   * en garde (`parCaisse`), puis le pilier et la garantie
+   * (`avecLePilierEtLaGarantie`). `actuel` est le scénario 1 de cette carrière,
+   * quand l'appelant l'a déjà.
    */
   liberal(carriere, regimeFusionne = null,
-          libelle = "Comptes notionnels rétroactifs, taux unique dès la bascule et garantie vieillesse",
-          fonds = 0.0) {
+          libelle = "Comptes notionnels rétroactifs, taux unique et garantie vieillesse",
+          fonds = 0.0, actuel = null) {
+    const compte = this.retroactif(carriere, regimeFusionne, libelle);
     return this.avecLePilierEtLaGarantie(
-      carriere, this.retroactif(carriere, regimeFusionne, libelle), fonds);
+      carriere, this.transition === null ? compte : this.parCaisse(carriere, compte, actuel),
+      fonds);
+  }
+
+  /**
+   * La pension de `resultat_`, caisse par caisse, sous la transition de la
+   * proposition : ce que les cotisations faites à chacune achètent au compte
+   * (`compte`), et ce qu'elle-même sert au départ sous ses règles (`droit`,
+   * majoration pour enfants comprise), l'un et l'autre par an, en euros du
+   * départ. La première, `null`, est la retraite de base et tout ce que la
+   * bascule absorbe. `droit` reste à zéro quand aucune caisse n'a plus rien à
+   * servir (`_gardeUneCaisse`).
+   *
+   * LA PENSION RENDUE EST LA CIBLE, ce que l'assuré touche une fois sa
+   * transition finie : le compte de chaque caisse qui doit y entrer, et ce que
+   * sert elle-même celle qui n'y entre pas, dont le compte ne reçoit rien. Le
+   * chemin qui y mène, année par année, est à
+   * `RevalorisationServie.parLaProposition`. Le diviseur est celui du niveau de
+   * vie que toutes ses cotisations supposent.
+   */
+  parCaisse(carriere, resultat_, actuel = null) {
+    const { transition } = this;
+    const { compte, conversion } = resultat_;
+    const caisses = new Map([[null, { caisse: null, droit: 0.0, compte: 0.0 }]]);
+    const celle = (code) => {
+      const caisse = transition.caisseDe(code);
+      if (!caisses.has(caisse)) caisses.set(caisse, { caisse, droit: 0.0, compte: 0.0 });
+      return caisses.get(caisse);
+    };
+    let horsDuCompte = 0.0;
+    for (const [code, capital] of Object.entries(compte.capital_par_regime)) {
+      celle(code).compte += capital / conversion.diviseur;
+      if (transition.entreeDe(code) === null) horsDuCompte += capital;
+    }
+    if (actuel !== null || this._gardeUneCaisse(carriere)) {
+      for (const [regime, montant] of this.droitsParRegime(carriere, actuel)) {
+        celle(regime).droit += montant;
+      }
+    }
+    resultat_.caisses = [...caisses.values()].map((celleCi) => (
+      { ...celleCi, entree: transition.entreeDe(celleCi.caisse) }));
+    resultat_.pension_des_caisses = resultat_.caisses
+      .reduce((somme, { entree, droit }) => (entree === null ? somme + droit : somme), 0.0);
+    resultat_.capital_notionnel = compte.capital - horsDuCompte;
+    resultat_.pension_annuelle = resultat_.capital_notionnel / conversion.diviseur
+      + resultat_.pension_des_caisses;
+    return resultat_;
+  }
+
+  /** Ce que chaque régime de répartition sert lui-même au départ de cette
+   *  carrière, sous ses règles, sa part de la majoration pour enfants comprise :
+   *  des couples de son code et d'un montant annuel. */
+  droitsParRegime(carriere, actuel = null) {
+    const { pensions_par_regime, avantages_appliques } = actuel
+      ?? this.scenarioActuel.calculer(carriere);
+    return [...pensions_par_regime.map(({ regime, montant }) => [regime, montant]),
+      ...partsDeLaMajoration(avantages_appliques)].filter(([regime]) => !this._isole(regime));
+  }
+
+  /**
+   * Une caisse de cette carrière a-t-elle à servir une pension sous la
+   * proposition : parce qu'elle n'entre jamais au compte, ou parce qu'elle n'y
+   * est pas encore le jour d'un départ que la proposition régit ? Ce que les
+   * autres servaient avant la bascule se lit ce jour-là
+   * (`caissesDeLaProposition`, `revalorisation.js`), et non au départ.
+   */
+  _gardeUneCaisse(carriere) {
+    const { affiliations } = this.constructeur;
+    const { transition } = this;
+    const depart = carriere.anneeLiquidation;
+    const vus = new Set();
+    return carriere.lignes.some(({ affiliation, annee }) => affiliations
+      .regimes(affiliation, annee, affiliations.dateEntree(carriere, affiliation, annee))
+      .some((code) => {
+        if (vus.has(code)) return false;
+        vus.add(code);
+        const entree = transition.entreeDe(code);
+        return entree === null || (depart >= transition.bascule && depart < entree);
+      }));
   }
 
   /**
@@ -185,7 +269,8 @@ export class ScenarioNotionnel {
    *
    * `fonds` est ce que le fonds des mauvaises années retient de la pension du
    * compte (fiche `fonds_des_mauvaises_annees`), avant la garantie : elle
-   * complète ce que l'assuré touche, et son plancher reste entier.
+   * complète ce que l'assuré touche, et son plancher reste entier. Une caisse
+   * restée à part n'y verse rien.
    */
   avecLePilierEtLaGarantie(carriere, resultat_, fonds = 0.0) {
     // Le pilier capitalisé D'ABORD : la garantie regarde toutes les
@@ -197,7 +282,8 @@ export class ScenarioNotionnel {
       ? 0.0 : resultat_.capitalisation.rente_annuelle;
     resultat_.rente_capitalisation_volontaire = resultat_.capitalisation === null
       ? 0.0 : resultat_.capitalisation.rente_volontaire;
-    resultat_.contribution_fonds = resultat_.pension_annuelle * fonds;
+    resultat_.contribution_fonds = (resultat_.pension_annuelle
+      - resultat_.pension_des_caisses) * fonds;
     resultat_.pension_annuelle -= resultat_.contribution_fonds;
     const garantie = this._garantieVieillesse(
       carriere, resultat_.pension_annuelle,
@@ -221,9 +307,11 @@ export class ScenarioNotionnel {
    * Le pilier capitalisé, bâti sur les assiettes du compte notionnel.
    *
    * Il n'en construit pas d'autre : la cotisation capitalisée est prélevée sur
-   * la MÊME assiette, la même année, que la cotisation notionnelle. Les deux ne
-   * peuvent donc pas diverger — ni sur le plafonnement, ni sur les années
-   * d'interruption, ni sur l'année du départ, qui n'est pleine pour personne.
+   * la MÊME assiette, la même année, que la cotisation au taux unique. Les deux
+   * ne peuvent donc pas diverger — ni sur le plafonnement, ni sur les années
+   * d'interruption, ni sur l'année du départ, qui n'est pleine pour personne —,
+   * et tant que la caisse de l'assuré reste à part, il ne verse ni l'une ni
+   * l'autre.
    *
    * La garantie vieillesse REGARDE cette rente : le plancher se compare à
    * l'ensemble de la pension obligatoire, répartition et capitalisation. Une
@@ -235,11 +323,8 @@ export class ScenarioNotionnel {
     // chômage n'y verse rien, personne ne payant ses dix points.
     const assiettes = new Map(
       resultat_.compte.cotisations
-        .filter((c) => {
-          const ligne = carriere.ligne(c.annee);
-          return ligne !== null && ligne.cotise;
-        })
-        .map((c) => [c.annee, c.assiette_retenue]),
+        .filter((c) => c.assiette_unique > 0.0)
+        .map((c) => [c.annee, c.assiette_unique]),
     );
     return this.capitalisation.construire({
       assiettes,
@@ -689,6 +774,10 @@ function resultat(champs) {
     //: Ce que le fonds des mauvaises années a retenu de la pension, que
     //: `pension_annuelle` ne compte plus : la proposition seule en a un.
     contribution_fonds: 0.0,
+    //: La pension de la proposition, caisse par caisse, et ce qu'en servent
+    //: celles qui n'entrent pas au compte (`parCaisse`) : rien ailleurs.
+    caisses: [],
+    pension_des_caisses: 0.0,
     ...champs,
     pension_mensuelle: champs.pension_annuelle / 12.0,
     pension_totale: champs.pension_annuelle,

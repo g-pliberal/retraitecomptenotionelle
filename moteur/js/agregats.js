@@ -268,7 +268,7 @@ const CHAMPS_COUT_ANNUEL = [
 const CHAMPS_AVENIR_ANNUEL = [
   "annee", "projete", "base", "coefficient_constants", "pib", "dependance",
   "facteur_assiette_liberal", "part_derives", "reversion_servie",
-  "reforme_en_vigueur", "part_stock", "rapport_baisse_entiere", "base_modele",
+  "reforme_en_vigueur", "part_stock", "rapport_au_compte", "base_modele",
   "facteur_reversion", "tetes", "salaire_reel", "derive",
 ];
 

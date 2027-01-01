@@ -107,8 +107,8 @@ def lire(parametres, etudes_faites: dict) -> dict[str, float]:
         "coefficient_2070": solde.annee(C.HORIZON).coefficient(liberal),
         "tva_affectee": AssietteTva(RACINE_DONNEES).recette_supplementaire(
             parametres.taux_tva_liberal) * 100,
-        # La part de TVA gardée et le point de taxe sur la valeur du terrain
-        # (décisions 79 à 81 du programme), en moyenne sur la projection.
+        # Le point de taxe sur la valeur du terrain (décisions 80 et 81 du
+        # programme), en moyenne sur la projection.
         "recettes_hors_travail": 100 * somme_ordonnee(
             ligne.recettes_affectees_de(liberal) for ligne in projection) / len(projection),
         "solde_moyen_prospectif":

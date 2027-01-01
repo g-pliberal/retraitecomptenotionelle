@@ -1371,17 +1371,21 @@ def _carriere_modeste(simulateur, age_liquidation: float, **kwargs) -> Carriere:
     )
 
 
-def test_le_scenario_6_preleve_18_pour_cent_pour_tous_a_compter_de_la_bascule(simulateur):
-    """Les taux réels avant la bascule, 18 % pour tous à compter d'elle.
+def test_le_scenario_6_preleve_18_pour_cent_des_que_la_caisse_entre_au_compte(simulateur):
+    """Les taux réels avant la bascule, 18 % pour tous une fois sa caisse entrée.
 
     Une personne née en 1975 a cotisé sous le système actuel de 1996 à 2025 :
     ces années sont portées au compte telles qu'elles ont été prélevées, à
-    l'euro près celles du scénario 4. De 2026 à son départ, un seul taux,
-    salariale et patronale confondues, prélevé une fois sur la rémunération —
-    le même pour le salarié et pour le fonctionnaire.
+    l'euro près celles du scénario 4. Ensuite, un seul taux, salariale et
+    patronale confondues, prélevé une fois sur la rémunération : dès 2026 pour
+    le fonctionnaire, en 2030 pour le salarié, que l'Agirc-Arrco garde jusque-là
+    (décisions 40 et 154). D'ici là, il verse 17,96 % au régime général (15,45 %
+    plafonnés, 2,51 % déplafonnés) et 7,87 % à l'Agirc-Arrco, sans la CEG ni la
+    CET : 25,83 %.
     """
     bascule = simulateur.parametres.annee_bascule
-    for affiliation in ("salarie_prive_non_cadre", "fonctionnaire_etat"):
+    for affiliation, entree in (("salarie_prive_non_cadre", 2030),
+                                ("fonctionnaire_etat", bascule)):
         comparaison = simulateur.simuler(simulateur.carriere_simple(
             annee_naissance=1975, sexe="F", affiliation=affiliation,
             age_debut=21, age_liquidation=64, niveau_salaire=0.5, jour_naissance=15,
@@ -1405,9 +1409,9 @@ def test_le_scenario_6_preleve_18_pour_cent_pour_tous_a_compter_de_la_bascule(si
             assert liberal[annee].cotisation == pytest.approx(quatre[annee].cotisation), (
                 affiliation, annee)
         for annee in apres:
-            assert liberal[annee].taux_effectif == pytest.approx(0.18), (affiliation, annee)
-            assert liberal[annee].cotisation == pytest.approx(
-                0.18 * liberal[annee].assiette_retenue)
+            taux = 0.18 if annee >= entree else 0.2583
+            assert liberal[annee].taux_effectif == pytest.approx(taux), (affiliation, annee)
+            assert liberal[annee].cotisation == pytest.approx(taux * liberal[annee].revenu)
 
 
 def test_avant_la_bascule_le_scenario_6_est_le_scenario_4(simulateur):

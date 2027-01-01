@@ -8265,19 +8265,18 @@ base des conventions collectives ». Trois étapes en naissent ; les étapes 4 e
 
 ### 186. Le programme du parti sur les retraites : chaque grande idée étudiée à fond, aux sources, puis le modèle et le site qui la montrent — `en cours`
 
-**Reprise, au 31 décembre 2026.** Le propriétaire veut que les faits
+**Reprise, au 1er janvier 2027.** Le propriétaire veut que les faits
 l'emportent sur ses décisions passées, et que les scénarios ne se mélangent
-jamais (note `186/2026-12-31-tri-des-decisions.md`). La proposition mène les
-pensions déjà servies à leur nouveau montant par cinquièmes (note
-`186/2026-12-31-transition-des-pensions-en-cours.md`), et un fonds nourri par
-1 % de chaque pension la tient l'année où les salaires reculent
-(`186/2026-12-31-fonds-des-mauvaises-annees.md`). Restent, pour elle seule et le
-test d'abord : les décisions 154 et 155, une caisse garde ses cotisations et ses
-pensions tant qu'elle a des réserves (`186/2026-12-31-recettes-au-rythme-des-caisses.md`) ;
-dans le simulateur, la courbe de la pension d'un retraité au lieu d'un seul
-montant ; puis la présentation des adhérents, à refaire sur ces chiffres. Le
-propriétaire doit encore dire quand commencent les 5 % épargnés du salarié du
-privé, et ce que devient un fonds qui ne sert pas.
+jamais (note `186/2026-12-31-tri-des-decisions.md`). La proposition suit
+maintenant un seul calendrier : une caisse qui a des réserves garde ses
+cotisations et ses pensions jusqu'à leur épuisement, puis entre au compte, où ses
+pensions passent par cinquièmes (note `186/2027-01-01-recettes-au-calcul.md`). Il
+manque 56 milliards d'euros en 2026 au lieu de 100, mais l'équilibre ne vient
+qu'en 2063. Restent, dans le simulateur, la courbe de la pension d'un retraité au
+lieu d'un seul montant, le test d'abord ; puis la présentation des adhérents, à
+refaire sur ces chiffres. Le propriétaire doit encore dire ce que devient le
+fonds de 1 %, qui ne sert jamais sur les hypothèses du site, et si les réversions
+déjà versées suivent les salaires ou les prix.
 
 **D'où elle vient.** Le 6 novembre 2026, le propriétaire demande un bilan :
 les vagues se succèdent, et le chantier semble sans fin. La session mesure

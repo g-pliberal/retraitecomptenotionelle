@@ -399,20 +399,29 @@ def test_la_pension_de_repartition_ne_bouge_pas_avec_le_pilier():
     assert resultat_avec.pension_totale > resultat_avec.pension_annuelle
 
 
-def test_rien_avant_l_annee_de_bascule(simulateur):
-    """Les années d'avant gardent leurs taux et ne versent rien au pilier."""
+@pytest.mark.parametrize("affiliation, ouverture", [
+    ("fonctionnaire_etat", 2026), ("salarie_prive_non_cadre", 2030)])
+def test_l_epargne_commence_quand_la_cotisation_passe_a_18_pour_cent(
+        simulateur, affiliation, ouverture):
+    """« Quand il passe à 18 %, en 2030 » (décision 156), pour un salarié du privé,
+    que l'Agirc-Arrco garde jusque-là ; dès la bascule pour un fonctionnaire, qui
+    n'a pas de complémentaire à part. Les années d'avant ne versent rien."""
     comparaison = simulateur.simuler(simulateur.carriere_simple(
-        annee_naissance=1970, sexe="H", affiliation="salarie_prive_non_cadre",
+        annee_naissance=1970, sexe="H", affiliation=affiliation,
         age_debut=20, age_liquidation=64,
     ))
-    pilier = comparaison.notionnel_liberal.capitalisation
-    assert pilier.annee_ouverture == simulateur.parametres.annee_bascule
-    assert min(a.annee for a in pilier.annees) == 2026
-    assert all(a.versement_brut == 0 for a in pilier.annees if a.annee < 2026)
+    liberal = comparaison.notionnel_liberal
+    pilier = liberal.capitalisation
+    assert pilier.annee_ouverture == ouverture
+    assert min(a.annee for a in pilier.annees if a.versement_brut > 0) == ouverture
+    a_18 = [c.annee for c in liberal.compte.cotisations
+            if c.annee >= 2026 and c.taux_effectif == pytest.approx(0.18)]
+    assert a_18 == [a.annee for a in pilier.annees if a.versement_brut > 0]
 
 
 def test_le_pilier_s_ouvre_a_la_bascule_choisie():
-    """Une bascule en 2040 ouvre le pilier en 2040, sur l'assiette du régime fusionné.
+    """Une bascule en 2040 ouvre le pilier en 2040, sur l'assiette du régime
+    fusionné ; une bascule en 2026, en 2030, à l'entrée de l'Agirc-Arrco.
 
     Le pilier avait sa propre date, figée à 2026 : une bascule en 2040 lui
     laissait quatorze années prélevées sur l'assiette d'AVANT la bascule, la
@@ -428,14 +437,16 @@ def test_le_pilier_s_ouvre_a_la_bascule_choisie():
         simulateur = Simulateur(Parametres(annee_bascule=bascule))
         resultat = simulateur.simuler(simulateur.carriere_simple(**carriere)).notionnel_liberal
         pilier = resultat.capitalisation
-        assert pilier.annee_ouverture == bascule
-        assert min(a.annee for a in pilier.annees) == bascule
+        assert pilier.annee_ouverture == max(bascule, 2030)
+        assert min(a.annee for a in pilier.annees) == max(bascule, 2030)
         revenus = {c.annee: c.revenu for c in resultat.compte.cotisations}
         for annee in pilier.annees:
             # L'assiette du régime fusionné : le revenu, sous le plafond global.
             assert annee.assiette <= revenus.get(annee.annee, 0.0) * (1 + 1e-12)
         rentes[bascule] = pilier.rente_annuelle
-    assert 0.0 < rentes[2040] < 0.6 * rentes[2026]
+    # Seize années versées, de 2040 à 2055, contre vingt-six depuis 2030, dont
+    # les dix premières ont porté intérêt le plus longtemps.
+    assert 0.0 < rentes[2040] < 16 / 26 * rentes[2026]
 
 
 def test_qui_a_liquide_avant_la_bascule_n_a_pas_de_pilier(simulateur):

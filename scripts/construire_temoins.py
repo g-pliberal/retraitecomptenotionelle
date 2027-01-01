@@ -2533,6 +2533,11 @@ def _pages() -> dict:
             "indice": "majore", "salaire": "520", "primes": "0.2",
             "situation": "retraite", "saisie_par": "pension", "pension": "2200",
         }),
+        # L'avocat né en 1990 (action 186) : sa caisse entre au compte en 2042, avant
+        # son départ ; 18 % et 5 % sont alors à sa charge en entier, là où l'artisan
+        # garde ses cotisations jusqu'au bout.
+        ("simuler_avocat", "/simuler", {
+            **BASE, "statut": "avocat", "naissance": "1990", "debut": "26"}),
         # La Lodeom (action 138, étape 18) : le salarié dont l'employeur
         # d'outre-mer applique le barème de compétitivité renforcée ; sa fiche de
         # paie dit l'exonération à la place de la réduction générale.

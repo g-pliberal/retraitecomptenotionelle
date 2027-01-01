@@ -1414,6 +1414,23 @@ export function blocTauxUnique(tauxRepartition, tauxCapitalisation = 0,
 }
 
 /**
+ * Le bloc de la proposition tant qu'une caisse de l'assuré n'est pas entrée au
+ * compte (`transition.js`) : ses cotisations d'aujourd'hui (`actuel`), que la
+ * bascule laisse en place (décisions 40 et 154), sans les contributions
+ * d'équilibre, la CEG et la CET, que la proposition supprime dès 2026
+ * (décision 36), sans pilier capitalisé, et la CSG déjà allégée. L'employeur
+ * public ne libère rien : il verse ce qu'il versait.
+ */
+export function blocAvantLEntree(actuel, csgRendue = 0) {
+  return new BlocRetraite({
+    libelle: "Retraite (proposition)",
+    composantes: actuel.composantes,
+    remplaceLesContributionsDEquilibre: true,
+    csgRendue,
+  });
+}
+
+/**
  * Le bloc de la proposition pour qui n'a pas d'employeur : il porte les 18 %
  * en entier. La proposition additionne « salariale et patronale » ; un
  * indépendant est les deux à la fois, et lui prêter un employeur pour la
@@ -1856,8 +1873,20 @@ export class RemunerationActif {
     Object.assign(this, fiche);
   }
 
-  get reference() {
+  /** La première année d'activité, telle que la proposition la fait. */
+  get premiere() {
     return this.annees[0];
+  }
+
+  /**
+   * LA FICHE QUE LE SITE AFFICHE : la première année d'activité, sous la réforme
+   * finie (`cible`). C'est la convention de la pension, dont il affiche aussi ce
+   * qu'elle vaut une fois la transition faite ; ce que l'assuré touche d'ici là
+   * est à `premiere`. La même que `premiere` pour qui y est dès cette année-là,
+   * ou n'y sera pas avant son départ.
+   */
+  get reference() {
+    return this.cible ?? this.premiere;
   }
 
   /** Les points de CSG d'activité rendus l'année de référence. */
@@ -1927,9 +1956,14 @@ export class RemunerationActif {
  * `null` quand il n'y a rien à montrer : aucune année d'activité après la
  * bascule — la personne a déjà liquidé —, ou un statut que ce module ne sait
  * pas décrire.
+ *
+ * Sous `transition` (`transition.js`), chaque année prélève ce qu'elle doit : les
+ * cotisations d'aujourd'hui tant qu'une caisse de l'assuré reste à part
+ * (`blocAvantLEntree`), le taux unique et le pilier ensuite. `entree` est la
+ * première année où il les verse, `null` s'il part avant.
  */
 export function remunerationDeLaCarriere(carriere, macro, catalogue, affiliations,
-  parametres, bareme, paquet) {
+  parametres, bareme, paquet, transition = null) {
   const debut = Math.max(parametres.annee_bascule, carriere.premiereAnnee);
   const anneesActives = [];
   for (let annee = debut; annee <= carriere.anneeLiquidation; annee += 1) {
@@ -1994,12 +2028,14 @@ export function remunerationDeLaCarriere(carriere, macro, catalogue, affiliation
    * suit sa propre série. Le coût est nul — le bloc est trois segments. Il
    * garde les étages provisionnés du droit en vigueur de l'année, la RAFP,
    * sauf quand le compte les convertit (`isoler_capitalisation` à faux).
+   * `unique` : le taux unique a-t-il remplacé les cotisations d'aujourd'hui ?
    */
-  const blocPropose = (annee, actuel, partTraitement) => {
+  const blocPropose = (annee, actuel, partTraitement, unique) => {
     const csg = paquet
       ? pointsCsgRendus(paquet, annee, rendue, parametres.annee_bascule,
                         parametres.tva_des_retraites_gardee)
       : 0;
+    if (!unique) return blocAvantLEntree(actuel, csg);
     const conservees = parametres.isoler_capitalisation
       ? actuel.composantes.filter((c) => c.horsRepartition) : [];
     if (sansEmployeur) {
@@ -2018,13 +2054,11 @@ export function remunerationDeLaCarriere(carriere, macro, catalogue, affiliation
     );
   };
 
-  const comparees = [];
-  for (const annee of anneesActives) {
+  const auTauxUnique = (annee) => transition === null
+    || transition.tousEntres(affiliations.regimes(statut, annee, entree), annee);
+
+  const comparer = (annee, part, unique) => {
     const ligne = carriere.ligne(annee);
-    const part = carriere.partRetenue(annee);
-    if (part <= 0) {
-      continue;
-    }
     // Une année incomplète ne se compare pas à une année pleine : on annualise
     // le revenu, le plafond et le SMIC restant annuels.
     const revenu = part < 1 ? ligne.revenu / part : ligne.revenu;
@@ -2039,7 +2073,7 @@ export function remunerationDeLaCarriere(carriere, macro, catalogue, affiliation
       catalogue, affiliations, statut, annee, primes, macro, entree,
       partDuSalarie(affiliations, carriere, ligne, entree),
     );
-    const propose = blocPropose(annee, blocActuel, 1 - primes);
+    const propose = blocPropose(annee, blocActuel, 1 - primes, unique);
     const constructeur = constructeurDe(
       ligne.lodeom ?? "", familleDuStatut(affiliations, codeProfil, statut, annee, entree));
     const ficheActuelle = constructeur.fiche(
@@ -2048,7 +2082,7 @@ export function remunerationDeLaCarriere(carriere, macro, catalogue, affiliation
     const brutPropose = constructeur.brutSousLaProposition(
       ficheActuelle, plafond, smic, propose, cadre,
     );
-    comparees.push(new AnneeComparee({
+    return new AnneeComparee({
       annee,
       // Déjà retranchés de la fiche proposée ; gardés pour que la page puisse
       // dire de combien la ligne de CSG a bougé, et d'où vient le traitement
@@ -2066,14 +2100,25 @@ export function remunerationDeLaCarriere(carriere, macro, catalogue, affiliation
       coefficientEurosConstants: macro.coefficientPrix(
         annee, parametres.annee_euros_constants,
       ),
-      tauxEpargneVolontaire: volontaire,
+      // Les points rendus sont ceux que le taux unique libère : rien avant lui.
+      tauxEpargneVolontaire: unique ? volontaire : 0,
       smic,
-    }));
-  }
+    });
+  };
+
+  const parts = new Map(anneesActives.map((annee) => [annee, carriere.partRetenue(annee)])
+    .filter(([, part]) => part > 0));
+  const comparees = [...parts].map(
+    ([annee, part]) => comparer(annee, part, auTauxUnique(annee)));
   if (!comparees.length) {
     return null;
   }
+  const premiere = comparees[0].annee;
+  const arrivee = [...parts.keys()].find(auTauxUnique) ?? null;
   return new RemunerationActif({
+    entree: arrivee,
+    cible: arrivee === null || arrivee === premiere
+      ? null : comparer(premiere, parts.get(premiere), true),
     statut,
     libelleStatut: affiliations.libelle(statut),
     cadre,
