@@ -144,17 +144,21 @@ def test_la_fiche_preleve_ce_que_le_compte_recoit(simulateur, statut):
     article 4, II), ne l'exempte d'aucune de celles-ci. Au vétérinaire
     d'avant 1997, elle montre le tarif de trente-cinq à soixante-cinq ans
     (décret n° 50-1318, article 2) : ses années se comparent depuis 1989,
-    l'année de ses trente-cinq ans."""
+    l'année de ses trente-cinq ans. À l'avocat, elle montre le forfait de
+    croisière, jusqu'en 2011 celui de la septième à la trente-neuvième année
+    d'inscription (Sénat, rapport n° 38 de 1978, tableau n° 2) : inscrit en
+    1973, ses années se comparent depuis 1979."""
     revenu = 60_000.0
     carriere = Carriere(
         annee_naissance=1954, sexe="H", age_liquidation=76,
         lignes=[AnneeCarriere(annee=annee, affiliation=statut, trimestres_valides=4,
-                              revenu=revenu) for annee in range(1960, 2030)])
+                              revenu=revenu)
+                for annee in range(1973 if statut == "avocat" else 1960, 2030)])
     compte = ConstructeurCompte(
         simulateur.macro, simulateur.catalogue, simulateur.affiliations,
         simulateur.indexation, PARAMETRES.avec(part_cotisation=PartCotisation.SALARIALE))
     ecarts = []
-    for annee in range(1989 if statut == "veterinaire" else 1972, 2030):
+    for annee in range({"veterinaire": 1989, "avocat": 1979}.get(statut, 1972), 2030):
         recu = dict(compte.cotisation_annuelle(carriere, annee).par_regime)
         preleve = _retraite(simulateur, statut, annee, revenu, annee_entree=1960)
         for code in sorted(set(recu) | set(preleve)):

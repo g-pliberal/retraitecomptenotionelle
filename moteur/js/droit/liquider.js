@@ -96,7 +96,8 @@ export const PENSIONS_CONVERTIES_EN_RENTE = new Set([
 
 /**
  * Le forfait d'un régime forfaitaire à l'année de liquidation : par les prix,
- * sauf `FORFAITS_REVALORISES_COMME_LES_PENSIONS`, que les coefficients de
+ * ou du montant lu au suivant (`pension_forfaitaire_rejoint`), sauf
+ * `FORFAITS_REVALORISES_COMME_LES_PENSIONS`, que les coefficients de
  * L. 161-23-1 portent de leur millésime au mois de la date d'effet, celui-ci
  * compris, et les prix au-delà de la dernière revalorisation parue
  * (`commeLesPensions`) ; avant leur millésime, par les prix encore. La
@@ -128,8 +129,8 @@ export function forfaitALaLiquidation(moteur, code, periode, carriere, anneeLiqu
     noterFiabilite(fiabilite);
     return periode.pension_forfaitaire_annuelle * coefficient;
   }
-  return periode.pension_forfaitaire_annuelle
-    * moteur.macro.coefficientPrix(millesime, anneeLiquidation);
+  return moteur.macro.montantEntreDeuxLus(periode.pension_forfaitaire_annuelle, millesime,
+    periode.pension_forfaitaire_rejoint ?? null, anneeLiquidation);
 }
 
 /**

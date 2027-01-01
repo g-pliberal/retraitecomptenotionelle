@@ -618,6 +618,13 @@ approximations:
     « majoration au-delà de 220 trimestres » que le barème imprime, 4 811 € en 2026)
     n'est pas servi : sa règle d'avant 2004 n'est pas dans le code
   effet: non mesuré (carrières de plus de cinquante-cinq ans d'exercice)
+- version: [decrets_de_1976]
+  ecart: >-
+    la pension de qui a exercé plus de quarante ans est celle de quarante ans, quand la
+    caisse en servait en 1978 31 500 F au-delà de cinquante ans, 32 250 F au-delà de
+    cinquante-cinq et 33 000 F au-delà de soixante (Sénat, rapport n° 38, page 8) ; les
+    années d'avant et d'après ne sont pas lues
+  effet: au plus 10 % de moins, pour qui a exercé plus de cinquante ans
 - version: [fraction_de_l_allocation, loi_de_2003, duree_de_l_article_l_351_1]
   ecart: >-
     la fraction de l'AVTS servie sous soixante trimestres n'est ni minorée par la

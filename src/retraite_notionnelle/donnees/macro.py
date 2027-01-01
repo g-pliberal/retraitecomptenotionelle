@@ -983,6 +983,23 @@ class DonneesMacro:
             return coefficient
         return 1.0 / self.coefficient_prix(annee_arrivee, annee_depart)
 
+    def montant_entre_deux_lus(self, montant: float, annee_depart: int,
+                               rejoint: tuple[int, float] | None, annee: int) -> float:
+        """Un montant lu en ``annee_depart``, en euros de ``annee`` : par les prix.
+
+        ``rejoint``, ``(année, euros)``, est le montant lu suivant, quand rien
+        n'est publié entre les deux. [HYPOTHÈSE] Ce que les prix n'expliquent pas
+        de l'un à l'autre se répartit alors à pas constant sur les années qui les
+        séparent : le forfait et la pension de la CNBF, lus en 1978 puis en 2012
+        et en 2014 (fiches ``cnbf_cotisation_forfaitaire`` et ``baremes_cnbf``).
+        """
+        par_les_prix = montant * self.coefficient_prix(annee_depart, annee)
+        if rejoint is None:
+            return par_les_prix
+        arrivee, euros = rejoint
+        ecart = euros / (montant * self.coefficient_prix(annee_depart, arrivee))
+        return par_les_prix * ecart ** ((annee - annee_depart) / (arrivee - annee_depart))
+
     def coefficient_salaire_moyen(self, annee_depart: int, annee_arrivee: int) -> float:
         """Coefficient de passage par le salaire moyen par tête, d'une année à
         l'autre : le produit de ses croissances nominales.

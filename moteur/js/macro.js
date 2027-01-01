@@ -630,6 +630,18 @@ export class DonneesMacro {
   }
 
   /**
+   * Un montant lu en `depart`, en euros de `annee`. Voir donnees/macro.py.
+   */
+  montantEntreDeuxLus(montant, depart, rejoint, annee) {
+    const parLesPrix = montant * this.coefficientPrix(depart, annee);
+    if (rejoint === null) {
+      return parLesPrix;
+    }
+    const ecart = rejoint.euros / (montant * this.coefficientPrix(depart, rejoint.annee));
+    return parLesPrix * ecart ** ((annee - depart) / (rejoint.annee - depart));
+  }
+
+  /**
    * Coefficient de passage par le salaire moyen par tête, d'une année à
    * l'autre : le produit de ses croissances nominales. Prolonge un barème que
    * son texte indexe sur les salaires : la valeur d'achat du point

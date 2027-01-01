@@ -15,7 +15,10 @@ effet: >-
   Corrigé le 2 décembre 2026. Le modèle prélevait le forfait de la sixième année dès la
   première : 4 586 € de trop sur les cinq premières années d'un avocat inscrit en 2026
   (363, 730, 1 145, 1 558 et 1 558 € au barème, 1 988 € au modèle) ; il ne remettait pas
-  le quart du forfait l'année d'un accouchement (497 € en 2026).
+  le quart du forfait l'année d'un accouchement (497 € en 2026). Corrigé encore le
+  1er janvier 2027 : avant 2016, il portait partout le barème de 2016 par les prix, 2 879 F
+  en 1978 dès la sixième année, quand la caisse en appelait 1 440, puis 4 800 de la
+  septième à la trente-neuvième.
 lit:
 - l'année d'exercice (la première est celle de l'inscription), l'âge
 - les accouchements de l'année
@@ -33,7 +36,57 @@ versions:
     parametres: {existe: false}
   exemples: aucun trouvé
   exemples_cherches: sans objet, le régime n'existant pas (2 décembre 2026)
-- id: forfait_non_publie
+- id: bareme_de_1978_par_les_prix
+  statut: supposee
+  textes:
+  - id: JORFTEXT000000868690
+    article: "décret n° 55-413, article 5, rédigé par le décret du 22 novembre 1976"
+    en_vigueur: 1955-01-01
+    citation: >-
+      « la cotisation est due par tous les avocats inscrits au tableau ou sur la liste de
+      stage. Elle peut être graduée suivant l'âge lors de la prestation de serment et
+      l'ancienneté d'exercice depuis la prestation de serment. » (cité par le rapport n° 38
+      du Sénat, page 8)
+  nee_de: JORFTEXT000000868690
+  bornes:
+    revenu.annee: [1948-01-13, 1978-01-01]
+  contenu:
+    droit: un forfait annuel que l'assemblée générale fixe
+    parametres: {bareme: 1978, ramene_par: indice_des_prix}
+  hypothese: >-
+    aucun barème d'avant 1978 n'est lu : la version porte celui de 1978, par les prix
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'index JORF, sur la cotisation de la Caisse nationale des barreaux français : aucun
+    montant avant 1978 (1er janvier 2027)
+- id: bareme_de_1978
+  statut: lue
+  textes:
+  - id: JORFTEXT000000868690
+    article: "décret n° 55-413, article 5, rédigé par le décret du 22 novembre 1976"
+    en_vigueur: 1955-01-01
+    citation: >-
+      « Elle peut être graduée suivant l'âge lors de la prestation de serment et
+      l'ancienneté d'exercice depuis la prestation de serment. »
+  nee_de: JORFTEXT000000868690
+  bornes:
+    revenu.annee: [1978-01-01, 1979-01-01]
+  contenu:
+    droit: >-
+      le forfait de l'année d'inscription, selon l'âge à l'inscription ; il baisse après
+      trente-neuf ans d'inscription, et non à soixante-cinq ans
+    parametres:
+      # Sénat, rapport n° 38 (1978-1979), page 8, tableau n° 2, colonne « Retraite », en
+      # francs : par âge à l'inscription, la première année d'inscription de chaque montant
+      par_age_d_inscription_francs:
+        0: {1: 96, 2: 288, 3: 480, 4: 1440, 7: 4800, 40: 2880, 46: 1344, 60: 480}
+        30: {1: 1440, 7: 4800, 40: 2880, 46: 1344, 60: 480}
+        45: {1: 4800}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    aucun cas d'application publié ; les montants se lisent dans le tableau n° 2 du rapport
+    n° 38 du Sénat
+- id: entre_1978_et_2012
   statut: supposee
   textes:
   - id: LEGIARTI000006744352
@@ -73,22 +126,70 @@ versions:
       l'article L. 131-7 ne sont pas applicables à cette exonération. »
   nee_de: LEGIARTI000006744352
   bornes:
-    revenu.annee: [1948-01-13, 2016-01-01]
+    revenu.annee: [1979-01-01, 2012-01-01]
   contenu:
     droit: >-
       un forfait annuel que l'assemblée générale fixe ; depuis 2002, réduit d'un quart
       l'année d'un accouchement (L. 723-5-1)
-    parametres:
-      par_annee_d_exercice_euros_2016: [275, 552, 867, 1182, 1182, 1510]
-      ramene_par: indice_des_prix
+    parametres: {de: 1978, a: 2012, reduction_accouchement: 0.25}
   hypothese: >-
-    la caisse ne met en ligne ses barèmes que depuis 2015 ; la version porte la
-    gradation de 2016 ramenée par les prix, comme le fichier du régime. Trois années
-    d'avant sont publiées, lues le 31 décembre 2026 et pas encore saisies : 2015, de 274
-    à 1 502 € (barème de la caisse) ; 2012, 264, 527, 829, 1 130, 1 130 et 1 444 €
-    (perlib.fr) ; 1978, 4 800 F de la septième à la trente-neuvième année (Sénat, rapport
-    n° 38, page 8), quand le modèle y prélève 2 879 F
+    la caisse ne met en ligne ses barèmes que depuis 2015, et aucun montant d'entre 1978 et
+    2012 n'est lu. Celui de chaque avocat va de sa case du barème de 1978 à celle du barème
+    de 2012, à pas constant une fois les prix retirés : de la septième à la trente-neuvième
+    année, 1,6 % par an de moins que les prix. Le sens est sûr : en septembre 2001, « une
+    réforme des cotisations est à l'étude de façon à rééquilibrer la part revenant
+    respectivement à la cotisation forfaitaire et à la cotisation proportionnelle aux
+    revenus » (Sénat, question écrite n° 28267). Le rythme ne l'est pas : le forfait a pu
+    baisser d'un coup en 1992, quand naît la proportionnelle, ou en 2001, quand elle passe
+    de 1,4 à 2 %
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le web ; les rapports du Sénat de 1990 et de 1991 sur la profession d'avocat ; les
+    fiches et rapports du Conseil d'orientation des retraites ; un mémoire d'actuariat de
+    2017 : aucun montant (1er janvier 2027). Le site des questions de l'Assemblée
+    nationale était en maintenance
+- id: baremes_de_2012_a_2015
+  statut: lue
+  textes:
+  - id: LEGIARTI000006752394
+    article: code de la sécurité sociale, R. 723-18
+    en_vigueur: 2004-12-30
+    citation: >-
+      « La cotisation prévue au premier alinéa de l'article L. 723-5 est due par tous les
+      avocats affiliés à la Caisse nationale des barreaux français. Son montant est fixé,
+      chaque année, sur proposition du conseil d'administration de la caisse, par
+      l'assemblée générale prévue à l'article R. 723-2, statuant à la majorité simple des
+      membres présents ou représentés. Dans le cas où cette majorité n'est pas réunie, la
+      cotisation est de plein droit égale à celle de l'année précédente. »
+  - id: LEGIARTI000006744090
+    article: code de la sécurité sociale, L. 723-5-1
+    en_vigueur: 2002-01-18
+    citation: >-
+      « Sont exonérées du paiement du quart de la cotisation forfaitaire mentionnée au
+      premier alinéa de l'article L. 723-5 les femmes ayant accouché durant l'année au titre
+      de laquelle ladite cotisation est appelée. La période ouvrant droit à exonération est
+      le trimestre civil au cours duquel survient l'accouchement. Les dispositions de
+      l'article L. 131-7 ne sont pas applicables à cette exonération. »
+  nee_de: LEGIARTI000006752394
+  bornes:
+    revenu.annee: [2012-01-01, 2016-01-01]
+  contenu:
+    droit: >-
+      le forfait de l'année d'exercice, la sixième et au-delà comme à 65 ans ; un quart de
+      moins l'année d'un accouchement
+    parametres:
+      par_annee_d_exercice:
+        2012: [264, 527, 829, 1130, 1130, 1444]   # perlib.fr, page de la CNBF
+        # Assemblée nationale, question écrite n° 40180 : « 1 473 » ; les cinq autres sont
+        # déduits, 2 % de plus qu'en 2012, à l'euro
+        2013: [269, 538, 846, 1153, 1153, 1473]
+        2014: [274, 549, 863, 1176, 1176, 1502]   # STECO, « entre 274 € [...] et 1 502 € »
+        2015: [274, 549, 863, 1176, 1176, 1502]   # barème de la caisse, 16 janvier 2015
+      reduction_accouchement: 0.25
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    aucun cas d'application publié ; la question écrite n° 40180 additionne les cotisations
+    de 2013, « 5 660 euros pour l'année (1 473 + 4 050 + 137) »
 - id: baremes_publies
   statut: lue
   textes:
@@ -176,6 +277,12 @@ versions:
     cotisations » (2021) : « L'ancienneté qui fait référence est celle du cotisant au
     premier janvier de l'année d'exigibilité »
 approximations:
+- version: [bareme_de_1978_par_les_prix, bareme_de_1978, entre_1978_et_2012]
+  ecart: >-
+    l'avocat dispensé de stage et inscrit avant trente ans paie dès la première année les
+    1 440 F de la quatrième ; le modèle, qui ne connaît pas la dispense, lui prend ceux du
+    stagiaire
+  effet: en 1978, 3 456 F de moins sur les trois premières années
 - version: baremes_publies
   ecart: >-
     le tarif de la sixième année vaut dès l'année des soixante-cinq ans, quand la
@@ -196,18 +303,21 @@ approximations:
   effet: négligeable
 code:
   moteur: >-
-    `cotisation_forfaitaire_par_annee_d_exercice` et
-    `reduction_du_forfait_a_l_accouchement`, ramenés par les prix depuis
-    `cotisation_forfaitaire_annee`
+    `cotisation_forfaitaire_par_annee_d_exercice`, ou le barème de 1978
+    (`cotisation_forfaitaire_par_age_d_inscription`), ramenés par les prix depuis
+    `cotisation_forfaitaire_annee`, ou rapprochés à pas constant du barème lu ensuite
+    (`cotisation_forfaitaire_rejoint`) ; `reduction_du_forfait_a_l_accouchement`
   javascript: >-
-    moteur/js/droit/acquerir.js : forfaitDeLExercice ; moteur/js/compte.js : ConstructeurCompte
+    moteur/js/droit/acquerir.js : forfaitDeLExercice ; moteur/js/macro.js :
+    DonneesMacro.montantEntreDeuxLus ; moteur/js/compte.js : ConstructeurCompte
   parametres: >-
-    contenu.parametres de chaque version : existe, par_annee_d_exercice,
-    par_annee_d_exercice_euros_2016, ramene_par, reduction_accouchement ;
+    contenu.parametres de chaque version : existe, bareme, ramene_par,
+    par_age_d_inscription_francs, de, a, par_annee_d_exercice, reduction_accouchement ;
     regimes/cnbf.yaml : cotisation_forfaitaire_euros,
-    cotisation_forfaitaire_par_annee_d_exercice, cotisation_forfaitaire_annee,
-    reduction_du_forfait_a_l_accouchement
-  tests: [tests/test_avocats_regime_de_base.py]
+    cotisation_forfaitaire_par_annee_d_exercice,
+    cotisation_forfaitaire_par_age_d_inscription, cotisation_forfaitaire_rejoint,
+    cotisation_forfaitaire_annee, reduction_du_forfait_a_l_accouchement
+  tests: [tests/test_avocats_regime_de_base.py, tests/test_cnbf_montants_avant_2016.py]
 sources:
   lu_le: 2026-11-24
   prochaine_relecture: 2027-11-24
@@ -224,3 +334,41 @@ sources:
       pratiques (dossier du projet architecture/avocats-regime-de-base/sources.md, avec
       leurs empreintes)
     date: 2026-11-24
+  - type: autre
+    reference: >-
+      Sénat, rapport n° 38 (1978-1979), déposé le 25 octobre 1978, page 8, tableau n° 2
+      « Année 1978. — Tableau des cotisations et des prestations de la Caisse nationale des
+      barreaux français », colonne « Retraite », lu sur l'image ; page 17, « la cotisation
+      est assez faible jusqu'à la septième année d'exercice, atteint un maximum (4800 F) de
+      la septième à la quarantième année, puis diminue »
+    url: https://www.senat.fr/rap/1978-1979/i1978_1979_0038.pdf
+    date: 2027-01-01
+  - type: autre
+    reference: >-
+      perlib.fr, page de la CNBF : le forfait de 2012, 264, 527, 829, 1 130, 1 130 et
+      1 444 €
+    url: https://perlib.fr/retraite/caisses-complementaires-de-retraite/cnbf
+    date: 2027-01-01
+  - type: autre
+    reference: >-
+      Assemblée nationale, question écrite n° 40180, 15 octobre 2013 : « 5 660 euros pour
+      l'année (1 473 + 4 050 + 137) »
+    url: https://2012-2017.nosdeputes.fr/14/question/QE/40180
+    date: 2027-01-01
+  - type: autre
+    reference: >-
+      STECO, janvier 2014 : le forfait, « entre 274 € [...] et 1 502 € »
+    url: https://www.steco.fr/avocats-45/
+    date: 2027-01-01
+  - type: autre
+    reference: >-
+      CNBF, « Barème des cotisations et prestations pour l'année 2015 », du 16 janvier
+      2015 : 274, 549, 863, 1 176, 1 176 et 1 502 €
+    url: https://www.cnbf.fr/wp-content/uploads/2024/11/BAREME-2015-16.01.2015.pdf
+    date: 2027-01-01
+  - type: autre
+    reference: >-
+      Sénat, question écrite n° 28267, réponse du 6 septembre 2001 : la réforme à l'étude
+      des parts de la cotisation forfaitaire et de la proportionnelle
+    url: https://www.senat.fr/questions/base/2000/qSEQ001028267.html
+    date: 2027-01-01

@@ -1562,6 +1562,16 @@ champs_periode:
       10 août 2014, l'AVTS du 1er janvier 2014 revalorisée). Voir
       `forfaitAgricoleEntier` (`moteur/js/droit/liquider.js`).
 
+  pension_forfaitaire_rejoint:
+    description: >-
+      Le montant lu suivant, `{annee: 2014, euros: 16336}`, quand la caisse
+      n'a rien publié entre celui de la ligne et lui : la pension va du premier
+      au second à pas constant, une fois les prix retirés
+      (`DonneesMacro.montantEntreDeuxLus`, `moteur/js/macro.js`). C'est une
+      supposition, que la fiche de la règle déclare. La pension de base de la
+      CNBF, de juillet 1978 à 2014. `null` : elle suit les prix.
+    defaut: null
+
   valeur_point_suit:
     description: >-
       Ce que suit `valeur_point_euros`, faute de quoi elle suit les prix
@@ -2199,6 +2209,25 @@ champs_periode:
       363, 730, 1 145, 1 558, 1 558 puis 1 988 € en 2026. Les années
       d'exercice se comptent parmi celles que l'assuré a cotisées au même
       statut. `null` : `cotisation_forfaitaire_euros` chaque année.
+    defaut: null
+
+  cotisation_forfaitaire_par_age_d_inscription:
+    description: >-
+      Le même forfait, gradué selon l'âge à l'inscription puis selon
+      l'ancienneté, en euros de `cotisation_forfaitaire_annee` : sous chaque
+      âge, à partir duquel il vaut, la première année d'exercice de chaque
+      montant. C'est le barème de la CNBF de 1978 (Sénat, rapport n° 38,
+      tableau n° 2), dont les montants baissent après quarante ans
+      d'inscription, et non à soixante-cinq ans. `null` : l'âge ne compte pas.
+    defaut: null
+
+  cotisation_forfaitaire_rejoint:
+    description: >-
+      Le barème lu suivant, `{annee: 2012, par_annee_d_exercice: [...]}`, sous
+      la forme de `cotisation_forfaitaire_par_annee_d_exercice` : chaque montant
+      de la ligne va à celui du même avocat dans ce barème, comme
+      `pension_forfaitaire_rejoint`. La CNBF, de 1979 à 2011. `null` : les
+      montants suivent les prix.
     defaut: null
 
   forfait_entier_l_annee_partielle:

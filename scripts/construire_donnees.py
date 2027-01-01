@@ -961,6 +961,18 @@ def _champs_du_paquet(p) -> dict:
                 **({"cotisation_forfaitaire_par_annee_d_exercice": list(
                        p.cotisation_forfaitaire_par_annee_d_exercice)}
                    if p.cotisation_forfaitaire_par_annee_d_exercice else {}),
+                # Celles de la CNBF jusqu'en 2011 : absents, le forfait ne
+                # dépend pas de l'âge d'inscription, et les montants suivent
+                # les prix.
+                **({"cotisation_forfaitaire_par_age_d_inscription":
+                       p.cotisation_forfaitaire_par_age_d_inscription}
+                   if p.cotisation_forfaitaire_par_age_d_inscription else {}),
+                **({"cotisation_forfaitaire_rejoint": dict(zip(
+                       ("annee", "par_annee_d_exercice"), p.cotisation_forfaitaire_rejoint))}
+                   if p.cotisation_forfaitaire_rejoint else {}),
+                **({"pension_forfaitaire_rejoint": dict(zip(
+                       ("annee", "euros"), p.pension_forfaitaire_rejoint))}
+                   if p.pension_forfaitaire_rejoint else {}),
                 **({"forfait_entier_l_annee_partielle": True}
                    if p.forfait_entier_l_annee_partielle else {}),
                 # Celles de la CAVAMAC depuis 2011 : absent, l'année de

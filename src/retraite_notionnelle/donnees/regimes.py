@@ -876,6 +876,12 @@ class PeriodeRegime:
     #: coefficients de L. 161-23-1 depuis son millésime (depuis le 10 août
     #: 2014, l'AVTS du 1er janvier 2014 « revalorisé »).
     pension_forfaitaire_suit: str | None
+    #: Le second montant lu, ``(annee, euros)``, que la pension REJOINT : entre
+    #: son millésime et cette année, aucun n'étant publié, elle va du premier à
+    #: celui-ci à pas constant, une fois les prix retirés — la CNBF de juillet
+    #: 1978 à 2014. ``None`` : elle suit les prix. Voir
+    #: :meth:`~.macro.DonneesMacro.montant_entre_deux_lus`.
+    pension_forfaitaire_rejoint: tuple[int, float] | None
     #: Nombre de points garantis chaque année à qui cotise au régime, quelle
     #: que soit son assiette. C'est la garantie minimale de points de l'Agirc :
     #: un objectif de 144 points par an de 1989 à 1996, de 120 de 1997 à 2018,
@@ -1351,6 +1357,16 @@ class PeriodeRegime:
     #: prestation de serment et l'ancienneté » (L. 723-5 ; L. 652-7). Vide :
     #: `cotisation_forfaitaire_euros` chaque année. Voir ``compte``.
     cotisation_forfaitaire_par_annee_d_exercice: tuple[float, ...] = ()
+    #: LE FORFAIT PAR ÂGE D'INSCRIPTION ET PAR ANNÉE D'EXERCICE, en euros de la
+    #: même année : par âge d'inscription atteint, les paliers
+    #: ``(première année d'exercice, euros)`` — la CNBF en 1978 (Sénat, rapport
+    #: n° 38, tableau n° 2). Vide : aucun.
+    cotisation_forfaitaire_par_age_d_inscription: tuple[
+        tuple[int, tuple[tuple[int, float], ...]], ...] = ()
+    #: Le second barème lu, ``(annee, par année d'exercice)``, que chacun de ces
+    #: montants REJOINT, comme ``pension_forfaitaire_rejoint`` : la CNBF de 1979
+    #: à 2011. ``None`` : les prix.
+    cotisation_forfaitaire_rejoint: tuple[int, tuple[float, ...]] | None = None
     #: LA PART DU FORFAIT REMISE l'année d'un accouchement : un quart à la
     #: CNBF depuis 2002 (L. 723-5-1 ; L. 652-8). Zéro : aucune.
     reduction_du_forfait_a_l_accouchement: float = 0.0
@@ -3020,6 +3036,11 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     ),
     "pension_forfaitaire_suit": lambda p, lieu: _pension_forfaitaire_suit(
         p.get("pension_forfaitaire_suit"), lieu),
+    "pension_forfaitaire_rejoint": lambda p, lieu: (
+        None if p.get("pension_forfaitaire_rejoint") is None
+        else (int(p["pension_forfaitaire_rejoint"]["annee"]),
+              float(p["pension_forfaitaire_rejoint"]["euros"]))
+    ),
     "points_minimum_annuels": lambda p, lieu: (
         None if p.get("points_minimum_annuels") is None
         else float(p["points_minimum_annuels"])
@@ -3052,6 +3073,16 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         in (p.get("assiette_de_debut") or {}).items())),
     "cotisation_forfaitaire_par_annee_d_exercice": lambda p, lieu: tuple(
         float(v) for v in p.get("cotisation_forfaitaire_par_annee_d_exercice") or ()),
+    "cotisation_forfaitaire_par_age_d_inscription": lambda p, lieu: tuple(sorted(
+        (int(age), tuple(sorted((int(rang), float(v)) for rang, v in paliers.items())))
+        for age, paliers
+        in (p.get("cotisation_forfaitaire_par_age_d_inscription") or {}).items())),
+    "cotisation_forfaitaire_rejoint": lambda p, lieu: (
+        None if p.get("cotisation_forfaitaire_rejoint") is None
+        else (int(p["cotisation_forfaitaire_rejoint"]["annee"]),
+              tuple(float(v) for v
+                    in p["cotisation_forfaitaire_rejoint"]["par_annee_d_exercice"]))
+    ),
     "forfait_entier_l_annee_partielle": lambda p, lieu: bool(
         p.get("forfait_entier_l_annee_partielle") or False),
     "droits_au_taux_de_calcul": lambda p, lieu: bool(

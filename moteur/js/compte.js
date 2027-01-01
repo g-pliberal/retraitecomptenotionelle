@@ -893,13 +893,13 @@ export class ConstructeurCompte {
         // points, PLUS 11,35 % du revenu. Le forfait est dû quel que soit le
         // revenu et ne s'annule donc pas avec l'assiette.
         let forfait = 0.0;
-        const forfaitDeLAnnee = forfaitDeLExercice(periode, carriere, ligne);
+        const forfaitDeLAnnee = forfaitDeLExercice(
+          this.macro, periode, annee, carriere, ligne);
         if (forfaitDeLAnnee !== null) {
-          const reference = periode.cotisation_forfaitaire_annee || annee;
           // L'année partielle : le forfait au prorata des mois, sauf là où le
           // régime le veut entier (`forfait_entier_l_annee_partielle` : la
           // CNBF avant 2023, R. 652-19).
-          forfait = forfaitDeLAnnee * this.macro.coefficientPrix(reference, annee)
+          forfait = forfaitDeLAnnee
             * (periode.forfait_entier_l_annee_partielle ? 1.0 : part);
         }
         // LA COTISATION PAR CLASSES. La Cipav, avant 2023, ne prélevait ni un

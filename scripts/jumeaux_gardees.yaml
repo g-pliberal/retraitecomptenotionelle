@@ -188,6 +188,7 @@ src/retraite_notionnelle/donnees/macro.py:
     - _salaire_validant_du_departement
     - _trimestres_de_la_retenue
     - coefficient_smic
+    - montant_entre_deux_lus
     - plafond_de_cotisations
     - revenu_avpf
     - seuil_d_un_trimestre

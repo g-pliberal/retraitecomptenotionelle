@@ -9,7 +9,7 @@
  * schéma, `data/reference/etapes/acquerir_les_droits.yaml`.
  */
 
-import { DateMois, moisDeSuite, trimestresCivils } from "../calendrier.js";
+import { DateMois, MOIS_PAR_AN, moisDeSuite, trimestresCivils } from "../calendrier.js";
 import {
   CONJOINTS_COLLABORATEURS, assietteMinimale as assietteMinimaleDe, chomageComplementaires,
   dispenseLesComplementaires, finDeLaLigne, forfaitMicro, montantAssietteMinimale,
@@ -358,41 +358,54 @@ export function partAuTrimestreCivil(part, avant, apres) {
   return part;
 }
 
+/** Le dernier palier atteint : `paliers`, des couples d'un seuil et de sa valeur, croissants. */
+const palierAtteint = (paliers, valeur) => paliers.filter(([seuil]) => seuil <= valeur).at(-1)[1];
+
 /**
- * Le forfait de l'année en euros de `cotisation_forfaitaire_annee`, avant les
- * prix et la part de l'année : `cotisation_forfaitaire_euros`, ou, GRADUÉ
- * selon l'ancienneté (`cotisation_forfaitaire_par_annee_d_exercice`), la
- * valeur du rang de l'année parmi celles que l'assuré a cotisées au même
- * statut, la dernière au-delà et dès soixante-cinq ans (L. 652-7) ; moins la
- * part remise l'année d'un accouchement
- * (`reduction_du_forfait_a_l_accouchement`, L. 652-8). `null` : aucun forfait.
+ * Le forfait de l'année, en euros de cette année, avant la part qui en est
+ * due : `cotisation_forfaitaire_euros`, ou, GRADUÉ, le montant du rang de
+ * l'année parmi celles que l'assuré a cotisées au même statut — selon
+ * l'ancienneté (`cotisation_forfaitaire_par_annee_d_exercice`), la dernière
+ * valeur au-delà et dès soixante-cinq ans (L. 652-7), ou selon l'âge
+ * d'inscription aussi (`cotisation_forfaitaire_par_age_d_inscription`, le
+ * barème de 1978) ; moins la part remise l'année d'un accouchement
+ * (`reduction_du_forfait_a_l_accouchement`, L. 652-8). Sans carrière, le
+ * forfait de croisière. Il suit les prix depuis `cotisation_forfaitaire_annee`,
+ * ou va au barème lu ensuite (`cotisation_forfaitaire_rejoint`) :
+ * `montantEntreDeuxLus`. `null` : aucun forfait.
  */
-export function forfaitDeLExercice(periode, carriere, ligne) {
-  if (periode.cotisation_forfaitaire_euros === null
-      || periode.cotisation_forfaitaire_euros === undefined) {
+export function forfaitDeLExercice(macro, periode, annee, carriere = null, ligne = null) {
+  let montant = periode.cotisation_forfaitaire_euros ?? null;
+  if (montant === null) {
     return null;
   }
-  let forfait = periode.cotisation_forfaitaire_euros;
+  let duBareme = (bareme) => bareme.at(-1);
   const gradue = periode.cotisation_forfaitaire_par_annee_d_exercice;
-  if (gradue && gradue.length) {
-    let rang = 0;
-    if (ligne.annee - carriere.annee_naissance >= 65) {
-      rang = gradue.length - 1;
-    } else {
-      const avant = new Set();
-      for (const l of carriere.lignes) {
-        if (l.annee < ligne.annee && l.affiliation === ligne.affiliation && l.cotise) {
-          avant.add(l.annee);
-        }
+  const parAge = periode.cotisation_forfaitaire_par_age_d_inscription;
+  if (carriere !== null && (gradue || parAge)) {
+    const annees = new Set([annee]);
+    for (const l of carriere.lignes) {
+      if (l.annee < annee && l.affiliation === ligne.affiliation && l.cotise) {
+        annees.add(l.annee);
       }
-      rang = Math.min(avant.size, gradue.length - 1);
     }
-    forfait = gradue[rang];
+    if (annee - carriere.annee_naissance < 65) {
+      duBareme = (bareme) => bareme[Math.min(annees.size, bareme.length) - 1];
+    }
+    if (parAge) {
+      const mois = carriere.dateEntree(ligne.affiliation).rang - carriere.dateNaissance.rang;
+      montant = palierAtteint(palierAtteint(parAge, Math.floor(mois / MOIS_PAR_AN)), annees.size);
+    } else {
+      montant = duBareme(gradue);
+    }
   }
+  const rejoint = periode.cotisation_forfaitaire_rejoint ?? null;
+  let forfait = macro.montantEntreDeuxLus(montant, periode.cotisation_forfaitaire_annee || annee,
+    rejoint && { annee: rejoint.annee, euros: duBareme(rejoint.par_annee_d_exercice) }, annee);
   const remise = periode.reduction_du_forfait_a_l_accouchement;
-  if (remise && carriere.sexe === "F"
+  if (remise && carriere !== null && carriere.sexe === "F"
       && carriere.naissancesDesEnfants.some(
-        ([, naissance]) => Number(String(naissance).slice(0, 4)) === ligne.annee)) {
+        ([, naissance]) => Number(String(naissance).slice(0, 4)) === annee)) {
     forfait *= 1 - remise;
   }
   return forfait;
@@ -1764,11 +1777,10 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
         // accouchement (la CNBF) : `forfaitDeLExercice`, comme le compte.
         let forfait = 0.0;
         let forfaitAnnuel = 0.0;
-        const forfaitDeLAnnee = forfaitDeLExercice(periode, carriere, ligne);
+        const forfaitDeLAnnee = forfaitDeLExercice(
+          moteur.macro, periode, ligne.annee, carriere, ligne);
         if (forfaitDeLAnnee !== null) {
-          const reference = periode.cotisation_forfaitaire_annee || ligne.annee;
-          forfaitAnnuel = forfaitDeLAnnee
-            * moteur.macro.coefficientPrix(reference, ligne.annee);
+          forfaitAnnuel = forfaitDeLAnnee;
           forfait = forfaitAnnuel
             * (periode.forfait_entier_l_annee_partielle ? 1.0 : part);
         }

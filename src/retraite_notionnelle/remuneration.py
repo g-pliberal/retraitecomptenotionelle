@@ -1850,9 +1850,11 @@ def bloc_droit_en_vigueur(catalogue, affiliations, statut: str, annee: int,
             # croisière de la CNBF, celles de la CARMF, de la CAVP, de la
             # CARCDSF, de la CARPIMKO et des PCV, ramenées par les prix.
             if periode.cotisation_forfaitaire_euros:
-                forfait = periode.cotisation_forfaitaire_euros * _exige_la_macro(
-                    macro, code, periode).coefficient_prix(
-                        periode.cotisation_forfaitaire_annee or annee, annee)
+                rejoint = periode.cotisation_forfaitaire_rejoint
+                forfait = _exige_la_macro(macro, code, periode).montant_entre_deux_lus(
+                    periode.cotisation_forfaitaire_euros,
+                    periode.cotisation_forfaitaire_annee or annee,
+                    rejoint and (rejoint[0], rejoint[1][-1]), annee)
                 if paie_seul:
                     forfait += periode.prise_en_charge(forfait, 0.0)
                 forfait_salarie += forfait * part * due

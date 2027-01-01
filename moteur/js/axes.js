@@ -26,6 +26,7 @@ export const STRUCTURE = new Set(["type_calcul", "points_de"]);
 export const SERVI = new Set([
   "valeur_point_euros", "valeur_point_annee", "valeur_point_suit",
   "pension_forfaitaire_annuelle", "pension_forfaitaire_annee", "pension_forfaitaire_suit",
+  "pension_forfaitaire_rejoint",
   "plafond_majoration_enfants", "plafond_majoration_annee",
 ]);
 
@@ -45,6 +46,7 @@ export const COTISATION = new Set([
   "taux_cotisation_deplafonnee", "part_salariale_deplafonnee",
   "cotisation_forfaitaire_euros", "cotisation_forfaitaire_annee",
   "cotisation_forfaitaire_par_annee_d_exercice", "reduction_du_forfait_a_l_accouchement",
+  "cotisation_forfaitaire_par_age_d_inscription", "cotisation_forfaitaire_rejoint",
   "forfait_entier_l_annee_partielle", "cotisation_entiere_l_annee_de_cessation",
   "prorata_au_trimestre_civil", "obligatoire_depuis",
   "premiers_trimestres_dispenses",

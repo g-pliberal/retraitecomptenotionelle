@@ -1199,10 +1199,9 @@ export function blocDroitEnVigueur(catalogue, affiliations, statut, annee,
       // graduée sur la ligne d'une carrière, celles de la CARMF, de la CAVP,
       // de la CARCDSF, de la CARPIMKO et des PCV, ramenées par les prix.
       if (periode.cotisation_forfaitaire_euros) {
-        const deLaLigne = partAffiliee?.forfait?.(periode) ?? null;
-        let forfait = (deLaLigne ?? periode.cotisation_forfaitaire_euros)
-          * exigeLaMacro(macro, code, annee).coefficientPrix(
-            periode.cotisation_forfaitaire_annee || annee, annee);
+        const prix = exigeLaMacro(macro, code, annee);
+        let forfait = partAffiliee?.forfait?.(prix, periode)
+          ?? forfaitDeLExercice(prix, periode, annee);
         if (paieSeul) {
           forfait += periode.priseEnCharge(forfait, 0);
         }
@@ -1783,16 +1782,16 @@ export function ficheDepuisBrut(bareme, macro, catalogue, affiliations, statut, 
  * affiliée à son âge (`partAffiliee`, `droit/acquerir.js`) et, l'année où le
  * régime devient obligatoire, ses mois depuis ce jour (`partObligatoire`). Ce que
  * `blocDroitEnVigueur` attend. Elle porte, en `forfait`, le forfait de
- * l'année que la ligne doit à une période, en euros de
- * `cotisation_forfaitaire_annee` : `forfaitDeLExercice`, que le compte et les
- * droits lisent, gradué selon l'ancienneté et remis l'année d'un accouchement.
+ * l'année que la ligne doit à une période : `forfaitDeLExercice`, que le compte
+ * et les droits lisent, gradué selon l'ancienneté et remis l'année d'un accouchement.
  */
 export function partDuSalarie(affiliations, carriere, ligne, entree) {
   const [services] = affiliations.servicesPasses(ligne.affiliation, ligne.annee, entree);
   const part = (code, periode) => (
     services.has(code) ? 0 : partAffiliee(periode, carriere, ligne)
       * partObligatoire(periode, ligne.annee, carriere, ligne));
-  part.forfait = (periode) => forfaitDeLExercice(periode, carriere, ligne);
+  part.forfait = (macro, periode) => forfaitDeLExercice(
+    macro, periode, ligne.annee, carriere, ligne);
   return part;
 }
 

@@ -5122,10 +5122,12 @@ inventaire:
         \ français", id: LEGIARTI000037063247}
     - {reference: 'code de la sécurité sociale, L. 653-2 : la pension de base', id: LEGIARTI000053280412}
     manque: >-
-      La retraite forfaitaire et la cotisation de croisière sont celles de chaque barème
-      depuis 2016 ; avant, celles de 2016 ramenées par les prix. L'avocat salarié n'a
-      pas de statut à lui : son employeur paie 60 % de ses cotisations (D. 652-2, LEGIARTI000038774438),
-      quand le statut d'avocat paie seul, comme un libéral.
+      La pension et la cotisation forfaitaires sont lues en 1978, puis depuis 2014 et
+      2012 ; entre les deux, aucun montant n'étant publié, elles vont de l'un à l'autre
+      à pas constant, une fois les prix retirés ; avant 1978, celles de 1978 ramenées
+      par les prix. L'avocat salarié n'a pas de statut à lui : son employeur paie 60
+      % de ses cotisations (D. 652-2, LEGIARTI000038774438), quand le statut d'avocat
+      paie seul, comme un libéral.
 
   - code: cnbf_complementaire
     nom: Complémentaire des avocats (CNBF)

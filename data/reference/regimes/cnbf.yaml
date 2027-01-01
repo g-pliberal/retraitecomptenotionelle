@@ -29,8 +29,10 @@ inventaire:
     - {reference: "code de la sécurité sociale, L. 652-1 : la Caisse nationale des barreaux français", id: LEGIARTI000037063247, fiche: true}
     - {reference: "code de la sécurité sociale, L. 653-2 : la pension de base", id: LEGIARTI000053280412, fiche: true}
   manque: >-
-    La retraite forfaitaire et la cotisation de croisière sont celles de
-    chaque barème depuis 2016 ; avant, celles de 2016 ramenées par les prix.
+    La pension et la cotisation forfaitaires sont lues en 1978, puis depuis
+    2014 et 2012 ; entre les deux, aucun montant n'étant publié, elles vont de
+    l'un à l'autre à pas constant, une fois les prix retirés ; avant 1978,
+    celles de 1978 ramenées par les prix.
     L'avocat salarié n'a pas de statut à lui : son employeur paie 60 % de ses
     cotisations (D. 652-2, LEGIARTI000038774438), quand le statut d'avocat paie
     seul, comme un libéral.
@@ -73,15 +75,12 @@ liquidation:
       ET LA PÉRIODE NE PORTAIT AUCUN FORFAIT, ce qui la faisait retomber sur
       la moyenne des revenus : un avocat liquidant en 1999 se voyait servir
       18 499 € — cent pour cent de son revenu moyen —, là où le régime sert
-      un montant le même pour tous. La période porte désormais le forfait,
-      faute de mieux à la valeur de 2016, premier barème publié, ramenée
-      par l'indice des prix.
-      C'EST UNE CONVENTION, ET ELLE EST NOMMÉE : le montant de la retraite
-      de base des avocats n'est pas dans le code — l'article R. 723-43 y
-      renvoie à une décision de l'assemblée générale de la caisse —, et
-      aucune série historique n'en est publiée. Le report par les prix
-      suppose que le forfait les a suivis, ce qui est vrai depuis les années
-      2000 mais l'est moins avant.
+      un montant le même pour tous. La période porte désormais le forfait.
+      SON MONTANT n'est pas dans le code — l'article R. 723-43 y renvoie à
+      une décision de l'assemblée générale de la caisse —, et la caisse ne
+      publie ses barèmes que depuis 2015. Celui de 1978 est lu au Sénat,
+      celui de 2014 dans la presse professionnelle (bloc `servi`) : de l'un
+      à l'autre, la pension n'a pris que 4 % de plus que les prix.
   - du: 1955-01-01
     au: 1969-11-28
     age_ouverture: 65
@@ -359,10 +358,9 @@ liquidation:
       de 160 et de la durée de la génération (fiche `cnbf_pension_de_base`).
       LA PENSION PREND EFFET au premier jour du trimestre civil qui suit la
       demande (R. 723-44, puis R. 653-8 ; fiche `cnbf_date_d_effet`).
-      AVANT 2016, AUCUN BARÈME PUBLIÉ : la période porte les valeurs
-      du barème de 2016 — pension de 16 581 €, forfait de 1 510 €,
-      3,0 % proportionnels — ramenées par l'indice des prix. Les
-      périodes suivantes portent chacune son barème.
+      AUCUN BARÈME PUBLIÉ AVANT 2012 : la pension (bloc `servi`) et le
+      forfait (bloc `cotisation`) de ces années vont de ceux de 1978 à ceux
+      de 2014 et de 2012, à pas constant une fois les prix retirés.
       RÉGIME DE BASE SEUL, depuis que la fiche a été scindée. Sa pension est
       FORFAITAIRE : 19 154 € par an au taux plein en 2026, proratisés par la
       durée, quel que soit le revenu. C'est la particularité du régime, et
@@ -508,23 +506,51 @@ liquidation:
       1er octobre 2023, la date qu'écrit la caisse.
 cotisation:
   - du: 1948-01-01
-    au: 1992-01-01
+    au: 1979-01-01
     assiette: deplafonnee
     taux_cotisation_retraite: 0.0
-    cotisation_forfaitaire_euros: 1510
-    cotisation_forfaitaire_par_annee_d_exercice: [275, 552, 867, 1182, 1182, 1510]
+    cotisation_forfaitaire_euros: 731.76
+    cotisation_forfaitaire_par_age_d_inscription: &grille_de_1978
+      0: {1: 14.64, 2: 43.91, 3: 73.18, 4: 219.53, 7: 731.76, 40: 439.05, 46: 204.89, 60: 73.18}
+      30: {1: 219.53, 7: 731.76, 40: 439.05, 46: 204.89, 60: 73.18}
+      45: {1: 731.76}
     forfait_entier_l_annee_partielle: true
-    cotisation_forfaitaire_annee: 2016
+    cotisation_forfaitaire_annee: 1978
     notes: >-
       L. 723-5 (1985) : la caisse perçoit les droits de plaidoirie et « une
       cotisation annuelle obligatoire », forfaitaire. AUCUNE COTISATION SUR LE
       REVENU : la proportionnelle naît de la loi du 19 janvier 1991, et le 9 %
       du revenu que portait cette ligne n'avait pas de texte (fiche
-      `cnbf_cotisation_proportionnelle`). Le forfait est celui de 2016 ramené
-      par les prix, aucun montant n'étant publié avant 2016, et sa gradation
-      selon l'ancienneté de même (L. 723-5 : « graduée suivant l'âge lors de
-      la prestation de serment et l'ancienneté » ; fiche
+      `cnbf_cotisation_proportionnelle`). LE FORFAIT est gradué « suivant l'âge
+      lors de la prestation de serment et l'ancienneté d'exercice » (décret
+      n° 55-413, article 5). Celui de 1978 : Sénat, rapport n° 38, 25 octobre
+      1978, page 8, colonne « Retraite » — 4 800 F « de la septième à la
+      trente-neuvième année d'inscription et pour tous les avocats inscrits
+      après l'âge de quarante-cinq ans » ; 96, 288 et 480 F les trois années de
+      stage, 1 440 F jusqu'à la fin de la sixième, et dès la première à qui
+      s'inscrit de trente à quarante-quatre ans ; 2 880 F de la quarantième à
+      la quarante-cinquième, 1 344 F jusqu'à la cinquante-neuvième, 480 F
+      ensuite ; le franc à 6,55957 pour un euro. Les 1 440 F des trois premières
+      années de qui est dispensé de stage ne sont pas portés. AVANT 1978,
+      SUPPOSÉ : ces montants ramenés par les prix (fiche
       `cnbf_cotisation_forfaitaire`).
+  - du: 1979-01-01
+    au: 1992-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 731.76
+    cotisation_forfaitaire_par_age_d_inscription: *grille_de_1978
+    cotisation_forfaitaire_rejoint: &bareme_de_2012
+      {annee: 2012, par_annee_d_exercice: [264, 527, 829, 1130, 1130, 1444]}
+    forfait_entier_l_annee_partielle: true
+    cotisation_forfaitaire_annee: 1978
+    notes: >-
+      AUCUN BARÈME LU ENTRE 1978 ET 2012, SUPPOSÉ : chaque montant du premier va à
+      celui du second à pas constant, une fois les prix retirés ; de la septième
+      à la trente-neuvième année, 1,6 % par an de moins que les prix. En
+      septembre 2001, « une réforme des cotisations est à l'étude de façon à
+      rééquilibrer la part revenant respectivement à la cotisation forfaitaire et
+      à la cotisation proportionnelle » (question écrite n° 28267, Sénat).
   - du: 1992-01-01
     au: 2001-01-01
     assiette: deplafonnee
@@ -534,10 +560,11 @@ cotisation:
     taux_cotisation_retraite: 0.014
     assiette_annee_de_revenu: {avocat: 2}
     assiette_de_debut: {avocat: [3, 2]}
-    cotisation_forfaitaire_euros: 1510
-    cotisation_forfaitaire_par_annee_d_exercice: [275, 552, 867, 1182, 1182, 1510]
+    cotisation_forfaitaire_euros: 731.76
+    cotisation_forfaitaire_par_age_d_inscription: *grille_de_1978
+    cotisation_forfaitaire_rejoint: *bareme_de_2012
     forfait_entier_l_annee_partielle: true
-    cotisation_forfaitaire_annee: 2016
+    cotisation_forfaitaire_annee: 1978
     notes: >-
       Décret n° 92-923, article 1 : 1,4 % « pour l'exercice 1992 », sur le
       revenu de l'avant-dernière année (R. 723-16-1) ; les deux premières
@@ -554,10 +581,11 @@ cotisation:
     taux_cotisation_retraite: 0.02
     assiette_annee_de_revenu: {avocat: 2}
     assiette_de_debut: {avocat: [3, 2]}
-    cotisation_forfaitaire_euros: 1510
-    cotisation_forfaitaire_par_annee_d_exercice: [275, 552, 867, 1182, 1182, 1510]
+    cotisation_forfaitaire_euros: 731.76
+    cotisation_forfaitaire_par_age_d_inscription: *grille_de_1978
+    cotisation_forfaitaire_rejoint: *bareme_de_2012
     forfait_entier_l_annee_partielle: true
-    cotisation_forfaitaire_annee: 2016
+    cotisation_forfaitaire_annee: 1978
     notes: >-
       Décret n° 2000-1327 : 2 %, « dans la limite de sept fois la première
       tranche » de la complémentaire, estimée.
@@ -570,10 +598,11 @@ cotisation:
     taux_cotisation_retraite: 0.02
     assiette_annee_de_revenu: {avocat: 2}
     assiette_de_debut: {avocat: [3, 2]}
-    cotisation_forfaitaire_euros: 1510
-    cotisation_forfaitaire_par_annee_d_exercice: [275, 552, 867, 1182, 1182, 1510]
+    cotisation_forfaitaire_euros: 731.76
+    cotisation_forfaitaire_par_age_d_inscription: *grille_de_1978
+    cotisation_forfaitaire_rejoint: *bareme_de_2012
     forfait_entier_l_annee_partielle: true
-    cotisation_forfaitaire_annee: 2016
+    cotisation_forfaitaire_annee: 1978
     reduction_du_forfait_a_l_accouchement: 0.25
     notes: >-
       Décret n° 2000-1327 : 2 % « dans la limite de sept fois la première
@@ -592,56 +621,63 @@ cotisation:
     taux_cotisation_retraite: 0.0203
     assiette_annee_de_revenu: {avocat: 2}
     assiette_de_debut: {avocat: [3, 2]}
-    cotisation_forfaitaire_euros: 1510
-    cotisation_forfaitaire_par_annee_d_exercice: [275, 552, 867, 1182, 1182, 1510]
+    cotisation_forfaitaire_euros: 1444
+    cotisation_forfaitaire_par_annee_d_exercice: [264, 527, 829, 1130, 1130, 1444]
     forfait_entier_l_annee_partielle: true
-    cotisation_forfaitaire_annee: 2016
+    cotisation_forfaitaire_annee: 2012
     reduction_du_forfait_a_l_accouchement: 0.25
     notes: >-
       D. 723-2-0 (LEGIARTI000026117523) : 2,03 % en 2012, dans la limite de sept
-      fois la première tranche de la complémentaire, 39 860 € (perlib.fr).
+      fois la première tranche de la complémentaire, 39 860 € (perlib.fr). Le
+      forfait, de 264 à 1 444 €, y est lu aussi.
   - du: 2013-01-01
     au: 2014-01-01
     assiette: deplafonnee
     borne_basse_euros: 0
     borne_haute_euros: 285999
     taux_cotisation_retraite: 0.022
-    cotisation_forfaitaire_euros: 1510
-    cotisation_forfaitaire_par_annee_d_exercice: [275, 552, 867, 1182, 1182, 1510]
+    cotisation_forfaitaire_euros: 1473
+    cotisation_forfaitaire_par_annee_d_exercice: [269, 538, 846, 1153, 1153, 1473]
     forfait_entier_l_annee_partielle: true
-    cotisation_forfaitaire_annee: 2016
+    cotisation_forfaitaire_annee: 2013
     reduction_du_forfait_a_l_accouchement: 0.25
     notes: >-
       D. 723-2-0 : 2,20 % en 2013 ; depuis 2013, le revenu de l'année,
       régularisé (L. 723-5 rédigé le 23 décembre 2011 ; R. 723-19 du
       31 décembre 2012), jusqu'à sept fois 40 857 € (Lexbase, 9 octobre 2014).
+      Le forfait de croisière, 1 473 € : question écrite n° 40180 (Assemblée
+      nationale, 15 octobre 2013). DÉDUITS, ceux des cinq premières années : 2 %
+      de plus qu'en 2012, à l'euro, comme la sixième ; les mêmes 2 % mènent
+      ensuite, à l'euro près, à chacun des montants de 2014.
   - du: 2014-01-01
     au: 2015-01-01
     assiette: deplafonnee
     borne_basse_euros: 0
     borne_haute_euros: 291718
     taux_cotisation_retraite: 0.026
-    cotisation_forfaitaire_euros: 1510
-    cotisation_forfaitaire_par_annee_d_exercice: [275, 552, 867, 1182, 1182, 1510]
+    cotisation_forfaitaire_euros: 1502
+    cotisation_forfaitaire_par_annee_d_exercice: [274, 549, 863, 1176, 1176, 1502]
     forfait_entier_l_annee_partielle: true
-    cotisation_forfaitaire_annee: 2016
+    cotisation_forfaitaire_annee: 2014
     reduction_du_forfait_a_l_accouchement: 0.25
     notes: >-
-      D. 723-2-0 (LEGIARTI000028435862) : 2,60 % en 2014.
+      D. 723-2-0 (LEGIARTI000028435862) : 2,60 % en 2014. Le forfait, « entre
+      274 € [...] et 1 502 € » (STECO, janvier 2014), est celui du barème de 2015.
   - du: 2015-01-01
     au: 2016-01-01
     assiette: deplafonnee
     borne_basse_euros: 0
     borne_haute_euros: 291718
     taux_cotisation_retraite: 0.028
-    cotisation_forfaitaire_euros: 1510
-    cotisation_forfaitaire_par_annee_d_exercice: [275, 552, 867, 1182, 1182, 1510]
+    cotisation_forfaitaire_euros: 1502
+    cotisation_forfaitaire_par_annee_d_exercice: [274, 549, 863, 1176, 1176, 1502]
     forfait_entier_l_annee_partielle: true
-    cotisation_forfaitaire_annee: 2016
+    cotisation_forfaitaire_annee: 2015
     reduction_du_forfait_a_l_accouchement: 0.25
     notes: >-
       D. 723-2-0 (LEGIARTI000029924547) : 2,80 % en 2015, « dans la limite d'un
-      plafond de 291 718 € » (barème de la caisse, 16 janvier 2015).
+      plafond de 291 718 € » ; le forfait, de 274 à 1 502 € (barème de la
+      caisse, 16 janvier 2015).
   - du: 2016-01-01
     au: 2017-01-01
     assiette: deplafonnee
@@ -654,7 +690,7 @@ cotisation:
     cotisation_forfaitaire_annee: 2016
     reduction_du_forfait_a_l_accouchement: 0.25
     notes: >-
-      DEPUIS 2016, LES BARÈMES : la proportionnelle « dans la limite » de
+      DEPUIS 2016, LES BARÈMES EN LIGNE : la proportionnelle « dans la limite » de
       sept fois la première tranche de la complémentaire (D. 723-1-1, puis
       D. 652-1 ; R. 652-32), 291 718 € de 2016 à 2020, 297 549 € depuis
       2021 ; le forfait de croisière du barème de l'année.
@@ -867,6 +903,40 @@ cotisation:
       paie la contribution de qui ne plaide pas.
 servi:
   - du: 1948-01-01
+    au: 1978-07-01
+    pension_forfaitaire_annuelle: 3811.23
+    pension_forfaitaire_annee: 1978
+    notes: >-
+      25 000 F, le franc à 6,55957 pour un euro : « La retraite annuelle de
+      base s'établissait jusqu'au 30 juin 1978 à 25 000 F. Elle a été portée
+      (tableau n° 2) à 30 000 F le 1er juillet dernier » (Sénat, rapport n° 38,
+      25 octobre 1978, page 6). AVANT 1978, SUPPOSÉ : ramenés par les prix.
+  - du: 1978-07-01
+    au: 2014-01-01
+    pension_forfaitaire_annuelle: 4573.47
+    pension_forfaitaire_annee: 1978
+    pension_forfaitaire_rejoint: {annee: 2014, euros: 16336}
+    notes: >-
+      30 000 F pour quarante ans (même rapport, page 8 ; les 31 500, 32 250 et
+      33 000 F de plus de cinquante, cinquante-cinq et soixante ans d'exercice ne sont
+      pas portés). AUCUN MONTANT LU JUSQU'EN 2014, SUPPOSÉ : la pension va de
+      l'un à l'autre à pas constant, une fois les prix retirés, 0,1 % par an de
+      plus qu'eux.
+  - du: 2014-01-01
+    au: 2015-01-01
+    pension_forfaitaire_annuelle: 16336
+    pension_forfaitaire_annee: 2014
+    notes: >-
+      16 336 € (blog de Maître Corbeau, 18 mars 2015), que le barème de 2015,
+      « + 1 % », porte à 16 499 €.
+  - du: 2015-01-01
+    au: 2016-01-01
+    pension_forfaitaire_annuelle: 16499
+    pension_forfaitaire_annee: 2015
+    notes: >-
+      Barème CNBF 2015, du 16 janvier : retraite de base forfaitaire de
+      16 499 € au taux plein.
+  - du: 2016-01-01
     au: 2017-01-01
     pension_forfaitaire_annuelle: 16581
     pension_forfaitaire_annee: 2016
@@ -953,7 +1023,7 @@ servi:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-31, regle: "0978cc2af341"}
+  relue: {le: 2027-01-01, regle: "6136a5bec047"}
   ident: cnbf
   rang: 100
   famille: independant
@@ -970,6 +1040,7 @@ caisse:
     {cotisants_par_retraite} avocats en activité pour un retraité en {annee} :
     la profession est jeune.
   simulateur: >-
-    La pension forfaitaire et la cotisation d'avant 2016 sont celles de 2016,
-    ramenées aux prix de l'année. L'avocat salarié y est compté comme un libéral.
+    Avant 2012 pour la cotisation forfaitaire, et avant 2014 pour la pension,
+    seuls les montants de 1978 sont connus : les autres années sont estimées.
+    L'avocat salarié y est compté comme un libéral.
   chiffres: {suivi: cor, tete: [CAISSE, CAISSE], reserves: [cnbf, cnbf_complementaire]}
