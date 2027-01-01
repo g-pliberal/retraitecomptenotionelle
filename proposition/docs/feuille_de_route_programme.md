@@ -953,6 +953,13 @@ Le 31 décembre 2026, en revenant sur ses décisions :
      58 % du PIB au lieu de 31. C'est un peu moins bon que la mesure faite à côté,
      qui ne comptait à part que l'Agirc-Arrco.
 
+     *Suite, l'après-midi* : les cotisations pour les parents au foyer, les
+     chômeurs et les malades (57, 97 et 99) sont au modèle (note
+     `199/2027-01-01-cotisations-de-tiers.md`). Il manque 36 Md€ en 2026 ;
+     l'équilibre vient en 2058, et la dette de 2070 fait 21 % du PIB. Ce que
+     verseront les assurances chômage et maladie reste à fixer : le modèle prend
+     le forfait d'aujourd'hui, 16 Md€ par an.
+
 Le 1er janvier 2027, aux questions que laissaient la présentation refaite et la
 note `186/2027-01-01-recettes-au-calcul.md` :
 

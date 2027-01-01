@@ -62,3 +62,9 @@ changent.
 | --- | --- | --- |
 | 16 à 18, notes | 357 Md€ au fonds fin 2070 | page Coût, le fonds des mauvaises années |
 | 19 | 1,03 point de CSG de moins ; en notes, 62 Md€ partagés en deux, dont 18 de taxe sur les salaires et de forfait social | page Coût, ce que deviennent les impôts |
+
+## Suite, l'après-midi
+
+Le calcul compte maintenant les cotisations qu'un tiers paie : les chiffres des
+diapositives 15, 16, 18 et 25 ont bougé, et les 357 Md€ du fonds, qui étaient en euros de
+2070, deviennent 127 (note `186/2027-01-01-presentation-cotisations-de-tiers.md`).

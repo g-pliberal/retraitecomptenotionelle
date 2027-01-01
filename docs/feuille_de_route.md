@@ -8275,18 +8275,18 @@ base des conventions collectives ». Trois étapes en naissent ; les étapes 4 e
 
 **Reprise, au 1er janvier 2027.** Le propriétaire veut que les faits
 l'emportent sur ses décisions passées, et que les scénarios ne se mélangent
-jamais (note `186/2026-12-31-tri-des-decisions.md`). La proposition suit
-maintenant un seul calendrier : une caisse qui a des réserves garde ses
-cotisations et ses pensions jusqu'à leur épuisement, puis entre au compte, où ses
-pensions passent par cinquièmes (note `186/2027-01-01-recettes-au-calcul.md`). Il
-manque 56 milliards d'euros en 2026 au lieu de 100, mais l'équilibre ne vient
-qu'en 2063. La présentation des adhérents est refaite sur ces chiffres (note
-`186/2027-01-01-presentation-refaite.md`), et le simulateur montre la pension de
-chaque année (note `186/2027-01-01-courbe-de-la-pension.md`). Restent, au modèle,
-les cotisations des parents au foyer (décision 57). La garantie vieillesse ne se verse
-plus en Nouvelle-Calédonie, en Polynésie ni à Wallis-et-Futuna, qui gardent leurs
-aides ; le propriétaire remet à plus tard le sort de leurs régimes de retraite, à ne
-pas lui redemander (note `186/2027-01-01-garantie-pacifique.md`).
+jamais (note `186/2026-12-31-tri-des-decisions.md`). La proposition suit un seul
+calendrier : une caisse qui a des réserves garde ses cotisations et ses pensions
+jusqu'à leur épuisement, puis entre au compte (note
+`186/2027-01-01-recettes-au-calcul.md`). Elle compte maintenant les cotisations des
+parents au foyer, des chômeurs et des malades : il manque 36 milliards d'euros en
+2026, et l'équilibre vient en 2058. La présentation des adhérents le dit. Reste au
+propriétaire à fixer ce que verseront les assurances chômage et maladie, 16
+milliards par an au forfait retenu ; la présentation est alors à relire (note
+`186/2027-01-01-presentation-cotisations-de-tiers.md`). La garantie vieillesse ne se
+verse pas en Nouvelle-Calédonie, en Polynésie ni à Wallis-et-Futuna ; il remet à
+plus tard le sort de leurs régimes de retraite, à ne pas lui redemander (note
+`186/2027-01-01-garantie-pacifique.md`).
 
 **D'où elle vient.** Le 6 novembre 2026, le propriétaire demande un bilan :
 les vagues se succèdent, et le chantier semble sans fin. La session mesure
