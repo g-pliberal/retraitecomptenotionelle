@@ -47,11 +47,12 @@ disent quoi dire, et quoi ne pas dire. Il ne dépend d'aucun réseau. Ouvrir en
 mode présentateur pour lire les notes.
 
 **La version à montrer est la dernière** :
-`docs/presentation_adherents_corrigee_31_decembre_2026.pptx`, vingt-sept
+`docs/presentation_adherents_corrigee_1er_janvier_2027.pptx`, vingt-sept
 diapositives. C'est celle de la réunion du 17 novembre, dont les chiffres
-et les notes ont été refaits sur le modèle au 31 décembre et sur les décisions
-prises jusqu'au 21 novembre (note `186/2026-12-31-tri-des-decisions.md`). Les
-deux autres, ci-dessus et ci-dessous, datent du 10 novembre.
+et les notes ont été refaits sur le modèle au 1er janvier 2027 et sur les
+décisions prises ce jour-là (note `186/2027-01-01-presentation-refaite.md`, qui
+dit d'où vient chaque chiffre). Les deux autres, ci-dessus et ci-dessous,
+datent du 10 novembre.
 
 **Une version de dix minutes**,
 `docs/presentation_adherents_10_minutes_novembre_2026.pptx`, en garde neuf
@@ -63,9 +64,9 @@ on interroge.
 **Il suit les décisions du programme arrêtées au 10 novembre 2026**
 (`docs/feuille_de_route_programme.md`), et non le site, qui ne les montre pas
 encore toutes : la rente à deux des couples mariés et l'apport pour un premier
-logement n'y sont pas. Les trois diaporamas datent d'avant le calcul du
-1er janvier 2027, où les recettes suivent le calendrier des caisses (décisions 154
-à 156) : leurs chiffres sont à refaire. Ses
+logement n'y sont pas. Comme la version de dix minutes, il date d'avant le
+calcul du 1er janvier 2027, où les recettes suivent le calendrier des caisses
+(décisions 154 à 156) : leurs chiffres sont à refaire. Ses
 chiffres de flux et de parts de PIB sont ceux de la page Coût, relus le
 10 novembre 2026. Aucun test ne relit un fichier binaire : il porte sa date
 dans son nom pour cette raison, et se refait quand le programme bouge. Il

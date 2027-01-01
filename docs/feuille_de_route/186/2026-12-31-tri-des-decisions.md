@@ -124,6 +124,12 @@ même. Ce qui était faux ou dépassé :
 Elle garde deux scénarios du COR, le favorable pour l'indexation (143), le
 central pour les parts de PIB, et ses notes le disent.
 
+*Suite, le 1er janvier 2027* : la règle du propriétaire (décisions 154 à 156)
+rend aux diapositives 14, 15, 19, 20 et 23 ce qu'elles disaient en novembre —
+25,83 % puis 18 %, les avocats vers 2042, l'Ircantec vers 2055. La présentation
+est refaite (note `186/2027-01-01-presentation-refaite.md`) et remplace
+celle-ci.
+
 ## Les 139 décisions
 
 | N° | Décision | Nature | Ce que les faits en disent |

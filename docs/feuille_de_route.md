@@ -8272,11 +8272,12 @@ maintenant un seul calendrier : une caisse qui a des réserves garde ses
 cotisations et ses pensions jusqu'à leur épuisement, puis entre au compte, où ses
 pensions passent par cinquièmes (note `186/2027-01-01-recettes-au-calcul.md`). Il
 manque 56 milliards d'euros en 2026 au lieu de 100, mais l'équilibre ne vient
-qu'en 2063. Restent, dans le simulateur, la courbe de la pension d'un retraité au
-lieu d'un seul montant, le test d'abord ; puis la présentation des adhérents, à
-refaire sur ces chiffres. Le propriétaire doit encore dire ce que devient le
-fonds de 1 %, qui ne sert jamais sur les hypothèses du site, et si les réversions
-déjà versées suivent les salaires ou les prix.
+qu'en 2063. La présentation des adhérents est refaite sur ces chiffres (note
+`186/2027-01-01-presentation-refaite.md`). Reste, dans le simulateur, la courbe de
+la pension d'un retraité au lieu d'un seul montant, le test d'abord. Le
+propriétaire doit encore dire ce que devient le fonds de 1 %, qui ne sert jamais
+sur les hypothèses du site, et si les réversions déjà versées suivent les
+salaires ou les prix.
 
 **D'où elle vient.** Le 6 novembre 2026, le propriétaire demande un bilan :
 les vagues se succèdent, et le chantier semble sans fin. La session mesure
