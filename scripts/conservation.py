@@ -146,8 +146,8 @@ class Arbre:
     """Les fichiers du dépôt, tels que le répertoire de travail ou une
     révision git les porte."""
 
-    def __init__(self, revision: str | None = None, racine: Path = RACINE):
-        self.revision, self.racine = revision, racine
+    def __init__(self, revision: str | None = None, racine: Path | None = None):
+        self.revision, self.racine = revision, RACINE if racine is None else racine
 
     def documents(self) -> list[str]:
         """Les documents : ``CLAUDE.md``, ``README.md``, ``docs/``, ce que le
@@ -491,21 +491,30 @@ def figer(arbre: Arbre | None = None) -> dict:
     }
 
 
-def verifier(reference: dict | None = None, arbre: Arbre | None = None) -> list[str]:
-    """Ce que la référence figée tient et que le dépôt n'a plus."""
+def verifier(reference: dict | None = None, arbre: Arbre | None = None, *,
+             verifier_paragraphes: bool | None = None) -> list[str]:
+    """Ce que la référence figée tient et que le dépôt n'a plus.
+
+    Par défaut sur le dépôt (`reference is None`), seules les entrées des
+    registres de données sont bloquantes : l'historique git garde la prose, qui
+    peut être nettoyée ou corrigée librement sans bloquer les sessions.
+    """
+    if verifier_paragraphes is None:
+        verifier_paragraphes = reference is not None
     if reference is None:
         reference = json.loads(REFERENCE.read_text(encoding="utf-8"))
     arbre = arbre or Arbre()
-    ici = tous_les_paragraphes(arbre)
     pertes = []
-    for chemin, sections in reference["paragraphes"].items():
-        for section, empreintes in sections.items():
-            perdus = [e for e in empreintes if e not in ici]
-            if perdus:
-                pertes.append(f"{chemin}, « {section} » : {len(perdus)} paragraphe(s) "
-                              "gelé(s) introuvable(s) — perdu(s) ou réécrit(s)")
+    if verifier_paragraphes:
+        ici = tous_les_paragraphes(arbre)
+        for chemin, sections in reference.get("paragraphes", {}).items():
+            for section, empreintes in sections.items():
+                perdus = [e for e in empreintes if e not in ici]
+                if perdus:
+                    pertes.append(f"{chemin}, « {section} » : {len(perdus)} paragraphe(s) "
+                                  "gelé(s) introuvable(s) — perdu(s) ou réécrit(s)")
     registres = entrees(arbre)
-    for registre, cles in reference["entrees"].items():
+    for registre, cles in reference.get("entrees", {}).items():
         disparues = sorted(set(cles) - set(registres.get(registre, {})))
         for cle in disparues:
             pertes.append(f"{registre} : l'entrée « {cle} » a disparu")
@@ -516,6 +525,8 @@ def main() -> int:
     analyseur = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     analyseur.add_argument("--depuis", metavar="REVISION",
                            help="compare cette révision au répertoire de travail")
+    analyseur.add_argument("--paragraphes", action="store_true",
+                           help="vérifie aussi le gel mot-à-mot des anciens paragraphes de récit")
     analyseur.add_argument("--figer", action="store_true",
                            help="écrit la référence figée, si rien n'est perdu")
     analyseur.add_argument("--accepter-les-pertes", action="store_true",
@@ -532,12 +543,13 @@ def main() -> int:
         return 1 if pertes else 0
 
     if arguments.figer:
-        pertes = verifier() if REFERENCE.is_file() else []
+        pertes = (verifier(verifier_paragraphes=arguments.paragraphes)
+                  if REFERENCE.is_file() else [])
         for perte in pertes:
             print(perte)
         if pertes and not arguments.accepter_les_pertes:
             print("la référence ne se fige pas par-dessus une perte : retrouver ces "
-                  "paragraphes, ou, s'ils ont été réécrits exprès, refiger avec "
+                  "entrées, ou, si elles ont été retirées exprès, refiger avec "
                   "--accepter-les-pertes et dire pourquoi dans le commit")
             return 1
         reference = figer()
@@ -550,7 +562,7 @@ def main() -> int:
         print(f"référence figée : {n} paragraphes gelés, {m} entrées de registres")
         return 0
 
-    pertes = verifier()
+    pertes = verifier(verifier_paragraphes=arguments.paragraphes)
     for perte in pertes:
         print(perte)
     print(f"{len(pertes)} perte(s)" if pertes else "rien de perdu")

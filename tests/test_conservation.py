@@ -24,6 +24,35 @@ def test_rien_de_ce_qui_est_gele_ne_se_perd():
     assert not pertes, "\n".join(pertes)
 
 
+def test_sur_le_depot_les_registres_restent_gardes_sans_geler_la_prose(tmp_path, monkeypatch):
+    """En autonomie, aucune entrée de registre (sources, régimes, réformes,
+    référents) ne peut disparaître sans bruit ; en revanche, corriger ou
+    nettoyer un paragraphe de prose périmé ne bloque plus le dépôt."""
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "data" / "reference" / "prose").mkdir(parents=True)
+    (tmp_path / conservation.ZONES).write_text(
+        "fichiers:\n  docs/recit.md:\n    defaut: recit\n", encoding="utf-8")
+    recit = tmp_path / "docs" / "recit.md"
+    recit.write_text("# Récit\n\nUne ancienne phrase devenue fausse.\n", encoding="utf-8")
+    registre = tmp_path / "data" / "sources.yaml"
+    registre.write_text("institutions:\n  insee:\n    jeux:\n      - id: ipc\n", encoding="utf-8")
+    arbre = conservation.Arbre(racine=tmp_path)
+    ref_fichier = tmp_path / "conservation.json"
+    import json
+    ref_fichier.write_text(json.dumps(conservation.figer(arbre)), encoding="utf-8")
+    monkeypatch.setattr(conservation, "REFERENCE", ref_fichier)
+    monkeypatch.setattr(conservation, "RACINE", tmp_path)
+
+    # Réécrire la prose ne bloque pas le contrôle par défaut du dépôt...
+    recit.write_text("# Récit\n\nLa phrase corrigée et sourcée.\n", encoding="utf-8")
+    assert conservation.verifier() == []
+
+    # ... mais perdre une entrée de registre bloque toujours immédiatement.
+    registre.write_text("institutions:\n  insee:\n    jeux: []\n", encoding="utf-8")
+    pertes = conservation.verifier()
+    assert any("ipc" in perte for perte in pertes), pertes
+
+
 def test_un_paragraphe_deplace_se_reconnait():
     """Aux blancs, aux dièses d'un titre et aux valeurs des chiffres ancrés près,
     que `verifier_prose.py --corriger` récrit ; au mot près, pas davantage."""

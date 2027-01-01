@@ -139,61 +139,56 @@ qu'elle dure. D'où sept règles.
   Claude Code charge chacune à la première lecture ou écriture d'un fichier de
   sa zone, avec ses listes de contrôle. Un Grep, une commande composée, un
   script ne la chargent pas : qui ne travaille que par eux la lit d'abord.
-- **Mise en route** : `pip install -e '.[dev]'`. Sans lui, `python -m pytest`
-  ne trouve ni pytest ni le paquet. Une session web n'a pas à le lancer : le
-  hook `SessionStart` (`.claude/hooks/session-start.sh`, action 33 de la
-  feuille de route, archivée) l'installe en arrière-plan à son ouverture,
-  avec un PyYAML qui embarque libyaml. Un « No module named pytest » dans les
-  premières secondes veut dire qu'il n'a pas fini : relancer un peu plus tard,
-  sans réinstaller. Sur un poste, la commande reste à lancer une fois.
-- **Le test d'abord** (TDD, action 162) : tout changement de comportement —
-  une règle du modèle, son portage, le site, la saisie, un script, un hook —
+- **Mise en route** : `pip install -e '.[dev]'`. Une session web n'a pas à le
+  lancer : le hook `SessionStart` (`.claude/hooks/session-start.sh`) l'installe
+  en arrière-plan avec libyaml ; si pytest manque au début, attendre quelques
+  secondes. Sur un poste, lancer la commande une fois.
+- **Le test d'abord** (TDD, action 162) : tout changement de comportement
   commence par le test qui le dit, lancé seul et vu échouer pour la raison
-  attendue ; puis vient le code le plus court qui le fait passer, puis le
-  remaniement, sous des tests verts. Un défaut se corrige de même, par le
-  test qui le reproduit. La valeur attendue vient de la source — l'exemple
-  publié, le texte, un calcul posé à la main —, jamais de ce que rend le
-  code ; un témoin refait par un script n'en tient pas lieu : il dit ce qui a
-  bougé, non ce qui devait bouger. Test et code se commitent ensemble, au
-  vert : un test rouge sur `main` mettrait toutes les sessions à le réparer.
-  Un remaniement garde verts les tests qui sont là, sans en ajouter.
+  attendue ; puis le code le plus court qui le fait passer, puis le remaniement
+  sous tests verts. La valeur attendue vient toujours d'une source externe
+  (exemple publié, texte officiel, calcul posé depuis la loi), jamais de ce que
+  rend notre code ; un témoin refait n'en tient pas lieu. Test et code se
+  commitent ensemble, au vert.
+- **Ton sobre et zéro invention** : distinguer explicitement ce qui est prouvé
+  par un texte officiel, ce qui est une convention/approximation déclarée, et
+  ce qui reste non retrouvé. Aucune constante non sourcée en dur dans le code.
 - **Les tests**, avant un envoi : ceux de ce qui vient de changer, sans rien
   « par précaution » (règle du propriétaire, 25 décembre 2026) : l'envoi joue les
   tests courts, GitHub la suite complète, et le site ne change que si tout passe.
   Une page ou la saisie : `-m site` ; la table du reste, `.claude/rules/tests.md`.
-- **Les dépendances** : PyYAML seul hors bibliothèque standard ; le portage
-  JavaScript n'en a aucune ; pytest et pytest-xdist ne servent qu'aux tests,
-  et xlrd qu'aux récupérateurs qui lisent un classeur `.xls` (action 176),
-  tous trois dans `.[dev]`.
-  Node, qui fait tourner le portage, sert aussi au Python qui lit le site :
-  les tests des pages, les témoins, la prose et le paquet.
+- **Les dépendances** : PyYAML seul hors bibliothèque standard ; le JavaScript
+  n'en a aucune ; pytest, pytest-xdist et xlrd sont dans `.[dev]`, et Node fait
+  tourner le portage pour le Python (tests, témoins, prose, paquet).
 
 ## Listes de contrôle
 
-- **Au début d'une étape** : lire le bloc « Reprise » de son action, et celui
-  de son étape s'il en a un (`reprise.py <action> <mot de sa note>`), puis
-  relever, par l'éclaireur ou par `grep -n` de son numéro ou de son domaine,
-  ce que la feuille de route, ses notes et les fiches lui renvoient, avant
-  d'écrire la moindre ligne.
-- **Pour chaque comportement** : le test, vu rouge ; le code, jusqu'au vert ;
-  le remaniement ; les tests de ce qui a changé (`.claude/rules/tests.md`) ;
-  le commit, test et code ensemble.
-- **Les autres listes** sont aux consignes des dossiers : une retouche de
-  `moteur/js/pages.js` et un champ de saisie de plus, dans
-  `moteur/CLAUDE.md` ; un changement du modèle, dans `src/CLAUDE.md`.
+- **Au début d'une étape** : lire le bloc « Reprise » (`reprise.py <action>`),
+  puis relever par l'éclaireur ou `grep -n` ce que la feuille de route, ses
+  notes et les fiches renvoient au domaine avant d'écrire une ligne.
+- **Pour chaque comportement** : test vu rouge, code jusqu'au vert, remaniement,
+  tests de ce qui a changé (`.claude/rules/tests.md`), commit test + code.
+- **Les autres listes** : `moteur/CLAUDE.md` (pages, saisie), `src/CLAUDE.md`
+  (modèle).
 
 ## Le scénario 1 est le droit applicable, et rien d'autre
 
 Le scénario 1 est l'étalon : le droit EN VIGUEUR à la date d'effet de la
 pension, tel que la caisse l'applique. Une session qui y touche commence par
-`python scripts/veille_droit.py` et suit `docs/veille_droit.md` : ce qu'elle
-lit avant d'écrire une règle, ce qu'elle en écrit, ce qu'elle consigne au
-journal de veille en finissant. On y cherche dans le JORF et LEGI par l'index
-de la DILA, sans jamais retélécharger les dumps.
+`python scripts/veille_droit.py` et suit `docs/veille_droit.md`, en cherchant
+dans le JORF, LEGI et KALI par l'index de la DILA sans retélécharger les dumps.
+
+- **Autonomie complète sur le droit positif** : ne jamais demander au
+  propriétaire de trancher une règle juridique du système actuel. Si la source
+  n'est pas immédiate, escalader dans l'ordre sans rien inventer : (1) JORF,
+  LEGI, circulaires et guides des caisses, BOSS, jurisprudence ; (2) archives
+  publiques (JORF numérisé Gallica/BnF, rapports financiers des caisses, annexes
+  PLF/PLFSS, Cour des comptes) ; (3) exemples publiés et calculettes officielles
+  anonymes ; (4) modèles open source à leur dernière version
+  (`scripts/veille_open_source.py`), utilisés comme piste et jamais crus sans
+  texte. Si un texte ancien reste introuvable après cette fouille, ne coder
+  aucune hypothèse silencieuse : borner par les sources encadrantes et déclarer
+  l'absence de texte dans la fiche.
 
 Une étape qui écrit ou change une règle du scénario 1 se mène sur Opus 5.6,
-et un second Opus 5.6, qui ne l'a pas écrite, la relit avant l'envoi, à `high`.
-Ouverte sur un autre modèle, la session le dit au propriétaire dès son début,
-qui bascule par `/model opus` tant que le contexte est court : chaque modèle a
-son cache, et une bascule le réécrit en entier. L'agent à qui elle confie une
-telle règle reçoit `model: opus` : l'agent généraliste tourne sur Sonnet.
+et un second Opus 5.6 la relit avant l'envoi, à `high` (`model: opus`).

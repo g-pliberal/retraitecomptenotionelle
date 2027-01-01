@@ -17,21 +17,15 @@ journal de veille, en plus de `CLAUDE.md`, qui dit où vont la note et l'entrée
 du journal, et ce que tient un message de commit. Les régimes de la prose et
 la conservation : `prose.md`.
 
-- **La documentation, au plus court** : une note de feuille de route par
-  étape, au commit qui la clôt, et non une par sous-partie, dans un fichier à
-  elle : `docs/feuille_de_route/<action>/<AAAA-MM-JJ>-<sujet>.md`
-  (`148/2026-10-06-etape-2.md`), qui s'ouvre sur son titre ; les notes écrites
-  avant le 6 octobre 2026 restent dans la feuille de route. Une session qui
-  s'arrête en cours d'étape dit seulement où, dans le bloc « Reprise ». Une
-  version de l'architecture par domaine, à sa clôture, ou par décision hors
-  domaine, dans un fichier à elle :
-  `docs/architecture/versions/<AAAA-MM-JJ>-<sujet>.md`, qui s'ouvre sur
-  « # Version du <date> : <sujet> » (action 149). Elle ne porte pas de numéro,
-  que deux sessions prendraient ensemble, et se cite par sa date et son
-  sujet ; ni l'en-tête du document ni sa liste, close à la 5.37, ne se
-  touchent. Les fiches et les limites (`docs/limites/`, une partie par
-  fichier) une fois, à la fin de l'étape, sauf ce qu'un test exige plus tôt.
-  Le journal de veille garde sa règle.
+- **La documentation, sans bureaucratie** : la trace première d'une règle est sa
+  fiche YAML (texte officiel, citation exacte, exemple externe) et un message de
+  commit factuel. Inutile d'écrire de longues dissertations à chaque retouche :
+  une note courte sous `docs/feuille_de_route/<action>/<AAAA-MM-JJ>-<sujet>.md`
+  ne s'écrit qu'à la clôture d'une vraie étape (quelques lignes factuelles : ce
+  qui a été prouvé, ce qui bouge, ce qui reste non retrouvé). Une version de
+  l'architecture (`docs/architecture/versions/<AAAA-MM-JJ>-<sujet>.md`, ouverte
+  sur « # Version du <date> : <sujet> », sans numéro) ne s'écrit que lorsqu'une
+  décision modifie réellement l'architecture.
 - **Le bloc « Reprise »**, que récrit la session qui avance l'action
   (`CLAUDE.md`, « Économiser le contexte »), s'écrit pour un lecteur
   intelligent mais sans contexte — la session neuve, qui n'a vu ni les

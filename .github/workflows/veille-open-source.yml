@@ -1,0 +1,65 @@
+name: Veille open source hebdomadaire
+
+# Chaque lundi matin (après l'index de la DILA et la confrontation TRAJECTOiRE),
+# ou à la demande :
+# 1. vérifie les nouvelles versions et nouveaux commits de tous les modèles
+#    ouverts recensés dans `data/reference/referents.yaml` (Publicodes
+#    `modele-social`, Barèmes IPP, OpenFisca, Destinie 2, EDIFIS, Catala…) ;
+# 2. cherche sur GitHub et GitLab les nouveaux dépôts publics actifs autour des
+#    retraites françaises ;
+# 3. publie le rapport dans le résumé de la course et met à jour un ticket unique
+#    « Veille hebdomadaire des modèles open source » sans toucher à `main`.
+
+on:
+  schedule:
+    - cron: "47 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: veille-open-source
+  cancel-in-progress: true
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Installer PyYAML
+        run: pip install pyyaml
+
+      - name: Exécuter la veille open source
+        id: rapport
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/veille_open_source.py --markdown --json "$RUNNER_TEMP/veille.json" > "$RUNNER_TEMP/rapport.md"
+          cat "$RUNNER_TEMP/rapport.md" >> "$GITHUB_STEP_SUMMARY"
+          bouges=$(python -c 'import json,sys; d=json.load(open(sys.argv[1])); print(sum(1 for r in d["referents"] if r["statut"]=="nouveau"))' "$RUNNER_TEMP/veille.json")
+          echo "bouges=$bouges" >> "$GITHUB_OUTPUT"
+
+      - name: Mettre à jour le ticket de suivi hebdomadaire
+        if: steps.rapport.outputs.bouges != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          titre="Veille hebdomadaire des modèles open source"
+          existant=$(gh issue list --repo "${{ github.repository }}" --state open --search "\"$titre\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$existant" ]; then
+            gh issue edit "$existant" --repo "${{ github.repository }}" --body-file "$RUNNER_TEMP/rapport.md"
+          else
+            gh issue create --repo "${{ github.repository }}" --title "$titre" --body-file "$RUNNER_TEMP/rapport.md"
+          fi
