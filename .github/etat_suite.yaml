@@ -1,22 +1,22 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: adcd06a9c89845aa76584298b078a14f6102e97a
-date: 2027-01-01T13:44:37Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53144817745
+sources: b7fe968ff1aacc5cde873ead04ad5edcc18e3939
+date: 2027-01-01T13:51:22Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53146237619
 presomptions: vert
 durees:
-  fabrique: 561
-  suite: 338
-  tranche_1: 160
-  tranche_2: 338
-  tranche_3: 269
-  tranche_4: 159
-  tranche_5: 321
-  tranche_6: 206
-  tranche_7: 228
-  tranche_8: 326
-  garde: 290
+  fabrique: 504
+  suite: 555
+  tranche_1: 339
+  tranche_2: 368
+  tranche_3: 273
+  tranche_4: 555
+  tranche_5: 333
+  tranche_6: 472
+  tranche_7: 264
+  tranche_8: 446
+  garde: 261
 bouge:
-  temoins: 631 sur 1076
-  plus_grand_ecart: "statut_sage_femme_1925, scénario 2 : 1 167 € → 681 € par an (−41,67 %)"
+  temoins: 893 sur 1076
+  plus_grand_ecart: "bascule_1980, scénario 2 : 4 577 € → 10 140 € par an (+121,54 %)"
