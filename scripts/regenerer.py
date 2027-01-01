@@ -23,12 +23,12 @@ L'ORDRE
 -------
 Trois temps. L'inventaire d'abord, que tout lit, et le document des régimes qui
 en sort. Puis, en même temps, trois branches qui ne se lisent pas : le paquet
-suivi des témoins, qui rendent le site avec lui ; le chiffrage ; les tableaux du
-README. Enfin le tableau de bord, qui compte les témoins et les tests, et les
-chiffres ancrés, qui sondent tout. Les trois branches du milieu prennent
-ensemble le temps de la plus longue, le paquet et les témoins, une minute et
-demie, au lieu de deux et quart ; ``--sequentiel`` les enchaîne. Les chiffres
-ancrés, qui prenaient trois minutes, en prennent moins d'une quand le modèle a
+suivi des tableaux du README, que le pont calcule sur lui, et des témoins, qui
+rendent le site avec lui ; le chiffrage ; les cliquets. Enfin le tableau de
+bord, qui compte les témoins et les tests, et les chiffres ancrés, qui sondent
+tout. Les trois branches du milieu prennent ensemble le temps de la plus longue,
+le paquet et les témoins, une minute et demie, au lieu de deux et quart ;
+``--sequentiel`` les enchaîne. Les chiffres ancrés, qui prenaient trois minutes, en prennent moins d'une quand le modèle a
 bougé, et un quart sinon : leurs calculs lourds se font en parallèle et se
 gardent sur le disque (``mesures_prose.py`` ; feuille de route, action 135).
 
@@ -134,10 +134,12 @@ CONSERVATION = Etape("conservation", "conservation.py", (), (),
                      "rien : un contrôle")
 
 #: Les trois temps : chacun est une liste de branches, et une branche une suite
-#: d'étapes. Les branches d'un même temps ne se lisent pas l'une l'autre.
+#: d'étapes. Les branches d'un même temps ne se lisent pas l'une l'autre : les
+#: tableaux, que le pont calcule sur ``moteur/donnees.json``, suivent le paquet
+#: (action 194), quand le chiffrage calcule sur les sources.
 TEMPS: tuple[tuple[tuple[Etape, ...], ...], ...] = (
     ((INVENTAIRE, REGIMES),),
-    ((PAQUET, ACCUEIL, TEMOINS), (CHIFFRAGE,), (TABLEAUX,), (CLIQUETS,)),
+    ((PAQUET, TABLEAUX, ACCUEIL, TEMOINS), (CHIFFRAGE,), (CLIQUETS,)),
     ((PAGES, TABLEAU_DE_BORD, PROSE, CONSERVATION),),
 )
 #: Les chiffres ancrés qui se lisent, un poids, un décompte. Sous un nom à eux :
