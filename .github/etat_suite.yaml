@@ -1,22 +1,21 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: 4bb92a0cbffa55f81bb8f76284d3b426a4565f1e
-date: 2026-12-31T23:43:02Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53054402585
+sources: c8254e5e11c7d51f668f60e54ec4b61de3a9a192
+date: 2027-01-01T00:22:30Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53059994237
 presomptions: vert
 durees:
-  fabrique: 837
-  suite: 312
-  tranche_1: 193
-  tranche_2: 148
-  tranche_3: 218
-  tranche_4: 192
-  tranche_5: 190
-  tranche_6: 312
-  tranche_7: 215
-  tranche_8: 161
-  garde: 224
+  fabrique: 731
+  suite: 601
+  tranche_1: 601
+  tranche_2: 252
+  tranche_3: 307
+  tranche_4: 399
+  tranche_5: 305
+  tranche_6: 575
+  tranche_7: 523
+  tranche_8: 418
+  garde: 232
 bouge:
-  temoins: 1048 sur 1072
-  plus_grand_ecart: "statut_independant_mayotte_1945, scénario 1 : 0 € → 2 760 € par an (+inf %)"
+  temoins: 0 sur 1072
