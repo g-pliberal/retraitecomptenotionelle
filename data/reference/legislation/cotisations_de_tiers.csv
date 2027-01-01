@@ -1,0 +1,42 @@
+# Ce que la Sécurité sociale verse à la retraite de base pour qui ne travaille pas.
+# source_id: dila_legi_cotisations_de_tiers
+#
+# CE QUE C'EST. Depuis 1994, le fonds de solidarité vieillesse, puis la branche vieillesse
+# en 2026, verse à la retraite de base une cotisation pour le chômeur, pour l'appelé du
+# service national et, depuis juillet 2010, pour le malade, « au taux cumulé de la
+# cotisation patronale et salariale » du régime général, sur une assiette forfaitaire en
+# heures de SMIC (code de la sécurité sociale, articles L. 135-2 et R. 135-15 à R. 135-17).
+# Le parent au foyer n'est pas ici : la branche famille cotise pour lui, au même taux,
+# depuis juillet 1972, sur l'assiette de `assiette_avpf.csv` (R. 381-3).
+#
+# COMMENT ELLE SE LIT. `motif` : les périodes que le modèle connaît, séparées d'un blanc.
+# `heures_par_an` : l'assiette d'une année entière, en heures de SMIC, « aux valeurs
+# moyennes de l'année » (R. 135-17). `regimes` : les régimes de base à qui la somme est
+# versée ; l'affilié d'un autre régime n'en a pas. Chaque ligne vaut jusqu'à la suivante de
+# son motif.
+#
+# LES HEURES DU MALADE. Le texte paie 7 heures par journée indemnisée, pour une fraction des
+# journées fixée « en fonction du nombre de trimestres validés » (R. 135-16-7) : celles qui
+# ont validé un trimestre. Il en faut 60 par trimestre de maladie ou d'accident, 90 de
+# maternité depuis 2014 (R. 351-12), soit 420 et 630 heures par trimestre, 1 680 et 2 520
+# par an. L'invalide a 1 820 heures par an. La maternité d'avant 2014, un trimestre pour
+# l'accouchement quelle qu'en soit la durée, est mise au compte de la maladie.
+#
+# CE QUI N'Y EST PAS. L'allocation des travailleurs indépendants (R. 135-16-2, depuis
+# novembre 2019), sur une autre assiette ; le chômage partiel, où le salarié reste employé.
+motif,date_effet,heures_par_an,regimes,fiabilite,texte
+chomage_indemnise chomage_solidarite preretraite_fne,1994-01-01,1216.8,regime_general msa_salaries,haute,"R. 135-16 (LEGIARTI000006746502) : 60 % de 169 heures par mois"
+chomage_indemnise chomage_solidarite preretraite_fne,1996-01-01,1825.2,regime_general msa_salaries,haute,"R. 135-16 (LEGIARTI000006746504) : 90 % de 169 heures par mois, dès l'exercice 1996 (décret n° 96-532, article 3, LEGIARTI000006771311)"
+chomage_indemnise chomage_solidarite preretraite_fne,2015-01-01,1638,regime_general msa_salaries,haute,"R. 135-16 (LEGIARTI000031285287) : 90 % de 1 820 heures par an, dès l'exercice 2015 (décret n° 2015-1240)"
+chomage_non_indemnise,1995-01-01,1216.8,regime_general msa_salaries,moyenne,"loi n° 95-116 du 4 février 1995, article 67 ; arrêté du 16 janvier 1996 (LEGIARTI000006790169) : taux et assiette de R. 135-16"
+chomage_non_indemnise,1996-01-01,1825.2,regime_general msa_salaries,haute,"arrêté du 16 janvier 1996 (LEGIARTI000006790169) : taux et assiette de R. 135-16"
+chomage_non_indemnise,2015-01-01,1638,regime_general msa_salaries,haute,"R. 135-16 (LEGIARTI000031285287) : « ou inscrits comme chômeurs sans être indemnisés »"
+service_militaire,1994-01-01,1216.8,regime_general msa_salaries cancava organic,haute,"R. 135-15 (LEGIARTI000006746500) : 60 % de 169 heures par mois"
+service_militaire,1996-01-01,1825.2,regime_general msa_salaries cancava organic,haute,"R. 135-15 (LEGIARTI000006746501) : 90 % de 169 heures par mois"
+maladie accident_travail,2010-07-01,1680,regime_general msa_salaries rsi,haute,"R. 135-16-3 (LEGIARTI000023821066) ; décret n° 2011-370, article 5 (LEGIARTI000023820972) : depuis le 1er juillet 2010"
+maladie accident_travail,2019-01-01,1680,regime_general msa_salaries msa_non_salaries cnavpl cnbf,haute,"L. 135-2 (LEGIARTI000037388252), qui nomme aussi les exploitants, les libéraux et les avocats"
+maternite,2010-07-01,1680,regime_general msa_salaries rsi,moyenne,"R. 135-16-3 (LEGIARTI000023821066) ; décret n° 2011-370, article 5 (LEGIARTI000023820972) : depuis le 1er juillet 2010"
+maternite,2014-01-01,2520,regime_general msa_salaries rsi,haute,"R. 135-16-3 (LEGIARTI000023821066) ; un trimestre par 90 jours (R. 351-12)"
+maternite,2019-01-01,2520,regime_general msa_salaries msa_non_salaries cnavpl cnbf,haute,"L. 135-2 (LEGIARTI000037388252), qui nomme aussi les exploitants, les libéraux et les avocats"
+invalidite,2010-07-01,1820,regime_general msa_salaries rsi,haute,"R. 135-16-4 (LEGIARTI000023821068) ; décret n° 2011-370, article 5 (LEGIARTI000023820972) : depuis le 1er juillet 2010"
+invalidite,2019-01-01,1820,regime_general msa_salaries msa_non_salaries cnavpl cnbf,haute,"L. 135-2 (LEGIARTI000037388252), qui nomme aussi les exploitants, les libéraux et les avocats"

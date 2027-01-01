@@ -360,6 +360,7 @@ test("le compte notionnel porte ce que l'Unédic et l'employeur versent à la ca
 test("après la bascule, l'employeur du malade cotise au régime unique", () => {
   // Le salaire qu'il maintient y cotise comme celui d'un salarié : quatre mois entiers, trois à
   // demi, puis cinq à demi de la prévoyance, huit mois sur douze.
+  // L'assurance maladie y ajoute sa part, sur 1 680 heures de SMIC (R. 135-16-3).
   const reforme = new Simulateur(paquet, {
     ...PARAMETRES_DEFAUT, part_cotisation: PartCotisation.TOTALE });
   const sienne = carriere({ emplois: [[NAVIGANT, [2010, 1]]], ne: [1985, 1], depart: [2045, 1],
@@ -368,7 +369,11 @@ test("après la bascule, l'employeur du malade cotise au régime unique", () => 
   const regime = reforme.regimeFusionne;
   const salaire = sienne.lignes.find((ligne) => ligne.annee === 2035).revenu_reference;
   assert.deepEqual(de2035(regime).regimes, ["regime_unifie"]);
-  proche(de2035(regime).cotisation, regime.taux_cotisation_retraite * 8 / 12 * salaire,
+  const { cotisation, verse_par_un_tiers: assuranceMaladie } = de2035(regime);
+  proche(cotisation - assuranceMaladie, regime.taux_cotisation_retraite * 8 / 12 * salaire,
     "au taux du régime unique", 0.05);
-  assert.deepEqual(de2035(null).regimes, ["crpnpac", "crpnpac_tranche_2"]);
+  proche(assuranceMaladie,
+    regime.taux_cotisation_retraite * 1680 * reforme.macro.smicHoraireDesMois(2035),
+    "l'assurance maladie", 0.05);
+  assert.deepEqual(de2035(null).regimes, ["crpnpac", "crpnpac_tranche_2", "regime_general"]);
 });

@@ -21,9 +21,10 @@
  *   compter de 1969 (L. 161-17-2 du code de la sécurité sociale), et
  *   soixante-cinq, celui de la proposition, qui ne vaut que pour elle ;
  * - LES DROITS ACQUIS des scénarios 3 et 5 suivent ce que le README en dit :
- *   figés « au contributif seul », car « ce qui n'a pas été cotisé n'existe
- *   pas » — ni maladie, ni service national, ni AVPF, ni chômage, sauf les
- *   points que l'Unédic paie — ; « qui a liquidé avant la bascule garde sa
+ *   figés « au contributif seul », car « ce que personne n'a cotisé n'existe
+ *   pas » — ni maladie d'avant juillet 2010, ni service national d'avant 1994,
+ *   sauf ce qu'un tiers paie : la branche famille, le fonds de solidarité,
+ *   l'Unédic — ; « qui a liquidé avant la bascule garde sa
  *   pension telle quelle », et une pension prise en 2026 relève de la réforme,
  *   comme dans la proposition ;
  * - LES ASSURANCES SOCIALES DE 1941 À 1944. « Les retraites et pensions de
@@ -279,18 +280,41 @@ function salarieeAvec(motif, autres = {}) {
 }
 
 test("les droits acquis sont figés au contributif seul : une période que personne n'a cotisée n'y ajoute rien", () => {
+  // Le fonds de solidarité ne paie la maladie que depuis le 1er juillet 2010.
   const rien = salarieeAvec("sans_activite");
-  for (const motif of ["maladie", "service_militaire", "education_enfant", "chomage_non_indemnise"]) {
+  const malade = salarieeAvec("maladie");
+  for (const scenario of PROSPECTIFS) {
+    proche(malade[scenario].droits_acquis.pension_figee, rien[scenario].droits_acquis.pension_figee,
+      scenario);
+  }
+});
+
+test("des années qu'un tiers a cotisées, les droits acquis gardent les trimestres de la retraite de base", () => {
+  // Posé à la main : par trimestre, 1/172 de la moitié du salaire moyen, celui de ses
+  // vingt-cinq années de travail, chacune sous le plafond de la sécurité sociale (41 136 €
+  // en 2022, le seul qu'elle dépasse) et au coefficient de l'année de la bascule. L'année
+  // de l'AVPF, portée au Smic, n'est pas des vingt-cinq meilleures. Le chômage non
+  // indemnisé ne valide que sa première année.
+  const rien = salarieeAvec("sans_activite");
+  const travail = rien.carriere.lignes.filter(({ annee, cotise }) => annee < BASCULE && cotise);
+  assert.equal(travail.length, 25);
+  const [, , premiere, coefficients] = paquet.revalorisation_salaires.at(-1);
+  const salaireMoyen = travail.reduce((total, { annee, revenu }) => total
+    + (annee === 2022 ? Math.min(revenu, 41136) : revenu) * coefficients[annee - premiere], 0) / 25;
+  const trimestre = salaireMoyen * 0.5 / 172;
+  for (const [motif, trimestres] of [
+    ["service_militaire", 16], ["education_enfant", 16], ["chomage_non_indemnise", 4]]) {
     const lue = salarieeAvec(motif, motif === "education_enfant" ? { nombre_enfants: 1 } : {});
     for (const scenario of PROSPECTIFS) {
-      proche(lue[scenario].droits_acquis.pension_figee, rien[scenario].droits_acquis.pension_figee,
-        `${scenario} ${motif}`);
+      proche(lue[scenario].droits_acquis.pension_figee - rien[scenario].droits_acquis.pension_figee,
+        trimestres * trimestre, `${scenario} ${motif}`);
     }
   }
 });
 
-test("du chômage indemnisé, les droits acquis gardent les points que l'Unédic a payés, et eux seuls", () => {
-  const rien = salarieeAvec("sans_activite");
+test("du chômage indemnisé, les droits acquis gardent aussi les points que l'Unédic a payés", () => {
+  // Les mêmes trimestres que le service national, que le même fonds paie ; et les points.
+  const rien = salarieeAvec("service_militaire");
   const chomage = salarieeAvec("chomage_indemnise");
   // Posé à la main : 6 % de son salaire d'avant, le taux de la tranche 1 à
   // l'Arrco, au prix d'achat du point de chaque année ; puis la valeur du point

@@ -19,11 +19,36 @@ def lignes() -> list[scenarios_meres.Ligne]:
     return [grille.calculer(s) for s in scenarios_meres.SITUATIONS]
 
 
-def test_le_scenario_6_ne_sert_rien_au_titre_des_enfants(lignes):
-    # Le compte notionnel ne porte que ce qui a été cotisé : à date de départ
-    # égale, une mère et une femme sans enfant y ont la même pension.
+def test_le_scenario_6_ne_sert_aux_meres_que_ce_que_la_branche_famille_cotise(lignes):
+    """Le compte notionnel ne porte que ce qui a été cotisé : à date de départ
+    égale, une mère qui ne s'est pas arrêtée et une femme sans enfant y ont la
+    même pension. Pour une année au foyer, la branche famille cotise, et la
+    proposition garde cette année (décision 57 du programme : « Gardée
+    partout ») ; elle cotise par année, non par enfant.
+
+    Trois ans, posés à la main. De 1994 à 1996, 16,35 % (6,55 + 8,20 + 1,60) de
+    169 heures de SMIC par mois, au SMIC du 1er juillet d'avant, 34,83 F,
+    35,56 F puis 36,98 F : 5 427 €. Aux prix de 2026 (× 1,634), 8 870 € ; une
+    masse salariale qui croît de 1,3 à 1,7 % par an plus vite que les prix
+    jusqu'en 2031 en fait de 14 100 à 16 300 €, servis sur 23,7 ans : de 49 à
+    58 € par mois."""
+    par_code = {l.situation.code: l for l in lignes}
     for ligne in lignes:
-        assert abs(ligne.effet_enfants_liberal) < 1e-6, ligne.situation.code
+        if ligne.situation.nombre_enfants and ligne.situation.annees_arret:
+            assert ligne.effet_enfants_liberal > 0, ligne.situation.code
+        else:
+            assert abs(ligne.effet_enfants_liberal) < 1e-6, ligne.situation.code
+    assert 49.0 < par_code["arret3_2"].effet_enfants_liberal < 58.0
+    assert par_code["legal_arret6_2"].effet_enfants_liberal == pytest.approx(
+        par_code["legal_arret6_3"].effet_enfants_liberal)
+
+
+def test_l_aide_a_la_naissance_rend_les_majorations_et_non_les_annees_au_foyer():
+    """En 2024, la branche famille rembourse 5 768 M€ de majorations pour
+    663 000 naissances, 8 700 € par enfant. Les 5 096 M€ qu'elle cotise pour les
+    parents au foyer n'y sont pas : le compte porte déjà leurs années."""
+    grille = scenarios_meres.Grille(1966, 0.9, "salarie_prive_non_cadre", 21)
+    assert grille.aide_par_enfant(2024) == pytest.approx(5_768e6 / 663_000)
 
 
 def test_le_scenario_1_sert_a_chaque_mere_et_rien_sans_enfant(lignes):
@@ -53,9 +78,12 @@ def test_la_garantie_vieillesse_porte_le_mi_temps_au_dessus_du_plancher_a_65_ans
     # 800 + 250 € par mois pour une personne seule, en euros de 2026. La
     # garantie est dégressive (décision 100 du programme, 9 novembre 2026) :
     # ses retraites obligatoires passent la moitié du plancher, 525 €, et la
-    # garantie ne lui retire que la moitié de ce qui la dépasse.
+    # garantie ne lui retire que la moitié de ce qui la dépasse, jusqu'à
+    # s'éteindre à une fois et demie le plancher, 1 575 €. Elles passent le
+    # plancher lui-même depuis que la branche famille cotise à son compte pour
+    # ses six ans au foyer (action 199).
     ressources = a_65.liberal - a_65.garantie
-    assert 525.0 < ressources < 1050.0
+    assert 1050.0 < ressources < 1575.0
     assert abs(a_65.garantie - (525.0 - 0.5 * (ressources - 525.0))) < 1.0
     assert a_65.liberal > 1050.0
 
@@ -81,8 +109,8 @@ def test_l_aide_a_la_naissance_ne_va_qu_aux_meres_et_vaut_moins_que_le_droit(lig
         else:
             assert ligne.aide_recue > 0 and ligne.aide_en_pension > 0
             # L'aide, portée au compte, ne rattrape jamais ce que le droit
-            # sert à une mère qui s'est arrêtée : l'AVPF est concentrée sur
-            # elle, l'aide est répartie sur toutes les naissances.
+            # sert à une mère qui s'est arrêtée : il y est concentré sur
+            # elle, et l'aide est répartie sur toutes les naissances.
             if ligne.situation.annees_arret:
                 assert ligne.aide_en_pension < ligne.effet_enfants_actuel
 

@@ -2570,6 +2570,7 @@
    "methode.baissent_par_paliers",
    "methode.ce_qu_il_suppose",
    "methode.convention_de_comparaison",
+   "methode.cotisations_des_tiers",
    "methode.dates_de_recrutement",
    "methode.echelle_sans_effet",
    "methode.essentiel_de_l_ecart",
@@ -2891,6 +2892,7 @@
    "dila_legi_chainage",
    "dila_legi_cnracl",
    "dila_legi_contribution_employeur",
+   "dila_legi_cotisations_de_tiers",
    "dila_legi_crpn",
    "dila_legi_cultes",
    "dila_legi_decote_fonction_publique",
@@ -10952,7 +10954,7 @@
     "e92c2b6cbdda255c"
    ],
    "La contribution employeur du public": [
-    "226dc8365d136720"
+    "c135aab6a921a1a7"
    ],
    "Le pilier de capitalisation obligatoire": [
     "37493132b0e68bd5",

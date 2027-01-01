@@ -339,7 +339,8 @@ def test_la_periode_non_cotisee_du_releve_suit_les_memes_regles(simulateur):
 
 
 def test_le_compte_notionnel_ne_porte_que_ce_qu_un_tiers_verse(simulateur):
-    """Trois ans de chômage indemnisé portent ce que l'Unédic verse ; trois ans de maladie, rien.
+    """Trois ans de chômage indemnisé ou de maladie portent ce que d'autres versent, et rien
+    de plus.
 
     L'Unédic verse de vraies cotisations à l'Agirc-Arrco sur le salaire
     d'avant ; l'Agirc-Arrco attribue les points de la maladie « sans
@@ -350,6 +351,11 @@ def test_le_compte_notionnel_ne_porte_que_ce_qu_un_tiers_verse(simulateur):
     unifié sur le salaire d'avant, dix points au pilier capitalisé en plus :
     trois ans de chômage y valaient alors trois ans de travail, et personne ne
     les payait. Le scénario 1, lui, sert les points gratuits : c'est le droit.
+
+    À la retraite de base, un tiers cotise pour l'un comme pour l'autre depuis 1994
+    et 2010, et le compte le porte depuis le 1er janvier 2027. À la main, pour la
+    maladie de 2016 à 2018 : 1 680 heures de SMIC par an (R. 135-16-3), à 9,67 puis
+    9,76 et 9,88 €, au taux du régime général, 17,65 % puis 17,75 % : 8 724 €.
     """
     commun = dict(annee_naissance=1985, sexe="H", affiliation="salarie_prive_non_cadre",
                   age_debut=22, age_liquidation=64, profil_carriere="plat")
@@ -380,11 +386,19 @@ def test_le_compte_notionnel_ne_porte_que_ce_qu_un_tiers_verse(simulateur):
         maladie = resultat("maladie", debut)
         sans = resultat("chomage_non_indemnise", debut)
 
-        assert 0.0 < porte(chomage) < 0.6 * porte(travail), debut
-        assert all("regime_unifie" not in c.regimes
-                   for c in chomage.notionnel_liberal.compte.cotisations
+        # Au taux unique le travail verse moins qu'avant, et ce que d'autres cotisent pour
+        # le chômeur ne bouge pas : sa part du compte monte.
+        assert 0.0 < porte(chomage) < (0.6 if debut == 2016 else 0.8) * porte(travail), debut
+        # La base d'un tiers entre au régime unique avec le régime général ; les
+        # points de l'Unédic restent à l'Agirc-Arrco, qui n'y entre qu'en 2030.
+        assert all(c.verse_par_un_tiers == c.cotisation
+                   for c in maladie.notionnel_liberal.compte.cotisations
                    if c.annee in annees), debut
-        assert porte(maladie) == 0.0, debut
+        if debut == 2016:
+            assert porte(maladie) == pytest.approx(
+                1680 * (9.67 * 0.1765 + (9.76 + 9.88) * 0.1775), abs=0.01)
+        else:
+            assert 0.0 < porte(maladie) < 0.6 * porte(travail)
         assert pilier(chomage) == 0.0 and pilier(maladie) == 0.0, debut
         assert (debut < 2026) or pilier(travail) > 0.0
         # Le droit en vigueur sert les points gratuits de la maladie.

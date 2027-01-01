@@ -29,22 +29,27 @@ def retro() -> chiffrage_plf.Chiffrage:
 
 def test_les_recettes_retirees_se_decomposent_sans_reste(retro):
     """Cotisations, impôts affectés, versements de l'État et de la branche
-    famille : les trois « dont » du fait central font le tout, chaque année.
+    famille, et ce que l'assurance chômage et l'assurance maladie cotisent à la
+    place du fonds de solidarité : les quatre « dont » du fait central font le
+    tout, chaque année.
     Un poste qu'on cesserait de reconduire sans l'y ranger ferait un reste, et
     le tableau cesserait de dire d'où vient l'écart."""
     for annee in retro.annees:
         # La TVA à taux unique n'est pas une recette retirée mais ajoutée : le
-        # fait central la met sur sa ligne, hors des trois « dont ».
+        # fait central la met sur sa ligne, hors des quatre « dont ».
         total = (retro.recettes(annee) - retro.tva(annee)
                  - retro.solde[annee].ressources_de("actuel"))
         dont = (retro.retire(annee, "cotisations")
                 + retro.retire(annee, "impots_et_taxes")
                 - retro.retire(annee, "impots_tva")
-                + retro.versements_publics_retires(annee))
+                + retro.versements_publics_retires(annee)
+                + retro.cotisations_des_assurances(annee))
         assert dont == pytest.approx(total, abs=1e-12), annee
         # Ce que l'État et la branche famille cessent de verser est un retrait,
         # et il est de l'ordre de deux points de PIB.
         assert -0.03 < retro.versements_publics_retires(annee) < -0.015, annee
+        # Le fonds de solidarité versait 15,2 Md€ en 2024, un demi-point de PIB.
+        assert 0.004 < retro.cotisations_des_assurances(annee) < 0.006, annee
 
 
 def test_les_prelevements_ne_comptent_pas_les_depenses_de_l_etat(retro):

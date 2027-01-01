@@ -278,7 +278,8 @@ class RegimeUniqueVariante:
                 autres = ligne.ressources * (1.0 - ligne.part_contributive
                                              - ligne.part_subventions
                                              - ligne.part_impots)
-                return pleine + autres - (ligne.retrait - ligne.retrait_par_impot)
+                return (pleine + autres + ligne.cotisations_des_assurances
+                        - (ligne.retrait - ligne.retrait_par_impot))
             return original(ligne, scenario)
         return ressources_de
 

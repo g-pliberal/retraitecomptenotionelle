@@ -135,9 +135,9 @@ tout en euros d'aujourd'hui, par mois. Ce que l'exemple donne :
 | Système | Pension nette par mois | Écart au système actuel |
 |---|---|---|
 | 1. Système de répartition actuel | <!--chiffre:mesure(simulateur?systeme=1&montants=net)-->2 730<!--/--> € | référence |
-| 2. Ce que vous avez cotisé, part salariale seule | <!--chiffre:mesure(simulateur?systeme=2&montants=net)-->666<!--/--> € | <!--chiffre:mesure(simulateur?systeme=2&quoi=ecart&montants=net)-->-75,6<!--/--> % |
-| 3. Ce que vous avez cotisé, part salariale + patronale | <!--chiffre:mesure(simulateur?systeme=3&montants=net)-->1 647<!--/--> € | <!--chiffre:mesure(simulateur?systeme=3&quoi=ecart&montants=net)-->-39,7<!--/--> % |
-| 4. La proposition du Parti libéral français | <!--chiffre:mesure(simulateur?systeme=4&montants=net)-->1 976<!--/--> € | <!--chiffre:mesure(simulateur?systeme=4&quoi=ecart&montants=net)-->-27,6<!--/--> % |
+| 2. Ce que vous avez cotisé, part salariale seule | <!--chiffre:mesure(simulateur?systeme=2&montants=net)-->735<!--/--> € | <!--chiffre:mesure(simulateur?systeme=2&quoi=ecart&montants=net)-->-73,1<!--/--> % |
+| 3. Ce que vous avez cotisé, part salariale + patronale | <!--chiffre:mesure(simulateur?systeme=3&montants=net)-->1 677<!--/--> € | <!--chiffre:mesure(simulateur?systeme=3&quoi=ecart&montants=net)-->-38,5<!--/--> % |
+| 4. La proposition du Parti libéral français | <!--chiffre:mesure(simulateur?systeme=4&montants=net)-->2 013<!--/--> € | <!--chiffre:mesure(simulateur?systeme=4&quoi=ecart&montants=net)-->-26,3<!--/--> % |
 
 Comment les lire, et c'est la chose la plus importante de la présentation :
 
@@ -204,8 +204,8 @@ net :
 | Système | Pension nette par mois | Écart |
 |---|---|---|
 | 1. Actuel | <!--chiffre:mesure(simulateur?systeme=1&naissance=1975-01-01&debut=1996-01-01&statut=salarie_prive_non_cadre&salaire=1443&unite_revenu=euros_mois&montants=net&liquidation=2039-01-01)-->1 330<!--/--> € | référence |
-| 3. Ce qui a été cotisé, deux parts | <!--chiffre:mesure(simulateur?systeme=3&naissance=1975-01-01&debut=1996-01-01&statut=salarie_prive_non_cadre&salaire=1443&unite_revenu=euros_mois&montants=net&liquidation=2039-01-01)-->1 059<!--/--> € | <!--chiffre:mesure(simulateur?systeme=3&quoi=ecart&naissance=1975-01-01&debut=1996-01-01&statut=salarie_prive_non_cadre&salaire=1443&unite_revenu=euros_mois&montants=net&liquidation=2039-01-01)-->-20,3<!--/--> % |
-| 4. La proposition | <!--chiffre:mesure(simulateur?systeme=4&naissance=1975-01-01&debut=1996-01-01&statut=salarie_prive_non_cadre&salaire=1443&unite_revenu=euros_mois&montants=net&liquidation=2039-01-01)-->1 325<!--/--> € | <!--chiffre:mesure(simulateur?systeme=4&quoi=ecart&naissance=1975-01-01&debut=1996-01-01&statut=salarie_prive_non_cadre&salaire=1443&unite_revenu=euros_mois&montants=net&liquidation=2039-01-01)-->-0,3<!--/--> % |
+| 3. Ce qui a été cotisé, deux parts | <!--chiffre:mesure(simulateur?systeme=3&naissance=1975-01-01&debut=1996-01-01&statut=salarie_prive_non_cadre&salaire=1443&unite_revenu=euros_mois&montants=net&liquidation=2039-01-01)-->1 107<!--/--> € | <!--chiffre:mesure(simulateur?systeme=3&quoi=ecart&naissance=1975-01-01&debut=1996-01-01&statut=salarie_prive_non_cadre&salaire=1443&unite_revenu=euros_mois&montants=net&liquidation=2039-01-01)-->-16,7<!--/--> % |
+| 4. La proposition | <!--chiffre:mesure(simulateur?systeme=4&naissance=1975-01-01&debut=1996-01-01&statut=salarie_prive_non_cadre&salaire=1443&unite_revenu=euros_mois&montants=net&liquidation=2039-01-01)-->1 385<!--/--> € | <!--chiffre:mesure(simulateur?systeme=4&quoi=ecart&naissance=1975-01-01&debut=1996-01-01&statut=salarie_prive_non_cadre&salaire=1443&unite_revenu=euros_mois&montants=net&liquidation=2039-01-01)-->4,1<!--/--> % |
 
 À montrer avec le plancher en tête : la garantie vieillesse, <!--chiffre:mesure(parametre?nom=garantie_vieillesse_mensuelle+allocation_isolement_mensuelle)-->1 050<!--/--> € brut
 pour une personne seule dès <!--chiffre:mesure(constante?de=moteur/js/regimes.js&nom=MinimumVieillesse.AGE_OUVERTURE)-->65<!--/--> ans. Sous la proposition, cette carrière part
@@ -243,8 +243,8 @@ septembre 2022, départ en janvier 2064 à 64 ans :
 | Système | Pension nette par mois | Écart |
 |---|---|---|
 | 1. Actuel | <!--chiffre:mesure(simulateur?systeme=1&naissance=2000-01-01&debut=2022-09-01&statut=salarie_prive_non_cadre&salaire=2751&unite_revenu=euros_mois&montants=net&liquidation=2064-01-01)-->2 495<!--/--> € | référence |
-| 3. Ce qui a été cotisé, deux parts | <!--chiffre:mesure(simulateur?systeme=3&naissance=2000-01-01&debut=2022-09-01&statut=salarie_prive_non_cadre&salaire=2751&unite_revenu=euros_mois&montants=net&liquidation=2064-01-01)-->1 565<!--/--> € | <!--chiffre:mesure(simulateur?systeme=3&quoi=ecart&naissance=2000-01-01&debut=2022-09-01&statut=salarie_prive_non_cadre&salaire=2751&unite_revenu=euros_mois&montants=net&liquidation=2064-01-01)-->-37,2<!--/--> % |
-| 4. La proposition | <!--chiffre:mesure(simulateur?systeme=4&naissance=2000-01-01&debut=2022-09-01&statut=salarie_prive_non_cadre&salaire=2751&unite_revenu=euros_mois&montants=net&liquidation=2064-01-01)-->1 888<!--/--> € | <!--chiffre:mesure(simulateur?systeme=4&quoi=ecart&naissance=2000-01-01&debut=2022-09-01&statut=salarie_prive_non_cadre&salaire=2751&unite_revenu=euros_mois&montants=net&liquidation=2064-01-01)-->-24,3<!--/--> % |
+| 3. Ce qui a été cotisé, deux parts | <!--chiffre:mesure(simulateur?systeme=3&naissance=2000-01-01&debut=2022-09-01&statut=salarie_prive_non_cadre&salaire=2751&unite_revenu=euros_mois&montants=net&liquidation=2064-01-01)-->1 595<!--/--> € | <!--chiffre:mesure(simulateur?systeme=3&quoi=ecart&naissance=2000-01-01&debut=2022-09-01&statut=salarie_prive_non_cadre&salaire=2751&unite_revenu=euros_mois&montants=net&liquidation=2064-01-01)-->-36,1<!--/--> % |
+| 4. La proposition | <!--chiffre:mesure(simulateur?systeme=4&naissance=2000-01-01&debut=2022-09-01&statut=salarie_prive_non_cadre&salaire=2751&unite_revenu=euros_mois&montants=net&liquidation=2064-01-01)-->1 923<!--/--> € | <!--chiffre:mesure(simulateur?systeme=4&quoi=ecart&naissance=2000-01-01&debut=2022-09-01&statut=salarie_prive_non_cadre&salaire=2751&unite_revenu=euros_mois&montants=net&liquidation=2064-01-01)-->-22,9<!--/--> % |
 
 C'est la carrière qui cotise presque entièrement après la bascule : la
 rente capitalisée y pèse le plus, et c'est des quatre exemples celui où le
@@ -259,8 +259,8 @@ avril 2017 à 62 ans :
 | Système | Pension nette par mois | Écart |
 |---|---|---|
 | 1. Actuel | <!--chiffre:mesure(simulateur?systeme=1&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->2 388<!--/--> € | référence |
-| 3. Ce qui a été cotisé, deux parts | <!--chiffre:mesure(simulateur?systeme=3&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->1 732<!--/--> € | <!--chiffre:mesure(simulateur?systeme=3&quoi=ecart&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->-27,5<!--/--> % |
-| 4. La proposition | <!--chiffre:mesure(simulateur?systeme=4&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->1 715<!--/--> € | <!--chiffre:mesure(simulateur?systeme=4&quoi=ecart&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->-28,2<!--/--> % |
+| 3. Ce qui a été cotisé, deux parts | <!--chiffre:mesure(simulateur?systeme=3&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->1 764<!--/--> € | <!--chiffre:mesure(simulateur?systeme=3&quoi=ecart&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->-26,1<!--/--> % |
+| 4. La proposition | <!--chiffre:mesure(simulateur?systeme=4&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->1 747<!--/--> € | <!--chiffre:mesure(simulateur?systeme=4&quoi=ecart&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->-26,9<!--/--> % |
 
 La ligne 4 donne le montant où sa pension arrive, pas ce qu'on lui verse
 l'année de la réforme : elle y va par étapes. Ne pas s'arrêter à ce chiffre, et
@@ -288,7 +288,7 @@ Trois choses à montrer :
 
 - Les deux cartes en tête : la carrière la mieux traitée (militaire non
   officier, <!--chiffre:valeur(moteur/donnees.json:agregats.cas_types.resultats.militaire|2000.variations.notionnel_liberal*100)-->+13<!--/--> % pour la génération 2000) et la moins bien traitée (carrière
-  interrompue, <!--chiffre:valeur(moteur/donnees.json:agregats.cas_types.resultats.carriere_interrompue|2000.variations.notionnel_liberal*100)-->-35<!--/--> %), et l'écart qui les sépare. Dire aussitôt
+  interrompue, <!--chiffre:valeur(moteur/donnees.json:agregats.cas_types.resultats.carriere_interrompue|2000.variations.notionnel_liberal*100)-->-32<!--/--> %), et l'écart qui les sépare. Dire aussitôt
   d'où vient le premier : le droit en vigueur laisse ce militaire partir à
   <!--chiffre:valeur(moteur/donnees.json:agregats.cas_types.cas.code=militaire.ages.-1)-->48,5<!--/--> ans, après vingt-sept ans et demi de services, et la proposition
   le fait servir jusqu'à <!--chiffre:mesure(parametre?nom=age_legal_liberal)-->65<!--/--> ans —
@@ -312,7 +312,7 @@ lignes : ce qu'un militaire touche de plus ou de moins qu'un artisan, à
 cotisation égale. Le niveau général dépend aussi d'un réglage annuel, le
 coefficient d'équilibre, que le modèle calcule mais n'applique jamais.
 **Ne pas promettre de marge** : pour la proposition, ce coefficient
-descend à <!--chiffre:mesure(coefficient?scenario=6&quoi=minimum)-->0,86<!--/--> au plus bas, en <!--chiffre:mesure(coefficient?scenario=6&quoi=annee_minimum)-->2026<!--/-->, et vaut <!--chiffre:mesure(coefficient?scenario=6)-->1,086<!--/--> en <!--chiffre:mesure(coefficient?scenario=6&quoi=annee)-->2070<!--/--> ; appliqué,
+descend à <!--chiffre:mesure(coefficient?scenario=6&quoi=minimum)-->0,91<!--/--> au plus bas, en <!--chiffre:mesure(coefficient?scenario=6&quoi=annee_minimum)-->2026<!--/-->, et vaut <!--chiffre:mesure(coefficient?scenario=6)-->1,140<!--/--> en <!--chiffre:mesure(coefficient?scenario=6&quoi=annee)-->2070<!--/--> ; appliqué,
 il abaisserait les cases d'autant les années où il est sous un, et la page le dit
 dans la phrase qui suit, quelle que soit sa dernière année. C'est le coût de la transition : les premières
 années, les pensions ne baissent que par étapes ; à partir de 2030, la caisse paie
@@ -443,14 +443,14 @@ vérifiez plutôt que de nous croire.
   cinquième à un quart de moins en médiane sur les <!--chiffre:entrees(moteur/donnees.json:agregats.cas_types.cas)-->treize<!--/--> carrières types, retraités
   d'aujourd'hui compris. Ne pas laisser entendre que le réglage annuel
   relèverait les cases : pour la proposition, il les abaisserait, jusqu'à
-  <!--chiffre:mesure(coefficient?scenario=6&quoi=minimum&en=manque)-->14<!--/--> % en <!--chiffre:mesure(coefficient?scenario=6&quoi=annee_minimum)-->2026<!--/-->. Le système actuel, lui, est projeté en déficit de <!--chiffre:mesure(coefficient?scenario=1&en=manque)-->16<!--/--> % de
+  <!--chiffre:mesure(coefficient?scenario=6&quoi=minimum&en=manque)-->9<!--/--> % en <!--chiffre:mesure(coefficient?scenario=6&quoi=annee_minimum)-->2026<!--/-->. Le système actuel, lui, est projeté en déficit de <!--chiffre:mesure(coefficient?scenario=1&en=manque)-->16<!--/--> % de
   la facture en <!--chiffre:mesure(coefficient?scenario=1&quoi=annee)-->2070<!--/-->, sans règle qui le règle.
 - **« Et moi, qui suis déjà à la retraite ? »** La pension est recalculée sur ce qui
   a été cotisé, et elle y va par étapes, un cinquième par an : la retraite de base
   de 2026 à 2030, la complémentaire Agirc-Arrco de 2030 à 2034, quand sa caisse
   entre au compte. Elle suit ensuite les salaires du pays au lieu des prix. Ouvrir
   la quatrième adresse, et lire la courbe :
-  <!--chiffre:mesure(simulateur?quoi=courbe&systeme=4&annee=2026&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->2 287<!--/--> € nets par mois en 2026, <!--chiffre:mesure(simulateur?quoi=courbe&systeme=4&annee=2034&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->1 873<!--/--> € en 2034, puis <!--chiffre:mesure(simulateur?quoi=courbe&systeme=4&annee=2045&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->2 036<!--/--> € à 90 ans, en 2045,
+  <!--chiffre:mesure(simulateur?quoi=courbe&systeme=4&annee=2026&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->2 287<!--/--> € nets par mois en 2026, <!--chiffre:mesure(simulateur?quoi=courbe&systeme=4&annee=2034&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->1 909<!--/--> € en 2034, puis <!--chiffre:mesure(simulateur?quoi=courbe&systeme=4&annee=2045&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->2 074<!--/--> € à 90 ans, en 2045,
   quand le système actuel promet <!--chiffre:mesure(simulateur?quoi=courbe&systeme=1&annee=2045&situation=retraite&saisie_par=revenu&naissance=1955-03-01&debut=1975-09-01&statut=salarie_prive_non_cadre&salaire=1.2&unite_revenu=moyen&montants=net&liquidation=2017-04-01)-->2 388<!--/--> €, prix déduits. L'écart se referme donc
   avec les années, sans disparaître ici.
 - **« Et les petites pensions ? »** Le plancher : <!--chiffre:mesure(parametre?nom=garantie_vieillesse_mensuelle)-->800<!--/--> € par personne plus

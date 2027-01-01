@@ -157,7 +157,7 @@ src/retraite_notionnelle/donnees/equilibre.py:
     premiere_annee_transferts: {lecteur: src/retraite_notionnelle/donnees/equilibre.py, test: tests/test_jumeaux_au_bit.py::test_la_fonction_gardee_rend_la_meme_valeur_des_deux_cotes}
     ressource: {lecteur: src/retraite_notionnelle/cout.py, test: tests/test_jumeaux_au_bit.py::test_la_fonction_gardee_rend_la_meme_valeur_des_deux_cotes}
     transfert: {lecteur: src/retraite_notionnelle/donnees/equilibre.py, test: tests/test_jumeaux_au_bit.py::test_la_fonction_gardee_rend_la_meme_valeur_des_deux_cotes}
-    transfert_organisme: {lecteur: proposition/scripts/scenarios_meres.py, test: tests/test_jumeaux_au_bit.py::test_la_fonction_gardee_rend_la_meme_valeur_des_deux_cotes}
+    transfert_organisme: {lecteur: src/retraite_notionnelle/donnees/equilibre.py, test: tests/test_jumeaux_au_bit.py::test_la_fonction_gardee_rend_la_meme_valeur_des_deux_cotes}
     transfert_part_pib: {lecteur: src/retraite_notionnelle/donnees/equilibre.py, test: tests/test_jumeaux_au_bit.py::test_la_fonction_gardee_rend_la_meme_valeur_des_deux_cotes}
     transfert_supprime_part_pib: {lecteur: src/retraite_notionnelle/donnees/equilibre.py, test: tests/test_jumeaux_au_bit.py::test_la_fonction_gardee_rend_la_meme_valeur_des_deux_cotes}
     valeur: {lecteur: src/retraite_notionnelle/cout.py, test: tests/test_jumeaux_au_bit.py::test_la_fonction_gardee_rend_la_meme_valeur_des_deux_cotes}

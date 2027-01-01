@@ -467,7 +467,7 @@ du droit en vigueur, <!--chiffre:mesure(parametre?nom=age_reference_fixe)-->64<!
 règlent qu'elle : prêtés aux scénarios 3 et 5, ils les abaisseraient de trois à
 quatre pour cent. C'est moins que les <!--chiffre:maximum(data/reference/legislation/ages_reference.csv:age_reference)-->67<!--/--> ans du cliquet, et les
 deux scénarios prospectifs dépensent donc davantage qu'avec
-lui. Leurs soldes moyens sont, sous le défaut, de <!--chiffre:mesure(solde_moyen?scenario=3)-->+1,47<!--/--> et <!--chiffre:mesure(solde_moyen?scenario=5)-->−0,50<!--/--> % du
+lui. Leurs soldes moyens sont, sous le défaut, de <!--chiffre:mesure(solde_moyen?scenario=3)-->+2,02<!--/--> et <!--chiffre:mesure(solde_moyen?scenario=5)-->+0,03<!--/--> % du
 PIB, contre <!--chiffre:mesure(solde_moyen?scenario=1)-->−1,13<!--/--> pour le système actuel.
 
 ### Variantes
@@ -597,10 +597,10 @@ Sont **supprimés** dans les scénarios notionnels — tous activés par défaut
 |---|---|
 | minimum contributif, minimum garanti, ASPA, PMR | supprimer les effets de seuil |
 | majoration pour trois enfants et plus | avantage sans cotisation |
-| majoration de durée d'assurance, AVPF | l'aide doit être versée au moment de la difficulté |
+| majoration de durée d'assurance | l'aide doit être versée au moment de la difficulté |
 | pension de réversion | seules les cotisations comptent ; la proposition garde celles d'un décès d'avant la bascule |
 | bonifications, catégorie active | avantage sans cotisation |
-| périodes assimilées (chômage, maladie, service militaire) | pas de cotisation, pas de droit |
+| périodes assimilées (chômage, maladie, service militaire) que personne n'a payées | pas de cotisation, pas de droit |
 | trimestres assimilés au régime de base | pas de cotisation, pas de droit |
 | carrières longues | dispositif d'âge, remplacé par l'actuariel |
 | décote et surcote | remplacées par le coefficient de conversion |
@@ -608,7 +608,8 @@ Sont **supprimés** dans les scénarios notionnels — tous activés par défaut
 La page de simulation affiche désormais leur effet en euros, ligne à ligne :
 sous-total contributif, puis chaque avantage, puis le total. Les lignes
 s'additionnent exactement, et l'écart avec les scénarios notionnels devient
-lisible — ce qu'ils retirent, c'est précisément la somme de ces lignes.
+lisible — ce qu'ils retirent, c'est précisément la somme de ces lignes, l'AVPF
+exceptée : la branche famille la cotise, et le compte la reçoit.
 
 Les drapeaux ci-dessus ne sont pas lus par le scénario 1 : ils décrivent ce que
 les scénarios notionnels retirent, pas ce que le droit en vigueur accorde. Les
@@ -1221,10 +1222,12 @@ Six précisions importantes :
   après l'âge légal y reste, parce qu'elle est déjà acquise : le jour de la
   bascule, qui a passé l'âge de référence retrouve la pension que le droit lui
   servait ;
-- ils sont figés **au contributif seul** : ni majoration pour enfants, ni AVPF,
-  ni trimestre de maladie, de service national ou de chômage. D'une période non
-  travaillée ne restent que les points qu'un tiers a payés — l'Unédic ou l'État
-  pour un chômeur —, ceux-là mêmes que le compte des scénarios 2 et 4 porte ;
+- ils sont figés **au contributif seul** : ni majoration pour enfants, ni
+  trimestre que personne n'a payé. D'une période non travaillée reste ce qu'un
+  tiers a cotisé, et que le compte des scénarios 2 et 4 porte aussi : le salaire
+  que la branche famille verse au compte du parent au foyer, les trimestres des
+  années où le fonds de solidarité vieillesse cotise pour le chômeur ou le
+  malade, les points que l'Unédic ou l'État paient au chômeur ;
 - une pension **déjà servie** quand un autre régime se liquide après la bascule
   — celle du militaire devenu salarié — n'est pas un droit à convertir : elle
   reste servie telle quelle, à côté de celle du compte ;
@@ -1430,12 +1433,14 @@ part patronale est estimée par l'effort d'un salarié du privé de la même ann
 nombre d'années concernées est affiché sous la simulation.
 
 **Ces taux sont ceux de l'employeur, non ceux de l'équilibre.** Lu dans les
-décrets le 15 septembre 2026 : trois de ces régimes reçoivent aussi de l'État une contribution qui n'est pas une cotisation
-d'employeur et n'entre donc pas dans la série : les droits spécifiques que
-l'État finance pour la RATP jusqu'à 45 000 agents, les 22 % des salaires qu'il
-verse au régime minier — près de trois fois ce que verse l'exploitant —, la
+décrets le 15 septembre 2026 : deux de ces régimes reçoivent aussi de l'État une contribution
+versée en bloc, qui n'entre pas dans la série : les droits spécifiques que
+l'État finance pour la RATP jusqu'à 45 000 agents, la
 subvention de l'Opéra. C'est la convention déjà retenue pour la SNCF, dont la
-somme T1 + T2 laisse dehors la subvention d'équilibre. La ligne de l'État est la
+somme T1 + T2 laisse dehors la subvention d'équilibre. Le régime minier a les deux :
+les 22 % des salaires que l'État y versait jusqu'en 1992 — près de trois fois ce que
+verse l'exploitant — sont une cotisation, que le compte porte depuis le 1er janvier
+2027, et son complément d'équilibre n'en est pas une. La ligne de l'État est la
 seule exception : son taux est fixé pour équilibrer le compte d'affectation
 spéciale, et il est donc l'un et l'autre.
 
@@ -2249,24 +2254,25 @@ contrôle externe au lieu d'être un risque. Du modèle, cette section n'emprunt
 que le RAPPORT des masses, qui est sans dimension et passe donc d'un périmètre
 à l'autre sans rien supposer.
 
-**La recette suit le droit.** Une part des ressources du système actuel paie
-des droits qu'aucun scénario notionnel ne sert, et deux payeurs la versent. La
-branche famille paie l'assurance vieillesse des parents au foyer et les
-majorations pour enfants :
-<!--chiffre:mesure(recette?annee=2024&quoi=retrait&payeurs=famille)-->0,4<!--/--> point de PIB, <!--chiffre:mesure(recette?annee=2024&quoi=retrait&payeurs=famille&en=milliards)-->10,9<!--/--> Md€,
-<!--chiffre:mesure(recette?annee=2024&quoi=retrait&payeurs=famille&sur=ressources)-->2,7<!--/--> % des ressources en 2024, lus chez celui qui paie dans les
-rapports à la Commission des comptes de la Sécurité sociale. Le fonds de
-solidarité vieillesse, dont la CNAV reprend les missions au 1er janvier 2026,
-finance par la CSG des trimestres pour des périodes non travaillées et le
-minimum vieillesse : <!--chiffre:mesure(recette?annee=2024&quoi=retrait&payeurs=solidarite)-->0,7<!--/--> point de plus, <!--chiffre:mesure(recette?annee=2024&quoi=retrait&payeurs=solidarite&en=milliards)-->19,6<!--/--> Md€, qui arrive
+**La recette suit le droit.** Une part des ressources du système actuel vient
+d'autres caisses, qui paient deux choses différentes. Des PRESTATIONS qu'aucun
+scénario notionnel ne sert : la branche famille rembourse les majorations pour
+enfants, <!--chiffre:mesure(recette?annee=2024&quoi=retrait&payeurs=famille)-->0,2<!--/--> point de PIB et <!--chiffre:mesure(recette?annee=2024&quoi=retrait&payeurs=famille&en=milliards)-->5,8<!--/--> Md€ en 2024, lus chez celui qui paie
+dans les rapports à la Commission des comptes de la Sécurité sociale ; le fonds
+de solidarité vieillesse, dont la CNAV reprend les missions au 1er janvier 2026,
+paie par la CSG le minimum vieillesse, <!--chiffre:mesure(recette?annee=2024&quoi=retrait&payeurs=solidarite)-->0,1<!--/--> point et <!--chiffre:mesure(recette?annee=2024&quoi=retrait&payeurs=solidarite&en=milliards)-->4,3<!--/--> Md€, qui arrive
 par l'impôt et sort donc de la ligne des impôts affectés, non de celle des
-transferts. Le troisième payeur, l'assurance chômage, verse les points des
-chômeurs — <!--chiffre:mesure(recette?annee=2024&quoi=versement&payeurs=chomage)-->0,1<!--/--> point, <!--chiffre:mesure(recette?annee=2024&quoi=versement&payeurs=chomage&en=milliards)-->3,9<!--/--> Md€ —, et
-ceux-là, le compte notionnel les porte : sa recette reste à tous. Le dépôt la
-retirait aussi jusqu'au 23 septembre 2026, au motif qu'une année de chômage
-ne portait rien au compte, ce qui n'a jamais été le cas. Les scénarios 2 à 6
-se voient retirer les deux autres,
-<!--chiffre:mesure(recette?annee=2024&quoi=retrait&sur=ressources)-->7,5<!--/--> % des ressources en 2024, année par année de 2013 à 2024 — la
+transferts. Et des COTISATIONS, versées au nom d'une personne, que le compte
+crédite : celles de la branche famille pour les parents au foyer, du fonds de
+solidarité pour les chômeurs et les malades (<!--chiffre:mesure(somme_postes?serie=transferts_retraite.csv&annee=2024&postes=fsv_cotisations)-->15,2<!--/--> Md€), de l'assurance
+chômage pour les points des chômeurs (<!--chiffre:mesure(recette?annee=2024&quoi=versement&payeurs=chomage&en=milliards)-->3,9<!--/--> Md€). Cette recette-là reste à
+tous. Le dépôt retirait celle du chômage jusqu'au 23 septembre 2026, et les deux
+autres jusqu'au 1er janvier 2027, où les années qu'elles paient sont entrées au
+compte. Après la bascule, l'assurance chômage et l'assurance maladie cotisent
+dans la proposition ce que le fonds de solidarité cotisait, au même prix
+(décisions 97 et 99 du programme). Les scénarios 2 à 6 se voient retirer les
+deux prestations,
+<!--chiffre:mesure(recette?annee=2024&quoi=retrait&sur=ressources)-->2,5<!--/--> % des ressources en 2024, année par année de 2013 à 2024 — la
 fenêtre où toutes les séries sont publiées —, à part constante des ressources
 avant et sur tout l'horizon projeté. Le système actuel encaisse tout, et son
 solde reste celui du COR.
@@ -2320,7 +2326,7 @@ quater le dit.
 un système notionnel réel relèverait ses pensions jusqu'à l'équilibre, ou les
 abaisserait, par un facteur commun à toutes les pensions de l'année. Un
 coefficient supérieur à un n'est donc pas une économie mais une MARGE, et lire
-les <!--chiffre:mesure(coefficient?scenario=3&annee=2070)-->1,69<!--/--> du scénario 3 en 2070 comme une économie de <!--chiffre:mesure(coefficient?scenario=3&annee=2070&quoi=economie)-->41<!--/--> % est un contresens : à
+les <!--chiffre:mesure(coefficient?scenario=3&annee=2070)-->1,75<!--/--> du scénario 3 en 2070 comme une économie de <!--chiffre:mesure(coefficient?scenario=3&annee=2070&quoi=economie)-->43<!--/--> % est un contresens : à
 prélèvement inchangé, ce système servirait autant que le nôtre, autrement
 réparti entre les carrières. Le facteur étant commun, l'appliquer déplacerait
 les niveaux sans toucher aux écarts, qui sont l'objet du modèle.
@@ -2354,7 +2360,7 @@ d'attendre une réforme.
 
 ### Sources
 
-`data/sources.yaml` recense les <!--chiffre:entrees(data/sources.yaml:institutions.*.jeux)-->328<!--/--> jeux de données des
+`data/sources.yaml` recense les <!--chiffre:entrees(data/sources.yaml:institutions.*.jeux)-->329<!--/--> jeux de données des
 <!--chiffre:entrees(data/sources.yaml:institutions)-->45<!--/--> institutions, avec pour chacun l'URL, le mode
 d'accès et l'état d'intégration.
 

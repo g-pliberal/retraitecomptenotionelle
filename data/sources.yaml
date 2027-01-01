@@ -6312,6 +6312,22 @@ institutions:
           régime ; sa fin est aux lois n° 95-882, article 5, et n° 95-885,
           article 8.
 
+      - id: dila_legi_cotisations_de_tiers
+        titre: >-
+          Ce que le fonds de solidarité vieillesse cotise à la retraite de base
+          pour le chômeur, l'appelé et le malade : l'assiette de chaque motif, en
+          heures de SMIC, et sa date
+        url: https://echanges.dila.gouv.fr/OPENDATA/
+        acces: api
+        statut_integration: saisi
+        cible: data/reference/legislation/cotisations_de_tiers.csv
+        note: >-
+          Code de la sécurité sociale, articles L. 135-2 et R. 135-15 à
+          R. 135-17, et les décrets et arrêtés qui les appliquent, lus dans
+          l'index LEGI du dépôt le 1er janvier 2027. Chaque ligne nomme son
+          texte. Le montant que le fonds verse chaque année est publié :
+          `transferts_retraite.csv`, poste `fsv_cotisations`.
+
       - id: dila_legi_taux_independants
         titre: >-
           Barème propre des artisans et des commerçants à la vieillesse de

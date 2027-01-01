@@ -22,14 +22,15 @@ pensions et deux écarts :
   cotisation entière, 18 % pour tous dès 2026, 5 + 5 % capitalisés, garantie
   vieillesse de 800 € par mois, 1 050 € pour une personne seule —, qui ne
   porte au compte que ce qui a été cotisé : aucun trimestre gratuit, aucune
-  majoration, et une année d'arrêt vaut zéro.
+  majoration ; une année au foyer y porte la cotisation que la branche famille
+  verse pour elle (décision 57 du programme), et un arrêt sans enfant, rien.
 
 L'« effet des enfants » d'une ligne est ce que la pension gagne, dans chaque
 scénario, par rapport à la même carrière SANS enfant, où les années d'arrêt
 sont de simples années sans activité. C'est la mesure directe de ce que chaque
-système accorde à la maternité, et elle se lit ligne à ligne : ce que le
-scénario 1 sert pour les enfants, le scénario 6 ne le sert pas, et l'écart
-entre les deux s'en creuse d'autant.
+système accorde à la maternité, et elle se lit ligne à ligne : de ce que le
+scénario 1 sert pour les enfants, le scénario 6 ne garde que cette cotisation,
+et l'écart entre les deux s'en creuse d'autant.
 
 Les montants sont mensuels, bruts, en euros constants de 2026 : c'est la seule
 unité qui compare des liquidations d'années différentes. Le scénario 6 est
@@ -40,17 +41,17 @@ dit ce qu'elle servirait à cet âge.
 
 LE BILAN VIE ENTIÈRE (``--vie-entiere``)
 ----------------------------------------
-La page Coût retire aux scénarios notionnels ce que la branche famille verse
-aujourd'hui à la retraite — les cotisations d'AVPF et le remboursement des
-majorations pour enfants, lus dans ``transferts_retraite.csv`` — et dit que
-cet argent reste à la branche famille. Le programme le rend aux familles au
-moment de la naissance plutôt qu'à la retraite. Ce second tableau en tire la
-conséquence pour chaque mère de la grille :
+La page Coût retire aux scénarios notionnels ce que la branche famille
+rembourse aujourd'hui des majorations pour enfants, lu dans
+``transferts_retraite.csv``, et dit que cet argent reste à la branche famille ;
+ce qu'elle cotise pour les parents au foyer, elle, reste aux régimes, et ouvre
+des droits dans tous les comptes (action 199). Le programme rend le
+remboursement aux familles au moment de la naissance plutôt qu'à la retraite.
+Ce second tableau en tire la conséquence pour chaque mère de la grille :
 
-- **l'aide à la naissance** est ce que la CNAF verse à la retraite une année
-  donnée, divisé par les naissances de la même année — soit, en 2024, un peu
-  plus de 16 000 € par enfant —, exprimée en part du salaire moyen pour être
-  portée aux années où ses enfants naissent ;
+- **l'aide à la naissance** est ce remboursement, divisé par les naissances de
+  la même année — soit, en 2024, 8 700 € par enfant —, exprimée en part du
+  salaire moyen pour être portée aux années où ses enfants naissent ;
 - **l'aide en pension** est ce que cette somme vaudrait si elle avait été
   portée au compte notionnel à la naissance de chaque enfant : revalorisée
   comme le compte, puis divisée par le même coefficient de conversion ;
@@ -94,6 +95,9 @@ NAISSANCES = {2024: 663_000}
 #: L'année où l'aide par enfant est calculée : la dernière où les transferts
 #: de la CNAF et les naissances sont tous deux connus.
 ANNEE_AIDE = 2024
+#: Ce que la proposition rend aux familles : le remboursement des majorations. Les
+#: cotisations des parents au foyer n'y sont pas, leurs années étant gardées au compte.
+TRANSFERT_RENDU = "cnaf_majorations"
 #: Années entre deux naissances, dans la grille.
 ECART_ENTRE_ENFANTS = 2
 #: Euros dans lesquels le bilan est écrit.
@@ -168,7 +172,7 @@ class Ligne:
     annees_pension: float = 0.0
     #: Ce que la mère recevrait à la naissance de ses enfants, somme en
     #: euros de 2026, si la branche famille rendait aux familles ce qu'elle
-    #: verse aujourd'hui à la retraite.
+    #: rembourse aujourd'hui des majorations pour enfants.
     aide_recue: float = 0.0
     #: La même aide portée au compte à chaque naissance, en pension mensuelle.
     aide_en_pension: float = 0.0
@@ -222,12 +226,12 @@ class Grille:
     def aide_par_enfant(self, annee: int) -> float:
         """L'aide à la naissance, en euros courants de ``annee``.
 
-        Ce que la branche famille verse à la retraite en ``ANNEE_AIDE`` — AVPF
-        et majorations, en millions d'euros —, par naissance de la même année,
-        puis suivie du salaire moyen jusqu'à ``annee`` : une aide qui est une
-        part constante du salaire, comme les cotisations qu'elle remplace.
+        Ce que la branche famille rembourse des majorations pour enfants en
+        ``ANNEE_AIDE``, en millions d'euros, par naissance de la même année,
+        puis suivi du salaire moyen jusqu'à ``annee`` : une aide qui est une
+        part constante du salaire.
         """
-        par_naissance = (self.comptes.transfert_organisme("famille", ANNEE_AIDE)
+        par_naissance = (self.comptes.transfert(TRANSFERT_RENDU, ANNEE_AIDE)
                          * 1e6 / NAISSANCES[ANNEE_AIDE])
         salaires = self._salaires_moyens(annee, ANNEE_AIDE)
         return par_naissance * salaires[annee] / salaires[ANNEE_AIDE]
@@ -419,9 +423,9 @@ def imprimer(grille: Grille, lignes: list[Ligne], detail: bool) -> None:
 
 def imprimer_vie_entiere(grille: Grille, lignes: list[Ligne]) -> None:
     aide = grille.aide_par_enfant(ANNEE_AIDE)
-    cnaf = grille.comptes.transfert_organisme("famille", ANNEE_AIDE)
-    print(f"\nBilan vie entière. La branche famille verse {cnaf / 1000:.1f} Md€ à la "
-          f"retraite en {ANNEE_AIDE} (AVPF et majorations pour enfants), pour "
+    cnaf = grille.comptes.transfert(TRANSFERT_RENDU, ANNEE_AIDE)
+    print(f"\nBilan vie entière. La branche famille rembourse {cnaf / 1000:.1f} Md€ de "
+          f"majorations pour enfants aux régimes en {ANNEE_AIDE}, pour "
           f"{euros(NAISSANCES[ANNEE_AIDE])[:-2]} naissances : {euros(aide)} par enfant, "
           f"rendus à la naissance au lieu de la retraite, suivant le salaire moyen.")
     print("Euros constants de 2026, sans actualisation ; la pension est servie sur "

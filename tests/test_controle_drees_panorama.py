@@ -2050,8 +2050,12 @@ def test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l
         # plafond du minimum contributif, qui passe de 1 562 à 1 476 millions, et la
         # garantie passe de 38 066 à 38 084 au 15 ; avant, 6 630,94 et 31 434,67 au
         # 15, 6 637,49 et 31 289,34 au 1er. Les deux jeux sont mesurés.
-        15: ((6_487, 6_587), (31_517, 31_577)),   # mesuré : 6 537,24 et 31 546,81
-        1: ((6_493, 6_593), (31_376, 31_436)),    # mesuré : 6 543,28 et 31 406,20
+        # Remesuré le même jour, les cotisations qu'un tiers verse pour le parent au
+        # foyer, le chômeur et le malade portées au compte (action 199) : il grossit, et
+        # la garantie, qui le complète, passe de 38 084 à 37 853 au 15, de 37 949 à
+        # 37 721 au 1er ; avant, 31 546,81 au 15 et 31 406,20 au 1er.
+        15: ((6_487, 6_587), (31_285, 31_345)),   # mesuré : 6 537,24 et 31 315,56
+        1: ((6_493, 6_593), (31_147, 31_207)),    # mesuré : 6 543,28 et 31 177,78
     }[jour]
     assert bas_minima < minima < haut_minima
     assert bas_net < en_courants - minima < haut_net

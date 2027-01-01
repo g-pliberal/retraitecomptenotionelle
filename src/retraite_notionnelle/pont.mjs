@@ -149,6 +149,7 @@ import { PARAMETRES_DEFAUT, avec } from "../../moteur/js/config.js";
 import { niveauRelatif } from "../../moteur/js/conversion.js";
 import { Contexte } from "../../moteur/js/contexte.js";
 import { contributionsDUneCarriere } from "../../moteur/js/contributions-equilibre.js";
+import { sansLesTiers } from "../../moteur/js/cotisations-de-tiers.js";
 import { Echeancier, departDe } from "../../moteur/js/echeancier.js";
 import { Entree, Journal } from "../../moteur/js/journal.js";
 import * as garantie from "../../moteur/js/garantie.js";
@@ -516,6 +517,8 @@ function voletDuCout(simulateur, resultat, carriere, marge) {
     },
     caisses: caissesDuCout(simulateur, resultat, carriere, marge),
     cotisations: resultat.compte.cotisations.map((ligne) => [ligne.annee, ligne.cotisation]),
+    par_un_tiers: resultat.compte.cotisations.filter((ligne) => ligne.verse_par_un_tiers > 0)
+      .map((ligne) => [ligne.annee, ligne.verse_par_un_tiers]),
     a_part: versementsAPart(simulateur, resultat, carriere),
     pilier: pilier === null || !pilier.actif ? null : {
       annees: pilier.annees.map((annee) => [annee.annee, annee.versement_brut,
@@ -527,11 +530,11 @@ function voletDuCout(simulateur, resultat, carriere, marge) {
   };
 }
 
-/** Les lignes d'un compte, année par année : ce qu'il porte, et sur quels
- *  revenus (`_lignes_du_compte` de `cout.py`). */
+/** Les lignes d'un compte, année par année : ce que l'assuré et son employeur y
+ *  versent, et sur quels revenus (`_lignes_du_compte` de `cout.py`). */
 function lignesDuCompte(compte) {
   return {
-    cotisations: compte.cotisations.map((ligne) => [ligne.annee, ligne.cotisation]),
+    cotisations: compte.cotisations.map((ligne) => [ligne.annee, sansLesTiers(ligne)]),
     revenus: compte.cotisations.map((ligne) => [ligne.annee, ligne.revenu]),
   };
 }
@@ -619,7 +622,7 @@ function grilleDuCout({
       coefficient_liberal: comparaison.coefficientDe("notionnel_liberal"),
       prelevement: simulateur.constructeurPrelevement.construire(
         carriere, carriere.anneeLiquidation, carriere.premiereAnnee,
-      ).cotisations.map((ligne) => [ligne.annee, ligne.cotisation]),
+      ).cotisations.map((ligne) => [ligne.annee, sansLesTiers(ligne)]),
       pension_actuelle: actuel.pension_annuelle,
       droits: droitsParCaisse(simulateur, carriere, actuel),
       conditions: conditionsDeDepart(actuel),

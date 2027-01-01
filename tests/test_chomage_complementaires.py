@@ -117,12 +117,22 @@ def _taux_moyen(regime: str, assiette: str, annee: int) -> float:
     return serie[max(a for a in serie if a <= annee)]
 
 
+# Ce que le fonds de solidarité vieillesse cotise à la retraite de base pour une année
+# chômée, part du salarié : le taux du salarié sur 90 % de 169 heures de SMIC par mois
+# (R. 135-16 du code de la sécurité sociale). Posé à la main :
+#   2010 : 0,9 × 169 × 12 × 8,86 € = 16 171,27 €, × (6,65 % + 0,10 %) ;
+#   2005 : 0,9 × 169 × 12 × 7,82 € = 14 273,06 €, × (6,55 % + 0,10 %), le SMIC
+#          horaire passant de 7,61 € à 8,03 € au 1er juillet.
+FONDS_PART_DU_SALARIE = {2010: 1_091.56, 2005: 949.16}
+
+
 def test_le_compte_porte_le_versement_de_l_unedic(simulateur):
     """Une année d'assurance porte 60 % de la cotisation d'une année travaillée au
     taux obligatoire de chaque régime (protocole du 2 janvier 1990, art. 3), et
     0,8 % de son assiette ; les entreprises, elles, cotisaient en moyenne à 6,45 %
     à l'Arrco ; les scénarios 2 et 3, la participation de l'allocataire, 3 % du
-    salaire de référence en 2010."""
+    salaire de référence en 2010, et ce que le fonds de solidarité verse à la
+    retraite de base au taux du salarié (action 199)."""
     chomee = _carriere(simulateur, {2010: "chomage_indemnise"})
     revenu = _ligne(chomee, 2010).revenu_reference
     plafond = simulateur.macro.plafond_securite_sociale(2010)
@@ -137,15 +147,16 @@ def test_le_compte_porte_le_versement_de_l_unedic(simulateur):
     assert verse["agirc"] == pytest.approx(
         0.6 * travaillee["agirc"] + 0.008 * (revenu - plafond))
     salariale = _compte(simulateur, chomee, 2010, PartCotisation.SALARIALE)
-    assert salariale.cotisation == pytest.approx(0.03 * revenu)
+    assert salariale.cotisation == pytest.approx(
+        0.03 * revenu + FONDS_PART_DU_SALARIE[2010], abs=0.01)
     assert salariale.part_employeur == 0.0
 
 
 def test_le_compte_porte_le_versement_de_l_etat_pour_la_solidarite(simulateur):
     """Une année de solidarité porte 70 % de la cotisation au taux que l'État
     finance — 4 % à l'Arrco, 8 % sur la tranche B de l'Agirc —, taux d'appel
-    compris ; l'allocataire ne paie rien, et les scénarios 2 et 3 n'en portent
-    rien."""
+    compris ; l'allocataire ne paie rien, et les scénarios 2 et 3 ne portent
+    que ce que le fonds de solidarité verse à la retraite de base."""
     chomee = _carriere(simulateur, {2010: "chomage_solidarite"})
     revenu = _ligne(chomee, 2010).revenu_reference
     plafond = simulateur.macro.plafond_securite_sociale(2010)
@@ -155,7 +166,8 @@ def test_le_compte_porte_le_versement_de_l_etat_pour_la_solidarite(simulateur):
         0.7 * plafond * 0.04 * valeurs.achat("arrco", 2010)[1])
     assert verse["agirc"] == pytest.approx(
         0.7 * (revenu - plafond) * 0.08 * valeurs.achat("agirc", 2010)[1])
-    assert _compte(simulateur, chomee, 2010, PartCotisation.SALARIALE).cotisation == 0.0
+    assert _compte(simulateur, chomee, 2010, PartCotisation.SALARIALE).cotisation == (
+        pytest.approx(FONDS_PART_DU_SALARIE[2010], abs=0.01))
 
 
 def test_la_solidarite_vaut_des_points_a_son_taux(simulateur):
@@ -248,7 +260,9 @@ def test_la_preretraite_du_fne_a_deux_plafonds_et_sa_garantie(simulateur):
 def test_l_etat_verse_la_garantie_de_la_preretraite(simulateur):
     """Le compte porte 70 % de la cotisation que l'État finance pour la
     préretraite du FNE, garantie minimale comprise : sur l'assiette qu'elle
-    fait cotiser, et non sur un salaire qui ne dépasse pas le plafond."""
+    fait cotiser, et non sur un salaire qui ne dépasse pas le plafond. La part
+    du salarié n'a que ce que le fonds de solidarité verse à la retraite de
+    base."""
     chomee = _carriere(simulateur, {2005: "preretraite_fne"}, niveau=0.8, naissance=1975)
     verse = dict(_compte(simulateur, chomee, 2005, PartCotisation.TOTALE).par_regime)
     travaillee = _carriere(simulateur, {}, niveau=0.8, naissance=1975)
@@ -258,7 +272,8 @@ def test_l_etat_verse_la_garantie_de_la_preretraite(simulateur):
     appel = simulateur.scenario_actuel.valeurs_point.achat("agirc", 2005)[1]
     assiette = dict(agirc.par_regime)["agirc"] / periode.taux_cotisation_retraite
     assert verse["agirc"] == pytest.approx(0.7 * assiette * 0.08 * appel)
-    assert _compte(simulateur, chomee, 2005, PartCotisation.SALARIALE).cotisation == 0.0
+    assert _compte(simulateur, chomee, 2005, PartCotisation.SALARIALE).cotisation == (
+        pytest.approx(FONDS_PART_DU_SALARIE[2005], abs=0.01))
 
 
 def test_le_salarie_agricole_n_a_rien_avant_1974(simulateur):

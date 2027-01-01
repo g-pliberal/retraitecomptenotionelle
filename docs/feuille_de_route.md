@@ -8786,13 +8786,12 @@ pour être juste à la fin. » Trois garde-fous l'accompagnent, convenus le mêm
 **Reprise, au 1er janvier 2027.** Le calcul du compte notionnel a été refait à part et
 confronté aux systèmes réels : les opérations sont justes, les règles fausses sont
 corrigées. Le compte reçoit les taux et les sommes que chaque régime a prélevés, à la date
-de chaque changement, et les scénarios 2 à 5 gardent ces taux après 2026 ; trois notes du
-1er janvier en donnent l'effet. Le propriétaire a tranché cinq questions ce jour-là ; deux
-réponses restent à écrire, dans cet ordre. Le compte reçoit les cotisations que l'État ou
-la Sécurité sociale versent pour les parents au foyer, les chômeurs et les malades (essai
-sur la branche `attente/cotisations-de-tiers`) ; les années de parent au foyer entrent
-aussi au compte de la proposition (décision 57 du programme), la branche famille les
-payant. Le net de chaque système se calcule à son propre taux de CSG.
+de chaque changement, et ce qu'un tiers a cotisé sur un salaire ou pour une année sans
+travail ; les scénarios 2 à 5 gardent ces taux après 2026 ; le net de chaque système se lit
+à sa propre tranche de CSG. Cinq notes du 1er janvier en donnent l'effet. Restent une
+question au propriétaire, le prix des années de chômage et de maladie dans la proposition
+après 2026 (l'assiette forfaitaire d'aujourd'hui, retenue, ou 18 % de l'allocation), et
+des textes à trouver : les taux sans décret lu, la part de l'État aux mines avant 1984.
 
 **D'où elle vient.** Le 31 décembre 2026, le propriétaire : « Sur les calculs en
 eux-mêmes, je ne souhaiterais aucune erreur. J'ai aujourd'hui des doutes sur ce que je

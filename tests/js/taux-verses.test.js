@@ -70,7 +70,10 @@ test("une année coupée par un texte porte chaque taux pour ses mois", () => {
     ["salarie_prive_non_cadre", "regime_general", 1950, 1992, 6.55, 8.20 + 1.60],
     ["fonctionnaire_territorial_hospitalier", "cnracl", 1950, 1980, 6.0, 12.0],
     ["clerc_de_notaire", "crpcen", 1950, 1990, 10.90, 21.45 - 12.60],
-    ["mineur", "mines", 1950, 1992, 7.85, 7.75 + 1.60],
+    // L'exploitant, et jusqu'au 31 décembre 1992 les 22 % des salaires de l'État.
+    ["mineur", "mines", 1950, 1985, 7.0, 7.75 + 22],
+    ["mineur", "mines", 1950, 1992, 7.85, 7.75 + 22 + 1.60],
+    ["mineur", "mines", 1950, 1993, 7.85, 7.75 + 1.60],
     ["salarie_nouvelle_caledonie", "cafat_nouvelle_caledonie", 1940, 1961,
       1.67 / 3, 3.33 / 3],
     ["salarie_nouvelle_caledonie", "cafat_nouvelle_caledonie", 1940, 1983,
@@ -107,10 +110,10 @@ test("l'armateur verse son propre taux, sur le salaire forfaitaire, et non celui
 });
 
 test("au-dessus du plafond, l'exploitant minier ne doit que ses 1,60 %", () => {
-  const ligne = lAnnee(simulateur.simuler(carriere("mineur", 1950, 2.5)), TOTAL, 1992);
-  const plafond = simulateur.macro.plafond_securite_sociale.valeur(1992);
+  const ligne = lAnnee(simulateur.simuler(carriere("mineur", 1950, 2.5)), TOTAL, 1993);
+  const plafond = simulateur.macro.plafond_securite_sociale.valeur(1993);
   assert.ok(ligne.revenu > plafond);
-  proche(new Map(ligne.par_regime).get("mines"), 0.1560 * plafond + 0.0160 * ligne.revenu, "1992");
+  proche(new Map(ligne.par_regime).get("mines"), 0.1560 * plafond + 0.0160 * ligne.revenu, "1993");
 });
 
 test("avant le premier prélèvement de la CAFAT, l'année ne porte rien", () => {

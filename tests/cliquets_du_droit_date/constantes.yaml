@@ -181,6 +181,7 @@ constantes:
 # déclaration, son commentaire et, quand il ne disait rien, le code qui la
 # lit ; sans relire les textes, ce que fait l'étape qui migre la règle.
 sans_date:
+  "moteur/js/cotisations-de-tiers.js : TRIMESTRES_PAR_AN": {classe: hors, raison: technique}
   "moteur/js/droit/liquider.js : JOUR": {classe: hors, raison: technique}
   "moteur/js/droit/minimum.js : AVANT_1983": {classe: hors, raison: technique}
   "moteur/js/calendrier.js : MOIS_PAR_AN": {classe: hors, raison: technique}

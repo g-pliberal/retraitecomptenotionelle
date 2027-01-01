@@ -47,46 +47,40 @@ operations:
   motif: le compte n'a pas de salaire de référence
 - operation: neutraliser
   vise: majoration_enfants_agirc_arrco
-  motif: « Ni majorations enfants, ni MDA, ni AVPF, ni bonifications, ni réversion, ni trimestres gratuits »
+  motif: « Ni majorations enfants, ni MDA, ni bonifications, ni réversion, ni trimestres gratuits »
 - operation: neutraliser
   vise: majoration_enfants_ircec
-  motif: « Ni majorations enfants, ni MDA, ni AVPF, ni bonifications, ni réversion, ni trimestres gratuits »
+  motif: « Ni majorations enfants, ni MDA, ni bonifications, ni réversion, ni trimestres gratuits »
 - operation: neutraliser
   vise: majoration_enfants_liberaux_avocats
-  motif: « Ni majorations enfants, ni MDA, ni AVPF, ni bonifications, ni réversion, ni trimestres gratuits »
+  motif: « Ni majorations enfants, ni MDA, ni bonifications, ni réversion, ni trimestres gratuits »
 - operation: neutraliser
   vise: majoration_enfants_plafond_fonction_publique
-  motif: « Ni majorations enfants, ni MDA, ni AVPF, ni bonifications, ni réversion, ni trimestres gratuits »
+  motif: « Ni majorations enfants, ni MDA, ni bonifications, ni réversion, ni trimestres gratuits »
 - operation: neutraliser
   vise: majoration_enfants_plafond_regimes_speciaux
-  motif: « Ni majorations enfants, ni MDA, ni AVPF, ni bonifications, ni réversion, ni trimestres gratuits »
+  motif: « Ni majorations enfants, ni MDA, ni bonifications, ni réversion, ni trimestres gratuits »
 - operation: neutraliser
   vise: majoration_enfants_plafond_crpcen
-  motif: « Ni majorations enfants, ni MDA, ni AVPF, ni bonifications, ni réversion, ni trimestres gratuits »
+  motif: « Ni majorations enfants, ni MDA, ni bonifications, ni réversion, ni trimestres gratuits »
 - operation: neutraliser
   vise: majoration_enfants_debut
-  motif: « Ni majorations enfants, ni MDA, ni AVPF, ni bonifications, ni réversion, ni trimestres gratuits »
+  motif: « Ni majorations enfants, ni MDA, ni bonifications, ni réversion, ni trimestres gratuits »
 - operation: neutraliser
   vise: majoration_enfants_regimes_speciaux
-  motif: « Ni majorations enfants, ni MDA, ni AVPF, ni bonifications, ni réversion, ni trimestres gratuits »
+  motif: « Ni majorations enfants, ni MDA, ni bonifications, ni réversion, ni trimestres gratuits »
 - operation: neutraliser
   vise: sections_liberales_majoration_enfants
-  motif: « Ni majorations enfants, ni MDA, ni AVPF, ni bonifications, ni réversion, ni trimestres gratuits »
+  motif: « Ni majorations enfants, ni MDA, ni bonifications, ni réversion, ni trimestres gratuits »
 - operation: neutraliser
   vise: marins_bonification_enfants
-  motif: « Ni majorations enfants, ni MDA, ni AVPF, ni bonifications, ni réversion, ni trimestres gratuits »
-- operation: neutraliser
-  vise: avpf
-  motif: « Ni majorations enfants, ni MDA, ni AVPF, ni bonifications, ni réversion, ni trimestres gratuits »
+  motif: « Ni majorations enfants, ni MDA, ni bonifications, ni réversion, ni trimestres gratuits »
 - operation: neutraliser
   vise: reversion
-  motif: « Ni majorations enfants, ni MDA, ni AVPF, ni bonifications, ni réversion, ni trimestres gratuits »
-- operation: neutraliser
-  vise: chomage_non_indemnise
-  motif: « Ni majorations enfants, ni MDA, ni AVPF, ni bonifications, ni réversion, ni trimestres gratuits »
+  motif: « Ni majorations enfants, ni MDA, ni bonifications, ni réversion, ni trimestres gratuits »
 - operation: neutraliser
   vise: rco_points_gratuits
-  motif: « ce qui n'a pas été cotisé n'existe pas »
+  motif: « ce que personne n'a cotisé n'existe pas »
 - operation: neutraliser
   vise: revalorisation_des_pensions
   motif: la pension servie suit la règle d'indexation du compte (indexation_du_compte)
@@ -100,6 +94,17 @@ operations:
   motif: >-
     « Une réforme de la répartition ne l'atteint pas ; elle est servie à l'identique et
     affichée à côté »
+- operation: garder
+  vise: avpf
+  motif: >-
+    « Une cotisation compte quel que soit celui qui la verse » : la branche famille cotise
+    pour le parent au foyer, sur l'assiette que la règle fixe
+- operation: garder
+  vise: chomage_non_indemnise
+  motif: >-
+    « Une cotisation compte quel que soit celui qui la verse » : le fonds de solidarité
+    vieillesse cotise depuis 1995 pour le chômeur non indemnisé, tant que le
+    droit valide ses trimestres
 - operation: garder
   vise: assiette_minimale_agricole
   motif: le compte reçoit la cotisation que le régime prélève, sur l'assiette que la règle fixe

@@ -30,7 +30,11 @@ A_LA_MAIN = (
     # Un mois, puis onze : décret n° 91-91 et loi n° 91-73, 1er février 1991.
     ("regime_general", 1991, 7.60 / 12 + 6.55 * 11 / 12, 8.20, 0.0, 1.60 * 11 / 12),
     ("fonction_publique_etat", 1991, 7.9375, None, None, None),
-    ("mines", 1991, 7.9375, None, None, 1.60 * 11 / 12),
+    # Les mines : l'exploitant, 7,75 %, et « une cotisation correspondant à 22 % des
+    # salaires » de l'État (décret n° 46-2769, article 52), jusqu'au 31 décembre 1992.
+    ("mines", 1985, None, 7.75 + 22, None, None),
+    ("mines", 1991, 7.9375, 7.75 + 22, None, 1.60 * 11 / 12),
+    ("mines", 1993, None, None, None, 1.60),
     ("marins", 1991, 10.9375, 230 / 12, None, None),
     # Sept mois, puis cinq : 1er août 1986.
     ("cancava", 1986, (13.9 * 7 + 14.6 * 5) / 12, 0.0, None, None),
@@ -98,6 +102,7 @@ PAS_LE_MEME_TAUX = {
     ("regime_general", 1967): "la fiche prend le partage du 1er octobre",
     ("msa_salaries", 1966): "id.",
     ("msa_salaries", 1967): "id.",
+    **{("mines", annee): "la table ajoute les 22 % de l'État" for annee in range(1984, 1993)},
     ("seita", 1987): "la fiche prend le taux du 1er juillet",
     ("seita", 1995): "la fiche prend le taux du 2 février",
     **{("crpcen", annee): "11 % dans la fiche, sans texte" for annee in range(1937, 1984)},

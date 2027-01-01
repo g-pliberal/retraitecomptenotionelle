@@ -40,14 +40,14 @@ CE QUE LA VENTILATION DES TRANSFERTS SERT À DIRE
 Le poste « transferts d'organismes extérieurs » est un agrégat, et ce qu'il
 contient importe au compte notionnel plus qu'aucun autre : la CNAF y paie les
 droits liés aux enfants — les cotisations d'assurance vieillesse des parents au
-foyer et les majorations de pension pour trois enfants —, que les scénarios
-notionnels du dépôt SUPPRIMENT. Compter cette recette comme acquise à un
-système qui ne sert plus ces droits, c'est lui prêter dix milliards par an qui
-ne lui reviennent pas. La série ``transferts_retraite.csv`` dit ce que la CNAF
-et l'Unédic versent, année par année, lue chez celui qui paie (rapports à la
-Commission des comptes de la Sécurité sociale), et ``ORGANISMES`` dit lequel
-des deux finance un droit que le compte notionnel supprime : la branche
-famille, et non l'assurance chômage, dont le compte porte les cotisations.
+foyer et les majorations de pension pour trois enfants. Le compte crédite les
+premières, qui sont des cotisations, versées pour une personne sur une assiette
+que la règle fixe ; il ne sert pas les secondes. Compter la recette d'un droit
+qu'on ne sert plus, c'est prêter au système des milliards qui ne lui reviennent
+pas. La série ``transferts_retraite.csv`` dit ce que la CNAF, l'Unédic et le
+fonds de solidarité versent, année par année, lue chez celui qui paie (rapports
+à la Commission des comptes de la Sécurité sociale), et ``POSTES_TRANSFERTS``
+dit ligne par ligne ce que le compte porte (``droit_supprime``).
 
 CE QUE LA STRUCTURE DES RESSOURCES SERT À DIRE
 -----------------------------------------------
@@ -237,25 +237,23 @@ class PosteTransfert:
     organisme: str
     libelle: str
     glose: str
+    #: Le compte notionnel du dépôt supprime-t-il le droit que cette ligne
+    #: paie ? LA RECETTE SUIT LE DROIT, dans les deux sens. Non pour les
+    #: cotisations versées au nom d'une personne : celles des parents au foyer,
+    #: des chômeurs et des malades, que le compte crédite depuis le 1er janvier
+    #: 2027 (``moteur/js/cotisations-de-tiers.js``), et les complémentaires des
+    #: chômeurs indemnisés, qu'il portait déjà. Oui pour les prestations : les
+    #: majorations pour enfants et le minimum vieillesse.
+    droit_supprime: bool = False
 
 
 @dataclass(frozen=True)
 class Organisme:
-    """Qui paie, et si le compte notionnel du dépôt supprime ce qu'il finance."""
+    """Qui paie."""
 
     code: str
     libelle: str
     explication: str
-    #: Le compte notionnel du dépôt supprime-t-il les droits que ce transfert
-    #: paie ? Oui pour la branche famille : ni AVPF ni majorations dans les
-    #: scénarios 2 à 6. Oui pour le fonds de solidarité vieillesse. NON pour
-    #: l'assurance chômage : le compte porte, pendant un chômage indemnisé, les
-    #: cotisations complémentaires qu'elle verse sur le salaire d'avant
-    #: (``AnneeCarriere.familles_financees``). Le dépôt la retirait jusqu'au
-    #: 23 septembre 2026, au motif qu'une année de chômage ne portait rien au
-    #: compte ; elle y portait ces cotisations depuis toujours. La recette
-    #: suit le droit, dans les deux sens.
-    droit_supprime: bool
     #: Sa recette arrive-t-elle par l'impôt plutôt que par un transfert ? Vrai
     #: du seul fonds de solidarité vieillesse : ce qu'il verse aux régimes est
     #: financé par la CSG, et cette CSG est DÉJÀ dans le poste « impôts et
@@ -277,6 +275,7 @@ POSTES_TRANSFERTS: tuple[PosteTransfert, ...] = (
         "cnaf_majorations", "famille", "Majorations de pension pour enfants",
         "Les 10 % de pension en plus des parents de trois enfants, que la "
         "branche famille rembourse en totalité aux régimes depuis 2011.",
+        droit_supprime=True,
     ),
     PosteTransfert(
         "unedic_agirc_arrco", "chomage", "Points Agirc-Arrco des chômeurs",
@@ -304,6 +303,7 @@ POSTES_TRANSFERTS: tuple[PosteTransfert, ...] = (
         "de ce qui a été cotisé : le minimum vieillesse, et le minimum "
         "contributif de 2011 à 2015. C'est ce second financement, éteint "
         "depuis, qui fait doubler cette ligne avant 2016.",
+        droit_supprime=True,
     ),
 )
 
@@ -312,33 +312,30 @@ CODES_TRANSFERTS = tuple(poste.code for poste in POSTES_TRANSFERTS)
 ORGANISMES: tuple[Organisme, ...] = (
     Organisme(
         "famille", "Branche famille",
-        "La CNAF paie les droits à retraite liés aux enfants. Le compte "
-        "notionnel du dépôt ne sert plus ces droits : il ne peut pas compter "
-        "cette recette comme la sienne.",
-        True,
+        "La CNAF paie deux droits à retraite liés aux enfants. Ses cotisations "
+        "pour les parents au foyer vont au compte notionnel, qui les crédite : "
+        "cette recette est la sienne. Les majorations pour trois enfants n'y "
+        "entrent pas : il ne les sert plus, et ne compte pas ce qui les paie.",
     ),
     Organisme(
         "chomage", "Assurance chômage",
         "L'Unédic paie les points de retraite complémentaire des chômeurs "
-        "indemnisés, et le compte notionnel du dépôt porte ce qu'elle verse : "
-        "le chômage indemnisé est la seule période non travaillée qu'il "
-        "crédite. Cette recette est donc la sienne, dans tous les scénarios.",
-        False,
+        "indemnisés, et le compte notionnel du dépôt porte ce qu'elle verse. "
+        "Cette recette est donc la sienne, dans tous les scénarios.",
     ),
     Organisme(
         "solidarite", "Fonds de solidarité vieillesse",
         "Le fonds finance par la CSG deux choses, et deux seulement : des "
-        "trimestres pour des périodes non travaillées, et le minimum "
-        "vieillesse. Aucun scénario notionnel ne sert l'un ni l'autre — la "
-        "garantie vieillesse qui remplace le second est financée à part, hors "
-        "du compte des cotisants. Ce fonds échappait à la règle parce que sa "
+        "cotisations pour des périodes non travaillées, que le compte "
+        "notionnel crédite et dont il garde la recette, et le minimum "
+        "vieillesse, qu'il ne sert pas — la garantie vieillesse qui le "
+        "remplace est financée à part, hors du compte des cotisants. Cette "
         "recette n'arrive pas par un transfert mais par l'impôt : elle est "
         "dans le poste « impôts et taxes affectés », dont elle fait le tiers "
         "environ. Il est supprimé au 1er janvier 2026, ses missions et son "
         "financement passant à la CNAV ; la série s'arrête donc à 2025, et la "
         "part constante prend le relais, ce qui est exact puisque les "
         "missions, elles, continuent.",
-        True,
         recette_par_impot=True,
     ),
 )
@@ -850,11 +847,12 @@ class ComptesRetraite:
         et « dont assurance chômage » sur la ligne des transferts, comme le
         COR le fait dans le sien.
         """
-        return somme_ordonnee(self.transfert_part_pib(payeur.code, annee)
-                   for payeur in ORGANISMES
-                   if payeur.droit_supprime
-                   and (par_impot is None or payeur.recette_par_impot is par_impot)
-                   and (organisme is None or payeur.code == organisme))
+        payeurs = {payeur.code for payeur in ORGANISMES
+                   if (par_impot is None or payeur.recette_par_impot is par_impot)
+                   and (organisme is None or payeur.code == organisme)}
+        return somme_ordonnee(self.transfert(poste.code, annee)
+                   for poste in POSTES_TRANSFERTS
+                   if poste.droit_supprime and poste.organisme in payeurs) / self.pib(annee)
 
     def versement(self, annee: int, organisme: str) -> float:
         """Ce qu'un payeur verse au système de retraite, en part du PIB.
@@ -875,8 +873,8 @@ class ComptesRetraite:
 
         La règle de :meth:`versement`, pour une ligne au lieu d'un payeur : la
         branche famille paie deux droits, l'AVPF des parents d'aujourd'hui et
-        les majorations des pensions servies, et un scénario qui ne supprime
-        que le premier doit pouvoir garder le second.
+        les majorations des pensions servies, et le compte ne porte que le
+        premier.
         """
         premiere, derniere = self.premiere_annee_transferts, self.derniere_annee_transferts
         reference = min(max(annee, premiere), derniere)
@@ -889,9 +887,9 @@ class ComptesRetraite:
                             organisme: str | None = None) -> float:
         """Ce qu'un scénario notionnel doit retirer de ses ressources, en part du PIB.
 
-        Dans la fenêtre où les quatre lignes sont connues, c'est ce que la
+        Dans la fenêtre où les lignes sont toutes connues, c'est ce que la
         branche famille et le fonds de solidarité vieillesse ont réellement
-        versé. En dehors
+        versé pour les majorations et pour le minimum vieillesse. En dehors
         — avant 2013, et sur tout l'horizon projeté du COR —, c'est la même
         chose à PART CONSTANTE des ressources, celle de l'année connue la plus
         proche : personne ne projette ce que la CNAF versera en 2070, et une

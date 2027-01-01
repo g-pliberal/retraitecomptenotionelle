@@ -357,16 +357,21 @@ def test_la_proposition_finit_en_excedent_avec_sa_taxe_sur_le_terrain():
     manque est celui de la transition : l'argent de l'État cesse d'un coup en
     2026, les cotisations du privé passent d'un coup à 18 % en 2030, et les
     pensions ne rejoignent le compte que par cinquièmes après chacune de ces
-    dates (décisions 154 et 87). Il vaut près de trois points de prélèvement
-    jusqu'en 2050, moins de deux sur 2026-2070, où le système actuel en demande
+    dates (décisions 154 et 87). Il vaut un point et demi de prélèvement
+    jusqu'en 2050, un demi-point sur 2026-2070, où le système actuel en demande
     près de trois. En 2029, les cotisations du privé étant encore là, il n'y en a
-    plus."""
+    plus.
+
+    REMESURÉ LE 1er JANVIER 2027 : les cotisations que la branche famille, le
+    fonds de solidarité et les assurances chômage et maladie versent pour qui ne
+    travaille pas restent aux régimes (action 199). Le manque valait près de trois
+    points jusqu'en 2050, moins de deux sur 2026-2070."""
     liberal = _leviers("notionnel_liberal")
     fin = liberal.annuels[2070]
     assert fin.pension > 0.0 and fin.prelevement < 0.0 and fin.age < 0.0
     debut = liberal.annuels[2026]
     assert debut.pension < 0.0 and debut.prelevement > 0.0 and debut.age > 0.0
-    assert abs(liberal.annuels[2029].prelevement) < 0.002 < liberal.annuels[2030].prelevement
-    assert 0.025 < liberal.horizons[2050].tax_gap < 0.03
-    assert 0.015 < liberal.horizons[2070].tax_gap < 0.02
+    assert liberal.annuels[2029].prelevement < 0.0 < liberal.annuels[2030].prelevement
+    assert 0.012 < liberal.horizons[2050].tax_gap < 0.018
+    assert 0.003 < liberal.horizons[2070].tax_gap < 0.007
     assert _leviers("actuel").horizons[2070].tax_gap > 0.025

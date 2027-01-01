@@ -317,6 +317,11 @@ class CotisationAnnuelle:
     #: ni tant que la caisse complémentaire de l'assuré reste à part. C'est sur
     #: lui que se prélève le pilier capitalisé.
     assiette_unique: float = 0.0
+    #: Part de ``cotisation`` qu'un tiers a payée à la retraite de base pour une
+    #: année sans travail : la branche famille au parent au foyer, le fonds de
+    #: solidarité vieillesse au chômeur et au malade
+    #: (``moteur/js/cotisations-de-tiers.js``).
+    verse_par_un_tiers: float = 0.0
 
     @property
     def nulle(self) -> bool:
@@ -357,6 +362,11 @@ class CompteNotionnel:
     def cotisations_employeur(self) -> float:
         """Part des cotisations versée par l'employeur, en euros courants."""
         return somme_ordonnee(c.part_employeur for c in self.cotisations)
+
+    @property
+    def verse_par_un_tiers(self) -> float:
+        """Part des cotisations que la Sécurité sociale verse pour l'assuré, de même."""
+        return somme_ordonnee(c.verse_par_un_tiers for c in self.cotisations)
 
     @property
     def annees_part_employeur(self) -> dict[str, int]:

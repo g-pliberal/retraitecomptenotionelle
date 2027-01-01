@@ -249,8 +249,8 @@ class Chiffrage:
         """Ce que d'autres administrations cessent de verser au système.
 
         La contribution d'équilibre de l'État employeur, les subventions
-        d'équilibre de son budget, et ce que la branche famille verse pour
-        l'assurance vieillesse des parents au foyer. Ce sont des recettes pour
+        d'équilibre de son budget, et ce que la branche famille rembourse de
+        majorations pour enfants. Ce sont des recettes pour
         la retraite, mais des DÉPENSES pour leur payeur : au niveau des
         administrations publiques consolidées, elles s'annulent. Le solde du
         document est celui de la retraite, garantie comprise, et non le solde
@@ -262,6 +262,12 @@ class Chiffrage:
         return (self.retire(annee, "contribution_equilibre_etat")
                 + self.retire(annee, "subventions_equilibre")
                 + self.retire(annee, "transferts_famille"))
+
+    def cotisations_des_assurances(self, annee: int) -> float:
+        """Ce que l'assurance chômage et l'assurance maladie cotisent pour les chômeurs
+        et les malades, à la place du fonds de solidarité vieillesse, que la proposition
+        supprime avec ses impôts (décisions 97 et 99 du programme)."""
+        return self.retire(annee, "transferts_assurances")
 
     def pilier_obligatoire(self, annee: int) -> float:
         """Les 5 % capitalisés imposés, en part de PIB.
@@ -397,6 +403,8 @@ def tableau_fait_central(retro: Chiffrage, prosp: Chiffrage) -> str:
               retro.retire(an, "impots_et_taxes") - retro.retire(an, "impots_tva") - lvt),
         ligne("dont versements de l'État et de la branche famille",
               retro.versements_publics_retires(an)),
+        ligne("dont cotisations des chômeurs et des malades, payées par leurs assurances",
+              retro.cotisations_des_assurances(an)),
         *([ligne(f"TVA à taux unique de {taux_tva} %, affectée à la retraite", tva)]
           if retro.parametres.taux_tva_liberal > 0.0 else []),
         *([ligne("Taxe sur la valeur du terrain, le point affecté à la retraite", lvt)]

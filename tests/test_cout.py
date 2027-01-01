@@ -2813,6 +2813,9 @@ def test_la_garantie_degressive_coute_ce_que_son_etude_en_disait(avenir):
     les siennes, à qui part comme à qui est parti, jusqu'à son entrée au compte
     (décision 154) ; il reste moins à compléter. Le facteur de 2030 monte de 0,84 à
     0,86 : 0,480 point versé, 0,290 net, 0,54 point et 8,18 millions en 2030.
+    REMESURÉ LE MÊME JOUR (action 199) : le compte reçoit ce qu'un tiers a cotisé,
+    et les pensions que la garantie complète montent un peu. 0,474 point versé,
+    0,287 net, 0,54 point et 8,12 millions en 2030.
     Le versé et le net sont proportionnels au recours, que la décision 20 du
     programme portera à un : ils se lisent ici au recours de l'étude. Les
     ayants droit n'en dépendent pas.
@@ -2823,11 +2826,11 @@ def test_la_garantie_degressive_coute_ce_que_son_etude_en_disait(avenir):
              for annee in annees}
     reprises = {annee: avenir.annee(annee).part_pib_reprises() * 0.5 / recours
                 for annee in annees}
-    assert 100 * sum(verse.values()) / len(verse) == pytest.approx(0.480, abs=0.005)
+    assert 100 * sum(verse.values()) / len(verse) == pytest.approx(0.474, abs=0.005)
     assert 100 * sum(verse[annee] - reprises[annee] for annee in annees) / len(verse) == (
-        pytest.approx(0.290, abs=0.005))
-    assert 100 * verse[2030] == pytest.approx(0.544, abs=0.01)
-    assert avenir.annee(2030).garantie.ayants_droit / 1e6 == pytest.approx(8.18, abs=0.05)
+        pytest.approx(0.287, abs=0.005))
+    assert 100 * verse[2030] == pytest.approx(0.540, abs=0.01)
+    assert avenir.annee(2030).garantie.ayants_droit / 1e6 == pytest.approx(8.12, abs=0.05)
 
 
 def test_la_garantie_decroit_quand_les_pensions_montent_face_au_plancher(cout, avenir):
@@ -3339,9 +3342,9 @@ def test_la_branche_famille_verse_dix_milliards(comptes: ComptesRetraite):
     """L'ordre de grandeur que la page doit pouvoir dire, et qui borne le coefficient.
 
     La CNAF verse une dizaine de milliards par an — AVPF et majorations, à
-    parts presque égales —, l'Unédic trois à quatre. Les scénarios notionnels
-    ne servent pas les droits que la première paie ; ils portent au compte les
-    cotisations que la seconde verse, et gardent donc sa recette.
+    parts presque égales —, l'Unédic trois à quatre. Les comptes notionnels
+    portent les cotisations versées au nom de quelqu'un, et en gardent la
+    recette ; ils ne servent ni les majorations ni le minimum vieillesse.
     """
     annee = comptes.derniere_annee_transferts
     assert 9_000 < comptes.transfert_organisme("famille", annee) < 13_000
@@ -3350,20 +3353,19 @@ def test_la_branche_famille_verse_dix_milliards(comptes: ComptesRetraite):
     majorations = comptes.transfert("cnaf_majorations", annee)
     assert 0.7 < avpf / majorations < 1.3
     # Le fonds de solidarité vieillesse s'y est ajouté le 19 septembre 2026, et
-    # il pèse plus que les deux autres réunis : le retrait total est passé d'un
-    # demi-point de PIB à plus d'un point.
+    # il pèse plus que les deux autres réunis.
     assert 18_000 < comptes.transfert_organisme("solidarite", annee) < 25_000
     assert (comptes.transfert_organisme("solidarite", annee)
             > comptes.transfert_organisme("famille", annee)
             + comptes.transfert_organisme("chomage", annee))
-    assert 0.009 < comptes.transfert_supprime_part_pib(annee) < 0.015
-    # La branche famille et le fonds ont un droit supprimé ; l'assurance
-    # chômage non, le compte portant ce qu'elle verse. La recette suit le
-    # droit, dans les deux sens.
-    assert {o.code for o in ORGANISMES if o.droit_supprime} == {"famille", "solidarite"}
+    # LA RECETTE SUIT LE DROIT, ligne par ligne et dans les deux sens : les deux
+    # prestations sortent, les cotisations versées au nom de quelqu'un restent
+    # (réponse du propriétaire du 1er janvier 2027, « quel que soit le payeur »).
+    assert {p.code for p in POSTES_TRANSFERTS if p.droit_supprime} == {
+        "cnaf_majorations", "fsv_prestations"}
     assert comptes.transfert_supprime_part_pib(annee) == pytest.approx(
-        comptes.transfert_part_pib("famille", annee)
-        + comptes.transfert_part_pib("solidarite", annee))
+        (majorations + comptes.transfert("fsv_prestations", annee)) / comptes.pib(annee))
+    assert 0.002 < comptes.transfert_supprime_part_pib(annee) < 0.006
 
 
 def test_les_deux_caisses_n_expliquent_pas_tout_le_poste_transferts(
@@ -3460,14 +3462,18 @@ def test_la_recette_suit_le_droit(cout: Cout, comptes: ComptesRetraite):
             cotisees = ligne.ressources * ligne.part_contributive
             assert ligne.ressources_de(scenario) == pytest.approx(
                 cotisees * rapport + ligne.ressources - cotisees - ligne.retrait)
-            # Ce que l'Unédic verse leur reste : le compte en porte les
-            # cotisations. Le « dont » du poste le dit.
+            # Ce qui est cotisé au nom de quelqu'un leur reste : le compte le
+            # porte. Les « dont » des postes le disent.
             postes = ligne.postes_ressources(scenario)
             assert postes["transferts_chomage"] == pytest.approx(ligne.versements["chomage"])
-            assert postes["transferts_famille"] == 0.0
+            assert postes["transferts_famille"] == pytest.approx(
+                comptes.versement_ligne(annee, "cnaf_avpf"))
+            assert postes["impots_solidarite"] == pytest.approx(
+                comptes.versement_ligne(annee, "fsv_cotisations"))
         assert ligne.versements["chomage"] > 0.0
+        assert ligne.retraits["chomage"] == 0.0
         assert ligne.retrait == pytest.approx(
-            ligne.versements["famille"] + ligne.versements["solidarite"])
+            ligne.retraits["famille"] + ligne.retraits["solidarite"])
     # À la bascule, la recette leur est retirée comme aux autres, sauf ce que
     # la branche famille rembourse des majorations des pensions qu'ils servent
     # encore — ``test_une_reforme_prospective_garde_le_remboursement_des_
@@ -3481,10 +3487,10 @@ def test_la_recette_suit_le_droit(cout: Cout, comptes: ComptesRetraite):
         assert ligne.ressources_de(scenario) == pytest.approx(
             cotisees * rapport + ligne.ressources - cotisees - ligne.retrait
             + ligne.majorations_stock)
-    # Plus d'un point de PIB, toutes les années connues, depuis que le fonds
-    # de solidarité vieillesse est entré dans le compte.
+    # De trois à cinq millièmes du PIB depuis 2016, davantage tant que le fonds
+    # payait aussi une part du minimum contributif, de 2011 à 2015.
     for annee in comptes.annees_transferts():
-        assert 0.009 < solde.annee(annee).retrait < 0.018, annee
+        assert 0.002 < solde.annee(annee).retrait < 0.008, annee
 
 
 @pytest.fixture(scope="module")
@@ -3630,8 +3636,14 @@ def test_la_recette_du_scenario_6_est_son_taux_sur_l_assiette(cout_assiette: Cou
         assert ligne.lvt_de("notionnel_liberal") == ligne.lvt_retraites > 0.0
         au_dela = ligne.cotisations_au_dela_de("notionnel_liberal")
         assert au_dela > 0.0
+        # Et ce que l'assurance chômage et l'assurance maladie cotisent pour les
+        # chômeurs et les malades, que le fonds de solidarité cotisait avec une
+        # CSG qui sort (décisions 97 et 99 du programme) : 15,4 milliards.
+        assurances = ligne.cotisations_des_assurances_de("notionnel_liberal")
+        assert assurances == ligne.cotisations_des_assurances > 0.0
         assert ligne.ressources_de("notionnel_liberal") == pytest.approx(
             pleine + au_dela + autres - (ligne.retrait - ligne.retrait_par_impot)
+            + assurances
             + ligne.tva_de("notionnel_liberal") + ligne.lvt_retraites), ligne.annee
         if ligne.annee == bascule + 3 or ligne.annee >= 2030 + 2:
             # Une fois éteint le décalage de la grille, qui étale sur deux ans
@@ -3686,6 +3698,7 @@ def test_les_deux_conventions_de_recette_se_mesurent(cout: Cout, cout_assiette: 
                                      + point.part_subventions
                                      + point.part_impots)
         sans_decisions = (point.ressources_de("notionnel_liberal") + rendus
+                          - point.cotisations_des_assurances
                           - point.retrait_par_impot)
         assert sans_decisions > cout.solde.annee(annee).ressources_de(
             "notionnel_liberal"), annee
@@ -3905,8 +3918,10 @@ def test_le_scenario_6_ne_reconduit_pas_la_contribution_d_equilibre_de_l_Etat(
                                          - point.part_subventions
                                          - point.part_impots)
                    - (point.retrait - point.retrait_par_impot)
-                   # La TVA à taux unique, qui n'est ni l'un ni l'autre ; le
+                   # Ce que l'assurance chômage et l'assurance maladie versent,
+                   # la TVA à taux unique, qui n'est ni l'un ni l'autre ; le
                    # point de LVT non plus.
+                   + point.cotisations_des_assurances
                    + point.tva_de("notionnel_liberal")
                    + point.recettes_affectees_de("notionnel_liberal"))
         assert point.ressources_de("notionnel_liberal") == pytest.approx(attendu)
@@ -4036,15 +4051,18 @@ def test_une_reforme_prospective_garde_le_remboursement_des_majorations_qu_elle_
                * avenir.annee(bascule).part_stock)
     assert ligne.majorations_stock == pytest.approx(attendu, rel=1e-12)
     assert 0.001 < ligne.majorations_stock < ligne.versements["famille"]
+    parents = comptes.versement_ligne(bascule, "cnaf_avpf")
     for scenario in CLES_PROSPECTIVES:
         # Même rapport de recette qu'un rétroactif : l'écart est ce
-        # remboursement, et lui seul, rangé dans la ligne de la famille.
+        # remboursement, et lui seul, rangé dans la ligne de la famille, à côté
+        # de ce qu'elle cotise pour les parents au foyer.
         assert ligne.ressources_de(scenario) == pytest.approx(
             ligne.ressources_de("notionnel_retroactif") + ligne.majorations_stock,
             rel=1e-12), scenario
         assert ligne.postes_ressources(scenario)["transferts_famille"] == pytest.approx(
-            ligne.majorations_stock, rel=1e-12), scenario
-    assert ligne.postes_ressources("notionnel_retroactif")["transferts_famille"] == 0.0
+            parents + ligne.majorations_stock, rel=1e-12), scenario
+    assert ligne.postes_ressources("notionnel_retroactif")[
+        "transferts_famille"] == pytest.approx(parents, rel=1e-12)
 
 
 def test_le_systeme_actuel_garde_sa_base_intacte(cout_assiette: Cout):
@@ -4114,10 +4132,11 @@ def test_la_proposition_ne_compte_que_les_cotisations_et_deux_restes(cout_assiet
     d'équilibre, les subventions et les impôts affectés sont à zéro ; les
     cotisations valent 18 % de l'assiette, c'est-à-dire les ressources
     multipliées par le rapport des deux taux, et ce que les caisses encore à
-    part prennent au-dessus ; ce que la branche famille verse
-    est retiré des transferts, ce que l'assurance chômage verse y reste — le
-    compte porte les cotisations qu'elle paie —, et les autres produits sont
-    reconduits tels quels. Avant la bascule, la proposition prélève les taux
+    part prennent au-dessus ; des transferts, ce que la branche famille
+    rembourse de majorations sort, ce qu'elle et l'assurance chômage cotisent
+    reste — le compte le porte —, et l'assurance chômage et l'assurance maladie
+    y versent pour les chômeurs et les malades ce que le fonds de solidarité
+    versait ; les autres produits sont reconduits tels quels. Avant la bascule, la proposition prélève les taux
     réels comme tout le monde. Sa réversion est celle du droit actuel avant la
     bascule, puis celle du stock qu'elle garde jusqu'à extinction (décision 16
     du programme).
@@ -4126,9 +4145,12 @@ def test_la_proposition_ne_compte_que_les_cotisations_et_deux_restes(cout_assiet
     for point in cout_assiette.solde.annees:
         postes = point.postes_ressources("notionnel_liberal")
         actuel = point.postes_ressources("actuel")
-        assert postes["transferts_famille"] == 0.0
+        assert postes["transferts_famille"] == pytest.approx(
+            actuel["transferts_famille"] - point.retraits["famille"])
+        assert postes["transferts_famille"] > 0.0
         assert postes["transferts_chomage"] == pytest.approx(actuel["transferts_chomage"])
         assert postes["transferts_chomage"] > 0.0
+        assert actuel["transferts_assurances"] == 0.0
         assert postes["transferts_autres"] == pytest.approx(actuel["transferts_autres"])
         assert postes["autres_produits"] == pytest.approx(actuel["autres_produits"])
         assert point.postes_depenses("notionnel_liberal")["droits_derives"] == pytest.approx(
@@ -4145,6 +4167,9 @@ def test_la_proposition_ne_compte_que_les_cotisations_et_deux_restes(cout_assiet
                 postes["impots_tva"] + postes["impots_lvt"])
             assert postes["impots_tva_gardee"] == 0.0 and postes["impots_lvt"] > 0.0
             assert postes["impots_autres"] == pytest.approx(0.0, abs=1e-15)
+            assert postes["transferts_assurances"] == pytest.approx(
+                actuel["impots_solidarite"] - point.retraits["solidarite"])
+            assert postes["transferts_assurances"] > 0.0
             assert postes["cotisations_au_dela"] > 0.0
             assert postes["cotisations"] - postes["cotisations_au_dela"] == pytest.approx(
                 point.ressources * point.taux_liberal / point.taux_prelevement
@@ -4154,9 +4179,11 @@ def test_la_proposition_ne_compte_que_les_cotisations_et_deux_restes(cout_assiet
             assert postes["cotisations"] == pytest.approx(actuel["cotisations"])
             assert postes["contribution_equilibre_etat"] == pytest.approx(
                 actuel["contribution_equilibre_etat"])
-            assert postes["impots_solidarite"] == 0.0
+            assert postes["transferts_assurances"] == 0.0
+            assert postes["impots_solidarite"] == pytest.approx(
+                actuel["impots_solidarite"] - point.retraits["solidarite"])
             assert postes["impots_et_taxes"] == pytest.approx(
-                actuel["impots_et_taxes"] - actuel["impots_solidarite"])
+                actuel["impots_et_taxes"] - point.retraits["solidarite"])
 
 
 def test_le_systeme_actuel_encaisse_chaque_poste_du_cor(cout_assiette: Cout, comptes):
@@ -4173,10 +4200,12 @@ def test_le_systeme_actuel_encaisse_chaque_poste_du_cor(cout_assiette: Cout, com
         comptes.transfert_part_pib("chomage", derniere))
     assert postes["impots_solidarite"] == pytest.approx(
         comptes.transfert_part_pib("solidarite", derniere))
-    # Le retrait ne compte que les payeurs dont le droit est supprimé : la
-    # branche famille et le fonds, et non l'assurance chômage.
+    # Le retrait ne compte que les prestations, les majorations et le minimum
+    # vieillesse ; ce que les mêmes payeurs cotisent n'en est pas.
     assert postes["transferts_famille"] + postes[
-        "impots_solidarite"] == pytest.approx(point.retrait)
+        "impots_solidarite"] == pytest.approx(
+            point.retrait + comptes.versement_ligne(derniere, "cnaf_avpf")
+            + comptes.versement_ligne(derniere, "fsv_cotisations"))
     assert point.postes_depenses("actuel")["droits_derives"] == pytest.approx(
         point.depenses * point.part_derives)
     assert point.postes_depenses("actuel")["garantie_vieillesse"] == 0.0
@@ -4351,9 +4380,11 @@ def test_le_scenario_6_ne_reconduit_pas_les_impots_et_taxes_affectes(
         assert point.part_impots > 0.10, point.annee
         # Le poste est bien sorti : le rendre au scénario lui redonne sa
         # taille exacte, moins la CSG du fonds de solidarité, qui repartirait
-        # alors dans le retrait. Plus d'un point de PIB, toutes années.
+        # alors dans le retrait ou que les assurances remplacent déjà. Plus d'un
+        # point de PIB, toutes années.
         sans = point.ressources_de("notionnel_liberal")
-        rendu = point.ressources * point.part_impots - point.retrait_par_impot
+        rendu = (point.ressources * point.part_impots - point.retrait_par_impot
+                 - point.cotisations_des_assurances)
         assert rendu > 0.01, point.annee
         assert sans + rendu > sans
 
@@ -4363,7 +4394,8 @@ def test_la_csg_du_fonds_de_solidarite_ne_sort_qu_une_fois(
     """Elle est dans le poste retiré ET dans le retrait : on la compterait deux fois.
 
     Ce que le fonds de solidarité vieillesse verse aux régimes est financé par
-    une CSG qui est DANS les impôts et taxes affectés — 34 % du poste en 2024.
+    une CSG qui est DANS les impôts et taxes affectés — 34 % du poste en 2024,
+    dont le minimum vieillesse, seule part que les comptes ne servent pas.
     Tant que le poste restait, retirer le versement était la seule façon de
     faire sortir cette CSG ; maintenant que le poste s'en va en entier, le
     retirer encore la ferait sortir deux fois. ``retrait_par_impot`` est cette

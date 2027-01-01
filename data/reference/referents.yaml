@@ -10849,13 +10849,10 @@ referents:
           méthodes, la plus favorable retenue), payées par une
           cotisation de l'État. Il fait de même pour les études, le
           service militaire et les indemnités de maladie, parentales
-          ou de chômage. La proposition retire l'AVPF
-          (`comptes_notionnels.yaml:69-71` ; « Ni majorations
-          enfants, ni MDA, ni AVPF », `README.md:408`). Or la CNAF
-          la paie par une cotisation, que `equilibre.py:38-49` nomme
-          ainsi, et le même compte porte ce que l'Unédic et l'État
-          versent pour un chômage (`compte.py:575-578, 951-1001`,
-          action 141).
+          ou de chômage. Jusqu'au 1er janvier 2027, le dépôt retirait
+          l'AVPF des comptes, alors que la CNAF la paie par une
+          cotisation et que le même compte portait ce que l'Unédic et
+          l'État versent pour un chômage (action 141).
         preuve: >-
           `Pensionssystemet.bas:1271-1294` (fonction `pgb_barn` : «
           Metod 1: Individuell jämförelse », « Metod 2: Generell
@@ -10868,12 +10865,8 @@ referents:
           (LEGIARTI000047453431) : « une cotisation à la charge
           exclusive des organismes débiteurs des prestations
           familiales et calculée sur des assiettes forfaitaires ».
-        etat: a_trancher
-        raison: >-
-          Le README retire l'AVPF en toutes lettres. Mais la règle
-          de l'action 141, porter au compte ce qu'un tiers a versé,
-          la ferait entrer, avec la recette de la CNAF que la page
-          Coût retire aujourd'hui. L'asymétrie est au propriétaire.
+        etat: repris
+        chantier: "199.4"
       - quoi: >-
           Sa garantie se retire à 48 % au-delà de 1,26 base de prix
           : chaque couronne de pension au-dessus du seuil en laisse
@@ -11931,16 +11924,12 @@ referents:
           maternité et la garde d'enfant, et ces sommes entrent dans
           les recettes de cotisation du fonds. En Lettonie,
           l'assiette qui fait l'indice compte les cotisations
-          versées par le budget. Le compte du dépôt neutralise
-          l'AVPF (couches/comptes_notionnels.yaml:69-71, « ni AVPF
-          »), alors que la CNAF la verse bel et bien. Depuis
-          l'action 141, le même compte porte pourtant « ce qu'un
-          tiers a versé aux régimes réels — l'Unédic, l'État »
-          (compte.py:676-678). Deux phrases du dépôt sont inexactes
-          : equilibre.py:319-322 dit le chômage indemnisé « la seule
-          période non travaillée que quelqu'un paie », et
-          cout.py:80-84 dit encore retirés les points des chômeurs,
-          qu'equilibre.py:248-254 garde depuis le 23 septembre.
+          versées par le budget. Jusqu'au 1er janvier 2027, le compte
+          du dépôt ne portait, de ce qu'un tiers verse, que les
+          points payés par l'Unédic et l'État (action 141) : ni
+          l'AVPF, que la CNAF verse bel et bien, ni les cotisations
+          du fonds de solidarité vieillesse pour les chômeurs et les
+          malades.
         preuve: >-
           FUS23, p. 17, note 3 : « przekazywanie z budżetu państwa
           składek za osoby: przebywające na urlopach wychowawczych,
@@ -11952,18 +11941,14 @@ referents:
           cotisation à la charge exclusive des organismes débiteurs
           des prestations familiales et calculée sur des assiettes
           forfaitaires ».
-        etat: a_trancher
-        raison: >-
-          Le README écarte l'AVPF ; la règle de l'action 141 (porter
-          ce qu'un tiers verse) la ferait entrer. Le propriétaire
-          tranche. Les deux phrases inexactes de cout.py et
-          d'equilibre.py sont à corriger dans tous les cas.
+        etat: repris
+        chantier: "199.4"
     bilan: >-
       Il fait mieux sur la projection : une population de retraités en
       décréments multiples, et des sensibilités par paramètre, mortalité
       comprise. Il rappelle aussi qu'un compte notionnel porte les
       cotisations que l'État verse pour les périodes de garde d'enfant,
-      ce que le dépôt refuse à l'AVPF.
+      ce que le dépôt fait de l'AVPF depuis le 1er janvier 2027.
     lu_le: 2026-10-04
     lu_dans:
       - https://bip.zus.pl/documents/493361/494125/Publikacja_Fundusz_Emerytalny_2026_2080.pdf/eb15d7cf-ebff-e6ea-dec9-f81654a28011

@@ -4,10 +4,10 @@ Le scénario 1 prélève la CSG, la CRDS et la CASA de la tranche que fixe le
 revenu fiscal du foyer — dit, ou présumé fait de ses seules pensions —, et 1 %
 de plus sur ce que servent les complémentaires de salariés (L. 131-2, 1° ;
 D. 242-8 et 242-9), majoration pour enfants exclue, aux deux derniers taux.
-L'allocataire de l'ASPA n'est prélevé de rien. Les cinq scénarios notionnels
-gardent le taux qui en résulte pour la même personne : l'hypothèse que la
-réforme ne change pas ses prélèvements, décidée par le propriétaire le
-4 octobre 2026 (action 138, étapes 2 et 13 ; fiches
+L'allocataire de l'ASPA n'est prélevé de rien. Chaque scénario notionnel lit de
+même la tranche de sa propre pension, depuis le 1er janvier 2027 (action 199,
+« Oui, chacun à son taux ») ; du 4 octobre 2026 jusque-là, tous gardaient le taux
+de la personne au scénario 1 (action 138, étapes 2 et 13 ; fiches
 ``cotisation_maladie_pensions_complementaires`` et
 ``csg_des_pensions_selon_le_revenu``).
 """
@@ -115,19 +115,20 @@ def test_sans_complementaire_le_taux_est_celui_d_une_pension_de_base(pensions):
     assert montants.taux_pension == montants.taux_sans_maladie
 
 
-def test_les_cinq_autres_gardent_le_taux_de_la_personne():
-    """Le net de chaque scénario garde le rapport de son brut à celui du
-    scénario 1 : seul le calcul de la pension les sépare, et non une
-    cotisation que le compte notionnel aurait perdue."""
-    comparaison, montants = _simuler(PRIVE)
-    actuel = comparaison.actuel.pension_annuelle
-    for resultat in (comparaison.notionnel_retroactif, comparaison.notionnel_prospectif,
-                     comparaison.notionnel_retroactif_employeur,
-                     comparaison.notionnel_prospectif_employeur,
-                     comparaison.notionnel_liberal):
-        brut = resultat.pension_annuelle
-        assert montants.pension(brut) / montants.pension(actuel) == pytest.approx(
-            brut / actuel, rel=1e-12)
+@pytest.mark.parametrize("annuelle, tranche, taux, maladie", [
+    (14000, "exonéré", 0.0, 0), (16000, "taux réduit", 0.043, 0),
+    (25000, "taux médian", 0.074, 0.01), (36000, "taux plein", 0.091, 0.01)])
+def test_chaque_autre_systeme_paie_la_tranche_de_sa_propre_pension(
+        annuelle, tranche, taux, maladie):
+    """Seuils de 2026 pour une part, 13 048, 17 057 et 26 472 € de revenu fiscal, celui
+    d'une pension abattue de 10 % (L. 136-8, III ; CGI, art. 158, 5 a) : 14 000 € par an
+    en font 12 600, exonérés ; 16 000, 14 400 ; 25 000, 22 500 ; 36 000, 32 400. La
+    cotisation maladie porte sur la part complémentaire du scénario 1."""
+    _, montants = _simuler(PRIVE)
+    systeme = montants.du_systeme(annuelle)
+    assert systeme.tranche == tranche
+    assert systeme.taux_pension == pytest.approx(taux + maladie * montants.part_maladie)
+    assert systeme.pension(annuelle) == pytest.approx(annuelle * (1 - systeme.taux_pension))
 
 
 def test_la_majoration_pour_enfants_reste_hors_de_l_assiette(pensions):

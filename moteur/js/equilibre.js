@@ -150,6 +150,12 @@ export const GROUPES = [
  * du côté de celui qui paie. La fiche de la CNAF distingue l'AVPF des
  * majorations, les fiches de l'Agirc-Arrco et de l'Ircantec portent chacune ce
  * que l'Unédic leur verse.
+ *
+ * `droitSupprime` : le compte notionnel du dépôt supprime-t-il le droit que la
+ * ligne paie ? Oui pour les prestations, majorations pour enfants et minimum
+ * vieillesse ; non pour les cotisations versées au nom d'une personne, que le
+ * compte crédite (`cotisations-de-tiers.js`). La recette suit le droit, dans
+ * les deux sens : voir equilibre.py.
  */
 export const POSTES_TRANSFERTS = [
   {
@@ -167,6 +173,7 @@ export const POSTES_TRANSFERTS = [
     libelle: "Majorations de pension pour enfants",
     glose: "Les 10 % de pension en plus des parents de trois enfants, que la "
       + "branche famille rembourse en totalité aux régimes depuis 2011.",
+    droitSupprime: true,
   },
   {
     code: "unedic_agirc_arrco",
@@ -200,19 +207,14 @@ export const POSTES_TRANSFERTS = [
       + "pas de ce qui a été cotisé : le minimum vieillesse, et le minimum "
       + "contributif de 2011 à 2015. C'est ce second financement, éteint "
       + "depuis, qui fait doubler cette ligne avant 2016.",
+    droitSupprime: true,
   },
 ];
 
 export const CODES_TRANSFERTS = POSTES_TRANSFERTS.map((poste) => poste.code);
 
 /**
- * Qui paie, et si le compte notionnel du dépôt supprime ce qu'il finance.
- *
- * `droitSupprime` : oui pour la branche famille — ni AVPF ni majorations dans
- * les scénarios 2 à 6 —, et pour le fonds de solidarité vieillesse. NON pour
- * l'assurance chômage : le compte porte, pendant un chômage indemnisé, les
- * cotisations complémentaires qu'elle verse. La recette suit le droit, dans
- * les deux sens : voir equilibre.py.
+ * Qui paie.
  *
  * `recetteParImpot` : vrai du seul fonds de solidarité vieillesse. Ce qu'il
  * verse aux régimes est financé par la CSG, et cette CSG est DÉJÀ dans le
@@ -224,36 +226,33 @@ export const ORGANISMES = [
   {
     code: "famille",
     libelle: "Branche famille",
-    explication: "La CNAF paie les droits à retraite liés aux enfants. Le "
-      + "compte notionnel du dépôt ne sert plus ces droits : il ne peut pas "
-      + "compter cette recette comme la sienne.",
-    droitSupprime: true,
+    explication: "La CNAF paie deux droits à retraite liés aux enfants. Ses "
+      + "cotisations pour les parents au foyer vont au compte notionnel, qui "
+      + "les crédite : cette recette est la sienne. Les majorations pour trois "
+      + "enfants n'y entrent pas : il ne les sert plus, et ne compte pas ce "
+      + "qui les paie.",
   },
   {
     code: "chomage",
     libelle: "Assurance chômage",
     explication: "L'Unédic paie les points de retraite complémentaire des "
       + "chômeurs indemnisés, et le compte notionnel du dépôt porte ce qu'elle "
-      + "verse : le chômage indemnisé est la seule période non travaillée "
-      + "qu'il crédite. Cette recette est donc la sienne, dans tous les "
-      + "scénarios.",
-    droitSupprime: false,
+      + "verse. Cette recette est donc la sienne, dans tous les scénarios.",
   },
   {
     code: "solidarite",
     libelle: "Fonds de solidarité vieillesse",
     explication: "Le fonds finance par la CSG deux choses, et deux seulement : "
-      + "des trimestres pour des périodes non travaillées, et le minimum "
-      + "vieillesse. Aucun scénario notionnel ne sert l'un ni l'autre, la "
-      + "garantie vieillesse qui remplace le second étant financée à part, "
-      + "hors du compte des cotisants. Ce fonds échappait à la règle parce "
-      + "que sa recette n'arrive pas par un transfert mais par l'impôt : elle "
-      + "est dans le poste « impôts et taxes affectés », dont elle fait le "
-      + "tiers environ. Il est supprimé au 1er janvier 2026, ses missions et son "
+      + "des cotisations pour des périodes non travaillées, que le compte "
+      + "notionnel crédite et dont il garde la recette, et le minimum "
+      + "vieillesse, qu'il ne sert pas, la garantie vieillesse qui le remplace "
+      + "étant financée à part, hors du compte des cotisants. Cette recette "
+      + "n'arrive pas par un transfert mais par l'impôt : elle est dans le "
+      + "poste « impôts et taxes affectés », dont elle fait le tiers environ. "
+      + "Il est supprimé au 1er janvier 2026, ses missions et son "
       + "financement passant à la CNAV ; la série s'arrête donc à 2025, et la "
       + "part constante prend le relais, ce qui est exact puisque les "
       + "missions, elles, continuent.",
-    droitSupprime: true,
     recetteParImpot: true,
   },
 ];
@@ -623,21 +622,24 @@ export class ComptesRetraite {
     // `organisme` ne garde qu'un seul payeur : c'est ce qui permet au tableau
     // des postes de la page Coût d'écrire « dont branche famille » et « dont
     // assurance chômage » sur la ligne des transferts, comme le COR.
+    const payeurs = new Set(ORGANISMES
+      .filter((payeur) => parImpot === null
+        || Boolean(payeur.recetteParImpot) === parImpot)
+      .filter((payeur) => organisme === null || payeur.code === organisme)
+      .map((payeur) => payeur.code));
     let somme = 0;
-    for (const payeur of ORGANISMES) {
-      if (!payeur.droitSupprime) continue;
-      if (parImpot !== null && Boolean(payeur.recetteParImpot) !== parImpot) continue;
-      if (organisme !== null && payeur.code !== organisme) continue;
-      somme += this.transfertPartPib(payeur.code, annee);
+    for (const poste of POSTES_TRANSFERTS) {
+      if (!poste.droitSupprime || !payeurs.has(poste.organisme)) continue;
+      somme += this.transfert(poste.code, annee);
     }
-    return somme;
+    return somme / this.pib.valeur(annee);
   }
 
   /**
    * Ce qu'un scénario notionnel doit retirer de ses ressources, en part du
-   * PIB. Dans la fenêtre où les quatre lignes sont connues, c'est ce que la
-   * branche famille et le fonds de solidarité vieillesse ont réellement versé.
-   * En dehors —
+   * PIB. Dans la fenêtre où les lignes sont toutes connues, c'est ce que la
+   * branche famille et le fonds de solidarité vieillesse ont réellement versé
+   * pour les majorations et pour le minimum vieillesse. En dehors —
    * avant 2013, et sur tout l'horizon projeté du COR —, c'est la même chose à
    * PART CONSTANTE des ressources, celle de l'année connue la plus proche :
    * personne ne projette ce que la CNAF versera en 2070, et une part constante

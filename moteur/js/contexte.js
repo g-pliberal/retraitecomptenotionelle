@@ -87,7 +87,7 @@ function refusDePension(trouve, constants) {
  * 11 octobre 2026, `index.html` redemande au serveur tout paquet qui n'a pas
  * cette version, et aucune page n'a plus à savoir qu'il en existe d'autres.
  */
-export const VERSION_PAQUET = 59;
+export const VERSION_PAQUET = 60;
 
 /**
  * Combien d'agrégats le contexte garde en mémoire, tous jeux de règles
@@ -1346,11 +1346,12 @@ export class Montants {
   constructor(net, tauxPension, rapportNetBrutSalaire = 0, rapportNetBrutProposition = 0,
     maladie = null) {
     this.net = net;
-    // Ce qui sépare une pension brute de sa nette, POUR CETTE PERSONNE : CSG
-    // 8,30 %, CRDS 0,50 %, CASA 0,30 %, et la cotisation maladie de 1 % sur la
-    // part de sa pension du scénario 1 que des complémentaires servent. Les
-    // cinq autres scénarios le gardent : la réforme ne change pas ses
-    // prélèvements, par hypothèse. Voir `PrelevementsPension` (remuneration.js).
+    // Ce qui sépare une pension brute de sa nette, POUR CETTE PERSONNE et pour
+    // la pension du scénario 1 : CSG 8,30 %, CRDS 0,50 %, CASA 0,30 %, et la
+    // cotisation maladie de 1 % sur la part de sa pension que des
+    // complémentaires servent. Chaque autre scénario a le sien, à la tranche de
+    // sa propre pension (`duSysteme`). Voir `PrelevementsPension`
+    // (remuneration.js).
     this.tauxPension = tauxPension;
     // Le taux d'une pension de base, la cotisation maladie, la part de la
     // pension du scénario 1 qui la paie, et les régimes qui la prélèvent.
@@ -1370,6 +1371,9 @@ export class Montants {
     this.tranche = maladie?.tranche ?? "taux plein";
     this.tauxCsg = maladie?.tauxCsg ?? 0;
     this.revenuFiscal = maladie?.revenuFiscal ?? null;
+    // La pension du scénario 1, annuelle, en euros de l'année de référence :
+    // celle que le revenu fiscal dit contient, et dont une autre s'écarte.
+    this.pensionDuDroit = maladie?.pensionDuDroit ?? null;
     this.revenuPresume = maladie?.revenuPresume ?? false;
     this.aspa = maladie?.aspa ?? false;
     // La collectivité d'outre-mer où réside la personne, `null` ailleurs : son
@@ -1470,8 +1474,7 @@ export class Montants {
    * exonère ou non (CGI, art. 1417, IV, 1°, c). Un allocataire de l'ASPA est exonéré de tout
    * (L. 136-1-2, II 1° ; D. 242-9, 2°). Sans pension, ni saisie qui en dise
    * une, ni revenu fiscal dit : le taux plein, comme avant toute simulation.
-   * Les cinq autres scénarios gardent ce taux : la réforme, par hypothèse, ne
-   * change pas les prélèvements de la personne.
+   * Les autres scénarios ont chacun le leur (`duSysteme`).
    *
    * QUI RÉSIDE HORS DE FRANCE ne doit ni CSG, ni CRDS, ni CASA (L. 136-1) ; si
    * la France prend en charge ses soins (`couvertureFrancaise`), une
@@ -1543,9 +1546,52 @@ export class Montants {
       regimesMaladie: pensions.regimes_maladie,
       partRegimesSpeciaux: speciaux, tauxRegimesSpeciaux: regimesSpeciaux,
       tranche: tranche.libelle, tauxCsg: tranche.taux, revenuFiscal: revenu,
+      pensionDuDroit: pension,
       revenuPresume: presume, aspa: minimum > 0, collectivite, parts, bareme: pensions, saisie,
       etrangeres, tauxPensionEtrangere: actuel !== null ? taux : 0,
     });
+  }
+
+  /**
+   * Les montants d'un AUTRE SYSTÈME, à la tranche de SA pension : une réforme qui
+   * change la pension change le revenu fiscal du foyer, et la CSG avec lui. Le
+   * propriétaire l'a tranché le 1er janvier 2027 (« Oui, chacun à son taux ») ;
+   * jusque-là les scénarios notionnels gardaient le taux du scénario 1, et une
+   * pension trois fois plus petite était prélevée comme la grande.
+   *
+   * `pension` est ce que le système sert en tout, par an, en euros de l'année de
+   * référence ; `garantie`, la part que l'impôt y paie et qui, comme l'ASPA,
+   * n'est ni imposable ni prélevée. Le revenu présumé est fait de cette
+   * pension ; celui que la personne a dit contient sa pension du scénario 1, et
+   * suit l'écart des deux. La part qui paie la cotisation maladie des
+   * complémentaires reste celle du scénario 1. Qui réside hors de France garde
+   * ses taux : ils ne dépendent pas de son revenu.
+   */
+  duSysteme(pension, garantie = 0) {
+    const bareme = this.bareme;
+    if (bareme === null || this.nonResident || !(pension > 0)) return this;
+    const imposable = Math.max(0, pension - garantie);
+    const presumer = (montant) => bareme.revenuFiscalPresume(
+      foyer(this.saisie, montant, this.etrangeres));
+    const dit = !this.revenuPresume && this.revenuFiscal !== null;
+    const revenu = dit && this.pensionDuDroit !== null
+      ? Math.max(0, this.revenuFiscal + presumer(imposable) - presumer(this.pensionDuDroit))
+      : dit ? this.revenuFiscal : presumer(imposable);
+    const tranche = bareme.tranche(revenu, this.parts);
+    const taux = bareme.tauxDeLaTranche(tranche);
+    const maladie = bareme.maladieDeLaTranche(tranche);
+    const speciaux = tranche.maladie ? this.partRegimesSpeciaux : 0;
+    return new Montants(this.net,
+      (taux + maladie * this.partMaladie + speciaux) * (imposable / pension),
+      this.rapportNetBrutSalaire, this.rapportNetBrutProposition, {
+        tauxSansMaladie: taux, tauxMaladie: maladie, partMaladie: this.partMaladie,
+        regimesMaladie: this.regimesMaladie,
+        partRegimesSpeciaux: this.partRegimesSpeciaux, tauxRegimesSpeciaux: speciaux,
+        tranche: tranche.libelle, tauxCsg: tranche.taux, revenuFiscal: revenu,
+        pensionDuDroit: this.pensionDuDroit, revenuPresume: !dit,
+        collectivite: this.collectivite, parts: this.parts, bareme, saisie: this.saisie,
+        etrangeres: this.etrangeres, tauxPensionEtrangere: this.tauxPensionEtrangere,
+      });
   }
 
   /**
@@ -1571,9 +1617,17 @@ export class Montants {
   }
 
   /**
+   * L'écart de ce système au système actuel, `brut` sur brut, dans la langue du
+   * mode : `actuel`, les montants du scénario 1, et ceux-ci ont chacun leur taux.
+   */
+  ecart(brut, actuel) {
+    return this.net
+      ? (1 + brut) * (1 - this.tauxPension) / (1 - actuel.tauxPension) - 1 : brut;
+  }
+
+  /**
    * Une pension, une rente, une garantie : tout ce qui se sert après, au taux
-   * de la personne — celui de sa pension du scénario 1, que les cinq autres
-   * gardent.
+   * du système dont ce sont les montants (`duSysteme`).
    */
   pension(brut) {
     return this.net ? brut * (1 - this.tauxPension) : brut;

@@ -16,8 +16,8 @@ lit:
 - les parts du foyer, une ou deux selon le conjoint déclaré
 - le minimum vieillesse que le système 1 sert
 ecrit:
-- la tranche de CSG du foyer, et le taux qui sépare sa pension brute de la nette, que les
-  cinq scénarios notionnels gardent
+- la tranche de CSG du foyer, et le taux qui sépare sa pension brute de la nette ; ceux de
+  chaque scénario notionnel, lus de même sur sa propre pension
 - la nette de chaque âge de l'estimation officielle, à sa propre tranche
 dates_qui_decident:
 - pension.echeance
@@ -166,9 +166,11 @@ approximations:
     parts ; les deux autres majorations, 3 484 € et 7 066 €, se partagent sans reste
 - version: quatre_taux
   ecart: >-
-    Les cinq scénarios notionnels gardent le taux de la personne au scénario 1 : une
-    hypothèse, que la page dit, décidée le 4 octobre 2026 par le propriétaire.
-  effet: le net de chaque scénario garde le rapport de son brut à celui du scénario 1
+    Au scénario notionnel, le revenu fiscal que la personne dit suit l'écart de sa pension
+    à celle du scénario 1, qu'il contient ; et la garantie vieillesse de la proposition,
+    comme l'ASPA, n'y entre pas et n'est pas prélevée, une convention que le programme ne
+    dit pas.
+  effet: non mesuré
 sources:
   lu_le: 2026-10-19
   prochaine_relecture: 2027-01-15

@@ -207,6 +207,7 @@
  */
 
 import { contributionsDUneCarriere, partSalarialeAnnualisee } from "./contributions-equilibre.js";
+import { sansLesTiers } from "./cotisations-de-tiers.js";
 import { AGE_TERMINAL } from "./mortalite.js";
 import {
   chargerPrelevementsHistoriques, familleDeLaFiche, FAMILLES_INDEPENDANTES,
@@ -556,13 +557,15 @@ function trieesParAnnee(map) {
  * 2026) ; la paie du salarié du privé les supporte pour la retraite
  * complémentaire, et TRAJECTOiRE comme le COR les comptent : elles s'ajoutent
  * ici à ce que le compte prélève (`contributionsDUneCarriere`,
- * `contributions-equilibre.js`).
+ * `contributions-equilibre.js`). Et ce qu'un tiers a cotisé pour une année sans
+ * travail, que le compte porte, n'y est pas : ni l'assuré ni son employeur ne
+ * l'ont payé, et le COR laisse les transferts hors de son rendement.
  */
 export function cotisationsVersees(simulateur, carriere) {
   const compte = simulateur.constructeurEmployeur.construire(
     carriere, carriere.anneeLiquidation, carriere.premiereAnnee);
   return parAnnee([
-    ...compte.cotisations.map((ligne) => [ligne.annee, ligne.cotisation]),
+    ...compte.cotisations.map((ligne) => [ligne.annee, sansLesTiers(ligne)]),
     ...trieesParAnnee(contributionsDUneCarriere(simulateur, carriere)),
   ]);
 }
@@ -576,7 +579,7 @@ export function cotisationsLiberales(simulateur, versees, liberal) {
   const bascule = simulateur.parametres.annee_bascule;
   const couples = [...versees.entries()].filter(([annee]) => annee < bascule);
   for (const ligne of liberal.compte.cotisations) {
-    if (ligne.annee >= bascule) couples.push([ligne.annee, ligne.cotisation]);
+    if (ligne.annee >= bascule) couples.push([ligne.annee, sansLesTiers(ligne)]);
   }
   const pilier = liberal.capitalisation;
   if (pilier !== null && pilier !== undefined && pilier.actif) {
@@ -1296,8 +1299,9 @@ export function ageDeDecesCor(mortalite, generation) {
  * scénario 1 de `resultat`, en part du brut : la CSG au taux plein, la CRDS et
  * la CASA sur toute la pension, la cotisation maladie sur sa part
  * complémentaire, et celle de la SNCF et des mines sur la leur, sous le plafond
- * de la SNCF (`partsAssujetties`). Les autres systèmes gardent le taux de la
- * même personne, comme le simulateur le fait (`Montants`, `contexte.js`).
+ * de la SNCF (`partsAssujetties`). Les autres systèmes gardent ce taux : la
+ * convention est le taux plein pour tous, quand le simulateur lit la tranche de
+ * chacun (`Montants.duSysteme`, `contexte.js`).
  */
 export function tauxDePrelevement(simulateur, resultat, anneeLiquidation = null) {
   const prelevements = simulateur.baremePrelevements.pensions;

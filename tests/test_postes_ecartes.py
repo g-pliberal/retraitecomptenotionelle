@@ -100,7 +100,7 @@ def test_le_poste_des_impots_se_lit_net_de_la_csg_du_fonds(calcul):
         brut = postes_ecartes.montant_brut(ligne, postes_ecartes.POSTE_IMPOTS)
         net = postes_ecartes.montant(ligne, postes_ecartes.POSTE_IMPOTS)
         assert brut - net == pytest.approx(
-            ligne.retrait_par_impot, abs=1e-15)
+            ligne.retrait_par_impot + ligne.cotisations_des_assurances, abs=1e-15)
         assert ligne.tva_gardee_de(LIBERAL) == 0.0
         assert net > 0.0
     # Les deux autres postes n'ont pas ce double compte.
@@ -185,7 +185,8 @@ def test_reconduire_les_impots_ne_recompte_pas_la_part_de_tva_gardee():
     ligne = SoldeAnnuel(
         annee=2030, projete=True, ressources=0.14, depenses=0.14,
         rapports={"actuel": 1.0, "notionnel_liberal": 0.7}, pib=0.0,
-        part_contributive=0.77, part_impots=0.15, retrait_par_impot=0.006,
+        part_contributive=0.77, part_impots=0.15, retrait_par_impot=0.002,
+        cotisations_des_assurances=0.004,
         taux_prelevement=0.30, taux_liberal=0.18, annee_bascule=2026,
         convention_recette="assiette", parts={"impots_et_taxes": 0.15},
         tva_gardee=0.0036, lvt_retraites=0.013)

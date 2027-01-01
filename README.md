@@ -216,8 +216,8 @@ de référence s'exécutent **dans votre navigateur**. Aucune donnée saisie ne
 quitte votre machine, puisqu'il n'y a pas de serveur de calcul. Lire une page transfère son
 texte et de quoi l'animer : <!--chiffre:poids_comprime(moteur/style.css + moteur/js/routeur.js + moteur/js/adresses.js + moteur/js/cles.js + moteur/js/edition.js + moteur/js/gabarit.js + moteur/js/format.js + moteur/js/calendrier.js + index.html)-->175<!--/--> Ko compressés
 (<!--chiffre:poids(moteur/style.css + moteur/js/routeur.js + moteur/js/adresses.js + moteur/js/cles.js + moteur/js/edition.js + moteur/js/gabarit.js + moteur/js/format.js + moteur/js/calendrier.js + index.html)-->568<!--/--> Ko bruts) pour l'accueil. Le premier calcul y ajoute
-le moteur, <!--chiffre:poids_comprime(moteur/js/*.js + moteur/js/droit/*.js - moteur/js/routeur.js - moteur/js/adresses.js - moteur/js/cles.js - moteur/js/edition.js - moteur/js/gabarit.js - moteur/js/format.js - moteur/js/calendrier.js - moteur/js/lecture-pdf.js - moteur/js/releve-lu.js)-->1419<!--/--> Ko compressés, et le paquet
-de données, <!--chiffre:poids_comprime(moteur/donnees.json)-->905<!--/--> Ko compressés (<!--chiffre:poids(moteur/donnees.json)-->5 908<!--/--> Ko bruts) ; le tout prend quelques dixièmes
+le moteur, <!--chiffre:poids_comprime(moteur/js/*.js + moteur/js/droit/*.js - moteur/js/routeur.js - moteur/js/adresses.js - moteur/js/cles.js - moteur/js/edition.js - moteur/js/gabarit.js - moteur/js/format.js - moteur/js/calendrier.js - moteur/js/lecture-pdf.js - moteur/js/releve-lu.js)-->1423<!--/--> Ko compressés, et le paquet
+de données, <!--chiffre:poids_comprime(moteur/donnees.json)-->908<!--/--> Ko compressés (<!--chiffre:poids(moteur/donnees.json)-->5 916<!--/--> Ko bruts) ; le tout prend quelques dixièmes
 de seconde, et les chargements suivants sont immédiats.
 
 Neuf pages, en deux voix. Celles de l'électeur d'abord : **Programme**,
@@ -262,7 +262,7 @@ Chaque page est écrite toute faite, et ne charge qu'au premier calcul
 `moteur/js/`, le moteur qui calcule, en JavaScript et sans aucune bibliothèque,
 ce qui dépend de ce que le lecteur saisit — sa carrière, ses droits et sa
 pension —, et `moteur/donnees.json`
-(<!--chiffre:poids(moteur/donnees.json)-->5 908<!--/--> Ko — les séries, les
+(<!--chiffre:poids(moteur/donnees.json)-->5 916<!--/--> Ko — les séries, les
 tables de mortalité observées de 1899 à 2024, la pyramide des âges de 1962 à
 2070, les <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=modelise|partiel)-->90<!--/--> fiches de régime, et ce que le Python a calculé une fois pour toutes
 sous les réglages de référence : le coût et les carrières types, que les pages
@@ -287,7 +287,7 @@ Il est traité de front : **le JavaScript de `moteur/js/` fait foi**, et
 Le moteur Python, qui garde ses jumeaux jusqu'à leur retrait, refait chaque
 simulation et doit la retrouver au bit près (`tests/test_pont.py`) ;
 `node --test` rejoue les simulations côté JavaScript et les compare valeur par valeur —
-<!--chiffre:portage(valeurs)-->203 992<!--/--> nombres,
+<!--chiffre:portage(valeurs)-->204 002<!--/--> nombres,
 dont <!--chiffre:portage(identiques)-->100,0<!--/--> % identiques
 au bit près, l'écart relatif maximal étant de <!--chiffre:portage(pire)-->0,0<!--/--> · 10⁻¹⁵ (un *ulp*, la précision d'un flottant, vaut 2 · 10⁻¹⁶). Les
 deux moteurs ne diffèrent plus d'un *ulp* : le JavaScript calcule
@@ -444,7 +444,7 @@ print(simulateur.simuler(carriere).tableau())
 | Les carrières hors de France | Les périodes passées dans un État que lie à la France un accord — les règlements européens, l'accord avec le Royaume-Uni, une convention bilatérale et les États tiers qu'elle fait compter, un seul accord à la fois —, dans une organisation internationale, ou à l'étranger avant le 1<sup>er</sup> avril 1983, comptent pour le taux et l'ouverture des droits, jamais pour la durée qui proratise ; quand l'accord compare, chaque régime qui porte le minimum contributif sert la plus élevée de la pension nationale et de la pension proratisée, chacune à son minimum, le salaire annuel moyen de la seconde réduit au prorata des régimes étrangers équivalents de 2004 à juin 2022, et l'écrêtement de ce minimum compte les pensions étrangères déclarées, même commencées après le départ ; l'ASPA les compte dans ses ressources, et ne se sert qu'à qui réside en France plus de six mois par an, neuf depuis septembre 2023. Le formulaire les demande dans « Carrière hors de France ». La proposition n'en fait pas exception : son compte ne connaît que les cotisations versées en France, et sa garantie vieillesse que les retraités qui y résident, comme l'ASPA qu'elle remplace |
 | Le droit ouvre-t-il ce départ ? | Âge légal du régime ou carrière longue ; sinon le montant est marqué comme un contrefactuel, pas une pension servie |
 | Suppression des minima | Ni minimum contributif, ni minimum garanti, ni ASPA : peu cotisé, peu de retraite |
-| Suppression des avantages | Ni majorations enfants, ni MDA, ni AVPF, ni bonifications, ni réversion, ni trimestres gratuits ; la proposition garde pourtant les réversions d'un décès d'avant la bascule, jusqu'à leur extinction |
+| Suppression des avantages | Ni majorations enfants, ni MDA, ni bonifications, ni réversion, ni trimestres gratuits : ce que personne n'a cotisé n'existe pas. Une cotisation compte quel que soit celui qui la verse : la branche famille pour un parent au foyer, le fonds de solidarité vieillesse pour un chômeur ou un malade ; la proposition garde pourtant les réversions d'un décès d'avant la bascule, jusqu'à leur extinction |
 | Tout le monde peut simuler | <!--chiffre:entrees(data/reference/legislation/affiliations.yaml:affiliations)-->93<!--/--> statuts d’affiliation, cinq informations suffisent |
 | La cotisation de chaque année, pas une moyenne de période | Le compte notionnel reçoit le taux de l'année — <!--chiffre:cellule(data/reference/regimes/taux_cotisation_annuels.csv:valeur*100?regime=regime_general&annee=1967&mesure=taux_plafonne)-->8<!--/--> % en 1967, <!--chiffre:cellule(data/reference/regimes/taux_cotisation_annuels.csv:valeur*100?regime=regime_general&annee=1979&mesure=taux_plafonne)-->13<!--/--> % en 1979, <!--chiffre:cellule(data/reference/regimes/taux_cotisation_annuels.csv:valeur*100?regime=regime_general&annee=1991&mesure=taux_plafonne)-->16<!--/--> % en 1991 au régime général, sous le plafond —, lu dans `taux_cotisation_annuels.csv` (<!--chiffre:lignes_csv(data/reference/regimes/taux_cotisation_annuels.csv)-->1 254<!--/--> valeurs, lues dans les décrets datés ou, à défaut, dans les barèmes d'OpenFisca-France, pour le régime général, les salariés agricoles, les cultes, Mayotte, Saint-Pierre-et-Miquelon, les artisans, les commerçants et le RSI) et appliqué année par année au chargement des fiches, qui gardent leur moyenne pour les années d'avant 1967 |
 | Le marin cotise et liquide sur le forfait de sa catégorie | Les <!--chiffre:distinctes(data/reference/regimes/salaires_forfaitaires.csv:categorie)-->20<!--/--> salaires forfaitaires des marins sont lus au Journal officiel, texte par texte depuis 1948 (`salaires_forfaitaires.csv`, <!--chiffre:lignes_csv(data/reference/regimes/salaires_forfaitaires.csv)-->1 560<!--/--> montants, dont <!--chiffre:lignes_csv(data/reference/regimes/salaires_forfaitaires.csv?fiabilite=certifiee)-->1 499<!--/--> certifiés), sauf les années dont le texte n'est pas encore lu, estimées de la grille lue la plus proche ; le moteur range le marin dans la catégorie la plus proche de son revenu — convention nommée — et cotise comme il liquide sur ce forfait, dans les deux moteurs |
@@ -820,12 +820,12 @@ de chaque cas type :
 | Système | Cumul 1959-2024, euros de 2026 | Écart |
 |---|---|---|
 | 1. Système actuel | <!--chiffre:mesure(cumul_passe?scenario=1)-->13 767<!--/--> Md € | réf. |
-| 2. Notionnel rétroactif, part salariale | <!--chiffre:mesure(cumul_passe?scenario=2)-->2 506<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=2)-->−81,8<!--/--> % |
+| 2. Notionnel rétroactif, part salariale | <!--chiffre:mesure(cumul_passe?scenario=2)-->2 512<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=2)-->−81,8<!--/--> % |
 | 3. Notionnel dès 2026, part salariale | <!--chiffre:mesure(cumul_passe?scenario=3)-->13 767<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=3)-->+0,0<!--/--> % |
-| 4. Notionnel rétroactif, salariale + patronale | <!--chiffre:mesure(cumul_passe?scenario=4)-->6 123<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=4)-->−55,5<!--/--> % |
+| 4. Notionnel rétroactif, salariale + patronale | <!--chiffre:mesure(cumul_passe?scenario=4)-->6 138<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=4)-->−55,4<!--/--> % |
 | 5. Notionnel dès 2026, salariale + patronale | <!--chiffre:mesure(cumul_passe?scenario=5)-->13 767<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=5)-->+0,0<!--/--> % |
-| 6. Notionnel rétroactif, taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %, garantie vieillesse | <!--chiffre:mesure(cumul_passe?scenario=6)-->7 770<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=6)-->−43,6<!--/--> % |
-| *s'ajoute au 6 : sa garantie vieillesse, payée par l'impôt, lue sur la distribution des pensions* | *<!--chiffre:mesure(cumul_passe?scenario=garantie)-->3 152<!--/--> Md €* | |
+| 6. Notionnel rétroactif, taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %, garantie vieillesse | <!--chiffre:mesure(cumul_passe?scenario=6)-->7 784<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=6)-->−43,5<!--/--> % |
+| *s'ajoute au 6 : sa garantie vieillesse, payée par l'impôt, lue sur la distribution des pensions* | *<!--chiffre:mesure(cumul_passe?scenario=garantie)-->3 150<!--/--> Md €* | |
 
 **Les scénarios 3 et 5 coûtent exactement ce que coûte le système actuel**, et
 ce n'est pas un défaut du calcul : leur bascule est fixée à 2026, aucune pension
@@ -852,7 +852,7 @@ cette année-là, selon les comptes de la DREES, ou ce que le COR lui projette
 conduite pèse <!--chiffre:mesure(poids?cas=agent_sncf_conduite)-->1,1<!--/--> % et non <!--chiffre:mesure(poids?cas=agent_sncf_conduite&ponderation=egale)-->5,3<!--/--> %, les quatre carrières du privé <!--chiffre:mesure(poids?cas=smic_carriere_complete|salaire_moyen|cadre|carriere_interrompue)-->43<!--/--> % à elles
 quatre. Ce que la convention égalitaire valait est désormais mesuré plutôt
 qu'argumenté — elle donne <!--chiffre:mesure(ecart_passe?scenario=2&ponderation=egale)-->−83,8<!--/--> % au scénario 2 contre <!--chiffre:mesure(ecart_passe?scenario=2)-->−81,8<!--/--> %, et <!--chiffre:mesure(ecart_passe?scenario=4&ponderation=egale)-->−61,5<!--/--> % au
-scénario 4 contre <!--chiffre:mesure(ecart_passe?scenario=4)-->−55,5<!--/--> %. Le biais allait dans le sens qu'on annonçait : la
+scénario 4 contre <!--chiffre:mesure(ecart_passe?scenario=4)-->−55,4<!--/--> %. Le biais allait dans le sens qu'on annonçait : la
 surreprésentation des départs très précoces faisait des deux scénarios un
 plancher, de peu pour le scénario 2, où les carrières du privé, que le compte
 salarial seul pénalise davantage encore, pèsent plus aux effectifs.
@@ -867,7 +867,7 @@ pour 2020 — celle des retraités qui résident en France, les seuls que la
 garantie sert, comme l'ASPA qu'elle remplace ; l'enquête compte aussi les
 autres, et le dépôt les en retire —, déplacée du seul facteur que la grille sait donner — la pension
 moyenne que la garantie regarde, rapportée à celle du système actuel en 2020 :
-<!--chiffre:mesure(garantie?annee=2020&quoi=facteur)-->0,61<!--/--> cette année-là, <!--chiffre:mesure(garantie?annee=2070&quoi=facteur)-->0,94<!--/--> en 2070. Sur la trajectoire, elle coûte
+<!--chiffre:mesure(garantie?annee=2020&quoi=facteur)-->0,62<!--/--> cette année-là, <!--chiffre:mesure(garantie?annee=2070&quoi=facteur)-->0,95<!--/--> en 2070. Sur la trajectoire, elle coûte
 **<!--chiffre:mesure(cout_annee?scenario=garantie&annee=2026)-->28<!--/--> milliards en 2026** (<!--chiffre:mesure(part_pib?scenario=garantie&annee=2026)-->0,9<!--/--> % du PIB), et <!--chiffre:mesure(cout_annee?scenario=garantie&annee=2070)-->39<!--/--> milliards en 2070
 (<!--chiffre:mesure(part_pib?scenario=garantie&annee=2070)-->1,0<!--/--> %) : elle part de bas, les pensions déjà servies n'ayant encore fait qu'un
 cinquième du chemin vers celles du compte. Ces
@@ -901,11 +901,11 @@ génération acquiert sous chaque règle.
 | Système | Coût 2070 | Part du PIB 2070 | Cumul 2025-2070 | Écart |
 |---|---|---|---|---|
 | 1. Système actuel | <!--chiffre:mesure(cout_annee?scenario=1&annee=2070)-->606<!--/--> Md € | **<!--chiffre:mesure(part_pib?scenario=1&annee=2070)-->15,3<!--/-->** % | <!--chiffre:mesure(cumul_avenir?scenario=1)-->24 163<!--/--> Md € | réf. |
-| 2. Notionnel rétroactif, part salariale | <!--chiffre:mesure(cout_annee?scenario=2&annee=2070)-->172<!--/--> Md € | <!--chiffre:mesure(part_pib?scenario=2&annee=2070)-->4,3<!--/--> % | <!--chiffre:mesure(cumul_avenir?scenario=2)-->7 051<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=2)-->−70,8<!--/--> % |
-| 3. Notionnel dès 2026, part salariale | <!--chiffre:mesure(cout_annee?scenario=3&annee=2070)-->280<!--/--> Md € | **<!--chiffre:mesure(part_pib?scenario=3&annee=2070)-->7,1<!--/-->** % | <!--chiffre:mesure(cumul_avenir?scenario=3)-->18 151<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=3)-->−24,9<!--/--> % |
-| 4. Notionnel rétroactif, salariale + patronale | <!--chiffre:mesure(cout_annee?scenario=4&annee=2070)-->436<!--/--> Md € | <!--chiffre:mesure(part_pib?scenario=4&annee=2070)-->11,0<!--/--> % | <!--chiffre:mesure(cumul_avenir?scenario=4)-->18 201<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=4)-->−24,7<!--/--> % |
-| 5. Notionnel dès 2026, salariale + patronale | <!--chiffre:mesure(cout_annee?scenario=5&annee=2070)-->474<!--/--> Md € | <!--chiffre:mesure(part_pib?scenario=5&annee=2070)-->12,0<!--/--> % | <!--chiffre:mesure(cumul_avenir?scenario=5)-->21 555<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=5)-->−10,8<!--/--> % |
-| 6. Notionnel rétroactif, taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %, garantie vieillesse | <!--chiffre:mesure(cout_annee?scenario=6&annee=2070)-->349<!--/--> Md € | <!--chiffre:mesure(part_pib?scenario=6&annee=2070)-->8,8<!--/--> % | <!--chiffre:mesure(cumul_avenir?scenario=6)-->17 609<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=6)-->−27,1<!--/--> % |
+| 2. Notionnel rétroactif, part salariale | <!--chiffre:mesure(cout_annee?scenario=2&annee=2070)-->174<!--/--> Md € | <!--chiffre:mesure(part_pib?scenario=2&annee=2070)-->4,4<!--/--> % | <!--chiffre:mesure(cumul_avenir?scenario=2)-->7 138<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=2)-->−70,5<!--/--> % |
+| 3. Notionnel dès 2026, part salariale | <!--chiffre:mesure(cout_annee?scenario=3&annee=2070)-->284<!--/--> Md € | **<!--chiffre:mesure(part_pib?scenario=3&annee=2070)-->7,2<!--/-->** % | <!--chiffre:mesure(cumul_avenir?scenario=3)-->18 342<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=3)-->−24,1<!--/--> % |
+| 4. Notionnel rétroactif, salariale + patronale | <!--chiffre:mesure(cout_annee?scenario=4&annee=2070)-->442<!--/--> Md € | <!--chiffre:mesure(part_pib?scenario=4&annee=2070)-->11,2<!--/--> % | <!--chiffre:mesure(cumul_avenir?scenario=4)-->18 414<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=4)-->−23,8<!--/--> % |
+| 5. Notionnel dès 2026, salariale + patronale | <!--chiffre:mesure(cout_annee?scenario=5&annee=2070)-->480<!--/--> Md € | <!--chiffre:mesure(part_pib?scenario=5&annee=2070)-->12,1<!--/--> % | <!--chiffre:mesure(cumul_avenir?scenario=5)-->21 786<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=5)-->−9,8<!--/--> % |
+| 6. Notionnel rétroactif, taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %, garantie vieillesse | <!--chiffre:mesure(cout_annee?scenario=6&annee=2070)-->355<!--/--> Md € | <!--chiffre:mesure(part_pib?scenario=6&annee=2070)-->9,0<!--/--> % | <!--chiffre:mesure(cumul_avenir?scenario=6)-->17 815<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=6)-->−26,3<!--/--> % |
 
 Ces chiffres sont recalculés par le modèle : l'emploi projeté suit le scénario
 de référence du COR pour les systèmes 2 à 6. Les pensions déjà servies à la
@@ -1000,13 +1000,13 @@ que celle du COR.
 
 **Une réforme prospective met une génération à produire son effet.** Le scénario
 3 n'économise en 2026 que la réversion, qu'il cesse de servir à la bascule —
-<!--chiffre:mesure(economie_pib?scenario=3&annee=2026)-->1,5<!--/--> point de PIB, <!--chiffre:mesure(economie_pib?scenario=3&annee=2026&en=milliards)-->46<!--/--> Md€, les droits acquis étant conservés —, et <!--chiffre:mesure(economie_pib?scenario=3&annee=2070)-->8,2<!--/--> points en
-2070, <!--chiffre:mesure(economie_pib?scenario=3&annee=2070&en=milliards)-->325<!--/--> Md€ constants de 2026. Décider vite ne fait pas économiser vite ; cela fait
+<!--chiffre:mesure(economie_pib?scenario=3&annee=2026)-->1,5<!--/--> point de PIB, <!--chiffre:mesure(economie_pib?scenario=3&annee=2026&en=milliards)-->46<!--/--> Md€, les droits acquis étant conservés —, et <!--chiffre:mesure(economie_pib?scenario=3&annee=2070)-->8,1<!--/--> points en
+2070, <!--chiffre:mesure(economie_pib?scenario=3&annee=2070&en=milliards)-->321<!--/--> Md€ constants de 2026. Décider vite ne fait pas économiser vite ; cela fait
 économiser longtemps.
 
 **L'écart entre 3 et 5 mesure encore une seule chose** : ce que verse
 l'employeur. Le scénario 5 économise <!--chiffre:mesure(economie_pib?scenario=3&moins=5&annee=2070)-->5<!--/--> points de PIB de moins que le
-scénario 3 en 2070, <!--chiffre:mesure(economie_pib?scenario=3&moins=5&annee=2070&en=milliards)-->193<!--/--> Md€ constants, parce que son compte est alimenté par la cotisation entière.
+scénario 3 en 2070, <!--chiffre:mesure(economie_pib?scenario=3&moins=5&annee=2070&en=milliards)-->196<!--/--> Md€ constants, parce que son compte est alimenté par la cotisation entière.
 
 Ce que la projection suppose est écrit sur la page et dans
 [`docs/limites.md`](docs/limites.md) §5 ter : la démographie de l'INSEE
@@ -1038,11 +1038,11 @@ contrôle et non identité.
 | Système | Solde 2025 | Solde moyen 2026-2070 | Coefficient 2070 |
 |---|---|---|---|
 | 1. Système actuel | <!--chiffre:mesure(solde?scenario=1&annee=2025)-->−0,17<!--/--> % du PIB, <!--chiffre:mesure(solde?scenario=1&annee=2025&en=milliards)-->−5,1<!--/--> Md€ | **<!--chiffre:mesure(solde_moyen?scenario=1)-->−1,13<!--/--> %**, <!--chiffre:mesure(solde_moyen?scenario=1&en=milliards)-->−34<!--/--> Md€ | **<!--chiffre:mesure(coefficient?scenario=1)-->0,84<!--/-->** |
-| 2. Notionnel rétroactif, part salariale | <!--chiffre:mesure(solde?scenario=2&annee=2025)-->+9,43<!--/--> %, <!--chiffre:mesure(solde?scenario=2&annee=2025&en=milliards)-->+282<!--/--> Md€ | <!--chiffre:mesure(solde_moyen?scenario=2)-->+8,08<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=2&en=milliards)-->+242<!--/--> Md€ | <!--chiffre:mesure(coefficient?scenario=2)-->2,75<!--/--> |
-| 3. Notionnel dès 2026, part salariale | <!--chiffre:mesure(solde?scenario=3&annee=2025)-->−0,17<!--/--> %, <!--chiffre:mesure(solde?scenario=3&annee=2025&en=milliards)-->−5,1<!--/--> Md€ | <!--chiffre:mesure(solde_moyen?scenario=3)-->+1,47<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=3&en=milliards)-->+44<!--/--> Md€ | **<!--chiffre:mesure(coefficient?scenario=3)-->1,69<!--/-->** |
-| 4. Notionnel rétroactif, salariale + patronale | <!--chiffre:mesure(solde?scenario=4&annee=2025)-->+4,00<!--/--> %, <!--chiffre:mesure(solde?scenario=4&annee=2025&en=milliards)-->+120<!--/--> Md€ | <!--chiffre:mesure(solde_moyen?scenario=4)-->+1,42<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=4&en=milliards)-->+42<!--/--> Md€ | <!--chiffre:mesure(coefficient?scenario=4)-->1,08<!--/--> |
-| 5. Notionnel dès 2026, salariale + patronale | <!--chiffre:mesure(solde?scenario=5&annee=2025)-->−0,17<!--/--> %, <!--chiffre:mesure(solde?scenario=5&annee=2025&en=milliards)-->−5,1<!--/--> Md€ | <!--chiffre:mesure(solde_moyen?scenario=5)-->−0,50<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=5&en=milliards)-->−15<!--/--> Md€ | <!--chiffre:mesure(coefficient?scenario=5)-->1,00<!--/--> |
-| 6. Notionnel rétroactif, taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %, garantie vieillesse | <!--chiffre:mesure(solde?scenario=6&annee=2025)-->+2,54<!--/--> %, <!--chiffre:mesure(solde?scenario=6&annee=2025&en=milliards)-->+76<!--/--> Md€ | **<!--chiffre:mesure(solde_moyen?scenario=6)-->−0,77<!--/--> %**, <!--chiffre:mesure(solde_moyen?scenario=6&en=milliards)-->−23<!--/--> Md€ | **<!--chiffre:mesure(coefficient?scenario=6)-->1,09<!--/-->** |
+| 2. Notionnel rétroactif, part salariale | <!--chiffre:mesure(solde?scenario=2&annee=2025)-->+10,10<!--/--> %, <!--chiffre:mesure(solde?scenario=2&annee=2025&en=milliards)-->+302<!--/--> Md€ | <!--chiffre:mesure(solde_moyen?scenario=2)-->+8,70<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=2&en=milliards)-->+260<!--/--> Md€ | <!--chiffre:mesure(coefficient?scenario=2)-->2,86<!--/--> |
+| 3. Notionnel dès 2026, part salariale | <!--chiffre:mesure(solde?scenario=3&annee=2025)-->−0,17<!--/--> %, <!--chiffre:mesure(solde?scenario=3&annee=2025&en=milliards)-->−5,1<!--/--> Md€ | <!--chiffre:mesure(solde_moyen?scenario=3)-->+2,02<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=3&en=milliards)-->+60<!--/--> Md€ | **<!--chiffre:mesure(coefficient?scenario=3)-->1,75<!--/-->** |
+| 4. Notionnel rétroactif, salariale + patronale | <!--chiffre:mesure(solde?scenario=4&annee=2025)-->+4,64<!--/--> %, <!--chiffre:mesure(solde?scenario=4&annee=2025&en=milliards)-->+139<!--/--> Md€ | <!--chiffre:mesure(solde_moyen?scenario=4)-->+1,96<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=4&en=milliards)-->+59<!--/--> Md€ | <!--chiffre:mesure(coefficient?scenario=4)-->1,13<!--/--> |
+| 5. Notionnel dès 2026, salariale + patronale | <!--chiffre:mesure(solde?scenario=5&annee=2025)-->−0,17<!--/--> %, <!--chiffre:mesure(solde?scenario=5&annee=2025&en=milliards)-->−5,1<!--/--> Md€ | <!--chiffre:mesure(solde_moyen?scenario=5)-->+0,03<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=5&en=milliards)-->+0,8<!--/--> Md€ | <!--chiffre:mesure(coefficient?scenario=5)-->1,04<!--/--> |
+| 6. Notionnel rétroactif, taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %, garantie vieillesse | <!--chiffre:mesure(solde?scenario=6&annee=2025)-->+3,18<!--/--> %, <!--chiffre:mesure(solde?scenario=6&annee=2025&en=milliards)-->+95<!--/--> Md€ | **<!--chiffre:mesure(solde_moyen?scenario=6)-->−0,22<!--/--> %**, <!--chiffre:mesure(solde_moyen?scenario=6&en=milliards)-->−6,7<!--/--> Md€ | **<!--chiffre:mesure(coefficient?scenario=6)-->1,14<!--/-->** |
 
 Les milliards sont ceux de 2025 pour le solde de 2025, et la même part du PIB
 de 2025 pour la moyenne des années projetées : c'est la règle de la page Coût,
@@ -1051,9 +1051,9 @@ page Coût affiche, Python et JavaScript à l'identique : la sonde de la prose
 les recalcule, et
 `test_le_README_donne_le_solde_que_la_page_cout_calcule` les confronte en plus
 à la page, ligne par ligne. Ils ont été faux plusieurs jours de suite, chaque
-fois que le modèle de coût a bougé. Le scénario 6 finit <!--chiffre:mesure(annees_equilibrees?scenario=6)-->9<!--/--> années de
-l'horizon à l'équilibre ou en excédent, et toutes les autres en déficit : <!--chiffre:mesure(solde?scenario=6&annee=2026)-->−1,88<!--/--> point de PIB en 2026 (<!--chiffre:mesure(solde?scenario=6&annee=2026&en=milliards)-->−56<!--/--> Md€ au PIB de 2025),
-<!--chiffre:mesure(solde?scenario=6&annee=2050)-->−1,15<!--/--> en 2050 (<!--chiffre:mesure(solde?scenario=6&annee=2050&en=milliards)-->−35<!--/--> Md€), <!--chiffre:mesure(solde?scenario=6&annee=2070)-->+0,76<!--/--> en 2070 (<!--chiffre:mesure(solde?scenario=6&annee=2070&en=milliards)-->+22,6<!--/--> Md€). C'est le
+fois que le modèle de coût a bougé. Le scénario 6 finit <!--chiffre:mesure(annees_equilibrees?scenario=6)-->15<!--/--> années de
+l'horizon à l'équilibre ou en excédent, et toutes les autres en déficit : <!--chiffre:mesure(solde?scenario=6&annee=2026)-->−1,19<!--/--> point de PIB en 2026 (<!--chiffre:mesure(solde?scenario=6&annee=2026&en=milliards)-->−36<!--/--> Md€ au PIB de 2025),
+<!--chiffre:mesure(solde?scenario=6&annee=2050)-->−0,64<!--/--> en 2050 (<!--chiffre:mesure(solde?scenario=6&annee=2050&en=milliards)-->−19<!--/--> Md€), <!--chiffre:mesure(solde?scenario=6&annee=2070)-->+1,26<!--/--> en 2070 (<!--chiffre:mesure(solde?scenario=6&annee=2070&en=milliards)-->+37,6<!--/--> Md€). C'est le
 coût de la transition : les premières années, les pensions déjà servies ne
 baissent que par étapes ; à partir de 2030, les salariés du privé versent le taux
 unique. Le point de taxe sur la valeur du terrain en couvre une part (plus
@@ -1061,7 +1061,7 @@ bas, « La recette suit aussi le TAUX »). L'âge légal de <!--chiffre:mesure(p
 en faisant cotiser la moitié de ceux qu'il fait attendre, la part que le recul
 de 60 à <!--chiffre:illustration()-->62<!--/--> ans a mise en emploi en 2010 : `docs/limites.md` dit ce qu'il en
 serait si tous travaillaient, ou aucun. Le solde cumulé du scénario en
-2070 est de <!--chiffre:mesure(dette?scenario=6)-->57<!--/--> % du PIB, <!--chiffre:mesure(dette?scenario=6&en=milliards)-->1720<!--/--> Md€ — une dette quand il est positif, une
+2070 est de <!--chiffre:mesure(dette?scenario=6)-->21<!--/--> % du PIB, <!--chiffre:mesure(dette?scenario=6&en=milliards)-->623<!--/--> Md€ — une dette quand il est positif, une
 réserve quand il est négatif —, contre une dette de <!--chiffre:mesure(dette?scenario=1)-->66<!--/--> % pour le
 système actuel, <!--chiffre:mesure(dette?scenario=1&en=milliards)-->1 970<!--/--> Md€.
 
@@ -1075,11 +1075,11 @@ Si l'écart tient tout entier au système actuel, il faut corriger le rapport
 chaque année (`docs/limites.md`, § 5 ter). La correction vaut
 <!--chiffre:mesure(derive_cor?annee=2050)-->−1,4<!--/--> % en 2050 et <!--chiffre:mesure(derive_cor?annee=2070)-->−0,09<!--/--> % en 2070.
 Dans cette seconde lecture, les pensions contributives de la proposition
-coûtent <!--chiffre:mesure(part_pib?scenario=6&annee=2070&borne=haute)-->8,814<!--/--> % du PIB en 2070
-(<!--chiffre:mesure(part_pib?scenario=6&annee=2070)-->8,822<!--/--> % dans la première lecture). La dépense diminue sur la plupart des
-années. Le solde moyen sur 2026-2070 s'améliore donc, à <!--chiffre:mesure(solde_moyen?scenario=6&borne=haute)-->−0,69<!--/--> % du PIB
-(<!--chiffre:mesure(solde_moyen?scenario=6)-->−0,77<!--/--> % dans la première lecture). La dette nette en 2070 atteint
-<!--chiffre:mesure(dette?scenario=6&borne=haute)-->53<!--/--> % du PIB (<!--chiffre:mesure(dette?scenario=6)-->57<!--/--> % dans la première lecture). Dans les deux cas, le
+coûtent <!--chiffre:mesure(part_pib?scenario=6&annee=2070&borne=haute)-->8,962<!--/--> % du PIB en 2070
+(<!--chiffre:mesure(part_pib?scenario=6&annee=2070)-->8,970<!--/--> % dans la première lecture). La dépense diminue sur la plupart des
+années. Le solde moyen sur 2026-2070 s'améliore donc, à <!--chiffre:mesure(solde_moyen?scenario=6&borne=haute)-->−0,14<!--/--> % du PIB
+(<!--chiffre:mesure(solde_moyen?scenario=6)-->−0,22<!--/--> % dans la première lecture). La dette nette en 2070 atteint
+<!--chiffre:mesure(dette?scenario=6&borne=haute)-->16<!--/--> % du PIB (<!--chiffre:mesure(dette?scenario=6)-->21<!--/--> % dans la première lecture). Dans les deux cas, le
 signe négatif indique une réserve, plus élevée dans la seconde lecture.
 
 **Le solde du système actuel est celui que le COR publie**, au dixième près :
@@ -1089,8 +1089,8 @@ construction, donc son solde doit être le solde publié, et il l'est.
 
 **Un coefficient supérieur à un n'est pas une économie, c'est une marge.** Un
 système notionnel réel *applique* son coefficient : il ne laisse pas dormir un
-excédent, il relève les pensions jusqu'à l'équilibre. Lire les <!--chiffre:mesure(coefficient?scenario=3)-->1,69<!--/--> du
-scénario 3 en 2070 comme une économie de <!--chiffre:mesure(coefficient?scenario=3&quoi=economie)-->41<!--/--> % est donc un contresens : à
+excédent, il relève les pensions jusqu'à l'équilibre. Lire les <!--chiffre:mesure(coefficient?scenario=3)-->1,75<!--/--> du
+scénario 3 en 2070 comme une économie de <!--chiffre:mesure(coefficient?scenario=3&quoi=economie)-->43<!--/--> % est donc un contresens : à
 prélèvement inchangé, ce système servirait autant que le nôtre, mais **autrement
 réparti entre les carrières** — ce qui est exactement ce que le reste de ce dépôt
 mesure. Le modèle calcule ce facteur ; il ne l'applique jamais, et toutes les
@@ -1109,21 +1109,20 @@ la part cotisée, et c'est ce qui borne la lecture de tout ce tableau.
 les rapports à la Commission des comptes de la Sécurité sociale : la branche
 famille verse <!--chiffre:mesure(somme_postes?serie=transferts_retraite.csv&annee=2024&postes=cnaf_avpf|cnaf_majorations)-->10,9<!--/--> milliards en 2024 pour l'assurance vieillesse des parents au
 foyer et les majorations pour enfants, l'assurance chômage <!--chiffre:mesure(somme_postes?serie=transferts_retraite.csv&annee=2024&postes=unedic_agirc_arrco|unedic_ircantec)-->3,9<!--/--> milliards pour
-les points de retraite complémentaire des chômeurs. Le fonds de solidarité
-vieillesse finance par la CSG deux choses que les scénarios notionnels ne
-servent pas non plus : des trimestres pour des périodes non travaillées
-(<!--chiffre:mesure(somme_postes?serie=transferts_retraite.csv&annee=2024&postes=fsv_cotisations)-->15,2<!--/--> Md€ en 2024) et le minimum vieillesse (<!--chiffre:mesure(somme_postes?serie=transferts_retraite.csv&annee=2024&postes=fsv_prestations)-->4,3<!--/--> Md€). Les scénarios
-notionnels suppriment ces droits-là et ceux de la branche famille ; leur
-coefficient ne compte donc pas ces recettes, qui leur sont retirées année par
-année de 2013 à 2024, à part constante des ressources avant et sur tout
-l'horizon projeté — <!--chiffre:mesure(recette?quoi=retrait&annee=2025)-->1,05<!--/--> % du PIB en 2025, <!--chiffre:mesure(recette?quoi=retrait&annee=2025&en=milliards)-->31<!--/--> Md€. Ils gardent celle de l'assurance
-chômage : pendant un chômage indemnisé, leur compte porte les cotisations
-complémentaires qu'elle verse — la seule période non travaillée qu'il
-crédite, par choix de calcul : la branche famille et le fonds de solidarité
-cotisent aussi, et leur compte n'en reçoit rien. Le modèle la leur
-retirait aussi jusqu'au 23 septembre 2026, au motif qu'une année de chômage
-ne portait rien au compte, quand elle y portait ces cotisations depuis
-toujours. Les scénarios 3 et 5 ne les perdent qu'à la bascule : avant elle, ils
+les points de retraite complémentaire des chômeurs, et le fonds de solidarité
+vieillesse, par la CSG, <!--chiffre:mesure(somme_postes?serie=transferts_retraite.csv&annee=2024&postes=fsv_cotisations)-->15,2<!--/--> Md€ de cotisations pour des périodes non
+travaillées et <!--chiffre:mesure(somme_postes?serie=transferts_retraite.csv&annee=2024&postes=fsv_prestations)-->4,3<!--/--> Md€ pour le minimum vieillesse. Deux de ces lignes paient un
+droit que les scénarios notionnels ne servent pas, les majorations pour enfants
+et le minimum vieillesse : leur coefficient ne les compte pas, et elles leur sont
+retirées année par année de 2013 à 2024, à part constante des ressources avant
+et sur tout l'horizon projeté — <!--chiffre:mesure(recette?quoi=retrait&annee=2025)-->0,35<!--/--> % du PIB en 2025, <!--chiffre:mesure(recette?quoi=retrait&annee=2025&en=milliards)-->10<!--/--> Md€. Les
+autres sont des cotisations versées au nom de quelqu'un, parent au foyer, chômeur
+ou malade : le compte les porte, et cette recette-là lui reste. Le modèle la
+retirait jusqu'au 1er janvier 2027, et laissait vides les années qu'elle paie.
+Après la bascule, la proposition perd la CSG du fonds avec les autres impôts
+affectés ; l'assurance chômage et l'assurance maladie cotisent à sa place, au même
+prix (décisions 97 et 99 du programme).
+Les scénarios 3 et 5 ne les perdent qu'à la bascule : avant elle, ils
 SONT le système actuel, en servent les pensions et en encaissent toutes les
 recettes. Jusqu'au 23 septembre 2026, le modèle les leur retirait dès 2013, et
 leur prêtait en 2025 un déficit de plus d'un point de PIB, plus de trente
@@ -1153,11 +1152,11 @@ taxe sur la valeur du terrain, dont une moitié va aux retraites et l'autre aux
 communes (`Parametres.taux_lvt`, `donnees/lvt.py`). Une
 TVA à taux unique l'a fait du 23 au 24 septembre 2026 ; elle est retirée, et les
 quatre taux de TVA d'aujourd'hui restent ce qu'ils sont. L'âge légal de <!--chiffre:mesure(parametre?nom=age_legal_liberal)-->65<!--/--> ans en rend une part, et le solde
-moyen du scénario s'établit à <!--chiffre:mesure(solde_moyen?scenario=6)-->−0,77<!--/--> % du PIB, <!--chiffre:mesure(solde_moyen?scenario=6&en=milliards)-->−23,0<!--/--> Md€ par an au PIB de 2025,
+moyen du scénario s'établit à <!--chiffre:mesure(solde_moyen?scenario=6)-->−0,22<!--/--> % du PIB, <!--chiffre:mesure(solde_moyen?scenario=6&en=milliards)-->−6,7<!--/--> Md€ par an au PIB de 2025,
 contre <!--chiffre:mesure(solde_moyen?scenario=1)-->−1,13<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=1&en=milliards)-->−34<!--/--> Md€, pour le système actuel : le déficit des
 premières décennies, plus petit que sans cette recette, laisse la place à
-un excédent. Son coefficient descend à <!--chiffre:mesure(coefficient?scenario=6&quoi=minimum)-->0,86<!--/--> au plus bas,
-en <!--chiffre:mesure(coefficient?scenario=6&quoi=annee_minimum)-->2026<!--/-->, et atteint <!--chiffre:mesure(coefficient?scenario=6)-->1,086<!--/--> en 2070 ; `proposition/docs/chiffrage_plf.md` chiffre
+un excédent. Son coefficient descend à <!--chiffre:mesure(coefficient?scenario=6&quoi=minimum)-->0,91<!--/--> au plus bas,
+en <!--chiffre:mesure(coefficient?scenario=6&quoi=annee_minimum)-->2026<!--/-->, et atteint <!--chiffre:mesure(coefficient?scenario=6)-->1,140<!--/--> en 2070 ; `proposition/docs/chiffrage_plf.md` chiffre
 ce déficit année par année. Les quatre autres scénarios notionnels ne changent que ce qui est PORTÉ
 AU COMPTE, non ce qui est PRÉLEVÉ : l'employeur verse sa part dans tous les
 cas, et leur recette ne bouge pas.
