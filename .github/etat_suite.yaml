@@ -1,22 +1,27 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: vert
-sources: bf86fe2875c1fd1339a131da7203de3cda3223ef
-date: 2027-01-01T02:52:35Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53076100288
-presomptions: vert
+etat: rouge
+sources: 21e7b60723c5424ea89522e371be86eb09ca2eb1
+date: 2027-01-01T02:55:21Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53077548582
+echecs:
+  - "FAILED tests/test_ecrans.py::test_les_schemas_qu_une_carte_compare_se_voient_ensemble - AssertionError: 1 schémas loin l'un de l'autre :"
+  - "FAILED tests/test_carte.py::test_la_carte_tient - assert ['proposition... vocabulaire'] == []"
+presomptions: rouge
+presomptions_echecs:
+  - "FAILED tests/test_carte.py::test_la_carte_tient - assert ['proposition... vocabulaire'] == []"
 durees:
-  fabrique: 832
-  suite: 300
-  tranche_1: 81
-  tranche_2: 300
-  tranche_3: 223
-  tranche_4: 232
-  tranche_5: 273
-  tranche_6: 183
-  tranche_7: 212
-  tranche_8: 246
-  garde: 221
+  fabrique: 640
+  suite: 556
+  tranche_1: 402
+  tranche_2: 458
+  tranche_3: 329
+  tranche_4: 268
+  tranche_5: 556
+  tranche_6: 304
+  tranche_7: 554
+  tranche_8: 436
+  garde: 248
 bouge:
-  temoins: 82 sur 1076
-  plus_grand_ecart: "statut_salarie_polynesie_1965, scénario 3 : 30 299 € → 25 359 € par an (−16,30 %)"
+  temoins: 894 sur 1076
+  plus_grand_ecart: "statut_agent_banque_de_france_1925, scénario 6 : 2 205 € → 16 130 € par an (+631,67 %)"
