@@ -2438,8 +2438,7 @@ def _(m: Modele):
         assert compte.capitalise > 0.0, annee
         # Et la carte le dessine ainsi : aucun ruban d'« impôts » n'entre au
         # régime unique, quand il en entre un aux régimes d'aujourd'hui ; la
-        # TVA à taux unique y entre sous son nom, comme le terrain et la part
-        # de TVA gardée.
+        # TVA à taux unique y entre sous son nom, comme le terrain.
         pib = compte.pib
         payeurs = libelles(pages._caisse_flux(ligne, pib, "notionnel_liberal", "", "C"))
         assert "Impôts" not in payeurs, annee
@@ -2637,11 +2636,10 @@ def _(m: Modele):
 
 @controle("trois_postes_disparaissent")
 def _(m: Modele):
-    """Les trois postes du système actuel ne sont pas reconduits. Depuis le
-    23 septembre 2026, le poste des impôts affectés ne porte plus, pour la
-    proposition, que la TVA à taux unique qu'elle leur substitue ; depuis le
-    9 novembre, la part de TVA qu'elle garde aux retraites et son point de
-    taxe sur la valeur du terrain (décisions 79 à 81 du programme)."""
+    """Les trois postes du système actuel ne sont pas reconduits. Le poste des
+    impôts affectés ne porte, pour la proposition, que son point de taxe sur la
+    valeur du terrain (décisions 80, 81 et 155 du programme), et ce que les
+    variantes y ajoutent, la TVA à taux unique ou la part de TVA gardée."""
     ligne = m.horizon
     disparus = ("contribution_equilibre_etat", "subventions_equilibre", "impots_et_taxes")
     proposition = ligne.postes_ressources("notionnel_liberal")
@@ -2657,8 +2655,8 @@ def _(m: Modele):
 
 
 def _impots_de_la_proposition(postes) -> float:
-    """Ce que la proposition porte au poste des impôts : la TVA à taux unique
-    de la variante, la part de TVA gardée et le point de LVT."""
+    """Ce que la proposition porte au poste des impôts : le point de LVT, et sous
+    les variantes la TVA à taux unique ou la part de TVA gardée."""
     return postes["impots_tva"] + postes["impots_tva_gardee"] + postes["impots_lvt"]
 
 
@@ -2975,9 +2973,9 @@ def _(m: Modele):
     for scenario in ("actuel", "notionnel_liberal"):
         cles = set(ligne.postes_ressources(scenario)) | set(ligne.postes_depenses(scenario))
         assert not any("restitution" in cle or "csg" in cle for cle in cles)
-    # Le poste des impôts ne porte, pour la proposition, que la TVA à taux
-    # unique, la part de TVA gardée et le point de LVT : la restitution
-    # concerne ceux qu'elle abandonne.
+    # Le poste des impôts ne porte, pour la proposition, que le point de LVT et
+    # ce que les variantes y ajoutent : la restitution concerne ceux qu'elle
+    # abandonne.
     postes = ligne.postes_ressources("notionnel_liberal")
     assert _proche(postes["impots_et_taxes"], _impots_de_la_proposition(postes))
 

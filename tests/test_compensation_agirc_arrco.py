@@ -1,8 +1,9 @@
 """La fraction de TVA que l'Agirc-Arrco reçoit, lue à sa source (action 186, chantier 4).
 
-La décision 79 du programme garde aux retraites « la part existante » de TVA :
+La décision 79 du programme gardait aux retraites « la part existante » de TVA,
 celle que l'Urssaf verse à l'Agirc-Arrco pour les cotisations que la réduction
-générale efface. Aucune source lue n'en publie le montant. Le rapport à la
+générale efface ; la décision 155 la coupe dès 2026, et les réserves de la caisse
+la perdent d'autant. Aucune source lue n'en publie le montant. Le rapport à la
 Commission des comptes de la sécurité sociale d'octobre 2026 publie ce que la
 réduction générale efface HORS des régimes de base — assurance chômage,
 retraite complémentaire, FNAL — (fiche 1.6, tableau 2, p. 67), et dit que la

@@ -1479,8 +1479,8 @@ affirmations:
     extrait: "Ce que la proposition change, ligne à ligne."
     porte: >-
       la proposition ne reconduit ni contribution d'équilibre, ni subventions,
-      ni impôts affectés, hors la part de TVA qu'elle garde aux retraites et
-      le point de taxe sur la valeur du terrain qu'elle y ajoute
+      ni impôts affectés ; elle y ajoute un point de taxe sur la valeur du
+      terrain
     etat: verifiee
     controle: trois_postes_disparaissent
 

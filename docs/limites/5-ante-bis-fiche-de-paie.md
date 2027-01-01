@@ -6,6 +6,11 @@ sous la proposition. C'est la seule grandeur du dépôt qui ne soit pas une
 pension, et elle porte ses incertitudes propres. Trois d'entre elles — la 1, la
 2 et la 5 — commandent le SIGNE du résultat, et pas seulement sa taille.
 
+*Depuis le 1er janvier 2027*, la proposition a deux fiches : celle d'avant l'entrée
+des caisses de l'assuré au compte, où il verse ses cotisations d'aujourd'hui moins la
+CEG et la CET, et celle d'après, au taux unique. Pour un salarié du privé, la seconde
+vient en 2030. Les montants qui suivent sont les siens.
+
 **1. L'incidence est supposée intégrale, et c'est une hypothèse.** Le coût du
 travail est tenu fixe, et le salaire brut est celui qui l'épuise sous les
 nouveaux taux : ce que l'employeur ne verse plus en cotisations, il le verse en
@@ -53,7 +58,7 @@ coefficient maximal, <!--chiffre:valeur(data/reference/legislation/prelevements_
 salarié au SMIC ne supporte aujourd'hui que ses <!--chiffre:mesure(fiche?exemple=smic&quoi=salarie)-->11,3<!--/--> points salariaux, et que
 baisser la part patronale ne lui rend rien. Le partage retenu ne touche pas à
 cette part : il ramène la retenue de l'assuré à <!--chiffre:mesure(fiche?exemple=smic&quoi=salarie&systeme=proposition)-->6,33<!--/--> points, et le gain au SMIC
-est de **+<!--chiffre:mesure(gain_net?exemple=smic&en=mensuel)-->72<!--/--> € par mois à coût du travail inchangé**, et davantage le premier
+est de **+<!--chiffre:mesure(gain_net?exemple=smic&en=mensuel)-->80<!--/--> € par mois à coût du travail inchangé**, et davantage le premier
 mois, à brut inchangé. *Corrigé le 23 septembre 2026* : la phrase disait
 l'inverse, ce chiffre pour celui du premier mois.
 

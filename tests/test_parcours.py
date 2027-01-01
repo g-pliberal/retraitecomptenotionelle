@@ -44,6 +44,7 @@ import pytest
 from retraite_notionnelle.web.site import disponible, module, rendre
 
 RACINE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RACINE / "scripts"))
 #: Le document que ce test tient, et lui seul : `zones.yaml` le dit `tenu` par
 #: ce fichier, qui doit le nommer, sans quoi la conservation le regèle.
 PARCOURS = RACINE / "docs" / "parcours_presentation.md"
@@ -342,6 +343,22 @@ def test_le_parcours_rejoue_l_exemple_du_simulateur(parcours):
     assert len(lignes) == 4, "le parcours ne donne plus les quatre lignes de l'exemple"
     _confronter("l'exemple", lignes,
                 _lignes_rendues("/simuler", _saisie_par_defaut()))
+
+
+@site_requis
+def test_le_parcours_dit_les_deux_temps_de_la_fiche_de_paie(parcours):
+    """Un salarié du privé ne passe à 18 % qu'à l'entrée de l'Agirc-Arrco, en 2030
+    (décision 154 du programme) : sa fiche de paie gagne peu d'ici là, davantage
+    ensuite. Le parcours n'en disait que le second montant, dès maintenant."""
+    import mesures_prose
+
+    plus_tard = mesures_prose.simulateur(systeme="4", quoi="gain", montants="net")
+    d_ici_la = mesures_prose.simulateur(quoi="gain_avant", montants="net")
+    assert 0.0 < d_ici_la < plus_tard
+    section = " ".join(
+        _sections(parcours)["### 2. Simuler — six minutes, c'est le cœur"].split())
+    assert f"+{plus_tard:.0f} € par mois" in section
+    assert re.search(rf"à partir de 2030.{{0,160}}\+{d_ici_la:.0f} €", section)
 
 
 def _confronter(qui: str, lignes: list[tuple], rendues: dict) -> None:

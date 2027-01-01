@@ -24,7 +24,7 @@ scénario 4 :
 | 3. Notionnel dès 2026, part salariale | <!--chiffre:mesure(ecart?exemple=litterature_prive&scenario=3)-->−20,9<!--/--> % | <!--chiffre:mesure(ecart?exemple=litterature_etat&scenario=3)-->−24,8<!--/--> % |
 | 4. Notionnel rétroactif, salariale + patronale | <!--chiffre:mesure(ecart?exemple=litterature_prive&scenario=4)-->−26,6<!--/--> % | **<!--chiffre:mesure(ecart?exemple=litterature_etat&scenario=4)-->−8,1<!--/--> %** |
 | 5. Notionnel dès 2026, salariale + patronale | <!--chiffre:mesure(ecart?exemple=litterature_prive&scenario=5)-->−6,8<!--/--> % | <!--chiffre:mesure(ecart?exemple=litterature_etat&scenario=5)-->−13,6<!--/--> % |
-| 6. Proposition libérale (<!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % dès 2026) | <!--chiffre:mesure(ecart?exemple=litterature_prive&scenario=6)-->−30,3<!--/--> % | <!--chiffre:mesure(ecart?exemple=litterature_etat&scenario=6)-->−10,0<!--/--> % |
+| 6. Proposition libérale (taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %) | <!--chiffre:mesure(ecart?exemple=litterature_prive&scenario=6)-->−28,1<!--/--> % | <!--chiffre:mesure(ecart?exemple=litterature_etat&scenario=6)-->−10,0<!--/--> % |
 
 ## Ce n'est pas une contradiction : c'est la somme de quatre choix
 

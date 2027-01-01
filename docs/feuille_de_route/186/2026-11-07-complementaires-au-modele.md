@@ -1,15 +1,12 @@
 # Les complémentaires au modèle : chaque caisse projetée jusqu'à l'épuisement de ses réserves
 
-**Reprise, au 7 novembre 2026.** Les étapes 1 et 1 bis sont faites
-(`integration_complementaires.py`). Sous la baisse dès la bascule des pensions
-déjà servies des caisses que l'État règle, par cinquièmes (décisions 86 et
-87 ; note `…-complementaires-baisse-avant-integration.md`), l'ordre est : la
-complémentaire agricole en 2026, l'Agirc-Arrco en 2032, la CNBF en 2049 ;
-l'Ircantec, les indépendants, les libéraux et les navigants restent à part
-au-delà de 2070. Reste l'étape 2, le moteur d'une carrière, `moteur/js/`
-d'abord, dans une session neuve, quand celle du chantier 5 aura quitté le
-moteur : elle prend ces années, et la baisse par caisse ; puis l'étape 3
-(« Le plan »).
+**Fait, au 1er janvier 2027.** Les trois étapes du plan sont au modèle, sous une
+règle que le propriétaire a récrite entre-temps : une caisse garde ses cotisations
+et ses pensions, sans baisse, jusqu'à l'épuisement de ses réserves (décisions 154
+et 155). L'étape 1 bis tombe donc, et l'ordre est : la complémentaire agricole en
+2026, l'Agirc-Arrco en 2030, la CNBF en 2042, l'Ircantec en 2055 ; les
+indépendants, les libéraux et les navigants restent à part au-delà de 2070 (note
+`2027-01-01-recettes-au-calcul.md`).
 
 *Le 7 novembre 2026, une session du modèle ouvre le portage des décisions du
 chantier 6 de `docs/feuille_de_route_programme.md` (décisions 36 à 43, 47 et

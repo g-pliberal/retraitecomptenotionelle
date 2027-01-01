@@ -3724,8 +3724,8 @@ def test_la_recette_suit_le_taux(cout: Cout):
         # Ce que la formule doit rendre, écrit autrement qu'elle.
         cotisees = ligne.ressources * ligne.part_contributive
         # La TVA à taux unique s'ajoute, sous l'une et l'autre convention ;
-        # le point de taxe sur la valeur du terrain aussi, mais non la part
-        # de TVA gardée, que cette convention-ci n'a pas retirée.
+        # le point de taxe sur la valeur du terrain aussi. La part de TVA de
+        # l'Agirc-Arrco, que cette convention-ci n'a pas retirée, n'y revient pas.
         assert ligne.tva_gardee_de("notionnel_liberal") == 0.0
         attendu = (cotisees * rapport + (ligne.ressources - cotisees) - ligne.retrait
                    + ligne.tva_de("notionnel_liberal") + ligne.lvt_retraites)

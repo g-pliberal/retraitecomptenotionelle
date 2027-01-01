@@ -373,11 +373,18 @@ def simulateur(**reglages: str) -> float:
     ``gain``, ce que le salaire y gagne, en euros par mois ; ``ecart`` au
     système actuel et ``financee``, la part que les recettes paient, en %.
     Sous « Et pendant que vous cotisez », sans ``systeme`` : ``gain_cumule``
-    jusqu'au départ, et les ``annees`` qui l'en séparent.
+    jusqu'au départ, les ``annees`` qui l'en séparent, et ``gain_avant``, ce que
+    le salaire gagne tant qu'une caisse de l'assuré n'est pas au compte.
     """
     quoi = reglages.pop("quoi", "pension")
     systeme = reglages.pop("systeme", None)
     page = _page_simulee(tuple(sorted(reglages.items())))
+    if quoi == "gain_avant":
+        avant = re.search(rf"à partir de \d{{4}} ?, et ({_AFFICHE}) € d'ici là",
+                          _texte(page.partition('id="salaire-net"')[2]))
+        if not avant:
+            raise ValueError("la page ne donne qu'une fiche de paie pour cette saisie")
+        return _affiche(avant.group(1))
     if quoi in ("gain_cumule", "annees"):
         reste = re.search(rf"Sur les (\d+) années qui vous séparent de la retraite : "
                           rf"({_AFFICHE}) €", _texte(page.partition('id="salaire-net"')[2]))
@@ -398,7 +405,7 @@ def simulateur(**reglages: str) -> float:
            "financee": (_texte(ligne[1]), rf"n'en paient que ({_AFFICHE}) %")}
     if quoi not in lus:
         raise ValueError(f"quoi inconnu « {quoi} » ; il y a {', '.join(lus)}, "
-                         "gain_cumule, annees")
+                         "gain_avant, gain_cumule, annees")
     trouve = re.search(lus[quoi][1], lus[quoi][0])
     if not trouve:
         raise ValueError(f"la ligne {systeme} de la page n'affiche pas de « {quoi} »")

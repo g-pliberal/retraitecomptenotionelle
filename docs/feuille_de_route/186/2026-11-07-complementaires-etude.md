@@ -1,13 +1,10 @@
 # Les complémentaires étudiées aux sources : ce qui n'est pas cotisation, leurs réserves, et la manière de les sauver
 
-**Reprise, au 13 novembre 2026.** Le propriétaire a tranché le 13 novembre les
-deux questions qui restaient ici. Le salarié du privé cotise 18 % dès le
-premier jour : le régime général baisse pour que le total fasse 18 %,
-l'Agirc-Arrco gardant ses cotisations jusqu'à son intégration (décision 111,
-qui corrige la 48). Il n'y aura pas de loi d'équilibre pour l'Agirc-Arrco
-(décision 112). Reste une session du modèle, qui porte ces décisions à la
-proposition seule : le plan est dans
-`2026-11-07-complementaires-au-modele.md`.
+**Fait, au 1er janvier 2027.** Le propriétaire a récrit la règle que cette étude
+préparait : le salarié du privé verse 25,83 % jusqu'à l'entrée de l'Agirc-Arrco au
+compte, en 2030, et 18 % ensuite (décision 154, qui fait tomber la 111). Il n'y
+aura pas de loi d'équilibre pour l'Agirc-Arrco (décision 112). C'est au modèle, pour
+la proposition seule (note `2027-01-01-recettes-au-calcul.md`).
 
 *Le 7 novembre 2026, le propriétaire ouvre le chantier 6 de l'action 186 :
 « Les complémentaires : rien que leurs cotisations, sauvées mais dissoutes »
