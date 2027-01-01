@@ -8,7 +8,8 @@ intitule: >-
   majoration de 5 % par année pleine différée dans la limite de 25 % ; depuis le 1er
   janvier 2024, taux plein à 67 ans, minoration de 1,25 % par trimestre manquant pour
   l'atteindre, et majoration de 5 % par année pleine COTISÉE au-delà, hors cumul
-  emploi-retraite ; avant le 1er juillet 2011, la règle de 2011 présumée.
+  emploi-retraite ; avant le 1er juillet 2011, un coefficient par âge, de 0,72 à 60 ans
+  à 0,93 à 64 ans, et 5 % par année pleine de 65 à 69 ans, que la CNAVPL dit en 2009.
 domaine: decote_surcote
 regimes: [cavamac_complementaire]
 etape: liquider_chaque_regime
@@ -21,7 +22,8 @@ lit:
   l'article L. 161-17-2 et, jusqu'au 31 août 2023, l'âge du taux plein, cinq ans plus
   tard
 - >-
-  les catégories servies sans minoration dès l'âge légal : de 2011 à 2023, l'inapte
+  les catégories servies sans minoration dès l'âge légal : avant juillet 2011, l'inapte
+  et l'ancien combattant ; de 2011 à 2023, l'inapte
   reconnu par la commission d'inaptitude, l'ancien déporté ou interné, l'ancien
   prisonnier de guerre ou combattant du décret n° 74-436, le grand invalide, l'invalide
   professionnel à 66 % au moins ; depuis le 1er septembre 2023, les assurés des 2° et
@@ -32,7 +34,7 @@ lit:
 ecrit:
 - >-
   le coefficient de minoration qui réduit les points de la pension complémentaire, de
-  0,75 à cinq ans du taux plein à un, que `abattement_points` rend à
+  0,75 (0,72 avant juillet 2011) à cinq ans du taux plein à un, que `abattement_points` rend à
   `liquider_chaque_regime`, et la majoration au-delà, que rend `surcote_points`
 dates_qui_decident:
 - liquidation.date_effet
@@ -49,11 +51,15 @@ versions:
     août 1998 « (art. 1er à 10, 12, 13, 15, 15 bis, 16, 19 bis et 20 à 23) »
     (JORFARTI000001232209), « au Bulletin officiel no 98-38 » (JORFARTI000001901194).
     Les articles 15 et 16 sont, en 2011, ceux du taux plein et de la minoration : leur
-    rédaction d'avant n'est pas lue. Celle du 17 décembre 2007 ne touche que les
-    articles 1er, 3, 4 et 5 (textes sans effet). La fiche présume la règle de 2011
+    rédaction d'avant n'est pas lue, mais la CNAVPL la résume le 30 mars 2009 pour le
+    Conseil d'orientation des retraites (`sources.lectures`). Aucun des arrêtés d'entre
+    1998 et 2011 ne dit toucher les articles 15 et 16 (textes sans effet), celui de 2003
+    abrogeant les articles 17 et 24, dont l'objet n'est pas lu : la fiche tient ce résumé
+    pour la règle depuis 1998, et la présume avant. Les coefficients de 61, 62 et 63 ans,
+    que la CNAVPL tait, sont ceux de deux sites tiers
   fiabilite: >-
-    faible : l'âge du taux plein, l'âge d'ouverture et le barème, que nul texte lu ne
-    date avant le 1er juillet 2011
+    moyenne en 2009, et depuis 1998 par déduction, sur un résumé officiel et non sur le
+    texte ; faible avant
   textes:
   - id: JORFTEXT000000342796
     article: >-
@@ -78,10 +84,24 @@ versions:
   contenu:
     parametres:
       abattement_points: cavom
+      coefficients_par_annee_d_age: [0.72, 0.76, 0.81, 0.87, 0.93]
       age_ouverture_par_generation: true
-      age_taux_plein_par_generation: true
-    droit: celui de la version statuts_de_2011, présumé
+      age_taux_plein: 65
+      age_sans_coefficient_de_l_inapte: 60
+      categories_sans_coefficient: [taux_plein_anciens_combattants_prisonniers]
+    droit: >-
+      taux plein à 65 ans ; liquidation dès 60 ans, au coefficient de l'âge révolu, 0,72 à
+      60 ans, 0,76 à 61, 0,81 à 62, 0,87 à 63 et 0,93 à 64 ; au-delà de 65 ans, 5 % par
+      année pleine, 20 % au plus, à 69 ans
+    conditions: >-
+      sans minoration dès 60 ans, l'inapte, et l'ancien combattant ou prisonnier de
+      guerre, aux âges du décret n° 74-436
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er janvier 2027 : le document n° 11 de la CNAVPL et les deux sites tiers
+    (`sources.lectures`) donnent les coefficients sans cas chiffré ; les exemples officiels
+    du dépôt (tests/temoins/exemples_officiels.yaml) n'ont de la complémentaire qu'un
+    départ de 2026
 - id: statuts_de_2011
   statut: lue
   textes:
@@ -167,6 +187,11 @@ versions:
       l'ancien prisonnier ou combattant du décret n° 74-436, le grand invalide et
       l'invalide professionnel à 66 % au moins (article 15, a à e)
   exemples: aucun trouvé
+  exemples_cherches: >-
+    la page d'exemples de la caisse, lue le 23 septembre 2026 : son seul cas de la
+    complémentaire prend effet le 1er juillet 2026 (version `statuts_de_2024`) ; le 1er
+    janvier 2027, les exemples officiels du dépôt (tests/temoins/exemples_officiels.yaml),
+    qui n'en ont pas d'autre
 - id: statuts_de_septembre_2023
   statut: lue
   textes:
@@ -266,6 +291,11 @@ versions:
       l'incapacité permanente au taux de L. 821-2 ; D. 351-1-14 ne nomme aucun âge pour
       les autres catégories du 2° (voir les approximations)
   exemples: aucun trouvé
+  exemples_cherches: >-
+    la page d'exemples de la caisse, lue le 23 septembre 2026 : son seul cas de la
+    complémentaire prend effet le 1er juillet 2026 (version `statuts_de_2024`) ; le 1er
+    janvier 2027, les exemples officiels du dépôt (tests/temoins/exemples_officiels.yaml),
+    qui n'en ont pas d'autre
 - id: statuts_de_2024
   statut: lue
   textes:
@@ -381,19 +411,35 @@ versions:
       règlement que l'arrêté, qui ne fixe pas de date, n'approuve qu'au 18 : la fiche
       garde les statuts jusque-là, de même règle (ce que le texte ne tranche pas)
   exemples: aucun trouvé
+  exemples_cherches: >-
+    la page d'exemples de la caisse, lue le 23 septembre 2026 : son seul cas de la
+    complémentaire prend effet le 1er juillet 2026 (version `statuts_de_2024`) ; le 1er
+    janvier 2027, les exemples officiels du dépôt (tests/temoins/exemples_officiels.yaml),
+    qui n'en ont pas d'autre
 approximations:
 - version: [statuts_d_avant_2011]
   textes: >-
     statuts de 1967, articles 15 et 16 dans leurs rédactions de 1990 et de 1998, au
     seul Bulletin officiel
   ecart: >-
-    Le modèle sert avant le 1er juillet 2011 la minoration de 2011, que nul texte lu ne
-    date ; il n'y sert en revanche aucune majoration (les périodes de 1968 à 2011 n'ont
-    pas de `surcote_par_trimestre`), et il y minore l'inapte et l'ancien déporté comme
-    les autres : la présomption ne porte que sur la minoration.
-    Ce que les statuts d'alors disaient de l'une, de l'autre et des catégories servies
-    sans minoration n'est pas lu.
-  effet: non mesuré
+    Le modèle sert ce que la CNAVPL dit de ces articles en mars 2009, faute du texte, et
+    tranche ce qu'elle laisse. Elle ne donne que les deux bouts de la table :
+    0,76, 0,81 et 0,87 sont ceux de deux sites tiers. Entre deux anniversaires, le modèle
+    garde le coefficient de l'âge révolu, comme les statuts de 2011 comptent entière
+    l'année entamée. Il lit « jusqu'à 69 ans » comme un plafond de 20 %, parce que le
+    même tableau dit « jusqu'à 70 ans » de la CAVEC, dont les statuts écrivent 25 % ; les
+    deux sites, mis à jour après 2011, disent 25 %. La CNAVPL met à 60 ans l'âge minimum
+    de la pension ; le modèle la sert dès que la longue carrière ouvre la base, depuis
+    2004, et lui donne avant 60 ans le coefficient de 60 ans. Elle écrit « 60 ans » de
+    l'ancien combattant ; le modèle lui donne les âges du décret n° 74-436, de 60 à 64
+    ans selon ses mois, que nomment les statuts de 2011.
+    L'ancien déporté ou interné et le grand invalide, que la CNAVPL ne nomme pas pour
+    cette caisse, restent minorés.
+  effet: >-
+    à 25 % et non 20 %, la pension de qui part à 70 ans ou après gagnerait 4,2 % ; avant
+    60 ans, où la caisse n'ouvrait sans doute rien, la pension servie l'est à 0,72, quand
+    la présomption d'avant donnait 0,70 à 59 ans, 0,65 à 58 et 0,60 à 57 ; le reste n'est
+    pas mesuré
 - version: [statuts_de_2011, statuts_de_septembre_2023, statuts_de_2024, reglement_de_2026]
   textes: >-
     statuts de 2011, article 15, c à e ; arrêté du 4 août 2023, annexe, 6°, b ;
@@ -484,6 +530,28 @@ approximations:
     2023 se compare au 1er octobre 2023 ou au 1er janvier 2024, premiers jours de
     trimestre civil : un ou deux mois d'écart sur la date d'effet, selon la demande
 textes_sans_effet:
+- id: JORFARTI000001189130
+  article: arrêté du 23 décembre 1992, mention au Journal officiel
+  publie_le: 1993-01-23
+  motif: l'article 3 des statuts
+- id: JORFARTI000001386784
+  article: arrêté du 9 août 1993, mention au Journal officiel
+  publie_le: 1993-09-08
+  motif: les articles 4 et 24
+- id: JORFARTI000001741056
+  article: arrêté du 11 août 1994, mention au Journal officiel
+  publie_le: 1994-09-01
+  motif: l'article 8
+- id: JORFARTI000002036105
+  article: arrêté du 17 décembre 2001, mention au Journal officiel
+  publie_le: 2001-12-28
+  motif: l'article 4
+- id: JORFARTI000001280567
+  article: arrêté du 26 décembre 2003, annexe
+  publie_le: 2003-12-28
+  motif: >-
+    les articles 3 et 8 bis, l'affiliation et les points de l'invalide ; les articles 17
+    et 24, abrogés, dont l'objet n'est pas lu
 - id: JORFARTI000017890649
   article: arrêté du 17 décembre 2007, annexe
   publie_le: 2008-01-18
@@ -547,8 +615,11 @@ effet: >-
   par années pleines, et `surcote_trimestres_cotises` depuis 2024, qui ne compte
   que les trimestres cotisés au-delà de 67 ans ; tenu par tests/test_sections_liberales.py.
   Lue au droit le 5 novembre 2026 (action 130) : cinq versions, les statuts de 2011
-  en vigueur le 1er juillet 2011, présumés avant, l'article 15 récrit le 1er septembre
-  2023, l'article 16 le 1er janvier 2024, le règlement de 2026. La réversion est servie
+  en vigueur le 1er juillet 2011, l'article 15 récrit le 1er septembre
+  2023, l'article 16 le 1er janvier 2024, le règlement de 2026 ; avant juillet 2011, la
+  règle de 2011 présumée, puis, depuis le 1er janvier 2027, ce que la CNAVPL en dit en
+  2009 : de deux à quatre points de moins de 60 à 64 ans, et jusqu'à 20 % de plus à 69
+  ans. La réversion est servie
   depuis le 14 novembre 2026 (fiche `reversion_cavamac`). La majoration du second
   semestre 2011, que
   le modèle ne servait pas, et la minoration qu'il opposait à l'inapte, à l'ancien
@@ -563,7 +634,9 @@ sources:
   a_relire:
   - >-
     Lire les statuts d'avant 2011 au Bulletin officiel — les articles 12 et 15 de 1990
-    (no 90-05), les articles 1er à 23 de 1998 (no 98-38) —, et l'arrêté du 2 novembre
+    (no 90-05), les articles 1er à 23 de 1998 (no 98-38), introuvables en ligne le 1er
+    janvier 2027 —, pour les coefficients de 61 à 63 ans, le plafond de la majoration, 20
+    ou 25 %, et les catégories servies sans minoration ; et l'arrêté du 2 novembre
     1983 qui modifie les statuts du régime complémentaire (JORFTEXT000000494188), dont
     l'index n'a que le titre, au Journal officiel complémentaire n° 280 du 3 décembre
     1983. Les fac-similés du Journal officiel du 28 décembre 1967, du 2 mai 1972 et du
@@ -578,6 +651,32 @@ sources:
     Servir le grand invalide, l'invalide professionnel à 66 % et le travailleur handicapé,
     qui gardent la minoration.
   lectures:
+  - type: autre
+    reference: >-
+      CNAVPL, « L'assurance vieillesse des professions libérales », 30 mars 2009, Conseil
+      d'orientation des retraites, séance du 8 avril 2009, document n° 11. Annexe 4, page
+      34, « Agents généraux d'assurance » : « 65 ans », « 60 ans : en cas d'inaptitude,
+      pour les anciens combattants », « 60 ans avec coefficient de minoration, de 0,72 à
+      60 ans à 0,93 à 64 ans ». Annexe 5, page 35 : « Au-delà de 65 ans et jusqu'à 69 ans
+      5% par an ». Page 15, la durée n'annule pas la minoration : « Seule la CIPAV autorise
+      ses affiliés à liquider dès 60 ans en régime complémentaire à la condition qu'ils
+      aient liquidé leur retraite de base à taux plein »
+    url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1139.pdf
+    date: 2027-01-01
+  - type: autre
+    reference: >-
+      La table entière, 0,72, 0,76, 0,81, 0,87 et 0,93 de 60 à 64 ans : retraite.com, « La
+      retraite des agents généraux d'assurances », qui la donne encore en 2025 ; et
+      gestiondepatrimoine.com, « La retraite complémentaire de la CAVAMAC », article du 29
+      septembre 2011, qui donne les mêmes cinq valeurs de 62 à 66 ans, et une exemption au
+      nombre de trimestres que la CNAVPL dément. Sites tiers, sans référence
+    url: https://www.retraite.com/retraite-par-metier/agents-generaux-assurance/
+    date: 2027-01-01
+  - type: jorf
+    reference: >-
+      Index JORF du dépôt, à jour du 27 décembre 2026 : les arrêtés de 1992, 1993, 1994,
+      1998, 2001, 2003 et 2007 modifiant les statuts, pour les articles que chacun touche.
+    date: 2027-01-01
   - type: jorf
     reference: >-
       Index JORF du dépôt, à jour du 5 novembre 2026 : les statuts de 2011 et leur
@@ -727,6 +826,17 @@ historique:
   régimes, et rend ici les âges du décret. Né le 1er janvier 1955, huit mois de guerre,
   agent général depuis ses vingt-deux ans au double du salaire moyen, parti à
   soixante-quatre ans le 1er janvier 2019 : 18 169,96 € par an au lieu de 15 444,46 €.
+- >-
+  2027-01-01 — corrigée, avant le 1er juillet 2011 (action 191) : le modèle y servait la
+  minoration des statuts de 2011, 0,75 à 60 ans et 0,95 à 64 ans, aucune majoration, et
+  minorait l'inapte et l'ancien combattant. Il sert ce que la CNAVPL en dit en mars 2009 :
+  0,72 à 60 ans, 0,93 à 64 ans, 5 % par année pleine de 65 à 69 ans, et sans minoration
+  l'inapte dès 60 ans et l'ancien combattant aux âges du décret n° 74-436. L'agent
+  général depuis ses vingt-deux ans au double du salaire moyen, né le 1er janvier 1947
+  et parti à 60 ans : 10 319,94 € par an au lieu de 10 749,93 €, à la valeur du point de
+  2007 ; né le 1er janvier 1942 et parti à 67 ans : 17 738,72 € au lieu de 16 126,11 €, à
+  celle de 2009. La pension que la longue carrière ouvrait avant 60 ans monte, de 0,60 à
+  0,72 à 57 ans. La réversion suit la pension (fiche `reversion_cavamac`).
 code:
   interrupteurs:
     abattement_points: cavom
@@ -735,7 +845,9 @@ code:
     surcote_trimestres_cotises: true
   moteur: >-
     `abattement_points: cavom`, le barème par année d'âge manquante que la fiche `cavom_ages_minoration`
-    décrit ; `decote_annulee_par_la_duree: false` : la durée d'assurance n'annule pas
+    décrit, sauf dans la version qui porte `coefficients_par_annee_d_age` : le moteur la
+    lit à la date d'effet et sert le coefficient de l'âge révolu, le premier avant 60 ans ;
+    `decote_annulee_par_la_duree: false` : la durée d'assurance n'annule pas
     la minoration ; `age_sans_coefficient_de_l_inapte` et `categories_sans_coefficient`
     rendent le coefficient 1 à l'inapte dès l'âge que la période écrit, et aux
     catégories dont la fiche est nommée, aux conditions qu'elle écrit à la date
@@ -749,12 +861,14 @@ code:
     ils disaient « différée » auparavant). Sans ce renvoi, le temps écoulé suffit, comme
     dans les autres sections.
   javascript: >-
-    moteur/js/droit/liquider.js : abattementPoints, abattementIrcec,
+    moteur/js/droit/liquider.js : abattementPoints, baremeCavamac,
+    FICHE_DES_COEFFICIENTS_CAVAMAC, coefficientParAnneeDAge, abattementIrcec,
     abattementRegimeDeBase, decoteOpposable, trimestresDeDecote, inapteSansCoefficient,
     categorieSansCoefficient, surcotePoints ;
     moteur/js/droit/ouvrir.js : ageTauxPlein, motifsDesRegimesDevances, Ouverture.motifDe
   parametres: >-
-    contenu.parametres de chaque version : abattement_points, age_ouverture_par_generation,
+    contenu.parametres de chaque version : abattement_points, coefficients_par_annee_d_age,
+    age_ouverture_par_generation,
     age_taux_plein, age_taux_plein_par_generation, decote_par_trimestre,
     age_sans_coefficient_de_l_inapte, categories_sans_coefficient,
     carriere_longue_minoree_de, carriere_longue_minoree_depuis_l_age ;

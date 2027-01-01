@@ -82,14 +82,15 @@ def _majoration(resultat, regime: str) -> float:
 
 
 @pytest.mark.parametrize("naissance,liquidation,coefficient", [
-    # Statuts de 2011, supposés les mêmes avant : taux plein à l'âge légal
-    # augmenté de cinq ans — 65 ans pour ces générations —, 5 % par tranche de
-    # douze mois d'anticipation, l'année entamée comptant entière.
-    (1945, 64.0, 0.95),
-    (1945, 63.25, 0.90),
+    # Avant les statuts de 2011, le coefficient de l'âge atteint
+    # (CAVAMAC_AVANT_JUILLET_2011, plus bas).
+    (1945, 64.0, 0.93),
+    (1945, 63.25, 0.87),
     # La génération 1925 n'est pas dans la table du 1° de L. 351-8 : la fiche
     # lui donne 65 ans, et non les 67 ans d'aujourd'hui.
-    (1925, 64.0, 0.95),
+    (1925, 64.0, 0.93),
+    # Statuts de 2011 : taux plein à l'âge légal augmenté de cinq ans, 5 % par
+    # tranche de douze mois d'anticipation, l'année entamée comptant entière.
     # 2019 : taux plein à 67 ans pour la génération 1955, trois années.
     (1955, 64.0, 0.85),
     (1955, 64.25, 0.85),
@@ -107,6 +108,49 @@ def test_la_cavamac_minore_par_l_age_seul(simulateur, naissance, liquidation,
     assert resultat.liquidation_ouverte
     assert _coefficient(pensions["cavamac_complementaire"].detail) == pytest.approx(
         coefficient)
+
+
+#: Âge au départ : le coefficient de la CAVAMAC avant ses statuts de 2011, tel
+#: que la CNAVPL l'a remis au Conseil d'orientation des retraites le 30 mars
+#: 2009 (« L'assurance vieillesse des professions libérales », séance du 8 avril
+#: 2009, document n° 11). Annexe 4, page 34, « Agents généraux d'assurance » :
+#: taux plein à « 65 ans » ; « 60 ans avec coefficient de minoration, de 0,72 à
+#: 60 ans à 0,93 à 64 ans ». Annexe 5, page 35 : « Au-delà de 65 ans et jusqu'à
+#: 69 ans 5% par an », soit 20 % à 69 ans et après, quand la ligne de la CAVEC,
+#: dont les statuts écrivent 25 %, dit « jusqu'à 70 ans ». Les trois
+#: coefficients que la CNAVPL tait, 0,76, 0,81 et 0,87, sont ceux de
+#: retraite.com ; gestiondepatrimoine.com donne les mêmes, de 62 à 66 ans, après
+#: la réforme de 2010. L'âge se compte en années révolues.
+CAVAMAC_AVANT_JUILLET_2011 = {
+    60.0: 0.72, 60.75: 0.72, 61.0: 0.76, 62.0: 0.81, 62.5: 0.81, 63.0: 0.87,
+    64.0: 0.93, 64.75: 0.93,
+    65.0: 1.0, 65.75: 1.0,
+    66.0: 1.05, 66.75: 1.05, 67.0: 1.10, 68.0: 1.15, 69.0: 1.20, 70.0: 1.20,
+}
+
+
+@pytest.mark.parametrize("age,coefficient", sorted(CAVAMAC_AVANT_JUILLET_2011.items()))
+def test_la_cavamac_d_avant_juillet_2011_suit_les_ages_de_la_cnavpl(
+        simulateur, age, coefficient):
+    """L'agent né en 1940 part de 2000 à 2010, sous les statuts d'avant 2011 :
+    le modèle lui servait les 5 % par année des statuts de 2011, 0,75 à 60 ans
+    et 0,95 à 64 ans, et rien au-delà de 65 ans."""
+    resultat, pensions = _calculer(simulateur, "agent_general_assurance", 1940, age)
+    assert resultat.liquidation_ouverte
+    assert _coefficient(pensions["cavamac_complementaire"].detail) == pytest.approx(
+        coefficient)
+
+
+def test_la_cavamac_d_avant_juillet_2011_n_a_pas_de_coefficient_sous_soixante_ans(
+        simulateur):
+    """« 60 ans » est l'âge minimum de la pension (CNAVPL, même tableau). Le
+    modèle la sert dès que la longue carrière ouvre la base, en 2005 pour
+    l'agent né en 1947, à 58 ans, au travail depuis ses 14 ans : au coefficient
+    de 60 ans, le premier de la table, ce que la fiche déclare."""
+    resultat, pensions = _calculer(simulateur, "agent_general_assurance", 1947, 58.0,
+                                   debut=14.0)
+    assert resultat.liquidation_ouverte
+    assert _coefficient(pensions["cavamac_complementaire"].detail) == pytest.approx(0.72)
 
 
 def test_la_cavamac_majore_par_annee_pleine_et_depuis_2024_par_annee_cotisee(
@@ -130,13 +174,15 @@ def test_la_cavamac_majore_l_annee_differee_des_le_1er_juillet_2011(simulateur):
     """Les statuts de 2011 entrent en vigueur le 1er juillet 2011 (arrêté du
     23 juin 2011, article 2), sans disposition transitoire : « une majoration
     de 5 % du nombre de points […] pour chaque année pleine différée au-delà
-    de l'âge mentionné à l'article 15 » (article 16). L'agent né en février
-    1945, au taux plein à 65 ans, qui liquide en novembre 2011 à 66 ans et
-    9 mois, a différé une année pleine : 1,05. Le modèle ne servait les
-    statuts de 2011 qu'aux pensions de 2012 (corrigé le 14 novembre 2026)."""
-    def coefficient(age: float) -> tuple[tuple[int, int], float]:
+    de l'âge mentionné à l'article 15 […], dans la limite maximum de 25 % »
+    (article 16). L'agent né en février 1945, au taux plein à 65 ans, qui
+    liquide en novembre 2011 à 66 ans et 9 mois, a différé une année pleine :
+    1,05. Le modèle ne servait les statuts de 2011 qu'aux pensions de 2012
+    (corrigé le 14 novembre 2026). Celui qui liquide à 71 ans change de limite
+    ce jour-là : 20 % la veille (CNAVPL, mars 2009), 25 % ensuite."""
+    def coefficient(age: float, naissance: int = 1945) -> tuple[tuple[int, int], float]:
         carriere = Carriere.depuis_parcours(
-            annee_naissance=1945, mois_naissance=2, jour_naissance=1, sexe="H",
+            annee_naissance=naissance, mois_naissance=2, jour_naissance=1, sexe="H",
             metiers=[Metier(affiliation="agent_general_assurance", age_debut=21.0,
                             niveau_salaire=1.0)],
             age_liquidation=age, macro=simulateur.macro)
@@ -149,9 +195,11 @@ def test_la_cavamac_majore_l_annee_differee_des_le_1er_juillet_2011(simulateur):
     assert coefficient(66.75) == ((2011, 11), pytest.approx(1.05))
     # 66 ans et 5 mois, le 1er juillet 2011, premier jour des statuts.
     assert coefficient(66 + 5 / 12) == ((2011, 7), pytest.approx(1.05))
-    # Le 1er juin 2011, les statuts de 1967, que nul texte lu ne dit : le
-    # modèle n'y sert aucune majoration, ce que la fiche déclare.
-    assert coefficient(66 + 4 / 12) == ((2011, 6), pytest.approx(1.0))
+    # Le 1er juin 2011, dernier mois des statuts d'avant : les mêmes 5 %.
+    assert coefficient(66 + 4 / 12) == ((2011, 6), pytest.approx(1.05))
+    # Né en février 1940, à 71 ans et 4 mois, puis 5 mois.
+    assert coefficient(71 + 4 / 12, 1940) == ((2011, 6), pytest.approx(1.20))
+    assert coefficient(71 + 5 / 12, 1940) == ((2011, 7), pytest.approx(1.25))
 
 
 def test_la_cavamac_majore_de_dix_pour_cent_pour_trois_enfants(simulateur):
@@ -171,6 +219,21 @@ def test_la_cavamac_majore_de_dix_pour_cent_pour_trois_enfants(simulateur):
 #: leur produit par la valeur de service et par ce coefficient : le test le
 #: vérifie, sans poser de montant (``_ecarts_de_la_cavamac``).
 CAVAMAC_SANS_MINORATION = {
+    # Avant les statuts de 2011, l'exception au taux plein à 65 ans que dit la
+    # CNAVPL en mars 2009 (document cité à CAVAMAC_AVANT_JUILLET_2011, annexe 4,
+    # page 34) : « 60 ans : en cas d'inaptitude, pour les anciens combattants ».
+    # Né le 1er janvier 1947, pension au 1er janvier 2007, à 60 ans ; né le 1er
+    # janvier 1951, au 1er janvier 2011.
+    ("1947-01-01", "60", ""): 0.72,
+    ("1947-01-01", "60", "inaptitude"): 1.0,
+    ("1951-01-01", "60", ""): 0.72,
+    ("1951-01-01", "60", "inaptitude"): 1.0,
+    # L'ancien combattant, aux âges du décret n° 74-436 du 15 mai 1974, que les
+    # statuts de 2011 nomment : soixante-deux ans pour trente mois de services.
+    # Né le 1er janvier 1936, pension au 1er janvier 1998.
+    ("1936-01-01", "62", ""): 0.81,
+    ("1936-01-01", "62", "guerre=30"): 1.0,
+    ("1936-01-01", "62", "guerre=29"): 0.81,
     # Statuts de 2011, article 15, en vigueur le 1er juillet 2011 : « à taux
     # plein sans application d'un coefficient de minoration au plus tôt à partir
     # de l'âge prévu à l'article L. 161-17-2 […] : a) Pour les adhérents reconnus
@@ -290,7 +353,8 @@ def test_la_cavamac_sert_sans_minoration_l_inapte_et_les_categories_de_ses_statu
     15, c), puis du 5° de L. 351-8 et de D. 351-2 depuis septembre 2023. Le
     modèle leur opposait la minoration de l'assuré valide, 25 % à 62 ans
     (corrigé le 14 novembre 2026 ; l'ancien combattant de 2011 à 2023, le 28
-    décembre). Servi par le portage, confronté au témoin des servis."""
+    décembre ; les deux avant juillet 2011, le 1er janvier 2027). Servi par le
+    portage, confronté au témoin des servis."""
     assert _ecarts_de_la_cavamac(CAVAMAC_SANS_MINORATION) == {}
 
 
@@ -470,6 +534,10 @@ MINORATIONS_LUES_AU_DROIT = {
     "cavom_ages_minoration": "cavom_complementaire",
 }
 
+#: Ce que le moteur lit dans la version de la fiche à la date d'effet, et que
+#: la période ne porte pas : le barème par âge de la CAVAMAC d'avant 2011.
+LUS_A_LA_FICHE = {"coefficients_par_annee_d_age"}
+
 
 @pytest.mark.parametrize("fiche,regime", sorted(MINORATIONS_LUES_AU_DROIT.items()))
 def test_chaque_pension_minoree_porte_les_ages_et_le_taux_de_sa_version(
@@ -502,7 +570,8 @@ def test_chaque_pension_minoree_porte_les_ages_et_le_taux_de_sa_version(
     versions = carte.fiches()[fiche].get("versions") or []
     assert versions
     for version in versions:
-        lus = version["contenu"]["parametres"]
+        lus = {cle: v for cle, v in version["contenu"]["parametres"].items()
+               if cle not in LUS_A_LA_FICHE}
         debut, fin = version["bornes"]["liquidation.date_effet"]
         jour = debut or date(caisse.creation, 1, 1)
         while jour < (fin or date(2041, 1, 1)):

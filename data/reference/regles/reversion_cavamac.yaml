@@ -188,7 +188,8 @@ approximations:
     celle de l'adhérent parti au taux plein ou au-delà est juste, sa prorogation
     comprise
   effet: >-
-    jusqu'à 25 % de la réversion pour un départ à 62 ans jusqu'en 2023 : l'agent dont
+    jusqu'à 25 % de la réversion pour un départ à 62 ans jusqu'en 2023, 28 % pour un
+    départ à 60 ans avant juillet 2011 (fiche `cavamac_minoration_age_seul`) : l'agent dont
     les points valent 14 984,97 euros par an, parti minoré de 25 %, laisse 6 743,24
     euros au lieu de 8 990,98 ; non mesuré dans la population
 - ecart: >-
@@ -196,7 +197,7 @@ approximations:
     de l'adhérent qui en a moins, quand le texte lui verse un capital (article 21 des
     statuts de 2011, que la fiche `capital_unique_cavamac` porte à l'adhérent, sans
     retirer la réversion qui le suit) ; le plafond de la pension perçue par
-    l'adhérent à son décès (article 23) n'est pas appliqué, qu'une minoration de 25 %
+    l'adhérent à son décès (article 23) n'est pas appliqué, qu'une minoration de 28 %
     au plus ne fait pas atteindre à 60 %
   effet: non mesuré ; les carrières de moins de 1 500 points
 - ecart: >-

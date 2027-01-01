@@ -347,6 +347,63 @@
    "reversion": null
   }
  },
+ "02c9e867e1a8a84b": {
+  "cas": {
+   "requete": {
+    "age_reference": "fixe_apres_bascule",
+    "bascule": "2026",
+    "conversion_acquis": "reference",
+    "debut": "22",
+    "emploi": "cor_2026",
+    "enfants": "0",
+    "euros": "2026",
+    "guerre": "30",
+    "indexation": "triple_lock_inverse",
+    "liquidation": "62",
+    "naissance": "1936-01-01",
+    "primes": "0",
+    "profil": "plat",
+    "projection": "cor_reference",
+    "salaire": "2",
+    "sexe": "H",
+    "statut": "agent_general_assurance",
+    "stock": "prix",
+    "table": "unisexe"
+   }
+  },
+  "cle": "1936-01-01|62|guerre=30",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 14830.706856949859,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "34,319.43 points × valeur de service 0.268496 €",
+      "montant": 9214.63751057486,
+      "regime": "cavamac_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "150/60 de l'allocation aux vieux travailleurs salariés 2,642.86 € (160 trimestres, 150 au plus) × coefficient d'anticipation 0.8500",
+      "montant": 5616.069346374999,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.0,
+    "trimestres_requis": 0,
+    "trimestres_valides": 160
+   },
+   "annee_liquidation": 1998,
+   "coefficient_euros_constants": 1.573753049962616,
+   "mois_liquidation": 1,
+   "reversion": null
+  }
+ },
  "02d8754df42b3964": {
   "cas": {
    "requete": {
@@ -5804,6 +5861,62 @@
    "annee_liquidation": 2024,
    "coefficient_euros_constants": 1.0270950250000002,
    "mois_liquidation": 4,
+   "reversion": null
+  }
+ },
+ "30570cb779331aae": {
+  "cas": {
+   "requete": {
+    "age_reference": "fixe_apres_bascule",
+    "bascule": "2026",
+    "conversion_acquis": "reference",
+    "debut": "22",
+    "emploi": "cor_2026",
+    "enfants": "0",
+    "euros": "2026",
+    "indexation": "triple_lock_inverse",
+    "liquidation": "60",
+    "naissance": "1951-01-01",
+    "primes": "0",
+    "profil": "plat",
+    "projection": "cor_reference",
+    "salaire": "2",
+    "sexe": "H",
+    "statut": "agent_general_assurance",
+    "stock": "prix",
+    "table": "unisexe"
+   }
+  },
+  "cle": "1951-01-01|60|",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 18834.247413847428,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "47,963.25 points × valeur de service 0.3323 € × coefficient d'anticipation 0.7200",
+      "montant": 11475.495311538903,
+      "regime": "cavamac_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "15,706.71 points × valeur de service 0.5432 € × coefficient d'anticipation 0.8625",
+      "montant": 7358.752102308524,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.0,
+    "trimestres_requis": 0,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 2011,
+   "coefficient_euros_constants": 1.2725330924883567,
+   "mois_liquidation": 1,
    "reversion": null
   }
  },
@@ -11948,6 +12061,63 @@
    "reversion": null
   }
  },
+ "68c5fc240706eda1": {
+  "cas": {
+   "requete": {
+    "age_reference": "fixe_apres_bascule",
+    "bascule": "2026",
+    "conversion_acquis": "reference",
+    "debut": "22",
+    "emploi": "cor_2026",
+    "enfants": "0",
+    "euros": "2026",
+    "inaptitude": "oui",
+    "indexation": "triple_lock_inverse",
+    "liquidation": "60",
+    "naissance": "1947-01-01",
+    "primes": "0",
+    "profil": "plat",
+    "projection": "cor_reference",
+    "salaire": "2",
+    "sexe": "H",
+    "statut": "agent_general_assurance",
+    "stock": "prix",
+    "table": "unisexe"
+   }
+  },
+  "cle": "1947-01-01|60|inaptitude",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 22227.288196856847,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "45,822.39 points × valeur de service 0.3128 €",
+      "montant": 14333.244294140462,
+      "regime": "cavamac_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "15,418.05 points × valeur de service 0.512 €",
+      "montant": 7894.043902716387,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.0,
+    "trimestres_requis": 0,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 2007,
+   "coefficient_euros_constants": 1.3574611117659408,
+   "mois_liquidation": 1,
+   "reversion": null
+  }
+ },
  "68ffecff295eee5e": {
   "cas": {
    "requete": {
@@ -14481,6 +14651,62 @@
    "annee_liquidation": 2033,
    "coefficient_euros_constants": 0.8856437756216318,
    "mois_liquidation": 6,
+   "reversion": null
+  }
+ },
+ "842df1b17cd0747f": {
+  "cas": {
+   "requete": {
+    "age_reference": "fixe_apres_bascule",
+    "bascule": "2026",
+    "conversion_acquis": "reference",
+    "debut": "22",
+    "emploi": "cor_2026",
+    "enfants": "0",
+    "euros": "2026",
+    "indexation": "triple_lock_inverse",
+    "liquidation": "60",
+    "naissance": "1947-01-01",
+    "primes": "0",
+    "profil": "plat",
+    "projection": "cor_reference",
+    "salaire": "2",
+    "sexe": "H",
+    "statut": "agent_general_assurance",
+    "stock": "prix",
+    "table": "unisexe"
+   }
+  },
+  "cle": "1947-01-01|60|",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 17424.57540422588,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "45,822.39 points × valeur de service 0.3128 € × coefficient d'anticipation 0.7200",
+      "montant": 10319.935891781133,
+      "regime": "cavamac_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "15,418.05 points × valeur de service 0.512 € × coefficient d'anticipation 0.9000",
+      "montant": 7104.639512444748,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.0,
+    "trimestres_requis": 0,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 2007,
+   "coefficient_euros_constants": 1.3574611117659408,
+   "mois_liquidation": 1,
    "reversion": null
   }
  },
@@ -23669,6 +23895,63 @@
    "reversion": null
   }
  },
+ "dc744cb1abe40be3": {
+  "cas": {
+   "requete": {
+    "age_reference": "fixe_apres_bascule",
+    "bascule": "2026",
+    "conversion_acquis": "reference",
+    "debut": "22",
+    "emploi": "cor_2026",
+    "enfants": "0",
+    "euros": "2026",
+    "guerre": "29",
+    "indexation": "triple_lock_inverse",
+    "liquidation": "62",
+    "naissance": "1936-01-01",
+    "primes": "0",
+    "profil": "plat",
+    "projection": "cor_reference",
+    "salaire": "2",
+    "sexe": "H",
+    "statut": "agent_general_assurance",
+    "stock": "prix",
+    "table": "unisexe"
+   }
+  },
+  "cle": "1936-01-01|62|guerre=29",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 13079.925729940636,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "34,319.43 points × valeur de service 0.268496 € × coefficient d'anticipation 0.8100",
+      "montant": 7463.856383565637,
+      "regime": "cavamac_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "150/60 de l'allocation aux vieux travailleurs salariés 2,642.86 € (160 trimestres, 150 au plus) × coefficient d'anticipation 0.8500",
+      "montant": 5616.069346374999,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.0,
+    "trimestres_requis": 0,
+    "trimestres_valides": 160
+   },
+   "annee_liquidation": 1998,
+   "coefficient_euros_constants": 1.573753049962616,
+   "mois_liquidation": 1,
+   "reversion": null
+  }
+ },
  "dc764b17d25667e4": {
   "cas": {
    "requete": {
@@ -25147,6 +25430,63 @@
    "reversion": null
   }
  },
+ "e835982b4a08d35e": {
+  "cas": {
+   "requete": {
+    "age_reference": "fixe_apres_bascule",
+    "bascule": "2026",
+    "conversion_acquis": "reference",
+    "debut": "22",
+    "emploi": "cor_2026",
+    "enfants": "0",
+    "euros": "2026",
+    "inaptitude": "oui",
+    "indexation": "triple_lock_inverse",
+    "liquidation": "60",
+    "naissance": "1951-01-01",
+    "primes": "0",
+    "profil": "plat",
+    "projection": "cor_reference",
+    "salaire": "2",
+    "sexe": "H",
+    "statut": "agent_general_assurance",
+    "stock": "prix",
+    "table": "unisexe"
+   }
+  },
+  "cle": "1951-01-01|60|inaptitude",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 24470.074428123095,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "47,963.25 points × valeur de service 0.3323 €",
+      "montant": 15938.187932692921,
+      "regime": "cavamac_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "15,706.71 points × valeur de service 0.5432 €",
+      "montant": 8531.886495430172,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.0,
+    "trimestres_requis": 0,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 2011,
+   "coefficient_euros_constants": 1.2725330924883567,
+   "mois_liquidation": 1,
+   "reversion": null
+  }
+ },
  "e86d36a0d63f5b4c": {
   "cas": {
    "requete": {
@@ -25443,6 +25783,62 @@
    "annee_liquidation": 1985,
    "coefficient_euros_constants": 2.126415625211265,
    "mois_liquidation": 2,
+   "reversion": null
+  }
+ },
+ "ea1991c90ac40b38": {
+  "cas": {
+   "requete": {
+    "age_reference": "fixe_apres_bascule",
+    "bascule": "2026",
+    "conversion_acquis": "reference",
+    "debut": "22",
+    "emploi": "cor_2026",
+    "enfants": "0",
+    "euros": "2026",
+    "indexation": "triple_lock_inverse",
+    "liquidation": "62",
+    "naissance": "1936-01-01",
+    "primes": "0",
+    "profil": "plat",
+    "projection": "cor_reference",
+    "salaire": "2",
+    "sexe": "H",
+    "statut": "agent_general_assurance",
+    "stock": "prix",
+    "table": "unisexe"
+   }
+  },
+  "cle": "1936-01-01|62|",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 13079.925729940636,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "34,319.43 points × valeur de service 0.268496 € × coefficient d'anticipation 0.8100",
+      "montant": 7463.856383565637,
+      "regime": "cavamac_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "150/60 de l'allocation aux vieux travailleurs salariés 2,642.86 € (160 trimestres, 150 au plus) × coefficient d'anticipation 0.8500",
+      "montant": 5616.069346374999,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.0,
+    "trimestres_requis": 0,
+    "trimestres_valides": 160
+   },
+   "annee_liquidation": 1998,
+   "coefficient_euros_constants": 1.573753049962616,
+   "mois_liquidation": 1,
    "reversion": null
   }
  },

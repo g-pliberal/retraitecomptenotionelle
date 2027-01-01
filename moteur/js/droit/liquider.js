@@ -6595,6 +6595,26 @@ export function coefficientParAnneeDAge(bareme, age) {
   return table[Math.max(0, rang)];
 }
 
+/** La fiche dont la version d'avant le 1er juillet 2011 porte les coefficients
+ * de la CAVAMAC par année d'âge. */
+export const FICHE_DES_COEFFICIENTS_CAVAMAC = "cavamac_minoration_age_seul";
+
+/**
+ * LES COEFFICIENTS DE LA CAVAMAC avant ses statuts de 2011 : « 60 ans avec
+ * coefficient de minoration, de 0,72 à 60 ans à 0,93 à 64 ans » (CNAVPL,
+ * 30 mars 2009, annexe 4), celui de l'âge révolu, et non cinq points par année
+ * qui manque. La table s'arrête à soixante ans : la pension que la base ouvre
+ * plus tôt prend le premier. `null` pour un autre régime ou une autre date.
+ */
+function baremeCavamac(moteur, periode, carriere) {
+  const date = dateDEffet(carriere);
+  if (periode.regime !== "cavamac_complementaire" || date === null) {
+    return null;
+  }
+  const regle = moteur.fichesDatees.regle(FICHE_DES_COEFFICIENTS_CAVAMAC, date);
+  return regle?.coefficients_par_annee_d_age ? regle : null;
+}
+
 /**
  * La version `bareme` de l'article 16 exonère-t-elle l'assuré par l'âge et la
  * durée qu'elle nomme ? L'agent non titulaire, encore agent à la liquidation
@@ -7113,9 +7133,11 @@ export function abattementPoints(moteur, periode, carriere, trimestres, requis, 
     || periode.abattement_points === "ircec_avant_2014"
     || periode.abattement_points === "ircec_age_seul"
     || periode.abattement_points === "cavom") {
-    abattement = abattementIrcec(
-      moteur, periode, carriere, trimestres, requis, ageLiquidation, anneeLiquidation,
-    );
+    const bareme = baremeCavamac(moteur, periode, carriere);
+    abattement = bareme !== null ? coefficientParAnneeDAge(bareme, ageLiquidation)
+      : abattementIrcec(
+        moteur, periode, carriere, trimestres, requis, ageLiquidation, anneeLiquidation,
+      );
   } else {
     abattement = abattementRegimeDeBase(
       moteur, periode, carriere, trimestres, requis, ageLiquidation, anneeLiquidation, handicap,

@@ -42,10 +42,9 @@ inventaire:
     5,04 % depuis 2005, celui
     que la CNAVPL a tracé pour le COR de 2000 à 2004, et celui de 2000,
     5,84 %, avant.
-    La règle d'âge d'avant le
-    1er juillet 2011, publiée au Journal
-    officiel en fac-similé et au Bulletin officiel, est supposée celle des
-    statuts de 2011. Le capital unique versé sous 1 500 points (statuts de
+    Les statuts d'avant le 1er juillet 2011, au seul Bulletin officiel, ne sont
+    pas lus : la minoration et la majoration d'âge y sont celles que la CNAVPL
+    décrit en mars 2009. Le capital unique versé sous 1 500 points (statuts de
     2011, article 21 ; règlement de 2026, article 10 ; fiche
     `capital_unique_cavamac`) est compté au départ, à la valeur de service
     de la date d'effet, quand le texte le verse au plus tôt à l'âge du taux
@@ -66,8 +65,8 @@ liquidation:
     au: 2011-07-01
     textes: {}
     notes: >-
-      LES STATUTS DE 1967, PRÉSUMÉS CEUX DE 2011. Le régime est institué par
-      le décret n° 67-1169 du 22 décembre 1967 (JORFTEXT000000852184), dont
+      LES STATUTS DE 1967, TELS QUE LA CNAVPL LES DÉCRIT EN 2009. Le régime
+      est institué par le décret n° 67-1169 du 22 décembre 1967 (JORFTEXT000000852184), dont
       l'article 4 renvoie aux statuts ; ceux-ci sont approuvés par l'arrêté
       du 22 décembre 1967 (JORFTEXT000000660274, JO du 28 décembre 1967) et
       modifiés le 30 mars 1972 (JORFTEXT000000283882), le 7 juillet 1975
@@ -76,9 +75,11 @@ liquidation:
       12 janvier 1990 (« art. 12 et 15 », Bulletin officiel n° 90-05,
       JORFTEXT000000342796), le 11 août 1998 (« art. 1er à 10, 12, 13, 15,
       15 bis, 16, 19 bis et 20 à 23 », Bulletin officiel n° 98-38,
-      JORFARTI000001232209) et le 17 décembre 2007 (articles 1er, 3, 4 et 5
-      seulement, JORFARTI000017890649). L'index de la DILA n'a de ces
-      arrêtés que les titres, et les fac-similés du Journal officiel, lus le
+      JORFARTI000001232209). Ceux du 23 décembre 1992, du 9 août 1993, du
+      11 août 1994, du 17 décembre 2001, du 26 décembre 2003 et du
+      17 décembre 2007 ne touchent ni l'article 15 ni l'article 16 (fiche
+      `cavamac_minoration_age_seul`). L'index de la DILA n'a des premiers
+      que le titre ou une mention, et les fac-similés du Journal officiel, lus le
       4 décembre 2026, guère plus : celui du 28 décembre 1967 publie le
       décret et la seule mention de l'arrêté (« sont approuvés, tels qu'ils
       sont annexés au présent arrêté, les statuts »), sans l'annexe ; ceux
@@ -88,32 +89,36 @@ liquidation:
       de 1983 est au Journal officiel complémentaire n° 280 du 3 décembre
       1983, absent du fascicule lu. Les Bulletins officiels de 1975, de 1990
       et de 1998 sont introuvables en ligne. Aucun renvoi de cette ligne ne
-      cite donc de texte : chacun présume la règle des statuts de 2011 —
-      taux plein à l'âge de L. 161-17-2 augmenté de cinq ans, 65 ans pour
-      ces générations, liquidation dès l'âge légal, 5 % par tranche de
-      douze mois —, aucune majoration, aucune catégorie servie sans
-      minoration. UNE PISTE NON CONFIRMÉE, d'un site tiers : un barème
-      d'anticipation de 0,72 à 60 ans, 0,76 à 61, 0,81 à 62, 0,87 à 63 et
-      0,93 à 64 ans, là où la présomption sert 0,75, 0,80, 0,85, 0,90 et
-      0,95. UN CAPITAL EXISTAIT AUSSI : en 2001, une question écrite
+      cite donc de texte. LA RÈGLE D'ÂGE est celle que la CNAVPL résume le
+      30 mars 2009 pour le Conseil d'orientation des retraites (séance du
+      8 avril 2009, document n° 11, annexes 4 et 5, pages 34 et 35) : taux
+      plein à « 65 ans » ; « 60 ans avec coefficient de minoration, de 0,72 à
+      60 ans à 0,93 à 64 ans », la table entière à la fiche ; sans
+      minoration « 60 ans : en cas d'inaptitude, pour les anciens
+      combattants » ; « Au-delà de 65 ans et jusqu'à 69 ans 5% par an », que le
+      modèle lit comme quatre années pleines au plus. Présumée avant 1998. UN CAPITAL
+      EXISTAIT AUSSI : en 2001, une question écrite
       (Assemblée nationale, n° 56297, JO du 8 janvier 2001) vise « les
       dispositions statutaires relatives au remboursement de la
       contre-valeur des points acquis » pour un agent de 899 points ; son
-      seuil et sa formule ne sont pas lus. L'ÂGE DU TAUX PLEIN se lit à la
-      génération dans la table du 1° de L. 351-8, qui commence à la
-      génération 1930 ; `age_taux_plein`, 65 ans, vaut pour les générations
-      d'avant.
+      seuil et sa formule ne sont pas lus. Un site tiers (retraite.com) les
+      dit de 1 500 points et de dix fois la pension annuelle, à 65 ans : une
+      piste, non servie.
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
     age_taux_plein: 65
-    age_taux_plein_par_generation: age_annulation_decote
     duree_requise_trimestres: null
     taux_plein: 1.0
     salaire_reference: carriere_entiere
-    decote_par_trimestre: 0.0125
+    decote_par_trimestre: null
     decote_annulee_par_la_duree: cavamac_minoration_age_seul
     abattement_points: cavamac_minoration_age_seul
-    surcote_par_trimestre: null
+    surcote_par_trimestre: 0.0125
+    surcote_points: cavamac_minoration_age_seul
+    surcote_pas_trimestres: 4
+    surcote_trimestres_maximum: 16
+    age_sans_coefficient_de_l_inapte: 60
+    categories_sans_coefficient: [taux_plein_anciens_combattants_prisonniers]
     avantages_non_contributifs: [reversion]
   - du: 2011-07-01
     au: 2023-09-01
@@ -569,7 +574,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-31, regle: "c6f133821d51"}
+  relue: {le: 2027-01-01, regle: "ada973a26522"}
   ident: cavamac
   rang: 170
   famille: independant
