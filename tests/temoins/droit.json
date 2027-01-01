@@ -30,6 +30,13 @@
   ],
   "rendu": "c0ee09312aaccc89"
  },
+ "0077843f78ffb3be": {
+  "fonctions": [
+   "scenario_actuel.calculer",
+   "simulateur.carriere_simple"
+  ],
+  "rendu": "974cfd66bef832fa"
+ },
  "0090e4804cfa4601": {
   "fonctions": [
    "calendrier.origine_des_ages"
@@ -1001,6 +1008,13 @@
    "simulateur.carriere_simple"
   ],
   "rendu": "881f49be58fea27d"
+ },
+ "0c6c41a192a34db6": {
+  "fonctions": [
+   "scenario_actuel.calculer",
+   "simulateur.carriere_simple"
+  ],
+  "rendu": "beae5e5a72db8406"
  },
  "0ca1e510d8ae26d5": {
   "fonctions": [
@@ -2769,6 +2783,12 @@
   ],
   "rendu": "b20f6ccf2a770a4a"
  },
+ "2358cfebb7b973e7": {
+  "fonctions": [
+   "releve.construire.durees.emplois"
+  ],
+  "rendu": "9425a894b9130ae9"
+ },
  "235f329f01c55d48": {
   "fonctions": [
    "scenario_actuel.calculer"
@@ -2781,6 +2801,12 @@
    "simulateur.carriere_simple"
   ],
   "rendu": "72e6abc621fe13bb"
+ },
+ "237c9896314a284e": {
+  "fonctions": [
+   "calendrier.origine_des_ages"
+  ],
+  "rendu": "e3614c215ff0f7e4"
  },
  "237d9315209b6901": {
   "fonctions": [
@@ -14753,6 +14779,12 @@
    "ouvrir.duree_requise"
   ],
   "rendu": "ef13c667f1bef646"
+ },
+ "b4d0af0b2da126d2": {
+  "fonctions": [
+   "releve.construire.durees.emplois"
+  ],
+  "rendu": "516457f0ad58dbfc"
  },
  "b4dc193e42a1a921": {
   "fonctions": [

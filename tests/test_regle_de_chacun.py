@@ -50,6 +50,10 @@ SERVICES_APRES_L_AGE = {"fonctionnaire_territorial_hospitalier_super_actif"}
 #: d'une génération peut basculer, et le texte qui le veut ; plusieurs plages
 #: quand le texte en veut plusieurs.
 A_L_ANNEE_D_EFFET = {
+    ("fonction_publique_etat", "age"): (1996, 2000, (
+        "loi n° 96-452 du 28 mai 1996, article 24, II et III : le surveillant de prison part à cinq "
+        "ans d'une limite d'âge que la loi abaisse d'un an chaque 1er janvier, de soixante ans à "
+        "cinquante-cinq en 2000 (fiche services_des_emplois_classes)")),
     ("cafat_nouvelle_caledonie", "age"): ((2009, 2014, (
         "délibération n° 458 du 8 janvier 2009, article 4, rédaction de 2009 (JONC "
         "n° 8281) : l'anticipation de vingt trimestres en 2009, deux de moins chaque "

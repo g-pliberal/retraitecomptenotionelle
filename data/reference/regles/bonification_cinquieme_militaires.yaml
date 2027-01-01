@@ -322,7 +322,7 @@ versions:
       la même bonification, « à tous les militaires et anciens militaires », sans
       réduction avec l'âge ; elle et les bonifications des emplois classés « peuvent se
       cumuler, dans la limite de vingt trimestres », où le modèle compte celle-ci la
-      première (fiche bonification_cinquieme_police_penitentiaire) ; le pourcentage
+      première, puis celle des policiers et celle des surveillants de prison ; le pourcentage
       maximum, augmenté de cinq points « du chef des bonifications prévues aux a à i »
     conditions: >-
       dix-sept ans de services militaires effectifs, ou la radiation pour invalidité ;

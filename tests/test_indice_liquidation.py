@@ -253,7 +253,7 @@ def projection() -> SimulateurDeDonnees:
 def test_chaque_statut_a_primes_suit_la_caisse_qui_le_pensionne(projection):
     series = primes_projetees_en_donnees(projection)
     caisses = {"fonctionnaire_etat": CIVILS, "fonctionnaire_etat_actif": CIVILS,
-               "fonctionnaire_etat_super_actif": CIVILS, "militaire": MILITAIRES,
+               "policier": CIVILS, "militaire": MILITAIRES,
                "fonctionnaire_territorial_hospitalier": CNRACL,
                "fonctionnaire_territorial_hospitalier_actif": CNRACL}
     assert set(series) == {*caisses, "contractuel_public"}

@@ -1,0 +1,446 @@
+schema_version: 1
+id: bonification_cinquieme_surveillance_penitentiaire
+intitule: >-
+  Bonification du cinquième des surveillants de prison : un cinquième du temps passé dans le
+  corps avant sa limite d'âge, une annuité au plus en 1996 et une de plus chaque année jusqu'à
+  cinq en 2000, aux services liquidés dans la limite du pourcentage de 75 % et à la durée
+  d'assurance de la décote ; réservée, jusqu'en août 2023, à l'agent qui prend sa retraite
+  dans le corps, ouverte depuis aux anciens agents.
+domaine: duree
+regimes:
+- fonction_publique_etat
+etape: compter_les_durees
+face: droit
+etat: approchee
+lit:
+- les années servies dans le statut fonctionnaire_etat_super_actif, jusqu'à la liquidation
+- la limite d'âge du corps, sans ses reculs (fiche limite_age_fonction_publique)
+- l'âge minoré de la génération ou de l'année (fiche services_des_emplois_classes), et la
+  durée de services super-actifs qui l'ouvre (legislation/categorie_active.csv)
+- le dernier emploi public, et le mois de la radiation des cadres, au bout des congés
+- la radiation des cadres pour invalidité, ou par la limite d'âge du dernier emploi
+  public (fiche pension_a_la_limite_d_age)
+- le décès dans un emploi public, pour la pension que le défunt aurait pu obtenir
+- les bonifications du cinquième des militaires et des policiers, qui se comptent avant elle
+- liquidation.date_effet
+ecrit:
+- les trimestres de bonification, aux services liquidés de la fonction publique de
+  l'État et à sa durée d'assurance pour la décote (Durees.emplois)
+dates_qui_decident:
+- liquidation.date_effet
+# Les paramètres sont ceux de la bonification des policiers
+# (`bonification_cinquieme_police_penitentiaire`), sauf `avant_la_limite_d_age` : les services
+# accomplis au-delà de la limite d'âge du corps ne font pas de bonification, mais ne réduisent
+# pas celle que les autres ont faite, comme `age_de_reduction` le fait à la police.
+versions:
+- id: avant_la_loi_de_1996
+  statut: lue
+  textes:
+  - id: LEGIARTI000006696955
+    article: loi n° 96-452, article 24
+    en_vigueur: 1996-05-29
+    lu_le: 2027-01-01
+    citation: >-
+      « A titre transitoire, la limite d'âge […] est fixée à : - cinquante-neuf ans du 1er
+      janvier au 31 décembre 1996 […] la bonification précitée ne peut être supérieure à : -
+      une annuité pour les pensions prenant effet en 1996 »
+  nee_de: LEGIARTI000006696955
+  bornes:
+    liquidation.date_effet: [null, 1996-01-01]
+  contenu:
+    droit: >-
+      aucune bonification : le surveillant part à soixante ans avec ses seuls services
+    parametres:
+      existe: false
+  exemples: [garde_des_sceaux_surveillant_avant_la_loi_de_1996]
+- id: annee_1996
+  statut: lue
+  textes:
+  - id: LEGIARTI000006696955
+    article: loi n° 96-452, article 24
+    en_vigueur: 1996-05-29
+    lu_le: 2027-01-01
+    citation: >-
+      « une annuité pour les pensions prenant effet en 1996 »
+  nee_de: LEGIARTI000006696955
+  bornes:
+    liquidation.date_effet: [1996-01-01, 1997-01-01]
+  contenu:
+    droit: la bonification de la version `cinq_annuites`, une annuité au plus
+    conditions: >-
+      les mêmes, la limite d'âge étant celle de l'année, cinquante-neuf ans, et l'âge minoré, à cinq
+      ans d'elle, cinquante-quatre ans
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [fonctionnaire_etat_super_actif]
+      regime: fonction_publique_etat
+      classement: super_active
+      fraction: 0.2
+      plafond_trimestres: 4
+      condition: duree_de_l_age_minore
+      limite_d_age: de_l_emploi
+      avant_la_limite_d_age: true
+      en_fonction: true
+      au_dela_du_maximum: false
+      cumul_maximum_trimestres: null
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er janvier 2027, dans les réponses du garde des Sceaux aux questions n° 12697 (JO Sénat
+    du 22 février 1996, p. 419) et n° 09829 (22 octobre 1998, p. 3374) et au rapport du Sénat
+    n° 204 (1995-1996) : les étapes, sans pension chiffrée d'un départ de 1996 à 1999
+- id: annee_1997
+  statut: lue
+  textes:
+  - id: LEGIARTI000006696955
+    article: loi n° 96-452, article 24
+    en_vigueur: 1996-05-29
+    lu_le: 2027-01-01
+    citation: >-
+      « deux annuités pour les pensions prenant effet en 1997 »
+  nee_de: LEGIARTI000006696955
+  bornes:
+    liquidation.date_effet: [1997-01-01, 1998-01-01]
+  contenu:
+    droit: la bonification de la version `cinq_annuites`, deux annuités au plus
+    conditions: >-
+      les mêmes, la limite d'âge étant celle de l'année, cinquante-huit ans, et l'âge minoré, à cinq
+      ans d'elle, cinquante-trois ans
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [fonctionnaire_etat_super_actif]
+      regime: fonction_publique_etat
+      classement: super_active
+      fraction: 0.2
+      plafond_trimestres: 8
+      condition: duree_de_l_age_minore
+      limite_d_age: de_l_emploi
+      avant_la_limite_d_age: true
+      en_fonction: true
+      au_dela_du_maximum: false
+      cumul_maximum_trimestres: null
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er janvier 2027, dans les réponses du garde des Sceaux aux questions n° 12697 (JO Sénat
+    du 22 février 1996, p. 419) et n° 09829 (22 octobre 1998, p. 3374) et au rapport du Sénat
+    n° 204 (1995-1996) : les étapes, sans pension chiffrée d'un départ de 1996 à 1999
+- id: annee_1998
+  statut: lue
+  textes:
+  - id: LEGIARTI000006696955
+    article: loi n° 96-452, article 24
+    en_vigueur: 1996-05-29
+    lu_le: 2027-01-01
+    citation: >-
+      « trois annuités pour les pensions prenant effet en 1998 »
+  nee_de: LEGIARTI000006696955
+  bornes:
+    liquidation.date_effet: [1998-01-01, 1999-01-01]
+  contenu:
+    droit: la bonification de la version `cinq_annuites`, trois annuités au plus
+    conditions: >-
+      les mêmes, la limite d'âge étant celle de l'année, cinquante-sept ans, et l'âge minoré, à cinq
+      ans d'elle, cinquante-deux ans
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [fonctionnaire_etat_super_actif]
+      regime: fonction_publique_etat
+      classement: super_active
+      fraction: 0.2
+      plafond_trimestres: 12
+      condition: duree_de_l_age_minore
+      limite_d_age: de_l_emploi
+      avant_la_limite_d_age: true
+      en_fonction: true
+      au_dela_du_maximum: false
+      cumul_maximum_trimestres: null
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er janvier 2027, dans les réponses du garde des Sceaux aux questions n° 12697 (JO Sénat
+    du 22 février 1996, p. 419) et n° 09829 (22 octobre 1998, p. 3374) et au rapport du Sénat
+    n° 204 (1995-1996) : les étapes, sans pension chiffrée d'un départ de 1996 à 1999
+- id: annee_1999
+  statut: lue
+  textes:
+  - id: LEGIARTI000006696955
+    article: loi n° 96-452, article 24
+    en_vigueur: 1996-05-29
+    lu_le: 2027-01-01
+    citation: >-
+      « quatre annuités pour les pensions prenant effet en 1999 »
+  nee_de: LEGIARTI000006696955
+  bornes:
+    liquidation.date_effet: [1999-01-01, 2000-01-01]
+  contenu:
+    droit: la bonification de la version `cinq_annuites`, quatre annuités au plus
+    conditions: >-
+      les mêmes, la limite d'âge étant celle de l'année, cinquante-six ans, et l'âge minoré, à cinq
+      ans d'elle, cinquante et un ans
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [fonctionnaire_etat_super_actif]
+      regime: fonction_publique_etat
+      classement: super_active
+      fraction: 0.2
+      plafond_trimestres: 16
+      condition: duree_de_l_age_minore
+      limite_d_age: de_l_emploi
+      avant_la_limite_d_age: true
+      en_fonction: true
+      au_dela_du_maximum: false
+      cumul_maximum_trimestres: null
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er janvier 2027, dans les réponses du garde des Sceaux aux questions n° 12697 (JO Sénat
+    du 22 février 1996, p. 419) et n° 09829 (22 octobre 1998, p. 3374) et au rapport du Sénat
+    n° 204 (1995-1996) : les étapes, sans pension chiffrée d'un départ de 1996 à 1999
+- id: cinq_annuites
+  statut: lue
+  textes:
+  - id: LEGIARTI000006696955
+    article: loi n° 96-452, article 24
+    en_vigueur: 1996-05-29
+    lu_le: 2027-01-01
+    citation: >-
+      « Les fonctionnaires des corps mentionnés au I ci-dessus bénéficient, s'ils sont radiés
+      des cadres par limite d'âge ou par invalidité, d'une bonification pour la liquidation de
+      la pension égale au cinquième du temps qu'ils ont effectivement passé en position
+      d'activité dans ces corps. Cette bonification ne peut être supérieure à cinq annuités.
+      Les services accomplis au-delà de la limite d'âge ne sont pas pris en compte pour le
+      calcul de la bonification. […] La bonification peut leur être accordée », aux
+      fonctionnaires « admis à la retraite sur leur demande » à l'âge minoré, « ainsi qu'aux
+      femmes fonctionnaires remplissant les mêmes conditions qui ont droit à la jouissance
+      immédiate de leur pension au titre du 3° du I de l'article L. 24 »
+  - id: LEGIARTI000006696956
+    article: loi n° 96-452, article 24
+    en_vigueur: 2007-02-06
+    lu_le: 2027-01-01
+    citation: >-
+      la même bonification, « s'ils se trouvent à moins de cinq ans de la limite d'âge », sans
+      plus lire cet âge au 1er janvier, et « aux fonctionnaires remplissant les mêmes
+      conditions et dont la pension peut être liquidée au titre du 3° du I de l'article L. 24 »
+  - id: LEGIARTI000023033660
+    article: loi n° 96-452, article 24
+    en_vigueur: 2011-07-01
+    lu_le: 2027-01-01
+    citation: >-
+      « La limite d'âge […] est fixée à cinquante-sept ans […] vingt-sept années de services
+      effectifs »
+  - id: LEGIARTI000044460297
+    article: loi n° 96-452, article 24
+    en_vigueur: 2022-03-01
+    lu_le: 2027-01-01
+    citation: la limite d'âge passe au code général de la fonction publique, le reste ne change pas
+  - id: LEGIARTI000006362768
+    article: L. 39
+    en_vigueur: 2004-01-01
+    citation: >-
+      « b) Si le fonctionnaire a obtenu ou pouvait obtenir une pension accordée dans le cas
+      prévu à l'article L. 4 (2°), que le mariage soit antérieur à l'événement qui a amené
+      la mise à la retraite ou la mort du fonctionnaire. »
+  nee_de: LEGIARTI000006696955
+  bornes:
+    liquidation.date_effet: [2000-01-01, 2023-09-01]
+  contenu:
+    droit: >-
+      « une bonification pour la liquidation de la pension égale au cinquième du temps qu'ils
+      ont effectivement passé en position d'activité dans ces corps », cinq annuités au plus ;
+      « les services accomplis au-delà de la limite d'âge ne sont pas pris en compte », que
+      l'agent la dépasse pour ses enfants ou pour une carrière incomplète
+    conditions: >-
+      être dans le corps quand on est radié des cadres, et l'être pour invalidité, par limite
+      d'âge, ou admis à la retraite sur sa demande, à vingt-cinq années de services dans le
+      corps, vingt-sept depuis la loi du 9 novembre 2010, et à moins de cinq ans de la limite
+      d'âge, c'est-à-dire à l'âge minoré ; la mère, puis le parent, de trois enfants qui part
+      plus tôt n'a la bonification qu'aux mêmes conditions ; à la pension de réversion de qui
+      meurt dans ces fonctions, comme s'il en partait invalide
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [fonctionnaire_etat_super_actif]
+      regime: fonction_publique_etat
+      classement: super_active
+      fraction: 0.2
+      plafond_trimestres: 20
+      condition: duree_de_l_age_minore
+      limite_d_age: de_l_emploi
+      avant_la_limite_d_age: true
+      en_fonction: true
+      au_dela_du_maximum: false
+      cumul_maximum_trimestres: null
+      fiabilite: haute
+  exemples: [garde_des_sceaux_surveillant_a_cinquante_cinq_ans]
+- id: loi_du_14_avril_2023
+  statut: lue
+  textes:
+  - id: LEGIARTI000047453009
+    article: loi n° 96-452, article 24
+    en_vigueur: 2023-09-01
+    lu_le: 2027-01-01
+    citation: >-
+      « Les fonctionnaires appartenant ou ayant appartenu aux corps du personnel de
+      surveillance de l'administration pénitentiaire bénéficient, sous réserve de vérifier la
+      condition de durée de services mentionnée au onzième alinéa du 1° du I de l'article
+      L. 24 du code des pensions civiles et militaires de retraite, d'une bonification pour la
+      liquidation de la pension égale au cinquième du temps qu'ils ont effectivement passé en
+      position d'activité dans ces corps. Cette bonification ne peut être supérieure à cinq
+      annuités. La condition de durée de services mentionnée au premier alinéa n'est pas
+      applicable aux fonctionnaires radiés des cadres pour invalidité ou par limite d'âge. »
+  - id: LEGIARTI000048697310
+    article: loi n° 96-452, article 24
+    en_vigueur: 2023-12-28
+    lu_le: 2027-01-01
+    citation: >-
+      « Les fonctionnaires et anciens fonctionnaires appartenant ou ayant appartenu aux corps
+      du personnel de surveillance », le reste inchangé
+  - {id: LEGIARTI000047452833, article: L. 12, en_vigueur: 2023-09-01, citation: "dans la limite de vingt trimestres"}
+  - id: LEGIARTI000054978195
+    article: décret n° 2003-1306 (CNRACL), article 15
+    en_vigueur: 2026-10-14
+    lu_le: 2026-12-24
+    citation: >-
+      « 8° Les bonifications accordées aux anciens fonctionnaires de la police nationale,
+      aux anciens douaniers de la branche surveillance, aux anciens fonctionnaires du corps
+      des personnels de surveillance de l'administration pénitentiaire et aux anciens
+      ingénieurs du contrôle de la navigation aérienne », mot pour mot depuis le
+      1er septembre 2023 (LEGIARTI000047633112) ; « IV. - Les bonifications mentionnées aux
+      7° et 8° du I et au II se cumulent dans la limite de vingt trimestres. »
+  - id: LEGIARTI000054978200
+    article: décret n° 2004-1056 (ouvriers de l'État), article 12
+    en_vigueur: 2026-10-14
+    lu_le: 2026-12-24
+    citation: >-
+      « 7° Les bonifications accordées aux anciens fonctionnaires de la police nationale,
+      […] », et aux mêmes que l'article 15 de la CNRACL, mot pour mot depuis le
+      1er septembre 2023 (LEGIARTI000047633197)
+  nee_de: LEGIARTI000047453009
+  bornes:
+    liquidation.date_effet: [2023-09-01, null]
+  contenu:
+    droit: >-
+      la même bonification, aux agents « appartenant ou ayant appartenu » au corps, sans plus
+      écarter les services accomplis au-delà de la limite d'âge ; cumulée avec les
+      bonifications des militaires et des autres emplois classés « dans la limite de vingt
+      trimestres » (L. 12) ; la CNRACL et le régime des ouvriers de l'État la reprennent
+    conditions: >-
+      « la condition de durée de services mentionnée au onzième alinéa du 1° du I de
+      l'article L. 24 » : vingt-sept années de services super-actifs, ceux de la police, des
+      égouts et de l'institut médico-légal compris (`services_comptes`), sauf radiation pour
+      invalidité ou par limite d'âge, ou mort dans un emploi public
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [fonctionnaire_etat_super_actif]
+      regime: fonction_publique_etat
+      classement: super_active
+      fraction: 0.2
+      plafond_trimestres: 20
+      condition: duree_de_l_age_minore
+      services_comptes: [fonctionnaire_etat_super_actif, policier,
+        fonctionnaire_territorial_hospitalier_super_actif]
+      limite_d_age: de_tout_emploi
+      avant_la_limite_d_age: false
+      en_fonction: false
+      au_dela_du_maximum: false
+      cumul_maximum_trimestres: 20
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er janvier 2027, au service des retraites de l'État, sa page « Le calcul de la pension »
+    et le support de son webinaire du même nom : la bonification y est nommée, sans pension
+    chiffrée de surveillant
+approximations:
+- version: [annee_1996, annee_1997, annee_1998, annee_1999, cinq_annuites]
+  ecart: >-
+    L'âge minoré et la durée de services se lisent au mois du départ, quand la loi les voulait
+    réunis « au 1er janvier de l'année considérée », jusqu'au 5 février 2007 : le modèle sert la
+    bonification dès le mois où l'agent atteint cet âge, et non l'année suivante.
+  effet: la bonification vient onze mois trop tôt au plus, à qui part sur sa demande
+- version: [annee_1996, annee_1997, annee_1998, annee_1999, cinq_annuites]
+  ecart: >-
+    Qui quitte son corps à l'âge minoré, avec sa durée de services, puis travaille dans le
+    privé, y est réputé admis à la retraite, et garde la bonification à la pension qu'il
+    prend plus tard, sous le plafond de l'année où elle commence ; démissionnaire ou révoqué, il
+    n'aurait rien : la saisie ne dit pas comment il part.
+  effet: >-
+    né en janvier 1945 et parti à cinquante-quatre ans, en 1999, il a vingt trimestres s'il attend
+    2002, et seize s'il prend sa pension aussitôt
+- version: [annee_1996, annee_1997, annee_1998, annee_1999, cinq_annuites]
+  ecart: >-
+    Un congé de maladie tient l'agent dans son corps aussi longtemps qu'il dure à la saisie,
+    quand la loi le borne à un an, à trois pour la longue maladie et à cinq pour la longue
+    durée (n° 84-16, article 34, LEGIARTI000042567457) : la saisie ne dit pas lequel.
+  effet: non mesuré ; les agents malades plus d'un an avant leur départ
+- version: [annee_1996, annee_1997, annee_1998, annee_1999, cinq_annuites, loi_du_14_avril_2023]
+  ecart: >-
+    La bonification entre aussi à la durée tous régimes, que le régime général oppose à
+    sa propre décote : reste à lire si la Cnav l'y reçoit.
+  effet: non mesuré ; ne joue que pour l'ancien surveillant passé au privé
+- version: [loi_du_14_avril_2023]
+  ecart: >-
+    L'ancien militaire ou l'ancien policier devenu surveillant a deux bonifications pour vingt
+    trimestres, et L. 12 ne dit pas laquelle s'écrête. Le modèle garde entières celle des
+    militaires, puis celle des policiers.
+  effet: non mesuré ; seule celle des militaires porte la pension au-delà de 75 %
+sources:
+  lu_le: 2027-01-01
+  prochaine_relecture: 2027-04-30
+  lectures:
+  - type: legifrance
+    reference: >-
+      loi n° 96-452 du 28 mai 1996, article 24, ses six rédactions dans l'index LEGI
+      (LEGIARTI000006696955 à LEGIARTI000048697310)
+    date: 2023-12-28
+  - type: autre
+    reference: >-
+      réponse du garde des Sceaux à la question écrite n° 09829, JO Sénat du 22 octobre 1998,
+      p. 3374 : « cinq annuités de bonification maximum », « les années effectuées au-delà de la
+      limite d'âge ne sont toutefois pas prises en compte dans le calcul de la bonification », et
+      les deux exemples de la fiche
+    url: https://www.senat.fr/questions/base/1998/qSEQ980709829.html
+    date: 1998-10-22
+  - type: autre
+    reference: >-
+      Sénat, rapport n° 204 (1995-1996) sur la future loi n° 96-452, article 10 : la limite
+      d'âge abaissée « de 60 à 55 ans » et la bonification, par étapes jusqu'en 2000
+    date: 1996-02-07
+textes_sans_effet:
+- id: LEGIARTI000053280361
+  article: L. 12
+  en_vigueur: 2025-12-31
+  motif: >-
+    n'ajoute que le b ter, un trimestre par enfant né depuis 2004, aux pensions d'après août 2026 ;
+    la limite de vingt trimestres ne change pas
+code:
+  javascript: >-
+    moteur/js/regimes.js : FichesDatees ; moteur/js/droit/compter.js :
+    trimestresDesEmplois, trimestresDUnEmploi, conditionDUnEmploi, ageMinore,
+    emploiALaRadiation, invalideOuMortEnService, dispenseALaLimiteDAge ;
+    moteur/js/droit/limite_age.js : limiteDeLaLigne ; moteur/js/droit/coordonner.js :
+    dernierEmploiPublic ; moteur/js/droit/liquider.js : liquiderChaqueRegime
+  parametres: >-
+    contenu.parametres de chaque version : existe, nature, statuts, regime, classement,
+    fraction, plafond_trimestres, condition, services_comptes, limite_d_age,
+    avant_la_limite_d_age, en_fonction, au_dela_du_maximum, cumul_maximum_trimestres, fiabilite
+  tests: [tests/test_surveillants_penitentiaires.py, tests/test_bonifications_emplois.py]
+  moteur: >-
+    Le paquet du site porte ses versions.
+historique:
+- >-
+  2027-01-01 — sortie de la fiche de la police (action 193) : le surveillant avait la
+  bonification du policier à toute date depuis 1957, cinq annuités dès sa naissance, et la
+  voyait réduite de ses services d'après cinquante-cinq puis cinquante-sept ans, quand la loi
+  les écarte seulement de son calcul. Entré à vingt-cinq ans, il avait vingt trimestres et
+  12 504 € par an, né en janvier 1935 et parti en février 1990 ; il n'en a aucun, et 10 718 €.
+  Né en juin 1945 et parti en juillet 1999, il en a seize et 14 658 €, et non vingt et 15 102 €.
+effet: >-
+  Le surveillant de prison qui prend sa retraite dans son corps depuis 1996 : né en juin 1950,
+  entré à vingt-cinq ans et parti à cinquante ans, en juillet 2000, il reçoit 12 906 € par an,
+  pour 120 trimestres sur 150, et non les 10 755 € de ses 100 trimestres de services.

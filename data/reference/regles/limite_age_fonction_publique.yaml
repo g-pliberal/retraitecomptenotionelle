@@ -66,7 +66,7 @@ versions:
     age_atteint: [null, 1976-01-01]
   contenu:
     parametres:
-      limites: {sedentaire: 70, active: 60, police_penitentiaire: 55}
+      limites: {sedentaire: 70, active: 60, police: 55, surveillance_penitentiaire: 60}
     droit: >-
       « La limite d'âge est abaissée, pour les fonctionnaires et employés civils des
       services de l'Etat de la catégorie A et de la catégorie B » : catégorie A, la
@@ -106,7 +106,7 @@ versions:
     age_atteint: [1976-01-01, 1985-01-01]
   contenu:
     parametres:
-      limites: {sedentaire: 70, active: 60, police_penitentiaire: 55}
+      limites: {sedentaire: 70, active: 60, police: 55, surveillance_penitentiaire: 60}
       paliers:
       - {depuis: "1977-01-01", sedentaire: 69}
       - {depuis: "1978-01-01", sedentaire: 68}
@@ -137,16 +137,32 @@ versions:
   - {id: LEGIARTI000006368179, article: "décret n° 65-773 du 9 septembre 1965, article 2", en_vigueur: 1985-11-19, citation: "Si aucune limite d'âge n'est déterminée par le statut particulier, la limite d'âge à prendre en considération est celle fixée pour les agents de l'Etat"}
   - {id: LEGIARTI000006362689, article: "L. 10 CPCMR", en_vigueur: 1964-12-01, citation: "Les services accomplis postérieurement à la limite d'âge ne peuvent être pris en compte dans une pension, sauf dans les cas exceptionnels prévus par une loi"}
   - {id: LEGIARTI000006362690, article: "L. 10 CPCMR", en_vigueur: 2004-01-01, citation: "Les services accomplis postérieurement à la limite d'âge dans les conditions prévues par la loi sont pris en compte dans la pension"}
+  - id: LEGIARTI000006696955
+    article: loi n° 96-452, article 24
+    en_vigueur: 1996-05-29
+    lu_le: 2027-01-01
+    citation: >-
+      « La limite d'âge des fonctionnaires appartenant aux corps du personnel de surveillance
+      de l'administration pénitentiaire est fixée à cinquante-cinq ans » (I) ; « A titre
+      transitoire, la limite d'âge des fonctionnaires mentionnés au I ci-dessus est fixée à : -
+      cinquante-neuf ans du 1er janvier au 31 décembre 1996 ; - cinquante-huit ans du 1er
+      janvier au 31 décembre 1997 ; - cinquante-sept ans du 1er janvier au 31 décembre 1998 ; -
+      cinquante-six ans du 1er janvier au 31 décembre 1999 » (III)
   nee_de: JORFTEXT000000320891
   bornes:
     age_atteint: [1985-01-01, 2011-07-01]
   contenu:
     parametres:
-      limites: {sedentaire: 67, active: 60, police_penitentiaire: 55, icna: 57}
+      limites: {sedentaire: 67, active: 60, police: 55, surveillance_penitentiaire: 60, icna: 57}
       sans_report: [icna]
       paliers:
       - {depuis: "1985-07-01", sedentaire: 66}
       - {depuis: "1986-01-01", sedentaire: 65}
+      - {depuis: "1996-01-01", surveillance_penitentiaire: 59}
+      - {depuis: "1997-01-01", surveillance_penitentiaire: 58}
+      - {depuis: "1998-01-01", surveillance_penitentiaire: 57}
+      - {depuis: "1999-01-01", surveillance_penitentiaire: 56}
+      - {depuis: "2000-01-01", surveillance_penitentiaire: 55}
     droit: >-
       « la limite d'âge des fonctionnaires civils de l'Etat est fixée à soixante-cinq ans
       lorsqu'elle était, avant l'intervention de la présente loi, fixée à un âge
@@ -171,6 +187,10 @@ versions:
       5 février 1995, « cinquante-sept ans, sans possibilité de report »
       (LEGIARTI000006450767) ; ni recul ni prolongation, que le paramètre `sans_report`
       refuse à sa classe
+    surveillance_penitentiaire: >-
+      soixante ans, puis un an de moins chaque 1er janvier de 1996 à 2000, jusqu'à
+      cinquante-cinq (loi n° 96-452, article 24, I et III) : l'agent qui a déjà passé la limite
+      nouvelle la trouve atteinte ce jour-là
     services_au_dela: >-
       « Les services accomplis postérieurement à la limite d'âge ne peuvent être pris en
       compte dans une pension, sauf dans les cas exceptionnels prévus par une loi » (L. 10,
@@ -199,7 +219,8 @@ versions:
     age_atteint: [2011-07-01, 2022-03-01]
   contenu:
     parametres:
-      limites_avant: {sedentaire: 65, active: 60, police_penitentiaire: 55, icna: 57}
+      limites_avant:
+        {sedentaire: 65, active: 60, police: 55, surveillance_penitentiaire: 55, icna: 57}
       sans_report: [icna]
       ecart_de_reference: 5
       marche:
@@ -259,7 +280,8 @@ versions:
     age_atteint: [2022-03-01, 2023-06-14]
   contenu:
     parametres:
-      limites_avant: {sedentaire: 65, active: 60, police_penitentiaire: 55, icna: 57}
+      limites_avant:
+        {sedentaire: 65, active: 60, police: 55, surveillance_penitentiaire: 55, icna: 57}
       sans_report: [icna]
       ecart_de_reference: 5
       marche:
@@ -320,7 +342,8 @@ versions:
     age_atteint: [2023-06-14, null]
   contenu:
     parametres:
-      limites_avant: {sedentaire: 65, active: 60, police_penitentiaire: 55, icna: 57}
+      limites_avant:
+        {sedentaire: 65, active: 60, police: 55, surveillance_penitentiaire: 55, icna: 57}
       sans_report: [icna]
       ecart_de_reference: 5
       marche:
@@ -378,6 +401,12 @@ approximations:
 - ecart: >-
     le corps n'est pas saisi : l'actif hors de la police prend soixante-deux ans, soixante
     avant la loi de 2010
+  effet: non mesuré
+- version: [loi_de_1936, loi_de_1975, loi_de_1984]
+  ecart: >-
+    les soixante ans de la surveillance pénitentiaire sont lus en 1996, dans les travaux de la
+    loi qui les abaisse, et prêtés à toutes les années d'avant, comme à l'actif : aucun statut
+    de ce corps d'avant 1996 n'est lu
   effet: non mesuré
 sources:
   lu_le: 2026-10-14
@@ -441,6 +470,13 @@ sources:
       X, XI, XIV, XV, XXIX et XXX ; décret n° 2011-2103 du 30 décembre 2011, articles 1er
       à 8. Lus dans l'index JORF du dépôt
     date: 2026-10-10
+  - type: autre
+    reference: >-
+      Sénat, rapport n° 204 (1995-1996) sur la future loi n° 96-452, article 10 : il « abaisse la
+      limite d'âge des personnels de surveillance de l'administration pénitentiaire de 60 à
+      55 ans » ; « En 1996, la limite d'âge est ramenée de 60 à 59 ans »
+    url: https://www.senat.fr/rap/l95-204/l95-204_mono.html
+    date: 1996-02-07
   - type: service_public
     reference: >-
       fiche F12395, « Jusqu'à quel âge peut-on travailler dans la fonction publique ? » :
@@ -451,6 +487,13 @@ sources:
       à soixante-deux pour la police, cinquante-neuf pour le contrôle aérien
     url: https://www.service-public.gouv.fr/particuliers/vosdroits/F12395
     date: 2026-01-01
+textes_sans_effet:
+- id: LEGIARTI000048697310
+  article: loi n° 96-452, article 24
+  en_vigueur: 2023-12-28
+  motif: >-
+    ne porte plus que la bonification du cinquième ; la limite d'âge est à L. 556-9 du code général
+    de la fonction publique
 code:
   javascript: >-
     moteur/js/droit/limite_age.js : radiation, radier, arreter, emploiDe, classeDe, limiteDe,
@@ -461,7 +504,8 @@ code:
   parametres: >-
     contenu.parametres de chaque version : limites, paliers, limites_avant,
     ecart_de_reference, marche, sans_report
-  tests: [tests/test_limite_age.py, tests/js/moteur.test.js, tests/temoins/simulations.json]
+  tests: [tests/test_limite_age.py, tests/test_surveillants_penitentiaires.py,
+    tests/js/moteur.test.js, tests/temoins/simulations.json]
 historique:
 - >-
   2026-10-10 — née avec l'action 151, étape 2. L'étape 1 avait porté le départ jusqu'à
@@ -487,6 +531,12 @@ historique:
   octobre 2019 et parti en mars 2020 : 187 trimestres, et non 188 ; l'officier né en janvier
   1956, entré en janvier 2002 et radié en mars 2014, qui n'a pas droit à pension : 48
   trimestres rétablis, et non 52.
+- >-
+  2027-01-01 — la classe `police_penitentiaire` est coupée en deux (action 193) : le
+  surveillant de prison, radié à cinquante-cinq ans à toute date comme le policier, ne l'est
+  qu'à soixante avant 1996, et de cinquante-neuf à cinquante-six ans de 1996 à 1999. Né en
+  janvier 1935 et entré à quarante ans, il sert jusqu'en janvier 1995 : 80/150 de 75 % de son
+  traitement, et non 72/150 depuis 1990.
 effet: >-
   Tout fonctionnaire civil dont le départ saisi passe sa limite d'âge est radié des cadres
   à la limite reculée et prolongée par les exceptions que ce départ demande, et sa pension

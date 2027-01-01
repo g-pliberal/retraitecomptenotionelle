@@ -1495,6 +1495,31 @@ def test_la_limite_d_age_atteinte_avant_2004_libere_la_pension_pour_toujours(sim
         (cumul.LIBRE, cumul.FP_2004, "limite_d_age")}
 
 
+@pytest.mark.parametrize("statut, entree, naissance, depart, limite", [
+    ("fonctionnaire_etat_super_actif", 24.0, 1938, 56.0, 60),
+    ("policier", 24.0, 1945, 50.0, 55),
+    ("icna", 47.0, 1944, 55.0, 57),
+])
+def test_avant_2004_la_limite_d_age_de_l_emploi_quitte_libere_la_pension(
+        simulateur, statut, entree, naissance, depart, limite):
+    """Les pensionnés « rayés des cadres […] avant d'avoir atteint la limite d'âge qui leur était
+    applicable dans leur ancien emploi » ne cumulent avec un traitement public qu'à « l'âge
+    correspondant à cette limite d'âge » (L. 86 de 1970) : celle du surveillant de prison parti en
+    1994 est de soixante ans, la loi n° 96-452 ne l'abaissant que depuis 1996 ; celle du policier,
+    de cinquante-cinq ; celle de l'ingénieur du contrôle aérien, de cinquante-sept."""
+    resultat = _cumul_prete(
+        simulateur, naissance, depart,
+        [Metier("fonctionnaire_etat_actif", 22.0), Metier(statut, entree)],
+        _emploi(depart + 0.5, limite + 1.0, affiliation="contractuel_public"),
+        {"fonction_publique_etat": 24000.0},
+        dict.fromkeys(range(naissance + int(depart), 2004), 36000.0))
+    motifs = {mois: motif for mois, (_, motif, _) in
+              _mois_par_mois(resultat, "fonction_publique_etat").items()}
+    assert min(mois for mois, motif in motifs.items() if motif == "limite_d_age") == DateMois(
+        naissance + limite, 2)
+    assert set(motifs.values()) == {"remuneration", "limite_d_age"}
+
+
 def _marin(simulateur, naissance, emploi):
     """Le sort de la pension de la marine partie à cinquante-cinq ans, 18 000 € par an, quand
     ``emploi`` lui rapporte 24 000 € l'année de ses cinquante-six ans."""

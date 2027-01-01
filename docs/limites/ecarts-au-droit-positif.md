@@ -445,9 +445,12 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   (fiche `services_des_emplois_classes`). L'agent passé d'un emploi actif à un
   emploi sédentaire du même régime est présumé n'avoir pas changé de corps, et
   sa décote, avant septembre 2023 ou s'il est né avant 1963, se compte jusqu'à la
-  limite d'âge de l'emploi actif (fiche `pension_a_la_limite_d_age`). Avant
-  septembre 2023, où l'âge minoré était celui d'un corps, le modèle l'ouvre aux
-  surveillants pénitentiaires à toute date, quand ils ne l'ont que depuis 1996.
+  limite d'âge de l'emploi actif (fiche `pension_a_la_limite_d_age`). Depuis le
+  1er janvier 2027, le surveillant de prison n'a l'âge minoré, sa limite d'âge de
+  cinquante-cinq ans et sa bonification du cinquième que depuis la loi du 28 mai
+  1996, par étapes jusqu'en 2000 : il part avant elle à l'âge de la catégorie active,
+  et sert jusqu'à soixante ans. Le policier garde les siens depuis 1957, sans le
+  quota d'un départ sur cinq que la loi mettait à l'âge minoré jusqu'en 2004.
 - **La limite d'âge des fonctionnaires : appliquée, ses exceptions présumées.**
   Le fonctionnaire civil dont le départ saisi passe la limite d'âge de son
   emploi est radié des cadres à la limite, reculée de droit d'un an par enfant à

@@ -928,6 +928,7 @@ class FichesDatees:
     NOMS = ("salaire_annuel_moyen", "sam_indemnites_de_maternite", "sam_annees_d_avant_1947",
             "revenu_annuel_moyen_independants",
             "bonification_cinquieme_police_penitentiaire",
+            "bonification_cinquieme_surveillance_penitentiaire",
             "bonification_cinquieme_icna", "services_des_emplois_classes",
             "atc_icna_allocation", "indemnite_speciale_qualification_icna",
             "bonification_cinquieme_sapeurs_pompiers",

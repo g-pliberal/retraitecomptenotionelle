@@ -1199,6 +1199,26 @@ exemples:
     carriere: {naissance: "1955-06-15", sexe: H, affiliation: militaire_officier, liquidation: "2017-07", age_debut: 22}
     attendu: {bonifications_des_emplois: {bonification_cinquieme_militaires: 8}}
 
+  # La réponse à un sénateur, sur la retraite des surveillants de prison après la loi
+  # n° 96-452 : elle donne un pourcentage du dernier traitement, 36 % puis 40 %, que le
+  # pourcentage maximum de 75 % et les trimestres sur cent cinquante rendent.
+  - id: garde_des_sceaux_surveillant_a_cinquante_cinq_ans
+    source: {editeur: "Ministère de la justice", reference: "réponse à la question écrite n° 09829, JO Sénat du 22 octobre 1998, p. 3374", verifie_le: "2027-01-01"}
+    enonce: >-
+      « un agent qui serait entré à quarante ans dans le corps du personnel de surveillance,
+      bénéficiera à cinquante-cinq ans d'un taux de pension égal à 36 % de son dernier
+      traitement » : soixante trimestres de services et douze de bonification, 72/150 de 75 %.
+    carriere: {naissance: "1945-01-15", sexe: H, affiliation: fonctionnaire_etat_super_actif, age_debut: 40, liquidation: "2000-02"}
+    attendu: {taux_des_regimes: {fonction_publique_etat: 0.75}, trimestres_des_regimes: {fonction_publique_etat: 72}, bonifications_des_emplois: {bonification_cinquieme_surveillance_penitentiaire: 12}}
+
+  - id: garde_des_sceaux_surveillant_avant_la_loi_de_1996
+    source: {editeur: "Ministère de la justice", reference: "réponse à la question écrite n° 09829, JO Sénat du 22 octobre 1998, p. 3374", verifie_le: "2027-01-01"}
+    enonce: >-
+      Le même agent, « avec l'ancienne législation, […] serait parti à soixante ans, après vingt
+      ans de service et aurait un taux de pension égal à 40 % » : 80/150 de 75 %.
+    carriere: {naissance: "1935-01-15", sexe: H, affiliation: fonctionnaire_etat_super_actif, age_debut: 40, liquidation: "1995-02"}
+    attendu: {taux_des_regimes: {fonction_publique_etat: 0.75}, trimestres_des_regimes: {fonction_publique_etat: 80}, bonifications_des_emplois: {}}
+
   # ---- CNRACL (documentation juridique de la Caisse des dépôts) ---------
   # juris-cnracl.retraites.fr, lue le 24 septembre 2026 (action 89, lot de la
   # CNRACL). Trois pages y donnent un exemple que le modèle rejoue ; le

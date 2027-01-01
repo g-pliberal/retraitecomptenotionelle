@@ -129,6 +129,7 @@ export const FICHES_DE_LA_SNCF_ET_DE_LA_RATP = Object.freeze(
  */
 export const FICHES_DES_EMPLOIS = Object.freeze([
   FICHE_DES_MILITAIRES, "bonification_cinquieme_police_penitentiaire",
+  "bonification_cinquieme_surveillance_penitentiaire",
   "bonification_cinquieme_icna", "bonification_cinquieme_sapeurs_pompiers",
   "majoration_duree_hospitaliers_actifs", FICHE_DU_SERVICE_NATIONAL,
   FICHE_DES_SERVICES_DES_IEG, ...FICHES_DE_LA_SNCF_ET_DE_LA_RATP,
@@ -1771,7 +1772,8 @@ export function supposeAuxAteliers(moteur, carriere) {
 
 /**
  * Ce qu'un emploi classé ouvre, ou null s'il n'ouvre rien : une BONIFICATION,
- * fraction du temps servi dans les statuts qui l'ouvrent, sous son plafond,
+ * fraction du temps servi dans les statuts qui l'ouvrent, jusqu'à leur limite d'âge si la
+ * version le dit (`avant_la_limite_d_age`), sous son plafond,
  * diminuée des services accomplis au-delà de l'âge qui la réduit, comptés au
  * mois — d'une annuité par année entière pour le militaire —, nulle au-delà de
  * l'âge qui la supprime, aux services et à la durée ; ou une MAJORATION,
@@ -1820,8 +1822,10 @@ export function trimestresDUnEmploi(moteur, carriere, fiche, version, avant = In
   } else if (parametres.emplois_bonifies) {
     annees = anneesBonifiees(moteur, regime, carriere, parametres.emplois_bonifies, avant);
   } else {
-    const base = carriere.dureeDeService(
-      bonification ? statuts : [...parametres.services_comptes], borne, parametres.motif ?? null);
+    const base = parametres.avant_la_limite_d_age
+      ? servicesAvantLaLimite(moteur, carriere, statuts, borne)
+      : carriere.dureeDeService(
+        bonification ? statuts : [...parametres.services_comptes], borne, parametres.motif ?? null);
     const [numerateur, denominateur = 1] = [parametres.fraction].flat();
     annees = base * numerateur / denominateur;
   }
@@ -1898,6 +1902,18 @@ export function servicesAuDela(carriere, statuts, age, borne, servies) {
 }
 
 /**
+ * Les années servies dans ces statuts avant leur limite d'âge, que ses reculs n'étendent pas :
+ * « les services accomplis au-delà de la limite d'âge ne sont pas pris en compte pour le calcul de
+ * la bonification » (loi n° 96-452, article 24, II).
+ */
+function servicesAvantLaLimite(moteur, carriere, statuts, borne) {
+  const derniere = carriere.lignes.findLast(({ affiliation, annee }) =>
+    statuts.includes(affiliation) && (borne === null || annee <= borne));
+  const limite = limiteAge.limiteDeLaLigne(moteur, carriere, derniere);
+  return carriere.dureeDeServiceAvant(statuts, carriere.dateDeLAge(limite), borne);
+}
+
+/**
  * L'âge au-delà duquel la version supprime la bonification, et la fiabilité de
  * sa lecture : écrit en années, ou l'âge légal de l'assuré (`AGE_LEGAL`).
  * Voir `age_de_suppression` du Python.
@@ -1931,6 +1947,18 @@ export function reglesDesServicesClasses(moteur, effet) {
 export function debutDesServicesClasses(moteur, effet) {
   const [debut] = versionDesServicesClasses(moteur, effet).bornes["liquidation.date_effet"];
   return debut === null ? null : premierMoisDepuis(debut);
+}
+
+/**
+ * L'âge minoré de la génération, ou celui que ces règles opposent à ce statut par `paliers`, au
+ * mois de sa radiation des cadres : au surveillant de prison, cinq ans avant sa limite d'âge de
+ * l'année, de 1996 à 1999 (loi n° 96-452, article 24, II et III). Radié avant le premier, il n'en a
+ * pas : `Infinity`.
+ */
+export function ageMinore({ age_minore: minores }, { classement, ageOuverture }, statut, radiation) {
+  const paliers = minores[classement]?.paliers?.[statut];
+  return paliers === undefined ? ageOuverture : Math.max(ageOuverture,
+    paliers.findLast(({ depuis }) => depuis <= premierJour(radiation))?.age ?? Infinity);
 }
 
 function versionDesServicesClasses(moteur, effet) {
@@ -2068,7 +2096,8 @@ export function conditionDUnEmploi(moteur, carriere, condition, parametres, serv
       return null;
     }
     // Avant, il fallait être admis à la retraite : l'âge minoré, et non la seule durée.
-    return enFonction && !aLAge(derogation.ageOuverture) ? null : derogation.fiabilite;
+    return enFonction && !aLAge(ageMinore(reglesDesServicesClasses(moteur, dateDEffet(carriere)),
+      derogation, tenu.statut, tenu.radiation)) ? null : derogation.fiabilite;
   }
   const borne = coordonner.borneCarriere(carriere);
   const classes = statutsActifs(

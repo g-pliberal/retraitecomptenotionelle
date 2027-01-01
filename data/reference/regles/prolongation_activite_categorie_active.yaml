@@ -55,16 +55,26 @@ versions:
     en_vigueur: 1953-08-10
     lu_le: 2026-12-01
   - {id: JORFTEXT000021572398, article: "décret n° 2009-1744 du 30 décembre 2009, qui abroge le décret n° 48-1907 (notice de l'index JORF)", en_vigueur: 2010-01-01, lu_le: 2026-12-01}
+  - reference: >-
+      réponse du garde des Sceaux à la question écrite n° 12697, JO Sénat du 22 février 1996,
+      p. 419
+    publie_le: 1996-02-22
+    lu_le: 2027-01-01
+    citation: >-
+      sur les surveillants de prison, dont la réforme se prépare : « Les agents […] peuvent bénéficier de reculs de limite
+      d'âge dans les conditions de droit commun conformément, d'une part, à la loi du 18 août
+      1936 […] ; d'autre part, au décret du 18 décembre 1948 relatif aux agents classés en
+      service actif »
   nee_de: LEGITEXT000006060508
   bornes:
-    age_atteint: [1948-12-19, 2010-01-01]
+    age_atteint: [1948-12-19, 1996-01-01]
   contenu:
     parametres:
       prolongation: 2
       age_maximal: 70
       limite_inferieure_a: 65
       regimes: [fonction_publique_etat, pensions_civiles_1853]
-      sauf: [police_penitentiaire]
+      sauf: [police]
     droit: >-
       « Une prolongation d'activité de deux ans pourra être accordée aux intéressés qui en
       feront la demande avant d'être atteints par la limite d'âge et qui justifieront
@@ -94,6 +104,42 @@ versions:
     le 1er décembre 2026, dans les exemples officiels du dépôt
     (tests/temoins/exemples_officiels.yaml) et les fiches de la Cnav et de
     service-public citées : aucun ne chiffre la prolongation du décret de 1948
+- id: surveillance_penitentiaire_exclue_en_1996
+  statut: lue
+  textes:
+  - id: LEGIARTI000006696955
+    article: loi n° 96-452 du 28 mai 1996, article 24
+    en_vigueur: 1996-05-29
+    lu_le: 2027-01-01
+    citation: >-
+      « La limite d'âge des fonctionnaires appartenant aux corps du personnel de surveillance
+      de l'administration pénitentiaire est fixée à cinquante-cinq ans »
+  - reference: >-
+      réponse du garde des Sceaux à la question écrite n° 09829, JO Sénat du 22 octobre 1998,
+      p. 3374
+    publie_le: 1998-10-22
+    lu_le: 2027-01-01
+    citation: >-
+      « les fonctionnaires continueront de bénéficier d'un recul de limite d'âge dans les
+      conditions fixées à l'article 4 de la loi du 18 août 1936 […] l'impossibilité de toute
+      autre prolongation d'activité peut provoquer certaines difficultés pour ces personnels »
+  nee_de: LEGIARTI000006696955
+  bornes:
+    age_atteint: [1996-01-01, 2010-01-01]
+  contenu:
+    parametres:
+      prolongation: 2
+      age_maximal: 70
+      limite_inferieure_a: 65
+      regimes: [fonction_publique_etat, pensions_civiles_1853]
+      sauf: [police, surveillance_penitentiaire]
+    droit: >-
+      la même prolongation, sauf au surveillant de prison, que la loi du 28 mai 1996 radie à sa
+      limite abaissée : il ne garde que le recul pour enfants
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er janvier 2027, dans les réponses ministérielles et les rapports parlementaires sur la
+    loi n° 96-452 : aucune radiation chiffrée au-delà de la limite
 - id: loi_de_2009
   statut: lue
   textes:
@@ -176,22 +222,37 @@ presomptions:
   exceptions_a_la_limite_d_age: >-
     la demande de la prolongation, que la saisie ne porte pas
 approximations:
-- version: [decret_de_1948]
+- version: [decret_de_1948, surveillance_penitentiaire_exclue_en_1996]
   ecart: >-
     la prolongation est présumée demandée et accordée, l'aptitude présumée ; de 2004 à
     2009, elle suit la prolongation pour carrière incomplète, cumul qu'aucun texte lu ne
-    fonde ni n'exclut ; le modèle
-    range la surveillance pénitentiaire avec la police (`police_penitentiaire`) : le
-    décret n'exclut que la police, et le surveillant de prison, que le texte prolonge,
-    est radié à sa limite ; les territoriaux et les hospitaliers, que le décret ne vise
+    fonde ni n'exclut ; les territoriaux et les hospitaliers, que le décret ne vise
     pas, sont radiés à leur limite, faute de décision sur ce que l'article 2 du décret
-    n° 65-773 leur renvoie ; la version commence au jour de la publication, le
+    n° 65-773 leur renvoie ; la première version commence au jour de la publication, le
     19 décembre 1948, et non au jour franc ; le sort au 1er janvier 2010 de l'agent
     alors en prolongation n'est pas lu (décret n° 2009-1744)
   effet: >-
     l'actif de l'État hors police dont la limite tombe de 1949 à 2009, et dont le départ
     saisi la passe, sert jusqu'à deux ans de plus ; né le 15 mars 1945, parti à
     soixante-quatre ans, il est radié le 15 mars 2007 et non le 15 mars 2005
+- version: [surveillance_penitentiaire_exclue_en_1996]
+  ecart: >-
+    la loi du 28 mai 1996 ne dit rien de la prolongation, et les deux réponses du garde des
+    Sceaux se contredisent : celle de février 1996, sur la réforme à venir, laisse aux surveillants
+    les deux ans du décret de 1948 ; celle d'octobre 1998, la loi appliquée, dit « l'impossibilité
+    de toute autre prolongation d'activité » que le recul pour enfants. Le modèle suit la seconde
+  effet: >-
+    non mesuré ; le surveillant né en juin 1937 et entré à trente-cinq ans est radié à
+    cinquante-neuf ans, en 1996, quand la première l'aurait laissé servir jusqu'à soixante et un
+- version: [surveillance_penitentiaire_exclue_en_1996]
+  ecart: >-
+    les surveillants atteints par leur limite avant 2000 pouvaient, « à titre tout à fait
+    exceptionnel », rester deux ans au plus « afin de parfaire la durée des services
+    nécessaires à la constitution de leur droit à pension » (JO Sénat du 22 octobre 1998,
+    p. 3374) : le modèle les radie à leur limite
+  effet: >-
+    non mesuré ; le surveillant entré après quarante et un ans, à qui manquent alors les quinze
+    ans de services, et qui est rétabli au régime général
 sources:
   lu_le: 2026-12-01
   prochaine_relecture: 2027-10-10
@@ -200,7 +261,7 @@ sources:
     Le décret n° 2009-1744 du 30 décembre 2009 (JORFTEXT000021572398), qui applique
     l'article 1-3 et abroge le décret n° 48-1907 : le sort de l'agent en prolongation
     au 1er janvier 2010. Le décret n° 65-773, article 2, pour les territoriaux et les
-    hospitaliers. La police d'après 1953 et la surveillance pénitentiaire.
+    hospitaliers. La police d'après 1953.
   - >-
     Les reculs passent-ils soixante-sept ans pour l'actif ? L. 556-7 fait jouer les reculs
     et la prolongation pour carrière incomplète « sous réserve », puis prolonge « jusqu'à
@@ -212,6 +273,18 @@ sources:
       décret n° 48-1907 du 18 décembre 1948, articles 2 et 3, au fac-similé du JO du
       19 décembre 1948, p. 12326 (correction n° 13 des Journaux officiels manquants)
     date: 2026-12-01
+  - type: autre
+    reference: >-
+      Sénat, 10e législature, question écrite n° 12697 : réponse du garde des Sceaux, JO Sénat du
+      22 février 1996, p. 419
+    url: https://www.senat.fr/questions/base/1995/qSEQ951112697.html
+    date: 1996-02-22
+  - type: autre
+    reference: >-
+      Sénat, 11e législature, question écrite n° 09829 : réponse du garde des Sceaux, JO Sénat du
+      22 octobre 1998, p. 3374
+    url: https://www.senat.fr/questions/base/1998/qSEQ980709829.html
+    date: 1998-10-22
   - type: legifrance
     reference: >-
       loi n° 84-834, article 1-3, rédactions du 1er janvier 2010 et du 1er juillet 2011
@@ -226,13 +299,20 @@ sources:
       longue maladie ou de longue durée ou en temps partiel thérapeutique
     url: https://www.service-public.gouv.fr/particuliers/vosdroits/F12395
     date: 2026-01-01
+textes_sans_effet:
+- id: LEGIARTI000048697310
+  article: loi n° 96-452, article 24
+  en_vigueur: 2023-12-28
+  motif: >-
+    ne porte plus que la bonification du cinquième, sans limite d'âge ni prolongation
 code:
   javascript: >-
     moteur/js/droit/limite_age.js : radiation, jusquALaLimite, limiteDe
   parametres: >-
     contenu.parametres de chaque version : jusqu_a, prolongation, age_maximal,
     limite_inferieure_a, regimes, sauf
-  tests: [tests/test_limite_age.py, tests/js/moteur.test.js, tests/temoins/simulations.json]
+  tests: [tests/test_limite_age.py, tests/test_surveillants_penitentiaires.py,
+    tests/js/moteur.test.js, tests/temoins/simulations.json]
 historique:
 - >-
   2026-10-10 — née avec l'action 151, étape 2, avec la fiche `limite_age_fonction_publique`.
@@ -246,13 +326,19 @@ historique:
   lu au fac-similé, prolonge de deux ans l'actif de l'État hors police dont la limite
   tombe du 19 décembre 1948 au 31 décembre 2009 ; la version `avant_2010` est coupée en
   `avant_1948` et `decret_de_1948`.
+- >-
+  2027-01-01 — le surveillant de prison n'est plus rangé avec la police (action 193) : il a les
+  deux ans du décret quand sa limite de soixante ans tombe avant 1996, et aucune prolongation
+  quand la loi du 28 mai 1996 l'abaisse. Né en juin 1933 et parti à soixante-quatre ans, il
+  est radié à soixante-deux ans, et non à cinquante-cinq.
 effet: >-
   Le fonctionnaire actif dont le départ saisi passe sa limite d'âge est maintenu, depuis
   2010, jusqu'à la limite des sédentaires de sa génération : le policier né en 1990 sert
   jusqu'à 67 ans, l'aide-soignante née en 1952 jusqu'à 65 ans et 9 mois. Quand sa
   limite tombe du 19 décembre 1948 au 31 décembre 2009, l'actif de l'État hors police
   sert deux ans au-delà de sa limite reculée, sans passer soixante-dix ans (décret
-  n° 48-1907) ; avant, il est radié à sa limite.
+  n° 48-1907) ; le surveillant de prison, jusqu'au 31 décembre 1995 ; avant 1948, il est
+  radié à sa limite.
 textes_a_rattacher:
 - reference: >-
     décret n° 2009-1744 du 30 décembre 2009 pris pour l'application de l'article 1-3 de la

@@ -73,13 +73,14 @@ export const REGIMES_RADIES = new Set(["fonction_publique_etat", "cnracl", "pens
 
 export const SEDENTAIRE = "sedentaire";
 export const ACTIVE = "active";
-export const POLICE_PENITENTIAIRE = "police_penitentiaire";
 /** L'ingénieur du contrôle de la navigation aérienne (L. 556-10 CGFP). */
 export const ICNA = "icna";
 export const NON_OFFICIER = "non_officier";
 export const OFFICIER = "officier";
-/** Les statuts de la police nationale et de la surveillance pénitentiaire. */
-export const STATUTS_DE_POLICE = new Set(["policier", "fonctionnaire_etat_super_actif"]);
+/** Les corps super-actifs qui ont leur propre limite : la police et la surveillance pénitentiaire. */
+const CLASSES_DES_CORPS = Object.freeze({
+  policier: "police", fonctionnaire_etat_super_actif: "surveillance_penitentiaire",
+});
 /** Les statuts d'agent contractuel de droit public (L. 556-11 CGFP). */
 export const STATUTS_CONTRACTUELS = new Set(["contractuel_public", "contractuel_public_non_cadre"]);
 /** Les régimes dont l'emploi a sa propre limite d'âge, et la fiche qui la porte. */
@@ -155,8 +156,8 @@ export function emploiDe(moteur, statut, annee, entree = null) {
   if (!regimes.some((code) => REGIMES_RADIES.has(code))) {
     return null;
   }
-  if (STATUTS_DE_POLICE.has(affiliation)) {
-    return [FICHE_DE_LA_LIMITE, POLICE_PENITENTIAIRE];
+  if (affiliation in CLASSES_DES_CORPS) {
+    return [FICHE_DE_LA_LIMITE, CLASSES_DES_CORPS[affiliation]];
   }
   if (active === ICNA) {
     return [FICHE_DE_LA_LIMITE, ICNA];
@@ -444,6 +445,23 @@ export function limiteDeLaLigne(moteur, carriere, ligne) {
   }
   const [, lue] = classeEtLimite(moteur, carriere, emploi);
   return lue === null ? null : lue[0] / MOIS_PAR_AN;
+}
+
+/**
+ * La même, à la fin de l'année de cette ligne, pour qui a quitté l'emploi sans l'atteindre : celle
+ * « qui [lui] était applicable dans [son] ancien emploi » (L. 86 du code des pensions de 1970).
+ */
+export function limiteDeLAnnee(moteur, carriere, ligne) {
+  const emploi = emploiDeLaLigne(moteur, carriere, ligne);
+  if (emploi === null) {
+    return null;
+  }
+  const [classe] = classeEtLimite(moteur, carriere, emploi);
+  const jour = `${ligne.annee}-12-31`;
+  const lue = fiche(moteur, emploi[0]).versions
+    .flatMap((version) => morceaux(carriere, version, classe))
+    .find(([debut, fin]) => (debut === null || debut <= jour) && (fin === null || jour < fin));
+  return lue === undefined ? null : lue[2] / MOIS_PAR_AN;
 }
 
 function enfantsACharge(carriere, jour, ageACharge) {

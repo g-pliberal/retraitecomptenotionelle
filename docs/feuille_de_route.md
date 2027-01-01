@@ -7272,9 +7272,8 @@ rédactions du texte ; l'action se clôt ensuite. Depuis le 31 décembre, sept e
 la majoration pour enfants de l'Arrco de 1999 à 2011, la bonification du cinquième des
 anciens policiers et surveillants de prison, et, à la réversion de l'Agirc-Arrco, les
 décès d'avant 2019, l'âge de cinquante-cinq ans et le partage entre trois conjoints.
-Restent à corriger la bonification des surveillants de prison avant 1999, les durées des
-sapeurs-pompiers depuis 2005, et la réversion, selon la fin de la note du partage. Détail :
-les sept notes depuis le 31 décembre, sous `153/`.
+Restent à corriger les durées des sapeurs-pompiers depuis 2005, et la réversion, selon la
+fin de la note du partage. Détail : les sept notes depuis le 31 décembre, sous `153/`.
 
 **D'où elle vient.** L'action 136 (étape 2). Le 1er octobre 2026, les
 48 profils que l'oracle confrontait à OpenFisca-France-Pension
@@ -8527,17 +8526,18 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 **Reprise, au 1er janvier 2027.** La page « Les régimes de retraite »
 (`regimes/`) a 110 fiches. Lire d'abord `docs/definitions.md`. Reste : artisans
 morts avant 2013 (réversion), d'avant 1973 (appel, inapte) ; plafond du
-minimum contributif (première note) ; mines (deuxième) ; minimum garanti
+minimum contributif (première) ; mines (deuxième) ; minimum garanti
 (troisième) ; clercs, enfants des marins et de l'Opéra (quatrième) ;
 réforme SNCF et RATP (cinquième) ; carrière longue (septième) ; enfants SNCF et
 RATP, exploitants (huitième) ; revalorisation (neuvième et dixième) ; écarts
 connus, recherche en pause (treizième) ; IEG : question à la caisse,
-chômage, foyer ; régimes spéciaux : pensions d'avant 2009, réversion
-(dernière), invalidité (dix-huitième) ; Kerialis
+chômage, foyer ; fonction publique : erreurs classées (dernière) ;
+régimes spéciaux : pensions d'avant 2009, réversion (avant-dernière),
+invalidité (dix-huitième) ; Kerialis
 (dix-neuvième) ; navigants (vingt-deuxième) ;
-cotisations 2027 ; chômage des maîtres du privé après 1994 ; réforme
+cotisations 2027 ; chômage des maîtres privés après 1994 ; réforme
 calédonienne ; fiches d'une seule année ; pensions moyennes hors DREES ; port
-de Strasbourg ; sénateurs ; notaire d'Alsace-Moselle ; règles CNRACL. Notes :
+de Strasbourg ; sénateurs ; notaire d'Alsace-Moselle. Notes :
 `193/2026-12-27-le-plafond-du-minimum-contributif.md`,
 `193/2026-12-27-les-services-des-theatres-et-des-mines.md`,
 `193/2026-12-27-le-minimum-garanti-des-theatres.md`,
@@ -8566,7 +8566,8 @@ de Strasbourg ; sénateurs ; notaire d'Alsace-Moselle ; règles CNRACL. Notes :
 `193/2026-12-31-le-minimum-des-electriciens-et-gaziers.md`,
 `193/2026-12-31-le-salaire-minimal-des-electriciens-et-gaziers.md`,
 `193/2026-12-31-le-dernier-traitement-au-point-du-dernier-jour.md`,
-`193/2027-01-01-le-depart-au-1er-janvier-dans-les-regimes-speciaux.md`.
+`193/2027-01-01-le-depart-au-1er-janvier-dans-les-regimes-speciaux.md`,
+`193/2027-01-01-les-surveillants-de-prison-avant-et-apres-1996.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

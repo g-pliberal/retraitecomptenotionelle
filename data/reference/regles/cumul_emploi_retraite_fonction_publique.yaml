@@ -213,8 +213,9 @@ approximations:
 - ecart: >-
     avant 2004, la franchise du traitement de l'indice 100 n'est pas lue : seule celle
     du quart de la pension s'applique, mois par mois ; la limite d'âge est de
-    soixante-cinq ans, soixante en catégorie active, cinquante-cinq en catégorie
-    super-active, atteinte au jour anniversaire ; le cumul de la pension militaire avec un
+    soixante-cinq ans, soixante en catégorie active, et, au policier et au surveillant de
+    prison, celle que la fiche limite_age_fonction_publique donne l'année où ils quittent
+    leur corps, atteinte au jour anniversaire ; le cumul de la pension militaire avec un
     emploi public d'avant 2004 n'est pas calculé, et la page le dit ; l'option de garder
     jusqu'à la fin de 2005 la règle d'avant (loi n° 2003-775, article 66, VI,
     JORFARTI000002020831) est tenue pour prise quand elle est plus favorable
@@ -359,7 +360,7 @@ code:
     entiereParLArticle86, fonctionnaireDe2004, premierePension, Calcul.dansLaFiche,
     PART_DE_LA_PENSION, ABATTEMENT_MINIMUM_GARANTI, SERVICES_DU_NON_OFFICIER,
     FRANCHISE_1970, LIMITES_D_AGE_1970 ; moteur/js/droit/limite_age.js :
-    limiteDeLaLigne ; moteur/js/echeancier.js : Echeancier._cumuler ;
+    limiteDeLaLigne, limiteDeLAnnee ; moteur/js/echeancier.js : Echeancier._cumuler ;
     moteur/js/pages.js : cumulEmploiRetraite, sortDeLaBase
   parametres: >-
     contenu.parametres de chaque version : employeur, franchise_en_part_de_pension,
@@ -397,6 +398,10 @@ historique:
   moins de vingt-cinq ans de services, celle allouée pour invalidité et celle de qui avait
   atteint sa limite d'âge avant 2004 se cumulent entièrement avec un emploi public ; la règle
   suit la date de l'activité, non celle de la pension (action 193).
+- >-
+  2027-01-01 — la limite d'âge du surveillant de prison qui a quitté son corps se lit à sa fiche,
+  et non plus à une table qui lui prêtait les cinquante-cinq ans du policier (action 193) : parti
+  en 1994, il ne cumule sa pension avec un traitement public qu'à soixante ans.
 effet: >-
   Le fonctionnaire retraité qui travaille avant le taux plein : payé par un employeur
   public, ou par tout employeur s'il est civil et parti depuis 2015, il perd l'excédent

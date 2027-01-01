@@ -212,9 +212,12 @@ const MARINS = "marins";
 /** Les fiches dont le calcul lit les paramètres, au mois de l'activité. */
 const FICHE_DU_FONCTIONNAIRE = "cumul_emploi_retraite_fonction_publique";
 const FICHE_DU_MARIN = "cumul_emploi_retraite_marins";
-/** La limite d'âge de l'emploi quitté, avant 2004, selon son classement. */
+/**
+ * La limite d'âge de l'emploi quitté, avant 2004, selon son classement ; celle du policier et du
+ * surveillant de prison se lit à sa fiche (`limiteDeLAnnee`).
+ */
 export const LIMITES_D_AGE_1970 = {
-  aucune: 65.0, active: 60.0, super_active: 55.0, egoutier: 60.0,
+  aucune: 65.0, active: 60.0, egoutier: 60.0,
   // L'ingénieur du contrôle de la navigation aérienne, corps de 1990 :
   // cinquante-sept ans depuis 1995 (loi n° 89-1007, article 3).
   icna: 57.0,
@@ -330,7 +333,9 @@ export function fonctionPubliqueQuittee(moteur, carriere) {
     const regimes = affiliations.regimes(ligne.affiliation, ligne.annee);
     if (!regimes.some((code) => FONCTION_PUBLIQUE.has(code))) continue;
     const categorie = affiliations.categorieActive(ligne.affiliation);
-    const limite = LIMITES_D_AGE_1970[categorie ?? "aucune"] ?? LIMITES_D_AGE_1970.aucune;
+    const limite = categorie === "super_active"
+      ? limiteDAge.limiteDeLAnnee(moteur, carriere, ligne)
+      : LIMITES_D_AGE_1970[categorie ?? "aucune"] ?? LIMITES_D_AGE_1970.aucune;
     return [affiliations.pensionMilitaire(ligne.affiliation) !== null, limite];
   }
   return [false, LIMITES_D_AGE_1970.aucune];

@@ -31,9 +31,141 @@ dates_qui_decident:
 # classement, les `services` qui font sa durée — `du_corps` ; `super_actifs`, ceux de
 # l'emploi seul, puis, à la durée du plus long, de tous les emplois super-actifs ; `actifs`,
 # tous —, la part à en faire de suite, et la durée de tous les services publics
-# (`services_effectifs`). `services_militaires_obligatoires` : les durées qui les comptent.
+# (`services_effectifs`) ; `paliers`, par statut, l'âge que la loi oppose à qui est radié des
+# cadres depuis ce jour, au-dessus de celui de sa génération : qui l'est avant le premier n'a pas
+# l'âge minoré. `services_militaires_obligatoires` : les durées qui les comptent.
 # Les âges et les durées sont dans `categorie_active.csv` et `duree_services_actifs.csv`.
 versions:
+- id: avant_la_loi_de_1957
+  statut: lue
+  textes:
+  - id: LEGIARTI000006451454
+    article: loi n° 57-444, article 2
+    en_vigueur: 1957-04-09
+    lu_le: 2027-01-01
+    citation: >-
+      « pourront annuellement être admis à la retraite, sur leur demande, avec attribution d'une
+      pension d'ancienneté, les agents appartenant aux catégories énumérées à l'article 1er »,
+      qui prend effet « à compter du 1er janvier 1957 »
+  - id: LEGIARTI000006451369
+    article: loi du 18 août 1936, article 1er
+    en_vigueur: 1954-06-12
+    lu_le: 2026-12-24
+    citation: >-
+      « Catégorie B 1er échelon, soixante-sept ans ; Police soixante ans […] 4ème échelon,
+      soixante ans ; Police cinquante-cinq ans » : la police est de la catégorie B
+  - id: LEGIARTI000006362725
+    article: L. 24 CPCMR
+    en_vigueur: 1982-04-02
+    lu_le: 2026-12-24
+    citation: >-
+      « s'ils ont accompli au moins quinze ans de services actifs ou de la catégorie B, l'âge
+      de cinquante-cinq ans »
+  - id: LEGIARTI000006368228
+    article: décret n° 65-773 (CNRACL), article 21
+    en_vigueur: 1965-09-12
+    lu_le: 2026-12-24
+    citation: >-
+      cinquante ans, dix ans dans les égouts et trente de services, aux « agents des réseaux
+      souterrains des égouts »
+  nee_de: LEGIARTI000006451454
+  bornes:
+    liquidation.date_effet: [null, 1957-01-01]
+  contenu:
+    droit: >-
+      le policier et le surveillant de prison n'ont que l'âge anticipé de la catégorie B,
+      cinquante-cinq ans, après quinze ans de services actifs ; l'égoutier a déjà l'âge minoré
+    parametres:
+      en_fonction: true
+      services_actifs:
+        fonction_publique_etat: [fonction_publique_etat, cnracl]
+        cnracl: [fonction_publique_etat, cnracl]
+        fspoeie: [fspoeie]
+      services_militaires_obligatoires: [super_active, egoutier_tous_services]
+      age_minore:
+        super_active:
+          services: du_corps
+          paliers: {policier: [], fonctionnaire_etat_super_actif: []}
+        egoutier:
+          services: du_corps
+          part_de_suite: 0.5
+          services_effectifs: egoutier_tous_services
+        icna: {services: actifs}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er janvier 2027, dans les réponses du garde des Sceaux aux questions n° 12697 (JO Sénat
+    du 22 février 1996, p. 419) et n° 09829 (22 octobre 1998, p. 3374) et au rapport du Sénat
+    n° 204 (1995-1996) : les âges, sans pension chiffrée d'un départ anticipé
+- id: loi_de_1957
+  statut: lue
+  textes:
+  - id: LEGIARTI000006451454
+    article: loi n° 57-444, article 2
+    en_vigueur: 1957-04-09
+    lu_le: 2027-01-01
+    citation: >-
+      « Les agents visés au paragraphe I devront justifier, au 1er janvier de l'année
+      considérée, de vingt-cinq années de services effectifs ouvrant droit aux bonifications
+      précitées ou de services militaires obligatoires et se trouver à moins de cinq ans de la
+      limite d'âge de leur grade »
+  - id: LEGIARTI000006274492
+    article: loi n° 85-1403, article 76
+    en_vigueur: 1986-01-01
+    lu_le: 2027-01-01
+    citation: >-
+      la part de pension que l'indemnité des surveillants de prison ajoute est différée, « si
+      les emplois sont rangés dans la catégorie B, jusqu'à l'âge de cinquante-cinq ans »
+  - id: LEGIARTI000006362725
+    article: L. 24 CPCMR
+    en_vigueur: 1982-04-02
+    lu_le: 2026-12-24
+    citation: >-
+      « s'ils ont accompli au moins quinze ans de services actifs ou de la catégorie B, l'âge
+      de cinquante-cinq ans »
+  - id: LEGIARTI000006368228
+    article: décret n° 65-773 (CNRACL), article 21
+    en_vigueur: 1965-09-12
+    lu_le: 2026-12-24
+    citation: >-
+      cinquante ans, dix ans dans les égouts et trente de services, aux « agents des réseaux
+      souterrains des égouts »
+  - id: LEGIARTI000006450768
+    article: loi n° 89-1007, article 4
+    en_vigueur: 1990-01-02
+    lu_le: 2026-11-24
+    citation: cinquante ans, et quinze années de services actifs « ou de la catégorie B »
+  nee_de: LEGIARTI000006451454
+  bornes:
+    liquidation.date_effet: [1957-01-01, 1996-01-01]
+  contenu:
+    droit: >-
+      le policier qui a vingt-cinq ans de police, services militaires obligatoires compris, part
+      à cinq ans de sa limite d'âge, à cinquante ans ; le surveillant de prison garde l'âge
+      anticipé de la catégorie B, cinquante-cinq ans, après quinze ans de services actifs
+    parametres:
+      en_fonction: true
+      services_actifs:
+        fonction_publique_etat: [fonction_publique_etat, cnracl]
+        cnracl: [fonction_publique_etat, cnracl]
+        fspoeie: [fspoeie]
+      services_militaires_obligatoires: [super_active, egoutier_tous_services]
+      age_minore:
+        super_active:
+          services: du_corps
+          paliers:
+            policier:
+            - {depuis: "1957-01-01", age: 50}
+            fonctionnaire_etat_super_actif: []
+        egoutier:
+          services: du_corps
+          part_de_suite: 0.5
+          services_effectifs: egoutier_tous_services
+        icna: {services: actifs}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er janvier 2027, dans les réponses du garde des Sceaux aux questions n° 12697 (JO Sénat
+    du 22 février 1996, p. 419) et n° 09829 (22 octobre 1998, p. 3374) et au rapport du Sénat
+    n° 204 (1995-1996) : les âges, sans pension chiffrée d'un départ anticipé
 - id: dans_le_corps_a_la_radiation
   statut: lue
   textes:
@@ -91,8 +223,14 @@ versions:
   - id: LEGIARTI000006696955
     article: loi n° 96-452, article 24
     en_vigueur: 1996-05-29
-    lu_le: 2026-12-24
-    citation: vingt-cinq années, « à moins de cinq ans de la limite d'âge de leur corps »
+    lu_le: 2027-01-01
+    citation: >-
+      « la jouissance de la pension civile est immédiate pour les fonctionnaires de ces corps qui
+      sont admis à la retraite sur leur demande s'ils justifient de vingt-cinq années de services
+      effectifs […] et s'ils se trouvent, au 1er janvier de l'année considérée, à moins de cinq
+      ans de la limite d'âge de leur corps prévue au I du présent article, ou au III pendant la
+      période transitoire », cinquante-neuf ans en 1996, cinquante-huit en 1997, cinquante-sept en
+      1998 et cinquante-six en 1999
   - id: LEGIARTI000030059003
     article: décret n° 2003-1306 (CNRACL), article 25
     en_vigueur: 2015-01-01
@@ -157,9 +295,9 @@ versions:
       les quatre tableaux, de dix à douze ans, de quinze à dix-sept, de vingt-cinq à
       vingt-sept, de trente à trente-deux, selon l'« Année au cours de laquelle est atteinte
       la durée de services […] applicable antérieurement »
-  nee_de: LEGIARTI000006451454
+  nee_de: LEGIARTI000006696955
   bornes:
-    liquidation.date_effet: [null, 2023-09-01]
+    liquidation.date_effet: [1996-01-01, 2023-09-01]
   contenu:
     droit: >-
       l'âge minoré est celui d'un corps : à l'agent qui l'a atteint en le quittant, sur les
@@ -168,7 +306,9 @@ versions:
       radiation, et trente-deux ans de services en tout ; à l'ingénieur du contrôle aérien,
       sur dix-sept ans de services actifs. Qui a quitté le corps plus tôt garde ses services
       actifs et leur âge anticipé, à dix-sept ans. L'ouvrier de l'État n'a que ses travaux
-      insalubres. Dix, quinze, vingt-cinq et trente ans avant la loi du 9 novembre 2010
+      insalubres. Dix, quinze, vingt-cinq et trente ans avant la loi du 9 novembre 2010. Le
+      surveillant de prison l'a depuis 1996, à cinq ans d'une limite d'âge que la loi abaisse
+      d'un an par an : cinquante-quatre ans en 1996, cinquante depuis 2000
     parametres:
       en_fonction: true
       services_actifs:
@@ -177,7 +317,17 @@ versions:
         fspoeie: [fspoeie]
       services_militaires_obligatoires: [super_active, egoutier_tous_services]
       age_minore:
-        super_active: {services: du_corps}
+        super_active:
+          services: du_corps
+          paliers:
+            policier:
+            - {depuis: "1957-01-01", age: 50}
+            fonctionnaire_etat_super_actif:
+            - {depuis: "1996-01-01", age: 54}
+            - {depuis: "1997-01-01", age: 53}
+            - {depuis: "1998-01-01", age: 52}
+            - {depuis: "1999-01-01", age: 51}
+            - {depuis: "2000-01-01", age: 50}
         egoutier:
           services: du_corps
           part_de_suite: 0.5
@@ -258,16 +408,19 @@ versions:
   exemples_cherches: >-
     le service des retraites de l'État, le 24 décembre 2026 : la règle, sans pension chiffrée
 approximations:
-- version: [dans_le_corps_a_la_radiation]
+- version: [loi_de_1957, dans_le_corps_a_la_radiation]
   ecart: >-
-    les surveillants pénitentiaires n'ont l'âge minoré que depuis le 29 mai 1996, à cinq ans
-    d'une limite d'âge abaissée de soixante à cinquante-cinq ans de 1996 à 2000 (loi n°
-    96-452, article 24, III), les policiers que depuis 1957, et, jusqu'en 2004, pour un
-    cinquième au plus de ceux qui en remplissent chaque année les conditions (loi n° 57-444,
-    article 2) : le modèle l'ouvre à toute date et à tous
-  effet: >-
-    non mesuré ; les pensions de surveillants d'avant 2000 s'ouvrent jusqu'à cinq ans trop tôt
-- version: [dans_le_corps_a_la_radiation]
+    jusqu'en 2004, la loi n'admettait à partir à l'âge minoré, chaque année, qu'un cinquième au
+    plus des policiers qui en remplissaient les conditions (n° 57-444, article 2) ; et ceux de la
+    Sûreté nationale ne l'ont que depuis le 1er juillet 1959 (article 6) : le modèle l'ouvre à
+    tous depuis 1957
+  effet: non mesuré
+- version: [avant_la_loi_de_1957, loi_de_1957]
+  ecart: >-
+    l'âge minoré de l'égoutier n'est lu qu'au décret du 9 septembre 1965 : le modèle le prête
+    aux pensions d'avant
+  effet: non mesuré
+- version: [loi_de_1957, dans_le_corps_a_la_radiation]
   ecart: >-
     l'âge minoré et sa durée se lisent au mois du départ, quand la loi les voulait réunis « au
     1er janvier de l'année considérée », pour les policiers jusqu'au 30 décembre 2004 (n°
@@ -276,11 +429,18 @@ approximations:
   effet: la pension s'ouvre onze mois trop tôt au plus
 - version: [dans_le_corps_a_la_radiation]
   ecart: >-
+    le mois où s'est ouvert le droit du surveillant de prison se lit, comme son âge, à l'année de
+    sa radiation : né en juin 1943 et radié en 1999, il est dit l'avoir eu en janvier 1996, et
+    non en janvier 1997
+  effet: >-
+    aucun sur la pension : un droit ouvert avant 2004 demande la même durée, sans décote
+- version: [loi_de_1957, dans_le_corps_a_la_radiation]
+  ecart: >-
     un congé de maladie tient l'agent dans son corps aussi longtemps qu'il dure à la saisie,
     quand la loi le borne à un an, à trois pour la longue maladie et à cinq pour la longue
     durée (n° 84-16, article 34)
   effet: non mesuré ; les agents malades plus d'un an avant leur départ
-- version: [dans_le_corps_a_la_radiation]
+- version: [loi_de_1957, dans_le_corps_a_la_radiation]
   ecart: >-
     de 1977 à août 2023, le code des communes admet aussi à la retraite, à cinquante puis
     cinquante-deux ans, « les agents des services insalubres », sans durée, et l'égoutier sans
@@ -294,7 +454,7 @@ approximations:
     souterrains parmi les emplois super-actifs, mais n'écrit leur durée que pour les
     identificateurs : le modèle lui oppose la leur, celle de la CNRACL
   effet: non mesuré
-- version: [dans_le_corps_a_la_radiation, loi_du_14_avril_2023]
+- version: [loi_de_1957, dans_le_corps_a_la_radiation, loi_du_14_avril_2023]
   ecart: >-
     le statut du policier est tenu pour celui des corps dont la limite d'âge est de
     cinquante-sept ans ; le commissaire et le directeur, dont la limite est plus haute, n'ont
@@ -302,8 +462,7 @@ approximations:
     n° 57-444, article 2), ni depuis, faute d'appartenir au « corps mentionné au 1° de
     l'article L. 556-8 » : le modèle le leur ouvre
   effet: non mesuré ; la saisie ne distingue pas les corps de la police
-- version: [dans_le_corps_a_la_radiation, loi_du_14_avril_2023]
-  ecart: >-
+- ecart: >-
     l'ouvrier de l'État qui a fait dix-sept ans de travaux insalubres et devient fonctionnaire
     n'en garde pas l'âge anticipé : L. 24 et l'article 25 de la CNRACL ne comptent que « de
     tels emplois », ceux de la nomenclature de la catégorie active ; aucune doctrine trouvée
@@ -312,16 +471,14 @@ approximations:
     l'État à quarante-huit ans : sa pension s'ouvre à soixante-deux ans, et non à
     cinquante-sept ; elle y est de 23 683 € par an, sa décote comptée jusqu'à soixante-sept
     ans, et serait de 31 247 € si ces travaux comptaient
-- version: [dans_le_corps_a_la_radiation, loi_du_14_avril_2023]
-  ecart: >-
+- ecart: >-
     les années d'un soldat engagé n'entrent pas aux trente-deux ans de services de l'égoutier,
     faute d'entrer à sa pension de la CNRACL, où L. 5, 2°, les compte quand aucune pension
     militaire ne les rémunère
   effet: >-
     né en 1980, soldat cinq ans, égoutier treize, puis territorial quinze : soixante-quatre ans,
     et non cinquante-quatre
-- version: [dans_le_corps_a_la_radiation, loi_du_14_avril_2023]
-  ecart: >-
+- ecart: >-
     le service militaire obligatoire se compte par années civiles déclarées, comme toute
     interruption de la saisie, et non du jour de l'appel à celui de la libération
   effet: quelques mois au plus
@@ -359,6 +516,14 @@ sources:
       publiques »
     url: https://retraitesdeletat.gouv.fr/actif/lage-de-depart/lage-legal-retraite
     date: 2026-12-24
+  - type: autre
+    reference: >-
+      réponse du garde des Sceaux à la question écrite n° 12697, JO Sénat du 22 février 1996,
+      p. 419, qui applique aux surveillants de prison le décret « relatif aux agents classés en
+      service actif » ; et rapport du Sénat n° 204 (1995-1996), article 10, sur l'âge minoré que
+      la loi n° 96-452 leur donne
+    url: https://www.senat.fr/questions/base/1995/qSEQ951112697.html
+    date: 1996-02-22
 textes_sans_effet:
 - id: LEGIARTI000049428815
   article: décret n° 2003-1306 (CNRACL), article 25
@@ -374,7 +539,7 @@ code:
     ageDuClassement, agesMinores, acquisitionDeLAgeMinore, moisDeLaDerogation,
     dureeDeLEmploiClasse ; moteur/js/droit/coordonner.js : dernierEmploiPublic ;
     moteur/js/droit/compter.js : reglesDesServicesClasses, debutDesServicesClasses,
-    statutsActifs, servicesActifsRequis, conditionDUnEmploi ;
+    statutsActifs, servicesActifsRequis, conditionDUnEmploi, ageMinore ;
     moteur/js/droit/coordonner.js : servicesDeLaPension, statutsRoutesVers ;
     moteur/js/carriere.js : dateDeService, suitesDeService, moisDeLaDuree, finDeLaTranche ;
     moteur/js/regimes.js : FichesDatees
@@ -383,7 +548,7 @@ code:
     services_militaires_obligatoires, age_minore ; legislation/categorie_active.csv ;
     legislation/duree_services_actifs.csv
   tests: [tests/test_services_des_emplois_classes.py, tests/test_icna.py,
-    tests/js/emplois-classes.test.js]
+    tests/test_surveillants_penitentiaires.py, tests/js/emplois-classes.test.js]
   moteur: >-
     Le paquet du site porte ses versions. Le classement qu'elle désigne choisit la ligne de
     `categorie_active.csv` ; la règle appliquée est celle du régime qui sert la pension unique,
@@ -413,6 +578,12 @@ historique:
   vingt-deux à cinquante ans puis salarié au salaire moyen, parti à soixante-deux ans : son
   droit s'ouvre à cinquante ans et non à cinquante-sept, la durée requise est de 162
   trimestres et non de 166, et il reçoit 30 320 € par an, et non 29 781 €.
+- >-
+  2027-01-01 — l'âge minoré a ses dates (action 193), quand le modèle l'ouvrait depuis toujours :
+  1957 au policier, 1996 au surveillant de prison, à cinquante-quatre ans cette année-là, puis un
+  an plus tôt chaque année jusqu'à cinquante en 2000. Entré à vingt-cinq ans, le surveillant né
+  en janvier 1935 part à cinquante-cinq ans, en 1990, et non à cinquante, en 1985 ; celui qui est
+  né en juin 1943, à cinquante-trois ans et demi, en janvier 1997, et non à cinquante, en 1993.
 effet: >-
   L'agent d'un emploi classé qui quitte son corps, ou en change, avant la durée de l'âge minoré
   de ce corps ; l'égoutier ; l'ouvrier de l'État qui fut fonctionnaire.

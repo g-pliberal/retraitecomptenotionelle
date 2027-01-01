@@ -9,7 +9,7 @@
   "valeur": "e1f57f9a3cfbbaa5"
  },
  "test_cout.py::grille du coût bâtie": {
-  "valeur": "b2c3594e658fad34"
+  "valeur": "8374d87b245279ba"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/00": {
   "valeur": "4198a97df5855f76"
@@ -93,7 +93,7 @@
   "valeur": "7983b4ba6b109c3a"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/27": {
-  "valeur": "a9a91cdd007dc8a1"
+  "valeur": "da4c50aac7325bfe"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/28": {
   "valeur": "0a25f6dc6c4d0edd"
@@ -243,7 +243,7 @@
   "valeur": "55c0d27afac90b03"
  },
  "test_pont.py::carrières de la grille": {
-  "valeur": "f9f7f3fe5009d0eb"
+  "valeur": "63e4321e484edcd6"
  },
  "test_pont.py::cases": {
   "valeur": "b0f5aebee4bf7412"

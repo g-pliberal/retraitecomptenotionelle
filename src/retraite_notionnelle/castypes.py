@@ -733,14 +733,15 @@ FONCTIONNAIRE_SUPER_ACTIF_ETAT = replace(
     _cas("fonctionnaire_sedentaire"),
     code="fonctionnaire_sedentaire~super_actif",
     libelle="Fonctionnaire de l'État de catégorie super-active",
-    affiliation="fonctionnaire_etat_super_actif",
+    affiliation="policier",
     age_liquidation=57,
     niveau_salaire=round(1.2 * 768.2 / 735.3, 2),
     parts_caisses=(("fonction_publique_etat_civile", PART_SUPER_ACTIVE_ETAT),),
     commentaire=(
-        "Policier, surveillant pénitentiaire : la pension s'ouvre dix ans "
-        "avant les sédentaires, la bonification du cinquième s'ajoute aux "
-        "services, et il part au taux plein de sa catégorie."
+        "Policier, et le surveillant de prison avec lui, qui n'a ses règles que "
+        "depuis 1996 : la pension s'ouvre dix ans avant les sédentaires, la "
+        "bonification du cinquième s'ajoute aux services, et il part au taux "
+        "plein de sa catégorie."
     ),
 )
 

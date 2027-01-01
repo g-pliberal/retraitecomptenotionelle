@@ -35,7 +35,9 @@ from facade import Carriere, Simulateur, arretee_au_deces, releve
 from retraite_notionnelle.chronologie import DateMois
 from retraite_notionnelle.types_du_pont.carriere import Metier
 
-POLICIER = "fonctionnaire_etat_super_actif"
+POLICIER = "policier"
+#: Le statut des surveillants de prison, qui n'ont cette bonification que depuis 1996.
+SURVEILLANT = "fonctionnaire_etat_super_actif"
 ETAT = ("fonction_publique_etat",)
 
 
@@ -167,7 +169,7 @@ SEDENTAIRE = "fonctionnaire_etat"
 PRIVE = "salarie_prive_non_cadre"
 
 
-@pytest.mark.parametrize("corps", [POLICIER, "policier"], ids=["surveillant", "policier"])
+@pytest.mark.parametrize("corps", [SURVEILLANT, POLICIER], ids=["surveillant", "policier"])
 @pytest.mark.parametrize("naissance, trimestres, detail", [
     (1960, [], "taux 61.875% × 152/166"),
     (1963, [20], "taux 75.000% × "),
@@ -191,7 +193,7 @@ def test_jusqu_en_aout_2023_l_ancien_agent_du_corps_n_a_rien(
     assert detail in pensions["fonction_publique_etat"].detail
 
 
-@pytest.mark.parametrize("corps", [POLICIER, "policier"], ids=["surveillant", "policier"])
+@pytest.mark.parametrize("corps", [SURVEILLANT, POLICIER], ids=["surveillant", "policier"])
 @pytest.mark.parametrize("naissance, sortie, trimestres", [
     (1960, 50 - 1 / 12, []), (1960, 50.0, [20]), (1963, 50 - 1 / 12, [20]),
 ], ids=["parti_un_mois_trop_tot", "l_age_minore_atteint", "ancien_agent_en_2025"])
@@ -209,7 +211,7 @@ def test_qui_quitte_le_corps_avant_l_age_minore_la_perd_jusqu_en_aout_2023(
     assert [e.services for e in durees.emplois] == trimestres
 
 
-@pytest.mark.parametrize("corps", [POLICIER, "policier"], ids=["surveillant", "policier"])
+@pytest.mark.parametrize("corps", [SURVEILLANT, POLICIER], ids=["surveillant", "policier"])
 @pytest.mark.parametrize("motif, trimestres", [("maladie", [20]), ("sans_activite", [])])
 def test_qui_finit_sa_carriere_en_conge_de_maladie_la_garde(
         simulateur, corps, motif, trimestres):
@@ -225,7 +227,7 @@ def test_qui_finit_sa_carriere_en_conge_de_maladie_la_garde(
     assert [e.services for e in durees.emplois] == trimestres
 
 
-@pytest.mark.parametrize("corps", [POLICIER, "policier"], ids=["surveillant", "policier"])
+@pytest.mark.parametrize("corps", [SURVEILLANT, POLICIER], ids=["surveillant", "policier"])
 @pytest.mark.parametrize("depart, trimestres", [(48.0, []), (50.0, [20])])
 def test_la_mere_de_trois_enfants_partie_avant_l_age_minore_ne_l_a_pas(
         simulateur, corps, depart, trimestres):
@@ -243,7 +245,7 @@ def test_la_mere_de_trois_enfants_partie_avant_l_age_minore_ne_l_a_pas(
     assert [e.services for e in durees.emplois] == trimestres
 
 
-@pytest.mark.parametrize("corps", [POLICIER, "policier"], ids=["surveillant", "policier"])
+@pytest.mark.parametrize("corps", [SURVEILLANT, POLICIER], ids=["surveillant", "policier"])
 @pytest.mark.parametrize("naissance, dernier, trimestres", [
     (1965, None, [16]), (1965, SEDENTAIRE, []), (1975, None, [16]), (1975, SEDENTAIRE, [12]),
 ], ids=["dans_le_corps_en_2015", "ailleurs_en_2015", "dans_le_corps_en_2025", "ailleurs_en_2025"])
@@ -264,7 +266,7 @@ def test_l_invalidite_l_ouvre_a_qui_elle_frappe_dans_le_corps(
     assert [e.services for e in durees.emplois] == trimestres
 
 
-@pytest.mark.parametrize("corps", [POLICIER, "policier"], ids=["surveillant", "policier"])
+@pytest.mark.parametrize("corps", [SURVEILLANT, POLICIER], ids=["surveillant", "policier"])
 @pytest.mark.parametrize("naissance, entree, ensuite, trimestres", [
     (1965, 20.0, None, [20]), (1965, 28.0, None, [16]), (1965, 28.0, SEDENTAIRE, []),
     (1976, 28.0, SEDENTAIRE, [12]), (1976, 28.0, PRIVE, []),
@@ -286,7 +288,7 @@ def test_la_mort_en_service_l_ouvre_comme_l_invalidite(
     assert [e.services for e in durees.emplois] == trimestres
 
 
-@pytest.mark.parametrize("corps", [POLICIER, "policier"], ids=["surveillant", "policier"])
+@pytest.mark.parametrize("corps", [SURVEILLANT, POLICIER], ids=["surveillant", "policier"])
 @pytest.mark.parametrize("deces, trimestres", [("2012-06-20", [15]), ("2012-08-20", [])])
 def test_le_corps_se_lit_au_mois_de_la_mort(simulateur, corps, deces, trimestres):
     """Entré dans le corps à vingt-huit ans, passé le 1er juillet 2012 à un bureau de l'État :

@@ -3161,7 +3161,7 @@ def test_la_surcote_des_fonctionnaires_civils_se_lit_dans_le_jaune(parametres):
                                ligne("B-4", "fpe_civils", "active_57", -1),
                                ligne("B-4", "fpe_civils", "active_52", -1)),
         "fonctionnaire_etat_actif": (ligne("B-4", "fpe_civils", "active_57"),),
-        "fonctionnaire_etat_super_actif": (ligne("B-4", "fpe_civils", "active_52"),),
+        "policier": (ligne("B-4", "fpe_civils", "active_52"),),
         "fonctionnaire_territorial_hospitalier": (
             ligne("B-5", "cnracl_total", "sedentaire"),
             ligne("B-5", "cnracl_total", "carriere_longue")),
@@ -3188,7 +3188,7 @@ def test_la_surcote_des_fonctionnaires_civils_se_lit_dans_le_jaune(parametres):
         cnracl / (27_477 + 15_054),
         (27_477 * 0.303 * 0.102 + 15_054 * 0.215 * 0.120) / cnracl / 0.0125 / 4))
     assert surcotes["fonctionnaire_etat_actif"] == pytest.approx((0.293, 0.097 / 0.0125 / 4))
-    assert surcotes["fonctionnaire_etat_super_actif"] == pytest.approx(
+    assert surcotes["policier"] == pytest.approx(
         (0.081, 0.120 / 0.0125 / 4))
     assert surcotes["fonctionnaire_territorial_hospitalier_actif"] == pytest.approx(
         (0.138, 0.084 / 0.0125 / 4))
@@ -3319,7 +3319,7 @@ def test_la_surcote_des_fonctionnaires_suit_l_annee_ou_leur_generation_atteint_l
     cnracl = {1950: (0.08 + 0.11 * 6 / 9) / 0.215, 1960: 0.22 / 0.215, 1975: 1.0}
     for affiliation, rapports in (("fonctionnaire_etat", etat),
                                   ("fonctionnaire_etat_actif", etat),
-                                  ("fonctionnaire_etat_super_actif", etat),
+                                  ("policier", etat),
                                   ("fonctionnaire_territorial_hospitalier", cnracl),
                                   ("fonctionnaire_territorial_hospitalier_actif", cnracl)):
         for naissance, rapport in rapports.items():

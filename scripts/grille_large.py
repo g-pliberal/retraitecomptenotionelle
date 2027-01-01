@@ -1264,7 +1264,7 @@ SURCOTES_DU_JAUNE = {
     "fonctionnaire_etat": ((41_812.0, 0.427, 0.106), (-5_552.0, 0.293, 0.097),
                            (-3_347.0, 0.081, 0.12)),
     "fonctionnaire_etat_actif": ((5_552.0, 0.293, 0.097),),
-    "fonctionnaire_etat_super_actif": ((3_347.0, 0.081, 0.12),),
+    "policier": ((3_347.0, 0.081, 0.12),),
     "fonctionnaire_territorial_hospitalier": ((27_477.0, 0.303, 0.102),
                                               (15_054.0, 0.215, 0.12)),
     "fonctionnaire_territorial_hospitalier_actif": ((10_597.0, 0.138, 0.084),),
@@ -1346,7 +1346,7 @@ SURCOTES_DU_JAUNE_PAR_ANNEE = {
 CAISSES_DU_JAUNE = {
     "fonctionnaire_etat": "fpe_civils",
     "fonctionnaire_etat_actif": "fpe_civils",
-    "fonctionnaire_etat_super_actif": "fpe_civils",
+    "policier": "fpe_civils",
     "fonctionnaire_territorial_hospitalier": "cnracl_total",
     "fonctionnaire_territorial_hospitalier_actif": "cnracl_total",
 }

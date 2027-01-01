@@ -52,7 +52,10 @@ export const SCHEMA_VERSION = 1;
  */
 const AGE_DUREE_A_L_OUVERTURE = 60.0;
 
-/** Le XXIV, C, de la loi du 14 avril 2023 ne vise que ceux qui peuvent liquider depuis ce mois. */
+/**
+ * Le XXIV, C, de la loi du 14 avril 2023 ne vise que ceux qui peuvent liquider depuis ce mois ; la
+ * durée « applicable avant » elle, celle du B, se lit la veille.
+ */
 const DUREE_XXIV_C_DEPUIS = new DateMois(2023, 9);
 
 /**
@@ -678,9 +681,10 @@ function dureeDeLEmploiClasse(moteur, periode, carriere) {
   if (ouverture.rang < carriere.moisDeLAnniversaire(AGE_DUREE_A_L_OUVERTURE).rang) {
     return dureeDeLAnnee(moteur, periode, ouverture.annee);
   }
-  const reforme = compter.debutDesServicesClasses(moteur, dateDEffet(carriere));
+  const avant = DUREE_XXIV_C_DEPUIS.plusMois(-1);
   return moteur.dureesRequises.deLaPension(dateDEffet(
-    reforme === null ? carriere : carriere.liquideeAu(reforme.plusMois(-1))), carriere.generation);
+    rangDuDepart(carriere) > avant.rang ? carriere.liquideeAu(avant) : carriere),
+  carriere.generation);
 }
 
 /**
@@ -883,7 +887,7 @@ function ageDuClassement(moteur, carriere, classement, statuts, { durees }) {
 
 /**
  * L'âge minoré du policier, du surveillant pénitentiaire, de l'égoutier et de l'ingénieur
- * du contrôle aérien, pour chacun de leurs emplois qui y a droit.
+ * du contrôle aérien, pour chacun de leurs emplois qui y a droit (`compter.ageMinore`).
  *
  * Jusqu'en août 2023, c'est l'âge d'un corps (`en_fonction`) : il ne va qu'à
  * l'agent dont ce corps est le dernier service public, sur les services qu'il y a
@@ -914,10 +918,15 @@ function* agesMinores(moteur, carriere, actifs, pension, regles) {
     ? servis.filter((statut) => statut === pension.services.at(-1)?.statut)
     : [...cumules, ...servis.filter((statut) => !cumules.includes(statut))];
   for (const emploi of emplois) {
-    const derogation = ageDuClassement(
-      moteur, carriere, classements[emploi], comptes(emploi), regles);
-    const acquise = derogation === null ? null
-      : acquisitionDeLAgeMinore(moteur, carriere, derogation, comptes(emploi), pension, regles);
+    const lue = ageDuClassement(moteur, carriere, classements[emploi], comptes(emploi), regles);
+    if (lue === null) {
+      continue;
+    }
+    const radiation = enFonction
+      ? coordonner.dernierEmploiPublic(moteur, pension.cle, carriere).radiation : null;
+    const derogation = { ...lue, ageOuverture: compter.ageMinore(regles, lue, emploi, radiation) };
+    const acquise = derogation.ageOuverture === Infinity ? null : acquisitionDeLAgeMinore(
+      moteur, carriere, derogation, comptes(emploi), pension, { ...regles, radiation });
     if (acquise !== null) {
       yield { ...derogation, acquise };
     }
@@ -931,12 +940,11 @@ function* agesMinores(moteur, carriere, actifs, pension, regles) {
  * une durée de tous ses services publics (`part_de_suite` et `services_effectifs`).
  */
 function acquisitionDeLAgeMinore(moteur, carriere, derogation, comptes, pension, regles) {
-  const { en_fonction: enFonction, age_minore: minores, durees, ages } = regles;
-  const { services, regimes, cle } = pension;
+  const { en_fonction: enFonction, age_minore: minores, durees, ages, radiation } = regles;
+  const { services, regimes } = pension;
   const { classement, servicesRequis, acquise } = derogation;
-  if (enFonction && coordonner.dernierEmploiPublic(moteur, cle, carriere).radiation.rang
-      < Math.min(rangDuDepart(carriere), carriere.moisDeLAnniversaire(
-        ages[classement] ?? derogation.ageOuverture).rang)) {
+  if (enFonction && radiation.rang < Math.min(rangDuDepart(carriere), carriere.moisDeLAnniversaire(
+    ages[classement] ?? derogation.ageOuverture).rang)) {
     return null;
   }
   const { part_de_suite: part, services_effectifs: enTout } = minores[classement];

@@ -103,7 +103,7 @@ def test_le_policier_est_prolonge_jusqu_a_la_limite_des_sedentaires(simulateur):
     moteur = simulateur.scenario_actuel
     radiation = limite_age.radiation(moteur, _simple(simulateur, "policier", 1990, 75))
     assert (radiation.classe, radiation.limite, radiation.age) == (
-        limite_age.POLICE_PENITENTIAIRE, 57.0, 67.0)
+        "police", 57.0, 67.0)
     assert _reculs(radiation) == [
         (limite_age.CARRIERE_INCOMPLETE, 57.0, 59.5, True),
         (limite_age.PROLONGATION_ACTIVE, 59.5, 67.0, True)]
@@ -1365,7 +1365,7 @@ def test_de_1948_a_2009_l_actif_de_l_etat_sert_deux_ans_de_plus(simulateur):
     assert (radiation.limite, radiation.age) == (60.0, 62.0)
     assert radiation.forcee and radiation.date == carriere.date_de_l_age(62)
     assert _reculs(radiation) == [(limite_age.PROLONGATION_ACTIVE, 60.0, 62.0, True)]
-    assert radiation.reculs[0].version == "decret_de_1948"
+    assert radiation.reculs[0].version == "surveillance_penitentiaire_exclue_en_1996"
 
 
 def test_la_prolongation_n_est_presumee_que_jusqu_au_depart(simulateur):
