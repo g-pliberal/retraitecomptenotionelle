@@ -56,8 +56,8 @@ pour qui commence à 25 ans et part à 65 ans (né en 1945) ou à 67.
 
 L'auteur lyrique né en 1959, au salaire moyen, passe de 32 069 à 34 382 € de pension entière,
 + 7,2 %. L'écrivain bouge comme l'artiste-auteur. Le petit auteur lyrique, né en 1960 et payé
-un dixième du salaire moyen depuis trente ans d'âge, perd sa rente du RACL, 398 € par an,
-pour un capital de 2 548 €.
+un dixième du salaire moyen depuis trente ans d'âge, perd sa rente du RACL, 409 € par an,
+pour un capital de 2 617 €.
 
 Relu par un second Opus 5.6, qui a refait 72 carrières hors du moteur, sans écart, et
 comparé 93 statuts avant et après : seuls les quatre statuts d'auteurs bougent. Il a trouvé
