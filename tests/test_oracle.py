@@ -1917,7 +1917,8 @@ def _mesurer_la_section_b(exemple: dict, carriere, cle: str, droit) -> dict:
             "cout_a_115": round(cout * majoration, 2)}
 
 GRANDEURS_DU_RESULTAT = {"trimestres_valides", "trimestres_requis", "taux_liquidation",
-                         "pension_base_sur_sam", "trimestres_de_coordination"}
+                         "pension_base_sur_sam", "trimestres_de_coordination",
+                         "pensions_annuelles_des_regimes"}
 
 
 def _carriere_exemple(exemple: dict, decalage_mois: int = 0, sans_enfants: bool = False,
@@ -2916,6 +2917,7 @@ def test_le_temoin_des_exemples_officiels_est_source():
             "Union Retraite", "Audiens", "Ircantec", "ERAFP", "Cipav", "RSI", "CAVP",
             "CRPN", "CPRN", "CRP RATP", "Gouvernement de la Nouvelle-Calédonie",
             "Caisse locale de retraites de Nouvelle-Calédonie",
+            "Conseil d'orientation et de suivi des retraites de Polynésie française",
         ), exemple["id"]
         assert len(source["reference"].split()) >= 4, exemple["id"]
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", source["verifie_le"]), exemple["id"]

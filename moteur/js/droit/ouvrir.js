@@ -1581,6 +1581,193 @@ export function anticipationDeLaFiche(moteur, periode, carriere) {
   return { ageDeLiquidation, ageOuverture, sansAbattement };
 }
 
+/** Les fiches des deux tranches de la CPS de Polynésie, que `regles_de_l_anticipation` nomme. */
+const FICHES_DE_LA_CPS = new Set([
+  "cps_polynesie_pension_des_salaries", "cps_polynesie_pension_de_tranche_b"]);
+
+/** La tranche A de Polynésie, dont l'ouverture commande celle de la tranche B. */
+const TRANCHE_A_DE_POLYNESIE = "cps_polynesie";
+
+/**
+ * Ce que la fiche d'une tranche de la CPS de Polynésie dit de plus que l'âge, la
+ * durée et le taux de son fichier de régime, dans la version de la date d'effet et à
+ * la marche de son année ; null aux autres régimes.
+ *
+ * - `a_tout_age_avec_la_duree`, jusqu'en juin 2019 : « l'assuré peut décider de faire
+ *   valoir ses droits à la retraite avant l'âge de 60 ans s'il a cotisé au présent
+ *   régime pendant 35 années pleines » (délibération n° 87-11 AT, article 5 ;
+ *   n° 95-180 AT, article 2) ; et `abattement_sur_l_age_seul` : sans elles, l'abattement
+ *   compte les trimestres manquant pour soixante ans, jamais ceux de la durée.
+ * - `abattement_age_par_trimestre`, depuis juillet 2019 : la part de l'âge s'ajoute à
+ *   celle de la durée (`liquider.abattementDeLAgeDeLaCps`).
+ * - `bonification_annuelle` : les années au-delà de la durée
+ *   (`liquider.bonificationDeLaCps`).
+ * - `avec_la_pension_de` : la tranche B n'entre pas en jouissance avant la pension de
+ *   base (n° 95-180 AT, articles 2 et 8), et compte sa propre durée
+ *   (`moisDeLaTrancheB`) ; `totalisation_depuis`, `duree_suffisante_tous_regimes_de_base` :
+ *   celle de la tranche A (`moisDeLaTrancheA`).
+ */
+export function reglesDeLaCps(moteur, periode, carriere) {
+  const nom = periode.regles_de_l_anticipation ?? null;
+  const jour = FICHES_DE_LA_CPS.has(nom) ? dateDEffet(carriere) : null;
+  const regle = jour === null ? null : moteur.fichesDatees.regle(nom, jour);
+  if (regle === null) {
+    return null;
+  }
+  const marches = regle.marches_par_annee_d_entree_en_jouissance ?? {};
+  const atteinte = Object.keys(marches).filter((annee) => annee <= jour.slice(0, 4)).sort().pop();
+  return { ...regle, ...(marches[atteinte] ?? {}) };
+}
+
+/** Les statuts que le régime des salariés de Polynésie assure. */
+const statutsDeLaCps = (moteur) => coordonner.statutsRoutesVers(moteur, [TRANCHE_A_DE_POLYNESIE]);
+
+/** Les statuts d'un régime de base, hors de ces `familles`. */
+const statutsDeBase = (moteur, familles) => moteur.affiliations.codesDuDroit.filter(
+  (statut) => [...coordonner.regimesDuStatutRoute(moteur, statut)].some((code) => {
+    const regime = moteur.catalogue.contient(code) ? moteur.catalogue.obtenir(code) : null;
+    return ETAGES_DE_BASE.has(regime?.etage) && !familles.includes(regime.famille);
+  }));
+
+/**
+ * Les mois d'assurance de ces lignes, année par année : les « trente-cinq années pleines » de
+ * la CPS sont 420 mois, où qu'ils commencent, et non 140 trimestres civils. Ceux des `autres`
+ * lignes, d'un régime qui compte des trimestres, y entrent à trois mois chacun.
+ */
+function moisDAssurance(carriere, siennes, autres = []) {
+  const parAnnee = new Map();
+  const ajouter = (annee, mois) => parAnnee.set(annee,
+    Math.min(carriere.dernierMoisRetenu(annee), (parAnnee.get(annee) ?? 0) + mois));
+  for (const ligne of siennes) {
+    const valides = carriere.trimestresRetenus(ligne);
+    const mois = carriere.moisRetenus(ligne);
+    if (ligne.cotise || valides > 0) {
+      // Le relevé qui valide moins que les mois de sa ligne l'emporte.
+      ajouter(ligne.annee, trimestresCivils(mois) > valides ? 3 * valides : mois);
+    }
+  }
+  for (const [annee, trimestres] of carriere.trimestresParAnnee(autres)) {
+    ajouter(annee, 3 * trimestres);
+  }
+  return parAnnee;
+}
+
+const total = (parAnnee) => [...parAnnee.values()].reduce((somme, mois) => somme + mois, 0);
+
+/** L'âge du premier jour du mois qui suit ces `requis` mois d'assurance ; `null` sans eux. */
+function ageApres(carriere, parAnnee, requis) {
+  let reste = requis;
+  for (const annee of [...parAnnee.keys()].sort((a, b) => a - b)) {
+    const mois = parAnnee.get(annee);
+    if (mois + 1e-9 >= reste) {
+      return carriere.ageAu(new DateMois(annee, 1).plusMois(Math.ceil(reste - 1e-9)));
+    }
+    reste -= mois;
+  }
+  return null;
+}
+
+/**
+ * Les mois que chaque condition de la tranche A compte, année par année : les siens
+ * (`propres`), que la pension paie, depuis la création du régime, en 1968 ; `ouverture`, avec
+ * les périodes des régimes de base que le décret n° 94-1146 coordonne avec elle depuis 1995 —
+ * ceux des fonctionnaires n'en sont pas —, qui ouvrent le droit, les cinq années (`minimale`)
+ * comme le départ anticipé, et portent la bonification ; et la durée `suffisante`, que lit le
+ * taux : depuis juillet 2019, celle de tous les régimes de base (arrêté n° 993 CM, article 1er).
+ */
+function moisDeLaTrancheA(moteur, carriere, regle) {
+  const deLaCps = statutsDeLaCps(moteur);
+  const lignes = carriere.lignes.filter((ligne) => ligne.annee <= carriere.anneeLiquidation);
+  const { creation } = moteur.catalogue.obtenir(TRANCHE_A_DE_POLYNESIE);
+  const siennes = lignes.filter((ligne) => ligne.annee >= creation
+    && deLaCps.includes(ligne.affiliation));
+  const avec = (familles) => {
+    const statuts = statutsDeBase(moteur, familles);
+    return moisDAssurance(carriere, siennes, lignes.filter((ligne) => (
+      !deLaCps.includes(ligne.affiliation) && statuts.includes(ligne.affiliation))));
+  };
+  const propres = moisDAssurance(carriere, siennes);
+  const ouverture = dateDEffet(carriere) < regle.totalisation_depuis ? propres
+    : avec(regle.totalisation_sans_les_familles);
+  return { propres, ouverture, minimale: ouverture,
+    suffisante: regle.duree_suffisante_tous_regimes_de_base ? avec([]) : ouverture };
+}
+
+/**
+ * Ceux de la tranche B : les années dont le salaire passe le plafond de la tranche A, cotisées
+ * depuis 1996, validées sans cotisation d'avril 1968 à 1995 (délibération n° 95-180 AT, articles 5
+ * et 7), et elles seules — « les conditions du départ distinctement dans chacun des régimes » —,
+ * sauf les cinq du droit, « d'activité salariée dans une ou plusieurs entreprises du territoire »
+ * jusqu'en juin 2019 (article 2). La première année lit le plafond de la suivante, le même chaque
+ * mois : le sien n'en compte que neuf.
+ */
+function moisDeLaTrancheB(moteur, carriere, regle) {
+  const premiere = regle.annees_validees_depuis;
+  const deLaCps = statutsDeLaCps(moteur);
+  const lignes = carriere.lignes.filter((ligne) => ligne.annee <= carriere.anneeLiquidation
+    && deLaCps.includes(ligne.affiliation));
+  const propres = moisDAssurance(carriere, lignes.filter((ligne) => ligne.annee >= premiere
+    && ligne.revenu > ligne.fraction_annee * moteur.macro.plafondDeCotisations(
+      Math.max(ligne.annee, premiere + 1), false, true)));
+  return { propres, ouverture: propres, suffisante: propres,
+    minimale: regle.duree_minimale_en_activite_salariee ? moisDAssurance(carriere, lignes)
+      : propres };
+}
+
+const moisDeLaCps = (moteur, carriere, regle) => (regle.avec_la_pension_de === undefined
+  ? moisDeLaTrancheA : moisDeLaTrancheB)(moteur, carriere, regle);
+
+/**
+ * LES DURÉES qu'une tranche de la CPS de Polynésie oppose, en trimestres et leurs tiers : la
+ * sienne, `propres`, celle de l'ouverture et de la bonification, `ouverture`, celle du droit à
+ * pension, `minimale`, et celle du taux, `suffisante` (`moisDeLaTrancheA`, `moisDeLaTrancheB`),
+ * sous sa `regle` ; `null` aux autres régimes, et avant 1987.
+ */
+export function dureesDeLaCps(moteur, periode, carriere) {
+  const regle = reglesDeLaCps(moteur, periode, carriere);
+  if (regle === null) {
+    return null;
+  }
+  const mois = moisDeLaCps(moteur, carriere, regle);
+  return { regle, ...Object.fromEntries(
+    Object.entries(mois).map(([duree, parAnnee]) => [duree, total(parAnnee) / 3])) };
+}
+
+/**
+ * La pension que l'assuré eût obtenue à son décès garde-t-elle son abattement ? À la CPS de
+ * Polynésie depuis juillet 2019, avant l'âge légal : « En cas de décès de l'assuré après l'âge
+ * « légal », la pension de réversion est liquidée sans abattement » (LP 10-1 des deux
+ * délibérations). Partout ailleurs, non.
+ */
+export const abattueAuDeces = (moteur, periode, carriere) => carriere.au_deces
+  && reglesDeLaCps(moteur, periode, carriere)?.abattement_au_deces_avant_l_age_legal === true
+  && carriere.age_liquidation + 1e-9 < periode.age_ouverture;
+
+/**
+ * L'âge où une tranche de la CPS s'ouvre : l'âge légal, ou le premier de ceux que sa durée
+ * avance. Jusqu'en juin 2019, à tout âge avec les trente-cinq années, dès cinquante ans, puis
+ * davantage, avec quinze ou vingt (délibération n° 87-11 AT, article 5) ; depuis, dès
+ * cinquante-sept ans avec la durée suffisante (LP 4-4) ou vingt-cinq à trente-trois années
+ * (LP 4-5). La tranche B, jamais avant la pension de base : avec elle à qui a cotisé cinq ans
+ * (n° 95-180 AT, article 2) ; depuis juillet 2019, avec la durée suffisante du régime de base
+ * (LP 2-4) ou vingt-cinq à trente-trois années de tranche B (LP 2-5).
+ */
+function ouvertureDeLaCps(moteur, periode, carriere, regle) {
+  const mois = moisDeLaCps(moteur, carriere, regle);
+  const base = regle.avec_la_pension_de === undefined ? null
+    : moteur.catalogue.obtenir(regle.avec_la_pension_de).aLaDate(dateDEffet(carriere));
+  const suffisante = base === null || regle.a_tout_age_avec_la_duree ? mois.suffisante
+    : moisDeLaCps(moteur, carriere, reglesDeLaCps(moteur, base, carriere)).suffisante;
+  const services = ageApres(carriere, mois.ouverture, 12 * periode.services_ouverture_annees);
+  const complete = ageApres(carriere, suffisante, 3 * periode.duree_requise_trimestres);
+  const avance = Math.min(
+    services === null ? Infinity
+      : Math.max(base === null ? periode.age_ouverture_services : regle.age_anticipe ?? 0, services),
+    complete === null ? Infinity : Math.max(regle.age_anticipe ?? 0, complete));
+  return Math.max(base === null ? 0 : ageOuverture(moteur, base, carriere),
+    Math.min(periode.age_ouverture, avance));
+}
+
 /** Les départs de la CCI de Paris avant l'âge du titre (articles 3 des titres A et 2 du titre B). */
 export const FICHE_DES_DEPARTS_CCI_PARIS = "cci_paris_departs_anticipes";
 /** Le droit à pension de la CCI de Paris : la durée du titre A, le titre B à soixante ans. */
@@ -1879,6 +2066,10 @@ function ageOuvertureDesServices(moteur, periode, carriere) {
   }
   const parServices = ouvertureParServices(moteur, periode, carriere);
   const age = parServices !== null && parServices < commun ? parServices : commun;
+  const cps = reglesDeLaCps(moteur, periode, carriere);
+  if (cps !== null) {
+    return ouvertureDeLaCps(moteur, periode, carriere, cps);
+  }
   // La CCI de Paris, avant l'âge de son titre.
   const reglement = departsDuReglementCciParis(moteur, periode, carriere);
   return reglement !== null && reglement.ageOuverture < age ? reglement.ageOuverture : age;

@@ -41,7 +41,7 @@ import * as coordonner from "./coordonner.js";
 import { REGIMES_CODE_DES_PENSIONS, REGIMES_RENVOYANT_AU_CODE } from "./coordonner.js";
 import * as cultes from "./cultes.js";
 import * as dernierSalaire from "./dernier_salaire.js";
-import { refusFauteDeServices } from "./anciennete.js";
+import { refusDeLaCps, refusFauteDeServices } from "./anciennete.js";
 import { familleDuRegime } from "./etranger.js";
 import * as ieg from "./ieg.js";
 import * as invalidite from "./invalidite.js";
@@ -722,10 +722,12 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         });
         continue;
       }
-      // LES DIX ANNÉES DE SERVICES de l'IGRANTE, sans lesquelles l'agent n'a
-      // que le remboursement de ses cotisations : `anciennete.js`.
+      // LES DIX ANNÉES DE SERVICES de l'IGRANTE, les cinq de la tranche B de
+      // Polynésie, sans lesquelles l'assuré n'a que le remboursement de ses
+      // cotisations : `anciennete.js`.
       const refus = refusFauteDeServices(moteur, carriere, droits, periode, code, membres,
-        regime);
+        regime) ?? refusDeLaCps(moteur, carriere, periode, code,
+        ouvrir.dureesDeLaCps(moteur, periode, carriere), regime);
       if (refus !== null) {
         pensions.push(refus);
         continue;
@@ -1194,6 +1196,14 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       continue;
     }
 
+    // Les durées que la CPS de Polynésie compte au mois, et oppose chacune à sa condition.
+    const cps = ouvrir.dureesDeLaCps(moteur, periode, carriere);
+    const sousCinqAnnees = refusDeLaCps(moteur, carriere, periode, code, cps, regime);
+    if (sousCinqAnnees !== null) {
+      pensions.push(sousCinqAnnees);
+      continue;
+    }
+
     const assuranceMinimum = periode.assurance_minimum_trimestres;
     if (assuranceMinimum !== null && assuranceMinimum !== undefined
         && cumulPlafonne("assurance", membres) < assuranceMinimum - 1e-9) {
@@ -1350,6 +1360,9 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     if (periode.annees_de_stage) {
       numerateur = Math.max(0, numerateur - 4 * periode.annees_de_stage);
     }
+    if (cps !== null) {
+      numerateur = cps.propres;
+    }
     // LES ANNÉES D'EXERCICE de l'avocat, jusqu'en 2003, et non ses trimestres.
     if (periode.exercice_a_l_annee) {
       numerateur = ouvrir.trimestresDesAnneesDExercice(moteur, periode, carriere);
@@ -1458,6 +1471,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     // La durée du régime avant sa majoration après l'âge du taux plein, quand
     // elle a été majorée : le détail la dit.
     let dureeNonMajoree = null;
+    // La bonification des années au-delà de la durée, à la CPS de Polynésie.
+    let bonification = 0.0;
     if (!ignorerPenaliteAge) {
       const [decote, ageAnnulationPeriode, fiabiliteDecote] = decoteOpposable(
         moteur, periode, carriere, anneeLiquidation,
@@ -1466,7 +1481,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       trimestresDecote = trimestresDeDecote(
         moteur, periode, carriere, trimestres + majorationsEmplois + ecartAuJour, requis,
         ageLiquidation, ageAnnulation,
-        desNavigants ? cumulPlafonne("assurance", membresDeLaDuree) : numerateur,
+        desNavigants ? cumulPlafonne("assurance", membresDeLaDuree)
+          : cps === null ? numerateur : Math.floor(cps.suffisante + 1e-9),
       );
       if (auJour && durees.dureeAuJour(membres) && trimestresRegime >= proratisation
           && durees.decompteDe(membres).parametres.decote_ecartee_au_maximum !== false) {
@@ -1481,7 +1497,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
             moteur, code, carriere, durees, ageLiquidation, ouverture) !== null
           || pourInvalidite !== null
           || regimesDuHandicap.has(code)
-          || carriere.au_deces
+          || (carriere.au_deces && !ouvrir.abattueAuDeces(moteur, periode, carriere))
           || (invalidite.sansDecoteDuFonctionnaire(moteur, code, carriere)
             && ouvrir.droitMilitaire(moteur, periode, carriere) === null)
           || ieg.sansDecote(moteur, code, carriere)
@@ -1501,13 +1517,15 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         trimestresDecote = 0.0;
         dispenseDuHandicap = !majoreDuHandicap;
       }
-      if (decote && trimestresDecote > 0) {
+      const partDeLAge = cps === null ? 0.0 : abattementDeLAgeDeLaCps(
+        moteur, periode, carriere, cps.suffisante, requis, ageLiquidation);
+      if (decote && (trimestresDecote > 0 || partDeLAge > 0)) {
         // Les régimes sans décote (fonction publique avant 2004, régimes
         // spéciaux avant 2008) ne subissent que la proratisation.
         if (fiabiliteDecote !== null) {
           fiabiliteGlobale = Math.min(fiabiliteGlobale, fiabiliteDecote);
         }
-        facteurDecote = Math.max(0.0, 1.0 - decote * trimestresDecote);
+        facteurDecote = Math.max(0.0, 1.0 - decote * trimestresDecote - partDeLAge);
         taux *= facteurDecote;
       }
       // L'abattement d'un départ de la CCI de Paris avant l'âge de son titre
@@ -1620,6 +1638,9 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         taux *= coefficientSurcote;
         coefficientSurcote *= coefficientDuMaximum;
       }
+      bonification = bonificationDeLaCps(
+        moteur, periode, carriere, cps?.ouverture ?? 0, requis, ageLiquidation);
+      taux += bonification;
       if (periode.majoration_apres_age) {
         // LA MAJORATION APRÈS SOIXANTE-CINQ, PUIS SOIXANTE-SEPT ANS, de qui
         // « a atteint le pourcentage maximum » (CRPCEN, décret n° 90-1215,
@@ -1995,12 +2016,16 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         + `× taux ${formatPourcentage(taux, 3)}`
         + (anneesDe1873 !== null
           ? ` (barème de 1873, ${anneesDe1873} années entières de services)`
-          : ` × ${Number.isInteger(proratisation)
+          : ` × ${cps !== null && !Number.isInteger(trimestresRegime)
+            ? `${Math.round(3 * trimestresRegime)}/${3 * proratisation} mois`
+            : Number.isInteger(proratisation)
             ? `${sansZerosInutiles(trimestresRegime, 4)}/${proratisation}`
             : `${sansZerosInutiles(trimestresRegime, 2)}/${formatFixe(proratisation, 2)}`}`)
         + (anneesDe1873 === null && trimestresRegime / proratisation > rapportMaximum
           ? `, taux maximum ${formatPourcentage(periode.taux_maximum_bonifie, 0)} atteint`
           : "")
+        + (bonification > 0
+          ? `, dont ${formatPourcentage(bonification, 2)} de bonification au-delà de la durée` : "")
         + (surcoteArretee ? ", la surcote s'arrête au salaire" : "")
         + (rameneeAuMaximum
           ? `, ramenée au maximum des pensions, ${formatFixe(plafondMaximum, 2, true)} €`
@@ -4025,6 +4050,9 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
   const borneDesLignes = anneeDesLignes ?? anneeLiquidation;
   const codesAdmis = new Set(membres && membres.length > 0 ? membres : [code]);
   const sansVol = REGIMES_DES_NAVIGANTS.includes(code) ? anneesSansVol(moteur, carriere) : null;
+  // Les mois de l'année du départ comptent-ils, au prorata de leur salaire ?
+  const meilleursMois = meilleursMoisDesDerniers(periode.salaire_reference);
+  const auMois = sansVol !== null || meilleursMois !== null;
   // LES ANNÉES DES ASSURANCES SOCIALES, de 1930 à 1944 : leur salaire entre
   // au salaire annuel moyen du régime qui reprend leur durée (`regimesRepris`),
   // revalorisé par les coefficients de la caisse sur leurs cotisations
@@ -4154,8 +4182,10 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     // annuités ou fractions d'annuités validées à titre onéreux » (R. 6527-36 du
     // code des transports), les mois du départ comme ceux de l'embauche, et ceux
     // des années sans vol qu'un tiers cotise (`anneesSansVol`).
+    // Et celle des meilleurs mois d'une fenêtre : « les derniers mois d'activité »
+    // de Polynésie finissent au départ.
     const entiere = carriere.anneeEntiereAgricole(ligne);
-    if (ligne.annee >= borneDesLignes && !entiere && sansVol === null) {
+    if (ligne.annee >= borneDesLignes && !entiere && !auMois) {
       continue;
     }
     // Le statut qu'il prend après le 1er janvier ne cotise rien de l'année
@@ -4169,8 +4199,8 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     const cotisee = ligne.cotise || sansVol === null ? null : sansVol.get(ligne) ?? null;
     const fractionLigne = autresMois ? carriere.partCotiseeLigne(ligne)
       : cotisee !== null ? cotisee.onereux / MOIS_PAR_AN
-        : sansVol !== null ? carriere.partRetenueLigne(ligne) : ligne.fraction_annee;
-    if (fractionLigne <= 0 && sansVol !== null) {
+        : auMois ? carriere.partRetenueLigne(ligne) : ligne.fraction_annee;
+    if (fractionLigne <= 0 && auMois) {
       continue;
     }
     if (depuis !== null && ligne.annee < depuis) {
@@ -4209,7 +4239,7 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     } else {
       revenu = Math.max(assietteDeReference(moteur, periode, ligne),
         acquerir.assietteMinimale(moteur, [...codesAdmis], ligne));
-      if ((autresMois || sansVol !== null) && ligne.fraction_annee > 0) {
+      if ((autresMois || auMois) && ligne.fraction_annee > 0) {
         // Le revenu de ses mois, porté à la part qu'elle cotise, comme à `acquerir`.
         revenu *= fractionLigne / ligne.fraction_annee;
       }
@@ -4366,6 +4396,11 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     const annuites = parts.reduce((total, part) => total + part, 0.0);
     return retenusAuCompte.reduce((total, valeur) => total + valeur, 0.0)
       / (annuites > 0 ? annuites : retenusAuCompte.length);
+  }
+  if (meilleursMois !== null && anneesRetenues === null) {
+    const fractions = anneesDesRevenus.map((annee) => parAnnee.get(annee)[1]);
+    return Math.min(moyenneDesMeilleursMois(meilleursMois, nominaux, fractions),
+      plafondDUneCarriereCourte(moteur, periode, carriere, fractions));
   }
   const dernieres = dernieresAnnees(reference);
   if (dernieres !== null && anneesRetenues === null) {
@@ -4731,6 +4766,63 @@ function moyenneDesDernieresAnnees(moteur, code, nombre, annees, nominaux, reval
 export function meilleuresAnneesDuReglement(reference) {
   const lu = /^(\d)(?:_(\d))?_meilleures_annees$/.exec(reference ?? "");
   return lu === null ? null : Number(lu[1]) + (lu[2] === undefined ? 0 : Number(lu[2]) / 10);
+}
+
+/**
+ * Les mois d'un salaire de référence des meilleurs mois d'une fenêtre qui finit au
+ * départ, lus dans son nom (`120_meilleurs_mois_des_180_derniers`) : `[retenus,
+ * fenêtre]`, ou null. La tranche A de Polynésie (fiche
+ * `cps_polynesie_pension_des_salaries`).
+ */
+export function meilleursMoisDesDerniers(reference) {
+  const lu = /^(\d+)_meilleurs_mois_des_(\d+)_derniers$/.exec(reference ?? "");
+  return lu === null ? null : [Number(lu[1]), Number(lu[2])];
+}
+
+/**
+ * LE SALAIRE ANNUEL DES MEILLEURS MOIS d'une fenêtre : les `fenetre` derniers
+ * mois d'activité, l'année du départ comprise, chaque mois au salaire mensuel de
+ * son année, puis douze fois la moyenne des `retenus` meilleurs — de tous, s'il y
+ * en a moins. Le texte n'y revalorise rien : des francs de leur année.
+ */
+export function moyenneDesMeilleursMois([retenus, fenetre], salaires, fractions) {
+  const mois = [];
+  let reste = fenetre;
+  for (let rang = salaires.length - 1; rang >= 0 && reste > 1e-9; rang -= 1) {
+    const travailles = fractions[rang] * MOIS_PAR_AN;
+    const pris = Math.min(travailles, reste);
+    mois.push([salaires[rang] / travailles, pris]);
+    reste -= pris;
+  }
+  let somme = 0.0;
+  let poids = 0.0;
+  for (const [salaire, nombre] of mois.sort((a, b) => b[0] - a[0])) {
+    const pris = Math.min(nombre, retenus - poids);
+    somme += salaire * pris;
+    poids += pris;
+  }
+  return MOIS_PAR_AN * somme / poids;
+}
+
+/**
+ * Ce que le salaire de référence de la tranche A de Polynésie ne dépasse pas, à une
+ * carrière plus courte que les mois qu'il retient : « la moyenne des cent vingt derniers
+ * plafonds […] précédant l'entrée en jouissance de la pension », cent quatre-vingts depuis
+ * 2020 (arrêté n° 993 CM du 20 juin 2019, articles 1er et 36). `Infinity` sinon.
+ */
+function plafondDUneCarriereCourte(moteur, periode, carriere, fractions) {
+  const derniers = ouvrir.reglesDeLaCps(moteur, periode, carriere)
+    ?.moyenne_des_derniers_plafonds_mois ?? 0;
+  if (fractions.reduce((total, part) => total + part, 0.0) * MOIS_PAR_AN + 1e-9 >= derniers) {
+    return Infinity;
+  }
+  const [annee, mois] = dateDEffet(carriere).split("-").map(Number);
+  let somme = 0.0;
+  for (let rang = 1; rang <= derniers; rang += 1) {
+    somme += moteur.macro.plafondDeCotisations(
+      Math.floor((annee * MOIS_PAR_AN + mois - 1 - rang) / MOIS_PAR_AN), false, true);
+  }
+  return somme / derniers;
 }
 
 /** Le salaire de référence des dix meilleures années consécutives. */
@@ -6227,6 +6319,11 @@ export function trimestresDeDecote(moteur, periode, carriere, trimestres, requis
         auTrimestreSuperieur((anticipation.ageDeLiquidation - ageLiquidation) * 4),
         Math.round((anticipation.ageDeLiquidation - anticipation.ageOuverture) * 4),
       );
+  } else if (ouvrir.reglesDeLaCps(moteur, periode, carriere)?.abattement_sur_l_age_seul) {
+    // La CPS de Polynésie jusqu'en juin 2019 : les trimestres manquant pour
+    // soixante ans, que trente-cinq années au régime annulent — jamais le plus
+    // petit d'un compte par l'âge et d'un compte par la durée.
+    trimestresDecote = (trimestresPropres ?? trimestres) + 1e-9 >= cible ? 0 : manquantsAge;
   } else if (periode.decote_par_la_duree_seule) {
     // Sur les seules annuités de la caisse, « les services valables pour la
     // retraite tels qu'ils sont définis » à R. 426-13, puis R. 6527-28 : les
@@ -6266,6 +6363,54 @@ export function trimestresDeDecote(moteur, periode, carriere, trimestres, requis
     trimestresDecote = Math.min(trimestresDecote, periode.decote_trimestres_maximum);
   }
   return trimestresDecote;
+}
+
+/**
+ * LA PART DE L'ÂGE dans l'abattement de la CPS de Polynésie depuis juillet 2019,
+ * zéro partout ailleurs : elle s'ajoute à celle de la durée. 1 % par trimestre
+ * manquant pour l'âge légal, 1,5 % depuis 2020, les fractions comptées entières. À la
+ * tranche A, depuis 2020, elle « ne peut excéder 10 %, dans la mesure où la durée
+ * d'assurance suffisante est atteinte. Ce plafond est réduit de 0,25 point par
+ * trimestre supplémentaire acquis par rapport à l'âge d'ouverture des droits »,
+ * cinquante-sept ans (arrêté n° 993 CM du 20 juin 2019, articles 5, 20 et 36).
+ */
+export function abattementDeLAgeDeLaCps(moteur, periode, carriere, trimestres, requis,
+  ageLiquidation) {
+  const regle = ouvrir.reglesDeLaCps(moteur, periode, carriere);
+  const parTrimestre = regle?.abattement_age_par_trimestre ?? null;
+  if (parTrimestre === null) {
+    return 0.0;
+  }
+  const part = parTrimestre * Math.max(
+    0, auTrimestreSuperieur((periode.age_ouverture - ageLiquidation) * 4));
+  const plafond = regle.abattement_age_plafond_avec_la_duree ?? null;
+  if (plafond === null || trimestres + 1e-9 < requis) {
+    return part;
+  }
+  const acquis = Math.max(0, Math.floor((ageLiquidation - regle.age_anticipe) * 4 + 1e-9));
+  return Math.min(part, plafond - regle.abattement_age_plafond_reduit_par_trimestre * acquis);
+}
+
+/**
+ * LA BONIFICATION de la CPS de Polynésie, tranche A, en part du salaire de
+ * référence, zéro partout ailleurs : pour chaque trimestre entier d'assurance
+ * au-delà de la durée, le quart de la bonification annuelle — 2 %, puis de 1,96 à
+ * 1,84 % de 2020 à 2023 —, cinq années au plus (délibération n° 87-11 AT,
+ * article 5, puis LP 7 ; arrêté n° 993 CM, article 6). Depuis juillet 2019, à qui
+ * liquide à l'âge légal ou après ; avant, à tout âge. `trimestres` : les siens, et
+ * depuis 1995 ceux de métropole, comme si elles « avaient été accomplies
+ * exclusivement sur son propre territoire », le prorata des siens réduisant ensuite
+ * le tout (décret n° 94-1146, article 7).
+ */
+export function bonificationDeLaCps(moteur, periode, carriere, trimestres, requis,
+  ageLiquidation) {
+  const regle = ouvrir.reglesDeLaCps(moteur, periode, carriere);
+  if (regle === null || !regle.bonification_annuelle
+      || (!regle.a_tout_age_avec_la_duree && ageLiquidation + 1e-9 < periode.age_ouverture)) {
+    return 0.0;
+  }
+  return regle.bonification_annuelle / 4 * Math.min(4 * regle.bonification_annees_maximum,
+    Math.max(0, Math.floor(trimestres - requis + 1e-9)));
 }
 
 /** Valeur de service du point écrite dans la fiche, à l'année demandée.
@@ -6346,8 +6491,11 @@ export function abattementRegimeDeBase(moteur, periode, carriere, trimestres, re
       0, auTrimestreSuperieur((palier - ageLiquidation) * 4),
     ));
   }
+  // La tranche B de Polynésie compte sa propre durée, non celle de la base.
+  const cps = ouvrir.dureesDeLaCps(moteur, periode, carriere);
+  const propres = cps === null ? null : Math.floor(cps.suffisante + 1e-9);
   const trimestresDecote = trimestresDeDecote(
-    moteur, periode, carriere, trimestres, requis, ageLiquidation, ageAnnulation,
+    moteur, periode, carriere, trimestres, requis, ageLiquidation, ageAnnulation, propres,
   );
   const tableau = tableauDeMinoration(moteur, periode, carriere);
   if (tableau !== null) {
@@ -6363,7 +6511,8 @@ export function abattementRegimeDeBase(moteur, periode, carriere, trimestres, re
     const apres = trimestresDecote - avant;
     return Math.max(0.0, 1.0 - decote * avant - tauxApres * apres);
   }
-  return Math.max(0.0, 1.0 - decote * trimestresDecote);
+  return Math.max(0.0, 1.0 - decote * trimestresDecote - (propres === null ? 0.0
+    : abattementDeLAgeDeLaCps(moteur, periode, carriere, propres, requis, ageLiquidation)));
 }
 
 /** La fiche dont les versions portent le tableau de minoration de la CARCDSF. */
@@ -7019,7 +7168,7 @@ export function abattementPoints(moteur, periode, carriere, trimestres, requis, 
   // (accord du 17 novembre 2017, article 84, 1 et 3), et la table des
   // trimestres manquants suit une pension de base liquidée (article 85 ;
   // avenant n° 15) : avant, l'âge seul (article 84, 2).
-  if (carriere.au_deces) {
+  if (carriere.au_deces && !ouvrir.abattueAuDeces(moteur, periode, carriere)) {
     // La pension que l'assuré eût obtenue à son décès : la réversion d'une
     // complémentaire porte sur les points acquis, sans coefficient. Voir
     // liquider.py.

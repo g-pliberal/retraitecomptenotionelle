@@ -86,7 +86,9 @@ def test_le_mois_du_depart_dit_ce_qui_reste_a_recevoir_en_2022(simulateur, mois,
         recu, rel=1e-12)
 
 
-#: Une revalorisation en cours d'année de chaque époque, et le régime de chacun.
+#: Une revalorisation en cours d'année de chaque époque, et le régime de chacun. La CPS de
+#: Polynésie n'en est pas : ses salaires de référence restent en francs de leur année
+#: (délibération n° 87-11 AT, art. 4), sans coefficient qui porte la hausse du jour.
 EN_COURS_D_ANNEE = [
     ("salarie_prive_non_cadre", "regime_general", 1974, 7),
     ("salarie_prive_non_cadre", "regime_general", 1985, 7),
@@ -100,7 +102,6 @@ EN_COURS_D_ANNEE = [
     ("commercant", "organic", 1995, 7),
     ("artisan", "rsi", 2013, 4),
     ("salarie_saint_pierre_et_miquelon", "cps_saint_pierre_et_miquelon", 2013, 4),
-    ("salarie_polynesie", "cps_polynesie", 2013, 4),
     ("salarie_wallis_et_futuna", "wallis_et_futuna", 2013, 4),
     ("clerc_de_notaire", "crpcen", 2013, 4),
     ("ministre_du_culte", "cavimac", 2013, 4),

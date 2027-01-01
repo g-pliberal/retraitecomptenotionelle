@@ -3220,7 +3220,7 @@ export class PeriodeRegime {
   }
 
   bornesAssietteEnPass() {
-    return BORNES_ASSIETTE[this.assiette] || [0.0, null];
+    return this.bornes_en_plafonds || BORNES_ASSIETTE[this.assiette] || [0.0, null];
   }
 
   /**

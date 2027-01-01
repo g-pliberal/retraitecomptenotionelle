@@ -9,10 +9,10 @@ intitule: >-
   des 120 des 180 (3 avril 2014), des 180 des 240 (2020) — pour 35 années pleines,
   38 depuis 2023, au prorata en deçà, avec une bonification de 2 %, puis 1,84 %, du
   salaire de référence par année au-delà, cinq au plus. Jusqu'au 30 juin 2019, 60 ans
-  ou 35 années à tout âge, et un départ anticipé abattu dès 50 ans, 52 à 55 ans depuis
-  la fin de 2012 ; depuis le 1er juillet 2019, un âge légal de 60 ans porté à 62 en
-  2023, un abattement de 0,5 % par trimestre manquant à la durée, levé à 65 ans, et
-  un départ abattu dès 57 ans.
+  ou 35 années à tout âge, et un départ anticipé abattu dès 50 ans, 52 ans et demi à la
+  fin de 2012, 55 ans en 2017 ; depuis le 1er juillet 2019, un âge légal de 60 ans porté
+  à 62 en 2023, un abattement de 0,5 % par trimestre manquant à la durée, levé à 65 ans,
+  et un départ abattu dès 57 ans.
 domaine: salaire_de_reference
 regimes: [cps_polynesie]
 etape: liquider_chaque_regime
@@ -24,8 +24,9 @@ lit:
   ou, dans le cas le plus favorable, les indemnités journalières et les rentes de la
   même période (depuis 1988)
 - >-
-  les mois d'assurance au régime des salariés, et ceux du régime de protection sociale
-  en milieu rural pour la totalisation (depuis 1999)
+  les mois d'assurance au régime des salariés ; ceux des régimes que la coordination
+  totalise avec lui, de métropole (depuis 1995) et du milieu rural (depuis 1999) ; ceux
+  de tous les régimes de base, pour le taux (depuis juillet 2019)
 - les mois d'activité reconnue pénible, l'inaptitude au travail
 - la date de naissance et la date d'entrée en jouissance de la pension
 - le conjoint et les enfants à charge, pour les bonifications familiales
@@ -269,6 +270,33 @@ versions:
       (1994)
     lu_le: 2026-11-24
     empreinte: sha256:5006fdd855ad8ff1d9257d9bbd39a0fd3a32562fe66e271b33f2e165bc08d17d
+  - id: LEGIARTI000006777962
+    article: >-
+      décret n° 94-1146 du 26 décembre 1994 portant coordination des régimes
+      métropolitains et polynésiens de sécurité sociale, article 2
+    en_vigueur: 1995-01-01
+    citation: >-
+      « En France métropolitaine : […] aux législations sur les régimes spéciaux de
+      sécurité sociale, à l'exclusion de celles relatives aux régimes de retraite des
+      fonctionnaires de l'Etat, des magistrats, des militaires, des fonctionnaires
+      territoriaux et hospitaliers et des ouvriers des établissements industriels de
+      l'Etat. En Polynésie française : - au régime des salariés »
+    lu_le: 2027-01-01
+  - id: LEGIARTI000006777968
+    article: décret n° 94-1146 du 26 décembre 1994, article 7
+    en_vigueur: 1995-01-01
+    citation: >-
+      « Les périodes d'assurance accomplies sur chaque territoire […] sont totalisées à
+      la condition qu'elles ne se superposent pas, tant en vue de la détermination du
+      droit aux prestations […]. Si le droit à pension est ouvert, l'institution
+      compétente de chaque territoire détermine la prestation à laquelle l'assuré
+      pourrait prétendre si toutes les périodes d'assurance ou assimilées avaient été
+      accomplies exclusivement sur son propre territoire puis réduit le montant de la
+      prestation au prorata de la durée des périodes […] accomplies […] sur son propre
+      territoire, par rapport à la durée totale […]. Cette durée totale est plafonnée à
+      la durée maximale éventuellement requise […]. L'intéressé a droit […] au montant
+      le plus élevé »
+    lu_le: 2027-01-01
   bornes:
     liquidation.date_effet: [1987-01-01, 1996-02-01]
   contenu:
@@ -284,6 +312,15 @@ versions:
       avant 60 ans sans les 35 années, dès 50 ans avec quinze ans, au prorata, avec un
       abattement de 10 %, quel que soit l'âge ; à 50 ans sans abattement pour l'inapte
       (art. 7) ; la cessation de l'activité salariée
+    duree: >-
+      des années pleines, donc des mois, où qu'ils commencent ; depuis le 1er janvier
+      1995, les périodes de métropole, hors des régimes des fonctionnaires, des
+      militaires et des ouvriers de l'État, s'y ajoutent pour ouvrir le droit, atteindre
+      les 35 années et porter la bonification, et la pension se réduit au prorata des
+      années polynésiennes (décret n° 94-1146, art. 2 et 7)
+    remboursement: >-
+      à 60 ans, à qui n'a pas ses cinq années : ses cotisations avant trois années
+      d'activité, celles de l'employeur avec elles de trois à cinq (art. 14)
     bonification: >-
       2 % du salaire de référence par année cotisée au-delà des 35 années, 0,5 % par
       trimestre, dix pour cent au plus
@@ -299,6 +336,15 @@ versions:
       du SMIG pour qui a cotisé sans interruption depuis 1968 (art. 37) ; la pension de
       qui a cotisé aux deux régimes sans totaliser 35 ans se calcule « au prorata des
       années de cotisation » (art. 38)
+    parametres:
+      a_tout_age_avec_la_duree: true
+      abattement_sur_l_age_seul: true
+      bonification_annuelle: 0.02
+      bonification_annees_maximum: 5
+      totalisation_depuis: "1995-01-01"
+      totalisation_sans_les_familles: [fonction_publique]
+      duree_minimale_annees: 5
+      remboursement_entier_des_annees: 3
   exemples: aucun trouvé
   exemples_cherches: >-
     le 24 novembre 2026, sur LexPol : aucun cas chiffré dans la délibération, ses
@@ -328,6 +374,15 @@ versions:
       forfaitaires (dix pour cent à 50 ans, comme avant) ; le plafond des cotisations,
       fixé à 218 000 F CFP au 1er janvier 1996 (art. 21, même délibération), est aussi
       celui de la moyenne
+    parametres:
+      a_tout_age_avec_la_duree: true
+      abattement_sur_l_age_seul: true
+      bonification_annuelle: 0.02
+      bonification_annees_maximum: 5
+      totalisation_depuis: "1995-01-01"
+      totalisation_sans_les_familles: [fonction_publique]
+      duree_minimale_annees: 5
+      remboursement_entier_des_annees: 3
   exemples: aucun trouvé
   exemples_cherches: le 24 novembre 2026, sur LexPol, sans cas chiffré
 - id: soixante_meilleurs_mois_de_1996
@@ -386,8 +441,16 @@ versions:
     revalorisation: >-
       les pensions servies suivent le salaire moyen, par un coefficient fixé chaque
       année par arrêté (art. 9)
-  exemples: aucun trouvé
-  exemples_cherches: le 24 novembre 2026, sur LexPol, sans cas chiffré
+    parametres:
+      a_tout_age_avec_la_duree: true
+      abattement_sur_l_age_seul: true
+      bonification_annuelle: 0.02
+      bonification_annees_maximum: 5
+      totalisation_depuis: "1995-01-01"
+      totalisation_sans_les_familles: [fonction_publique]
+      duree_minimale_annees: 5
+      remboursement_entier_des_annees: 3
+  exemples: [cosr_2020_pension_au_plafond_2011]
 - id: abattement_de_0_75_de_2012
   statut: lue
   textes:
@@ -423,6 +486,15 @@ versions:
       du pays n° 2012-22, adoptée sous le n° 2011-12 LP/APF ; l'arrêté n° 558 CM de 2014
       l'abroge encore et en garde le taux à titre transitoire : il est donc resté en
       vigueur jusqu'au 31 mai 2014
+    parametres:
+      a_tout_age_avec_la_duree: true
+      abattement_sur_l_age_seul: true
+      bonification_annuelle: 0.02
+      bonification_annees_maximum: 5
+      totalisation_depuis: "1995-01-01"
+      totalisation_sans_les_familles: [fonction_publique]
+      duree_minimale_annees: 5
+      remboursement_entier_des_annees: 3
   exemples: aucun trouvé
   exemples_cherches: le 24 novembre 2026, sur LexPol, sans cas chiffré
 - id: cinquante_deux_ans_de_2012
@@ -455,15 +527,24 @@ versions:
       la version abattement_de_0_75_de_2012, dont le départ anticipé sans les 35 années
       s'ouvre à 52 ans avec vingt ans de cotisation, au lieu de 50 ans avec quinze,
       pour les pensions qui entrent en jouissance après le 16 novembre 2012 ; l'âge
-      monte d'un semestre par an jusqu'à 55 ans ; la totalisation avec le régime rural
-      garde ses quinze ans
+      monte d'un semestre par an « à compter du 1er janvier 2012 », jusqu'à 55 ans, et
+      la Caisse compte ce premier semestre : 52 ans et demi au 1er décembre 2012, 55
+      ans au 1er janvier 2017 ; la totalisation avec le régime rural garde ses quinze
+      ans
     parametres:
-      age_du_depart_anticipe_lecture_retenue: >-
-        52 ans pour les entrées en jouissance de la fin de 2012, 52,5 en 2013, 53 en
-        2014, 53,5 en 2015, 54 en 2016, 54,5 en 2017, 55 depuis 2018 (voir l'hypothèse
-        de la version suivante et sources.a_relire)
-  exemples: aucun trouvé
-  exemples_cherches: le 24 novembre 2026, sur LexPol, sans cas chiffré
+      a_tout_age_avec_la_duree: true
+      abattement_sur_l_age_seul: true
+      bonification_annuelle: 0.02
+      bonification_annees_maximum: 5
+      age_du_depart_anticipe_lecture_de_la_caisse: >-
+        52,5 ans pour les entrées en jouissance de la fin de 2012, 53 en 2013, 53,5 en
+        2014, 54 en 2015, 54,5 en 2016, 55 depuis 2017 (rapport de 2020 du Conseil
+        d'orientation et de suivi des retraites, p. 33, source CPS)
+      totalisation_depuis: "1995-01-01"
+      totalisation_sans_les_familles: [fonction_publique]
+      duree_minimale_annees: 5
+      remboursement_entier_des_annees: 3
+  exemples: [cosr_2020_pension_au_plafond_2013]
 - id: cent_vingt_meilleurs_mois_de_2014
   statut: lue
   textes:
@@ -496,6 +577,15 @@ versions:
       70 % de la moyenne des 120 meilleurs mois des 180 derniers, pour 35 années ; le
       reste de la version cinquante_deux_ans_de_2012 ; préavis en cours ou cessation
       antérieure au 3 avril 2014 gardent les 60 meilleurs mois des 120 derniers
+    parametres:
+      a_tout_age_avec_la_duree: true
+      abattement_sur_l_age_seul: true
+      bonification_annuelle: 0.02
+      bonification_annees_maximum: 5
+      totalisation_depuis: "1995-01-01"
+      totalisation_sans_les_familles: [fonction_publique]
+      duree_minimale_annees: 5
+      remboursement_entier_des_annees: 3
   exemples: aucun trouvé
   exemples_cherches: le 24 novembre 2026, sur LexPol, sans cas chiffré
 - id: abattement_de_2_pour_cent_de_2014
@@ -528,12 +618,20 @@ versions:
   contenu:
     droit: >-
       la version cent_vingt_meilleurs_mois_de_2014, avec un abattement de 2 % par
-      trimestre manquant pour 60 ans au départ anticipé sans les 35 années (52 ans et
-      vingt ans de cotisation, l'âge montant d'un semestre par an jusqu'à 55 ans) :
-      jusqu'à 40 % à 55 ans, 64 % à 52 ans ; préavis en cours au 3 avril 2014 ou
-      cessation antérieure au 1er juin 2014 gardent 0,75 %
-  exemples: aucun trouvé
-  exemples_cherches: le 24 novembre 2026, sur LexPol, sans cas chiffré
+      trimestre manquant pour 60 ans au départ anticipé sans les 35 années (53 ans et
+      demi en 2014 et vingt ans de cotisation, l'âge montant d'un semestre par an
+      jusqu'à 55 ans en 2017) : 52 % à 53 ans et demi, 40 % à 55 ans ; préavis en cours
+      au 3 avril 2014 ou cessation antérieure au 1er juin 2014 gardent 0,75 %
+    parametres:
+      a_tout_age_avec_la_duree: true
+      abattement_sur_l_age_seul: true
+      bonification_annuelle: 0.02
+      bonification_annees_maximum: 5
+      totalisation_depuis: "1995-01-01"
+      totalisation_sans_les_familles: [fonction_publique]
+      duree_minimale_annees: 5
+      remboursement_entier_des_annees: 3
+  exemples: [cosr_2020_pension_au_plafond_2015]
 - id: loi_du_pays_de_2019
   statut: lue
   textes:
@@ -582,7 +680,10 @@ versions:
     citation: >-
       « est égal à 70 % de la moyenne des rémunérations soumises à cotisations des cent
       vingt meilleurs mois durant les cent quatre-vingts derniers mois d'activité de
-      l'assuré » (art. 1er) ; la durée du départ anticipé de LP 4-5 « est fixée à vingt-
+      l'assuré », « pour l'assuré qui justifie dans le régime des travailleurs salariés ou
+      dans ce régime et un ou plusieurs autres régimes de base obligatoires, de périodes
+      de cotisation obligatoires ou volontaires ou de périodes assimilées » (art. 1er) ;
+      la durée du départ anticipé de LP 4-5 « est fixée à vingt-
       cinq années pleines au 1er juillet 2019 et à trente années pleines au 1er janvier
       2020. Elle sera augmentée de douze mois au 1er janvier de chaque année civile
       suivante pour atteindre trente-trois années pleines » (art. 2) ; « Cet abattement
@@ -618,9 +719,21 @@ versions:
     abattement: >-
       la somme de 1 % par trimestre manquant pour l'âge légal et de 0,5 % par trimestre
       manquant pour la durée suffisante, à l'entrée en jouissance, les fractions
-      comptées entières (arrêté, art. 5) ; aucun plafond n'est écrit pour la tranche A
-      dans cette rédaction ; pas d'abattement à 65 ans, au départ pour travaux pénibles
-      (55 ans) ni pour inaptitude (50 ans, 70 % d'incapacité)
+      comptées entières (arrêté, art. 5) ; aucun plafond n'est écrit pour la tranche A,
+      et la Caisse n'en applique aucun à la part de la durée (rapport de 2020 du Conseil
+      d'orientation et de suivi des retraites, p. 36) ; pas d'abattement à 65 ans, au
+      départ pour travaux pénibles (55 ans) ni pour inaptitude (50 ans, 70 %
+      d'incapacité) ; la pension de réversion d'un assuré mort avant l'âge légal le garde
+      (LP 10-1)
+    duree: >-
+      la durée suffisante se cherche dans tous les régimes de base obligatoires, la
+      pension se réduit à celle du présent régime (arrêté, art. 1er ; LP 4) ; le droit,
+      le départ anticipé et la bonification, dans les régimes que le décret n° 94-1146
+      totalise, sans ceux des fonctionnaires
+    remboursement: >-
+      à l'âge légal, à qui n'a pas ses cinq années : ses cotisations avant trois années
+      d'activité, celles de l'employeur avec elles de trois à cinq (arrêté, art. 14),
+      revalorisées comme les pensions (LP 14-2)
     bonification: >-
       2 % du salaire de référence par année d'assurance au-delà de la durée suffisante,
       0,5 % par trimestre entier, cinq années au plus, pour qui liquide à l'âge légal ou
@@ -630,15 +743,24 @@ versions:
       duree_suffisante_trimestres: 140
       age_suffisant: 65
       age_anticipe: 57
+      duree_anticipee_annees: 25
       abattement_age_par_trimestre: 0.01
       abattement_duree_par_trimestre: 0.005
       bonification_annuelle: 0.02
       bonification_annees_maximum: 5
+      moyenne_des_derniers_plafonds_mois: 120
+      duree_suffisante_tous_regimes_de_base: true
+      abattement_au_deces_avant_l_age_legal: true
+      totalisation_depuis: "1995-01-01"
+      totalisation_sans_les_familles: [fonction_publique]
+      duree_minimale_annees: 5
+      remboursement_entier_des_annees: 3
   exemples: aucun trouvé
   exemples_cherches: >-
     le 24 novembre 2026, sur LexPol : la loi du pays, l'arrêté et leurs versions ;
-    aucun cas chiffré ; le rapport 2020 du Conseil d'orientation et de suivi des
-    retraites, que la fiche précédente citait, n'a pas été relu
+    aucun cas chiffré ; le rapport de 2020 du Conseil d'orientation et de suivi des
+    retraites, relu le 1er janvier 2027, ne publie que la pension au plafond des départs
+    de janvier 2019 et de janvier 2020
 - id: montee_de_la_loi_de_2019
   statut: lue
   textes:
@@ -694,18 +816,22 @@ versions:
       age_anticipe: 57
       abattement_age_par_trimestre: 0.015
       abattement_age_plafond_avec_la_duree: 0.10
+      abattement_age_plafond_reduit_par_trimestre: 0.0025
       abattement_duree_par_trimestre: 0.005
       bonification_annees_maximum: 5
+      moyenne_des_derniers_plafonds_mois: 180
+      duree_suffisante_tous_regimes_de_base: true
+      abattement_au_deces_avant_l_age_legal: true
+      totalisation_depuis: "1995-01-01"
+      totalisation_sans_les_familles: [fonction_publique]
+      duree_minimale_annees: 5
+      remboursement_entier_des_annees: 3
     lecture: >-
       la bonification de chaque année vaut 70 % divisés par la durée suffisante de la
       même année, en années : 70 / 35 = 2 %, 70 / 35,75 = 1,96 %, 70 / 36,5 = 1,92 %, 70
       / 37,25 = 1,88 %, 70 / 38 = 1,84 % ; elle prolonge le prorata au-delà de la durée
       suffisante, cinq ans au plus
-  exemples: aucun trouvé
-  exemples_cherches: >-
-    le 24 novembre 2026, sur LexPol : aucun cas chiffré ; la fiche du CLEISS lue le 16
-    octobre 2026 donne la formule (« 70 % x salaire mensuel moyen x (nombre de mois
-    cotisés / 456 mois) -/+ abattements ou majorations ») sans cas
+  exemples: [cosr_2020_pension_au_plafond_2020]
 approximations:
 - version: [points_de_1968, droit_acquis_en_cinq_ans, salaire_horaire_de_reference_de_1978]
   ecart: >-
@@ -724,44 +850,34 @@ approximations:
     abattement_de_0_75_de_2012, cinquante_deux_ans_de_2012, cent_vingt_meilleurs_mois_de_2014,
     abattement_de_2_pour_cent_de_2014, loi_du_pays_de_2019, montee_de_la_loi_de_2019]
   ecart: >-
-    Le salaire de référence du catalogue n'a pas la forme du droit : cinq dernières
-    années (1987), 60 meilleurs mois des 120 derniers (1996), 120 des 180 (2014), 180 des
-    240 (2020), en francs courants, sans revalorisation ; la fiche de régime proposée
-    garde `10_meilleures_annees`, revalorisées, faute de valeur au catalogue, et
-    propose d'en ajouter quatre.
+    Le moteur tient un salaire par année : chacun de ses mois y compte au salaire moyen
+    de l'année, celle du départ pour ses seuls mois travaillés, et les meilleurs mois se
+    choisissent parmi ces moyennes. Les indemnités journalières et les rentes, que le
+    texte admet dans le cas le plus favorable, n'entrent pas dans la moyenne.
   effet: >-
-    non mesuré ; le salaire de référence est surestimé de la croissance des salaires
-    nominaux sur la fenêtre (de l'ordre de 10 à 20 % pour une fenêtre de quinze à vingt
-    ans à 2 % par an), et les meilleures années anciennes, que le droit écarte, sont
-    retenues
+    non mesuré ; nul pour un salaire qui ne varie pas dans l'année : les onze pensions au
+    plafond que la Caisse publie de janvier 2011 à janvier 2020 sont retrouvées au franc
+    près (tests/test_cps_polynesie.py)
+- version: [annuites_de_1987, abattement_trimestriel_de_1996]
+  ecart: >-
+    Le plancher de 80 % du SMIG au moment de l'admission à la retraite, pour 35 années
+    (art. 4), n'est pas porté : la série du SMIG de Polynésie française n'est pas au dépôt.
+  effet: >-
+    non mesuré ; les pensions de 1987 au 18 décembre 1996 des salariés payés près du
+    SMIG : 70 % de la moyenne de cinq ans au lieu de 80 % du dernier SMIG, un huitième de
+    moins au moins
 - version: [annuites_de_1987, abattement_trimestriel_de_1996, soixante_meilleurs_mois_de_1996,
     abattement_de_0_75_de_2012, cinquante_deux_ans_de_2012, cent_vingt_meilleurs_mois_de_2014,
     abattement_de_2_pour_cent_de_2014]
   ecart: >-
-    Avant le 1er juillet 2019, l'abattement du départ anticipé se compte sur les
-    trimestres manquant pour 60 ans, sauf à avoir 35 années ; le moteur prend le plus
-    petit des deux décomptes, trimestres manquant pour l'âge et pour la durée
-    (`decote_annulee_par_la_duree`) ; le forfait de 10 % de 1987 à janvier 1996 s'écrit
-    un seul trimestre de décote, à 10 %. La bonification de 2 % par année au-delà de 35
-    années, dix pour cent au plus, récompense toute année au-delà, même avant 60 ans ;
-    la fiche de régime ne la porte pas : la surcote du moteur ne compte que les
-    trimestres cotisés après l'âge d'ouverture.
+    Ce qui tient à la cessation d'activité, et non à la date d'effet, n'est pas porté :
+    la hausse de la pension entre la cessation et l'admission à la retraite (art. 4,
+    délibération n° 94-62 AT, depuis le 23 juin 1994), et les mesures transitoires de
+    2012 et 2014, qui gardent l'ancien abattement ou l'ancienne moyenne au préavis en
+    cours.
   effet: >-
-    non mesuré ; à 55 ans avec 32 années en 2016, le moteur abat de 24 % (douze
-    trimestres manquant à la durée) au lieu de 40 % (vingt trimestres manquant pour 60
-    ans), une pension surestimée de 27 % ; l'assuré parti à 60 ans avec 40 années perd
-    les 10 % de bonification
-- version: [loi_du_pays_de_2019, montee_de_la_loi_de_2019]
-  ecart: >-
-    Le départ anticipé de 57 ans à l'âge légal, et sa part d'abattement par l'âge, ne
-    sont pas portés : la fiche de régime ouvre le droit à l'âge légal. La bonification
-    pour durée au-delà de la durée suffisante, à l'âge légal, n'a pas de forme au
-    catalogue, et la fiche de régime ne la porte pas : la surcote du moteur ne compte
-    que les trimestres cotisés après l'âge d'ouverture, sans les cinq ans de plafond.
-  effet: >-
-    non mesuré ; un départ à 62 ans en 2024 avec 42 années reçoit 70 % du salaire de
-    référence au lieu de 77,36 % (quatre années de bonification à 1,84 %), une pension
-    sous-estimée de 9,5 %
+    non mesuré ; nul pour qui part dès la fin de son activité, hors des préavis en cours
+    au 1er octobre 2012 et au 3 avril 2014
 - version: [annuites_de_1987, abattement_trimestriel_de_1996, soixante_meilleurs_mois_de_1996,
     abattement_de_0_75_de_2012, cinquante_deux_ans_de_2012, cent_vingt_meilleurs_mois_de_2014,
     abattement_de_2_pour_cent_de_2014, loi_du_pays_de_2019, montee_de_la_loi_de_2019]
@@ -771,30 +887,31 @@ approximations:
     pénibles et pour inaptitude, et la totalisation avec le régime rural ne sont pas
     portées.
   effet: non mesuré
+- version: [annuites_de_1987, abattement_trimestriel_de_1996, soixante_meilleurs_mois_de_1996,
+    abattement_de_0_75_de_2012, cinquante_deux_ans_de_2012, cent_vingt_meilleurs_mois_de_2014,
+    abattement_de_2_pour_cent_de_2014, loi_du_pays_de_2019, montee_de_la_loi_de_2019]
+  ecart: >-
+    La coordination porte sur tout régime de base du modèle hors des fonctionnaires, la
+    CAFAT comprise, dont l'accord avec la Caisse n'a pas été lu. La bonification compte
+    les mêmes années : l'article LP 7 ne dit pas si celles d'un fonctionnaire la portent,
+    et le modèle ne les y met pas. Un trimestre d'un autre régime vaut trois mois. Le
+    remboursement sous cinq années rend les cotisations en euros de leur année, au taux du
+    1er janvier, sans la revalorisation de LP 14-2 ni de l'article 14 de 1996.
+  effet: >-
+    nul pour qui n'a travaillé qu'en Polynésie pendant cinq années ; le remboursement est
+    de 13 800 euros pour quatre années et un mois à 150 000 F CFP, partis en 2024
 sources:
   lu_le: 2026-11-24
   prochaine_relecture: 2027-05-24
   a_relire:
   - >-
-    L'article LP 3 de la loi du pays n° 2012-22 : « A compter du 1er janvier 2012,
-    l'âge de 52 ans […] est augmenté, chaque année, d'un semestre jusqu'à due
-    concurrence de l'âge de 55 ans » ; la loi n'entre en jouissance qu'après le 16
-    novembre 2012 (LP 6) ; la fiche lit 52 ans en 2012, puis un semestre de plus chaque
-    1er janvier, 55 ans en 2018 ; l'autre lecture compte le premier semestre dès 2012,
-    55 ans en 2017. La pratique de la Caisse n'a pas été lue.
-  - >-
     L'arrêté n° 993 CM, article 36 : « Ce plafond est réduit de 0,25 point par trimestre
     supplémentaire acquis par rapport à l'âge d'ouverture des droits » ; la fiche, avec
-    le CLEISS, lit un trimestre d'âge au-delà de 57 ans ; un trimestre d'assurance
-    au-delà de la durée suffisante est l'autre lecture. Sans effet tant que la fiche de
-    régime n'ouvre pas le droit avant l'âge légal.
-  - >-
-    Le CLEISS plafonne à 30 % la part de l'abattement pour la durée en tranche A ;
-    l'arrêté n° 993 CM ne l'écrit que pour la tranche B (art. 20). La pratique de la
-    Caisse n'a pas été lue.
-  - >-
-    La revalorisation des salaires de la moyenne : aucun texte lu n'en écrit, et la
-    fiche les prend en francs courants ; la pratique de la Caisse n'a pas été lue.
+    le CLEISS (« par trimestre supplémentaire acquis au-delà de 57 ans »), lit un
+    trimestre d'âge au-delà de 57 ans. Le Conseil d'orientation et de suivi des retraites
+    le résume par les trimestres « cotisés au-delà de la durée d'assurance suffisante »
+    (rapport de 2020, p. 36) : à 60 ans en 2024 avec 38 années, 10 % d'abattement au lieu
+    de 7 %. La décision de la Caisse n'a pas été lue.
   - >-
     Les dates d'entrée en vigueur des délibérations de 1996 : la fiche prend le jour de
     la publication, comme LexPol ; le dépôt prend d'ordinaire le lendemain (« un arrêté
@@ -822,28 +939,63 @@ sources:
       octobre 2026 par la fiche précédente : la formule de 2023 et les abattements
     url: https://www.cleiss.fr/docs/regimes/regime_pf_salaries.html
     date: 2026-10-16
+  - type: autre
+    reference: >-
+      Conseil d'orientation et de suivi des retraites de Polynésie française, rapport
+      annuel de 2020 (source CPS), lu le 1er janvier 2027 : l'âge du départ anticipé de
+      2012 à 2023 (p. 33), la pension au plafond pour 35 années de 2011 à 2020 (p. 34 et
+      49), l'abattement de durée « pas plafonné en TA » (p. 36), les « mesures de
+      coordination avec d'autres régimes de retraite » (p. 47) ; empreinte sha256
+      2420ebbfe5f9aed2283b043636a194e8cff3952539d19cb4c604a89977ebcd7e
+    url: https://www.service-public.pf/arass/wp-content/uploads/sites/46/2020/11/Cosrrapport2020assemble%CC%811-1.pdf
+    date: 2020-10-26
+  - type: autre
+    reference: >-
+      Conseil d'orientation et de suivi des retraites de Polynésie française, rapport
+      public annuel de 2021 (source CPS), lu le 1er janvier 2027 : les mêmes tableaux
+      (annexes 1, 4 et 5) ; empreinte sha256
+      8b65ef15bd787fe63933000e0c65c44e72dfbea2e179be66058911bae5702e85
+    url: https://www.service-public.pf/arass/wp-content/uploads/sites/46/2021/07/Rapport-public-annuel-2021-COSR.pdf
+    date: 2021-07-01
+  - type: legifrance
+    reference: >-
+      décret n° 94-1146 du 26 décembre 1994 (LEGITEXT000005617305), articles 1er à 7, dans
+      l'index LEGI de la DILA
+    date: 2026-12-31
 reformes: []
 code:
   interrupteurs:
     decote_par_la_duree_seule: true
+    regles_de_l_anticipation: cps_polynesie_pension_des_salaries
   moteur: >-
     `liquiderChaqueRegime` : la fiche de régime en annuités, une ligne de liquidation
-    par version, au jour de l'entrée en jouissance ; depuis juillet 2019, l'abattement
-    sur la seule durée manquante, levé à 65 ans (`decote_par_la_duree_seule`, comme la
-    CRPN), sans plafond de trimestres (`decote_trimestres_maximum: null`)
+    par version, au jour de l'entrée en jouissance ; le salaire de référence des
+    meilleurs mois d'une fenêtre, en francs courants ; les règles de l'anticipation et
+    de la bonification, lues dans cette fiche (`regles_de_l_anticipation`) : le départ à
+    tout âge avec 35 années et l'abattement sur l'âge seul avant juillet 2019, l'âge et
+    la durée ensuite, levés à 65 ans (`decote_par_la_duree_seule`), sans plafond de
+    trimestres (`decote_trimestres_maximum: null`)
   javascript: >-
     moteur/js/regimes.js : PeriodeRegime ; moteur/js/droit/liquider.js :
-    liquiderChaqueRegime, decoteOpposable, trimestresDeDecote ;
-    moteur/js/droit/ouvrir.js : ouvertureParServices
+    liquiderChaqueRegime, decoteOpposable, trimestresDeDecote, meilleursMoisDesDerniers,
+    moyenneDesMeilleursMois, plafondDUneCarriereCourte, abattementDeLAgeDeLaCps,
+    bonificationDeLaCps ; moteur/js/droit/ouvrir.js : ouvertureParServices,
+    ouvertureDeLaCps, reglesDeLaCps, statutsDeLaCps, moisDeLaTrancheA, dureesDeLaCps,
+    abattueAuDeces ; moteur/js/droit/anciennete.js : refusDeLaCps, cotisationsDeLAgent
   parametres: >-
-    contenu.parametres de chaque version : abattement_age_par_trimestre,
-    abattement_age_plafond_avec_la_duree, abattement_duree_par_trimestre, age_anticipe,
-    age_du_depart_anticipe_lecture_retenue, age_legal, age_suffisant,
-    bonification_annees_maximum, bonification_annuelle, duree_suffisante_trimestres,
-    marches_par_annee_d_entree_en_jouissance ; regimes/cps_polynesie.yaml : du,
+    contenu.parametres de chaque version : a_tout_age_avec_la_duree,
+    abattement_age_par_trimestre, abattement_age_plafond_avec_la_duree,
+    abattement_age_plafond_reduit_par_trimestre, abattement_au_deces_avant_l_age_legal,
+    abattement_duree_par_trimestre, abattement_sur_l_age_seul, age_anticipe,
+    age_du_depart_anticipe_lecture_de_la_caisse, age_legal, age_suffisant,
+    bonification_annees_maximum, bonification_annuelle, duree_anticipee_annees,
+    duree_minimale_annees, duree_suffisante_tous_regimes_de_base,
+    duree_suffisante_trimestres, marches_par_annee_d_entree_en_jouissance,
+    moyenne_des_derniers_plafonds_mois, remboursement_entier_des_annees,
+    totalisation_depuis, totalisation_sans_les_familles ; regimes/cps_polynesie.yaml : du,
     age_ouverture, age_ouverture_services, services_ouverture_annees, age_taux_plein,
     duree_requise_trimestres, taux_plein, salaire_reference, decote_par_trimestre,
-    decote_par_la_duree_seule, decote_trimestres_maximum
+    decote_par_la_duree_seule, decote_trimestres_maximum, regles_de_l_anticipation
   tests: [tests/test_cps_polynesie.py]
 historique:
 - >-
@@ -856,8 +1008,19 @@ historique:
   datées à l'entrée en jouissance, de la délibération de 1967 à l'arrêté de 2019 ; la
   tranche B passe à sa fiche (cps_polynesie_pension_de_tranche_b), et les cotisations à
   la leur (cps_polynesie_cotisation_vieillesse).
+- >-
+  2027-01-01 — portées au calcul (action 185) : la moyenne des meilleurs mois de chaque
+  époque, en francs courants, au lieu des dix meilleures années revalorisées ; le départ
+  à tout âge avec 35 années et l'abattement sur l'âge seul avant juillet 2019 ; le départ
+  dès 57 ans et la bonification au-delà de la durée depuis. L'âge du départ anticipé de
+  2012 à 2017 monte d'un semestre, lu comme la Caisse le lit ; son abattement de durée
+  n'a pas de plafond, ce que le CLEISS laissait en doute. Sur une relecture par un second
+  modèle : la durée en mois, non en trimestres civils ; les années de métropole, depuis
+  1995, et celles de tous les régimes de base pour le taux, depuis juillet 2019 ; le
+  remboursement sous cinq années ; l'abattement que garde la réversion avant l'âge légal.
 effet: >-
-  Les salariés de Polynésie française : depuis juillet 2019, un départ à l'âge légal
-  sans la durée suffisante est abattu de 0,5 % par trimestre manquant, jusqu'à 65 ans
-  (16 % pour 30 années à 62 ans en 2024), ce que la fiche de régime ne faisait pas ;
-  avant 2019, l'âge de 60 ans, ou 35 années à tout âge.
+  Les salariés de Polynésie française : la pension au plafond pour 35 années, 170 100 F
+  par mois en janvier 2011 et 174 020 F en janvier 2020, comme la Caisse les publie, où
+  le modèle en donnait 192 278 et 209 498 ; celle d'un salaire constant de 150 000 F,
+  105 000 F pour 35 années en 2016 au lieu de 161 224 ; 77,36 % du salaire de référence
+  au lieu de 70 pour 42 années à 62 ans en 2024.

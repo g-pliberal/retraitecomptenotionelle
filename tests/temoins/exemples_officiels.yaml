@@ -4210,3 +4210,44 @@ exemples:
       septembre 2018, « 50 ans au plus 20% ».
     carriere: {naissance: "1968-07-01", sexe: H, affiliation: fonctionnaire_pacifique, liquidation: "2018-07", trimestres_valides: 112}
     attendu: {taux_liquidation: 0.64}
+
+  # ---- Conseil d'orientation et de suivi des retraites de Polynésie française ----
+  # « Montant plafond retraite TA (35 ans) », tableau de la Caisse de prévoyance
+  # sociale que le conseil joint à son rapport de 2020, lu le 1er janvier 2027
+  # (action 185) : la pension, en francs CFP par mois, du salarié de Polynésie payé au
+  # plafond de la tranche A pendant la durée qui donne le taux entier. Les salaires sont
+  # les plafonds de la Caisse (fiche cps_polynesie_cotisation_vieillesse), en euros à la
+  # parité fixe, 8,38 € les mille francs. Le modèle servait 192 278 F en 2011, sur dix
+  # années revalorisées comme les salaires.
+
+  - id: cosr_2020_pension_au_plafond_2011
+    source: {editeur: "Conseil d'orientation et de suivi des retraites de Polynésie française", reference: "rapport annuel de 2020, « Montant plafond retraite TA (35 ans) », source CPS, pages 34 et 49", verifie_le: "2027-01-01"}
+    enonce: >-
+      Pension mensuelle au plafond de la tranche A au 1er janvier 2011 : 170 100 F
+      CFP, 70 % de la moyenne des 60 meilleurs mois des 120 derniers, 243 000 F ; 35 années, à 60 ans.
+    carriere: {naissance: "1950-12", sexe: H, affiliation: salarie_polynesie, liquidation: "2011-01", releve_entier: [[1976, 4525.2], [1977, 5405.1], [1978, 7039.2], [1979, 7542.0], [1980, 8044.8], [1981, 8547.6], [1982, 8547.6], [1983, 13072.8], [1984, 16089.6], [1985, 18561.67], [1986, 18855.0], [1987, 18855.0], [1988, 18996.59], [1989, 19702.62], [1990, 20136.94], [1991, 20170.63], [1992, 20587.65], [1993, 21044.69], [1994, 21044.69], [1995, 21481.83], [1996, 21922.08], [1997, 22123.2], [1998, 22223.76], [1999, 22626.0], [2000, 22827.12], [2001, 23028.24], [2002, 23028.24], [2003, 23430.48], [2004, 23832.72], [2005, 23832.72], [2006, 24134.4], [2007, 24134.4], [2008, 24436.08], [2009, 24737.76], [2010, 24737.76]]}
+    attendu: {pensions_annuelles_des_regimes: {cps_polynesie: 17105.26}}
+
+  - id: cosr_2020_pension_au_plafond_2013
+    source: {editeur: "Conseil d'orientation et de suivi des retraites de Polynésie française", reference: "rapport annuel de 2020, « Montant plafond retraite TA (35 ans) », source CPS, pages 34 et 49", verifie_le: "2027-01-01"}
+    enonce: >-
+      Pension mensuelle au plafond de la tranche A au 1er janvier 2013 : 171 780 F
+      CFP, 70 % de la moyenne des 60 meilleurs mois des 120 derniers, 245 400 F ; 35 années, à 60 ans.
+    carriere: {naissance: "1952-12", sexe: H, affiliation: salarie_polynesie, liquidation: "2013-01", releve_entier: [[1978, 7039.2], [1979, 7542.0], [1980, 8044.8], [1981, 8547.6], [1982, 8547.6], [1983, 13072.8], [1984, 16089.6], [1985, 18561.67], [1986, 18855.0], [1987, 18855.0], [1988, 18996.59], [1989, 19702.62], [1990, 20136.94], [1991, 20170.63], [1992, 20587.65], [1993, 21044.69], [1994, 21044.69], [1995, 21481.83], [1996, 21922.08], [1997, 22123.2], [1998, 22223.76], [1999, 22626.0], [2000, 22827.12], [2001, 23028.24], [2002, 23028.24], [2003, 23430.48], [2004, 23832.72], [2005, 23832.72], [2006, 24134.4], [2007, 24134.4], [2008, 24436.08], [2009, 24737.76], [2010, 24737.76], [2011, 24737.76], [2012, 24737.76]]}
+    attendu: {pensions_annuelles_des_regimes: {cps_polynesie: 17274.2}}
+
+  - id: cosr_2020_pension_au_plafond_2015
+    source: {editeur: "Conseil d'orientation et de suivi des retraites de Polynésie française", reference: "rapport annuel de 2020, « Montant plafond retraite TA (35 ans) », source CPS, pages 34 et 49", verifie_le: "2027-01-01"}
+    enonce: >-
+      Pension mensuelle au plafond de la tranche A au 1er janvier 2015 : 171 080 F
+      CFP, 70 % de la moyenne des 120 meilleurs mois des 180 derniers, 244 400 F ; 35 années, à 60 ans.
+    carriere: {naissance: "1954-12", sexe: H, affiliation: salarie_polynesie, liquidation: "2015-01", releve_entier: [[1980, 8044.8], [1981, 8547.6], [1982, 8547.6], [1983, 13072.8], [1984, 16089.6], [1985, 18561.67], [1986, 18855.0], [1987, 18855.0], [1988, 18996.59], [1989, 19702.62], [1990, 20136.94], [1991, 20170.63], [1992, 20587.65], [1993, 21044.69], [1994, 21044.69], [1995, 21481.83], [1996, 21922.08], [1997, 22123.2], [1998, 22223.76], [1999, 22626.0], [2000, 22827.12], [2001, 23028.24], [2002, 23028.24], [2003, 23430.48], [2004, 23832.72], [2005, 23832.72], [2006, 24134.4], [2007, 24134.4], [2008, 24436.08], [2009, 24737.76], [2010, 24737.76], [2011, 24737.76], [2012, 24737.76], [2013, 24737.76], [2014, 25542.24]]}
+    attendu: {pensions_annuelles_des_regimes: {cps_polynesie: 17203.8}}
+
+  - id: cosr_2020_pension_au_plafond_2020
+    source: {editeur: "Conseil d'orientation et de suivi des retraites de Polynésie française", reference: "rapport annuel de 2020, « Montant plafond retraite TA (35 ans) », source CPS, pages 34 et 49", verifie_le: "2027-01-01"}
+    enonce: >-
+      Pension mensuelle au plafond de la tranche A au 1er janvier 2020 : 174 020 F
+      CFP, 70 % de la moyenne des 180 meilleurs mois des 240 derniers, 248 600 F ; 143 trimestres, la durée suffisante de 2020, à 60 ans et demi.
+    carriere: {naissance: "1959-06", sexe: H, affiliation: salarie_polynesie, liquidation: "2020-01", releve_par_statut: [[1984, 1984, salarie_polynesie, 16089.6, 3], [1985, 1985, salarie_polynesie, 18561.67], [1986, 1986, salarie_polynesie, 18855.0], [1987, 1987, salarie_polynesie, 18855.0], [1988, 1988, salarie_polynesie, 18996.59], [1989, 1989, salarie_polynesie, 19702.62], [1990, 1990, salarie_polynesie, 20136.94], [1991, 1991, salarie_polynesie, 20170.63], [1992, 1992, salarie_polynesie, 20587.65], [1993, 1993, salarie_polynesie, 21044.69], [1994, 1994, salarie_polynesie, 21044.69], [1995, 1995, salarie_polynesie, 21481.83], [1996, 1996, salarie_polynesie, 21922.08], [1997, 1997, salarie_polynesie, 22123.2], [1998, 1998, salarie_polynesie, 22223.76], [1999, 1999, salarie_polynesie, 22626.0], [2000, 2000, salarie_polynesie, 22827.12], [2001, 2001, salarie_polynesie, 23028.24], [2002, 2002, salarie_polynesie, 23028.24], [2003, 2003, salarie_polynesie, 23430.48], [2004, 2004, salarie_polynesie, 23832.72], [2005, 2005, salarie_polynesie, 23832.72], [2006, 2006, salarie_polynesie, 24134.4], [2007, 2007, salarie_polynesie, 24134.4], [2008, 2008, salarie_polynesie, 24436.08], [2009, 2009, salarie_polynesie, 24737.76], [2010, 2010, salarie_polynesie, 24737.76], [2011, 2011, salarie_polynesie, 24737.76], [2012, 2012, salarie_polynesie, 24737.76], [2013, 2013, salarie_polynesie, 24737.76], [2014, 2014, salarie_polynesie, 25542.24], [2015, 2015, salarie_polynesie, 25642.8], [2016, 2016, salarie_polynesie, 25743.36], [2017, 2017, salarie_polynesie, 25843.92], [2018, 2018, salarie_polynesie, 25944.48], [2019, 2019, salarie_polynesie, 26045.04]]}
+    attendu: {pensions_annuelles_des_regimes: {cps_polynesie: 17499.45}}

@@ -181,9 +181,11 @@ de liquidation a été lu à la source et décrit, sans que rien n'en soit calcu
 (action 145) ; ce qu'elles trouvent tient en trois familles.
 
 * **Des régimes calculés, mais approchés.** Outre-mer, la caisse de
-  Saint-Pierre-et-Miquelon, la CAFAT, la CPS de Polynésie, Wallis-et-Futuna et
+  Saint-Pierre-et-Miquelon, la CAFAT, Wallis-et-Futuna et
   les fonctionnaires calédoniens ont des règles que la fiche de régime ne
-  porte pas : salaire de référence, abattements, anticipation. Ce que
+  porte pas : salaire de référence, abattements, anticipation. La CPS de
+  Polynésie a les siennes au départ, mais ses pensions servies montent comme
+  celles du régime général, quand la caisse fixe leur hausse par arrêté. Ce que
   la caisse des fonctionnaires calédoniens retient de toutes ses pensions est
   retiré au départ, puis au taux de chaque année, jusqu'à son minimum de
   pension ; celui d'avant juillet 2003 n'est pas connu, et le modèle n'en sert

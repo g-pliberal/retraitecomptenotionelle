@@ -5,11 +5,11 @@ intitule: >-
   Caisse de prévoyance sociale, deux tiers pour l'employeur, un tiers pour le
   salarié : en tranche A, sous un plafond propre au territoire — 30 000 F par mois
   en 1968, 2,5 SMIG mensuels de 1987 à 1995, 218 000 F au 1er janvier 1996
-  revalorisés chaque année par arrêté, 269 000 F en 2026 —, à 4,5 % de 1968 à 1985,
+  revalorisés par arrêté, 269 000 F en 2026 et en 2027 —, à 4,5 % de 1968 à 1985,
   puis au taux qu'un arrêté fixe chaque année, 15 % au plus jusqu'en novembre 2012,
   16,77 % au plus jusqu'en décembre 2013, sans maximum depuis, 23,53 % depuis 2023 ;
   en tranche B, depuis 1996, entre un et deux plafonds de la tranche A, puis entre
-  un plancher et un plafond fixés par arrêté (269 000 et 525 000 F en 2026), de
+  un plancher et un plafond fixés par arrêté (269 000 et 525 000 F en 2027), de
   3,21 % en 1996 à 17,43 % depuis 2016.
 domaine: cotisations
 regimes: [cps_polynesie, cps_polynesie_tranche_b]
@@ -274,14 +274,16 @@ versions:
     droit: >-
       en tranche A, 22 % de 2020 à 2022 (14,67 et 7,33), 22,99 % au 1er octobre 2022,
       23,53 % (15,69 et 7,84) depuis 2023, sous un plafond de 264 000 F, 269 000 F en
-      2026 ; en tranche B, 17,43 % (11,62 et 5,81) entre le plancher, égal au plafond
-      de la tranche A, et un plafond de 520 000 F, 525 000 F en 2026 ; aucun arrêté
-      lu, de 2019 à 2026, ne fixe le taux des cotisations d'équilibre
+      2026 et en 2027 (arrêté n° 2502 CM du 23 décembre 2026, JOPF n° 299 du 25
+      décembre 2026, LexPol, texte 1049418) ; en tranche B, 17,43 % (11,62 et 5,81)
+      entre le plancher, égal au plafond de la tranche A, et un plafond de 520 000 F,
+      525 000 F en 2026 et en 2027 ; aucun arrêté lu, de 2019 à 2026, ne fixe le taux
+      des cotisations d'équilibre
     table:
       fichier: legislation/cps_polynesie_cotisations.csv
       lignes:
         date_effet: ['2020-01-01', '2021-01-01', '2022-01-01', '2022-10-01', '2023-01-01',
-          '2024-01-01', '2025-01-01', '2026-01-01']
+          '2024-01-01', '2025-01-01', '2026-01-01', '2027-01-01']
       cle: date_effet
   exemples: aucun trouvé
   exemples_cherches: >-
@@ -292,17 +294,15 @@ approximations:
 - version: [deliberation_de_1967, deliberation_de_1987, plafond_et_tranche_b_de_1996,
     maximum_de_16_77_de_2012, sans_maximum_de_2014, loi_du_pays_de_2019]
   ecart: >-
-    La fiche de régime proposée porte le plafond propre du territoire année par année,
-    en euros (`borne_haute_par_annee`, et `borne_basse_par_annee` pour la tranche B),
-    jusqu'en 2026 ; au-delà, celui de 2026, gelé, quand les arrêtés le relèvent chaque
-    année. La fiche de régime du dépôt prenait le plafond de la Sécurité sociale
-    nationale (assiette `plafonnee`) sur toute la période : 4 005 euros par mois en
-    2026, contre 269 000 F, soit 2 254 euros (1 000 F = 8,38 euros).
+    Au-delà de 2027, dernier arrêté lu, le plancher et les plafonds du territoire
+    gardent la part qu'ils font cette année-là du plafond de la Sécurité sociale
+    (`bornes_en_plafonds`), et montent donc comme les salaires que le modèle projette.
+    Ils ont monté moins vite : de 0,4 % par an de 2014 à 2027, 254 000 puis 269 000 F,
+    quand celui de la Sécurité sociale montait de 2,1 %.
   effet: >-
-    nul jusqu'en 2026 ; au-delà, la cotisation d'un salaire au-dessus du plafond est
-    sous-estimée de la hausse du plafond (1,9 % en 2026 ; à ce rythme, 10 % en 2031). Le
-    dépôt surestimait de 77 % la cotisation de tranche A d'un salaire de 4 000 euros par
-    mois en 2026 : 941 euros au lieu de 530
+    nul jusqu'en 2027 ; au-delà, la pension de tranche A et sa cotisation suivent les
+    salaires projetés. Gelés, comme le modèle les tenait jusqu'au 1er janvier 2027, ces
+    plafonds laisseraient la pension de 2052 au montant de 2026, en euros courants
 - version: [deliberation_de_1967, deliberation_de_1987, plafond_et_tranche_b_de_1996,
     maximum_de_16_77_de_2012, sans_maximum_de_2014, loi_du_pays_de_2019]
   ecart: >-
@@ -373,7 +373,8 @@ code:
     cotisation de la fiche de régime de l'année, une par suite d'années au même taux
     du 1er janvier, dont les bornes en euros de chaque année (`borne_haute_par_annee`,
     `borne_basse_par_annee`, comme le plafond propre du RCI) remplacent le plafond
-    national ; au-delà de 2026, les bornes de 2026, gelées
+    national ; au-delà de 2027, la part du plafond de la Sécurité sociale que ces
+    bornes font en 2027 (`bornes_en_plafonds`)
   javascript: >-
     moteur/js/regimes.js : PeriodeRegime.bornesAssietteEnEuros,
     PeriodeRegime.bornesDeLAnnee, PeriodeRegime.bornesEnEuros ;
@@ -381,7 +382,7 @@ code:
   parametres: >-
     regimes/cps_polynesie.yaml, regimes/cps_polynesie_tranche_b.yaml : assiette,
     taux_cotisation_retraite, part_salariale, borne_basse_par_annee,
-    borne_haute_par_annee, borne_basse_euros, borne_haute_euros ;
+    borne_haute_par_annee, bornes_en_plafonds ;
     legislation/cps_polynesie_cotisations.csv : date_effet, plafond_a_xpf_mois, taux_a,
     employeur_a, salarie_a, plancher_b_xpf_mois, plafond_b_xpf_mois, taux_b,
     employeur_b, salarie_b
@@ -392,6 +393,9 @@ historique:
   revenu, de la délibération de 1967 à la loi du pays de 2019, et la table de leurs
   cinquante-quatre changements de taux et de plafond, chacun à son arrêté. La fiche
   de régime portait 23,53 % sur toute la période.
+- >-
+  2027-01-01 — l'arrêté de 2027, aux taux et plafonds de 2026 ; au-delà, les plafonds
+  suivent celui de la Sécurité sociale au lieu de rester gelés (action 185).
 effet: >-
   Les salariés de Polynésie française : leurs cotisations de tranche A au compte
   notionnel, au taux de l'année au lieu de celui de 2023 sur toute la carrière —

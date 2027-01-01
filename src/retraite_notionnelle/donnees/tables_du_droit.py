@@ -1000,6 +1000,7 @@ class FichesDatees:
             "asv_sages_femmes_valeur_de_service",
             "services_passes_unirs", "retrep_avantages_temporaires",
             "cafat_pension_de_base", "retraite_proportionnelle_msa", "crpn_talon",
+            "cps_polynesie_pension_des_salaries", "cps_polynesie_pension_de_tranche_b",
             "cci_paris_departs_anticipes", "cci_paris_droit_a_pension", "cci_paris_enfants",
             "cci_paris_transfert_2006", "ouverture_pension_militaire", "decote_des_militaires",
             "retraite_forfaitaire_du_conjoint_agricole", "crpn_majoration_temporaire",

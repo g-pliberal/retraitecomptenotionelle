@@ -847,11 +847,20 @@ class DonneesMacro:
     @cached_property
     def plafond_polynesie(self) -> SerieAnnuelle:
         """Le plafond annuel de la tranche A des salariés de Polynésie française,
-        en euros, depuis 1968 (:func:`charger_plafond_de_polynesie`). Au-delà de
-        la dernière valeur publiée, il reste gelé, comme les bornes des fichiers
-        de régime des deux tranches : prolongé, il dépasserait le plancher gelé
-        de la tranche B, et la bande au-dessus compterait deux fois."""
-        return charger_plafond_de_polynesie(self.racine)
+        en euros, depuis 1968 (:func:`charger_plafond_de_polynesie`). Au-delà du
+        dernier arrêté lu, il garde la part du plafond de la Sécurité sociale qu'il
+        fait cette année-là, comme les bornes des fichiers de régime des deux
+        tranches (``bornes_en_plafonds``) : l'un sans les autres, une bande du
+        salaire compterait deux fois, ou aucune."""
+        from .chargement import ValeurAnnuelle
+
+        serie = charger_plafond_de_polynesie(self.racine)
+        derniere, plafond = serie.derniere_annee, self.plafond_securite_sociale
+        part = serie(derniere) / plafond(derniere)
+        valeurs = {a: serie.brut(a) for a in serie.annees()}
+        valeurs.update({a: ValeurAnnuelle(a, part * plafond(a), Fiabilite.ESTIMEE)
+                        for a in range(derniere + 1, self.projection["fin"] + 1)})
+        return SerieAnnuelle(valeurs, "plafond_polynesie", "escalier")
 
     def plafond_de_cotisations(self, annee: int, mayotte: bool = False,
                                polynesie: bool = False) -> float:

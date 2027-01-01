@@ -6,7 +6,8 @@
 # que neuf mois, le régime cotisant depuis le 1er avril. La colonne du 1er
 # janvier garde le plafond mensuel en vigueur ce jour-là, en francs CFP. La
 # colonne de la tranche A borne aussi le salaire de référence de sa pension
-# (plafond_polynesie du paquet), gelée au-delà de la dernière année.
+# (plafond_polynesie du paquet) ; au-delà de la dernière année, elle garde la part
+# qu'elle fait du plafond de la Sécurité sociale, comme les fichiers de régime.
 # Fiabilité `haute` : les montants sont lus aux arrêtés.
 annee,plafond_a_annuel,plafond_b_annuel,plafond_a_xpf_mois_1er_janvier,plafond_b_xpf_mois_1er_janvier,fiabilite
 1968,2262.60,,30000,,haute
@@ -68,3 +69,4 @@ annee,plafond_a_annuel,plafond_b_annuel,plafond_a_xpf_mois_1er_janvier,plafond_b
 2024,26547.84,52291.20,264000,520000,haute
 2025,26547.84,52291.20,264000,520000,haute
 2026,27050.64,52794.00,269000,525000,haute
+2027,27050.64,52794.00,269000,525000,haute

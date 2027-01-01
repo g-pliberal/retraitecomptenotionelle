@@ -10,9 +10,10 @@ intitule: >-
   années de droits au plus. Jusqu'au 30 juin 2019, 60 ans ou 35 années à tout âge,
   et un départ anticipé avec la pension de base, abattu de 0,25 % par trimestre
   manquant pour 60 ans, de 2 % depuis le 1er janvier 2015 ; depuis le 1er juillet
-  2019, les âges et les durées de la tranche A, un abattement de 0,5 % par trimestre
-  manquant à la durée suffisante, 30 % au plus, levé à 65 ans, et de 1 % puis 1,5 %
-  par trimestre manquant à l'âge légal pour un départ anticipé dès 57 ans.
+  2019, les âges de la tranche A, un abattement de 0,5 % par trimestre manquant à la
+  durée suffisante, 30 % au plus, levé à 65 ans, et de 1 % puis 1,5 % par trimestre
+  manquant à l'âge légal pour un départ anticipé dès 57 ans. La durée est la sienne,
+  celle des années payées au-dessus du plafond de la tranche A.
 domaine: points
 regimes: [cps_polynesie_tranche_b]
 etape: liquider_chaque_regime
@@ -169,6 +170,10 @@ versions:
       avec les allocations familiales (art. 4) ; réversion des deux tiers au conjoint
       marié depuis deux ans (art. 10)
     parametres:
+      a_tout_age_avec_la_duree: true
+      abattement_sur_l_age_seul: true
+      avec_la_pension_de: cps_polynesie
+      annees_validees_depuis: 1968
       age_de_la_pension_sans_abattement: 60
       duree_de_la_pension_sans_abattement_annees: 35
       element_annuel: 0.02
@@ -176,6 +181,8 @@ versions:
       duree_minimale_annees: 5
       age_inaptitude: 50
       droits_cumules_maximum_annees: 35
+      remboursement_entier_des_annees: 3
+      duree_minimale_en_activite_salariee: true
   unites:
     point: >-
       le salaire annuel de la tranche B divisé par le SHR de l'année (art. 5) ; la
@@ -224,6 +231,14 @@ versions:
       comme la version tranche_b_de_1996 ; la délibération n° 97-69 APF, publiée le
       même jour, ne touche que le champ de l'article 1er (les bénéficiaires du décret
       n° 57-245), sans effet sur le montant
+    parametres:
+      a_tout_age_avec_la_duree: true
+      abattement_sur_l_age_seul: true
+      avec_la_pension_de: cps_polynesie
+      annees_validees_depuis: 1968
+      duree_minimale_annees: 5
+      remboursement_entier_des_annees: 3
+      duree_minimale_en_activite_salariee: true
   exemples: aucun trouvé
   exemples_cherches: >-
     le 24 novembre 2026, sur LexPol : la délibération et sa version consolidée, sans
@@ -260,6 +275,14 @@ versions:
       comme la version tranche_b_de_1996 ; la loi du pays n° 2013-23, publiée le 26
       juillet 2013, ne récrit que la réversion, le capital décès et la cessibilité
       (art. 10, 12 et 23), sans effet sur la pension de l'assuré
+    parametres:
+      a_tout_age_avec_la_duree: true
+      abattement_sur_l_age_seul: true
+      avec_la_pension_de: cps_polynesie
+      annees_validees_depuis: 1968
+      duree_minimale_annees: 5
+      remboursement_entier_des_annees: 3
+      duree_minimale_en_activite_salariee: true
   exemples: aucun trouvé
   exemples_cherches: >-
     le 24 novembre 2026, sur LexPol : la délibération et sa version consolidée, sans
@@ -314,7 +337,14 @@ versions:
       le préavis courait le 30 décembre 2014, ou qui a cessé toute activité avant le
       1er janvier 2015 : la règle suit la cessation, non l'entrée en jouissance
     parametres:
+      a_tout_age_avec_la_duree: true
+      abattement_sur_l_age_seul: true
+      avec_la_pension_de: cps_polynesie
+      annees_validees_depuis: 1968
       abattement_anticipation_par_trimestre: 0.02
+      duree_minimale_annees: 5
+      remboursement_entier_des_annees: 3
+      duree_minimale_en_activite_salariee: true
     reste: comme la version salaires_declares_de_1999
   exemples: aucun trouvé
   exemples_cherches: >-
@@ -425,13 +455,18 @@ versions:
       la somme de 1 % par trimestre manquant pour l'âge légal et de 0,5 % par
       trimestre manquant pour la durée suffisante, à l'entrée en jouissance, les
       fractions comptées entières ; la part de la durée ne dépasse pas 30 % ; aucun
-      abattement à 65 ans ni pour inaptitude (arrêté, art. 20)
+      abattement à 65 ans ni pour inaptitude (arrêté, art. 20) ; la pension de réversion
+      d'un assuré mort avant l'âge légal le garde (LP 10-1)
     duree_minimale: >-
-      cinq années pleines ; en deçà, le remboursement des cotisations (LP 2-1)
+      cinq années pleines au régime ; en deçà, à l'âge légal, le remboursement des
+      cotisations (LP 2-1), celles de l'assuré avant trois années, celles de l'employeur
+      avec elles de trois à cinq (arrêté, art. 29)
     validation: >-
       jamais plus de droits que la durée suffisante, toutes périodes confondues
       (art. 7)
     parametres:
+      avec_la_pension_de: cps_polynesie
+      annees_validees_depuis: 1968
       age_legal: 60
       duree_suffisante_trimestres: 140
       age_suffisant: 65
@@ -443,6 +478,8 @@ versions:
       element_annuel: 0.02
       duree_minimale_annees: 5
       age_inaptitude: 50
+      remboursement_entier_des_annees: 3
+      abattement_au_deces_avant_l_age_legal: true
   exemples: aucun trouvé
   exemples_cherches: >-
     le 24 novembre 2026, sur LexPol : la loi du pays, l'arrêté et les versions de la
@@ -484,6 +521,8 @@ versions:
       aucun plafond n'est écrit pour la part de l'âge, quand l'article 5 en écrit un
       de 10 % pour la tranche A ; levé à 65 ans
     parametres:
+      avec_la_pension_de: cps_polynesie
+      annees_validees_depuis: 1968
       marches_par_annee_d_entree_en_jouissance:
         2020: {age_legal: 60.5, duree_suffisante_trimestres: 143, duree_anticipee_annees: 30}
         2021: {age_legal: 61, duree_suffisante_trimestres: 146, duree_anticipee_annees: 31}
@@ -495,11 +534,16 @@ versions:
       abattement_duree_par_trimestre: 0.005
       abattement_duree_maximum: 0.30
       element_annuel: 0.02
+      duree_minimale_annees: 5
+      remboursement_entier_des_annees: 3
+      abattement_au_deces_avant_l_age_legal: true
     reste: comme la version loi_du_pays_de_2019
     salaire_horaire_de_reference: >-
-      1 024,74 F depuis le 1er mai 2024, le point à 20,49 F (CLEISS, lu le 16 octobre
-      2026) ; c'est le SMIG horaire que l'arrêté n° 580 CM du 30 avril 2024 fixe à «
-      1024,74 F CFP » au 1er mai 2024 (JOPF, lu sur LexPol, texte 1001820)
+      590,40 F depuis janvier 2010, le point à 11,81 F (Conseil d'orientation et de suivi
+      des retraites, rapports de 2020 et de 2021, source CPS) ; le CLEISS (lu le 16 octobre
+      2026) écrit 1 024,74 F et 20,49 F depuis le 1er mai 2024 : c'est le SMIG horaire que
+      l'arrêté n° 580 CM du 30 avril 2024 fixe ce jour-là (JOPF, lu sur LexPol, texte
+      1001820), non la valeur de la Caisse
   exemples: aucun trouvé
   exemples_cherches: >-
     le 24 novembre 2026, sur LexPol : aucun cas chiffré ; la fiche du CLEISS lue le 16
@@ -508,23 +552,21 @@ approximations:
 - version: [tranche_b_de_1996, salaires_de_la_tranche_de_1997, salaires_declares_de_1999,
     abattement_de_2_pour_cent_de_2015, loi_du_pays_de_2019, montee_de_la_loi_de_2019]
   ecart: >-
-    La fiche de régime proposée porte les bornes de la tranche année par année, en euros
+    La fiche de régime porte les bornes de la tranche année par année, en euros
     (`borne_basse_par_annee`, `borne_haute_par_annee`) : du plafond de la tranche A au
     double de ce plafond, puis, depuis juillet 2019, du plancher au plafond de la
-    tranche B — 269 000 à 525 000 F en 2026, soit 2 254 à 4 400 euros par mois (1 000 F
-    = 8,38 euros) ; au-delà de 2026, celles de 2026, gelées. La fiche de régime du dépôt
-    prenait la tranche entre un et deux plafonds nationaux (`tranche_1_2_pass`), 4 005 à
-    8 010 euros par mois en 2026.
+    tranche B — 269 000 à 525 000 F en 2027, soit 2 254 à 4 400 euros par mois (1 000 F
+    = 8,38 euros) ; au-delà, elles suivent le plafond de la Sécurité sociale
+    (`bornes_en_plafonds`, fiche cps_polynesie_cotisation_vieillesse).
   effet: >-
-    nul jusqu'en 2026 ; la fiche du dépôt ne donnait en 2026 aucun point au salarié payé
-    4 000 euros par mois, qui cotise en tranche B sur 1 746 euros, et en reçoit 419
-    euros de pension annuelle par année
-- version: [tranche_b_de_1996, salaires_de_la_tranche_de_1997, salaires_declares_de_1999]
+    nul jusqu'en 2027 ; au-delà, la tranche suit les salaires projetés
+- version: [tranche_b_de_1996, salaires_de_la_tranche_de_1997, salaires_declares_de_1999,
+    abattement_de_2_pour_cent_de_2015, loi_du_pays_de_2019, montee_de_la_loi_de_2019]
   ecart: >-
-    Les activités d'avril 1968 à 1995, validées sans cotisation (art. 7), ne
-    rapportent aucun point dans le moteur, qui ne compte que les années cotisées
-    depuis la création du régime ; la fiche de régime la date de 1995, quand le
-    régime cotise depuis le 1er janvier 1996.
+    Les activités d'avril 1968 à 1995, validées sans cotisation (art. 7), comptent
+    dans la durée de la tranche B l'année où leur salaire passe le plafond de la tranche
+    A, mais ne rapportent aucun point dans le moteur, qui ne compte que les points des
+    années cotisées depuis 1996.
   effet: >-
     non mesuré ; jusqu'à 2 % du salaire de la tranche par année validée, 56 % pour
     les 28 années d'avril 1968 à 1995, moins pour les salaires théoriques d'avant
@@ -533,26 +575,11 @@ approximations:
 - version: [tranche_b_de_1996, salaires_de_la_tranche_de_1997, salaires_declares_de_1999,
     abattement_de_2_pour_cent_de_2015]
   ecart: >-
-    Le départ anticipé avec la pension de base, abattu de 0,25 % puis de 2 % par
-    trimestre manquant pour 60 ans, s'ouvre dans la fiche de régime à l'âge du départ
-    anticipé de la tranche A avec cinq années de tranche B (`age_ouverture_services`),
-    et non à l'ouverture de la pension de base elle-même : qui n'a pas les quinze,
-    puis vingt années de la tranche A n'a pas de pension de base anticipée, mais le
-    moteur lui servirait celle de la tranche B. L'abattement compte le plus petit des
-    trimestres manquant pour 60 ans et pour 35 années, le texte ceux de l'âge, sauf
-    35 années. La pension à tout âge avec 35 années, avant l'âge du départ anticipé,
-    n'est pas portée.
+    La mesure transitoire de l'arrêté n° 2048 CM, qui garde 0,25 % par trimestre au
+    préavis en cours et à la cessation d'activité d'avant 2015, n'est pas portée : elle
+    suit la cessation, non la date d'effet.
   effet: >-
-    non mesuré ; à 54 ans en 2016 avec 25 années, 48 % d'abattement, comme le texte ;
-    à 55 ans en 2016 avec 32 années, 24 % au lieu de 40 %
-- version: [loi_du_pays_de_2019, montee_de_la_loi_de_2019]
-  ecart: >-
-    Le départ anticipé de 57 ans à l'âge légal et sa part d'abattement par l'âge ne
-    sont pas portés : la fiche de régime ouvre le droit à l'âge légal. La part de
-    la durée, 0,5 % par trimestre et 30 % au plus, levée à 65 ans, l'est
-    exactement (`decote_par_la_duree_seule`, `decote_trimestres_maximum: 60`).
-  effet: >-
-    non mesuré ; nul pour qui part à l'âge légal ou après
+    non mesuré ; nul hors des départs anticipés de 2015 dont le préavis courait déjà
 - version: [tranche_b_de_1996, salaires_de_la_tranche_de_1997, salaires_declares_de_1999,
     abattement_de_2_pour_cent_de_2015, loi_du_pays_de_2019, montee_de_la_loi_de_2019]
   ecart: >-
@@ -561,31 +588,43 @@ approximations:
     cotise à 17,43 % depuis 1996 : 2 % du salaire de la tranche par année, comme le
     droit, mais des cotisations surestimées avant 2016, quand le taux montait de
     3,21 % (1996) à 17,43 % (2016). Les droits de plus de 35 années, puis de la
-    durée suffisante, les bonifications familiales, la pension d'inaptitude et le
-    remboursement sous cinq ans ne sont pas portés.
+    durée suffisante, les bonifications familiales et la pension d'inaptitude ne sont
+    pas portés.
   effet: >-
     non mesuré pour la pension ; les cotisations de la tranche B que lit le compte
     notionnel sont 5,4 fois celles du droit en 1996 (17,43 % au lieu de 3,21 %), 1,1
     fois en 2015 (17,43 % au lieu de 15,99 %)
+- version: [tranche_b_de_1996, salaires_de_la_tranche_de_1997, salaires_declares_de_1999,
+    abattement_de_2_pour_cent_de_2015, loi_du_pays_de_2019, montee_de_la_loi_de_2019]
+  ecart: >-
+    La durée de la tranche B est la sienne seule : ni les années de métropole que le
+    décret n° 94-1146 totalise à la tranche A, ni celles d'une complémentaire. Les trois
+    années qui partagent le remboursement sont celles de la tranche, le texte disant
+    « trois années d'activité salariée dans une ou plusieurs entreprises soumises à
+    cotisations ». Le remboursement rend les cotisations en euros de leur année, sans la
+    revalorisation de LP 14-2.
+  effet: >-
+    non mesuré ; les salariés venus de métropole, à qui 38 années au total ne valent
+    aucune durée en tranche B au-delà des leurs : 30 % d'abattement au plus
 sources:
   lu_le: 2026-11-24
   prochaine_relecture: 2027-05-24
   a_relire:
   - >-
-    Le salaire horaire de référence de 1996 à 2023 : fixé par délibérations du
-    conseil d'administration de la Caisse, non publiées ; le JOPF n'en donne que
-    l'approbation (arrêté n° 53 CM du 12 janvier 2001, qui approuve les
-    délibérations n° 52-2000 et 57-2000). Aux deux bouts connus, il est le SMIG
-    horaire : l'annexe 1 de 1995 le pose à 422,5 heures du plancher, soit 2,5 SMIG
-    mensuels de 169 heures, et l'arrêté n° 580 CM de 2024 fixe le SMIG à 1 024,74 F,
-    le salaire horaire de référence que donne le CLEISS. La série des arrêtés du
-    SMIG (quatorze trouvés sur LexPol, 1996 à 2024) le donnerait ; pratique de la
-    Caisse à confirmer.
+    Le salaire horaire de référence de 1996 à 2009, et depuis 2022 : fixé par
+    délibérations du conseil d'administration de la Caisse, non publiées ; le JOPF n'en
+    donne que l'approbation (arrêté n° 53 CM du 12 janvier 2001, qui approuve les
+    délibérations n° 52-2000 et 57-2000). L'annexe 1 de 1995 le pose au plancher de la
+    tranche divisé par 422,5 ; la Caisse publie 590,40 F de 2010 à 2021 (rapport de 2020
+    du Conseil d'orientation et de suivi des retraites, p. 43 et 49 ; rapport de 2021).
+    Rien ne dit qu'il ait bougé depuis : les hausses de 2022 à 2027 ne visent que la
+    tranche A.
   - >-
-    La durée suffisante de la tranche B : celle des périodes du régime de tranche B
-    (art. 6 et 7) ou celle du régime de base ; le rapport 2020 du Conseil
-    d'orientation et de suivi des retraites écrit les conditions « identiques en
-    tranche A et B » depuis 2019. La pratique de la Caisse n'a pas été lue.
+    Le départ à 57 ans : la fiche suit les articles LP 2-4 et LP 2-5, la durée
+    suffisante à la base, ou 33 années en tranche B en 2023. Le cas n° 3 du Conseil
+    d'orientation et de suivi des retraites (rapport de 2021, annexe 5) abat de 60 %
+    une tranche B liquidée à 57 ans en 2023 avec 420 mois à la base et 258 en tranche
+    B, qu'aucun des deux articles n'ouvre : une illustration, ou la pratique.
   - >-
     « 2 % du salaire annuel pendant la durée d'assurance suffisante » (arrêté n° 993
     CM, art. 21) et le plafond des droits cumulés (art. 7) : les années au-delà de la
@@ -620,32 +659,58 @@ sources:
       octobre 2026 : le salaire horaire de référence de 2024 et la valeur du point
     url: https://www.cleiss.fr/docs/regimes/regime_pf_salaries.html
     date: 2026-10-16
+  - type: autre
+    reference: >-
+      Conseil d'orientation et de suivi des retraites de Polynésie française, rapport
+      annuel de 2020 (source CPS), lu le 1er janvier 2027 : « remplir les conditions du
+      départ distinctement dans chacun des régimes notamment pour la durée d'assurance »
+      (p. 44), le salaire horaire de référence et la valeur du point de 2011 à 2020 (p.
+      43 et 49) ; empreinte sha256
+      2420ebbfe5f9aed2283b043636a194e8cff3952539d19cb4c604a89977ebcd7e
+    url: https://www.service-public.pf/arass/wp-content/uploads/sites/46/2020/11/Cosrrapport2020assemble%CC%811-1.pdf
+    date: 2020-10-26
+  - type: autre
+    reference: >-
+      Conseil d'orientation et de suivi des retraites de Polynésie française, rapport
+      public annuel de 2021 (source CPS), lu le 1er janvier 2027 : les abattements de
+      chaque tranche, sur sa durée (annexe 5, cas n° 1 à 3) ; empreinte sha256
+      8b65ef15bd787fe63933000e0c65c44e72dfbea2e179be66058911bae5702e85
+    url: https://www.service-public.pf/arass/wp-content/uploads/sites/46/2021/07/Rapport-public-annuel-2021-COSR.pdf
+    date: 2021-07-01
 reformes: []
 code:
   interrupteurs:
     decote_par_la_duree_seule: true
+    regles_de_l_anticipation: cps_polynesie_pension_de_tranche_b
   moteur: >-
     `liquiderChaqueRegime` : la fiche de régime en points, une ligne de liquidation
     par version au jour de l'entrée en jouissance ; les cotisations cumulées et
-    revalorisées, multipliées par le rendement de l'année de liquidation ; depuis
-    juillet 2019, l'abattement sur la seule durée manquante, levé à 65 ans, trente
-    pour cent au plus (`decote_par_la_duree_seule`, `decote_trimestres_maximum: 60`)
+    revalorisées, multipliées par le rendement de l'année de liquidation ; l'ouverture
+    et l'abattement lus dans cette fiche (`regles_de_l_anticipation`), sur la durée
+    propre de la tranche B : avec la pension de base et sur l'âge seul avant juillet
+    2019, sur l'âge et la durée depuis, levés à 65 ans, la part de la durée trente pour
+    cent au plus (`decote_par_la_duree_seule`, `decote_trimestres_maximum: 60`)
   javascript: >-
     moteur/js/regimes.js : PeriodeRegime, Rendements ; moteur/js/droit/liquider.js :
-    liquiderChaqueRegime, abattementPoints, decoteOpposable, trimestresDeDecote ;
-    moteur/js/droit/ouvrir.js : ouvertureParServices
+    liquiderChaqueRegime, abattementPoints, abattementRegimeDeBase, decoteOpposable,
+    trimestresDeDecote, abattementDeLAgeDeLaCps ; moteur/js/droit/ouvrir.js :
+    reglesDeLaCps, ouvertureDeLaCps, moisDeLaTrancheB, dureesDeLaCps, abattueAuDeces ;
+    moteur/js/droit/anciennete.js : refusDeLaCps, cotisationsDeLAgent
   parametres: >-
-    contenu.parametres de chaque version : abattement_age_par_trimestre,
-    abattement_anticipation_par_trimestre, abattement_duree_maximum,
-    abattement_duree_par_trimestre, age_anticipe, age_de_la_pension_sans_abattement,
-    age_inaptitude, age_legal, age_suffisant, droits_cumules_maximum_annees,
+    contenu.parametres de chaque version : a_tout_age_avec_la_duree,
+    abattement_age_par_trimestre, abattement_anticipation_par_trimestre,
+    abattement_au_deces_avant_l_age_legal, abattement_duree_maximum,
+    abattement_duree_par_trimestre, abattement_sur_l_age_seul,
+    age_anticipe, age_de_la_pension_sans_abattement, age_inaptitude, age_legal,
+    age_suffisant, annees_validees_depuis, avec_la_pension_de, droits_cumules_maximum_annees,
     duree_anticipee_annees, duree_de_la_pension_sans_abattement_annees,
-    duree_minimale_annees, duree_suffisante_trimestres, element_annuel,
-    marches_par_annee_d_entree_en_jouissance ; regimes/cps_polynesie_tranche_b.yaml :
+    duree_minimale_annees, duree_minimale_en_activite_salariee,
+    duree_suffisante_trimestres, element_annuel, marches_par_annee_d_entree_en_jouissance,
+    remboursement_entier_des_annees ; regimes/cps_polynesie_tranche_b.yaml :
     du, age_ouverture, age_ouverture_services, services_ouverture_annees,
     age_taux_plein, duree_requise_trimestres, decote_par_trimestre,
-    decote_par_la_duree_seule, decote_trimestres_maximum, borne_basse_par_annee,
-    borne_haute_par_annee ; regimes/rendements_points.csv : cps_polynesie_tranche_b ;
+    decote_par_la_duree_seule, decote_trimestres_maximum, regles_de_l_anticipation,
+    borne_basse_par_annee, borne_haute_par_annee ; regimes/rendements_points.csv : cps_polynesie_tranche_b ;
     legislation/affiliations.yaml : affiliations.salarie_polynesie
   tests: [tests/test_cps_polynesie.py]
 historique:
@@ -654,6 +719,11 @@ historique:
   l'entrée en jouissance, de la délibération de 1995 à l'arrêté de 2019 ; la tranche
   B quitte la fiche cps_polynesie_pension_des_salaries, qui la décrivait d'après le
   CLEISS.
+- >-
+  2027-01-01 — portés au calcul (action 185) : la durée propre de la tranche B, que la
+  Caisse compte à part, en mois ; avant juillet 2019, le départ avec la pension de base
+  et l'abattement sur l'âge seul ; depuis, le départ dès 57 ans et sa part d'âge,
+  l'abattement que garde la réversion avant l'âge légal ; le remboursement sous cinq ans.
 effet: >-
   Les salariés de Polynésie française payés au-dessus du plafond de la tranche A :
   depuis juillet 2019, un départ à l'âge légal sans la durée suffisante abat la

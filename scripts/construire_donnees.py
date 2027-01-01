@@ -1296,11 +1296,13 @@ def _fractions_des_cultes(p) -> dict:
 
 def _bornes_par_annee(p) -> dict:
     """Les bornes en euros que la fiche fixe année par année — le plafond propre
-    du RCI de 2013 à 2024 —, et seulement là. Même raison que pour les marins :
-    le moteur JavaScript lit leur absence comme une borne de l'assiette."""
+    du RCI de 2013 à 2024 —, et celles qu'elle écrit en plafonds — les tranches de
+    Polynésie au-delà du dernier arrêté —, et seulement là. Même raison que pour les
+    marins : le moteur JavaScript lit leur absence comme une borne de l'assiette."""
     champs = {
         "borne_basse_par_annee": dict(p.borne_basse_par_annee) or None,
         "borne_haute_par_annee": dict(p.borne_haute_par_annee) or None,
+        "bornes_en_plafonds": p.bornes_en_plafonds,
     }
     return {cle: valeur for cle, valeur in champs.items() if valeur is not None}
 

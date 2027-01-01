@@ -108,9 +108,11 @@ export function anneesDeServices(moteur, carriere, droits, membres, autres = [])
  * versé, sur l'assiette de la tranche, en monnaie de chaque année, sans
  * intérêt ni revalorisation (article 23), sauf quand `revalorisation` dit le
  * coefficient des cotisations d'une année (le régime additionnel des maîtres
- * du privé, `retrep.js`).
+ * du privé, `retrep.js`) ; celles de son employeur avec les siennes quand
+ * `entieres` (la CPS de Polynésie, `refusDeLaCps`).
  */
-export function cotisationsDeLAgent(moteur, carriere, code, revalorisation = () => 1.0) {
+export function cotisationsDeLAgent(moteur, carriere, code, revalorisation = () => 1.0,
+  entieres = false) {
   const regime = moteur.catalogue.obtenir(code);
   let total = 0.0;
   for (const ligne of carriere.lignes) {
@@ -134,9 +136,37 @@ export function cotisationsDeLAgent(moteur, carriere, code, revalorisation = () 
       * (ligne.fraction_annee > 0.0 ? part / ligne.fraction_annee : 0.0);
     const assiette = Math.max(0.0, Math.min(base, haute ?? base) - basse);
     total += revalorisation(ligne.annee) * assiette * periode.taux_cotisation_retraite
-      * periode.part_salariale;
+      * (entieres ? 1.0 : periode.part_salariale);
   }
   return total;
+}
+
+/**
+ * LES CINQ ANNÉES PLEINES de la CPS de Polynésie, sans lesquelles une tranche ne sert aucune
+ * pension à l'âge légal, mais « un remboursement des seules cotisations personnelles » à qui
+ * réunit moins de trois années d'activité, « un versement égal aux cotisations patronales et
+ * salariales » à qui en réunit de trois à cinq (délibérations n° 87-11 AT et n° 95-180 AT,
+ * articles 14 ; arrêté n° 993 CM, articles 14 et 29). `durees` : celles qu'elle oppose
+ * (`ouvrir.dureesDeLaCps`). `null` quand la condition est remplie, à qui n'a aucune durée, et
+ * aux autres régimes.
+ */
+export function refusDeLaCps(moteur, carriere, periode, code, durees, regime) {
+  if (durees === null || durees.propres <= 0.0
+      || durees.minimale + 1e-9 >= 4 * durees.regle.duree_minimale_annees) {
+    return null;
+  }
+  const entieres = durees.propres + 1e-9 >= 4 * durees.regle.remboursement_entier_des_annees;
+  const capital = cotisationsDeLAgent(moteur, carriere, code, undefined, entieres);
+  return {
+    regime: code,
+    montant: 0.0,
+    type_calcul: periode.type_calcul,
+    detail: `pension non attribuée : ${Math.round(3 * durees.minimale)} mois d'assurance, moins `
+      + `de ${durees.regle.duree_minimale_annees} années pleines ; remboursement des cotisations `
+      + `du salarié${entieres ? " et de l'employeur" : ""}, ${capital.toFixed(2)} €`,
+    fiabilite: regime.fiabilite,
+    capital,
+  };
 }
 
 /**

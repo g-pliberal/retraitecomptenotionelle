@@ -528,11 +528,17 @@ champs_periode:
       de moins de dix ans sont celles du personnel de la CCI de Paris, dont
       l'indice de référence est la moyenne « des 1,5 meilleures années » en
       1998, puis des 2, 3, 4 et 5 (règlement de 1997, titre A, art. 5, A) :
-      la fraction d'année pèse la meilleure des années qui suivent.
+      la fraction d'année pèse la meilleure des années qui suivent. Les « N
+      meilleurs mois des M derniers » sont ceux des salariés de Polynésie
+      française : les M derniers mois d'activité, l'année du départ comprise,
+      en francs de leur année, sans revalorisation (fiche
+      cps_polynesie_pension_des_salaries).
     valeurs: ["dernier_salaire", "derniers_6_mois", "1_5_meilleures_annees",
               "2_meilleures_annees", "3_meilleures_annees", "4_meilleures_annees",
               "5_meilleures_annees", "10_meilleures_annees",
               "10_meilleures_annees_consecutives", "10_dernieres_annees",
+              "60_meilleurs_mois_des_60_derniers", "60_meilleurs_mois_des_120_derniers",
+              "120_meilleurs_mois_des_180_derniers", "180_meilleurs_mois_des_240_derniers",
               "25_meilleures_annees", "carriere_entiere", "sans_objet"]
 
   assiette:
@@ -1182,9 +1188,15 @@ champs_periode:
       les voies que le règlement de la CCI de Paris ouvre avant l'âge de son
       titre — dès cinquante-sept ans, la mère de trois enfants à tout âge, le
       titre B à soixante ans (fiche `cci_paris_droit_a_pension`) — et leur
-      abattement en pourcentage. `null` : aucune.
+      abattement en pourcentage. `cps_polynesie_pension_des_salaries` et
+      `cps_polynesie_pension_de_tranche_b` : ce que les deux tranches de la CPS
+      de Polynésie ajoutent à l'âge et à la durée du fichier — la pension à tout
+      âge avec trente-cinq années et l'abattement sur l'âge seul jusqu'en juin
+      2019, la part de l'âge dans l'abattement depuis, la bonification des années
+      au-delà de la durée. `null` : aucune.
     renvoi: true
-    valeurs: ["cafat_pension_de_base", "cci_paris_departs_anticipes"]
+    valeurs: ["cafat_pension_de_base", "cci_paris_departs_anticipes",
+              "cps_polynesie_pension_des_salaries", "cps_polynesie_pension_de_tranche_b"]
     defaut: null
 
   surcote_bareme:
@@ -1517,6 +1529,17 @@ champs_periode:
       Chaque montant remplace, l'année qu'il nomme, la borne que donne
       `assiette` ; la période doit couvrir chacune de ses années. Absent :
       les bornes de `assiette` s'appliquent.
+
+  bornes_en_plafonds:
+    description: >-
+      Les deux bornes de l'assiette en multiples du plafond de la Sécurité
+      sociale, `[basse, haute]`, à la place de celles que `assiette` nomme :
+      la projection d'un plafond que le régime fixe en propre, au-delà du
+      dernier arrêté lu. Les deux tranches de la CPS de Polynésie y gardent la
+      part qu'elles font en 2027, 269 000 et 525 000 F CFP par mois pour un
+      plafond de 48 900 euros, et montent avec les salaires projetés. `null` :
+      les bornes de `assiette` s'appliquent.
+    defaut: null
 
   pension_forfaitaire_annuelle:
   pension_forfaitaire_annee:

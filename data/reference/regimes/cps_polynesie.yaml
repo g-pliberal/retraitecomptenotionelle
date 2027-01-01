@@ -13,7 +13,7 @@ succede_a: []
 integre_dans: null
 population: >-
   Les salariés de Polynésie française, sur leur salaire sous le plafond de la
-  tranche A, 269 000 F CFP par mois en 2026 : la Polynésie a son propre
+  tranche A, 269 000 F CFP par mois en 2027 : la Polynésie a son propre
   régime, à la place du régime général.
 notes: >-
   Salariés de Polynésie française, affiliés à la Caisse de prévoyance sociale
@@ -39,10 +39,9 @@ inventaire:
     - {reference: "lois du pays n° 2012-22 du 16 novembre 2012 et n° 2013-26 du 9 décembre 2013 ; arrêtés n° 1434 CM du 24 septembre 2012, n° 558 CM et n° 559 CM du 2 avril 2014 ; arrêtés annuels des taux et plafonds de 1961 à 2025 (cps_polynesie_cotisations.csv) — lus sur LexPol le 24 novembre 2026", id: null}
     - {reference: "fiche du CLEISS « La sécurité sociale des salariés en Polynésie française » et fiche de cotisations 2026, lues le 16 octobre 2026", id: null}
   manque: >-
-    Le salaire de référence du droit — cinq dernières années, puis 60, 120 et
-    180 meilleurs mois de fenêtres glissantes, en francs courants — n'a pas de
-    valeur au catalogue ; la bonification au-delà de la durée, le départ anticipé dès 57 ans (2019) et
-    la majoration d'avant 1987 ne sont pas portés.
+    Avant 1987, une pension en points que le fichier rend en annuités, sans la
+    majoration d'après 60 ans ; les bonifications familiales, la pénibilité et
+    la totalisation avec le régime rural ne sont pas portées.
 structure:
   type_calcul: annuites
 liquidation:
@@ -80,11 +79,14 @@ liquidation:
     age_taux_plein: 60
     duree_requise_trimestres: 140
     taux_plein: 0.70
-    salaire_reference: 10_meilleures_annees
+    salaire_reference: 60_meilleurs_mois_des_60_derniers
     decote_par_trimestre: 0.10
     decote_trimestres_maximum: 1
+    regles_de_l_anticipation: cps_polynesie_pension_des_salaries
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
+    textes:
+      regles_de_l_anticipation: {id: "https://lexpol.cloud.pf/LexpolAfficheTexte.php?texte=179835", depuis: "1987-01-01"}
     notes: >-
       FICHE cps_polynesie_pension_des_salaries, version annuites_de_1987 :
       délibération n° 87-11 AT du 29 janvier 1987, art. 5 à 8 et 14 (JOPF n° 7 N du 12
@@ -92,13 +94,37 @@ liquidation:
       pleines, au prorata en deçà ; à 60 ans, ou à tout âge avec 35 années, sans
       abattement ; avant 60 ans sans les 35 années, dès 50 ans avec quinze ans, un
       abattement de 10 % quel que soit l'âge : un seul trimestre de décote, à 10 %,
-      que les 35 années annulent (`decote_annulee_par_la_duree`, par défaut). NON
-      PORTÉ : le salaire de référence du droit, en francs courants non revalorisés,
-      que le catalogue n'a pas (voir la fiche, approximations) ; la bonification de
+      que les 35 années annulent. Le salaire de référence est la moyenne des soixante
+      derniers mois, en francs courants. LA FICHE PORTE (`regles_de_l_anticipation`) :
+      le départ « à tout âge » et sans abattement avec 35 années ; sans elles,
+      l'abattement sur les seuls trimestres manquant pour 60 ans ; la bonification de
       2 % du salaire de référence par année au-delà de 35 années, dix pour cent au
-      plus, même avant 60 ans ; le départ avant l'âge du départ anticipé avec 35
-      années, que le droit ouvre « à tout âge ».
+      plus, même avant 60 ans.
   - du: 1996-02-01
+    au: 1996-12-19
+    age_ouverture: 60
+    age_ouverture_services: 50
+    services_ouverture_annees: 15
+    age_taux_plein: 60
+    duree_requise_trimestres: 140
+    taux_plein: 0.70
+    salaire_reference: 60_meilleurs_mois_des_60_derniers
+    decote_par_trimestre: 0.0025
+    decote_trimestres_maximum: null
+    regles_de_l_anticipation: cps_polynesie_pension_des_salaries
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      FICHE cps_polynesie_pension_des_salaries, version abattement_trimestriel_de_1996
+      (délibération n° 96-11 du 18 janvier 1996, JOPF n° 5 N du 1er février 1996) :
+      l'abattement du départ anticipé sans les 35 années devient 0,25 % par trimestre
+      manquant pour 60 ans, dix pour cent à 50 ans, quarante trimestres
+      (`decote_trimestres_maximum: null`, l'âge les borne) : à 55 ans avec 34 années,
+      5 %. LA FICHE PORTE (`regles_de_l_anticipation`) : le départ « à tout âge » et
+      sans abattement avec 35 années ; sans elles, l'abattement sur les seuls
+      trimestres manquant pour 60 ans ; la bonification de 2 % du salaire de référence
+      par année au-delà de 35 années, dix pour cent au plus, même avant 60 ans.
+  - du: 1996-12-19
     au: 2012-10-01
     age_ouverture: 60
     age_ouverture_services: 50
@@ -106,27 +132,22 @@ liquidation:
     age_taux_plein: 60
     duree_requise_trimestres: 140
     taux_plein: 0.70
-    salaire_reference: 10_meilleures_annees
+    salaire_reference: 60_meilleurs_mois_des_120_derniers
     decote_par_trimestre: 0.0025
     decote_trimestres_maximum: null
+    regles_de_l_anticipation: cps_polynesie_pension_des_salaries
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
-      FICHE cps_polynesie_pension_des_salaries, versions
-      abattement_trimestriel_de_1996 (délibération n° 96-11 du 18 janvier 1996, JOPF
-      n° 5 N du 1er février 1996) et soixante_meilleurs_mois_de_1996 (délibération
-      n° 96-150 APF du 5 décembre 1996) : l'abattement du départ anticipé sans les 35
-      années devient 0,25 % par trimestre manquant pour 60 ans, dix pour cent à 50
-      ans, quarante trimestres (`decote_trimestres_maximum: null`, l'âge les borne) ;
-      le salaire de référence passe aux 60 meilleurs mois des 120 derniers le 19
-      décembre 1996, même valeur du catalogue. Le moteur compte le plus petit des
-      trimestres manquant pour l'âge et pour la durée, le texte ceux de l'âge seul : à
-      55 ans avec 34 années, 1 % au lieu de 5 %. NON PORTÉ : le salaire de référence
-      du droit, en francs courants non revalorisés, que le catalogue n'a pas (voir la
-      fiche, approximations) ; la bonification de 2 % du salaire de référence par
-      année au-delà de 35 années, dix pour cent au plus, même avant 60 ans ; le départ
-      avant l'âge du départ anticipé avec 35 années, que le droit ouvre « à tout âge
-      ».
+      FICHE cps_polynesie_pension_des_salaries, version
+      soixante_meilleurs_mois_de_1996 : délibération n° 96-150 APF du 5 décembre 1996
+      (JOPF n° 51 N du 19 décembre 1996) : la moyenne des 60 meilleurs mois des 120
+      derniers, en francs courants ; le reste comme la ligne du 1er février 1996,
+      l'abattement de 0,25 % par trimestre manquant pour 60 ans compris. LA FICHE
+      PORTE (`regles_de_l_anticipation`) : le départ « à tout âge » et sans abattement
+      avec 35 années ; sans elles, l'abattement sur les seuls trimestres manquant pour
+      60 ans ; la bonification de 2 % du salaire de référence par année au-delà de 35
+      années, dix pour cent au plus, même avant 60 ans.
   - du: 2012-10-01
     au: 2012-11-17
     age_ouverture: 60
@@ -135,9 +156,10 @@ liquidation:
     age_taux_plein: 60
     duree_requise_trimestres: 140
     taux_plein: 0.70
-    salaire_reference: 10_meilleures_annees
+    salaire_reference: 60_meilleurs_mois_des_120_derniers
     decote_par_trimestre: 0.0075
     decote_trimestres_maximum: null
+    regles_de_l_anticipation: cps_polynesie_pension_des_salaries
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
@@ -145,229 +167,226 @@ liquidation:
       arrêté n° 1434 CM du 24 septembre 2012 : 0,75 % par trimestre manquant pour 60
       ans, sauf préavis en cours ou cessation d'activité antérieure au 1er octobre
       2012, qui gardent 0,25 % ; resté en vigueur jusqu'au 31 mai 2014 (arrêté n° 558
-      CM du 2 avril 2014). NON PORTÉ : le salaire de référence du droit, en francs
-      courants non revalorisés, que le catalogue n'a pas (voir la fiche,
-      approximations) ; la bonification de 2 % du salaire de référence par année
-      au-delà de 35 années, dix pour cent au plus, même avant 60 ans ; le départ avant
-      l'âge du départ anticipé avec 35 années, que le droit ouvre « à tout âge ».
+      CM du 2 avril 2014). LA FICHE PORTE (`regles_de_l_anticipation`) : le départ « à
+      tout âge » et sans abattement avec 35 années ; sans elles, l'abattement sur les
+      seuls trimestres manquant pour 60 ans ; la bonification de 2 % du salaire de
+      référence par année au-delà de 35 années, dix pour cent au plus, même avant 60
+      ans.
   - du: 2012-11-17
     au: 2013-01-01
-    age_ouverture: 60
-    age_ouverture_services: 52
-    services_ouverture_annees: 20
-    age_taux_plein: 60
-    duree_requise_trimestres: 140
-    taux_plein: 0.70
-    salaire_reference: 10_meilleures_annees
-    decote_par_trimestre: 0.0075
-    decote_trimestres_maximum: null
-    surcote_par_trimestre: null
-    avantages_non_contributifs: [reversion]
-    notes: >-
-      FICHE cps_polynesie_pension_des_salaries, version cinquante_deux_ans_de_2012.
-      Loi du pays n° 2012-22 du 16 novembre 2012, art. LP 1er à LP 3 et LP 6 (JOPF
-      n° 51 NS du 16 novembre 2012, p. 3039) : le départ anticipé sans les 35 années
-      s'ouvre à 52 ans avec vingt ans de cotisation au lieu de 50 ans avec quinze,
-      pour les pensions qui entrent en jouissance après la publication, et « à compter
-      du 1er janvier 2012, l'âge de 52 ans […] est augmenté, chaque année, d'un
-      semestre jusqu'à due concurrence de l'âge de 55 ans » ; lecture retenue (fiche,
-      version cinquante_deux_ans_de_2012, sources.a_relire) : 52 ans à la fin de 2012,
-      un semestre de plus chaque 1er janvier, 55 ans depuis 2018. Départs de cette
-      ligne : dès 52 ans, 0,75 % par trimestre manquant pour 60 ans. NON PORTÉ : le
-      salaire de référence du droit, en francs courants non revalorisés, que le
-      catalogue n'a pas (voir la fiche, approximations) ; la bonification de 2 % du
-      salaire de référence par année au-delà de 35 années, dix pour cent au plus, même
-      avant 60 ans ; le départ avant l'âge du départ anticipé avec 35 années, que le
-      droit ouvre « à tout âge ».
-  - du: 2013-01-01
-    au: 2014-01-01
     age_ouverture: 60
     age_ouverture_services: 52.5
     services_ouverture_annees: 20
     age_taux_plein: 60
     duree_requise_trimestres: 140
     taux_plein: 0.70
-    salaire_reference: 10_meilleures_annees
+    salaire_reference: 60_meilleurs_mois_des_120_derniers
     decote_par_trimestre: 0.0075
     decote_trimestres_maximum: null
+    regles_de_l_anticipation: cps_polynesie_pension_des_salaries
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
       FICHE cps_polynesie_pension_des_salaries, version cinquante_deux_ans_de_2012.
-      Loi du pays n° 2012-22 du 16 novembre 2012, art. LP 1er à LP 3 et LP 6 (JOPF
-      n° 51 NS du 16 novembre 2012, p. 3039) : le départ anticipé sans les 35 années
+      Loi du pays n° 2012-22 du 16 novembre 2012, art. LP 1er à LP 3 et LP 6 (JOPF n°
+      51 NS du 16 novembre 2012, p. 3039) : le départ anticipé sans les 35 années
       s'ouvre à 52 ans avec vingt ans de cotisation au lieu de 50 ans avec quinze,
       pour les pensions qui entrent en jouissance après la publication, et « à compter
       du 1er janvier 2012, l'âge de 52 ans […] est augmenté, chaque année, d'un
-      semestre jusqu'à due concurrence de l'âge de 55 ans » ; lecture retenue (fiche,
-      version cinquante_deux_ans_de_2012, sources.a_relire) : 52 ans à la fin de 2012,
-      un semestre de plus chaque 1er janvier, 55 ans depuis 2018. Départs de cette
-      ligne : dès 52 ans et demi, 0,75 % par trimestre manquant pour 60 ans. NON PORTÉ
-      : le salaire de référence du droit, en francs courants non revalorisés, que le
-      catalogue n'a pas (voir la fiche, approximations) ; la bonification de 2 % du
-      salaire de référence par année au-delà de 35 années, dix pour cent au plus, même
-      avant 60 ans ; le départ avant l'âge du départ anticipé avec 35 années, que le
-      droit ouvre « à tout âge ».
-  - du: 2014-01-01
-    au: 2014-06-01
+      semestre jusqu'à due concurrence de l'âge de 55 ans » ; la Caisse compte un
+      premier semestre dès 2012 (rapport de 2020 du Conseil d'orientation et de suivi
+      des retraites, p. 33) : 52 ans et demi à la fin de 2012, un semestre de plus
+      chaque 1er janvier, 55 ans depuis 2017. Départs de cette ligne : dès 52 ans et
+      demi, 0,75 % par trimestre manquant pour 60 ans. LA FICHE PORTE
+      (`regles_de_l_anticipation`) : le départ « à tout âge » et sans abattement avec
+      35 années ; sans elles, l'abattement sur les seuls trimestres manquant pour 60
+      ans ; la bonification de 2 % du salaire de référence par année au-delà de 35
+      années, dix pour cent au plus, même avant 60 ans.
+  - du: 2013-01-01
+    au: 2014-01-01
     age_ouverture: 60
     age_ouverture_services: 53
     services_ouverture_annees: 20
     age_taux_plein: 60
     duree_requise_trimestres: 140
     taux_plein: 0.70
-    salaire_reference: 10_meilleures_annees
+    salaire_reference: 60_meilleurs_mois_des_120_derniers
     decote_par_trimestre: 0.0075
     decote_trimestres_maximum: null
+    regles_de_l_anticipation: cps_polynesie_pension_des_salaries
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
-      FICHE cps_polynesie_pension_des_salaries, version cinquante_deux_ans_de_2012 et
-      cent_vingt_meilleurs_mois_de_2014 (arrêté n° 559 CM du 2 avril 2014 : les 120
-      meilleurs mois des 180 derniers, même valeur du catalogue). Loi du pays
-      n° 2012-22 du 16 novembre 2012, art. LP 1er à LP 3 et LP 6 (JOPF n° 51 NS du 16
-      novembre 2012, p. 3039) : le départ anticipé sans les 35 années s'ouvre à 52 ans
-      avec vingt ans de cotisation au lieu de 50 ans avec quinze, pour les pensions
-      qui entrent en jouissance après la publication, et « à compter du 1er janvier
-      2012, l'âge de 52 ans […] est augmenté, chaque année, d'un semestre jusqu'à due
-      concurrence de l'âge de 55 ans » ; lecture retenue (fiche, version
-      cinquante_deux_ans_de_2012, sources.a_relire) : 52 ans à la fin de 2012, un
-      semestre de plus chaque 1er janvier, 55 ans depuis 2018. Départs de cette ligne
-      : dès 53 ans, 0,75 % par trimestre manquant pour 60 ans. NON PORTÉ : le salaire
-      de référence du droit, en francs courants non revalorisés, que le catalogue n'a
-      pas (voir la fiche, approximations) ; la bonification de 2 % du salaire de
-      référence par année au-delà de 35 années, dix pour cent au plus, même avant 60
-      ans ; le départ avant l'âge du départ anticipé avec 35 années, que le droit
-      ouvre « à tout âge ».
-  - du: 2014-06-01
-    au: 2015-01-01
-    age_ouverture: 60
-    age_ouverture_services: 53
-    services_ouverture_annees: 20
-    age_taux_plein: 60
-    duree_requise_trimestres: 140
-    taux_plein: 0.70
-    salaire_reference: 10_meilleures_annees
-    decote_par_trimestre: 0.02
-    decote_trimestres_maximum: null
-    surcote_par_trimestre: null
-    avantages_non_contributifs: [reversion]
-    notes: >-
-      FICHE cps_polynesie_pension_des_salaries, version
-      abattement_de_2_pour_cent_de_2014 : arrêté n° 558 CM du 2 avril 2014 : 2 % par
-      trimestre manquant pour 60 ans au départ anticipé sans les 35 années ; préavis
-      en cours au 3 avril 2014 ou cessation antérieure au 1er juin 2014 gardent
-      0,75 %. Loi du pays n° 2012-22 du 16 novembre 2012, art. LP 1er à LP 3 et LP 6
-      (JOPF n° 51 NS du 16 novembre 2012, p. 3039) : le départ anticipé sans les 35
-      années s'ouvre à 52 ans avec vingt ans de cotisation au lieu de 50 ans avec
-      quinze, pour les pensions qui entrent en jouissance après la publication, et « à
-      compter du 1er janvier 2012, l'âge de 52 ans […] est augmenté, chaque année,
-      d'un semestre jusqu'à due concurrence de l'âge de 55 ans » ; lecture retenue
-      (fiche, version cinquante_deux_ans_de_2012, sources.a_relire) : 52 ans à la fin
-      de 2012, un semestre de plus chaque 1er janvier, 55 ans depuis 2018. Départs de
-      cette ligne : dès 53 ans, 56 % d'abattement au plus. NON PORTÉ : le salaire de
-      référence du droit, en francs courants non revalorisés, que le catalogue n'a pas
-      (voir la fiche, approximations) ; la bonification de 2 % du salaire de référence
-      par année au-delà de 35 années, dix pour cent au plus, même avant 60 ans ; le
-      départ avant l'âge du départ anticipé avec 35 années, que le droit ouvre « à
-      tout âge ».
-  - du: 2015-01-01
-    au: 2016-01-01
+      FICHE cps_polynesie_pension_des_salaries, version cinquante_deux_ans_de_2012.
+      Loi du pays n° 2012-22 du 16 novembre 2012, art. LP 1er à LP 3 et LP 6 (JOPF n°
+      51 NS du 16 novembre 2012, p. 3039) : le départ anticipé sans les 35 années
+      s'ouvre à 52 ans avec vingt ans de cotisation au lieu de 50 ans avec quinze,
+      pour les pensions qui entrent en jouissance après la publication, et « à compter
+      du 1er janvier 2012, l'âge de 52 ans […] est augmenté, chaque année, d'un
+      semestre jusqu'à due concurrence de l'âge de 55 ans » ; la Caisse compte un
+      premier semestre dès 2012 (rapport de 2020 du Conseil d'orientation et de suivi
+      des retraites, p. 33) : 52 ans et demi à la fin de 2012, un semestre de plus
+      chaque 1er janvier, 55 ans depuis 2017. Départs de cette ligne : dès 53 ans,
+      0,75 % par trimestre manquant pour 60 ans. LA FICHE PORTE
+      (`regles_de_l_anticipation`) : le départ « à tout âge » et sans abattement avec
+      35 années ; sans elles, l'abattement sur les seuls trimestres manquant pour 60
+      ans ; la bonification de 2 % du salaire de référence par année au-delà de 35
+      années, dix pour cent au plus, même avant 60 ans.
+  - du: 2014-01-01
+    au: 2014-04-03
     age_ouverture: 60
     age_ouverture_services: 53.5
     services_ouverture_annees: 20
     age_taux_plein: 60
     duree_requise_trimestres: 140
     taux_plein: 0.70
-    salaire_reference: 10_meilleures_annees
+    salaire_reference: 60_meilleurs_mois_des_120_derniers
+    decote_par_trimestre: 0.0075
+    decote_trimestres_maximum: null
+    regles_de_l_anticipation: cps_polynesie_pension_des_salaries
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      FICHE cps_polynesie_pension_des_salaries, version cinquante_deux_ans_de_2012.
+      Loi du pays n° 2012-22 du 16 novembre 2012, art. LP 1er à LP 3 et LP 6 (JOPF n°
+      51 NS du 16 novembre 2012, p. 3039) : le départ anticipé sans les 35 années
+      s'ouvre à 52 ans avec vingt ans de cotisation au lieu de 50 ans avec quinze,
+      pour les pensions qui entrent en jouissance après la publication, et « à compter
+      du 1er janvier 2012, l'âge de 52 ans […] est augmenté, chaque année, d'un
+      semestre jusqu'à due concurrence de l'âge de 55 ans » ; la Caisse compte un
+      premier semestre dès 2012 (rapport de 2020 du Conseil d'orientation et de suivi
+      des retraites, p. 33) : 52 ans et demi à la fin de 2012, un semestre de plus
+      chaque 1er janvier, 55 ans depuis 2017. Départs de cette ligne : dès 53 ans et
+      demi, 0,75 % par trimestre manquant pour 60 ans. LA FICHE PORTE
+      (`regles_de_l_anticipation`) : le départ « à tout âge » et sans abattement avec
+      35 années ; sans elles, l'abattement sur les seuls trimestres manquant pour 60
+      ans ; la bonification de 2 % du salaire de référence par année au-delà de 35
+      années, dix pour cent au plus, même avant 60 ans.
+  - du: 2014-04-03
+    au: 2014-06-01
+    age_ouverture: 60
+    age_ouverture_services: 53.5
+    services_ouverture_annees: 20
+    age_taux_plein: 60
+    duree_requise_trimestres: 140
+    taux_plein: 0.70
+    salaire_reference: 120_meilleurs_mois_des_180_derniers
+    decote_par_trimestre: 0.0075
+    decote_trimestres_maximum: null
+    regles_de_l_anticipation: cps_polynesie_pension_des_salaries
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      FICHE cps_polynesie_pension_des_salaries, version
+      cent_vingt_meilleurs_mois_de_2014 : arrêté n° 559 CM du 2 avril 2014 (JOPF n° 11
+      NS du 3 avril 2014) : la moyenne des 120 meilleurs mois des 180 derniers, en
+      francs courants ; le préavis en cours au 3 avril 2014 et la cessation antérieure
+      gardent les 60 des 120 derniers, que la date d'effet ne dit pas. Le reste comme
+      la ligne du 1er janvier 2014 : dès 53 ans et demi, 0,75 % par trimestre manquant
+      pour 60 ans. LA FICHE PORTE (`regles_de_l_anticipation`) : le départ « à tout
+      âge » et sans abattement avec 35 années ; sans elles, l'abattement sur les seuls
+      trimestres manquant pour 60 ans ; la bonification de 2 % du salaire de référence
+      par année au-delà de 35 années, dix pour cent au plus, même avant 60 ans.
+  - du: 2014-06-01
+    au: 2015-01-01
+    age_ouverture: 60
+    age_ouverture_services: 53.5
+    services_ouverture_annees: 20
+    age_taux_plein: 60
+    duree_requise_trimestres: 140
+    taux_plein: 0.70
+    salaire_reference: 120_meilleurs_mois_des_180_derniers
     decote_par_trimestre: 0.02
     decote_trimestres_maximum: null
+    regles_de_l_anticipation: cps_polynesie_pension_des_salaries
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
       FICHE cps_polynesie_pension_des_salaries, version
       abattement_de_2_pour_cent_de_2014 : arrêté n° 558 CM du 2 avril 2014 : 2 % par
       trimestre manquant pour 60 ans au départ anticipé sans les 35 années ; préavis
-      en cours au 3 avril 2014 ou cessation antérieure au 1er juin 2014 gardent
-      0,75 %. Loi du pays n° 2012-22 du 16 novembre 2012, art. LP 1er à LP 3 et LP 6
-      (JOPF n° 51 NS du 16 novembre 2012, p. 3039) : le départ anticipé sans les 35
-      années s'ouvre à 52 ans avec vingt ans de cotisation au lieu de 50 ans avec
-      quinze, pour les pensions qui entrent en jouissance après la publication, et « à
-      compter du 1er janvier 2012, l'âge de 52 ans […] est augmenté, chaque année,
-      d'un semestre jusqu'à due concurrence de l'âge de 55 ans » ; lecture retenue
-      (fiche, version cinquante_deux_ans_de_2012, sources.a_relire) : 52 ans à la fin
-      de 2012, un semestre de plus chaque 1er janvier, 55 ans depuis 2018. Départs de
-      cette ligne : dès 53 ans et demi, 52 % d'abattement au plus. NON PORTÉ : le
-      salaire de référence du droit, en francs courants non revalorisés, que le
-      catalogue n'a pas (voir la fiche, approximations) ; la bonification de 2 % du
-      salaire de référence par année au-delà de 35 années, dix pour cent au plus, même
-      avant 60 ans ; le départ avant l'âge du départ anticipé avec 35 années, que le
-      droit ouvre « à tout âge ».
-  - du: 2016-01-01
-    au: 2017-01-01
+      en cours au 3 avril 2014 ou cessation antérieure au 1er juin 2014 gardent 0,75
+      %. Loi du pays n° 2012-22 du 16 novembre 2012, art. LP 1er à LP 3 et LP 6 (JOPF
+      n° 51 NS du 16 novembre 2012, p. 3039) : le départ anticipé sans les 35 années
+      s'ouvre à 52 ans avec vingt ans de cotisation au lieu de 50 ans avec quinze,
+      pour les pensions qui entrent en jouissance après la publication, et « à compter
+      du 1er janvier 2012, l'âge de 52 ans […] est augmenté, chaque année, d'un
+      semestre jusqu'à due concurrence de l'âge de 55 ans » ; la Caisse compte un
+      premier semestre dès 2012 (rapport de 2020 du Conseil d'orientation et de suivi
+      des retraites, p. 33) : 52 ans et demi à la fin de 2012, un semestre de plus
+      chaque 1er janvier, 55 ans depuis 2017. Départs de cette ligne : dès 53 ans et
+      demi, 52 % d'abattement au plus. LA FICHE PORTE (`regles_de_l_anticipation`) :
+      le départ « à tout âge » et sans abattement avec 35 années ; sans elles,
+      l'abattement sur les seuls trimestres manquant pour 60 ans ; la bonification de
+      2 % du salaire de référence par année au-delà de 35 années, dix pour cent au
+      plus, même avant 60 ans.
+  - du: 2015-01-01
+    au: 2016-01-01
     age_ouverture: 60
     age_ouverture_services: 54
     services_ouverture_annees: 20
     age_taux_plein: 60
     duree_requise_trimestres: 140
     taux_plein: 0.70
-    salaire_reference: 10_meilleures_annees
+    salaire_reference: 120_meilleurs_mois_des_180_derniers
     decote_par_trimestre: 0.02
     decote_trimestres_maximum: null
+    regles_de_l_anticipation: cps_polynesie_pension_des_salaries
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
       FICHE cps_polynesie_pension_des_salaries, version
       abattement_de_2_pour_cent_de_2014 : arrêté n° 558 CM du 2 avril 2014 : 2 % par
       trimestre manquant pour 60 ans au départ anticipé sans les 35 années ; préavis
-      en cours au 3 avril 2014 ou cessation antérieure au 1er juin 2014 gardent
-      0,75 %. Loi du pays n° 2012-22 du 16 novembre 2012, art. LP 1er à LP 3 et LP 6
-      (JOPF n° 51 NS du 16 novembre 2012, p. 3039) : le départ anticipé sans les 35
-      années s'ouvre à 52 ans avec vingt ans de cotisation au lieu de 50 ans avec
-      quinze, pour les pensions qui entrent en jouissance après la publication, et « à
-      compter du 1er janvier 2012, l'âge de 52 ans […] est augmenté, chaque année,
-      d'un semestre jusqu'à due concurrence de l'âge de 55 ans » ; lecture retenue
-      (fiche, version cinquante_deux_ans_de_2012, sources.a_relire) : 52 ans à la fin
-      de 2012, un semestre de plus chaque 1er janvier, 55 ans depuis 2018. Départs de
-      cette ligne : dès 54 ans, 48 % d'abattement au plus. NON PORTÉ : le salaire de
-      référence du droit, en francs courants non revalorisés, que le catalogue n'a pas
-      (voir la fiche, approximations) ; la bonification de 2 % du salaire de référence
-      par année au-delà de 35 années, dix pour cent au plus, même avant 60 ans ; le
-      départ avant l'âge du départ anticipé avec 35 années, que le droit ouvre « à
-      tout âge ».
-  - du: 2017-01-01
-    au: 2018-01-01
+      en cours au 3 avril 2014 ou cessation antérieure au 1er juin 2014 gardent 0,75
+      %. Loi du pays n° 2012-22 du 16 novembre 2012, art. LP 1er à LP 3 et LP 6 (JOPF
+      n° 51 NS du 16 novembre 2012, p. 3039) : le départ anticipé sans les 35 années
+      s'ouvre à 52 ans avec vingt ans de cotisation au lieu de 50 ans avec quinze,
+      pour les pensions qui entrent en jouissance après la publication, et « à compter
+      du 1er janvier 2012, l'âge de 52 ans […] est augmenté, chaque année, d'un
+      semestre jusqu'à due concurrence de l'âge de 55 ans » ; la Caisse compte un
+      premier semestre dès 2012 (rapport de 2020 du Conseil d'orientation et de suivi
+      des retraites, p. 33) : 52 ans et demi à la fin de 2012, un semestre de plus
+      chaque 1er janvier, 55 ans depuis 2017. Départs de cette ligne : dès 54 ans, 48
+      % d'abattement au plus. LA FICHE PORTE (`regles_de_l_anticipation`) : le départ
+      « à tout âge » et sans abattement avec 35 années ; sans elles, l'abattement sur
+      les seuls trimestres manquant pour 60 ans ; la bonification de 2 % du salaire de
+      référence par année au-delà de 35 années, dix pour cent au plus, même avant 60
+      ans.
+  - du: 2016-01-01
+    au: 2017-01-01
     age_ouverture: 60
     age_ouverture_services: 54.5
     services_ouverture_annees: 20
     age_taux_plein: 60
     duree_requise_trimestres: 140
     taux_plein: 0.70
-    salaire_reference: 10_meilleures_annees
+    salaire_reference: 120_meilleurs_mois_des_180_derniers
     decote_par_trimestre: 0.02
     decote_trimestres_maximum: null
+    regles_de_l_anticipation: cps_polynesie_pension_des_salaries
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
       FICHE cps_polynesie_pension_des_salaries, version
       abattement_de_2_pour_cent_de_2014 : arrêté n° 558 CM du 2 avril 2014 : 2 % par
       trimestre manquant pour 60 ans au départ anticipé sans les 35 années ; préavis
-      en cours au 3 avril 2014 ou cessation antérieure au 1er juin 2014 gardent
-      0,75 %. Loi du pays n° 2012-22 du 16 novembre 2012, art. LP 1er à LP 3 et LP 6
-      (JOPF n° 51 NS du 16 novembre 2012, p. 3039) : le départ anticipé sans les 35
-      années s'ouvre à 52 ans avec vingt ans de cotisation au lieu de 50 ans avec
-      quinze, pour les pensions qui entrent en jouissance après la publication, et « à
-      compter du 1er janvier 2012, l'âge de 52 ans […] est augmenté, chaque année,
-      d'un semestre jusqu'à due concurrence de l'âge de 55 ans » ; lecture retenue
-      (fiche, version cinquante_deux_ans_de_2012, sources.a_relire) : 52 ans à la fin
-      de 2012, un semestre de plus chaque 1er janvier, 55 ans depuis 2018. Départs de
-      cette ligne : dès 54 ans et demi, 44 % d'abattement au plus. NON PORTÉ : le
-      salaire de référence du droit, en francs courants non revalorisés, que le
-      catalogue n'a pas (voir la fiche, approximations) ; la bonification de 2 % du
-      salaire de référence par année au-delà de 35 années, dix pour cent au plus, même
-      avant 60 ans ; le départ avant l'âge du départ anticipé avec 35 années, que le
-      droit ouvre « à tout âge ».
-  - du: 2018-01-01
+      en cours au 3 avril 2014 ou cessation antérieure au 1er juin 2014 gardent 0,75
+      %. Loi du pays n° 2012-22 du 16 novembre 2012, art. LP 1er à LP 3 et LP 6 (JOPF
+      n° 51 NS du 16 novembre 2012, p. 3039) : le départ anticipé sans les 35 années
+      s'ouvre à 52 ans avec vingt ans de cotisation au lieu de 50 ans avec quinze,
+      pour les pensions qui entrent en jouissance après la publication, et « à compter
+      du 1er janvier 2012, l'âge de 52 ans […] est augmenté, chaque année, d'un
+      semestre jusqu'à due concurrence de l'âge de 55 ans » ; la Caisse compte un
+      premier semestre dès 2012 (rapport de 2020 du Conseil d'orientation et de suivi
+      des retraites, p. 33) : 52 ans et demi à la fin de 2012, un semestre de plus
+      chaque 1er janvier, 55 ans depuis 2017. Départs de cette ligne : dès 54 ans et
+      demi, 44 % d'abattement au plus. LA FICHE PORTE (`regles_de_l_anticipation`) :
+      le départ « à tout âge » et sans abattement avec 35 années ; sans elles,
+      l'abattement sur les seuls trimestres manquant pour 60 ans ; la bonification de
+      2 % du salaire de référence par année au-delà de 35 années, dix pour cent au
+      plus, même avant 60 ans.
+  - du: 2017-01-01
     au: 2019-07-01
     age_ouverture: 60
     age_ouverture_services: 55
@@ -375,40 +394,44 @@ liquidation:
     age_taux_plein: 60
     duree_requise_trimestres: 140
     taux_plein: 0.70
-    salaire_reference: 10_meilleures_annees
+    salaire_reference: 120_meilleurs_mois_des_180_derniers
     decote_par_trimestre: 0.02
     decote_trimestres_maximum: null
+    regles_de_l_anticipation: cps_polynesie_pension_des_salaries
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
       FICHE cps_polynesie_pension_des_salaries, version
       abattement_de_2_pour_cent_de_2014 : arrêté n° 558 CM du 2 avril 2014 : 2 % par
       trimestre manquant pour 60 ans au départ anticipé sans les 35 années ; préavis
-      en cours au 3 avril 2014 ou cessation antérieure au 1er juin 2014 gardent
-      0,75 %. Loi du pays n° 2012-22 du 16 novembre 2012, art. LP 1er à LP 3 et LP 6
-      (JOPF n° 51 NS du 16 novembre 2012, p. 3039) : le départ anticipé sans les 35
-      années s'ouvre à 52 ans avec vingt ans de cotisation au lieu de 50 ans avec
-      quinze, pour les pensions qui entrent en jouissance après la publication, et « à
-      compter du 1er janvier 2012, l'âge de 52 ans […] est augmenté, chaque année,
-      d'un semestre jusqu'à due concurrence de l'âge de 55 ans » ; lecture retenue
-      (fiche, version cinquante_deux_ans_de_2012, sources.a_relire) : 52 ans à la fin
-      de 2012, un semestre de plus chaque 1er janvier, 55 ans depuis 2018. Départs de
-      cette ligne : dès 55 ans, 40 % d'abattement au plus. NON PORTÉ : le salaire de
-      référence du droit, en francs courants non revalorisés, que le catalogue n'a pas
-      (voir la fiche, approximations) ; la bonification de 2 % du salaire de référence
-      par année au-delà de 35 années, dix pour cent au plus, même avant 60 ans ; le
-      départ avant l'âge du départ anticipé avec 35 années, que le droit ouvre « à
-      tout âge ».
+      en cours au 3 avril 2014 ou cessation antérieure au 1er juin 2014 gardent 0,75
+      %. Loi du pays n° 2012-22 du 16 novembre 2012, art. LP 1er à LP 3 et LP 6 (JOPF
+      n° 51 NS du 16 novembre 2012, p. 3039) : le départ anticipé sans les 35 années
+      s'ouvre à 52 ans avec vingt ans de cotisation au lieu de 50 ans avec quinze,
+      pour les pensions qui entrent en jouissance après la publication, et « à compter
+      du 1er janvier 2012, l'âge de 52 ans […] est augmenté, chaque année, d'un
+      semestre jusqu'à due concurrence de l'âge de 55 ans » ; la Caisse compte un
+      premier semestre dès 2012 (rapport de 2020 du Conseil d'orientation et de suivi
+      des retraites, p. 33) : 52 ans et demi à la fin de 2012, un semestre de plus
+      chaque 1er janvier, 55 ans depuis 2017. Départs de cette ligne : dès 55 ans, 40
+      % d'abattement au plus. LA FICHE PORTE (`regles_de_l_anticipation`) : le départ
+      « à tout âge » et sans abattement avec 35 années ; sans elles, l'abattement sur
+      les seuls trimestres manquant pour 60 ans ; la bonification de 2 % du salaire de
+      référence par année au-delà de 35 années, dix pour cent au plus, même avant 60
+      ans.
   - du: 2019-07-01
     au: 2020-01-01
     age_ouverture: 60
+    age_ouverture_services: 57
+    services_ouverture_annees: 25
     age_taux_plein: 65
     duree_requise_trimestres: 140
     taux_plein: 0.70
-    salaire_reference: 10_meilleures_annees
+    salaire_reference: 120_meilleurs_mois_des_180_derniers
     decote_par_trimestre: 0.005
     decote_par_la_duree_seule: cps_polynesie_pension_des_salaries
     decote_trimestres_maximum: null
+    regles_de_l_anticipation: cps_polynesie_pension_des_salaries
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     textes:
@@ -417,28 +440,33 @@ liquidation:
       FICHE cps_polynesie_pension_des_salaries, version loi_du_pays_de_2019 : loi du
       pays n° 2019-6 du 1er février 2019, art. LP 4 et LP 37 (87-11, art. 5 et 33), et
       arrêté n° 993 CM du 20 juin 2019, art. 2, 5 et 36. L'âge légal ouvre la pension,
-      avec la cessation d'activité ; sans la durée suffisante, l'abattement est de
-      0,5 % par trimestre qui y manque, et il est levé à 65 ans, l'« âge suffisant »
+      avec la cessation d'activité ; sans la durée suffisante, l'abattement est de 0,5
+      % par trimestre qui y manque, et il est levé à 65 ans, l'« âge suffisant »
       (`decote_par_la_duree_seule`, comme la CRPN) ; le prorata est celui de la durée
       suffisante. Le texte n'écrit aucun plafond de cet abattement pour la tranche A
       (`decote_trimestres_maximum: null`), quand l'article 20 de l'arrêté en écrit un
-      de 30 % pour la tranche B et que la fiche du CLEISS en prête un de 30 % aux deux
-      : à trancher. Du 1er juillet au 31 décembre 2019 : 60 ans, 140 trimestres (35
-      années). NON PORTÉ : le départ anticipé dès 57 ans, abattu de 1 % par trimestre
-      manquant pour l'âge légal, 10 % au plus avec la durée suffisante ; la
-      bonification de 2 % du salaire de référence par année au-delà de la durée
-      suffisante, cinq au plus, à l'âge légal ou après ; le salaire de référence, les
-      120 meilleurs mois des 180 derniers, en francs courants.
+      de 30 % pour la tranche B ; la Caisse n'en applique aucun à la tranche A
+      (rapport de 2020 du Conseil d'orientation et de suivi des retraites, p. 36),
+      quoi qu'en dise la fiche du CLEISS. Du 1er juillet au 31 décembre 2019 : 60 ans,
+      140 trimestres (35 années). LA FICHE PORTE (`regles_de_l_anticipation`) : au
+      départ anticipé, dès 57 ans avec 25 années, l'abattement de 1 % par trimestre
+      manquant pour l'âge légal, qui s'ajoute à celui de la durée ; la bonification de
+      2 % du salaire de référence par année au-delà de la durée suffisante, cinq au
+      plus, à l'âge légal ou après. Le salaire de référence est la moyenne des 120
+      meilleurs mois des 180 derniers, en francs courants.
   - du: 2020-01-01
     au: 2021-01-01
     age_ouverture: 60.5
+    age_ouverture_services: 57
+    services_ouverture_annees: 30
     age_taux_plein: 65
     duree_requise_trimestres: 143
     taux_plein: 0.70
-    salaire_reference: 10_meilleures_annees
+    salaire_reference: 180_meilleurs_mois_des_240_derniers
     decote_par_trimestre: 0.005
     decote_par_la_duree_seule: cps_polynesie_pension_des_salaries
     decote_trimestres_maximum: null
+    regles_de_l_anticipation: cps_polynesie_pension_des_salaries
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
@@ -450,23 +478,29 @@ liquidation:
       suffisant » (`decote_par_la_duree_seule`, comme la CRPN) ; le prorata est celui
       de la durée suffisante. Le texte n'écrit aucun plafond de cet abattement pour la
       tranche A (`decote_trimestres_maximum: null`), quand l'article 20 de l'arrêté en
-      écrit un de 30 % pour la tranche B et que la fiche du CLEISS en prête un de 30 %
-      aux deux : à trancher. Départs de 2020 : 60 ans et demi, 429 mois (art. 36),
-      soit 143 trimestres. NON PORTÉ : le départ anticipé dès 57 ans, abattu de 1,5 %
-      par trimestre manquant pour l'âge légal, 10 % au plus avec la durée suffisante ;
-      la bonification de 1,96 % du salaire de référence par année au-delà de la durée
-      suffisante, cinq au plus, à l'âge légal ou après ; le salaire de référence, les
-      180 meilleurs mois des 240 derniers, en francs courants.
+      écrit un de 30 % pour la tranche B ; la Caisse n'en applique aucun à la tranche
+      A (rapport de 2020 du Conseil d'orientation et de suivi des retraites, p. 36),
+      quoi qu'en dise la fiche du CLEISS. Départs de 2020 : 60 ans et demi, 429 mois
+      (art. 36), soit 143 trimestres. LA FICHE PORTE (`regles_de_l_anticipation`) : au
+      départ anticipé, dès 57 ans avec 30 années, l'abattement de 1,5 % par trimestre
+      manquant pour l'âge légal, qui s'ajoute à celui de la durée, 10 % au plus avec
+      la durée suffisante, un plafond qui perd 0,25 point par trimestre depuis 57 ans
+      ; la bonification de 1,96 % du salaire de référence par année au-delà de la
+      durée suffisante, cinq au plus, à l'âge légal ou après. Le salaire de référence
+      est la moyenne des 180 meilleurs mois des 240 derniers, en francs courants.
   - du: 2021-01-01
     au: 2022-01-01
     age_ouverture: 61
+    age_ouverture_services: 57
+    services_ouverture_annees: 31
     age_taux_plein: 65
     duree_requise_trimestres: 146
     taux_plein: 0.70
-    salaire_reference: 10_meilleures_annees
+    salaire_reference: 180_meilleurs_mois_des_240_derniers
     decote_par_trimestre: 0.005
     decote_par_la_duree_seule: cps_polynesie_pension_des_salaries
     decote_trimestres_maximum: null
+    regles_de_l_anticipation: cps_polynesie_pension_des_salaries
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
@@ -478,23 +512,29 @@ liquidation:
       suffisant » (`decote_par_la_duree_seule`, comme la CRPN) ; le prorata est celui
       de la durée suffisante. Le texte n'écrit aucun plafond de cet abattement pour la
       tranche A (`decote_trimestres_maximum: null`), quand l'article 20 de l'arrêté en
-      écrit un de 30 % pour la tranche B et que la fiche du CLEISS en prête un de 30 %
-      aux deux : à trancher. Départs de 2021 : 61 ans, 438 mois, soit 146 trimestres.
-      NON PORTÉ : le départ anticipé dès 57 ans, abattu de 1,5 % par trimestre
-      manquant pour l'âge légal, 10 % au plus avec la durée suffisante ; la
+      écrit un de 30 % pour la tranche B ; la Caisse n'en applique aucun à la tranche
+      A (rapport de 2020 du Conseil d'orientation et de suivi des retraites, p. 36),
+      quoi qu'en dise la fiche du CLEISS. Départs de 2021 : 61 ans, 438 mois, soit 146
+      trimestres. LA FICHE PORTE (`regles_de_l_anticipation`) : au départ anticipé,
+      dès 57 ans avec 31 années, l'abattement de 1,5 % par trimestre manquant pour
+      l'âge légal, qui s'ajoute à celui de la durée, 10 % au plus avec la durée
+      suffisante, un plafond qui perd 0,25 point par trimestre depuis 57 ans ; la
       bonification de 1,92 % du salaire de référence par année au-delà de la durée
-      suffisante, cinq au plus, à l'âge légal ou après ; le salaire de référence, les
-      180 meilleurs mois des 240 derniers, en francs courants.
+      suffisante, cinq au plus, à l'âge légal ou après. Le salaire de référence est la
+      moyenne des 180 meilleurs mois des 240 derniers, en francs courants.
   - du: 2022-01-01
     au: 2023-01-01
     age_ouverture: 61.5
+    age_ouverture_services: 57
+    services_ouverture_annees: 32
     age_taux_plein: 65
     duree_requise_trimestres: 149
     taux_plein: 0.70
-    salaire_reference: 10_meilleures_annees
+    salaire_reference: 180_meilleurs_mois_des_240_derniers
     decote_par_trimestre: 0.005
     decote_par_la_duree_seule: cps_polynesie_pension_des_salaries
     decote_trimestres_maximum: null
+    regles_de_l_anticipation: cps_polynesie_pension_des_salaries
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
@@ -506,22 +546,28 @@ liquidation:
       suffisant » (`decote_par_la_duree_seule`, comme la CRPN) ; le prorata est celui
       de la durée suffisante. Le texte n'écrit aucun plafond de cet abattement pour la
       tranche A (`decote_trimestres_maximum: null`), quand l'article 20 de l'arrêté en
-      écrit un de 30 % pour la tranche B et que la fiche du CLEISS en prête un de 30 %
-      aux deux : à trancher. Départs de 2022 : 61 ans et demi, 447 mois, soit 149
-      trimestres. NON PORTÉ : le départ anticipé dès 57 ans, abattu de 1,5 % par
-      trimestre manquant pour l'âge légal, 10 % au plus avec la durée suffisante ; la
-      bonification de 1,88 % du salaire de référence par année au-delà de la durée
-      suffisante, cinq au plus, à l'âge légal ou après ; le salaire de référence, les
-      180 meilleurs mois des 240 derniers, en francs courants.
+      écrit un de 30 % pour la tranche B ; la Caisse n'en applique aucun à la tranche
+      A (rapport de 2020 du Conseil d'orientation et de suivi des retraites, p. 36),
+      quoi qu'en dise la fiche du CLEISS. Départs de 2022 : 61 ans et demi, 447 mois,
+      soit 149 trimestres. LA FICHE PORTE (`regles_de_l_anticipation`) : au départ
+      anticipé, dès 57 ans avec 32 années, l'abattement de 1,5 % par trimestre
+      manquant pour l'âge légal, qui s'ajoute à celui de la durée, 10 % au plus avec
+      la durée suffisante, un plafond qui perd 0,25 point par trimestre depuis 57 ans
+      ; la bonification de 1,88 % du salaire de référence par année au-delà de la
+      durée suffisante, cinq au plus, à l'âge légal ou après. Le salaire de référence
+      est la moyenne des 180 meilleurs mois des 240 derniers, en francs courants.
   - du: 2023-01-01
     age_ouverture: 62
+    age_ouverture_services: 57
+    services_ouverture_annees: 33
     age_taux_plein: 65
     duree_requise_trimestres: 152
     taux_plein: 0.70
-    salaire_reference: 10_meilleures_annees
+    salaire_reference: 180_meilleurs_mois_des_240_derniers
     decote_par_trimestre: 0.005
     decote_par_la_duree_seule: cps_polynesie_pension_des_salaries
     decote_trimestres_maximum: null
+    regles_de_l_anticipation: cps_polynesie_pension_des_salaries
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
@@ -533,13 +579,16 @@ liquidation:
       suffisant » (`decote_par_la_duree_seule`, comme la CRPN) ; le prorata est celui
       de la durée suffisante. Le texte n'écrit aucun plafond de cet abattement pour la
       tranche A (`decote_trimestres_maximum: null`), quand l'article 20 de l'arrêté en
-      écrit un de 30 % pour la tranche B et que la fiche du CLEISS en prête un de 30 %
-      aux deux : à trancher. Depuis 2023 : 62 ans, 456 mois, soit 152 trimestres (38
-      années). NON PORTÉ : le départ anticipé dès 57 ans, abattu de 1,5 % par
-      trimestre manquant pour l'âge légal, 10 % au plus avec la durée suffisante ; la
-      bonification de 1,84 % du salaire de référence par année au-delà de la durée
-      suffisante, cinq au plus, à l'âge légal ou après ; le salaire de référence, les
-      180 meilleurs mois des 240 derniers, en francs courants.
+      écrit un de 30 % pour la tranche B ; la Caisse n'en applique aucun à la tranche
+      A (rapport de 2020 du Conseil d'orientation et de suivi des retraites, p. 36),
+      quoi qu'en dise la fiche du CLEISS. Depuis 2023 : 62 ans, 456 mois, soit 152
+      trimestres (38 années). LA FICHE PORTE (`regles_de_l_anticipation`) : au départ
+      anticipé, dès 57 ans avec 33 années, l'abattement de 1,5 % par trimestre
+      manquant pour l'âge légal, qui s'ajoute à celui de la durée, 10 % au plus avec
+      la durée suffisante, un plafond qui perd 0,25 point par trimestre depuis 57 ans
+      ; la bonification de 1,84 % du salaire de référence par année au-delà de la
+      durée suffisante, cinq au plus, à l'âge légal ou après. Le salaire de référence
+      est la moyenne des 180 meilleurs mois des 240 derniers, en francs courants.
 cotisation:
   - du: 1968-01-01
     au: 1987-01-01
@@ -759,7 +808,7 @@ cotisation:
       2021: 26547.84
       2022: 26547.84
   - du: 2023-01-01
-    au: 2027-01-01
+    au: 2028-01-01
     assiette: plafonnee
     taux_cotisation_retraite: 0.2353
     part_salariale: 0.3332
@@ -768,22 +817,24 @@ cotisation:
       2024: 26547.84
       2025: 26547.84
       2026: 27050.64
-  - du: 2027-01-01
+      2027: 27050.64
+  - du: 2028-01-01
     assiette: plafonnee
     taux_cotisation_retraite: 0.2353
     part_salariale: 0.3332
-    borne_haute_euros: 27050.64
+    bornes_en_plafonds: [0.0, 0.55318282]
     notes: >-
-      Au-delà de 2026, le plafond de 2026 gelé, faute de série (fiche
-      cps_polynesie_cotisation_vieillesse, approximations) ; le plafond du
-      salaire de référence (plafond_polynesie, cps_polynesie_plafonds.csv) reste
-      gelé de même, pour ne pas dépasser le plancher de la tranche B.
+      Au-delà du dernier arrêté lu, le plafond garde la part du plafond de la
+      Sécurité sociale qu'il fait en 2027, 27 050,64 ÷ 48 900, et suit donc les
+      salaires projetés (fiche cps_polynesie_cotisation_vieillesse, approximations) ;
+      le plafond du salaire de référence (plafond_polynesie,
+      cps_polynesie_plafonds.csv) se prolonge de même.
 
 # LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "cea922082ceb"}
+  relue: {le: 2027-01-01, regle: "81ef1717e261"}
   ident: cps_polynesie
   rang: 440
   famille: outre_mer
@@ -796,8 +847,8 @@ caisse:
     depuis 2023, au prorata en deçà.
   calcul: >-
     Pension = {regle.liquidation.1.taux_plein} % du salaire de référence, la moyenne des 180 meilleurs mois des
-    240 derniers, × années ÷ 38, dès {regle.liquidation.1.age_ouverture} ans ; abattue de {regle.liquidation.1.decote_par_trimestre} % par trimestre
-    manquant, jusqu'à {regle.liquidation.1.age_taux_plein} ans.
+    240 derniers, × années ÷ 38, à {regle.liquidation.1.age_ouverture} ans, ou dès {regle.liquidation.1.age_ouverture_services} ans avec un abattement ;
+    moins {regle.liquidation.1.decote_par_trimestre} % par trimestre manquant, jusqu'à {regle.liquidation.1.age_taux_plein} ans.
   argent: >-
     Les cotisations, deux tiers pour l'employeur et un tiers pour le salarié :
     {regle.cotisation.1.taux_cotisation_retraite} % du salaire sous le plafond depuis 2023.
@@ -808,6 +859,6 @@ caisse:
     Ses retraités ont plus que doublé en vingt ans, de
     {retraites_premiere_annee} en {premiere_annee} à {retraites} en {annee}.
   simulateur: >-
-    Il prend le salaire des dix meilleures années, au lieu des 180 meilleurs mois.
-    Le départ anticipé dès 57 ans n'y est pas.
+    Il compte chaque mois au salaire moyen de son année. Les majorations pour conjoint
+    et enfants à charge n'y sont pas.
   chiffres: {suivi: caisse}

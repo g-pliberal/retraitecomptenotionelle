@@ -224,13 +224,14 @@ export class DonneesMacro {
       ? this._plafond(serie("plafond_mayotte"), hypotheses, "plafond_mayotte") : null;
     /**
      * Le plafond annuel de la tranche A des salariés de Polynésie française,
-     * depuis 1968 (`plafondDeCotisations`). Au-delà de la dernière valeur
-     * publiée, il reste gelé, comme les bornes des fichiers de régime des deux
-     * tranches : prolongé, il dépasserait le plancher gelé de la tranche B.
-     * Voir le Python.
+     * depuis 1968 (`plafondDeCotisations`). Au-delà du dernier arrêté lu, il
+     * garde la part du plafond de la Sécurité sociale qu'il fait cette année-là,
+     * comme les bornes des fichiers de régime des deux tranches
+     * (`bornes_en_plafonds`) : l'un sans les autres, une bande du salaire
+     * compterait deux fois, ou aucune. Voir le Python.
      */
     this.plafond_polynesie = "plafond_polynesie" in paquet.series
-      ? serie("plafond_polynesie") : null;
+      ? this._aLaPartDuPlafond(serie("plafond_polynesie"), "plafond_polynesie") : null;
     this.statutsDeMayotte = new Set(Object.entries(paquet.affiliations ?? {})
       .filter(([, profil]) => (profil.periodes ?? [])
         .some((periode) => (periode.regimes ?? []).includes(REGIME_DE_MAYOTTE)))
@@ -555,6 +556,22 @@ export class DonneesMacro {
       courant *= 1 + croissance;
       annees.push(annee);
       valeurs.push(courant);
+      fiabilites.push(Fiabilite.ESTIMEE);
+    }
+    return new SerieAnnuelle(annees, valeurs, fiabilites, nom, "escalier");
+  }
+
+  /** Une série prolongée, année par année, à la part du plafond de la Sécurité
+   * sociale que fait sa dernière valeur. */
+  _aLaPartDuPlafond(serie, nom) {
+    const plafond = this.plafond_securite_sociale;
+    const part = serie.valeur(serie.derniereAnnee) / plafond.valeur(serie.derniereAnnee);
+    const annees = serie.annees.slice();
+    const valeurs = serie.valeurs.slice();
+    const fiabilites = serie.fiabilites.slice();
+    for (let annee = serie.derniereAnnee + 1; annee <= this.projection.fin; annee += 1) {
+      annees.push(annee);
+      valeurs.push(part * plafond.valeur(annee));
       fiabilites.push(Fiabilite.ESTIMEE);
     }
     return new SerieAnnuelle(annees, valeurs, fiabilites, nom, "escalier");

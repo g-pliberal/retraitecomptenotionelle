@@ -44,7 +44,7 @@ COTISATION = frozenset({
     "assiette_forfaitaire", "invalide_exonere", "assiette_grille", "assiette_minimale_pass",
     "assiette_plancher", "assiette_repere_smic", "smic_du_mois",
     "borne_basse_euros", "borne_basse_par_annee", "borne_haute_euros",
-    "borne_haute_par_annee", "plafond_primes_traitement",
+    "borne_haute_par_annee", "bornes_en_plafonds", "plafond_primes_traitement",
     "taux_cotisation_retraite", "perimetre_taux", "part_salariale",
     "taux_cotisation_deplafonnee", "part_salariale_deplafonnee",
     "cotisation_forfaitaire_euros", "cotisation_forfaitaire_annee",

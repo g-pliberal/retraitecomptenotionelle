@@ -1211,6 +1211,10 @@ class PeriodeRegime:
     #: nomme, la borne que donne ``assiette``.
     borne_basse_par_annee: tuple[tuple[int, float], ...] = ()
     borne_haute_par_annee: tuple[tuple[int, float], ...] = ()
+    #: Les deux bornes en plafonds de la Sécurité sociale, quand ``assiette`` n'en
+    #: nomme pas de telles : celles des tranches de Polynésie au-delà du dernier
+    #: arrêté lu, à la part du plafond qu'elles font cette année-là.
+    bornes_en_plafonds: tuple[float, float] | None = None
     #: LA PENSION QUI PREND EFFET AU TRIMESTRE CIVIL : les dates présumées —
     #: le premier du mois qui suit la demande —, [début, fin) en AAAA-MM-JJ,
     #: que le texte du régime reporte « au premier jour du trimestre civil qui
@@ -1497,7 +1501,7 @@ class PeriodeRegime:
         return revenu
 
     def bornes_assiette_en_pass(self) -> tuple[float, float | None]:
-        return BORNES_ASSIETTE.get(self.assiette, (0.0, None))
+        return self.bornes_en_plafonds or BORNES_ASSIETTE.get(self.assiette, (0.0, None))
 
     def bornes_de_l_annee(self, annee: int) -> tuple[float | None, float | None]:
         """Les bornes en euros que la fiche fixe pour ``annee`` seule, ou
@@ -3003,6 +3007,9 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     ),
     "borne_basse_par_annee": lambda p, lieu: _bornes_par_annee(p.get("borne_basse_par_annee")),
     "borne_haute_par_annee": lambda p, lieu: _bornes_par_annee(p.get("borne_haute_par_annee")),
+    "bornes_en_plafonds": lambda p, lieu: (
+        None if p.get("bornes_en_plafonds") is None
+        else tuple(float(borne) for borne in p["bornes_en_plafonds"])),
     "pension_forfaitaire_annuelle": lambda p, lieu: (
         None if p.get("pension_forfaitaire_annuelle") is None
         else float(p["pension_forfaitaire_annuelle"])

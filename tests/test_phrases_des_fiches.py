@@ -219,9 +219,11 @@ def test_une_phrase_corrigee_ne_revient_pas(fiches, ident, faux):
     assert faux not in fiches[ident].lower() and faux not in fiches[ident]
 
 
-@pytest.mark.parametrize("ident", ["wallis_et_futuna", "cps_polynesie"])
-def test_la_fiche_dit_que_le_simulateur_prend_dix_annees(fiches, ident):
-    assert "le simulateur" in fiches[ident] and "dix" in fiches[ident]
+def test_la_fiche_dit_ce_que_le_simulateur_prend_pour_salaire_de_reference(fiches):
+    assert "le simulateur" in fiches["wallis_et_futuna"] and "dix" in fiches["wallis_et_futuna"]
+    # Les mois de l'arrêté n° 993 CM, art. 36, que le calcul prend depuis l'action 185.
+    assert "180 meilleurs mois des 240 derniers" in fiches["cps_polynesie"]
+    assert "dix meilleures" not in fiches["cps_polynesie"]
 
 
 # -- L'affichage --------------------------------------------------------------------

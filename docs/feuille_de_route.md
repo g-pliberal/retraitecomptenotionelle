@@ -1836,19 +1836,17 @@ autre correction de ces écarts depuis les notes.
     depuis janvier 1999, que le compte notionnel ignore ; le prix des points
     d'avant 2015, estimé. Fiches `cafat_pension_de_base` et
     `cafat_valeurs_du_point`.
-19. **CPS de Polynésie** (`145/2026-10-16-etape-2-pacifique.md:36-40`). Le
-    salaire de référence est la moyenne des 180 meilleurs mois des 240 derniers,
-    non des dix meilleures années ; ni les abattements, ni la pension réduite
-    dès 57 ans, ni la majoration de 1,84 % par année au-delà de la durée ne sont
-    portés. Manque : les délibérations n° 87-11 AT et n° 95-180 AT et la loi du
-    pays n° 2019-6, sur LexPol, injoignable (`:68-69`) ; le rapport 2021 du
-    comité d'orientation et de suivi des retraites en donne les paramètres de
-    2011 à 2021 (`R:192-204`). Fiche `cps_polynesie_pension_des_salaries`.
-    En décembre 2026, ces textes sont lus sur LexPol, qui répond désormais, et les
-    abattements portés ; le salaire de référence, le départ dès 57 ans et la
-    majoration restent (`191/2026-12-05-cps-polynesie-integration.md`), ainsi que
-    la hausse des pensions servies : la caisse la décide, une seule de 2014 à
-    2020, 0,5 % en janvier 2018, et le modèle leur prête celle du régime général.
+19. **CPS de Polynésie** (`145/2026-10-16-etape-2-pacifique.md:36-40`). Le montant
+    du départ est porté : les meilleurs mois de chaque époque, en francs courants,
+    les abattements, le départ dès 57 ans, la bonification au-delà de la durée, la
+    durée en mois, avec les années de métropole, et celle de la tranche B, d'après
+    les textes lus sur LexPol. Restent, non commencés, leurs chiffres déjà lus et
+    donnés par la note (`185/2027-01-01-cps-polynesie-le-montant-du-depart.md`) : la
+    hausse des pensions servies, que la caisse décide par arrêté, 0,5 % pour tout
+    2014 à 2021, et à qui le modèle prête celle du régime général ; la tranche B,
+    dont le point, 11,81 F CFP, n'a pas bougé depuis 2010, et dont le taux montait de
+    3,21 à 17,43 % de 1996 à 2016. Fiches `cps_polynesie_pension_des_salaries` et
+    `cps_polynesie_pension_de_tranche_b`.
 20. **Wallis-et-Futuna, hors du taux corrigé**
     (`145/2026-10-16-etape-2-pacifique.md:41-47`). La délibération n° 25/AT/2015
     (taux plein à 35 ans, anticipation dès 55 ans) : sa date d'effet n'est pas
