@@ -1,24 +1,24 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: c662d38cd716200374ee0cf45f4511b5550985b3
-date: 2027-01-01T04:03:36Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53083786771
+sources: 986fbb28395050ca6c4e3dcb356b65c6eb0fe66f
+date: 2027-01-01T04:11:48Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53084570704
 echecs:
   - "FAILED tests/test_web_saisie.py::test_le_revenu_deduit_est_annonce_avant_les_quatre_montants - assert 147122 < 142652"
 presomptions: vert
 durees:
-  fabrique: 543
-  suite: 361
-  tranche_1: 170
-  tranche_2: 93
-  tranche_3: 174
-  tranche_4: 220
-  tranche_5: 361
-  tranche_6: 238
-  tranche_7: 164
-  tranche_8: 228
-  garde: 285
+  fabrique: 514
+  suite: 318
+  tranche_1: 245
+  tranche_2: 194
+  tranche_3: 147
+  tranche_4: 161
+  tranche_5: 219
+  tranche_6: 216
+  tranche_7: 268
+  tranche_8: 318
+  garde: 278
 bouge:
   temoins: 897 sur 1076
   plus_grand_ecart: "statut_agent_banque_de_france_1925, scénario 6 : 2 205 € → 16 130 € par an (+631,67 %)"
