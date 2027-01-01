@@ -400,7 +400,7 @@ pas.
 de la variante rétroactive est à l'équilibre en 2029, en déficit de 2030 à 2062,
 au plus bas en 2040, et en excédent à partir de 2063, non plus de 2056. Son
 solde moyen passe de -0,30 à -0,77 point de PIB, et la dette qu'elle accumule
-d'ici 2070 de 31 % à 57 % du PIB, contre 66 % pour le système actuel. La
+d'ici 2070 de 31 % à 58 % du PIB, contre 66 % pour le système actuel. La
 variante prospective, sans la TVA, passe de 155 % à 177 %.
 
 *Corrigé le 23 septembre 2026.* Les deux premières lignes cumulaient la

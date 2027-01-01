@@ -35,7 +35,7 @@ part :
 | 2070 | + 1,58 | + 0,77 |
 | Solde moyen, 2026-2070 | − 0,30 | − 0,77 |
 | À l'équilibre pour de bon | 2056 | 2063 |
-| Dette en 2070, en part du PIB | 31 % | 57 % |
+| Dette en 2070, en part du PIB | 31 % | 58 % |
 
 Le système actuel a un solde moyen de − 1,13 et 66 % de dette en 2070. La dette de
 la proposition dépasse la sienne jusqu'en 2067.

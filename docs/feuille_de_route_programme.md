@@ -950,7 +950,7 @@ Le 31 décembre 2026, en revenant sur ses décisions :
      *Suite des 154, 155 et 156, le même jour* : au modèle (note
      `186/2027-01-01-recettes-au-calcul.md`). Il manque 56 Md€ en 2026 au lieu de
      100 ; l'équilibre vient en 2063 au lieu de 2056, et la dette de 2070 fait
-     57 % du PIB au lieu de 31. C'est un peu moins bon que la mesure faite à côté,
+     58 % du PIB au lieu de 31. C'est un peu moins bon que la mesure faite à côté,
      qui ne comptait à part que l'Agirc-Arrco.
 
 ## Ce qui est écarté

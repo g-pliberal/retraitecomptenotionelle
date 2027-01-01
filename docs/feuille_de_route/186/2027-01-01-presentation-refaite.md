@@ -32,7 +32,7 @@ n'est pas touchée ; la mise en page est la même.
 | 15, 18 | il manque 56 Md€ en 2026, rien en 2029, 36 en 2030, autour de 40 jusque vers 2045 ; équilibre en 2063 | page Coût, le solde, au PIB de 2025 |
 | 16 | 26 % de baisse médiane sur les treize carrières types | page Coût, le bilan |
 | 16 | environ 70 Md€ par an sans toucher aux pensions actuelles | `scripts/proposition_prospective.py` |
-| 18 | les courbes ; 13,2 % du PIB en 2026, 11,0 en 2030, 8,8 en 2070 ; la dette, 57 % contre 66 | page Coût |
+| 18 | les courbes ; 13,2 % du PIB en 2026, 11,0 en 2030, 8,8 en 2070 ; la dette, 58 % contre 66 | page Coût |
 | 18 | la garantie vieillesse, 1,1 % du PIB en 2030, 1,0 en 2070, 0,4 une fois les successions reprises | page Coût |
 | 25 | 273 exemples officiels reproduits sur 283 | `docs/etat.md` |
 
