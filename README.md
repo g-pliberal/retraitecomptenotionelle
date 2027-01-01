@@ -199,8 +199,8 @@ de référence s'exécutent **dans votre navigateur**. Aucune donnée saisie ne
 quitte votre machine, puisqu'il n'y a pas de serveur de calcul. Lire une page transfère son
 texte et de quoi l'animer : <!--chiffre:poids_comprime(moteur/style.css + moteur/js/routeur.js + moteur/js/adresses.js + moteur/js/cles.js + moteur/js/gabarit.js + moteur/js/format.js + moteur/js/calendrier.js + index.html)-->172<!--/--> Ko compressés
 (<!--chiffre:poids(moteur/style.css + moteur/js/routeur.js + moteur/js/adresses.js + moteur/js/cles.js + moteur/js/gabarit.js + moteur/js/format.js + moteur/js/calendrier.js + index.html)-->560<!--/--> Ko bruts) pour l'accueil. Le premier calcul y ajoute
-le moteur, <!--chiffre:poids_comprime(moteur/js/*.js + moteur/js/droit/*.js - moteur/js/routeur.js - moteur/js/adresses.js - moteur/js/cles.js - moteur/js/gabarit.js - moteur/js/format.js - moteur/js/calendrier.js - moteur/js/lecture-pdf.js - moteur/js/releve-lu.js)-->1381<!--/--> Ko compressés, et le paquet
-de données, <!--chiffre:poids_comprime(moteur/donnees.json)-->890<!--/--> Ko compressés (<!--chiffre:poids(moteur/donnees.json)-->5 808<!--/--> Ko bruts) ; le tout prend quelques dixièmes
+le moteur, <!--chiffre:poids_comprime(moteur/js/*.js + moteur/js/droit/*.js - moteur/js/routeur.js - moteur/js/adresses.js - moteur/js/cles.js - moteur/js/gabarit.js - moteur/js/format.js - moteur/js/calendrier.js - moteur/js/lecture-pdf.js - moteur/js/releve-lu.js)-->1384<!--/--> Ko compressés, et le paquet
+de données, <!--chiffre:poids_comprime(moteur/donnees.json)-->890<!--/--> Ko compressés (<!--chiffre:poids(moteur/donnees.json)-->5 809<!--/--> Ko bruts) ; le tout prend quelques dixièmes
 de seconde, et les chargements suivants sont immédiats.
 
 Neuf pages, en deux voix. Celles de l'électeur d'abord : **Programme**,
@@ -245,7 +245,7 @@ Chaque page est écrite toute faite, et ne charge qu'au premier calcul
 `moteur/js/`, le moteur qui calcule, en JavaScript et sans aucune bibliothèque,
 ce qui dépend de ce que le lecteur saisit — sa carrière, ses droits et sa
 pension —, et `moteur/donnees.json`
-(<!--chiffre:poids(moteur/donnees.json)-->5 808<!--/--> Ko — les séries, les
+(<!--chiffre:poids(moteur/donnees.json)-->5 809<!--/--> Ko — les séries, les
 tables de mortalité observées de 1899 à 2024, la pyramide des âges de 1962 à
 2070, les <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=modelise|partiel)-->90<!--/--> fiches de régime, et ce que le Python a calculé une fois pour toutes
 sous les réglages de référence : le coût et les carrières types, que les pages
@@ -800,11 +800,11 @@ de chaque cas type :
 | Système | Cumul 1959-2024, euros de 2026 | Écart |
 |---|---|---|
 | 1. Système actuel | <!--chiffre:mesure(cumul_passe?scenario=1)-->13 767<!--/--> Md € | réf. |
-| 2. Notionnel rétroactif, part salariale | <!--chiffre:mesure(cumul_passe?scenario=2)-->2 569<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=2)-->−81,3<!--/--> % |
+| 2. Notionnel rétroactif, part salariale | <!--chiffre:mesure(cumul_passe?scenario=2)-->2 570<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=2)-->−81,3<!--/--> % |
 | 3. Notionnel dès 2026, part salariale | <!--chiffre:mesure(cumul_passe?scenario=3)-->13 767<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=3)-->+0,0<!--/--> % |
-| 4. Notionnel rétroactif, salariale + patronale | <!--chiffre:mesure(cumul_passe?scenario=4)-->6 183<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=4)-->−55,1<!--/--> % |
+| 4. Notionnel rétroactif, salariale + patronale | <!--chiffre:mesure(cumul_passe?scenario=4)-->6 184<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=4)-->−55,1<!--/--> % |
 | 5. Notionnel dès 2026, salariale + patronale | <!--chiffre:mesure(cumul_passe?scenario=5)-->13 767<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=5)-->+0,0<!--/--> % |
-| 6. Notionnel rétroactif, <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % dès 2026, garantie vieillesse | <!--chiffre:mesure(cumul_passe?scenario=6)-->7 829<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=6)-->−43,1<!--/--> % |
+| 6. Notionnel rétroactif, <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % dès 2026, garantie vieillesse | <!--chiffre:mesure(cumul_passe?scenario=6)-->7 831<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=6)-->−43,1<!--/--> % |
 | *s'ajoute au 6 : sa garantie vieillesse, payée par l'impôt, lue sur la distribution des pensions* | *<!--chiffre:mesure(cumul_passe?scenario=garantie)-->3 125<!--/--> Md €* | |
 
 **Les scénarios 3 et 5 coûtent exactement ce que coûte le système actuel**, et
@@ -882,9 +882,9 @@ génération acquiert sous chaque règle.
 |---|---|---|---|---|
 | 1. Système actuel | <!--chiffre:mesure(cout_annee?scenario=1&annee=2070)-->606<!--/--> Md € | **<!--chiffre:mesure(part_pib?scenario=1&annee=2070)-->15,3<!--/-->** % | <!--chiffre:mesure(cumul_avenir?scenario=1)-->24 163<!--/--> Md € | réf. |
 | 2. Notionnel rétroactif, part salariale | <!--chiffre:mesure(cout_annee?scenario=2&annee=2070)-->181<!--/--> Md € | <!--chiffre:mesure(part_pib?scenario=2&annee=2070)-->4,6<!--/--> % | <!--chiffre:mesure(cumul_avenir?scenario=2)-->7 222<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=2)-->−70,1<!--/--> % |
-| 3. Notionnel dès 2026, part salariale | <!--chiffre:mesure(cout_annee?scenario=3&annee=2070)-->290<!--/--> Md € | **<!--chiffre:mesure(part_pib?scenario=3&annee=2070)-->7,3<!--/-->** % | <!--chiffre:mesure(cumul_avenir?scenario=3)-->18 337<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=3)-->−24,1<!--/--> % |
+| 3. Notionnel dès 2026, part salariale | <!--chiffre:mesure(cout_annee?scenario=3&annee=2070)-->290<!--/--> Md € | **<!--chiffre:mesure(part_pib?scenario=3&annee=2070)-->7,3<!--/-->** % | <!--chiffre:mesure(cumul_avenir?scenario=3)-->18 334<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=3)-->−24,1<!--/--> % |
 | 4. Notionnel rétroactif, salariale + patronale | <!--chiffre:mesure(cout_annee?scenario=4&annee=2070)-->414<!--/--> Md € | <!--chiffre:mesure(part_pib?scenario=4&annee=2070)-->10,5<!--/--> % | <!--chiffre:mesure(cumul_avenir?scenario=4)-->17 744<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=4)-->−26,6<!--/--> % |
-| 5. Notionnel dès 2026, salariale + patronale | <!--chiffre:mesure(cout_annee?scenario=5&annee=2070)-->452<!--/--> Md € | <!--chiffre:mesure(part_pib?scenario=5&annee=2070)-->11,4<!--/--> % | <!--chiffre:mesure(cumul_avenir?scenario=5)-->21 102<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=5)-->−12,7<!--/--> % |
+| 5. Notionnel dès 2026, salariale + patronale | <!--chiffre:mesure(cout_annee?scenario=5&annee=2070)-->452<!--/--> Md € | <!--chiffre:mesure(part_pib?scenario=5&annee=2070)-->11,4<!--/--> % | <!--chiffre:mesure(cumul_avenir?scenario=5)-->21 099<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=5)-->−12,7<!--/--> % |
 | 6. Notionnel rétroactif, <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % dès 2026, garantie vieillesse | <!--chiffre:mesure(cout_annee?scenario=6&annee=2070)-->324<!--/--> Md € | <!--chiffre:mesure(part_pib?scenario=6&annee=2070)-->8,2<!--/--> % | <!--chiffre:mesure(cumul_avenir?scenario=6)-->16 776<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=6)-->−30,6<!--/--> % |
 
 Ces chiffres sont recalculés par le modèle : l'emploi projeté suit le scénario
@@ -1021,7 +1021,7 @@ contrôle et non identité.
 | 2. Notionnel rétroactif, part salariale | <!--chiffre:mesure(solde?scenario=2&annee=2025)-->+9,40<!--/--> %, <!--chiffre:mesure(solde?scenario=2&annee=2025&en=milliards)-->+281<!--/--> Md€ | <!--chiffre:mesure(solde_moyen?scenario=2)-->+7,98<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=2&en=milliards)-->+239<!--/--> Md€ | <!--chiffre:mesure(coefficient?scenario=2)-->2,61<!--/--> |
 | 3. Notionnel dès 2026, part salariale | <!--chiffre:mesure(solde?scenario=3&annee=2025)-->−0,17<!--/--> %, <!--chiffre:mesure(solde?scenario=3&annee=2025&en=milliards)-->−5,1<!--/--> Md€ | <!--chiffre:mesure(solde_moyen?scenario=3)-->+1,36<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=3&en=milliards)-->+41<!--/--> Md€ | **<!--chiffre:mesure(coefficient?scenario=3)-->1,63<!--/-->** |
 | 4. Notionnel rétroactif, salariale + patronale | <!--chiffre:mesure(solde?scenario=4&annee=2025)-->+3,98<!--/--> %, <!--chiffre:mesure(solde?scenario=4&annee=2025&en=milliards)-->+119<!--/--> Md€ | <!--chiffre:mesure(solde_moyen?scenario=4)-->+1,69<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=4&en=milliards)-->+50<!--/--> Md€ | <!--chiffre:mesure(coefficient?scenario=4)-->1,14<!--/--> |
-| 5. Notionnel dès 2026, salariale + patronale | <!--chiffre:mesure(solde?scenario=5&annee=2025)-->−0,17<!--/--> %, <!--chiffre:mesure(solde?scenario=5&annee=2025&en=milliards)-->−5,1<!--/--> Md€ | <!--chiffre:mesure(solde_moyen?scenario=5)-->−0,24<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=5&en=milliards)-->−7,2<!--/--> Md€ | <!--chiffre:mesure(coefficient?scenario=5)-->1,05<!--/--> |
+| 5. Notionnel dès 2026, salariale + patronale | <!--chiffre:mesure(solde?scenario=5&annee=2025)-->−0,17<!--/--> %, <!--chiffre:mesure(solde?scenario=5&annee=2025&en=milliards)-->−5,1<!--/--> Md€ | <!--chiffre:mesure(solde_moyen?scenario=5)-->−0,24<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=5&en=milliards)-->−7,1<!--/--> Md€ | <!--chiffre:mesure(coefficient?scenario=5)-->1,05<!--/--> |
 | 6. Notionnel rétroactif, <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % dès 2026, garantie vieillesse | <!--chiffre:mesure(solde?scenario=6&annee=2025)-->+2,52<!--/--> %, <!--chiffre:mesure(solde?scenario=6&annee=2025&en=milliards)-->+75<!--/--> Md€ | **<!--chiffre:mesure(solde_moyen?scenario=6)-->−0,30<!--/--> %**, <!--chiffre:mesure(solde_moyen?scenario=6&en=milliards)-->−8,9<!--/--> Md€ | **<!--chiffre:mesure(coefficient?scenario=6)-->1,19<!--/-->** |
 
 Les milliards sont ceux de 2025 pour le solde de 2025, et la même part du PIB

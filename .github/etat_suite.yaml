@@ -1,22 +1,30 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: vert
-sources: 72ca2ad385f470d6ce82b92a1bb8edb114101959
-date: 2027-01-01T01:24:08Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53067926121
-presomptions: vert
+etat: rouge
+sources: 69bff6f1fbdb5abb931c545e5d9420208182d1cf
+date: 2027-01-01T01:52:08Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53069639005
+echecs:
+  - "FAILED tests/test_web.py::test_le_portage_javascript_retrouve_les_chiffres_du_modele - AssertionError: TAP version 13"
+  - "FAILED tests/test_simulateur.py::test_le_minimum_de_la_sncf_se_compare_a_la_pension_qui_porte_les_deux_surcotes - assert 18466.729552271576 < (16731.2175 * 1.1)"
+  - "FAILED tests/test_simulateur.py::test_le_marin_cotise_et_liquide_sur_le_forfait_de_sa_categorie - assert 31100.895 == 31394.17643985 ± 0.0313942"
+presomptions: rouge
+presomptions_echecs:
+  - "FAILED tests/test_simulateur.py::test_le_minimum_de_la_sncf_se_compare_a_la_pension_qui_porte_les_deux_surcotes - assert 18466.729552271576 < (16731.2175 * 1.1)"
+  - "FAILED tests/test_simulateur.py::test_le_marin_cotise_et_liquide_sur_le_forfait_de_sa_categorie - assert 31100.895 == 31394.17643985 ± 0.0313942"
+  - "FAILED tests/test_controle_drees_panorama.py::test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l_asv - assert 31220 < (37821.20013840433 - 6637.876153957819)"
 durees:
-  fabrique: 310
-  suite: 330
-  tranche_1: 152
-  tranche_2: 199
-  tranche_3: 330
-  tranche_4: 190
-  tranche_5: 235
-  tranche_6: 276
-  tranche_7: 255
-  tranche_8: 269
-  garde: 275
+  fabrique: 789
+  suite: 302
+  tranche_1: 134
+  tranche_2: 179
+  tranche_3: 302
+  tranche_4: 198
+  tranche_5: 193
+  tranche_6: 183
+  tranche_7: 260
+  tranche_8: 273
+  garde: 235
 bouge:
-  temoins: 91 sur 1075
-  plus_grand_ecart: "statut_veterinaire_1935, scénario 1 : 14 129 € → 17 481 € par an (+23,72 %)"
+  temoins: 71 sur 1075
+  plus_grand_ecart: "statut_marin, scénario 1 : 50 634 € → 45 519 € par an (−10,10 %)"
