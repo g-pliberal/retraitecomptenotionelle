@@ -1,27 +1,22 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: rouge
-sources: 9e4fc9b2beb6b7b27c1682c157694ade33385ca6
-date: 2027-01-01T01:12:42Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53065277500
-echecs:
-  - "FAILED tests/test_web_revues.py::test_la_page_cout_nomme_les_annees_ou_la_seconde_lecture_allege - AssertionError: la phrase a changé de forme : la relire"
-  - "FAILED tests/test_minoration_clr.py::test_les_pensions_de_la_clr_suivent_ses_textes[revalorisation] - AssertionError: TAP version 13"
-  - "FAILED tests/test_perimetre.py::test_reconstitution_des_dix_secteurs_sans_cible_de_projection - assert 0.3047082815470231 == 0.29 ± 0.01"
-  - "FAILED tests/test_web.py::test_le_portage_javascript_retrouve_les_chiffres_du_modele - AssertionError: TAP version 13"
+etat: vert
+sources: 72ca2ad385f470d6ce82b92a1bb8edb114101959
+date: 2027-01-01T01:24:08Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53067926121
 presomptions: vert
 durees:
-  fabrique: 516
-  suite: 294
-  tranche_1: 173
-  tranche_2: 131
-  tranche_3: 294
-  tranche_4: 128
-  tranche_5: 179
-  tranche_6: 149
-  tranche_7: 269
-  tranche_8: 155
-  garde: 192
+  fabrique: 310
+  suite: 330
+  tranche_1: 152
+  tranche_2: 199
+  tranche_3: 330
+  tranche_4: 190
+  tranche_5: 235
+  tranche_6: 276
+  tranche_7: 255
+  tranche_8: 269
+  garde: 275
 bouge:
   temoins: 91 sur 1075
   plus_grand_ecart: "statut_veterinaire_1935, scénario 1 : 14 129 € → 17 481 € par an (+23,72 %)"
