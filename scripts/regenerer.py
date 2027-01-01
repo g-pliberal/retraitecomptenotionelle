@@ -28,9 +28,10 @@ rendent le site avec lui ; le chiffrage ; les cliquets. Enfin le tableau de
 bord, qui compte les témoins et les tests, et les chiffres ancrés, qui sondent
 tout. Les trois branches du milieu prennent ensemble le temps de la plus longue,
 le paquet et les témoins, une minute et demie, au lieu de deux et quart ;
-``--sequentiel`` les enchaîne. Les chiffres ancrés, qui prenaient trois minutes, en prennent moins d'une quand le modèle a
-bougé, et un quart sinon : leurs calculs lourds se font en parallèle et se
-gardent sur le disque (``mesures_prose.py`` ; feuille de route, action 135).
+``--sequentiel`` les enchaîne. Les chiffres ancrés, qui prenaient trois minutes,
+en prennent moins d'une quand le modèle a bougé, et un quart sinon : leurs
+calculs lourds se font en parallèle et se gardent sur le disque
+(``mesures_prose.py`` ; feuille de route, action 135).
 
 LES CALCULS LOURDS N'ATTENDENT PAS LEUR ÉTAPE. Un changement du modèle vide la
 mémoire des calculs (``retraite_notionnelle/memoire.py``), et une vingtaine de

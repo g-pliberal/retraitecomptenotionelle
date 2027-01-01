@@ -58,9 +58,9 @@ Scénario                                                          Courants   Co
 1. Système actuel                                                  23,133€     32,388€    2,699€     réf.
 2. Notionnel rétroactif, part salariale                             2,129€      2,981€      248€   -90.8%
 3. Notionnel dès 2026, part salariale                              23,133€     32,388€    2,699€    +0.0%
-4. Notionnel rétroactif, salariale + patronale                      7,607€     10,651€      888€   -67.1%
+4. Notionnel rétroactif, salariale + patronale                      7,874€     11,024€      919€   -66.0%
 5. Notionnel dès 2026, salariale + patronale                       23,133€     32,388€    2,699€    +0.0%
-6. Notionnel rétroactif, taux unique de 18 %, garantie vieillesse      7,607€     10,651€      888€   -67.1%
+6. Notionnel rétroactif, taux unique de 18 %, garantie vieillesse      7,874€     11,024€      919€   -66.0%
 ```
 <!-- exemple_sncf:fin -->
 
@@ -215,9 +215,9 @@ Rien à installer, rien à lancer : une adresse à ouvrir. Le modèle et ses don
 de référence s'exécutent **dans votre navigateur**. Aucune donnée saisie ne
 quitte votre machine, puisqu'il n'y a pas de serveur de calcul. Lire une page transfère son
 texte et de quoi l'animer : <!--chiffre:poids_comprime(moteur/style.css + moteur/js/routeur.js + moteur/js/adresses.js + moteur/js/cles.js + moteur/js/edition.js + moteur/js/gabarit.js + moteur/js/format.js + moteur/js/calendrier.js + index.html)-->175<!--/--> Ko compressés
-(<!--chiffre:poids(moteur/style.css + moteur/js/routeur.js + moteur/js/adresses.js + moteur/js/cles.js + moteur/js/edition.js + moteur/js/gabarit.js + moteur/js/format.js + moteur/js/calendrier.js + index.html)-->566<!--/--> Ko bruts) pour l'accueil. Le premier calcul y ajoute
-le moteur, <!--chiffre:poids_comprime(moteur/js/*.js + moteur/js/droit/*.js - moteur/js/routeur.js - moteur/js/adresses.js - moteur/js/cles.js - moteur/js/edition.js - moteur/js/gabarit.js - moteur/js/format.js - moteur/js/calendrier.js - moteur/js/lecture-pdf.js - moteur/js/releve-lu.js)-->1413<!--/--> Ko compressés, et le paquet
-de données, <!--chiffre:poids_comprime(moteur/donnees.json)-->905<!--/--> Ko compressés (<!--chiffre:poids(moteur/donnees.json)-->5 900<!--/--> Ko bruts) ; le tout prend quelques dixièmes
+(<!--chiffre:poids(moteur/style.css + moteur/js/routeur.js + moteur/js/adresses.js + moteur/js/cles.js + moteur/js/edition.js + moteur/js/gabarit.js + moteur/js/format.js + moteur/js/calendrier.js + index.html)-->568<!--/--> Ko bruts) pour l'accueil. Le premier calcul y ajoute
+le moteur, <!--chiffre:poids_comprime(moteur/js/*.js + moteur/js/droit/*.js - moteur/js/routeur.js - moteur/js/adresses.js - moteur/js/cles.js - moteur/js/edition.js - moteur/js/gabarit.js - moteur/js/format.js - moteur/js/calendrier.js - moteur/js/lecture-pdf.js - moteur/js/releve-lu.js)-->1419<!--/--> Ko compressés, et le paquet
+de données, <!--chiffre:poids_comprime(moteur/donnees.json)-->905<!--/--> Ko compressés (<!--chiffre:poids(moteur/donnees.json)-->5 907<!--/--> Ko bruts) ; le tout prend quelques dixièmes
 de seconde, et les chargements suivants sont immédiats.
 
 Neuf pages, en deux voix. Celles de l'électeur d'abord : **Programme**,
@@ -262,7 +262,7 @@ Chaque page est écrite toute faite, et ne charge qu'au premier calcul
 `moteur/js/`, le moteur qui calcule, en JavaScript et sans aucune bibliothèque,
 ce qui dépend de ce que le lecteur saisit — sa carrière, ses droits et sa
 pension —, et `moteur/donnees.json`
-(<!--chiffre:poids(moteur/donnees.json)-->5 900<!--/--> Ko — les séries, les
+(<!--chiffre:poids(moteur/donnees.json)-->5 907<!--/--> Ko — les séries, les
 tables de mortalité observées de 1899 à 2024, la pyramide des âges de 1962 à
 2070, les <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=modelise|partiel)-->90<!--/--> fiches de régime, et ce que le Python a calculé une fois pour toutes
 sous les réglages de référence : le coût et les carrières types, que les pages
@@ -539,10 +539,10 @@ cadre entré à <!--chiffre:mesure(constante?de=construire_tableaux_md&nom=AGE_D
 <!-- generations:debut -->
 | Génération | Carrière | Ligne de référence « Prix » | Ligne corrigée | Écart |
 |---|---|---|---|---|
-| 1920 | 1940-1982 | -91,1 % | -85,6 % | **+5,5 pt** |
-| 1930 | 1950-1992 | -89,5 % | -87,8 % | +1,7 pt |
-| 1945 | 1965-2007 | -84,8 % | -84,7 % | 0,0 pt |
-| 1958 | 1978-2020 | -80,4 % | -80,9 % | **-0,5 pt** |
+| 1920 | 1940-1982 | -90,6 % | -85,2 % | **+5,4 pt** |
+| 1930 | 1950-1992 | -89,3 % | -87,6 % | +1,7 pt |
+| 1945 | 1965-2007 | -84,8 % | -84,8 % | 0,0 pt |
+| 1958 | 1978-2020 | -80,5 % | -81,0 % | **-0,5 pt** |
 | 1990 | 2010-2052 | -76,8 % | -76,8 % | -0,1 pt |
 <!-- generations:fin -->
 
