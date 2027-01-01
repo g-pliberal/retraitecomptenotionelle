@@ -33,9 +33,11 @@ def test_tous_les_departs_de_2035_a_2045_et_les_deux_sens_de_correction(lignes):
         ecarts[l.profil, l.generation] += (l.ancien - l.ouverte) / 12
     assert len(ecarts) == 209
     assert pensions_moyennes(lignes) == pytest.approx((2260, 2250), rel=0.02)
-    assert sum(v > 1e-6 for v in ecarts.values()) == 102
-    assert sum(v < -1e-6 for v in ecarts.values()) == 72
-    assert mean(ecarts.values()) == pytest.approx(36, rel=0.02)
+    # Le libéral type, à 1,9 salaire moyen depuis le 1er janvier 2027, a fait
+    # passer deux générations d'un sens à l'autre (1968 et 1969) : 102, 72 et 36.
+    assert sum(v > 1e-6 for v in ecarts.values()) == 104
+    assert sum(v < -1e-6 for v in ecarts.values()) == 70
+    assert mean(ecarts.values()) == pytest.approx(37, rel=0.02)
     assert sum(l.effet for l in lignes) / 1e6 == pytest.approx(-960, rel=0.1)
 
 

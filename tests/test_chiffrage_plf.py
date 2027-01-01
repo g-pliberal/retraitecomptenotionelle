@@ -71,8 +71,10 @@ def test_le_pilier_obligatoire_ne_se_prend_que_sur_qui_verse_le_taux_unique(retr
     des revenus d'activité ; en 2030 chez les salariés du privé, quatre cinquièmes
     avec eux. Le chiffrage les prenait sur toute l'assiette dès 2026, 80 Md € au
     lieu de 8, et comptait avec eux les cotisations qu'une caisse encore à part
-    garde au-delà du taux unique."""
-    for annee, part in ((2026, 0.12), (2029, 0.12), (2030, 0.82), (2070, 0.93)):
+    garde au-delà du taux unique. Les libéraux, dont les caisses restent à part,
+    pèsent un point de plus depuis que leur cas type gagne 1,9 salaire moyen : les
+    parts de 2030 et de 2070 étaient de 0,82 et de 0,93."""
+    for annee, part in ((2026, 0.12), (2029, 0.11), (2030, 0.81), (2070, 0.92)):
         solde = retro.solde[annee]
         assiette = solde.ressources / solde.taux_prelevement * solde.facteur_assiette
         assert retro.pilier_obligatoire(annee) / (0.05 * assiette) == pytest.approx(
