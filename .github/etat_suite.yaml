@@ -1,22 +1,44 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: vert
-sources: b7fe968ff1aacc5cde873ead04ad5edcc18e3939
-date: 2027-01-01T13:51:22Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53146237619
-presomptions: vert
+etat: rouge
+sources: e8ddb9516453c5ff7ee364a840ead2d7b24ec5dd
+date: 2027-01-01T15:25:47Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53156059451
+echecs:
+  - "FAILED tests/test_chomage_complementaires.py::test_le_compte_porte_le_versement_de_l_unedic - assert 2937.615335041097 == 1846.05447504...6 ± 0.00184605"
+  - "FAILED tests/test_chomage_complementaires.py::test_le_compte_porte_le_versement_de_l_etat_pour_la_solidarite - AssertionError: assert 1091.5608599999998 == 0.0"
+  - "FAILED tests/test_chomage_complementaires.py::test_l_etat_verse_la_garantie_de_la_preretraite - AssertionError: assert 949.1592983764319 == 0.0"
+  - "FAILED tests/test_cliquets_du_droit_date.py::test_chaque_constante_datee_ou_chiffree_du_moteur_est_classee - AssertionError: à classer dans tests/cliquets_du_droit_date/constantes.yaml : un chiffre de la loi va dans les versions d'une fiche, non dans une constante du moteur"
+  - "FAILED tests/test_leviers.py::test_la_proposition_finit_en_excedent_avec_sa_taxe_sur_le_terrain - assert 0.01586544359708907 < 0.002"
+  - "FAILED tests/test_controle_drees_panorama.py::test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l_asv - assert 31517 < (37852.7974537938 - 6537.235472654498)"
+  - "FAILED tests/test_reversion.py::test_la_majoration_reversee_depuis_2019_ne_garde_pas_le_coefficient[n\xe9e en 1950, sans plafond] - assert 5683.6153520951075 == 3247.286833366635 ± 0.01"
+  - "FAILED tests/test_reversion.py::test_la_majoration_reversee_depuis_2019_ne_garde_pas_le_coefficient[n\xe9e en 1952, au plafond sans le coefficient] - assert 21235.630664216475 == 12179.504875748751 ± 0.01"
+  - "FAILED tests/test_reversion.py::test_la_majoration_reversee_depuis_2019_ne_garde_pas_le_coefficient[n\xe9e en 1952, au plafond avec le coefficient] - assert 37116.245000441064 == 24442.90541745756 ± 0.01"
+  - "FAILED tests/test_chiffrage_plf.py::test_les_recettes_retirees_se_decomposent_sans_reste - AssertionError: 2026"
+  - "FAILED tests/test_scenarios_meres.py::test_le_scenario_6_ne_sert_rien_au_titre_des_enfants - AssertionError: arret3_2"
+  - "FAILED tests/test_scenarios_meres.py::test_la_garantie_vieillesse_porte_le_mi_temps_au_dessus_du_plancher_a_65_ans - assert 1093.986045443639 < 1050.0"
+presomptions: rouge
+presomptions_echecs:
+  - "FAILED tests/test_reversion.py::test_la_majoration_reversee_depuis_2019_ne_garde_pas_le_coefficient[n\xe9e en 1950, sans plafond] - assert 5683.6153520951075 == 3247.286833366635 ± 0.01"
+  - "FAILED tests/test_reversion.py::test_la_majoration_reversee_depuis_2019_ne_garde_pas_le_coefficient[n\xe9e en 1952, au plafond sans le coefficient] - assert 21235.630664216475 == 12179.504875748751 ± 0.01"
+  - "FAILED tests/test_reversion.py::test_la_majoration_reversee_depuis_2019_ne_garde_pas_le_coefficient[n\xe9e en 1952, au plafond avec le coefficient] - assert 37116.245000441064 == 24442.90541745756 ± 0.01"
+  - "FAILED tests/test_chomage_complementaires.py::test_le_compte_porte_le_versement_de_l_unedic - assert 2937.615335041097 == 1846.05447504...6 ± 0.00184605"
+  - "FAILED tests/test_chomage_complementaires.py::test_le_compte_porte_le_versement_de_l_etat_pour_la_solidarite - AssertionError: assert 1091.5608599999998 == 0.0"
+  - "FAILED tests/test_chomage_complementaires.py::test_l_etat_verse_la_garantie_de_la_preretraite - AssertionError: assert 949.1592983764319 == 0.0"
+  - "FAILED tests/test_cliquets_du_droit_date.py::test_chaque_constante_datee_ou_chiffree_du_moteur_est_classee - AssertionError: à classer dans tests/cliquets_du_droit_date/constantes.yaml : un chiffre de la loi va dans les versions d'une fiche, non dans une constante du moteur"
+  - "FAILED tests/test_controle_drees_panorama.py::test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l_asv - assert 31376 < (37721.068872132535 - 6543.284494684455)"
 durees:
-  fabrique: 504
-  suite: 555
-  tranche_1: 339
-  tranche_2: 368
-  tranche_3: 273
-  tranche_4: 555
-  tranche_5: 333
-  tranche_6: 472
-  tranche_7: 264
-  tranche_8: 446
-  garde: 261
+  fabrique: 627
+  suite: 475
+  tranche_1: 342
+  tranche_2: 475
+  tranche_3: 304
+  tranche_4: 370
+  tranche_5: 384
+  tranche_6: 258
+  tranche_7: 273
+  tranche_8: 272
+  garde: 274
 bouge:
-  temoins: 893 sur 1076
-  plus_grand_ecart: "bascule_1980, scénario 2 : 4 577 € → 10 140 € par an (+121,54 %)"
+  temoins: 523 sur 1076
+  plus_grand_ecart: "reversion_maximum_des_pensions, scénario 2 : 1 598 € → 2 825 € par an (+76,76 %)"
