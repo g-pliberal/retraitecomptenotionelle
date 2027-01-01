@@ -314,12 +314,14 @@ def conserve(**reglages: str) -> float:
     """Pouvoir d'achat qu'une règle conserve de 1940 à 2025, en %.
 
     La colonne du tableau des règles d'indexation, celle que le site affiche.
+    ``de`` et ``a`` en changent les bornes.
     """
     from retraite_notionnelle.web.site import module
 
     # Les bornes que le site compare : son texte les écrit, en JavaScript.
     site = module("pages")
-    bornes = {"de": str(site.ANNEE_VERSEMENT_COMPARE), "a": str(site.ANNEE_ARRIVEE_COMPAREE)}
+    bornes = {"de": reglages.get("de", str(site.ANNEE_VERSEMENT_COMPARE)),
+              "a": reglages.get("a", str(site.ANNEE_ARRIVEE_COMPAREE))}
     regle = cumul_indexation(**{**reglages, **bornes})
     prix = cumul_indexation(regle="prix", **bornes)
     return regle / prix * 100

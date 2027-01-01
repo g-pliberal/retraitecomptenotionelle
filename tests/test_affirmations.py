@@ -3231,6 +3231,17 @@ def _(m: Modele):
         assert normaliser(g.pourcentage(ecart, decimales=0)) in methode, ecart
 
 
+@controle("l_inflation_depasse_la_productivite_deux_annees_sur_trois")
+def _(m: Modele):
+    """Ce qui rend le triple lock inversé si sévère : son terme réel l'emporte
+    chaque année où les prix montent plus vite que la productivité."""
+    macro = m.contexte.simulateur().macro
+    annees = range(1945, 1986)
+    severes = [annee for annee in annees
+               if macro.inflation(annee) > macro.productivite(annee)]
+    assert 0.6 < len(severes) / len(annees) < 0.72, len(severes)
+
+
 @controle("la_masse_salariale_reduit_l_ecart")
 def _(m: Modele):
     for naissance in range(1930, 2001, 10):

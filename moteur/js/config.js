@@ -43,8 +43,7 @@ export const ModeIndexation = Object.freeze({
   //: Revalorisation RÉELLEMENT PRATIQUÉE par le régime général : les
   //: coefficients des arrêtés annuels, ceux-là mêmes que le scénario 1
   //: applique aux salaires portés au compte. C'est ce mode, et non ``PRIX``,
-  //: qui neutralise l'indexation quand on veut isoler l'effet propre des
-  //: comptes notionnels.
+  //: qui revalorise le compte comme le régime général.
   REVALORISATION_PORTEE_AU_COMPTE: "revalorisation_portee_au_compte",
   //: Indexation sur les seuls prix — la règle du régime général DEPUIS 1987
   //: seulement : avant, les arrêtés suivaient les salaires.

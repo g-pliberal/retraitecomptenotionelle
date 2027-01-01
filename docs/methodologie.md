@@ -132,8 +132,8 @@ a toujours fait ainsi ; c'est le texte qui a été corrigé.
 ### Ce qu'elle produit, et pourquoi il faut le savoir
 
 Deux des trois termes sont nominaux, le troisième est réel. Dès que l'inflation
-dépasse la croissance de la productivité — c'est-à-dire pendant la quasi-totalité
-de la période 1945-1985 — c'est la productivité réelle qui l'emporte, et le
+dépasse la croissance de la productivité — deux années sur trois de 1945 à
+1985 — c'est la productivité réelle qui l'emporte, et le
 compte suit de très loin : revalorisé de <!--chiffre:mesure(taux_indexation?regle=triple_lock_inverse&annee=1946)-->14,0<!--/--> % en 1946 quand les prix
 montent de <!--chiffre:mesure(taux_indexation?regle=prix&annee=1946)-->51,9<!--/--> %, de <!--chiffre:mesure(taux_indexation?regle=triple_lock_inverse&annee=1981)-->1,3<!--/--> % en 1981 quand ils montent de
 <!--chiffre:mesure(taux_indexation?regle=prix&annee=1981)-->13,4<!--/--> %.
@@ -160,10 +160,12 @@ révision antérieure des séries INSEE, quand le README, lui, portait les bonne
 Deux documents ne peuvent pas dire deux chiffres pour la même mesure : c'est le
 genre d'écart qu'un lecteur ne peut pas arbitrer.
 
-Autrement dit, sous la règle littérale, **une cotisation versée en 1950 ne vaut
-presque plus rien à la liquidation**. Le scénario rétroactif mesure alors
-davantage l'effet de la règle d'indexation que celui du passage aux comptes
-notionnels.
+Autrement dit, sous la règle littérale, une cotisation versée en 1950 ne garde
+que <!--chiffre:mesure(conserve?regle=triple_lock_inverse&de=1950&a=1995)-->23,6<!--/--> % de sa valeur réelle en 1995. Une pension en souffre bien moins,
+parce que les cotisations d'une carrière se concentrent sur ses dernières
+années : pour un salarié moyen né en 1975, au travail de vingt et un à
+soixante-quatre ans, cette règle porte l'écart du scénario 4 au système actuel
+de <!--chiffre:mesure(ecart?scenario=4&indexation=revalorisation_portee_au_compte&generation=1975&debut=21&depart=64)-->-44,8<!--/--> à <!--chiffre:mesure(ecart?scenario=4&indexation=triple_lock_inverse&generation=1975&debut=21&depart=64)-->-55,3<!--/--> %.
 
 C'est un résultat, pas un défaut : la règle a été appliquée telle qu'énoncée.
 Mais l'interprétation doit en tenir compte. Deux moyens de faire la part des
@@ -171,8 +173,9 @@ choses :
 
 - `indexation=triple_lock_inverse_nominal` ramène la productivité en termes
   nominaux avant de prendre le minimum : la règle reste austère, mais homogène ;
-- `indexation=revalorisation_portee_au_compte` isole l'effet propre des
-  comptes notionnels, indexation neutralisée.
+- `indexation=revalorisation_portee_au_compte` revalorise le compte comme le
+  régime général revalorise ses salaires : ce qui sépare une autre règle de
+  celle-là est l'effet de la règle.
 
 ### La seule ligne qui ne soit pas une hypothèse
 

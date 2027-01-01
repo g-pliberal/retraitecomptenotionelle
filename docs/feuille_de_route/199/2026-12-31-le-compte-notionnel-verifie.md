@@ -115,7 +115,7 @@ moyenne née en 1975, elle rendait 23,52 au lieu de 25,74. Un test le tient dés
 | Au salaire moyen | 46 → 57 % | 5 → 11 % | 2 177 → 2 170 € | 1 785 → 1 796 € |
 | Cadre, à deux fois ce salaire | 40 → 58 % | 5 → 15 % | 3 491 → 3 476 € | 3 143 → 3 170 € |
 
-## À part aussi, neuf phrases fausses sur le compte
+## À part aussi, quatorze phrases fausses sur le compte
 
 Le calcul corrigé, les phrases qui l'expliquaient restaient fausses, sur le site, au
 README et dans `docs/`. Elles ont été relues une à une ; aucune pension ne bouge.
@@ -143,6 +143,18 @@ README et dans `docs/`. Elles ont été relues une à une ; aucune pension ne bo
 - « Tous les montants du site sont bruts » (pilier capitalisé) : ils sont nets.
 - « La seule ligne des cas types qui progresse » (README, indépendants) : aucune ne
   dépasse le système actuel.
+- « L'inflation dépasse la productivité presque toute la période 1945-1985 »
+  (Simuler, README, méthodologie) : vingt-sept années sur quarante et une.
+- « À revalorisation égale, l'écart au système actuel mesure l'effet propre des
+  comptes notionnels » (Simuler, Méthode, README, méthodologie). Au système 2, il
+  mesure d'abord la part patronale laissée de côté : −78 % sans elle, −45 % avec.
+- « Une cotisation de 1950 ne vaut presque plus rien à la liquidation »
+  (méthodologie) : sous la règle la plus sévère, elle garde 24 % de sa valeur réelle
+  en 1995.
+- « La médiane des trois taux est presque toujours l'inflation ou le salaire moyen »
+  (README) : 63 années sur 85.
+- « Une année de fin de carrière pèse dix à trente fois une année de début »
+  (README) : de quatre fois pour la génération 1990 à plus de mille pour 1920.
 
 Un contrôle ne contrôlait plus rien, celui d'« Une carrière hachée n'est plus punie
 deux fois » : il interrompait de 2005 à 2007 une carrière qui commence en 2021.

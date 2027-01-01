@@ -8770,7 +8770,7 @@ pour être juste à la fin. » Trois garde-fous l'accompagnent, convenus le mêm
 
 **Reprise, au 1er janvier 2027.** Le calcul du compte notionnel a été refait dans un
 calcul séparé, puis confronté aux systèmes réels et au Conseil d'orientation des
-retraites. Les opérations sont justes. Onze règles étaient fausses, avec neuf phrases
+retraites. Les opérations sont justes. Onze règles étaient fausses, avec quatorze phrases
 du site et du README ; tout est corrigé, et la note
 `199/2026-12-31-le-compte-notionnel-verifie.md` donne l'avant et l'après. Trois choix
 attendent le propriétaire, pour les scénarios théoriques, les numéros 2 à 5 : y garder

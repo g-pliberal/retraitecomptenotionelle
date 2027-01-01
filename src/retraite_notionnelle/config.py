@@ -101,8 +101,7 @@ class ModeIndexation(str, Enum):
     #: depuis, hors de la plage publiée). C'est le seul mode qui ne suppose
     #: rien : il demande ce qu'aurait donné le compte notionnel s'il avait
     #: rapporté exactement ce que le droit en vigueur a accordé. C'est donc
-    #: LUI, et non ``PRIX``, qui neutralise l'indexation quand on veut isoler
-    #: l'effet propre des comptes notionnels.
+    #: LUI, et non ``PRIX``, qui revalorise le compte comme le régime général.
     REVALORISATION_PORTEE_AU_COMPTE = "revalorisation_portee_au_compte"
 
     #: Indexation sur les seuls prix (règle en vigueur depuis 1993). Ce n'est

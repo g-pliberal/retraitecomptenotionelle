@@ -60,6 +60,16 @@ affirmations:
     etat: verifiee
     controle: inversion_niveau_unique
 
+  # La bulle disait « presque toute la période 1945-1985 » jusqu'au 1er janvier
+  # 2027, quand la productivité a couru plus vite que les prix quatorze de ces
+  # quarante et une années (action 199).
+  - id: simuler.inflation_et_productivite
+    page: /simuler
+    extrait: "deux années sur trois de 1945 à 1985"
+    porte: la part des années 1945 à 1985 où l'inflation dépasse la croissance de la productivité
+    etat: verifiee
+    controle: l_inflation_depasse_la_productivite_deux_annees_sur_trois
+
   # Le principe et les six arguments de l'accueil, arrêtés par le propriétaire
   # le 9 novembre 2026 (action 189, étape 2). Ils remplacent l'ancien titre et
   # les quatre engagements : « 18 % + 5 % », « le même taux pour tout le

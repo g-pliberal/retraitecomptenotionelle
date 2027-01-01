@@ -199,7 +199,7 @@ de référence s'exécutent **dans votre navigateur**. Aucune donnée saisie ne
 quitte votre machine, puisqu'il n'y a pas de serveur de calcul. Lire une page transfère son
 texte et de quoi l'animer : <!--chiffre:poids_comprime(moteur/style.css + moteur/js/routeur.js + moteur/js/adresses.js + moteur/js/cles.js + moteur/js/gabarit.js + moteur/js/format.js + moteur/js/calendrier.js + index.html)-->172<!--/--> Ko compressés
 (<!--chiffre:poids(moteur/style.css + moteur/js/routeur.js + moteur/js/adresses.js + moteur/js/cles.js + moteur/js/gabarit.js + moteur/js/format.js + moteur/js/calendrier.js + index.html)-->560<!--/--> Ko bruts) pour l'accueil. Le premier calcul y ajoute
-le moteur, <!--chiffre:poids_comprime(moteur/js/*.js + moteur/js/droit/*.js - moteur/js/routeur.js - moteur/js/adresses.js - moteur/js/cles.js - moteur/js/gabarit.js - moteur/js/format.js - moteur/js/calendrier.js - moteur/js/lecture-pdf.js - moteur/js/releve-lu.js)-->1378<!--/--> Ko compressés, et le paquet
+le moteur, <!--chiffre:poids_comprime(moteur/js/*.js + moteur/js/droit/*.js - moteur/js/routeur.js - moteur/js/adresses.js - moteur/js/cles.js - moteur/js/gabarit.js - moteur/js/format.js - moteur/js/calendrier.js - moteur/js/lecture-pdf.js - moteur/js/releve-lu.js)-->1377<!--/--> Ko compressés, et le paquet
 de données, <!--chiffre:poids_comprime(moteur/donnees.json)-->888<!--/--> Ko compressés (<!--chiffre:poids(moteur/donnees.json)-->5 802<!--/--> Ko bruts) ; le tout prend quelques dixièmes
 de seconde, et les chargements suivants sont immédiats.
 
@@ -473,7 +473,7 @@ règle demandée qui produit les écarts les plus spectaculaires.
 
 Le triple lock inversé, pris à la lettre, compare deux taux **nominaux**
 (inflation, salaire moyen) à un taux **réel** (productivité). Dès que l'inflation
-dépasse la productivité — soit presque toute la période 1945-1985 — c'est la
+dépasse la productivité — deux années sur trois de 1945 à 1985 — c'est la
 productivité qui l'emporte.
 
 <!-- indexation:debut -->
@@ -515,7 +515,7 @@ c'était faux d'un facteur cinq, et cela imputait aux comptes notionnels un
 Ce que la correction déplace est plus modeste que ce facteur cinq ne le
 suggère, et il faut le dire aussi : les cotisations d'une carrière se
 concentrent sur ses dernières années — en euros courants, une année de fin de
-carrière pèse dix à trente fois une année de début —, et c'est là que les deux
+carrière pèse plusieurs fois une année de début —, et c'est là que les deux
 règles coïncident. Sur le scénario rétroactif, pour un salarié du privé non
 cadre entré à <!--chiffre:mesure(constante?de=construire_tableaux_md&nom=AGE_DEBUT_GENERATIONS)-->20<!--/--> ans et parti à <!--chiffre:mesure(constante?de=construire_tableaux_md&nom=AGE_LIQUIDATION_GENERATIONS)-->62<!--/--> :
 
@@ -534,9 +534,7 @@ L'écart change même de signe pour les carrières entièrement postérieures à
 (×<!--chiffre:mesure(cumul_indexation?regle=revalorisation_portee_au_compte&de=1990&a=2025)-->1,69<!--/--> contre ×<!--chiffre:mesure(cumul_indexation?regle=prix&de=1990&a=2025)-->1,79<!--/-->), l'indexation légale étant assise sur l'inflation de
 l'année précédente. L'erreur portait donc sur l'indice cumulé et sur ce qu'on
 en disait, pas sur l'ordre de grandeur des résultats — mais une ligne de
-référence fausse reste une ligne de référence fausse, et c'est sur elle que
-reposait la phrase « l'écart entre la ligne Prix et le système actuel mesure
-l'effet propre des comptes notionnels ».
+référence fausse reste une ligne de référence fausse.
 
 ### 1 bis. Le minimum n'est pas la seule statistique : médiane et moyenne
 
@@ -546,7 +544,7 @@ retient — `indexation=mediane_trois_taux` et `indexation=moyenne_trois_taux`.
 Elles isolent donc le coût du choix du minimum, à termes inchangés. Le résultat
 n'est pas celui qu'on attend :
 
-- la **médiane** est presque toujours l'inflation (43 années sur 85) ou le
+- la **médiane** est le plus souvent l'inflation (43 années sur 85) ou le
   salaire moyen (20) : deux taux **nominaux**. Elle suit donc les prix et les
   dépasse même légèrement — ×<!--chiffre:mesure(cumul_indexation?regle=mediane_trois_taux&de=1940&a=2025)-->397,6<!--/--> contre ×<!--chiffre:mesure(cumul_indexation?regle=prix&de=1940&a=2025)-->322,2<!--/--> — parce que le salaire moyen
   l'emporte quand la productivité est forte. Sur les 85 années, elle ne passe

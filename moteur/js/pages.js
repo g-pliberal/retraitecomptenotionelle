@@ -10514,11 +10514,11 @@ cotisations ont été multipliées entre leur versement et la liquidation.${g.bu
     + "part salariale ou les deux. "
     + "La deuxième ligne n'est pas une hypothèse mais un relevé — le "
     + "coefficient que les arrêtés ont réellement appliqué, celui dont le "
-    + "système 1 se sert : l'écart entre elle et le système actuel mesure "
-    + "l'effet propre des comptes notionnels, et tout ce qui sépare les autres "
-    + "lignes de celle-là mesure l'effet de la règle. Le triple lock inversé "
+    + "système 1 se sert : elle revalorise le compte comme le régime général, "
+    + "et tout ce qui sépare les autres lignes de celle-là mesure l'effet de "
+    + "la règle. Le triple lock inversé "
     + "compare deux taux nominaux à un taux réel : dès que l'inflation dépasse "
-    + "la productivité — presque toute la période 1945-1985 — c'est la "
+    + "la productivité — deux années sur trois de 1945 à 1985 — c'est la "
     + "productivité qui l'emporte, et la valeur réelle des comptes s'effondre.",
   )}</p>
 ${g.tableau(
@@ -17962,8 +17962,8 @@ calculer le ${g.terme("salaire de référence")}. Il vaut
 <strong>×${g.nombre(revalPratiquee, 0)}</strong> sur la période, près de cinq
 fois les prix, parce que le régime général a revalorisé sur les SALAIRES
 jusqu'en 1986 et sur les prix seulement depuis 1987. C'est donc elle, plutôt que
-« Indexation sur les prix », qui neutralise la question de l'indexation quand on
-veut isoler l'effet propre des comptes notionnels. Sur une carrière
+« Indexation sur les prix », qui revalorise le compte comme le régime général.
+Sur une carrière
 (un salarié du privé non cadre au salaire moyen, entré à 20 ans et parti
 à 62), la correction reste modeste : +5,5 points pour la génération 1920,
 +0,0 pour 1945, -0,5 pour 1958. Les cotisations se concentrent sur les dernières années, là où
