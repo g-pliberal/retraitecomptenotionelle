@@ -2026,8 +2026,13 @@ def test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l
         # 191) : il cotise plus, le système 4 lui sert davantage, le facteur monte de
         # 0,7173 à 0,7202, et la garantie passe de 37 959 à 37 792 au 15, de 37 821 à
         # 37 653 au 1er ; avant, 6 631,36 et 31 327,28 au 15, 6 637,88 et 31 183,32 au 1er.
-        15: ((6_581, 6_681), (31_131, 31_191)),   # mesuré : 6 630,94 et 31 160,68
-        1: ((6_587, 6_687), (30_985, 31_045)),    # mesuré : 6 637,49 et 31 015,35
+        # Remesuré le même jour, chaque régime à ses vrais taux, chaque changement
+        # à son jour (actions 182 et 199) : les exploitants agricoles et les marins
+        # ont davantage au compte, et la garantie passe de 37 792 à 37 704 au 15 ;
+        # avant, 31 160,68 au 15 et 31 015,35 au 1er, ce jeu-là décalé du même
+        # écart, non remesuré.
+        15: ((6_581, 6_681), (31_043, 31_103)),   # mesuré : 6 630,94 et 31 072,91
+        1: ((6_587, 6_687), (30_898, 30_958)),    # estimé : 6 637,49 et 30 927,58
     }[jour]
     assert bas_minima < minima < haut_minima
     assert bas_net < en_courants - minima < haut_net

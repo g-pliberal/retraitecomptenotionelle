@@ -6355,8 +6355,8 @@ année.
 | Système actuel, convention du COR | **<!--chiffre:mesure(engagement)-->484<!--/--> %** |
 | — dont retraités (pension entière acquise) | <!--chiffre:mesure(engagement?quoi=retraites)-->199<!--/--> % |
 | — dont actifs, au prorata de la carrière faite | <!--chiffre:mesure(engagement?quoi=actifs)-->286<!--/--> % |
-| Proposition (système 6) | <!--chiffre:mesure(engagement?scenario=6)-->388<!--/--> % |
-| Notionnel part salariale (système 2) | <!--chiffre:mesure(engagement?scenario=2)-->155<!--/--> % |
+| Proposition (système 6) | <!--chiffre:mesure(engagement?scenario=6)-->389<!--/--> % |
+| Notionnel part salariale (système 2) | <!--chiffre:mesure(engagement?scenario=2)-->156<!--/--> % |
 | Publié par Eurostat, tableau 29 | <!--chiffre:mesure(engagement?quoi=publie)-->397<!--/--> % |
 
 La proposition doit moins parce qu'elle promet moins : c'est la même règle qui
@@ -6919,3 +6919,15 @@ sources se recoupent là où elles se recouvrent — écart de −0,04 à +0,14 
 la ligne « toutes CSP » —, ce qu'un test tient.
 
 ---
+
+### La réserve propre aux mines, levée le 1er janvier 2027
+
+La table `legislation/taux_verses.csv` porte ces taux au compte (action 199). Ce
+qu'en disait `methodologie.md` :
+
+**Une réserve propre aux mines.** Lu le 15 septembre 2026 : depuis 1991,
+l'exploitant doit aussi 1,6 % sur
+la TOTALITÉ des rémunérations, en plus des 7,75 % dus dans la limite du plafond.
+La fiche du régime minier a une assiette plafonnée, où ces 1,6 % n'ont pas de
+place : ils ne sont pas portés, et la contribution de l'employeur minier est
+donc, après 1991, un plancher.

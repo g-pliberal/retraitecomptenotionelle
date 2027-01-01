@@ -251,6 +251,7 @@ from .donnees.prelevements_historiques import FAMILLE_PAR_DEFAUT, famille_de_la_
 from .donnees.primes import charger_primes_soumises
 from .donnees.regimes import (ContributionsEmployeurPubliques, PartRetraiteSeuleEtat,
                               charger_classes_cotisation)
+from .donnees.taux_verses import charger_taux_verses
 from .restitution import points_csg_rendus
 from .somme import somme_ordonnee
 
@@ -1794,6 +1795,7 @@ def bloc_droit_en_vigueur(catalogue, affiliations, statut: str, annee: int,
     premiere = (annee if annee_entree is None
                 else annee_entree.annee if isinstance(annee_entree, DateMois)
                 else int(annee_entree))
+    verses = charger_taux_verses(catalogue.racine)
     composantes: list[ComposanteRetraite] = []
     for code in affiliations.regimes(statut, annee, annee_entree):
         if code not in catalogue:
@@ -1862,14 +1864,30 @@ def bloc_droit_en_vigueur(catalogue, affiliations, statut: str, annee: int,
             traitement = 1.0 - part_primes if periode.assiette == "hors_primes" else 1.0
             # L'artisan et le commerçant, au régime général depuis 2018, paient
             # leur barème propre (D. 633-3), comme le compte le leur porte.
-            plafonne, deplafonne = periode.taux_du_cotisant(sans_employeur)
-            taux = (plafonne or 0.0) * traitement * due
+            du_cotisant = periode.taux_du_cotisant(sans_employeur)[0] or 0.0
+            # LES TAUX VERSÉS cette année-là, chaque changement à son jour,
+            # comme le compte les reçoit ; ceux de la fiche où la table se
+            # tait. Ce que verse l'employeur d'un régime dont la fiche n'a que
+            # la retenue de l'agent reste hors de la fiche de paie.
+            lus = verses.de(code, annee, statut)
+            agent_seul = periode.perimetre_taux == "agent_seul"
+            du_salarie, de_l_employeur = du_cotisant * part, du_cotisant * (1.0 - part)
+            if sans_employeur:
+                if lus is not None and lus.total is not None:
+                    du_salarie = lus.total
+            elif lus is not None:
+                if lus.assure is not None:
+                    du_salarie = lus.assure
+                if lus.employeur is not None and not agent_seul:
+                    de_l_employeur = lus.employeur
+            du_salarie *= traitement * due
+            de_l_employeur *= traitement * due
             if paie_seul:
-                taux += periode.prise_en_charge(0.0, taux)
-            if taux:
-                salarie.append(Segment(basse, haute, taux * part,
+                du_salarie += periode.prise_en_charge(0.0, du_salarie)
+            if du_salarie or de_l_employeur:
+                salarie.append(Segment(basse, haute, du_salarie,
                                        basse_euros, haute_euros, facteur))
-                employeur.append(Segment(basse, haute, taux * (1.0 - part),
+                employeur.append(Segment(basse, haute, de_l_employeur,
                                          basse_euros, haute_euros, facteur))
             # Les retenues et contributions supplémentaires du policier, de
             # l'aide-soignant et du sapeur-pompier professionnel, chacune sur
@@ -1886,10 +1904,12 @@ def bloc_droit_en_vigueur(catalogue, affiliations, statut: str, annee: int,
                     employeur.append(Segment(0.0, None, sup_employeur))
             # La part déplafonnée porte sur la totalité du salaire, par-dessus
             # la précédente : c'est un segment de plus, non une tranche.
-            taux_deplafonne = (deplafonne or 0.0) * traitement * due
+            sur_tout, part_de_l_assure = verses.sur_la_totalite(
+                code, periode, annee, sans_employeur, statut)
+            part_deplafonnee = 1.0 if sans_employeur or agent_seul else part_de_l_assure
+            taux_deplafonne = (sur_tout * (part_de_l_assure if agent_seul else 1.0)
+                               * traitement * due)
             if taux_deplafonne:
-                part_deplafonnee = (
-                    1.0 if sans_employeur else periode.part_salariale_deplafonnee)
                 salarie.append(Segment(0.0, None, taux_deplafonne * part_deplafonnee,
                                        facteur=facteur))
                 employeur.append(Segment(0.0, None,

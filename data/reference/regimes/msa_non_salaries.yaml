@@ -377,22 +377,13 @@ liquidation:
     notes: >-
       Loi du 4 mars 2002 créant la retraite complémentaire obligatoire (RCO)
       des non-salariés agricoles, en points. Cette fiche ne porte plus que
-      l'étage de BASE : la RCO a désormais la sienne (`msa_rco`), et le taux
-      de 17,37 % qui figure ici n'a jamais compris les 4 % de la RCO, qui
-      s'y ajoutent. Garantie « 85 % du SMIC » : droit non contributif,
+      l'étage de BASE : la RCO a désormais la sienne (`msa_rco`), et les taux
+      qui figurent ici ne comprennent pas les 4 % de la RCO, qui s'y
+      ajoutent. Garantie « 85 % du SMIC » : droit non contributif,
       neutralisé dans les scénarios notionnels.
-      LE TAUX DE 17,37 % N'A AUCUNE SOURCE, au sens où l'entend la fiche
-      cotisation_vieillesse_agricole_avant_2003 (approximation depuis_2003) :
-      aucun texte, aucune page précise, sans texte qui le fixe ni note qui
-      le justifie ; le régime ne porte que la source générale
-      msa_parametres, la page d'accueil de la MSA (data/sources.yaml), et
-      ces notes le nomment sans le justifier. Aucune somme des taux lus ne
-      le donne : sous le plafond, D. 731-121,
-      D. 731-122 et D. 731-124 (le décret annuel en 2003 et 2004) prélèvent
-      de 12,93 % en 2003 à 17,11 % de 2017 à 2025, de 15,71 % à 16,21 %
-      avec la cotisation complémentaire jusqu'en 2013 ; au compte des
-      scénarios 2 à 6, la question est posée au propriétaire (fiche
-      cotisation_vieillesse_agricole_avant_2003, approximation depuis_2003).
+      LES TAUX SONT, DEPUIS LE 1er JANVIER 2027, CEUX QUE LES TEXTES
+      FIXENT, année par année depuis 1993 (note de `cotisation`), et non
+      plus 17,37 %, qu'aucun texte ne fixait.
       LE BARÈME DE POINTS EST DANS LE CODE, et le modèle le sert
       désormais : R. 732-71 attribue quinze points jusqu'à 400 SMIC
       horaires, puis une pente jusqu'à trente à 800 SMIC, puis trente
@@ -507,22 +498,13 @@ liquidation:
     notes: >-
       Loi du 4 mars 2002 créant la retraite complémentaire obligatoire (RCO)
       des non-salariés agricoles, en points. Cette fiche ne porte plus que
-      l'étage de BASE : la RCO a désormais la sienne (`msa_rco`), et le taux
-      de 17,37 % qui figure ici n'a jamais compris les 4 % de la RCO, qui
-      s'y ajoutent. Garantie « 85 % du SMIC » : droit non contributif,
+      l'étage de BASE : la RCO a désormais la sienne (`msa_rco`), et les taux
+      qui figurent ici ne comprennent pas les 4 % de la RCO, qui s'y
+      ajoutent. Garantie « 85 % du SMIC » : droit non contributif,
       neutralisé dans les scénarios notionnels.
-      LE TAUX DE 17,37 % N'A AUCUNE SOURCE, au sens où l'entend la fiche
-      cotisation_vieillesse_agricole_avant_2003 (approximation depuis_2003) :
-      aucun texte, aucune page précise, sans texte qui le fixe ni note qui
-      le justifie ; le régime ne porte que la source générale
-      msa_parametres, la page d'accueil de la MSA (data/sources.yaml), et
-      ces notes le nomment sans le justifier. Aucune somme des taux lus ne
-      le donne : sous le plafond, D. 731-121,
-      D. 731-122 et D. 731-124 (le décret annuel en 2003 et 2004) prélèvent
-      de 12,93 % en 2003 à 17,11 % de 2017 à 2025, de 15,71 % à 16,21 %
-      avec la cotisation complémentaire jusqu'en 2013 ; au compte des
-      scénarios 2 à 6, la question est posée au propriétaire (fiche
-      cotisation_vieillesse_agricole_avant_2003, approximation depuis_2003).
+      LES TAUX SONT, DEPUIS LE 1er JANVIER 2027, CEUX QUE LES TEXTES
+      FIXENT, année par année depuis 1993 (note de `cotisation`), et non
+      plus 17,37 %, qu'aucun texte ne fixait.
       LE BARÈME DE POINTS EST DANS LE CODE, et le modèle le sert
       désormais : R. 732-71 attribue quinze points jusqu'à 400 SMIC
       horaires, puis une pente jusqu'à trente à 800 SMIC, puis trente
@@ -586,22 +568,13 @@ liquidation:
       2011 » (article 118, II ; LEGIARTI000023030985).
       Loi du 4 mars 2002 créant la retraite complémentaire obligatoire (RCO)
       des non-salariés agricoles, en points. Cette fiche ne porte plus que
-      l'étage de BASE : la RCO a désormais la sienne (`msa_rco`), et le taux
-      de 17,37 % qui figure ici n'a jamais compris les 4 % de la RCO, qui
-      s'y ajoutent. Garantie « 85 % du SMIC » : droit non contributif,
+      l'étage de BASE : la RCO a désormais la sienne (`msa_rco`), et les taux
+      qui figurent ici ne comprennent pas les 4 % de la RCO, qui s'y
+      ajoutent. Garantie « 85 % du SMIC » : droit non contributif,
       neutralisé dans les scénarios notionnels.
-      LE TAUX DE 17,37 % N'A AUCUNE SOURCE, au sens où l'entend la fiche
-      cotisation_vieillesse_agricole_avant_2003 (approximation depuis_2003) :
-      aucun texte, aucune page précise, sans texte qui le fixe ni note qui
-      le justifie ; le régime ne porte que la source générale
-      msa_parametres, la page d'accueil de la MSA (data/sources.yaml), et
-      ces notes le nomment sans le justifier. Aucune somme des taux lus ne
-      le donne : sous le plafond, D. 731-121,
-      D. 731-122 et D. 731-124 (le décret annuel en 2003 et 2004) prélèvent
-      de 12,93 % en 2003 à 17,11 % de 2017 à 2025, de 15,71 % à 16,21 %
-      avec la cotisation complémentaire jusqu'en 2013 ; au compte des
-      scénarios 2 à 6, la question est posée au propriétaire (fiche
-      cotisation_vieillesse_agricole_avant_2003, approximation depuis_2003).
+      LES TAUX SONT, DEPUIS LE 1er JANVIER 2027, CEUX QUE LES TEXTES
+      FIXENT, année par année depuis 1993 (note de `cotisation`), et non
+      plus 17,37 %, qu'aucun texte ne fixait.
       LE BARÈME DE POINTS EST DANS LE CODE, et le modèle le sert
       désormais : R. 732-71 attribue quinze points jusqu'à 400 SMIC
       horaires, puis une pente jusqu'à trente à 800 SMIC, puis trente
@@ -693,8 +666,8 @@ liquidation:
       du point, 4,589 € à la même date (R. 732-66). Âges, durée et
       coefficients sont ceux de la période précédente, lus à la génération ;
       le salaire de référence ne sert qu'au calcul de 2028.
-      LE TAUX DE 17,37 % N'EST PAS CELUI DE 2026 NI DE 2027, et aucun texte
-      ne le fixe (lu le 6 novembre 2026). L. 731-42, récrit par la loi
+      LES TAUX DE 2026 ET DE 2027 (lus le 6 novembre 2026, portés le 1er
+      janvier 2027). L. 731-42, récrit par la loi
       n° 2025-199, article 3, I, 8° (LEGIARTI000051284150), dont les
       dispositions « s'appliquent aux cotisations dues au titre des périodes
       courant à compter du 1er janvier 2026 » (même article, III), ne
@@ -721,17 +694,15 @@ liquidation:
       secondaire et pour les personnes mentionnées au 2° du même article
       exerçant à titre principal ou exclusif », « 12,33 % » et « 13,83 % »
       « pour les personnes mentionnées au 2° de l'article L. 731-42 du même
-      code exerçant leur activité à titre secondaire ». Aucun de ces taux,
-      ni sa somme avec les 0,72 % (17,87 % pour le chef à titre principal),
-      n'est 17,37 %. L'assiette minimale de six cents SMIC horaires est
+      code exerçant leur activité à titre secondaire ». La fiche porte ceux
+      du chef à titre principal ; celui du collaborateur et de l'aide
+      familial, 14,15 + 0,72 = 14,87 % en 2026 et 15,87 % en 2027 sur leur
+      forfait, est dans `legislation/taux_verses.csv`. L'assiette minimale
+      de six cents SMIC horaires est
       celle de l'article 4, 2°, du même décret (D. 731-120,
       LEGIARTI000053296657) : « au moins égale à 600 fois le montant horaire
       du salaire minimum de croissance » en vigueur au 1er janvier de
-      l'année. Le 17,37 % n'est pas changé : aucun résultat mesuré ne le
-      lit, le compte des scénarios 2 à 6 recevant depuis 2026 le taux du
-      régime unifié, et le taux du compte des exploitants attend la réponse
-      du propriétaire (fiche cotisation_vieillesse_agricole_avant_2003 ;
-      note de l'action 131 du 6 novembre 2026).
+      l'année.
   - du: 2028-01-01
     age_ouverture: 64
     age_ouverture_par_generation: age_legal_par_generation
@@ -776,8 +747,8 @@ liquidation:
       article 1er), et leur barème ne vaut plus que pour les points d'avant
       2016 et, à titre provisoire, pour ceux de 2016 à 2027. La période ne le
       porte donc pas : ses années comptent par leur revenu.
-      LE TAUX DE 17,37 % N'EST CELUI D'AUCUNE ANNÉE DEPUIS 2028, et aucun
-      texte ne le fixe (lu le 6 novembre 2026). L. 731-42, récrit par la loi
+      LES TAUX DEPUIS 2028 (lus le 6 novembre 2026, portés le 1er janvier
+      2027). L. 731-42, récrit par la loi
       n° 2025-199, article 3, I, 8° (LEGIARTI000051284150), rend les taux de
       la cotisation du chef « identiques à ceux déterminés en application de
       l'article L. 633-1 du même code », et celui de l'aide familial et du
@@ -793,13 +764,9 @@ liquidation:
       1° « exerçant leur activité à titre secondaire », pour celles du 2°
       « exerçant à titre principal ou exclusif » et pour celles du 2°
       « exerçant leur activité à titre secondaire » ; depuis 2029,
-      D. 731-121 seul. Ni 17,15 %, ni 17,87 % (17,15 + 0,72), ni 16,87 %
-      (16,15 + 0,72) ne sont 17,37 %. Le 17,37 % n'est pas changé : aucun
-      résultat mesuré ne le lit, le compte des scénarios 2 à 6 recevant
-      depuis 2026 le taux du régime unifié, et le taux du compte des
-      exploitants attend la réponse du propriétaire (fiche
-      cotisation_vieillesse_agricole_avant_2003 ; note de l'action 131 du 6
-      novembre 2026).
+      D. 731-121 seul. Le collaborateur et l'aide familial paient donc
+      16,15 + 0,72 = 16,87 % en 2028, puis 17,87 %
+      (`legislation/taux_verses.csv`).
 cotisation:
   - du: 1952-01-01
     au: 1953-01-01
@@ -845,7 +812,7 @@ cotisation:
     taux_cotisation_retraite: 0.085
     bareme_points: points_agricoles_au_revenu_cadastral
   - du: 1990-01-01
-    au: 2003-01-01
+    au: 1993-01-01
     assiette: plafonnee
     taux_cotisation_retraite: 0.085
     bareme_points: retraite_proportionnelle_msa
@@ -854,32 +821,86 @@ cotisation:
     textes:
       assiette_plancher: {id: LEGIARTI000006774785, depuis: "1990-01-01"}
       bareme_points: {id: LEGIARTI000006769212, depuis: "1990-01-01"}
+  - du: 1993-01-01
+    au: 1994-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1350
+    taux_cotisation_deplafonnee: 0.01466
+    part_salariale_deplafonnee: 1.0
+    bareme_points: retraite_proportionnelle_msa
+    assiette_repere_smic: 400
+    assiette_plancher: assiette_minimale_agricole
+    notes: >-
+      LES TAUX QUE LES TEXTES FIXENT, DEPUIS 1993 (portés le 1er janvier 2027,
+      fiche cotisation_vieillesse_agricole_avant_2003). Sous le plafond,
+      l'assurance vieillesse individuelle et la part plafonnée de l'assurance
+      vieillesse agricole : 3,06 + 8,14 % en 1993, 3,20 + 8,445 % en 1996,
+      3,32 + 11,55 % depuis 2016. Sur tout le revenu, la part déplafonnée :
+      1,306 % en 1993, 1,29 % en 1996, 2,24 % depuis 2017. Jusqu'en 2013,
+      chaque département y ajoute une cotisation complémentaire, que le
+      décret n° 2013-1223 fond dans les taux, « le taux global n'étant pas
+      modifié » ; elle est comprise ici à son taux moyen, 2,30 et 0,16 % en
+      1993, 2,50 et 0,23 % en 2013. Décrets n° 93-1153, 94-715, 95-1038,
+      96-679, 97-771, 98-768, 99-725, 2000-952, 2001-677, 2002-1228, 2003-1033
+      et 2004-1064, puis D. 731-121, D. 731-122, D. 731-124 et D. 731-125 du
+      code rural. Avant 1993, aucun texte lu ne donne de taux sur le revenu :
+      les 8,5 % sont ceux du régime général de 1966 à 1970.
+      L'ASSURANCE VIEILLESSE INDIVIDUELLE EST DUE SUR 800 SMIC AU MOINS
+      (D. 731-120, 1°), quand le repère de la fiche est celui des deux autres
+      parts : le compte ajoute ce qui dépasse, au taux que porte
+      `legislation/taux_verses.csv`.
+  - du: 1994-01-01
+    au: 1995-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1387
+    taux_cotisation_deplafonnee: 0.0150
+    part_salariale_deplafonnee: 1.0
+    bareme_points: retraite_proportionnelle_msa
+    assiette_repere_smic: 400
+    assiette_plancher: assiette_minimale_agricole
+  - du: 1995-01-01
+    au: 1996-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1385
+    taux_cotisation_deplafonnee: 0.0150
+    part_salariale_deplafonnee: 1.0
+    bareme_points: retraite_proportionnelle_msa
+    assiette_repere_smic: 400
+    assiette_plancher: assiette_minimale_agricole
+  - du: 1996-01-01
+    au: 1999-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.14175
+    taux_cotisation_deplafonnee: 0.0154
+    part_salariale_deplafonnee: 1.0
+    bareme_points: retraite_proportionnelle_msa
+    assiette_repere_smic: 400
+    assiette_plancher: assiette_minimale_agricole
+  - du: 1999-01-01
+    au: 2003-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1417
+    taux_cotisation_deplafonnee: 0.0154
+    part_salariale_deplafonnee: 1.0
+    bareme_points: retraite_proportionnelle_msa
+    assiette_repere_smic: 400
+    assiette_plancher: assiette_minimale_agricole
   - du: 2003-01-01
     au: 2004-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1737
+    taux_cotisation_retraite: 0.1417
+    taux_cotisation_deplafonnee: 0.0154
+    part_salariale_deplafonnee: 1.0
     bareme_points: retraite_proportionnelle_msa
     assiette_repere_smic: 400
     assiette_plancher: assiette_minimale_agricole
     notes: >-
       Loi du 4 mars 2002 créant la retraite complémentaire obligatoire (RCO)
       des non-salariés agricoles, en points. Cette fiche ne porte plus que
-      l'étage de BASE : la RCO a désormais la sienne (`msa_rco`), et le taux
-      de 17,37 % qui figure ici n'a jamais compris les 4 % de la RCO, qui
-      s'y ajoutent. Garantie « 85 % du SMIC » : droit non contributif,
-      neutralisé dans les scénarios notionnels.
-      LE TAUX DE 17,37 % N'A AUCUNE SOURCE, au sens où l'entend la fiche
-      cotisation_vieillesse_agricole_avant_2003 (approximation depuis_2003) :
-      aucun texte, aucune page précise, sans texte qui le fixe ni note qui
-      le justifie ; le régime ne porte que la source générale
-      msa_parametres, la page d'accueil de la MSA (data/sources.yaml), et
-      ces notes le nomment sans le justifier. Aucune somme des taux lus ne
-      le donne : sous le plafond, D. 731-121,
-      D. 731-122 et D. 731-124 (le décret annuel en 2003 et 2004) prélèvent
-      de 12,93 % en 2003 à 17,11 % de 2017 à 2025, de 15,71 % à 16,21 %
-      avec la cotisation complémentaire jusqu'en 2013 ; au compte des
-      scénarios 2 à 6, la question est posée au propriétaire (fiche
-      cotisation_vieillesse_agricole_avant_2003, approximation depuis_2003).
+      l'étage de BASE : la RCO a désormais la sienne (`msa_rco`), et les taux
+      qui figurent ici ne comprennent pas ses 4 %, qui s'y ajoutent. Garantie
+      « 85 % du SMIC » : droit non contributif, neutralisé dans les scénarios
+      notionnels.
       LE BARÈME DE POINTS EST DANS LE CODE, et le modèle le sert
       désormais : R. 732-71 attribue quinze points jusqu'à 400 SMIC
       horaires, puis une pente jusqu'à trente à 800 SMIC, puis trente
@@ -912,36 +933,118 @@ cotisation:
       ou avec cent cinquante trimestres — et la loi Fillon ne s'applique
       qu'aux pensions de 2004 (L. 732-25, LEGIARTI000006585546).
   - du: 2004-01-01
+    au: 2005-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1417
+    taux_cotisation_deplafonnee: 0.0159
+    part_salariale_deplafonnee: 1.0
+    bareme_points: retraite_proportionnelle_msa
+    assiette_repere_smic: 600
+    assiette_plancher: assiette_minimale_agricole
+  - du: 2005-01-01
+    au: 2006-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1417
+    taux_cotisation_deplafonnee: 0.0164
+    part_salariale_deplafonnee: 1.0
+    bareme_points: retraite_proportionnelle_msa
+    assiette_repere_smic: 600
+    assiette_plancher: assiette_minimale_agricole
+  - du: 2006-01-01
     au: 2009-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1737
+    taux_cotisation_retraite: 0.1437
+    taux_cotisation_deplafonnee: 0.0164
+    part_salariale_deplafonnee: 1.0
     bareme_points: retraite_proportionnelle_msa
     assiette_repere_smic: 600
     assiette_plancher: assiette_minimale_agricole
   - du: 2009-01-01
     au: 2011-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1737
+    taux_cotisation_retraite: 0.1437
+    taux_cotisation_deplafonnee: 0.0164
+    part_salariale_deplafonnee: 1.0
     bareme_points: retraite_proportionnelle_msa
     assiette_repere_smic: 600
     assiette_plancher: assiette_minimale_agricole
   - du: 2011-01-01
+    au: 2012-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1437
+    taux_cotisation_deplafonnee: 0.0164
+    part_salariale_deplafonnee: 1.0
+    bareme_points: retraite_proportionnelle_msa
+    assiette_repere_smic: 600
+    assiette_plancher: assiette_minimale_agricole
+  - du: 2012-01-01
+    au: 2013-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1440
+    taux_cotisation_deplafonnee: 0.0164
+    part_salariale_deplafonnee: 1.0
+    bareme_points: retraite_proportionnelle_msa
+    assiette_repere_smic: 600
+    assiette_plancher: assiette_minimale_agricole
+  - du: 2013-01-01
+    au: 2014-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1457
+    taux_cotisation_deplafonnee: 0.0164
+    part_salariale_deplafonnee: 1.0
+    bareme_points: retraite_proportionnelle_msa
+    assiette_repere_smic: 600
+    assiette_plancher: assiette_minimale_agricole
+  - du: 2014-01-01
+    au: 2015-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1467
+    taux_cotisation_deplafonnee: 0.0194
+    part_salariale_deplafonnee: 1.0
+    bareme_points: retraite_proportionnelle_msa
+    assiette_repere_smic: 600
+    assiette_plancher: assiette_minimale_agricole
+  - du: 2015-01-01
+    au: 2016-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1477
+    taux_cotisation_deplafonnee: 0.0204
+    part_salariale_deplafonnee: 1.0
+    bareme_points: retraite_proportionnelle_msa
+    assiette_repere_smic: 600
+    assiette_plancher: assiette_minimale_agricole
+  - du: 2016-01-01
+    au: 2017-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1487
+    taux_cotisation_deplafonnee: 0.0214
+    part_salariale_deplafonnee: 1.0
+    bareme_points: retraite_proportionnelle_msa
+    assiette_repere_smic: 600
+    assiette_plancher: assiette_minimale_agricole
+  - du: 2017-01-01
     au: 2026-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1737
+    taux_cotisation_retraite: 0.1487
+    taux_cotisation_deplafonnee: 0.0224
+    part_salariale_deplafonnee: 1.0
     bareme_points: retraite_proportionnelle_msa
     assiette_repere_smic: 600
     assiette_plancher: assiette_minimale_agricole
   - du: 2026-01-01
     au: 2028-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1737
+    taux_cotisation_retraite: 0.1715
+    taux_cotisation_deplafonnee: 0.0072
+    part_salariale_deplafonnee: 1.0
     bareme_points: retraite_proportionnelle_msa
     assiette_repere_smic: 600
     assiette_plancher: assiette_minimale_agricole
   - du: 2028-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1737
+    taux_cotisation_retraite: 0.1715
+    taux_cotisation_deplafonnee: 0.0072
+    part_salariale_deplafonnee: 1.0
     assiette_repere_smic: 600
     assiette_plancher: assiette_minimale_agricole
 servi:
@@ -1047,7 +1150,7 @@ servi:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-27, regle: "dfae6f6f6883"}
+  relue: {le: 2027-01-01, regle: "0182dbcdf935"}
   ident: msa_exploitants
   rang: 220
   famille: agricole

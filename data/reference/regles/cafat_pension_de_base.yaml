@@ -368,8 +368,8 @@ versions:
     cotisations: >-
       « A compter du 1er avril 2009, [...] au total de 14 % » : 9,8 % patronal, 4,2 %
       salarial (article 30) ; sur un plafond « indexé sur l'évolution de l'indice
-      officiel du coût de la vie », de 317 600 F CFP par mois en 2008 (article 29) ; le
-      taux d'avant avril 2009 n'est pas lu
+      officiel du coût de la vie », de 317 600 F CFP par mois en 2008 (article 29) ; 13 %
+      depuis janvier 1999 (délibération n° 264/CP, article 4)
     minimum: >-
       sous un minimum fixé par arrêté, la pension est remplacée par un versement unique
       de 180 mensualités (article 25)
@@ -521,13 +521,13 @@ approximations:
     1983, 4 665 € au lieu de 4 426 € (+5,4 %) ; le reste non mesuré
 - version: [regime_de_1961, deliberation_300_de_1961, deliberation_51_de_1963, deliberation_262_de_1976, deliberation_74_de_1985, deliberation_264_cp_de_1998, suspension_de_1998]
   ecart: >-
-    Le taux de cotisation
-    d'avant avril 2009 : la fiche de régime projette 14 % et les paramètres de 2009 sur
-    toute la période depuis 1958. Il était de 13 % depuis janvier 1999, 9,1 % patronal et
-    3,9 % salarial (délibérations n° 264/CP du 17 mars 1998, article 4, et n° 458,
-    article 30), et moindre avant : lu, non porté. La pension n'en dépend pas, le prix
-    du point montant comme le taux (fiche cafat_valeurs_du_point).
-  effet: non mesuré ; les carrières d'avant 2009
+    Le taux de cotisation d'avant avril 2009 : la fiche de régime projette 14 % et les
+    paramètres de 2009 sur toute la période depuis 1958. Il était de 13 % depuis janvier
+    1999, 9,1 % patronal et 3,9 % salarial (délibérations n° 264/CP du 17 mars 1998,
+    article 4, et n° 458, article 30), et moindre avant, 5 % en 1961. La pension n'en
+    dépend pas, le prix du point montant comme le taux (fiche cafat_valeurs_du_point) ; le
+    compte notionnel, si, et il lit les onze taux à leur date (legislation/taux_verses.csv)
+  effet: aucun sur la pension
 - version: [reforme_de_2009, reforme_de_2022]
   ecart: >-
     La pension inférieure à un minimum est remplacée par « un versement forfaitaire unique, égal
@@ -543,9 +543,7 @@ sources:
   prochaine_relecture: 2027-02-01
   a_relire:
   - >-
-    Relever le taux de cotisation d'avant avril 2009 (onze paliers lus par la
-    préparation du 24 novembre 2026, qui attendent l'action 182) et la « valeur du
-    point gratuit » (85 % de la valeur du point).
+    Relever la « valeur du point gratuit » (85 % de la valeur du point).
   - >-
     Porter la réforme que le congrès a adoptée le 22 décembre 2026, dès qu'elle est
     promulguée : la loi du pays « portant diverses mesures structurelles en faveur du

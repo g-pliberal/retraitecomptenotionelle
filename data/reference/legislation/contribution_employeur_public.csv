@@ -187,10 +187,10 @@
 # les mines, « un pourcentage des rémunérations soumises à retenues pour
 # pension » pour l'Opéra. Les additionner ne mélange donc pas deux grandeurs.
 #
-# LES MINES : LA PART PLAFONNÉE SEULE. Depuis 1991, l'exploitant doit aussi
-# 1,6 % sur la TOTALITÉ des rémunérations. La fiche du régime a une assiette
-# plafonnée, où ces 1,6 % n'ont pas de place : ils ne sont pas portés, et la
-# contribution de l'employeur minier est donc un plancher après 1991.
+# LES MINES : LA PART PLAFONNÉE SEULE. Depuis le 1er février 1991, l'exploitant
+# doit aussi 1,6 % sur la TOTALITÉ des rémunérations. La fiche du régime a une
+# assiette plafonnée, où ils n'ont pas de place : ils sont dans
+# taux_verses.csv, avec les taux qu'un texte a changés en cours d'année.
 #
 # POURQUOI LE TAUX IMPLICITE DE L'ÉTAT NE SE CERTIFIERA PAS. Ces onze taux sont
 # une RECONSTITUTION faite a posteriori par l'annexe « pensions » au projet de

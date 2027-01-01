@@ -554,8 +554,8 @@ projetée. Le rapport de masses varie ainsi de <!--chiffre:mesure(derive_cor?ann
 de la proposition quatre années sur cinq, et chaque année de 2042 à 2069.
 En 2070, les pensions contributives représentent
 <!--chiffre:mesure(part_pib?scenario=6&annee=2070&borne=haute)-->8,814<!--/--> % du PIB (<!--chiffre:mesure(part_pib?scenario=6&annee=2070)-->8,822<!--/--> % dans la première lecture).
-Sur 2026-2070, le solde moyen atteint <!--chiffre:mesure(solde_moyen?scenario=6&borne=haute)-->−0,70<!--/--> % du PIB
-(<!--chiffre:mesure(solde_moyen?scenario=6)-->−0,78<!--/--> % dans la première lecture). En 2070, le coefficient d'équilibre
+Sur 2026-2070, le solde moyen atteint <!--chiffre:mesure(solde_moyen?scenario=6&borne=haute)-->−0,71<!--/--> % du PIB
+(<!--chiffre:mesure(solde_moyen?scenario=6)-->−0,79<!--/--> % dans la première lecture). En 2070, le coefficient d'équilibre
 est de <!--chiffre:mesure(coefficient?scenario=6&borne=haute)-->1,087<!--/--> (<!--chiffre:mesure(coefficient?scenario=6)-->1,086<!--/-->) et la dette nette de
 <!--chiffre:mesure(dette?scenario=6&borne=haute)-->54<!--/--> % du PIB (<!--chiffre:mesure(dette?scenario=6)-->59<!--/--> %). Le signe négatif correspond à une réserve,
 plus importante dans la seconde lecture. Les deux colonnes de la page Coût

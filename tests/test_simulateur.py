@@ -7097,10 +7097,10 @@ def test_le_compte_porte_ce_que_l_exploitant_verse_pour_l_annee(simulateur):
     droit en vigueur — celui des scénarios 4 et 5, les cotisations des
     indicateurs du cycle de vie — les lisait aux mois de ses lignes. Chef de
     1990 à 12 000 € par an, parti le 1er août 2024 après sept mois à 7 000 € :
-    son compte reçoit pour 2024 les 17,37 % de 12 000 € au régime de base,
-    2 084,40 €, et les 4 % de l'assiette minimale de la RCO, 1 820 SMIC
-    horaires à 11,65 €, 848,12 €, et non leurs sept douzièmes, 1 215,90 € et
-    494,74 €. De même, chef de janvier à mars (3 000 €) puis collaborateur
+    son compte reçoit pour 2024 les 17,11 % de 12 000 € au régime de base (3,32,
+    11,55 et 2,24 %, D. 731-121, D. 731-122 et D. 731-124), 2 053,20 €, et les
+    4 % de l'assiette minimale de la RCO, 1 820 SMIC horaires à 11,65 €,
+    848,12 €, et non leurs sept douzièmes, 1 197,70 € et 494,74 €. De même, chef de janvier à mars (3 000 €) puis collaborateur
     d'avril à juillet : la ligne du collaborateur ne verse rien. Salarié
     installé le 1er juillet 2010, il ne verse rien au régime agricole pour
     2010, et le régime général garde ce que son semestre de salarié y a
@@ -7108,7 +7108,7 @@ def test_le_compte_porte_ce_que_l_exploitant_verse_pour_l_annee(simulateur):
     naissance = dict(annee_naissance=1962, sexe="H", jour_naissance=15, age_liquidation=62.5)
     avant = [dict(annee=annee, revenu=12000.0, affiliation="exploitant_agricole")
              for annee in range(1990, 2024)]
-    annee_entiere = {"msa_non_salaries": 2084.40, "msa_rco": 848.12}
+    annee_entiere = {"msa_non_salaries": 2053.20, "msa_rco": 848.12}
     cesse = avant + [dict(annee=2024, revenu=7000.0, affiliation="exploitant_agricole",
                           fraction_annee=7 / 12, trimestres_valides=2)]
     assert _compte_de_l_annee_en_deux_moteurs(simulateur, naissance, cesse, 2024) == annee_entiere
@@ -7126,30 +7126,36 @@ def test_le_compte_porte_ce_que_l_exploitant_verse_pour_l_annee(simulateur):
 
 def test_le_compte_porte_la_cotisation_du_collaborateur_sur_son_forfait(simulateur):
     """Le collaborateur et l'aide familial ne cotisent pas sur un revenu, mais
-    sur un forfait : à la base, depuis 2004, « l'assiette minimale prévue à
-    l'article D. 731-120 » (D. 731-123), 400 SMIC horaires (D. 731-120, 3°),
-    600 depuis 2026 (D. 731-123 dans sa rédaction de 2026) ; à la RCO, qui
-    les affilie depuis 2011, 1 200 SMIC (D. 732-155, II). La MSA l'applique :
+    sur un forfait : à la base, « l'assiette minimale prévue à l'article
+    D. 731-120 » (D. 731-123), 400 SMIC horaires (D. 731-120, 3°), 600 depuis
+    2026 (D. 731-123 dans sa rédaction de 2026), et l'assurance vieillesse
+    individuelle sur 800, jusqu'en 2025 (D. 731-120, 1°) ; à la RCO, qui les
+    affilie depuis 2011, 1 200 SMIC (D. 732-155, II). La MSA l'applique :
     l'AVA « Assise sur 400 SMIC soit 4 228€ pour les collaborateurs et les
     aides familiaux », la RCO sur une « Assiette forfaitaire de 1200 SMIC »
     (barème des non-salariés agricoles de 2022). Les droits lisent ce forfait
     depuis le 16 octobre 2026 ; le compte, qui porte ce que le régime
-    prélève, prenait le revenu de la ligne, et le plancher du chef.
-    Collaboratrice à 12 000 € par an depuis 1990 : son compte reçoit pour
-    2023 les 17,37 % de 400 SMIC horaires à 11,27 €, 783,04 €, et les 4 % de
-    1 200 SMIC, 540,96 €, et non 2 084,40 € et les 4 % des 1 820 SMIC du
-    chef, 820,46 € ; pour 2026, 600 SMIC à 12,02 €, 1 252,72 € et 576,96 € ;
-    pour 2003, avant le forfait, les 17,37 % de son revenu. Dans les deux
-    moteurs."""
+    prélève, prenait le revenu de la ligne, et le plancher du chef, puis un
+    seul taux, 17,37 %, qu'aucun texte ne porte. Collaboratrice à 12 000 € par
+    an depuis 1990, son compte reçoit :
+
+    - pour 2023, 11,55 % de 400 SMIC horaires à 11,27 € et 3,32 % de 800,
+      520,67 € et 299,33 €, et les 4 % de 1 200 SMIC, 540,96 € ;
+    - pour 2026, une seule cotisation de 14,15 et 0,72 % (décret n° 2025-1417,
+      article 5, II) sur 600 SMIC à 12,02 €, 1 072,42 €, et 576,96 € ;
+    - pour 2003, 8,44 et 2,53 % de 400 SMIC à 6,83 € et 3,2 % de 800 (décret
+      n° 2003-1033, articles 12, 13 et 17), 299,70 € et 174,85 €.
+
+    Dans les deux moteurs."""
     naissance = dict(annee_naissance=1964, sexe="F", jour_naissance=15, age_liquidation=64.0)
     lignes = [dict(annee=annee, revenu=12000.0, affiliation="collaborateur_agricole")
               for annee in range(1990, 2027)]
     assert _compte_de_l_annee_en_deux_moteurs(simulateur, naissance, lignes, 2023) == {
-        "msa_non_salaries": 783.04, "msa_rco": 540.96}
+        "msa_non_salaries": 820.01, "msa_rco": 540.96}
     assert _compte_de_l_annee_en_deux_moteurs(simulateur, naissance, lignes, 2026) == {
-        "msa_non_salaries": 1252.72, "msa_rco": 576.96}
+        "msa_non_salaries": 1072.42, "msa_rco": 576.96}
     assert _compte_de_l_annee_en_deux_moteurs(simulateur, naissance, lignes, 2003) == {
-        "msa_non_salaries": 2084.40}
+        "msa_non_salaries": 474.55}
 
 
 def _chef_d_exploitation_jusqu_en_2027(revenu: float, affiliation: str = "exploitant_agricole"):
@@ -7232,7 +7238,9 @@ def test_l_exercice_1952_ne_preleve_que_la_moitie_de_la_cotisation_annuelle(simu
     prélevait en 1952 la cotisation d'une année entière, au compte comme au
     scénario 1. Chef de 1952 à 1972 à 100 € par an, sous le plafond, parti en
     1990 : son compte reçoit pour 1952 la moitié des 8,5 % de 100 €, 4,25 €, et
-    pour 1953 les 8,50 € d'une année ; le collaborateur de même. Au scénario 1,
+    pour 1953 les 8,50 € d'une année ; celui du collaborateur, la seule
+    assurance vieillesse individuelle, 3,06 % de 800 heures au SMIG (317,09 €
+    pour 2 080 heures ces deux années), 1,87 € puis 3,73 €. Au scénario 1,
     la cotisation que le rendement change en points, ramenée aux prix de son
     année : 4,25 € pour 1952, 8,50 € pour 1953. Dans les deux moteurs."""
     import json
@@ -7244,11 +7252,11 @@ def test_l_exercice_1952_ne_preleve_que_la_moitie_de_la_cotisation_annuelle(simu
     chef = [dict(annee=annee, revenu=100.0, affiliation="exploitant_agricole")
             for annee in range(1952, 1973)]
     collaborateur = [dict(ligne, affiliation="collaborateur_agricole") for ligne in chef]
-    for lignes in (chef, collaborateur):
+    for lignes, moitie, entiere in ((chef, 4.25, 8.50), (collaborateur, 1.87, 3.73)):
         assert _compte_de_l_annee_en_deux_moteurs(simulateur, naissance, lignes, 1952) == {
-            "msa_non_salaries": 4.25}
+            "msa_non_salaries": moitie}
         assert _compte_de_l_annee_en_deux_moteurs(simulateur, naissance, lignes, 1953) == {
-            "msa_non_salaries": 8.50}
+            "msa_non_salaries": entiere}
     carriere = Carriere(**naissance, lignes=[AnneeCarriere(**ligne) for ligne in chef])
     assert dict(simulateur.constructeur.cotisation_annuelle(carriere, 1952).par_regime) == {
         "msa_non_salaries": pytest.approx(4.25)}

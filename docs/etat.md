@@ -29,7 +29,7 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 
 - Confrontées à au moins un exemple officiel : **86 sur 421** (289 exemples : 279 reproduits, 10 en écart connu, section 2).
 - Citées dans le code par leur identifiant : **256 sur 421**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
-- Désignées par les interrupteurs des fichiers de régime : **76 sur 421**, par 1 209 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
+- Désignées par les interrupteurs des fichiers de régime : **76 sur 421**, par 1 235 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
 - Mûres, sans rien qui manque à leur contrat : **325 sur 421**. Une fiche tirée d'un registre ne sait pas encore son domaine, ses régimes, son étape ni ses versions : ce qui lui manque est à faire (section 3).
 - Découpées en versions : **361 sur 421**, soit 1796 versions, dont 257 supposées ; le partage des versions se contrôle sur chacune.
 - Réformes du calendrier : 141, dont 18 déclarées non appliquées.
@@ -379,7 +379,7 @@ Et 48 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | `cotisation_maladie_pensions_complementaires` | approchee | Tout salarié ou contractuel dont la pension du système actuel comprend une complémentaire : sa pension nette baisse de 1 % de cette part, s… |
 | `cotisation_par_classes_liberales` | approchee | Les vétérinaires, les experts-comptables et commissaires aux comptes, et les affiliés de la Cipav jusqu'en 2022. |
 | `cotisation_rco_agricole_2026` | approchee | Tous les chefs d'exploitation qui cotisent depuis 2026. |
-| `cotisation_vieillesse_agricole_avant_2003` | approchee | Les chefs d'exploitation et les membres de leur famille qui ont cotisé avant 2003. |
+| `cotisation_vieillesse_agricole_avant_2003` | approchee | Les chefs d'exploitation et les membres de leur famille. |
 | `cotisation_vieillesse_independants` | approchee | Artisans, commerçants et libéraux non réglementés, depuis 2018 : sous le plafond, presque rien (17,75 % des deux côtés jusqu'en 2023, 0,12… |
 | `cotisation_vieillesse_independants_mayotte` | approchee | L'artisane de Mayotte à 10 000 € par an cotise 585 € en 2019, au lieu de 1 775 €, et 935 € en 2024 |
 | `cprn_ages_decote_enfants` | approchee | La fiche lisait les âges du régime général et laissait la durée annuler la décote : un notaire parti à l'âge légal avec sa durée ne perdait… |

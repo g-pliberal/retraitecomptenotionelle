@@ -6246,6 +6246,27 @@ institutions:
           la version de D. 242-4 qui porte 2026, celle du décret n° 2025-1446
           du 31 décembre 2025, n'est que dans les incréments.
 
+      - id: dila_legi_taux_verses
+        titre: >-
+          Les taux de cotisation vieillesse au jour de chaque changement, et
+          ceux que les fiches n'ont pas, lus dans les textes qui les fixent
+        url: https://echanges.dila.gouv.fr/OPENDATA/
+        acces: api
+        statut_integration: saisi
+        cible: data/reference/legislation/taux_verses.csv
+        note: >-
+          Vingt régimes, chaque ligne avec son texte, lus un à un dans l'index
+          LEGI du dépôt le 1er janvier 2027. Trois familles viennent d'ailleurs :
+          la CNRACL, de son propre tableau des taux
+          (juris-cnracl.retraites.fr) ; la CAFAT, des délibérations de la
+          Nouvelle-Calédonie que nomme la fiche du régime ; les taux du marin
+          d'avant 1984, des textes que nomme la fiche du régime. Ce que la
+          table ajoute aux fiches : la date des changements tombés en cours
+          d'année, que la règle du 1er janvier renvoie à l'année suivante, et la
+          contribution de l'armateur, de l'étude de notaire et de l'exploitant
+          minier sur tout le salaire. `tests/test_taux_verses.py` la recoupe avec
+          les fiches et la série des employeurs publics à chaque 1er janvier.
+
       - id: dila_legi_taux_independants
         titre: >-
           Barème propre des artisans et des commerçants à la vieillesse de

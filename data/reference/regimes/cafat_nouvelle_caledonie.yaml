@@ -44,8 +44,9 @@ inventaire:
     le prix est lu depuis 2015, le point depuis 2014 ; avant, l'un et
     l'autre sont estimés, sur deux arrêtés et trois rapports. Le taux
     d'avant avril 2009, 13 % depuis janvier 1999 (délibération n° 264/CP
-    du 17 mars 1998) et moindre avant, est lu et n'est pas porté : la
-    pension n'en dépend pas, le compte notionnel si.
+    du 17 mars 1998) et moindre avant, n'est pas dans la fiche, dont la
+    pension ne dépend pas de lui : le compte notionnel le lit dans
+    `legislation/taux_verses.csv`.
     L'anticipation est portée depuis 2009 (délibération n° 458,
     articles 2 à 4 : vingt puis dix trimestres, 1,5 % d'abattement par
     trimestre compté sur l'âge, sans abattement avec la durée de la date
@@ -53,9 +54,8 @@ inventaire:
     1961, article 3, et ses rédactions : 1,25 % puis 1,5 % par trimestre,
     sans abattement avec 25 puis 30 ans), sur la durée de toute la carrière ;
     la majoration du report au-delà de 60 ans l'est de 1961 à mai 1985 (n° 51,
-    article 5), à la place des points d'après 60 ans ; taux de 2026
-    projeté sur toute la période ; plafond de 548 600 FCFP remplacé
-    par le plafond national. Le statut `salarie_nouvelle_caledonie` route
+    article 5), à la place des points d'après 60 ans ; plafond de
+    548 600 FCFP remplacé par le plafond national. Le statut `salarie_nouvelle_caledonie` route
     aussi l'Agirc-Arrco du non-cadre, obligatoire depuis le 1er janvier
     1995 ; les années d'avant, depuis 1958, en sont des services passés,
     validés sans cotisation à une pension prise depuis 1995 et absents du
@@ -374,7 +374,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2027-01-01, regle: "dc758e89eddf"}
+  relue: {le: 2027-01-01, regle: "695dcbe50dec"}
   ident: cafat_nouvelle_caledonie
   rang: 410
   famille: outre_mer
@@ -400,7 +400,7 @@ caisse:
     Ses salariés reculent : {cotisants_premiere_annee} fin {premiere_annee},
     {cotisants} fin {annee}, quand ses retraités montent.
   simulateur: >-
-    Le plafond est celui de la métropole, le taux de cotisation celui de 2026 pour
-    toute la carrière. Le prix d'un point avant 2015, et ce qu'il rapportait avant
-    2014, sont estimés.
+    Le plafond est celui de la métropole. Le compte notionnel suit le taux de
+    cotisation depuis 1961. Le prix d'un point avant 2015, et ce qu'il rapportait
+    avant 2014, sont estimés.
   chiffres: {suivi: caisse}

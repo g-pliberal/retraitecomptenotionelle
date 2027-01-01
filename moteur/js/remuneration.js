@@ -46,7 +46,7 @@
 
 import { tauxCapitalisationVolontaireApplique } from "./config.js";
 import {
-  ContributionsEmployeurPubliques, PartRetraiteSeuleEtat, classesCotisation,
+  ContributionsEmployeurPubliques, PartRetraiteSeuleEtat, TauxVerses, classesCotisation,
 } from "./regimes.js";
 import { primesSoumises } from "./primes.js";
 import { indemniteCsg } from "./indemnite_csg.js";
@@ -1133,6 +1133,7 @@ export function blocDroitEnVigueur(catalogue, affiliations, statut, annee,
   // complémentaires de vieillesse, dont l'assurance maladie paie les deux
   // tiers en secteur 1.
   const paieSeul = affiliations.sansPriseEnCharge(statut, annee);
+  const verses = new TauxVerses(catalogue.paquet);
   const composantes = [];
   // L'année d'entrée dans le statut, qui tient lieu de premier serment à la
   // classe d'office et aux 115 % du notaire ; sans elle, l'année même.
@@ -1211,18 +1212,27 @@ export function blocDroitEnVigueur(catalogue, affiliations, statut, annee,
       const traitement = periode.assiette === "hors_primes" ? 1 - partPrimes : 1;
       // L'artisan et le commerçant, au régime général depuis 2018, paient leur
       // barème propre (D. 633-3), comme le compte le leur porte.
-      const [plafonneDuCotisant, deplafonneDuCotisant] =
-        periode.tauxDuCotisant(sansEmployeur);
-      let taux = (plafonneDuCotisant || 0) * traitement * affiliee;
+      const duCotisant = periode.tauxDuCotisant(sansEmployeur)[0] || 0;
+      // LES TAUX VERSÉS cette année-là, chaque changement à son jour, comme le
+      // compte les reçoit (`tauxEffectif`) ; ceux de la fiche où la table se
+      // tait. Ce que verse l'employeur d'un régime dont la fiche n'a que la
+      // retenue de l'agent reste hors de la fiche de paie (`brutPartage`).
+      const lus = verses.de(code, annee, statut);
+      const agentSeul = periode.perimetre_taux === "agent_seul";
+      let duSalarie = (sansEmployeur ? lus?.total ?? duCotisant
+        : lus?.assure ?? duCotisant * part) * traitement * affiliee;
+      const deLEmployeur = (sansEmployeur ? 0
+        : (agentSeul ? null : lus?.employeur) ?? duCotisant * (1 - part))
+        * traitement * affiliee;
       if (paieSeul) {
-        taux += periode.priseEnCharge(0, taux);
+        duSalarie += periode.priseEnCharge(0, duSalarie);
       }
-      if (taux) {
+      if (duSalarie || deLEmployeur) {
         salarie.push({
-          bas: basse, haut: haute, taux: taux * part, basEuros, hautEuros, facteur,
+          bas: basse, haut: haute, taux: duSalarie, basEuros, hautEuros, facteur,
         });
         employeur.push({
-          bas: basse, haut: haute, taux: taux * (1 - part), basEuros, hautEuros, facteur,
+          bas: basse, haut: haute, taux: deLEmployeur, basEuros, hautEuros, facteur,
         });
       }
       // Les retenues et contributions supplémentaires du policier, de
@@ -1240,10 +1250,12 @@ export function blocDroitEnVigueur(catalogue, affiliations, statut, annee,
       }
       // La part déplafonnée porte sur la totalité du salaire, PAR-DESSUS la
       // précédente : c'est un segment de plus, non une tranche.
-      const deplafonne = (deplafonneDuCotisant || 0) * traitement * affiliee;
+      const [surToutLeSalaire, partDeLAssure] = verses.surLaTotalite(
+        code, periode, annee, sansEmployeur, statut);
+      const partDeplafonnee = sansEmployeur || agentSeul ? 1 : partDeLAssure;
+      const deplafonne = (surToutLeSalaire || 0) * (agentSeul ? partDeLAssure : 1)
+        * traitement * affiliee;
       if (deplafonne) {
-        const partDeplafonnee = sansEmployeur
-          ? 1 : periode.part_salariale_deplafonnee;
         salarie.push({ bas: 0, haut: null, taux: deplafonne * partDeplafonnee, facteur });
         employeur.push({
           bas: 0, haut: null, taux: deplafonne * (1 - partDeplafonnee), facteur,

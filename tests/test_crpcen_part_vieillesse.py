@@ -20,8 +20,10 @@ texte :
   2010, 13,23 % au 16 avril 2011, puis 13,38 % en 2014, 13,43 % en 2015,
   13,48 % en 2016 et 13,63 % en 2017 ;
 - la maladie du salarié : décret n° 81-1013, article 1er, puis D. 242-3 :
-  5,50 % jusqu'au 24 juin 1988, 5,90 %, 6,80 % au 29 juin 1991, 5,50 % au 29
-  décembre 1996, 0,75 % au 30 décembre 1997.
+  5,50 % ; 5,90 % du 1er juillet 1987 au 30 juin 1988, « à titre exceptionnel et
+  par dérogation à l'article D. 242-3 » (décret n° 87-453, article 1er,
+  LEGIARTI000006770335), puis par D. 242-3 depuis le 24 juin 1988 ; 6,80 % au 29
+  juin 1991, 5,50 % au 29 décembre 1996, 0,75 % au 30 décembre 1997.
 
 De 1992 à 2009, le reste est le même, 9,85 % ; en 2017, 12,88 %, à 0,05
 point des 12,93 % que le décret de 2018 écrit seul.
@@ -40,7 +42,7 @@ pytestmark = pytest.mark.rapide
 #: année : (taux de l'assuré, maladie du salarié du privé), au 1er janvier.
 TAUX = {
     1984: (15.17, 5.50), 1985: (15.17, 5.50), 1986: (15.50, 5.50),
-    1987: (16.20, 5.50), 1988: (16.80, 5.50), 1989: (16.80, 5.90),
+    1987: (16.20, 5.50), 1988: (16.80, 5.90), 1989: (16.80, 5.90),
     1990: (16.80, 5.90), 1991: (16.80, 5.90), 1992: (16.65, 6.80),
     1993: (16.65, 6.80), 1994: (16.65, 6.80), 1995: (16.65, 6.80),
     1996: (16.65, 6.80), 1997: (15.35, 5.50),

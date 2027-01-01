@@ -42,8 +42,8 @@ effet: >-
   les indicateurs du cycle de vie — reçoit ce que l'exploitant verse pour l'année, dans
   le statut du 1er janvier, et non pour les mois de ses lignes : l'année entière celle où
   il cesse, rien celle où il s'installe ou prend un autre statut (`moteur/compte.py`). Le
-  chef parti le 1er août 2024 y verse pour 2024 2 084,40 € à la base et 848,12 € à la
-  RCO, et non 1 215,90 € et 494,74 €. Le régime fusionné de la proposition, après la
+  chef parti le 1er août 2024 y verse pour 2024 2 053,20 € à la base et 848,12 € à la
+  RCO, et non 1 197,70 € et 494,74 €. Le régime fusionné de la proposition, après la
   bascule, prélève toujours sur le revenu des mois. Depuis le 19 octobre 2026, l'année du
   décès du chef, qu'il cotise au prorata depuis 2009 (L. 731-10-1), est une année au
   prorata, comme celle de R. 731-83, dans la carrière arrêtée au décès : la
@@ -51,8 +51,9 @@ effet: >-
   15 août 2024, et le compte qui lit cette carrière n'en reçoit que les cotisations de
   ses mois. Depuis le 22 octobre 2026, ce compte porte la cotisation du collaborateur et
   de l'aide familial sur leur forfait, comme le régime la prélève, et non sur leur revenu
-  relevé au plancher du chef : la collaboratrice à 12 000 € par an y verse pour 2023
-  783,04 € à la base et 540,96 € à la RCO, et non 2 084,40 € et 820,46 €. Depuis le
+  relevé au plancher du chef, et depuis le 1er janvier 2027 aux taux des textes,
+  l'assurance vieillesse individuelle sur 800 SMIC : la collaboratrice à 12 000 € par an y
+  verse pour 2023 820,01 € à la base et 540,96 € à la RCO. Depuis le
   12 novembre 2026 (action 192, étape 1), la seconde part que la cotisation de RCO du chef
   porte depuis 2026, et les points qu'elle achète, sont servis : fiche
   `cotisation_rco_agricole_2026`, dont la version de 2026 cite D. 732-165 dans sa rédaction
@@ -77,11 +78,10 @@ sources:
     L'AVI du collaborateur et de l'aide familial : jusqu'en 2025, L. 731-42, 1°, la doit «
     pour chaque personne non salariée âgée d'au moins seize ans », « en pourcentage des
     revenus professionnels du chef d'exploitation », 800 SMIC au moins (D. 731-120, 1°),
-    à 3,2 % puis 3,32 % (D. 731-121). Le modèle, qui ne connaît pas les revenus du chef
-    et ne sépare pas l'AVI de l'AVA, porte au compte tout le taux du régime sur le
-    forfait de l'AVA : 783,04 € en 2023, quand l'AVI au minimum, 299,33 €, et l'AVA,
-    520,67 €, en font 820,00 €, et davantage à mesure que le chef gagne (relu le 22
-    octobre 2026). Depuis 2026, la cotisation du collaborateur est une seule, sur le
+    à 3,2 % puis 3,32 % (D. 731-121). Le modèle, qui ne connaît pas les revenus du chef,
+    porte au compte l'AVI au minimum : 299,33 € en 2023, et 520,67 € d'AVA sur son
+    forfait ; davantage est dû à mesure que le chef gagne (relu le 1er janvier 2027).
+    Depuis 2026, la cotisation du collaborateur est une seule, sur le
     forfait (L. 731-42, 2°).
   - >-
     Dire la première année de cotisation assise sur 600 SMIC : le décret n° 2004-783,
@@ -328,7 +328,8 @@ code:
     ConstructeurCompte._cotisationLigne
   parametres: >-
     regimes/msa_non_salaries.yaml, regimes/msa_rco.yaml : assiette_repere_smic,
-    points_maximum, taux_cotisation_retraite
+    points_maximum, taux_cotisation_retraite ; legislation/taux_verses.csv :
+    msa_non_salaries/collaborateur_agricole, msa_non_salaries/avi
   tests: >-
     tests/test_simulateur.py, dont
     test_l_annee_ou_l_exploitant_agricole_cesse_lui_vaut_les_points_d_une_annee, qui

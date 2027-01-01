@@ -522,17 +522,17 @@ inventaire:
       fixe chaque 1er avril (fiche `cafat_valeurs_du_point`) : le prix est lu depuis
       2015, le point depuis 2014 ; avant, l'un et l'autre sont estimés, sur deux arrêtés
       et trois rapports. Le taux d'avant avril 2009, 13 % depuis janvier 1999 (délibération
-      n° 264/CP du 17 mars 1998) et moindre avant, est lu et n'est pas porté : la pension
-      n'en dépend pas, le compte notionnel si. L'anticipation est portée depuis 2009
-      (délibération n° 458, articles 2 à 4 : vingt puis dix trimestres, 1,5 % d'abattement
-      par trimestre compté sur l'âge, sans abattement avec la durée de la date d'effet),
-      et avant 2009 dès 55 ans (délibération n° 300 du 17 juin 1961, article 3, et ses
-      rédactions : 1,25 % puis 1,5 % par trimestre, sans abattement avec 25 puis 30
-      ans), sur la durée de toute la carrière ; la majoration du report au-delà de 60
-      ans l'est de 1961 à mai 1985 (n° 51, article 5), à la place des points d'après
-      60 ans ; taux de 2026 projeté sur toute la période ; plafond de 548 600 FCFP remplacé
-      par le plafond national. Le statut `salarie_nouvelle_caledonie` route aussi l'Agirc-Arrco
-      du non-cadre, obligatoire depuis le 1er janvier 1995 ; les années d'avant, depuis
+      n° 264/CP du 17 mars 1998) et moindre avant, n'est pas dans la fiche, dont la
+      pension ne dépend pas de lui : le compte notionnel le lit dans `legislation/taux_verses.csv`.
+      L'anticipation est portée depuis 2009 (délibération n° 458, articles 2 à 4 : vingt
+      puis dix trimestres, 1,5 % d'abattement par trimestre compté sur l'âge, sans abattement
+      avec la durée de la date d'effet), et avant 2009 dès 55 ans (délibération n° 300
+      du 17 juin 1961, article 3, et ses rédactions : 1,25 % puis 1,5 % par trimestre,
+      sans abattement avec 25 puis 30 ans), sur la durée de toute la carrière ; la majoration
+      du report au-delà de 60 ans l'est de 1961 à mai 1985 (n° 51, article 5), à la
+      place des points d'après 60 ans ; plafond de 548 600 FCFP remplacé par le plafond
+      national. Le statut `salarie_nouvelle_caledonie` route aussi l'Agirc-Arrco du
+      non-cadre, obligatoire depuis le 1er janvier 1995 ; les années d'avant, depuis
       1958, en sont des services passés, validés sans cotisation à une pension prise
       depuis 1995 et absents du compte notionnel, sur les barèmes de métropole faute
       de ceux de la généralisation (fiche `services_passes_outre_mer`). Le chômage,
@@ -2919,32 +2919,34 @@ inventaire:
       de vingt-cinq années de cotisations — et le moteur n'en porte qu'un : la fiche
       garde le second. Avant 1984, la part vieillesse de la cotisation de l'assuré,
       que les décrets de taux (1977, 1979) ne séparent pas de la maladie, reste estimée
-      à 11 % ; ceux de 1967 à 1970, lus au fac-similé, ne la séparent pas non plus :
-      4,75 % à la charge des notaires (décret n° 67-601), puis 6,75 % aux notaires et
-      8,75 % aux clercs à compter du 1er juin 1968 (décret n° 68-434), puis 7,45 % aux
-      notaires (décret n° 70-766). Avant 1970, les règles des fac-similés lus le 7 décembre
-      2026 sont écrites (lignes de 1937, 1951 et 1954) : les deux pentes, le salaire
-      « réellement perçu », sans revalorisation, des dix dernières années (1951) puis
-      des dix meilleures consécutives (1954), sans borne à sept plafonds. Restent prêtés
-      : le salaire de 1977 à 1990, les dix meilleures années revalorisées, écrêtées
-      de trois à sept plafonds ; les « coefficients de révision » que le conseil d'administration
-      pouvait fixer avant 1977 (décret n° 51-721, article 22, § 5), dont on ne sait
-      s'ils l'ont été ; les années arrondies à l'année entière inférieure (article 23,
-      § 3) ; les services d'avant le 1er juillet 1939, comptés à 95 % pour les clercs
-      en fonctions en 1937 (article 45), et ceux d'avant 1937, que le modèle ne compte
-      pas ; la révision au 1er juillet 1951 des pensions déjà servies (article 48) ;
-      la liquidation anticipée de 1939, réduite au tarif de la rente (article 26). Le
-      décret n° 77-44 garde à l'assurée partie à cinquante-cinq ans avec vingt-cinq
-      années les soixantièmes jusqu'à 70 %, jusqu'à ce que le décret n° 78-780 l'abroge
-      (article 1er, JO du 26 juillet 1978) : le modèle lui sert les cinquantièmes dès
-      1977. En Alsace-Moselle, la pension que le modèle calcule réunit celle du régime
-      général et le complément de la caisse. Le total est celui des autres départements
-      de juillet 1951 à 1990, où la caisse servait tout et touchait la pension du régime
-      général (décret n° 51-722, article 7), et depuis le 24 août 2008, où elle verse
-      la différence (décret n° 90-1215, article 130). Entre les deux, le complément
-      avait sa formule, que le modèle ne sert pas : 0,667 % du salaire moyen par année
-      sous le plafond, 2 % au-dessus. Le modèle compte aussi en entier les services
-      d'avant juillet 1951, que le décret n° 51-722 prend à 95 % (article 5).
+      à 11 % dans la fiche ; le compte notionnel prend celle qui a été versée, à sa
+      proportion de 1984 (`legislation/taux_verses.csv`) ; ceux de 1967 à 1970, lus
+      au fac-similé, ne la séparent pas non plus : 4,75 % à la charge des notaires (décret
+      n° 67-601), puis 6,75 % aux notaires et 8,75 % aux clercs à compter du 1er juin
+      1968 (décret n° 68-434), puis 7,45 % aux notaires (décret n° 70-766). Avant 1970,
+      les règles des fac-similés lus le 7 décembre 2026 sont écrites (lignes de 1937,
+      1951 et 1954) : les deux pentes, le salaire « réellement perçu », sans revalorisation,
+      des dix dernières années (1951) puis des dix meilleures consécutives (1954), sans
+      borne à sept plafonds. Restent prêtés : le salaire de 1977 à 1990, les dix meilleures
+      années revalorisées, écrêtées de trois à sept plafonds ; les « coefficients de
+      révision » que le conseil d'administration pouvait fixer avant 1977 (décret n°
+      51-721, article 22, § 5), dont on ne sait s'ils l'ont été ; les années arrondies
+      à l'année entière inférieure (article 23, § 3) ; les services d'avant le 1er juillet
+      1939, comptés à 95 % pour les clercs en fonctions en 1937 (article 45), et ceux
+      d'avant 1937, que le modèle ne compte pas ; la révision au 1er juillet 1951 des
+      pensions déjà servies (article 48) ; la liquidation anticipée de 1939, réduite
+      au tarif de la rente (article 26). Le décret n° 77-44 garde à l'assurée partie
+      à cinquante-cinq ans avec vingt-cinq années les soixantièmes jusqu'à 70 %, jusqu'à
+      ce que le décret n° 78-780 l'abroge (article 1er, JO du 26 juillet 1978) : le
+      modèle lui sert les cinquantièmes dès 1977. En Alsace-Moselle, la pension que
+      le modèle calcule réunit celle du régime général et le complément de la caisse.
+      Le total est celui des autres départements de juillet 1951 à 1990, où la caisse
+      servait tout et touchait la pension du régime général (décret n° 51-722, article
+      7), et depuis le 24 août 2008, où elle verse la différence (décret n° 90-1215,
+      article 130). Entre les deux, le complément avait sa formule, que le modèle ne
+      sert pas : 0,667 % du salaire moyen par année sous le plafond, 2 % au-dessus.
+      Le modèle compte aussi en entier les services d'avant juillet 1951, que le décret
+      n° 51-722 prend à 95 % (article 5).
 
   - code: banque_de_france
     nom: Régime spécial de retraite de la Banque de France

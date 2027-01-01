@@ -1,0 +1,324 @@
+# Ce que chaque régime a prélevé, au jour de chaque changement de taux.
+# source_id: dila_legi_taux_verses
+#
+# À QUOI ELLE SERT. Les fiches (`regimes/*.yaml`) rangent leurs taux par année,
+# au taux du 1er janvier, et n'ont, pour un régime public, que la retenue de
+# l'agent. Le compte notionnel porte ce qui a été VERSÉ : cette table donne le
+# jour des changements tombés en cours d'année, et les taux que les fiches n'ont
+# pas. Le compte la lit (`TauxVerses`, moteur/js/regimes.js), et la fiche de paie
+# après lui, qui prélève ce que le compte reçoit ; les droits du système actuel n'en
+# dépendent pas (action 182).
+#
+# COMMENT ELLE SE LIT. Les taux sont en pour cent, comme les textes les écrivent :
+# `assure` et `employeur` sur l'assiette de la fiche, `assure_totalite` et
+# `employeur_totalite` sur tout le salaire ; `assiette_smic`, l'assiette de qui
+# cotise sur un forfait, en SMIC horaires. Une ligne vaut jusqu'à la suivante du même
+# régime. UNE CASE VIDE laisse parler la fiche, ou la série des employeurs
+# publics (`contribution_employeur_public.csv`) : la ligne « la fiche reprend »
+# ferme une année coupée, dont la fiche donne la suite. L'année du compte est la
+# moyenne de ses douze mois, un mois entamé au prorata de ses jours : une case est
+# donc remplie, ou vide, d'un bout à l'autre d'une année.
+#
+# CE QUI N'Y EST PAS. La Polynésie a sa propre table
+# (`cps_polynesie_cotisations.csv`), que le même chargeur lit. Les contributions
+# de l'État aux mines et aux chemins de fer secondaires n'ont qu'un taux au
+# 1er janvier, dans la série des employeurs publics. L'assurance veuvage, 0,10 %
+# du salarié de 1981 à juin 2004, n'est pas de la vieillesse.
+#
+# LES CLERCS DE NOTAIRE ont une seule cotisation, vieillesse et maladie ensemble,
+# jusqu'en 2017. La vieillesse est ce qui reste une fois ôtée la maladie du régime
+# général, qui n'a de taux propre que depuis 1984 dans nos sources : avant, chaque
+# part garde la proportion de 1984 (63,7 % pour l'assuré, 39,4 % pour l'étude). Les
+# 4, puis 3 % que l'étude verse sur ses honoraires pèsent sur son chiffre
+# d'affaires, non sur un salaire : ils n'y sont pas.
+#
+# UN CODE SUIVI D'UNE BARRE. `msa_non_salaries/collaborateur_agricole` : les taux du
+# collaborateur et de l'aide familial, sur leur forfait, quand la fiche porte ceux du
+# chef d'exploitation ; ils ne doivent rien sur tout le revenu, et avant 1994 rien
+# que l'assurance vieillesse individuelle. Jusqu'en 1992 c'est une somme fixée selon
+# le revenu cadastral de l'exploitation, que le modèle n'a pas : le taux de 1993 sur
+# 800 SMIC en donne 497 F en 1983 et 704 F en 1989, quand les décrets n° 83-664 et
+# 89-510 vont de 340 à 860 F et de 532 à 2 010 F. `msa_non_salaries/avi` : cette
+# assurance seule, que la fiche et la ligne du collaborateur comprennent : elle est
+# due sur 800 SMIC au moins, quand le reste l'est sur 600 (400 avant 2004, et pour le
+# collaborateur) ; le compte ajoute ce qui dépasse.
+#
+# AVANT OCTOBRE 1967, une seule cotisation d'assurances sociales : la vieillesse en
+# a 8,5 parts sur 21, la convention de la fiche du régime général.
+regime,date_effet,assure,employeur,assure_totalite,employeur_totalite,assiette_smic,fiabilite,texte
+regime_general,1966-01-01,2.42857,5.76786,0,0,,moyenne,"décret n° 61-1525 : 6 et 14,25 % d'assurances sociales, 8,5/21 pour la vieillesse"
+regime_general,1966-09-01,2.42857,6.07143,0,0,,moyenne,"arrêté du 29 juillet 1966 : 6 et 15 %, même part"
+regime_general,1967-10-01,3,5.5,0,0,,haute,décret n° 67-803
+regime_general,1968-01-01,,,,,,haute,la fiche reprend
+regime_general,1970-01-01,3,5.5,0,0,,haute,le taux de la fiche au 1er janvier
+regime_general,1970-08-01,3,5.75,0,0,,haute,décret n° 70-680
+regime_general,1971-01-01,,,,,,haute,la fiche reprend
+regime_general,1976-01-01,3.25,7.5,0,0,,haute,le taux de la fiche au 1er janvier
+regime_general,1976-10-01,3.45,7.7,0,0,,haute,décret n° 76-894
+regime_general,1977-01-01,,,,,,haute,la fiche reprend
+regime_general,1986-01-01,5.7,8.2,0,0,,haute,le taux de la fiche au 1er janvier
+regime_general,1986-08-01,6.4,8.2,0,0,,haute,"décret n° 86-876, article 5 (LEGIARTI000006769463)"
+regime_general,1987-07-01,6.6,8.2,0,0,,haute,"décret n° 87-453, article 2 (LEGIARTI000006770336)"
+regime_general,1988-01-01,,,,,,haute,la fiche reprend
+regime_general,1991-01-01,7.6,8.2,0,0,,haute,le taux de la fiche au 1er janvier
+regime_general,1991-02-01,6.55,8.2,0,1.6,,haute,décret n° 91-91 (LEGIARTI000006736383)
+regime_general,1992-01-01,,,,,,haute,la fiche reprend
+regime_general,2004-01-01,6.55,8.2,0,1.6,,haute,le taux de la fiche au 1er janvier
+regime_general,2004-07-01,6.55,8.2,0.1,1.6,,haute,décret n° 2004-858 (LEGIARTI000006736384) : la cotisation veuvage entre dans la vieillesse
+regime_general,2005-01-01,,,,,,haute,la fiche reprend
+regime_general,2012-01-01,6.65,8.3,0.1,1.6,,haute,le taux de la fiche au 1er janvier
+regime_general,2012-11-01,6.75,8.4,0.1,1.6,,haute,décret n° 2012-847 (LEGIARTI000026140026)
+regime_general,2013-01-01,,,,,,haute,la fiche reprend
+msa_salaries,1966-01-01,2.42857,5.76786,0,0,,moyenne,"décret n° 61-1525 : 6 et 14,25 % d'assurances sociales, 8,5/21 pour la vieillesse"
+msa_salaries,1966-09-01,2.42857,6.07143,0,0,,moyenne,"arrêté du 29 juillet 1966 : 6 et 15 %, même part"
+msa_salaries,1967-10-01,3,5.5,0,0,,moyenne,décret n° 67-803
+msa_salaries,1968-01-01,,,,,,haute,la fiche reprend
+msa_salaries,1970-01-01,3,5.5,0,0,,haute,le taux de la fiche au 1er janvier
+msa_salaries,1970-08-01,3,5.75,0,0,,haute,décret n° 70-680
+msa_salaries,1971-01-01,,,,,,haute,la fiche reprend
+msa_salaries,1976-01-01,3.25,7.5,0,0,,haute,le taux de la fiche au 1er janvier
+msa_salaries,1976-10-01,3.45,7.7,0,0,,haute,décret n° 76-894
+msa_salaries,1977-01-01,,,,,,haute,la fiche reprend
+msa_salaries,1986-01-01,5.7,7.2,0,0,,haute,le taux de la fiche au 1er janvier
+msa_salaries,1986-08-01,6.4,7.2,0,0,,haute,"décret n° 86-876, article 5 (LEGIARTI000006769463)"
+msa_salaries,1987-07-01,6.6,7.2,0,0,,haute,"décret n° 87-453, article 5 (LEGIARTI000006770339)"
+msa_salaries,1988-01-01,,,,,,haute,la fiche reprend
+msa_salaries,1991-01-01,7.6,7.2,0,0,,haute,le taux de la fiche au 1er janvier
+msa_salaries,1991-02-01,6.55,7.2,0,1.4,,haute,décret n° 91-91 (LEGIARTI000006736383)
+msa_salaries,1992-01-01,,,,,,haute,la fiche reprend
+msa_salaries,2004-01-01,6.55,7.2,0,1.4,,haute,le taux de la fiche au 1er janvier
+msa_salaries,2004-07-01,6.55,7.2,0.1,1.4,,haute,décret n° 2004-858 (LEGIARTI000006736384) : la cotisation veuvage entre dans la vieillesse
+msa_salaries,2005-01-01,,,,,,haute,la fiche reprend
+msa_salaries,2012-01-01,6.65,7.31,0.1,1.41,,haute,le taux de la fiche au 1er janvier
+msa_salaries,2012-11-01,6.75,7.41,0.1,1.41,,haute,décret n° 2012-847
+msa_salaries,2013-01-01,,,,,,haute,la fiche reprend
+cancava,1976-01-01,10.75,0,,,,haute,le taux de la fiche au 1er janvier
+cancava,1976-10-01,11.15,0,,,,haute,"décret n° 76-894 : le taux du régime général, que le régime suit depuis 1973"
+cancava,1977-01-01,,,,,,haute,la fiche reprend
+cancava,1986-01-01,13.9,0,,,,haute,le taux de la fiche au 1er janvier
+cancava,1986-08-01,14.6,0,,,,haute,décret n° 86-876
+cancava,1987-07-01,14.8,0,,,,haute,décret n° 87-453
+cancava,1988-01-01,,,,,,haute,la fiche reprend
+cancava,1991-01-01,15.8,0,,,,haute,le taux de la fiche au 1er janvier
+cancava,1991-02-01,16.35,0,,,,haute,décret n° 91-91
+cancava,1992-01-01,,,,,,haute,la fiche reprend
+cancava,2004-01-01,16.35,0,,,,haute,le taux de la fiche au 1er janvier
+cancava,2004-07-01,16.45,0,,,,haute,décret n° 2004-858
+cancava,2005-01-01,,,,,,haute,la fiche reprend
+organic,1976-01-01,10.75,0,,,,haute,le taux de la fiche au 1er janvier
+organic,1976-10-01,11.15,0,,,,haute,"décret n° 76-894 : le taux du régime général, que le régime suit depuis 1973"
+organic,1977-01-01,,,,,,haute,la fiche reprend
+organic,1986-01-01,13.9,0,,,,haute,le taux de la fiche au 1er janvier
+organic,1986-08-01,14.6,0,,,,haute,décret n° 86-876
+organic,1987-07-01,14.8,0,,,,haute,décret n° 87-453
+organic,1988-01-01,,,,,,haute,la fiche reprend
+organic,1991-01-01,15.8,0,,,,haute,le taux de la fiche au 1er janvier
+organic,1991-02-01,16.35,0,,,,haute,décret n° 91-91
+organic,1992-01-01,,,,,,haute,la fiche reprend
+organic,2004-01-01,16.35,0,,,,haute,le taux de la fiche au 1er janvier
+organic,2004-07-01,16.45,0,,,,haute,décret n° 2004-858
+organic,2005-01-01,,,,,,haute,la fiche reprend
+rsi,2012-01-01,16.65,0,,,,haute,le taux de la fiche au 1er janvier
+rsi,2012-11-01,16.85,0,,,,haute,décret n° 2012-847
+rsi,2013-01-01,,,,,,haute,la fiche reprend
+cavimac,2004-01-01,6.55,8.2,0,1.6,,haute,R. 382-89 et R. 382-90 : les taux du régime général
+cavimac,2004-07-01,6.55,8.2,0.1,1.6,,haute,"R. 382-89 et R. 382-90 : les taux du régime général, décret n° 2004-858"
+cavimac,2005-01-01,,,,,,haute,la fiche reprend
+cavimac,2012-01-01,6.65,8.3,0.1,1.6,,haute,R. 382-89 et R. 382-90 : les taux du régime général
+cavimac,2012-11-01,6.75,8.4,0.1,1.6,,haute,"R. 382-89 et R. 382-90 : les taux du régime général, décret n° 2012-847"
+cavimac,2013-01-01,,,,,,haute,la fiche reprend
+fonction_publique_etat,1986-01-01,7,,,,,haute,le taux de la fiche au 1er janvier
+fonction_publique_etat,1986-08-01,7.7,,,,,haute,"loi n° 86-966, article 9"
+fonction_publique_etat,1987-07-01,7.9,,,,,haute,"loi n° 87-516, article 4"
+fonction_publique_etat,1988-01-01,,,,,,haute,la fiche reprend
+fonction_publique_etat,1991-01-01,8.9,,,,,haute,le taux de la fiche au 1er janvier
+fonction_publique_etat,1991-02-01,7.85,,,,,haute,"loi n° 91-73, article 25 (L. 61)"
+fonction_publique_etat,1992-01-01,,,,,,haute,la fiche reprend
+fonction_publique_etat,2012-01-01,8.39,,,,,haute,"décret n° 2010-1749, article 1er (LEGIARTI000026140033)"
+fonction_publique_etat,2012-11-01,8.49,,,,,haute,"décret n° 2010-1749, article 1er (LEGIARTI000026140033)"
+fonction_publique_etat,2013-01-01,,,,,,haute,la fiche reprend
+cnracl,1954-01-01,,18,,,,haute,tableau des taux de la CNRACL (juris-cnracl.retraites.fr)
+cnracl,1954-04-01,,21,,,,haute,tableau des taux de la CNRACL (juris-cnracl.retraites.fr)
+cnracl,1955-04-01,,18,,,,haute,tableau des taux de la CNRACL (juris-cnracl.retraites.fr)
+cnracl,1956-01-01,,,,,,haute,la fiche reprend
+cnracl,1970-01-01,,18,,,,haute,tableau des taux de la CNRACL (juris-cnracl.retraites.fr)
+cnracl,1970-08-01,,18.2,,,,haute,tableau des taux de la CNRACL (juris-cnracl.retraites.fr)
+cnracl,1971-01-01,,,,,,haute,la fiche reprend
+cnracl,1980-01-01,,18,,,,haute,tableau des taux de la CNRACL (juris-cnracl.retraites.fr)
+cnracl,1980-07-01,,6,,,,haute,tableau des taux de la CNRACL (juris-cnracl.retraites.fr)
+cnracl,1981-01-01,,,,,,haute,la fiche reprend
+cnracl,1982-01-01,,13,,,,haute,tableau des taux de la CNRACL (juris-cnracl.retraites.fr)
+cnracl,1982-04-01,,12.5,,,,haute,tableau des taux de la CNRACL (juris-cnracl.retraites.fr)
+cnracl,1983-01-25,,10.7,,,,haute,tableau des taux de la CNRACL (juris-cnracl.retraites.fr)
+cnracl,1984-01-01,,,,,,haute,la fiche reprend
+cnracl,1986-01-01,7,,,,,haute,tableau des taux de la CNRACL (juris-cnracl.retraites.fr)
+cnracl,1986-08-01,7.7,,,,,haute,"tableau des taux de la CNRACL (juris-cnracl.retraites.fr) ; loi n° 86-966, article 9"
+cnracl,1987-07-01,7.9,,,,,haute,"tableau des taux de la CNRACL (juris-cnracl.retraites.fr) ; loi n° 87-516, article 4"
+cnracl,1988-01-01,,,,,,haute,la fiche reprend
+cnracl,1991-01-01,8.9,19.7,,,,haute,tableau des taux de la CNRACL (juris-cnracl.retraites.fr)
+cnracl,1991-02-01,7.85,19.7,,,,haute,"loi n° 91-73, article 25 (L. 61)"
+cnracl,1991-07-01,7.85,21.3,,,,haute,"décret n° 91-613, article 19 (LEGIARTI000006776005) ; le tableau de la CNRACL range cette hausse au 1er février"
+cnracl,1992-01-01,,,,,,haute,la fiche reprend
+cnracl,2012-01-01,8.39,27.3,,,,haute,tableau des taux de la CNRACL (juris-cnracl.retraites.fr)
+cnracl,2012-11-01,8.49,27.4,,,,haute,tableau des taux de la CNRACL (juris-cnracl.retraites.fr) ; décrets n° 2012-847 et n° 2012-1525
+cnracl,2013-01-01,,,,,,haute,la fiche reprend
+fspoeie,1986-01-01,7,,,,,haute,le taux de la fiche au 1er janvier
+fspoeie,1986-08-01,7.7,,,,,haute,"loi n° 86-966, article 9"
+fspoeie,1987-07-01,7.9,,,,,haute,"loi n° 87-516, article 4"
+fspoeie,1988-01-01,,,,,,haute,la fiche reprend
+fspoeie,1991-01-01,8.9,9,,,,haute,le taux de la fiche au 1er janvier
+fspoeie,1991-02-01,7.85,10.34,,,,haute,"décret n° 91-239, articles 1er et 3 (LEGIARTI000006775768)"
+fspoeie,1992-01-01,,,,,,haute,la fiche reprend
+fspoeie,2012-01-01,8.39,,,,,haute,le taux de la fiche au 1er janvier
+fspoeie,2012-11-01,8.49,,,,,haute,"décret n° 2010-1749, article 1er (LEGIARTI000026140033)"
+fspoeie,2013-01-01,,,,,,haute,la fiche reprend
+ieg,1986-01-01,7,,,,,haute,le taux de la fiche au 1er janvier
+ieg,1986-08-01,7.7,,,,,haute,décret n° 86-874 (LEGIARTI000006769455)
+ieg,1987-07-01,7.9,,,,,haute,décret n° 87-468 (LEGIARTI000006770396)
+ieg,1988-01-01,,,,,,haute,la fiche reprend
+ieg,1991-01-01,8.9,,,,,haute,le taux de la fiche au 1er janvier
+ieg,1991-02-01,7.85,,,,,haute,"décret n° 91-159, article 6 (LEGIARTI000006775720)"
+ieg,1992-01-01,,,,,,haute,la fiche reprend
+sncf,1986-01-01,7,,,,,haute,le taux de la fiche au 1er janvier
+sncf,1986-08-01,7.7,,,,,haute,décret n° 86-872 (JORFTEXT000000332013)
+sncf,1987-07-01,7.9,,,,,haute,décret n° 87-461 (JORFTEXT000000517045)
+sncf,1988-01-01,,,,,,haute,la fiche reprend
+sncf,1991-01-01,8.9,,,,,haute,le taux de la fiche au 1er janvier
+sncf,1991-02-01,7.85,,,,,haute,décret n° 91-225 (JORFTEXT000000534779)
+sncf,1992-01-01,,,,,,haute,la fiche reprend
+ratp,1986-01-01,7,,,,,moyenne,le taux de la fiche au 1er janvier
+ratp,1986-08-01,7.7,,,,,moyenne,"date des autres régimes spéciaux, le texte propre à la RATP n'étant pas lu"
+ratp,1987-07-01,7.9,,,,,moyenne,"date des autres régimes spéciaux, le texte propre à la RATP n'étant pas lu"
+ratp,1988-01-01,,,,,,haute,la fiche reprend
+ratp,1991-01-01,8.9,,,,,haute,le taux de la fiche au 1er janvier
+ratp,1991-02-01,7.85,,,,,haute,décret n° 91-226 (LEGIARTI000006775746)
+ratp,1992-01-01,,,,,,haute,la fiche reprend
+opera_de_paris,1986-01-01,7,,,,,haute,le taux de la fiche au 1er janvier
+opera_de_paris,1986-08-01,7.7,,,,,haute,décret n° 86-889 (JORFTEXT000000332246)
+opera_de_paris,1987-07-01,7.9,,,,,haute,décret n° 87-471 (JORFTEXT000000700925)
+opera_de_paris,1988-01-01,,,,,,haute,la fiche reprend
+opera_de_paris,1991-01-01,8.9,,,,,haute,le taux de la fiche au 1er janvier
+opera_de_paris,1991-02-01,7.85,,,,,haute,décret n° 91-159 (JORFTEXT000000882246)
+opera_de_paris,1992-01-01,,,,,,haute,la fiche reprend
+comedie_francaise,1986-01-01,7,,,,,haute,le taux de la fiche au 1er janvier
+comedie_francaise,1986-08-01,7.7,,,,,haute,décret n° 86-888 (JORFTEXT000000881940)
+comedie_francaise,1987-07-01,7.9,,,,,haute,décret n° 87-471 (JORFTEXT000000700925)
+comedie_francaise,1988-01-01,,,,,,haute,la fiche reprend
+comedie_francaise,1991-01-01,8.9,,,,,haute,le taux de la fiche au 1er janvier
+comedie_francaise,1991-02-01,7.85,,,,,haute,décret n° 91-159 (JORFTEXT000000882246)
+comedie_francaise,1992-01-01,,,,,,haute,la fiche reprend
+chemins_fer_secondaires,1954-01-01,6,,,,,haute,le taux de la fiche au 1er janvier
+chemins_fer_secondaires,1954-10-01,7,,,,,haute,décret n° 54-953 (JORFTEXT000000673682)
+chemins_fer_secondaires,1955-04-05,6,,,,,haute,"loi n° 55-359, article 49"
+chemins_fer_secondaires,1956-01-01,,,,,,haute,la fiche reprend
+chemins_fer_secondaires,1977-01-01,6,,,,,haute,le taux de la fiche au 1er janvier
+chemins_fer_secondaires,1977-03-01,6.4,,,,,haute,décret n° 77-171 (JORFTEXT000000703471)
+chemins_fer_secondaires,1978-01-01,,,,,,haute,la fiche reprend
+chemins_fer_secondaires,1986-01-01,7.4,,,,,haute,le taux de la fiche au 1er janvier
+chemins_fer_secondaires,1986-08-01,8.1,,,,,haute,décret n° 86-873 (JORFTEXT000000332014)
+chemins_fer_secondaires,1987-07-01,8.3,,,,,haute,décret n° 87-462 (LEGIARTI000006770380)
+chemins_fer_secondaires,1988-01-01,,,,,,haute,la fiche reprend
+chemins_fer_secondaires,1991-01-01,9.3,,,,,haute,le taux de la fiche au 1er janvier
+chemins_fer_secondaires,1991-02-01,8.25,,,,,haute,décret n° 91-227 (LEGIARTI000006775751)
+chemins_fer_secondaires,1992-01-01,,,,,,haute,la fiche reprend
+seita,1987-01-01,7.7,,,,,haute,"fiche seita.yaml : retenue de 7,7 % depuis 1984, 7,9 % au 1er juillet 1987, 8,9 % au 30 décembre 1988"
+seita,1987-07-01,7.9,,,,,haute,"fiche seita.yaml : retenue de 7,7 % depuis 1984, 7,9 % au 1er juillet 1987, 8,9 % au 30 décembre 1988"
+seita,1988-12-30,8.9,,,,,haute,"fiche seita.yaml : retenue de 7,7 % depuis 1984, 7,9 % au 1er juillet 1987, 8,9 % au 30 décembre 1988"
+seita,1989-01-01,,,,,,haute,la fiche reprend
+seita,1995-01-01,8.9,,,,,haute,"fiche seita.yaml : retenue de 7,7 % depuis 1984, 7,9 % au 1er juillet 1987, 8,9 % au 30 décembre 1988"
+seita,1995-02-02,7.85,,,,,haute,arrêté du 9 mai 1995 (JORFTEXT000000169500) : la retenue des fonctionnaires depuis le 2 février 1995
+seita,1996-01-01,,,,,,haute,la fiche reprend
+mines,1986-01-01,7,,,,,haute,le taux de la fiche au 1er janvier
+mines,1986-08-01,7.7,,,,,haute,"décret n° 46-2769, article 52 (LEGIARTI000006764770)"
+mines,1987-07-01,7.9,,,,,haute,décret n° 87-469 (JORFTEXT000000521037)
+mines,1988-01-01,,,,,,haute,la fiche reprend
+mines,1991-01-01,8.9,,,0,,haute,le taux de la fiche au 1er janvier
+mines,1991-02-01,7.85,,,1.6,,haute,"décret n° 91-159 (LEGIARTI000006764773) : 1,60 % de l'exploitant sur tout le salaire, en plus"
+mines,1992-01-01,,,,1.6,,haute,"décret n° 46-2769, article 90 depuis 1993 (LEGIARTI000037456829, en vigueur)"
+marins,1941-01-01,5,4.25,,,,haute,"loi du 12 avril 1941, article 56"
+marins,1947-07-01,6,6.25,,,,haute,"loi n° 47-1683, article 2"
+marins,1951-01-01,6.5,7.25,,,,haute,"loi n° 51-238, article 3 (armateur à la pêche : 6,75 %)"
+marins,1953-01-01,6.75,7.5,,,,haute,loi n° 53-306
+marins,1957-01-01,6.75,9.25,,,,haute,"loi n° 56-1327, article 50"
+marins,1959-01-01,7.5,11.25,,,,haute,ordonnance n° 58-1383
+marins,1971-10-01,7.5,12.6,,,,haute,décret n° 72-179
+marins,1973-10-01,7.74,13.32,,,,haute,"décret n° 73-853, article 2"
+marins,1974-01-01,7.74,14.82,,,,haute,décret n° 74-173
+marins,1974-09-01,7.96,15.48,,,,haute,décret n° 75-71
+marins,1975-09-01,8.18,16.14,,,,haute,décret n° 75-974
+marins,1976-03-01,8.43,16.39,,,,haute,décret n° 76-190
+marins,1976-10-01,8.64,17.02,,,,haute,décret n° 76-981
+marins,1976-11-01,8.84,17.22,,,,haute,décret n° 76-981
+marins,1977-07-01,9,17.7,,,,haute,décret n° 77-929
+marins,1984-01-01,10,17.7,,,,haute,décret n° 83-1273 (LEGIARTI000006792009)
+marins,1986-08-01,10.7,17.7,,,,haute,décret n° 86-891 (LEGIARTI000006792010)
+marins,1987-07-01,10.9,17.7,,,,haute,décret n° 87-472 (LEGIARTI000006792011)
+marins,1989-01-01,11.9,17.7,,,,haute,décret n° 88-1225 (LEGIARTI000006792012)
+marins,1991-02-01,10.85,19.3,,,,haute,décret n° 91-301
+crpcen,1937-01-01,3.825,1.181,,,,estimee,"loi du 12 juillet 1937, article 3 (LEGIARTI000006757423) : 6 et 3 % maladie comprise, la vieillesse à sa part de 1984"
+crpcen,1945-10-01,4.462,1.181,,,,estimee,"LEGIARTI000006757424 : 7 et 3 % maladie comprise, la vieillesse à sa part de 1984"
+crpcen,1951-07-01,5.1,1.575,,,,estimee,"LEGIARTI000045171604 : 8 et 4 % maladie comprise, la vieillesse à sa part de 1984"
+crpcen,1967-08-01,5.1,1.87,,,,estimee,"décret n° 67-601, mois supposé : 8 et 4,75 % maladie comprise, la vieillesse à sa part de 1984"
+crpcen,1968-06-01,5.578,2.657,,,,estimee,"décret n° 68-434 : 8,75 et 6,75 % maladie comprise, la vieillesse à sa part de 1984"
+crpcen,1970-09-01,5.578,2.933,,,,estimee,"décret n° 70-766 du 27 août 1970, mois supposé : 8,75 et 7,45 % maladie comprise, la vieillesse à sa part de 1984"
+crpcen,1974-01-01,5.578,3.366,,,,estimee,"décret n° 74-172 (LEGIARTI000045179315) : 8,75 et 8,55 % maladie comprise, la vieillesse à sa part de 1984"
+crpcen,1977-02-01,6.311,4.862,,,,estimee,"décret n° 77-44 (LEGIARTI000006773317) : 9,9 et 12,35 % maladie comprise, la vieillesse à sa part de 1984"
+crpcen,1979-06-01,6.852,5.511,,,,estimee,"décret n° 79-423 (LEGIARTI000006770588) : 10,75 et 14 % maladie comprise, la vieillesse à sa part de 1984"
+crpcen,1980-08-01,6.852,5.905,,,,estimee,"décret n° 80-600 (LEGIARTI000006761324) : 10,75 et 15 % maladie comprise, la vieillesse à sa part de 1984"
+crpcen,1982-12-28,8.287,7.263,,,,estimee,"LEGIARTI000046490694 : 13 et 18,45 % maladie comprise, la vieillesse à sa part de 1984"
+crpcen,1983-06-24,9.033,8.18,,,,estimee,"décret n° 83-515 (LEGIARTI000006763545) : 14,17 et 20,78 % maladie comprise, la vieillesse à sa part de 1984"
+crpcen,1984-01-01,9.67,8.18,,,,haute,"décret n° 84-66 (LEGIARTI000006763546) : 15,17 et 20,78 %, moins la maladie du régime général"
+crpcen,1985-10-12,10,8.85,,,,haute,"décret n° 85-1093 (LEGIARTI000006768804) : 15,50 et 21,45 %, moins la maladie"
+crpcen,1986-08-01,10.7,8.85,,,,haute,"décret n° 86-896 (LEGIARTI000006769482) : 16,20 %, moins la maladie"
+crpcen,1987-07-01,10.9,8.85,,,,haute,"décret n° 87-467 (LEGIARTI000006770393) : 16,80 %, moins 5,90 % de maladie (décret n° 87-453, article 1er)"
+crpcen,1991-07-01,9.85,10.45,,,,haute,"décret n° 91-613, article 4 (LEGIARTI000006775954) : 16,65 et 23,05 %, moins la maladie"
+crpcen,1992-01-01,9.85,10.25,,,,haute,"D. 242-3 : la maladie de l'employeur passe de 12,60 à 12,80 %"
+crpcen,2010-01-01,11.48,12.4,,,,haute,"LEGIARTI000021640333 : 12,23 et 25,20 %, moins la maladie"
+crpcen,2011-04-16,12.48,16.15,,,,haute,"LEGIARTI000023865016 : 13,23 et 28,95 %, moins la maladie"
+crpcen,2014-01-01,12.63,16.3,,,,haute,LEGIARTI000028435915
+crpcen,2015-01-01,12.68,16.35,,,,haute,LEGIARTI000029924587
+crpcen,2016-01-01,12.73,16.4,,,,haute,LEGIARTI000031792889
+crpcen,2017-01-01,12.88,16.55,,,,haute,LEGIARTI000033771991
+crpcen,2018-01-01,12.93,16.6,,,,haute,"décret n° 91-613, article 4 (LEGIARTI000036467780) : la vieillesse seule pour l'assuré"
+crpcen,2019-01-01,12.98,16.65,,,,haute,"même article, taux de 2019"
+crpcen,2020-01-01,13.03,16.7,,,,haute,"même article, taux de 2020 ; 16,70 % écrit seul depuis septembre 2023 (LEGIARTI000047908207)"
+crpcen,2024-01-01,13.03,16.82,,,,haute,LEGIARTI000048852546
+crpcen,2026-01-01,13.03,16.91,,,,haute,LEGIARTI000053302485
+msa_non_salaries/collaborateur_agricole,1952-01-01,1.53,0,0,,800,estimee,"l'assurance vieillesse individuelle seule (code rural ancien, article 1123, 1°, a), au taux de 1993 sur 800 SMIC ; la moitié d'une année (décret n° 52-1166, article 45)"
+msa_non_salaries/collaborateur_agricole,1953-01-01,3.06,0,0,,800,estimee,"l'assurance vieillesse individuelle seule (code rural ancien, article 1123, 1°, a), au taux de 1993 sur 800 SMIC"
+msa_non_salaries/collaborateur_agricole,1993-01-01,3.06,0,0,,800,moyenne,"décret n° 93-1153, article 12 : sur 800 SMIC au moins (décret n° 90-498, article 9, II)"
+msa_non_salaries/collaborateur_agricole,1994-01-01,13.87,0,0,,400,moyenne,"décret n° 94-715, articles 17 et 20 : sur 400 SMIC (décret n° 94-690, article 14) ; la cotisation du département à son taux moyen"
+msa_non_salaries/collaborateur_agricole,1995-01-01,13.85,0,0,,400,moyenne,décret n° 95-1038 ; la cotisation du département à son taux moyen
+msa_non_salaries/collaborateur_agricole,1996-01-01,14.175,0,0,,400,moyenne,"décret n° 96-679, articles 14 et 17 ; la cotisation du département à son taux moyen"
+msa_non_salaries/collaborateur_agricole,1999-01-01,14.17,0,0,,400,moyenne,décret n° 99-725 ; la cotisation du département à son taux moyen
+msa_non_salaries/collaborateur_agricole,2006-01-01,14.37,0,0,,400,moyenne,D. 731-121 à D. 731-125 ; la cotisation du département à son taux moyen
+msa_non_salaries/collaborateur_agricole,2012-01-01,14.4,0,0,,400,moyenne,D. 731-121 à D. 731-125 ; la cotisation du département à son taux moyen
+msa_non_salaries/collaborateur_agricole,2013-01-01,14.57,0,0,,400,moyenne,D. 731-121 à D. 731-125 ; la cotisation du département à son taux moyen
+msa_non_salaries/collaborateur_agricole,2014-01-01,14.67,0,0,,400,haute,décret n° 2013-1223
+msa_non_salaries/collaborateur_agricole,2015-01-01,14.77,0,0,,400,haute,décret n° 2013-1223
+msa_non_salaries/collaborateur_agricole,2016-01-01,14.87,0,0,,400,haute,décret n° 2013-1223
+msa_non_salaries/collaborateur_agricole,2026-01-01,14.87,0,0,,600,haute,"décret n° 2025-1417, article 5, II : 14,15 + 0,72 % sur 600 SMIC"
+msa_non_salaries/collaborateur_agricole,2027-01-01,15.87,0,0,,600,haute,"décret n° 2025-1417, article 5, II : 15,15 + 0,72 %"
+msa_non_salaries/collaborateur_agricole,2028-01-01,16.87,0,0,,600,haute,"décret n° 2025-1417, article 5, II : 16,15 + 0,72 %"
+msa_non_salaries/collaborateur_agricole,2029-01-01,17.87,0,0,,600,haute,"L. 731-42, 2° : la somme des taux du chef, 17,15 + 0,72 %"
+msa_non_salaries/avi,1993-01-01,3.06,,,,800,haute,"décret n° 93-1153 : la part due sur 800 SMIC au moins (D. 731-120, 1°)"
+msa_non_salaries/avi,1994-01-01,3.1,,,,800,haute,"décret n° 94-715 : la part due sur 800 SMIC au moins (D. 731-120, 1°)"
+msa_non_salaries/avi,1996-01-01,3.2,,,,800,haute,"décret n° 96-679 : la part due sur 800 SMIC au moins (D. 731-120, 1°)"
+msa_non_salaries/avi,2012-01-01,3.21,,,,800,haute,"D. 731-121 : la part due sur 800 SMIC au moins (D. 731-120, 1°)"
+msa_non_salaries/avi,2013-01-01,3.26,,,,800,haute,"D. 731-121 : la part due sur 800 SMIC au moins (D. 731-120, 1°)"
+msa_non_salaries/avi,2014-01-01,3.28,,,,800,haute,"D. 731-121 : la part due sur 800 SMIC au moins (D. 731-120, 1°)"
+msa_non_salaries/avi,2015-01-01,3.3,,,,800,haute,"D. 731-121 : la part due sur 800 SMIC au moins (D. 731-120, 1°)"
+msa_non_salaries/avi,2016-01-01,3.32,,,,800,haute,"D. 731-121 : la part due sur 800 SMIC au moins (D. 731-120, 1°)"
+msa_non_salaries/avi,2026-01-01,,,,,,haute,"décret n° 2025-1417 : une seule cotisation, sur 600 SMIC au moins"
+cafat_nouvelle_caledonie,1958-01-01,0,0,,,,haute,aucune cotisation de vieillesse avant le 1er septembre 1961
+cafat_nouvelle_caledonie,1961-09-01,1.67,3.33,,,,haute,"délibération n° 300 du 17 juin 1961, article 40, et n° 350"
+cafat_nouvelle_caledonie,1969-01-01,1.42,2.83,,,,haute,délibération n° 78/CP
+cafat_nouvelle_caledonie,1975-10-01,1.42,3.83,,,,haute,délibération n° 187
+cafat_nouvelle_caledonie,1976-01-01,1.92,3.83,,,,haute,délibération n° 262
+cafat_nouvelle_caledonie,1983-07-01,2.33,6.17,,,,haute,délibération n° 570
+cafat_nouvelle_caledonie,1985-06-01,3.33,8.17,,,,haute,délibération n° 74
+cafat_nouvelle_caledonie,1987-04-01,3.42,8.35,,,,haute,délibération n° 132
+cafat_nouvelle_caledonie,1993-01-01,3.16,7.82,,,,haute,délibération n° 370
+cafat_nouvelle_caledonie,1998-04-01,3.71,8.92,,,,haute,"délibération n° 264/CP, article 4"
+cafat_nouvelle_caledonie,1999-01-01,3.9,9.1,,,,haute,"délibération n° 264/CP, article 4"
+cafat_nouvelle_caledonie,2009-04-01,4.2,9.8,,,,haute,délibération n° 70/CP

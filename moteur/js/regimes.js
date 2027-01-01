@@ -4814,6 +4814,55 @@ export class ContributionsEmployeurPubliques {
 const REGIME_DES_MILITAIRES = "fonction_publique_etat";
 
 /**
+ * Ce que chaque régime a prélevé, l'année que coupe un texte comprise, pour le
+ * compte seul (`legislation/taux_verses.csv`, action 182) : les taux que la
+ * fiche ne dit pas, ou dit au 1er janvier. `null` : la fiche parle.
+ */
+export class TauxVerses {
+  constructor(paquet) {
+    this._lignes = paquet.taux_verses ?? {};
+  }
+
+  /**
+   * Les taux de l'année, moyenne de ses douze mois, ceux de l'`affiliation` où
+   * elle a les siens : l'assuré et l'employeur sur l'assiette de la fiche, et
+   * leur `total` où la table a les deux, puis les mêmes sur tout le salaire,
+   * leur fiabilité, et l'assiette en SMIC horaires de qui cotise sur un
+   * forfait. Chaque ligne vaut jusqu'à la suivante, la dernière pour toutes les
+   * années qui viennent.
+   */
+  de(regime, annee, affiliation = null) {
+    const lignes = this._lignes[`${regime}/${affiliation}`] ?? this._lignes[regime] ?? [];
+    const ligne = lignes.findLast(([debut]) => debut <= annee);
+    if (ligne === undefined) {
+      return null;
+    }
+    const [, assure, employeur, assureTotalite, employeurTotalite, fiabilite,
+      assietteSmic = null] = ligne;
+    return { assure, employeur, assureTotalite, employeurTotalite, fiabilite, assietteSmic,
+      total: assure === null || employeur === null ? null : assure + employeur };
+  }
+
+  /**
+   * Le taux prélevé sur tout le salaire, au-dessus du plafond compris, et la
+   * part qu'en paie l'assuré : ceux de la table où elle parle, de la fiche
+   * ailleurs.
+   * @returns {[number, number]}
+   */
+  surLaTotalite(regime, periode, annee, sansEmployeur = false, affiliation = null) {
+    const taux = periode.tauxDuCotisant(sansEmployeur)[1];
+    const part = periode.part_salariale_deplafonnee;
+    const lus = this.de(regime, annee, affiliation);
+    if (lus === null || (lus.assureTotalite === null && lus.employeurTotalite === null)) {
+      return [taux, part];
+    }
+    const assure = lus.assureTotalite ?? taux * part;
+    const total = assure + (lus.employeurTotalite ?? taux * (1.0 - part));
+    return [total, total > 0 ? assure / total : 0.0];
+  }
+}
+
+/**
  * Ce que paie la contribution de l'État employeur, poste par poste.
  *
  * Portage de ``PartRetraiteSeuleEtat``. La Cour des comptes a décomposé le

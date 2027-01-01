@@ -19,7 +19,7 @@ import {
 } from "./carriere.js";
 import {
   ClassesCotisation, ContributionsEmployeurPubliques, PartRetraiteSeuleEtat,
-  CotisationsDesCultes, FichesDatees, SalairesForfaitaires, ValeursPoint,
+  CotisationsDesCultes, FichesDatees, SalairesForfaitaires, TauxVerses, ValeursPoint,
 } from "./regimes.js";
 import { Fiabilite } from "./serie.js";
 import { REGIME_DE_MAYOTTE } from "./macro.js";
@@ -33,6 +33,13 @@ import {
 
 /** Le seul régime dont la contribution employeur est un taux d'équilibre. */
 const REGIME_ETAT = "fonction_publique_etat";
+
+/**
+ * L'assurance vieillesse individuelle des non-salariés agricoles, comprise dans
+ * le taux de leur régime, mais due sur un minimum plus haut que le reste : la
+ * ligne de la table des taux versés qui donne son taux et ce minimum.
+ */
+const AVI_AGRICOLE = { regime: "msa_non_salaries", serie: "msa_non_salaries/avi" };
 
 /**
  * Taux total et taux salarié effectifs d'un revenu annuel sous un barème du
@@ -113,6 +120,8 @@ export class ConstructeurCompte {
     this.transition = transition;
     this._tauxPivot = new Map();
     this.contributionsPubliques = new ContributionsEmployeurPubliques(macro.paquet);
+    // Ce que chaque régime a prélevé, au jour de chaque changement de taux.
+    this.tauxVerses = new TauxVerses(macro.paquet);
     this.classes = new ClassesCotisation(macro.paquet);
     this.grilles = new SalairesForfaitaires(macro.paquet);
     this.cotisationsCultes = new CotisationsDesCultes(macro.paquet);
@@ -200,8 +209,8 @@ export class ConstructeurCompte {
         if (borneBasse > 0) {
           continue;
         }
-        total += periode.taux_cotisation_retraite
-          + periode.taux_cotisation_deplafonnee;
+        total += (this.tauxVerses.de(code, annee)?.total ?? periode.taux_cotisation_retraite)
+          + this.tauxVerses.surLaTotalite(code, periode, annee)[0];
       }
     }
     this._tauxPivot.set(annee, total);
@@ -269,42 +278,77 @@ export class ConstructeurCompte {
   }
 
   /**
+   * Ce que l'assurance vieillesse individuelle d'un non-salarié agricole ajoute
+   * à `assiette`, celle du reste de sa cotisation : son taux, sur ce qui manque
+   * à cette assiette pour atteindre son minimum à elle, 800 SMIC horaires.
+   */
+  _aviAgricole(code, annee, assiette, part) {
+    const avi = code === AVI_AGRICOLE.regime
+      ? this.tauxVerses.de(AVI_AGRICOLE.serie, annee) : null;
+    return avi === null || avi.assure === null ? 0.0 : avi.assure
+      * Math.max(0.0, avi.assietteSmic * this._smicHoraire(annee) * part - assiette);
+  }
+
+  /**
+   * Le salaire minimum horaire au 1er janvier. Les années où sa série ne
+   * commence pas encore, celui que donne le SMIG de l'année, pour cinquante-deux
+   * semaines de quarante heures.
+   */
+  _smicHoraire(annee) {
+    const { smic_horaire: horaire } = this.macro;
+    return annee < horaire.premiereAnnee
+      ? this.macro.smicAnnuel(annee) / (52 * 40) : horaire.valeur(annee);
+  }
+
+  /**
    * Taux à porter au compte, sa part employeur, d'où elle vient et ce qu'elle
-   * vaut.
+   * vaut : ceux que la table des taux versés donne à l'année, ceux de la fiche
+   * où elle se tait.
    *
    * @returns {[number, number, string, number]} taux, part employeur, origine,
    *   fiabilité.
    */
   tauxEffectif(regime, periode, annee, sansEmployeur = false,
-    partSalarialeSeule = false, militaire = false) {
+    partSalarialeSeule = false, militaire = false, affiliation = null) {
     const part = this.parametres.part_cotisation;
     const taux = periode.taux_cotisation_retraite;
+    const lus = this.tauxVerses.de(regime, annee, affiliation);
+    const fiabilite = lus === null ? Fiabilite.CERTIFIEE : lus.fiabilite;
+    const total = lus === null ? null : lus.total;
 
     if (sansEmployeur) {
       // Un non-salarié paie tout : la répartition de la fiche est celle d'un
       // salarié du même régime, elle ne le concerne pas. Au régime général,
       // il paie aussi son barème à lui (D. 633-3).
-      return [periode.tauxDuCotisant(true)[0], 0.0, "", Fiabilite.CERTIFIEE];
+      return [total ?? periode.tauxDuCotisant(true)[0], 0.0, "", fiabilite];
     }
 
+    const retenue = lus?.assure ?? periode.tauxCotisationSalarie;
     if (partSalarialeSeule) {
       // Un auteur paie la part du salarié, et personne l'autre : le compte
       // porte cette part sous TOUTES les conventions, parce qu'elle est tout
       // ce qui a été versé.
-      return [periode.tauxCotisationSalarie, 0.0, "", Fiabilite.CERTIFIEE];
+      return [retenue, 0.0, "", fiabilite];
     }
 
     if (part === PartCotisation.SALARIALE) {
-      return [periode.tauxCotisationSalarie, 0.0, "", Fiabilite.CERTIFIEE];
+      return [retenue, 0.0, "", fiabilite];
     }
 
     if (periode.perimetre_taux !== "agent_seul") {
       // Le privé : la fiche porte le total, et sa part salariale dit combien
       // l'employeur y met.
-      return [taux, taux - periode.tauxCotisationSalarie, "", Fiabilite.CERTIFIEE];
+      return total === null
+        ? [taux, taux - periode.tauxCotisationSalarie, "", fiabilite]
+        : [total, lus.employeur, "", fiabilite];
     }
 
     if (part === PartCotisation.TOTALE) {
+      // La contribution de l'employeur que la table donne au jour près, ou
+      // qu'aucune série n'a : l'armateur, l'étude de notaire.
+      if (lus !== null && lus.employeur !== null) {
+        return [retenue + lus.employeur, lus.employeur, "appelee", fiabilite];
+      }
       // Pour un militaire de l'État, le taux propre aux militaires.
       const contribution = this.contributionsPubliques.taux(regime, annee, militaire);
       if (contribution !== null) {
@@ -320,20 +364,21 @@ export class ConstructeurCompte {
             proportion = contribution[3] ? parts.militaire : parts.militaireSurTauxCivil;
           }
           const employeur = contribution[0] * proportion;
-          const fiabilite = Math.min(contribution[2], annee === parts.annee
-            ? Fiabilite.HAUTE : Fiabilite.ESTIMEE);
-          return [taux + employeur, employeur, "retraite_seule", fiabilite];
+          return [retenue + employeur, employeur, "retraite_seule",
+            Math.min(fiabilite, contribution[2], annee === parts.annee
+              ? Fiabilite.HAUTE : Fiabilite.ESTIMEE)];
         }
-        return [taux + contribution[0], contribution[0], contribution[1], contribution[2]];
+        return [retenue + contribution[0], contribution[0], contribution[1],
+          Math.min(fiabilite, contribution[2])];
       }
       // Aucune série : on retombe sur l'effort total d'un salarié du privé de
       // la même année, et l'écart avec la retenue est une ESTIMATION de la part
       // employeur, pas une somme retrouvée.
       const pivot = this.tauxPivotPrive(annee);
-      if (pivot <= taux) {
-        return [taux, 0.0, "repli", Fiabilite.ESTIMEE];
+      if (pivot <= retenue) {
+        return [retenue, 0.0, "repli", Fiabilite.ESTIMEE];
       }
-      return [pivot, pivot - taux, "repli", Fiabilite.ESTIMEE];
+      return [pivot, pivot - retenue, "repli", Fiabilite.ESTIMEE];
     }
 
     // TOTALE_ALIGNEE : l'ancienne convention, conservée comme contrefactuel.
@@ -876,11 +921,12 @@ export class ConstructeurCompte {
         }
         // Le collaborateur et l'aide familial agricoles cotisent sur un
         // forfait, quel que soit leur revenu, et non au plancher du chef
-        // (D. 731-123 ; D. 732-155, II) : `assietteDuCollaborateur`, comme le
-        // scénario 1. Voir compte.py.
-        const forfaitCollaborateur = assietteDuCollaborateur(code, ligne);
+        // (D. 731-123 ; D. 732-155, II) : au régime de base, celui de la table des
+        // taux versés, depuis 1952 ; ailleurs, celui du scénario 1.
+        const forfaitCollaborateur = this.tauxVerses.de(code, annee, ligne.affiliation)
+          ?.assietteSmic ?? assietteDuCollaborateur(code, ligne);
         if (forfaitCollaborateur !== null) {
-          assiette = forfaitCollaborateur * this.macro.smic_horaire.valeur(annee) * part;
+          assiette = forfaitCollaborateur * this._smicHoraire(annee) * part;
         }
         // LA PART PROPORTIONNELLE DISPENSÉE au début de l'exercice : seul le
         // forfait est versé. Voir `dispenseDeDebut`.
@@ -921,6 +967,9 @@ export class ConstructeurCompte {
           forfait = forfaitDeLAnnee
             * (periode.forfait_entier_l_annee_partielle ? 1.0 : part);
         }
+        // L'ASSURANCE VIEILLESSE INDIVIDUELLE des non-salariés agricoles, pour ce
+        // que son minimum a de plus que l'assiette du reste : `_aviAgricole`.
+        forfait += this._aviAgricole(code, annee, assiette, part);
         // LA COTISATION PAR CLASSES. La Cipav, avant 2023, ne prélevait ni un
         // taux ni un forfait : elle rangeait l'assuré dans un des huit paliers
         // de son barème et appelait le montant du palier. Ni l'assiette ni le
@@ -936,11 +985,11 @@ export class ConstructeurCompte {
         }
 
         const [taux, tauxEmployeur, origine, fiabiliteTaux] = this.tauxEffectif(
-          code, periode, annee, sansEmployeur, partSalarialeSeule, militaire,
+          code, periode, annee, sansEmployeur, partSalarialeSeule, militaire, ligne.affiliation,
         );
+        fiabilite = Math.min(fiabilite, fiabiliteTaux);
         if (origine) {
           origines.push(origine);
-          fiabilite = Math.min(fiabilite, fiabiliteTaux);
         }
         let montant = classe !== null
           ? classe[0] * (annuelle ?? part)
@@ -993,16 +1042,18 @@ export class ConstructeurCompte {
         // paraissent perdre plus qu'ils ne perdent.
         // L'artisan et le commerçant, au régime général depuis 2018, versent
         // leur taux propre sur la totalité : 0,60 %, puis 0,72 % depuis 2025.
-        // Le régime des cultes la prélève sur son forfait, et non sur le
-        // revenu de l'assuré ; de 1979 à 1997, les arrêtés la comprennent.
-        const baseDeplafonnee = !periode.assiette_forfaitaire ? base
-          : cultes !== null ? 0.0 : repere;
-        const deplafonnee = baseDeplafonnee * periode.tauxDuCotisant(sansEmployeur)[1];
+        // L'exploitant agricole, sur tout son revenu, relevé au même minimum
+        // que le reste (D. 731-120, 2°). Le régime des cultes la prélève sur
+        // son forfait, et non sur le revenu de l'assuré ; de 1979 à 1997, les
+        // arrêtés la comprennent.
+        const baseDeplafonnee = periode.assiette_forfaitaire
+          ? (cultes !== null ? 0.0 : repere)
+          : (periode.assiette_plancher ? Math.max(base, repere) : base);
+        const [tauxTotalite, partTotalite] = this.tauxVerses.surLaTotalite(
+          code, periode, annee, sansEmployeur, ligne.affiliation);
+        const deplafonnee = baseDeplafonnee * tauxTotalite;
         if (deplafonnee > 0) {
-          let partAgent = periode.part_salariale_deplafonnee;
-          if (sansEmployeur) {
-            partAgent = 1.0;
-          }
+          const partAgent = sansEmployeur ? 1.0 : partTotalite;
           montant += this.parametres.part_cotisation === PartCotisation.SALARIALE
             || partSalarialeSeule
             ? deplafonnee * partAgent : deplafonnee;
@@ -1061,7 +1112,7 @@ export class ConstructeurCompte {
             // Même règle que pour `tauxEmployeur` ci-dessus : sous
             // `salariale`, le compte ne porte que la part de l'assuré, et la
             // mesure de l'effort patronal est nulle.
-            partEmployeur += deplafonnee * (1.0 - periode.part_salariale_deplafonnee);
+            partEmployeur += deplafonnee * (1.0 - partTotalite);
           }
         }
         retenus.push(code);

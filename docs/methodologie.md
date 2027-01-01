@@ -201,7 +201,7 @@ Ce que la correction déplace est modeste, et le dire fait partie de la
 correction : les cotisations se concentrent sur les dernières années d'une
 carrière, où les deux règles coïncident. La ligne de référence du scénario
 rétroactif passe de <!--chiffre:mesure(ecart?scenario=2&generation=1920&indexation=prix)-->-91,1<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1920&indexation=revalorisation_portee_au_compte)-->-85,6<!--/--> % pour la génération 1920, de
-<!--chiffre:mesure(ecart?scenario=2&generation=1930&indexation=prix)-->-89,4<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1930&indexation=revalorisation_portee_au_compte)-->-87,7<!--/--> % pour 1930, ne bouge pas pour 1945
+<!--chiffre:mesure(ecart?scenario=2&generation=1930&indexation=prix)-->-89,5<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1930&indexation=revalorisation_portee_au_compte)-->-87,7<!--/--> % pour 1930, ne bouge pas pour 1945
 (<!--chiffre:mesure(ecart?scenario=2&generation=1945&indexation=prix)-->-84,6<!--/--> % contre <!--chiffre:mesure(ecart?scenario=2&generation=1945&indexation=revalorisation_portee_au_compte)-->-84,6<!--/--> %), et l'écart s'inverse pour
 les carrières entièrement postérieures à 1987 (<!--chiffre:mesure(ecart?scenario=2&generation=1958&indexation=prix)-->-80,3<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1958&indexation=revalorisation_portee_au_compte)-->-80,8<!--/--> % pour
 1958) : depuis 1990, les arrêtés revalorisent un peu moins vite que les prix
@@ -338,7 +338,7 @@ la fenêtre, ce qui gonfle le coefficient d'une vingtaine de pour cent à cinq a
 ×<!--chiffre:mesure(cumul_indexation?regle=pib_nominal&de=1940&a=2025)-->3 442,3<!--/--> à ×<!--chiffre:mesure(cumul_indexation?regle=pib_nominal&lissage=5&de=1940&a=2025)-->4 152,7<!--/--> dans le tableau plus haut, alors qu'il croît *moins* vite
 que la masse salariale (×<!--chiffre:mesure(cumul_indexation?regle=masse_salariale&de=1940&a=2025)-->3 685,1<!--/-->). Sur une carrière, l'écart entre lissé et non
 lissé retombe à un ou deux points : règle par défaut, génération 1930,
-<!--chiffre:mesure(ecart?scenario=2&generation=1930)-->-84,0<!--/--> % sans lissage, <!--chiffre:mesure(ecart?scenario=2&generation=1930&lissage=3)-->-82,9<!--/--> % à trois ans, <!--chiffre:mesure(ecart?scenario=2&generation=1930&lissage=5)-->-82,0<!--/--> % à cinq.
+<!--chiffre:mesure(ecart?scenario=2&generation=1930)-->-84,1<!--/--> % sans lissage, <!--chiffre:mesure(ecart?scenario=2&generation=1930&lissage=3)-->-83,0<!--/--> % à trois ans, <!--chiffre:mesure(ecart?scenario=2&generation=1930&lissage=5)-->-82,1<!--/--> % à cinq.
 
 Aucun plancher n'est appliqué par défaut : le taux peut être négatif, ce qui est
 la conséquence logique de la règle (`plancher_indexation`).
@@ -1345,7 +1345,8 @@ sont lues dans l'article qui les fixe — article 2 du décret n° 81-1013 puis
 `scripts/fetch/dila_legi_taux_cotisation.py`. Trois conventions les
 accompagnent. Le **taux retenu est celui du 1er janvier**, comme partout
 ailleurs dans le dépôt : un relèvement du 30 juillet 1986 ne commande que 1987,
-et la réforme du 1er février 1991 que 1992. Le **renvoi d'un article à un autre
+et la réforme du 1er février 1991 que 1992 ; le compte seul les prend à leur
+date (« Chaque taux pour ses mois », plus bas). Le **renvoi d'un article à un autre
 est suivi** et non recopié : c'est le II de `D. 741-35`, et non une convention
 du dépôt, qui aligne les salariés agricoles sur le régime général depuis 2014 —
 avant cette date, leur employeur payait un point de moins. Et un **décret qui
@@ -1403,7 +1404,8 @@ le traitement indiciaire brut et la NBI, à l'exclusion des primes — exactemen
 l'assiette `hors_primes` des fiches ; et pour les six régimes lus au *Journal
 officiel*, c'est le même texte qui fixe la retenue de l'agent et la contribution
 de l'employeur, sur la même assiette, ce qui rend leur somme lisible. Le **taux
-retenu est celui du 1er janvier**, comme partout ailleurs dans le dépôt ; deux
+retenu est celui du 1er janvier**, comme partout ailleurs dans le dépôt, sauf au
+compte, qui le prend à sa date (« Chaque taux pour ses mois ») ; deux
 abattements d'un mois y échappent volontairement, décembre 2009 et décembre
 2013, qui soldent l'exercice budgétaire, et les arrêtés annuels de la RATP, des
 IEG et de la SNCF y échappent aussi, parce qu'ils datent leur taux par
@@ -1413,8 +1415,8 @@ provisionnel appelé d'avance : les deux diffèrent de six dixièmes de point po
 la SNCF en 2018. Enfin, **là où la série n'existe pas, le modèle le dit** :
 avant 1992 pour la SNCF, avant 1995 pour l'État, avant 1948 pour la CNRACL,
 avant 2007 pour la RATP, après 2020 pour les IEG, avant 1983 pour le FSPOEIE,
-et pour les six régimes spéciaux qui n'en publient aucune, la part patronale est estimée par l'effort
-d'un salarié du privé de la même année, la fiabilité retombe à `estimee`, et le
+et pour les régimes spéciaux dont aucun texte lu ne donne la contribution, la
+part patronale est estimée par l'effort d'un salarié du privé de la même année, la fiabilité retombe à `estimee`, et le
 nombre d'années concernées est affiché sous la simulation.
 
 **Ces taux sont ceux de l'employeur, non ceux de l'équilibre.** Lu dans les
@@ -1427,16 +1429,52 @@ somme T1 + T2 laisse dehors la subvention d'équilibre. La ligne de l'État est 
 seule exception : son taux est fixé pour équilibrer le compte d'affectation
 spéciale, et il est donc l'un et l'autre.
 
-**Une réserve propre aux mines.** Lu le 15 septembre 2026 : depuis 1991,
-l'exploitant doit aussi 1,6 % sur
-la TOTALITÉ des rémunérations, en plus des 7,75 % dus dans la limite du plafond.
-La fiche du régime minier a une assiette plafonnée, où ces 1,6 % n'ont pas de
-place : ils ne sont pas portés, et la contribution de l'employeur minier est
-donc, après 1991, un plancher.
+**Une part propre aux mines.** Depuis le 1er février 1991, l'exploitant doit
+aussi <!--chiffre:cellule(data/reference/legislation/taux_verses.csv:employeur_totalite?regime=mines&date_effet=1991-02-01)-->1,6<!--/--> % sur
+la TOTALITÉ des rémunérations, en plus des <!--chiffre:maximum(data/reference/legislation/contribution_employeur_public.csv:taux*100?regime=mines)-->7,75<!--/--> % dus dans la limite du plafond
+(décret n° 46-2769, articles 52 et 90). La fiche du régime minier a une assiette
+plafonnée, où ils n'ont pas de place : la table des taux versés les porte au
+compte.
 
 La marche 2005 → 2006, où le taux de l'État passe de <!--chiffre:cellule(data/reference/legislation/contribution_employeur_public.csv:taux*100?regime=fonction_publique_etat&annee=2005)-->59,4<!--/--> % à <!--chiffre:cellule(data/reference/legislation/contribution_employeur_public.csv:taux*100?regime=fonction_publique_etat&annee=2006)-->49,9<!--/--> %, n'est pas
 une baisse du coût des droits : c'est un changement de mesure, le périmètre du
 taux implicite étant plus étroit que celui du CAS.
+
+#### Chaque taux pour ses mois
+
+Un compte notionnel reçoit ce qui a été versé. Quand un texte change un taux en
+cours d'année, le compte prend la moyenne de ses douze mois, et non le taux du
+1er janvier que gardent les fiches. La retenue du fonctionnaire est passée de
+<!--chiffre:cellule(data/reference/legislation/taux_verses.csv:assure?regime=fonction_publique_etat&date_effet=1991-01-01)-->8,9<!--/--> à <!--chiffre:cellule(data/reference/legislation/taux_verses.csv:assure?regime=fonction_publique_etat&date_effet=1991-02-01)-->7,85<!--/--> % le 1er février 1991 : son compte reçoit cette année-là
+<!--chiffre:tenu(test_la_moyenne_de_l_annee_pese_chaque_taux_de_ses_mois)-->7,9375<!--/--> % de son traitement. La table
+`legislation/taux_verses.csv` donne ces changements à leur date, chacun avec son
+texte, et se tait partout où le taux de la fiche vaut toute l'année. Le
+scénario 1 ne la lit pas ; la fiche de paie la lit, qui prélève ce que le compte
+reçoit.
+
+Elle porte aussi les taux qu'aucune fiche n'a :
+
+- la contribution de l'**armateur**, <!--chiffre:cellule(data/reference/legislation/taux_verses.csv:employeur?regime=marins&date_effet=1977-07-01)-->17,7<!--/--> % du salaire forfaitaire du marin depuis
+  juillet 1977, <!--chiffre:cellule(data/reference/legislation/taux_verses.csv:employeur?regime=marins&date_effet=1991-02-01)-->19,3<!--/--> % depuis février 1991. Le compte prêtait au marin la
+  part patronale d'un salarié du privé ;
+- celle de l'**étude de notaire**, <!--chiffre:cellule(data/reference/legislation/taux_verses.csv:employeur?regime=crpcen&date_effet=2026-01-01)-->16,91<!--/--> % depuis 2026. Jusqu'en 2017, une seule
+  cotisation payait la vieillesse et la maladie : la vieillesse est ce qui reste
+  une fois ôtée la maladie du régime général, et avant 1984, où cette part n'est
+  pas connue, elle garde la proportion de 1984 ;
+- la **Nouvelle-Calédonie**, où la caisse n'a prélevé pour la vieillesse qu'à partir
+  du 1er septembre 1961, <!--chiffre:cellule(data/reference/legislation/taux_verses.csv:assure?regime=cafat_nouvelle_caledonie&date_effet=1961-09-01)-->1,67<!--/--> % à l'assuré et <!--chiffre:cellule(data/reference/legislation/taux_verses.csv:employeur?regime=cafat_nouvelle_caledonie&date_effet=1961-09-01)-->3,33<!--/--> % à l'employeur, contre <!--chiffre:cellule(data/reference/legislation/taux_verses.csv:assure?regime=cafat_nouvelle_caledonie&date_effet=2009-04-01)-->4,2<!--/-->
+  et <!--chiffre:cellule(data/reference/legislation/taux_verses.csv:employeur?regime=cafat_nouvelle_caledonie&date_effet=2009-04-01)-->9,8<!--/--> % depuis avril 2009 ;
+- le **collaborateur de l'exploitant agricole**, qui cotise sur un forfait à ses
+  propres taux, et qui ne devait avant 1994 que l'assurance vieillesse
+  individuelle, sans points.
+
+L'exploitant agricole n'a pas de taux changé en cours d'année : sa fiche porte
+depuis 1993 la somme de ses trois cotisations et, jusqu'en 2013, de celle de
+son département à son taux moyen. Deux choses restent approchées. Une ligne qui
+ne compte que les mois d'avant un départ, ou d'après une embauche, reçoit la
+moyenne de l'année entière. Et la remise forfaitaire de <!--chiffre:illustration()-->42<!--/--> francs par mois,
+déduite de février 1991 à la mi-1995 de la cotisation de chaque assuré (loi n° 91-73,
+article 28), n'est pas ôtée.
 
 ### Scénarios 4 et 5 — les mêmes, part patronale comprise
 
@@ -2292,7 +2330,7 @@ d'attendre une réforme.
 
 ### Sources
 
-`data/sources.yaml` recense les <!--chiffre:entrees(data/sources.yaml:institutions.*.jeux)-->325<!--/--> jeux de données des
+`data/sources.yaml` recense les <!--chiffre:entrees(data/sources.yaml:institutions.*.jeux)-->326<!--/--> jeux de données des
 <!--chiffre:entrees(data/sources.yaml:institutions)-->45<!--/--> institutions, avec pour chacun l'URL, le mode
 d'accès et l'état d'intégration.
 

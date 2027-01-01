@@ -48,7 +48,9 @@ inventaire:
     justifiant de vingt-cinq années de cotisations — et le moteur n'en porte
     qu'un : la fiche garde le second. Avant 1984, la part vieillesse de la
     cotisation de l'assuré, que les décrets de taux (1977, 1979) ne
-    séparent pas de la maladie, reste estimée à 11 % ; ceux de 1967 à 1970,
+    séparent pas de la maladie, reste estimée à 11 % dans la fiche ; le compte
+    notionnel prend celle qui a été versée, à sa proportion de 1984
+    (`legislation/taux_verses.csv`) ; ceux de 1967 à 1970,
     lus au fac-similé, ne la séparent pas non plus : 4,75 % à la charge des
     notaires (décret n° 67-601), puis 6,75 % aux notaires et 8,75 % aux
     clercs à compter du 1er juin 1968 (décret n° 68-434), puis 7,45 % aux notaires
@@ -1126,8 +1128,10 @@ cotisation:
       91-613, article 4, 2° (16,65 % en 1991, 15,35 % fin 1996, 10,60 % fin
       1997, 12,23 % en 2010, 13,23 % en 2011, 13,38 % à 13,63 % de 2014 à
       2017). La maladie du salarié : décret n° 81-1013, article 1er
-      (LEGIARTI000006762051), puis D. 242-3 : 5,50 %, 5,90 % en juin 1988,
-      6,80 % en juin 1991, 5,50 % fin 1996, 0,75 % fin 1997. De 1992 à
+      (LEGIARTI000006762051), puis D. 242-3 : 5,50 %, 5,90 % en juillet
+      1987 (décret n° 87-453, article 1er, LEGIARTI000006770335, que
+      D. 242-3 reprend en juin 1988), 6,80 % en juin 1991, 5,50 % fin 1996,
+      0,75 % fin 1997. De 1992 à
       2009, 9,85 % ; en 2017, 12,88 %, à 0,05 point des 12,93 % de 2018. Les
       arrêtés de répartition des ressources de la caisse (68 % en 1984,
       81,38 % en 2012, 78,34 % en 2013) sont des régularisations après coup
@@ -1150,7 +1154,7 @@ cotisation:
   - du: 1988-01-01
     au: 1989-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.1130
+    taux_cotisation_retraite: 0.1090
     perimetre_taux: agent_seul
   - du: 1989-01-01
     au: 1990-01-01
@@ -1261,7 +1265,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-27, regle: "8faec9d96048"}
+  relue: {le: 2027-01-01, regle: "bf213811fe10"}
   ident: crpcen
   rang: 300
   famille: special
