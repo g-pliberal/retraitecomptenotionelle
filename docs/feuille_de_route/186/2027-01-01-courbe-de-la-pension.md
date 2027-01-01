@@ -65,3 +65,7 @@ proposition : à 90 ans, 4 % de moins pour une carrière au salaire moyen partie
 14 % pour le retraité ci-dessus, et la page le dit. Les systèmes 2 et 3, dont la
 pension suit aussi les salaires, en bougeraient avec elle : ils sont théoriques, et
 leur calcul est en cours de relecture.
+
+*Suite du 1er janvier 2027.* La suite de GitHub a vu rouge sur la courbe : un retraité
+qui saisit sa pension lisait la courbe avant le revenu que cette pension suppose, la
+réponse à sa question. Ce revenu passe maintenant juste sous le résumé, la courbe après.

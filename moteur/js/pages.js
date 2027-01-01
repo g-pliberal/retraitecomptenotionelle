@@ -7812,16 +7812,17 @@ ${uniteReference}.</p>`;
   // dépliant le montre (action 138, étape 10).
   const controle = contexte.controleDuReleve(saisie);
 
-  // Le résumé d'abord, la clé de lecture ensuite, les montants enfin, et les
-  // repères techniques après eux.
+  // Le résumé d'abord, le revenu que suppose une pension saisie, la courbe de qui
+  // passe par étapes, puis la clé de lecture et les montants, et les repères
+  // techniques après eux.
   return `
 <h2 id="resultats" tabindex="-1">Résultats\
 ${lectureDesMontants(contexte, comparaison, saisie)}</h2>
 ${enBref(contexte, comparaison, saisie, montants, constants, capitaliseVolontaire,
     capitalise, finances)}
+${revenuDeduit(contexte, comparaison, saisie, montants)}
 ${courbeDeLaPension(contexte, comparaison, saisie, montants, true)}
 ${lecture}
-${revenuDeduit(contexte, comparaison, saisie, montants)}
 <div class="carte">
   ${basculeMontants(saisie, contexte.echelle(saisie), montants.tauxPension)}
   <div class="scenarios">${scenarios}</div>

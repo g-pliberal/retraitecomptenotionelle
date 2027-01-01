@@ -958,15 +958,16 @@ def test_la_pension_saisie_est_celle_que_le_systeme_actuel_sert(pension, mode):
 
 
 def test_le_revenu_deduit_est_annonce_avant_les_quatre_montants():
-    """La réponse à la question posée passe devant la réponse aux autres."""
+    """La réponse à la question posée passe devant la réponse aux autres — devant la
+    courbe de la pension aussi, ouverte chez ce retraité (action 186)."""
     _, corps = rendre("/simuler", {
         "saisie_par": "pension", "pension": "1500",
         "naissance": "1955-06-01", "debut": "1975-01", "liquidation": "2017-06",
     })
     assert "Le revenu que votre pension suppose" in corps
-    assert corps.index("Le revenu que votre pension suppose") < corps.index(
-        "Système de répartition actuel"
-    )
+    revenu = corps.index("Le revenu que votre pension suppose")
+    assert revenu < corps.index('<section aria-labelledby="annee-par-annee">')
+    assert revenu < corps.index("Système de répartition actuel")
 
 
 def test_le_lien_de_reprise_decrit_la_meme_carriere():
