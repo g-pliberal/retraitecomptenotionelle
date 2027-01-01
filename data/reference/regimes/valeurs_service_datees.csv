@@ -73,6 +73,10 @@
 # (carpimko_points), que la caisse a relevée deux fois cette année-là, 5,09 € par
 # trimestre au 1er janvier et 5,10 € au 1er juillet, puis chaque 1er janvier. Avant,
 # une valeur par an, celle de valeurs_point.csv.
+# cafat_nouvelle_caledonie : la valeur du point des salariés calédoniens (cafat_points),
+# que la caisse fixe pour l'année qui court du 1er avril au 31 mars ; avant 2009, elle la
+# fixait chaque trimestre, et la table en garde une par an, au 1er avril de 2006 à 2008,
+# celle de valeurs_point.csv avant.
 regime,date_effet,valeur,fiabilite
 agirc,1947-01-01,0.006098,certifiee
 agirc,1948-01-01,0.007622,certifiee
@@ -271,6 +275,27 @@ arrco,2015-04-01,1.251300,certifiee
 arrco,2016-11-01,1.251300,certifiee
 arrco,2017-11-01,1.251300,certifiee
 arrco,2018-11-01,1.258800,certifiee
+cafat_nouvelle_caledonie,2006-04-01,1.592368,moyenne
+cafat_nouvelle_caledonie,2007-04-01,1.614339,estimee
+cafat_nouvelle_caledonie,2008-04-01,1.636614,moyenne
+cafat_nouvelle_caledonie,2009-04-01,1.685329,estimee
+cafat_nouvelle_caledonie,2010-04-01,1.735493,estimee
+cafat_nouvelle_caledonie,2011-04-01,1.787151,estimee
+cafat_nouvelle_caledonie,2012-04-01,1.840346,estimee
+cafat_nouvelle_caledonie,2013-04-01,1.895125,estimee
+cafat_nouvelle_caledonie,2014-04-01,1.951534,haute
+cafat_nouvelle_caledonie,2015-04-01,1.986647,moyenne
+cafat_nouvelle_caledonie,2016-04-01,1.996619,haute
+cafat_nouvelle_caledonie,2017-04-01,2.008016,haute
+cafat_nouvelle_caledonie,2018-04-01,2.033156,haute
+cafat_nouvelle_caledonie,2019-04-01,2.048575,haute
+cafat_nouvelle_caledonie,2020-04-01,2.048575,haute
+cafat_nouvelle_caledonie,2021-04-01,2.056787,haute
+cafat_nouvelle_caledonie,2022-04-01,2.073463,haute
+cafat_nouvelle_caledonie,2023-04-01,2.146034,haute
+cafat_nouvelle_caledonie,2024-04-01,2.146034,haute
+cafat_nouvelle_caledonie,2025-04-01,2.146034,haute
+cafat_nouvelle_caledonie,2026-04-01,2.146034,haute
 carpimko_complementaire,2022-01-01,20.360000,haute
 carpimko_complementaire,2022-07-01,20.400000,haute
 carpimko_complementaire,2023-01-01,20.640000,haute

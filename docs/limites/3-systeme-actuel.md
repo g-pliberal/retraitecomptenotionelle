@@ -14,14 +14,17 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   Le même régime de base en connaît une troisième forme pour ce qui précède
   2004 : <!--chiffre:valeur(data/reference/regimes/cnavpl.yaml:cotisation.du=1949-01-01.points_par_trimestre_valide)-->100<!--/--> POINTS PAR TRIMESTRE VALIDÉ, sans égard au montant cotisé. La complémentaire des
   avocats compte ses points depuis sa création, en 1979 ; la caisse n'en publie
-  le prix et les tranches que depuis 2015, et ceux d'avant sont estimés.
+  le prix et les tranches que depuis 2015, et ceux d'avant sont estimés. La CAFAT
+  de Nouvelle-Calédonie de même : le prix de ses points est lu depuis 2015, leur
+  valeur depuis 2014, et l'un et l'autre sont estimés avant (fiche
+  `cafat_valeurs_du_point`).
   Restent au rendement instantané, faute d'une série de prix d'achat, les
   complémentaires des pharmaciens et de l'IRCEC, celles des notaires avant 2004
-  et des vétérinaires avant 2001, quelques petits régimes — CAFAT, tranche B de la Polynésie,
+  et des vétérinaires avant 2001, quelques petits régimes — tranche B de la Polynésie,
   additionnel des enseignants du privé, gérants de débits de tabac avant 2005, conjoints du
   bâtiment —, et les années postérieures au dernier barème publié de
-  l'Agirc-Arrco, de l'Ircantec, du RCI et de la complémentaire des avocats. Le
-  RAFP, lui, a sa série ;
+  l'Agirc-Arrco, de l'Ircantec, du RCI, de la complémentaire des avocats et de la
+  CAFAT. Le RAFP, lui, a sa série ;
 - **montée en charge des réformes** — le modèle a trois horloges, comme le
   droit. Ce qui s'ACQUIERT est lu à l'année travaillée : taux de cotisation,
   assiette et ses bornes, plafond de la Sécurité sociale, prix d'achat du point,

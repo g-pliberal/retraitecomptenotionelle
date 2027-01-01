@@ -838,7 +838,7 @@ pension du scénario 1 de 1,3 % pour un cadre né en 1975 à 17 % pour les
 générations nées entre 1940 et 1955.
 
 Les régimes dont le dépôt n'a pas les barèmes — les complémentaires des pharmaciens
-et de l'IRCEC, la CAFAT, quelques petits régimes —, et les années postérieures au
+et de l'IRCEC, quelques petits régimes —, et les années postérieures au
 dernier barème, gardent l'ancienne approximation : `pension = cotisations revalorisées ×
 rendement instantané`, où le rendement est `valeur de service / (taux d'appel ×
 salaire de référence)`.
@@ -2285,7 +2285,7 @@ d'attendre une réforme.
 
 ### Sources
 
-`data/sources.yaml` recense les <!--chiffre:entrees(data/sources.yaml:institutions.*.jeux)-->323<!--/--> jeux de données des
+`data/sources.yaml` recense les <!--chiffre:entrees(data/sources.yaml:institutions.*.jeux)-->324<!--/--> jeux de données des
 <!--chiffre:entrees(data/sources.yaml:institutions)-->45<!--/--> institutions, avec pour chacun l'URL, le mode
 d'accès et l'état d'intégration.
 

@@ -2597,6 +2597,39 @@
    "valeurs": 121,
    "verifiee_le": "2026-10-14"
   },
+  "valeurs_point_cafat_estimee": {
+   "ajoutees": 0,
+   "colonne": "valeur",
+   "corrigees": 0,
+   "empreinte": "36e376dd18e3dde1",
+   "identiques": 107,
+   "niveau": "estimee",
+   "source": "Valeur de service interpolée entre deux années connues, sur les prix avant 2006 ; prix d'achat d'avant 2015 au rendement de l'année, porté au taux de 14 % (conseil économique et social, avis n° 12/2008 ; délibération n° 300 de 1961)",
+   "valeurs": 107,
+   "verifiee_le": "2026-12-31"
+  },
+  "valeurs_point_cafat_haute": {
+   "ajoutees": 0,
+   "colonne": "valeur",
+   "corrigees": 0,
+   "empreinte": "4882ba9a3e740422",
+   "identiques": 24,
+   "niveau": "haute",
+   "source": "CAFAT, fiches des paramètres de janvier 2017 à juillet 2026 ; chambre territoriale des comptes de Nouvelle-Calédonie, « CAFAT, exercices 2020 et suivants », 2022, annexe 7 ; CLEISS, guide de 2014",
+   "valeurs": 24,
+   "verifiee_le": "2026-12-31"
+  },
+  "valeurs_point_cafat_moyenne": {
+   "ajoutees": 0,
+   "colonne": "valeur",
+   "corrigees": 0,
+   "empreinte": "58212260ea2194d4",
+   "identiques": 7,
+   "niveau": "moyenne",
+   "source": "Valeur de service déduite : 1958 à 1960 et 1969, du salaire horaire de référence (arrêtés n° 61/472 et n° 69-488) ; 2006, 2008 et 2015, de l'avis n° 09/2006 du conseil économique et social et du rapport de la chambre, page 62 et annexe 7",
+   "valeurs": 7,
+   "verifiee_le": "2026-12-31"
+  },
   "valeurs_point_carcdsf_estimees": {
    "ajoutees": 82,
    "colonne": "valeur",

@@ -19,7 +19,7 @@ notes: >-
   Salariés de Nouvelle-Calédonie, affiliés à la CAFAT : pension en points,
   servie à taux plein à 62 ans avec trente-sept années d'activité (2026),
   après une montée de 60 à 62 ans et de 35 à 37 ans engagée en 2023. Taux de
-  2026 projeté sur toute la période, rendement de chaque année.
+  2026 projeté sur toute la période, points au prix de chaque année.
 hors_repartition: false
 inventaire:
   section: prive_base
@@ -39,15 +39,14 @@ inventaire:
     - {reference: "gouvernement de la Nouvelle-Calédonie, page « Retraite » (gouv.nc/retraite, lue le 25 décembre 2026) : 2,9 milliards de francs de cotisations par mois en 2025, 3,8 milliards de pensions ; « Les réserves financières du régime ont été épuisées en mai 2026. Le versement des pensions est depuis assuré grâce au soutien financier de l'État » (hors JORF)", id: null, fiche: "gouvernement de la Nouvelle-Calédonie, page « Retraite » : les réserves épuisées, l'aide de l'État"}
     - {reference: "loi du pays portant diverses mesures structurelles en faveur du redressement de la branche assurance vieillesse et veuvage, adoptée par le congrès le 22 décembre 2026, non promulguée au 25 décembre (hors JORF) : deux tranches de cotisation, la seconde sans plafond ; une retraite par capitalisation en plus, obligatoire, sauf pour qui a plus de quarante-cinq ans quand sa délibération entre en vigueur, qui n'y a pas droit ; une contribution provisoire sur les pensions ; en vigueur le 1er juillet 2027 (article 5)", id: null}
   manque: >-
-    Le rendement est celui que la caisse fixe chaque année, de 12,45 % en
-    2001 à 10,35 % de 2008 à 2015, puis 9 % en 2026 (2 845,44 FCFP de
-    valeur de référence pour un point de 256,09) ; avant 2001 rien n'est
-    publié, et la valeur de 2001 est prolongée ; le moteur le sert, à
-    l'année de la liquidation, aux cotisations revalorisées sur les prix,
-    quand la caisse achète les points à la valeur de référence de chaque
-    année. Le taux d'avant avril 2009, non lu, que deux avis du conseil
-    économique et social font de 13 % (calcul du dépôt), n'est pas
-    porté ; l'anticipation est portée depuis 2009 (délibération n° 458,
+    Les points s'achètent au prix de chaque année, et se servent au point
+    que la caisse fixe chaque 1er avril (fiche `cafat_valeurs_du_point`) :
+    le prix est lu depuis 2015, le point depuis 2014 ; avant, l'un et
+    l'autre sont estimés, sur deux arrêtés et trois rapports. Le taux
+    d'avant avril 2009, 13 % depuis janvier 1999 (délibération n° 264/CP
+    du 17 mars 1998) et moindre avant, est lu et n'est pas porté : la
+    pension n'en dépend pas, le compte notionnel si.
+    L'anticipation est portée depuis 2009 (délibération n° 458,
     articles 2 à 4 : vingt puis dix trimestres, 1,5 % d'abattement par
     trimestre compté sur l'âge, sans abattement avec la durée de la date
     d'effet), et avant 2009 dès 55 ans (délibération n° 300 du 17 juin
@@ -89,14 +88,8 @@ liquidation:
       les cotisations que vous avez versées ont été divisées chaque année
       par une valeur de référence dont le montant est fixé par le conseil
       d'administration », « la valeur du point retraite est de 256,09
-      F.cfp du 01/04/2026 au 31/03/2027 » ; le rendement de
-      `rendements_points.csv` est celui que le conseil d'administration
-      fixe chaque année, « le rapport entre la valeur de service et la
-      valeur de référence » (Chambre territoriale des comptes de
-      Nouvelle-Calédonie, 2022, p. 62), de 10,35 % en 2015 à 9,00 % en
-      2026, et 12,45 % en 2001 (conseil économique et social, avis
-      n° 12/2008) ; le moteur sert celui de l'année de la liquidation
-      aux cotisations revalorisées sur les prix.
+      F.cfp du 01/04/2026 au 31/03/2027 » : `valeurs_point.csv` et
+      `valeurs_service_datees.csv` (fiche `cafat_valeurs_du_point`).
       AVANT LE 1ER SEPTEMBRE 1961 : la délibération n° 300 du 17 juin
       1961 ne sert aucune pension avant cette date (articles 1er et 48)
       ; la naissance du régime en 1958 et les services d'avant 1961
@@ -124,14 +117,8 @@ liquidation:
       les cotisations que vous avez versées ont été divisées chaque année
       par une valeur de référence dont le montant est fixé par le conseil
       d'administration », « la valeur du point retraite est de 256,09
-      F.cfp du 01/04/2026 au 31/03/2027 » ; le rendement de
-      `rendements_points.csv` est celui que le conseil d'administration
-      fixe chaque année, « le rapport entre la valeur de service et la
-      valeur de référence » (Chambre territoriale des comptes de
-      Nouvelle-Calédonie, 2022, p. 62), de 10,35 % en 2015 à 9,00 % en
-      2026, et 12,45 % en 2001 (conseil économique et social, avis
-      n° 12/2008) ; le moteur sert celui de l'année de la liquidation
-      aux cotisations revalorisées sur les prix.
+      F.cfp du 01/04/2026 au 31/03/2027 » : `valeurs_point.csv` et
+      `valeurs_service_datees.csv` (fiche `cafat_valeurs_du_point`).
       DE SEPTEMBRE 1961 À MAI 1985 : la fiche `cafat_pension_de_base`
       (version de la date d'effet) ouvre la pension dès 55 ans, « le
       taux de la pension de retraite [...] affecté d'un abattement de 5
@@ -164,14 +151,8 @@ liquidation:
       les cotisations que vous avez versées ont été divisées chaque année
       par une valeur de référence dont le montant est fixé par le conseil
       d'administration », « la valeur du point retraite est de 256,09
-      F.cfp du 01/04/2026 au 31/03/2027 » ; le rendement de
-      `rendements_points.csv` est celui que le conseil d'administration
-      fixe chaque année, « le rapport entre la valeur de service et la
-      valeur de référence » (Chambre territoriale des comptes de
-      Nouvelle-Calédonie, 2022, p. 62), de 10,35 % en 2015 à 9,00 % en
-      2026, et 12,45 % en 2001 (conseil économique et social, avis
-      n° 12/2008) ; le moteur sert celui de l'année de la liquidation
-      aux cotisations revalorisées sur les prix.
+      F.cfp du 01/04/2026 au 31/03/2027 » : `valeurs_point.csv` et
+      `valeurs_service_datees.csv` (fiche `cafat_valeurs_du_point`).
       DE JUIN 1985 À 2008 : la fiche `cafat_pension_de_base` ouvre la
       pension dès 55 ans, « le nombre de points attribués à l'assuré
       [...] affecté d'un abattement de 6 % par année [...] décomposé en
@@ -201,14 +182,8 @@ liquidation:
       les cotisations que vous avez versées ont été divisées chaque année
       par une valeur de référence dont le montant est fixé par le conseil
       d'administration », « la valeur du point retraite est de 256,09
-      F.cfp du 01/04/2026 au 31/03/2027 » ; le rendement de
-      `rendements_points.csv` est celui que le conseil d'administration
-      fixe chaque année, « le rapport entre la valeur de service et la
-      valeur de référence » (Chambre territoriale des comptes de
-      Nouvelle-Calédonie, 2022, p. 62), de 10,35 % en 2015 à 9,00 % en
-      2026, et 12,45 % en 2001 (conseil économique et social, avis
-      n° 12/2008) ; le moteur sert celui de l'année de la liquidation
-      aux cotisations revalorisées sur les prix. AVANT 2023 : 60 ans et 35
+      F.cfp du 01/04/2026 au 31/03/2027 » : `valeurs_point.csv` et
+      `valeurs_service_datees.csv` (fiche `cafat_valeurs_du_point`). AVANT 2023 : 60 ans et 35
       années d'activité, « 1,5 % de réduction par trimestre d'anticipation
       manquant ». DEPUIS 2009 : la fiche `cafat_pension_de_base`
       (version de la date d'effet) ouvre la pension avant l'âge de
@@ -240,14 +215,8 @@ liquidation:
       les cotisations que vous avez versées ont été divisées chaque année
       par une valeur de référence dont le montant est fixé par le conseil
       d'administration », « la valeur du point retraite est de 256,09
-      F.cfp du 01/04/2026 au 31/03/2027 » ; le rendement de
-      `rendements_points.csv` est celui que le conseil d'administration
-      fixe chaque année, « le rapport entre la valeur de service et la
-      valeur de référence » (Chambre territoriale des comptes de
-      Nouvelle-Calédonie, 2022, p. 62), de 10,35 % en 2015 à 9,00 % en
-      2026, et 12,45 % en 2001 (conseil économique et social, avis
-      n° 12/2008) ; le moteur sert celui de l'année de la liquidation
-      aux cotisations revalorisées sur les prix. DÉLIBÉRATION N° 458 DU 8
+      F.cfp du 01/04/2026 au 31/03/2027 » : `valeurs_point.csv` et
+      `valeurs_service_datees.csv` (fiche `cafat_valeurs_du_point`). DÉLIBÉRATION N° 458 DU 8
       JANVIER 2009, article 1er dans la rédaction de la délibération n°
       59/CP du 24 février 2022 (Juridoc, version du 13 décembre 2022) :
       « L'âge de liquidation est fixé à : 60 ans jusqu'au 31 décembre
@@ -284,14 +253,8 @@ liquidation:
       les cotisations que vous avez versées ont été divisées chaque année
       par une valeur de référence dont le montant est fixé par le conseil
       d'administration », « la valeur du point retraite est de 256,09
-      F.cfp du 01/04/2026 au 31/03/2027 » ; le rendement de
-      `rendements_points.csv` est celui que le conseil d'administration
-      fixe chaque année, « le rapport entre la valeur de service et la
-      valeur de référence » (Chambre territoriale des comptes de
-      Nouvelle-Calédonie, 2022, p. 62), de 10,35 % en 2015 à 9,00 % en
-      2026, et 12,45 % en 2001 (conseil économique et social, avis
-      n° 12/2008) ; le moteur sert celui de l'année de la liquidation
-      aux cotisations revalorisées sur les prix. DÉLIBÉRATION N° 458 DU 8
+      F.cfp du 01/04/2026 au 31/03/2027 » : `valeurs_point.csv` et
+      `valeurs_service_datees.csv` (fiche `cafat_valeurs_du_point`). DÉLIBÉRATION N° 458 DU 8
       JANVIER 2009, article 1er dans la rédaction de la délibération n°
       59/CP du 24 février 2022 (Juridoc, version du 13 décembre 2022) :
       « L'âge de liquidation est fixé à : 60 ans jusqu'au 31 décembre
@@ -327,14 +290,8 @@ liquidation:
       les cotisations que vous avez versées ont été divisées chaque année
       par une valeur de référence dont le montant est fixé par le conseil
       d'administration », « la valeur du point retraite est de 256,09
-      F.cfp du 01/04/2026 au 31/03/2027 » ; le rendement de
-      `rendements_points.csv` est celui que le conseil d'administration
-      fixe chaque année, « le rapport entre la valeur de service et la
-      valeur de référence » (Chambre territoriale des comptes de
-      Nouvelle-Calédonie, 2022, p. 62), de 10,35 % en 2015 à 9,00 % en
-      2026, et 12,45 % en 2001 (conseil économique et social, avis
-      n° 12/2008) ; le moteur sert celui de l'année de la liquidation
-      aux cotisations revalorisées sur les prix. DÉLIBÉRATION N° 458 DU 8
+      F.cfp du 01/04/2026 au 31/03/2027 » : `valeurs_point.csv` et
+      `valeurs_service_datees.csv` (fiche `cafat_valeurs_du_point`). DÉLIBÉRATION N° 458 DU 8
       JANVIER 2009, article 1er dans la rédaction de la délibération n°
       59/CP du 24 février 2022 (Juridoc, version du 13 décembre 2022) :
       « L'âge de liquidation est fixé à : 60 ans jusqu'au 31 décembre
@@ -369,14 +326,8 @@ liquidation:
       les cotisations que vous avez versées ont été divisées chaque année
       par une valeur de référence dont le montant est fixé par le conseil
       d'administration », « la valeur du point retraite est de 256,09
-      F.cfp du 01/04/2026 au 31/03/2027 » ; le rendement de
-      `rendements_points.csv` est celui que le conseil d'administration
-      fixe chaque année, « le rapport entre la valeur de service et la
-      valeur de référence » (Chambre territoriale des comptes de
-      Nouvelle-Calédonie, 2022, p. 62), de 10,35 % en 2015 à 9,00 % en
-      2026, et 12,45 % en 2001 (conseil économique et social, avis
-      n° 12/2008) ; le moteur sert celui de l'année de la liquidation
-      aux cotisations revalorisées sur les prix. DÉLIBÉRATION N° 458 DU 8
+      F.cfp du 01/04/2026 au 31/03/2027 » : `valeurs_point.csv` et
+      `valeurs_service_datees.csv` (fiche `cafat_valeurs_du_point`). DÉLIBÉRATION N° 458 DU 8
       JANVIER 2009, article 1er dans la rédaction de la délibération n°
       59/CP du 24 février 2022 (Juridoc, version du 13 décembre 2022) :
       « L'âge de liquidation est fixé à : 60 ans jusqu'au 31 décembre
@@ -423,7 +374,7 @@ cotisation:
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-31, regle: "4437b047624f"}
+  relue: {le: 2027-01-01, regle: "dc758e89eddf"}
   ident: cafat_nouvelle_caledonie
   rang: 410
   famille: outre_mer
@@ -450,5 +401,6 @@ caisse:
     {cotisants} fin {annee}, quand ses retraités montent.
   simulateur: >-
     Le plafond est celui de la métropole, le taux de cotisation celui de 2026 pour
-    toute la carrière, et ce que rapportait un point avant 2001 est estimé.
+    toute la carrière. Le prix d'un point avant 2015, et ce qu'il rapportait avant
+    2014, sont estimés.
   chiffres: {suivi: caisse}

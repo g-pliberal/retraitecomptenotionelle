@@ -9,11 +9,11 @@ valeur de service et la valeur de référence) » (Chambre territoriale des
 comptes de Nouvelle-Calédonie, « CAFAT, exercices 2020 et suivants », 2022,
 p. 62). Toute la cotisation achète des points, sans taux d'appel : « Max de
 points pour 2025 : 336 », soit 14 % de douze plafonds de 548 600 F CFP
-divisés par 2 738,93 (fiche des paramètres de janvier 2026). Le moteur
-applique le rendement de l'année de la liquidation aux cotisations
-revalorisées de toute la carrière (`droit/liquider`) : la série est celle de
-chaque année de départ, au lieu des 10 % constants que la fiche de régime
-déduisait de la cotisation et du barème de 2026.
+divisés par 2 738,93 (fiche des paramètres de janvier 2026). Depuis le 31 décembre 2026,
+le moteur achète les points de chaque année à sa valeur de référence et les
+sert à la valeur du 1er avril (`valeurs_point.csv`, `test_points_cafat.py`) :
+la table des rendements n'est plus qu'un repère, sauf pour les cotisations
+d'après 2026.
 
 LE TAUX DE WALLIS-ET-FUTUNA est celui de la retraite seule : la caisse publie
 le total de ses cotisations, 27 % en 2020, quand « la contribution est de
@@ -68,10 +68,15 @@ VALEURS_DU_POINT = {
 #: Le rendement d'avant 2015, que donne l'avis n° 12/2008 du conseil
 #: économique et social de Nouvelle-Calédonie, du 17 octobre 2008 (p. 4) :
 #: « Ce dernier qui était de 12,45 % en 2001, n'était plus que de 10,98 % au
-#: 31 décembre 2007. Il devrait atteindre 10,35 % en 2008 ». La chambre écrit
-#: « 12 % en 2008 » et « plus de 25 % en 2000 » (p. 63) : les deux sources se
-#: contredisent, d'où le niveau `moyenne`.
+#: 31 décembre 2007. Il devrait atteindre 10,35 % en 2008 ». Au taux de
+#: cotisation d'alors, 13 % (délibérations n° 264/CP du 17 mars 1998 et n° 458,
+#: article 30), quand le modèle en projette 14 : « toute augmentation du taux
+#: de la cotisation engendre une augmentation proportionnelle de la valeur de
+#: référence » (Lp. 100-12), donc une baisse du rendement. La chambre écrit
+#: « 12 % en 2008 » et « plus de 25 % en 2000 » (p. 63), que rien ne concilie
+#: avec l'avis : elle ne donne pas son calcul.
 RENDEMENTS_DU_CONSEIL = {2001: 0.1245, 2007: 0.1098, 2008: 0.1035}
+TAUX_DU_MODELE, TAUX_D_ALORS = 0.14, 0.13
 
 #: La valeur du point au 1er avril de l'année, que publient les fiches des
 #: paramètres de la CAFAT (« valeur du point » du premier trimestre suivant).
@@ -160,32 +165,33 @@ def test_l_annexe_de_la_chambre_est_la_moyenne_des_points_que_fixe_la_caisse(ren
         assert point / VALEURS_DU_POINT[annee][1] == pytest.approx(rendement, abs=3.5e-4), annee
 
 
-def test_avant_2015_le_rendement_est_celui_du_conseil_economique_et_social(rendements):
+def _valeurs_du_point(mesure: str) -> dict[int, float]:
+    chemin = RACINE_DONNEES / "reference" / "regimes" / "valeurs_point.csv"
+    with chemin.open(encoding="utf-8") as flux:
+        return {int(ligne["annee"]): float(ligne["valeur"])
+                for ligne in csv.DictReader(l for l in flux if not l.startswith("#"))
+                if ligne["regime"] == CAFAT and ligne["mesure"] == mesure}
+
+
+def test_avant_2015_le_rendement_est_celui_du_conseil_ramene_a_quatorze_pour_cent():
+    """Au taux de 13 %, un salaire achète un quatorzième de points de moins qu'au taux de 14 %
+    que le modèle projette : son prix, divisé d'autant, rend les mêmes points."""
+    service, achat = _valeurs_du_point("valeur_service"), _valeurs_du_point("salaire_reference")
     for annee, publie in RENDEMENTS_DU_CONSEIL.items():
-        rendement, fiabilite = rendements.rendement(CAFAT, annee)
-        assert rendement == pytest.approx(publie, abs=1e-6), annee
-        assert fiabilite == Fiabilite.MOYENNE, annee
+        points_d_alors = TAUX_D_ALORS / (service[annee] / publie)
+        assert TAUX_DU_MODELE / achat[annee] == pytest.approx(points_d_alors, rel=1e-5), annee
 
 
-def test_hors_des_annees_publiees_le_rendement_se_dit_estime(rendements):
-    """Avant 2001, rien n'est publié : la valeur de 2001 se prolonge jusqu'à
-    la création du régime. De 2002 à 2006, la ligne droite entre les deux
-    valeurs du conseil ; de 2009 à 2014, les 10,35 % de 2008, que la chambre
-    donne encore en 2015 ; au-delà de 2026, le dernier rendement fixé."""
-    premier, _ = rendements.rendement(CAFAT, 2001)
-    for annee in (1958, 1980, 2000):
-        assert rendements.rendement(CAFAT, annee) == (premier, Fiabilite.ESTIMEE), annee
-    serie = [rendements.rendement(CAFAT, annee) for annee in range(2001, 2008)]
-    for (avant, _), (apres, _) in zip(serie, serie[1:]):
-        assert apres < avant
-    for annee, (rendement, fiabilite) in zip(range(2002, 2007), serie[1:-1]):
-        attendu = 0.1245 + (0.1098 - 0.1245) * (annee - 2001) / 6
-        assert rendement == pytest.approx(attendu, abs=5e-6), annee
-        assert fiabilite == Fiabilite.ESTIMEE, annee
-    for annee in range(2009, 2015):
-        rendement, fiabilite = rendements.rendement(CAFAT, annee)
-        assert rendement == pytest.approx(0.1035, abs=1e-6), annee
-        assert fiabilite == Fiabilite.ESTIMEE, annee
+def test_la_table_des_rendements_n_est_plus_qu_un_repere(rendements):
+    """Une ligne vaut la moyenne de ses années, valeur de service sur prix d'achat ; au-delà de
+    2026, dernière année dont le prix soit lu, le dernier rendement fixé se prolonge."""
+    service, achat = _valeurs_du_point("valeur_service"), _valeurs_du_point("salaire_reference")
+    for debut, fin in ((1958, 1974), (1975, 1984), (1985, 2001), (2002, 2007), (2008, 2014)):
+        moyenne = sum(service[a] / achat[a] for a in range(debut, fin + 1)) / (fin - debut + 1)
+        for annee in (debut, fin):
+            rendement, fiabilite = rendements.rendement(CAFAT, annee)
+            assert rendement == pytest.approx(moyenne, abs=5.1e-5), annee
+            assert fiabilite == Fiabilite.ESTIMEE, annee
     dernier, fiabilite_derniere = rendements.rendement(CAFAT, 2026)
     for annee in (2027, 2060, 2100):
         assert rendements.rendement(CAFAT, annee) == (dernier, fiabilite_derniere), annee

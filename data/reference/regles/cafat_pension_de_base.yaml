@@ -452,26 +452,6 @@ versions:
     mois ; en 2026, de 59 ans et 6 mois à 61 ans et 9 mois ; les trente lignes rejouées
     par tests/test_cafat_anticipation.py
 approximations:
-- version: [regime_de_1961, deliberation_300_de_1961, deliberation_51_de_1963, deliberation_262_de_1976, deliberation_74_de_1985, deliberation_264_cp_de_1998, suspension_de_1998, reforme_de_2009, reforme_de_2022]
-  ecart: >-
-    Le rendement est celui que la caisse fixe chaque année, de 10,35 % en 2015 à 9 % en
-    2026, d'après l'annexe de la chambre puis les fiches des paramètres, et celui du
-    conseil économique et social en 2001, 2007 et 2008 ; entre ces dates, la ligne
-    droite ou la valeur de 2008, et avant 2001 la valeur de 2001, prolongée, quand la
-    chambre écrit « plus de 25 % en 2000 ». Le moteur le sert, à l'année de la
-    liquidation, aux cotisations de toute la carrière revalorisées sur les prix, quand
-    la caisse achète chaque année les points à sa valeur de référence ; l'annexe porte
-    en 2017 et 2018 la moyenne de l'année des valeurs du point.
-  effet: >-
-    pour une liquidation de 2026, la revalorisation sur les prix s'écarte de celle de
-    la valeur de référence de - 2,2 % (cotisations de 2021) à + 1,4 % (2015) ; le
-    rendement de 2017 et de 2018 est plus bas de 0,01 et 0,03 point que celui du point
-    fixé au 1er avril ; avant 2015, où la valeur de référence n'est pas lue, non
-    mesuré : le point a monté de 2,5 % par an de 2008 à 2016, « plus élevé que
-    l'inflation (1 % en moyenne au cours de cette période) » (chambre, p. 62) ; à
-    rendement constant, la valeur de référence a monté autant, et les cotisations
-    de ces années, revalorisées sur les prix, sont sous-estimées, comme les
-    pensions liquidées avant 2001
 - version: [reforme_de_2009, reforme_de_2022]
   ecart: >-
     L'anticipation est portée depuis le 4 décembre 2026 (articles 2 à 4), avec trois
@@ -543,10 +523,10 @@ approximations:
   ecart: >-
     Le taux de cotisation
     d'avant avril 2009 : la fiche de régime projette 14 % et les paramètres de 2009 sur
-    toute la période depuis 1958. Deux avis du conseil économique et social le font de
-    13 %, 9,1 % patronal et 3,9 % salarial (avis n° 04/2007, p. 3, et n° 01/2009, p. 2 :
-    « une augmentation de 1% en gardant la répartition actuelle, soit 70% à la charge
-    des employeurs et 30% à celle des salariés ») : calcul du dépôt, non porté.
+    toute la période depuis 1958. Il était de 13 % depuis janvier 1999, 9,1 % patronal et
+    3,9 % salarial (délibérations n° 264/CP du 17 mars 1998, article 4, et n° 458,
+    article 30), et moindre avant : lu, non porté. La pension n'en dépend pas, le prix
+    du point montant comme le taux (fiche cafat_valeurs_du_point).
   effet: non mesuré ; les carrières d'avant 2009
 - version: [reforme_de_2009, reforme_de_2022]
   ecart: >-
@@ -607,9 +587,9 @@ code:
   interrupteurs:
     regles_de_l_anticipation: cafat_pension_de_base
   moteur: >-
-    une fiche de régime en points, une période par année de la montée de 2023 à 2026,
-    au rendement de chaque année de rendements_points.csv, servi à l'année de la
-    liquidation ; depuis septembre 1961, `regles_de_l_anticipation` des périodes nomme cette
+    une fiche de régime en points, une période par année de la montée de 2023 à 2026 ; les
+    points s'achètent au prix de leur année et se servent à la valeur du point (fiche
+    cafat_valeurs_du_point) ; depuis septembre 1961, `regles_de_l_anticipation` des périodes nomme cette
     fiche, dont la version de la date d'effet donne l'âge de liquidation, la limite
     d'anticipation, l'abattement par trimestre compté sur l'âge seul et la durée qui
     l'annule
@@ -625,17 +605,13 @@ code:
     duree_sans_abattement_mois, duree_sans_abattement_selon_la_duree_au,
     inapte, majoration_du_report,
     sans_abattement_transitoire, trimestres_d_anticipation,
-    trimestres_d_anticipation_avec_la_duree ;
-    regimes/rendements_points.csv :
-    cafat_nouvelle_caledonie
+    trimestres_d_anticipation_avec_la_duree
   tests: >-
     tests/test_cafat_anticipation.py, le barème d'abattement de la CAFAT et les cas posés
     à la main sur les articles 2 à 5 de la délibération n° 458, et sur les articles 3 et 4 de
     la délibération n° 300 de 1961 à 2008 ;
     tests/test_cafat_majoration_du_report.py, la majoration du report posée à la main
     sur l'article 5 nouveau de la délibération n° 51 de 1963 ;
-    tests/test_caisses_du_pacifique.py, le rendement recoupé à l'annexe de la chambre,
-    aux fiches des paramètres et à l'avis du conseil économique et social ;
     tests/temoins/simulations.json, les carrières du statut salarie_nouvelle_caledonie,
     que le portage rejoue
 historique:
@@ -686,9 +662,13 @@ historique:
   l'anticipation des autres. Née en janvier 1966, 31 ans de salariat à un cinquième du salaire
   moyen, reconnue inapte, partie à 60 ans en janvier 2026 : 3 272,93 € par an au lieu de
   2 880,18 €, et le complément de retraite de solidarité, que l'abattement lui fermait.
+- >-
+  2026-12-31 — les points au prix de leur année et la pension servie au point de la caisse
+  (action 185), au lieu du rendement de l'année du départ et des hausses du régime général : la
+  règle a sa fiche, cafat_valeurs_du_point.
 effet: >-
   Les salariés de Nouvelle-Calédonie : leur pension est simulée en points au bon âge de
-  liquidation et au rendement de l'année de leur départ, avec l'anticipation depuis 2009,
+  liquidation, avec l'anticipation depuis 2009,
   et dès 55 ans de 1961 à 2008, à 50 ans pour l'inapte, majorée du report au-delà de 60 ans jusqu'en mai 1985,
   portée au minimum de la caisse jusqu'en 2006, mais sur le plafond national au lieu de celui
   du territoire.

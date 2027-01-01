@@ -1192,6 +1192,29 @@ institutions:
           le 26 décembre 2026. Le jeu « indicateurs-cafat » de
           data.gouv.nc ne donne que les comptes cotisants, des employeurs.
 
+      - id: cafat_points
+        titre: >-
+          CAFAT, fiches « Les paramètres » de janvier 2017 à juillet 2026 : la
+          valeur du point de retraite et sa valeur de référence
+        url: https://www.cafat.nc/les-parametres/
+        acces: document
+        urls_secondaires:
+          - https://www.ccomptes.fr/sites/default/files/2023-10/ROD-CAFAT-2020-et-suivants.pdf
+          - https://cese.nc/sites/default/files/avis-et-voeux/2008/16088502.PDF
+        recuperation: scripts/fetch/cafat_points.py
+        statut_integration: saisi
+        cible: data/reference/regimes/valeurs_point.csv
+        note: >-
+          La caisse fixe la valeur du point chaque 1er avril, et son prix
+          d'achat chaque année ; le Journal officiel de la Nouvelle-Calédonie
+          ne les publie pas. Lus le 31 décembre 2026 : le point de 2016 à
+          2026 aux fiches, celui de 2014 au guide du CLEISS, le prix de 2015 à
+          2021 à l'annexe 7 de la chambre territoriale des comptes, puis aux
+          fiches. Avant, déduits ou estimés, sur deux arrêtés du Journal
+          officiel calédonien (1961 et 1969) et sur les avis n° 09/2006 et
+          n° 12/2008 du conseil économique et social : le script dit comment.
+          Les séries d'avant 2014 restent à demander à la caisse.
+
       - id: cssm_rapport_activite_2024
         titre: >-
           Rapport d'activité 2024 de la CSSM : les bénéficiaires de

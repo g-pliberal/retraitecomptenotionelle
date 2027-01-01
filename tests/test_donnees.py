@@ -700,6 +700,9 @@ def test_journal_de_certification_decrit_les_series_certifiees():
         # Le forfait de la garantie minimale de points de l'Agirc, 1989-2018.
         "valeurs_point_gmp": "regimes/valeurs_point.csv",
         "valeurs_point_cnbf": "regimes/valeurs_point.csv",
+        "valeurs_point_cafat_haute": "regimes/valeurs_point.csv",
+        "valeurs_point_cafat_moyenne": "regimes/valeurs_point.csv",
+        "valeurs_point_cafat_estimee": "regimes/valeurs_point.csv",
         "valeurs_point_carmf": "regimes/valeurs_point.csv",
         "valeurs_point_carmf_saisies": "regimes/valeurs_point.csv",
         "valeurs_point_cipav_saisies": "regimes/valeurs_point.csv",

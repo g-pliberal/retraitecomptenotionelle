@@ -5082,6 +5082,13 @@
   ],
   "rendu": "d007f00e3ce1f209"
  },
+ "409393a90be02e98": {
+  "fonctions": [
+   "liquider.valeur_du_point",
+   "scenario_actuel.conversions_points.echelle"
+  ],
+  "rendu": "b3c2f1f6a64fd9da"
+ },
  "40a8ad06f6afaa80": {
   "fonctions": [
    "liquider.salaire_de_reference"
@@ -12360,7 +12367,7 @@
   "fonctions": [
    "revalorisation.derniere_valeur_publiee"
   ],
-  "rendu": "3a280cff39c84d13"
+  "rendu": "1fefd682b2d1253e"
  },
  "97059bbef62aec1c": {
   "fonctions": [

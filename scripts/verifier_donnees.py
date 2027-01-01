@@ -4192,6 +4192,19 @@ def source_valeurs_point_carpimko(niveau: str) -> Callable[[], dict[tuple, float
     return source
 
 
+def source_valeurs_point_cafat(niveau: str) -> Callable[[], dict[tuple, float]]:
+    """Prix d'achat et valeur de service du point de la CAFAT, à un niveau de
+    fiabilité : les fiches des paramètres de la caisse, l'annexe de la chambre
+    des comptes et le guide du CLEISS (``haute``) ; ce qu'un arrêté ou un rapport
+    laisse déduire (``moyenne``) ; entre deux valeurs connues, et le prix d'avant
+    2015, les prix à la consommation et les rendements lus (``estimee``)."""
+    def source() -> dict[tuple, float]:
+        charge = _lire_json("cafat_points.json", "scripts/fetch/cafat_points.py")
+        return {tuple(cle.split("|")): valeur
+                for cle, valeur in sorted(charge[niveau].items())}
+    return source
+
+
 def source_valeurs_point_cavec(niveau: str) -> Callable[[], dict[tuple, float]]:
     """Prix d'achat et valeur de service du point de la complémentaire de la
     CAVEC, à un niveau de fiabilité : la première classe du décret de l'exercice
@@ -11174,6 +11187,31 @@ CERTIFICATIONS = (
          "Prix du point ramené sur les prix avant 1980, interpolé en 1982 ; valeur de "
          "service de 2001 à 2008, graphique de la CNAVPL (COR, 8 avril 2009, p. 16), "
          "interpolée en 2004"),
+    )),
+    # Le point de la CAFAT, à trois niveaux.
+    *(Certification(
+        nom=f"valeurs_point_cafat_{niveau}",
+        chemin=REFERENCE / "regimes" / "valeurs_point.csv",
+        cles=("regime", "annee", "mesure"),
+        colonne="valeur",
+        source=source_valeurs_point_cafat(niveau),
+        origine=origine,
+        decimales=6,
+        tolerance=5e-7,
+        niveau=niveau,
+    ) for niveau, origine in (
+        ("haute",
+         "CAFAT, fiches des paramètres de janvier 2017 à juillet 2026 ; chambre "
+         "territoriale des comptes de Nouvelle-Calédonie, « CAFAT, exercices 2020 et "
+         "suivants », 2022, annexe 7 ; CLEISS, guide de 2014"),
+        ("moyenne",
+         "Valeur de service déduite : 1958 à 1960 et 1969, du salaire horaire de référence "
+         "(arrêtés n° 61/472 et n° 69-488) ; 2006, 2008 et 2015, de l'avis n° 09/2006 du "
+         "conseil économique et social et du rapport de la chambre, page 62 et annexe 7"),
+        ("estimee",
+         "Valeur de service interpolée entre deux années connues, sur les prix avant 2006 ; "
+         "prix d'achat d'avant 2015 au rendement de l'année, porté au taux de 14 % (conseil "
+         "économique et social, avis n° 12/2008 ; délibération n° 300 de 1961)"),
     )),
     # Le point de la complémentaire des experts-comptables et celui des agents
     # généraux d'assurance, à deux niveaux chacun.

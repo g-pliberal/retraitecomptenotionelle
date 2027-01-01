@@ -230,17 +230,22 @@ versions:
 approximations:
 - version: [deliberation_107_de_1969, deliberation_270_de_1970, deliberation_571_de_1983, deliberation_74_de_1985]
   ecart: >-
-    Les prix de la métropole tiennent lieu de l'indice de cherté de vie de Nouméa, puis de la
-    valeur du point d'avant 2006, qui ne sont pas trouvés.
+    Les prix de la métropole tiennent lieu de l'indice de cherté de vie de Nouméa, qui n'est pas
+    trouvé, puis de la valeur du point de 1985 à 2005, que la fiche cafat_valeurs_du_point estime
+    de même.
   effet: >-
     non mesuré ; les deux tables se recoupent à 2 % près en 1985
 - version: [deliberation_107_de_1969, deliberation_270_de_1970, deliberation_571_de_1983, deliberation_74_de_1985]
   ecart: >-
-    Le minimum est celui du jour du départ, revalorisé ensuite comme la pension. Les textes le
-    servent aussi aux pensions déjà prises (délibération n° 74, article 25) : la pension prise
-    avant octobre 1969, ou celle de cinq à neuf années prise avant juin 1985, y était portée
-    plus tard, ce que le modèle ne fait pas.
-  effet: au plus le premier minimum, pour ces pensions anciennes
+    Le minimum est celui du jour du départ, revalorisé ensuite comme la pension, au point de la
+    caisse. Les textes le servent aussi aux pensions déjà prises (délibération n° 74, article 25) :
+    la pension prise avant octobre 1969, ou celle de cinq à neuf années prise avant juin 1985, y
+    était portée plus tard, ce que le modèle ne fait pas. Jusqu'en mai 1985, le minimum suivait la
+    cherté de vie, et le point le SMIG, qui la dépassait : la pension portée au minimum monte ici
+    plus que lui.
+  effet: >-
+    au plus le premier minimum, pour ces pensions anciennes ; une pension portée au minimum de 10 à
+    14 années en 1972 vaut 5 761 € en 2026, quand 2 394 points en font 5 138
 - version: [deliberation_107_de_1969, deliberation_270_de_1970, deliberation_571_de_1983, deliberation_74_de_1985]
   ecart: >-
     Les années de salariat sont toutes celles que la carrière affilie à la CAFAT, services
@@ -258,7 +263,8 @@ sources:
   prochaine_relecture: 2027-12-31
   a_relire:
   - >-
-    L'indice de cherté de vie de Nouméa de 1969 à 1985 et la valeur du point de 1985 à 2005.
+    L'indice de cherté de vie de Nouméa de 1969 à 1985 et la valeur du point de 1985 à 2005, que la
+    fiche cafat_valeurs_du_point estime.
   - >-
     La loi du pays n° 2006-13 du 22 décembre 2006, qui abroge le minimum pour les pensions prises
     depuis 2007 : Juridoc ne répondait pas le 31 décembre 2026, l'avis de 2006 en tient lieu.

@@ -1827,19 +1827,15 @@ autre correction de ces écarts depuis les notes.
 
 **Note du 16 octobre, le Pacifique, et celles du 2 novembre.**
 
-18. **CAFAT, hors du rendement corrigé**
-    (`145/2026-10-16-etape-2-pacifique.md:26-35`). Ni l'anticipation, ni le
-    plafond du territoire, ni le minimum par années de cotisation ne sont
-    portés ; le chômage cotise et vaut des points (Lp. 100-7). Le taux de 13 %
-    d'avant avril 2009, déduit des avis n° 04/2007 et n° 01/2009, calcul de la
-    session, non lu dans un texte (`R:67-72`), n'est pas porté (`C:96-101`). Le
-    rendement d'avant 2001 est introuvable (`R:217-219`) : la valeur de 2001 est
-    prolongée jusqu'en 1958, `estimee` (`C:46-49`) ; ceux de 2001, 2007 et 2008
-    sont ceux du conseil, que la chambre territoriale des comptes contredit
-    (`R:50-57`, `C:45-46`). Le prix d'achat de chaque année n'est pas versé à
-    `valeurs_point.csv` : pour un départ de 2026, la revalorisation sur les prix
-    s'écarte de celle de la valeur de référence de −2,2 % à +1,4 % (`C:50-55`).
-    Fiche `cafat_pension_de_base`.
+18. **CAFAT** (`145/2026-10-16-etape-2-pacifique.md:26-35`). Faits depuis :
+    l'anticipation (4 décembre 2026), le minimum de pension, les points au prix
+    de chaque année et la pension servie au point de la caisse (31 décembre 2026,
+    `185/2026-12-31-cafat-points-au-prix-de-l-annee.md`). Restent le plafond du
+    territoire ; le chômage, qui cotise et vaut des points (Lp. 100-7) ; les taux
+    d'avant avril 2009, onze paliers lus au Journal officiel du territoire, 13 %
+    depuis janvier 1999, que le compte notionnel ignore ; le prix des points
+    d'avant 2015, estimé. Fiches `cafat_pension_de_base` et
+    `cafat_valeurs_du_point`.
 19. **CPS de Polynésie** (`145/2026-10-16-etape-2-pacifique.md:36-40`). Le
     salaire de référence est la moyenne des 180 meilleurs mois des 240 derniers,
     non des dix meilleures années ; ni les abattements, ni la pension réduite
@@ -1850,7 +1846,9 @@ autre correction de ces écarts depuis les notes.
     2011 à 2021 (`R:192-204`). Fiche `cps_polynesie_pension_des_salaries`.
     En décembre 2026, ces textes sont lus sur LexPol, qui répond désormais, et les
     abattements portés ; le salaire de référence, le départ dès 57 ans et la
-    majoration restent (`191/2026-12-05-cps-polynesie-integration.md`).
+    majoration restent (`191/2026-12-05-cps-polynesie-integration.md`), ainsi que
+    la hausse des pensions servies : la caisse la décide, une seule de 2014 à
+    2020, 0,5 % en janvier 2018, et le modèle leur prête celle du régime général.
 20. **Wallis-et-Futuna, hors du taux corrigé**
     (`145/2026-10-16-etape-2-pacifique.md:41-47`). La délibération n° 25/AT/2015
     (taux plein à 35 ans, anticipation dès 55 ans) : sa date d'effet n'est pas

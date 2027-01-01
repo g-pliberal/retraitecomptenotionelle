@@ -1453,6 +1453,35 @@ def test_la_retenue_de_la_caisse_caledonienne_s_arrete_au_minimum(salaire, dit):
     assert f"×1,0100 1 506,57 € {POINT_CALEDONIEN} ({dit})" in texte, texte[:900]
 
 
+@pytest.mark.parametrize("naissance, a_la_retraite, coefficient, lues", [
+    # Fiches des paramètres de la caisse : 239,62 F le point depuis avril 2017, 256,09 en 2026.
+    ("1958-01-01", "janvier 2018", 256.09 / 239.62, True),
+    # 31 590 F par mois pour 1 995 points en septembre 2006, dit le conseil économique et social.
+    ("1947-01-01", "janvier 2007", 256.09 / 190.02, False),
+])
+def test_le_chemin_de_la_pension_de_la_cafat_suit_son_point(
+        naissance, a_la_retraite, coefficient, lues):
+    """La pension servie de la CAFAT est « le produit du nombre total de points acquis […] par
+    la valeur du point » (loi du pays n° 2001-016, Lp. 100-13), que la caisse fixe chaque
+    1er avril ; l'Agirc-Arrco, sa complémentaire, a le sien. Aucune ne suit le régime général,
+    dont la page donnait la tranche de janvier 2020. Elle dit les valeurs que personne ne
+    publie, et ne disait pas comment elles sont estimées."""
+    corps = rendre("/simuler", {"naissance": naissance, "debut": "22", "liquidation": "60",
+                                "statut": "salarie_nouvelle_caledonie", "salaire": "1"})[1]
+    debut = corps.index('id="resultats-aujourdhui"')
+    texte = html.unescape(re.sub(r"[ \t\n]+", " ", re.sub(
+        r"<[^>]+>", " ", corps[debut:corps.index("</details>", debut)]))).replace("\u202f", " ")
+    assert f"Votre pension a pris effet en {a_la_retraite}." in texte
+    lue = re.search(r"CAFAT\) [\d ]+,\d\d € ×([\d,]+) [\d ]+,\d\d € "
+                    r"valeur de service du point, année après année", texte)
+    assert lue, texte[:900]
+    assert float(lue[1].replace(",", ".")) == pytest.approx(coefficient, abs=1e-4)
+    assert "En 2020, la revalorisation" not in texte
+    assert "prolongées par la règle du régime général" not in texte
+    assert ("les valeurs de point que ce calcul n'a pas lues chez la caisse, déduites d'autres "
+            "documents ou estimées" in texte) != lues
+
+
 def test_un_depart_a_venir_annonce_le_taux_que_la_caisse_a_deja_vote():
     """Parti en janvier 2027 de la caisse de Nouvelle-Calédonie, à 8 %, il n'en
     perdra plus que 6 dès 2028 (délibération n° 534 : 8 % jusqu'au 31 décembre

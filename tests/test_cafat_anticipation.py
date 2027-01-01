@@ -176,14 +176,13 @@ def test_la_table_transitoire_de_2009(simulateur, entree, coefficient):
 
 
 def test_le_cas_h_chiffre(simulateur):
-    """Le cas H, chiffré : les cotisations revalorisées de 2026 au rendement de
-    2026, 9 % (valeur du point de 256,09 F CFP pour une valeur de référence de
-    2 845,44), abattues de 15 %, servies dès 59 ans et 6 mois."""
+    """Le cas H, chiffré : les points de la carrière à la valeur du point de
+    2026, 256,09 F CFP, soit 2,146034 €, abattus de 15 %, servis dès 59 ans et
+    6 mois."""
     pension = _cafat(simulateur, 1967, 1, 23.5, 59.5)
-    assert "rendement 9.00%" in pension.detail
-    cotisations = float(pension.detail.split("cotisations revalorisées ")[1]
-                        .split(" €")[0].replace(",", ""))
-    assert pension.montant == pytest.approx(cotisations * 0.09 * 0.85, abs=1.0)
+    points = float(pension.detail.split(" points × valeur de service 2.146034 €")[0]
+                   .replace(",", ""))
+    assert pension.montant == pytest.approx(points * 256.09 * 0.00838 * 0.85, abs=0.1)
 
 
 def test_la_pension_attend_la_regle_du_mois_ou_elle_s_ouvre(simulateur):

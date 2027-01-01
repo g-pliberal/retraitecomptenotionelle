@@ -8490,11 +8490,11 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
       + "près, et certaines années n'en ont connu aucune.</p>";
   }
 
-  // Seul qui touchait déjà sa retraite en décembre 2019 a vu la tranche
-  // choisie sur ce montant ; le point d'indice calédonien n'en a pas.
+  // Seul qui touchait déjà sa retraite en décembre 2019 a vu la tranche choisie sur ce
+  // montant ; une pension qui suit un point, à la CAFAT ou à l'Agirc-Arrco, n'en a pas.
   let tranche = "";
   if (actuel.mensuel_decembre_2019
-      && actuel.regimes.some(({ regle }) => regle !== REGLE_POINT_CALEDONIEN)) {
+      && actuel.regimes.some(({ regle }) => ![REGLE_POINT, REGLE_POINT_CALEDONIEN].includes(regle))) {
     const [hausse] = contexte.simulateur().revalorisations.generale(
       "2020-01-01", "2020-01-01", true, actuel.mensuel_decembre_2019,
     );
@@ -8545,8 +8545,8 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
   }
   if (actuel.regimes.some((r) => r.au_depart > 0 && r.regle === REGLE_POINT
       && r.fiabilite < Fiabilite.HAUTE)) {
-    reserves.push("les valeurs de point que les séries du dépôt ne portent pas, "
-      + "prolongées par la règle du régime général");
+    reserves.push("les valeurs de point que ce calcul n'a pas lues chez la caisse, déduites "
+      + "d'autres documents ou estimées");
   }
   const caledonien = actuel.regimes.find((r) => r.regle === REGLE_POINT_CALEDONIEN);
   if (caledonien !== undefined && annee < ANNEE_DU_POINT_CALEDONIEN) {

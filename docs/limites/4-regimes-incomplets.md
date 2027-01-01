@@ -191,11 +191,12 @@ de liquidation a été lu à la source et décrit, sans que rien n'en soit calcu
   calédonien : supposé celui de l'État avant 2010, il est supposé suivre les
   prix après 2026 (fiches `clr_nouvelle_caledonie_minoration_des_pensions`,
   `clr_nouvelle_caledonie_minimum_de_pension` et
-  `clr_nouvelle_caledonie_revalorisation_des_pensions`). Le rendement de la CAFAT
-  est celui que la caisse fixe chaque année, servi à l'année du départ aux
-  cotisations revalorisées sur les prix, quand la caisse achète les points de
-  chaque année à sa valeur de référence ; avant 2001, rien ne le publie. Le
-  taux de Wallis-et-Futuna est celui de la retraite
+  `clr_nouvelle_caledonie_revalorisation_des_pensions`). La CAFAT vend les
+  points de chaque année à leur prix, et les sert à la valeur qu'elle fixe chaque
+  1er avril, gelée depuis 2023 : le modèle fait de même, sur des valeurs lues
+  depuis 2014 et 2015, estimées avant sur deux arrêtés et trois rapports, et
+  suppose que le point suit de nouveau les prix après mars 2027 (fiche
+  `cafat_valeurs_du_point`). Le taux de Wallis-et-Futuna est celui de la retraite
   seule, sans les prestations familiales que la caisse compte dans ses
   cotisations ; avant 2009, la caisse locale garde le barème de 2009. À
   Mayotte, les trimestres que la loi attribue pour 1987 à 2002 vont d'office à

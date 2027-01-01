@@ -1,0 +1,328 @@
+schema_version: 1
+id: cafat_valeurs_du_point
+intitule: >-
+  Chaque cotisation à la CAFAT achète des points au prix de son année, la « valeur de
+  référence », et la caisse les sert à la valeur du point, qu'elle fixe chaque 1er avril, aux
+  pensions déjà prises comme aux nouvelles : 239,62 F CFP en 2017, 256,09 F depuis avril 2023,
+  où elle est gelée. Jusqu'en mai 1985, un point valait 0,375 fois le salaire minimum horaire
+  du territoire.
+domaine: points
+regimes: [cafat_nouvelle_caledonie]
+etape: acquerir_les_droits
+face: droit
+etat: approchee
+lit:
+- la cotisation de chaque année, au taux de 14 % que le modèle projette, et son année
+- la valeur de référence et la valeur du point de l'année (regimes/valeurs_point.csv)
+- la valeur du point au 1er avril, depuis 2006 (regimes/valeurs_service_datees.csv)
+- les prix, au-delà de la dernière valeur fixée
+ecrit:
+- les points de chaque année de cotisation
+- la valeur à laquelle ils sont servis, le jour du départ puis chaque 1er avril
+dates_qui_decident:
+- revenu.annee
+# Le conseil d'administration de la caisse fixe les deux valeurs, et le Journal officiel de la
+# Nouvelle-Calédonie ne les publie pas. Celles que la caisse, la chambre des comptes et le CLEISS
+# impriment vont de 2014 à 2026 ; les autres se déduisent des textes, ou s'estiment
+# (scripts/fetch/cafat_points.py). Mille francs CFP font 8,38 euros.
+versions:
+- id: deliberation_300_de_1961
+  statut: lue
+  textes:
+  - reference: >-
+      délibération n° 300 du 17 juin 1961, articles 3 et 8 (JONC n° 4986 du 3 août 1961, p. 553
+      à 557) ; l'article 8 redit par la délibération n° 211 du 17 décembre 1964 (JONC n° 5183 du
+      18 janvier 1965, p. 67)
+    article: articles 3 et 8
+    en_vigueur: 1961-09-01
+    citation: >-
+      « L'élément annuel de la pension de retraite garanti est égal à 1,50 p.cent du salaire
+      perçu » ; « La valeur du point de retraite est fixée en faisant application de la formule
+      VP = SR x 0,3750 […] Les valeurs du point de retraite et du salaire de référence sont
+      indexées sur le salaire horaire minimum interprofessionnel garanti »
+    lu_le: 2026-12-31
+  - reference: >-
+      arrêté n° 61/472 CG du 20 novembre 1961 (JONC n° 5005, p. 909)
+    article: article unique
+    en_vigueur: 1961-11-20
+    citation: >-
+      « la valeur du salaire horaire de référence des exercices 1958, 1959 et 1960 est fixée à :
+      48 francs »
+    lu_le: 2026-12-31
+  - reference: >-
+      arrêté n° 69-488 CG du 6 novembre 1969 (JONC du 14 novembre 1969, p. 959)
+    article: article 2 nouveau
+    en_vigueur: 1969-11-06
+    citation: >-
+      le SMIG horaire « est fixé à 70 F., base indice 100 : mars 1969 »
+    lu_le: 2026-12-31
+  bornes:
+    revenu.annee: [null, 1975-01-01]
+  contenu:
+    droit: >-
+      4 % du salaire, divisés par le salaire de référence, font les points de l'année ; chacun
+      rapporte par an 0,375 salaire de référence, soit 1,5 % du salaire par année cotisée. La
+      valeur du point est de 18 F de 1958 à 1960, et de 26,25 F en novembre 1969, aux prix de
+      mars. Aux 14 % que le modèle projette, le prix du point est de trois fois et demie le
+      salaire de référence : les points sont les mêmes
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    les sommaires du JONC de 1961 à 1974, relevés par la préparation du 24 novembre 2026 : aucun
+    cas chiffré ; tests/js/points-cafat.test.js pose les deux salaires de référence lus
+- id: deliberation_107_de_1974
+  statut: lue
+  textes:
+  - reference: >-
+      délibération n° 107 du 21 juin 1974, articles 1er et 3 (JONC n° 5712 du 28 juin 1974, p.
+      723 et 724)
+    article: article 8 de la délibération n° 300, remplacé
+    en_vigueur: 1975-01-01
+    citation: >-
+      « Ce salaire de référence varie selon l'indice officiel, moyen et annuel, du coût de la
+      vie. […] la valeur mensuelle du point. Cette valeur est égale au S.M.I.G. horaire indexé du
+      mois précédant le mois d'échéance, multiplié par 0,3750 »
+    lu_le: 2026-12-31
+  - reference: >-
+      délibération n° 262 du 7 janvier 1976, articles 1er à 3 (JONC n° 5803 du 16 janvier 1976,
+      p. 78 et 79)
+    article: articles 3, 8 et 8 bis de la délibération n° 300
+    en_vigueur: 1976-01-01
+    citation: >-
+      « L'élément annuel de la pension de retraite garanti est égal à 1,50 % du salaire perçu » ;
+      « le montant du salaire de référence fixé pour l'année par le Conseil d'Administration […]
+      après avoir pris connaissance de l'évolution du coût de la vie » ; il « est relevé
+      parallèlement au taux de la cotisation annuelle et dans la même proportion »
+    lu_le: 2026-12-31
+  bornes:
+    revenu.annee: [1975-01-01, 1985-06-01]
+  contenu:
+    droit: >-
+      le prix suit le coût de la vie, et le taux de la cotisation ; le point suit le SMIG. Sa
+      « valeur mensuelle » est celle que le SMIG du mois lui donne, non un douzième : l'élément
+      annuel de la pension reste 1,5 % du salaire, soit 0,375 salaire de référence pour chaque
+      point, que 4 % d'un salaire achètent
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    les sommaires du JONC de 1975 à 1985, relevés par la préparation du 24 novembre 2026 : aucun
+    cas chiffré, ni le salaire de référence d'une année
+- id: deliberation_74_de_1985
+  statut: lue
+  textes:
+  - reference: >-
+      délibération n° 74 du 22 mai 1985, articles 7 à 9 (JONC n° 6350 du 28 mai 1985, p. 664 et
+      665)
+    article: articles 7 bis, 8 et 8 bis de la délibération n° 300, remplacés
+    en_vigueur: 1985-06-01
+    citation: >-
+      « Le montant de la pension de retraite résulte du produit du nombre total de points
+      attribués à l'assuré par la valeur du point. Cette valeur est déterminée trimestriellement
+      par le Conseil d'administration de la Caisse » ; « En aucun cas, la valeur du point ne peut
+      diminuer »
+    lu_le: 2026-12-31
+  - reference: >-
+      Conseil économique et social de la Nouvelle-Calédonie, avis n° 09/2006 du 1er septembre
+      2006 (II-2, b) et n° 12/2008 du 17 octobre 2008 (p. 4)
+    article: le minimum et le rendement
+    en_vigueur: 2006-09-01
+    citation: >-
+      « le premier minima actuellement versé à une personne ayant travaillé 5 ans est de 31590 F »
+      ; le taux de rendement « qui était de 12,45 % en 2001, n'était plus que de 10,98 % au 31
+      décembre 2007. Il devrait atteindre 10,35 % en 2008 »
+    lu_le: 2026-12-31
+  - reference: >-
+      délibérations n° 264/CP du 17 mars 1998, article 4 (JONC du 24 mars 1998, p. 1203), et
+      n° 458 du 8 janvier 2009, article 30 (JONC du 20 janvier 2009, p. 367)
+    article: le taux de la cotisation
+    en_vigueur: 1999-01-01
+    citation: >-
+      « à compter du 1er janvier 1999 : 13 % : réparti à raison de 9,1 % à la charge de
+      l'employeur, 3,9 % à la charge du salarié » ; « sont de 13 % »
+    lu_le: 2026-12-31
+  bornes:
+    revenu.annee: [1985-06-01, 2009-01-01]
+  contenu:
+    droit: >-
+      le conseil d'administration fixe la valeur de référence de l'année et, chaque trimestre, la
+      valeur du point ; le prix monte comme le taux de la cotisation, 13 % de janvier 1999 à mars
+      2009. Les 31 590 F par mois de 2006 sont 1 995 points par an, donc 190,02 F le point
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    les sommaires du JONC de 1985 à 2009, relevés par la préparation du 24 novembre 2026, et les
+    avis du conseil économique et social : aucun cas chiffré ; tests/js/points-cafat.test.js pose
+    les trois rendements publiés
+- id: loi_du_pays_de_2009
+  statut: lue
+  textes:
+  - reference: >-
+      loi du pays n° 2001-016 du 11 janvier 2002, articles Lp. 100-12 et Lp. 100-13, créés par la
+      loi du pays n° 2009-3 du 7 janvier 2009 (version consolidée du 5 mai 2026 sur Juridoc) ;
+      délibération n° 458 du 8 janvier 2009, articles 11, 3° et 12
+    article: articles Lp. 100-12 et Lp. 100-13
+    en_vigueur: 2009-01-13
+    citation: >-
+      « Le nombre de points de retraite porté chaque année au compte de l'assuré est obtenu en
+      divisant le montant de la cotisation de l'année […] par le montant de la valeur de référence
+      fixé pour l'année par le conseil d'administration de la caisse. Toute augmentation du taux
+      de la cotisation engendre une augmentation proportionnelle de la valeur de référence »
+    lu_le: 2026-12-31
+  - reference: >-
+      CAFAT, fiches des paramètres de janvier 2017 à juillet 2026 (cafat.nc, « Les paramètres »)
+    article: branche vieillesse et veuvage
+    en_vigueur: 2017-01-01
+    citation: >-
+      « Valeur du point au 01/04/2026 : 256,09 XPF » ; la valeur de référence de 2026 est de
+      2 845,44 F
+    lu_le: 2026-12-31
+  - reference: >-
+      chambre territoriale des comptes de Nouvelle-Calédonie, « CAFAT, exercices 2020 et
+      suivants », rapport du 30 juin 2022, p. 62 et 63 et annexe 7, p. 102
+    article: la gestion du rendement
+    citation: >-
+      « de 2008 à 2016, la valeur du point […] a été revalorisée de 2,5 % par an en moyenne […]
+      pour s'établir à 237,96 F CFP »
+    lu_le: 2026-12-31
+  bornes:
+    revenu.annee: [2009-01-01, 2027-01-01]
+  contenu:
+    droit: >-
+      chaque année, le conseil d'administration fixe la valeur de référence et la valeur du
+      point : il en décide au mois de mars (chambre territoriale des comptes), et le point la garde
+      du 1er avril au 31 mars (fiches de la caisse) ; elle ne baisse jamais. Le point : 232,88
+      F en 2014, 238,26 en 2016, 239,62 en 2017, 242,62 en 2018, 244,46 en 2019 et 2020, 245,44 en
+      2021, 247,43 en 2022, 256,09 depuis avril 2023. Le prix : 2 280,42 F en 2015, 2 845,44 en
+      2026
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    les fiches de la caisse n'impriment aucune pension calculée, mais ce que touchent chaque mois
+    1 995 points, son premier minimum, 39 610 F à la fiche de janvier 2017 et 42 570 F à celles de
+    janvier 2024 à juillet 2026 : tests/js/points-cafat.test.js le rejoue, avec le calcul posé à la
+    main d'une carrière de 2015 à 2025
+- id: apres_la_derniere_valeur
+  statut: supposee
+  hypothese: >-
+    au-delà des valeurs fixées, le prix d'achat et le point suivent les prix, au rendement de 2026,
+    9 % ; le gel du point depuis 2023, dans une caisse dont les réserves sont épuisées, n'est pas
+    prolongé au-delà du 31 mars 2027
+  fiabilite: faible
+  textes:
+  - reference: >-
+      CAFAT, fiche des paramètres de juillet 2026 (cafat.nc, « Les paramètres »)
+    article: branche vieillesse et veuvage
+    en_vigueur: 2026-07-01
+    citation: >-
+      « Valeur du point au 01/04/2026 : 256,09 XPF »
+    lu_le: 2026-12-31
+  textes_cherches: >-
+    Cherché le 31 décembre 2026 : la fiche des paramètres de juillet 2026, la dernière, donne le
+    point jusqu'au 31 mars 2027 ; la loi du pays adoptée le 22 décembre 2026, non promulguée, ne
+    fixe aucune valeur
+  bornes:
+    revenu.annee: [2027-01-01, null]
+  contenu:
+    droit: >-
+      les cotisations d'après 2026, portées aux prix du départ, rapportent 9 % ; le point suit les
+      prix de l'année écoulée, chaque 1er avril depuis 2027
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    sans objet : aucune valeur n'est fixée
+approximations:
+- version: [deliberation_300_de_1961, deliberation_107_de_1974, deliberation_74_de_1985]
+  ecart: >-
+    Entre 1960, 1969, 1985 et 2006, la valeur du point suit les prix de la métropole, faute de la
+    série du salaire minimum et des prix du territoire ; celle de 1985 est celle de 2006 ainsi
+    ramenée, et ce que le point gagne sur eux de 1960 à 1985 se répartit également.
+  effet: >-
+    un recoupement : pour 10 à 14 années de salariat, le minimum de 6 000 F par mois de mars 1969
+    (délibération n° 270 de 1970) devient en 1985 2 394 points par an (n° 111) ; porté aux prix, il
+    donne un point de 125,71 F, quand la série en donne 123,11, 2 % de moins. De janvier 1957 à
+    mars 1969, l'indice de cherté de vie du territoire monte de 59 % (délibération n° 99 du 9 mai
+    1969) ; les prix de la métropole, de 67 % entre 1957 et 1968
+- version: [deliberation_107_de_1974, deliberation_74_de_1985, loi_du_pays_de_2009]
+  ecart: >-
+    Le prix d'achat d'avant 2015 n'est pas publié : c'est la valeur du point divisée par le
+    rendement, celui des textes jusqu'en 1974, celui de l'avis n° 12/2008 en 2001, 2007 et 2008,
+    ce dernier prévu et non constaté, une ligne droite entre ces dates et jusqu'en 2015, et de 1985
+    à 2000 celui de 2001. La chambre écrit « 12 % en 2008 » et « plus de 25 % en 2000 », que rien
+    ne concilie avec l'avis : elle ne donne pas son calcul.
+  effet: >-
+    non mesuré ; un dixième de point de rendement change d'un centième les points de l'année. De
+    1975 à 1985, selon l'année où le SMIG gagne sur les prix, le rendement de 1985 irait de 10,71
+    à 12,02 %, quand celui de 2001, prolongé, est de 11,56 % (au taux de 14 %)
+- version: [deliberation_74_de_1985, loi_du_pays_de_2009]
+  ecart: >-
+    De 2009 à 2013, la valeur du point monte du même taux chaque année, 3 %, de celle de 2008,
+    une moyenne de l'année, à celle de 2014. Avant 2009, la caisse la fixait chaque trimestre :
+    le modèle en a une par an, au 1er avril de 2006 à 2008, au 1er janvier avant.
+  effet: >-
+    non mesuré ; la hausse de 2008 à 2016, 2,5 % par an, est un arrondi de la chambre, qui laisse
+    0,4 % d'incertitude sur la valeur de 2008
+- version: [deliberation_300_de_1961, deliberation_107_de_1974, deliberation_74_de_1985]
+  ecart: >-
+    Les années d'avant 1961, que la caisse valide sans cotisation, comptent comme les autres. Leurs
+    points ont gardé jusqu'en 1967 la valeur de janvier 1964, ou celle du départ s'il est plus tard
+    (délibération n° 211, levée par la n° 125 du 20 décembre 1968), et sont servis depuis 1985 à
+    85 % de la valeur du point, sans que la pension baisse (n° 74, article 10 ; n° 111, article 5).
+  effet: >-
+    au plus 15 % des points de 1958 à 1960, pour qui travaillait alors
+sources:
+  lu_le: 2026-12-31
+  prochaine_relecture: 2027-04-30
+  a_relire:
+  - >-
+    La fiche des paramètres d'avril 2027 : la valeur du point au 1er avril et la valeur de
+    référence de 2027, à saisir dans `scripts/fetch/cafat_points.py`.
+  - >-
+    Les valeurs du point et de référence de 1961 à 2013, que la caisse garde : à lui demander.
+  lectures:
+  - type: autre
+    reference: >-
+      Journal officiel de la Nouvelle-Calédonie, fac-similés de 1961 à 1985, et version
+      consolidée de la loi du pays n° 2001-016 et de la délibération n° 458, relus au dossier du
+      projet (architecture/cafat-nouvelle-caledonie/sources)
+    date: 2026-12-31
+  - type: autre
+    reference: >-
+      CAFAT, fiches des paramètres de janvier 2017 à juillet 2026
+    url: https://www.cafat.nc/les-parametres/
+    date: 2026-12-31
+  - type: autre
+    reference: >-
+      chambre territoriale des comptes de Nouvelle-Calédonie, « CAFAT, exercices 2020 et
+      suivants », 2022
+    url: https://www.ccomptes.fr/sites/default/files/2023-10/ROD-CAFAT-2020-et-suivants.pdf
+    date: 2026-12-31
+  - type: autre
+    reference: >-
+      CLEISS, « La sécurité sociale des salariés en Nouvelle-Calédonie », guide de 2014 : 232,88 F
+      au deuxième trimestre
+    date: 2026-12-31
+code:
+  moteur: >-
+    acquérir divise les cotisations de chaque année par leur prix ; la valeur du point du jour les
+    convertit en pension au départ, puis la mène à l'échéance ; une année sans prix d'achat, après
+    2026, est comptée au rendement de regimes/rendements_points.csv
+  javascript: >-
+    moteur/js/regimes.js : ValeursPoint.achat, ValeursPoint.service, Rendements.rendement ;
+    moteur/js/droit/acquerir.js : acquerir ; moteur/js/droit/liquider.js : valeurDuPoint,
+    liquiderChaqueRegime ; moteur/js/revalorisation.js : PensionServie.revalorisation, REGLE_POINT
+  parametres: >-
+    regimes/valeurs_point.csv : cafat_nouvelle_caledonie, salaire_reference, valeur_service ;
+    regimes/valeurs_service_datees.csv : cafat_nouvelle_caledonie, date_effet, valeur ;
+    regimes/rendements_points.csv : cafat_nouvelle_caledonie, rendement
+  tests: >-
+    tests/js/points-cafat.test.js, que tests/test_points_cafat.py lance : la pension servie d'année
+    en année, le prix de chaque cotisation, les valeurs d'avant 1985 ;
+    tests/test_caisses_du_pacifique.py : les rendements de la chambre et du conseil économique et
+    social ; tests/test_web_revues.py : ce que la page en dit
+historique:
+- >-
+  2026-12-31 — écrite avec la correction (action 185) : le modèle appliquait le rendement de
+  l'année du départ à toutes les cotisations, portées aux prix, et menait la pension servie comme
+  celles du régime général. Au salaire moyen depuis 22 ans, parti à 60 ans en janvier 2018 :
+  19 659 € par an de la caisse au départ, au lieu de 16 812, et 21 010 € en 2026, au lieu de
+  19 679.
+effet: >-
+  La pension de la CAFAT de qui a cotisé avant 2026. Au salaire moyen depuis 22 ans, par an en
+  2026 : parti à 60 ans en janvier 2018, 6,8 % de plus ; à 62 ans en janvier 2026, 11,7 % de plus,
+  ses points d'avant 2008 gardant leur prix ; à 60 ans en janvier 2000, 4,4 % de moins. Une fois
+  servie, elle ne gagne que 6,9 % de janvier 2018 à 2026, quand le régime général en gagne 17.

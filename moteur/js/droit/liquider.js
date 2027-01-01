@@ -7787,8 +7787,8 @@ export function majorationDuReport(moteur, periode, carriere, droits, code,
       ligne.revenu, moteur.macro.plafond_securite_sociale.valeur(ligne.annee),
     ).includes(code));
   // Les douze derniers mois de salaire au régime, chacun sous le plafond.
-  const annees = [...new Set(droits.cotisations.filter(([regime]) => regime === code)
-    .map(([, annee]) => annee))].sort((a, b) => b - a);
+  const annees = [...new Set([...droits.cotisations, ...droits.points ?? []]
+    .filter(([regime]) => regime === code).map(([, annee]) => annee))].sort((a, b) => b - a);
   let reste = 1.0;
   let salaire = 0.0;
   for (const annee of annees) {

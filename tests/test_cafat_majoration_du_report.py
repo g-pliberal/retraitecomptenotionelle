@@ -62,11 +62,16 @@ def _cafat(simulateur, naissance, entree, depart, mois=1):
     return carriere, replace(pension, montant=pension.montant - porte)
 
 
+def _points(pension):
+    """Les points que la pension compte, et la valeur du point : sans la majoration."""
+    trouve = re.search(r"([\d,.]+) points × valeur de service ([\d.]+) €", pension.detail)
+    return float(trouve.group(1).replace(",", "")), float(trouve.group(2))
+
+
 def _base(pension):
-    """Les cotisations revalorisées au rendement : la pension sans majoration."""
-    trouve = re.search(r"cotisations revalorisées ([\d,]+) € × rendement ([\d.]+)%",
-                       pension.detail)
-    return float(trouve.group(1).replace(",", "")) * float(trouve.group(2)) / 100
+    """Les points à la valeur du point : la pension sans majoration."""
+    points, valeur = _points(pension)
+    return points * valeur
 
 
 def _douze_derniers_mois(carriere):
@@ -88,17 +93,18 @@ def test_quatre_trimestres_au_dela_de_60_ans(simulateur):
     carriere, pension = _cafat(simulateur, 1922, 36, 61)
     salaire = _douze_derniers_mois(carriere)
     assert "majoration du report de 4 trimestres" in pension.detail, pension.detail
-    assert "(acquises à 60 ans)" in pension.detail, pension.detail
+    assert "(acquis à 60 ans)" in pension.detail, pension.detail
     assert pension.montant == pytest.approx(_base(pension) + 0.04 * salaire, abs=1.0)
 
 
 def test_les_points_d_apres_60_ans_sont_remplaces(simulateur):
     """Le même, parti à 60 ans en janvier 1982 ou à 61 ans en janvier 1983 :
-    les cotisations comptées sont les mêmes, celles d'avant 60 ans, revalorisées
-    d'une année de prix de plus (9,6 % en 1983 : de 8 % à 11 %), et non
-    augmentées d'une année de salaire (de l'ordre d'un vingt-quatrième)."""
+    les points comptés sont les mêmes, ceux d'avant 60 ans, servis à la valeur
+    d'une année plus tard, et non augmentés d'une année de salaire (de l'ordre
+    d'un vingt-quatrième)."""
     _, a_60_ans = _cafat(simulateur, 1922, 36, 60)
     _, a_61_ans = _cafat(simulateur, 1922, 36, 61)
+    assert _points(a_61_ans)[0] == _points(a_60_ans)[0]
     assert 1.08 < _base(a_61_ans) / _base(a_60_ans) < 1.11
 
 
@@ -168,6 +174,6 @@ def test_avant_un_trimestre_les_points_d_apres_60_ans_ne_comptent_deja_plus(simu
     trimestre révolu, aucune majoration, mais la pension reste celle des points
     acquis à 60 ans : les deux mois d'après ne comptent pas."""
     _, pension = _cafat(simulateur, 1922, 36, 60 + 2 / 12)
-    assert "(acquises à 60 ans)" in pension.detail, pension.detail
+    assert "(acquis à 60 ans)" in pension.detail, pension.detail
     assert "majoration du report de 0 trimestre " in pension.detail, pension.detail
     assert pension.montant == pytest.approx(_base(pension), abs=1.0)
