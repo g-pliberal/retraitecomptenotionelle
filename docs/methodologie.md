@@ -10,7 +10,10 @@ qui permet d'en changer.
 
 Un compte notionnel est un compte **virtuel**. Aucun capital n'est placé : les
 cotisations de l'année financent les pensions de l'année, comme dans toute
-répartition. Ce qui change, c'est la façon de calculer le droit.
+répartition. Ce qui change, c'est la façon de calculer le droit. La théorie, ses
+sources publiques et ce que font les autres pays ont leur texte,
+[`docs/comptes_notionnels.md`](comptes_notionnels.md) ; celui-ci dit comment le
+modèle la calcule.
 
 Pour chaque assuré :
 

@@ -1,0 +1,118 @@
+schema_version: 1
+id: valorisation_des_droits_acquis
+intitule: >-
+  À la bascule, les droits acquis sous le droit en vigueur sont figés par une
+  liquidation fictive au contributif seul, convertis en capital au diviseur de
+  l'âge de référence, puis revalorisés comme le compte.
+domaine: coordination
+etape: acquerir_les_droits
+face: droit
+etat: transcrite
+effet: >-
+  Les scénarios 3 et 5 : le capital d'ouverture de tout actif à la bascule ;
+  une pension qui a pris effet avant ne bouge pas.
+lit:
+- la carrière arrêtée à la bascule
+- la liquidation fictive que la transition demande au droit réel, au contributif seul
+- le diviseur de conversion à l'âge de référence, l'année de la bascule
+ecrit:
+- la pension figée à la bascule
+- le capital d'ouverture du compte, revalorisé jusqu'à la liquidation
+dates_qui_decident: [revenu.annee, liquidation.date_effet]
+versions:
+- id: valorisation_des_droits_acquis_proposition
+  textes:
+  - reference: docs/comptes_notionnels.md, le texte de la théorie (docs/architecture.md, § 3.1)
+    article: § 3, les droits acquis à la bascule
+    citation: >-
+      les droits déjà acquis sont figés — au contributif seul, avantages non
+      contributifs retirés — puis convertis en capital, et les règles
+      notionnelles s'appliquent ensuite
+    lu_le: 2027-01-01
+  - reference: docs/comptes_notionnels.md, le texte de la théorie (docs/architecture.md, § 3.1)
+    article: § 3, les droits acquis à la bascule
+    citation: >-
+      La conversion se fait à l'âge de référence, ou à l'âge que l'assuré a déjà
+      s'il l'a dépassé
+    lu_le: 2027-01-01
+  - reference: docs/comptes_notionnels.md, le texte de la théorie (docs/architecture.md, § 3.1)
+    article: § 3, les droits acquis à la bascule
+    citation: >-
+      Qui a liquidé avant la bascule garde sa pension telle quelle
+    lu_le: 2027-01-01
+  - reference: >-
+      Conseil d'orientation des retraites, septième rapport, « Retraites :
+      annuités, points ou comptes notionnels ? », 27 janvier 2010
+    article: p. 174
+    publie_le: 2010-01-27
+    citation: >-
+      La méthode du maintien des « droits acquis » consiste à calculer la
+      pension acquise dans l'ancien régime à la date de transformation et à la
+      convertir en nombre de points ou en capital virtuel initial.
+    lu_le: 2027-01-01
+    empreinte: cf1a8f9fcc0ef62f6e95ee8731e1e2a2efb76fe4e72016db23c7692c85f27f2c
+  - reference: >-
+      Conseil d'orientation des retraites, septième rapport, « Retraites :
+      annuités, points ou comptes notionnels ? », 27 janvier 2010
+    article: p. 174 et 175
+    publie_le: 2010-01-27
+    citation: >-
+      en pratique en faisant l'hypothèse conventionnelle d'un départ à la
+      retraite à l'âge minimum
+    lu_le: 2027-01-01
+    empreinte: cf1a8f9fcc0ef62f6e95ee8731e1e2a2efb76fe4e72016db23c7692c85f27f2c
+  - reference: loi polonaise du 17 décembre 1998 sur les pensions, Dz.U. 2025, poz. 1749
+    article: article 173, paragraphe 2
+    citation: >-
+      Kapitał początkowy stanowi równowartość kwoty obliczonej według zasad
+      określonych w art. 174 pomnożonej przez wyrażone w miesiącach średnie
+      dalsze trwanie życia ustalone zgodnie z art. 26 ust. 3 dla osób w wieku 62
+      lat.
+    lu_le: 2027-01-01
+    empreinte: 6fc07b7f1387fd847a19b3dcd8d1c9a6a4ffaf8d84f2f1d8f7ea9822846dce40
+  bornes:
+    revenu.annee: [null, null]
+  contenu: >-
+    Les droits acquis sont ceux des années de la carrière antérieures au 1er
+    janvier de la bascule. Le droit réel les liquide, d'une liquidation
+    fictive (nature « fictive », § 7.3) prenant effet ce jour-là, à la
+    naissance et aux dates d'entrée de l'assuré, sans enfant, et avec ce que
+    neutralise la couche d'un seul calcul posée sous la transition : au
+    contributif seul, les avantages non contributifs, l'AVPF, les périodes
+    assimilées, les points gratuits de la RCO et la décote retirés. D'une
+    période non travaillée ne restent que les points et les services qu'un tiers
+    a payés, l'Unédic ou l'État au chômeur, l'employeur au navigant sans vol. La
+    surcote reste : elle paie des trimestres cotisés après l'âge légal
+    (L. 351-1-2 du code de la sécurité sociale), et chaque régime garde la plus
+    élevée de la pension du taux plein et de celle que le droit servirait ce
+    jour-là. La pension figée est convertie au diviseur de l'année de la
+    bascule, pris à l'âge de référence, à l'âge du départ si
+    `age_conversion_droits_acquis` le demande, et jamais à un âge que l'assuré
+    a déjà passé ; puis ce capital se revalorise comme le compte jusqu'à la
+    liquidation. Une pension qui a pris effet avant l'année de la bascule reste
+    celle du droit réel ; quand un autre régime se liquide après elle, elle
+    n'entre pas dans la pension figée et s'ajoute, inchangée, à celle du compte.
+  exemples: aucun trouvé
+sources:
+  lu_le: 2027-01-01
+  prochaine_relecture: 2027-03-31
+  lectures:
+  - type: autre
+    reference: docs/comptes_notionnels.md, le texte de la théorie
+    date: 2027-01-01
+  - type: autre
+    reference: >-
+      Conseil d'orientation des retraites, septième rapport, 27 janvier 2010,
+      édition de la Direction de l'information légale et administrative, 311 pages
+    date: 2010-01-27
+    url: https://www.vie-publique.fr/files/rapport/pdf/104000045.pdf
+  - type: autre
+    reference: >-
+      les lois suédoise, italienne, polonaise, lettone et norvégienne, article
+      par article (data/reference/comptes_notionnels_etrangers.yaml)
+    date: 2027-01-01
+code:
+  javascript:
+    moteur/js/scenario-notionnel.js: [prospectif, carriereFigee, _pensionFigee, _droitsAcquis, _dejaServie, _dejaLiquide]
+  parametres: [annee_bascule, age_conversion_droits_acquis]
+  tests: [tests/test_simulateur.py, tests/test_scenarios_purs.py]

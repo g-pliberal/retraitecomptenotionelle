@@ -40,7 +40,9 @@ et le simulateur affiche d'office ce qu'il déplace.
 Les scénarios **2 et 3 ne portent au compte que la part salariale** — ce que
 l'assuré a supporté lui-même, la même grandeur pour tous les statuts. Les
 scénarios **4 et 5 y ajoutent la part patronale**. Pour un non-salarié, qui n'a
-pas d'employeur, les quatre se réduisent à deux.
+pas d'employeur, les quatre se réduisent à deux. Ces quatre scénarios sont
+théoriques, et n'ont rien de la proposition : leur texte et leurs sources
+publiques sont dans [`docs/comptes_notionnels.md`](docs/comptes_notionnels.md).
 
 Un agent de conduite de la SNCF né en 1955, parti à cinquante ans, avant la
 bascule, le montre ; le lien ouvre sa carrière dans le simulateur du site.

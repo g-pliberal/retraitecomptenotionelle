@@ -1,0 +1,82 @@
+schema_version: 1
+id: age_de_reference
+intitule: >-
+  L'âge de référence du compte : 64 ans, l'âge légal du droit en vigueur, à
+  partir de la bascule ; avant elle, un cliquet sur l'âge du taux plein que
+  l'abaissement de 1982 ne fait pas redescendre.
+domaine: age
+etape: liquider_chaque_regime
+face: droit
+etat: transcrite
+effet: >-
+  L'écart que chaque résultat notionnel affiche, et l'âge auquel les droits
+  acquis se convertissent à la bascule ; il ne retire rien lui-même à la
+  pension.
+lit:
+- l'année de la liquidation
+- l'âge du taux plein du régime général, année par année, pour le cliquet
+ecrit:
+- l'âge de référence
+- l'écart entre l'âge du départ et l'âge de référence
+dates_qui_decident: [liquidation.date_effet]
+versions:
+- id: age_de_reference_proposition
+  textes:
+  - reference: docs/comptes_notionnels.md, le texte de la théorie (docs/architecture.md, § 3.1)
+    article: § 3, l'âge
+    citation: >-
+      L'âge de référence n'y est qu'un repère. Il est de 64 ans à partir de la
+      bascule, l'âge légal du droit en vigueur
+    lu_le: 2027-01-01
+  - reference: docs/comptes_notionnels.md, le texte de la théorie (docs/architecture.md, § 3.1)
+    article: § 3, l'âge
+    citation: >-
+      avant elle, c'est l'âge du taux plein le plus élevé qui ait été en vigueur
+      jusque-là, que l'abaissement de 1982 ne fait pas redescendre
+    lu_le: 2027-01-01
+  - reference: >-
+      Conseil d'orientation des retraites, septième rapport, « Retraites :
+      annuités, points ou comptes notionnels ? », 27 janvier 2010
+    article: p. 186
+    publie_le: 2010-01-27
+    citation: >-
+      quelle que soit la technique de calcul des droits, un âge minimum de
+      départ à la retraite doit être défini
+    lu_le: 2027-01-01
+    empreinte: cf1a8f9fcc0ef62f6e95ee8731e1e2a2efb76fe4e72016db23c7692c85f27f2c
+  bornes:
+    liquidation.date_effet: [null, null]
+  contenu: >-
+    L'âge de référence vaut `age_reference_fixe` à partir de la bascule, et
+    avant elle le cliquet que `mode_age_reference` choisit : l'âge du taux plein
+    du régime général, qui ne redescend jamais. Il mesure l'anticipation d'un
+    départ, que le résultat affiche ; il ne la sanctionne pas en plus du
+    diviseur, sauf dans le mode explicite, offert en variante. C'est aussi l'âge
+    auquel la valorisation des droits acquis prend le diviseur, sauf si
+    `age_conversion_droits_acquis` retient l'âge du départ. Il est celui de la
+    loi (L. 161-17-2 du code de la sécurité sociale, assurés nés à compter de
+    1969).
+  exemples: aucun trouvé
+sources:
+  lu_le: 2027-01-01
+  prochaine_relecture: 2027-03-31
+  lectures:
+  - type: autre
+    reference: docs/comptes_notionnels.md, le texte de la théorie
+    date: 2027-01-01
+  - type: autre
+    reference: >-
+      Conseil d'orientation des retraites, septième rapport, 27 janvier 2010,
+      édition de la Direction de l'information légale et administrative, 311 pages
+    date: 2010-01-27
+    url: https://www.vie-publique.fr/files/rapport/pdf/104000045.pdf
+  - type: autre
+    reference: >-
+      les lois suédoise, italienne, polonaise, lettone et norvégienne, article
+      par article (data/reference/comptes_notionnels_etrangers.yaml)
+    date: 2027-01-01
+code:
+  javascript:
+    moteur/js/age-reference.js: [AgeReference, age, ecart]
+  parametres: [age_reference_fixe, mode_age_reference]
+  tests: [tests/test_moteur.py]

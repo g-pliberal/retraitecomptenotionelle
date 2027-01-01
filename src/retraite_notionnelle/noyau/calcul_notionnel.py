@@ -1,4 +1,4 @@
-"""Ce que le moteur fait d'un univers de la proposition.
+"""Ce que le moteur fait d'un univers de comptes notionnels.
 
 La pile se résout quand on fabrique les données (``docs/architecture.md``,
 § 4.8 et 13.5) : le moteur ne lit pas les couches une à une, il lit ce que
@@ -11,8 +11,8 @@ paquet (``scripts/construire_donnees.py``) et pour la demande d'une étude :
 il reste en Python (note de décision 0006), hors de ``scenarios/``, d'où il
 est venu le 15 novembre 2026 (action 161, étape 9e).
 
-Il refuse ce qu'il ne sait pas faire (§ 6.7) : une fiche de la proposition qu'il
-ne connaît pas, ou qu'une couche ajoute depuis une autre date que celle où il
+Il refuse ce qu'il ne sait pas faire (§ 6.7) : une fiche ajoutée au droit réel
+qu'il ne connaît pas, ou qu'une couche ajoute depuis une autre date que celle où il
 l'applique ; un paramètre qu'il ne sait pas changer ; une neutralisation
 qu'aucune liquidation ne connaît ; une combinaison que ses méthodes ne
 calculent pas. Une valeur qu'il ne connaît pas l'arrête : c'est ce qui rend
@@ -33,7 +33,8 @@ _A_LA_BASCULE_DU_REVENU = {"date": "revenu.annee", "valeur": {"parametre": "anne
 _A_LA_BASCULE_DU_DEPART = {"date": "liquidation.date_effet", "valeur": {"parametre": "annee_bascule"}}
 _A_LA_BASCULE_DE_L_ECHEANCE = {"date": "pension.echeance", "valeur": {"parametre": "annee_bascule"}}
 
-#: Les fiches de la proposition que le moteur sait appliquer, et le ``depuis``
+#: Les fiches ajoutées au droit réel, de la théorie et de la proposition, que le
+#: moteur sait appliquer, et le ``depuis``
 #: où il les applique : la couche qui les ajoute doit dire le même.
 FICHES_DU_MOTEUR: dict[str, object] = {
     "compte_notionnel": ORIGINE,
@@ -48,7 +49,7 @@ FICHES_DU_MOTEUR: dict[str, object] = {
     "transition_des_pensions_en_cours": _A_LA_BASCULE_DE_L_ECHEANCE,
     "fonds_des_mauvaises_annees": _A_LA_BASCULE_DE_L_ECHEANCE,
 }
-#: Le compte, sans lequel le moteur ne calcule aucun univers de la proposition.
+#: Le compte, sans lequel le moteur ne calcule aucun de ces univers.
 COMPTE = "compte_notionnel"
 TRANSITION = "valorisation_des_droits_acquis"
 #: Les paramètres du compte qu'une couche sait changer : ce qui l'alimente.

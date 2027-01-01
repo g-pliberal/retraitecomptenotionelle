@@ -25,9 +25,11 @@ règle du scénario 1 ne s'écrit qu'en suivant `docs/veille_droit.md`.
 - **Une donnée neuve ou corrigée** arrive avec le test qui la recoupe à sa
   source — un total publié, un exemple, une valeur lue —, écrit et vu rouge
   avant elle (le test d'abord, `CLAUDE.md`).
-- **La proposition** : ses scénarios sont des univers de droit
+- **La théorie et la proposition** : leurs scénarios sont des univers de droit
   (`data/reference/univers/`), piles de couches (`data/reference/couches/`)
-  posées sur le droit réel ; ce qu'elles ajoutent a sa fiche dans
-  `data/reference/regles/proposition/`, qui cite le README. Une variante
-  s'écrit en couche, jamais dans le code, et le moteur refuse ce qu'il ne
-  sait pas calculer (`noyau/calcul_notionnel.py`).
+  posées sur le droit réel. Ce qu'une couche ajoute a sa fiche : celle d'un
+  compte notionnel théorique dans `data/reference/regles/theorie/`, qui cite
+  `docs/comptes_notionnels.md` et une source publique, et ne dit rien d'un
+  parti ; celle de la proposition dans `data/reference/regles/proposition/`,
+  qui cite le README. Une variante s'écrit en couche, jamais dans le code, et
+  le moteur refuse ce qu'il ne sait pas calculer (`noyau/calcul_notionnel.py`).

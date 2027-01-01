@@ -2083,10 +2083,11 @@ institutions:
         titre: >-
           Septième rapport du COR — « Retraites : annuités, points ou comptes
           notionnels ? Options et modalités techniques », 27 janvier 2010
-        url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1775.pdf
+        url: https://www.vie-publique.fr/files/rapport/pdf/104000045.pdf
         acces: document
         statut_integration: controle
         millesime: 27 janvier 2010
+        sha256: cf1a8f9fcc0ef62f6e95ee8731e1e2a2efb76fe4e72016db23c7692c85f27f2c
         note: >-
           Le rapport que l'article 75 de la LFSS 2009 a commandé au COR : la
           seule expertise publique française du passage des régimes de base aux
@@ -2106,9 +2107,15 @@ institutions:
           figent les droits acquis à la bascule, sont une affiliation
           successive ; la CNAV, elle, simule une affiliation simultanée
           (cf. `cnav_comptes_notionnels_2009`).
-          L'URL est celle du dossier de presse, seule pièce du rapport
-          directement téléchargeable ; le rapport complet est en librairie à la
-          Documentation française.
+          IL EST, DEPUIS LE 1ER JANVIER 2027, LA SOURCE DES FICHES DE LA THÉORIE
+          (`data/reference/regles/theorie/`) et de `docs/comptes_notionnels.md`,
+          qui le citent à la page.
+          L'URL est celle de l'édition officielle, de la Direction de
+          l'information légale et administrative, 311 pages, que vie-publique.fr
+          sert en entier ; les pages citées sont les siennes. Le tirage remis en
+          janvier 2010, 261 pages, a une autre pagination. Le dossier de presse
+          est sur le site du COR
+          (https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1775.pdf).
 
       - id: cor_retour_septieme_rapport
         titre: >-

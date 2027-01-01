@@ -21,9 +21,10 @@ s'écrivent pas ici : c'est le tableau de bord (§ 9.1).
 ## L'essentiel
 
 Le dépôt calcule des retraites françaises : sous le droit en vigueur (le
-scénario 1, qui sert d'étalon) et sous la proposition (les scénarios 2 à 6),
-pour une personne (le site) comme pour la population (la page Coût), des
-carrières commencées en 1930 aux départs de 2070.
+scénario 1, qui sert d'étalon), en comptes notionnels théoriques (les scénarios
+2 à 5) et sous la proposition d'un parti (le 6), pour une personne (le site)
+comme pour la population (la page Coût), des carrières commencées en 1930 aux
+départs de 2070.
 
 **Neuf principes, au cœur du noyau (§ 13.1)**
 
@@ -172,9 +173,19 @@ Trois conséquences.
 Quand la caisse, le texte et le juge ne lisent pas la même chose, la fiche
 garde les lectures et dit laquelle le scénario 1 retient.
 
-Pour les scénarios 2 à 6, la hiérarchie est plus courte : le texte de la
-proposition (`README.md` aujourd'hui), puis les notes de décision qui le
-précisent domaine par domaine (§ 8), puis le modèle.
+Aucune loi française ne crée de compte notionnel. La hiérarchie est donc plus
+courte, et la théorie ne s'y appuie jamais sur la proposition :
+
+- **pour les scénarios 2 à 5**, le texte de la théorie
+  (`docs/comptes_notionnels.md`), et la source publique dont il tient chaque
+  règle : le septième rapport du COR, les lois des pays qui les appliquent
+  (`data/reference/comptes_notionnels_etrangers.yaml`) ; puis le modèle. Chaque
+  fiche cite les deux, et `tests/test_theorie.py` refuse celle qui n'en cite
+  qu'un, ou qui nomme un parti ;
+- **pour le scénario 6**, le texte de la proposition (`README.md`
+  aujourd'hui) ;
+- pour les uns et l'autre, les notes de décision qui précisent ce texte domaine
+  par domaine (§ 8).
 
 ### 3.2 La preuve
 
@@ -580,7 +591,10 @@ proposition se branche à côté d'eux, et se débranche.** Le calcul la reconna
 à ce qu'elle ajoute au compte — une garantie vieillesse, un pilier capitalisé,
 un âge légal, le passage des caisses au compte, un fonds —, jamais à son nom ;
 il en tient une, celle du parti ou celle d'un autre, et sans elle il rend les
-mêmes scénarios 1 à 5 (`tests/js/proposition-branchee.test.js`).
+mêmes scénarios 1 à 5 (`tests/js/proposition-branchee.test.js`). Leurs fiches
+sont rangées de même : celles de la théorie dans `regles/theorie/`, qui ne
+s'appuient que sur le droit réel, celles de la proposition dans
+`regles/proposition/`, qui peuvent s'appuyer sur les deux.
 
 Un univers s'écrit comme une **couche nommée**, posée sur le droit réel, qui
 reste intact. Une couche fait six choses :
@@ -2496,7 +2510,7 @@ Ce que les deux fiches montrent :
 | Aujourd'hui | Demain |
 |---|---|
 | `src/retraite_notionnelle/scenarios/actuel.py` | découpé en étapes dans `src/retraite_notionnelle/droit/` : l'acquisition depuis la phase 4 (`coordonner`, `compter`, `acquerir`, `releve`), la liquidation depuis la phase 5 (`ouvrir`, `liquider`, `completer`, `foyer`, et `liquidation`, qui les enchaîne) ; il ne garde que le moteur, `ScenarioActuel`, et reprend les tables du droit en vigueur de `src/retraite_notionnelle/donnees/tables_du_droit.py` (action 161), dont les règles de la carrière longue sont détachées sous `droit/carriere_longue.py` ; ses commentaires suivent leur code |
-| `src/retraite_notionnelle/scenarios/notionnel.py`, `moteur/` (compte, conversion, capitalisation, fusion, indexation, âge de référence), `garantie.py`, `restitution.py` | les fiches et les couches des univers de la proposition, depuis la phase 7 : les univers dans `data/reference/univers/`, les couches dans `data/reference/couches/`, les fiches de la proposition dans `data/reference/regles/proposition/`, qui citent son texte et nomment leur code ; `noyau/univers.py` tient la pile, `noyau/calcul_notionnel.py` dit ce que le moteur en tire, et le code reste où il est. `restitution.py` n'a pas encore sa fiche |
+| `src/retraite_notionnelle/scenarios/notionnel.py`, `moteur/` (compte, conversion, capitalisation, fusion, indexation, âge de référence), `garantie.py`, `restitution.py` | les fiches et les couches des univers de la proposition, depuis la phase 7 : les univers dans `data/reference/univers/`, les couches dans `data/reference/couches/`, les fiches de la proposition dans `data/reference/regles/proposition/`, celles de la théorie dans `data/reference/regles/theorie/` depuis l'action 200, qui citent chacune son texte et nomment leur code ; `noyau/univers.py` tient la pile, `noyau/calcul_notionnel.py` dit ce que le moteur en tire, et le code reste où il est. `restitution.py` n'a pas encore sa fiche |
 | `src/retraite_notionnelle/carriere.py` | la chronologie datée et le réseau de personnes : `chronologie.py` depuis la phase 3, dont la carrière n'est plus que la vue — celle que les étapes de l'acquisition lisent encore (phase 4), jusqu'à ce qu'elles lisent la chronologie elle-même ; le lecteur du relevé, `moteur/js/releve-lu.js`, continue de l'alimenter |
 | `src/retraite_notionnelle/calendrier.py` | inchangé : le mois et ses arrondis (§ 4.6) |
 | `src/retraite_notionnelle/revalorisation.py` | l'étape « faire vivre » (`faire_vivre`, depuis la phase 5) |

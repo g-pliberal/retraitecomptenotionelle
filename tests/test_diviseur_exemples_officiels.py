@@ -77,6 +77,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+import yaml
 
 RACINE = Path(__file__).resolve().parents[1]
 
@@ -407,6 +408,22 @@ def _cas() -> dict[str, tuple[list[float], float]]:
     cas.update({f"lv_{age}": (_lettonie(age), 0.0) for age in range(40, 90, 5)})
     cas.update({f"no_{age}": (_norvege(age), NORVEGE_TAUX) for age in range(62, 76)})
     return cas
+
+
+def test_le_registre_des_lois_dit_le_rendement_que_chaque_diviseur_sert_d_avance():
+    """Le taux que ``data/reference/comptes_notionnels_etrangers.yaml`` lit dans
+    chaque loi est celui avec lequel les diviseurs publiés se refont ici."""
+    lois = yaml.safe_load((RACINE / "data" / "reference" / "comptes_notionnels_etrangers.yaml")
+                          .read_text(encoding="utf-8"))["pays"]
+    prefixes = {"suede": "se_", "italie": "it_", "pologne": "pl_", "lettonie": "lv_",
+                "norvege": "no_"}
+    assert set(lois) == set(prefixes)
+    for pays, prefixe in prefixes.items():
+        taux = {t for nom, (_, t) in _cas().items() if nom.startswith(prefixe)}
+        dit = lois[pays]["regles"]["diviseur"]["taux_anticipe"]
+        # La loi norvégienne retranche 0,75 % : l'escompte est de 1 / 0,9925.
+        attendu = 1 / (1 - dit) - 1 if pays == "norvege" else dit
+        assert list(taux) == [pytest.approx(attendu, abs=1e-12)], pays
 
 
 @pytest.fixture(scope="module")

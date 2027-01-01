@@ -2259,7 +2259,7 @@ def test_l_annee_sans_table_est_declaree_dans_la_fiche_du_diviseur(mortalite):
 
     derniere_observee = max(annee for annee, _ in mortalite._quotients_observes)
     sans_table = list(range(derniere_observee + 1, mortalite.annees_projetees[0]))
-    fiche = carte.fiches_de_la_proposition()["coefficient_de_conversion"]
+    fiche = carte.fiches_de_la_theorie()["coefficient_de_conversion"]
     declarees = [a["ecart"] for a in fiche.get("approximations") or []
                  if "Gompertz-Makeham seule" in a["ecart"]]
     if not sans_table:

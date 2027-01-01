@@ -8810,14 +8810,14 @@ sans prendre en compte le côté humain des négociations. »
 
 **Reprise, au 1er janvier 2027.** Le propriétaire veut que la théorie puisse être reprise
 par tous, sans lien avec un parti. Il a choisi deux maisons : un outil neutre, et un petit
-projet du parti qui s'appuie dessus. La frontière se trace d'abord dans ce dépôt, aux
-étapes 1 à 4 ; rien ne déménage et aucune licence ne change sans un second accord de sa
-part. L'étape 1 est presque faite : le calcul d'une pension tourne sans la proposition, et
-rend alors les mêmes scénarios 1 à 5. Commencer par ce qui lui manque, la fiche de paie :
-`remunerationDeLaCarriere` (`remuneration.js`) écrit celle de la proposition même quand le
-paquet n'en porte pas. Attendre que l'action 199, qui travaille dans ce fichier, l'ait
-rendu. L'étape 3, le texte de la théorie, ne croise personne. Note :
-`200/2027-01-01-etape-1-la-proposition-se-branche.md`.
+projet du parti qui s'appuie dessus. La frontière se trace d'abord dans ce dépôt ; rien ne
+déménage et aucune licence ne change sans un second accord de sa part. Le calcul tourne
+sans la proposition, et la théorie a son propre texte, `docs/comptes_notionnels.md`, et des
+sources publiques. Restent trois choses, qui attendent chacune une autre session. La fiche
+de paie écrit encore celle de la proposition quand il n'y en a pas (`remuneration.js`, que
+l'action 199 occupe). Les fichiers du parti se réunissent quand l'action 199 aura sorti la
+fusion des régimes des comptes théoriques. L'édition neutre du site vient quand l'action
+189 aura rendu les pages. Note : `200/2027-01-01-etape-3-la-theorie-a-son-texte.md`.
 
 **D'où elle vient.** Le 31 décembre 2026, le propriétaire : « J'aimerais qu'on puisse
 séparer tout ce qui est théorique de tout ce qui est proposition du parti. En effet,
@@ -8841,9 +8841,10 @@ et ce que les autres pages disent de « notre proposition ».
 
 1. nettoyer le calcul : il tourne sans la proposition, et rien ne change sur le site ;
 2. ranger : un dossier réunit ce qui est au parti, environ 80 fichiers ;
-3. écrire la théorie : les six fiches de théorie pure rangées sous `regles/proposition/`,
-   dont la source est le texte de la proposition, reçoivent leur propre texte et des
-   sources publiques ; une page Méthode neutre ;
+3. écrire la théorie : les fiches de théorie pure, rangées sous `regles/proposition/` et
+   tirées du texte de la proposition, reçoivent leur propre texte et des sources publiques
+   (fait le 1er janvier 2027 pour cinq ; la sixième, la fusion des régimes, est à la
+   proposition) ; une page Méthode neutre, qui vient avec l'étape 4 ;
 4. fabriquer deux éditions du site : la neutre, qui s'ouvre sur le simulateur, avec le
    système actuel et les comptes théoriques, et celle du parti, inchangée. Un contrôle
    tient qu'aucun mot du parti n'entre dans la première, et que les scénarios 1 à 5 sont

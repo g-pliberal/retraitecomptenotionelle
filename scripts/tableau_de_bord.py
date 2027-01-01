@@ -772,16 +772,19 @@ def page() -> str:
     w("")
     tous_les_univers = univers_de_droit.charger()
     fiches_du_droit_reel = carte.fiches()
+    fiches_de_la_theorie = carte.fiches_de_la_theorie()
     fiches_de_la_proposition = carte.fiches_de_la_proposition()
     sans_decision = {u.id: univers_de_droit.sans_decision(u, fiches_du_droit_reel)
                      for u in tous_les_univers.values() if not u.est_le_droit_reel}
-    w("**La proposition, en univers de droit** (§ 4.8 et 8) : chaque scénario est une "
+    w("**La théorie et la proposition, en univers de droit** (§ 4.8 et 8) : chaque scénario est une "
       "pile de couches posée sur le droit réel, que l'univers déclare "
       "(`data/reference/univers/`, `data/reference/couches/`) ; le simulateur en tire ses "
       "scénarios, et le paquet du site les porte résolus. "
-      f"{len(fiches_de_la_proposition)} fiches de la proposition "
-      "(`data/reference/regles/proposition/`) décrivent ce que les couches ajoutent, en "
-      "citant son texte. Les fiches du droit réel qu'aucune couche d'un univers ne garde, "
+      f"{len(fiches_de_la_theorie)} fiches de la théorie "
+      "(`data/reference/regles/theorie/`) et "
+      f"{len(fiches_de_la_proposition)} de la proposition "
+      "(`data/reference/regles/proposition/`) décrivent ce que les couches ajoutent, "
+      "chacune en citant son texte. Les fiches du droit réel qu'aucune couche d'un univers ne garde, "
       "ne remplace ni ne neutralise sont ses domaines sans décision (section 3).")
     w("")
     w("| Scénario | Univers | Couches posées sur le droit réel | Fiches ajoutées "

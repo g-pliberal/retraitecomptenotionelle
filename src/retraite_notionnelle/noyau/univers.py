@@ -5,7 +5,8 @@ une pile de couches, le droit réel en bas, dans l'ordre que l'univers déclare.
 Un fichier par univers dans ``data/reference/univers/``, un par couche dans
 ``data/reference/couches/``. Le droit réel n'a pas de fichier : c'est la carte
 des règles (``data/reference/regles/``), que chaque couche garde, neutralise ou
-complète des fiches de la proposition (``regles/proposition/``).
+complète des fiches de la théorie des comptes notionnels (``regles/theorie/``) et
+de celles de la proposition (``regles/proposition/``).
 
 Une couche fait six choses (liste ``operations_de_couche`` du vocabulaire), et
 chacune vise une fiche nommée ou un sélecteur (liste ``selecteurs``) :
@@ -29,8 +30,8 @@ Les règles de la pile, que :func:`controler` tient :
 - une transition coupe le temps de l'univers : les couches posées au-dessus
   d'elle n'agissent qu'à compter de sa date, et une couche d'un seul calcul
   n'a de sens que sous une transition, dont elle sert le calcul ;
-- une couche ne garde, ne neutralise ni ne change une fiche de la proposition
-  qu'une couche d'en dessous a ajoutée ;
+- une couche ne garde, ne neutralise ni ne change une fiche ajoutée au droit
+  réel que si une couche d'en dessous l'a ajoutée ;
 - deux couches qui touchent la même fiche ne la décident pas autrement l'une
   que l'autre, ne changent pas le même paramètre, ne l'ajoutent pas deux fois :
   c'est ce que l'architecture appelle toucher la même fiche sans ordre déclaré.
@@ -61,12 +62,17 @@ VARIANTES = RACINE_DONNEES / "reference" / "variantes"
 DROIT_REEL = "droit_reel"
 #: Le ``depuis`` d'une couche qui agit depuis toujours.
 ORIGINE = "origine"
-#: Le texte de la proposition, sa référence (§ 3.1).
+#: Le texte de la théorie et celui de la proposition : la référence de chacune
+#: (§ 3.1).
+TEXTE_DE_LA_THEORIE = RACINE_PROJET / "docs" / "comptes_notionnels.md"
 TEXTE_DE_LA_PROPOSITION = RACINE_PROJET / "README.md"
+#: Le nom sous lequel une fiche de la théorie cite son texte.
+REFERENCE_DE_LA_THEORIE = "docs/comptes_notionnels.md"
 
 #: Les opérations qui décident d'une fiche du droit réel (§ 4.8, § 8).
 DECISIONS = ("garder", "remplacer_une_version", "neutraliser")
-#: Les opérations qui font entrer une fiche de la proposition dans l'univers.
+#: Les opérations qui font entrer une fiche dans l'univers, de la théorie ou de
+#: la proposition.
 AJOUTS = ("ajouter", "ajouter_une_transition")
 #: Les sélecteurs qui se résolvent en fiches, par le champ qu'ils lisent.
 #: La contributivité ne se résout pas encore : seul le contexte d'une
@@ -183,7 +189,7 @@ class Univers:
 
     @property
     def ajoutees(self) -> tuple[str, ...]:
-        """Les fiches de la proposition qu'il ajoute, dans l'ordre de la pile."""
+        """Les fiches qu'il ajoute au droit réel, dans l'ordre de la pile."""
         return tuple(o.fiche for c in self.de_l_univers for o in c.operations
                      if o.operation in AJOUTS)
 
@@ -317,7 +323,8 @@ def erreurs_de_structure(dossier: Path = UNIVERS, dossier_couches: Path = COUCHE
     """
     erreurs = [str(c) for c in constats(dossier, dossier_couches)]
     droit_reel = _chemins(regles)
-    proposition = _chemins(regles / carte.PROPOSITION.name)
+    ajoutables = {**_chemins(regles / carte.THEORIE.name),
+                  **_chemins(regles / carte.PROPOSITION.name)}
     brutes = couches(dossier_couches)
     for nom, donnee in brutes.items():
         if donnee.get("id") != nom:
@@ -326,7 +333,7 @@ def erreurs_de_structure(dossier: Path = UNIVERS, dossier_couches: Path = COUCHE
         if nom == DROIT_REEL:
             erreurs.append(f"couche {nom} : le droit réel est la carte, il n'a pas de fichier")
         erreurs += [f"couche {nom} : {e}" for e in
-                    _erreurs_de_couche(Couche.lue(donnee), droit_reel, proposition)]
+                    _erreurs_de_couche(Couche.lue(donnee), droit_reel, ajoutables)]
     for nom, donnee in univers_declares(dossier).items():
         if donnee.get("id") != nom:
             erreurs.append(f"univers {nom} : il s'appelle « {donnee.get('id')} », "
@@ -342,11 +349,11 @@ def erreurs_de_structure(dossier: Path = UNIVERS, dossier_couches: Path = COUCHE
             erreurs.append(f"univers {nom} : couches inconnues : {', '.join(inconnues)}")
             continue
         pile_lue = tuple(Couche.lue(brutes[c]) for c in pile if c != DROIT_REEL)
-        erreurs += [f"univers {nom} : {e}" for e in _erreurs_de_pile(pile_lue, proposition)]
+        erreurs += [f"univers {nom} : {e}" for e in _erreurs_de_pile(pile_lue, ajoutables)]
     return erreurs
 
 
-def _erreurs_de_couche(couche: Couche, droit_reel: dict, proposition: dict) -> list[str]:
+def _erreurs_de_couche(couche: Couche, droit_reel: dict, ajoutables: dict) -> list[str]:
     erreurs = _erreurs_de_depuis(couche.depuis)
     valeurs = vocabulaire.valeurs()["listes"]
     for operation in couche.operations:
@@ -359,20 +366,20 @@ def _erreurs_de_couche(couche: Couche, droit_reel: dict, proposition: dict) -> l
         elif not isinstance(operation.vise, str):
             erreurs.append(f"{operation.operation} : vise une fiche nommée, ou un seul sélecteur")
             continue
-        elif operation.vise not in droit_reel and operation.vise not in proposition:
+        elif operation.vise not in droit_reel and operation.vise not in ajoutables:
             erreurs.append(f"{operation} : aucune fiche de la carte ne s'appelle ainsi")
-        if operation.operation in AJOUTS and operation.fiche not in proposition:
-            erreurs.append(f"{operation} : n'ajoute qu'une fiche de la proposition "
-                           "(data/reference/regles/proposition/)")
+        if operation.operation in AJOUTS and operation.fiche not in ajoutables:
+            erreurs.append(f"{operation} : n'ajoute qu'une fiche de la théorie ou de la "
+                           "proposition (data/reference/regles/theorie/, proposition/)")
         if operation.operation == "changer_un_parametre":
-            erreurs += _erreurs_de_changement(operation, {**droit_reel, **proposition})
+            erreurs += _erreurs_de_changement(operation, {**droit_reel, **ajoutables})
         elif operation.parametre is not None or operation.valeur is not None:
             erreurs.append(f"{operation} : seul un changement de paramètre porte un "
                            "paramètre et une valeur")
         if couche.d_un_calcul and operation.operation != "neutraliser":
             erreurs.append(f"{operation} : une couche d'un seul calcul ne fait que neutraliser")
         if operation.sauf:
-            erreurs += _erreurs_d_exception(couche, operation, droit_reel, proposition)
+            erreurs += _erreurs_d_exception(couche, operation, droit_reel, ajoutables)
     if somme_ordonnee(o.operation == "ajouter_une_transition" for o in couche.operations) > 1:
         erreurs.append("une couche porte une transition au plus")
     if couche.transition and couche.d_un_calcul:
@@ -381,7 +388,7 @@ def _erreurs_de_couche(couche: Couche, droit_reel: dict, proposition: dict) -> l
 
 
 def _erreurs_d_exception(couche: Couche, operation: Operation, droit_reel: dict,
-                         proposition: dict) -> list[str]:
+                         ajoutables: dict) -> list[str]:
     """Une exception vaut pour un sélecteur qui se résout en fiches, hors d'une
     couche d'un seul calcul, dont le moteur neutralise le domaine entier ;
     elle nomme une fiche de la carte, que la couche décide par son nom. Que le
@@ -394,7 +401,7 @@ def _erreurs_d_exception(couche: Couche, operation: Operation, droit_reel: dict,
     nommees = {o.fiche for o in couche.operations if o.operation in DECISIONS and o.fiche}
     erreurs = []
     for fiche in operation.sauf:
-        if fiche not in droit_reel and fiche not in proposition:
+        if fiche not in droit_reel and fiche not in ajoutables:
             erreurs.append(f"sauf {fiche} : aucune fiche de la carte ne s'appelle ainsi")
         elif fiche not in nommees:
             erreurs.append(f"sauf {fiche} : la couche ne la décide pas par son nom")
@@ -449,7 +456,7 @@ def _erreurs_de_depuis(depuis) -> list[str]:
     return erreurs
 
 
-def _erreurs_de_pile(pile: tuple[Couche, ...], proposition: dict) -> list[str]:
+def _erreurs_de_pile(pile: tuple[Couche, ...], ajoutables: dict) -> list[str]:
     """Les règles de la pile, couche après couche, de bas en haut."""
     erreurs = []
     ajoutees: dict[str, str] = {}
@@ -470,7 +477,7 @@ def _erreurs_de_pile(pile: tuple[Couche, ...], proposition: dict) -> list[str]:
                                    f"et par {couche.id}")
                 ajoutees[operation.fiche] = couche.id
                 continue
-            if operation.fiche in proposition and operation.fiche not in ajoutees:
+            if operation.fiche in ajoutables and operation.fiche not in ajoutees:
                 erreurs.append(f"{couche.id}, {operation} : aucune couche d'en dessous "
                                "n'a ajouté cette fiche")
             if operation.operation == "changer_un_parametre":
@@ -512,10 +519,10 @@ def citations(texte: str) -> list[str]:
     return [" ".join(c.split()) for c in re.findall(r"«\s*(.+?)\s*»", texte or "", re.S)]
 
 
-def texte_de_la_proposition(chemin: Path = TEXTE_DE_LA_PROPOSITION) -> str:
-    """Le texte de la proposition, tel qu'une citation s'y retrouve : sans les
-    ancres des chiffres, les marques de gras, de code et de citation en bloc,
-    les blancs réduits à un espace."""
+def texte_cite(chemin: Path) -> str:
+    """Le texte de la théorie ou de la proposition, tel qu'une citation s'y
+    retrouve : sans les ancres des chiffres, les marques de gras, de code et de
+    citation en bloc, les blancs réduits à un espace."""
     texte = chemin.read_text(encoding="utf-8")
     texte = re.sub(r"<!--.*?-->", "", texte, flags=re.S)
     texte = re.sub(r"^> ?", "", texte, flags=re.M)
@@ -523,20 +530,54 @@ def texte_de_la_proposition(chemin: Path = TEXTE_DE_LA_PROPOSITION) -> str:
     return " ".join(texte.split())
 
 
+def _passages_introuvables(fiche: dict, reference: str, texte: str) -> list[str]:
+    """Les passages qu'une fiche cite d'un texte du dépôt, et qui n'y sont pas."""
+    erreurs = []
+    for version in fiche.get("versions") or ():
+        for cite in version.get("textes") or ():
+            if not str(cite.get("reference") or "").startswith(reference):
+                continue
+            passage = " ".join(str(cite.get("citation") or "").split())
+            if not passage or passage not in texte:
+                erreurs.append(f"« {passage} » n'est pas dans {reference}")
+    return erreurs
+
+
+def erreurs_de_la_theorie(nom: str, fiche: dict, texte: str) -> list[str]:
+    """Une fiche de la théorie cite son texte mot pour mot, et au moins une
+    source publique, avec l'empreinte du fichier lu ; elle ne s'appuie jamais
+    sur le texte de la proposition (§ 3.1) : qui reprend la théorie ne reprend
+    pas avec elle un programme."""
+    erreurs = [f"fiche {nom} : {e}"
+               for e in _passages_introuvables(fiche, REFERENCE_DE_LA_THEORIE, texte)]
+    textes = [t for v in fiche.get("versions") or () for t in v.get("textes") or ()]
+    references = [str(t.get("reference") or "") for t in textes]
+    if any(r.startswith(TEXTE_DE_LA_PROPOSITION.name) for r in references):
+        erreurs.append(f"fiche {nom} : la théorie cite le texte de la proposition "
+                       f"({TEXTE_DE_LA_PROPOSITION.name})")
+    if not any(r.startswith(REFERENCE_DE_LA_THEORIE) for r in references):
+        erreurs.append(f"fiche {nom} : ne cite pas {REFERENCE_DE_LA_THEORIE}")
+    if not any(t.get("empreinte") and t.get("citation") for t in textes):
+        erreurs.append(f"fiche {nom} : aucune source publique citée avec son empreinte")
+    return erreurs
+
+
 def controler(dossier: Path = UNIVERS, dossier_couches: Path = COUCHES,
               regles: Path = carte.REGLES,
-              proposition: Path = TEXTE_DE_LA_PROPOSITION) -> list[str]:
+              proposition: Path = TEXTE_DE_LA_PROPOSITION,
+              theorie: Path = TEXTE_DE_LA_THEORIE) -> list[str]:
     """Ce qui ne va pas dans les univers : rien, s'ils tiennent.
 
     Ce qu':func:`erreurs_de_structure` exige ; deux couches d'un univers qui
     ne décident pas autrement la même fiche ; une fiche qu'un sélecteur
-    excepte, et qu'il atteint ; et chaque passage cité entre
-    guillemets par un motif de couche, ou par une fiche de la proposition qui
-    cite le README, retrouvé mot pour mot dans le texte de la proposition
-    (§ 3.1, § 3.2) : une déduction n'est pas une lecture.
+    excepte, et qu'il atteint ; chaque passage cité entre guillemets par un
+    motif de couche, ou par une fiche de la proposition qui cite le README,
+    retrouvé mot pour mot dans le texte de la proposition (§ 3.1, § 3.2) : une
+    déduction n'est pas une lecture ; et, pour chaque fiche de la théorie, ce
+    qu':func:`erreurs_de_la_theorie` demande.
     """
     erreurs = erreurs_de_structure(dossier, dossier_couches, regles)
-    fiches = {**carte.fiches(regles), **carte.fiches(regles / carte.PROPOSITION.name)}
+    fiches = {**carte.fiches(regles), **carte.fiches_ajoutees(regles)}
     brutes = couches(dossier_couches)
     for nom, donnee in univers_declares(dossier).items():
         pile = [c for c in donnee.get("couches") or [DROIT_REEL] if c != DROIT_REEL]
@@ -552,18 +593,16 @@ def controler(dossier: Path = UNIVERS, dossier_couches: Path = COUCHES,
             erreurs += [f"couche {nom} : sauf {fiche} : le sélecteur {{{sorte}: {valeur}}} "
                         "ne l'atteint pas"
                         for fiche in operation.sauf if fiche in fiches and fiche not in atteintes]
-    texte = texte_de_la_proposition(proposition)
+    texte = texte_cite(proposition)
     for nom, donnee in couches(dossier_couches).items():
         for operation in donnee.get("operations") or ():
             for passage in citations(operation.get("motif")):
                 if passage not in texte:
                     erreurs.append(f"couche {nom} : « {passage} » n'est pas dans {proposition.name}")
-    for nom, fiche in carte.fiches(regles / carte.PROPOSITION.name).items():
-        for version in fiche.get("versions") or ():
-            for cite in version.get("textes") or ():
-                if not str(cite.get("reference") or "").startswith(proposition.name):
-                    continue
-                passage = " ".join(str(cite.get("citation") or "").split())
-                if not passage or passage not in texte:
-                    erreurs.append(f"fiche {nom} : « {passage} » n'est pas dans {proposition.name}")
+    for nom, fiche in carte.fiches_de_la_proposition(regles / carte.PROPOSITION.name).items():
+        erreurs += [f"fiche {nom} : {e}"
+                    for e in _passages_introuvables(fiche, proposition.name, texte)]
+    texte = texte_cite(theorie)
+    for nom, fiche in carte.fiches_de_la_theorie(regles / carte.THEORIE.name).items():
+        erreurs += erreurs_de_la_theorie(nom, fiche, texte)
     return erreurs

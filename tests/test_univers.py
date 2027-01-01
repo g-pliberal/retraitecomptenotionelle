@@ -71,8 +71,9 @@ def _ecrire(dossier: Path, donnee: dict) -> None:
 
 def test_les_univers_tiennent():
     """Le contrat C.4 sans erreur ni manque, les règles de la pile, et chaque
-    passage que cite une couche ou une fiche de la proposition retrouvé mot
-    pour mot dans le texte de la proposition (§ 3.1)."""
+    passage que cite une couche ou une fiche ajoutée au droit réel retrouvé
+    mot pour mot dans son texte, celui de la théorie ou celui de la
+    proposition (§ 3.1)."""
     assert univers.controler() == []
 
 
@@ -137,38 +138,42 @@ def test_un_parametre_qui_se_lit_ailleurs_suit_son_reglage(tous):
     assert dict(calcul.modifications)["taux_cotisation_uniforme"] == 0.2
 
 
-# -- les fiches de la proposition --------------------------------------------------
+# -- les fiches ajoutées au droit réel, de la théorie et de la proposition ---------
 
-def test_chaque_fiche_de_la_proposition_est_ajoutee_et_connue_du_moteur(tous):
-    """Une fiche de la proposition entre dans un univers au moins, et le
-    moteur sait l'appliquer ; il n'en connaît pas qui n'ait sa fiche."""
-    fiches = set(carte.fiches_de_la_proposition())
+def test_chaque_fiche_ajoutee_au_droit_reel_entre_dans_un_univers_et_dans_le_moteur(tous):
+    """Une fiche de la théorie ou de la proposition entre dans un univers au
+    moins, et le moteur sait l'appliquer ; il n'en connaît pas qui n'ait sa
+    fiche."""
+    fiches = set(carte.fiches_ajoutees())
     ajoutees = {f for u in tous.values() for f in u.ajoutees}
     assert fiches == ajoutees == set(moteur.FICHES_DU_MOTEUR)
 
 
-def test_chaque_fiche_de_la_proposition_est_lue_et_datee():
-    """Ce que la veille exige d'une fiche du droit réel, la proposition
-    l'exige des siennes, sur son propre texte (§ 3.1) : un intitulé, une
-    version qui cite le README, une lecture datée et la suivante, un effet."""
-    for nom, fiche in carte.fiches_de_la_proposition().items():
+def test_chaque_fiche_ajoutee_au_droit_reel_est_lue_et_datee():
+    """Ce que la veille exige d'une fiche du droit réel, la théorie et la
+    proposition l'exigent des leurs, chacune sur son propre texte (§ 3.1) : un
+    intitulé, une version qui le cite, une lecture datée et la suivante, un
+    effet."""
+    proposition = carte.fiches_de_la_proposition()
+    for nom, fiche in carte.fiches_ajoutees().items():
         assert len(str(fiche["intitule"]).split()) >= 6, nom
         assert fiche["etat"] == "transcrite", nom
         textes = [t for v in fiche["versions"] for t in v.get("textes") or []]
-        assert any(str(t.get("reference", "")).startswith("README.md") and t.get("citation")
+        sien = "README.md" if nom in proposition else "docs/comptes_notionnels.md"
+        assert any(str(t.get("reference", "")).startswith(sien) and t.get("citation")
                    for t in textes), nom
         sources = fiche["sources"]
         assert str(sources["prochaine_relecture"]) > str(sources["lu_le"]), nom
         assert len(str(fiche.get("effet") or "").split()) >= 3, nom
 
 
-def test_chaque_fiche_de_la_proposition_dit_son_code():
+def test_chaque_fiche_ajoutee_au_droit_reel_dit_son_code():
     """« Chaque règle du code a sa fiche, et chaque fiche a son code » (§ 6.7) :
     le code est celui du moteur JavaScript, seul (note de décision 0009,
     action 161) ; ses fonctions sont dans les fichiers nommés, les paramètres
     sont ceux du simulateur, les tests existent."""
     champs = {f.name for f in dataclasses.fields(Parametres)}
-    for nom, fiche in carte.fiches_de_la_proposition().items():
+    for nom, fiche in carte.fiches_ajoutees().items():
         code = fiche["code"]
         assert "python" not in code, f"{nom} : son code nomme encore du Python"
         for fichier, noms in code["javascript"].items():

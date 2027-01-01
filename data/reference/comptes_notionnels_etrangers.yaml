@@ -1,0 +1,231 @@
+# Cinq pays d'Europe dont la loi calcule une retraite en comptes notionnels : ce
+# que chacune dit de chaque règle du compte, dans sa langue, avec l'article.
+#
+# C'est une source publique de la théorie : `docs/comptes_notionnels.md` en tire
+# ses chiffres, et les fiches de `regles/theorie/` s'y appuient. Aucun calcul du
+# modèle ne lit ce fichier. `dit` résume la règle en français ; `citation` est le
+# texte de la loi, mot pour mot ; `empreinte` est le SHA-256 du fichier lu à
+# `url` le jour `lu_le`.
+#
+# `taux_anticipe` est le rendement que le diviseur sert d'avance, et que la
+# pension rend ensuite : `tests/test_diviseur_exemples_officiels.py` refait avec
+# lui les diviseurs que chaque pays publie.
+schema_version: 1
+pays:
+  suede:
+    nom: Suède
+    loi: Socialförsäkringsbalk (2010:110), le code de la sécurité sociale
+    url: https://data.riksdagen.se/dokument/sfs-2010-110.text
+    lu_le: 2027-01-01
+    empreinte: 3c57657a4f6d0c04f536375923a494887cd1024e99634fe50af423d0a903547b
+    regles:
+      cotisation:
+        dit: le compte reçoit une part fixe du revenu ; une seconde part, à côté, est placée
+        article: chapitre 61, § 6
+        citation: >-
+          för inkomstpension 16 procent av pensionsunderlaget, och 2. för
+          premiepension 2,5 procent av pensionsunderlaget
+        taux: 0.16
+        taux_place: 0.025
+      indice:
+        dit: le revenu moyen des assurés
+        article: chapitre 62, § 18 ; chapitre 58, § 11
+        citation: >-
+          Pensionsbehållningen ska räknas om med hänsyn till förändringen av
+          inkomstindex
+      diviseur:
+        dit: >-
+          l'espérance de vie restante, la même pour les femmes et les hommes,
+          avec un rendement servi d'avance
+        article: chapitre 62, § 34 à 36
+        citation: en årlig räntefaktor om 1,016
+        taux_anticipe: 0.016
+      pension_servie:
+        dit: l'indice du compte, moins le rendement servi d'avance
+        article: chapitre 62, § 43
+        citation: sedan den nämnda kvoten dividerats med talet 1,016
+      minimum:
+        dit: une pension garantie, selon la durée de résidence
+        article: chapitre 67, § 5
+        citation: >-
+          Som försäkringstid för garantipension räknas tid under vilken en person
+          ska anses ha varit bosatt i Sverige
+      equilibre:
+        dit: >-
+          un frein automatique, qui remplace l'indice quand les engagements
+          dépassent ce que le régime peut payer
+        article: chapitre 62, § 19 ; chapitre 58, § 14
+        citation: >-
+          För år då balansindex fastställs ska beräkningen göras med hänsyn till
+          detta index i stället för inkomstindexet
+      deces:
+        dit: les comptes des personnes mortes avant la retraite sont partagés entre les survivants
+        article: chapitre 62, § 10 à 12
+        citation: Arvsvinstfaktorerna ska vara desamma för kvinnor och män
+  italie:
+    nom: Italie
+    loi: loi n° 335 du 8 août 1995, article 1
+    url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1995-08-08;335~art1
+    lu_le: 2027-01-01
+    empreinte: 6452f1c89ff0ddb635ced1ce505ddb5687beaf397cfad20b84a7d1d9e13b85b9
+    regles:
+      cotisation:
+        dit: le compte reçoit une part fixe du salaire ; une part moindre pour un indépendant
+        article: alinéa 10
+        citation: l'aliquota per il computo della pensione è fissata al 33 per cento
+        taux: 0.33
+      indice:
+        dit: le produit intérieur brut nominal, en moyenne sur cinq ans, sans baisse du compte
+        article: alinéa 9
+        citation: >-
+          Il tasso annuo di capitalizzazione è dato dalla variazione media
+          quinquennale del prodotto interno lordo, (PIL) nominale
+      diviseur:
+        dit: >-
+          un coefficient par âge, révisé avec l'espérance de vie ; il compte aussi
+          la pension du conjoint survivant, et sert un rendement d'avance
+        article: alinéas 6 et 11 ; le taux, dans la note technique du décret du 20 novembre 2024
+        citation: >-
+          moltiplicando il montante individuale dei contributi per il coefficiente
+          di trasformazione di cui all'allegata tabella A relativo all'età
+          dell'assicurato al momento del pensionamento
+        taux_anticipe: 0.015
+      pension_servie:
+        dit: les prix, en partie seulement pour les pensions les plus élevées
+        article: loi n° 388 du 23 décembre 2000, article 69, alinéa 1
+        url: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-12-23;388~art69
+        citation: l'indice di rivalutazione automatica delle pensioni è applicato
+      minimum:
+        dit: >-
+          aucun complément pour une pension calculée entièrement au compte ; reste
+          une allocation sociale, versée à part
+        article: alinéa 16
+        citation: >-
+          Alle pensioni liquidate esclusivamente con il sistema contributivo non
+          si applicano le disposizioni sull'integrazione al minimo
+      transition:
+        dit: >-
+          les années d'avant 1996 gardent l'ancien calcul, celles d'après vont au
+          compte, pour qui avait cotisé moins de dix-huit ans
+        article: alinéa 12
+        citation: >-
+          della quota di pensione corrispondente alle anzianità acquisite
+          anteriormente al 31 dicembre 1995 calcolata, con riferimento alla data
+          di decorrenza della pensione, secondo il sistema retributivo
+  pologne:
+    nom: Pologne
+    loi: loi du 17 décembre 1998 sur les pensions du Fonds des assurances sociales, Dz.U. 2025, poz. 1749
+    url: https://api.sejm.gov.pl/eli/acts/DU/2025/1749/text.pdf
+    lu_le: 2027-01-01
+    empreinte: 6fc07b7f1387fd847a19b3dcd8d1c9a6a4ffaf8d84f2f1d8f7ea9822846dce40
+    regles:
+      cotisation:
+        dit: le compte reçoit les cotisations de l'assurance vieillesse
+        article: article 25, paragraphe 1
+        citation: >-
+          Podstawę obliczenia emerytury, o której mowa w art. 24, stanowi kwota
+          składek na ubezpieczenie emerytalne
+      indice:
+        dit: les prix et la croissance réelle de la somme des cotisations, sans baisse du compte
+        article: article 25, paragraphes 3 et 6
+        citation: >-
+          powiększonemu o wzrost realny sumy przypisu składek na ubezpieczenie
+          emerytalne
+      diviseur:
+        dit: l'espérance de vie restante, en mois, la même pour les femmes et les hommes
+        article: article 26, paragraphes 1 et 3
+        citation: >-
+          Średnie dalsze trwanie życia ustala się wspólnie dla mężczyzn i kobiet
+          oraz wyraża się w miesiącach
+        taux_anticipe: 0.0
+      pension_servie:
+        dit: les prix, et au moins un cinquième de la croissance réelle du salaire moyen
+        article: article 89, paragraphe 1
+        citation: >-
+          zwiększony o co najmniej 20 % realnego wzrostu przeciętnego
+          wynagrodzenia
+      minimum:
+        dit: un minimum après 20 ans de carrière pour une femme, 25 pour un homme, payé par l'État
+        article: article 87, paragraphes 1 et 2
+        citation: podlega refundacji z budżetu państwa
+      transition:
+        dit: >-
+          la pension acquise au 1er janvier 1999, multipliée par l'espérance de vie
+          à 62 ans, ouvre le compte
+        article: article 173, paragraphes 2 et 3
+        citation: >-
+          pomnożonej przez wyrażone w miesiącach średnie dalsze trwanie życia
+          ustalone zgodnie z art. 26 ust. 3 dla osób w wieku 62 lat
+        age: 62
+  lettonie:
+    nom: Lettonie
+    loi: loi « Par valsts pensijām » du 2 novembre 1995, version consolidée
+    url: https://likumi.lv/ta/id/38048-par-valsts-pensijam
+    lu_le: 2027-01-01
+    empreinte: 4063e97a4ab237a7fe8cf7275b0735d89c97ec47aa8ffa22c227ee47221b86bd
+    regles:
+      cotisation:
+        dit: le compte reçoit les cotisations versées pour l'assuré par l'employeur, par lui ou par l'État
+        article: article 1, point 3
+        citation: >-
+          par apdrošināto personu veicis darba devējs vai pati apdrošinātā persona
+          vai kas veiktas no valsts pamatbudžeta
+      indice:
+        dit: la somme des salaires soumis à cotisation, sans baisse du compte
+        article: article 1, point 5 ; article 12, paragraphes 1 et 4
+        citation: >-
+          kārtējā un iepriekšējā gada apdrošināšanas iemaksu algu summu attiecība
+      diviseur:
+        dit: la durée pendant laquelle la pension devrait être servie, en années
+        article: article 12, paragraphe 1
+        citation: >-
+          laika posms (gados), par kuru no pensijas piešķiršanas gada tiek plānota
+          vecuma pensijas izmaksa
+        taux_anticipe: 0.0
+      pension_servie:
+        dit: >-
+          les prix, et au moins la moitié de la croissance réelle de la somme des
+          salaires soumis à cotisation
+        article: article 26, paragraphes 1 et 4
+        citation: >-
+          ņemot vērā faktisko patēriņa cenu indeksu un 50 procentus no
+          apdrošināšanas iemaksu algu summas reālā pieauguma procentiem
+      minimum:
+        dit: un minimum, payé par l'État
+        article: article 12, paragraphe 2
+        citation: >-
+          no valsts pamatbudžeta līdzekļiem izmaksā pensijas daļu līdz noteiktajam
+          minimālajam apmēram
+  norvege:
+    nom: Norvège
+    loi: folketrygdloven, loi n° 19 du 28 février 1997, chapitre 20
+    url: https://lovdata.no/lov/1997-02-28-19/§20-5
+    lu_le: 2027-01-01
+    empreinte: 656865d1a12077d9fe8fd23b4662bea520778598fcd4ff6810c3301edd0148bb
+    regles:
+      cotisation:
+        dit: le compte reçoit une part fixe du revenu, sous un plafond
+        article: § 20-5
+        citation: en pensjonsopptjening tilsvarende 18,1 prosent av inntekten
+        taux: 0.181
+      indice:
+        dit: les salaires
+        article: § 20-18
+        citation: Pensjonsbeholdningen reguleres årlig i samsvar med lønnsveksten
+      diviseur:
+        dit: >-
+          un diviseur par génération, le même pour les femmes et les hommes, avec
+          un rendement servi d'avance
+        article: § 20-12 et § 20-13
+        citation: Det fastsettes felles delingstall for kvinner og menn
+        taux_anticipe: 0.0075
+      pension_servie:
+        dit: la moyenne des salaires et des prix
+        article: § 20-18
+        citation: >-
+          Pensjoner under utbetaling reguleres i samsvar med et gjennomsnitt av
+          lønns- og prisvekst
+      minimum:
+        dit: une pension garantie, selon la durée d'assurance
+        article: § 20-9 et § 20-10
+        citation: Garantipensjon fastsettes på grunnlag av trygdetid

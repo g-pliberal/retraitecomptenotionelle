@@ -126,6 +126,13 @@ fichiers:
   docs/regimes.md:
     defaut: produit
 
+  # Le texte de la théorie des comptes notionnels, que citent les fiches de
+  # `regles/theorie/` (action 200, étape 3) : les taux des pays se lisent dans
+  # leur registre, les réglages dans le modèle. `tests/test_theorie.py` y
+  # refuse le nom d'un parti.
+  docs/comptes_notionnels.md:
+    defaut: etat
+
   # ------------------------------------------------------------------------
   # Le cadre de définitions : ce que veulent dire régime, caisse, cotisant,
   # retraité, et ce qu'on a le droit de diviser. Des règles, sans chiffre

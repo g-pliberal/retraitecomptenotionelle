@@ -1,0 +1,107 @@
+schema_version: 1
+id: indexation_du_compte
+intitule: >-
+  La revalorisation du compte notionnel, puis de la pension servie : chaque
+  année, au taux de la règle d'indexation retenue, la masse salariale par
+  défaut.
+domaine: revalorisation
+etape: acquerir_les_droits
+face: droit
+etat: transcrite
+effet: >-
+  Tout capital notionnel, et toute pension calculée au compte une fois servie :
+  une cotisation de 1975 vaut à la liquidation le produit des taux de 1976 à
+  l'année du départ.
+lit:
+- les séries des prix, du salaire moyen, de l'emploi et de la productivité
+- la règle d'indexation retenue et son lissage
+ecrit:
+- le taux de revalorisation de chaque année
+- le coefficient qui porte une cotisation de son année à la liquidation, et une pension de la liquidation à l'échéance
+dates_qui_decident: [revenu.annee, liquidation.date_effet, pension.echeance]
+versions:
+- id: indexation_du_compte_proposition
+  textes:
+  - reference: docs/comptes_notionnels.md, le texte de la théorie (docs/architecture.md, § 3.1)
+    article: § 1, les trois temps
+    citation: >-
+      revalorisation — le solde est revalorisé chaque année selon une règle
+      collective
+    lu_le: 2027-01-01
+  - reference: docs/comptes_notionnels.md, le texte de la théorie (docs/architecture.md, § 3.1)
+    article: § 3, la revalorisation du compte
+    citation: >-
+      Les comptes sont revalorisés, par défaut, sur la croissance de la masse
+      salariale
+    lu_le: 2027-01-01
+  - reference: docs/comptes_notionnels.md, le texte de la théorie (docs/architecture.md, § 3.1)
+    article: § 3, la pension, une fois servie
+    citation: >-
+      la pension suit l'indice du compte pendant toute la retraite
+    lu_le: 2027-01-01
+  - reference: >-
+      Conseil d'orientation des retraites, septième rapport, « Retraites :
+      annuités, points ou comptes notionnels ? », 27 janvier 2010
+    article: p. 105
+    publie_le: 2010-01-27
+    citation: >-
+      L'évolution de cet indice doit refléter au mieux le rendement implicite
+      que le régime en répartition est capable d'offrir sans remettre en cause
+      son équilibre financier sur le long terme (soit, en première analyse, le
+      PIB, la masse salariale ou, dans un contexte de stabilité de l'emploi, le
+      salaire moyen).
+    lu_le: 2027-01-01
+    empreinte: cf1a8f9fcc0ef62f6e95ee8731e1e2a2efb76fe4e72016db23c7692c85f27f2c
+  - reference: >-
+      Conseil d'orientation des retraites, septième rapport, « Retraites :
+      annuités, points ou comptes notionnels ? », 27 janvier 2010
+    article: p. 222
+    publie_le: 2010-01-27
+    citation: >-
+      La revalorisation du capital virtuel est indexée sur la masse salariale
+      plutôt que le salaire moyen.
+    lu_le: 2027-01-01
+    empreinte: cf1a8f9fcc0ef62f6e95ee8731e1e2a2efb76fe4e72016db23c7692c85f27f2c
+  bornes:
+    revenu.annee: [null, null]
+  contenu: >-
+    Le solde du compte se revalorise chaque année au taux de la règle
+    d'indexation (`mode_indexation`) : la masse salariale par défaut, huit
+    autres règles en variante, dont le triple lock inversé. Le compte étant
+    crédité au 1er janvier, la revalorisation de l'année du départ lui est
+    acquise. La pension servie suit la même règle (`RevalorisationServie`), et
+    c'est ce qui fait du diviseur l'espérance de vie restante : un taux
+    d'actualisation nul ne vaut que pour une rente revalorisée au taux du
+    compte. Elle la suit toute la retraite dans les scénarios 2 et 4, dont le
+    compte a toujours existé. Les pensions en cours à la bascule gardent les
+    prix (`revalorisation_stock`) sous une réforme qui commence à elle, les
+    scénarios 3 et 5 ; une couche posée au-dessus du compte peut leur donner une
+    autre transition. Un diviseur actualisé à ν > 0 la revalorise au taux du
+    compte divisé par 1 + ν, comme la Suède à 1,6 % (Pensionssystemets
+    årsredovisning 2025, note 6). Le capital d'ouverture d'un compte prospectif
+    se revalorise comme le compte, de la bascule à la liquidation.
+  exemples: aucun trouvé
+sources:
+  lu_le: 2027-01-01
+  prochaine_relecture: 2027-03-31
+  lectures:
+  - type: autre
+    reference: docs/comptes_notionnels.md, le texte de la théorie
+    date: 2027-01-01
+  - type: autre
+    reference: >-
+      Conseil d'orientation des retraites, septième rapport, 27 janvier 2010,
+      édition de la Direction de l'information légale et administrative, 311 pages
+    date: 2010-01-27
+    url: https://www.vie-publique.fr/files/rapport/pdf/104000045.pdf
+  - type: autre
+    reference: >-
+      les lois suédoise, italienne, polonaise, lettone et norvégienne, article
+      par article (data/reference/comptes_notionnels_etrangers.yaml)
+    date: 2027-01-01
+code:
+  javascript:
+    moteur/js/indexation.js: [Indexation, taux, coefficient]
+    moteur/js/revalorisation.js: [RevalorisationServie]
+  parametres: [mode_indexation, lissage_indexation, plancher_indexation]
+  tests: [tests/test_moteur.py, tests/test_revalorisation.py, tests/test_scenarios_purs.py]
