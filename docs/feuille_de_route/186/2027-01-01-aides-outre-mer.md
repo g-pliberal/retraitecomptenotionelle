@@ -44,3 +44,6 @@ La Réunion, à Saint-Martin et à Saint-Barthélemy, c'est celle de la métropo
 La garantie se verse-t-elle en Nouvelle-Calédonie, en Polynésie et à
 Wallis-et-Futuna ? La verser là-bas ferait payer à l'État ce que les deux premiers
 territoires paient avec leurs impôts, et la protection sociale y relève d'eux.
+
+*Suite, le même jour* : « Non, comme l'ASPA » (décision 160 du programme). Le calcul et
+le site laissent à ces territoires leurs aides (note `2027-01-01-garantie-pacifique.md`).

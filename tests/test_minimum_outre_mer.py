@@ -8,10 +8,15 @@ que l'on ait trouvé. Fiches ``complement_retraite_de_solidarite_nouvelle_caledo
 ``allocation_complementaire_de_retraite_polynesie``,
 ``allocation_speciale_personnes_agees_mayotte`` et ``aspa_saint_pierre_et_miquelon``.
 
+La garantie vieillesse de la proposition ne se sert pas non plus en
+Nouvelle-Calédonie, en Polynésie française ni à Wallis-et-Futuna : l'aide de chaque
+territoire y reste due (décision 160 du programme, 1er janvier 2027).
+
 Les essais du calcul sont écrits sur le portage, dans
-``tests/js/minimum-outre-mer.test.js``, leurs montants tirés des textes et des
-caisses ; ce fichier les joue seuls dans la suite rapide, et tient ce que la saisie
-en fait : où l'on réside, et ce que la page en dit.
+``tests/js/minimum-outre-mer.test.js`` et ``tests/js/garantie-territoires.test.js``,
+leurs montants tirés des textes et des caisses ; ce fichier les joue seuls dans la
+suite rapide, et tient ce que la saisie en fait : où l'on réside, et ce que la page
+en dit.
 """
 
 from __future__ import annotations
@@ -35,11 +40,12 @@ PETITE_CARRIERE = {"naissance": "1959-01-01", "sexe": "F", "debut": "1994-01",
                    "liquidation": "2026-01", "unite_revenu": "moyen", "salaire": "0.2"}
 
 
-def test_les_minimums_des_collectivites_suivent_leurs_textes():
+@pytest.mark.parametrize("essais", ["minimum-outre-mer", "garantie-territoires"])
+def test_les_minimums_des_collectivites_suivent_leurs_textes(essais):
     if shutil.which("node") is None:
         pytest.skip("node absent : le portage n'est pas vérifiable ici")
     execution = subprocess.run(
-        ["node", "--test", "tests/js/minimum-outre-mer.test.js"],
+        ["node", "--test", f"tests/js/{essais}.test.js"],
         cwd=RACINE, capture_output=True, text=True, encoding="utf-8", check=False)
     assert execution.returncode == 0, execution.stdout[-6000:] + execution.stderr[-2000:]
 
@@ -96,6 +102,12 @@ def test_la_pension_de_la_cafat_prise_avant_2007_porte_son_minimum():
     assert "pour 22 années de salariat" in cafat.detail
 
 
+def _texte(page: str, **champs) -> str:
+    """Ce qu'une page du site donne à lire, sans ses balises."""
+    corps = rendre(page, champs)[1]
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", corps)))
+
+
 @pytest.mark.skipif(not disponible(), reason="node absent : le site ne se lit pas sans lui")
 @pytest.mark.parametrize("champs, attendus", [
     ({"statut": "salarie_nouvelle_caledonie"},
@@ -107,15 +119,19 @@ def test_la_pension_de_la_cafat_prise_avant_2007_porte_son_minimum():
       "à qui a une pension de la Caisse de prévoyance sociale")),
     ({"statut": "salarie_nouvelle_caledonie", "residence": "NC", "mois_en_france": "6"},
      ("Vous déclarez résider en Nouvelle-Calédonie. ",
-      "Vous déclarez passer 6 mois par an en France : seule la garantie vieillesse en demande "
-      "plus de neuf.")),
+      "La garantie vieillesse de la proposition ne s'y sert pas non plus : la même aide y reste "
+      "due, comptée sur la pension que la proposition verse. Le net")),
     ({"statut": "salarie_wallis_et_futuna"},
      ("Votre carrière finit à Wallis-et-Futuna",
-      "nous n'avons trouvé aucun texte qui la remplace")),
+      "nous n'avons trouvé aucun texte qui la remplace",
+      "La garantie vieillesse de la proposition ne s'y sert pas non plus. Le net")),
+    ({"statut": "salarie_mayotte", "mois_en_france": "6"},
+     ("La garantie vieillesse de la proposition est comptée comme en métropole. Vous déclarez "
+      "passer 6 mois par an en France : l'allocation de Mayotte, depuis 2026, et la garantie "
+      "vieillesse en demandent plus de neuf.",)),
 ])
 def test_la_page_dit_quel_minimum_est_servi_la_ou_l_on_reside(champs, attendus):
-    corps = rendre("/simuler", {**PETITE_CARRIERE, **champs})[1]
-    texte = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", corps)))
+    texte = _texte("/simuler", **PETITE_CARRIERE, **champs)
     assert "Le minimum vieillesse dépend de là où vous résidez." in texte
     for attendu in attendus:
         assert attendu in texte
@@ -128,8 +144,45 @@ def test_la_page_dit_quel_minimum_est_servi_la_ou_l_on_reside(champs, attendus):
     assert "prélèvements de la collectivité" in texte
 
 
+#: La même carrière, partie en 2021 : la page montre aussi la pension d'aujourd'hui.
+PARTIE_EN_2021 = {**PETITE_CARRIERE, "naissance": "1959-01-01", "liquidation": "2021-01"}
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent : le site ne se lit pas sans lui")
+@pytest.mark.parametrize("depart", [PETITE_CARRIERE, PARTIE_EN_2021], ids=["2026", "2021"])
+@pytest.mark.parametrize("statut, lieu, aide", [
+    ("salarie_nouvelle_caledonie", "en Nouvelle-Calédonie",
+     "Complément de retraite de solidarité (CRS)"),
+    ("salarie_polynesie", "en Polynésie française",
+     "Allocation complémentaire de retraite (Polynésie française)"),
+    ("salarie_wallis_et_futuna", "à Wallis-et-Futuna", None),
+])
+def test_la_page_ne_sert_pas_la_garantie_dans_ces_territoires(depart, statut, lieu, aide):
+    """La proposition n'y paie rien : la page nomme l'aide du territoire, et dit qu'il la paie."""
+    texte = _texte("/simuler", **depart, statut=statut)
+    assert f"nulle {lieu} : comme l'ASPA qu'elle remplace, elle ne s'y sert pas" in texte
+    assert f"Ici, vous résidez {lieu}, qui décide de sa protection sociale" in texte
+    assert (f"g′) + {aide}" in texte) is (aide is not None)
+    assert ("Ce territoire garde son aide, et la paie" in texte) is (aide is not None)
+    assert ("Aucune aide du territoire ne s'y ajoute ici" in texte) is (aide is None)
+    # Rien n'y est dit payé par la garantie.
+    assert "l'impôt en finance" not in texte
+    assert "la garantie y ajoute" not in texte
+    assert "avec sa garantie vieillesse dès 65 ans" not in texte
+    assert "La garantie vieillesse de la proposition se calcule sur votre pension" not in texte
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent : le site ne se lit pas sans lui")
+def test_le_programme_dit_ou_la_garantie_ne_se_verse_pas():
+    texte = _texte("/programme")
+    assert ("Elle ne se verse pas à l'étranger, ni, comme l'ASPA, en Nouvelle-Calédonie, en "
+            "Polynésie française et à Wallis-et-Futuna") in texte
+    assert "À Saint-Pierre-et-Miquelon, où l'ASPA est plus élevée" in texte
+
+
 @pytest.mark.skipif(not disponible(), reason="node absent : le site ne se lit pas sans lui")
 def test_la_page_ne_parle_pas_des_collectivites_a_qui_vit_en_metropole():
     corps = rendre("/simuler", PETITE_CARRIERE)[1]
     assert "dépend de là où vous résidez" not in corps
     assert "Minimum vieillesse (ASPA)" in corps
+    assert "l'impôt en finance" in corps

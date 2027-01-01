@@ -13,15 +13,18 @@ etat: transcrite
 effet: >-
   Le scénario 6 : toute retraite obligatoire sous une fois et demie le
   plancher, à partir de 65 ans, de qui réside en France ; la pension du
-  conjoint n'y compte jamais.
+  conjoint n'y compte jamais. En Nouvelle-Calédonie, en Polynésie française et
+  à Wallis-et-Futuna, l'aide du territoire prend sa place.
 lit:
 - la pension du compte notionnel et la rente du pilier capitalisé
 - l'âge atteint et la situation du foyer, seul ou en couple
-- la résidence après le départ, en France ou hors de France
+- la résidence après le départ, en France, dans une collectivité d'outre-mer ou
+  hors de France
 - les pensions qu'un autre État sert, déclarées
 - les prix, qui ramènent le plancher aux euros de la liquidation
 ecrit:
-- le complément dégressif et l'année où il s'ouvre
+- le complément dégressif et l'année où il s'ouvre, ou l'aide du territoire où la
+  garantie ne se sert pas
 dates_qui_decident: [age_atteint, liquidation.date_effet]
 versions:
 - id: garantie_vieillesse_proposition
@@ -68,6 +71,12 @@ versions:
     article: décision 20, du 7 novembre 2026, le recours
     citation: La garantie vieillesse est servie d'office
     lu_le: 2026-11-09
+  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+    article: décision 160, du 1er janvier 2027, les territoires d'outre-mer
+    citation: >-
+      Non, comme l'ASPA […] On baisse celle de Saint-Pierre et Miquelon pour
+      l'ajuster au niveau de la Métropole
+    lu_le: 2027-01-01
   bornes:
     age_atteint: [null, null]
   contenu: >-
@@ -97,7 +106,16 @@ versions:
     l'impôt paie ; la page Coût le chiffre sur la distribution des pensions.
     Comme l'ASPA, il ne se sert qu'à qui réside en France : nul, au départ et
     aujourd'hui, pour qui déclare résider ailleurs (`residence`), la page Coût
-    retirant de même les retraités qui résident à l'étranger.
+    retirant de même les retraités qui résident à l'étranger. Comme elle encore,
+    il ne se sert ni en Nouvelle-Calédonie, ni en Polynésie française, ni à
+    Wallis-et-Futuna (décision 160) : ces territoires décident de leur
+    protection sociale, et l'aide que chacun paie à la place de l'ASPA y reste
+    due, à ses âges et à ses conditions. Le modèle la compte au barème du
+    système 1, sur ce que la proposition verse : le compte y vaut la pension de
+    base du territoire, une complémentaire et la rente du pilier des
+    complémentaires. À Mayotte et à Saint-Pierre-et-Miquelon, où la branche
+    vieillesse nationale paie le minimum, la garantie le remplace, au montant de
+    la métropole.
   exemples: aucun trouvé
 sources:
   lu_le: 2026-11-09
@@ -109,10 +127,13 @@ sources:
   - type: autre
     reference: docs/feuille_de_route_programme.md, décisions 100 à 102
     date: 2026-11-09
+  - type: autre
+    reference: docs/feuille_de_route_programme.md, décision 160
+    date: 2027-01-01
 code:
   javascript:
     moteur/js/scenario-notionnel.js: [liberal, _garantieVieillesse]
-    moteur/js/garantie.js: [complementGarantie, coutGarantie]
+    moteur/js/garantie.js: [complementGarantie, coutGarantie, territoireSansGarantie, aideDuTerritoire]
     moteur/js/revalorisation.js: [pensionAujourdhui]
   parametres: [garantie_vieillesse_mensuelle, allocation_isolement_mensuelle, part_retrait_entier_garantie, taux_retrait_garantie, annee_euros_garantie_vieillesse, situation_foyer]
-  tests: [tests/test_simulateur.py, tests/test_garantie_degressive.py, tests/test_garantie_par_sexe.py]
+  tests: [tests/test_simulateur.py, tests/test_garantie_degressive.py, tests/test_garantie_par_sexe.py, tests/test_minimum_outre_mer.py]

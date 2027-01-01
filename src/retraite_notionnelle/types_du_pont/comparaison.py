@@ -429,7 +429,7 @@ class Comparaison:
                 "il est supprimé dans les scénarios 2 à 6."
             )
         garantie = self.notionnel_liberal.garantie_vieillesse
-        if garantie is not None and garantie.servie:
+        if garantie is not None and garantie.servie and garantie.territoire is None:
             quand = (
                 "" if garantie.age_atteint
                 else f", à compter de {garantie.annee_ouverture} (65 ans)"

@@ -851,10 +851,21 @@ quantiles —, et vérifie que les déciles des résidents en France qui en
 sortent sont ceux qu'elle publie. Ce qui reste d'approché : entre deux
 quantiles, leur répartition est supposée uniforme. La simulation individuelle
 applique la même condition depuis le 1er octobre 2026 : qui déclare résider
-hors de France ne reçoit pas la garantie, au départ ni aujourd'hui. Elle la sert
-en Nouvelle-Calédonie, en Polynésie française, à Wallis-et-Futuna et à Mayotte
-comme en métropole, alors que l'ASPA n'y existe pas : la proposition ne dit pas
-si elle doit y valoir.
+hors de France ne reçoit pas la garantie, au départ ni aujourd'hui.
+
+**En Nouvelle-Calédonie, en Polynésie française et à Wallis-et-Futuna, la
+proposition laisse aux territoires leurs aides.** *Depuis le 1er janvier 2027
+(décision 160 du programme).* La garantie ne s'y sert pas, comme l'ASPA ; l'aide
+que le système 1 y compte reste due, au même barème, sur les pensions de la
+proposition. Quatre conventions : ce barème est supposé inchangé, alors que les
+territoires en décident ; le compte y vaut la pension de base du territoire, et la
+rente du pilier une complémentaire ; qui n'a pas le complément calédonien
+aujourd'hui, parce que la CAFAT paierait sa pension en une fois, ne l'a pas
+davantage, ce seuil se lisant sur l'ensemble de ses pensions de base ; et l'aide aux
+personnes âgées de Wallis-et-Futuna, que le système 1 ne calcule pas, manque ici
+aussi. Leurs régimes de retraite, eux, entrent au compte à la bascule, comme la
+retraite de base de la métropole, alors que ces territoires en décident : la question
+est remise à plus tard.
 
 **Outre-mer, le minimum vieillesse du système 1 est celui de la collectivité où
 l'on réside.** *Corrigé le 31 décembre 2026 (action 185).* L'ASPA ne vaut qu'en

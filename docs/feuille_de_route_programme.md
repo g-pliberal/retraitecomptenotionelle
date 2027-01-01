@@ -971,6 +971,17 @@ note `186/2027-01-01-recettes-au-calcul.md` :
 159. **Les réversions déjà versées suivent les prix** : « Les prix », même quand
      la caisse qui les verse est entrée au compte. La décision 16 est confirmée,
      par exception à la 153. Le modèle le fait déjà.
+160. **La garantie vieillesse ne se verse ni en Nouvelle-Calédonie, ni en
+     Polynésie française, ni à Wallis-et-Futuna** : « Non, comme l'ASPA ». Ces
+     territoires décident de leur protection sociale, et gardent leurs propres
+     aides (note `186/2027-01-01-aides-outre-mer.md`). Mayotte et
+     Saint-Pierre-et-Miquelon, où la branche vieillesse nationale paie le minimum,
+     ont la garantie, au montant de la métropole : « On baisse celle de
+     Saint-Pierre et Miquelon pour l'ajuster au niveau de la Métropole ». Le
+     modèle et le site le font (note `186/2027-01-01-garantie-pacifique.md`).
+     Les trois aides du Pacifique ne sont pas plafonnées au montant de l'ASPA,
+     comme il l'avait d'abord voulu : la protection sociale relève de ces
+     territoires, et « on respecte la règle du conseil constitutionnel ».
 
 ## Ce qui est écarté
 

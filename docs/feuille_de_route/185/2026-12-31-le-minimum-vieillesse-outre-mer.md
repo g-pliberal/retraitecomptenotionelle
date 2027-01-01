@@ -54,3 +54,6 @@ et aucun prélèvement local. Les pensions de la CAFAT montent encore comme cell
 régime général, quand la valeur du point n'a pas bougé depuis avril 2023 : l'envoi
 suivant. La garantie de la proposition est servie dans ces territoires comme en
 métropole : au propriétaire de dire si elle doit l'être.
+
+*Suite, le 1er janvier 2027* : la garantie ne s'y sert plus, sauf à Mayotte (décision 160
+du programme, note `186/2027-01-01-garantie-pacifique.md`).

@@ -8281,9 +8281,10 @@ manque 56 milliards d'euros en 2026 au lieu de 100, mais l'équilibre ne vient
 qu'en 2063. La présentation des adhérents est refaite sur ces chiffres (note
 `186/2027-01-01-presentation-refaite.md`), et le simulateur montre la pension de
 chaque année (note `186/2027-01-01-courbe-de-la-pension.md`). Restent, au modèle,
-les cotisations des parents au foyer (décision 57). Le propriétaire doit encore dire
-si la garantie vieillesse se verse dans les territoires du Pacifique, où l'ASPA
-n'existe pas (note `186/2027-01-01-aides-outre-mer.md`).
+les cotisations des parents au foyer (décision 57). La garantie vieillesse ne se verse
+plus en Nouvelle-Calédonie, en Polynésie ni à Wallis-et-Futuna, qui gardent leurs
+aides ; le propriétaire remet à plus tard le sort de leurs régimes de retraite, à ne
+pas lui redemander (note `186/2027-01-01-garantie-pacifique.md`).
 
 **D'où elle vient.** Le 6 novembre 2026, le propriétaire demande un bilan :
 les vagues se succèdent, et le chantier semble sans fin. La session mesure

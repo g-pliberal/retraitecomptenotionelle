@@ -18,7 +18,9 @@
  * queue basse de la distribution des pensions, et c'est précisément ce qu'une
  * grille de treize cas types ne sait pas décrire. Ce module applique le barème
  * à la distribution publiée par la DREES. Il ne simule rien : il additionne,
- * tranche par tranche, ce qui manque à chacune.
+ * tranche par tranche, ce qui manque à chacune. Il dit aussi, pour le moteur
+ * d'une carrière, où la garantie ne se sert pas, et l'aide qui y reste due
+ * (`territoireSansGarantie`, `aideDuTerritoire`).
  *
  * TROIS CONVENTIONS, ET CE QU'ELLES VALENT
  * 1. **Uniformité dans la tranche.** Les pensions d'une tranche de cent euros
@@ -44,6 +46,47 @@
  * carrières du même rapport : le second chiffre est un ORDRE DE GRANDEUR là où
  * le premier est un calcul.
  */
+
+import { statutsRoutesVers } from "./droit/coordonner.js";
+import { foyerEtNet } from "./droit/foyer.js";
+import { COLLECTIVITES, collectiviteDeResidence } from "./droit/outre_mer.js";
+
+/**
+ * Où la garantie ne se sert pas : en Nouvelle-Calédonie, en Polynésie française et à
+ * Wallis-et-Futuna, comme l'ASPA qu'elle remplace (décision 160 du programme). Ces
+ * territoires décident de leur protection sociale, et l'aide que chacun sert y reste
+ * due. À Mayotte et à Saint-Pierre-et-Miquelon, la branche vieillesse nationale paie le
+ * minimum : la garantie le remplace, au même montant qu'en métropole.
+ */
+const TERRITOIRES_SANS_GARANTIE = new Set(["NC", "PF", "WF"]);
+
+/** Le territoire où la personne réside, quand la garantie ne s'y sert pas ; `null` ailleurs. */
+export function territoireSansGarantie(moteur, carriere) {
+  const code = collectiviteDeResidence(moteur, carriere);
+  return TERRITOIRES_SANS_GARANTIE.has(code) ? code : null;
+}
+
+/**
+ * L'aide que ce `territoire` sert le `jour` dit, par an, en euros de `annee`, à qui la
+ * proposition verse une `pension` en tout et la `rente` de son pilier : celle du système 1, au
+ * même barème (`foyerEtNet`). De chaque caisse, `caisses` porte le `montant` que la proposition
+ * en verse, et `au_depart`, ce que le droit en servait au départ : là se juge si la pension
+ * serait payée en une fois, ce qui ferme l'aide. Ce que le compte sert à la place de la
+ * retraite de base, la caisse `null`, y vaut la pension de la caisse du territoire, pour qui y
+ * a cotisé. Une complémentaire en reste une, entrée au compte ou non ; la rente aussi, comme
+ * celle du RAFP, l'autre régime par capitalisation.
+ */
+export function aideDuTerritoire(moteur, carriere,
+  { territoire, annee, jour, pension, rente, caisses }) {
+  const sienne = COLLECTIVITES[territoire].regimes.find((regime) => {
+    const statuts = statutsRoutesVers(moteur, [regime]);
+    return carriere.lignes.some(({ affiliation }) => statuts.includes(affiliation));
+  });
+  if (sienne === undefined) return 0.0;
+  return foyerEtNet(moteur, carriere.personne, jour, annee, pension + rente, false, null, carriere,
+    [...caisses.map(({ caisse, ...servie }) => ({ regime: caisse ?? sienne, ...servie })),
+      { regime: "rafp", montant: rente }]).minimumVieillesse;
+}
 
 /**
  * Le complément que la garantie sert à des ressources données : son barème.

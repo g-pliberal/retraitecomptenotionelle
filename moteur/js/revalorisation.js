@@ -36,7 +36,7 @@ import * as limiteAge from "./droit/limite_age.js";
 import { minimumRevise } from "./droit/minimum.js";
 import * as minimumIeg from "./droit/minimum_ieg.js";
 import * as salaireMinimalIeg from "./droit/salaire_minimal_ieg.js";
-import { complementGarantie } from "./garantie.js";
+import { aideDuTerritoire, complementGarantie, territoireSansGarantie } from "./garantie.js";
 import { PENSION_MILITAIRE } from "./pension-militaire.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "./serie.js";
 
@@ -1761,7 +1761,7 @@ export function pensionAujourdhui(simulateur, comparaison, actuelServi = null) {
   // euros d'aujourd'hui, ce qu'elle valait à la liquidation. Voir le Python.
   const rente = liberal.rente_capitalisation_obligatoire;
   const volontaire = liberal.rente_capitalisation_volontaire;
-  const garantie = garantieALEcheance(simulateur, carriere, annee, contributiveAujourdhui + rente);
+  const garantie = garantieALEcheance(simulateur, carriere, annee, cible, jusquAujourdhui, rente);
   notionnels[cle] = contributiveAujourdhui + garantie.complement;
   coefficients[cle] = auDepart > 0.0
     ? contributiveAujourdhui / auDepart / versAujourdhui : 1.0;
@@ -1782,27 +1782,37 @@ export function pensionAujourdhui(simulateur, comparaison, actuelServi = null) {
 
 /**
  * La garantie vieillesse que la proposition sert en `annee` à qui touche déjà
- * `servies` de ses caisses et de son pilier, par an, en euros de cette année-là :
- * le plancher de sa situation de foyer, son âge, et ce qui lui manque. Comme
+ * `servie` de ses caisses (`RevalorisationServie.parLaProposition`), que `prix`
+ * mène aux euros de cette année-là, et la `rente` de son pilier, par an : le
+ * plancher de sa situation de foyer, son âge, et ce qui lui manque. Comme
  * l'ASPA qu'elle remplace, elle ne se sert qu'à qui réside en France, et compte
- * ce qu'un autre État sert.
+ * ce qu'un autre État sert ; là où elle ne se sert pas, le complément est l'aide
+ * du territoire (`territoireSansGarantie`).
  */
-function garantieALEcheance(simulateur, carriere, annee, servies) {
-  const { macro, parametres } = simulateur;
+function garantieALEcheance(simulateur, carriere, annee, servie, prix, rente) {
+  const { macro, parametres, scenarioActuel } = simulateur;
+  const jour = dateIso(annee, 12, 31);
+  const pension = servie.pension * prix;
   const mensuel = parametres.garantie_vieillesse_mensuelle
     + (parametres.situation_foyer === SituationFoyer.SEUL
       ? parametres.allocation_isolement_mensuelle : 0.0);
   const plancher = mensuel
     * (12.0 * macro.coefficientPrix(parametres.annee_euros_garantie_vieillesse, annee));
   const ouverte = annee >= carriere.annee_naissance + MINIMUM_VIEILLESSE_AGE;
-  const resident = conditionDeResidence(simulateur.scenarioActuel, carriere.residence,
-    dateIso(annee, 12, 31), carriere.moisEnFrance);
-  const ressources = servies
+  const territoire = territoireSansGarantie(scenarioActuel, carriere);
+  const resident = territoire === null && conditionDeResidence(
+    scenarioActuel, carriere.residence, jour, carriere.moisEnFrance);
+  const ressources = pension + rente
     + pensionsEtrangeresServies(macro, carriere, new DateMois(annee, 12));
-  const complement = ouverte && resident
-    ? complementGarantie(plancher, ressources,
-      parametres.part_retrait_entier_garantie, parametres.taux_retrait_garantie)
-    : 0.0;
+  let complement = 0.0;
+  if (territoire !== null) {
+    complement = aideDuTerritoire(scenarioActuel, carriere, {
+      territoire, annee, jour, pension, rente,
+      caisses: servie.parCaisse.map((c) => ({ ...c, montant: c.montant * prix })) });
+  } else if (ouverte && resident) {
+    complement = complementGarantie(plancher, ressources,
+      parametres.part_retrait_entier_garantie, parametres.taux_retrait_garantie);
+  }
   return { plancher, ouverte, resident, ressources, complement };
 }
 
@@ -1836,7 +1846,7 @@ export function cheminDeLaProposition(simulateur, comparaison, derniere) {
       annee,
       pension,
       contribution: servie.contribution * prix,
-      garantie: garantieALEcheance(simulateur, carriere, annee, pension + rente).complement,
+      garantie: garantieALEcheance(simulateur, carriere, annee, servie, prix, rente).complement,
       rente,
       volontaire,
     };
@@ -1858,7 +1868,8 @@ export function caissesDeLaProposition(simulateur, comparaison, revalorisation,
   const depart = comparaison.carriereDe(cleProposition).anneeLiquidation;
   if (depart >= quand) return { depuis: depart, caisses };
   const vers = macro.coefficientPrix(depart, quand) * revalorisation.coefficient(depart, quand);
-  const menees = new Map(caisses.map((c) => [c.caisse, { ...c, compte: c.compte * vers }]));
+  const menees = new Map(caisses.map((c) => (
+    [c.caisse, { ...c, compte: c.compte * vers, au_depart: c.droit }])));
   // Ce que le droit a servi se sait jusqu'à l'année courante ; au-delà, la
   // convention de projection de chaque caisse.
   let connue = depart;
@@ -2127,17 +2138,21 @@ export class RevalorisationServie {
 
   /** La pension elle-même, et ce que le fonds en a retenu, de ce que chaque
    *  caisse sert et de ce que le compte en servirait (`caissesDeLaProposition`),
-   *  sous les réglages de `coefficientsDeLaProposition`. */
+   *  sous les réglages de `coefficientsDeLaProposition` ; `parCaisse`, ce que
+   *  chacune en porte, et ce que le droit en servait au départ. */
   parLaProposition(caisses, depart, annee, reglages = {}) {
     let pension = 0.0;
     let contribution = 0.0;
-    for (const { caisse, droit, compte } of caisses) {
+    const parCaisse = [];
+    for (const { caisse, droit, compte, au_depart = droit } of caisses) {
       const [garde, prise, retenueDeLaGarde, retenueDeLaPrise] = this
         .coefficientsDeLaProposition(caisse, depart, annee, reglages);
-      pension += garde * droit + prise * compte;
+      const montant = garde * droit + prise * compte;
+      parCaisse.push({ caisse, montant, au_depart });
+      pension += montant;
       contribution += retenueDeLaGarde * droit + retenueDeLaPrise * compte;
     }
-    return { pension, contribution };
+    return { pension, contribution, parCaisse };
   }
 
   /** Le fonds des mauvaises années, d'année en année après la bascule, et la

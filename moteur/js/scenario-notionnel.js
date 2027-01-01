@@ -41,7 +41,7 @@ import { pensionsEtrangeresServies } from "./droit/etranger.js";
 import { conditionDeResidence } from "./droit/foyer.js";
 import { regleDesAnneesSansVol, versementsSansVol } from "./droit/navigants.js";
 import { ageOuvertureDroit } from "./droit/ouvrir.js";
-import { complementGarantie } from "./garantie.js";
+import { aideDuTerritoire, complementGarantie, territoireSansGarantie } from "./garantie.js";
 import { MinimumVieillesse } from "./regimes.js";
 
 /**
@@ -212,7 +212,8 @@ export class ScenarioNotionnel {
       celle(code).compte += capital / conversion.diviseur;
       if (transition.entreeDe(code) === null) horsDuCompte += capital;
     }
-    if (actuel !== null || this._gardeUneCaisse(carriere)) {
+    if (actuel !== null || this._gardeUneCaisse(carriere)
+        || territoireSansGarantie(this.scenarioActuel, carriere) !== null) {
       for (const [regime, montant] of this.droitsParRegime(carriere, actuel)) {
         celle(regime).droit += montant;
       }
@@ -288,6 +289,8 @@ export class ScenarioNotionnel {
     const garantie = this._garantieVieillesse(
       carriere, resultat_.pension_annuelle,
       resultat_.rente_capitalisation_obligatoire,
+      resultat_.caisses?.map(({ caisse, entree, droit, compte }) => ({
+        caisse, montant: entree === null ? droit : compte * (1.0 - fonds), au_depart: droit })),
     );
     // Avant 65 ans, on ne touche pas le minimum vieillesse : le complément est
     // calculé, mais il n'entre dans la pension affichée que s'il est dû dès le
@@ -355,8 +358,13 @@ export class ScenarioNotionnel {
    * suit les prix comme l'ASPA (article L. 816-2), la pension notionnelle suit
    * la masse salariale, et entre 62 et 65 ans la seconde gagne deux points sur
    * le premier. `revalorisation_differee` porte cet écart.
+   *
+   * OÙ ELLE NE SE SERT PAS (`territoireSansGarantie`), le complément est l'aide que
+   * le `territoire` sert à sa place, à ses âges et sur ce que chaque caisse de
+   * `caisses` verse : la même qu'au système 1 (`aideDuTerritoire`).
    */
-  _garantieVieillesse(carriere, pensionContributive, renteCapitalisee = 0.0) {
+  _garantieVieillesse(carriere, pensionContributive, renteCapitalisee = 0.0,
+    caisses = [{ caisse: null, montant: pensionContributive }]) {
     const parametres = this.parametres;
     const annee = carriere.anneeLiquidation;
     const coefficient = this.constructeur.macro.coefficientPrix(
@@ -375,7 +383,8 @@ export class ScenarioNotionnel {
       : carriere.dateDeLAge(MinimumVieillesse.AGE_OUVERTURE);
     const etrangeres = pensionsEtrangeresServies(
       this.constructeur.macro, carriere, moisOuverture, annee);
-    const resident = conditionDeResidence(
+    const territoire = territoireSansGarantie(this.scenarioActuel, carriere);
+    const resident = territoire === null && conditionDeResidence(
       this.scenarioActuel, carriere.residence,
       `${String(moisOuverture.annee).padStart(4, "0")}-`
         + `${String(moisOuverture.mois).padStart(2, "0")}-01`,
@@ -400,10 +409,16 @@ export class ScenarioNotionnel {
     // Comme l'ASPA qu'elle remplace, elle ne se sert qu'à qui réside en France.
     // Son barème est dégressif : la pension est retirée en entier jusqu'au
     // pivot, d'une fraction au-delà (`complementGarantie`).
-    const complement = resident
-      ? complementGarantie(plancher, aLOuverture,
-        parametres.part_retrait_entier_garantie, parametres.taux_retrait_garantie)
-      : 0.0;
+    let complement = 0.0;
+    if (territoire !== null) {
+      complement = aideDuTerritoire(this.scenarioActuel, carriere, {
+        territoire, annee, jour: dateDEffet(carriere),
+        pension: pensionContributive, rente: renteCapitalisee, caisses,
+      });
+    } else if (resident) {
+      complement = complementGarantie(plancher, aLOuverture,
+        parametres.part_retrait_entier_garantie, parametres.taux_retrait_garantie);
+    }
     return {
       situation: parametres.situation_foyer,
       age_atteint: ageAtteint,
@@ -422,9 +437,10 @@ export class ScenarioNotionnel {
       residence: carriere.residence,
       pensions_etrangeres: etrangeres,
       condition_de_residence: resident,
+      territoire,
       servie: complement > 0,
-      servie_a_la_liquidation: ageAtteint && complement > 0,
-      differee: complement > 0 && !ageAtteint,
+      servie_a_la_liquidation: (ageAtteint || territoire !== null) && complement > 0,
+      differee: complement > 0 && !ageAtteint && territoire === null,
     };
   }
 

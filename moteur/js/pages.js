@@ -75,7 +75,9 @@ import { COMPOSANTE_GARANTIE } from "./agregats.js";
 import { CaracteristiquesRetraites } from "./caracteristiques.js";
 import { CreditsMinisteres } from "./credits-ministeres.js";
 import { DistributionPensions } from "./distribution.js";
-import { complementGarantie, coutGarantie, coutGarantieParSexe } from "./garantie.js";
+import {
+  complementGarantie, coutGarantie, coutGarantieParSexe, territoireSansGarantie,
+} from "./garantie.js";
 import { SYSTEMES, DepensesRetraite } from "./depenses.js";
 import {
   GROUPES,
@@ -6043,17 +6045,21 @@ conventions.${prelevementsDeLaPensionEtrangere(montants)}`);
     const { lieu } = COLLECTIVITES[collectivite];
     const depuisLeDepart = `, où votre carrière ne finit pas : les années de résidence, quand
 le minimum en demande, se comptent depuis votre départ`;
+    let garantie = "est comptée comme en métropole.";
+    if (territoireSansGarantie(moteur, carriere) !== null) {
+      garantie = `ne s'y sert pas non plus${COLLECTIVITES[collectivite].servir === null ? ""
+        : ` : la même aide y reste due, comptée sur la pension que la proposition verse`}.`;
+    } else if (!compteLesMois && carriere.moisEnFrance !== null) {
+      garantie += ` Vous déclarez passer ${carriere.moisEnFrance} mois par an en France :
+l'allocation de Mayotte, depuis 2026, et la garantie vieillesse en demandent plus de neuf.`;
+    }
     notes.push(`<strong>Le minimum vieillesse dépend de là où vous résidez.</strong>
 ${carriere.collectivite === null ? `Votre carrière finit ${lieu} : le calcul suppose que
 vous y restez. Si vous partez ailleurs, dites-le sous « Carrière hors de France ».`
     : `Vous déclarez résider ${lieu}${installeeAuDepart(moteur, carriere)
       ? depuisLeDepart : ""}.`} ${MINIMUM_DES_COLLECTIVITES[collectivite]} La garantie
-vieillesse de la proposition est comptée comme en métropole.${
-  compteLesMois || carriere.moisEnFrance === null ? "" : ` Vous déclarez passer
-${carriere.moisEnFrance} mois par an en France : ${collectivite === "YT"
-    ? "l'allocation de Mayotte, depuis 2026, et la garantie vieillesse en demandent"
-    : "seule la garantie vieillesse en demande"} plus de neuf.`} Le net retire les
-prélèvements de la métropole ; les prélèvements de la collectivité ne sont pas comptés.`);
+vieillesse de la proposition ${garantie} Le net retire les prélèvements de la métropole ;
+les prélèvements de la collectivité ne sont pas comptés.`);
   }
   if (carriere.residence !== null) {
     notes.push(`<strong>Le minimum vieillesse ne se sert qu'en France.</strong> Vous
@@ -6951,6 +6957,7 @@ function pensionAnneeParAnnee(contexte, comparaison, saisie, montants) {
         grandAge}` : ""}.`;
   }
   const { notionnel_liberal: liberal } = comparaison;
+  const ajout = ajoutDeLaProposition(comparaison);
   const exception = liberal.pension_des_caisses > 0.0
     ? `, sauf ${ceQuiResteAPart(comparaison)}, qui garde les règles de sa caisse` : "";
   const regle = gardeeParSaCaisse(comparaison)
@@ -6963,8 +6970,9 @@ plus. Notre proposition ${regle}.${g.bulle(
     "Ce que ces courbes comptent",
     `Ce sont des montants ${montants.net ? "nets" : "bruts"}, en euros de ${saisie.euros}. Le `
     + "système actuel y verse ce qu'il promet, même quand ses recettes n'y suffisent pas. Notre "
-    + "proposition y est sans l'épargne volontaire, avec sa garantie vieillesse dès 65 ans, et "
-    + "une fois retenu ce qui va au fonds des mauvaises années."
+    + `proposition y est sans l'épargne volontaire, ${ajout === null ? "" : `avec ${
+      liberal.garantie_vieillesse.territoire === null ? "sa garantie vieillesse dès 65 ans" : ajout}, `}`
+    + "et une fois retenu ce qui va au fonds des mauvaises années."
     + `${rente} Au-delà des dernières observations, les prix et les salaires suivent le `
     + "scénario économique du COR.",
   )}</p>
@@ -7708,7 +7716,9 @@ function resultats(contexte, saisie, comparaison = contexte.simuler(saisie)) {
           + "en tout), les uns comme les autres placés sans risque")
       + (comparaison.notionnel_liberal.pension_des_caisses > 0.0
         ? `, ${ceQuiResteAPart(comparaison)} gardant ses propres règles` : "")
-      + " — plus une garantie vieillesse payée par l'impôt",
+      + (comparaison.notionnel_liberal.garantie_vieillesse.territoire === null
+        ? " — plus une garantie vieillesse payée par l'impôt"
+        : ajoutDeLaProposition(comparaison) === null ? "" : " — plus l'aide de votre territoire"),
       ecarts.liberal,
       comparaison.tauxRemplacementTotal("notionnel_liberal"),
       capitalise, capitaliseVolontaire);
@@ -7747,8 +7757,9 @@ function resultats(contexte, saisie, comparaison = contexte.simuler(saisie)) {
   let minimum = "";
   if (comparaison.actuel.minimum_applique) {
     minimum = '<p class="discret">Le minimum contributif s\'applique dans le '
-      + "système 1 ; il est supprimé dans les systèmes notionnels, et la "
-      + "proposition lui substitue sa garantie vieillesse.</p>";
+      + "système 1 ; il est supprimé dans les systèmes notionnels"
+      + (comparaison.notionnel_liberal.garantie_vieillesse.territoire === null
+        ? ", et la proposition lui substitue sa garantie vieillesse.</p>" : ".</p>");
   }
 
   const departs = contexte.departsDeLEstimation(saisie);
@@ -7880,9 +7891,21 @@ const ETAGES_DU_DEPART = [
  * vieillesse dans la proposition.
  */
 const FINANCE_PAR_L_IMPOT = {
-  actuel: "le minimum vieillesse",
-  notionnel_liberal: "la garantie vieillesse",
+  actuel: () => "le minimum vieillesse",
+  notionnel_liberal: ajoutDeLaProposition,
 };
+
+/**
+ * Ce que l'impôt ajoute, dans la proposition, aux pensions de cette personne : la garantie
+ * vieillesse ; dans un territoire où elle ne se sert pas, l'aide qu'il sert, et `null`
+ * quand le calcul n'en sert aucune, ni au départ ni aujourd'hui.
+ */
+function ajoutDeLaProposition(comparaison) {
+  const { territoire, complement } = comparaison.notionnel_liberal.garantie_vieillesse;
+  if (territoire === null) return "la garantie vieillesse";
+  return complement > 0 || comparaison.aujourd_hui?.garantie_vieillesse > 0
+    ? "l'aide du territoire" : null;
+}
 
 /**
  * La pension du départ, étage par étage, et le revenu autour du départ (action
@@ -7949,7 +7972,7 @@ function avantEtApresLeDepart(contexte, comparaison, saisie) {
     const affiche = scenario === "actuel" ? comparaison.tauxRemplacementActuel
       : comparaison.tauxRemplacementTotal(scenario);
     if (g.pourcentage(affiche) === taux(pensions[rang].remplacement_brut)) return [];
-    return [`${FINANCE_PAR_L_IMPOT[scenario] ?? "ce que l'impôt finance"} porte celui du `
+    return [`${FINANCE_PAR_L_IMPOT[scenario]?.(comparaison) ?? "ce que l'impôt finance"} porte celui du `
       + `système ${numeros[rang]} à ${g.pourcentage(affiche)}`];
   });
   const ajout = ajouts.length === 0 ? "" : '<p class="discret">Ces étages ne comptent que '
@@ -8767,7 +8790,9 @@ function pensionDAujourdhui(contexte, comparaison, saisie) {
         + `mauvaises années, soit ${mois(aujourdhui.contribution_fonds)} bruts par mois, et le `
         + "montant plus haut est celui qui reste." : "");
   if (aujourdhui.garantie_vieillesse > 0) {
-    notionnels += " La garantie vieillesse de la proposition se calcule sur votre "
+    const { territoire } = comparaison.notionnel_liberal.garantie_vieillesse;
+    notionnels += (territoire === null ? " La garantie vieillesse de la proposition"
+      : " Dans la proposition, l'aide du territoire") + " se calcule sur votre "
       + "pension d'aujourd'hui : elle vous sert "
       + `${mois(aujourdhui.garantie_vieillesse)} bruts par mois.`;
   }
@@ -9297,9 +9322,15 @@ function garantieDAujourdhui(comparaison) {
   if (aujourdhui === null) return "";
   const annee = aujourdhui.annee;
   const mois = (annuel) => g.eurosCentimes(annuel / MOIS_PAR_AN);
-  const debut = "<p>Vous êtes déjà à la retraite : le montant affiché plus haut "
-    + `est celui de ${annee}, et la garantie s'y calcule sur la pension `
-    + "de cette année. ";
+  const retraite = "<p>Vous êtes déjà à la retraite : le montant affiché plus haut "
+    + `est celui de ${annee}`;
+  if (comparaison.notionnel_liberal.garantie_vieillesse.territoire !== null) {
+    return retraite + (aujourdhui.garantie_vieillesse > 0
+      ? ", et l'aide du territoire, calculée sur la pension de cette année, y ajoute "
+        + `<strong>${mois(aujourdhui.garantie_vieillesse)} par mois</strong>.</p>`
+      : ", sans aide du territoire.</p>");
+  }
+  const debut = `${retraite}, et la garantie s'y calcule sur la pension de cette année. `;
   if (comparaison.carriere.residence !== null) {
     return debut + "Vous résidez hors de France : elle ne vous est pas servie.</p>";
   }
@@ -10601,7 +10632,7 @@ function garantieVieillesse(comparaison, saisie) {
       `${restante} + e${garantie.pensions_etrangeres > 0 ? " + e′" : ""}`,
       `${g.eurosCentimes(garantie.ressources)} par an`],
   ];
-  if (!garantie.age_atteint) {
+  if (!garantie.age_atteint && garantie.territoire === null) {
     // La rente du pilier ne suit ni l'un ni l'autre : elle est nominale.
     const rente = garantie.rente_capitalisee > 0
       ? "; la rente du pilier, nominale et constante, perd "
@@ -10625,9 +10656,13 @@ function garantieVieillesse(comparaison, saisie) {
     : `c − p − ${forme.tauxTexte} × (${reference} − p), au moins zéro`)
     + `, où p vaut ${forme.partTexte} de c ; dégressive, financée par l'impôt, `
     + "servie à partir de 65 ans";
+  // Là où elle ne se sert pas, l'aide du territoire prend sa place, à ses âges.
+  const territoire = garantie.territoire === null ? null : COLLECTIVITES[garantie.territoire];
   lignes.push(
     ["g) Garantie vieillesse",
-      garantie.residence
+      territoire !== null
+        ? `nulle ${territoire.lieu} : comme l'ASPA qu'elle remplace, elle ne s'y sert pas`
+        : garantie.residence
         ? "nulle hors de France : comme l'ASPA qu'elle remplace, elle ne se sert "
           + "qu'à qui réside en France"
         : !garantie.condition_de_residence
@@ -10636,9 +10671,15 @@ function garantieVieillesse(comparaison, saisie) {
           : regle
           + (garantie.age_atteint
             ? "" : ` — soit ici à compter de ${garantie.annee_ouverture}`),
-      `${g.eurosCentimes(garantie.complement)} par an`],
+      `${g.eurosCentimes(territoire === null ? garantie.complement : 0.0)} par an`],
+    ...(territoire?.libelle ? [[`g′) + ${territoire.libelle}`,
+      "l'aide que ce territoire sert et paie aujourd'hui, au même barème, sur les pensions "
+      + "de la proposition",
+      `${g.eurosCentimes(garantie.complement)} par an`]] : []),
     ["h) = pension du système 4",
-      garantie.age_atteint
+      territoire !== null
+        ? `${restante}${territoire.libelle ? " + g′" : ""}`
+        : garantie.age_atteint
         ? `${restante} + g dès le départ`
         : `${restante} seul jusqu'à 65 ans, puis ${restante} + g à partir de `
           + `${garantie.annee_ouverture}`,
@@ -10646,7 +10687,15 @@ function garantieVieillesse(comparaison, saisie) {
   );
 
   let lecture;
-  if (garantie.residence) {
+  if (territoire !== null) {
+    lecture = `<p>Ici, vous résidez ${territoire.lieu}, qui décide de sa protection sociale : `
+      + "la garantie, comme l'ASPA qu'elle remplace, ne s'y sert pas. "
+      + (garantie.complement > 0
+        ? "Ce territoire garde son aide, et la paie : "
+          + `<strong>${g.eurosCentimes(garantie.complement / 12)} par mois</strong> au départ.`
+        : "Aucune aide du territoire ne s'y ajoute ici.")
+      + "</p>";
+  } else if (garantie.residence) {
     lecture = "<p>Ici, vous déclarez résider hors de France après votre départ : la "
       + "garantie, comme l'ASPA qu'elle remplace, ne s'y sert pas, et le système 4 "
       + "ne verse que votre compte notionnel, fait de vos seules cotisations "
@@ -10941,8 +10990,12 @@ function parOrigine(contexte, comparaison) {
   }
   const garantie = liberal.garantie_vieillesse;
   if (garantie && garantie.servie_a_la_liquidation) {
-    porter("garantie_vieillesse", colonnes - 1,
-      garantie.complement * ramener("notionnel_liberal"));
+    // L'aide d'un territoire où la garantie ne se sert pas est celle du système 1.
+    const cle = garantie.territoire === null ? "garantie_vieillesse" : "minimum_vieillesse";
+    porter(cle, colonnes - 1, garantie.complement * ramener("notionnel_liberal"));
+    if (garantie.territoire !== null && !avantages.some(([code]) => code === cle)) {
+      avantages.push([cle, COLLECTIVITES[garantie.territoire].libelle]);
+    }
   }
   if (liberal.contribution_fonds > 0.0) {
     porter("fonds_des_mauvaises_annees", colonnes - 1,
@@ -11056,6 +11109,7 @@ function parOrigine(contexte, comparaison) {
     notes.push(`Le système 4 part plus tard, en ${depart} : ses montants sont `
       + `ramenés aux euros de ${annee} par l'évolution des prix.`);
   }
+  const ajout = ajoutDeLaProposition(comparaison);
   const rente = liberal.rente_capitalisation_obligatoire * ramener("notionnel_liberal");
   if (rente > 0) {
     notes.push("Le système 4 sert en outre la rente de son pilier capitalisé, "
@@ -11071,8 +11125,8 @@ function parOrigine(contexte, comparaison) {
     + "surcote parentale… —, que le tableau du système 1 isole plus haut ; la "
     + "majoration pour enfants et le minimum vieillesse, qui s'ajoutent aux "
     + "pensions des régimes, ont leur ligne. Dans un compte, la pension ne "
-    + "vient que des cotisations — et, au système 4, de la garantie "
-    + "vieillesse, une fois ôté ce que le fonds des mauvaises années met de "
+    + `vient que des cotisations${ajout === null ? "" : ` — et, au système 4, de ${ajout}`}, une `
+    + "fois ôté ce que le fonds des mauvaises années met de "
     + "côté. Chaque case est arrondie au centime.",
   )}</h3>
 <p>Au système 1, chaque régime calcule sa pension selon ses propres règles. Dans
@@ -20031,6 +20085,10 @@ qu'au-delà d'un seuil d'actif net. Quatre règles l'encadrent :</p>
 imposer une dette, et qui préfère transmettre peut y renoncer. Le programme
 chiffre son coût sur tous les ayants droit ; la DREES observe qu'une personne
 seule éligible sur deux ne réclame pas l'ASPA.</p>
+<p>Elle ne se verse pas à l'étranger, ni, comme l'ASPA, en Nouvelle-Calédonie, en
+Polynésie française et à Wallis-et-Futuna : ces territoires décident de leur
+protection sociale, et gardent leurs propres aides. À Saint-Pierre-et-Miquelon, où
+l'ASPA est plus élevée, la garantie est la même qu'en métropole.</p>
 <p>Le 11 juin 2026, l'Assemblée nationale a voté, sans une voix contre, <a
 href="https://www.assemblee-nationale.fr/dyn/17/textes/l17t0308_texte-adopte-seance">la
 fin de la récupération de l'ASPA sur succession</a>, remplacée par une baisse

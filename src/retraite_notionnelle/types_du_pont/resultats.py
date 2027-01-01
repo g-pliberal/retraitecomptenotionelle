@@ -254,7 +254,8 @@ class GarantieVieillesse:
     #: Ce que la garantie ajoute à compter de ``annee_ouverture`` : le barème
     #: dégressif (``garantie.complement_garantie``) appliqué au plancher et à
     #: ``ressources_a_l_ouverture``. C'est la part financée par l'impôt. Nulle
-    #: pour qui réside hors de France.
+    #: pour qui réside hors de France ; dans un ``territoire`` où elle ne se sert
+    #: pas, l'aide qu'il sert à sa place.
     complement: float
     #: Ce que la rente du pilier, NOMINALE et constante, perd en termes réels
     #: entre la liquidation et l'ouverture : le seul rapport des prix. Vaut 1
@@ -270,8 +271,11 @@ class GarantieVieillesse:
     pensions_etrangeres: float = 0.0
     #: La condition de résidence de l'ASPA, que la garantie garde, à
     #: l'ouverture : fausse pour qui réside hors de France, ou n'y passe pas
-    #: assez de mois par an.
+    #: assez de mois par an, et dans les territoires que l'ASPA n'atteint pas.
     condition_de_residence: bool = True
+    #: Le territoire de résidence où la garantie ne se sert pas, comme l'ASPA :
+    #: ``NC``, ``PF`` ou ``WF`` ; son aide y reste due, à ses âges.
+    territoire: str | None = None
 
     @property
     def servie(self) -> bool:
@@ -286,12 +290,12 @@ class GarantieVieillesse:
         entre dans la pension affichée : avant 65 ans, on ne touche pas le
         minimum vieillesse.
         """
-        return self.age_atteint and self.complement > 0
+        return (self.age_atteint or self.territoire is not None) and self.complement > 0
 
     @property
     def differee(self) -> bool:
         """La garantie est-elle due, mais plus tard ?"""
-        return self.servie and not self.age_atteint
+        return self.servie and not self.servie_a_la_liquidation
 
 
 @dataclass(frozen=True)
