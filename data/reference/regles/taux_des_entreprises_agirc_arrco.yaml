@@ -209,17 +209,17 @@ sources:
       Direction de la sécurité sociale, « Analyse de cas-types illustrant les règles de calcul
       des pensions dans le secteur privé », septembre 2012, COR, séance du 25 septembre 2012,
       II, document n° 2 : « Taux de cotisation à l'ARRCO et à l'AGIRC : taux moyens », et la
-      pension de chaque régime pour des carrières données en plafonds
+      pension de chaque régime pour des carrières données en plafonds ; copie lue :
+      sha256 a44d19a9acf2caf0014895045082e94ce298ca719526e5ec4314b746cf656de8
     url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1823.pdf
     date: 2027-01-01
-    empreinte: sha256:a44d19a9acf2caf0014895045082e94ce298ca719526e5ec4314b746cf656de8
   - type: autre
     reference: >-
       convention collective nationale du 14 mars 1947, textes mis à jour au 18 février 2015,
       article 6, § 2, D, et § 3, C : 10,20 % à l'employeur et 6,24 % au cadre sur 16,44 % ;
-      sur la tranche C, un accord de l'entreprise
+      sur la tranche C, un accord de l'entreprise ; copie lue :
+      sha256 a7310522e0c6a380eec4a8fd1ede1d226b0165b281dfdd076947aab2ffa503bd
     date: 2027-01-01
-    empreinte: sha256:a7310522e0c6a380eec4a8fd1ede1d226b0165b281dfdd076947aab2ffa503bd
   a_relire:
   - >-
     Combien d'entreprises cotisaient à chaque taux, et depuis quand : les annuaires
@@ -236,8 +236,8 @@ code:
     regimes/taux_moyens_agirc_arrco.csv ; contenu.parametres de chaque version :
     taux_moyens ; legislation/affiliations.yaml : affiliations.salarie_prive_non_cadre,
     affiliations.salarie_prive_non_cadre_generalise_en_1973, affiliations.salarie_prive_cadre,
-    affiliations.salarie_prive_non_cadre_entreprise_recente,
-    affiliations.salarie_prive_cadre_entreprise_recente, et leur taux_propres_jusqu_en ;
+    affiliations.salarie_prive_non_cadre_entreprise_recente.taux_propres_jusqu_en,
+    affiliations.salarie_prive_cadre_entreprise_recente.taux_propres_jusqu_en ;
     regimes/valeurs_point.csv : taux_appel
   tests:
   - tests/test_taux_des_entreprises.py
