@@ -27,7 +27,9 @@ Ce qu'il écrit
   rendu de la page pour ses réglages
   par défaut, celui que ``rendre`` de ``moteur/js/pages.js`` écrirait. Le rendu
   vient de node, par ``retraite_notionnelle.web.site`` : rien n'est écrit ici
-  qu'ailleurs on lirait autrement.
+  qu'ailleurs on lirait autrement. Le nom, la marque, les pages et l'adresse
+  sont ceux de l'édition du site (``moteur/js/edition.js``, action 200) : ce
+  script n'en nomme aucun.
 * **Les tracés, deux fois.** Coût et Droits non cotisés dessinent leurs
   graphiques à la largeur de la colonne, que le serveur ne connaît pas, et les
   deux schémas de Sankey d'une carte vont de front au large. La page est donc
@@ -62,7 +64,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RACINE / "src"))
 
-from retraite_notionnelle.web.site import module, rendre  # noqa: E402
+from retraite_notionnelle.web.site import Donnee, site  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from feuille_de_page import feuille_de_la_page, jetons  # noqa: E402
@@ -78,12 +80,16 @@ ROUTEUR = RACINE / "moteur" / "js" / "routeur.js"
 MENTION = ("<!-- Page fabriquée par scripts/construire_pages.py, depuis moteur/page.html : "
            "ne la retouchez pas, refaites-la. -->")
 
-#: Le titre de l'onglet de l'accueil : celui qu'un moteur de recherche affiche.
-TITRE_DE_L_ACCUEIL = "Retraite à comptes notionnels — programme et simulateur"
-#: Celui des autres pages : leur titre, puis le nom du site.
-SUFFIXE_DU_TITRE = "Retraite en comptes notionnels"
-
 SITEMAP = "sitemap.xml"
+
+#: L'édition que ce script fabrique, celle du parti : la neutre attend le texte
+#: de ses pages (action 200, étape 4).
+EDITION = "parti"
+
+
+def edition_du_site(edition: str = EDITION) -> Donnee:
+    """Ce que le site dit de lui-même dans cette édition."""
+    return site(edition).module("edition").EDITION
 
 
 def _echapper(texte: str) -> str:
@@ -188,10 +194,10 @@ def sans_variantes(page: str, variante: str) -> str:
 # -- les pages --------------------------------------------------------------------
 
 
-def rendu_des_deux_ecrans(route: str) -> str:
+def rendu_des_deux_ecrans(route: str, edition: str = EDITION) -> str:
     """Le corps d'une page pour ses réglages par défaut, tracés écrits pour les
     deux écrans."""
-    g = module("gabarit")
+    g, rendre = site(edition).module("gabarit"), site(edition).rendre
     g.marquerLesTraces(True)
     try:
         etroit = rendre(route, {}, g.ECRAN_ETROIT_PRERENDU)[1]
@@ -211,46 +217,70 @@ def _sans_commentaires(texte: str) -> str:
     return sans.replace("<!doctype html>\n", f"<!doctype html>\n{MENTION}\n", 1)
 
 
-def page(route: str, gabarit: str | None = None) -> str:
-    """La page toute faite d'une route : le gabarit autour de son rendu."""
-    g, pages = module("gabarit"), module("pages")
+_CHAMP = re.compile(r"\{\{(\w+)\}\}")
+
+
+def _remplir(gabarit: str, valeurs: dict[str, str | None]) -> str:
+    """Le gabarit, chaque champ à sa valeur. Un champ que le générateur ne remplit
+    pas est une erreur (KeyError) ; une ligne dont un champ est ``None`` ne
+    s'écrit pas : l'édition n'a pas ce qu'elle dirait. Ce qu'on insère n'est pas
+    relu."""
+    lignes = [ligne for ligne in gabarit.splitlines(keepends=True)
+              if all(valeurs[champ] is not None for champ in _CHAMP.findall(ligne))]
+    return _CHAMP.sub(lambda m: valeurs[m.group(1)], "".join(lignes))
+
+
+def coquille(route: str, contenu: str, description: str, gabarit: str | None = None,
+             edition: str = EDITION) -> str:
+    """Le gabarit d'une page autour de son contenu, à l'identité de l'édition."""
+    g = site(edition).module("gabarit")
+    identite = edition_du_site(edition)
     gabarit = GABARIT.read_text(encoding="utf-8") if gabarit is None else gabarit
-    dossier = g.dossierDe(route)
-    contenu = rendu_des_deux_ecrans(route)
-    g.poserOptions("")
-    titre = (TITRE_DE_L_ACCUEIL if route == "/"
-             else f"{pages.TITRES[route]} — {SUFFIXE_DU_TITRE}")
+    titre = (identite.titreDeLAccueil if route == g.ACCUEIL
+             else f"{site(edition).module('pages').TITRES[route]} — {identite.suffixeDuTitre}")
+    adresse, apercu = identite.adresse, identite.apercu
     valeurs = {
+        # Les pages à la racine ne nomment pas leur édition : c'est celle que le
+        # site sert sans rien dire (`edition.js`).
+        "edition": f' data-edition="{identite.cle}"' if identite.dossier else "",
         "titre": _echapper(titre),
-        "description": _echapper(pages.DESCRIPTIONS[route]),
-        "canonique": f"{g.ADRESSE_CANONIQUE}{dossier}",
-        "nom_du_site": _echapper(g.NOM_DU_SITE),
-        "image_apercu": g.IMAGE_APERCU,
-        "largeur_apercu": str(g.LARGEUR_APERCU),
-        "hauteur_apercu": str(g.HAUTEUR_APERCU),
-        "texte_apercu": _echapper(g.TEXTE_APERCU),
-        "racine": "" if route == "/" else "../",
+        "description": _echapper(description),
+        "robots": None if identite.indexable else "noindex",
+        "canonique": adresse and f"{adresse}{g.dossierDe(route)}",
+        "nom_du_site": _echapper(identite.nom),
+        "image_apercu": apercu and f"{adresse}{apercu.image}",
+        "largeur_apercu": apercu and str(apercu.largeur),
+        "hauteur_apercu": apercu and str(apercu.hauteur),
+        "texte_apercu": apercu and _echapper(apercu.texte),
+        "carte": "summary_large_image" if apercu else "summary",
+        "racine": g.racineDe(route),
         "route": route,
         "entete": g.entete(route),
         "contenu": contenu,
         "pied": g.pied(),
         "affichage": g.panneauAffichage(),
+        # Le style vient en dernier : il se choisit sur la page écrite.
+        "style": "{{style}}",
     }
-    # Un champ du gabarit que le générateur ne remplit pas est une erreur (KeyError) ;
-    # ce qu'on insère n'est pas relu. Le style vient en dernier : il se choisit
-    # sur la page écrite.
-    valeurs["style"] = "{{style}}"
-    ecrite = re.sub(r"\{\{(\w+)\}\}", lambda m: valeurs[m.group(1)], _sans_commentaires(gabarit))
+    ecrite = _remplir(_sans_commentaires(gabarit), valeurs)
     style = feuille_de_la_page(FEUILLE.read_text(encoding="utf-8"),
                                jetons(ecrite, ROUTEUR.read_text(encoding="utf-8")),
                                valeurs["racine"])
     return ecrite.replace("<style>{{style}}</style>", f"<style>\n{style}</style>", 1)
 
 
-def plan_du_site() -> str:
+def page(route: str, gabarit: str | None = None, edition: str = EDITION) -> str:
+    """La page toute faite d'une route : le gabarit autour de son rendu."""
+    contenu = rendu_des_deux_ecrans(route, edition)
+    site(edition).module("gabarit").poserOptions("")
+    description = site(edition).module("pages").DESCRIPTIONS[route]
+    return coquille(route, contenu, description, gabarit, edition)
+
+
+def plan_du_site(edition: str = EDITION) -> str:
     """``sitemap.xml`` : les dix adresses de la copie du parti."""
-    g = module("gabarit")
-    adresses = [f"{g.ADRESSE_CANONIQUE}{g.dossierDe(route)}" for route in g.PAGES]
+    g, adresse = site(edition).module("gabarit"), edition_du_site(edition).adresse
+    adresses = [f"{adresse}{g.dossierDe(route)}" for route in g.PAGES]
     lignes = "".join(f"  <url><loc>{adresse}</loc></url>\n" for adresse in adresses)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -260,7 +290,7 @@ def plan_du_site() -> str:
 def attendues() -> dict[str, str]:
     """Les fichiers que le dépôt doit porter : chemin relatif à la racine, puis
     contenu. L'accueil d'abord, les pages dans l'ordre du bandeau, le plan."""
-    g = module("gabarit")
+    g = site(EDITION).module("gabarit")
     gabarit = GABARIT.read_text(encoding="utf-8")
     fichiers = {f"{g.dossierDe(route)}index.html": page(route, gabarit) for route in g.PAGES}
     fichiers[SITEMAP] = plan_du_site()

@@ -18,14 +18,15 @@
  *
  * LE MOTEUR NE SE CHARGE QU'À LA DEMANDE (action 174, étape 5). Ce module
  * n'importe que de quoi animer la page : la lecture des adresses, les clés que
- * la saisie partage avec elles, le gabarit, le calendrier. La saisie, le
- * contexte du moteur, le texte des pages et la lecture du relevé — soixante-dix
- * modules, que l'ouverture d'une page chargeait tous sans en appeler une
- * fonction — viennent au premier calcul, ou au premier geste qui en a besoin
- * (`lesModules`). `tests/test_demarrage.py` le tient.
+ * la saisie partage avec elles, l'édition du site, le gabarit, le calendrier.
+ * La saisie, le contexte du moteur, le texte des pages et la lecture du relevé
+ * — soixante-dix modules, que l'ouverture d'une page chargeait tous sans en
+ * appeler une fonction — viennent au premier calcul, ou au premier geste qui en
+ * a besoin (`lesModules`). `tests/test_demarrage.py` le tient.
  */
 import { CLES_MODELISATION, CODES_SANS_EMPLOI } from "./cles.js";
 import { ecrireAdresse, lireAdresse } from "./adresses.js";
+import { EDITION } from "./edition.js";
 import * as gabarit from "./gabarit.js";
 import { NOMS_DE_MOIS } from "./calendrier.js";
 
@@ -75,8 +76,8 @@ for (const feuille of document.querySelectorAll("link[data-feuille]")) {
 // ne le précharge : elle se lit sans lui, et il ne part qu'au premier calcul.
 const PAQUET = new URL("../donnees.json", import.meta.url);
 
-// La signature des images composées ici vient du gabarit, comme tout ce
-// que le site écrit : elle ne doit exister qu'à un seul endroit.
+// La signature des images composées ici vient du gabarit, qui la tient de
+// l'édition du site : elle ne doit exister qu'à un seul endroit.
 const { SIGNATURE, SIGNATURE_SITE, ADRESSE_SITE } = gabarit;
 
 let contexte = null;
@@ -105,7 +106,7 @@ function echecDuChargement(erreur, numero = rendu.numero) {
     + "JavaScript, peuvent l'empêcher d'aboutir. Recharger la page suffit "
     + "souvent ; sinon, un navigateur à jour (Firefox, Chrome, Safari, Edge) "
     + "règle le problème.</p>"
-    + '<p><a href="https://github.com/g-pliberal/retraitecomptenotionelle">'
+    + `<p><a href="${gabarit.DEPOT}">`
     + "Le dépôt du projet</a></p>",
   );
 }
@@ -210,9 +211,10 @@ function chargement(message) {
   return `<div class="chargement">${message}<div class="jauge"><span></span></div></div>`;
 }
 
-// La racine du site : deux dossiers au-dessus de ce module, `moteur/js/`. Une
-// page posée dans son dossier (`cout/`) s'y repère comme l'accueil.
-const RACINE = new URL("../../", import.meta.url);
+// La racine du site : deux dossiers au-dessus de ce module, `moteur/js/`, puis
+// le dossier de son édition (`edition.js`). Une page posée dans son dossier
+// (`cout/`) s'y repère comme l'accueil.
+const RACINE = new URL(`../../${EDITION.dossier}`, import.meta.url);
 
 // Le chemin d'une adresse, relatif à la racine du site : "" pour l'accueil,
 // "cout/" pour une page ; nul hors du site.
@@ -495,7 +497,8 @@ async function afficher() {
   let titre;
   let corps;
   try {
-    [titre, corps] = rendre(contexte, gabarit.PAGES.includes(cible.chemin) ? cible.chemin : "/",
+    [titre, corps] = rendre(contexte,
+      gabarit.PAGES.includes(cible.chemin) ? cible.chemin : gabarit.ACCUEIL,
       cible.parametres, largeurDeLaColonne());
     ecranRendu = gabarit.ecran();
     demiRendue = gabarit.demiColonne();
@@ -2706,7 +2709,10 @@ function piedDImage(dessin, bas, encre, accent, doux) {
   dessin.fillText(SIGNATURE_SITE, MARGE_IMAGE, ligne + 25);
   dessin.font = `600 21px ${SERIF}`;
   dessin.textAlign = "right";
-  dessin.fillText(ADRESSE_SITE, LARGEUR_IMAGE - MARGE_IMAGE, ligne);
+  // Une édition sans adresse signe de celle où la page est servie : qui reprend
+  // l'outil chez lui n'a rien à y changer.
+  dessin.fillText(ADRESSE_SITE ?? `${RACINE.host}${RACINE.pathname}`,
+    LARGEUR_IMAGE - MARGE_IMAGE, ligne);
   dessin.textAlign = "left";
   dessin.restore();
   return 34 + 25;

@@ -17,7 +17,7 @@
  * d'une ancienne. Il ne lit rien du texte des pages.
  */
 
-import { PAGES, dossierDe } from "./gabarit.js";
+import { ACCUEIL, PAGES, dossierDe } from "./gabarit.js";
 import { CLES_MODELISATION } from "./cles.js";
 
 /**
@@ -93,7 +93,7 @@ export function lireAdresse(chemin, ancre) {
   const morceaux = brut ? brut.split("&") : [];
   const requete = morceaux.filter((morceau) => morceau.includes("=")).join("&");
   return {
-    chemin: dossier ? `/${dossier.split("/").pop()}` : "/",
+    chemin: dossier ? `/${dossier.split("/").pop()}` : ACCUEIL,
     parametres: parametresDe(requete),
     requete,
     section: morceaux.find((morceau) => morceau && !morceau.includes("=")) || "",
@@ -113,5 +113,5 @@ export function lireAdresse(chemin, ancre) {
  */
 export function ecrireAdresse({ chemin, requete, section }) {
   const fragment = [section, requete].filter(Boolean).join("&");
-  return `${dossierDe(PAGES.includes(chemin) ? chemin : "/")}${fragment ? `#${fragment}` : ""}`;
+  return `${dossierDe(PAGES.includes(chemin) ? chemin : ACCUEIL)}${fragment ? `#${fragment}` : ""}`;
 }

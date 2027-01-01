@@ -2442,8 +2442,9 @@ def test_le_routeur_du_site_est_hors_de_l_empreinte():
 
     importes = jumeaux.JavaScript(RACINE, jumeaux.fichiers_suivis()).fermeture(
         ["src/retraite_notionnelle/pont.mjs"])
-    assert "moteur/js/routeur.js" not in importes
-    assert not memoire.du_modele("moteur/js/routeur.js")
+    for du_site in ("moteur/js/routeur.js", "moteur/js/edition.js"):
+        assert du_site not in importes
+        assert not memoire.du_modele(du_site)
 
 
 def test_le_portage_que_le_pont_fait_tourner_est_dans_l_empreinte():

@@ -26,13 +26,13 @@ JS = RACINE / "moteur" / "js"
 PONT = RACINE / "src" / "retraite_notionnelle" / "pont.mjs"
 
 #: Les modules du site, dans ``moteur/js/`` : ils montrent — le texte des pages,
-#: le gabarit et ses tracés, le routeur qui anime la page, la lecture des
-#: adresses —, et importent le calcul. Tout autre module du dossier est du
-#: calcul. ``cles.js`` en est : il ne porte que le vocabulaire de la saisie —
-#: les motifs sans emploi, les clés qui décrivent les règles —, sans aucun
-#: import, et quiconque décrit une carrière au moteur en a besoin ; le
+#: l'édition et son identité, le gabarit et ses tracés, le routeur qui anime la
+#: page, la lecture des adresses —, et importent le calcul. Tout autre module du
+#: dossier est du calcul. ``cles.js`` en est : il ne porte que le vocabulaire de
+#: la saisie — les motifs sans emploi, les clés qui décrivent les règles —, sans
+#: aucun import, et quiconque décrit une carrière au moteur en a besoin ; le
 #: démarrage du site le lit, comme il lit ``format.js`` et ``calendrier.js``.
-SITE = {"pages.js", "gabarit.js", "routeur.js", "adresses.js"}
+SITE = {"pages.js", "edition.js", "gabarit.js", "routeur.js", "adresses.js"}
 
 #: Une cible d'import écrite en clair, entre guillemets simples, doubles ou
 #: obliques, sans rien d'interpolé.

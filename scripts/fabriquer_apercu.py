@@ -5,8 +5,8 @@
 
 Collée dans un réseau social ou une messagerie, l'adresse d'une page du site
 s'affiche avec une image : celle-ci, la même pour les neuf pages, que
-``moteur/page.html`` nomme en ``og:image`` (``IMAGE_APERCU``, dans
-``moteur/js/gabarit.js``). C'est l'affiche de l'accueil, mise au format d'une
+``moteur/page.html`` nomme en ``og:image`` (``apercu`` de l'édition du parti, dans
+``moteur/js/edition.js``). C'est l'affiche de l'accueil, mise au format d'une
 grande image d'aperçu, 1 200 × 630 points : le logo et le nom du parti, le nom
 du site, le sur-titre et le titre de l'accueil, la signature du pied de page,
 lus dans ``index.html`` tels que la page les porte, avec les polices du dépôt
@@ -15,8 +15,8 @@ le 8 novembre 2026. Rien n'y est écrit qui ne soit déjà sur le site.
 
 L'image n'est pas refaite par ``regenerer.py`` : un PNG redessiné change avec la
 version de Chromium et ne se compare pas octet à octet. On la refait à la main
-quand le titre de l'accueil change, et ``TEXTE_APERCU``, son texte de
-remplacement, avec elle ; ``tests/test_pages_en_dossier.py`` dit quand ce texte
+quand le titre de l'accueil change, et son texte de remplacement (``apercu.texte``)
+avec elle ; ``tests/test_pages_en_dossier.py`` dit quand ce texte
 ne porte plus le titre, et quand l'image n'a plus le format des réseaux.
 
 Il ne faut qu'un Chromium ou un Chrome, cherché comme ``tests/test_ecrans.py``

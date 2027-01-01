@@ -16,6 +16,7 @@
  * au repère `phase-7` : ses docstrings y gardent l'histoire complète des choix.
  */
 
+import { EDITION } from "./edition.js";
 import { FINE, echapper, euros, formatFixe, nombre } from "./format.js";
 
 // Le nombre et le montant à la française servent aussi au calcul, qui les écrit
@@ -26,105 +27,24 @@ export { euros, nombre };
 export const DEPOT = "https://github.com/g-pliberal/retraitecomptenotionelle";
 
 /**
- * Le site dont cette page est un outil. Il la sert sous `/retraite/` ; elle ne
- * charge rien de lui, et n'y renvoie que par ce lien, en pied de page, pour
- * qui a tout lu. Le bandeau n'y renvoie plus.
+ * Ce qui signe une carte exportée en image, et l'adresse qu'elle emporte : elle
+ * vaut pour les cartes de la page Partager comme pour les images composées sous
+ * un graphique — une image qui circule sans adresse ne ramène personne. C'est
+ * l'édition du site qui en décide (`edition.js`), comme de son nom, de sa
+ * marque et de son menu.
  */
-export const SITE_PARENT = "https://partiliberalfrancais.fr/";
+export const {
+  compte: SIGNATURE, site: SIGNATURE_SITE, adresse: ADRESSE_SITE,
+} = EDITION.signature;
+
+/** La page qu'ouvre la racine du site, celle où mène une adresse inconnue. */
+export const ACCUEIL = EDITION.accueil;
 
 /**
- * L'adresse que les moteurs de recherche retiennent, celle de la copie du parti
- * (décision du 26 octobre 2026) : chaque page toute faite la nomme, sous son
- * dossier, en `<link rel="canonical">`. Le même site vit aussi sur GitHub
- * Pages ; une seule de ses deux adresses doit faire foi.
+ * La navigation, par groupe : celle de l'édition. `LIENS` en est la liste à
+ * plat, pour qui n'a besoin que des pages.
  */
-export const ADRESSE_CANONIQUE = `${SITE_PARENT}retraite/`;
-
-/** Le nom du site : celui du bandeau, et celui que portent ses aperçus de partage. */
-export const NOM_DU_SITE = "Retraite à comptes notionnels";
-
-/**
- * Le nom du parti, tel qu'il l'écrit, en tête du bandeau à côté de son logo
- * (`moteur/logo-plf.svg`) : la charte du parti, depuis le 8 novembre 2026.
- */
-export const NOM_DU_PARTI = "Parti Libéral Français";
-
-/**
- * L'aperçu d'une page collée dans un réseau social ou une messagerie. Sans
- * balises `og:`, WhatsApp, X, LinkedIn ou Facebook n'en montrent qu'un lien nu,
- * et la rubrique « Faire connaître » partage des adresses que personne ne voit.
- * Le titre et la description sont ceux de l'onglet ; l'image, la même pour les
- * neuf pages, est l'affiche de l'accueil, que `scripts/fabriquer_apercu.py`
- * dessine au format d'une grande image d'aperçu. L'adresse de la page et celle
- * de l'image sont sur la copie du parti, comme l'adresse canonique : le partage
- * renvoie au site du parti, jamais à GitHub Pages (décision du propriétaire,
- * 28 octobre 2026). L'aperçu ne s'affiche donc qu'une fois la copie refaite. Le
- * texte de remplacement de l'image dit ce qu'elle montre : il se refait avec
- * elle.
- */
-export const IMAGE_APERCU = `${ADRESSE_CANONIQUE}moteur/apercu.png`;
-export const LARGEUR_APERCU = 1200;
-export const HAUTEUR_APERCU = 630;
-export const TEXTE_APERCU = "« Chaque pension vaut ce qui a été cotisé. » Le programme "
-  + "du Parti libéral français pour les retraites, et son simulateur.";
-
-/**
- * Ce qui signe une carte exportée en image. Une image quittant le site n'a plus
- * ni barre d'adresse ni pied de page : sans ces deux lignes, elle circule sans
- * dire d'où elle vient ni qui l'a produite, et le premier qui la republie en
- * devient la source. Le compte est celui du parti sur X, tel que son site le
- * donne : @pliberalfr (décision du propriétaire, 28 octobre 2026).
- */
-export const SIGNATURE = "@pliberalfr";
-export const SIGNATURE_SITE = "Parti libéral français — le simulateur de retraite";
-
-/**
- * L'adresse qu'une image emporte. Celle du site parent, et non celle de GitHub
- * Pages : c'est là que le lecteur d'un post doit atterrir. Elle vaut pour les
- * cartes de la page Partager comme pour les images composées sous un
- * graphique — une image qui circule sans adresse ne ramène personne.
- */
-export const ADRESSE_SITE = "partiliberalfrancais.fr/#simulateur";
-
-/**
- * La navigation, en deux voix : ce que l'électeur vient chercher, puis ce qui
- * permet de le vérifier, derrière une étiquette qui se voit. `LIENS` en est la
- * liste à plat, pour qui n'a besoin que des pages.
- *
- * Dix onglets de même poids ne disaient pas à l'électeur par où commencer, et
- * cinq d'entre eux ne répondaient qu'à celui qui veut vérifier. Les pages qui
- * répondent à SES questions — le programme, sa retraite, le coût, pourquoi
- * changer — restent des onglets ; celles qui PROUVENT passent derrière une
- * étiquette qui se voit, « Pour vérifier », en plus petit. Les deux autres
- * étiquettes restent DITES aux synthèses vocales, qui les lisent comme la
- * structure du menu, et le style les sort de l'écran.
- *
- * Les libellés disent ce qu'on trouve derrière : « Avantages » se lisait comme
- * les avantages de la réforme, « Risque » ne disait pas de quoi, « Trajectoire »
- * et « Cas types » étaient des mots du modèle, « Données » un mot d'ingénieur.
- */
-export const GROUPES_NAVIGATION = [
-  ["L'essentiel", [["/", "Programme"], ["/simuler", "Simuler"],
-    ["/cout", "Coût"], ["/risque", "Pourquoi changer"]]],
-  // Partager n'est ni une réponse ni une preuve : c'est ce qu'on fait APRÈS
-  // avoir lu. La barre de partage de chaque graphique y renvoie déjà sans
-  // passer par ici ; la page tient la liste complète des cartes, pour qui les
-  // veut toutes. « Le saviez-vous ? » la rejoint le 4 octobre 2026 : douze
-  // règles du système actuel, chacune une carte à publier avec sa source, et
-  // non un onglet de plus en tête, que la refonte du 23 septembre a voulue à
-  // quatre.
-  ["Faire connaître", [["/partager", "Partager"],
-    ["/saviez-vous", "Le saviez-vous ?"]]],
-  // HUIT PAGES, ET NON PLUS DIX, depuis le 23 septembre 2026 : « Cumul versé »
-  // redisait un dépliant des résultats, et « Sources » est devenue la fin de la
-  // page Méthode. Leurs adresses mènent là où leur contenu est allé — voir
-  // `ANCIENNES_ROUTES` dans `pages.js`.
-  // « Les régimes de retraite » le 17 novembre 2026 (action 193) : comment marche chaque
-  // caisse de retraite, pour qui veut comprendre le système avant de le juger.
-  // Le nom et l'adresse sont du 22 décembre : la page a une fiche par régime.
-  ["Pour vérifier", [["/regimes", "Les régimes de retraite"], ["/cas-types", "Carrières types"],
-    ["/avantages", "Droits non cotisés"], ["/methode", "Méthode et sources"]]],
-];
+export const GROUPES_NAVIGATION = EDITION.navigation;
 
 /** Le groupe dont l'étiquette SE VOIT, et dont les pages parlent plus bas. */
 export const GROUPE_SECONDAIRE = "Pour vérifier";
@@ -142,7 +62,15 @@ export const PAGES = LIENS.map(([chemin]) => chemin);
  * dépôt tel quel.
  */
 export function dossierDe(page) {
-  return page === "/" ? "" : `${page.slice(1)}/`;
+  return page === ACCUEIL ? "" : `${page.slice(1)}/`;
+}
+
+/**
+ * Le chemin qui remonte d'une page à la racine servie, celle qui porte
+ * `moteur/` : le dossier de la page, puis celui de l'édition.
+ */
+export function racineDe(page) {
+  return `${EDITION.dossier}${dossierDe(page)}`.replace(/[^/]+\//g, "../");
 }
 
 /**
@@ -155,7 +83,7 @@ export function dossierDe(page) {
  */
 export function versLaPage(depuis, vers) {
   if (depuis === vers) { return "./"; }
-  return `${depuis === "/" ? "" : "../"}${dossierDe(vers)}`;
+  return `${depuis === ACCUEIL ? "" : "../"}${dossierDe(vers)}`;
 }
 
 /**
@@ -193,11 +121,11 @@ export function options() {
  * peut pas écrire ses liens depuis celle d'avant. L'en-tête, lui, reçoit la
  * page active en argument (`entete`) et n'en dépend pas.
  */
-let PAGE = "/";
+let PAGE = ACCUEIL;
 
 /** Fixe la page dont les liens s'écrivent ; une route inconnue vaut l'accueil. */
 export function poserPage(chemin) {
-  PAGE = PAGES.includes(chemin) ? chemin : "/";
+  PAGE = PAGES.includes(chemin) ? chemin : ACCUEIL;
 }
 
 /**
@@ -442,7 +370,7 @@ export function route(chemin, ancre = "") {
  * synthèse vocale serait seule à entendre. Elle est petite, et se lit comme un
  * intertitre de menu.
  */
-export function navigation(cheminActif = "/") {
+export function navigation(cheminActif = ACCUEIL) {
   const liensDuGroupe = (liens) => liens.map(([chemin, libelle]) => `<a href="${adresseDepuis(cheminActif, chemin, OPTIONS)}"`
     + (chemin === cheminActif ? ' aria-current="page"' : "")
     + `>${echapper(libelle)}</a>`).join("");
@@ -478,10 +406,10 @@ export function navigation(cheminActif = "/") {
  * navigation porte un nom : une page peut en compter plusieurs, et
  * « navigation » tout court ne dit pas laquelle on parcourt.
  */
-export function entete(cheminActif = "/") {
-  // La marque du parti : son logo, relatif à la page comme tout lien du
-  // gabarit, son nom, puis celui du site. Le logo est décoratif, le nom écrit
-  // à côté le dit.
+export function entete(cheminActif = ACCUEIL) {
+  // La marque de l'édition : son logo, relatif à la page comme tout lien du
+  // gabarit, le nom de qui porte le site, puis celui du site. Le logo est
+  // décoratif, le nom écrit à côté le dit.
   // Sur un téléphone, la navigation entière se replie derrière « Menu » : même
   // repliée, la seconde voix laissait au bandeau collé trois rangées avant le
   // titre (5 novembre 2026). Fermé sur chaque page ; au-delà de l'écran
@@ -492,9 +420,10 @@ export function entete(cheminActif = "/") {
   // ouvre le panneau des réglages (`panneauAffichage`), que la page porte hors
   // de cet en-tête — le routeur récrit l'en-tête à chaque rendu, et un panneau
   // ouvert n'y survivrait pas.
+  const { logo, largeur, hauteur, porteur } = EDITION.marque;
   return `<a class="evitement" href="#contenu">Aller au contenu</a>
 <header class="bandeau"><div class="interieur">
-  <p class="nom"><a href="${adresseDepuis(cheminActif, "/", OPTIONS)}"><img class="logo" src="${cheminActif === "/" ? "" : "../"}moteur/logo-plf.svg" alt="" width="566" height="378"><span class="marque"><span class="parti">${NOM_DU_PARTI}</span><span class="site">${NOM_DU_SITE}</span></span></a></p>
+  <p class="nom"><a href="${adresseDepuis(cheminActif, ACCUEIL, OPTIONS)}"><img class="logo" src="${racineDe(cheminActif)}${logo}" alt="" width="${largeur}" height="${hauteur}"><span class="marque">${porteur === null ? "" : `<span class="parti">${porteur}</span>`}<span class="site">${EDITION.nom}</span></span></a></p>
   <button type="button" class="affichage" aria-haspopup="dialog" aria-controls="affichage">${icone("settings")}<span>Affichage</span></button>
   <button type="button" class="menu" aria-expanded="false" aria-controls="navigation">${icone("menu")}<span>Menu</span></button>
   <nav id="navigation" aria-label="Navigation principale">${navigation(cheminActif)}</nav>
@@ -609,10 +538,11 @@ export function tranche(corps, alt = false) {
  * haut de l'écran, la tient sous les yeux, et le pied ne dépend pas de la page.
  */
 export function pied() {
+  const parent = EDITION.siteParent;
   return typographier(`<footer>
 <div class="interieur">
   <div class="colonnes">
-    <div class="colonne"><h2>${NOM_DU_SITE}</h2>
+    <div class="colonne"><h2>${EDITION.nom}</h2>
     <p><strong>Ce simulateur n'a aucune valeur officielle.</strong> Il n'émane
     d'aucune caisse et ne vaut ni relevé de carrière, ni estimation de vos droits.
     Seule votre caisse fait foi
@@ -627,8 +557,8 @@ export function pied() {
     bascule « Montants » ; le tout en euros constants de l'année de référence.
     Les séries d'avant 1950 et les paramètres de régime restent saisis à la main :
     <a href="${DEPOT}/blob/main/docs/limites.md">lire les limites</a>.</p></div>
-  </div>
-  <p class="retour-site">Un outil du <a href="${SITE_PARENT}" target="_top">Parti libéral français</a>.</p>
+  </div>${parent === null ? "" : `
+  <p class="retour-site">Un outil du <a href="${parent.adresse}" target="_top">${parent.nom}</a>.</p>`}
 </div>
 </footer>`);
 }

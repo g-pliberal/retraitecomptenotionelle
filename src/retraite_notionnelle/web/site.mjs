@@ -20,6 +20,9 @@
  * part par référence : le Python en reçoit un numéro, lit ses champs et appelle
  * ses méthodes à la demande, et peut la rendre en argument. Rien d'autre que les
  * réponses ne passe par la sortie standard.
+ *
+ * L'édition du site (``moteur/js/edition.js``) est son premier argument, celle
+ * du parti sans rien : un processus en sert une, du début à la fin.
  */
 
 import { readFileSync } from "node:fs";
@@ -34,6 +37,9 @@ const sortie = process.stdout;
 for (const nom of ["log", "info", "warn", "debug"]) {
   console[nom] = (...morceaux) => process.stderr.write(`${morceaux.join(" ")}\n`);
 }
+
+// Avant tout module du site : `edition.js` la lit en se chargeant.
+globalThis.EDITION_DU_SITE = process.argv[2];
 
 const modules = new Map();
 async function module(nom) {

@@ -3864,7 +3864,7 @@ def test_le_pied_se_range_en_trois_colonnes():
 
     pied = g.pied()
     assert re.findall(r"<h2>(.*?)</h2>", pied) == [
-        g.NOM_DU_SITE, "Modèle ouvert", "Avant de citer un chiffre"]
+        module("edition").EDITION.nom, "Modèle ouvert", "Avant de citer un chiffre"]
     assert pied.count('<div class="colonne">') == 3
     colonnes, bas = pied.split('<p class="retour-site">')
     assert "aucune valeur officielle" in colonnes.split("<h2>")[1]
@@ -4876,7 +4876,7 @@ def test_le_pont_vers_le_site_parent_ressort_de_tout_cadre():
     """
     import re
 
-    pont = (f'href="{g.SITE_PARENT}" target="_top"')
+    pont = f'href="{module("edition").EDITION.siteParent.adresse}" target="_top"'
     entete = g.entete("/")
     assert pont in g.pied()
     assert pont not in entete
@@ -6572,7 +6572,7 @@ def test_le_script_du_site_sait_lire_et_exporter_un_graphique():
     # La signature n'est pas écrite deux fois : elle vient du gabarit.
     assert g.SIGNATURE not in page, (
         "la signature est écrite en dur dans index.html — elle doit venir de "
-        "gabarit.SIGNATURE, comme tout ce que le site écrit"
+        "gabarit.SIGNATURE, qui la tient de l'édition du site"
     )
 
 
@@ -6594,15 +6594,14 @@ def test_la_signature_des_images_nomme_le_compte_et_le_site():
     # là que le lecteur d'un post doit atterrir.
     assert "partiliberalfrancais.fr" in g.ADRESSE_SITE
     assert "://" not in g.ADRESSE_SITE, "une adresse d'image se lit, pas se clique"
-    # Et les deux portages disent la même chose : le JavaScript est la seule
-    # copie, et c'est celle que la page lit.
+    # Elle ne s'écrit qu'à un endroit, l'édition du parti, que la page lit.
     from pathlib import Path
 
-    js = (Path(__file__).resolve().parents[1] / "moteur" / "js" / "gabarit.js"
-          ).read_text(encoding="utf-8")
-    assert f'export const SIGNATURE = "{g.SIGNATURE}";' in js
-    assert f'export const SIGNATURE_SITE = "{g.SIGNATURE_SITE}";' in js
-    assert f'export const ADRESSE_SITE = "{g.ADRESSE_SITE}";' in js
+    js = Path(__file__).resolve().parents[1] / "moteur" / "js"
+    for ligne in (g.SIGNATURE, g.SIGNATURE_SITE, g.ADRESSE_SITE):
+        ecrite = f'"{ligne}"'
+        assert [module_js.name for module_js in sorted(js.rglob("*.js"))
+                if ecrite in module_js.read_text(encoding="utf-8")] == ["edition.js"], ligne
 
 
 def _script_du_site() -> str:

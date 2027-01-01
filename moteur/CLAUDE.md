@@ -54,9 +54,16 @@ comme les types que le pont échange.
   retenue à reprendre, un tracé qui ne convient plus à la colonne
   (`dessinConvient`) — et garde alors la hauteur de la page le temps du premier
   calcul. Une page recalculée perd sa marque `data-prerendu`.
+- **Le site se fabrique dans une édition** (action 200, étape 4) : celle du
+  parti, et bientôt une neutre, sans rien du parti. Ce qui change de l'une à
+  l'autre — le nom, la marque, le menu, l'accueil, l'adresse, la signature des
+  images — est dans `edition.js`, et nulle part ailleurs
+  (`tests/test_editions.py`). Une édition se choisit au lancement :
+  `data-edition` sur `<html>` dans le navigateur, `site("neutre")` en Python ;
+  sans rien dire, c'est celle du parti.
 - **Le moteur n'importe rien du site** (action 187, étape 2) : le site, c'est
-  `pages.js`, `gabarit.js`, `routeur.js` et `adresses.js` (`SITE`, dans
-  `tests/test_moteur_a_part.py`) ; tout autre module de `moteur/js/` est du
+  `pages.js`, `edition.js`, `gabarit.js`, `routeur.js` et `adresses.js` (`SITE`,
+  dans `tests/test_moteur_a_part.py`) ; tout autre module de `moteur/js/` est du
   calcul et n'en importe aucun, même à la demande, et `pont.mjs` n'en charge
   rien. Une mise en forme que le calcul écrit aussi va dans `format.js`, que
   le gabarit reprend ; un module neuf du site s'ajoute à `SITE`.
@@ -66,7 +73,7 @@ comme les types que le pont échange.
   rend sans elle les mêmes scénarios 1 à 5
   (`tests/js/proposition-branchee.test.js`). Seul le site la nomme.
 - **Le démarrage n'importe que de quoi animer la page** (action 174, étape 5) :
-  `routeur.js`, `adresses.js`, `cles.js`, `gabarit.js`, `format.js`,
+  `routeur.js`, `adresses.js`, `cles.js`, `edition.js`, `gabarit.js`, `format.js`,
   `calendrier.js`. La saisie, le contexte, le texte des pages et la lecture du
   relevé s'importent à la demande (`lesModules`, que `moteur()` attend), et un
   geste qui s'en sert les attend d'abord. Une constante que le démarrage lit va

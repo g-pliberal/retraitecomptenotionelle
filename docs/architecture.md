@@ -1579,11 +1579,15 @@ grossit pas quand les domaines s'ajoutent.
   référence, sous un encadré qui le dit. Le site importe le moteur ; le
   moteur n'importe rien du site, pour servir sans lui, à la fabrique par
   `pont.mjs` comme à d'autres qui l'appelleraient chez eux (action 187). Les
-  modules du site sont `pages.js`, `gabarit.js`, `routeur.js` et
+  modules du site sont `pages.js`, `edition.js`, `gabarit.js`, `routeur.js` et
   `adresses.js` ; tout autre module de `moteur/js/` est du calcul, `cles.js`
   et `format.js` compris, que le démarrage lit aussi, et
   `tests/test_moteur_a_part.py` le garde. Un calcul dont une page a besoin
   s'écrit dans un module du calcul, avec son test, et la page le lit.
+  Le site se fabrique dans une édition : celle du parti, et bientôt une
+  neutre, qui s'en tient au système actuel et aux comptes théoriques.
+  `edition.js` tient ce qui change de l'une à l'autre, le nom, la marque, le
+  menu, l'accueil, l'adresse et la signature des images (action 200, étape 4).
 - **Ce que d'autres utilisent** — les adresses du site, les paramètres d'une
   simulation dans l'adresse, les variables de thème qu'un hôte redéfinit — est
   la surface publique (annexe C). `docs/integration-partiliberalfrancais.md`

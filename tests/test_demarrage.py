@@ -25,10 +25,11 @@ from retraite_notionnelle.web.site import disponible, module
 JS = Path(__file__).resolve().parents[1] / "moteur" / "js"
 
 #: Ce que le démarrage importe, et rien d'autre : le routeur, la lecture des
-#: adresses, les clés que la saisie partage avec elles, le gabarit (les tracés,
-#: les liens, les images à partager), son format, et le calendrier.
-AU_DEMARRAGE = {"routeur.js", "adresses.js", "cles.js", "gabarit.js", "format.js",
-                "calendrier.js"}
+#: adresses, les clés que la saisie partage avec elles, l'édition du site (son
+#: nom, sa marque, son menu), le gabarit (les tracés, les liens, les images à
+#: partager), son format, et le calendrier.
+AU_DEMARRAGE = {"routeur.js", "adresses.js", "cles.js", "edition.js", "gabarit.js",
+                "format.js", "calendrier.js"}
 
 #: Ce que le routeur importe au premier calcul : la saisie, le contexte du
 #: moteur, le texte des pages et la lecture du relevé.

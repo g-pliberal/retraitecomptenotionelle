@@ -955,7 +955,8 @@ def test_l_accueil_dit_son_principe_puis_six_arguments_sans_jargon():
     # lisent les moteurs de recherche le principe, sans jargon ni le taux de
     # 18 % « pour tous », que le privé ne paiera qu'après l'intégration de sa
     # complémentaire (décision 48).
-    assert g.TEXTE_APERCU.startswith("« Chaque pension vaut ce qui a été cotisé. »")
+    assert module("edition").EDITION.apercu.texte.startswith(
+        "« Chaque pension vaut ce qui a été cotisé. »")
     description = module("pages").DESCRIPTIONS["/"]
     assert "chaque pension vaut ce qui a été cotisé" in description
     for jargon in ("notionnel", "18 %", "répartition", "scénario", "actuariel"):

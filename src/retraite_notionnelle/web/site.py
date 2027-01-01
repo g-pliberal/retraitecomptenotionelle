@@ -23,6 +23,10 @@ instance de classe revient par référence (:class:`ObjetJS`) : ses champs se
 lisent et ses méthodes s'appellent comme en Python, et elle se rend telle
 quelle en argument.
 ``site().contexte`` est le contexte du site, en argument comme en objet.
+
+Le site a deux éditions, celle du parti et la neutre (``moteur/js/edition.js``) :
+``site("neutre")`` sert la seconde, dans un processus à elle, et tout ce qui ne
+dit rien lit la première.
 """
 
 from __future__ import annotations
@@ -164,9 +168,10 @@ class Module:
 
 
 class Site:
-    """Le portage JavaScript, servi par un processus node."""
+    """Le portage JavaScript, servi par un processus node, dans une édition."""
 
-    def __init__(self) -> None:
+    def __init__(self, edition: str = "parti") -> None:
+        self._edition = edition
         # Node ne part qu'à la première demande : un module de tests qui lit
         # ses constantes à la collecte ne le lance que s'il en lit une.
         self._processus: subprocess.Popen | None = None
@@ -180,7 +185,7 @@ class Site:
             raise ErreurSite("node absent : le site ne se lit pas sans lui")
         self._journal = tempfile.TemporaryFile()
         self._processus = subprocess.Popen(
-            ["node", str(PROGRAMME)], cwd=RACINE, stdin=subprocess.PIPE,
+            ["node", str(PROGRAMME), self._edition], cwd=RACINE, stdin=subprocess.PIPE,
             stdout=subprocess.PIPE, stderr=self._journal, text=True, encoding="utf-8",
             bufsize=1)
         # Sous Windows, `select` n'attend que des sockets, pas un tube : la
@@ -301,9 +306,10 @@ def _vers_json(valeur):
 
 
 @lru_cache(maxsize=None)
-def site() -> Site:
-    """Le site de ce processus : lancé à la première demande, fermé avec lui."""
-    ouvert = Site()
+def site(edition: str = "parti") -> Site:
+    """Le site de ce processus, dans cette édition : lancé à la première demande,
+    fermé avec lui."""
+    ouvert = Site(edition)
     atexit.register(ouvert.fermer)
     return ouvert
 

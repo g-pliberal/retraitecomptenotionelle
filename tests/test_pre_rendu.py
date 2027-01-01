@@ -54,7 +54,7 @@ def test_les_constantes_du_pre_rendu_sont_celles_du_gabarit():
     assert g.ecransDe(720) == [None, 320, 664]
     assert g.ecransDe(g.ECRAN_ETROIT_PRERENDU) == [360, None, None]
     assert g.ecransDe(None) == [None, None, None]
-    assert g.ADRESSE_CANONIQUE == "https://partiliberalfrancais.fr/retraite/"
+    assert module("edition").EDITION.adresse == "https://partiliberalfrancais.fr/retraite/"
 
 
 @pytest.mark.parametrize("attendue, demi, convient", [

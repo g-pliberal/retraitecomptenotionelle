@@ -38,7 +38,7 @@ flowchart LR
   paquet["Paquet de données<br/>moteur/donnees.json<br/>coût calculé d'avance compris"]
   temoins["Témoins et tests<br/>tests/temoins/"]
   jumeau["Moteur JavaScript<br/>moteur/js/<br/>il fait foi"]
-  pages["Texte des pages<br/>pages.js, gabarit.js, style.css"]
+  pages["Texte des pages<br/>pages.js, edition.js,<br/>gabarit.js, style.css"]
   toutes["Pages toutes faites<br/>index.html et un dossier par page,<br/>construire_pages.py"]
   site["Site en ligne<br/>servi par GitHub Pages,<br/>calcule dans le navigateur"]
 

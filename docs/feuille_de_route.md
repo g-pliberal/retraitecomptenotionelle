@@ -8812,12 +8812,13 @@ sans prendre en compte le côté humain des négociations. »
 par tous, sans lien avec un parti. Il a choisi deux maisons : un outil neutre, et un petit
 projet du parti qui s'appuie dessus. La frontière se trace d'abord dans ce dépôt ; rien ne
 déménage et aucune licence ne change sans un second accord de sa part. Le calcul tourne
-sans la proposition, et la théorie a son propre texte, `docs/comptes_notionnels.md`, et des
-sources publiques. Restent trois choses, qui attendent chacune une autre session. La fiche
-de paie écrit encore celle de la proposition quand il n'y en a pas (`remuneration.js`, que
-l'action 199 occupe). Les fichiers du parti se réunissent quand l'action 199 aura sorti la
-fusion des régimes des comptes théoriques. L'édition neutre du site vient quand l'action
-189 aura rendu les pages. Note : `200/2027-01-01-etape-3-la-theorie-a-son-texte.md`.
+sans la proposition, la théorie a son propre texte et des sources publiques, et le site
+tient son identité d'une édition (`moteur/js/edition.js`). Restent trois choses, qui
+attendent l'action 199. La fiche de paie écrit encore celle de la proposition quand il n'y
+en a pas (`remuneration.js`). Le texte des pages neutres, puis leur fabrique dans `neutre/`,
+quand elle aura rendu `pages.js`. Les fichiers du parti se réunissent quand elle aura sorti
+la fusion des régimes des comptes théoriques. Note :
+`200/2027-01-01-etape-4-l-identite-du-site-en-un-endroit.md`.
 
 **D'où elle vient.** Le 31 décembre 2026, le propriétaire : « J'aimerais qu'on puisse
 séparer tout ce qui est théorique de tout ce qui est proposition du parti. En effet,
@@ -8848,7 +8849,8 @@ et ce que les autres pages disent de « notre proposition ».
 4. fabriquer deux éditions du site : la neutre, qui s'ouvre sur le simulateur, avec le
    système actuel et les comptes théoriques, et celle du parti, inchangée. Un contrôle
    tient qu'aucun mot du parti n'entre dans la première, et que les scénarios 1 à 5 sont
-   les mêmes au centime dans les deux ;
+   les mêmes au centime dans les deux (l'identité du site est en un seul endroit depuis le
+   1er janvier 2027) ;
 5. sortir le parti, après le second accord : son propre projet, et le calcul du coût coupé
    en deux. Avant : l'accord du parti, à qui la licence du code est aujourd'hui, et un
    juriste, sur ce qu'une association peut fournir à un parti (loi n° 88-227 du 11 mars
@@ -8857,5 +8859,5 @@ et ce que les autres pages disent de « notre proposition ».
    pas ; un guide pour contribuer ; un formulaire pour signaler une erreur. Les erreurs
    trouvées chez les autres modèles ne leur sont envoyées que sur un oui explicite.
 
-Les étapes 2 et 4 attendent que les sessions des actions 199 et 189 aient fini avec les
-couches, les fiches et les pages.
+Les étapes 2 et 4 attendent que la session de l'action 199 ait fini avec les couches, les
+fiches et les pages.

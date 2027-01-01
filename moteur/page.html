@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr"{{edition}}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,20 +8,22 @@
      page pour ses réglages par défaut, et écrit l'accueil à la racine, les huit
      autres chacune dans son dossier. C'est ce fichier qu'on retouche pour
      changer la coquille ; regenerer.py refait les pages. Les commentaires du
-     gabarit ne sont pas servis. -->
+     gabarit ne sont pas servis, ni une ligne dont l'édition du site n'a pas le
+     champ (moteur/js/edition.js) : pas d'adresse, pas d'adresse canonique. -->
 <!-- La couleur du bandeau de tête, la même dans les deux thèmes : sur un
      téléphone, la barre du navigateur la reprend, et la page commence où elle
      commence. -->
 <meta name="theme-color" content="#003340">
 <title>{{titre}}</title>
 <meta name="description" content="{{description}}">
+<meta name="robots" content="{{robots}}">
 <!-- L'adresse que les moteurs de recherche retiennent : celle de la copie du
      parti, décision du 26 octobre 2026. Le même site vit aussi sur GitHub Pages. -->
 <link rel="canonical" href="{{canonique}}">
 <!-- L'aperçu de la page collée dans un réseau social ou une messagerie : son
      titre, sa description et une image, au lieu d'un lien nu. L'image est
-     l'affiche de l'accueil, la même pour les neuf pages (IMAGE_APERCU, dans
-     gabarit.js ; scripts/fabriquer_apercu.py la dessine). L'adresse de la page
+     l'affiche de l'accueil, la même pour les neuf pages (`apercu`, dans
+     edition.js ; scripts/fabriquer_apercu.py la dessine). L'adresse de la page
      et celle de l'image sont sur la copie du parti, comme la canonique : le
      partage renvoie au site du parti, jamais à GitHub Pages (décision du
      28 octobre 2026). -->
@@ -35,7 +37,7 @@
 <meta property="og:image:width" content="{{largeur_apercu}}">
 <meta property="og:image:height" content="{{hauteur_apercu}}">
 <meta property="og:image:alt" content="{{texte_apercu}}">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="{{carte}}">
 <!-- L'icône du site est un fichier, et un dessin : l'emoji qui tenait ce rôle
      n'avait ni la même forme ni la même taille d'un système à l'autre, et se
      brouillait en petit. Voir moteur/icones/README.md. -->

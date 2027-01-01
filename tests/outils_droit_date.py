@@ -43,8 +43,8 @@ from retraite_notionnelle.donnees.chargement import charger_yaml
 
 RACINE = Path(__file__).resolve().parents[1]
 MOTEUR = RACINE / "moteur" / "js"
-#: Le site : ses pages, son gabarit, son routeur, ses adresses.
-SITE = ("pages.js", "gabarit.js", "routeur.js", "adresses.js")
+#: Le site : ses pages, son édition, son gabarit, son routeur, ses adresses.
+SITE = ("pages.js", "edition.js", "gabarit.js", "routeur.js", "adresses.js")
 
 #: Ce que le compilateur de Catala écrit : ses chiffres sont ceux de
 #: `catala/minimum_contributif/src/`, où chacun suit l'article qui le porte, et
