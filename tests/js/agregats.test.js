@@ -42,17 +42,18 @@ test("une année de la dette refuse un système qu'elle ne porte pas", () => {
   }
 });
 
-test("ce que la proposition servirait la baisse entière : moins qu'elle ne sert jusqu'en 2033, autant ensuite", () => {
-  // Un cinquième par an de 2026 à 2030 ; à l'Agirc-Arrco, de 2030 à 2034.
+test("ce que la proposition servirait toutes caisses au compte : moins qu'elle ne sert, de moins en moins", () => {
+  // La base y passe par cinquièmes de 2026 à 2030, l'Agirc-Arrco de 2030 à
+  // 2034, les avocats et les contractuels publics plus tard. Les indépendants
+  // et les libéraux, eux, servent encore les leurs à leurs règles en 2070.
   const { solde, avenir } = TABLE.cout;
-  const servi = (annee) => solde.annee(annee).rapports.notionnel_liberal;
-  const cible = (annee) => avenir.annee(annee).rapportBaisseEntiere;
-  for (const annee of [2026, 2029, 2030, 2033]) {
-    assert.ok(cible(annee) < servi(annee) - 0.003, `${annee} : ${cible(annee)}, ${servi(annee)}`);
+  const ecart = (annee) => solde.annee(annee).rapports.notionnel_liberal
+    - avenir.annee(annee).rapportAuCompte;
+  assert.equal(ecart(2025), 0);
+  for (const [annee, suivante] of [[2026, 2030], [2030, 2034], [2034, 2070]]) {
+    assert.ok(ecart(annee) > ecart(suivante) + 0.01, `${annee} : ${ecart(annee)}, ${ecart(suivante)}`);
   }
-  for (const annee of [2025, 2034, 2050, 2070]) {
-    assert.ok(Math.abs(cible(annee) - servi(annee)) < 1e-12, `${annee} : la baisse est faite`);
-  }
+  assert.ok(ecart(2070) > 0.003 && ecart(2070) < 0.02, `2070 : ${ecart(2070)}`);
 });
 
 test("une ligne refuse le champ qu'elle ne porte pas", () => {

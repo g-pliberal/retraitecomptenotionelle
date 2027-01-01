@@ -47,7 +47,8 @@ versions:
     revalorisée au taux du compte. Elle la suit toute la retraite dans les
     scénarios 2 et 4, dont le compte a toujours existé. Les pensions en cours à
     la bascule gardent les prix (`revalorisation_stock`) sous une réforme qui
-    commence à elle, 3 et 5 ; la proposition, 6, a pour elles sa transition
+    commence à elle, 3 et 5 ; la proposition, 6, a sa transition, pour elles et pour
+    ce qu'une complémentaire sert à ses règles jusqu'à son entrée au compte
     (`transition_des_pensions_en_cours`). Un diviseur actualisé à ν > 0 la
     revalorise au taux du compte divisé par 1 + ν, comme la Suède à 1,6 %
     (Pensionssystemets årsredovisning 2025, note 6). Le capital d'ouverture

@@ -25,14 +25,13 @@
  * retraite : c'est une baisse d'impôt financée par une recette que la retraite
  * abandonne, et le site l'écrit comme telle.
  *
- * LA PART DE TVA GARDÉE N'EST PAS ABANDONNÉE : le poste du COR la compte, et
- * le coût la rend à la proposition à compter de sa bascule. Le partage la
- * retranche avant de couper le poste en deux — moitié, moitié, sur ce qui est
- * vraiment abandonné (21 novembre 2026). Sa part de PIB vient du paquet, que
- * la fabrique rapporte au PIB que le coût projette.
- *
- * LA CTA NON PLUS : la proposition la supprime (décision 88), elle revient aux
- * factures d'énergie, et le partage la retranche de même (21 novembre 2026).
+ * LA CTA N'EST PAS PARTAGÉE : la proposition la supprime (décision 88), elle
+ * revient aux factures d'énergie, et le partage la retranche du poste avant de
+ * le couper en deux (21 novembre 2026). La TVA de l'Agirc-Arrco, que l'État
+ * cesse de verser dès la bascule, est partagée comme les autres impôts (décision
+ * 155) ; sous le réglage `tva_des_retraites_gardee`, la retraite la garde, et le
+ * partage la retranche de même. Leurs parts de PIB viennent du paquet, que la
+ * fabrique rapporte au PIB que le coût projette.
  */
 
 import { AssietteActivite } from "./assiette.js";
@@ -48,7 +47,8 @@ export const POSTES_REMUNERATION = [
 
 /** Le partage, année par année, des impôts que la proposition abandonne. */
 export class Restitution {
-  constructor(paquet, partRendue = 0.5, anneeBascule = PARAMETRES_DEFAUT.annee_bascule, tvaGardee = true) {
+  constructor(paquet, partRendue = 0.5, anneeBascule = PARAMETRES_DEFAUT.annee_bascule,
+    tvaGardee = PARAMETRES_DEFAUT.tva_des_retraites_gardee) {
     const brut = paquet.comptes_retraite;
     this.partRendue = partRendue;
     this.anneeBascule = anneeBascule;
@@ -117,7 +117,8 @@ export class Restitution {
 
   /**
    * Les impôts et taxes que la proposition partage, en part de PIB : le
-   * poste, moins la part de TVA qu'elle garde et la CTA qu'elle supprime.
+   * poste, moins la CTA qu'elle supprime et, sous la variante qui la garde, la
+   * part de TVA des retraites.
    */
   posteAbandonne(annee) {
     return this.posteAffecte(annee) - this.tvaGardee(annee) - this.ctaSupprimee(annee);
@@ -144,8 +145,8 @@ export class Restitution {
     const cta = this.ctaSupprimee(annee);
     const poste = this.posteAffecte(annee) - gardee - cta;
     const rendu = this.partRendue * poste;
-    // Les deux impôts supprimés sont une part du poste du COR, non de ce qui
-    // reste une fois la TVA gardée.
+    // Les deux impôts supprimés sont une part du poste du COR, non de ce qui en
+    // reste une fois la CTA retirée.
     const supprime = Math.min(this.partDuPoste(annee) * this.posteAffecte(annee), rendu);
     const reference = this.assiette.anneeDeReference(annee);
     const partAssiette = this.assiette.partPib(reference);
@@ -178,7 +179,8 @@ const MEMOIRE = new Map();
  * une fois par année cotisée.
  */
 export function pointsCsgRendus(paquet, annee, partRendue = 0.5,
-                                anneeBascule = PARAMETRES_DEFAUT.annee_bascule, tvaGardee = true) {
+  anneeBascule = PARAMETRES_DEFAUT.annee_bascule,
+  tvaGardee = PARAMETRES_DEFAUT.tva_des_retraites_gardee) {
   let restitution = MEMOIRE.get(paquet);
   if (!restitution || restitution.partRendue !== partRendue
       || restitution.anneeBascule !== anneeBascule

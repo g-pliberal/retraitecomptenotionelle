@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import copy
 from datetime import date
-from typing import Callable, Mapping
+from typing import Callable
 
 from .calendrier import DateMois
 from .config import RevalorisationStock
@@ -78,7 +78,7 @@ class RevalorisationServie:
     coefficient est le rapport de deux valeurs d'une série. Six lectures
     gardent donc le nom de celles du portage — :meth:`coefficient`,
     :meth:`coefficient_stock`, :meth:`coefficient_points`,
-    :meth:`coefficient_soutenu`, :meth:`coefficients_en_cours`,
+    :meth:`coefficient_soutenu`, :meth:`coefficients_de_la_proposition`,
     :meth:`regime_convenu` —, que
     ``test_les_lectures_python_de_la_revalorisation_servie_sont_celles_du_portage``
     (``tests/test_pont.py``) confronte à lui, au bit.
@@ -123,12 +123,12 @@ class RevalorisationServie:
         self._index: dict[int, float] = series.index
         self._points: dict[str, dict[int, float]] = series.points
         self._convenus: dict[str, str | None] = series.convenus
-        #: La transition des pensions en cours de la proposition : en combien
-        #: d'années la baisse se fait, et le sort de chaque régime, l'année où
-        #: il entre au compte et celle où sa baisse commence
-        #: (:meth:`coefficients_en_cours`).
+        #: La transition de la proposition : en combien d'années une pension
+        #: passe au compte, et, de chaque régime, la caisse à part qui sert ses
+        #: droits et l'année où elle entre au compte
+        #: (:meth:`coefficients_de_la_proposition`).
         self._annees_de_baisse: int = series.annees_de_baisse
-        self._sorts: dict[str, tuple[int | None, int]] = series.sorts
+        self._caisses: dict[str, tuple[str | None, int | None]] = series.caisses
         #: Le fonds des mauvaises années de la proposition : ce qu'il retient
         #: d'une pension ; et, chaque année après la bascule, la hausse de
         #: l'indice du compte en euros courants et la part d'une baisse que le
@@ -542,7 +542,7 @@ class RevalorisationServie:
         n'existait pas : sous ``PRIX``, elle garde les prix que le droit lui a
         promis, un en euros constants ; sous ``REINDEXE``, la réforme la prend
         à sa règle le jour de la bascule. La proposition n'a pas ce réglage :
-        ses pensions en cours ont leur transition (:meth:`coefficients_en_cours`).
+        elle a sa transition (:meth:`coefficients_de_la_proposition`).
         """
         bascule = self.annee_bascule
         if annee_liquidation >= bascule:
@@ -565,56 +565,46 @@ class RevalorisationServie:
             servie = 1.0 + part * max(0.0, servie / (1.0 + hausse) - 1.0)
         return coefficient * servie
 
-    # -- la transition des pensions en cours, sous la proposition ---------------
+    # -- la proposition, caisse par caisse --------------------------------------
 
-    def _sort(self, regime: str | None) -> tuple[int | None, int]:
-        """L'année où ``regime`` entre au compte, et celle où sa baisse
-        commence : la bascule, pour un régime que la table ne connaît pas."""
-        return self._sorts.get(regime, (self.annee_bascule, self.annee_bascule))
+    def caisse_de(self, regime: str | None) -> str | None:
+        """La caisse à part qui sert, au bout de ses fusions, les droits de
+        ``regime`` sous la proposition ; ``None`` pour ce que la bascule absorbe,
+        et pour un régime que la table ne connaît pas."""
+        return self._caisses.get(regime, (None, None))[0]
 
-    def _coefficient_en_cours(self, regime: str | None, annee: int,
-                              fonds: float = 0.0) -> float:
-        """Ce que vaut en ``annee`` un euro que ``regime`` servait à la
-        bascule : sa règle jusqu'à son entrée au compte, l'indice ensuite, que
-        le fonds des mauvaises années soutient s'il y en a un."""
-        entree, _ = self._sort(regime)
-        jusqua = annee if entree is None else min(annee, entree)
-        convenu = self.regime_convenu(regime)
-        sienne = (1.0 if convenu is None
-                  else self.coefficient_points(convenu, self.annee_bascule, jusqua))
-        return sienne * (self.coefficient_soutenu(jusqua, annee) if fonds > 0.0
-                         else self.coefficient(jusqua, annee))
-
-    def coefficients_en_cours(self, regimes: Mapping[str, float], annee: int,
-                              fonds: float = 0.0) -> tuple[float, float, float, float]:
+    def coefficients_de_la_proposition(self, caisse: str | None, depart: int, annee: int,
+                                       fonds: float = 0.0) -> tuple[float, float, float, float]:
         """Ce que la proposition sert en ``annee``, à compter de la bascule,
-        d'une pension prise avant elle : ce qu'il reste d'un euro que le droit
-        en servait à la bascule, et ce qui est servi d'un euro que le compte en
-        aurait servi, en euros constants. ``fonds`` est le taux que le fonds
-        des mauvaises années en retient, chez chaque régime entré au compte :
-        les deux premiers sont ce qu'il laisse, les deux autres ce qu'il a pris
-        de chacun, zéro sans lui.
+        d'une pension prise en ``depart``, de ce que doit ``caisse`` (``None`` :
+        la retraite de base) : ce qu'il reste d'un euro que la caisse servait
+        elle-même, et ce qui est servi d'un euro que ses cotisations valaient au
+        compte, comptés l'un et l'autre au départ, ou à la bascule pour qui est
+        parti avant elle, en euros constants. ``fonds`` est le taux que le fonds
+        des mauvaises années retient de ce que le compte sert : les deux premiers
+        sont ce qu'il en laisse, les deux autres ce qu'il a pris de chacun, zéro
+        sans lui.
 
-        ``regimes`` dit ce que chacun en sert, dont seule la proportion
-        compte ; vide, la pension est de ces régimes que la bascule absorbe.
-        La règle — un cinquième de l'écart par an, chaque caisse à sa date, la
-        masse salariale dès qu'elle est entrée au compte — est dite une fois,
-        au portage (``coefficientsEnCours`` de ``moteur/js/revalorisation.js``)
-        et dans la fiche ``transition_des_pensions_en_cours`` ; ici, elle se
-        lit sur les séries qu'il en a rendues."""
-        total = 0.0
-        for montant in regimes.values():
-            total += montant
-        connus = total > 0.0
-        garde = prise = retenue_de_la_garde = retenue_de_la_prise = 0.0
-        for regime, montant in (regimes if connus else {None: 1.0}).items():
-            servi = (montant / total if connus else 1.0) * self._coefficient_en_cours(
-                regime, annee, fonds)
-            entree, baisse = self._sort(regime)
-            faite = min(1.0, max(0.0, (annee - baisse + 1) / self._annees_de_baisse))
-            taux = fonds if entree is not None and annee >= entree else 0.0
-            garde += servi * (1.0 - faite) * (1.0 - taux)
-            prise += servi * faite * (1.0 - taux)
-            retenue_de_la_garde += servi * (1.0 - faite) * taux
-            retenue_de_la_prise += servi * faite * taux
-        return garde, prise, retenue_de_la_garde, retenue_de_la_prise
+        La règle — la caisse sert sa pension à ses règles jusqu'à son entrée au
+        compte, qui la mène ensuite par parts égales à celle du compte, l'une et
+        l'autre sur la masse salariale — est dite une fois, au portage
+        (``coefficientsDeLaProposition`` de ``moteur/js/revalorisation.js`` et
+        ``Transition`` de ``moteur/js/transition.js``) et dans la fiche
+        ``transition_des_pensions_en_cours`` ; ici, elle se lit sur les séries
+        qu'il en a rendues."""
+        _, entree = self._caisses.get(caisse, (None, self.annee_bascule))
+        depuis = max(depart, self.annee_bascule)
+        if entree is None:
+            part, jusqua = 0.0, annee
+        else:
+            part = (1.0 if depart >= entree else
+                    min(1.0, max(0.0, (annee - entree + 1) / self._annees_de_baisse)))
+            jusqua = min(annee, max(entree, depuis))
+        indice = (self.coefficient_soutenu(jusqua, annee) if fonds > 0.0
+                  else self.coefficient(jusqua, annee))
+        convenu = None if caisse is None else self.regime_convenu(caisse)
+        sienne = 1.0 if convenu is None else self.coefficient_points(convenu, depuis, jusqua)
+        garde = (1.0 - part) * sienne * indice
+        prise = part * self.coefficient(depuis, jusqua) * indice
+        taux = fonds if entree is not None and annee >= entree else 0.0
+        return garde * (1.0 - taux), prise * (1.0 - taux), garde * taux, prise * taux

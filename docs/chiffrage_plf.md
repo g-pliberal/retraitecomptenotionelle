@@ -69,6 +69,22 @@ et non de 2055. La variante prospective, qui ne touche pas à ces pensions, ne
 change que par sa garantie : elle se lisait sur une pension plus haute que celle
 qui est servie, et coûte 0,86 point de PIB en 2026, non 0,66.
 
+*Ajouté le 1er janvier 2027.* **Les recettes suivent le même calendrier que les
+dépenses, caisse par caisse** (décisions 154 à 156 de
+`docs/feuille_de_route_programme.md`). Une complémentaire qui a des réserves
+garde ses pensions ET ses cotisations jusqu'à ce qu'elles soient vides : un
+salarié du privé verse donc 25,83 % de sa paie jusqu'en 2029, et 18 % à partir
+de 2030, quand l'Agirc-Arrco entre au compte. L'argent de l'État, lui, est coupé
+dès 2026, la part de TVA de l'Agirc-Arrco comprise, qui n'est plus gardée. Et
+les 5 % obligatoires ne se prélèvent qu'une fois la cotisation tombée à 18 %. Le
+chiffrage baissait jusque-là les recettes d'un coup, et les dépenses en cinq
+ans. Le solde du régime, dans la variante rétroactive, passe de -3,35 à -1,88
+point de PIB en 2026 et de -1,31 à l'équilibre en 2029 ; il est moins bon
+ensuite, de -0,81 à -1,21 en 2030, de -0,50 à -1,15 en 2050, parce que la TVA
+n'est plus là et que les comptes ont reçu davantage jusqu'en 2029. La variante
+prospective garde les 18 % dès 2026 et ne perd que la TVA : l'écart entre les
+deux mêle donc, jusqu'en 2029, la rétroactivité et ce calendrier.
+
 **Deux variantes sont chiffrées, et l'écart entre elles est le premier fait
 budgétaire du dossier.**
 
@@ -127,20 +143,22 @@ budgétaire du dossier.**
 déjà aux retraites, que la proposition garde, et son point de taxe sur la
 valeur du terrain. Elles entrent au régime, dans « Recettes » et dans « Solde
 régime » ; la garantie reste retranchée entière de « Solde + garantie ».
+*Corrigé le 1er janvier 2027* : la TVA n'est plus gardée (décision 155), et la
+colonne du tableau E ne porte plus que la LVT.
 
 ## Le fait central
 
 <!-- fait_central:debut -->
 | En 2026 | Points de PIB | Milliards d'euros |
 |---|---:|---:|
-| Recettes retirées au système de retraite | -5,50 | -169 |
-| dont cotisations, au taux unique | -1,46 | -45 |
-| dont impôts et taxes affectés, hors la part de TVA gardée | -1,78 | -55 |
+| Recettes retirées au système de retraite | -3,97 | -122 |
+| dont cotisations | +0,43 | +13 |
+| dont impôts et taxes affectés | -2,14 | -66 |
 | dont versements de l'État et de la branche famille | -2,26 | -69 |
 | Taxe sur la valeur du terrain, le point affecté à la retraite | +1,31 | +40 |
-| Dépense publique retirée (pensions et garantie) | -0,10 | -3 |
-| **Écart de solde de la retraite, garantie comprise, variante rétroactive** | **-4,09** | **-126** |
-| **Écart de solde de la retraite, garantie comprise, variante prospective** | **-4,61** | **-141** |
+| Dépense publique retirée (pensions et garantie) | -0,05 | -1 |
+| **Écart de solde de la retraite, garantie comprise, variante rétroactive** | **-2,61** | **-80** |
+| **Écart de solde de la retraite, garantie comprise, variante prospective** | **-4,97** | **-153** |
 <!-- fait_central:fin -->
 
 La proposition retire à la fois des recettes et de la dépense, et **elle en
@@ -201,11 +219,11 @@ il faudrait rogner les pensions.
 <!-- arbitrages:debut -->
 | Arbitrage ouvert | Ce qu'il déplace en 2026 | En milliards |
 |---|---:|---:|
-| Impôts et taxes affectés retirés, si l'État continue de les lever | +1,78 pt | +55 |
+| Impôts et taxes affectés retirés, si l'État continue de les lever | +2,14 pt | +66 |
 | Subventions d'équilibre, même question | +0,25 pt | +8 |
-| Renoncer à la rétroactivité (variante prospective) | -0,51 pt | -16 |
+| Renoncer à la rétroactivité (variante prospective) | -0,46 pt | -14 |
 | Renoncer au point de taxe sur la valeur du terrain | -1,31 pt | -40 |
-| Appliquer le coefficient d'équilibre, non appliqué ici | 0,74 sur toutes les pensions | soit 25,5 % de moins |
+| Appliquer le coefficient d'équilibre, non appliqué ici | 0,86 sur toutes les pensions | soit 14,2 % de moins |
 <!-- arbitrages:fin -->
 
 ## Tableaux annuels
@@ -215,21 +233,21 @@ il faudrait rogner les pensions.
 <!-- annuel_retroactif:debut -->
 | Année | Pensions | Garantie nette | Dépense totale | Recettes | Solde régime | Solde + garantie | Rappel sc. 1 | Écart |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026 | 13,12 (403) | 0,90 (28) | 14,03 (431) | 9,77 (300) | -3,35 (-103) | -4,25 (-131) | -0,16 (-5) | -4,09 |
-| 2027 | 12,37 (390) | 0,93 (29) | 13,30 (419) | 9,81 (309) | -2,56 (-81) | -3,50 (-110) | -0,22 (-7) | -3,27 |
-| 2028 | 11,75 (381) | 0,96 (31) | 12,71 (413) | 9,85 (320) | -1,90 (-62) | -2,86 (-93) | -0,24 (-8) | -2,62 |
-| 2029 | 11,16 (373) | 0,98 (33) | 12,15 (406) | 9,85 (330) | -1,31 (-44) | -2,30 (-77) | -0,17 (-6) | -2,12 |
-| 2030 | 10,65 (368) | 1,02 (35) | 11,67 (403) | 9,84 (340) | -0,81 (-28) | -1,83 (-63) | -0,20 (-7) | -1,63 |
-| 2031 | 10,57 (376) | 0,98 (35) | 11,55 (411) | 9,79 (348) | -0,77 (-28) | -1,76 (-63) | -0,24 (-9) | -1,52 |
-| 2032 | 10,55 (387) | 0,95 (35) | 11,50 (422) | 9,79 (359) | -0,76 (-28) | -1,71 (-63) | -0,26 (-10) | -1,45 |
-| 2033 | 10,46 (395) | 0,92 (35) | 11,38 (430) | 9,79 (370) | -0,67 (-25) | -1,59 (-60) | -0,27 (-10) | -1,32 |
-| 2034 | 10,41 (404) | 0,89 (35) | 11,30 (438) | 9,78 (380) | -0,62 (-24) | -1,52 (-59) | -0,34 (-13) | -1,18 |
-| 2035 | 10,46 (417) | 0,85 (34) | 11,31 (451) | 9,79 (390) | -0,67 (-27) | -1,53 (-61) | -0,38 (-15) | -1,14 |
-| 2036 | 10,51 (431) | 0,82 (33) | 11,33 (464) | 9,79 (401) | -0,72 (-30) | -1,54 (-63) | -0,43 (-18) | -1,11 |
-| 2037 | 10,57 (444) | 0,78 (33) | 11,35 (477) | 9,79 (412) | -0,77 (-33) | -1,56 (-65) | -0,49 (-20) | -1,07 |
-| 2038 | 10,59 (457) | 0,75 (32) | 11,34 (490) | 9,79 (422) | -0,81 (-35) | -1,55 (-67) | -0,53 (-23) | -1,02 |
-| 2039 | 10,61 (470) | 0,71 (32) | 11,33 (502) | 9,78 (433) | -0,83 (-37) | -1,55 (-69) | -0,57 (-25) | -0,97 |
-| 2040 | 10,62 (483) | 0,68 (31) | 11,29 (514) | 9,78 (445) | -0,84 (-38) | -1,51 (-69) | -0,61 (-28) | -0,91 |
+| 2026 | 13,18 (405) | 0,90 (28) | 14,08 (432) | 11,30 (347) | -1,88 (-58) | -2,77 (-85) | -0,16 (-5) | -2,61 |
+| 2027 | 12,50 (394) | 0,92 (29) | 13,42 (423) | 11,38 (359) | -1,12 (-35) | -2,04 (-64) | -0,22 (-7) | -1,81 |
+| 2028 | 11,94 (388) | 0,94 (30) | 12,88 (418) | 11,44 (371) | -0,50 (-16) | -1,44 (-47) | -0,24 (-8) | -1,20 |
+| 2029 | 11,42 (382) | 0,96 (32) | 12,38 (414) | 11,44 (383) | +0,02 (+1) | -0,93 (-31) | -0,17 (-6) | -0,76 |
+| 2030 | 10,97 (379) | 0,98 (34) | 11,96 (413) | 9,76 (337) | -1,21 (-42) | -2,20 (-76) | -0,20 (-7) | -2,00 |
+| 2031 | 10,92 (389) | 0,95 (34) | 11,87 (422) | 9,71 (345) | -1,21 (-43) | -2,16 (-77) | -0,24 (-9) | -1,92 |
+| 2032 | 10,94 (401) | 0,91 (33) | 11,85 (434) | 9,71 (356) | -1,23 (-45) | -2,14 (-79) | -0,26 (-10) | -1,88 |
+| 2033 | 10,87 (410) | 0,88 (33) | 11,75 (444) | 9,71 (366) | -1,17 (-44) | -2,05 (-77) | -0,27 (-10) | -1,78 |
+| 2034 | 10,84 (421) | 0,86 (33) | 11,70 (454) | 9,70 (376) | -1,14 (-44) | -2,00 (-77) | -0,34 (-13) | -1,66 |
+| 2035 | 10,90 (435) | 0,82 (33) | 11,72 (467) | 9,70 (387) | -1,20 (-48) | -2,02 (-80) | -0,38 (-15) | -1,64 |
+| 2036 | 10,96 (449) | 0,78 (32) | 11,75 (481) | 9,71 (398) | -1,26 (-52) | -2,04 (-84) | -0,43 (-18) | -1,61 |
+| 2037 | 11,03 (464) | 0,75 (32) | 11,78 (495) | 9,71 (408) | -1,32 (-55) | -2,07 (-87) | -0,49 (-20) | -1,58 |
+| 2038 | 11,06 (478) | 0,72 (31) | 11,78 (509) | 9,71 (419) | -1,36 (-59) | -2,08 (-90) | -0,53 (-23) | -1,55 |
+| 2039 | 11,09 (492) | 0,69 (30) | 11,78 (522) | 9,70 (430) | -1,39 (-62) | -2,08 (-92) | -0,57 (-25) | -1,50 |
+| 2040 | 11,10 (505) | 0,65 (30) | 11,76 (535) | 9,70 (441) | -1,40 (-64) | -2,06 (-94) | -0,61 (-28) | -1,45 |
 <!-- annuel_retroactif:fin -->
 
 ### B. Variante rétroactive — horizon long
@@ -237,12 +255,12 @@ il faudrait rogner les pensions.
 <!-- horizon_retroactif:debut -->
 | Année | Pensions | Garantie nette | Dépense totale | Recettes | Solde régime | Solde + garantie | Rappel sc. 1 | Écart |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2045 | 10,54 (540) | 0,54 (27) | 11,08 (568) | 9,79 (502) | -0,76 (-39) | -1,29 (-66) | -0,89 (-45) | -0,41 |
-| 2050 | 10,27 (585) | 0,45 (26) | 10,72 (611) | 9,78 (557) | -0,50 (-28) | -0,94 (-54) | -1,22 (-69) | +0,27 |
-| 2055 | 9,84 (621) | 0,41 (26) | 10,25 (647) | 9,77 (617) | -0,07 (-4) | -0,48 (-30) | -1,54 (-97) | +1,06 |
-| 2060 | 9,27 (648) | 0,40 (28) | 9,67 (676) | 9,77 (683) | +0,50 (+35) | +0,10 (+7) | -1,77 (-124) | +1,87 |
-| 2065 | 8,73 (673) | 0,41 (32) | 9,14 (705) | 9,77 (754) | +1,04 (+80) | +0,63 (+48) | -2,11 (-163) | +2,73 |
-| 2070 | 8,19 (696) | 0,42 (36) | 8,61 (731) | 9,77 (830) | +1,58 (+134) | +1,16 (+99) | -2,39 (-203) | +3,55 |
+| 2045 | 11,08 (568) | 0,52 (27) | 11,60 (595) | 9,72 (498) | -1,36 (-70) | -1,88 (-96) | -0,89 (-45) | -1,00 |
+| 2050 | 10,87 (620) | 0,44 (25) | 11,31 (645) | 9,72 (554) | -1,15 (-66) | -1,59 (-91) | -1,22 (-69) | -0,37 |
+| 2055 | 10,46 (660) | 0,40 (26) | 10,86 (686) | 9,58 (605) | -0,88 (-56) | -1,28 (-81) | -1,54 (-97) | +0,25 |
+| 2060 | 9,80 (685) | 0,40 (28) | 10,20 (713) | 9,58 (669) | -0,22 (-16) | -0,63 (-44) | -1,77 (-124) | +1,14 |
+| 2065 | 9,31 (718) | 0,41 (32) | 9,72 (750) | 9,58 (739) | +0,27 (+21) | -0,15 (-11) | -2,11 (-163) | +1,96 |
+| 2070 | 8,81 (748) | 0,42 (36) | 9,23 (784) | 9,58 (814) | +0,77 (+66) | +0,35 (+30) | -2,39 (-203) | +2,74 |
 <!-- horizon_retroactif:fin -->
 
 ### C. Variante prospective — trajectoire annuelle
@@ -250,21 +268,21 @@ il faudrait rogner les pensions.
 <!-- annuel_prospectif:debut -->
 | Année | Pensions | Garantie nette | Dépense totale | Recettes | Solde régime | Solde + garantie | Rappel sc. 1 | Écart |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026 | 13,69 (420) | 0,85 (26) | 14,54 (446) | 9,77 (300) | -3,92 (-120) | -4,77 (-146) | -0,16 (-5) | -4,61 |
-| 2027 | 13,44 (424) | 0,83 (26) | 14,27 (450) | 9,81 (309) | -3,63 (-114) | -4,46 (-141) | -0,22 (-7) | -4,24 |
-| 2028 | 13,28 (431) | 0,81 (26) | 14,09 (458) | 9,85 (320) | -3,43 (-111) | -4,24 (-138) | -0,24 (-8) | -4,00 |
-| 2029 | 13,12 (439) | 0,79 (27) | 13,92 (466) | 9,85 (330) | -3,27 (-110) | -4,07 (-136) | -0,17 (-6) | -3,89 |
-| 2030 | 13,13 (453) | 0,77 (27) | 13,91 (480) | 9,84 (340) | -3,29 (-114) | -4,06 (-140) | -0,20 (-7) | -3,86 |
-| 2031 | 13,04 (464) | 0,75 (27) | 13,78 (490) | 9,79 (348) | -3,24 (-115) | -3,99 (-142) | -0,24 (-9) | -3,75 |
-| 2032 | 13,04 (478) | 0,72 (26) | 13,76 (504) | 9,79 (359) | -3,25 (-119) | -3,97 (-146) | -0,26 (-10) | -3,71 |
-| 2033 | 12,96 (489) | 0,70 (26) | 13,65 (516) | 9,79 (370) | -3,17 (-120) | -3,87 (-146) | -0,27 (-10) | -3,59 |
-| 2034 | 12,92 (501) | 0,68 (26) | 13,60 (528) | 9,78 (380) | -3,14 (-122) | -3,81 (-148) | -0,34 (-13) | -3,47 |
-| 2035 | 12,89 (514) | 0,65 (26) | 13,54 (540) | 9,79 (390) | -3,10 (-124) | -3,76 (-150) | -0,38 (-15) | -3,37 |
-| 2036 | 12,87 (527) | 0,63 (26) | 13,50 (553) | 9,79 (401) | -3,08 (-126) | -3,71 (-152) | -0,43 (-18) | -3,29 |
-| 2037 | 12,87 (541) | 0,61 (26) | 13,48 (567) | 9,79 (412) | -3,08 (-129) | -3,69 (-155) | -0,49 (-20) | -3,20 |
-| 2038 | 12,84 (554) | 0,59 (25) | 13,43 (580) | 9,79 (422) | -3,06 (-132) | -3,64 (-157) | -0,53 (-23) | -3,11 |
-| 2039 | 12,81 (568) | 0,57 (25) | 13,38 (593) | 9,78 (433) | -3,03 (-134) | -3,60 (-159) | -0,57 (-25) | -3,02 |
-| 2040 | 12,76 (580) | 0,54 (25) | 13,30 (605) | 9,78 (445) | -2,98 (-136) | -3,53 (-160) | -0,61 (-28) | -2,92 |
+| 2026 | 13,69 (420) | 0,85 (26) | 14,54 (446) | 9,41 (289) | -4,28 (-132) | -5,13 (-158) | -0,16 (-5) | -4,97 |
+| 2027 | 13,44 (424) | 0,83 (26) | 14,27 (450) | 9,47 (299) | -3,97 (-125) | -4,80 (-151) | -0,22 (-7) | -4,57 |
+| 2028 | 13,28 (431) | 0,81 (26) | 14,09 (458) | 9,51 (309) | -3,77 (-122) | -4,58 (-149) | -0,24 (-8) | -4,34 |
+| 2029 | 13,12 (439) | 0,79 (27) | 13,92 (466) | 9,51 (318) | -3,61 (-121) | -4,40 (-147) | -0,17 (-6) | -4,23 |
+| 2030 | 13,13 (453) | 0,77 (27) | 13,91 (480) | 9,51 (328) | -3,63 (-125) | -4,40 (-152) | -0,20 (-7) | -4,20 |
+| 2031 | 13,04 (464) | 0,75 (27) | 13,78 (490) | 9,46 (336) | -3,58 (-127) | -4,33 (-154) | -0,24 (-9) | -4,08 |
+| 2032 | 13,04 (478) | 0,72 (26) | 13,76 (504) | 9,45 (346) | -3,59 (-132) | -4,31 (-158) | -0,26 (-10) | -4,05 |
+| 2033 | 12,96 (489) | 0,70 (26) | 13,65 (516) | 9,45 (357) | -3,50 (-132) | -4,20 (-159) | -0,27 (-10) | -3,93 |
+| 2034 | 12,92 (501) | 0,68 (26) | 13,60 (528) | 9,45 (367) | -3,47 (-135) | -4,15 (-161) | -0,34 (-13) | -3,81 |
+| 2035 | 12,89 (514) | 0,65 (26) | 13,54 (540) | 9,45 (377) | -3,44 (-137) | -4,09 (-163) | -0,38 (-15) | -3,71 |
+| 2036 | 12,87 (527) | 0,63 (26) | 13,50 (553) | 9,45 (387) | -3,42 (-140) | -4,05 (-166) | -0,43 (-18) | -3,62 |
+| 2037 | 12,87 (541) | 0,61 (26) | 13,48 (567) | 9,46 (398) | -3,42 (-144) | -4,02 (-169) | -0,49 (-20) | -3,54 |
+| 2038 | 12,84 (554) | 0,59 (25) | 13,43 (580) | 9,45 (408) | -3,39 (-146) | -3,98 (-172) | -0,53 (-23) | -3,45 |
+| 2039 | 12,81 (568) | 0,57 (25) | 13,38 (593) | 9,44 (419) | -3,37 (-149) | -3,93 (-174) | -0,57 (-25) | -3,36 |
+| 2040 | 12,76 (580) | 0,54 (25) | 13,30 (605) | 9,44 (429) | -3,32 (-151) | -3,86 (-176) | -0,61 (-28) | -3,25 |
 <!-- annuel_prospectif:fin -->
 
 ### D. Variante prospective — horizon long
@@ -272,26 +290,26 @@ il faudrait rogner les pensions.
 <!-- horizon_prospectif:debut -->
 | Année | Pensions | Garantie nette | Dépense totale | Recettes | Solde régime | Solde + garantie | Rappel sc. 1 | Écart |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2045 | 12,55 (643) | 0,44 (23) | 12,99 (666) | 9,79 (502) | -2,76 (-141) | -3,20 (-164) | -0,89 (-45) | -2,32 |
-| 2050 | 12,21 (696) | 0,38 (22) | 12,58 (717) | 9,78 (557) | -2,43 (-138) | -2,81 (-160) | -1,22 (-69) | -1,59 |
-| 2055 | 11,66 (736) | 0,35 (22) | 12,01 (758) | 9,77 (617) | -1,89 (-119) | -2,24 (-141) | -1,54 (-97) | -0,70 |
-| 2060 | 10,86 (759) | 0,35 (25) | 11,22 (784) | 9,77 (683) | -1,10 (-77) | -1,45 (-101) | -1,77 (-124) | +0,32 |
-| 2065 | 10,03 (774) | 0,37 (29) | 10,41 (803) | 9,77 (754) | -0,27 (-21) | -0,64 (-49) | -2,11 (-163) | +1,47 |
-| 2070 | 9,16 (778) | 0,39 (33) | 9,55 (811) | 9,77 (830) | +0,61 (+52) | +0,22 (+18) | -2,39 (-203) | +2,61 |
+| 2045 | 12,55 (643) | 0,44 (23) | 12,99 (666) | 9,45 (484) | -3,10 (-159) | -3,54 (-181) | -0,89 (-45) | -2,65 |
+| 2050 | 12,21 (696) | 0,38 (22) | 12,58 (717) | 9,44 (538) | -2,76 (-158) | -3,14 (-179) | -1,22 (-69) | -1,92 |
+| 2055 | 11,66 (736) | 0,35 (22) | 12,01 (758) | 9,44 (596) | -2,22 (-140) | -2,58 (-163) | -1,54 (-97) | -1,04 |
+| 2060 | 10,86 (759) | 0,35 (25) | 11,22 (784) | 9,43 (659) | -1,43 (-100) | -1,79 (-125) | -1,77 (-124) | -0,02 |
+| 2065 | 10,03 (774) | 0,37 (29) | 10,41 (803) | 9,43 (728) | -0,60 (-47) | -0,98 (-75) | -2,11 (-163) | +1,13 |
+| 2070 | 9,16 (778) | 0,39 (33) | 9,55 (811) | 9,43 (801) | +0,27 (+23) | -0,12 (-10) | -2,39 (-203) | +2,27 |
 <!-- horizon_prospectif:fin -->
 
 ### E. Prélèvements retraite, avant et après, et ce que l'État verse à part
 
 <!-- prelevements:debut -->
-| Année | Cotisations (sc. 1) | Impôts et taxes affectés (sc. 1) | **Prélèvements sc. 1** | Cotisations 18 % (sc. 6) | Pilier obligatoire 5 % (sc. 6) | TVA gardée et LVT (sc. 6) | **Prélèvements sc. 6** | Écart | Versé par l'État au sc. 1, hors prélèvements |
+| Année | Cotisations (sc. 1) | Impôts et taxes affectés (sc. 1) | **Prélèvements sc. 1** | Cotisations (sc. 6) | Pilier obligatoire 5 % (sc. 6) | LVT (sc. 6) | **Prélèvements sc. 6** | Écart | Versé par l'État au sc. 1, hors prélèvements |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026 | 9,16 (281) | 2,14 (66) | **11,30 (347)** | 7,70 (236) | 2,14 (66) | 1,67 (51) | **11,51 (353)** | +0,20 | 1,88 (58) |
-| 2030 | 9,10 (314) | 2,13 (73) | **11,23 (388)** | 7,80 (269) | 2,17 (75) | 1,64 (57) | **11,61 (401)** | +0,38 | 1,87 (65) |
-| 2035 | 8,93 (356) | 2,08 (83) | **11,01 (439)** | 7,75 (309) | 2,15 (86) | 1,64 (65) | **11,55 (460)** | +0,53 | 1,84 (73) |
-| 2040 | 8,81 (401) | 2,06 (94) | **10,87 (495)** | 7,75 (352) | 2,15 (98) | 1,64 (75) | **11,54 (525)** | +0,67 | 1,81 (82) |
-| 2050 | 8,63 (492) | 2,01 (115) | **10,64 (606)** | 7,76 (442) | 2,15 (123) | 1,64 (94) | **11,55 (658)** | +0,91 | 1,77 (101) |
-| 2060 | 8,51 (595) | 1,99 (139) | **10,50 (734)** | 7,75 (542) | 2,15 (150) | 1,64 (115) | **11,55 (807)** | +1,05 | 1,75 (122) |
-| 2070 | 8,47 (720) | 1,98 (168) | **10,45 (888)** | 7,76 (659) | 2,15 (183) | 1,64 (139) | **11,55 (981)** | +1,10 | 1,74 (148) |
+| 2026 | 9,16 (281) | 2,14 (66) | **11,30 (347)** | 9,60 (295) | 0,26 (8) | 1,31 (40) | **11,16 (343)** | -0,14 | 1,88 (58) |
+| 2030 | 9,10 (314) | 2,13 (73) | **11,23 (388)** | 8,05 (278) | 1,77 (61) | 1,31 (45) | **11,13 (384)** | -0,10 | 1,87 (65) |
+| 2035 | 8,93 (356) | 2,08 (83) | **11,01 (439)** | 8,01 (319) | 1,78 (71) | 1,31 (52) | **11,09 (442)** | +0,08 | 1,84 (73) |
+| 2040 | 8,81 (401) | 2,06 (94) | **10,87 (495)** | 8,01 (364) | 1,78 (81) | 1,31 (59) | **11,09 (505)** | +0,22 | 1,81 (82) |
+| 2050 | 8,63 (492) | 2,01 (115) | **10,64 (606)** | 8,04 (458) | 1,78 (101) | 1,31 (74) | **11,12 (634)** | +0,48 | 1,77 (101) |
+| 2060 | 8,51 (595) | 1,99 (139) | **10,50 (734)** | 7,90 (552) | 2,00 (140) | 1,31 (91) | **11,20 (783)** | +0,70 | 1,75 (122) |
+| 2070 | 8,47 (720) | 1,98 (168) | **10,45 (888)** | 7,90 (671) | 2,00 (170) | 1,31 (111) | **11,21 (952)** | +0,76 | 1,74 (148) |
 <!-- prelevements:fin -->
 
 *Corrigé le 23 septembre 2026.* Le tableau comptait jusque-là, parmi les
@@ -309,19 +327,25 @@ la proposition rend ces cinq points obligatoires. Les cinq points de
 capitalisation **volontaire** n'y sont pas : ils ne sont pas imposés, et le
 salaire net affiché par le simulateur est celui qui les laisse au salarié.
 
+*Corrigé le 1er janvier 2027.* Les 5 % obligatoires étaient comptés sur tous les
+cotisants dès 2026, pour 66 milliards d'euros. Ils ne se prélèvent que sur ceux
+qui versent déjà le taux unique (décision 156) : 8 milliards en 2026, 61 en 2030.
+Le tableau les prend à cette mesure, et la proposition ne prélève pas plus que
+le droit actuel avant le milieu des années 2030.
+
 ### F. Agrégats sur la projection
 
 <!-- agregats:debut -->
 | Sur 2026-2070 | Rétroactive | Prospective | Système actuel |
 |---|---:|---:|---:|
-| Dépense de pensions cumulée, Md € constants de 2026 | 16 460 | 19 427 | 23 733 |
-| Écart de dépense au système actuel | -7 273 | -4 306 | — |
-| Garantie vieillesse brute cumulée | 1 607 | 1 317 | — |
-| Reprises sur succession | -656 | -526 | — |
-| Garantie nette cumulée | 951 | 792 | — |
-| Solde moyen, points de PIB | -0,30 | -2,12 | -1,13 |
-| Dette accumulée en 2070, points de PIB | +31 | +155 | +66 |
-| Première année d'équilibre | 2056 | 2067 | jamais |
+| Dépense de pensions cumulée, Md € constants de 2026 | 17 295 | 19 427 | 23 733 |
+| Écart de dépense au système actuel | -6 438 | -4 307 | — |
+| Garantie vieillesse brute cumulée | 1 575 | 1 318 | — |
+| Reprises sur succession | -644 | -526 | — |
+| Garantie nette cumulée | 931 | 792 | — |
+| Solde moyen, points de PIB | -0,77 | -2,45 | -1,13 |
+| Dette accumulée en 2070, points de PIB | +57 | +177 | +66 |
+| Première année d'équilibre | 2063 | 2069 | jamais |
 <!-- agregats:fin -->
 
 La variante rétroactive ne fait pas mieux que le droit en vigueur sur la
@@ -370,6 +394,13 @@ civil. Il en reçoit un peu plus jusqu'à la bascule : le solde moyen de la
 variante rétroactive passe de -0,48 à -0,49 point de PIB, et quelques cellules
 des tableaux annuels bougent d'un centième. La variante prospective ne bouge
 pas.
+
+*Corrigé le 1er janvier 2027, les recettes au calendrier des caisses.* Le régime
+de la variante rétroactive est à l'équilibre en 2029, en déficit de 2030 à 2062,
+au plus bas en 2040, et en excédent à partir de 2063, non plus de 2056. Son
+solde moyen passe de -0,30 à -0,77 point de PIB, et la dette qu'elle accumule
+d'ici 2070 de 31 % à 57 % du PIB, contre 66 % pour le système actuel. La
+variante prospective, sans la TVA, passe de 155 % à 177 %.
 
 *Corrigé le 23 septembre 2026.* Les deux premières lignes cumulaient la
 dépense que le modèle projette lui-même, plus haute que celle du COR de trois
@@ -663,6 +694,9 @@ prélève sur toute l'assiette comme si l'État compensait tous les allègements
 105). L'État verse donc la cotisation que les allègements effacent, et la
 TVA de l'Agirc-Arrco en plus ; comptée dans ce versement, elle laisserait le
 solde moins bon de 0,36 point.
+*Sans objet depuis le 1er janvier 2027* : la décision 155 coupe cette TVA dès
+2026, et l'Agirc-Arrco vit de ses cotisations et de ses réserves jusqu'à son
+entrée au compte, en 2030.
 
 Et une borne qui vaut pour tout le document : **le contrefactuel ne peut jamais
 valoir mieux qu'« estimé ».** La dépense observée est certifiée, recontrôlée

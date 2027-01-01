@@ -51,9 +51,10 @@ lettre, elle ne baisse qu'une fois la réserve seule suffisante
 (``retour: au_seuil``).
 
 CE QUE LE MODULE CHANGE, ET RIEN D'AUTRE. Les coefficients de revalorisation des
-pensions du scénario 6 (``cout.coefficients_de_la_proposition``), à compter de
-la bascule : le compte, sa conversion et la pension de liquidation restent ceux
-du modèle. Le plancher des COMPTES
+pensions du scénario 6 (``cout.servi_par_la_proposition``), à compter de la
+bascule : le compte, sa conversion et la pension de liquidation restent ceux du
+modèle, donc ceux de la transition, qui porte au compte ce que chaque caisse
+encaisse vraiment jusqu'à son entrée. Le plancher des COMPTES
 (décision 44) n'y est pas : la masse salariale, sa règle, ne baisse en euros
 sous aucune des trajectoires étudiées.
 
@@ -759,14 +760,14 @@ class PensionsDuProgramme:
         """Un euro d'une pension liquidée en ``liquidation``, après la bascule."""
         return self._chemin("nouvelles", max(liquidation, self._base.annee_bascule))
 
-    # -- ce que le coût en lit (``cout.coefficients_de_la_proposition``) --------
+    # -- ce que le coût en lit (``cout.servi_par_la_proposition``) --------------
 
     def coefficient(self, annee_liquidation: int, annee: int) -> float:
         """Ce que vaut en ``annee``, en euros constants, un euro que le compte
         du scénario 6 a liquidé en ``annee_liquidation`` : la règle des
         nouvelles depuis la liquidation, à compter de la bascule ; du STOCK,
         liquidé avant elle, ce que le modèle l'a revalorisé jusqu'à elle, la
-        suite étant à :meth:`coefficients_en_cours`."""
+        suite étant à :meth:`coefficients_de_la_proposition`."""
         stock = annee_liquidation < self._base.annee_bascule
         seulement = self._indexation.seulement
         if (seulement == "stock" and not stock) or (seulement == "nouvelles" and stock):
@@ -778,10 +779,14 @@ class PensionsDuProgramme:
         borne = min(annee, self._base.derniere_annee)
         return self.detail_nouvelle(annee_liquidation).servi[borne]
 
-    def coefficients_en_cours(self, regimes: Mapping[str, float], annee: int,
-                              fonds: float = 0.0) -> tuple[float, float, float, float]:
-        """Le stock depuis la bascule : la règle de la voie, sur ce que le
-        compte en aurait servi. La baisse s'y fait d'un coup, et aucune caisse
-        n'y a sa date : l'étude est d'avant la transition que le modèle a
-        reprise à son compte (décisions 87 et 153)."""
-        return 0.0, self.detail_stock().servi[min(annee, self._base.derniere_annee)], 0.0, 0.0
+    def coefficients_de_la_proposition(self, caisse: str | None, depart: int, annee: int,
+                                       fonds: float = 0.0) -> tuple[float, float, float, float]:
+        """La règle de la voie, à compter de la bascule, sur ce que le compte a
+        liquidé, d'où que viennent ses cotisations. La baisse s'y fait d'un coup,
+        et aucune caisse n'y a sa date : l'étude est d'avant la transition que le
+        modèle a reprise à son compte (décisions 87, 153 et 154)."""
+        if depart < self._base.annee_bascule:
+            servi = self.detail_stock().servi[min(annee, self._base.derniere_annee)]
+        else:
+            servi = self.coefficient(depart, annee)
+        return 0.0, servi, 0.0, 0.0

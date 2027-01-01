@@ -65,23 +65,24 @@ PART DU POSTE qui est reconduite — 27,8 % en 2025, entre 26,6 et 29,2 % depuis
 2019. Même règle que ``AssietteActivite.annee_de_reference``, et pour la même
 raison.
 
-LA PART DE TVA GARDÉE N'EST PAS ABANDONNÉE
--------------------------------------------
-Le poste du COR compte la TVA reversée à l'Agirc-Arrco, que la proposition
-GARDE (décision 79 du programme, ``donnees/tva.py``) : le coût la lui rend, à
-compter de sa bascule, sur la ligne ``impots_tva_gardee``. Le partage la
-retranche donc du poste avant de le couper en deux, sans quoi il distribuerait
-une recette que la retraite encaisse encore — 64 Md€ partagés en 2026, quand
-elle n'en perd que 53. Moitié, moitié, sur ce qui est vraiment abandonné :
-le propriétaire l'a tranché le 21 novembre 2026. La part gardée se rapporte au
-PIB comme le coût le fait, publié puis projeté par sa variation nominale.
+LA TVA DE L'AGIRC-ARRCO EST PARTAGÉE COMME LE RESTE
+---------------------------------------------------
+Le poste du COR compte la TVA reversée à l'Agirc-Arrco, 11 Md€ en 2026, que
+l'État cesse de verser dès la bascule (décision 155 du programme) : moitié au
+salaire, moitié à la dette, comme tout impôt que la retraite perd (décision
+94). Jusqu'au 31 décembre 2026, la proposition la gardait (décision 79), et
+le réglage ``tva_des_retraites_gardee`` rend encore cette variante : le coût
+l'y rend à la retraite sur la ligne ``impots_tva_gardee``, et le partage la
+retranche du poste avant de le couper en deux, sans quoi il distribuerait une
+recette qu'elle encaisse encore. La part gardée se rapporte au PIB comme le
+coût le fait, publié puis projeté par sa variation nominale.
 
-LA CTA, SUPPRIMÉE, NON PLUS
----------------------------
+LA CTA, SUPPRIMÉE, N'EST PAS PARTAGÉE
+-------------------------------------
 Le poste compte aussi la contribution tarifaire d'acheminement, que la CNIEG
 enregistre en impôts et taxes affectés. La proposition la supprime (décision
 88) : elle revient aux ménages par leurs factures d'énergie, et la partager
-la promettrait deux fois. Elle sort du partage comme la TVA gardée, à compter
+la promettrait deux fois. Elle sort du partage à compter
 de la bascule (21 novembre 2026), lue dans ``cta_ieg.csv`` : celle de 2025,
 en part de PIB, que le COR reconduit dans le poste sans la baisse de taux de
 la CRE du 1er février 2026.
@@ -118,7 +119,8 @@ class RestitutionAnnuelle:
 
     annee: int
     #: Les impôts et taxes que la proposition n'encaisse plus, en part de PIB :
-    #: le poste du COR, moins la part de TVA qu'elle garde.
+    #: le poste du COR, moins la CTA, et la part de TVA sous la variante qui la
+    #: garde.
     poste_abandonne: float
     #: La moitié rendue aux salaires, en part de PIB.
     rendu: float
@@ -182,7 +184,7 @@ class Restitution:
     """
 
     def __init__(self, racine: Path, part_rendue: float = 0.5,
-                 annee_bascule: int = ANNEE_BASCULE, tva_gardee: bool = True) -> None:
+                 annee_bascule: int = ANNEE_BASCULE, tva_gardee: bool = False) -> None:
         macro = racine / "reference" / "macro"
         self.annee_bascule = annee_bascule
         self.gardee = TvaGardee(racine) if tva_gardee else None
@@ -245,8 +247,8 @@ class Restitution:
 
     def poste_abandonne(self, annee: int) -> float:
         """Les impôts et taxes que la proposition partage, en part de PIB :
-        le poste, moins la part de TVA qu'elle garde et la CTA qu'elle
-        supprime."""
+        le poste, moins la CTA qu'elle supprime et, sous la variante qui la
+        garde, la part de TVA des retraites."""
         return (self.poste_affecte(annee) - self.tva_gardee(annee)
                 - self.cta_supprimee(annee))
 
@@ -274,8 +276,8 @@ class Restitution:
         poste = self.poste_affecte(annee) - gardee - cta
         part = self.part_du_poste(annee)
         rendu = self.part_rendue * poste
-        # Les deux impôts supprimés sont une part du poste du COR, non de ce
-        # qui reste une fois la TVA gardée : elle n'en compte aucun.
+        # Les deux impôts supprimés sont une part du poste du COR, non de ce qui en
+        # reste une fois la CTA retirée : elle n'en compte aucun.
         supprime = min(part * self.poste_affecte(annee), rendu)
         reference = self.assiette.annee_de_reference(annee)
         part_assiette = self.assiette.part_pib(reference)
@@ -298,7 +300,7 @@ class Restitution:
 
 
 def points_csg_rendus(racine: Path, annee: int, part_rendue: float = 0.5,
-                      annee_bascule: int | None = None, tva_gardee: bool = True) -> float:
+                      annee_bascule: int | None = None, tva_gardee: bool = False) -> float:
     """Les points de CSG d'activité que la proposition rend cette année-là.
 
     Le raccourci de la fiche de paie, qui n'a besoin que de ce nombre. La
@@ -311,6 +313,6 @@ def points_csg_rendus(racine: Path, annee: int, part_rendue: float = 0.5,
 
 @lru_cache(maxsize=8)
 def _restitution(racine: Path, part_rendue: float, annee_bascule: int | None = None,
-                 tva_gardee: bool = True) -> Restitution:
+                 tva_gardee: bool = False) -> Restitution:
     bascule = ANNEE_BASCULE if annee_bascule is None else annee_bascule
     return Restitution(racine, part_rendue, bascule, tva_gardee)

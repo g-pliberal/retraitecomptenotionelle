@@ -676,6 +676,16 @@ def _serie(paires) -> dict[int, float]:
     return {annee: _flottant(nombre) for annee, nombre in paires}
 
 
+def _versements_a_part(lignes: list) -> dict[int, tuple[tuple[str, float, float], ...]]:
+    """Année par année, ce que la carrière verse à chaque caisse restée à part, et
+    ce qu'elle verse au-dessus du taux unique (``versementsAPart`` de ``pont.mjs``)."""
+    annees: dict[int, tuple[tuple[str, float, float], ...]] = {}
+    for annee, caisse, verse, au_dela in lignes:
+        annees[annee] = (*annees.get(annee, ()),
+                         (caisse, _flottant(verse), _flottant(au_dela)))
+    return annees
+
+
 def _volet_du_cout(lu: dict) -> dict:
     garantie, pilier = lu["garantie"], lu["pilier"]
     return {
@@ -686,7 +696,10 @@ def _volet_du_cout(lu: dict) -> dict:
             **{champ: _flottant(garantie[champ])
                for champ in ("pension_contributive", "ressources", "rente_capitalisee")},
         },
+        "caisses": [(_regime_lu(caisse), _flottant(droit), _flottant(compte))
+                    for caisse, droit, compte in lu["caisses"]],
         "cotisations": _serie(lu["cotisations"]),
+        "a_part": _versements_a_part(lu["a_part"]),
         "pilier": None if pilier is None else {
             "annees": {annee: tuple(_flottant(nombre) for nombre in flux)
                        for annee, *flux in pilier["annees"]},
@@ -723,7 +736,7 @@ def _droits_par_caisse(lu: dict) -> tuple[tuple[str, int, int, float], ...]:
 
 def grille_du_cout(cas: list[dict], scenarios, parametres, paquet: bytes | None = None,
                    univers: dict[str, dict] | None = None, comptes=(), capitaux=(),
-                   ) -> tuple[dict[str, dict], dict[str, str]]:
+                   marge: int = 0) -> tuple[dict[str, dict], dict[str, str]]:
     """Chaque case de la grille du coût, ``{"cle", "carriere",
     "propositions"}`` — sa carrière, et celles, nommées, sur lesquelles le coût
     calcule la proposition seule —, simulée par le portage sous
@@ -737,9 +750,13 @@ def grille_du_cout(cas: list[dict], scenarios, parametres, paquet: bytes | None 
     unique, que ``scripts/solde_fusion.py`` lit (action 161). ``capitaux``
     nomme ceux dont chaque case rend, sous ``capitaux``, le capital du compte
     à la liquidation et ce qu'en portent les droits acquis à la bascule, que
-    ``scripts/mortalite_population.py`` lit (:func:`_capitaux_du_compte`)."""
+    ``scripts/mortalite_population.py`` lit (:func:`_capitaux_du_compte`).
+    ``marge`` est l'écart, en années, des cohortes qu'une case représente à la
+    sienne : une caisse que la proposition laisse à part les paie peut-être
+    encore, quand elle ne paie plus la case."""
     reponse = _demander({"grille_du_cout": {
         "parametres": parametres_en_donnees(parametres),
+        "marge": marge,
         "univers": dict(univers or {}),
         "scenarios": list(scenarios),
         "comptes": list(comptes),
@@ -1507,7 +1524,10 @@ def simulation_des_donnees(simulation: dict) -> dict:
     des types (:func:`resultat_des_donnees`) ; le diviseur de chaque scénario
     notionnel ; et la fiche de paie de l'année de référence — le gain net, la
     fiche sous le droit en vigueur et sous la proposition, l'indemnité
-    compensatrice de la CSG par mois —, ``None`` pour qui ne cotise plus."""
+    compensatrice de la CSG par mois —, ``None`` pour qui ne cotise plus. La
+    fiche de la proposition est celle du taux unique ; ``entree`` est la première
+    année où l'assuré le verse, ``avant_l_entree`` sa fiche de la même année
+    tant qu'une de ses caisses reste à part, ``None`` s'il y est déjà."""
     remuneration = simulation["remuneration"]
     return {
         "resultat": resultat_des_donnees(simulation["resultat"]),
@@ -1517,6 +1537,9 @@ def simulation_des_donnees(simulation: dict) -> dict:
             "gain_net": _flottant(remuneration["gain_net"]),
             "droit_en_vigueur": _fiche_des_donnees(remuneration["droit_en_vigueur"]),
             "proposition": _fiche_des_donnees(remuneration["proposition"]),
+            "entree": _depuis_donnees(int | None, remuneration["entree"]),
+            "avant_l_entree": None if remuneration["avant_l_entree"] is None
+            else _fiche_des_donnees(remuneration["avant_l_entree"]),
             "indemnite_csg_mensuelle": _flottant(remuneration["indemnite_csg_mensuelle"]),
         },
     }
@@ -1799,12 +1822,12 @@ class SeriesServies:
     index: dict[int, float]
     points: dict[str, dict[int, float]]
     convenus: dict[str, str | None]
-    #: La transition des pensions en cours de la proposition : en combien
-    #: d'années la baisse se fait et, de chaque régime du catalogue, l'année où
-    #: il entre au compte, ``None`` s'il n'y entre pas, et celle où sa baisse
-    #: commence.
+    #: La transition de la proposition : en combien d'années une pension passe
+    #: au compte et, de chaque régime du catalogue, la caisse à part qui sert ses
+    #: droits, ``None`` pour ce que la bascule absorbe, et l'année où elle entre
+    #: au compte, ``None`` si elle n'y entre pas.
     annees_de_baisse: int
-    sorts: dict[str, tuple[int | None, int]]
+    caisses: dict[str, tuple[str | None, int | None]]
     #: Le fonds des mauvaises années de la proposition : ce qu'il retient d'une
     #: pension et, chaque année après la bascule, la hausse de l'indice du
     #: compte en euros courants et la part d'une baisse que le fonds comble.
@@ -1827,7 +1850,7 @@ LECTURES_DE_LA_REVALORISATION_SERVIE = {
     "coefficient_stock": _flottant,
     "coefficient_points": _flottant,
     "coefficient_soutenu": _flottant,
-    "coefficients_en_cours": lambda lu: tuple(_flottant(valeur) for valeur in lu),
+    "coefficients_de_la_proposition": lambda lu: tuple(_flottant(valeur) for valeur in lu),
     "regime_convenu": _regime_lu,
 }
 
@@ -1902,9 +1925,9 @@ def series_servies(parametres, premiere_annee: int, derniere_annee: int,
         convenus={regime: _regime_lu(convenu)
                   for regime, convenu in series["convenus"].items()},
         annees_de_baisse=_entier(series["annees_de_baisse"], "annees_de_baisse"),
-        sorts={regime: (None if sort["entree"] is None else _entier(sort["entree"], "entree"),
-                        _entier(sort["baisse"], "baisse"))
-               for regime, sort in series["sorts"].items()},
+        caisses={regime: (_regime_lu(caisse),
+                          None if entree is None else _entier(entree, "entree"))
+                 for regime, (caisse, entree) in series["caisses"].items()},
         taux_fonds=_flottant(series["taux_fonds"]),
         fonds={annee: (_flottant(hausse), _flottant(part))
                for annee, hausse, part in series["fonds"]})
@@ -1917,8 +1940,8 @@ def revalorisation_servie(appels: list[tuple], parametres, premiere_annee: int,
     ``("coefficient", année de liquidation, année)``, ``("coefficient_stock",
     année de liquidation, année)``, ``("coefficient_points", régime, année de
     liquidation, année)``, ``("coefficient_soutenu", année de liquidation,
-    année)``, ``("coefficients_en_cours", {régime: montant}, année, taux du
-    fonds)``, ``("regime_convenu", régime)``. Ce sont les lectures que la
+    année)``, ``("coefficients_de_la_proposition", caisse, année de liquidation,
+    année, taux du fonds)``, ``("regime_convenu", régime)``. Ce sont les lectures que la
     classe Python garde : leur confrontation les demande ainsi au portage
     lui-même. Le lot part d'une seule demande, et revient dans l'ordre des
     appels."""

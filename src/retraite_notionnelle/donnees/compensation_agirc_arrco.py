@@ -5,9 +5,9 @@ les cotisations de retraite complémentaire comme celles des régimes de base.
 L'Urssaf en compense l'Agirc-Arrco « à l'euro près », par une fraction de TVA
 qui lui est affectée pour cela (rapport à la Commission des comptes de la
 sécurité sociale d'octobre 2026, synthèse, p. 15). C'est « la part existante »
-de TVA que la décision 79 du programme garde aux retraites
-(``docs/feuille_de_route_programme.md``) ; le régime général n'en reçoit
-aucune pour la retraite.
+de TVA que la décision 79 du programme gardait aux retraites, et que la 155 coupe
+dès la bascule (``docs/feuille_de_route_programme.md``) ; le régime général n'en
+reçoit aucune pour la retraite.
 
 AUCUNE SOURCE LUE N'EN PUBLIE LE MONTANT pour l'Agirc-Arrco seule. Le rapport
 publie ce que la réduction efface hors des régimes de base — assurance
@@ -25,8 +25,9 @@ rapport publie l'effet de la réduction unique de 2026 sur ses cotisations,
 compensation : le régime général a complété de 1,0 Md€ en 2025, Unédic
 comprise.
 
-Rien du coût ne lit encore cette série : la porter au scénario 6 est l'étape
-suivante du chantier (note ``docs/feuille_de_route/186/2026-11-09-recettes-au-modele.md``).
+QUI LA LIT : la projection des caisses (``integration_complementaires.tva_retiree``),
+qui la retire à l'Agirc-Arrco dès la bascule, et la variante du coût où la
+proposition la garderait (``tva.TvaGardee``).
 """
 
 from __future__ import annotations
@@ -39,7 +40,8 @@ from .chargement import SerieAnnuelle, charger_serie_annuelle
 #: sociale, et que la réduction générale efface : 4,72 points de cotisation
 #: (60 % des 7,87 points de la tranche 1) et 1,29 de contribution d'équilibre
 #: général (60 % de 2,15).
-POINTS_AGIRC_ARRCO: float = 4.72 + 1.29
+POINTS_DE_CEG: float = 1.29
+POINTS_AGIRC_ARRCO: float = 4.72 + POINTS_DE_CEG
 
 #: Ce que la réduction générale efface hors des régimes de base : les 6,01
 #: points de l'Agirc-Arrco, la contribution patronale d'assurance chômage

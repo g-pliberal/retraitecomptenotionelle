@@ -336,3 +336,32 @@ affirmations:
       salariale dès que leur caisse est entrée au compte (décision 153) ; les
       scénarios 3 et 5 les gardent sur les prix, et la page ne le dit plus dans
       ses limites
+
+  # LES CAISSES QUI ENTRENT PLUS TARD : elles servent toute leur pension, et non
+  # plus les seules pensions en cours à la bascule, jusqu'à leur entrée au compte
+  # (décision 154, le 31 décembre 2026 ; action 186).
+  - id: cout.caisse_a_part_pour_ses_pensions_en_cours
+    page: /cout
+    extrait: "Une caisse qui entre plus tard n'est à part que pour ses pensions en cours."
+    porte: >-
+      les pensions servies à la bascule gardent la règle de leur caisse jusqu'à
+      son entrée ; une pension prise ensuite suit le compte dès le premier jour
+    etat: verifiee
+    controle: caisse_a_part_pour_ses_pensions_en_cours
+    retiree_le: 2027-01-01
+    motif: >-
+      la caisse sert aussi les pensions prises avant son entrée, et garde ses
+      cotisations ; la page dit désormais quelles complémentaires le calcul ne voit
+      pas, et laquelle y pèse trop (cout.complementaires_absentes_ou_trop_lourdes)
+
+  - id: accueil.transition_taux_unique_a_la_bascule
+    page: /
+    extrait: "Toute cotisation postérieure à la bascule est prélevée à"
+    porte: après la bascule, tous les statuts cotisent au taux unique
+    etat: verifiee
+    controle: taux_unique_apres_bascule
+    retiree_le: 2027-01-01
+    motif: >-
+      chacun garde ses cotisations jusqu'à ce que toutes ses caisses soient au
+      compte ; la page dit « Qui a toutes ses caisses au compte cotise 18 % »
+      (accueil.transition_taux_unique)

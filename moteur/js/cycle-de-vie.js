@@ -224,7 +224,7 @@ import {
 } from "./impot-revenu.js";
 import { agesDeLEstimation } from "./pilote.js";
 import {
-  effetDesMinorations, faireVivre, partDejaServie, regimesServis, RevalorisationServie,
+  caissesDeLaProposition, effetDesMinorations, faireVivre, partDejaServie, RevalorisationServie,
 } from "./revalorisation.js";
 import { pensionEtrangereAnnuelle, pensionsEtrangeresServies } from "./droit/etranger.js";
 import { exp, log, pow } from "./libm.js";
@@ -769,7 +769,7 @@ function paies(simulateur, carriere, imposable) {
 function avecLaProposition(simulateur, carriere, nets) {
   const remuneration = remunerationDeLaCarriere(carriere, simulateur.macro,
     simulateur.catalogue, simulateur.affiliations, simulateur.parametres,
-    simulateur.baremePrelevements, simulateur.paquet);
+    simulateur.baremePrelevements, simulateur.paquet, simulateur.transition);
   const bruts = revenusDActivite(carriere);
   for (const annee of remuneration === null ? [] : remuneration.annees) {
     const fiche = annee.proposition;
@@ -1034,23 +1034,6 @@ function pensionContributive(calcul, resultat) {
 }
 
 /**
- * Ce que chaque régime de répartition sert, à la bascule, d'une pension prise
- * avant elle, et dont la proposition ne lit que la proportion : à l'année
- * courante si la bascule la dépasse, au départ si la pension est à venir.
- */
-export function servisALaBascule(simulateur, comparaison) {
-  const { annee_courante: courante, annee_bascule: bascule } = simulateur.parametres;
-  const { carriere, actuel } = comparaison;
-  if (carriere.anneeLiquidation <= courante) {
-    return regimesServis(
-      faireVivre(simulateur, carriere, actuel, Math.min(bascule, courante)));
-  }
-  return regimesServis({ regimes: actuel.pensions_par_regime.map((p) => ({
-    regime: p.regime, aujourd_hui: p.montant,
-    hors_repartition: horsRepartition(simulateur, p.regime) })) });
-}
-
-/**
  * Le niveau annuel de la pension d'un système notionnel, en euros courants : sa
  * règle d'indexation depuis le départ, et celle du stock à la bascule pour qui
  * en a un (`RevalorisationServie.coefficientSous`, `revalorisation.js`).
@@ -1060,10 +1043,11 @@ export function servisALaBascule(simulateur, comparaison) {
  * selon `revalorisation_stock`. Le scénario 6 sert sa part contributive — la
  * garantie vieillesse, que l'impôt finance, n'y est pas — et la rente de son
  * pilier, nominale et constante. À qui est parti avant la bascule, il a servi
- * la pension du scénario 1 jusqu'à elle ; il la mène ensuite à celle du compte
- * par cinquièmes, chaque caisse à sa date (`RevalorisationServie.pensionEnCours`).
- * Le niveau est ce que l'assuré touche : ce que le fonds des mauvaises années
- * retient de sa pension n'y est pas, ce qu'il y remet l'année d'une baisse, si.
+ * la pension du scénario 1 jusqu'à elle. À compter d'elle, chaque caisse sert la
+ * sienne à ses règles jusqu'à son entrée au compte, puis l'y mène par cinquièmes
+ * (`RevalorisationServie.parLaProposition`). Le niveau est ce que l'assuré
+ * touche : ce que le fonds des mauvaises années retient de sa pension n'y est
+ * pas, ce qu'il y remet l'année d'une baisse, si.
  */
 export function niveauxNotionnels(simulateur, comparaison, scenario, revalorisation,
   actuels, derniere) {
@@ -1090,20 +1074,18 @@ export function niveauxNotionnels(simulateur, comparaison, scenario, revalorisat
     }
     return niveaux;
   }
-  const pension = pensionContributive(calcul, resultat);
-  if (calcul.transition && liquidation < bascule) {
+  const rente = resultat.rente_capitalisation_obligatoire ?? 0.0;
+  if (calcul.transition) {
     const niveaux = new Map([...actuels].filter(([annee]) => annee < bascule));
-    const servis = servisALaBascule(simulateur, comparaison);
-    const compte = pension * macro.coefficientPrix(liquidation, bascule)
-      * revalorisation.coefficient(liquidation, bascule);
+    const { depuis, caisses } = caissesDeLaProposition(simulateur, comparaison, revalorisation);
     const fonds = simulateur.tauxDuFonds(calcul);
-    for (let annee = bascule; annee <= derniere; annee += 1) {
-      niveaux.set(annee, macro.coefficientPrix(bascule, annee)
-        * revalorisation.pensionEnCours(servis, actuels.get(bascule), compte, annee, { fonds }));
+    for (let annee = depuis; annee <= derniere; annee += 1) {
+      niveaux.set(annee, macro.coefficientPrix(depuis, annee)
+        * revalorisation.parLaProposition(caisses, liquidation, annee, { fonds }).pension + rente);
     }
     return niveaux;
   }
-  const rente = resultat.rente_capitalisation_obligatoire ?? 0.0;
+  const pension = pensionContributive(calcul, resultat);
   const servie = partDejaServie(resultat);
   const niveaux = new Map();
   for (let annee = liquidation; annee <= derniere; annee += 1) {

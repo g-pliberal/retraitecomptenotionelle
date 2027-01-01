@@ -772,10 +772,10 @@ par construction, n'existe plus.
 
 ## Le scénario 6, et ce que sa garantie ne voit pas
 
-Le scénario 6 — le scénario 4 jusqu'à la bascule, puis un taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %
-pour tous, plus une garantie vieillesse individualisée, financée par l'impôt —
-hérite des limites du scénario 4, part patronale inconnue du public comprise :
-ce qui a été cotisé avant la bascule y est porté aux mêmes taux, et estimé là
+Le scénario 6 — le scénario 4, puis un taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % pour qui a toutes
+ses caisses au compte, plus une garantie vieillesse individualisée, financée par
+l'impôt — hérite des limites du scénario 4, part patronale inconnue du public
+comprise : ce qui a été cotisé d'ici là y est porté aux mêmes taux, et estimé là
 où le 4 l'estime. Il en ajoute d'autres, que les paragraphes suivants
 prennent une à une.
 
@@ -898,9 +898,9 @@ salaire relatif, avancé au rythme du salaire moyen. C'est une convention, et
 elle est la même pour toutes les carrières, qu'elles viennent d'un profil,
 d'un parcours ou d'un relevé : un relevé n'a pas de profil à prolonger. Elle
 fait travailler l'agent de conduite, l'agent des IEG ou le militaire dans
-leur statut jusqu'à l'âge légal, là où beaucoup en changeraient ; mais à
-compter de la bascule tout le monde cotise au même taux unique sur le même
-revenu, et c'est le revenu seul qui compte. C'est TOUTE la dernière année qui
+leur statut jusqu'à l'âge légal, là où beaucoup en changeraient ; mais, sans
+complémentaire à part, ils cotisent au taux unique dès la bascule, et c'est le
+revenu seul qui compte. C'est TOUTE la dernière année qui
 se prolonge : l'activité principale et chaque activité cumulée qui court
 encore au départ, chacune à son revenu — jusqu'au 23 septembre 2026, seule la
 dernière ligne de l'année le faisait, et le salarié qui exerçait aussi en
@@ -953,12 +953,11 @@ solde. Le solde moyen de la proposition est de <!--chiffre:mesure(solde_moyen?sc
 la moitié des reportés travaillent, de <!--chiffre:mesure(solde_moyen?scenario=6&emploi_reportes=1)-->−0,16<!--/--> quand tous le font, de
 <!--chiffre:mesure(solde_moyen?scenario=6&emploi_reportes=0)-->−0,44<!--/--> quand aucun, contre <!--chiffre:mesure(solde_moyen?scenario=6&age_legal=aucun)-->−0,57<!--/--> sans âge légal et <!--chiffre:mesure(solde_moyen?scenario=1)-->−1,13<!--/--> pour le système
 actuel : sans emploi, le report n'épargne guère que des années de pension, et
-sert ensuite des pensions plus fortes. Deux recettes hors du travail couvrent
-l'essentiel de ce qui reste, depuis le 9 novembre 2026 — la part de TVA qui
-va déjà aux retraites, gardée, et un point de taxe sur la valeur du terrain ;
-la TVA à taux unique du 23 au 24 septembre 2026 est retirée —, et le solde
-s'accumule, en dette quand il est positif, en réserve quand il est négatif :
-celui de la proposition en 2070 est de <!--chiffre:mesure(dette?scenario=6)-->31<!--/--> % du
+sert ensuite des pensions plus fortes. Une recette hors du travail couvre une
+part de ce qui reste, depuis le 9 novembre 2026 : un point de taxe sur la valeur
+du terrain. La part de TVA qui va déjà aux retraites, gardée elle aussi jusqu'au
+31 décembre, leur est retirée dès la bascule. Les déficits s'accumulent en une
+dette : celle de la proposition en 2070 est de <!--chiffre:mesure(dette?scenario=6)-->31<!--/--> % du
 PIB quand la moitié des reportés travaillent, de <!--chiffre:mesure(dette?scenario=6&emploi_reportes=1)-->22<!--/--> % quand tous le font,
 de <!--chiffre:mesure(dette?scenario=6&emploi_reportes=0)-->41<!--/--> % quand aucun, contre <!--chiffre:mesure(dette?scenario=1)-->66<!--/--> % pour le système actuel et <!--chiffre:mesure(dette?scenario=6&age_legal=aucun)-->52<!--/--> % pour
 la proposition sans âge légal. L'ampleur de son avantage sur le système actuel

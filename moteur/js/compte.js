@@ -101,12 +101,16 @@ function verifierBareme(bareme) {
 
 /** Construit un compte notionnel à partir d'une carrière. */
 export class ConstructeurCompte {
-  constructor(macro, catalogue, affiliations, indexation, parametres) {
+  constructor(macro, catalogue, affiliations, indexation, parametres, transition = null) {
     this.macro = macro;
     this.catalogue = catalogue;
     this.affiliations = affiliations;
     this.indexation = indexation;
     this.parametres = parametres;
+    // Celle de la proposition (`transition.js`), qui fait attendre le taux
+    // unique à une caisse tant qu'elle a des réserves ; sans elle, tous l'ont
+    // dès la bascule.
+    this.transition = transition;
     this._tauxPivot = new Map();
     this.contributionsPubliques = new ContributionsEmployeurPubliques(macro.paquet);
     this.classes = new ClassesCotisation(macro.paquet);
@@ -557,7 +561,23 @@ export class ConstructeurCompte {
         ? "repli" : (origines[0] ?? ""),
       part_employeur: somme("part_employeur"),
       par_regime: [...parRegime],
+      assiette_unique: somme("assiette_unique"),
     };
+  }
+
+  /**
+   * Cette activité est-elle au régime unique cette année-là ? Le régime
+   * fusionné réunit ceux qui cotisent : un statut qu'aucun régime n'affilie,
+   * « sans activité », n'y est pas. Sous la transition de la proposition, il
+   * faut en plus que tous les régimes de l'année, ceux de sa date d'entrée dans
+   * le statut, soient entrés au compte : jusque-là, chacun garde sa cotisation
+   * (décisions 40 et 154).
+   */
+  _auRegimeUnique(carriere, ligne, annee) {
+    const { affiliations, transition } = this;
+    if (affiliations.regimes(ligne.affiliation, annee).length === 0) return false;
+    return transition === null || transition.tousEntres(affiliations.regimes(ligne.affiliation,
+      annee, affiliations.dateEntree(carriere, ligne.affiliation, annee)), annee);
   }
 
   /** Les cotisations d'UNE activité de l'année. */
@@ -570,7 +590,9 @@ export class ConstructeurCompte {
       : versementsSansVol(this, carriere, ligne, regleDesAnneesSansVol(this));
     if (sansVol !== null) {
       return this._cotisationSansVol(carriere, ligne, annee, sansVol,
-        regimeFusionne !== null && annee >= regimeFusionne.annee_bascule ? regimeFusionne : null);
+        regimeFusionne !== null && annee >= regimeFusionne.annee_bascule
+          && (this.transition?.tousEntres(REGIMES_DES_NAVIGANTS, annee) ?? true)
+          ? regimeFusionne : null);
     }
     if (ligne === null
         || (!ligne.cotise && ligne.familles_financees.length === 0)) {
@@ -578,18 +600,17 @@ export class ConstructeurCompte {
         annee, revenu: 0.0, assiette_retenue: 0.0, cotisation: 0.0,
         regimes: [], taux_effectif: 0.0, hors_repartition: 0.0,
         fiabilite: Fiabilite.CERTIFIEE, nulle: true, origine_part_employeur: "",
-        part_employeur: 0.0, par_regime: [],
+        part_employeur: 0.0, par_regime: [], assiette_unique: 0.0,
       };
     }
 
     // Après la bascule, un seul régime : le régime fusionné, pour ce que
     // l'assuré et son employeur versent. Une année indemnisée passe par la
     // branche des régimes, où l'Unédic verse ce qu'elle versait avant la
-    // bascule : voir compte.py. Un statut qu'aucun régime n'affilie — « sans
-    // activité » — y passe aussi, et n'y verse rien, avant la bascule comme
-    // après : le régime fusionné réunit ceux qui cotisent.
+    // bascule : voir compte.py. Y passent aussi le statut sans régime, qui n'y
+    // verse rien, et celui dont une caisse reste à part (`_auRegimeUnique`).
     const unifie = regimeFusionne !== null && annee >= regimeFusionne.annee_bascule
-      && ligne.cotise && this.affiliations.regimes(ligne.affiliation, annee).length > 0;
+      && ligne.cotise && this._auRegimeUnique(carriere, ligne, annee);
 
     // Aux deux bords de la carrière, l'année n'est pas pleine : le revenu ne
     // porte que les mois travaillés, et les plafonds se proratisent sur les
@@ -603,7 +624,7 @@ export class ConstructeurCompte {
         annee, revenu: 0.0, assiette_retenue: 0.0, cotisation: 0.0,
         regimes: [], taux_effectif: 0.0, hors_repartition: 0.0,
         fiabilite: Fiabilite.CERTIFIEE, nulle: true, origine_part_employeur: "",
-        part_employeur: 0.0, par_regime: [],
+        part_employeur: 0.0, par_regime: [], assiette_unique: 0.0,
       };
     }
 
@@ -633,6 +654,9 @@ export class ConstructeurCompte {
         origine_part_employeur: origine,
         part_employeur: assiette * tauxEmployeur,
         par_regime: cotisation > 0 ? [["regime_unifie", cotisation]] : [],
+        // Ce que le taux unique a prélevé, et que les 5 % capitalisés
+        // prélèvent avec lui (`ScenarioNotionnel._pilierCapitalise`).
+        assiette_unique: assiette,
       };
     }
 
@@ -1089,6 +1113,7 @@ export class ConstructeurCompte {
       // rencontre ; ``regime_unifie`` et ``taux_commun`` ne sont pas des
       // régimes : voir compte.py.
       par_regime: [...parRegime].filter(([, montant]) => montant > 0),
+      assiette_unique: 0.0,
     };
   }
 
@@ -1143,6 +1168,7 @@ export class ConstructeurCompte {
       origine_part_employeur: "",
       part_employeur: partEmployeur,
       par_regime: [...parRegime].filter(([, montant]) => montant > 0),
+      assiette_unique: 0.0,
     };
   }
 

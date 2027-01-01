@@ -69,6 +69,7 @@ from retraite_notionnelle.revalorisation_servie import RevalorisationServie
 from retraite_notionnelle.cout import COMPOSANTE_GARANTIE
 from retraite_notionnelle.donnees.equilibre import ORGANISMES, POSTES_TRANSFERTS
 from retraite_notionnelle.donnees.regimes import charger_taux_appel
+from retraite_notionnelle.integration_complementaires import _comptes
 from retraite_notionnelle.contexte import Contexte
 from retraite_notionnelle.web.site import ErreurSite, disponible, module, site
 
@@ -273,6 +274,11 @@ class Modele:
         """Les treize carrières croisées avec sept générations, une fois,
         datées et simulées au portage, par la façade."""
         return grille_a_la_facade(self.sim)
+
+    @cached_property
+    def revalorisation_jusqu_en_2060(self):
+        """Ce que la proposition sert d'une pension, caisse par caisse, sans le fonds."""
+        return RevalorisationServie(self.sim, 2020, 2060)
 
     @cached_property
     def avantages(self):
@@ -522,27 +528,57 @@ def _(m: Modele):
     La vérification porte sur la carrière la plus haute que le formulaire
     accepte — dix fois le salaire moyen —, parce que c'est la seule où la
     question se posait : en deçà de 9,2 fois le salaire moyen, aucun plafond
-    n'a jamais mordu. AVANT la bascule, en revanche, les bornes des fiches
-    rognent toujours, et elles le doivent : c'est le droit qui s'appliquait.
+    n'a jamais mordu. AVANT, en revanche, les bornes des fiches rognent
+    toujours, et elles le doivent : c'est ce que l'assuré a vraiment versé. Dans
+    la proposition, l'Agirc-Arrco garde les siennes jusqu'à son entrée au compte,
+    en 2030 (décision 154) ; dans le système 3, la bascule les lève pour tous.
     """
     assert m.base.plafond_assiette_en_pass is None
-    apres = [c for c in m.haut_revenu.notionnel_liberal.compte.cotisations
-             if c.annee >= m.base.annee_bascule and not c.nulle]
-    assert apres
-    assert all(c.assiette_retenue >= c.revenu - 1.0 for c in apres)
+    for scenario, debut in (("notionnel_liberal", 2030),
+                            ("notionnel_retroactif_employeur", m.base.annee_bascule)):
+        apres = [c for c in getattr(m.haut_revenu, scenario).compte.cotisations
+                 if c.annee >= debut and not c.nulle]
+        assert apres
+        assert all(c.assiette_retenue >= c.revenu - 1.0 for c in apres), scenario
 
 
 # .. la bascule, le taux unique, le régime unique ...........................
 
 
-@controle("taux_unique_apres_bascule")
+@controle("taux_unique_une_fois_les_caisses_entrees")
 def _(m: Modele):
+    """Le taux est le même chaque année dès que toutes les caisses de l'assuré sont
+    au compte : en 2026 pour un fonctionnaire, en 2030 pour un salarié du privé. Il
+    valait pour tous à la bascule jusqu'au 31 décembre 2026 (décision 154)."""
     taux = m.base.taux_cotisation_liberal
-    for comparaison in (m.defaut, m.fonctionnaire, m.artisan):
-        apres = [c for c in comparaison.notionnel_liberal.compte.cotisations
-                 if c.annee >= m.base.annee_bascule and not c.nulle]
-        assert apres
-        assert all(_proche(c.taux_effectif, taux) for c in apres)
+    for comparaison, entree in ((m.fonctionnaire, 2026), (m.defaut, 2030)):
+        cotisations = [c for c in comparaison.notionnel_liberal.compte.cotisations
+                       if c.annee >= m.base.annee_bascule and not c.nulle]
+        assert {c.annee for c in cotisations if _proche(c.taux_effectif, taux)} == {
+            c.annee for c in cotisations if c.annee >= entree}
+        assert comparaison.remuneration.entree == entree
+
+
+@controle("cotisations_d_aujourd_hui_jusqu_a_l_entree")
+def _(m: Modele):
+    """Tant que sa complémentaire a des réserves, l'assuré garde ses cotisations
+    (décision 154) : un salarié du privé jusqu'en 2029, sans la CEG ni la CET, et un
+    artisan jusqu'à son départ, la complémentaire des indépendants n'entrant qu'après
+    2070. La bascule menait tout le monde à 18 % en 2026."""
+    remuneration = m.defaut.remuneration
+    assert remuneration.entree == 2030
+    for annee in remuneration.annees:
+        verse = annee.proposition.retraite_totale / annee.droit_en_vigueur.retraite_totale
+        assert (0.90 < verse < 1.0) if annee.annee < 2030 else verse < 0.90, annee.annee
+    # Sous le plafond, 25,83 % : les 27,98 % d'aujourd'hui moins les 2,15 de la CEG,
+    # que les pages écrivent par leurs constantes.
+    fiche = remuneration.premiere.proposition
+    assert _proche((fiche.retraite_salarie + fiche.retraite_employeur) / fiche.brut,
+                   pages.TAUX_ACTUEL_TOTAL - pages.TAUX_CEG, 1e-4)
+    artisan = m.artisan.remuneration
+    assert artisan.entree is None
+    assert all(_proche(annee.proposition.retraite_totale, annee.droit_en_vigueur.retraite_totale)
+               for annee in artisan.annees)
 
 
 @controle("regime_unique_apres_bascule")
@@ -569,18 +605,25 @@ def _(m: Modele):
 
 @controle("baisse_du_stock_par_cinquiemes")
 def _(m: Modele):
-    """Par cinquièmes (décision 87) : la première année, la proposition verse
-    encore plus de neuf dixièmes de ce que verse le système actuel ; elle ne
-    verse ce qu'elle verserait, la baisse faite d'un coup, qu'en 2034, l'Agirc-
-    Arrco ayant commencé la sienne en 2030, à son entrée (décision 43)."""
-    bascule = m.base.annee_bascule
-    premiere = m.solde.annee(bascule)
+    """Par cinquièmes (décision 87) : la retraite de base de 2026 à 2030, celle de
+    l'Agirc-Arrco de 2030, son entrée, à 2034 (décision 154). La dépense suit : plus
+    de neuf dixièmes de celle du système actuel la première année, puis, d'année en
+    année, plus près de ce qu'elle serait si toutes les caisses étaient au compte.
+    Passé 2034, elle la dépasse encore de deux points : ce que servent les
+    complémentaires qui ont encore des réserves."""
+    servie = m.revalorisation_jusqu_en_2060
+    for caisse, debut in ((None, 2026), ("agirc_arrco", 2030)):
+        parts = [servie.coefficients_de_la_proposition(caisse, 2020, annee)[1]
+                 / servie.coefficient(2026, annee) for annee in range(2026, 2037)]
+        assert parts == pytest.approx(
+            [min(1.0, max(0.0, (annee - debut + 1) / 5)) for annee in range(2026, 2037)])
+    premiere = m.solde.annee(m.base.annee_bascule)
     assert premiere.depense("notionnel_liberal") / premiere.depense("actuel") > 0.9
-    restes = {annee: m.cout.avenir.annee(annee).rapports["notionnel_liberal"]
-              - m.cout.avenir.annee(annee).rapport_baisse_entiere
-              for annee in range(bascule, bascule + 20)}
-    assert [annee for annee, reste in restes.items() if reste > 1e-9] == list(range(2026, 2034))
+    restes = {annee: ligne.rapports["notionnel_liberal"] - ligne.rapport_au_compte
+              for annee, ligne in ((a, m.cout.avenir.annee(a)) for a in range(2026, 2051))}
     assert all(restes[annee] > restes[annee + 1] for annee in range(2026, 2034))
+    assert restes[2026] > 0.2
+    assert all(0.015 < restes[annee] < 0.025 for annee in range(2034, 2051))
 
 
 @controle("pension_recalculee_suit_les_salaires")
@@ -588,14 +631,13 @@ def _(m: Modele):
     """Une fois sa caisse entrée au compte, une pension en cours suit la masse
     salariale, sans limite de durée (décision 153) : entre 2034 et 2060, elle
     gagne sur les prix ce que gagne le compte."""
-    simulateur = site().contexte.simulateur()
-    servie = module("revalorisation").RevalorisationServie(
-        simulateur, m.base.annee_debut_repartition, 2060)
+    servie = m.revalorisation_jusqu_en_2060
     pour_un_euro = servie.coefficient(2034, 2060)
     assert pour_un_euro > 1.0
-    for regime in ("regime_general", "agirc_arrco"):
-        gagne = servie.coefficient_en_cours(regime, 2060) / servie.coefficient_en_cours(regime, 2034)
-        assert gagne == pytest.approx(pour_un_euro, rel=1e-12)
+    for caisse in (None, "agirc_arrco"):
+        verse = {annee: sum(servie.coefficients_de_la_proposition(caisse, 2020, annee)[:2])
+                 for annee in (2034, 2060)}
+        assert verse[2060] / verse[2034] == pytest.approx(pour_un_euro, rel=1e-12)
 
 
 @controle("fonds_retient_un_centieme")
@@ -626,18 +668,26 @@ def _(m: Modele):
     assert _proche(tenue * en_euros, 1.0)
 
 
-@controle("caisse_a_part_pour_ses_pensions_en_cours")
+@controle("complementaires_absentes_ou_trop_lourdes")
 def _(m: Modele):
-    """L'Agirc-Arrco garde sa règle aux pensions servies à la bascule jusqu'à son
-    entrée, en 2030 ; une pension prise après la bascule, la sienne comprise,
-    suit le compte dès le premier jour."""
-    simulateur = site().contexte.simulateur()
-    proposition = simulateur.calculs["notionnel_liberal"]
-    servie = module("revalorisation").RevalorisationServie(
-        simulateur, m.base.annee_debut_repartition, 2030)
-    assert servie.sort_de("agirc_arrco") == {"entree": 2030, "baisse": 2030}
-    assert servie.coefficient_en_cours("agirc_arrco", 2029) != servie.coefficient(2026, 2029)
-    assert servie.coefficient_sous(proposition, 2027, 2029) == servie.coefficient(2027, 2029)
+    """Aucune des treize carrières ne cotise à la caisse des avocats ni à celle des
+    navigants, qui encaissent à elles deux moins d'un vingtième de point de PIB ;
+    celles des contractuels publics font peser l'Ircantec plus de deux fois ce que le
+    COR lui compte, dans les pensions de la génération qui part vers 2026."""
+    regimes = {pension.regime for comparaison in m.grille_cas_types.resultats.values()
+               for pension in comparaison.actuel.pensions_par_regime}
+    assert "ircantec" in regimes
+    assert not [regime for regime in regimes if regime.startswith(("cnbf", "crpn"))]
+    comptes = _comptes(m.base.racine_donnees)
+    assert 0.0 < sum(comptes[caisse, "ressources"][2026] for caisse in ("cnbf", "crpnpac")) < 0.0005
+    masses = {"ircantec": 0.0, "toutes": 0.0}
+    for code, poids in m.cout.poids.items():
+        actuel = m.grille_cas_types.resultats[code.split("~")[0], 1960].actuel
+        masses["toutes"] += poids * actuel.pension_annuelle
+        masses["ircantec"] += poids * sum(
+            pension.montant for pension in actuel.pensions_par_regime if pension.regime == "ircantec")
+    part = comptes["ircantec", "depenses"][2026] / m.contexte.comptes().depense(2026)
+    assert 2.0 < masses["ircantec"] / masses["toutes"] / part < 3.0
 
 
 @controle("comptes_theoriques_hors_programme")
@@ -1139,9 +1189,13 @@ def _(m: Modele):
     assert liberal.capitalisation is not None and liberal.capitalisation.capital > 0
     assert _proche(liberal.pension_totale,
                    liberal.pension_annuelle + liberal.rente_capitalisation_obligatoire)
-    apres = [c for c in liberal.compte.cotisations
-             if c.annee >= m.base.annee_bascule and not c.nulle]
-    assert all(_proche(c.taux_effectif, m.base.taux_cotisation_liberal) for c in apres)
+    # Une année qui place cotise aussi 18 % à la répartition, et elle seule : les
+    # 5 % viennent avec le taux unique (décision 156).
+    placees = {a.annee for a in liberal.capitalisation.annees if a.versement_brut > 0}
+    au_taux_unique = {c.annee for c in liberal.compte.cotisations
+                      if c.annee >= m.base.annee_bascule and not c.nulle
+                      and _proche(c.taux_effectif, m.base.taux_cotisation_liberal)}
+    assert placees == au_taux_unique and min(placees) == 2030
 
 
 @controle("l_allocation_ne_vaut_que_sous_une_prime_de_terme")
@@ -1263,19 +1317,22 @@ def _(m: Modele):
 
 @controle("pilier_sans_annee_pour_rapporter")
 def _(m: Modele):
-    # Qui travaille jusqu'à un départ l'année même de la bascule : un seul
+    # Qui travaille jusqu'à un départ l'année même où son taux devient unique,
+    # 2026 pour un fonctionnaire, 2030 pour un salarié du privé : un seul
     # versement, et pas une année pour rapporter. Le contrôle prenait une
     # carrière au chômage depuis 2019, dont le pilier recevait dix points que
-    # personne ne versait ; il n'en reçoit plus rien. Née en 1961, partie à
-    # 65 ans passés : l'âge légal de la proposition ne reporte pas ce départ.
-    comparaison = m.simuler_requete(
-        naissance="1961-03-15", debut="1984-09", liquidation="2026-07")
-    assert not comparaison.depart_reporte
-    pilier = comparaison.notionnel_liberal.capitalisation
-    assert pilier is not None and pilier.actif
-    assert pilier.interets == 0.0 and pilier.taux_rendement_annuel == 0.0
+    # personne ne versait ; il n'en reçoit plus rien. Parties à 65 ans passés :
+    # l'âge légal de la proposition ne reporte pas ces départs.
+    for statut, naissance, depart in (("fonctionnaire_etat", "1961-03-15", "2026-07"),
+                                      ("salarie_prive_non_cadre", "1965-03-15", "2030-07")):
+        comparaison = m.simuler_requete(
+            statut=statut, naissance=naissance, debut="1988-09", liquidation=depart)
+        assert not comparaison.depart_reporte
+        pilier = comparaison.notionnel_liberal.capitalisation
+        assert pilier is not None and pilier.actif
+        assert pilier.interets == 0.0 and pilier.taux_rendement_annuel == 0.0
     chomeur = m.simuler_requete(
-        naissance="1961-03-15", debut="1984-09", liquidation="2026-07",
+        naissance="1965-03-15", debut="1988-09", liquidation="2030-07",
         metier2_debut="2019-04", metier2_statut="chomage_indemnise")
     assert not chomeur.notionnel_liberal.capitalisation.actif
 
@@ -2387,7 +2444,7 @@ def _(m: Modele):
         payeurs = libelles(pages._caisse_flux(ligne, pib, "notionnel_liberal", "", "C"))
         assert "Impôts" not in payeurs, annee
         assert ("TVA" in payeurs) == (ligne.tva_de("notionnel_liberal") > 0.0), annee
-        assert ("Terrain et TVA" in payeurs) == (proposition["impots_lvt"] > 0.0), annee
+        assert ("Taxe sur le terrain" in payeurs) == (proposition["impots_lvt"] > 0.0), annee
         assert "Impôts" in libelles(pages._caisse_flux(ligne, pib, "actuel", "", "C")), annee
 
 
@@ -2533,18 +2590,23 @@ def _(m: Modele):
     ligne = m.horizon
     assert m.base.taux_cotisation_liberal == 0.18
     assert ligne.recette_par_assiette and ligne.taux_liberal == 0.18
-    # L'assiette mesurée, élargie de ce que l'âge légal fait cotiser en plus.
-    assert _proche(ligne.postes_ressources("notionnel_liberal")["cotisations"],
+    # L'assiette mesurée, élargie de ce que l'âge légal fait cotiser en plus. Ce
+    # qu'une caisse encore à part prélève au-delà de 18 % a sa ligne à lui.
+    postes = ligne.postes_ressources("notionnel_liberal")
+    assert _proche(postes["cotisations"] - postes["cotisations_au_dela"],
                    ligne.ressources * ligne.taux_liberal / ligne.taux_prelevement
                    * ligne.facteur_assiette)
+    assert 0.0 < postes["cotisations_au_dela"] < 0.02 * postes["cotisations"]
 
 
 @controle("autre_convention_de_recette")
 def _(m: Modele):
-    """L'autre lecture est plus GÉNÉREUSE, et d'environ un quart de point de
-    PIB : d'environ un point jusqu'au 9 novembre 2026, où la convention retenue
-    a gardé la part de TVA des retraites (0,36 point), que l'autre n'a jamais
-    retirée, les deux recevant le point de taxe sur la valeur du terrain.
+    """L'autre lecture est plus GÉNÉREUSE, et d'environ deux tiers de point de
+    PIB : elle n'a jamais retiré la part de TVA des retraites, que la convention
+    retenue a gardée du 9 novembre au 31 décembre 2026, et que l'État reprend
+    depuis dès la bascule (décision 155) ; l'écart n'était que d'un quart de point
+    entre-temps. Les deux reçoivent le point de taxe sur la valeur du terrain, et
+    ce que les caisses encore à part prélèvent au-delà de 18 %.
 
     Le contrôle le plus cher du fichier : il recalcule le coût agrégé sous
     l'autre convention. Il le vaut — la note affirmait le contraire, « plus
@@ -2556,7 +2618,7 @@ def _(m: Modele):
     debut, fin = solde.premiere_annee_projetee, solde.derniere_annee
     ecart = (autre.solde_moyen("notionnel_liberal", debut, fin)
              - solde.solde_moyen("notionnel_liberal", debut, fin))
-    assert 0.002 <= ecart <= 0.004, ecart
+    assert 0.006 <= ecart <= 0.0075, ecart
 
 
 @controle("postes_somment_aux_totaux")
@@ -2747,7 +2809,7 @@ def _cascade_de(m: Modele, ligne, base: float, part_reprise: float = 0.0):
         pages._libelles_cascade(site().contexte, ligne.part_derives, part_reprise,
                                 ligne.part_reversion_gardee),
         part_reprise, ligne.part_reversion_gardee,
-        m.cout.avenir.annee(ligne.annee).rapport_baisse_entiere)
+        m.cout.avenir.annee(ligne.annee).rapport_au_compte)
 
 
 @controle("cascade_somme_exactement")
@@ -2866,16 +2928,14 @@ def _(m: Modele):
     assert ligne.poste_abandonne > 0
     assert _proche(ligne.rendu, ligne.poste_abandonne * m.base.part_rendue_aux_salaires)
     assert _proche(ligne.rendu + ligne.eteint_de_dette, ligne.poste_abandonne)
-    # La part de TVA que le coût rend à la proposition n'est pas partagée : la
-    # même, au bit près, l'année de la bascule.
+    # La part de TVA des retraites se partage comme le reste : la proposition l'a
+    # gardée jusqu'au 31 décembre 2026, et la coupe dès la bascule (décision 155).
     bascule = restitution.annuelle(m.base.annee_bascule)
-    gardee = m.solde.annee(m.base.annee_bascule).tva_gardee
-    assert gardee > 0 and bascule.tva_gardee == gardee
+    assert m.solde.annee(m.base.annee_bascule).tva_gardee == bascule.tva_gardee == 0.0
     # La CTA, supprimée (décision 88), revient aux factures, non au partage.
     assert bascule.cta_supprimee > 0
     assert _proche(bascule.rendu + bascule.eteint_de_dette,
-                   restitution.poste_affecte(m.base.annee_bascule) - gardee
-                   - bascule.cta_supprimee)
+                   restitution.poste_affecte(m.base.annee_bascule) - bascule.cta_supprimee)
 
 
 @controle("deux_impots_sur_la_remuneration_supprimes")
@@ -2897,7 +2957,7 @@ def _(m: Modele):
 
     restitution = _restitution(m.base.racine_donnees, m.base.part_rendue_aux_salaires,
                                m.base.annee_bascule, m.base.tva_des_retraites_gardee)
-    # L'année que la page chiffre : la bascule, où la part de TVA est gardée.
+    # L'année que la page chiffre : la bascule.
     annee = m.base.annee_bascule
     points = points_csg_rendus(m.base.racine_donnees, annee,
                                m.base.part_rendue_aux_salaires, m.base.annee_bascule,

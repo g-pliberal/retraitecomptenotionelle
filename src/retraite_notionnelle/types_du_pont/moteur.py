@@ -313,6 +313,10 @@ class CotisationAnnuelle:
     #: aucun. Les régimes provisionnés n'y sont pas : ce qu'ils encaissent
     #: est à ``hors_repartition``.
     par_regime: tuple[tuple[str, float], ...] = ()
+    #: Le revenu de l'année qui a payé le taux unique : rien avant la bascule,
+    #: ni tant que la caisse complémentaire de l'assuré reste à part. C'est sur
+    #: lui que se prélève le pilier capitalisé.
+    assiette_unique: float = 0.0
 
     @property
     def nulle(self) -> bool:

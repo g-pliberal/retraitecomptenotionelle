@@ -58,12 +58,11 @@ versions:
   contenu:
     droit: >-
       CE QU'IL REÇOIT. Dès la bascule, `taux_fonds_mauvaises_annees` de chaque
-      pension de répartition que l'indice du compte revalorise : une pension
-      prise sous la proposition, dès son premier jour ; une pension en cours,
-      dès que sa caisse est entrée au compte, y compris pendant que sa baisse se
-      fait par cinquièmes. Une caisse qui reste à part garde sa règle : ses
-      pensions n'y versent rien, et il ne les protège pas. L'argent est placé au
-      taux de la masse salariale.
+      pension de répartition que l'indice du compte revalorise, c'est-à-dire de
+      ce que servent les caisses entrées au compte, y compris pendant que leurs
+      pensions en cours y passent par cinquièmes. Une caisse qui reste à part
+      garde sa règle : ses pensions n'y versent rien, et il ne les protège pas.
+      L'argent est placé au taux de la masse salariale.
 
       CE QU'IL PAIE. L'année où l'indice ferait baisser les pensions en euros
       courants, il verse ce qui manque pour les tenir à leur montant de l'année
@@ -99,7 +98,7 @@ sources:
     date: 2026-12-31
 code:
   javascript:
-    moteur/js/revalorisation.js: [menerLeFonds, RevalorisationServie, coefficientSoutenu, coefficientsEnCours, enCours, pensionAujourdhui]
+    moteur/js/revalorisation.js: [menerLeFonds, RevalorisationServie, coefficientSoutenu, coefficientsDeLaProposition, parLaProposition, pensionAujourdhui]
     moteur/js/scenario-notionnel.js: [avecLePilierEtLaGarantie]
     moteur/js/simulateur.js: [tauxDuFonds]
     moteur/js/cycle-de-vie.js: [niveauxNotionnels]

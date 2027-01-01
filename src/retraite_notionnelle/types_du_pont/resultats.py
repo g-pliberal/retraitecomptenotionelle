@@ -319,6 +319,23 @@ class DroitsAcquis:
 
 
 @dataclass
+class PensionDeLaCaisse:
+    """Ce qu'une caisse doit à l'assuré sous la proposition, par an et en euros
+    du départ (``parCaisse`` de ``moteur/js/scenario-notionnel.js``)."""
+
+    #: La caisse, ``None`` pour la retraite de base et tout ce que la bascule
+    #: absorbe avec elle.
+    caisse: str | None
+    #: Ce qu'elle sert elle-même au départ, sous ses règles ; zéro quand
+    #: aucune caisse de cette carrière n'a plus rien à servir.
+    droit: float
+    #: Ce que les cotisations faites à elle achètent au compte.
+    compte: float
+    #: L'année où elle entre au compte, ``None`` si elle n'y entre pas.
+    entree: int | None
+
+
+@dataclass
 class ResultatNotionnel:
     """Pension issue d'un compte notionnel, et tout ce qui l'explique."""
 
@@ -354,6 +371,11 @@ class ResultatNotionnel:
     #: ``pension_annuelle`` ne compte plus — seulement dans le scénario 6, d'un
     #: départ à compter de la bascule.
     contribution_fonds: float = 0.0
+    #: La pension caisse par caisse, sous la transition de la proposition, et ce
+    #: que servent celles qui n'entrent pas au compte, que ``pension_annuelle``
+    #: comprend — seulement dans le scénario 6.
+    caisses: tuple[PensionDeLaCaisse, ...] = ()
+    pension_des_caisses: float = 0.0
 
     @property
     def pension_mensuelle(self) -> float:

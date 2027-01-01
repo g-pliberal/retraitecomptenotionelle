@@ -71,9 +71,9 @@ from retraite_notionnelle.cout import (
     ServiParLaProposition,
     calculer_dette,
     calculer_engagements,
-    coefficients_de_la_proposition,
     masse_du_scenario,
     regle_revalorisation,
+    servi_par_la_proposition,
 )
 from retraite_notionnelle.donnees.assiette import (
     POSTES_ASSIETTE,
@@ -2094,7 +2094,9 @@ def test_la_recette_pese_les_cotisants_et_la_depense_les_retraites(cout: Cout):
     assert ancien.poids_cotisants == poids_effectifs(
         EffectifsRetraites(RACINE_DONNEES), DepensesRetraite(RACINE_DONNEES).derniere_annee,
         GRILLE_DU_COUT)
-    for annee in (2030, 2050, 2070):
+    # Passé l'entrée de l'Ircantec, en 2055 : seules les complémentaires des
+    # indépendants et des libéraux gardent encore leur taux.
+    for annee in (2060, 2065, 2070):
         ligne = cout.avenir.annee(annee)
         nouveau = ligne.rapports_recettes["notionnel_liberal"]
         vieux = ancien.avenir.annee(annee).rapports_recettes["notionnel_liberal"]
@@ -2188,9 +2190,9 @@ def test_l_engagement_revalorise_comme_les_masses(depenses, population, monkeypa
         RevalorisationServie, "coefficient_stock",
         lambda soi, liquidation, annee: 2.0 * regle(soi, liquidation, annee))
     monkeypatch.setattr(
-        "retraite_notionnelle.cout.coefficients_de_la_proposition",
+        "retraite_notionnelle.cout.servi_par_la_proposition",
         lambda *arguments: ServiParLaProposition(*(
-            2.0 * coefficient for coefficient in coefficients_de_la_proposition(*arguments))))
+            2.0 * montant for montant in servi_par_la_proposition(*arguments))))
     double = calculer_engagements(simulateur, depenses, population, 2021,
                                   scenarios, cas_types=cas)
     assert double.part_pib("actuel") == pytest.approx(
@@ -2804,6 +2806,10 @@ def test_la_garantie_degressive_coute_ce_que_son_etude_en_disait(avenir):
     REMESURÉ LE MÊME JOUR (action 186) : le fonds des mauvaises années retient 1 %
     de chaque pension que le compte sert, et la garantie complète ce qui reste.
     0,491 point versé, 0,297 net, 0,56 point et 8,43 millions en 2030.
+    REMESURÉ LE 1er JANVIER 2027 (action 186) : une caisse qui a des réserves sert
+    les siennes, à qui part comme à qui est parti, jusqu'à son entrée au compte
+    (décision 154) ; il reste moins à compléter. Le facteur de 2030 monte de 0,84 à
+    0,86 : 0,480 point versé, 0,290 net, 0,54 point et 8,18 millions en 2030.
     Le versé et le net sont proportionnels au recours, que la décision 20 du
     programme portera à un : ils se lisent ici au recours de l'étude. Les
     ayants droit n'en dépendent pas.
@@ -2814,11 +2820,11 @@ def test_la_garantie_degressive_coute_ce_que_son_etude_en_disait(avenir):
              for annee in annees}
     reprises = {annee: avenir.annee(annee).part_pib_reprises() * 0.5 / recours
                 for annee in annees}
-    assert 100 * sum(verse.values()) / len(verse) == pytest.approx(0.491, abs=0.005)
+    assert 100 * sum(verse.values()) / len(verse) == pytest.approx(0.480, abs=0.005)
     assert 100 * sum(verse[annee] - reprises[annee] for annee in annees) / len(verse) == (
-        pytest.approx(0.297, abs=0.005))
-    assert 100 * verse[2030] == pytest.approx(0.564, abs=0.01)
-    assert avenir.annee(2030).garantie.ayants_droit / 1e6 == pytest.approx(8.43, abs=0.05)
+        pytest.approx(0.290, abs=0.005))
+    assert 100 * verse[2030] == pytest.approx(0.544, abs=0.01)
+    assert avenir.annee(2030).garantie.ayants_droit / 1e6 == pytest.approx(8.18, abs=0.05)
 
 
 def test_la_garantie_decroit_quand_les_pensions_montent_face_au_plancher(cout, avenir):
@@ -3612,21 +3618,25 @@ def test_la_recette_du_scenario_6_est_son_taux_sur_l_assiette(cout_assiette: Cou
                                      - ligne.part_impots)
         # Et la TVA à taux unique, depuis le 23 septembre 2026 : ce qui en reste
         # une fois la garantie payée. Elle n'est pas une cotisation, et le
-        # taux plein ne la contient pas. De même, depuis le 9 novembre, la
-        # part de TVA que la proposition garde aux retraites et son point de
-        # taxe sur la valeur du terrain (décisions 79 à 81 du programme).
-        assert ligne.tva_gardee_de("notionnel_liberal") == ligne.tva_gardee > 0.0
+        # taux plein ne la contient pas. De même, depuis le 9 novembre, le
+        # point de taxe sur la valeur du terrain (décisions 80 et 81 du
+        # programme). La TVA qui allait déjà aux retraites part avec les autres
+        # impôts (décision 155). Et les caisses encore à part gardent leur
+        # taux : ce qu'il prend au-dessus des 18 % s'y ajoute (décision 154).
+        assert ligne.tva_gardee_de("notionnel_liberal") == ligne.tva_gardee == 0.0
         assert ligne.lvt_de("notionnel_liberal") == ligne.lvt_retraites > 0.0
+        au_dela = ligne.cotisations_au_dela_de("notionnel_liberal")
+        assert au_dela > 0.0
         assert ligne.ressources_de("notionnel_liberal") == pytest.approx(
-            pleine + autres - (ligne.retrait - ligne.retrait_par_impot)
-            + ligne.tva_de("notionnel_liberal")
-            + ligne.tva_gardee + ligne.lvt_retraites), ligne.annee
-        if ligne.annee >= bascule + 3:
-            # Une fois le décalage de la grille éteint, le taux plein rapporte
+            pleine + au_dela + autres - (ligne.retrait - ligne.retrait_par_impot)
+            + ligne.tva_de("notionnel_liberal") + ligne.lvt_retraites), ligne.annee
+        if ligne.annee == bascule + 3 or ligne.annee >= 2030 + 2:
+            # Une fois éteint le décalage de la grille, qui étale sur deux ans
+            # la bascule et l'entrée de l'Agirc-Arrco, le taux plein rapporte
             # PLUS que le rapport de taux légaux ne le disait : c'est la
             # déperdition que l'ancienne convention prêtait à tort au
             # scénario. Ce qu'il perd est ailleurs, dans l'impôt retiré.
-            assert pleine > ligne.ressources * ligne.part_contributive * (
+            assert pleine + au_dela > ligne.ressources * ligne.part_contributive * (
                 ligne.rapports_recettes["notionnel_liberal"]), ligne.annee
     assert vues > 40
 
@@ -3700,7 +3710,9 @@ def test_la_recette_suit_le_taux(cout: Cout):
     C'est la seconde façon dont une recette suit ce que le système fait, et
     elle ne joue que sur la part COTISÉE des ressources — un quart du total est
     de l'impôt affecté et des subventions, sur quoi un taux de cotisation n'a
-    aucune prise.
+    aucune prise. Il en prélève davantage tant que l'Agirc-Arrco reste à part,
+    jusqu'en 2030 ; le pas de la grille étale la marche sur deux ans de part et
+    d'autre.
     """
     bascule = Parametres().annee_bascule
     for ligne in cout.solde.annees:
@@ -3708,7 +3720,7 @@ def test_la_recette_suit_le_taux(cout: Cout):
         if ligne.annee < bascule:
             assert rapport == 1.0, ligne.annee
             continue
-        assert 0.5 < rapport < 0.8, ligne.annee
+        assert 0.5 < rapport < (0.9 if ligne.annee < 2030 + 2 else 0.7), ligne.annee
         # Ce que la formule doit rendre, écrit autrement qu'elle.
         cotisees = ligne.ressources * ligne.part_contributive
         # La TVA à taux unique s'ajoute, sous l'une et l'autre convention ;
@@ -3718,8 +3730,11 @@ def test_la_recette_suit_le_taux(cout: Cout):
         attendu = (cotisees * rapport + (ligne.ressources - cotisees) - ligne.retrait
                    + ligne.tva_de("notionnel_liberal") + ligne.lvt_retraites)
         assert ligne.ressources_de("notionnel_liberal") == pytest.approx(attendu)
-        assert ligne.ressources_de("notionnel_liberal") < ligne.ressources_de(
-            "notionnel_retroactif_employeur"), ligne.annee
+        # Les deux impôts qui s'ajoutent mis à part : jusqu'en 2029, ils font
+        # plus que compenser les seules CEG et CET des salariés du privé.
+        assert (ligne.ressources_de("notionnel_liberal")
+                - ligne.tva_de("notionnel_liberal") - ligne.lvt_retraites
+                < ligne.ressources_de("notionnel_retroactif_employeur")), ligne.annee
 
 
 def test_seul_le_scenario_6_change_ce_qui_est_preleve(cout: Cout):
@@ -3873,14 +3888,17 @@ def test_le_scenario_6_ne_reconduit_pas_la_contribution_d_equilibre_de_l_Etat(
         #    contributive, des subventions d'équilibre et des impôts affectés
         #    — donc ni les cotisations, ni la contribution de l'État, ni les
         #    subventions, ni l'impôt.
+        #    S'y ajoute ce que prennent au-dessus des 18 % les caisses encore
+        #    à part.
         attendu = (point.ressources * point.taux_liberal / point.taux_prelevement
                    * point.facteur_assiette
+                   + point.cotisations_au_dela_de("notionnel_liberal")
                    + point.ressources * (1.0 - point.part_contributive
                                          - point.part_subventions
                                          - point.part_impots)
                    - (point.retrait - point.retrait_par_impot)
-                   # La TVA à taux unique, qui n'est ni l'un ni l'autre ; la
-                   # part de TVA gardée et le point de LVT non plus.
+                   # La TVA à taux unique, qui n'est ni l'un ni l'autre ; le
+                   # point de LVT non plus.
                    + point.tva_de("notionnel_liberal")
                    + point.recettes_affectees_de("notionnel_liberal"))
         assert point.ressources_de("notionnel_liberal") == pytest.approx(attendu)
@@ -4054,13 +4072,14 @@ def test_les_postes_somment_au_total_de_chaque_systeme(cout_assiette: Cout):
     ces années-là ; le tableau est celui de la bascule.
     """
     from retraite_notionnelle.cout import (
-        DONT_IMPOTS, DONT_TRANSFERTS, POSTES_DEPENSES, POSTES_RESSOURCES,
+        DONT_COTISATIONS, DONT_IMPOTS, DONT_TRANSFERTS, POSTES_DEPENSES, POSTES_RESSOURCES,
     )
     premiere_lue = ComptesRetraite(RACINE_DONNEES).premiere_annee_transferts
     for point in cout_assiette.solde.annees:
         for scenario, _ in SCENARIOS:
             postes = point.postes_ressources(scenario)
-            assert set(postes) == set(POSTES_RESSOURCES) | set(DONT_TRANSFERTS) | set(DONT_IMPOTS)
+            assert set(postes) == (set(POSTES_RESSOURCES) | set(DONT_COTISATIONS)
+                                   | set(DONT_TRANSFERTS) | set(DONT_IMPOTS))
             somme = sum(postes[code] for code in POSTES_RESSOURCES)
             assert somme == pytest.approx(point.ressources_de(scenario), rel=1e-4), (
                 point.annee, scenario)
@@ -4068,8 +4087,10 @@ def test_les_postes_somment_au_total_de_chaque_systeme(cout_assiette: Cout):
                 postes["transferts"], abs=1e-12)
             assert sum(postes[code] for code in DONT_IMPOTS) == pytest.approx(
                 postes["impots_et_taxes"], abs=1e-12)
+            assert sum(postes[code] for code in DONT_COTISATIONS) <= postes["cotisations"]
             if point.annee >= premiere_lue:
-                for code in POSTES_RESSOURCES + DONT_TRANSFERTS + DONT_IMPOTS:
+                for code in (POSTES_RESSOURCES + DONT_COTISATIONS + DONT_TRANSFERTS
+                             + DONT_IMPOTS):
                     assert postes[code] >= -1e-12, (point.annee, scenario, code)
             depenses_ = point.postes_depenses(scenario)
             assert set(depenses_) == set(POSTES_DEPENSES)
@@ -4084,7 +4105,8 @@ def test_la_proposition_ne_compte_que_les_cotisations_et_deux_restes(cout_assiet
     À compter de la bascule, sous la convention de l'assiette : la contribution
     d'équilibre, les subventions et les impôts affectés sont à zéro ; les
     cotisations valent 18 % de l'assiette, c'est-à-dire les ressources
-    multipliées par le rapport des deux taux ; ce que la branche famille verse
+    multipliées par le rapport des deux taux, et ce que les caisses encore à
+    part prennent au-dessus ; ce que la branche famille verse
     est retiré des transferts, ce que l'assurance chômage verse y reste — le
     compte porte les cotisations qu'elle paie —, et les autres produits sont
     reconduits tels quels. Avant la bascule, la proposition prélève les taux
@@ -4108,13 +4130,15 @@ def test_la_proposition_ne_compte_que_les_cotisations_et_deux_restes(cout_assiet
             assert postes["contribution_equilibre_etat"] == 0.0
             assert postes["subventions_equilibre"] == 0.0
             # Des impôts, la TVA à taux unique (23 septembre 2026), sous la
-            # variante qui la porte, la part de TVA gardée et le point de
-            # taxe sur la valeur du terrain (9 novembre 2026).
+            # variante qui la porte, et le point de taxe sur la valeur du
+            # terrain (9 novembre 2026) ; la TVA des retraites est coupée avec
+            # les autres (décision 155).
             assert postes["impots_et_taxes"] == pytest.approx(
-                postes["impots_tva"] + postes["impots_tva_gardee"] + postes["impots_lvt"])
-            assert postes["impots_tva_gardee"] > 0.0 and postes["impots_lvt"] > 0.0
+                postes["impots_tva"] + postes["impots_lvt"])
+            assert postes["impots_tva_gardee"] == 0.0 and postes["impots_lvt"] > 0.0
             assert postes["impots_autres"] == pytest.approx(0.0, abs=1e-15)
-            assert postes["cotisations"] == pytest.approx(
+            assert postes["cotisations_au_dela"] > 0.0
+            assert postes["cotisations"] - postes["cotisations_au_dela"] == pytest.approx(
                 point.ressources * point.taux_liberal / point.taux_prelevement
                 * point.facteur_assiette)
             assert point.postes_depenses("notionnel_liberal")["garantie_vieillesse"] > 0.0
@@ -4567,13 +4591,15 @@ def test_le_pilier_de_tous_les_cotisants_est_donne_par_euro_verse(cout):
 
 
 def test_le_taux_de_frais_sur_l_encours_baisse_avec_les_paliers(cout):
-    """Par euro d'encours, la gestion coûte moins en 2070 qu'en 2030 : les
-    paliers et la convergence du stock font leur travail dans l'agrégat."""
+    """Par euro d'encours, la gestion coûte moins en 2070 qu'en 2035 : les
+    paliers et la convergence du stock font leur travail dans l'agrégat. En
+    2030, les salariés du privé commencent : leurs versements de l'année ne
+    paient pas encore une année de gestion."""
     avenir = cout.avenir
-    tot_2030 = avenir.annee(2030).pilier.taux_frais_encours
+    tot_2035 = avenir.annee(2035).pilier.taux_frais_encours
     tot_2070 = avenir.annee(2070).pilier.taux_frais_encours
-    assert 0.004 < tot_2030 < 0.008
-    assert tot_2070 < tot_2030 / 2
+    assert 0.004 < tot_2035 < 0.008
+    assert tot_2070 < tot_2035 / 2
 
 
 # -- ce que les comptes financent d'une pension promise -----------------------

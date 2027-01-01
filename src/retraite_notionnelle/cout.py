@@ -167,6 +167,7 @@ from .donnees.equilibre import (
 from .donnees.lvt import TaxeTerrain
 from .donnees.tva import AssietteTva, TvaGardee
 from .effet_retour import EffetRetour, EffetRetourAnnuel
+from .integration_complementaires import CotisationsAPart
 from .donnees.population import (CarrieresIncompletes, CohortesServies, Population,
                                  effectif_de_l_annee)
 from .noyau import univers as univers_de_droit
@@ -188,7 +189,7 @@ SCENARIOS: tuple[tuple[str, str], ...] = (
     ("notionnel_prospectif", "3. Notionnel dès la bascule, part salariale"),
     ("notionnel_retroactif_employeur", "4. Notionnel rétroactif, avec la part patronale"),
     ("notionnel_prospectif_employeur", "5. Notionnel dès la bascule, avec la part patronale"),
-    ("notionnel_liberal", "6. Notionnel rétroactif, 18 % dès la bascule, garantie vieillesse"),
+    ("notionnel_liberal", "6. Notionnel rétroactif, taux unique de 18 %, garantie vieillesse"),
 )
 
 #: La part du scénario 6 que l'IMPÔT finance : la garantie vieillesse, portée
@@ -328,15 +329,18 @@ CLES_REVERSION_GARDEE: frozenset[str] = frozenset({"notionnel_liberal"})
 #: même chose pour CHAQUE système, en part de PIB, en appliquant à chaque
 #: poste la règle que ``ressources_de`` applique au total : les deux se
 #: somment exactement, et un test le tient. Les six premiers codes sont ceux
-#: de ``equilibre.POSTES`` ; les trois « dont » ventilent le poste des
+#: de ``equilibre.POSTES`` ; un « dont » dit ce que les cotisations de la
+#: proposition doivent aux caisses encore à part ; trois ventilent le poste des
 #: transferts par celui qui paie, et les suivants l'impôt : ce qu'en verse le
 #: fonds de solidarité vieillesse, seule part de ce poste que le modèle sache
 #: nommer au système actuel, la TVA à taux unique que la proposition y
-#: affecterait (``Parametres.taux_tva_liberal``, une variante), et les deux
-#: recettes qu'elle y porte : la part de TVA qui va déjà aux retraites, qu'elle
-#: garde, et son point de taxe sur la valeur du terrain (décisions 79 et 80
-#: du programme).
+#: affecterait (``Parametres.taux_tva_liberal``, une variante), la part de TVA
+#: qui va déjà aux retraites, qu'elle garderait
+#: (``Parametres.tva_des_retraites_gardee``, une variante aussi), et la recette
+#: qu'elle y porte, son point de taxe sur la valeur du terrain (décision 80 du
+#: programme).
 POSTES_RESSOURCES: tuple[str, ...] = tuple(poste.code for poste in POSTES)
+DONT_COTISATIONS: tuple[str, ...] = ("cotisations_au_dela",)
 DONT_TRANSFERTS: tuple[str, ...] = (
     "transferts_famille", "transferts_chomage", "transferts_autres",
 )
@@ -652,6 +656,30 @@ class Pensionne:
         return self.propre if franchit == grille_franchit else self.autre
 
 
+class CaisseDeLaProposition(NamedTuple):
+    """Ce qu'une caisse doit à une pension de la proposition, par an et en euros
+    constants : ``None`` est la retraite de base, et tout ce que la bascule
+    absorbe (``parCaisse`` de ``moteur/js/scenario-notionnel.js``)."""
+
+    caisse: str | None
+    #: Ce qu'elle en sert elle-même, sous ses règles.
+    droit: float
+    #: Ce que les cotisations faites chez elle en vaudraient au compte.
+    compte: float
+
+
+class VersementAPart(NamedTuple):
+    """Ce qu'un cotisant verse, une année, à une caisse que la proposition laisse à
+    part et qui n'est pas encore entrée au compte, en euros courants
+    (``versementsAPart`` de ``pont.mjs``)."""
+
+    caisse: str
+    #: Ce qu'elle en reçoit.
+    verse: float
+    #: Ce que l'assuré et son employeur versent en tout au-dessus du taux unique.
+    au_dela: float
+
+
 @dataclass(frozen=True)
 class VoletLiberal:
     """Ce que la proposition sert et prélève à un couple, pour UNE date de départ.
@@ -666,7 +694,9 @@ class VoletLiberal:
     #: elle a lieu à 65 ans ou plus, celle des 65 ans sinon.
     annee_ouverture_garantie: int
     #: La pension CONTRIBUTIVE, en euros constants : la garantie est financée
-    #: par l'impôt, et la porter ici la ferait payer deux fois.
+    #: par l'impôt, et la porter ici la ferait payer deux fois. C'est ce que le
+    #: couple touche une fois toutes ses caisses entrées au compte ; le chemin
+    #: qui y mène se lit sur :attr:`caisses`.
     pension: float
     #: Ce que la garantie regarde — pension contributive et rente du pilier —,
     #: en euros constants.
@@ -675,6 +705,9 @@ class VoletLiberal:
     cotisations: dict[int, float] = field(default_factory=dict)
     #: Les revenus d'activité de la carrière qu'elle fait travailler.
     assiette: dict[int, float] = field(default_factory=dict)
+    #: Ce qu'elle verse, année par année, aux caisses qui restent à part : rien
+    #: d'une année où toutes les siennes sont entrées au compte.
+    a_part: dict[int, tuple[VersementAPart, ...]] = field(default_factory=dict)
     #: Ce que le PILIER CAPITALISÉ encaisse, prélève et détient, année par
     #: année, en euros courants : versement brut, frais sur versement, frais
     #: de gestion, encours de fin d'année. Vide pour qui n'a pas de pilier.
@@ -687,6 +720,12 @@ class VoletLiberal:
     #: euros constants à la liquidation. Elle ne se revalorise pas comme la
     #: pension notionnelle : ``_masses`` les sépare.
     rente_garantie: float = 0.0
+    #: La pension, caisse par caisse, au départ. Vide, elle est toute de la base.
+    caisses: tuple[CaisseDeLaProposition, ...] = ()
+
+    @property
+    def par_caisse(self) -> tuple[CaisseDeLaProposition, ...]:
+        return self.caisses or (CaisseDeLaProposition(None, 0.0, self.pension),)
 
     def melange(self, autre: "VoletLiberal", part: float) -> "VoletLiberal":
         """Une cohorte dont ``part`` vit ce volet-ci, et le reste ``autre``.
@@ -715,6 +754,16 @@ class VoletLiberal:
             return {annee: somme(un.get(annee, 0.0), deux.get(annee, 0.0))
                     for annee in sorted(set(un) | set(deux))}
 
+        def par_caisse(les_miennes, les_siennes, genre):
+            """La même somme, caisse par caisse : celle que l'un n'a pas y compte
+            pour rien."""
+            miennes, siennes = ({c.caisse: c[1:] for c in lignes}
+                                for lignes in (les_miennes, les_siennes))
+            return tuple(
+                genre(caisse, *(somme(un, deux) for un, deux in zip(
+                    miennes.get(caisse, (0.0, 0.0)), siennes.get(caisse, (0.0, 0.0)))))
+                for caisse in dict.fromkeys((*miennes, *siennes)))
+
         vide = (0.0, 0.0, 0.0, 0.0)
         return VoletLiberal(
             annee_liquidation=self.annee_liquidation,
@@ -723,6 +772,11 @@ class VoletLiberal:
             ressources_garantie=somme(self.ressources_garantie, autre.ressources_garantie),
             cotisations=serie(self.cotisations, autre.cotisations),
             assiette=serie(self.assiette, autre.assiette),
+            a_part={
+                annee: par_caisse(self.a_part.get(annee, ()), autre.a_part.get(annee, ()),
+                                  VersementAPart)
+                for annee in sorted(set(self.a_part) | set(autre.a_part))
+            },
             pilier={
                 annee: tuple(somme(un, deux) for un, deux in zip(
                     self.pilier.get(annee, vide), autre.pilier.get(annee, vide)))
@@ -731,6 +785,7 @@ class VoletLiberal:
             rente_pilier=tuple(somme(un, deux) for un, deux in zip(
                 self.rente_pilier, autre.rente_pilier)),
             rente_garantie=somme(self.rente_garantie, autre.rente_garantie),
+            caisses=par_caisse(self.caisses, autre.caisses, CaisseDeLaProposition),
         )
 
 
@@ -746,13 +801,16 @@ class PilierAnnuel:
     LA GRILLE NE DONNE QUE DES RAPPORTS, JAMAIS UN NIVEAU : c'est la règle de
     toute la page Coût, et elle vaut ici. Chaque grandeur est rapportée aux
     versements de l'année sur la même grille, en euros courants de la même
-    année ; le niveau vient d'ailleurs — les versements du pilier sont les
-    cotisations du système 4, ancrées sur le compte du COR, multipliées par le
-    rapport des deux taux (10 points contre 18). :meth:`niveaux` fait le
-    produit.
+    année ; le niveau vient d'ailleurs — les versements du pilier sont
+    l'assiette des revenus d'activité, ancrée sur le compte du COR, multipliée
+    par :attr:`taux`. :meth:`niveaux` fait le produit.
     """
 
     annee: int
+    #: Ce que le pilier prélève par euro de revenu d'activité, tous cotisants
+    #: confondus : son taux, 10 %, en part de ceux qui le versent. On n'y verse
+    #: qu'une fois sa caisse entrée au compte, avec le taux unique.
+    taux: float
     #: Frais sur versement de l'année, par euro versé.
     frais_versement: float
     #: Frais de gestion de l'année, par euro versé.
@@ -1010,6 +1068,10 @@ class AvenirAnnuel:
     #: bascule, et partout où personne ne part avant 65 ans. Voir
     #: ``SoldeAnnuel.facteur_assiette``.
     facteur_assiette_liberal: float = 1.0
+    #: De ce que reçoit chaque caisse encore à part, la part que ses cotisants
+    #: versent au-dessus du taux unique, sur la grille (:func:`_masses_a_part`).
+    #: :class:`~.integration_complementaires.CotisationsAPart` en tire une recette.
+    parts_au_dela: dict[str, float] = field(default_factory=dict)
     #: Part de la masse versée qui est une pension de RÉVERSION, et que le
     #: rapport ne décrit pas — ``masse_du_scenario`` dit pourquoi.
     part_derives: float = 0.0
@@ -1033,11 +1095,11 @@ class AvenirAnnuel:
     #: encore selon le droit actuel : ``MASSE_STOCK`` sur la masse du système
     #: actuel. Un avant la bascule, puis de moins en moins.
     part_stock: float = 0.0
-    #: Ce que serait le rapport de la proposition si la baisse des pensions en
-    #: cours se faisait d'un coup, à la bascule (``MASSE_BAISSE_ENTIERE`` sur la
-    #: masse du système actuel) : la cible que ``rapports`` rejoint quand le
-    #: dernier cinquième est fait.
-    rapport_baisse_entiere: float = 1.0
+    #: Ce que serait le rapport de la proposition, la transition finie : chaque
+    #: pension déjà servie par le compte (``MASSE_AU_COMPTE`` sur la masse du
+    #: système actuel). Celui de ``rapports`` est au-dessus tant que la baisse
+    #: des pensions n'est pas faite et qu'une caisse paie encore les siennes.
+    rapport_au_compte: float = 1.0
     #: Le fonds des mauvaises années de la proposition ; ``None`` avant la
     #: bascule, et sans lui.
     fonds: FondsAnnuel | None = None
@@ -1569,6 +1631,12 @@ class SoldeAnnuel:
     #: revenus d'activité de la grille sous les deux âges, pondérée par les
     #: cotisants comme la recette : un avant la bascule, plus de un après.
     facteur_assiette: float = 1.0
+    #: Ce que les cotisants des caisses encore à part versent au-dessus de ce
+    #: taux, caisse par caisse, en part de PIB : elles gardent leurs cotisations
+    #: jusqu'à leur entrée au compte (décisions 40 et 154 du programme ;
+    #: :class:`~.integration_complementaires.CotisationsAPart`). Vide quand
+    #: toutes y sont entrées.
+    cotisations_au_dela: dict[str, float] = field(default_factory=dict)
     #: Année à compter de laquelle ce taux s'applique. Avant elle, le
     #: scénario 6 prélève les taux réels comme tout le monde.
     annee_bascule: int = 0
@@ -1609,11 +1677,11 @@ class SoldeAnnuel:
     #: retraite : zéro avant la bascule, et zéro quand la TVA n'est pas
     #: réformée. ``tva_garantie`` et ``tva_de`` disent où elle va.
     tva_liberal: float = 0.0
-    #: La part de TVA qui va déjà aux retraites, et que la proposition garde
-    #: quand elle retire les autres impôts affectés (décision 79 du programme) :
-    #: la compensation de la réduction générale à l'Agirc-Arrco, en part de PIB
-    #: (``donnees/tva.py``, ``TvaGardee``). Zéro avant la bascule. Elle s'ajoute
-    #: aux 18 % pleins : le propriétaire l'a tranché le 9 novembre 2026.
+    #: La part de TVA qui va déjà aux retraites, la compensation de la réduction
+    #: générale à l'Agirc-Arrco, en part de PIB (``donnees/tva.py``,
+    #: ``TvaGardee``), sous la variante où la proposition la garde. Zéro par
+    #: défaut : l'État la reprend dès la bascule, comme les autres impôts
+    #: affectés (décision 155 du programme, qui revient sur la 79).
     tva_gardee: float = 0.0
     #: Le point de taxe sur la valeur du terrain que la proposition donne aux
     #: retraites, sur les deux de sa LVT (décision 80), en part de PIB
@@ -1681,15 +1749,25 @@ class SoldeAnnuel:
     def _proposition_en_vigueur(self, scenario: str) -> bool:
         return scenario == "notionnel_liberal" and 0 < self.annee_bascule <= self.annee
 
+    def cotisations_au_dela_de(self, scenario: str) -> float:
+        """Ce qu'un système encaisse au-dessus du taux unique, en part de PIB : la
+        proposition seule, à compter de sa bascule, tant que des caisses restent à
+        part. L'ancienne convention de recette l'a déjà dans son rapport de taux."""
+        if not self._proposition_en_vigueur(scenario) or not self.recette_par_assiette:
+            return 0.0
+        return somme_ordonnee(self.cotisations_au_dela.values())
+
     def tva_gardee_de(self, scenario: str) -> float:
         """La part de TVA des retraites qu'un système garde, en part de PIB.
 
-        DÉCISION DU PARTI LIBÉRAL, 7 NOVEMBRE 2026 (79 du programme) : « on
-        laisse la TVA à 20 % et on officialise la part affectée aux
-        retraites ». La proposition retire les impôts et taxes affectés, sauf
-        celui-là. Elle seule, à compter de sa bascule, et sous la convention de
-        l'assiette : l'ancienne ne retire pas ces impôts, et la part de TVA y
-        est encore — l'ajouter la compterait deux fois.
+        UNE VARIANTE depuis le 31 décembre 2026. La décision 79 du programme, du 7
+        novembre, laissait à la proposition ce seul impôt affecté ; la 155 le lui
+        retire : l'argent de l'État cesse pour toutes les caisses en 2026,
+        l'Agirc-Arrco comprise. ``Parametres.tva_des_retraites_gardee`` la
+        rétablit, pour mesurer ce qu'elle pesait. Elle va à la proposition seule,
+        à compter de sa bascule, et sous la convention de l'assiette : l'ancienne
+        ne retire pas ces impôts, et la part de TVA y est encore — l'ajouter la
+        compterait deux fois.
         """
         if not self._proposition_en_vigueur(scenario) or not self.recette_par_assiette:
             return 0.0
@@ -1711,10 +1789,10 @@ class SoldeAnnuel:
         return max(self.lvt_retraites, 0.0)
 
     def recettes_affectees_de(self, scenario: str) -> float:
-        """Les deux recettes hors du travail de la proposition, en part de
-        PIB : la part de TVA gardée et le point de LVT. Elles entrent au
-        régime, la garantie vieillesse restant à la charge du budget — le
-        solde garantie comprise est le même de quelque côté qu'on les range."""
+        """Les recettes hors du travail de la proposition, en part de PIB : le
+        point de LVT et, sous la variante qui la garde, la part de TVA. Elles
+        entrent au régime, la garantie vieillesse restant à la charge du budget —
+        le solde garantie comprise est le même de quelque côté qu'on les range."""
         return self.tva_gardee_de(scenario) + self.lvt_de(scenario)
 
     def depense(self, scenario: str) -> float:
@@ -1759,7 +1837,10 @@ class SoldeAnnuel:
 
         LA RECETTE SUIT LE TAUX. Le scénario 6 remplace tous les taux par 18 %
         à compter de la bascule ; ce qui est prélevé baisse donc, et la part
-        COTISÉE des ressources baisse avec.
+        COTISÉE des ressources baisse avec. Mais caisse par caisse : celle qui a
+        des réserves garde ses cotisations jusqu'à son entrée au compte, et ses
+        cotisants versent jusque-là plus que 18 % (décisions 40 et 154 du
+        programme ; ``cotisations_au_dela_de``).
 
         LA CONTRIBUTION D'ÉQUILIBRE DE L'ÉTAT DISPARAÎT, ET L'ÉTAT COTISE À
         18 % COMME TOUT EMPLOYEUR. C'est une décision du Parti libéral, prise
@@ -1813,15 +1894,15 @@ class SoldeAnnuel:
         comble le déficit que les comptes laissent. ``tva_de`` dit pourquoi,
         et ``donnees/tva.py`` combien.
 
-        LA PART DE TVA DES RETRAITES RESTE, ET UN POINT DE TAXE SUR LA VALEUR
-        DU TERRAIN ENTRE. Décisions du Parti libéral, 7 novembre 2026 (79 à 81
-        du programme) : la TVA reste à 20 %, et la fraction qui va déjà aux
-        retraites — la compensation de la réduction générale à l'Agirc-Arrco,
-        0,36 point de PIB en 2026 — n'est pas retirée avec les autres impôts
-        affectés ; la taxe foncière devient une taxe sur la valeur du terrain
-        à 2 %, dont un point aux retraites, 1,3 point de PIB, dès la bascule.
-        ``tva_gardee_de`` et ``lvt_de`` disent pourquoi, ``donnees/tva.py`` et
-        ``donnees/lvt.py`` combien.
+        UN POINT DE TAXE SUR LA VALEUR DU TERRAIN ENTRE. Décisions du Parti
+        libéral, 7 novembre 2026 (80 et 81 du programme) : la taxe foncière
+        devient une taxe sur la valeur du terrain à 2 %, dont un point aux
+        retraites, 1,3 point de PIB, dès la bascule. ``lvt_de`` dit pourquoi,
+        ``donnees/lvt.py`` combien. La fraction de TVA qui va déjà aux retraites —
+        la compensation de la réduction générale à l'Agirc-Arrco, 0,36 point de PIB
+        en 2026 — restait avec elle (décision 79) ; elle part avec les autres
+        impôts affectés depuis le 31 décembre 2026 (décision 155), et n'est plus
+        qu'une variante (``tva_gardee_de``).
 
         ET IL FAUT LE RETIRER UNE FOIS, PAS DEUX. Un tiers de ce poste est la
         CSG du fonds de solidarité vieillesse — ce que le fonds verse aux
@@ -1840,21 +1921,22 @@ class SoldeAnnuel:
             # leur prêtait un déficit que leur construction seule fabriquait.
             return self.ressources
         if scenario == "notionnel_liberal" and self.recette_par_assiette:
-            # Le taux plein sur l'assiette mesurée. Trois postes ne sont pas
+            # Le taux plein sur l'assiette mesurée, et ce que versent en plus les
+            # cotisants des caisses encore à part. Trois postes ne sont pas
             # reconduits — la contribution d'équilibre, qui est REMPLACÉE par
             # les 18 % appliqués aux traitements ; les subventions, dont la
             # fusion supprime l'objet ; les impôts affectés, qui n'acquièrent
             # de droits à personne. Ce qui reste : les transferts et les autres
             # produits, 7 % des ressources de 2024.
             pleine = (self.ressources * self.taux_liberal / self.taux_prelevement
-                      * self.facteur_assiette)
+                      * self.facteur_assiette + self.cotisations_au_dela_de(scenario))
             autres = self.ressources * (1.0 - self.part_contributive
                                         - self.part_subventions
                                         - self.part_impots)
             # La CSG du fonds de solidarité vieillesse vient de sortir avec le
             # poste : la retirer encore ici la retirerait deux fois. La TVA à
-            # taux unique y rentre, à sa place : voir ``tva_de`` ; la part de
-            # TVA gardée et le point de LVT aussi (``recettes_affectees_de``).
+            # taux unique y rentre, à sa place : voir ``tva_de`` ; le point de
+            # LVT aussi (``recettes_affectees_de``).
             return (pleine + autres - (self.retrait - self.retrait_par_impot)
                     + self.tva_de(scenario) + self.recettes_affectees_de(scenario))
         rapport = self.rapports_recettes.get(scenario, 1.0)
@@ -1928,8 +2010,8 @@ class SoldeAnnuel:
         annuel du COR, et les lignes somment exactement au total : la même
         règle est appliquée à chaque poste, jamais une autre. Les postes du
         COR sont rendus sous leur code (``POSTES_RESSOURCES``) ; les « dont »
-        (``DONT_TRANSFERTS``, ``DONT_IMPOTS``) ventilent deux d'entre eux et
-        ne s'ajoutent pas au total.
+        (``DONT_COTISATIONS``, ``DONT_TRANSFERTS``, ``DONT_IMPOTS``) en détaillent
+        trois et ne s'ajoutent pas au total.
 
         LE SYSTÈME ACTUEL encaisse chaque poste tel que le COR le publie, et
         les « dont » sont ce que la branche famille, l'assurance chômage et le
@@ -1938,15 +2020,17 @@ class SoldeAnnuel:
 
         LA PROPOSITION, à compter de la bascule et sous la convention de
         l'assiette, remplace la ligne des cotisations par 18 % de l'assiette
-        des revenus d'activité, et met deux postes à zéro — la contribution
+        des revenus d'activité, plus ce que versent au-dessus les cotisants des
+        caisses encore à part (``cotisations_au_dela``), et met deux postes à
+        zéro — la contribution
         d'équilibre de l'État, remplacée par ces 18 % appliqués aux
         traitements ; les subventions d'équilibre, dont la fusion des régimes
         supprime l'objet. Les impôts et taxes affectés, qui n'acquièrent de
         droits à personne, ne sont pas reconduits : le poste ne porte plus
-        que la part de TVA qu'elle garde (``impots_tva_gardee``), son point
-        de taxe sur la valeur du terrain (``impots_lvt``) et, sous la variante
-        qui la porte, la TVA à taux unique — ce qu'il en reste une fois la
-        garantie vieillesse payée —, sur sa ligne ``impots_tva``.
+        que son point de taxe sur la valeur du terrain (``impots_lvt``) et, sous
+        les variantes qui les portent, la part de TVA qu'elle garderait
+        (``impots_tva_gardee``) et la TVA à taux unique — ce qu'il en reste une
+        fois la garantie vieillesse payée —, sur sa ligne ``impots_tva``.
         Des transferts, elle ne garde que ce qui ne paie pas un droit qu'elle
         a supprimé. ``ressources_de`` dit pourquoi, décision
         par décision.
@@ -1989,7 +2073,7 @@ class SoldeAnnuel:
             gardee, lvt = self.tva_gardee_de(scenario), self.lvt_de(scenario)
             postes = {
                 "cotisations": (total * self.taux_liberal / self.taux_prelevement
-                                * self.facteur_assiette),
+                                * self.facteur_assiette + self.cotisations_au_dela_de(scenario)),
                 "contribution_equilibre_etat": 0.0,
                 "subventions_equilibre": 0.0,
                 "impots_et_taxes": tva + gardee + lvt,
@@ -2026,6 +2110,7 @@ class SoldeAnnuel:
                 "impots_tva_gardee": gardee,
                 "impots_lvt": lvt,
             }
+        postes["cotisations_au_dela"] = self.cotisations_au_dela_de(scenario)
         postes["transferts_autres"] = (postes["transferts"] - postes["transferts_famille"]
                                        - postes["transferts_chomage"])
         postes["impots_autres"] = (postes["impots_et_taxes"] - postes["impots_solidarite"]
@@ -2623,39 +2708,6 @@ class Cout:
         return None
 
 
-def _volet_brut(resultat, carriere) -> dict:
-    """Ce que le coût lit de la proposition calculée sur ``carriere`` : son
-    départ, les revenus d'activité qu'elle fait cotiser, sa garantie, son
-    compte, et son pilier capitalisé quand il a reçu quelque chose. Le contrat
-    que le portage rend aussi (``voletDuCout`` de ``pont.mjs``), ses montants
-    en flottants comme le portage les rend : le moteur Python tient pour entier
-    le zéro d'une somme vide, les frais de gestion du pilier l'année où il
-    s'ouvre. La pension est celle que le régime paie : ce que le fonds des
-    mauvaises années en retient, :func:`_masses` le prend année par année."""
-    garantie = resultat.garantie_vieillesse
-    pilier = resultat.capitalisation
-    retenu = resultat.contribution_fonds
-    return {
-        "annee_liquidation": carriere.annee_liquidation,
-        "revenus": {annee: float(revenu)
-                    for annee, revenu in _revenus_activite(carriere).items()},
-        "garantie": {"annee_ouverture": garantie.annee_ouverture,
-                     "pension_contributive": float(garantie.pension_contributive + retenu),
-                     "ressources": float(garantie.ressources + retenu),
-                     "rente_capitalisee": float(garantie.rente_capitalisee)},
-        "cotisations": {ligne.annee: float(ligne.cotisation)
-                        for ligne in resultat.compte.cotisations},
-        "pilier": None if pilier is None or not pilier.actif else {
-            "annees": {annee.annee: tuple(float(flux) for flux in (
-                annee.versement_brut, annee.frais_versement, annee.frais_gestion,
-                annee.encours)) for annee in pilier.annees},
-            "capital": float(pilier.capital),
-            "diviseur": float(pilier.conversion.diviseur),
-            "rente_annuelle": float(pilier.rente_annuelle),
-        },
-    }
-
-
 def _simulations(simulateur: SimulateurDeDonnees, cas: list[dict], comptes=(), capitaux=(),
                  ) -> tuple[dict[str, dict], dict[str, str]]:
     """Les cases de la grille simulées par le portage (``pont.grille_du_cout``),
@@ -2667,7 +2719,7 @@ def _simulations(simulateur: SimulateurDeDonnees, cas: list[dict], comptes=(), c
     return pont.grille_du_cout(cas, scenarios, simulateur.parametres,
                                pont.paquet_des_donnees(simulateur.parametres.racine_donnees),
                                univers=simulateur.univers_de_la_demande, comptes=comptes,
-                               capitaux=capitaux)
+                               capitaux=capitaux, marge=_DEMI_TRANCHE)
 
 
 #: Les carrières sur lesquelles le coût calcule la proposition seule, hors de la
@@ -3075,80 +3127,106 @@ def _coefficient_du_regime(regime: str, revalorisation: RevalorisationServie,
 
 
 class ServiParLaProposition(NamedTuple):
-    """Ce que la proposition sert une année, en euros constants, d'un euro que
-    le droit servait au départ (``du_droit``) et d'un euro que le compte aurait
-    servi (``du_compte``) : :func:`coefficients_de_la_proposition`."""
+    """Ce que la proposition sert une année d'une pension, en euros constants :
+    :func:`servi_par_la_proposition`."""
 
-    #: Ce que le régime paie : sa dépense.
-    du_droit: float
-    du_compte: float
-    #: Ce qu'il paierait de l'euro du compte si la baisse des pensions en cours
-    #: se faisait d'un coup, à la bascule.
-    entiere: float
-    #: Ce que le fonds des mauvaises années en retient.
-    retenu_du_droit: float = 0.0
-    retenu_du_compte: float = 0.0
-    #: Ce qu'il y ajoute, l'année où l'indice du compte recule.
-    ajoute_au_droit: float = 0.0
-    ajoute_au_compte: float = 0.0
+    #: Ce que le régime, ou la caisse restée à part, en paie : sa dépense.
+    paye: float
+    #: Ce que le fonds des mauvaises années en retient, et ce qu'il y ajoute
+    #: l'année où l'indice du compte recule.
+    retenu: float = 0.0
+    ajoute: float = 0.0
+    #: Ce qu'elle servirait, la transition finie : toutes les caisses entrées, et
+    #: la baisse des pensions faite. Ce qu'elle paie de plus est la transition.
+    au_compte: float = 0.0
 
     @property
-    def touche_du_droit(self) -> float:
-        """Ce que le retraité touche : la pension du régime, moins ce que le
-        fonds en retient, plus ce qu'il y ajoute."""
-        return self.du_droit + self.ajoute_au_droit - self.retenu_du_droit
-
-    @property
-    def touche_du_compte(self) -> float:
-        return self.du_compte + self.ajoute_au_compte - self.retenu_du_compte
+    def touche(self) -> float:
+        """Ce que le retraité touche : la pension payée, moins ce que le fonds en
+        retient, plus ce qu'il y ajoute."""
+        return self.paye + self.ajoute - self.retenu
 
 
-def coefficients_de_la_proposition(parts: dict[str, float],
-                                   revalorisation: RevalorisationServie,
-                                   depart: int, annee: int) -> ServiParLaProposition:
-    """Ce que la proposition sert en ``annee``, en euros constants, à qui est
-    parti en ``depart`` : d'un euro que le droit lui servait ce jour-là, d'un
-    euro que son compte lui aurait servi, et de ce même euro du compte si la
-    baisse des pensions en cours se faisait d'un coup, à la bascule ; et, à
-    part, ce que le fonds des mauvaises années en retient et y ajoute.
+def caisses_de_la_cohorte(pensionne: Pensionne, decalage: int,
+                          revalorisation: RevalorisationServie,
+                          ) -> tuple[CaisseDeLaProposition, ...]:
+    """Ce que chaque caisse doit, sous la proposition, à la cohorte née
+    ``decalage`` ans après la génération de la grille : ce que ses cotisations
+    valent au compte, à son départ ; et ce qu'elle lui sert elle-même, à son
+    départ aussi, ou à la bascule pour qui est parti avant elle, dont la baisse se
+    compte de là (décision 129).
 
-    Partie après la bascule, la pension est toute au compte ; AVANT qu'elle
-    n'arrive, la proposition se confond avec le compte rétroactif dont elle part
-    (:meth:`Pensionne.volet`). Prise avant elle, la pension est menée à la
-    bascule sous les deux règles — ce que le droit a servi de chaque régime
-    (:func:`coefficient_servi`, ``parts`` étant :attr:`Pensionne.parts_regimes`),
-    et l'indice du compte —, puis va de l'une à l'autre, régime par régime
-    (:meth:`RevalorisationServie.coefficients_en_cours`).
+    Prise après la bascule, la pension est celle du volet, caisse par caisse.
+    Prise avant, ce que le droit en sert à la bascule est ce que chaque régime a
+    servi jusque-là (:func:`_coefficient_du_regime`) ; ce qui n'est d'aucun
+    régime — les majorations — est compté avec la base."""
+    volet = pensionne.volet(decalage)
+    depart = pensionne.depart_liberal(decalage)
+    capital = pensionne.capital(decalage)
+    bascule = revalorisation.annee_bascule
+    if depart >= bascule:
+        return tuple(CaisseDeLaProposition(caisse, droit, capital * compte)
+                     for caisse, droit, compte in volet.par_caisse)
+    comptes = {c.caisse: capital * c.compte for c in volet.par_caisse}
+    parts = pensionne.parts_regimes
+    actuel = pensionne.pensions["actuel"]
+    droits: dict[str | None, float] = {None: 0.0}
+    for regime, part in parts.items():
+        caisse = revalorisation.caisse_de(regime)
+        if caisse is not None:
+            droits[caisse] = droits.get(caisse, 0.0) + actuel * part * _coefficient_du_regime(
+                regime, revalorisation, depart, bascule)
+    a_part = somme_ordonnee(droits.values())
+    droits[None] = actuel * coefficient_servi(parts, revalorisation, depart, bascule) - a_part
+    return tuple(CaisseDeLaProposition(caisse, droits.get(caisse, 0.0), comptes.get(caisse, 0.0))
+                 for caisse in dict.fromkeys((*droits, *comptes)))
+
+
+def servi_par_la_proposition(caisses: tuple[CaisseDeLaProposition, ...],
+                             revalorisation: RevalorisationServie,
+                             depart: int, annee: int) -> ServiParLaProposition:
+    """Ce que la proposition sert en ``annee``, en euros constants, à une pension
+    prise en ``depart``, de ce que chaque caisse lui doit
+    (:func:`caisses_de_la_cohorte`) ; et, à part, ce que le fonds des mauvaises
+    années en retient et y ajoute.
+
+    AVANT qu'elle n'arrive, la proposition se confond avec le compte rétroactif
+    dont elle part (:meth:`Pensionne.volet`). Ensuite, la pension prise avant elle
+    va de ce que le droit en servait à la bascule à ce que le compte en aurait
+    servi, et celle d'après, si l'une de ses caisses n'est pas encore entrée, de
+    même : la règle est à :meth:`RevalorisationServie.coefficients_de_la_proposition`.
 
     La masse d'une année (:func:`_masses`), l'engagement acquis
     (:func:`calculer_engagements`) et le bilan du compte
     (:func:`~retraite_notionnelle.bilan_compte.profils_par_age`) la lisent."""
-    bascule = revalorisation.annee_bascule
     # Sous une variante démographique, la proposition se revalorise sur la
     # masse salariale de la variante (:meth:`RevalorisationServie.pour_la_proposition`).
     proposition = revalorisation.proposition
-    fonds = proposition.taux_fonds if annee >= bascule else 0.0
-    if not depart < bascule <= annee:
-        coefficient = proposition.coefficient(depart, annee)
-        servi = proposition.coefficient_soutenu(depart, annee) if fonds else coefficient
-        return ServiParLaProposition(
-            0.0, coefficient, coefficient,
-            retenu_du_compte=fonds * servi, ajoute_au_compte=servi - coefficient)
-    regimes = {regime: part * _coefficient_du_regime(regime, revalorisation, depart, bascule)
-               for regime, part in parts.items()}
-    garde, prise, *_ = proposition.coefficients_en_cours(regimes, annee)
-    droit = coefficient_servi(parts, revalorisation, depart, bascule)
-    compte = proposition.coefficient(depart, bascule)
-    paye = ServiParLaProposition(garde * droit, prise * compte, (garde + prise) * compte)
-    if not fonds:
-        return paye
-    laisse, laisse_prise, retenu, retenu_prise = proposition.coefficients_en_cours(
-        regimes, annee, fonds)
-    paye = paye._replace(retenu_du_droit=retenu * droit, retenu_du_compte=retenu_prise * compte)
-    if not proposition.indice_recule:
-        return paye
-    return paye._replace(ajoute_au_droit=(laisse + retenu - garde) * droit,
-                         ajoute_au_compte=(laisse_prise + retenu_prise - prise) * compte)
+    bascule = revalorisation.annee_bascule
+    if annee < bascule:
+        servi = (proposition.coefficient(depart, annee)
+                 * somme_ordonnee(c.compte for c in caisses))
+        return ServiParLaProposition(servi, au_compte=servi)
+    fonds = proposition.taux_fonds
+    # Au compte, une pension d'avant la bascule a suivi l'indice jusqu'à elle.
+    jusqu_a_elle = proposition.coefficient(depart, bascule) if depart < bascule else 1.0
+    depuis_elle = proposition.coefficient(max(depart, bascule), annee)
+    paye = retenu = ajoute = au_compte = 0.0
+    for caisse, droit, compte in caisses:
+        compte *= jusqu_a_elle
+        au_compte += compte * depuis_elle
+        garde, prise, *_ = proposition.coefficients_de_la_proposition(caisse, depart, annee)
+        payee = garde * droit + prise * compte
+        paye += payee
+        if not fonds:
+            continue
+        laisse, laisse_prise, pris, pris_prise = proposition.coefficients_de_la_proposition(
+            caisse, depart, annee, fonds)
+        retenue = pris * droit + pris_prise * compte
+        retenu += retenue
+        if proposition.indice_recule:
+            ajoute += laisse * droit + laisse_prise * compte + retenue - payee
+    return ServiParLaProposition(paye, retenu, ajoute, au_compte)
 
 
 def coefficient_historique(parts: dict[str, float],
@@ -3186,9 +3264,12 @@ def _revenus_activite(carriere) -> dict[int, float]:
 
 def _volet(brut: dict, coefficient: float) -> VoletLiberal:
     """La proposition d'un couple pour un départ, de ce que la simulation en
-    rend (:func:`_volet_brut`) : les flux du pilier capitalisé, en euros
-    courants, et sa rente, brute — le capital divisé par le diviseur — puis
-    nette de ses frais.
+    rend (``voletDuCout`` de ``pont.mjs``) : sa pension, caisse par caisse, sa
+    garantie, ce qu'elle cotise et sur quels revenus ; les flux du pilier
+    capitalisé, en euros courants, et sa rente, brute — le capital divisé par le
+    diviseur — puis nette de ses frais. La pension est celle que le régime paie :
+    ce que le fonds des mauvaises années en retient, :func:`_masses` le prend
+    année par année.
 
     ``coefficient`` passe les euros de SON année de liquidation aux euros
     constants.
@@ -3197,10 +3278,14 @@ def _volet(brut: dict, coefficient: float) -> VoletLiberal:
     return VoletLiberal(
         annee_liquidation=brut["annee_liquidation"],
         annee_ouverture_garantie=garantie["annee_ouverture"],
+        caisses=tuple(CaisseDeLaProposition(caisse, droit * coefficient, compte * coefficient)
+                      for caisse, droit, compte in brut["caisses"]),
         pension=garantie["pension_contributive"] * coefficient,
         ressources_garantie=garantie["ressources"] * coefficient,
         cotisations=dict(brut["cotisations"]),
         assiette=dict(brut["revenus"]),
+        a_part={annee: tuple(VersementAPart(*versement) for versement in versements)
+                for annee, versements in brut["a_part"].items()},
         pilier={} if pilier is None else dict(pilier["annees"]),
         rente_pilier=((0.0, 0.0) if pilier is None
                       else (pilier["capital"] / pilier["diviseur"], pilier["rente_annuelle"])),
@@ -3262,14 +3347,19 @@ def _avant_la_bascule(volet: VoletLiberal, pension: float) -> VoletLiberal:
     génération de la grille, partie après.
 
     Sa pension est ``pension``, celle du scénario dont la proposition part —
-    son compte est celui-là, au centime —, et ce que la garantie regarde est
+    son compte est celui-là, au centime, partagé entre ses caisses comme celui
+    de la grille —, et ce que la garantie regarde est
     cette pension seule : ni mois au taux unique, ni pilier, ni rente du
     pilier. Le reste est celui de la grille : l'année de liquidation, que la
     cohorte décale, l'ouverture de la garantie, et ce qu'elle cotise, que la
     recette ne lit pas avant la bascule (:func:`_rapports_recettes`).
     """
+    compte = somme_ordonnee(c.compte for c in volet.par_caisse)
+    part = pension / compte if compte > 0.0 else 0.0
     return replace(volet, pension=pension, ressources_garantie=pension, pilier={},
-                   rente_pilier=(0.0, 0.0), rente_garantie=0.0)
+                   rente_pilier=(0.0, 0.0), rente_garantie=0.0,
+                   caisses=tuple(CaisseDeLaProposition(c.caisse, 0.0, c.compte * part)
+                                 for c in volet.caisses))
 
 
 def _reporte(simulateur: SimulateurDeDonnees, en_emploi: VoletLiberal, propositions: dict,
@@ -3324,9 +3414,9 @@ CLES_PROSPECTIVES: frozenset[str] = frozenset(
 
 #: Les quatre règles qu'une pension SERVIE suit, selon le système : les prix,
 #: soit un coefficient de un en euros constants (1) ; l'indice du compte, toute
-#: la retraite (2 et 4) ; le même, les pensions en cours à la bascule allant par
-#: cinquièmes de celle du droit à celle du compte, chaque caisse à sa date (la
-#: proposition, 6, :func:`coefficients_de_la_proposition`) ; le même, pour une
+#: la retraite (2 et 4) ; le même, chaque caisse menant ses pensions par
+#: cinquièmes de celle du droit à celle du compte, à sa date (la proposition, 6,
+#: :func:`servi_par_la_proposition`) ; le même, pour une
 #: réforme qui ne commence qu'à la bascule, et laisse aux pensions en cours leur
 #: droit (3 et 5).
 REGLE_PRIX = "prix"
@@ -3353,10 +3443,11 @@ def regle_revalorisation(cle: str) -> str:
     règle de la proposition ; elle leur était prêtée jusqu'au 31 décembre 2026,
     et leurs retraités recevaient moins que leur capital (action 199).
 
-    LA PROPOSITION N'EN A PAS NON PLUS, ELLE A UNE TRANSITION : ses pensions en
-    cours vont à celle du compte par cinquièmes, puis la suivent. Jusqu'au
-    31 décembre 2026, elle les y portait d'un coup, à la bascule, et leur
-    gardait ensuite les prix (action 186, décisions 87, 109 et 153).
+    LA PROPOSITION N'EN A PAS NON PLUS, ELLE A UNE TRANSITION : chaque caisse
+    mène les pensions qu'elle sert à celles du compte, par cinquièmes, l'année où
+    elle y entre. Jusqu'au 31 décembre 2026, la proposition les y portait toutes
+    d'un coup, à la bascule, et leur gardait ensuite les prix (action 186,
+    décisions 87, 109, 153 et 154).
     """
     if cle in CLES_PROSPECTIVES:
         return REGLE_PROSPECTIVE
@@ -3375,18 +3466,18 @@ TETES_TOUTES = "toutes"
 ANNEES_SERVIES = "annees_servies"
 TETES_GARANTIE = "garantie"
 
-#: La masse que la proposition servirait si la baisse des pensions en cours se
-#: faisait d'un coup, à la bascule : la cible de sa transition, que la part de
-#: chaque année approche. Le taux de la baisse se lit sur elle
-#: (:func:`~retraite_notionnelle.integration_complementaires.baisses_du_modele`).
-MASSE_BAISSE_ENTIERE = "liberal_baisse_entiere"
-
 #: Ce que le fonds des mauvaises années retient des pensions de la proposition,
 #: et ce qu'il y ajoute l'année où l'indice du compte recule (fiche
 #: ``fonds_des_mauvaises_annees``). Ni l'un ni l'autre n'est dans la masse de la
 #: proposition, qui est ce que le régime paie ; ce que la garantie regarde, si.
 MASSE_FONDS_RECU = "fonds_recu"
 MASSE_FONDS_PAYE = "fonds_paye"
+
+#: La masse que la proposition servirait, la transition finie : chaque caisse
+#: entrée au compte, et chaque pension menée à ce que le compte en sert
+#: (:attr:`ServiParLaProposition.au_compte`). Ce qu'elle paie de plus est ce que
+#: la transition coûte cette année-là.
+MASSE_AU_COMPTE = "liberal_au_compte"
 
 #: La masse que les scénarios 3 et 5 servent encore selon le DROIT ACTUEL : les
 #: pensions liquidées avant l'année de la bascule, qu'ils rendent telles
@@ -3540,7 +3631,7 @@ def _masses(pensionnes: list[Pensionne], population: Population | CohortesServie
     (``poids_masse``).
     """
     masses = {cle: 0.0 for cle in CLES_CAS_TYPES}
-    for cle in (MASSE_STOCK, MASSE_BAISSE_ENTIERE, MASSE_FONDS_RECU, MASSE_FONDS_PAYE):
+    for cle in (MASSE_STOCK, MASSE_AU_COMPTE, MASSE_FONDS_RECU, MASSE_FONDS_PAYE):
         masses[cle] = 0.0
     tetes = {TETES_TOUTES: 0.0, TETES_GARANTIE: 0.0}
     if actuel_seul_au_prorata:
@@ -3576,7 +3667,7 @@ def _masses(pensionnes: list[Pensionne], population: Population | CohortesServie
         # peut reporter — et sa pension. Ses pensions ne sont pas servies dans
         # les années que le report fait travailler.
         masse_liberale = 0.0
-        masse_entiere = 0.0
+        masse_au_compte = 0.0
         masse_garantie = 0.0
         fonds_recu = 0.0
         fonds_paye = 0.0
@@ -3658,33 +3749,29 @@ def _masses(pensionnes: list[Pensionne], population: Population | CohortesServie
                 # Rangée parmi les réformes prospectives, elle sert à qui est
                 # parti avant la bascule la pension du scénario 1, sous son
                 # droit jusqu'à elle.
-                entiere = revalorisation.proposition.coefficient_stock(
+                sert = revalorisation.proposition.coefficient_stock(
                     depart, annee
                 ) * coefficient_historique(
                     pensionne.parts_regimes, revalorisation, depart,
-                    min(annee, revalorisation.annee_bascule))
-                servi = ServiParLaProposition(
-                    *((entiere, 0.0) if pensionne.servie_par_le_droit(decalage)
-                      else (0.0, entiere)), entiere)
+                    min(annee, revalorisation.annee_bascule)) * (
+                    pensionne.pensions["actuel"] if pensionne.servie_par_le_droit(decalage)
+                    else pensionne.capital(decalage) * volet.pension)
+                servi = ServiParLaProposition(sert, au_compte=sert)
             else:
-                servi = coefficients_de_la_proposition(
-                    pensionne.parts_regimes, revalorisation, depart, annee)
-            capital = pensionne.capital(decalage)
-            droit = pensionne.pensions["actuel"] if servi.du_droit else 0.0
-            compte = capital * volet.pension
+                servi = servi_par_la_proposition(
+                    caisses_de_la_cohorte(pensionne, decalage, revalorisation),
+                    revalorisation, depart, annee)
             part_liberale = pese * _servie(annee, depart, pensionne.mois_de_depart_liberal(decalage))
-            masse_liberale += part_liberale * (servi.du_droit * droit + servi.du_compte * compte)
-            masse_entiere += part_liberale * servi.entiere * compte
-            fonds_recu += part_liberale * (servi.retenu_du_droit * droit
-                                           + servi.retenu_du_compte * compte)
-            fonds_paye += part_liberale * (servi.ajoute_au_droit * droit
-                                           + servi.ajoute_au_compte * compte)
+            masse_liberale += part_liberale * servi.paye
+            masse_au_compte += part_liberale * servi.au_compte
+            fonds_recu += part_liberale * servi.retenu
+            fonds_paye += part_liberale * servi.ajoute
             # La garantie n'entre qu'à 65 ans, même pour qui est parti plus
             # tôt : avant, on ne touche pas le minimum vieillesse. Ce qu'elle
             # regarde se revalorise en DEUX morceaux : la pension du scénario 6
-            # comme ce scénario la sert — la transition comprise, qui mène les
-            # pensions d'avant la bascule du droit au compte, et une fois le
-            # fonds des mauvaises années passé —, et la rente du pilier comme le
+            # comme ce scénario la sert — la transition comprise, qui mène chaque
+            # pension de ce que sa caisse en sert à ce que le compte en sert, et
+            # une fois le fonds des mauvaises années passé —, et la rente du pilier comme le
             # pilier la sert, nominale et constante. Les deux étaient
             # revalorisées sur la masse salariale jusqu'au 23 septembre 2026.
             ouverture = volet.annee_ouverture_garantie + decalage
@@ -3692,9 +3779,7 @@ def _masses(pensionnes: list[Pensionne], population: Population | CohortesServie
                 mois_garantie = pensionne.mois_d_ouverture_garantie(decalage)
                 poids_garantie += effectif * _partie(annee, ouverture, mois_garantie)
                 masse_garantie += pese * _servie(annee, ouverture, mois_garantie) * (
-                    servi.touche_du_droit * droit + servi.touche_du_compte * capital
-                    * (volet.ressources_garantie - volet.rente_garantie)
-                    + revalorisation.coefficient_nominal(depart, annee)
+                    servi.touche + revalorisation.coefficient_nominal(depart, annee)
                     * volet.rente_garantie
                 )
         if poids <= 0.0:
@@ -3725,7 +3810,7 @@ def _masses(pensionnes: list[Pensionne], population: Population | CohortesServie
                 poids_cle = poids_masse
             masses[cle] += part * poids_cle * pensionne.pensions[cle]
         masses[MASSE_STOCK] += part * poids_du_stock * pensionne.pensions["actuel"]
-        masses[MASSE_BAISSE_ENTIERE] += part * masse_entiere
+        masses[MASSE_AU_COMPTE] += part * masse_au_compte
         masses[MASSE_FONDS_RECU] += part * fonds_recu
         masses[MASSE_FONDS_PAYE] += part * fonds_paye
     return masses, vivants, tetes
@@ -4414,6 +4499,40 @@ def _masses_cotisations(pensionnes: list[Pensionne], population: Population | Co
     return masses
 
 
+def _masses_a_part(pensionnes: list[Pensionne], population: Population | CohortesServies,
+                   annee: int, poids_cas: dict[str, float]) -> dict[str, tuple[float, float]]:
+    """Ce que les cotisants versent, une année, à chaque caisse que la proposition
+    laisse à part et qui n'est pas entrée au compte : ce qu'elle en reçoit, et ce
+    qu'ils versent en tout au-dessus du taux unique, en euros courants.
+
+    Une caisse entre au compte à une DATE, et non à un âge : les cinq cohortes d'une
+    génération de la grille lisent donc la même année civile, jusqu'à leur propre
+    départ, comme :func:`_masses_pilier` le fait du pilier. Lues à l'âge de la grille,
+    comme les cotisations de :func:`_masses_cotisations`, elles étaleraient l'entrée
+    de l'Agirc-Arrco sur quatre ans.
+    """
+    masses: dict[str, tuple[float, float]] = {}
+    alignees = _survies_alignees(pensionnes, poids_cas, annee)
+    effectif = effectif_de_l_annee(population)
+    for pensionne in pensionnes:
+        part = poids_cas.get(pensionne.code, 0.0)
+        if part <= 0.0:
+            continue
+        for decalage in range(-_DEMI_TRANCHE, _DEMI_TRANCHE + 1):
+            versements = pensionne.volet(decalage).a_part.get(annee)
+            if not versements or annee > pensionne.depart_liberal(decalage):
+                continue
+            poids = (part * _effectif_cotisant(
+                effectif, annee - pensionne.generation - decalage, annee)
+                * alignees.get((pensionne.code, pensionne.generation, decalage), 1.0))
+            if poids <= 0.0:
+                continue
+            for caisse, verse, au_dela in versements:
+                recu, plus = masses.get(caisse, (0.0, 0.0))
+                masses[caisse] = (recu + poids * verse, plus + poids * au_dela)
+    return masses
+
+
 def _masses_pilier(pensionnes: list[Pensionne], population: Population | CohortesServies,
                    annee: int, poids_cotisants: dict[str, float],
                    poids_retraites: dict[str, float]) -> dict[str, float]:
@@ -4432,18 +4551,17 @@ def _masses_pilier(pensionnes: list[Pensionne], population: Population | Cohorte
     et touche ensuite la rente. Les flux d'accumulation pèsent les cotisants
     de chaque caisse, les rentes pèsent ses retraités, comme les pensions ; la
     rente est nominale et constante, comme le pilier la sert. L'encours, lui,
-    est celui du 31 décembre, et pèse les cotisants de ce jour-là.
+    est celui du 31 décembre, et pèse les cotisants de ce jour-là. ``revenus``
+    sont ceux de tous les cotisants de l'année, pilier ou non : ce que le pilier
+    en prélève dit combien de caisses sont entrées au compte.
     """
-    masses = {cle: 0.0 for cle in ("versements", "frais_versement", "frais_gestion",
-                                   "encours", "rentes_brutes", "rentes")}
+    masses = {cle: 0.0 for cle in ("revenus", "versements", "frais_versement",
+                                   "frais_gestion", "encours", "rentes_brutes", "rentes")}
     # Les survivants que la grille répartit, à chacun de ses deux poids.
     cotisants = _survies_alignees(pensionnes, poids_cotisants, annee)
     retraites = _survies_alignees(pensionnes, poids_retraites, annee)
     effectif = effectif_de_l_annee(population)
     for pensionne in pensionnes:
-        if not pensionne.propre.pilier and not (
-                pensionne.autre is not None and pensionne.autre.pilier):
-            continue
         part_cotisants = poids_cotisants.get(pensionne.code, 0.0)
         part_retraites = poids_retraites.get(pensionne.code, 0.0)
         for decalage in range(-_DEMI_TRANCHE, _DEMI_TRANCHE + 1):
@@ -4455,16 +4573,14 @@ def _masses_pilier(pensionnes: list[Pensionne], population: Population | Cohorte
             # cohorte : il accumule jusqu'à SON départ, que l'âge légal de
             # 65 ans peut avoir reporté.
             volet = pensionne.volet(decalage)
-            if not volet.pilier:
-                continue
             depart = pensionne.depart_liberal(decalage)
             flux = volet.pilier.get(annee)
             cle = (pensionne.code, pensionne.generation, decalage)
-            if (flux is not None and part_cotisants > 0.0
-                    and annee <= depart):
+            part = part_cotisants * cotisants.get(cle, 1.0) if annee <= depart else 0.0
+            vivants = part * _effectif_cotisant(effectif, age, annee)
+            masses["revenus"] += vivants * volet.assiette.get(annee, 0.0)
+            if flux is not None and part > 0.0:
                 versement, frais_v, frais_g, encours = flux
-                part = part_cotisants * cotisants.get(cle, 1.0)
-                vivants = part * _effectif_cotisant(effectif, age, annee)
                 masses["versements"] += vivants * versement
                 masses["frais_versement"] += vivants * frais_v
                 masses["frais_gestion"] += vivants * frais_g
@@ -4496,6 +4612,12 @@ def _rapports_recettes(masses: dict[str, float], annee: int,
     PIB pour une réforme qui n'a pas encore eu lieu. Après la bascule, le même
     décalage joue en sens inverse et s'éteint en deux ans : c'est la marche que
     ``limites.md`` décrit déjà du côté des pensions, et elle est bornée.
+
+    L'ENTRÉE DE L'AGIRC-ARRCO AU COMPTE, en 2030, joue de même, et rien ne l'en
+    corrige : la recette que ce rapport donne descend de 2028 à 2031 au lieu de
+    tomber d'un coup. La lecture retenue ne passe pas par lui : elle prend, sur
+    les assiettes de l'année, ce que les cotisants des caisses encore à part
+    versent au-delà du taux unique (``SoldeAnnuel.cotisations_au_dela_de``).
     """
     rapports = {scenario: 1.0 for scenario, _ in SCENARIOS}
     reference = masses[TAUX_REELS]
@@ -5764,7 +5886,7 @@ def _avenir(pensionnes: list[Pensionne], depenses: DepensesRetraite,
             flux = _masses_pilier(pensionnes, cohortes, annee,
                                   poids_cotisants(annee), poids_annee)
             if flux["versements"] > 0.0:
-                pilier = PilierAnnuel(annee=annee, **{
+                pilier = PilierAnnuel(annee=annee, taux=flux["versements"] / flux["revenus"], **{
                     cle: flux[cle] / flux["versements"]
                     for cle in ("frais_versement", "frais_gestion", "encours",
                                 "rentes_brutes", "rentes")
@@ -5804,6 +5926,7 @@ def _avenir(pensionnes: list[Pensionne], depenses: DepensesRetraite,
             flux_du_fonds[annee] = (unite * masses[MASSE_FONDS_RECU],
                                     unite * masses[MASSE_FONDS_PAYE])
         projetee = garantie.chiffrer(masses, tetes)
+        a_part = _masses_a_part(pensionnes, cohortes, annee, poids_cotisants(annee))
         lignes.append(AvenirAnnuel(
             annee=annee,
             projete=projete,
@@ -5819,12 +5942,14 @@ def _avenir(pensionnes: list[Pensionne], depenses: DepensesRetraite,
                 cotisations, annee, simulateur.parametres.annee_bascule),
             facteur_assiette_liberal=_facteur_assiette(
                 cotisations, annee, simulateur.parametres.annee_bascule),
+            parts_au_dela={caisse: au_dela / verse
+                           for caisse, (verse, au_dela) in a_part.items()},
             part_derives=part_derives,
             reversion_servie=reversion_servie,
             reforme_en_vigueur=annee >= simulateur.parametres.annee_bascule,
             pilier=pilier,
             part_stock=masses[MASSE_STOCK] / masses["actuel"],
-            rapport_baisse_entiere=masses[MASSE_BAISSE_ENTIERE] / masses["actuel"],
+            rapport_au_compte=masses[MASSE_AU_COMPTE] / masses["actuel"],
             base_modele=modele,
             facteur_reversion=reversion,
             tetes=tetes[TETES_TOUTES],
@@ -5875,7 +6000,8 @@ def _solde(avenir: Avenir, comptes: ComptesRetraite,
            convention: str, depenses: DepensesRetraite,
            reversion_servie: bool = False, tva_liberal: float = 0.0,
            derive: bool = False, tva_gardee: TvaGardee | None = None,
-           lvt_retraites: float = 0.0) -> Solde:
+           lvt_retraites: float = 0.0,
+           a_part: CotisationsAPart | None = None) -> Solde:
     """Le bilan, obtenu en croisant le compte du COR et les rapports du modèle.
 
     ``derive`` donne la BORNE HAUTE de la fourchette : chaque rapport notionnel
@@ -5904,11 +6030,15 @@ def _solde(avenir: Avenir, comptes: ComptesRetraite,
     avant la bascule — voir ``donnees/tva.py``. Elle paie d'abord la garantie
     vieillesse de la trajectoire, que chaque ligne reçoit pour cela.
 
-    ``tva_gardee`` est la part de TVA qui va déjà aux retraites, que la
-    proposition garde, année par année, rapportée au PIB de la trajectoire ;
-    ``lvt_retraites``, son point de taxe
-    sur la valeur du terrain, la même part de PIB chaque année. Nulles avant
-    la bascule — voir ``SoldeAnnuel.tva_gardee_de`` et ``lvt_de``.
+    ``tva_gardee`` est la part de TVA qui va déjà aux retraites, année par année,
+    rapportée au PIB de la trajectoire, sous la variante où la proposition la
+    garde, ``None`` sinon ; ``lvt_retraites``, son point de taxe sur la valeur du
+    terrain, la même part de PIB chaque année. Nulles avant la bascule — voir
+    ``SoldeAnnuel.tva_gardee_de`` et ``lvt_de``.
+
+    ``a_part`` donne leur niveau aux cotisations que les caisses encore à part
+    gardent, dont la grille ne dit que la part au-dessus du taux unique
+    (``SoldeAnnuel.cotisations_au_dela``).
     """
     par_annee = {ligne.annee: ligne for ligne in avenir.annees}
 
@@ -5963,6 +6093,8 @@ def _solde(avenir: Avenir, comptes: ComptesRetraite,
             taux_prelevement=taux_prelevement(annee),
             taux_liberal=taux_liberal,
             facteur_assiette=par_annee[annee].facteur_assiette_liberal,
+            cotisations_au_dela=(a_part.au_dela(annee, par_annee[annee].parts_au_dela)
+                                 if a_part is not None else {}),
             annee_bascule=annee_bascule,
             convention_recette=convention,
             part_derives=depenses.part_droits_derives(annee),
@@ -6235,6 +6367,8 @@ def calculer_engagements(simulateur: SimulateurDeDonnees, depenses: DepensesRetr
 
     communes = [cle for cle in cles if cle not in CLES_LIBERALES]
     liberales = [cle for cle in cles if cle in CLES_LIBERALES]
+    # Ce que chaque caisse doit à chaque cohorte, sous la proposition.
+    par_caisse = REGLE_TRANSITION in regles_utiles
     for pensionne in pensionnes:
         servies = pensionne.parts_regimes
         for decalage in range(-_DEMI_TRANCHE, _DEMI_TRANCHE + 1):
@@ -6248,6 +6382,8 @@ def calculer_engagements(simulateur: SimulateurDeDonnees, depenses: DepensesRetr
             volet = pensionne.volet(decalage)
             montants_liberaux = {"notionnel_liberal": volet.pension,
                                  RESSOURCES_GARANTIE: volet.ressources_garantie}
+            caisses = (caisses_de_la_cohorte(pensionne, decalage, revalorisation)
+                       if par_caisse else ())
             liquidation = pensionne.liquidation(decalage)
             depart_liberal = pensionne.depart_liberal(decalage)
             departs = [(liquidation, communes, True)]
@@ -6293,25 +6429,22 @@ def calculer_engagements(simulateur: SimulateurDeDonnees, depenses: DepensesRetr
                         ) * coefficient_historique(
                             servies, revalorisation, fin_carriere,
                             min(millesime, revalorisation.annee_bascule))
-                    # La transition mêle deux pensions, celle du droit et celle
-                    # du compte : la première s'ajoute à part.
-                    du_droit = 0.0
-                    if REGLE_TRANSITION in regles_utiles:
-                        du_droit, coefficients[REGLE_TRANSITION], *_ = (
-                            coefficients_de_la_proposition(
-                                servies, revalorisation, fin_carriere, millesime))
                     # Le scénario 1 sous son droit, puis sur les prix, sauf ce
                     # qu'il sert en points de l'Agirc-Arrco : la règle de ses
                     # masses.
                     actuel = coefficient_servi(servies, revalorisation,
                                                fin_carriere, millesime)
                     for cle in cles_depart:
+                        # La proposition mêle ce que chaque caisse sert et ce que
+                        # le compte en sert : elle se somme caisse par caisse.
+                        if regles[cle] == REGLE_TRANSITION:
+                            totaux[cle] += commun * servi_par_la_proposition(
+                                caisses, revalorisation, fin_carriere, millesime).paye
+                            continue
                         totaux[cle] += (commun * (actuel if cle == "actuel"
                                                   else coefficients[regles[cle]])
                                         * montants_liberaux.get(
                                             cle, pensionne.pension_sous(cle, decalage)))
-                        if du_droit and regles[cle] == REGLE_TRANSITION:
-                            totaux[cle] += commun * du_droit * pensionne.pensions["actuel"]
                     # Les parts et la sensibilité sont celles de l'ÉTALON, et
                     # se lisent donc à sa date de départ.
                     if not etalon:
@@ -6700,14 +6833,17 @@ def calculer_cout(simulateur: SimulateurDeDonnees, depenses: DepensesRetraite,
     # plutôt que passée, pour que tout appelant la reçoive — elle est un terme
     # de la proposition, pas un réglage de page.
     tva = AssietteTva(simulateur.parametres.racine_donnees)
-    # Les deux recettes hors du travail de la proposition (décisions 79 à 81
-    # du programme) : la part de TVA qui va déjà aux retraites, qu'elle garde,
-    # et son point de taxe sur la valeur du terrain.
+    # La recette hors du travail de la proposition, son point de taxe sur la
+    # valeur du terrain (décisions 80 et 81 du programme), et la part de TVA qui va
+    # déjà aux retraites, sous la variante où elle la garde.
     tva_gardee = (TvaGardee(simulateur.parametres.racine_donnees)
                   if simulateur.parametres.tva_des_retraites_gardee else None)
     lvt_retraites = TaxeTerrain(simulateur.parametres.racine_donnees).part_pib(
         simulateur.parametres.taux_lvt_retraites, simulateur.parametres.taux_lvt,
         simulateur.parametres.rendement_locatif_terrain)
+    a_part = CotisationsAPart(simulateur.parametres.racine_donnees,
+                              simulateur.parametres.taux_cotisation_liberal)
+
     def bilan(derive: bool) -> Solde:
         return _solde(
             avenir, comptes, depenses.pib.derniere_annee, assiette,
@@ -6715,7 +6851,7 @@ def calculer_cout(simulateur: SimulateurDeDonnees, depenses: DepensesRetraite,
             simulateur.parametres.annee_bascule, convention_recette,
             depenses, reversion_servie,
             tva.recette_supplementaire(simulateur.parametres.taux_tva_liberal),
-            derive=derive, tva_gardee=tva_gardee, lvt_retraites=lvt_retraites,
+            derive=derive, tva_gardee=tva_gardee, lvt_retraites=lvt_retraites, a_part=a_part,
         ) if comptes is not None and avenir.annees else Solde()
 
     solde = bilan(derive=False)

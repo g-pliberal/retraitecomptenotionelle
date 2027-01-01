@@ -79,11 +79,11 @@ class CalculNotionnel:
     capitalisation: bool
     garantie: bool
     age_legal: bool
-    #: Les pensions déjà servies à la bascule vont par cinquièmes à celle du
-    #: compte, chaque caisse à sa date.
+    #: Chaque caisse garde ses cotisations et sert ses pensions à ses règles
+    #: jusqu'à son entrée au compte, qui les mène ensuite par cinquièmes à la sienne.
     transition: bool
-    #: 1 % des pensions, dès la bascule, pour les années où l'indice du compte
-    #: les ferait baisser.
+    #: 1 % des pensions que le compte sert, dès la bascule, pour les années où son
+    #: indice les ferait baisser.
     fonds: bool
     #: Ce que la liquidation fictive de la transition neutralise.
     neutralisations: frozenset[str]

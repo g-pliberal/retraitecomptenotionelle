@@ -28,7 +28,7 @@ comparables :
 | **3** | Notionnel **à compter de 2026** | Réforme prospective : les droits déjà acquis sont figés — au contributif seul, avantages non contributifs retirés — puis convertis en capital, et les règles notionnelles s'appliquent ensuite. Qui a liquidé avant la bascule garde sa pension telle quelle : c'est ce qui distingue ce scénario du **2**. |
 | **4** | Le scénario **2**, part patronale comprise | Le même compte rétroactif, la cotisation de l'employeur en plus : celle de la fiche pour le privé, celle réellement versée — jusqu'à <!--chiffre:cellule(data/reference/legislation/contribution_employeur_public.csv:taux*100?annee=2026&regime=fonction_publique_etat)-->82,28<!--/--> % du traitement en 2026 — pour le public. |
 | **5** | Le scénario **3**, part patronale comprise | Le même compte prospectif, droits acquis conservés, avec la même part patronale en plus. |
-| **6** | La **proposition libérale** : le scénario **4** jusqu'à 2026, puis <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % pour tous en répartition, <!--chiffre:mesure(parametre?nom=taux_capitalisation_obligatoire)-->5<!--/--> + <!--chiffre:mesure(parametre?nom=taux_capitalisation_volontaire)-->5<!--/--> % capitalisés, et une garantie vieillesse | Le même compte rétroactif, cotisation entière aux taux réels jusqu'à la bascule, puis un **taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %** à compter de 2026 — salariale et patronale additionnées, le même pour tous les statuts. Par-dessus, six ajouts. Une **cotisation capitalisée de <!--chiffre:mesure(parametre?nom=taux_capitalisation_obligatoire)-->5<!--/--> %**, prélevée sur la même assiette **en plus** de la répartition, placée sur des titres sans risque à des maturités qui raccourcissent à l'approche du départ, servie en rente viagère selon la table du modèle, et **transmissible** aux héritiers tant qu'elle n'est pas liquidée : elle est tenue dans un compartiment distinct, jamais confondue avec la pension notionnelle. Puis **<!--chiffre:mesure(parametre?nom=taux_capitalisation_volontaire)-->5<!--/--> % de capitalisation volontaire** : <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> + <!--chiffre:mesure(parametre?nom=taux_capitalisation_obligatoire)-->5<!--/--> font <!--chiffre:mesure(fiche?exemple=salaire_moyen&quoi=total&systeme=proposition)-->23<!--/--> quand le système actuel prélève <!--chiffre:mesure(fiche?exemple=salaire_moyen&quoi=total)-->28<!--/-->, et le modèle suppose les cinq points rendus remis au même compte, pour que les deux systèmes se comparent **à effort égal**. Et une **garantie vieillesse** qui remplace l'ASPA : <!--chiffre:mesure(parametre?nom=garantie_vieillesse_mensuelle)-->800<!--/--> € par mois par personne, plus <!--chiffre:mesure(parametre?nom=allocation_isolement_mensuelle)-->250<!--/--> € d'allocation d'isolement pour qui vit seul, individualisée (la pension du conjoint ne compte pas) et financée par l'impôt. Et un **âge légal de départ de <!--chiffre:mesure(parametre?nom=age_legal_liberal)-->65<!--/--> ans** à compter de 2026 : qui serait parti plus tôt sous le droit en vigueur part à cet âge, et travaille jusque-là. Les pensions déjà servies, elles, n'y passent que **par cinquièmes**, chaque caisse à sa date. Et un **fonds des mauvaises années** met de côté <!--chiffre:mesure(parametre?nom=taux_fonds_mauvaises_annees)-->1<!--/--> % de chaque pension qui suit la masse salariale, pour la tenir l'année où celle-ci recule. |
+| **6** | La **proposition libérale** : le scénario **4**, puis, une fois les caisses de chacun entrées au compte, <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % pour tous en répartition, <!--chiffre:mesure(parametre?nom=taux_capitalisation_obligatoire)-->5<!--/--> + <!--chiffre:mesure(parametre?nom=taux_capitalisation_volontaire)-->5<!--/--> % capitalisés, et une garantie vieillesse | Le même compte rétroactif, cotisation entière aux taux réels jusqu'à la bascule, puis un **taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %** — salariale et patronale additionnées, le même pour tous les statuts —, dès 2026 pour qui n'a pas de complémentaire à part, à l'entrée de sa complémentaire au compte pour les autres, en 2030 dans le privé. Par-dessus, six ajouts. Une **cotisation capitalisée de <!--chiffre:mesure(parametre?nom=taux_capitalisation_obligatoire)-->5<!--/--> %**, prélevée sur la même assiette **en plus** de la répartition, placée sur des titres sans risque à des maturités qui raccourcissent à l'approche du départ, servie en rente viagère selon la table du modèle, et **transmissible** aux héritiers tant qu'elle n'est pas liquidée : elle est tenue dans un compartiment distinct, jamais confondue avec la pension notionnelle. Puis **<!--chiffre:mesure(parametre?nom=taux_capitalisation_volontaire)-->5<!--/--> % de capitalisation volontaire** : <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> + <!--chiffre:mesure(parametre?nom=taux_capitalisation_obligatoire)-->5<!--/--> font <!--chiffre:mesure(fiche?exemple=salaire_moyen&quoi=total&systeme=proposition)-->23<!--/--> quand le système actuel prélève <!--chiffre:mesure(fiche?exemple=salaire_moyen&quoi=total)-->28<!--/-->, et le modèle suppose les cinq points rendus remis au même compte, pour que les deux systèmes se comparent **à effort égal**. Et une **garantie vieillesse** qui remplace l'ASPA : <!--chiffre:mesure(parametre?nom=garantie_vieillesse_mensuelle)-->800<!--/--> € par mois par personne, plus <!--chiffre:mesure(parametre?nom=allocation_isolement_mensuelle)-->250<!--/--> € d'allocation d'isolement pour qui vit seul, individualisée (la pension du conjoint ne compte pas) et financée par l'impôt. Et un **âge légal de départ de <!--chiffre:mesure(parametre?nom=age_legal_liberal)-->65<!--/--> ans** à compter de 2026 : qui serait parti plus tôt sous le droit en vigueur part à cet âge, et travaille jusque-là. Les pensions déjà servies, elles, n'y passent que **par cinquièmes**, et chaque caisse **à sa date**, quand elle n'a plus de réserves. Et un **fonds des mauvaises années** met de côté <!--chiffre:mesure(parametre?nom=taux_fonds_mauvaises_annees)-->1<!--/--> % de chaque pension qui suit la masse salariale, pour la tenir l'année où celle-ci recule. |
 
 Les comptes sont revalorisés, par défaut, sur la croissance de la **masse
 salariale** — l'assiette des cotisations, donc le rendement qu'un système en
@@ -58,7 +58,7 @@ Scénario                                                          Courants   Co
 3. Notionnel dès 2026, part salariale                              23,133€     32,388€    2,699€    +0.0%
 4. Notionnel rétroactif, salariale + patronale                      7,613€     10,658€      888€   -67.1%
 5. Notionnel dès 2026, salariale + patronale                       23,133€     32,388€    2,699€    +0.0%
-6. Notionnel rétroactif, 18 % dès 2026, garantie vieillesse         7,613€     10,658€      888€   -67.1%
+6. Notionnel rétroactif, taux unique de 18 %, garantie vieillesse   7,613€     10,658€      888€   -67.1%
 ```
 <!-- exemple_sncf:fin -->
 
@@ -76,12 +76,16 @@ Scénario                                                          Courants   Co
 > **Le scénario 6 est la proposition du Parti libéral français**, et il se lit
 > contre le scénario 4 : même compte rétroactif, cotisation salariale et
 > patronale confondues, même indexation, même liquidation. Sept choses
-> changent. Le taux — <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % pour tous à compter de 2026, là où le
+> changent. Le taux — <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % pour tous, là où le
 > scénario 4 porte les taux réellement en vigueur de chaque régime, et de celui
-> de l'État la seule part « retraite » ; ce qui a été cotisé avant 2026 sous le
+> de l'État la seule part « retraite » ; ce qui a été cotisé avant sous le
 > système actuel reste porté au compte comme au scénario 4,
-> et qui a liquidé avant n'a aucune année à <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %. Pour les années d'après, les
+> et qui a liquidé avant 2026 n'a aucune année à <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %. Pour les années d'après, les
 > statuts qui cotisaient plus descendent, ceux qui cotisaient moins remontent.
+> Il vaut dès 2026 pour la fonction publique, les agriculteurs et les régimes
+> spéciaux ; une complémentaire qui a des réserves garde ses cotisations jusqu'à
+> son entrée au compte, et un salarié du privé verse d'ici là <!--chiffre:mesure(fiche?exemple=salaire_moyen&quoi=total&systeme=avant_l_entree)-->25,83<!--/--> %, ce qu'il
+> paie aujourd'hui moins la CEG.
 > Un plancher — la seule
 > ligne des scénarios notionnels qui ne vienne pas d'une cotisation —, servi à
 > partir de <!--chiffre:mesure(constante?de=moteur/js/regimes.js&nom=MinimumVieillesse.AGE_OUVERTURE)-->65<!--/--> ans comme l'ASPA, mais **individualisé** : à <!--chiffre:illustration()-->300<!--/--> € et <!--chiffre:illustration()-->1 500<!--/--> €
@@ -90,7 +94,8 @@ Scénario                                                          Courants   Co
 > compte à part ce que l'impôt en finance.
 >
 > Et un **pilier capitalisé** : <!--chiffre:mesure(parametre?nom=taux_capitalisation_obligatoire)-->5<!--/--> % de la même assiette, prélevés en plus des
-> <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %, à compter de 2026. Ils ne passent pas par le compte notionnel ; ils
+> <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %, dès que la cotisation y descend : en 2026 pour un fonctionnaire, en 2030
+> pour un salarié du privé. Ils ne passent pas par le compte notionnel ; ils
 > constituent un capital, placé sur des titres sans risque et logé dans
 > l'enveloppe du PER. Le total imposé reste inférieur à celui d'aujourd'hui :
 > <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> + <!--chiffre:mesure(parametre?nom=taux_capitalisation_obligatoire)-->5<!--/--> = <!--chiffre:mesure(fiche?exemple=salaire_moyen&quoi=total&systeme=proposition)-->23<!--/--> %, contre <!--chiffre:mesure(fiche?exemple=salaire_moyen&quoi=total)-->28<!--/--> % pour un salarié du privé. Le modèle le tient dans
@@ -106,8 +111,8 @@ Scénario                                                          Courants   Co
 > cotisations patronales. Le choix retenu est de **laisser la part patronale où
 > elle est** — <!--chiffre:mesure(fiche?exemple=salaire_moyen&quoi=employeur)-->16,67<!--/--> points, ce qu'un employeur du privé verse aujourd'hui — et
 > de faire porter toute la baisse par la part salariale, qui tombe de <!--chiffre:mesure(fiche?exemple=salaire_moyen&quoi=salarie)-->11,31<!--/--> à
-> **<!--chiffre:mesure(fiche?exemple=salaire_moyen&quoi=salarie&systeme=proposition)-->6,33<!--/-->**. C'est le seul partage dont la baisse arrive sur la fiche le
-> lendemain de la réforme, sans supposer qu'un employeur rende son économie, et
+> **<!--chiffre:mesure(fiche?exemple=salaire_moyen&quoi=salarie&systeme=proposition)-->6,33<!--/-->**. C'est le seul partage dont la baisse arrive sur la fiche
+> dès que le taux descend, sans supposer qu'un employeur rende son économie, et
 > le seul qui rende quelque chose au voisinage du SMIC : +<!--chiffre:mesure(gain_net?exemple=salaire_moyen&en=mensuel)-->191<!--/--> € par mois au
 > salaire moyen, +<!--chiffre:mesure(gain_net?exemple=smic&en=mensuel)-->72<!--/--> € au SMIC, à coût du travail inchangé — et davantage le
 > premier mois, avant que le brut ne s'ajuste. Le prix à payer est que le
@@ -157,14 +162,20 @@ Scénario                                                          Courants   Co
 > ce que change le compte à carrière égale ; `age_legal_liberal=None` retire
 > la mesure.
 >
-> Et une **transition** pour qui est déjà à la retraite. Les pensions déjà
-> servies passent par cinquièmes, de 2026 à 2030, de ce que le retraité touche
-> en 2026 à ce que son compte lui aurait servi ; celles que le compte relève
-> montent de même. L'Agirc-Arrco, qui fixe les siennes, les garde jusqu'à
-> l'épuisement de ses réserves, en 2030, puis suit le même chemin jusqu'en 2034.
-> Dès que sa caisse est entrée au compte, une pension en cours suit la masse
-> salariale, comme les pensions nouvelles ; tant que sa caisse reste à part,
-> elle garde sa règle d'aujourd'hui, le plus souvent les prix.
+> Et une **transition**, caisse par caisse. En 2026, la retraite de base devient
+> le compte, et l'État cesse de combler les régimes : il cotise comme tout
+> employeur. Les pensions de base déjà servies passent par cinquièmes, de 2026 à
+> 2030, de ce que le retraité touche en 2026 à ce que son compte lui aurait
+> servi ; celles que le compte relève montent de même. Une complémentaire qui a
+> des réserves garde ses cotisations et ses pensions jusqu'à ce qu'elles
+> s'épuisent ; elle entre alors au compte : on y cotise au taux unique, et ses
+> pensions y passent par cinquièmes sur les cinq ans qui suivent. L'Agirc-Arrco
+> entre en 2030, ses pensions y sont en 2034 ; les avocats entrent en 2042, les
+> contractuels publics en 2055, les indépendants, les libéraux et les navigants
+> après 2070. Qui part à la retraite avant l'entrée de sa complémentaire touche sa
+> pension de base du compte, et l'autre de sa caisse, à ses règles. Dès que sa
+> caisse est entrée au compte, une pension suit la masse salariale ; tant qu'elle
+> reste à part, elle garde sa règle d'aujourd'hui, le plus souvent les prix.
 >
 > Et un **fonds des mauvaises années**, que les retraités paient eux-mêmes. Dès
 > 2026, il reçoit <!--chiffre:mesure(parametre?nom=taux_fonds_mauvaises_annees)-->1<!--/--> % de chaque pension que la masse salariale revalorise, celles
@@ -692,7 +703,7 @@ Scénario                                                          Courants   Co
 3. Notionnel dès 2026, part salariale                              28,606€     22,830€    1,903€   -22.9%
 4. Notionnel rétroactif, salariale + patronale                     35,858€     28,618€    2,385€    -3.4%
 5. Notionnel dès 2026, salariale + patronale                       33,811€     26,984€    2,249€    -8.9%
-6. Notionnel rétroactif, 18 % dès 2026, garantie vieillesse        35,357€     27,732€    2,311€    -6.4%
+6. Notionnel rétroactif, taux unique de 18 %, garantie vieillesse  35,357€     27,732€    2,311€    -6.4%
 --------------------------------------------------------------------------------------------------------
    hors répartition (RAFP), servi à part, identique aux 6           1,335€      1,066€       89€
 --------------------------------------------------------------------------------------------------------
@@ -804,8 +815,8 @@ de chaque cas type :
 | 3. Notionnel dès 2026, part salariale | <!--chiffre:mesure(cumul_passe?scenario=3)-->13 767<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=3)-->+0,0<!--/--> % |
 | 4. Notionnel rétroactif, salariale + patronale | <!--chiffre:mesure(cumul_passe?scenario=4)-->6 183<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=4)-->−55,1<!--/--> % |
 | 5. Notionnel dès 2026, salariale + patronale | <!--chiffre:mesure(cumul_passe?scenario=5)-->13 767<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=5)-->+0,0<!--/--> % |
-| 6. Notionnel rétroactif, <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % dès 2026, garantie vieillesse | <!--chiffre:mesure(cumul_passe?scenario=6)-->7 829<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=6)-->−43,1<!--/--> % |
-| *s'ajoute au 6 : sa garantie vieillesse, payée par l'impôt, lue sur la distribution des pensions* | *<!--chiffre:mesure(cumul_passe?scenario=garantie)-->3 125<!--/--> Md €* | |
+| 6. Notionnel rétroactif, taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %, garantie vieillesse | <!--chiffre:mesure(cumul_passe?scenario=6)-->7 821<!--/--> Md € | <!--chiffre:mesure(ecart_passe?scenario=6)-->−43,2<!--/--> % |
+| *s'ajoute au 6 : sa garantie vieillesse, payée par l'impôt, lue sur la distribution des pensions* | *<!--chiffre:mesure(cumul_passe?scenario=garantie)-->3 126<!--/--> Md €* | |
 
 **Les scénarios 3 et 5 coûtent exactement ce que coûte le système actuel**, et
 ce n'est pas un défaut du calcul : leur bascule est fixée à 2026, aucune pension
@@ -885,7 +896,7 @@ génération acquiert sous chaque règle.
 | 3. Notionnel dès 2026, part salariale | <!--chiffre:mesure(cout_annee?scenario=3&annee=2070)-->290<!--/--> Md € | **<!--chiffre:mesure(part_pib?scenario=3&annee=2070)-->7,3<!--/-->** % | <!--chiffre:mesure(cumul_avenir?scenario=3)-->18 337<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=3)-->−24,1<!--/--> % |
 | 4. Notionnel rétroactif, salariale + patronale | <!--chiffre:mesure(cout_annee?scenario=4&annee=2070)-->414<!--/--> Md € | <!--chiffre:mesure(part_pib?scenario=4&annee=2070)-->10,5<!--/--> % | <!--chiffre:mesure(cumul_avenir?scenario=4)-->17 744<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=4)-->−26,6<!--/--> % |
 | 5. Notionnel dès 2026, salariale + patronale | <!--chiffre:mesure(cout_annee?scenario=5&annee=2070)-->452<!--/--> Md € | <!--chiffre:mesure(part_pib?scenario=5&annee=2070)-->11,4<!--/--> % | <!--chiffre:mesure(cumul_avenir?scenario=5)-->21 102<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=5)-->−12,7<!--/--> % |
-| 6. Notionnel rétroactif, <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % dès 2026, garantie vieillesse | <!--chiffre:mesure(cout_annee?scenario=6&annee=2070)-->324<!--/--> Md € | <!--chiffre:mesure(part_pib?scenario=6&annee=2070)-->8,2<!--/--> % | <!--chiffre:mesure(cumul_avenir?scenario=6)-->16 776<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=6)-->−30,6<!--/--> % |
+| 6. Notionnel rétroactif, taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %, garantie vieillesse | <!--chiffre:mesure(cout_annee?scenario=6&annee=2070)-->324<!--/--> Md € | <!--chiffre:mesure(part_pib?scenario=6&annee=2070)-->8,2<!--/--> % | <!--chiffre:mesure(cumul_avenir?scenario=6)-->16 776<!--/--> Md € | <!--chiffre:mesure(ecart_avenir?scenario=6)-->−30,6<!--/--> % |
 
 Ces chiffres sont recalculés par le modèle : l'emploi projeté suit le scénario
 de référence du COR pour les systèmes 2 à 6. Les pensions déjà servies à la
@@ -1022,7 +1033,7 @@ contrôle et non identité.
 | 3. Notionnel dès 2026, part salariale | <!--chiffre:mesure(solde?scenario=3&annee=2025)-->−0,17<!--/--> %, <!--chiffre:mesure(solde?scenario=3&annee=2025&en=milliards)-->−5,1<!--/--> Md€ | <!--chiffre:mesure(solde_moyen?scenario=3)-->+1,36<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=3&en=milliards)-->+41<!--/--> Md€ | **<!--chiffre:mesure(coefficient?scenario=3)-->1,63<!--/-->** |
 | 4. Notionnel rétroactif, salariale + patronale | <!--chiffre:mesure(solde?scenario=4&annee=2025)-->+3,98<!--/--> %, <!--chiffre:mesure(solde?scenario=4&annee=2025&en=milliards)-->+119<!--/--> Md€ | <!--chiffre:mesure(solde_moyen?scenario=4)-->+1,69<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=4&en=milliards)-->+50<!--/--> Md€ | <!--chiffre:mesure(coefficient?scenario=4)-->1,14<!--/--> |
 | 5. Notionnel dès 2026, salariale + patronale | <!--chiffre:mesure(solde?scenario=5&annee=2025)-->−0,17<!--/--> %, <!--chiffre:mesure(solde?scenario=5&annee=2025&en=milliards)-->−5,1<!--/--> Md€ | <!--chiffre:mesure(solde_moyen?scenario=5)-->−0,24<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=5&en=milliards)-->−7,2<!--/--> Md€ | <!--chiffre:mesure(coefficient?scenario=5)-->1,05<!--/--> |
-| 6. Notionnel rétroactif, <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % dès 2026, garantie vieillesse | <!--chiffre:mesure(solde?scenario=6&annee=2025)-->+2,52<!--/--> %, <!--chiffre:mesure(solde?scenario=6&annee=2025&en=milliards)-->+75<!--/--> Md€ | **<!--chiffre:mesure(solde_moyen?scenario=6)-->−0,30<!--/--> %**, <!--chiffre:mesure(solde_moyen?scenario=6&en=milliards)-->−8,9<!--/--> Md€ | **<!--chiffre:mesure(coefficient?scenario=6)-->1,19<!--/-->** |
+| 6. Notionnel rétroactif, taux unique de <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> %, garantie vieillesse | <!--chiffre:mesure(solde?scenario=6&annee=2025)-->+2,52<!--/--> %, <!--chiffre:mesure(solde?scenario=6&annee=2025&en=milliards)-->+76<!--/--> Md€ | **<!--chiffre:mesure(solde_moyen?scenario=6)-->−0,30<!--/--> %**, <!--chiffre:mesure(solde_moyen?scenario=6&en=milliards)-->−8,9<!--/--> Md€ | **<!--chiffre:mesure(coefficient?scenario=6)-->1,19<!--/-->** |
 
 Les milliards sont ceux de 2025 pour le solde de 2025, et la même part du PIB
 de 2025 pour la moyenne des années projetées : c'est la règle de la page Coût,
@@ -1034,9 +1045,9 @@ les recalcule, et
 fois que le modèle de coût a bougé. Le scénario 6 finit <!--chiffre:mesure(annees_equilibrees?scenario=6)-->15<!--/--> années de
 l'horizon à l'équilibre ou en excédent, et toutes les autres en déficit : <!--chiffre:mesure(solde?scenario=6&annee=2026)-->−3,35<!--/--> point de PIB en 2026 (<!--chiffre:mesure(solde?scenario=6&annee=2026&en=milliards)-->−100<!--/--> Md€ au PIB de 2025),
 <!--chiffre:mesure(solde?scenario=6&annee=2050)-->−0,50<!--/--> en 2050 (<!--chiffre:mesure(solde?scenario=6&annee=2050&en=milliards)-->−15<!--/--> Md€), <!--chiffre:mesure(solde?scenario=6&annee=2070)-->+1,58<!--/--> en 2070 (<!--chiffre:mesure(solde?scenario=6&annee=2070&en=milliards)-->+47,3<!--/--> Md€). C'est le
-coût de transition du taux unique, que les pensions déjà servies creusent les
-premières années, puisqu'elles ne baissent que par étapes. La part de TVA gardée
-et le point de taxe sur la valeur du terrain en couvrent plus de la moitié (plus
+coût de la transition : les premières années, les pensions déjà servies ne
+baissent que par étapes ; à partir de 2030, les salariés du privé versent le taux
+unique. Le point de taxe sur la valeur du terrain en couvre une part (plus
 bas, « La recette suit aussi le TAUX »). L'âge légal de <!--chiffre:mesure(parametre?nom=age_legal_liberal)-->65<!--/--> ans en rend une part,
 en faisant cotiser la moitié de ceux qu'il fait attendre, la part que le recul
 de 60 à <!--chiffre:illustration()-->62<!--/--> ans a mise en emploi en 2010 : `docs/limites.md` dit ce qu'il en
@@ -1120,22 +1131,22 @@ patronale additionnées, appliqué à l'assiette des revenus d'activité :
 salaires et traitements bruts plus revenu mixte des non-salariés,
 **<!--chiffre:mesure(somme_postes?serie=assiette_activite.csv&annee=2024&postes=salaires_bruts|revenu_mixte)-->1 249<!--/--> Md€ en 2024**, certifiés chez l'INSEE (`assiette_activite.csv`). Le
 système de retraite y prélève aujourd'hui <!--chiffre:mesure(recette?quoi=taux_prelevement&annee=2025)-->32,8<!--/--> % de ressources en tout ; la
-proposition en prélèverait <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/-->. Elle ne reconduit pas non plus les
+proposition en prélèverait <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/-->, et davantage tant que des caisses restent à
+part : leurs cotisants gardent leur taux jusqu'à leur entrée au compte. Elle ne
+reconduit pas non plus les
 subventions d'équilibre, dont la fusion supprime l'objet, ni les impôts
-affectés, qui n'acquièrent de droits à personne — sauf la part de TVA qui va
-déjà aux retraites, pour compenser à l'Agirc-Arrco les allègements de
-cotisations, qu'elle garde. Ce taux unique a un coût de
+affectés, qui n'acquièrent de droits à personne, la part de TVA versée à
+l'Agirc-Arrco comprise. Ce taux unique a un coût de
 transition — pendant trente ans, la caisse paie les pensions de l'ancien
 système avec une cotisation ramenée à <!--chiffre:mesure(parametre?nom=taux_cotisation_liberal)-->18<!--/--> % de l'assiette —, et la
 proposition y met une recette hors du travail : la taxe foncière devient une
 taxe sur la valeur du terrain, dont une moitié va aux retraites et l'autre aux
 communes (`Parametres.taux_lvt`, `donnees/lvt.py`). Une
-TVA à taux unique l'a fait du 23 au 24 septembre 2026 ; elle est retirée, les
-quatre taux de TVA d'aujourd'hui restent ce qu'ils sont, et seule la part de
-TVA déjà affectée reste à la retraite. L'âge légal de <!--chiffre:mesure(parametre?nom=age_legal_liberal)-->65<!--/--> ans en rend une part, et le solde
+TVA à taux unique l'a fait du 23 au 24 septembre 2026 ; elle est retirée, et les
+quatre taux de TVA d'aujourd'hui restent ce qu'ils sont. L'âge légal de <!--chiffre:mesure(parametre?nom=age_legal_liberal)-->65<!--/--> ans en rend une part, et le solde
 moyen du scénario s'établit à <!--chiffre:mesure(solde_moyen?scenario=6)-->−0,30<!--/--> % du PIB, <!--chiffre:mesure(solde_moyen?scenario=6&en=milliards)-->−8,9<!--/--> Md€ par an au PIB de 2025,
 contre <!--chiffre:mesure(solde_moyen?scenario=1)-->−1,13<!--/--> %, <!--chiffre:mesure(solde_moyen?scenario=1&en=milliards)-->−34<!--/--> Md€, pour le système actuel : le déficit des
-premières décennies, plus petit que sans ces deux recettes, laisse la place à
+premières décennies, plus petit que sans cette recette, laisse la place à
 un excédent. Son coefficient descend à <!--chiffre:mesure(coefficient?scenario=6&quoi=minimum)-->0,74<!--/--> au plus bas,
 en <!--chiffre:mesure(coefficient?scenario=6&quoi=annee_minimum)-->2026<!--/-->, et atteint <!--chiffre:mesure(coefficient?scenario=6)-->1,193<!--/--> en 2070 ; `docs/chiffrage_plf.md` chiffre
 ce déficit année par année. Les quatre autres scénarios notionnels ne changent que ce qui est PORTÉ

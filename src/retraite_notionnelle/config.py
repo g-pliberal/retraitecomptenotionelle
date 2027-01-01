@@ -885,17 +885,15 @@ class Parametres:
     #: un test le vérifie.
     taux_tva_liberal: float = 0.0
 
-    #: LA PART DE TVA DES RETRAITES EST GARDÉE (décision 79 du programme, 7
-    #: novembre 2026) : « on laisse la TVA à 20 % et on officialise la part
-    #: affectée aux retraites ». La fraction de TVA que l'Acoss reverse à
-    #: l'Agirc-Arrco pour compenser la réduction générale — la seule que la
-    #: loi affecte aux retraites (L. 131-8 du code de la sécurité sociale),
-    #: 0,36 point de PIB en 2026, 11 Md€ — reste une recette de la proposition,
-    #: qui retire les autres impôts affectés, et s'ajoute aux 18 % prélevés sur
-    #: toute l'assiette (le propriétaire, le 9 novembre 2026).
-    #: ``donnees/tva.py`` (``TvaGardee``) dit d'où vient le montant. Faux rend
-    #: la convention d'avant, où elle partait avec eux.
-    tva_des_retraites_gardee: bool = True
+    #: LA TVA DES RETRAITES EST COUPÉE AVEC LES AUTRES IMPÔTS AFFECTÉS, dès la
+    #: bascule (décision 155 du programme, 31 décembre 2026 : « Tout de suite, en
+    #: 2026 »). C'est la fraction que l'Acoss reverse à l'Agirc-Arrco pour
+    #: compenser la réduction générale, la seule que la loi affecte aux retraites
+    #: (L. 131-8 du code de la sécurité sociale) : 0,36 point de PIB en 2026,
+    #: 11 Md€. Vrai rend la variante de la décision 79, où la proposition la
+    #: gardait en plus des 18 % ; ``donnees/tva.py`` (``TvaGardee``) dit d'où
+    #: vient le montant.
+    tva_des_retraites_gardee: bool = False
 
     #: UNE TAXE SUR LA VALEUR DU TERRAIN (LVT) remplace la taxe foncière, à
     #: compter de la bascule : 2 %, dont un point aux retraites et l'autre aux

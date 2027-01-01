@@ -1714,11 +1714,13 @@ def fiche(**reglages: str) -> float:
     """Les cotisations retraite de la fiche de paie, en points du brut.
 
     L'année de référence ; ``quoi=salarie``, ``employeur`` ou ``total``,
-    ``systeme=actuel`` (défaut) ou ``proposition``. Mêmes réglages que ``ecart``.
+    ``systeme=actuel`` (défaut), ``proposition``, au taux unique, ou
+    ``avant_l_entree``, ce qu'elle prélève tant qu'une caisse de l'assuré reste à
+    part. Mêmes réglages que ``ecart``.
     """
-    reference = _fiche_de_reference(reglages)
-    fiche = reference["proposition" if reglages.get("systeme") == "proposition"
-                      else "droit_en_vigueur"]
+    fiches = {"actuel": "droit_en_vigueur", "proposition": "proposition",
+              "avant_l_entree": "avant_l_entree"}
+    fiche = _fiche_de_reference(reglages)[fiches[reglages.get("systeme", "actuel")]]
     quoi = reglages["quoi"]
     montants = {"salarie": fiche["retraite_salarie"], "employeur": fiche["retraite_employeur"],
                 "total": fiche["retraite_salarie"] + fiche["retraite_employeur"]}

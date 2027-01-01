@@ -1,39 +1,35 @@
-"""Les complémentaires sous les décisions 36 à 48 : vivre de ses réserves, puis rejoindre le régime général.
+"""Les complémentaires sous les décisions 36 à 48, 154 et 155 : vivre de ses réserves, puis entrer au compte.
 
-LES DÉCISIONS (``docs/feuille_de_route_programme.md``, action 186, chantier 6).
-La CEG et la CET sont supprimées dès maintenant (36). Une complémentaire garde
-ses autres cotisations jusqu'à son intégration (40, 48), et ses réserves
-paient les recettes qu'elle perd (38). Elle rejoint le régime général l'année
-où elles s'épuisent, pas avant, « dans l'ordre mathématique démontré par notre
-modèle » (37) : mise en résolution, elle voit ses pensions garanties par le
-régime général, qui reprend ses cotisants et ses retraités (39). Elle ne vit
-que de ses cotisations, ni impôt affecté ni argent de l'État (12), sauf la
-compensation des allègements de l'Agirc-Arrco, que la loi en vigueur garde
-(47) ; ses pensions suivent ses règles jusque-là (43).
+LES DÉCISIONS (``docs/feuille_de_route_programme.md``, action 186). Une caisse
+garde ses cotisations et ses pensions tant qu'elle a de l'argent, puis entre
+dans la retraite de base, qui est le compte (154) : l'année où ses réserves
+s'épuisent, pas avant, « dans l'ordre mathématique démontré par notre modèle »
+(37). La CEG et la CET sont supprimées dès maintenant (36), l'argent de l'État
+et les impôts affectés aussi (12), la TVA versée à l'Agirc-Arrco comprise
+(155) ; ses réserves paient les recettes qu'elle perd (38). Entrée, elle voit
+ses pensions garanties par le régime unique, qui reprend ses cotisants et ses
+retraités (39).
 
 CE QUE CE MODULE CALCULE. Pour chaque caisse, de l'année de la bascule à 2070,
 ses réserves en fin d'année, en part de PIB, et l'année où elles passent sous
-zéro : celle de son intégration. Il part de la trajectoire que le COR projette
-à législation inchangée (``comptes_complementaires.csv``, juin 2024), et en
+zéro : celle de son entrée, que la table de la transition porte
+(``data/reference/regles/proposition/transition_des_pensions_en_cours.yaml``)
+et qu'un test y relit. Il part de la trajectoire que le COR projette à
+législation inchangée (``comptes_complementaires.csv``, juin 2024), et en
 retire ce que les décisions coupent :
 
-- à l'Agirc-Arrco, la CEG et la CET, et ce que sa tranche 2 prélève au-delà
-  de 18 % (décision 139 : « 18 % partout » pour le salarié du privé dès la
-  bascule), une part fixe de ses cotisations
+- à l'Agirc-Arrco, la CEG et la CET, une part fixe de ses cotisations
   (:func:`contributions_supprimees_agirc_arrco`), appliquée à ce qu'elle reçoit
   au titre des salaires — cotisations, compensation des allègements, transferts
-  de l'Unédic et du FSV, qui paient aussi la CEG ; la compensation, gardée
-  (décision 47), perd ainsi la part qui couvrait la CEG ;
+  de l'Unédic et du FSV, qui paient aussi la CEG ; puis la TVA qui compense les
+  allègements, moins la part qui couvrait la CEG, déjà retirée
+  (:func:`tva_retiree`) ;
 - aux autres, les impôts et taxes affectés : les droits sur les alcools de la
   complémentaire agricole (décision 12).
 
-Et il baisse les pensions que l'État fixe (décision 43) : celles de toutes les
-complémentaires sauf l'Agirc-Arrco, dès la bascule, par cinquièmes
-(décisions 2 et 3), et sur les seules pensions servies à la bascule, non sur
-celles qu'une caisse liquide ensuite à ses règles (le propriétaire, le
-7 novembre 2026). La baisse est celle que le coût agrégé du scénario 6 fait
-subir au stock (:func:`baisses_du_modele`) : celle du cas type de la caisse
-quand la grille du coût en a un, celle de l'ensemble sinon.
+Les pensions, elles, restent celles que le COR projette : aucune ne baisse
+avant l'entrée de sa caisse (154 ; les décisions 43 et 86 les baissaient dès la
+bascule, quand l'État les fixe).
 
 Les réserves de départ sont celles de fin 2025, en valeur de marché (COR,
 juin 2026, tableau 2.3 : ``reserves_regimes.csv``), rapportées au PIB de 2025.
@@ -65,13 +61,19 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
-from dataclasses import dataclass, field
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field, replace
+from functools import cache, partial
 from pathlib import Path
 
 from .contributions_equilibre import charger_contributions_equilibre
-from .donnees.chargement import charger_serie_annuelle, charger_yaml
+from .donnees.chargement import charger_serie_annuelle
+from .donnees.compensation_agirc_arrco import (
+    POINTS_AGIRC_ARRCO, POINTS_DE_CEG, CompensationAgircArrco,
+)
 from .donnees.financement_regimes import StructureFinancement
-from .donnees.regimes import fiche_de_regime
+from .donnees.macro import DonneesMacro
+from .donnees.regimes import charger_taux_annuels, fiche_de_regime
 from .somme import somme_ordonnee
 
 #: La dernière année projetée : celle du classeur du COR.
@@ -86,17 +88,6 @@ RENDEMENT_MAXIMAL = 0.05
 #: la CET : la dernière que le Chiffr'Agirc-Arrco 2026 publie.
 ANNEE_DES_ASSIETTES = 2024
 
-#: Les années sur lesquelles la baisse des pensions se fait, par parts égales :
-#: « en cinq ans au plus » (décision 3), par cinquièmes (la piste du chantier 2,
-#: retenue par le propriétaire le 7 novembre 2026 pour les complémentaires).
-ANNEES_DE_BAISSE = 5
-
-#: Ce qu'un salarié du privé verse au plus, régime général et Agirc-Arrco
-#: réunis, dès la bascule : « 18 % dès le premier jour » (décision 111), et
-#: « 18 % partout » (décision 139). Au-dessus du plafond, l'Agirc-Arrco
-#: prélève seule 21,59 % : sa tranche 2 est ramenée à ce taux.
-TAUX_MAXIMAL = 0.18
-
 
 @dataclass(frozen=True)
 class Caisse:
@@ -105,34 +96,32 @@ class Caisse:
     code: str
     libelle: str
     cor: str
+    #: Le régime du catalogue qui sert ses pensions ; pour les sections des
+    #: professions libérales, que le COR compte ensemble, celle de la grille du coût.
+    regime: str
     #: Les impôts du compte du COR vont au régime de base de la même caisse,
     #: non à la complémentaire : la CNBF, dont le COR consolide les deux.
     impots_au_regime_de_base: bool = False
     #: Le code de son régime de base dans ``reserves_regimes.csv``, quand le COR
     #: les projette ensemble : la complémentaire en prend sa part.
     base: str | None = None
-    #: L'État fixe ses pensions, et les baisse dès la bascule (décision 43) :
-    #: toutes, sauf l'Agirc-Arrco, qui fixe les siennes par accord (L. 921-4).
-    pensions_fixees_par_l_etat: bool = True
-    #: Le cas type de la grille du coût qui en relève, dont la baisse est la
-    #: sienne ; sans cas type, celle de l'ensemble.
-    cas_type: str | None = None
 
 
 CAISSES: tuple[Caisse, ...] = (
     Caisse("msa_exploitants_complementaire",
            "Complémentaire des exploitants agricoles (RCO)",
-           "msa_exploitants_complementaire", cas_type="exploitant_agricole"),
-    Caisse("agirc_arrco", "Agirc-Arrco", "agirc_arrco", pensions_fixees_par_l_etat=False),
-    Caisse("ircantec", "Ircantec", "ircantec", cas_type="contractuel_public"),
+           "msa_exploitants_complementaire", "msa_rco"),
+    Caisse("agirc_arrco", "Agirc-Arrco", "agirc_arrco", "agirc_arrco"),
+    Caisse("ircantec", "Ircantec", "ircantec", "ircantec"),
     Caisse("cnbf_complementaire", "Complémentaire des avocats (CNBF)", "cnbf",
-           impots_au_regime_de_base=True, base="cnbf"),
+           "cnbf_complementaire", impots_au_regime_de_base=True, base="cnbf"),
     Caisse("rci_complementaire", "Complémentaire des indépendants (RCI)",
-           "rci_complementaire", cas_type="artisan"),
+           "rci_complementaire", "rci"),
     Caisse("cnavpl_complementaire",
            "Sections complémentaires des libéraux (dix, consolidées)",
-           "cnavpl_complementaire", cas_type="profession_liberale"),
-    Caisse("crpnpac", "Personnel navigant de l'aviation civile (CRPNPAC)", "crpnpac"),
+           "cnavpl_complementaire", "cipav_complementaire"),
+    Caisse("crpnpac", "Personnel navigant de l'aviation civile (CRPNPAC)", "crpnpac",
+           "crpnpac"),
 )
 
 #: Les codes du classeur du COR que la projection lit.
@@ -144,7 +133,7 @@ def _lignes(chemin: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(l for l in flux if not l.lstrip().startswith("#")))
 
 
-# --- Ce que la décision 36 retire à l'Agirc-Arrco -------------------------
+# --- Ce que les décisions 36 et 155 retirent à l'Agirc-Arrco ---------------
 
 
 @dataclass(frozen=True)
@@ -156,16 +145,13 @@ class ContributionsSupprimees:
     ceg_meur: float
     cet_meur: float
     cotisations_meur: float
-    #: Ce que la tranche 2 ramenée à :data:`TAUX_MAXIMAL` retire (décision 139).
-    tranche_2_meur: float = 0.0
 
     @property
     def part(self) -> float:
-        """La part de ce que l'Agirc-Arrco prélève sur les salaires que la CEG,
-        la CET et la baisse de sa tranche 2 font, et que les décisions 36 et
-        139 lui retirent."""
-        retire = self.ceg_meur + self.cet_meur + self.tranche_2_meur
-        return retire / (self.cotisations_meur + self.ceg_meur + self.cet_meur)
+        """La part de ce que l'Agirc-Arrco prélève sur les salaires que la CEG
+        et la CET font, et que la décision 36 lui retire."""
+        retire = self.ceg_meur + self.cet_meur
+        return retire / (self.cotisations_meur + retire)
 
 
 def _taux_agirc_arrco(racine: Path, annee: int) -> dict[str, float]:
@@ -179,6 +165,13 @@ def _taux_agirc_arrco(racine: Path, annee: int) -> dict[str, float]:
     return taux
 
 
+def _assiettes_agirc_arrco(racine: Path, annee: int) -> dict[tuple[str, str], float]:
+    """Ce que l'Agirc-Arrco publie d'une année, par périmètre et par poste."""
+    return {(l["perimetre"], l["poste"]): float(l["valeur"])
+            for l in _lignes(racine / "reference" / "regimes" / "assiettes_agirc_arrco.csv")
+            if int(l["annee"]) == annee}
+
+
 def contributions_supprimees_agirc_arrco(
         racine: Path, annee: int = ANNEE_DES_ASSIETTES) -> ContributionsSupprimees:
     """La CEG et la CET de l'année, à leurs taux, sur les assiettes de
@@ -190,9 +183,7 @@ def contributions_supprimees_agirc_arrco(
     nombre la part des cotisants en équivalent temps plein au-dessus du plafond,
     rapportée à la masse divisée par le salaire moyen.
     """
-    valeurs = {(l["perimetre"], l["poste"]): float(l["valeur"])
-               for l in _lignes(racine / "reference" / "regimes" / "assiettes_agirc_arrco.csv")
-               if int(l["annee"]) == annee}
+    valeurs = _assiettes_agirc_arrco(racine, annee)
     tranche_1 = valeurs[("ieg_compris", "tranche_1")]
     tranche_2 = valeurs[("ieg_compris", "tranche_2")]
     total = valeurs[("ieg_compris", "total")]
@@ -213,83 +204,34 @@ def contributions_supprimees_agirc_arrco(
         ceg_meur=ceg_t1 * tranche_1 + ceg_t2 * tranche_2,
         cet_meur=cet * (tranche_1_au_dessus + tranche_2),
         cotisations_meur=taux["tranche_1"] * tranche_1 + taux["tranche_2"] * tranche_2,
-        tranche_2_meur=max(0.0, taux["tranche_2"] - TAUX_MAXIMAL) * tranche_2,
     )
 
 
-# --- La baisse des pensions avant l'intégration ----------------------------
+def _pib(racine: Path, annee: int) -> float:
+    """Le PIB d'une année en millions d'euros : publié, puis prolongé par sa
+    croissance nominale, comme le coût le prolonge (:func:`.cout._avenir`)."""
+    publie = charger_serie_annuelle(
+        racine / "reference" / "macro" / "pib_courant.csv", "pib_meur", nom="pib_courant")
+    pib = publie(min(annee, publie.derniere_annee))
+    if annee > publie.derniere_annee:
+        croissance = DonneesMacro(racine).pib_nominal
+        for un in range(publie.derniere_annee + 1, annee + 1):
+            pib *= 1.0 + croissance(un)
+    return pib
 
 
-@dataclass(frozen=True)
-class BaisseDuStock:
-    """La baisse des pensions qu'une caisse sert à la bascule.
+def tva_retiree(racine: Path, annee: int) -> float:
+    """Ce que la TVA que l'État ne verse plus à l'Agirc-Arrco (décision 155) lui
+    retire en ``annee``, en part de PIB, en plus de la CEG.
 
-    ``taux`` : la part de ces pensions que le scénario 6 retire, la baisse
-    faite (négative, il les relève) ; ``part_du_stock`` : la part de la
-    dépense de la caisse qu'elles font encore, année par année, ceux qui les
-    touchent mourant peu à peu. Les pensions que la caisse liquide après la
-    bascule, à ses règles, ne baissent pas."""
-
-    taux: float
-    part_du_stock: dict[int, float]
-
-    def economie(self, annee: int, debut: int, annees_de_baisse: int = ANNEES_DE_BAISSE) -> float:
-        """La part de la dépense de la caisse que la baisse retire en ``annee``,
-        la bascule étant ``debut`` : un cinquième de la baisse la première
-        année, deux la deuxième, la baisse entière la cinquième."""
-        avancement = min(1.0, (annee - debut + 1) / annees_de_baisse)
-        return avancement * self.taux * self.part_du_stock.get(annee, 0.0)
-
-
-def _baisse_du_cout(cout, bascule: int) -> BaisseDuStock:
-    """La baisse que le coût agrégé fait subir au stock, une fois entière : un
-    moins le rapport des masses de droits directs du scénario 6 et du droit en
-    vigueur, l'année de la bascule, si elle se faisait d'un coup
-    (``AvenirAnnuel.rapport_baisse_entiere`` ; le coût, lui, l'étale), sur la
-    part directe de la dépense — les réversions servies à la bascule sont
-    gardées (décision 16) ; la garantie vieillesse, que le régime général paie,
-    n'y entre pas."""
-    annees = {annuelle.annee: annuelle for annuelle in cout.avenir.annees}
-    annuelle = annees[bascule]
-    taux = (1.0 - annuelle.rapport_baisse_entiere) * (1.0 - annuelle.part_derives)
-    # La part du stock que le coût donne passe un peu au-dessus de un les
-    # premières années pour un cas type qui ne liquide pas encore : le stock y
-    # est revalorisé aux prix, la masse du droit en vigueur à la valeur de
-    # service de chaque régime (:func:`.cout.coefficient_servi`). La part d'une
-    # dépense ne dépasse pas la dépense.
-    return BaisseDuStock(taux=taux, part_du_stock={
-        annee: min(1.0, annees[annee].part_stock) for annee in range(bascule, FIN + 1)})
-
-
-def baisses_du_modele(parametres=None) -> dict[str, BaisseDuStock]:
-    """La baisse des pensions de chaque complémentaire que l'État règle, au
-    coût agrégé du scénario 6 (:func:`.memoire.cout`).
-
-    Une caisse dont la grille du coût a un cas type prend la baisse de ce cas
-    type seul — sa grille réduite à lui, sous la même règle ; les autres,
-    celle de l'ensemble, que la page Coût montre. La baisse d'un cas type vaut
-    pour toute la pension de ses retraités, base et complémentaire : la
-    complémentaire en prend autant, en proportion.
-    """
-    from . import memoire
-    from .castypes import CAS_TYPES
-    from .config import Parametres
-
-    parametres = parametres if parametres is not None else Parametres()
-    bascule = parametres.annee_bascule
-    ensemble = _baisse_du_cout(memoire.cout(parametres), bascule)
-    baisses = {}
-    for caisse in CAISSES:
-        if not caisse.pensions_fixees_par_l_etat:
-            continue
-        if caisse.cas_type is None:
-            baisses[caisse.code] = ensemble
-            continue
-        grille = tuple(cas for cas in CAS_TYPES if cas.code == caisse.cas_type)
-        baisses[caisse.code] = _baisse_du_cout(
-            memoire.cout(parametres, cas_types=grille, ponderation="egale",
-                         comptes=False, assiette=False), bascule)
-    return baisses
+    Elle compense les cotisations patronales que la réduction générale efface
+    (:class:`~.donnees.compensation_agirc_arrco.CompensationAgircArrco`), CEG
+    comprise : la CEG supprimée (36), sa part ne se perd pas une seconde fois.
+    Au-delà de la dernière année publiée, la part de PIB de celle-ci."""
+    compensation = CompensationAgircArrco(racine)
+    publiee = min(max(annee, compensation.premiere_annee), compensation.derniere_annee)
+    return (compensation.montant(publiee) / _pib(racine, publiee)
+            * (1.0 - POINTS_DE_CEG / POINTS_AGIRC_ARRCO))
 
 
 # --- La projection --------------------------------------------------------
@@ -308,11 +250,8 @@ class Projection:
     depenses: dict[int, float] = field(default_factory=dict)
     recettes: dict[int, float] = field(default_factory=dict)
     pertes: dict[int, float] = field(default_factory=dict)
-    #: Ce que la baisse des pensions servies à la bascule lui épargne, déjà
-    #: retiré de ses dépenses.
-    economies: dict[int, float] = field(default_factory=dict)
-    #: L'année où ses réserves passent sous zéro, et où elle rejoint le régime
-    #: général ; ``None`` si elle tient jusqu'en 2070.
+    #: L'année où ses réserves passent sous zéro, et où elle entre au compte ;
+    #: ``None`` si elle tient jusqu'en 2070.
     annee_integration: int | None = None
 
 
@@ -390,27 +329,33 @@ def _trajectoire_du_cor(comptes, regime: str) -> tuple[dict[int, float], dict[in
     return trajectoire, facteurs
 
 
+def _postes_du_cor(caisse: Caisse, comptes, structure) -> Callable[[str, int], float]:
+    """Un poste du financement de la caisse, une année, en part de PIB : sa part,
+    rapportée au financement total, que le besoin de financement complète."""
+    parts = _Parts(structure, caisse.cor)
+    ressources = comptes[(caisse.cor, "ressources")]
+
+    def montant(poste: str, annee: int) -> float:
+        financement = ressources[annee] / (1.0 - parts("besoin_de_financement", annee))
+        return parts(poste, annee) * financement
+
+    return montant
+
+
 def _projeter(caisse: Caisse, comptes, structure, reserves_2025, pib_2025: float,
               debut: int, part_supprimee: float, reserves_techniques: bool,
-              impots_affectes_gardes: bool, baisse: BaisseDuStock | None,
-              annees_de_baisse: int) -> Projection:
-    parts = _Parts(structure, caisse.cor)
+              impots_affectes_gardes: bool, tva: Callable[[int], float]) -> Projection:
+    montant = _postes_du_cor(caisse, comptes, structure)
     echelle = _part_de_la_complementaire(caisse, reserves_2025)
     trajectoire, facteurs = _trajectoire_du_cor(comptes, caisse.cor)
     ressources = comptes[(caisse.cor, "ressources")]
     depenses = comptes[(caisse.cor, "depenses")]
 
-    def montant(poste: str, annee: int) -> float:
-        """Un poste de financement en part de PIB : sa part, rapportée au
-        financement total, que le besoin de financement complète."""
-        financement = ressources[annee] / (1.0 - parts("besoin_de_financement", annee))
-        return parts(poste, annee) * financement
-
     def perte(annee: int) -> float:
         if caisse.code == "agirc_arrco":
             salaires = somme_ordonnee(montant(p, annee) for p in (
                 "cotisations", "impots_et_taxes", "transferts"))
-            return part_supprimee * salaires
+            return part_supprimee * salaires + tva(annee)
         if caisse.impots_au_regime_de_base or not impots_affectes_gardes:
             return montant("impots_et_taxes", annee)
         return 0.0
@@ -426,64 +371,128 @@ def _projeter(caisse: Caisse, comptes, structure, reserves_2025, pib_2025: float
             rendement = min(RENDEMENT_MAXIMAL,
                             montant("autres_produits", annee) / trajectoire[annee - 1])
         pertes = echelle * perte(annee)
-        # Les dépenses : celles du COR, moins ce que la baisse des pensions
-        # servies à la bascule épargne.
-        economie = 0.0 if baisse is None else (
-            baisse.economie(annee, debut, annees_de_baisse) * echelle * depenses[annee])
         # Les recettes : celles du COR, moins ce que les décisions coupent,
         # plus ou moins ce que rapporte l'écart de réserves à sa trajectoire.
         projection.recettes[annee] = (echelle * ressources[annee] - pertes
                                       + rendement * ecart)
-        ecart = (facteurs[annee] + rendement) * ecart - pertes + economie
+        ecart = (facteurs[annee] + rendement) * ecart - pertes
         reserves = echelle * trajectoire[annee] + ecart
         projection.reserves[annee] = reserves
-        projection.depenses[annee] = echelle * depenses[annee] - economie
+        projection.depenses[annee] = echelle * depenses[annee]
         projection.pertes[annee] = pertes
-        projection.economies[annee] = economie
         if reserves < 0:
-            return Projection(caisse=caisse, reserves=projection.reserves,
-                              depenses=projection.depenses, recettes=projection.recettes,
-                              pertes=projection.pertes, economies=projection.economies,
-                              annee_integration=annee)
+            return replace(projection, annee_integration=annee)
     return projection
 
 
 def projeter_les_caisses(racine: Path, *, debut: int | None = None,
                          reserves_techniques: bool = False,
                          impots_affectes_gardes: bool = False,
-                         baisses: dict[str, BaisseDuStock] | None = None,
-                         annees_de_baisse: int = ANNEES_DE_BAISSE) -> dict[str, Projection]:
-    """Chaque complémentaire sous les décisions 36 à 48, de la bascule à 2070.
+                         tva_gardee: bool = False) -> dict[str, Projection]:
+    """Chaque complémentaire sous les décisions, de la bascule à 2070.
 
     ``reserves_techniques`` part des seules réserves techniques de
     l'Agirc-Arrco, son fonds de roulement mis à part. ``impots_affectes_gardes``
     lit la décision 48 à la lettre — une complémentaire « ne perd que la CEG et
     la CET » — et laisse ses impôts à la complémentaire agricole.
-
-    ``baisses`` : la baisse des pensions servies à la bascule, par caisse ;
-    sans elle, celle du modèle (:func:`baisses_du_modele`), qui calcule le
-    coût ; ``{}``, aucune, les années les plus précoces. ``annees_de_baisse`` :
-    les années sur lesquelles elle se fait, un la faisant d'un coup.
+    ``tva_gardee`` laisse à l'Agirc-Arrco la TVA qui compense les allègements,
+    comme avant la décision 155.
     """
     if debut is None:
         from .config import Parametres
         debut = Parametres().annee_bascule
-    if baisses is None:
-        baisses = baisses_du_modele()
     comptes = _comptes(racine)
     structure = StructureFinancement(racine)
     reserves_2025 = _reserves_2025(racine)
-    pib = charger_serie_annuelle(racine / "reference" / "macro" / "pib_courant.csv",
-                                 "pib_meur", nom="pib_courant")(debut - 1) / 1e3
+    pib = _pib(racine, debut - 1) / 1e3
     part_supprimee = contributions_supprimees_agirc_arrco(racine).part
+    tva = (lambda annee: 0.0) if tva_gardee else cache(partial(tva_retiree, racine))
     return {caisse.code: _projeter(caisse, comptes, structure, reserves_2025, pib, debut,
                                    part_supprimee, reserves_techniques, impots_affectes_gardes,
-                                   baisses.get(caisse.code), annees_de_baisse)
+                                   tva)
             for caisse in CAISSES}
 
 
 def ordre_d_integration(projections: dict[str, Projection]) -> list[tuple[str, int | None]]:
-    """Les caisses dans l'ordre où elles rejoignent le régime général ; celles
-    qui tiennent jusqu'en 2070 à la fin."""
+    """Les caisses dans l'ordre où elles entrent au compte ; celles qui tiennent
+    jusqu'en 2070 à la fin."""
     return sorted(((code, p.annee_integration) for code, p in projections.items()),
                   key=lambda paire: (paire[1] is None, paire[1] or 0))
+
+
+# --- Ce que ses cotisants versent tant qu'elle reste à part --------------------
+
+
+def _taux_de_base(racine: Path, annee: int) -> dict[str, float]:
+    """Ce qu'un salarié et son employeur versent au régime général sous le
+    plafond, et au-delà, où seule la cotisation déplafonnée est due."""
+    annees = charger_taux_annuels(racine)["regime_general"]
+
+    def taux(champ: str) -> float:
+        return annees[max(a for a, champs in annees.items() if a <= annee and champ in champs)][champ]
+
+    deplafonne = taux("taux_cotisation_deplafonnee")
+    return {"tranche_1": taux("taux_cotisation_retraite") + deplafonne, "tranche_2": deplafonne}
+
+
+def part_au_dela_agirc_arrco(racine: Path, taux_unique: float, annee: int) -> float:
+    """Ce que les salariés du privé et leurs employeurs versent en tout au-dessus
+    de ``taux_unique``, en part de ce que l'Agirc-Arrco en reçoit, aux taux de
+    ``annee`` et sur les assiettes que la caisse publie, tranche par tranche."""
+    assiettes = _assiettes_agirc_arrco(racine, ANNEE_DES_ASSIETTES)
+    base, complementaire = _taux_de_base(racine, annee), _taux_agirc_arrco(racine, annee)
+    plus, recu = (somme_ordonnee(assiettes[("ieg_compris", tranche)] * taux(tranche)
+                                 for tranche in ("tranche_1", "tranche_2"))
+                  for taux in (lambda t: base[t] + complementaire[t] - taux_unique,
+                               complementaire.__getitem__))
+    return plus / recu
+
+
+class CotisationsAPart:
+    """Ce que les cotisants d'une caisse à part continuent de verser jusqu'à son
+    entrée au compte (décisions 40 et 154), en part de PIB : la recette que la
+    page Coût ajoute aux 18 % de tous.
+
+    LE NIVEAU EST CELUI DU COR, qui projette les cotisations de chaque caisse ;
+    ce que l'assuré verse en tout au-dessus du taux unique s'en déduit par une
+    PART. Celle des salariés du privé se lit sur les assiettes que l'Agirc-Arrco
+    publie (:func:`part_au_dela_agirc_arrco`) ; celle des autres, sur leur
+    carrière type de la grille du coût : presque tout ce que versent le
+    contractuel et l'artisan, dont la base prend déjà près de 18 %, mais un quart
+    seulement de ce que verse le libéral, dont la base en prend bien moins.
+    """
+
+    def __init__(self, racine: Path, taux_unique: float) -> None:
+        self._racine = racine
+        self._taux_unique = taux_unique
+        self._part_supprimee = contributions_supprimees_agirc_arrco(racine).part
+        comptes, structure = _comptes(racine), StructureFinancement(racine)
+        reserves = _reserves_2025(racine)
+        self._caisses = {
+            caisse.regime: (_postes_du_cor(caisse, comptes, structure),
+                            _part_de_la_complementaire(caisse, reserves))
+            for caisse in CAISSES}
+
+    def versees(self, regime: str, annee: int) -> float:
+        """Ce que la caisse de ``regime`` appelle de cotisations, sans la CEG ni la
+        CET que la décision 36 supprime, avant les allègements : ce qu'elle en
+        reçoit, et l'impôt qui compense ce que la réduction générale en efface."""
+        montant, echelle = self._caisses[regime]
+        cotisations = montant("cotisations", annee)
+        if regime == "agirc_arrco":
+            return (cotisations + montant("impots_et_taxes", annee)) * (1.0 - self._part_supprimee)
+        return echelle * cotisations
+
+    def au_dela(self, annee: int, parts: Mapping[str, float]) -> dict[str, float]:
+        """Ce que les cotisants de chaque caisse encore à part versent au-dessus du
+        taux unique. ``parts`` vient de la grille et nomme ces caisses ; de
+        l'Agirc-Arrco s'ôte ce que la réduction générale efface, que l'État ne
+        compense plus (décision 155)."""
+        au_dela = {}
+        for regime, part in parts.items():
+            if regime == "agirc_arrco":
+                part = part_au_dela_agirc_arrco(self._racine, self._taux_unique, annee)
+            au_dela[regime] = part * self.versees(regime, annee)
+            if regime == "agirc_arrco":
+                au_dela[regime] -= tva_retiree(self._racine, annee)
+        return au_dela

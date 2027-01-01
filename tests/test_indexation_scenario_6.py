@@ -34,10 +34,11 @@ def _par_annee(cout):
 
 
 def test_la_regle_d_avant_baisse_d_un_coup_ce_que_le_modele_etale():
-    """La règle d'avant est la baisse entière dès la bascule, puis les prix : le
-    modèle, qui l'étale par cinquièmes et mène ensuite les pensions en cours
-    par la masse salariale, sert davantage chaque année à compter d'elle, et la
-    même chose avant."""
+    """La règle d'avant est la baisse entière dès la bascule, toutes caisses au
+    compte, puis les prix : le modèle, qui l'étale par cinquièmes, laisse une
+    caisse servir les siennes jusqu'à son entrée et mène ensuite les pensions
+    en cours par la masse salariale, sert davantage chaque année à compter
+    d'elle, et la même chose avant."""
     modele, avant = memoire.cout(), _sous("avant", "cor")
     rapports = {ligne.annee: ligne.rapports[LIBERAL] for ligne in avant.avenir.annees}
     for ligne in modele.avenir.annees:
@@ -47,7 +48,7 @@ def test_la_regle_d_avant_baisse_d_un_coup_ce_que_le_modele_etale():
             assert rapports[ligne.annee] < ligne.rapports[LIBERAL], ligne.annee
         if ligne.annee <= 2026:
             assert rapports[ligne.annee] == pytest.approx(
-                ligne.rapport_baisse_entiere, rel=1e-12)
+                ligne.rapport_au_compte, rel=1e-12)
 
 
 def test_sous_alpha_un_le_scenario_6_sert_moins_a_compter_de_la_bascule():

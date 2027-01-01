@@ -177,7 +177,7 @@ export const TableConversion = Object.freeze({
  * ouverts sous le nouveau régime suivent sa règle ; `reindexe`, la réforme
  * fait passer tout le stock à la règle du compte le jour de la bascule.
  * Scénarios 3 et 5 seulement : la proposition (6) a sa transition
- * (`RevalorisationServie.pensionEnCours`), qu'aucun réglage ne change.
+ * (`RevalorisationServie.coefficientsDeLaProposition`), qu'aucun réglage ne change.
  */
 export const RevalorisationStock = Object.freeze({
   PRIX: "prix",
@@ -381,10 +381,10 @@ export const PARAMETRES_DEFAUT = Object.freeze({
   //: dire « la TVA n'est pas réformée », et non « une TVA à zéro ». Voir
   //: `config.py`.
   taux_tva_liberal: 0.0,
-  //: La part de TVA qui va déjà aux retraites — la compensation de la
-  //: réduction générale à l'Agirc-Arrco — est gardée (décision 79 du
-  //: programme) ; faux rend la convention d'avant. Voir `config.py`.
-  tva_des_retraites_gardee: true,
+  //: La part de TVA qui va aujourd'hui aux retraites — la compensation de la
+  //: réduction générale à l'Agirc-Arrco — est coupée dès la bascule (décision
+  //: 155 du programme) ; vrai la garde, comme avant. Voir `config.py`.
+  tva_des_retraites_gardee: false,
   //: Une taxe sur la valeur du terrain (LVT) à 2 % remplace la taxe foncière,
   //: dont un point va aux retraites (décisions 80 et 81), pour un rendement
   //: locatif du terrain de 3 %. Un taux nul : la taxe foncière reste. Seul le

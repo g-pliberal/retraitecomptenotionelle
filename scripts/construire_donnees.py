@@ -140,7 +140,7 @@ CALIBRATIONS = DONNEES / "derive" / "calibrations_mortalite.json"
 #: qu'un site en cache ne lise pas un paquet qu'il ne comprend pas : le site
 #: attend la sienne (``VERSION_PAQUET``, ``moteur/js/contexte.js``), et redemande
 #: au serveur un paquet qui n'a pas celle-là, depuis le 11 octobre 2026.
-VERSION = 55
+VERSION = 56
 
 
 def _serie(serie: SerieAnnuelle) -> dict:
@@ -417,12 +417,12 @@ def _comptes_retraite() -> dict:
         f"{debut}-{fin}": dict(sorted(taux.items()))
         for (debut, fin), taux in sorted(decomposition.croissances.items())
     }
-    # La part de TVA que la proposition garde, en part de PIB, sur les années
-    # que le rapport publie : ce que le partage retranche du poste avant de le
-    # couper en deux (``restitution.py``). Le PIB qui la rapporte est celui
-    # que le coût projette ; le portage n'a qu'à la lire.
+    # La TVA que l'Agirc-Arrco reçoit, en part de PIB, sur les années que le
+    # rapport publie : sous la variante qui la lui garde, le partage la
+    # retranche du poste avant de le couper en deux (``restitution.py``). Le PIB
+    # qui la rapporte est celui que le coût projette ; le portage n'a qu'à la lire.
     from retraite_notionnelle.restitution import Restitution
-    restitution = Restitution(DONNEES)
+    restitution = Restitution(DONNEES, tva_gardee=True)
     if restitution.gardee:
         compensation = restitution.gardee._compensation
         paquet["tva_gardee"] = {
@@ -3181,8 +3181,8 @@ def construire(bilan: bytes, agregats: bytes) -> bytes:
         "sortes_d_evenement": _sortes_d_evenement(),
         "neutralisations": _neutralisations(),
         "univers": _univers(),
-        # Le sort de chaque caisse sous la transition des pensions en cours de la
-        # proposition (`RevalorisationServie.sortDe`).
+        # L'entrée de chaque caisse au compte de la proposition, et les années que ses
+        # pensions mettent à le rejoindre (`Transition`, `transition.js`).
         "transition_des_pensions_en_cours": transition_des_pensions_en_cours(DONNEES),
         "services_ouvrant_pension": _services_ouvrant_pension(),
         "surcote_parentale": _surcote_parentale(),

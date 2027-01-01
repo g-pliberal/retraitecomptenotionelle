@@ -2042,7 +2042,9 @@ def test_la_ligne_de_la_proposition_fait_ses_montants(nom, champs):
     rente volontaire fait le montant affiché : à l'euro, comme un lecteur les
     additionne. Arrondis un à un, 2 316 + 10 + 10 y faisaient 2 336 € sous
     « jusqu'à 2 337 ». Le plancher est aussi celui que le résumé écrit en tête
-    de page."""
+    de page. Le cadre parti en 2027 et le médecin n'ont pas de rente : leur
+    complémentaire garde des réserves le jour de leur départ, et le pilier ne
+    vient qu'avec le taux unique (décision 156) ; leur montant est le plancher."""
     corps = rendre("/simuler", champs)[1]
     bloc = _bloc(corps, '<span class="titre">4. La proposition',
                  '<div class="glose">')
@@ -2051,10 +2053,13 @@ def test_la_ligne_de_la_proposition_fait_ses_montants(nom, champs):
         bloc, re.S).group(1)))
     ligne = html.unescape(re.sub(r"\s+", " ", re.sub(
         r"<[^>]+>", " ", bloc.partition('<span class="composition">')[2])))
+    resume = _bloc(corps, "Avec notre proposition", "</p>")
+    if nom in ("cadre", "médecin"):
+        assert ligne == "" and _euros(resume)[0] == montant, f"{nom} : {ligne} {resume}"
+        return
     repartition, obligatoire, plancher, volontaire = _euros(ligne)
     assert repartition + obligatoire == plancher, f"{nom} : {ligne}"
     assert plancher + volontaire == montant, f"{nom} : {ligne} sous {montant} €"
-    resume = _bloc(corps, "Avec notre proposition", "</p>")
     assert _euros(resume)[:2] == [plancher, montant], f"{nom} : {resume}"
 
 
@@ -4142,15 +4147,38 @@ def test_la_cascade_suit_la_liste_des_systemes():
     # que les trois autres quarts, en milliards.
     assert marches[0].valeur == pytest.approx(-0.075)
 
-    # Tant que la baisse des pensions en cours n'est pas entière, ce que la
-    # proposition sert de plus que sa cible est une marche à part, et non un
-    # effet de sa cotisation : la cible à 0,8 du système actuel, elle en ôte un
-    # cinquième de 900, que l'étalement rend.
+    # Tant que toutes les pensions ne sont pas au compte, ce que la proposition
+    # sert de plus que lui est une marche à part, et non un effet de sa
+    # cotisation : le compte à 0,8 du système actuel, elle en ôte un cinquième
+    # de 900, que le passage par étapes rend.
     marches = pages._marches_cascade(1000.0, 0.1, rapports, libelles, 0.0, 0.25, 0.8)
     assert [marche.libelle for marche in marches] == attendus[:-1] + [
-        "Baisse par étapes", "Garantie vieillesse"]
+        "Passage par étapes", "Garantie vieillesse"]
     assert marches[-3].valeur == pytest.approx(-0.18)
     assert marches[-2].valeur == pytest.approx(0.18)
+
+
+@pytest.mark.parametrize("annee", [2026, 2030, 2050])
+def test_la_cascade_met_a_part_ce_que_la_proposition_verse_au_dela_du_compte(annee):
+    """En 2026, la proposition verse encore presque tout ce que les pensions en
+    cours touchaient, et l'Agirc-Arrco garde ses règles : ce supplément n'est
+    pas un effet de la cotisation unique, c'est le passage par étapes
+    (décisions 87 et 154 du programme). La page ne le montrait plus, faute de
+    lire le rapport sous son nom. Il dure tant qu'une caisse est à part."""
+    ligne = site().contexte.cout().solde.annee(annee)
+    au_compte = site().contexte.cout().avenir.annee(annee).rapport_au_compte
+    pib = pages._pib_de_conversion(site().contexte.comptes(), annee) / 1000
+    directe = ligne.depense("actuel") * (1.0 - ligne.part_derives) * pib
+    corps = html.unescape(rendre("/cout", {"cascade": str(annee)})[1])
+    marches = {ligne_[0]: ligne_[1] for ligne_ in _cellules(_bloc(
+        corps, "Les chiffres de cette cascade", "</table>")) if ligne_}
+    passage = next(valeur for nom, valeur in marches.items()
+                   if nom.startswith("Passage par étapes"))
+    attendu = directe * (ligne.rapports["notionnel_liberal"] - au_compte)
+    assert attendu > 1.0
+    assert float(passage.replace("+", "").replace(",", ".")) == pytest.approx(attendu, abs=0.06)
+    glose = next(nom for nom in marches if nom.startswith("Passage par étapes"))
+    assert "chaque complémentaire garde ses règles tant qu'elle a des réserves" in glose
 
 
 @pytest.mark.parametrize("annee", [2026, 2030, 2050])
@@ -6096,12 +6124,12 @@ def test_la_carte_des_flux_dessine_le_compte_de_la_bascule(contexte):
     assert "Impôts" not in sources["notionnel_liberal"]
     # Une TVA à taux unique entrerait au régime unique sous son nom, et elle
     # seule des impôts ; la proposition ne réforme plus la TVA depuis le
-    # 24 septembre 2026. Depuis le 9 novembre, deux recettes hors du travail
-    # y entrent, sous leur nom : son point de taxe sur la valeur du terrain et
-    # la part de TVA qui va déjà aux retraites (décisions 79 à 81).
+    # 24 septembre 2026. Une recette hors du travail y entre, sous son nom : son
+    # point de taxe sur la valeur du terrain (décision 81). La part de TVA qui va
+    # aujourd'hui à l'Agirc-Arrco est coupée dès la bascule (décision 155).
     assert ("TVA" in sources["notionnel_liberal"]) == (contexte.base.taux_tva_liberal > 0.0)
-    assert "Terrain et TVA" in sources["notionnel_liberal"]
-    assert "Terrain et TVA" not in sources["actuel"]
+    assert "Taxe sur le terrain" in sources["notionnel_liberal"]
+    assert "Taxe sur le terrain" not in sources["actuel"]
     assert {n.libelle for n in caisses["actuel"].usages} >= {"Pensions de réversion"}
 
     corps = rendre("/cout", {})[1]
@@ -6125,6 +6153,42 @@ def test_la_carte_des_flux_dessine_le_compte_de_la_bascule(contexte):
     # montants : `\s` les attraperait aussi.
     assert f"{verbe} {_milliards_flux(abs(solde))}" in html.unescape(
         re.sub(r"[ \t\n]+", " ", carte.group(0)))
+
+
+def test_le_pilier_ne_collecte_que_chez_ceux_dont_toutes_les_caisses_sont_au_compte(contexte):
+    """Les 5 % épargnés commencent quand la cotisation passe à 18 % (décision
+    156) : en 2026 pour les fonctionnaires et les agriculteurs, en 2030 pour les
+    salariés du privé. Les schémas, le tableau poste par poste et la trajectoire
+    du pilier en faisaient verser 80 Md€ dès 2026, comme si tous y étaient.
+
+    À la main : la grille compte 14,7 % de cotisants hors du privé, des
+    indépendants et des contractuels (fonctionnaires 5,1 et 6,6, militaires 1,0,
+    exploitants 1,3, gaziers 0,4, cheminots 0,3) ; 5 % de leur part d'une
+    assiette de 43 % du PIB, c'est au plus 0,31 point, 9,4 Md€. En 2030 les
+    salariés du privé entrent, et seuls les artisans, les libéraux et les
+    contractuels manquent, 17,7 % des cotisants : au moins 1,7 point."""
+    taux = contexte.base.taux_capitalisation_obligatoire
+    parts = {annee: pages._compte_flux(site().contexte, annee).capitalise
+             for annee in (2026, 2030, 2050, 2060)}
+    assert 0.0020 < parts[2026] < 0.147 * taux * 0.43
+    assert 0.0165 < parts[2030] < 0.84 * taux * 0.44
+    assert parts[2060] > parts[2050], "les contractuels y entrent avec l'Ircantec, en 2055"
+
+    corps = html.unescape(rendre("/cout", {})[1])
+    pib = pages._pib_de_conversion(site().contexte.comptes(), 2026)
+    attendu = _milliards_flux(parts[2026] * pib)
+    assert ["Capitalisation 5\u202f%", "Pilier capitalisé", attendu] in _cellules(corps)
+    memoire = next(ligne for ligne in _cellules(corps)
+                   if ligne and ligne[0].startswith("Pour mémoire, hors du système : pilier"))
+    assert memoire[4] == pages.milliards(parts[2026] * pib, 1)
+    # Et la trajectoire du pilier, à ses deux parts, obligatoire et volontaire.
+    bloc = _bloc(corps, "Le pilier de tous les cotisants", "</table>")
+    versements = {int(ligne[0]): float(ligne[1].split("\u202f")[0].replace(" ", ""))
+                  for ligne in _cellules(bloc) if ligne and ligne[0].isdigit()}
+    annuel = site().contexte.cout().avenir.annee(2026)
+    assert versements[2026] == pytest.approx(
+        2 * parts[2026] * annuel.pib * annuel.coefficient_constants / 1000, abs=0.6)
+    assert versements[2030] > 5 * versements[2026]
 
 
 def _milliards_flux(meur: float) -> str:
@@ -6222,37 +6286,51 @@ def test_l_annee_des_schemas_se_choisit_et_garde_celle_de_la_cascade(contexte):
 PENSION_MOYENNE_DREES_2024 = (1855, 1727)
 
 
-def test_le_bilan_de_la_bascule_nomme_les_deux_recettes_hors_du_travail(contexte):
-    """Le tableau poste par poste porte, sous les impôts et taxes affectés, la
-    part de TVA que la proposition garde aux retraites et son point de taxe
-    sur la valeur du terrain (décisions 79 à 81 du programme) : le système
-    actuel n'en a pas, la proposition n'a plus qu'elles à ce poste, et la
-    note qui suit le tableau le dit."""
+def test_le_bilan_de_la_bascule_nomme_ce_qui_depasse_le_taux_unique_et_le_terrain(contexte):
+    """Le tableau poste par poste porte, sous les cotisations, ce que versent
+    au-delà de 18 % les assurés dont une caisse a encore des réserves (décision
+    154), et, sous les impôts et taxes affectés, le point de taxe sur la valeur
+    du terrain (décision 81), seul à ce poste : la TVA que l'État verse à
+    l'Agirc-Arrco est coupée avec le reste (décision 155). Le système actuel
+    n'a ni l'un ni l'autre, et la note qui suit le tableau le dit.
+
+    À la main : sous le plafond, le salarié et son employeur versent 25,83 %
+    sans la CEG ni la CET, 7,83 points de plus que 18 %, et un peu moins
+    au-dessus ; sur les trois quarts environ d'une assiette de 43 % du PIB, 2
+    points de PIB à peu près, moins les allègements."""
     bascule = contexte.base.annee_bascule
     ligne = site().contexte.cout().solde.annee(bascule)
     postes = ligne.postes_ressources("notionnel_liberal")
     assert postes["impots_lvt"] == pytest.approx(0.01305, abs=5e-5)
-    assert postes["impots_tva_gardee"] == pytest.approx(0.00365, abs=5e-5)
-    assert postes["impots_et_taxes"] == pytest.approx(
-        postes["impots_lvt"] + postes["impots_tva_gardee"])
+    assert postes["impots_tva_gardee"] == 0.0
+    assert postes["impots_et_taxes"] == pytest.approx(postes["impots_lvt"])
+    assert 0.015 < postes["cotisations_au_dela"] < 0.025
     pib = pages._pib_de_conversion(site().contexte.comptes(), bascule)
     corps = rendre("/cout", {})[1]
     section = corps[corps.index('id="cout-postes"'):]
-    tableau = re.search(r"<table\b.*?</table>", section, re.S).group(0)
+    tableau = html.unescape(re.search(r"<table\b.*?</table>", section, re.S).group(0))
     rangs = {cellules[0]: cellules[1:] for cellules in _cellules(tableau)}
     libelles = list(rangs)
-    for code, libelle in (("impots_tva_gardee", "Dont part de TVA gardée aux retraites"),
-                          ("impots_lvt", "Dont taxe sur la valeur du terrain")):
+    au_dela = "Dont au-delà du taux unique, une caisse encore à part"
+    for code, libelle, dessus, dessous in (
+            ("cotisations_au_dela", au_dela, "Cotisations sociales",
+             "Contribution d'équilibre de l'État"),
+            ("impots_lvt", "Dont taxe sur la valeur du terrain", "Impôts et taxes affectés",
+             "Dont branche famille")):
         assert libelle in rangs, f"le bilan de la bascule ne dit pas « {libelle} »"
-        assert libelles.index(libelle) > libelles.index("Impôts et taxes affectés")
-        assert libelles.index(libelle) < libelles.index("Dont branche famille")
+        assert libelles.index(dessus) < libelles.index(libelle) < libelles.index(dessous)
         # Le système actuel ne les a pas ; la proposition, en milliards.
         assert rangs[libelle][0] == "—"
         assert rangs[libelle][3] == pages.milliards(postes[code] * pib, 1)
+    assert "Dont part de TVA gardée aux retraites" not in rangs
     note = section[section.index("Ce que la proposition change, ligne à ligne"):]
-    note = note[:note.index("</div>")]
-    assert "la part de TVA qui va déjà aux retraites" in note
+    note = " ".join(html.unescape(note[:note.index("</div>")]).split())
+    assert "la TVA que l'État verse à l'Agirc-Arrco comprise" in note
     assert "taxe sur la valeur du terrain" in note
+    assert ("pour un salarié du privé, c'est en 2030, quand l'Agirc-Arrco n'a plus de réserves"
+            in note)
+    # Ce que la proposition n'encaisse plus est partagé, hors la CTA seule.
+    assert "Elle en garde la part de TVA" not in corps
 
 
 def test_le_bilan_de_la_bascule_montre_la_depense_nette_a_cote_de_la_brute(contexte):

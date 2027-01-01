@@ -85,7 +85,7 @@ def test_la_page_cout_sert_le_compte_aux_pensions_retroactives_deja_liquidees():
     for cle in ("notionnel_retroactif", "notionnel_retroactif_employeur"):
         assert masses[cle] == pytest.approx(tetes * reel(2010, 2040), rel=1e-9), cle
         assert bilan_compte._servie(
-            cle, regle_revalorisation(cle), pensionne, revalorisation, 2010, 2040, 1.0
+            cle, regle_revalorisation(cle), pensionne, 0, revalorisation, 2010, 2040, 1.0
         ) == pytest.approx(reel(2010, 2040), rel=1e-9), cle
     a_la_bascule, _, _ = _masses([pensionne], population, 2026, {"x": 1.0}, revalorisation)
     tetes = sum(population.effectif(2026 - 1950 - d, 2026) for d in range(-2, 3))

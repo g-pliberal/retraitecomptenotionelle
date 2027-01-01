@@ -291,10 +291,9 @@ class RegimeUniqueVariante:
         # comme une économie des 18 %. Elle est donc tenue hors de la
         # comparaison, le temps du contexte.
         C.SoldeAnnuel._tva_affectee = lambda ligne, scenario: 0.0
-        # De même la part de TVA gardée et le point de taxe sur la valeur du
-        # terrain, que la proposition seule reçoit depuis le 9 novembre 2026
-        # (décisions 79 à 81 du programme) : 1,7 point de PIB qui se lirait
-        # comme une économie des 18 %.
+        # De même le point de taxe sur la valeur du terrain, que la proposition
+        # seule reçoit depuis le 9 novembre 2026 (décisions 80 et 81 du
+        # programme) : 1,3 point de PIB qui se lirait comme une économie des 18 %.
         C.SoldeAnnuel.recettes_affectees_de = lambda ligne, scenario: 0.0
         return self
 

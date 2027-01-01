@@ -85,22 +85,23 @@ def test_les_trois_postes_ensemble_font_la_somme_des_trois(chiffrages):
 
 
 def test_le_poste_des_impots_se_lit_net_de_la_csg_du_fonds(calcul):
-    """Brut moins net vaut exactement ce que le fonds verse par l'impôt, et la
-    part de TVA que la proposition garde déjà (décision 79 du programme).
+    """Brut moins net vaut exactement ce que le fonds verse par l'impôt : la
+    part de TVA des retraites part avec les autres impôts (décision 155 du
+    programme), et la reconduire ne la compte qu'une fois.
 
     C'est la seule subtilité du calcul. Elle retournait la conclusion jusqu'au
     9 novembre 2026 : contre le poste publié la proposition demandait moins
     que ce que le système actuel y met, contre le poste net elle demandait
-    plus. Avec la part de TVA gardée et le point de taxe sur la valeur du
-    terrain, elle demande moins que chacun, en moyenne.
+    plus. Avec le point de taxe sur la valeur du terrain, elle demande moins
+    que chacun, en moyenne.
     """
     solde = calcul[0].solde
     for ligne in solde.projetees():
         brut = postes_ecartes.montant_brut(ligne, postes_ecartes.POSTE_IMPOTS)
         net = postes_ecartes.montant(ligne, postes_ecartes.POSTE_IMPOTS)
         assert brut - net == pytest.approx(
-            ligne.retrait_par_impot + ligne.tva_gardee_de(LIBERAL), abs=1e-15)
-        assert ligne.tva_gardee_de(LIBERAL) > 0.0
+            ligne.retrait_par_impot, abs=1e-15)
+        assert ligne.tva_gardee_de(LIBERAL) == 0.0
         assert net > 0.0
     # Les deux autres postes n'ont pas ce double compte.
     for poste in (postes_ecartes.POSTE_CONTRIBUTION, postes_ecartes.POSTE_SUBVENTIONS):
@@ -176,8 +177,8 @@ def test_le_tableau_dit_le_verdict_des_deux_lectures_des_impots(calcul):
 
 
 def test_reconduire_les_impots_ne_recompte_pas_la_part_de_tva_gardee():
-    """La proposition garde déjà la part de TVA qui va aux retraites
-    (décision 79 du programme) : reconduire le poste des impôts n'ajoute que
+    """Dans la variante qui garde la part de TVA des retraites (la décision 79
+    du programme, avant la 155), reconduire le poste des impôts n'ajoute que
     le reste, sans quoi elle entrerait deux fois."""
     from retraite_notionnelle.cout import SoldeAnnuel
 

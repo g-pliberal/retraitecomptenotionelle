@@ -494,9 +494,10 @@ def test_cas_types_dit_du_reglage_ce_que_le_solde_dit(contexte):
         assert f"{dernier} en {fin}" in cas_types
         assert f"son plus bas, {precis} en {annee_minimum}" in cout
     # Un plus bas d'avant la fin des étapes se dit pour ce qu'il est : la recette
-    # y a déjà changé, les pensions servies pas encore.
-    en_chemin = ("Ce plus bas est celui de la transition : les cotisations y sont déjà au taux "
-                 "unique, les pensions servies n'ont pas fini de baisser.")
+    # y a déjà baissé, celle de l'État en 2026 puis celle du privé en 2030, les
+    # pensions servies pas encore.
+    en_chemin = ("Ce plus bas est celui de la transition : les recettes y baissent d'un coup, "
+                 "les pensions servies par étapes.")
     for page in (cas_types, cout):
         assert (en_chemin in " ".join(html.unescape(page).split())
                 ) is (sous_un < len(coefficients) and annee_minimum < FIN_DES_ETAPES)
@@ -1208,9 +1209,9 @@ def test_le_resume_des_resultats_redit_les_chiffres_des_barres():
     assert ("Elle non plus n'est pas entièrement financée" in texte) == bool(
         manques["liberal"])
     # Le salaire net, celui que « Et pendant que vous cotisez » chiffre au même
-    # euro.
+    # euro, l'année où le taux unique vient à ce salarié du privé.
     gain = _somme_affichee(re.search(
-        r'<span class="ecart">\+([\d\u202f]+)\u202f€ par mois</span>',
+        r'<span class="ecart">\+([\d\u202f]+)\u202f€ par mois dès 2030</span>',
         liberal).group(1))
     assert f"augmente de {euro(gain)} par mois" in texte
     # Ni le 2 ni le 3 : leurs montants ne sont pas dans le résumé.
@@ -1269,27 +1270,226 @@ def test_le_resume_dit_au_retraite_que_sa_pension_serait_recalculee():
     texte = re.sub(r"[ \t\n]+", " ", re.sub(r"<[^>]+>", " ", bref))
     assert "votre retraite est aujourd'hui de 1\u202f600\u202f€ nets par mois" in texte
     assert "celle de votre départ, en avril 2017, revalorisée depuis" in texte
-    assert re.search("elle serait recalculée sur ce qui a été cotisé, par étapes : "
-                     "[0-9\u202f]+€ nets par mois en 2034\\.", texte), texte
+    assert re.search("elle serait recalculée sur ce qui a été cotisé : "
+                     "[0-9\u202f]+€ nets par mois\\.", texte), texte
     assert "Pendant que vous travaillez" not in texte
 
 
-def test_le_resume_dit_quand_la_pension_recalculee_est_entiere():
-    """La proposition ne baisse pas une pension en cours d'un coup : un
-    cinquième de l'écart par an à compter de 2026, donc jusqu'en 2030
-    (décision 87), et jusqu'en 2034 pour qui touche l'Agirc-Arrco, qui n'entre
-    au compte qu'en 2030 (décision 43). Le montant est celui de cette année-là,
-    et la note qui dit de quand sont les montants l'excepte."""
+def _lisible(fragment: str) -> str:
+    """Le texte d'un fragment, les milliers de ses nombres collés : « 1613 € »."""
+    return _sans_balises(re.sub(r"(?<=\d)\u202f(?=\d{3})", "", fragment))
+
+
+def _resume(requete: dict) -> tuple[str, str]:
+    """La page et son résumé, l'une et l'autre en texte."""
+    corps = rendre("/simuler", requete)[1]
+    bref = re.search(r'<section class="en-bref".*?</section>', corps, re.S).group(0)
+    return corps, _lisible(bref)
+
+
+#: Un retraité parti en 2017, et un salarié du privé qui part en 2028 à l'âge légal de
+#: la proposition : tous deux vont au compte par étapes.
+PARTI_EN_2017 = {
+    "situation": "retraite", "saisie_par": "revenu", "unite_revenu": "moyen",
+    "salaire": "1.2", "naissance": "1955-03-01", "liquidation": "2017-04-01",
+    "debut": "1975-09-01", "montants": "brut"}
+PART_EN_2028 = {
+    "unite_revenu": "moyen", "salaire": "1", "statut": "salarie_prive_non_cadre",
+    "naissance": "1963-01-01", "debut": "1984-01-01", "liquidation": "2028-01-01",
+    "montants": "brut"}
+
+
+def _indice_du_compte(contexte, depuis: int, jusqua: int) -> float:
+    """Ce que le compte ajoute au pouvoir d'achat d'une pension servie."""
+    from retraite_notionnelle.revalorisation_servie import RevalorisationServie
+
+    servie = RevalorisationServie(contexte.simulateur(Parametres()), depuis, jusqua)
+    return servie.coefficient(depuis, jusqua)
+
+
+def test_le_resume_dit_ou_mene_la_pension_recalculee_et_par_ou_elle_passe(contexte):
+    """La proposition ne baisse pas une pension en cours d'un coup : un cinquième
+    de l'écart par an à compter de 2026, donc jusqu'en 2030 (décision 87), et
+    jusqu'en 2034 pour qui touche l'Agirc-Arrco, qui n'entre au compte qu'en 2030
+    (décision 154). Le montant de la barre est celui du compte, au niveau
+    d'aujourd'hui : le résumé disait qu'un retraité le toucherait « en 2034 »,
+    quand sa pension aura suivi d'ici là les salaires du pays (décision 153).
+
+    L'ancien fonctionnaire n'a que des caisses entrées en 2026 : cette année-là,
+    il touche quatre cinquièmes de sa pension d'aujourd'hui, moins le centième du
+    fonds (décision 147), et un cinquième de celle du compte ; en 2030, celle du
+    compte, menée par son indice."""
     for statut, fin in (("fonctionnaire_etat", 2030), ("salarie_prive_non_cadre", 2034)):
-        corps = rendre("/simuler", {
-            "situation": "retraite", "saisie_par": "revenu", "unite_revenu": "moyen",
-            "salaire": "1.2", "naissance": "1955-03-01", "liquidation": "2017-04-01",
-            "debut": "1975-09-01", "statut": statut})[1]
-        texte = re.sub(r"[ \t\n]+", " ", re.sub(r"<[^>]+>", " ", corps))
-        assert re.search("Avec notre proposition, elle serait recalculée sur ce qui a été "
-                         f"cotisé, par étapes : [^.]* par mois en {fin}\\.", texte)
-        assert ("Sauf celui du système 4, que la proposition n'atteint que par étapes, "
-                f"en {fin}.") in texte
+        corps, texte = _resume({**PARTI_EN_2017, "statut": statut})
+        actuel = float(re.search(r"votre retraite est aujourd'hui de (\d+) €", texte)[1])
+        compte, debut, bout = map(float, re.search(
+            r"Avec notre proposition, elle serait recalculée sur ce qui a été cotisé : (\d+) € "
+            r"bruts par mois\. Vous y passeriez par étapes, en suivant les salaires du pays : "
+            rf"(\d+) € en 2026, (\d+) € en {fin}\.", texte).groups())
+        if statut == "fonctionnaire_etat":
+            assert debut == pytest.approx(0.99 * 0.8 * actuel + 0.2 * compte, abs=1.0)
+        assert bout == pytest.approx(compte * _indice_du_compte(contexte, 2026, fin), abs=1.0)
+        assert ("Sauf celui du système 4 : c'est ce que vaudrait votre pension si toutes vos "
+                "caisses étaient déjà au compte, et la proposition ne l'y mène que par étapes, "
+                f"jusqu'en {fin}.") in _sans_balises(corps)
+
+
+def test_le_resume_dit_ce_que_touche_qui_part_avant_que_sa_caisse_n_entre_au_compte(contexte):
+    """Parti en 2028, un salarié du privé a sa base du compte et sa complémentaire de
+    l'Agirc-Arrco, à ses règles, jusqu'en 2030 ; elle passe au compte en cinq ans
+    (décision 154 : « on passe au fur et à mesure tout le monde dans ce système »).
+    Le résumé ne donnait que le montant du compte, comme s'il le touchait dès son
+    départ. Ce qui les sépare ce jour-là est l'écart entre les deux valeurs de sa
+    complémentaire, que le tableau « régime par régime » donne : celle que la
+    caisse sert, et celle du compte, moins le centième du fonds."""
+    corps, texte = _resume(PART_EN_2028)
+    compte, debut, bout = map(float, re.search(
+        r"Avec notre proposition, elle serait de (\d+) € bruts par mois\. Vous y passeriez "
+        r"par étapes, en suivant les salaires du pays : (\d+) € en 2028, (\d+) € en 2034\.",
+        texte).groups())
+    tableau = corps[corps.index("Les quatre systèmes, régime par régime, en euros de"):]
+    rangees = {ligne.split(" ")[0]: [float(montant.replace(",", "."))
+                                     for montant in re.findall(r"(\d+,\d\d) €", ligne)]
+               for ligne in map(_lisible, re.findall(
+                   r"<tr>.*?</tr>", tableau[:tableau.index("</table>")], re.S))
+               if "omplémentaire" in ligne or "Pension de" in ligne}
+    servie, _, _, au_compte = rangees["Retraite"]
+    total = rangees["Pension"][3]
+    assert debut / compte == pytest.approx(1 + (servie - 0.99 * au_compte) / total, abs=1e-3)
+    assert bout == pytest.approx(compte * _indice_du_compte(contexte, 2028, 2034), abs=1.0)
+    assert "Celle de la proposition se lit à compter de 2034" in _sans_balises(corps)
+
+
+def test_la_fiche_de_paie_dit_quand_vient_le_taux_unique_et_ce_qu_on_touche_d_ici_la():
+    """Gilles, le 31 décembre 2026 : « on garde des cotisations élevées de
+    l'agirc-arrco jusqu'en 2030 ». Le salarié du privé lisait son salaire sous les
+    18 % comme s'ils venaient en 2026 ; la page donne celui de 2030, et ce qu'il
+    touche d'ici là. Le fonctionnaire verse 18 % dès 2026 (décision 154) : rien à
+    attendre. Qui part avant l'entrée de sa caisse ne les verse jamais, et n'a pas
+    de points rendus à épargner (décision 156)."""
+    corps, texte = _resume({**SIMULATION_TEMOIN, "montants": "net"})
+    cible, attente, reste = re.search(
+        r"votre salaire net augmente de (\d+) € par mois avec notre proposition à partir de 2030, "
+        r"et de (\d+) € d'ici là ; si vous épargnez les 5 % rendus, il n'augmente plus que de "
+        r"(\d+) €\.", texte).groups()
+    assert int(reste) < int(attente) < int(cible)
+    section = _lisible(_bloc_du_salaire(corps))
+    assert (f"Soit +{cible} € de plus sur votre fiche de paie à partir de 2030 , et +{attente} € "
+            "d'ici là, à coût du travail inchangé") in section
+    assert ("Le taux unique vient en 2030 , quand votre complémentaire, ses réserves épuisées, "
+            "entre au compte. D'ici là, vous gardez vos cotisations d'aujourd'hui, moins la "
+            "contribution d'équilibre général (CEG), supprimée dès 2026.") in section
+    assert "sous les quatre systèmes, le système 4 tel qu'il sera à partir de 2030" in section
+    assert f'+{cible}\u202f€ par mois dès 2030</span>' in corps
+
+    corps, texte = _resume({**SIMULATION_TEMOIN, "statut": "fonctionnaire_etat"})
+    assert re.search(r"votre rémunération nette augmente de \d+ € par mois avec notre proposition ;",
+                     texte)
+    section = _sans_balises(_bloc_du_salaire(corps))
+    assert "à partir de" not in section and "D'ici là" not in section
+
+    corps, texte = _resume(PART_EN_2028)
+    assert re.search(r"votre salaire net augmente de \d+ € par mois avec notre proposition\.", texte)
+    section = _sans_balises(_bloc_du_salaire(corps))
+    assert ("Vous gardez jusqu'à votre départ vos cotisations d'aujourd'hui , moins la contribution "
+            "d'équilibre général (CEG), supprimée dès 2026 : votre complémentaire a encore des "
+            "réserves, et le taux unique ne vient que quand elle n'en a plus.") in section
+    assert "capitalisation volontaire" not in section and "vous portez 6,33 %" not in section
+
+
+def test_qui_part_a_64_ans_en_2029_verse_le_taux_unique_a_la_fin():
+    """L'âge légal de la proposition, 65 ans, le mène en 2030 : il y verse 18 % ses
+    derniers mois, et son pilier les compte. La fiche de paie, qui s'arrête au
+    départ d'aujourd'hui, disait qu'il gardait ses cotisations « jusqu'à [son]
+    départ »."""
+    corps, _ = _resume({**PART_EN_2028, "naissance": "1965-06-01", "liquidation": "2029-07-01"})
+    assert "que la cotisation notionnelle, en 2030, EN PLUS d'elle" in _sans_balises(
+        corps[corps.index("Le pilier capitalisé : 5"):])
+    section = _sans_balises(_bloc_du_salaire(corps))
+    assert "jusqu'à votre départ" not in section
+    assert ("Le taux unique vient en 2030 , quand votre complémentaire, ses réserves épuisées, "
+            "entre au compte. D'ici là, vous gardez vos cotisations d'aujourd'hui") in section
+
+
+@pytest.mark.parametrize("statut, naissance, phrase", [
+    ("salarie_prive_non_cadre", "1985-01-01", "pour cotiser 28 % en tout, comme aujourd'hui."),
+    ("avocat", "1990-01-01", "pour cotiser 28 % en tout, contre 17 % aujourd'hui."),
+    ("fonctionnaire_etat", "1985-01-01", "pour cotiser 28 % en tout. Il vous reste"),
+])
+def test_la_fiche_de_paie_compare_les_28_pour_cent_a_ce_que_chacun_verse(
+        statut, naissance, phrase):
+    """« Comme aujourd'hui » s'écrivait pour tous, et n'est vrai que du salarié du
+    privé : l'avocat verse 637 € sur 3 732 €, 17 %, et l'employeur d'un fonctionnaire
+    un taux d'équilibre, auquel rien ne se compare. L'avocat lisait encore qu'il
+    verse « vingt-six points », ceux de l'artisan."""
+    corps = rendre("/simuler", {**SIMULATION_TEMOIN, "statut": statut, "naissance": naissance,
+                                "debut": "26", "liquidation": "64"})[1]
+    section = _lisible(_bloc_du_salaire(corps))
+    assert phrase in section
+    assert "autant qu'aujourd'hui" not in _lisible(corps)
+    assert ("comme vous l'êtes déjà des 17 % que vous versez aujourd'hui" in section
+            ) == (statut == "avocat")
+
+
+def _bloc_du_salaire(corps: str) -> str:
+    debut = corps.index('<h2 id="salaire-net">')
+    return corps[debut:corps.index("<h2", debut + 1)]
+
+
+def test_les_points_capitalises_s_ouvrent_avec_le_taux_unique():
+    """« Quand il passe à 18 %, en 2030 » (Gilles, le 1er janvier 2027, décision
+    156) : la page ouvrait le pilier en 2026 pour tous, et disait de l'artisan, dont
+    la complémentaire garde ses réserves, qu'il « ne perçoit aucun revenu
+    d'activité »."""
+    def pilier(requete: dict) -> str:
+        corps = rendre("/simuler", requete)[1]
+        debut = corps.index("Le pilier capitalisé : 5")
+        return _sans_balises(corps[debut:corps.index("</details>", debut)])
+
+    prive = pilier(SIMULATION_TEMOIN)
+    assert prive.startswith("Le pilier capitalisé : 5 % obligatoires dès 2030, et 5 % de plus")
+    assert "À compter de 2030, 10 % de la rémunération sont prélevés" in prive
+    assert "prélevés sur la même assiette que la cotisation notionnelle, de 2030 à" in prive
+    public = pilier({**SIMULATION_TEMOIN, "statut": "fonctionnaire_etat"})
+    assert public.startswith("Le pilier capitalisé : 5 % obligatoires dès 2026")
+    for requete in (PART_EN_2028, {**SIMULATION_TEMOIN, "statut": "artisan"}):
+        sans = pilier(requete)
+        assert sans.startswith("Le pilier capitalisé : 5 % obligatoires, et 5 % de plus")
+        assert ("Cette carrière ne verse rien au pilier : il vient avec le taux unique de 18 %, "
+                "quand la complémentaire de l'assuré, ses réserves épuisées, entre au compte") in sans
+        assert "aucun revenu d'activité" not in sans
+    chomeur = pilier({**SIMULATION_TEMOIN, "interruptions": "2026:2040:chomage_indemnise"})
+    assert "aucun revenu d'activité" in chomeur
+
+
+def test_le_detail_de_la_proposition_dit_les_annees_au_taux_unique_et_la_caisse_restee_a_part():
+    """Le compte d'un salarié du privé porte 25,83 % jusqu'en 2029, et 18 % ensuite
+    (décision 40) : la page disait « les années 2026 à 2039 sont cotisées à 18 % ».
+    La complémentaire d'un artisan garde des réserves jusqu'après 2070 : elle sert
+    elle-même sa pension, celle du système 1, sans fonds ni compte, et le détail du
+    système 4 comme le tableau « régime par régime » la portent à part."""
+    corps = _sans_balises(rendre("/simuler", SIMULATION_TEMOIN)[1])
+    assert ("Ici, les années 2030 à 2039 sont cotisées à 18 % ; celles d'avant 2030 le sont aux "
+            "taux réels") in corps
+    assert "le système 3 jusqu'à 2030, puis 18 % en répartition" in corps
+    assert "Au système 4, c'est à partir de 2030, quand votre complémentaire y entre." in corps
+
+    artisan = rendre("/simuler", {**SIMULATION_TEMOIN, "statut": "artisan",
+                                  "liquidation": "2040-01-01"})[1]
+    debut = artisan.index("La garantie vieillesse du système 4, étape par étape")
+    etapes = map(_lisible, re.findall(
+        r"<tr>(.*?)</tr>", artisan[debut:artisan.index("</table>", debut)], re.S))
+    part = next(ligne for ligne in etapes if ligne.startswith("d″) + complémentaire restée à part"))
+    montant = re.search(r"(\d+,\d\d) € par an$", part)[1]
+    debut = artisan.index("Les quatre systèmes, régime par régime, en euros de")
+    rangee = next(ligne for ligne in map(_lisible, re.findall(
+        r"<tr>(.*?)</tr>", artisan[debut:artisan.index("</table>", debut)], re.S))
+        if ligne.startswith("Retraite complémentaire"))
+    colonnes = re.findall(r"(\d+,\d\d) €", rangee)
+    assert colonnes[0] == colonnes[3] == montant
+    texte = _sans_balises(artisan)
+    assert "à cinq différences près" in texte
+    assert "La cinquième : votre complémentaire, qui garde des réserves, reste à part" in texte
 
 
 def test_ce_que_les_recettes_paient_de_la_pension_recalculee_se_lit_une_fois_les_etapes_faites():
@@ -1731,27 +1931,28 @@ def test_l_accueil_dit_au_retraite_les_etapes_et_ce_que_sa_pension_suit_ensuite(
     prix est conservée » : la règle d'avant la décision 153, qui lui fait suivre
     la masse salariale dès que sa caisse est entrée au compte. La baisse se fait
     par cinquièmes à compter de 2026 (décision 87), de 2030 pour la part de
-    l'Agirc-Arrco (décision 43), et une caisse n'entre qu'une fois ses réserves
+    l'Agirc-Arrco (décision 154), et une caisse n'entre qu'une fois ses réserves
     épuisées (décision 37)."""
     texte = _replier(html.unescape(re.sub(r"<[^>]+>", "", rendre("/", {})[1]))
                      .replace("\u202f", " "))
     reponse = texte[texte.index("Votre pension serait recalculée sur ce qui"):]
     reponse = reponse[:reponse.index("Pour votre cas, choisissez")]
-    assert ("Elle y passe par étapes, un cinquième de l'écart par an, à compter de 2026, ou de "
-            "2030 pour la part de l'Agirc-Arrco, puis suit les salaires du pays, moins 1 %"
-            ) in reponse
+    assert ("Elle y passe par étapes, un cinquième de l'écart par an, à compter de 2026 pour la "
+            "retraite de base et de 2030 pour l'Agirc-Arrco, puis suit les salaires du pays, "
+            "moins 1 %") in reponse
     assert "sur les prix" not in reponse
-    assert ("le compte notionnel remplace par cinquièmes la pension du droit en vigueur, et ce "
-            "qui n'a pas été cotisé n'est plus servi") in texte
-    assert ("Les régimes fusionnent en un seul ; une caisse qui a des réserves y entre quand "
-            "elles s'épuisent, l'Agirc-Arrco en 2030, et ses pensions gardent sa règle "
-            "jusque-là.") in texte
+    assert ("le compte remplace par cinquièmes la pension du droit en vigueur, et ce qui n'a "
+            "pas été cotisé n'est plus servi") in texte
+    assert ("Une caisse qui a des réserves garde ses cotisations et ses pensions jusqu'à ce "
+            "qu'elles s'épuisent") in texte
+    assert ("Elle entre alors au compte, et ses pensions y passent par cinquièmes à leur tour\xa0: "
+            "l'Agirc-Arrco en 2030") in texte
     assert "l'indexation sur les prix est conservée" not in texte
     assert ("Nous ne retirons que ce qui n'a pas été cotisé, par cinquièmes et non d'un coup, "
             "et la garantie est dans le même texte.") in texte
     assert "les prix gardés aux pensions déjà servies" not in texte
-    assert ("l'âge légal de 65 ans et la baisse par étapes des pensions déjà servies compris."
-            ) in texte
+    assert ("l'âge légal de 65 ans, la baisse par étapes des pensions déjà servies et l'attente "
+            "des complémentaires compris.") in texte
 
 
 def test_l_accueil_et_la_methode_disent_le_fonds_des_mauvaises_annees():
@@ -3550,11 +3751,11 @@ FIN_DES_ETAPES = 2034
 
 def test_la_page_cout_ne_prete_pas_la_theorie_a_la_proposition():
     """La note d'ouverture disait que « notre compte ne dépenserait pas moins »,
-    sur la page où la proposition verse un cinquième de moins : c'est la théorie
+    sur la page où la proposition verse un septième de moins : c'est la théorie
     d'un compte notionnel qui se règle seul, que ni la proposition ni aucune
     courbe n'applique. La mesure est celle de 2034, la première année où la
     baisse des pensions servies est entière : l'Agirc-Arrco entre en 2030, et
-    baisse les siennes en cinq ans (décisions 43 et 87). L'équilibre de 2056
+    baisse les siennes en cinq ans (décisions 43 et 87). L'équilibre de 2063
     est celui de la proposition : les comptes théoriques sont excédentaires dès
     2026."""
     page = _sans_balises(rendre("/cout", {})[1])
@@ -3566,7 +3767,7 @@ def test_la_page_cout_ne_prete_pas_la_theorie_a_la_proposition():
     actuel = cout.solde.annee(an).depense("actuel")
     proposition = (cout.solde.annee(an).depense("notionnel_liberal")
                    + cout.avenir.annee(an).part_pib(COMPOSANTE_GARANTIE))
-    assert 0.15 < 1 - proposition / actuel < 0.25
+    assert 0.12 < 1 - proposition / actuel < 0.20
     en_clair = lambda texte: " ".join(texte.replace("\u202f", " ").split())
     assert en_clair(
         "Notre proposition prélèverait moins, et verserait moins : "
@@ -3624,28 +3825,40 @@ def test_la_page_cout_dit_que_les_pensions_servies_baissent_par_etapes():
     (décision 87) ; l'Agirc-Arrco, qui fixe les siennes, garde sa règle jusqu'à
     son entrée au compte en 2030, puis les baisse de même (décision 43). Le
     calcul le suit, et la page ne dit plus qu'il fait la baisse d'un coup. Elle
-    dit pourquoi le régime unique emprunte tant les premières années : la
-    cotisation est à 18 % dès le premier jour (décisions 111 et 139), les
+    dit pourquoi le régime unique emprunte tant les premières années, et ce
+    n'est pas deux fois la même raison (décision 154) : en 2026 l'État cesse de
+    combler les caisses, en 2030 les cotisations du privé passent à 18 %, et les
     pensions n'arrivent à celles du compte qu'au bout des étapes."""
     en_clair = lambda corps: " ".join(_sans_balises(corps).replace("\u202f", " ").split())
     page = en_clair(rendre("/cout", {})[1])
     assert "comptée d'un coup" not in page
     assert ("elle recalcule aussi les pensions déjà servies, par cinquièmes : de 2026 à 2030, "
             f"et de 2030 à {FIN_DES_ETAPES} pour celles de l'Agirc-Arrco") in page
-    assert "Une caisse qui entre plus tard n'est à part que pour ses pensions en cours." in page
-    for annee, en_chemin in ((2026, True), (2030, True), (2040, False)):
+    assert "Une caisse qui entre plus tard n'est à part que" not in page
+    assert "les cotisations y sont déjà au taux unique" not in page
+    assert ("Ce plus bas est celui de la transition : les recettes y baissent d'un coup, les "
+            "pensions servies par étapes.") in page
+    raisons = {2026: ": l'État cesse d'un coup de combler les caisses, les pensions baissent "
+                     "par étapes.",
+               2030: ": les cotisations du privé passent d'un coup à 18 %, les pensions de "
+                     "l'Agirc-Arrco baissent par étapes."}
+    for annee in (2026, 2030, 2040):
         corps = rendre("/cout", {"flux": str(annee)})[1]
         carte = en_clair(re.search(r'<section class="cle" id="cout-flux".*?</section>',
                                    corps, re.S).group(0))
         assert f"En {annee}, le régime unique" in carte
-        assert (": les cotisations baissent d'un coup, les pensions par étapes." in carte
-                ) is en_chemin, annee
+        assert [an for an, raison in raisons.items() if raison in carte] == (
+            [annee] if annee in raisons else []), annee
+        assert "Le régime unique y compte les complémentaires encore à part." in carte
+        assert "et, une fois à 18 %, 5 % des salaires sont placés à votre nom" in carte
     dette = site().contexte.cout().dette
     plus_haute = [ligne.annee for ligne in dette.annees
                   if dette.stock("notionnel_liberal", ligne.annee)
                   > dette.stock("actuel", ligne.annee)]
     assert plus_haute == list(range(2026, plus_haute[-1] + 1))
-    assert f"Elle dépasse celle du système actuel jusqu'en {plus_haute[-1]}" in page
+    assert (f"Elle dépasse celle du système actuel jusqu'en {plus_haute[-1]} : l'État cesse de "
+            "combler les caisses dès 2026, les cotisations du privé baissent en 2030, les "
+            "pensions servies par étapes") in page
     # Ce que la garantie regarde repart de haut à la bascule, où les pensions
     # servies n'ont fait qu'un cinquième du chemin, retombe avec elles, puis
     # suit les salaires : la page disait qu'il ne faisait que monter.
@@ -3664,6 +3877,31 @@ def test_la_page_cout_dit_que_les_pensions_servies_baissent_par_etapes():
     assert ("Et il ne mène les pensions déjà servies au montant du compte que par cinquièmes : "
             f"de 2026 à 2030, et de 2030 à {FIN_DES_ETAPES} pour celles de l'Agirc-Arrco."
             ) in en_clair(rendre("/methode", {})[1])
+
+
+def test_la_methode_et_les_carrieres_types_disent_quand_vient_le_taux_unique():
+    """La page Méthode posait les 18 % « pour tous à compter de la bascule » et
+    les 5 % épargnés « à compter de 2026 » ; la page des carrières types, « le
+    même compte que le système 3 jusqu'à la bascule ». Une caisse qui a des
+    réserves garde ses cotisations jusqu'à les avoir dépensées (décision 154), et
+    les 5 % commencent avec les 18 % (décision 156) : 2026 pour un fonctionnaire,
+    2030 pour un salarié du privé, l'Agirc-Arrco entrant au compte cette année-là."""
+    en_clair = lambda chemin: " ".join(
+        _sans_balises(rendre(chemin, {})[1]).replace("\u202f", " ").split())
+    methode = en_clair("/methode")
+    assert "pour tous à compter de la bascule" not in methode
+    assert "La proposition ajoute, à compter de 2026" not in methode
+    assert ("La proposition ajoute, dès que la cotisation passe à 18 %, en 2026 pour un "
+            "fonctionnaire, en 2030 pour un salarié du privé, une cotisation de 5 %") in methode
+    assert ("une complémentaire qui a des réserves n'y entre qu'une fois celles-ci épuisées : "
+            "l'Agirc-Arrco en 2030, la caisse des avocats en 2042, l'Ircantec des contractuels "
+            "publics en 2055, les caisses des indépendants, des libéraux et des navigants après "
+            "2070") in methode
+    types = en_clair("/cas-types")
+    assert "que le système 3 jusqu'à la bascule" not in types
+    assert ("Le même compte rétroactif que le système 3 jusqu'à ce que toutes les caisses de "
+            "l'assuré y soient entrées, puis un taux unique de 18 %") in types
+    assert "Chaque case est la pension une fois les étapes faites." in types
 
 
 def test_la_page_cout_dit_ce_qui_separe_les_systemes_3_et_4_sur_le_passe():

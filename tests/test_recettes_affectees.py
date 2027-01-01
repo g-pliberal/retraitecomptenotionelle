@@ -243,11 +243,12 @@ def test_sous_l_ancienne_convention_la_tva_gardee_ne_se_compte_pas_deux_fois():
 # -- le défaut -------------------------------------------------------------------
 
 
-def test_le_defaut_est_celui_des_decisions_79_et_80():
-    """La part de TVA gardée ; une LVT à 2 %, dont un point aux retraites ; un
+def test_le_defaut_est_celui_des_decisions_80_et_155():
+    """L'État ne verse plus à l'Agirc-Arrco la TVA qui compense les allègements (155,
+    qui fait tomber la 79) ; une LVT à 2 %, dont un point aux retraites ; un
     rendement locatif du terrain de 3 %, le centre de l'étude."""
     parametres = Parametres()
-    assert parametres.tva_des_retraites_gardee is True
+    assert parametres.tva_des_retraites_gardee is False
     assert parametres.taux_lvt == 0.02
     assert parametres.taux_lvt_retraites == 0.01
     assert parametres.rendement_locatif_terrain == 0.03

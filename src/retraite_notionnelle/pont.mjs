@@ -443,8 +443,62 @@ function sousLesUnivers(retenus, univers) {
   }, retenus);
 }
 
-/** Ce que le coût lit de la proposition calculée sur `carriere` (`_volet_brut` de `cout.py`). */
-function voletDuCout(resultat, carriere) {
+/**
+ * La pension de la proposition calculée sur `carriere`, caisse par caisse : des
+ * triplets de la caisse, `null` pour la base, de ce qu'elle en sert elle-même et
+ * de ce que ses cotisations en vaudraient au compte. Ce qu'elle en sert, le
+ * calcul ne le dit que d'une carrière que l'une de ses caisses paie encore ; le
+ * coût en a besoin dès que c'est le cas d'une des cohortes que cette carrière
+ * représente, qui partent jusqu'à `marge` années avant ou après elle.
+ */
+function caissesDuCout(simulateur, resultat, carriere, marge) {
+  const { transition, scenarioLiberal } = simulateur;
+  const caisses = resultat.caisses.map(({ caisse, droit, compte }) => [caisse, droit, compte]);
+  const depart = carriere.anneeLiquidation;
+  const premier = Math.max(transition.bascule, depart - marge);
+  if (caisses.some(([, droit]) => droit > 0.0) || depart + marge < premier
+      || !caisses.some(([caisse]) => premier < transition.entreeDe(caisse))) {
+    return caisses;
+  }
+  for (const [regime, montant] of scenarioLiberal.droitsParRegime(carriere)) {
+    const servie = caisses.find(([caisse]) => caisse === transition.caisseDe(regime));
+    if (servie !== undefined) servie[1] += montant;
+  }
+  return caisses;
+}
+
+/**
+ * Ce que la carrière verse aux caisses que la proposition laisse à part, chaque
+ * année travaillée où elles n'ont pas encore leur place au compte : l'année, la
+ * caisse, ce qu'elle en reçoit, et ce que l'assuré et son employeur versent en tout
+ * au-dessus du taux unique, partagé entre ses caisses à part à proportion de ce que
+ * chacune reçoit.
+ */
+function versementsAPart(simulateur, resultat, carriere) {
+  const { transition, parametres } = simulateur;
+  const lignes = [];
+  for (const { annee, revenu, cotisation, par_regime: parRegime } of resultat.compte.cotisations) {
+    if (annee < transition.bascule
+        || !carriere.lignesDe(annee).every((ligne) => ligne.cotise)) continue;
+    const verses = new Map();
+    let total = 0.0;
+    for (const [regime, montant] of parRegime) {
+      const caisse = transition.caisseDe(regime);
+      if (caisse === null || transition.auCompte(regime, annee)) continue;
+      verses.set(caisse, (verses.get(caisse) ?? 0.0) + montant);
+      total += montant;
+    }
+    const auDela = cotisation - parametres.taux_cotisation_liberal * revenu;
+    for (const [caisse, verse] of verses) {
+      lignes.push([annee, caisse, verse, auDela * verse / total]);
+    }
+  }
+  return lignes;
+}
+
+/** Ce que le coût lit de la proposition calculée sur `carriere` (`_volet` de
+ *  `cout.py`), dont les cohortes partent jusqu'à `marge` années avant ou après. */
+function voletDuCout(simulateur, resultat, carriere, marge) {
   const garantie = resultat.garantie_vieillesse;
   const pilier = resultat.capitalisation;
   // Le régime paie la pension entière : ce que le fonds des mauvaises années en
@@ -460,7 +514,9 @@ function voletDuCout(resultat, carriere) {
       ressources: garantie.ressources + retenu,
       rente_capitalisee: garantie.rente_capitalisee,
     },
+    caisses: caissesDuCout(simulateur, resultat, carriere, marge),
     cotisations: resultat.compte.cotisations.map((ligne) => [ligne.annee, ligne.cotisation]),
+    a_part: versementsAPart(simulateur, resultat, carriere),
     pilier: pilier === null || !pilier.actif ? null : {
       annees: pilier.annees.map((annee) => [annee.annee, annee.versement_brut,
         annee.frais_versement, annee.frais_gestion, annee.encours]),
@@ -529,12 +585,14 @@ function droitsParCaisse(simulateur, carriere, actuel) {
  * Chaque case de la grille du coût : ce que `cout.py` lit de la comparaison
  * (`_simulations`), la proposition seule sur
  * chaque carrière nommée de `propositions`, et les lignes du compte de chaque
- * scénario que `comptes` nomme. Seule la comparaison peut refuser une case,
+ * scénario que `comptes` nomme. `marge` dit de combien d'années les cohortes
+ * qu'une case représente partent avant ou après elle. Seule la comparaison peut
+ * refuser une case,
  * comme `calculer_cas_types` ne range parmi les échecs que ce que la
  * simulation refuse.
  */
 function grilleDuCout({
-  cas, scenarios, parametres, univers = {}, comptes = [], capitaux = [],
+  cas, scenarios, parametres, univers = {}, comptes = [], capitaux = [], marge = 0,
 }) {
   const simulateur = simulateurSous(parametres, univers);
   const resultats = {};
@@ -556,8 +614,8 @@ function grilleDuCout({
       pensions: parScenario(scenarios, (scenario) => comparaison.enEurosConstants(
         comparaison[scenario].pension_annuelle, scenario)),
       depart_reporte: comparaison.departReporte,
-      liberal: voletDuCout(comparaison.notionnel_liberal,
-        comparaison.carriereDe("notionnel_liberal")),
+      liberal: voletDuCout(simulateur, comparaison.notionnel_liberal,
+        comparaison.carriereDe("notionnel_liberal"), marge),
       coefficient_liberal: comparaison.coefficientDe("notionnel_liberal"),
       prelevement: simulateur.constructeurPrelevement.construire(
         carriere, carriere.anneeLiquidation, carriere.premiereAnnee,
@@ -572,7 +630,7 @@ function grilleDuCout({
         actuel.pension_annuelle, carriere.anneeLiquidation, carriere),
       propositions: Object.fromEntries(Object.entries(propositions).map(([nom, lue]) => {
         const autre = carriereDesDonnees(lue);
-        return [nom, voletDuCout(simulateur.proposition(autre), autre)];
+        return [nom, voletDuCout(simulateur, simulateur.proposition(autre), autre, marge)];
       })),
       comptes: parScenario(comptes, (scenario) => lignesDuCompte(comparaison[scenario].compte)),
       capitaux: parScenario(capitaux, (scenario) => capitauxDuCompte(comparaison[scenario])),
@@ -1286,6 +1344,9 @@ const FONCTIONS_DES_SONDES = {
         gain_net: remuneration.reference.gainNet,
         droit_en_vigueur: fiche(remuneration.reference.droitEnVigueur),
         proposition: fiche(remuneration.reference.proposition),
+        entree: remuneration.entree,
+        avant_l_entree: remuneration.cible === null
+          ? null : fiche(remuneration.premiere.proposition),
         indemnite_csg_mensuelle: remuneration.indemniteCsgMensuelle,
       },
     };
@@ -1797,8 +1858,8 @@ const LECTURES_DE_LA_REVALORISATION_SERVIE = {
   coefficient_stock: (servie, ...valeurs) => servie.coefficientStock(...valeurs),
   coefficient_points: (servie, ...valeurs) => servie.coefficientPoints(...valeurs),
   coefficient_soutenu: (servie, ...valeurs) => servie.coefficientSoutenu(...valeurs),
-  coefficients_en_cours: (servie, regimes, annee, fonds) => (
-    servie.coefficientsEnCours(new Map(Object.entries(regimes)), annee, { fonds })),
+  coefficients_de_la_proposition: (servie, caisse, depart, annee, fonds) => (
+    servie.coefficientsDeLaProposition(caisse, depart, annee, { fonds })),
   regime_convenu: (servie, ...valeurs) => servie.regimeConvenu(...valeurs),
 };
 
@@ -1823,8 +1884,9 @@ function lecturesConnues(appels, lectures, quoi) {
  * seul calcule). Avec `series`, ce que la classe Python du même nom lit pour
  * le coût : l'index du compte et la valeur de service convenue de chaque
  * régime, en euros constants, année par année depuis `premiere`, et, de chaque
- * régime du catalogue, le régime convenu et le sort sous la transition des
- * pensions en cours (`sortDe`) ; et le fonds des mauvaises années : ce qu'il
+ * régime du catalogue, le régime convenu, la caisse que la proposition laisse à
+ * part et l'année où elle entre au compte (`transition.js`) ; et le fonds des
+ * mauvaises années : ce qu'il
  * retient et, chaque année après la bascule, la hausse de l'indice et la part
  * d'une baisse qu'il comble (`fonds`). Puis chaque appel, `{cle, methode,
  * arguments}`, d'une lecture de la classe du portage, pour confronter celles
@@ -1845,9 +1907,9 @@ function revalorisationServie({ parametres, premiere, derniere, series, appels }
         ([regime, serie]) => [regime, [...serie.values()]])),
       convenus: Object.fromEntries(simulateur.scenarioActuel.catalogue.codes.map(
         (code) => [code, servie.regimeConvenu(code)])),
-      annees_de_baisse: simulateur.paquet.transition_des_pensions_en_cours.annees_de_baisse,
-      sorts: Object.fromEntries(simulateur.scenarioActuel.catalogue.codes.map(
-        (code) => [code, servie.sortDe(code)])),
+      annees_de_baisse: servie.transition.annees,
+      caisses: Object.fromEntries(simulateur.scenarioActuel.catalogue.codes.map(
+        (code) => [code, [servie.transition.caisseDe(code), servie.transition.entreeDe(code)]])),
       taux_fonds: simulateur.tauxDuFonds(simulateur.calculs.notionnel_liberal),
       fonds: [...servie.fonds.annees].map(
         ([annee, { part }]) => [annee, servie.fonds.hausses.get(annee), part]),

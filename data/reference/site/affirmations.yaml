@@ -129,16 +129,18 @@ affirmations:
   - id: accueil.enfants_auront_leur_retraite
     page: /
     extrait: "et petits-enfants auront leur retraite"
-    porte: après la bascule, le taux est le même chaque année, pour les générations à venir aussi
+    porte: >-
+      une fois toutes les caisses de l'assuré au compte, le taux est le même chaque
+      année, pour les générations à venir aussi
     etat: verifiee
-    controle: taux_unique_apres_bascule
+    controle: taux_unique_une_fois_les_caisses_entrees
 
   - id: accueil.regle_fixee
     page: /
     extrait: "fixée une fois pour toutes"
-    porte: après la bascule, le taux est le même chaque année
+    porte: une fois toutes les caisses de l'assuré au compte, le taux est le même chaque année
     etat: verifiee
-    controle: taux_unique_apres_bascule
+    controle: taux_unique_une_fois_les_caisses_entrees
 
   - id: accueil.memes_droits_pour_tous
     page: /
@@ -230,9 +232,9 @@ affirmations:
   - id: accueil.taux_ne_bouge_pas
     page: /
     extrait: "Le taux ne bouge pas."
-    porte: après la bascule, le taux est le même chaque année
+    porte: une fois toutes les caisses de l'assuré au compte, le taux est le même chaque année
     etat: verifiee
-    controle: taux_unique_apres_bascule
+    controle: taux_unique_une_fois_les_caisses_entrees
 
   - id: accueil.ecart_se_solde
     page: /
@@ -410,10 +412,12 @@ affirmations:
 
   - id: accueil.transition_taux_unique
     page: /
-    extrait: "Toute cotisation postérieure à la bascule est prélevée à"
-    porte: après la bascule, tous les statuts cotisent au taux unique
+    extrait: "Qui a toutes ses caisses au compte cotise"
+    porte: >-
+      le taux unique vient quand toutes les caisses de l'assuré sont au compte, en
+      2026 pour un fonctionnaire, en 2030 pour un salarié du privé
     etat: verifiee
-    controle: taux_unique_apres_bascule
+    controle: taux_unique_une_fois_les_caisses_entrees
 
   - id: accueil.transition_garantie
     page: /
@@ -431,7 +435,7 @@ affirmations:
 
   - id: accueil.transition_regime_unique
     page: /
-    extrait: "Après la bascule, un seul régime : départ possible à"
+    extrait: "Une fois les caisses au compte, un seul régime : départ possible à"
     porte: le régime fusionné a un âge d'ouverture, une assiette déplafonnée et un taux
     etat: verifiee
     controle: regime_unique_apres_bascule
@@ -495,8 +499,8 @@ affirmations:
     page: /
     extrait: "Elle y passe par étapes, un cinquième de l'écart par an"
     porte: >-
-      la dépense de la proposition rejoint celle d'une baisse faite d'un coup en
-      2034, un cinquième de l'écart par an, l'Agirc-Arrco à compter de 2030
+      une pension en cours perd chaque année un cinquième de ce qui la sépare du
+      compte, la retraite de base de 2026 à 2030, l'Agirc-Arrco de 2030 à 2034
     etat: verifiee
     controle: baisse_du_stock_par_cinquiemes
 
@@ -786,9 +790,25 @@ affirmations:
     etat: verifiee
     controle: partage_des_vingt_trois_points
 
+  - id: simuler.taux_unique_a_l_entree_des_caisses
+    page: /simuler
+    extrait: "Le taux unique vient en"
+    porte: >-
+      un salarié du privé garde ses cotisations jusqu'en 2029, sans la CEG ni la
+      CET, et verse 18 % à compter de 2030, quand l'Agirc-Arrco entre au compte
+    etat: verifiee
+    controle: cotisations_d_aujourd_hui_jusqu_a_l_entree
+
+  - id: simuler.cotisations_gardees_jusqu_au_depart
+    page: /simuler
+    extrait: "Vous gardez jusqu'à votre départ vos cotisations d'aujourd'hui"
+    porte: qui part avant l'entrée de sa complémentaire ne verse jamais le taux unique
+    etat: verifiee
+    controle: cotisations_d_aujourd_hui_jusqu_a_l_entree
+
   - id: simuler.baisse_immediate
     page: /simuler
-    extrait: "la baisse arrive tout de suite"
+    extrait: "la baisse arrive dès que le taux s'applique"
     porte: la baisse porte sur la retenue, sans passer par le brut ni par l'employeur
     etat: verifiee
     controle: partage_des_vingt_trois_points
@@ -1215,8 +1235,7 @@ affirmations:
     porte: >-
       dans la proposition, aucun budget de l'État n'entre au régime unique,
       que les cotisations alimentent, avec un point de taxe sur la valeur du
-      terrain et la part de TVA déjà affectée aux retraites, sous leur nom ;
-      l'impôt général paie la garantie
+      terrain, sous son nom ; l'impôt général paie la garantie
       vieillesse hors de son compte, avec ce que les successions en rendent,
       et le pilier capitalisé n'est ni une
       ressource ni une dépense du régime — là où le système actuel encaisse
@@ -1372,19 +1391,19 @@ affirmations:
     page: /cout
     extrait: "elle recalcule aussi les pensions déjà servies, par cinquièmes"
     porte: >-
-      la dépense de la proposition rejoint celle d'une baisse faite d'un coup en
-      2034, un cinquième de l'écart par an, l'Agirc-Arrco à compter de 2030
+      une pension en cours perd chaque année un cinquième de ce qui la sépare du
+      compte, la retraite de base de 2026 à 2030, l'Agirc-Arrco de 2030 à 2034
     etat: verifiee
     controle: baisse_du_stock_par_cinquiemes
 
-  - id: cout.caisse_a_part_pour_ses_pensions_en_cours
+  - id: cout.complementaires_absentes_ou_trop_lourdes
     page: /cout
-    extrait: "Une caisse qui entre plus tard n'est à part que pour ses pensions en cours."
+    extrait: "Deux complémentaires manquent, une autre pèse trop."
     porte: >-
-      les pensions servies à la bascule gardent la règle de leur caisse jusqu'à
-      son entrée ; une pension prise ensuite suit le compte dès le premier jour
+      aucune carrière type ne cotise à la caisse des avocats ni à celle des
+      navigants, et l'Ircantec y pèse plus de deux fois ce que le COR lui compte
     etat: verifiee
-    controle: caisse_a_part_pour_ses_pensions_en_cours
+    controle: complementaires_absentes_ou_trop_lourdes
 
   - id: cout.systemes_theoriques
     page: /cout
@@ -1411,11 +1430,11 @@ affirmations:
 
   - id: cout.autre_lecture
     page: /cout
-    extrait: "L'autre lecture, plus généreuse d'un quart de point de PIB."
+    extrait: "L'autre lecture, plus généreuse de deux tiers de point de PIB."
     porte: >-
-      l'autre convention de recette rend un solde meilleur d'environ un quart
-      de point, depuis que la convention retenue garde la part de TVA des
-      retraites ; d'environ un point jusqu'au 9 novembre 2026
+      l'autre convention de recette rend un solde meilleur d'environ deux tiers de
+      point : elle n'a jamais retiré la part de TVA des retraites, que l'État
+      reprend à la bascule (décision 155)
     etat: verifiee
     controle: autre_convention_de_recette
 

@@ -400,10 +400,11 @@ def test_la_rente_du_pilier_d_aujourd_hui_est_celle_de_la_liquidation():
     d'aujourd'hui, elle vaut ce qu'elle valait au départ. Ce calcul la portait
     sur les prix jusqu'au 23 septembre 2026, une indexation que le contrat ne
     prévoit pas. Il faut une bascule passée pour qu'un retraité d'aujourd'hui
-    ait un pilier : 2018, et un départ en 2022."""
+    ait un pilier : 2018, et un départ en 2022, d'une fonctionnaire, qui le verse
+    dès la bascule."""
     simulateur = Simulateur(Parametres(annee_bascule=2018))
     comparaison = _retraite(simulateur, annee_naissance=1958, sexe="F",
-                            affiliation="salarie_prive_non_cadre", age_debut=20,
+                            affiliation="fonctionnaire_etat", age_debut=20,
                             age_liquidation=64, niveau_salaire=0.8)
     assert comparaison.carriere.annee_liquidation < comparaison.aujourd_hui.annee
     liberal = comparaison.notionnel_liberal

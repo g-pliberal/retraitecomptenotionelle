@@ -47,11 +47,12 @@ LES CONVENTIONS, qu'il faut dire en tête de tout chiffre qui en sort.
 - La dette refait la récurrence de ``cout.calculer_dette``, avec la
   croissance et le taux de chaque année du coût ; elle part de zéro fin 2025.
 
-Rien d'autre ne bouge : ni comportement, ni pilier capitalisé. Les recettes
-du chantier 4 — la part de TVA gardée et le point de LVT, décisions 79 à 81 —
-sont au modèle depuis le 9 novembre 2026 : la base de la page Coût les porte
-dans les recettes de la proposition, et les deux autres conventions les
-reçoivent de chaque année (``Annee.tva_gardee``, ``Annee.lvt``).
+Rien d'autre ne bouge : ni comportement, ni pilier capitalisé. Le point de taxe
+sur la valeur du terrain (décisions 80 et 81) est au modèle depuis le 9 novembre
+2026 : la base de la page Coût le porte dans les recettes de la proposition, et
+les deux autres conventions le reçoivent de chaque année (``Annee.lvt``). La part
+de TVA gardée (``Annee.tva_gardee``, décision 79) est nulle depuis que l'État la
+reprend à la bascule (décision 155).
 
 Usage : ``python scripts/lectures_decision_29.py`` (une quinzaine de calculs
 du coût, une demi-minute chacun sans mémoire) : les taux sous les trois
@@ -122,8 +123,9 @@ class Annee:
     #: Coût le compte : ni impôts affectés, ni versements de l'État, ni
     #: transferts pour les droits non contributifs.
     recettes_proposition: float = 0.0
-    #: La part de TVA gardée et le point de LVT que le modèle donne à la
-    #: proposition (décisions 79 à 81), que ``recettes_proposition`` contient.
+    #: Le point de LVT que le modèle donne à la proposition (décisions 80 et 81),
+    #: et la part de TVA sous la variante qui la garde, que
+    #: ``recettes_proposition`` contient.
     tva_gardee: float = 0.0
     lvt: float = 0.0
 
@@ -559,8 +561,7 @@ def main(argv: list[str] | None = None) -> int:
                          help="les recettes du détail (la page Coût par défaut)")
     lecteur.add_argument("--recettes-en-plus", type=float, default=0.0,
                          help="des recettes de plus que celles du modèle pour le détail, "
-                              "en part de PIB (aucune par défaut : la part de TVA gardée "
-                              "et la LVT y sont)")
+                              "en part de PIB (aucune par défaut : la LVT y est)")
     options = lecteur.parse_args(argv)
     variantes = variantes_de_recettes()
     print("## Le taux de chaque lecture, sur la base de la page Coût\n")

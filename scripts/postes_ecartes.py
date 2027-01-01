@@ -98,8 +98,9 @@ def montant(ligne: C.SoldeAnnuel, poste: str) -> float:
     Le poste des impôts rend son montant NET de la CSG du fonds de solidarité
     vieillesse : c'est ce que sa reconduction ajoute réellement aux ressources
     de la proposition, le reste rentrant d'une main pour ressortir de l'autre
-    par le retrait. Et net de la part de TVA que la proposition garde déjà
-    (décision 79 du programme) : la reconduire la ferait entrer deux fois.
+    par le retrait. Et net de la part de TVA des retraites quand un calcul la
+    garde (``Parametres.tva_des_retraites_gardee``, la règle d'avant la
+    décision 155 du programme) : la reconduire la ferait entrer deux fois.
     Les deux autres postes n'ont pas ce double compte.
     """
     if poste == POSTE_IMPOTS:

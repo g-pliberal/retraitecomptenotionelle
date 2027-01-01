@@ -39,6 +39,13 @@ def restitution() -> Restitution:
     return Restitution(PARAMETRES.racine_donnees, PARAMETRES.part_rendue_aux_salaires)
 
 
+@pytest.fixture(scope="module")
+def gardant() -> Restitution:
+    """La variante d'avant la décision 155, où la retraite garde la TVA de l'Agirc-Arrco."""
+    return Restitution(PARAMETRES.racine_donnees, PARAMETRES.part_rendue_aux_salaires,
+                       tva_gardee=True)
+
+
 def test_les_deux_moities_somment_au_poste_abandonne(restitution):
     """Un partage est un partage : rien ne se perd entre les deux moitiés."""
     for annee in (2024, 2030, 2050, 2070):
@@ -135,14 +142,13 @@ def test_le_raccourci_de_la_fiche_de_paie_donne_la_meme_chose(restitution):
     ) == pytest.approx(restitution.annuelle(2026).points_csg)
 
 
-# .. la part de TVA gardée ......................................................
+# .. la TVA de l'Agirc-Arrco ....................................................
 #
-# La proposition garde la part de TVA qui va déjà aux retraites (décision 79
-# du programme, ``donnees/tva.py``) : le coût la lui rend sur la ligne
-# ``impots_tva_gardee``. Elle n'est donc pas abandonnée, et le partage qui la
-# compterait la distribuerait une seconde fois — 64 Md€ partagés en 2026 quand
-# la retraite n'en perd que 53. Le propriétaire a tranché le 21 novembre 2026 :
-# moitié, moitié, sur ce qui est vraiment abandonné.
+# L'État cesse de la verser en 2026 (décision 155 du programme) : la retraite la perd
+# avec les autres impôts affectés, et le partage la coupe en deux comme eux. Jusqu'au
+# 31 décembre 2026, la proposition la gardait (décision 79) : le réglage
+# ``tva_des_retraites_gardee`` rend encore cette variante, où le coût la rend à la
+# retraite sur la ligne ``impots_tva_gardee`` et où le partage ne la compte pas.
 
 #: La compensation de l'Agirc-Arrco en 2026, en millions d'euros, calculée à la
 #: main sur la source : la réduction générale efface 18 910 M€ hors des
@@ -151,13 +157,29 @@ def test_le_raccourci_de_la_fiche_de_paie_donne_la_meme_chose(restitution):
 COMPENSATION_2026_MEUR = 11142.06862745098
 
 
-def test_la_part_de_tva_gardee_n_est_pas_partagee(restitution):
-    """Rendu et dette somment au poste du COR MOINS la part de TVA gardée."""
-    part = restitution.annuelle(2026)
+def test_la_tva_que_l_etat_ne_verse_plus_rejoint_le_partage(restitution, gardant):
+    """11,1 milliards de plus à partager en 2026 : la moitié rendue au salaire fait
+    0,4 point de CSG de plus, l'autre éteint de la dette."""
+    part, avant = restitution.annuelle(2026), gardant.annuelle(2026)
     pib_2026 = restitution.pib_de_la_trajectoire(2026)
+    assert part.tva_gardee == 0.0
+    assert part.poste_abandonne == pytest.approx(
+        restitution.poste_affecte(2026) - part.cta_supprimee, rel=1e-12)
+    assert (part.poste_abandonne - avant.poste_abandonne) * pib_2026 == pytest.approx(
+        COMPENSATION_2026_MEUR, rel=1e-9)
+    assert part.points_csg - avant.points_csg == pytest.approx(
+        0.5 * COMPENSATION_2026_MEUR / pib_2026 / restitution.assiette.part_pib(
+            restitution.assiette.annee_de_reference(2026)), rel=1e-9)
+    assert 0.004 < part.points_csg - avant.points_csg < 0.0045
+
+
+def test_la_part_de_tva_gardee_n_est_pas_partagee(gardant):
+    """Rendu et dette somment au poste du COR MOINS la part de TVA gardée."""
+    part = gardant.annuelle(2026)
+    pib_2026 = gardant.pib_de_la_trajectoire(2026)
     assert part.tva_gardee * pib_2026 == pytest.approx(COMPENSATION_2026_MEUR, rel=1e-12)
     assert part.poste_abandonne == pytest.approx(
-        restitution.poste_affecte(2026) - part.tva_gardee - part.cta_supprimee,
+        gardant.poste_affecte(2026) - part.tva_gardee - part.cta_supprimee,
         rel=1e-12)
     assert part.rendu + part.eteint_de_dette == pytest.approx(
         part.poste_abandonne, rel=1e-12)
@@ -172,20 +194,11 @@ def test_le_pib_de_2026_est_celui_que_le_cout_projette(restitution):
     assert restitution.pib_de_la_trajectoire(2025) == restitution.assiette.pib(2025)
 
 
-def test_avant_la_bascule_rien_n_est_garde(restitution):
+def test_avant_la_bascule_rien_n_est_garde(gardant):
     """Le coût ne garde la part de TVA qu'à compter de la bascule."""
-    part = restitution.annuelle(2025)
+    part = gardant.annuelle(2025)
     assert part.tva_gardee == 0.0
-    assert part.poste_abandonne == restitution.poste_affecte(2025)
-
-
-def test_sans_la_part_gardee_tout_le_poste_est_partage():
-    """Le réglage ``tva_des_retraites_gardee`` à faux rend tout le poste."""
-    sans = Restitution(PARAMETRES.racine_donnees, 0.5, tva_gardee=False).annuelle(2026)
-    assert sans.tva_gardee == 0.0
-    assert sans.poste_abandonne == pytest.approx(
-        Restitution(PARAMETRES.racine_donnees, 0.5).poste_affecte(2026)
-        - sans.cta_supprimee)
+    assert part.poste_abandonne == gardant.poste_affecte(2025)
 
 
 def test_le_raccourci_suit_la_bascule_et_le_reglage():
@@ -199,10 +212,13 @@ def test_le_raccourci_suit_la_bascule_et_le_reglage():
         Restitution(racine, 0.5, tva_gardee=False).annuelle(2026).points_csg)
 
 
-def test_la_bascule_par_defaut_est_celle_des_reglages():
-    """Le raccourci sans bascule prend celle des réglages de référence."""
+def test_sans_qu_on_le_dise_le_partage_suit_les_reglages():
+    """Le raccourci sans bascule ni sort de la TVA prend ceux des réglages de
+    référence."""
     from retraite_notionnelle.restitution import ANNEE_BASCULE
     assert ANNEE_BASCULE == PARAMETRES.annee_bascule
+    assert (Restitution(PARAMETRES.racine_donnees).gardee is not None
+            ) is PARAMETRES.tva_des_retraites_gardee
 
 
 def _node(script: str) -> object:
@@ -234,7 +250,7 @@ def test_le_portage_retranche_la_meme_part_de_tva():
           sortie[a] = [l.posteAbandonne, l.tvaGardee, l.ctaSupprimee, l.pointsCsg,
                        l.eteintDeDette];
         }
-        sortie.sans = pointsCsgRendus(paquet, 2026, 0.5, 2026, false);
+        sortie.sans = pointsCsgRendus(paquet, 2026, 0.5);
         sortie.tard = pointsCsgRendus(paquet, 2026, 0.5, 2030, true);
         console.log(JSON.stringify(sortie));
     """)
@@ -245,7 +261,7 @@ def test_le_portage_retranche_la_meme_part_de_tva():
                                   l.points_csg, l.eteint_de_dette], annee
     sans = Restitution(PARAMETRES.racine_donnees, 0.5, tva_gardee=False).annuelle(2026)
     assert lu["sans"] == sans.points_csg
-    assert lu["tard"] == Restitution(PARAMETRES.racine_donnees, 0.5, 2030).annuelle(
+    assert lu["tard"] == Restitution(PARAMETRES.racine_donnees, 0.5, 2030, True).annuelle(
         2026).points_csg
 
 
@@ -288,15 +304,13 @@ def test_la_cta_de_2025_est_celle_des_comptes_de_la_cnieg(restitution):
     assert restitution.annuelle(2025).cta_supprimee == 0.0
 
 
-def test_la_baisse_de_csg_de_2026_hors_tva_et_cta(restitution):
+def test_la_baisse_de_csg_de_2026_hors_cta(restitution):
     """Un calcul posé à la main : la moitié de ce qui reste, moins les deux
     impôts supprimés, sur l'assiette."""
     poste = restitution.poste_affecte(2026)
-    pib = restitution.pib_de_la_trajectoire(2026)
-    reste = (poste - COMPENSATION_2026_MEUR / pib
-             - CTA_2025_MEUR / restitution.assiette.pib(2025))
+    reste = poste - CTA_2025_MEUR / restitution.assiette.pib(2025)
     supprime = restitution.part_du_poste(2026) * poste
     assiette = restitution.assiette.part_pib(restitution.assiette.annee_de_reference(2026))
     attendu = (0.5 * reste - supprime) / assiette
     assert restitution.annuelle(2026).points_csg == pytest.approx(attendu, rel=1e-12)
-    assert 0.0058 < attendu < 0.0062
+    assert 0.0100 < attendu < 0.0104
