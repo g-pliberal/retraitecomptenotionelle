@@ -52,6 +52,7 @@ import {
 import {
   anneesDExercice, maximumDesPensions, valeurDuPoint, valeurPointFiche,
 } from "./liquider.js";
+import { departs } from "./departs.js";
 import { situationDeLAgent } from "./ieg.js";
 import * as minimumIeg from "./minimum_ieg.js";
 
@@ -2354,9 +2355,33 @@ function avantSonDeces(carriere, deces) {
   return carriere.arreteeAuDeces(mois, mois);
 }
 
-/** La branche des industries électriques et gazières servait-elle à l'agent une pension d'invalidité à son décès ? */
-const invaliditeDesIegAuDeces = (moteur, carriere, deces) => (
-  situationDeLAgent(moteur, avantSonDeces(carriere, deces)).invalide !== null);
+/**
+ * Le régime servait-il déjà une pension au défunt, le jour de sa mort ? La sienne, ouverte à son départ, avant
+ * lui ou après, selon ce qu'il en a demandé ; aux industries électriques et gazières, celle d'invalidité aussi.
+ */
+const pensionnePar = (moteur, carriere, regime, deces) => departs(moteur, carriere)
+  .some((depart) => depart.dateEffet <= deces && (depart.unique || depart.regimes.has(regime)))
+  || (regime === minimumIeg.REGIME
+    && situationDeLAgent(moteur, avantSonDeces(carriere, deces)).invalide !== null);
+
+/**
+ * Le jour où s'ouvre la réversion d'un régime, et la version de sa fiche ce jour-là : le mois qui suit le décès ;
+ * le trimestre qui le suit, quand le pensionné était payé au trimestre, d'avance, et garde celui où il meurt
+ * (`effet_au_trimestre_suivant`) ; `veuf_depuis`, pour le veuf que la version du décès ne servait pas.
+ */
+function ouvertureEtVersion(moteur, fiche, carriere, regime, deces) {
+  const lendemain = moisSuivant(deces);
+  const version = moteur.reversions.version(fiche, lendemain, deces);
+  const { effet_au_trimestre_suivant: parTrimestre, veuf_depuis: veufDepuis } = version.parametres;
+  if (veufDepuis && carriere.conjoint.sexe !== "F") {
+    return [String(veufDepuis), moteur.reversions.version(fiche, veufDepuis, veufDepuis)];
+  }
+  if (!parTrimestre || !pensionnePar(moteur, carriere, regime, deces)) {
+    return [lendemain, version];
+  }
+  const ouverture = trimestreSuivant(deces);
+  return [ouverture, moteur.reversions.version(fiche, ouverture, deces)];
+}
 
 /**
  * Ce que la branche des industries électriques et gazières sert au survivant, à la date d'effet de sa
@@ -2625,7 +2650,7 @@ function reversionDesRegimes(echeancesIeg, moteur, pensions, carriere, annee, de
     if (APRES_LES_BASES.includes(fiche.id)) {
       continue;
     }
-    const version = table.version(fiche, lendemain, deces);
+    const [ouverture, version] = ouvertureEtVersion(moteur, fiche, carriere, regime, deces);
     const parametres = version.parametres;
     if (parametres.rien_apres_un_capital && enCapital.has(regime)) {
       // Un droit direct versé en capital ne laisse rien à reverser : la ligne
@@ -2718,12 +2743,8 @@ function reversionDesRegimes(echeancesIeg, moteur, pensions, carriere, annee, de
           * part * releve
         : 0.0;
       const montant = servie ? entiere * part + majoration : 0.0;
-      // Payé « par trimestre d'avance », le retraité ou l'invalide des IEG garde celui où il meurt.
-      const debut = parametres.effet_au_trimestre_suivant
-        && (!avantLeDepart || invaliditeDesIegAuDeces(moteur, carriere, deces))
-        ? trimestreSuivant(deces) : lendemain;
       const reversee = sansJouissanceAuDeces(jusquAuRemariage(ligne(regime, base, montant,
-        servie ? motif : "mariage", fiche, version, taux, debut, fiabiliteLigne, majoration)
+        servie ? motif : "mariage", fiche, version, taux, ouverture, fiabiliteLigne, majoration)
         .avec({ part, minimum: minimum * part }), parametres, conjoint), parametres, conjoint,
       deces);
       lignes.set(regime, fiche.id === "reversion_ieg" ? reversionRevue(reversee, echeancesIeg)

@@ -35,8 +35,10 @@ dates_qui_decident:
 - liquidation.date_effet
 # Les versions forment un partage de la date d'effet de la réversion (§ 4.1) : le
 # règlement de retraites d'avant le 1er juillet 2008, que l'index ne porte pas, puis
-# le décret n° 2008-639, dont les taux de passage du minimum, en 2008 et en 2009,
-# sont deux exceptions. Le moteur les lit par sa branche propre (droit/reversion.py
+# le décret n° 2008-639, dont les taux de passage du minimum, en 2008 et en 2009, et
+# les pensions payées au trimestre, jusqu'en 2015, sont des exceptions. Celle d'un
+# retraité commence au trimestre qui suit son décès : la version est celle de ce
+# jour-là. Le moteur les lit par sa branche propre (droit/reversion.py
 # et son jumeau) : le taux, la condition de l'article 19, la part de la majoration
 # pour enfants reversée, le concubinage au décès, et la part du minimum de pension
 # que la réversion garde.
@@ -73,6 +75,7 @@ versions:
       sans_jouissance_au_deces: [concubinage]
       age_minimum: null
       part_du_minimum_de_pension: null
+      effet_au_trimestre_suivant: true
       fiabilite: moyenne
   exemples: aucun trouvé
 - id: conjoints_2008
@@ -220,7 +223,8 @@ versions:
   exemples: aucun trouvé
 # Les taux de passage du minimum de la réversion, à sa date d'effet : 51,3 % du
 # minimum de pension au 1er juillet 2008, 52,7 % au 1er juillet 2009 (article
-# 18) ; la version conjoints_2008 pour le reste.
+# 18), puis les pensions payées par trimestre d'avance, jusqu'au 31 décembre 2015
+# (articles 22 et 24) ; la version conjoints_2008 pour le reste.
 - id: minimum_2008
   statut: lue
   textes:
@@ -244,6 +248,7 @@ versions:
       sans_jouissance_au_deces: [concubinage]
       age_minimum: null
       part_du_minimum_de_pension: 0.513
+      effet_au_trimestre_suivant: true
       fiabilite: haute
   exemples: aucun trouvé
 - id: minimum_2009
@@ -269,6 +274,37 @@ versions:
       sans_jouissance_au_deces: [concubinage]
       age_minimum: null
       part_du_minimum_de_pension: 0.527
+      effet_au_trimestre_suivant: true
+      fiabilite: haute
+  exemples: aucun trouvé
+- id: trimestre_2010
+  statut: lue
+  textes:
+  - {id: LEGIARTI000019108267, article: "décret n° 2008-639, article 22", en_vigueur: 2008-07-01, lu_le: 2027-01-01, citation: "Dans le cas où un retraité a touché d'avance sa pension, le point de départ de la pension de réversion et de la pension d'orphelin est fixé au terme de la période déjà rémunérée par la pension du retraité."}
+  - {id: LEGIARTI000019108276, article: "décret n° 2008-639, article 24", en_vigueur: 2008-07-01, lu_le: 2027-01-01, citation: "payables d'avance, par quarts, au premier jour ouvrable de chaque trimestre civil sans donner lieu à reversement lors du décès"}
+  - {id: LEGIARTI000023733131, article: "décret n° 2008-639, article 24", en_vigueur: 2011-03-21, lu_le: 2027-01-01, citation: "payables d'avance, par quarts, au premier jour ouvrable de chaque trimestre civil sans donner lieu à reversement lors du décès"}
+  nee_de: LEGIARTI000019108267
+  exception_de: conjoints_2008
+  bornes:
+    liquidation.date_effet: [2010-07-01, 2016-01-01]
+  contenu:
+    droit: >-
+      la version conjoints_2008 ; la réversion d'un retraité commence « au terme de la période déjà
+      rémunérée par la pension du retraité » (article 22), payée « d'avance, par quarts » (article
+      24) : le premier jour du trimestre civil qui suit son décès. Depuis le 1er janvier 2016, les
+      pensions sont payées d'avance « par douzièmes », et la réversion commence au mois suivant
+    parametres:
+      taux: 0.50
+      ex_conjoints: non_remaries
+      beneficiaire: conjoint
+      mariage_cessation_minimum_annees: 2
+      mariage_minimum_annees: 4
+      mariage_minimum_annees_avec_enfant: 2
+      majoration_reversible: 0.50
+      sans_jouissance_au_deces: [concubinage]
+      age_minimum: null
+      part_du_minimum_de_pension: 0.54
+      effet_au_trimestre_suivant: true
       fiabilite: haute
   exemples: aucun trouvé
 approximations:
@@ -287,7 +323,7 @@ approximations:
     nature d'un autre chef » (article 18) ; la condition levée par l'accident en
     service (article 19, I, 2°)
   effet: non mesuré
-- version: [conjoints_2008, minimum_2008, minimum_2009]
+- version: [conjoints_2008, minimum_2008, minimum_2009, trimestre_2010]
   ecart: >-
     le minimum de la réversion ne joue que si la pension de l'agent, telle que le
     modèle la liquide, atteint le minimum de pension, que la liquidation sert à la
@@ -309,9 +345,9 @@ approximations:
     réversion, la moitié de la sienne quand elle n'est pas portée au minimum, sans le
     plafond de la moitié de la rémunération qui a servi de base au calcul de la
     pension (article 18), comme la majoration de l'agent est servie sans le sien (fiche
-    majoration_enfants_regimes_speciaux) ; la réversion part le premier jour du mois
-    qui suit le décès, comme pour le retraité, et non le lendemain du décès de
-    l'agent en activité (article 22) ; les montants sont ceux de l'année du décès
+    majoration_enfants_regimes_speciaux) ; la réversion de l'agent mort en activité
+    part le premier jour du mois qui suit le décès, et non le lendemain (article 22) ;
+    les montants sont ceux de l'année du décès
   effet: non mesuré
 - version: [conjoints_2008]
   ecart: >-
@@ -382,12 +418,12 @@ code:
   javascript: >-
     moteur/js/regimes.js : Reversions ; moteur/js/droit/reversion.js : reversion,
     mariageSncf, sansJouissanceAuDeces, partDuSurvivant, admisAilleurs,
-    minimumDePension
+    minimumDePension, ouvertureEtVersion, pensionnePar
   parametres: >-
     contenu.parametres de chaque version : taux, ex_conjoints, beneficiaire,
     mariage_cessation_minimum_annees, mariage_minimum_annees,
     mariage_minimum_annees_avec_enfant, majoration_reversible, sans_jouissance_au_deces,
-    age_minimum, part_du_minimum_de_pension, fiabilite
+    age_minimum, part_du_minimum_de_pension, effet_au_trimestre_suivant, fiabilite
   tests: [tests/test_reversion.py, tests/test_web.py, tests/test_minimum_pension_sncf.py]
   moteur: >-
     Reversions lit les versions de cette fiche. Le paquet du site porte ses versions.
@@ -409,6 +445,10 @@ historique:
   minimum quel que soit son montant à l'année du décès, que la revalorisation de
   2009 à 2014 laisse 0,3 % sous le minimum ; la veuve de l'agent parti en 2010 à
   30 % du salaire moyen, en 2023, a 8 568 € au lieu de 3 744 €.
+- >-
+  2027-01-01 — action 193 : jusqu'au 31 décembre 2015, la réversion d'un retraité commence au
+  trimestre qui suit son décès, et non au mois suivant : sa pension était payée d'avance. Mort le
+  10 octobre 2015, il laisse une réversion au 1er janvier 2016, et non au 1er novembre 2015.
 effet: >-
   Tout conjoint d'un agent de la SNCF : la moitié de sa pension, majorée pour enfants,
   sans âge ni ressources, dès que le mariage remplit la condition de l'article 19,

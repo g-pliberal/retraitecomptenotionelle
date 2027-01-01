@@ -1183,7 +1183,7 @@ def test_les_ieg_reversent_la_moitie_sous_la_condition_de_l_article_24(
     réversion."""
     carriere = _carriere(simulateur, 1950, 62.0, "1960", deces, mariage=mariage)
     ligne, = _lignes(simulateur, carriere, [("ieg", 30000.0)], int(deces[:4]))
-    assert (ligne[0], ligne[4]) == ("ieg", "conjoints_2008" if deces < "2013-03" else "conjoints_2013")
+    assert (ligne[0], ligne[4]) == ("ieg", "conjoints_2008" if deces < "2013-04" else "conjoints_2013")
     assert ligne[2:4] == ((15000.0 + 1200.0, "servie") if servie else (0.0, "mariage"))
 
 
@@ -1203,14 +1203,14 @@ def test_avant_2008_la_veuve_des_ieg_a_la_moitie_de_la_pension(simulateur):
     # ayants droit en cas de décès du pensionné en cours de trimestre » (1946, article 7).
     ("1987-04-01", "veuves_1946", "1987-07-01"),
     ("2008-05-20", "veuves_1946", "2008-07-01"),
+    ("2008-06-30", "veuves_1946", "2008-07-01"),
     # « soit le premier jour du trimestre suivant le décès de l'ouvrant droit pour les agents titulaires d'une
     # pension vieillesse ou d'une pension d'invalidité » (article 22, I, de juillet 2008 à mars 2013).
-    ("2008-06-30", "conjoints_2008", "2008-07-01"),
-    ("2008-08-10", "conjoints_2008", "2008-10-01"),
+    ("2008-07-01", "conjoints_2008", "2008-10-01"),
     ("2011-11-30", "conjoints_2008", "2012-01-01"),
     ("2013-01-15", "conjoints_2008", "2013-04-01"),
+    ("2013-03-31", "conjoints_2008", "2013-04-01"),
     # « le premier jour du mois suivant le décès », depuis le 1er avril 2013.
-    ("2013-03-31", "conjoints_2013", "2013-04-01"),
     ("2013-04-15", "conjoints_2013", "2013-05-01"),
     ("2026-01-02", "conjoints_2013", "2026-02-01"),
 ])
@@ -1252,6 +1252,63 @@ def test_la_reversion_d_un_invalide_des_ieg_attend_aussi_le_trimestre(simulateur
     assert ligne.date_effet == effet
 
 
+@pytest.mark.parametrize("naissance, depart, demandes, deces, effet", [
+    # Atteint par la limite d'âge, il a sa pension de la branche en mars 2002, et en mars 2007, avant le départ
+    # qu'il déclare.
+    (1947, 62.0, None, "2005-05-10", "2005-07-01"),
+    (1952, 62.0, None, "2011-08-10", "2011-10-01"),
+    # Parti en février 2010, il n'a demandé celle de la branche que pour février 2012.
+    (1950, 60.0, {"ieg": 62.0}, "2011-05-10", "2011-06-01"),
+])
+def test_le_trimestre_est_celui_de_qui_touchait_deja_sa_pension_des_ieg(
+        simulateur, naissance, depart, demandes, deces, effet):
+    """« pour les agents titulaires d'une pension vieillesse » (article 22, I) : c'est la pension de la branche qui
+    compte, servie ou non au décès, et non le départ que la personne déclare."""
+    metiers = [Metier("agent_ieg", 22.0, 1.0)]
+    if demandes:
+        metiers.append(Metier("salarie_prive_non_cadre", 50.0, 1.0))
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, mois_naissance=2, jour_naissance=10, sexe="H", age_liquidation=depart,
+        macro=simulateur.macro, deces=deces, metiers=metiers, demandes_de_pension=demandes,
+        conjoint={"naissance": f"{naissance + 2}-06-15", "sexe": "F", "mariage": f"{naissance + 25}-06-14"})
+    echeancier = facade.Echeancier(simulateur)
+    echeancier.parcourir(carriere)
+    assert {r.regime: r.date_effet for r in echeancier.reversion.regimes}["ieg"] == effet
+
+
+@pytest.mark.parametrize("deces, version, motif", [
+    ("2008-06-10", "veuves_1946", "servie"), ("2008-07-10", "conjoints_2008", "mariage")])
+def test_la_veuve_des_ieg_a_le_droit_du_jour_du_deces(simulateur, deces, version, motif):
+    """Mariée un an avant la mort d'un retraité : l'annexe de 1946 ne demande aucune durée, celle du 1er juillet
+    2008, deux ans. La seconde ne remonte avant cette date que pour les veufs d'agentes (article 22, I)."""
+    carriere = _carriere(simulateur, 1940, 57.0, "1950", deces, mariage="2007-06")
+    ligne, = reversion(simulateur.scenario_actuel, [("ieg", 10000.0, HAUTE)], carriere, 2008).regimes
+    assert (ligne.version, ligne.motif) == (version, motif)
+
+
+@pytest.mark.parametrize("deces, fin", [("1987-05-10", "1995-04-01"), ("2010-05-10", "2015-04-01")])
+def test_le_remariage_retire_la_reversion_des_ieg(simulateur, deces, fin):
+    """« En cas de remariage, la veuve perd tout droit à la prestation pension susvisée » (annexe 3 de 1946,
+    article 6) ; depuis 2008, il « suspend » ses droits (article 25)."""
+    carriere = _carriere(simulateur, 1922, 57.0, "1924", deces, mariage="1950-06", nouvelle_union="mariage",
+                         union_depuis=f"{int(fin[:4])}-03")
+    ligne, = reversion(simulateur.scenario_actuel, [("ieg", 10000.0, HAUTE)], carriere, int(deces[:4])).regimes
+    assert (ligne.motif, ligne.fin) == ("servie", fin)
+
+
+@pytest.mark.parametrize("deces, version, effet", [
+    ("1999-05-10", "conjoints_2008", "2008-07-01"),
+    ("2008-05-10", "conjoints_2008", "2008-07-01"),
+    ("2009-05-10", "conjoints_2008", "2009-07-01"),
+])
+def test_le_veuf_d_une_agente_des_ieg_attend_juillet_2008(simulateur, deces, version, effet):
+    """L'annexe de 1946 ne servait que « sa veuve » ; celle de 2008 est « applicable[...] aux conjoints [...]
+    d'agents féminins décédés avant le 1er juillet 2008 s'ils en font la demande » (article 22, I)."""
+    carriere = _carriere(simulateur, 1930, 57.0, "1928", deces, mariage="1955-06", sexe="F", sexe_conjoint="H")
+    ligne, = reversion(simulateur.scenario_actuel, [("ieg", 10000.0, HAUTE)], carriere, int(deces[:4])).regimes
+    assert (ligne.version, ligne.date_effet, ligne.motif) == (version, effet, "servie")
+
+
 def test_les_ieg_reversent_la_majoration_pour_enfants_a_moitie(simulateur):
     """« la moitié, majoration pour enfant comprise » (article 22, I) ; le
     complément de 4 % se compte sur la pension seule (article 23)."""
@@ -1268,18 +1325,18 @@ def test_les_ieg_reversent_la_majoration_pour_enfants_a_moitie(simulateur):
 @pytest.mark.parametrize("naissance, mariage, deces, naissances, version, servie", [
     # Deux ans de mariage le jour de la cessation des fonctions, au départ de
     # février 2012 : la moitié.
-    (1950, "2009-12", "2013-02-10", (), "conjoints_2008", True),
+    (1950, "2009-12", "2013-02-10", (), "trimestre_2010", True),
     # Vingt mois au départ, deux ans et huit mois au décès : rien.
-    (1950, "2010-06", "2013-02-10", (), "conjoints_2008", False),
+    (1950, "2010-06", "2013-02-10", (), "trimestre_2010", False),
     # Quatre ans de mariage au décès : la moitié.
-    (1950, "2010-06", "2014-07-10", (), "conjoints_2008", True),
+    (1950, "2010-06", "2014-07-10", (), "trimestre_2010", True),
     # Marié après le départ, un enfant né du mariage : deux ans de mariage au
     # décès suffisent, vingt et un mois non — L. 39 servirait les deux.
-    (1950, "2013-05", "2015-06-10", ("2014-03-01",), "conjoints_2008", True),
-    (1950, "2013-05", "2015-02-10", ("2014-03-01",), "conjoints_2008", False),
+    (1950, "2013-05", "2015-06-10", ("2014-03-01",), "trimestre_2010", True),
+    (1950, "2013-05", "2015-02-10", ("2014-03-01",), "trimestre_2010", False),
     # Un enfant né avant la cessation des fonctions lève la condition : cinq
     # mois de mariage au départ, onze au décès.
-    (1950, "2011-09", "2012-08-10", ("1995-03-01",), "conjoints_2008", True),
+    (1950, "2011-09", "2012-08-10", ("1995-03-01",), "trimestre_2010", True),
     # Avant le 1er juillet 2008, le règlement de retraites, que l'index ne
     # porte pas : la fiche lui prête la règle de 2008.
     (1940, "1999-12", "2005-02-10", (), "avant_2008", True),
@@ -1296,6 +1353,34 @@ def test_la_sncf_reverse_la_moitie_sous_la_condition_de_l_article_19(
     ligne, = _lignes(simulateur, carriere, [("sncf", 30000.0)], int(deces[:4]))
     assert (ligne[0], ligne[4]) == ("sncf", version)
     assert ligne[2:4] == ((15000.0, "servie") if servie else (0.0, "mariage"))
+
+
+@pytest.mark.parametrize("deces, version, effet", [
+    ("2005-02-10", "avant_2008", "2005-04-01"),
+    ("2010-05-10", "trimestre_2010", "2010-07-01"),
+    ("2012-02-10", "trimestre_2010", "2012-04-01"),
+    ("2015-10-10", "conjoints_2008", "2016-01-01"),
+    # « A compter du 1er janvier 2016, les pensions ne seront plus versées par trimestre d'avance mais par mois
+    # d'avance » (décret n° 2015-539).
+    ("2016-01-10", "conjoints_2008", "2016-02-01"),
+])
+def test_jusqu_en_2015_le_conjoint_d_un_retraite_de_la_sncf_attend_le_trimestre(
+        simulateur, deces, version, effet):
+    """Décret n° 2008-639, article 22 : « Dans le cas où un retraité a touché d'avance sa pension, le point de
+    départ de la pension de réversion [...] est fixé au terme de la période déjà rémunérée » ; l'article 24 la dit
+    payable « d'avance, par quarts, au premier jour ouvrable de chaque trimestre civil »."""
+    carriere = _carriere(simulateur, 1940, 62.0, "1945", deces, mariage="1999-12")
+    ligne, = _lignes(simulateur, carriere, [("sncf", 30000.0)], int(deces[:4]))
+    assert ligne[4:] == (version, effet)
+
+
+def test_la_reversion_d_un_cheminot_en_activite_commence_le_mois_suivant(simulateur):
+    """Il n'a rien touché d'avance : « Dans les autres cas, la pension de réversion [...] commence[...] à courir le
+    lendemain du décès » (article 22), que le modèle arrondit au mois."""
+    carriere = _carriere(simulateur, 1960, 62.0, "1962", "2010-05-10", mariage="1985-06")
+    ligne, = reversion(simulateur.scenario_actuel, [("sncf", 30000.0, HAUTE)], carriere, 2010,
+                       avant_le_depart=True).regimes
+    assert ligne.date_effet == "2010-06-01"
 
 
 def test_la_sncf_majore_la_reversion_comme_la_pension(simulateur):
@@ -1356,13 +1441,13 @@ MINIMUM_SNCF_2014 = 1215.64 * 12
     ("2016-03-10", 2016, 15000.0, 0.54 * MINIMUM_SNCF_2014 * 1.001,
      0.54 * MINIMUM_SNCF_2014 * 1.001, "minimum"),
     # Les taux de passage : 51,3 % au 1er juillet 2008, 52,7 % au 1er juillet
-    # 2009, à la date d'effet de la réversion, le premier jour du mois qui suit
-    # le décès.
+    # 2009, à la date d'effet de la réversion, le premier jour du trimestre qui
+    # suit le décès.
     ("2008-09-10", 2008, 13600.0, 0.513 * MINIMUM_SNCF_2008, 0.513 * MINIMUM_SNCF_2008,
      "minimum"),
-    ("2009-05-10", 2009, 13700.0, 0.513 * MINIMUM_SNCF_2008 * 1.01,
+    ("2009-02-10", 2009, 13700.0, 0.513 * MINIMUM_SNCF_2008 * 1.01,
      0.513 * MINIMUM_SNCF_2008 * 1.01, "minimum"),
-    ("2009-08-10", 2009, 13700.0, 0.527 * MINIMUM_SNCF_2008 * 1.01,
+    ("2009-05-10", 2009, 13700.0, 0.527 * MINIMUM_SNCF_2008 * 1.01,
      0.527 * MINIMUM_SNCF_2008 * 1.01, "minimum"),
     # Avant le 1er juillet 2008, le règlement de retraites, que l'index ne
     # porte pas : aucun minimum lu.
