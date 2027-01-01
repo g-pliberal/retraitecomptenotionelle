@@ -1410,9 +1410,9 @@ export class Montants {
     // Le rapport net/brut du salaire se lit sur la DERNIÈRE fiche de paie de
     // la carrière, celle de l'année du départ : c'est l'année dont le revenu
     // sert de dénominateur au taux de remplacement.
-    // La proposition a SA fiche de paie : elle prélève moins sur le même
-    // brut, et le dernier salaire net auquel sa pension se compare est le sien
-    // — celui que la ligne affiche à côté de sa pension.
+    // La proposition, s'il y en a une, a SA fiche de paie : elle prélève moins
+    // sur le même brut, et le dernier salaire net auquel sa pension se compare
+    // est le sien — celui que la ligne affiche à côté de sa pension.
     let rapport = 0;
     let rapportProposition = 0;
     const remuneration = comparaison ? comparaison.remuneration : null;
@@ -1421,7 +1421,7 @@ export class Montants {
       if (derniere.droitEnVigueur.brut > 0) {
         rapport = derniere.droitEnVigueur.net / derniere.droitEnVigueur.brut;
       }
-      if (derniere.proposition.brut > 0) {
+      if (derniere.proposition?.brut > 0) {
         rapportProposition = derniere.proposition.net / derniere.proposition.brut;
       }
     }

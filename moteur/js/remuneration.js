@@ -1826,7 +1826,8 @@ export function smicAnnuel(macro, annee) {
 const CODE_CAPITALISATION = "capitalisation";
 
 /**
- * Une année d'activité, sous le droit en vigueur et sous la proposition.
+ * Une année d'activité, sous le droit en vigueur et sous la proposition — nulle
+ * quand le moteur n'en a pas : ce qui la compare au droit ne se lit alors pas.
  * `tauxEpargneVolontaire` est le taux des cinq points rendus que le site
  * suppose placés : il n'est PAS dans `proposition`, la fiche s'arrête à ce que
  * la proposition impose, et ce placement se chiffre à côté, pris sur le net.
@@ -1980,9 +1981,12 @@ export class RemunerationActif {
  * cotisations d'aujourd'hui tant qu'une caisse de l'assuré reste à part
  * (`blocAvantLEntree`), le taux unique et le pilier ensuite. `entree` est la
  * première année où il les verse, `null` s'il part avant.
+ *
+ * `proposee` : le moteur a-t-il une proposition (`simulateur.cleProposition`) ?
+ * Sans elle, la fiche de chaque année s'arrête au droit en vigueur.
  */
 export function remunerationDeLaCarriere(carriere, macro, catalogue, affiliations,
-  parametres, bareme, paquet, transition = null) {
+  parametres, bareme, paquet, transition = null, proposee = true) {
   const debut = Math.max(parametres.annee_bascule, carriere.premiereAnnee);
   const anneesActives = [];
   for (let annee = debut; annee <= carriere.anneeLiquidation; annee += 1) {
@@ -2073,8 +2077,8 @@ export function remunerationDeLaCarriere(carriere, macro, catalogue, affiliation
     );
   };
 
-  const auTauxUnique = (annee) => transition === null
-    || transition.tousEntres(affiliations.regimes(statut, annee, entree), annee);
+  const auTauxUnique = (annee) => proposee && (transition === null
+    || transition.tousEntres(affiliations.regimes(statut, annee, entree), annee));
 
   const comparer = (annee, part, unique) => {
     const ligne = carriere.ligne(annee);
@@ -2092,36 +2096,40 @@ export function remunerationDeLaCarriere(carriere, macro, catalogue, affiliation
       catalogue, affiliations, statut, annee, primes, macro, entree,
       partDuSalarie(affiliations, carriere, ligne, entree),
     );
-    const propose = blocPropose(annee, blocActuel, 1 - primes, unique);
     const constructeur = constructeurDe(
       ligne.lodeom ?? "", familleDuStatut(affiliations, codeProfil, statut, annee, entree));
     const ficheActuelle = constructeur.fiche(
       annee, brut, plafond, smic, blocActuel, cadre,
     );
+    const duDroit = {
+      annee,
+      // L'indemnité compensatrice de la CSG, déjà dans le brut du droit en
+      // vigueur ; la proposition la garde.
+      indemniteCsg: indemnite,
+      droitEnVigueur: ficheActuelle,
+      coefficientEurosConstants: macro.coefficientPrix(
+        annee, parametres.annee_euros_constants,
+      ),
+      smic,
+    };
+    if (!proposee) return new AnneeComparee({ ...duDroit, proposition: null });
+    const propose = blocPropose(annee, blocActuel, 1 - primes, unique);
     const brutPropose = constructeur.brutSousLaProposition(
       ficheActuelle, plafond, smic, propose, cadre,
     );
     return new AnneeComparee({
-      annee,
+      ...duDroit,
       // Déjà retranchés de la fiche proposée ; gardés pour que la page puisse
       // dire de combien la ligne de CSG a bougé, et d'où vient le traitement
       // supplémentaire d'un agent public.
       csgRendue: propose.csgRendue,
       contributionEquilibre: propose.contributionEquilibreActuelle,
       departsAnticipes: propose.departsAnticipes,
-      // L'indemnité compensatrice de la CSG, déjà dans le brut du droit en
-      // vigueur ; la proposition la garde.
-      indemniteCsg: indemnite,
-      droitEnVigueur: ficheActuelle,
       proposition: constructeur.fiche(
         annee, brutPropose, plafond, smic, propose, cadre,
       ),
-      coefficientEurosConstants: macro.coefficientPrix(
-        annee, parametres.annee_euros_constants,
-      ),
       // Les points rendus sont ceux que le taux unique libère : rien avant lui.
       tauxEpargneVolontaire: unique ? volontaire : 0,
-      smic,
     });
   };
 

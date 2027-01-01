@@ -8812,12 +8812,11 @@ sans prendre en compte le côté humain des négociations. »
 par tous, sans lien avec un parti. Il a choisi deux maisons : un outil neutre, et un petit
 projet du parti qui s'appuie dessus. La frontière se trace d'abord dans ce dépôt ; rien ne
 déménage et aucune licence ne change sans un second accord de sa part. Le calcul tourne
-sans la proposition, la théorie a son propre texte et des sources publiques, et le site
-tient son identité d'une édition (`moteur/js/edition.js`). Restent trois choses, qui
-attendent l'action 199. La fiche de paie écrit encore celle de la proposition quand il n'y
-en a pas (`remuneration.js`). Le texte des pages neutres, puis leur fabrique dans `neutre/`,
-quand elle aura rendu `pages.js`. Les fichiers du parti se réunissent quand elle aura sorti
-la fusion des régimes des comptes théoriques. Note :
+sans la proposition, fiche de paie comprise ; la théorie a son propre texte et des sources
+publiques ; le site tient son identité d'une édition (`moteur/js/edition.js`). Restent deux
+choses, qui attendent l'action 199. Le texte des pages neutres, puis leur fabrique dans
+`neutre/`, quand elle aura rendu `pages.js`. Les fichiers du parti se réunissent quand elle
+aura sorti la fusion des régimes des comptes théoriques. Note :
 `200/2027-01-01-etape-4-l-identite-du-site-en-un-endroit.md`.
 
 **D'où elle vient.** Le 31 décembre 2026, le propriétaire : « J'aimerais qu'on puisse

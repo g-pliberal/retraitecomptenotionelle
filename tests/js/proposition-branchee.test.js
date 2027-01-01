@@ -20,7 +20,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import { PARAMETRES_DEFAUT } from "../../moteur/js/config.js";
-import { Contexte } from "../../moteur/js/contexte.js";
+import { Contexte, Montants } from "../../moteur/js/contexte.js";
 import { fluxDesSystemes } from "../../moteur/js/cycle-de-vie.js";
 import { Saisie } from "../../moteur/js/saisie.js";
 import { Simulateur } from "../../moteur/js/simulateur.js";
@@ -82,6 +82,33 @@ test("sans la proposition, le moteur rend les mêmes scénarios 1 à 5, et rien 
   // Les deux endroits où la proposition touche la carrière des autres : une
   // pension déjà servie, et un départ qu'elle reporte à son âge légal.
   assert.ok(servies >= 10 && reportees >= 10, `${servies} servies, ${reportees} reportées`);
+});
+
+test("sans la proposition, la fiche de paie s'arrête au droit en vigueur, qui ne bouge pas", () => {
+  const sans = new Contexte(sansElle(), PARAMETRES_DEFAUT);
+  const duDroit = ({ annees }) => annees.map(
+    ({ annee, droitEnVigueur, indemniteCsg, coefficientEurosConstants, smic }) => (
+      { annee, droitEnVigueur, indemniteCsg, coefficientEurosConstants, smic }));
+  const netDuSalaire = (contexte, saisie, comparaison) => Montants.depuis(
+    saisie, contexte.simulateur(saisie.parametres(contexte.base)), comparaison);
+  let fiches = 0;
+  for (const [nom, saisie, complete] of completes) {
+    const seule = sans.simuler(saisie);
+    const { remuneration } = seule;
+    assert.equal(remuneration === null, complete.remuneration === null, nom);
+    const montants = netDuSalaire(sans, saisie, seule);
+    assert.equal(montants.rapportNetBrutProposition, 0, nom);
+    assert.equal(montants.rapportNetBrutSalaire,
+      netDuSalaire(avec, saisie, complete).rapportNetBrutSalaire, nom);
+    if (remuneration === null) continue;
+    assert.deepEqual(duDroit(remuneration), duDroit(complete.remuneration), nom);
+    assert.ok(remuneration.annees.every(({ proposition }) => proposition === null), nom);
+    // Ni la fiche de la réforme finie, ni l'année où l'assuré y entre.
+    assert.equal(remuneration.cible, null, nom);
+    assert.equal(remuneration.entree, null, nom);
+    fiches += 1;
+  }
+  assert.ok(fiches >= 10, `${fiches} fiches de paie`);
 });
 
 /** Deux carrières, l'une partie en 2010, l'autre que la proposition reporte. */

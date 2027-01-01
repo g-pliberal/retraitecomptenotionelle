@@ -128,9 +128,9 @@ export class Comparaison {
     //: simulateur, qui seul dispose des séries.
     this.dernier_revenu_annualise = dernierRevenuAnnualise;
     //: Ce qu'un actif touche entre la bascule et son départ, sous le droit en
-    //: vigueur et sous la proposition. `null` pour qui a déjà liquidé — il ne
-    //: cotise plus — et pour tout statut dont `remuneration.js` ne sait pas
-    //: écrire la fiche de paie.
+    //: vigueur et, s'il y en a une, sous la proposition. `null` pour qui a déjà
+    //: liquidé — il ne cotise plus — et pour tout statut dont `remuneration.js`
+    //: ne sait pas écrire la fiche de paie.
     this.remuneration = remuneration;
     //: Renseigné quand la carrière n'a pas été saisie mais DÉDUITE d'une
     //: pension : ce que l'inversion a trouvé, et ce qu'elle a dû écarter. Voir
@@ -963,6 +963,7 @@ export class Simulateur {
       remuneration: remunerationDeLaCarriere(
         carriere, this.macro, this.catalogue, this.affiliations,
         this.parametres, this.baremePrelevements, this.paquet, this.transition,
+        this.cleProposition !== null,
       ),
       carriereLiberal: reporte ? proposition : null,
       coefficientEurosConstantsLiberal: reporte
