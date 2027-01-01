@@ -26,6 +26,7 @@ from retraite_notionnelle.config import (
     SourceCotisations,
 )
 from retraite_notionnelle.donnees.chargement import Fiabilite, charger_yaml
+from retraite_notionnelle.donnees.regimes import charger_taux_moyens
 from retraite_notionnelle.donnees.simulateur import SCENARIOS_NOTIONNELS
 
 # Les entrées du moteur passent par la façade des tests (action 161) : le
@@ -1767,8 +1768,9 @@ def test_la_majoration_agirc_arrco_suit_la_periode_d_acquisition(simulateur):
     assert [table.taux("arrco", 1990, n) for n in (3, 5, 8)] == [0.10, 0.20, 0.30]
 
     # Dans le calcul : une non-cadre née en 1962, entrée à 22 ans, trois
-    # enfants. Ses points Arrco de 1984 à 2018 se majorent en moyenne de 7,9 %,
-    # ceux du régime unifié de 10 %, sa pension de base de 10 %.
+    # enfants. Ses points Arrco de 1984 à 2018 se majorent chacun au taux de son
+    # année, 8,0 % en moyenne, ceux du régime unifié de 10 %, sa pension de base
+    # de 10 %.
     carriere = simulateur.carriere_simple(
         annee_naissance=1962, sexe="F", affiliation="salarie_prive_non_cadre",
         age_debut=22, age_liquidation=64, nombre_enfants=3)
@@ -1779,7 +1781,12 @@ def test_la_majoration_agirc_arrco_suit_la_periode_d_acquisition(simulateur):
     taux = {code: part / pensions[code] for code, part in majoration.par_regime}
     assert taux["regime_general"] == pytest.approx(0.10)
     assert taux["agirc_arrco"] == pytest.approx(0.10)
-    assert taux["arrco"] == pytest.approx(0.079, abs=0.0005)
+    points = [(annee, valeur) for code, annee, valeur, _ in releve.construire(
+        simulateur.scenario_actuel, carriere).droits.points if code == "arrco"]
+    moyenne = (sum(valeur * table.taux("arrco", annee, 3) for annee, valeur in points)
+               / sum(valeur for _, valeur in points))
+    assert moyenne == pytest.approx(0.080, abs=0.0005)
+    assert taux["arrco"] == pytest.approx(moyenne, abs=1e-4)
     assert sum(part for _, part in majoration.par_regime) == pytest.approx(
         majoration.montant)
 
@@ -7569,7 +7576,9 @@ def test_la_garantie_minimale_de_points_agirc_est_servie(simulateur):
     144 par an au taux de 16 %, au prorata du taux de son entreprise, puis 120
     en 1997. La fiche du régime le déclarait ; le moteur ne le servait pas. Il
     servit ensuite 120 points dès 1989, puis 144 jusqu'en 1996 quel que fût le
-    taux, jusqu'au 2 octobre 2026.
+    taux, jusqu'au 2 octobre 2026, et la part du taux minimal jusqu'au 1er
+    janvier 2027 : l'entreprise cotise au taux moyen (fiche
+    ``taux_des_entreprises_agirc_arrco``).
     """
     import re
 
@@ -7582,11 +7591,12 @@ def test_la_garantie_minimale_de_points_agirc_est_servie(simulateur):
     agirc = {p.regime: p for p in sous_plafond.pensions_par_regime}["agirc"]
 
     # Vingt-neuf années cotisées de 1990 à 2018, toutes garanties : neuf au
-    # taux minimal, de 8 % à 15 % — de 72 à 113 points —, vingt à 120.
+    # taux moyen des entreprises, de 13,87 % à 15,69 %, entre les 72 points d'une
+    # entreprise à 8 % et les 144 d'une entreprise à 16 %, vingt à 120.
     assert agirc.montant > 0
-    attendus = sum(_points_de_la_garantie(simulateur, annee)
+    attendus = sum(_points_garantis_au_taux_moyen(simulateur, annee)
                    for annee in range(1990, 2019))
-    assert 20 * 120 + 9 * 72 < attendus < 29 * 120
+    assert 20 * 120 + 9 * 105 < attendus < 20 * 120 + 9 * 144
     # Les points s'affichent au centième depuis que la formule doit se refaire.
     affiches = re.search(r"([\d,]+\.\d+) points", agirc.detail).group(1)
     assert float(affiches.replace(",", "")) == pytest.approx(attendus, abs=0.006)
@@ -7600,6 +7610,14 @@ def _points_de_la_garantie(simulateur, annee, part=1.0, quotite=1.0):
     reference, appel, _ = valeurs.achat("agirc", annee)
     cotisation, _ = valeurs.garantie("agirc", tranche_b, annee, part, quotite)
     return cotisation / (appel * reference)
+
+
+def _points_garantis_au_taux_moyen(simulateur, annee, part=1.0):
+    """La part du forfait publié, celui du taux de 16 %, que donne le taux moyen
+    des entreprises cette année-là (``taux_moyens_agirc_arrco.csv``)."""
+    serie = charger_taux_moyens(RACINE_DONNEES)[("agirc", "tranche_b")]
+    moyen = serie[max(a for a in serie if a <= annee)]
+    return part * _points_du_forfait_publie(simulateur, annee) * min(moyen / 0.16, 1.0)
 
 
 def _tranche_b(simulateur, regime, annee):
@@ -7628,10 +7646,10 @@ def test_la_garantie_est_proportionnelle_au_taux_de_l_entreprise(simulateur):
     16 % » ; le taux minimal atteint 16 % en 1999 (article 11).
 
     Le forfait publié est celui du taux de 16 % : au prix de l'année, il
-    achète 144 points en 1989 et en 1990, 120 de 1999 à 2018. Le modèle, qui
-    prête à l'entreprise le taux minimal de la tranche B, en sert la part :
-    72 points de 1989 à 1993 au régime des entreprises anciennes, 108 à celui
-    des entreprises nouvelles, à 12 %. Il servait 144 points quel que fût le
+    achète 144 points en 1989 et en 1990, 120 de 1999 à 2018. Une entreprise au
+    taux minimal de la tranche B, que portent les fiches, en donne la part : 72
+    points de 1989 à 1993 au régime des entreprises anciennes, 108 à celui des
+    entreprises nouvelles, à 12 %. Le modèle servait 144 points quel que fût le
     taux jusqu'au 2 octobre 2026.
 
     1996 reste à part, et le forfait l'explique : 549,64 €, soit 144 points au
@@ -7768,9 +7786,9 @@ def test_la_garantie_minimale_se_proratise(simulateur):
     travail à temps partiel, la GMP est proratisée » (Audiens Retraite Agirc,
     2018), et selon la durée de présence en cas d'embauche ou de départ en
     cours d'année. Une cadre entrée en juillet 1997 n'acquiert, cette
-    année-là, que la moitié des 105 points que la garantie donne au taux
-    minimal de 14 %, et son compte la moitié de la cotisation. Le plancher
-    valait 120 points entiers jusqu'au 2 octobre 2026.
+    année-là, que la moitié des 116 points que la garantie donne au taux moyen
+    des entreprises, 15,42 %, et son compte la moitié de la cotisation. Le
+    plancher valait 120 points entiers jusqu'au 2 octobre 2026.
 
     Le prorata du temps partiel est « le rapport entre les rémunérations
     perçues en temps partiel et les rémunérations qui auraient été obtenues
@@ -7810,9 +7828,9 @@ def test_la_garantie_minimale_se_proratise(simulateur):
     (premiere,) = juillet.lignes_de(1997)
     assert premiere.fraction_annee == pytest.approx(0.5)
     # Tout le reste de la carrière est le même : l'écart est la première année.
-    assert points_agirc(janvier) - points_agirc(juillet) == pytest.approx(
-        _points_de_la_garantie(simulateur, 1997, part=0.5), abs=0.011)
-    assert _points_de_la_garantie(simulateur, 1997, part=0.5) == pytest.approx(52.5, abs=0.15)
+    attendu = _points_garantis_au_taux_moyen(simulateur, 1997, part=0.5)
+    assert points_agirc(janvier) - points_agirc(juillet) == pytest.approx(attendu, abs=0.011)
+    assert attendu == pytest.approx(120 * 0.1542 / 0.16 / 2, abs=0.15)
     entiere = _cotisation_agirc(simulateur, janvier, 1997, PartCotisation.TOTALE)[0]
     moitie = _cotisation_agirc(simulateur, juillet, 1997, PartCotisation.TOTALE)[0]
     assert entiere > 0
@@ -7820,10 +7838,11 @@ def test_la_garantie_minimale_se_proratise(simulateur):
 
 
 def test_la_garantie_minimale_vaut_pour_une_annee_de_chomage(simulateur):
-    """L'Agirc valide une période que l'Unédic indemnise « sur la base du taux
-    minimum applicable à chaque exercice, assorti de la GMP (garantie minimale
-    de points) correspondante » (guide réglementaire Agirc-Arrco, titre
-    VII.3.1.6.2, mis à jour le 10 mars 2016), et l'Unédic lui versait des
+    """L'Agirc valide une période que l'Unédic indemnise selon le « système de
+    cotisation en vigueur » dans l'entreprise, et, si elle cotise au minimum, sur
+    le taux minimum « assorti de la GMP (garantie minimale de points)
+    correspondante » (guide réglementaire Agirc-Arrco, titre VII.3.1.6.2, mis à
+    jour le 10 mars 2016), et l'Unédic lui versait des
     « contributions [...] au titre de la garantie minimale de points »
     (protocole du 2 janvier 2004, art. 3) : le scénario 1 sert la garantie à
     l'année de chômage, et le compte notionnel en reçoit la cotisation. Un
@@ -7849,7 +7868,8 @@ def test_la_garantie_minimale_vaut_pour_une_annee_de_chomage(simulateur):
 
     travaillees = points_agirc({})
     assert travaillees == pytest.approx(
-        sum(_points_de_la_garantie(simulateur, annee) for annee in range(1997, 2019)),
+        sum(_points_garantis_au_taux_moyen(simulateur, annee)
+            for annee in range(1997, 2019)),
         abs=0.006)
     # Un salaire de référence sous le plafond : la tranche B est nulle, et la
     # garantie fait seule les points de l'année, chômée comme travaillée.

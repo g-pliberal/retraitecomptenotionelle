@@ -2,32 +2,34 @@ schema_version: 1
 id: services_passes_unirs
 intitule: >-
   Les services d'un non-cadre antérieurs au 1er janvier 1958, quand l'UNIRS n'existait pas,
-  sont validés sans cotisation : chaque année accomplie depuis son vingt et unième
-  anniversaire — depuis le seizième, à 75 %, dans les règlements des années 1980 — vaut des
-  points de l'UNIRS, à une pension prise depuis 1958 ; le compte notionnel, qui ne porte que
-  ce qui a été versé, n'en porte rien.
+  et ceux d'avant ses vingt et un ans jusqu'à la fin de 1973, quand ni l'UNIRS ni l'Arrco ne
+  l'affiliaient, sont validés sans cotisation : une année vaut ses points entiers depuis le
+  vingt et unième anniversaire, et les trois quarts avant, depuis les règlements des années
+  1980 ; le compte notionnel, qui ne porte que ce qui a été versé, n'en porte rien.
 domaine: periodes_assimilees
-regimes: [unirs]
+regimes: [unirs, arrco, arrco_tranche_2]
 etape: acquerir_les_droits
 face: droit
 etat: approchee
 lit:
 - le statut et le salaire de chaque année d'avant 1958, et l'âge de l'assuré
+- l'âge d'affiliation des périodes de 1958 à 1973 (`affiliation_des_l_age`)
 - la date d'effet de la pension
 - regimes/valeurs_point.csv (salaire de référence de l'UNIRS, depuis 1949)
 - legislation/affiliations.yaml (`services_passes` des périodes d'avant 1958)
 ecrit:
-- au scénario 1, les points de l'UNIRS des années d'avant 1958
+- au scénario 1, les points de l'UNIRS des années d'avant 1958, et ceux de l'UNIRS et de
+  l'Arrco des mois d'avant vingt et un ans jusqu'en 1973
 - au compte notionnel, rien
 dates_qui_decident:
 - revenu.annee
 - liquidation.date_effet
 # Les versions forment un partage de la date d'effet de la pension (§ 4.1). Le
 # moteur en lit, à cette date, la borne d'âge (`parametres`, partDesServicesPasses,
-# moteur/js/droit/acquerir.js) ; pour le reste, il compte chaque année d'avant 1958
-# que legislation/affiliations.yaml déclare en `services_passes` au barème de la
-# ligne de cotisation de 1949 à 1958 de regimes/unirs.yaml, 4 % du salaire divisés
-# par le salaire de référence de l'année, la règle de la dernière version.
+# moteur/js/droit/acquerir.js), la même à l'Arrco ; pour le reste, il compte chaque
+# année d'avant 1958 que legislation/affiliations.yaml déclare en `services_passes` au
+# barème de la ligne de cotisation de 1949 à 1958 de regimes/unirs.yaml, 4 % du salaire
+# divisés par le salaire de référence de l'année, la règle de la dernière version.
 versions:
 - id: avant_l_unirs
   statut: lue
@@ -184,6 +186,23 @@ versions:
       Accord, lorsque ces droits n'ont pas été comptabilisés par une institution. »
     lu_le: 2026-11-24
     empreinte: sha256:5af24910e87017e7f50ce4db12f5329edf3bb286e1c69749de19a559419d9e03
+  - reference: >-
+      lettres circulaires Arrco n° 97-50 du 26 octobre 1997 et n° 98-15 du 11 mai 1998,
+      d'après GERESO, « Les retraites », fiches B60.1 et B60.2, mise à jour 09-2014 (hors
+      JORF)
+    article: « Validation des services passés avant 16 ans » ; « Services passés accomplis
+      avant l'âge de 21 ans »
+    citation: >-
+      « Les droits attribués pour les services passés accomplis avant 21 ans sont d'un
+      montant égal à 75 % des bases actuellement prévues par les divers règlements.
+      Toutefois, certaines institutions valident intégralement les services passés avant 21
+      ans [...]. À compter du 1er janvier 1999 l'institution de liquidation doit liquider
+      les services passés avant 21 ans [...] sur la base de 75 % des droits calculés dans
+      les conditions fixées par le régime unique » ; la validation d'avant 16 ans, que
+      certaines institutions permettaient, n'est « plus applicable depuis le 1er janvier
+      1999 »
+    lu_le: 2027-01-01
+    empreinte: sha256:0e8120f2549187b8c15aeee6d16db50a44a8dd83408d2cc4ef5ecda822f456b3
   bornes:
     liquidation.date_effet: [1999-01-01, null]
   contenu:
@@ -191,16 +210,26 @@ versions:
       les droits déjà inscrits par l'institution d'adhésion, gardés et convertis en 1999 ;
       sinon, chaque année d'avant 1958 de 16 à 65 ans vaut 4 % de son salaire divisés par
       le salaire de référence Arrco de l'année, à 75 % avant 21 ans ; sans salaire connu,
-      65 points Arrco par an (texte de 2018, dont la date du forfait n'est pas lue)
+      65 points Arrco par an (texte de 2018, dont la date du forfait n'est pas lue). De 1958
+      à 1973, les mois de 16 à 21 ans, que ni l'UNIRS ni l'Arrco n'affiliaient, sont des
+      services passés comme les autres : les trois quarts des points d'une année cotisée
     beneficiaire: le salarié qui justifie de services passés dans le secteur d'une entreprise adhérente
     parametres:
       age: 21
       coefficient_avant_l_age: 0.75
-  exemples: aucun trouvé
-  exemples_cherches: >-
-    le 24 novembre 2026 : les fiches B60.2 et B60.3 de GERESO et l'accord mis à jour en
-    2018 : aucun calcul chiffré de services passés
+      age_minimal: 16
+  exemples: [dss_2012_cas_3a, dss_2012_cas_3d, dss_2012_cas_4a, dss_2012_cas_4d]
 approximations:
+- version: regime_unique_depuis_1999
+  ecart: >-
+    Les trois quarts sont la règle de l'institution qui liquide, celle d'adhésion n'ayant pas
+    encore inscrit ces droits : « certaines institutions valident intégralement » les
+    services d'avant 21 ans, et ces points-là sont gardés. Le modèle, qui ne connaît pas
+    l'institution, prend les trois quarts pour tous. La maquette de la Direction de la
+    sécurité sociale compte ces années entières : c'est l'écart connu de quatre de ses cas.
+  effet: >-
+    un quart des points des années de 16 à 20 ans d'avant 1974 : né en 1948, au travail de
+    15 à 60 ans, 289,60 € par mois à l'Arrco au lieu des 306 € de la maquette
 - version: [reglement_de_l_unirs_1958, reglement_de_l_unirs_avril_1982,
     regime_unique_depuis_1999]
   ecart: >-
@@ -210,9 +239,7 @@ approximations:
     salaire moyen, les deux se rejoignent : 202,3 points par an à la moyenne des années
     1955 à 1957, de 198,0 à 232,9 au salaire de chaque année de 1949 à 1957. Les années
     d'avant 21 ans suivent la version de la date d'effet (rien au règlement de 1958, 75 %
-    depuis avril 1982) ; le plancher de 36 points n'est pas porté, ni la borne basse de
-    16 ans du régime unique (« entre 16 et 65 ans ») : une année d'avant 16 ans compte
-    à 75 %.
+    depuis avril 1982) ; le plancher de 36 points n'est pas porté.
   effet: >-
     mesuré le 24 novembre 2026 pour les années de 1949 à 1957 : homme né en 1920, carrière
     plate au salaire moyen de 21 à 65 ans, 528,84 € de pension de plus par an en 1985
@@ -254,21 +281,27 @@ sources:
 code:
   javascript: >-
     moteur/js/regimes.js : Affiliations.servicesPasses ; moteur/js/droit/acquerir.js :
-    acquerir, partDesServicesPasses
+    acquerir, partServie, partDesServicesPasses
   parametres: >-
-    contenu.parametres de chaque version : age, coefficient_avant_l_age ;
+    contenu.parametres de chaque version : age, coefficient_avant_l_age, age_minimal ;
     legislation/affiliations.yaml : affiliations ; regimes/unirs.yaml :
     taux_calcul_points, taux_cotisation_retraite, assiette ; regimes/valeurs_point.csv :
     unirs, salaire_reference
   tests:
   - tests/test_unirs_non_cadres_avant_1962.py
+  - tests/test_arrco_avant_21_ans.py
+  - tests/test_oracle.py
   moteur: >-
     acquerir compte les années d'avant 1958 comme des années validées, à 4 % de leur
     salaire divisés par le salaire de référence, à une pension prise depuis 1958 ; rien
     avant 1949. Avant 21 ans, la version de la date d'effet (partDesServicesPasses) :
-    rien jusqu'au 1er avril 1982, 75 % depuis.
+    rien jusqu'au 1er avril 1982, 75 % depuis, et seulement depuis 16 ans au régime unique.
+    La même part vaut aux mois de 1958 à 1973 que l'UNIRS et l'Arrco n'affiliaient pas
+    (`affiliation_des_l_age`, partServie), que le compte notionnel laisse à zéro.
 effet: >-
-  Les non-cadres du privé partis depuis 1958 avec des années d'avant 1958 : pour une
+  Les salariés du privé au travail avant 21 ans et avant 1974 : non-cadre né en 1950, au
+  salaire moyen de 16 à 62 ans, 571 € de pension Arrco de plus par an en 2012. Les
+  non-cadres du privé partis depuis 1958 avec des années d'avant 1958 : pour une
   carrière plate au salaire moyen de 21 à 65 ans, 75,28 € de plus par an en 1965 pour
   l'homme né en 1900, 528,84 € en 1985 pour celui né en 1920, 537,11 € en 1995 pour celui
   né en 1930, par les années de 1949 à 1957 ; les années d'avant 1949, non portées, en

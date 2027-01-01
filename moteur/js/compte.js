@@ -781,7 +781,8 @@ export class ConstructeurCompte {
       const enRepartition = !(
         regime.provisionne(annee) && this.parametres.isoler_capitalisation
       );
-      // Le chômage se valide aux taux obligatoires, comme au scénario 1.
+      // Le chômage, aux taux obligatoires, quel que soit celui de l'entreprise :
+      // l'Unédic cotise « sur la base du taux [...] des opérations obligatoires ».
       const tranches = nature === null
         ? this.affiliations.tranches(regime, annee, ligne.affiliation)
         : regime.deLAnnee(annee);

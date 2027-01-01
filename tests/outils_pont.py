@@ -355,6 +355,28 @@ def droit_et_fige(appels: dict[str, tuple], parametres=None, paquet: bytes | Non
         "scripts/construire_temoins.py --droit")
 
 
+@functools.cache
+def _paquet_au_taux_minimal() -> bytes:
+    """Le paquet du portage, sans le taux moyen que les entreprises cotisaient
+    à l'Arrco et à l'Agirc (fiche ``taux_des_entreprises_agirc_arrco``)."""
+    paquet = json.loads((Path(__file__).resolve().parents[1] / "moteur" / "donnees.json")
+                        .read_text(encoding="utf-8"))
+    statuts = [profil for profil in paquet["affiliations"].values()
+               if profil.get("taux_propres") == "taux_des_entreprises_agirc_arrco"]
+    assert len(statuts) == 5, "les statuts du salarié du privé"
+    for profil in statuts:
+        profil["taux_propres"] = None
+    return json.dumps(paquet, ensure_ascii=False).encode("utf-8")
+
+
+def droit_au_taux_minimal(appels: dict[str, tuple], parametres=None):
+    """Ce que le portage rend de chaque appel du droit, toutes les entreprises
+    au taux obligatoire de l'Arrco et de l'Agirc : l'hypothèse d'OpenFisca, et
+    des tests écrits avant le taux moyen (``tests/test_taux_des_entreprises.py``).
+    Rien n'y est confronté au témoin du droit, dont le paquet n'est pas celui-là."""
+    return DROIT_DU_PORTAGE(appels, parametres, _paquet_au_taux_minimal())
+
+
 def fichiers_qui_appellent_le_droit() -> list[str]:
     """Les fichiers de tests qui appellent :func:`droit_et_fige`, nommés sous
     ``tests/`` : ceux où ``construire_temoins.py --droit`` cherche les tests à

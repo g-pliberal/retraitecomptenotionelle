@@ -644,11 +644,11 @@ n'est pas gratuite.** Le scénario 1 la sert de 1989 à 2018 : les points
 qu'achète, au prix de tout autre point, la cotisation forfaitaire que la caisse
 publiait chaque année — l'objectif était de <!--chiffre:partout(data/reference/regimes/agirc*.yaml:cotisation.du=1989-01-01;assiette=tranche_b.points_minimum_annuels)-->144<!--/--> points par an
 jusqu'en 1996, de <!--chiffre:partout(data/reference/regimes/agirc*.yaml:cotisation.du=1997-01-01;assiette=tranche_b.points_minimum_annuels)-->120<!--/--> ensuite, pour un taux contractuel de <!--chiffre:mesure(constante?de=moteur/js/regimes.js&nom=TAUX_DE_LA_GARANTIE&echelle=100)-->16<!--/--> % —,
-proratisés sur le taux de l'entreprise, que le modèle prend au minimum (la moitié
-des points jusqu'en 1993), sur la durée de présence et sur la quotité du temps
-partiel ; une
-année de chômage indemnisé la garde, l'Agirc la validant au taux minimum
-« assorti de la GMP » (guide réglementaire Agirc-Arrco, titre VII.3.1.6.2) et
+proratisés sur le taux de l'entreprise, que le modèle prend à la moyenne des
+entreprises (fiche `taux_des_entreprises_agirc_arrco`), sur la durée de présence
+et sur la quotité du temps partiel ; une
+année de chômage indemnisé la garde, l'Agirc la validant au système de
+l'entreprise, « assorti de la GMP » (guide réglementaire Agirc-Arrco, titre VII.3.1.6.2), et
 l'Unédic en versant la cotisation (protocole du 2 janvier 2004, article 3). Cette
 cotisation, versée « en contrepartie de cotisations » (convention du 14 mars
 1947, article 6), le compte notionnel la reçoit, et les scénarios notionnels ne
@@ -687,8 +687,8 @@ distinguer, et ils ne suivent pas la même règle :
   régime général, à Mayotte ceux de sa caisse (L. 5421-4 et L. 5524-2 du code du
   travail) : une année de chômage d'après ne vaut plus rien. Ces points, on
   les paie en partie : l'Unédic cotise sur
-  <!--chiffre:valeur(data/reference/legislation/chomage_complementaires.yaml:assurance.part_cotisation*100)-->60<!--/--> % du salaire de référence, au taux
-  d'appel, et reverse <!--chiffre:valeur(data/reference/legislation/chomage_complementaires.yaml:assurance.participation_reversee*100)-->0,8<!--/--> % de ce
+  <!--chiffre:valeur(data/reference/legislation/chomage_complementaires.yaml:assurance.part_cotisation*100)-->60<!--/--> % du salaire de référence, aux taux
+  obligatoires et au taux d'appel, et reverse <!--chiffre:valeur(data/reference/legislation/chomage_complementaires.yaml:assurance.participation_reversee*100)-->0,8<!--/--> % de ce
   salaire, pris sur la participation de
   <!--chiffre:valeur(data/reference/legislation/chomage_complementaires.yaml:participation_allocataire.depuis=2003-01-01.taux*100)-->3<!--/--> % que l'allocataire paie sur
   son allocation ; l'État verse <!--chiffre:valeur(data/reference/legislation/chomage_complementaires.yaml:solidarite.versement*100)-->70<!--/--> % des

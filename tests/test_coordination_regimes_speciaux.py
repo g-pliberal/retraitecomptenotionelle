@@ -412,11 +412,13 @@ def test_le_minimum_se_repartit_entre_tous_les_regimes(s):
 def test_la_complementaire_du_prive(s, regime):
     """« Un avantage de retraite complémentaire déterminé […] en fonction des règles d'attribution
     et de calcul » de l'Arrco (décret n° 2008-639, article 33 ; n° 2008-637, article 44, 2°) :
-    les points d'un salarié du privé au même salaire."""
+    les points d'un salarié au même salaire, au taux obligatoire, celui de l'agriculture : le taux
+    plus élevé qu'une entreprise du privé choisissait n'est pas celui de la SNCF ni de la RATP."""
     metier = (1980, 1989, 0.6)
     agent = _pensions(s, _carriere(s, 1960, 64, (STATUTS[regime], *metier),
                                    (PRIVE, 1990, 2023, 0.9)))
-    salarie = _pensions(s, _carriere(s, 1960, 64, (PRIVE, *metier), (PRIVE, 1990, 2023, 0.9)))
+    salarie = _pensions(s, _carriere(s, 1960, 64, ("salarie_agricole", *metier),
+                                     (PRIVE, 1990, 2023, 0.9)))
     assert agent["arrco"].montant == pytest.approx(salarie["arrco"].montant)
     assert "ircantec" not in agent
 
@@ -448,19 +450,22 @@ def test_les_ieg_depuis_juillet_2008_retablissent(s, annee, mois, comme):
     d'affiliation […] est rétabli […] selon les dispositions des articles D. 173-15 à D. 173-20 »
     (annexe 3, article 43) : un seul salaire annuel moyen, le régime général recevant les
     cotisations. La complémentaire est l'Ircantec, puis, à qui part depuis le 31 mars 2018, celle
-    des salariés du privé (décret n° 2018-214, articles 2 et 3). Quelques mois aux IEG, au milieu
-    d'une carrière du privé."""
+    des salariés du privé (décret n° 2018-214, articles 2 et 3), au taux obligatoire en 2018,
+    dernière année où l'entreprise choisissait le sien. Quelques mois aux IEG, au milieu d'une
+    carrière du privé."""
     plafond = s.macro.plafond_securite_sociale
     autres = _carriere(s, 1965, 64, (PRIVE, 1985, annee - 1, 0.6),
                        (PRIVE, annee + 1, 2028, 0.6)).lignes
     aux_ieg = dict(annee=annee, revenu=0.9 * plafond(annee) * mois / 12, fraction_annee=mois / 12,
                    trimestres_valides=min(4, mois))
-    agent, autre = (_pensions(s, Carriere.depuis_lignes(
+    agent, autre, obligatoire = (_pensions(s, Carriere.depuis_lignes(
         1965, "H", [*autres, AnneeCarriere(affiliation=statut, **aux_ieg)], jour_naissance=15,
-        age_liquidation=64)) for statut in ("agent_ieg", comme))
+        age_liquidation=64)) for statut in ("agent_ieg", comme, "salarie_agricole"))
     assert "coordination" not in agent["regime_general"].detail
-    assert {regime: pension.montant for regime, pension in agent.items()} == pytest.approx(
-        {regime: pension.montant for regime, pension in autre.items()})
+    attendu = {regime: pension.montant for regime, pension in autre.items()}
+    if comme == PRIVE:
+        attendu["arrco"] = obligatoire["arrco"].montant
+    assert {regime: pension.montant for regime, pension in agent.items()} == pytest.approx(attendu)
 
 
 @pytest.mark.parametrize("depart", [55, 57])

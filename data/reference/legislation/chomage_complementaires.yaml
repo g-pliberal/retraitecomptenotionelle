@@ -95,10 +95,11 @@ duree_minimale:
 # après 1981 (annexe I, art. 8 bis, § 4 à 6 et 9), pour les périodes
 # « postérieures au 31 mars 1984 », sans garantie minimale de points, que le
 # guide ne donne qu'à l'allocation spéciale du FNE (VII.3.1.6.2, 2, a).
-# L'Arrco validait aux taux obligatoires l'ASS qui suit une rupture de contrat
-# d'avant le 1er juin 2000, et l'allocation spéciale du FNE d'une convention
-# d'avant cette date, quelle que soit l'année de l'allocation (guide,
-# VII.3.1.6.2, 2, a, Arrco) : le modèle prend pour l'une le premier millésime
+# L'Arrco validait aux taux obligatoires, ou à ceux de l'entreprise s'ils
+# étaient supérieurs, l'ASS qui suit une rupture de contrat d'avant le 1er juin
+# 2000, et l'allocation spéciale du FNE d'une convention d'avant cette date,
+# quelle que soit l'année de l'allocation (guide, VII.3.1.6.2, 2, a, Arrco ;
+# annexe A, art. 23, § 3 et 4) : le modèle prend pour l'une le premier millésime
 # du chômage qui précède l'ASS sans emploi, pour l'autre le premier millésime
 # de la préretraite, et une rupture de 2000 pour antérieure au 1er juin
 # (`points_depuis`). Depuis 2019, l'accord du 17 novembre 2017 ne pose plus de
@@ -162,8 +163,9 @@ fin_indemnisation:
   duree_depuis: 1983-04-01
 
 # CE QUE L'UNÉDIC VERSE pour une année d'assurance : des cotisations « assises
-# sur 60 % » du salaire de référence, au taux d'appel (accords de financement
-# de 1996 à 2017, convention du 14 décembre 2021, art. 3 et 4.1), et une part
+# sur 60 % » du salaire de référence, au taux et au taux d'appel « des
+# opérations obligatoires », quel que soit celui de l'entreprise (accords de
+# financement de 1990 à 2017, convention du 14 décembre 2021, art. 3 et 4.1), et une part
 # de la participation de l'allocataire, 0,8 % de l'assiette de chaque régime
 # (protocole du 2 janvier 2004, art. 3 ; convention de 2021, art. 4.2). Le
 # compte notionnel en porte autant pour toute année d'assurance, la garantie

@@ -152,9 +152,10 @@ cotisation:
     notes: >-
       L'ÂGE : l'accord du 8 décembre 1961 vise « le personnel ouvrier et
       mensuel, âgé de vingt et un ans et d'au plus de soixante-cinq ans »
-      (annexe I, art. 4, JO du 31 mars 1962) : ni cotisation ni points
-      avant l'année des 21 ans, les mois depuis l'anniversaire dans son
-      année (`affiliation_des_l_age`). L'avenant n° 7 du 23 novembre 1973
+      (annexe I, art. 4, JO du 31 mars 1962) : aucune cotisation avant
+      l'année des 21 ans, les mois depuis l'anniversaire dans son année
+      (`affiliation_des_l_age`) ; ce que la caisse valide des mois d'avant
+      est à la fiche services_passes_unirs. L'avenant n° 7 du 23 novembre 1973
       vise le personnel « dès la naissance du contrat de travail », effet
       au 1er janvier 1974 (JO du 29 décembre 1974, p. 13223, lu au
       fac-similé) : plus de seuil depuis. Avant, l'avenant n° 3 du 25 mai

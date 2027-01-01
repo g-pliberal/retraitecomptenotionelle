@@ -27,6 +27,27 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   bâtiment —, et les années postérieures au dernier barème publié de
   l'Agirc-Arrco, de l'Ircantec, du RCI, de la complémentaire des avocats et de la
   CAFAT. Le RAFP, lui, a sa série ;
+- **taux de l'entreprise à l'Arrco et à l'Agirc** — jusqu'en 2018, l'accord ne
+  fixait qu'un minimum, et l'entreprise qui cotisait au-dessus donnait plus de
+  points à ses salariés. La saisie ne demande pas ce taux : le modèle prend, pour
+  le salarié du privé, la moyenne des entreprises que porte le modèle TRAJECTOiRE
+  de la DREES, et depuis 2019 le taux unique de l'accord (fiche
+  `taux_des_entreprises_agirc_arrco`). Le COR, la DREES, l'INSEE et la Direction
+  de la sécurité sociale prennent aussi une moyenne, et les pensions que cette
+  dernière publie se retrouvent ainsi (« Ce que disent les exemples publiés par
+  les caisses », plus bas). Ce n'est le taux d'aucune entreprise : en 1990, le
+  salarié d'une entreprise restée au minimum a un quart de points de moins que le
+  modèle n'en compte à l'Arrco, et deux cinquièmes de moins à l'Agirc ; la page le
+  dit, et renvoie au relevé de carrière. L'entreprise créée depuis 1981, pour ses
+  cadres, ou 1997, pour les autres, a le taux de l'accord depuis sa création. Le
+  salarié agricole et l'outre-mer gardent le minimum, aucune source lue ne
+  donnant leur moyenne ;
+- **années d'avant vingt et un ans, jusqu'en 1973** — ni l'UNIRS ni l'Arrco
+  n'affiliaient avant cet âge. Ce sont des services passés : le modèle en sert les
+  trois quarts des points depuis seize ans, la règle du régime unique de 1999, et
+  le compte notionnel n'en porte rien, personne n'ayant cotisé. Certaines
+  institutions les validaient entières, ce qu'il ne peut pas savoir (fiche
+  `services_passes_unirs`) ;
 - **montée en charge des réformes** — le modèle a trois horloges, comme le
   droit. Ce qui s'ACQUIERT est lu à l'année travaillée : taux de cotisation,
   assiette et ses bornes, plafond de la Sécurité sociale, prix d'achat du point,
@@ -1133,6 +1154,7 @@ d'entrée cherché au mois près — et compare la grandeur que l'exemple nomme.
 | actualité A15703, puis fiche F21552 | minimum contributif 2026 : <!--chiffre:tenu(test_les_exemples_publies_par_les_caisses_sont_reproduits)-->170<!--/--> trimestres dont 135 cotisés, <!--chiffre:tenu(test_les_exemples_publies_par_les_caisses_sont_reproduits)-->873,53<!--/--> € par mois, et <!--chiffre:tenu(test_les_exemples_publies_par_les_caisses_sont_reproduits)-->909,17<!--/--> € en 2027 | **exact** au centime |
 | GIP Info Retraite, estimation indicative globale de juin 2013, remise au Conseil d'orientation des retraites | la pension que le régime général verse à une carrière entière, partagée avec la fonction publique, à six dates de départ : de <!--chiffre:tenu(test_les_exemples_publies_par_les_caisses_sont_reproduits)-->1 799<!--/--> € par an en 2015 à <!--chiffre:tenu(test_les_exemples_publies_par_les_caisses_sont_reproduits)-->4 128<!--/--> € en 2020 | à <!--chiffre:tenu(test_les_exemples_publies_par_les_caisses_sont_reproduits)-->2<!--/--> % près, la précision d'une estimation qui suppose la suite ; la décote, la surcote, la durée et les années retenues sont les mêmes |
 | Direction de la sécurité sociale, rapport de janvier 2023 sur le projet de réforme | la pension de base d'une carrière complète au Smic, <!--chiffre:tenu(test_les_exemples_publies_par_les_caisses_sont_reproduits)-->781<!--/--> € par mois ; le minimum contributif majoré avant la réforme, <!--chiffre:tenu(test_les_exemples_publies_par_les_caisses_sont_reproduits)-->748<!--/--> €, et après, <!--chiffre:tenu(test_les_exemples_publies_par_les_caisses_sont_reproduits)-->847<!--/--> € pour un salarié ou un commerçant, <!--chiffre:tenu(test_les_exemples_publies_par_les_caisses_sont_reproduits)-->808<!--/--> € avec des années de chômage | **exact** à l'euro pour le minimum ; à <!--chiffre:tenu(test_les_exemples_publies_par_les_caisses_sont_reproduits)-->0,5<!--/--> % près pour le Smic, dont la source ne donne pas le salaire de chaque année |
+| Direction de la sécurité sociale, cas types de septembre 2012, remis au Conseil d'orientation des retraites, et de janvier 2023 | ce que le régime général, l'Arrco et l'Agirc versent chacun à vingt-neuf carrières nées en 1948 et parties en 2008, d'un quart du plafond à quatre plafonds, commencées de quinze à quarante ans, au salaire constant, montant ou descendant ; la complémentaire d'une carrière entière au Smic, <!--chiffre:tenu(test_les_exemples_publies_par_les_caisses_sont_reproduits)-->337<!--/--> € par mois | à <!--chiffre:tenu(test_les_exemples_publies_par_les_caisses_sont_reproduits)-->1,5<!--/--> % près pour vingt-quatre, que la source arrondit et dont elle ne dit pas la valeur du point ; en écart connu pour les quatre où le ministère compte entières plusieurs années d'avant vingt et un ans, que la caisse valide aux trois quarts, et pour les deux où il laisse de côté la garantie minimale de points des cadres |
 | portail Mon parcours handicap, et actualité de l'Assurance retraite sur la décote | la pension de quatre salariés, rapportée à leur salaire moyen : au taux plein, à <!--chiffre:tenu(test_les_exemples_publies_par_les_caisses_sont_reproduits)-->67<!--/--> ans sans la durée, avec deux trimestres manquants (<!--chiffre:tenu(test_les_exemples_publies_par_les_caisses_sont_reproduits)-->48,75<!--/--> %), avec quatre de surcote (<!--chiffre:tenu(test_les_exemples_publies_par_les_caisses_sont_reproduits)-->52,5<!--/--> %) ; la décote de neuf trimestres (<!--chiffre:tenu(test_les_exemples_publies_par_les_caisses_sont_reproduits)-->44,375<!--/--> %) | **exact** |
 | circulaire Cnav 2026-07 | âges légaux et durées de la suspension pour trois dates de naissance, décote d'un né en novembre 1961 (<!--chiffre:tenu(test_les_exemples_publies_par_les_caisses_sont_reproduits)-->44,375<!--/--> %) | **exact**, une fois les tables réécrites |
 | circulaire Cnav 2026-29 | carrière longue par génération, 1964 à 1971, ouverte à la borne et refusée un trimestre plus tôt | **exact**, une fois la borne lue par génération |

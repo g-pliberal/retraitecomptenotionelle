@@ -698,8 +698,9 @@ class Parametres:
     #: —, le simulateur individuel non : il compte les points à leur valeur
     #: d'aujourd'hui, revalorisée comme les prix, la convention de « Mon
     #: estimation retraite », à laquelle un visiteur le compare. Décision du
-    #: propriétaire, le 5 octobre 2026 ; le taux moyen y est rangé le même
-    #: jour, le taux du simulateur restant à trancher (registre, 138.13).
+    #: propriétaire, le 5 octobre 2026. Le simulateur individuel cotise au taux
+    #: moyen le seul salarié du privé, jusqu'en 2018, par la fiche de son statut
+    #: (``taux_des_entreprises_agirc_arrco``, action 194, 1er janvier 2027).
     conventions_cor: bool = False
 
     #: Âge auquel les droits figés à la bascule sont convertis en capital

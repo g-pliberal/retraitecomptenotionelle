@@ -7225,23 +7225,29 @@ function bulleHypothesesCout() {
     + `${HYPOTHESES_DU_COR}. Ce ne sont pas des `
     + "règles de droit, mais ce que le COR suppose des décisions à venir ; "
     + "les suivre, c'est se comparer à lui. Comme lui, ils comptent les points "
-    + "de l'Agirc-Arrco au taux moyen des entreprises. Le simulateur, lui, "
-    + "retient le taux minimal de l'accord, et compte vos points à leur valeur "
+    + "de l'Agirc-Arrco au taux moyen des entreprises. Le simulateur aussi, mais "
+    + "jusqu'en 2018 seulement, et il compte vos points à leur valeur "
     + "d'aujourd'hui, comme « Mon estimation retraite », le simulateur officiel.",
   );
 }
 
 /**
  * La bulle du système 1 dans le simulateur, quand la carrière a une
- * complémentaire Agirc-Arrco liquidée après le dernier barème publié : la
- * valeur future du point n'est écrite nulle part, et le chiffre suit la
- * convention du simulateur officiel, non celle du COR que la page Coût suit.
+ * complémentaire Agirc-Arrco. Deux choses que personne n'a écrites : le taux que
+ * l'entreprise a choisi jusqu'en 2018, que la saisie ne demande pas, pris à la
+ * moyenne (`auTauxDesEntreprises`) ; et la valeur future du point, pour un départ
+ * d'après le dernier barème publié, où le chiffre suit la convention du
+ * simulateur officiel, non celle du COR que la page Coût suit.
  */
 function bulleConventionAgircArrco(comparaison, simulateur) {
   const catalogue = simulateur.catalogue;
   const valeurs = simulateur.scenarioActuel.valeursPoint;
   const derniere = valeurs.derniereAnneeServie("agirc_arrco");
-  if (derniere === null || comparaison.carriere.anneeLiquidation <= derniere) return "";
+  const { carriere } = comparaison;
+  const aVenir = derniere !== null && carriere.anneeLiquidation > derniere;
+  const auTauxMoyen = carriere.lignes.some((ligne) => (
+    simulateur.affiliations.auTauxDesEntreprises(ligne.affiliation, ligne.annee)));
+  if (!aVenir && !auTauxMoyen) return "";
   const aboutit = (code) => {
     let courant = code;
     for (let garde = 0; garde < catalogue.taille + 1 && courant; garde += 1) {
@@ -7253,17 +7259,20 @@ function bulleConventionAgircArrco(comparaison, simulateur) {
   const complementaire = comparaison.actuel.pensions_par_regime.some(
     (pension) => pension.montant > 0 && aboutit(pension.regime));
   if (!complementaire) return "";
-  return g.bulle(
-    "Comment la complémentaire est-elle comptée ?",
-    "Votre complémentaire Agirc-Arrco est comptée à la valeur du point "
+  const duTaux = "Jusqu'en 2018, chaque entreprise choisissait son taux de "
+    + "cotisation à l'Agirc-Arrco, à partir d'un minimum. Nous ne connaissons pas "
+    + "celui de la vôtre : nous prenons la moyenne des entreprises. Les points que "
+    + "vous avez vraiment sont sur votre relevé de carrière.";
+  const duPoint = "Votre complémentaire Agirc-Arrco est comptée à la valeur du point "
     + "d'aujourd'hui, revalorisée comme les prix jusqu'à votre départ : la "
     + "convention de « Mon estimation retraite », le simulateur officiel, "
     + "auquel vous pouvez comparer ce chiffre. La valeur future du point "
     + "n'est écrite nulle part : les partenaires sociaux la décident chaque "
     + `année. Le Conseil d'orientation des retraites suppose que ${HYPOTHESE_AGIRC_ARRCO}. `
     + "La page Coût suit ses hypothèses, et cette part de votre pension y "
-    + "serait un peu plus basse, d'autant plus que votre départ est lointain.",
-  );
+    + "serait un peu plus basse, d'autant plus que votre départ est lointain.";
+  return g.bulle("Comment la complémentaire est-elle comptée ?",
+    [auTauxMoyen ? duTaux : "", aVenir ? duPoint : ""].filter(Boolean).join(" "));
 }
 
 function compositionActuelle(comparaison, catalogue, montants, constant) {

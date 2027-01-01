@@ -716,9 +716,12 @@ function partJusquALAge(periode, carriere, ligne) {
 
 function partDepuisLAge(periode, carriere, ligne) {
   const age = periode.affiliation_des_l_age;
-  if (age === null || age === undefined) {
-    return 1.0;
-  }
+  return age === null || age === undefined ? 1.0
+    : partDepuisLAnniversaire(carriere, ligne, age);
+}
+
+/** La part de la ligne depuis l'anniversaire de cet âge. */
+function partDepuisLAnniversaire(carriere, ligne, age) {
   const anniversaire = carriere.moisDeLAnniversaire(Number(age));
   if (ligne.annee < anniversaire.annee) {
     return 0.0;
@@ -742,44 +745,55 @@ function partDepuisLeMois(ligne, mois) {
 }
 
 /**
- * Les fiches qui disent ce que valent, à la date d'effet de la pension, les
- * services passés d'un régime accomplis avant son âge d'affiliation.
+ * La fiche qui dit ce que valent, à la date d'effet de la pension, les services
+ * d'avant l'âge d'affiliation : la même à l'UNIRS et à l'Arrco.
  */
-export const FICHES_DES_SERVICES_PASSES = { unirs: "services_passes_unirs" };
+export const FICHES_DES_SERVICES_PASSES = Object.fromEntries(
+  ["unirs", "arrco", "arrco_tranche_2"].map((code) => [code, "services_passes_unirs"]));
 
 /**
- * LES SERVICES PASSÉS AVANT UN ÂGE : la part des points d'une année de
- * services accomplis avant la création du régime, validés sans cotisation,
- * que la version de sa fiche à la date d'effet de la pension donne aux mois
- * d'avant l'âge (`age`, `coefficient_avant_l_age`). À l'UNIRS : rien avant
- * 21 ans au règlement de 1958 (supposé : CEE 1967, p. 50), 75 % depuis la rédaction
- * d'avril 1982 (« affecté du coefficient de 0,75 »), et au régime unique de
- * 1999 (fiche `services_passes_unirs`). Les mois de l'année des 21 ans se
- * comptent comme dans `partAffiliee`. 1 sans fiche, sans version, ou pour
- * une année où le régime existait (le Calédonien de 1958 à 1961).
+ * LES SERVICES PASSÉS AVANT UN ÂGE : la part des points de la ligne que vaut
+ * une année validée sans cotisation. Entière depuis l'âge d'affiliation
+ * (`age`) ; avant lui, et depuis `age_minimal` s'il y en a un,
+ * `coefficient_avant_l_age` : rien au règlement de l'UNIRS de 1958 (supposé :
+ * CEE 1967, p. 50), 75 % depuis sa rédaction d'avril 1982, et au régime unique
+ * de 1999, depuis 16 ans. Les mois de l'année d'un anniversaire se comptent
+ * comme dans `partAffiliee`. `null` sans fiche, sans version ou sans départ.
  */
 export function partDesServicesPasses(moteur, regime, carriere, ligne) {
   const nom = FICHES_DES_SERVICES_PASSES[regime.code] ?? null;
   const date = dateDEffet(carriere);
-  if (nom === null || date === null || ligne.annee >= regime.creation) {
-    return 1.0;
+  if (nom === null || date === null) {
+    return null;
   }
-  const version = moteur.fichesDatees.versionAuxDates(nom, {
+  const regle = moteur.fichesDatees.versionAuxDates(nom, {
     "liquidation.date_effet": date, "revenu.annee": `${ligne.annee}-01-01`,
-  });
-  if (version === null || version.parametres.age === undefined) {
-    return 1.0;
+  })?.parametres ?? {};
+  if (regle.age === undefined) {
+    return null;
   }
-  const { age, coefficient_avant_l_age: coefficient } = version.parametres;
-  const anniversaire = carriere.moisDeLAnniversaire(Number(age));
-  if (ligne.annee < anniversaire.annee) {
-    return coefficient;
+  const depuis = (age) => partDepuisLAnniversaire(carriere, ligne, age);
+  const affiliee = depuis(regle.age);
+  const admise = regle.age_minimal === undefined ? 1.0 : depuis(regle.age_minimal);
+  return affiliee + regle.coefficient_avant_l_age * (admise - affiliee);
+}
+
+/**
+ * La part de la ligne dont le régime sert des points. Les services passés
+ * (`passes`) : ce que la caisse en valide. Une année cotisée : sa part affiliée
+ * (`partAffiliee`), et, quand le régime n'affiliait qu'à partir d'un âge, ce que
+ * la caisse valide des mois d'avant — « les services passés effectués entre 16
+ * et 65 ans, avant que l'affiliation soit obligatoire » (accord du 8 décembre
+ * 1961, annexe A, art. 21, § 2). Le compte notionnel ne porte que la première.
+ */
+function partServie(moteur, regime, periode, carriere, ligne, passes) {
+  const validee = passes || periode.affiliation_des_l_age
+    ? partDesServicesPasses(moteur, regime, carriere, ligne) : null;
+  if (passes) {
+    return validee ?? 1.0;
   }
-  if (ligne.annee > anniversaire.annee) {
-    return 1.0;
-  }
-  const apres = partDepuisLeMois(ligne, anniversaire.mois);
-  return apres + coefficient * (1.0 - apres);
+  return validee === null ? partAffiliee(periode, carriere, ligne)
+    : validee * partJusquALAge(periode, carriere, ligne);
 }
 
 /**
@@ -1726,11 +1740,10 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
         forfaitairesSeuls.add(code);
         continue;
       }
-      // Le taux propre du statut ne vaut que pour ce qu'il cotise : le chômage
-      // se valide aux taux obligatoires. Voir `Affiliations.tranches`.
-      const tranches = nature === null
-        ? moteur.affiliations.tranches(regime, ligne.annee, ligne.affiliation)
-        : regime.deLAnnee(ligne.annee);
+      // Au taux contractuel du statut ; le chômage, à celui de l'entreprise
+      // dans la limite de l'accord. Voir `Affiliations.tranches`.
+      const tranches = moteur.affiliations.tranches(
+        regime, ligne.annee, ligne.affiliation, nature !== null);
       // Un seul plafond pour les employeurs du même mois : voir `partDuPlafond`.
       const partage = partDuPlafond(moteur, carriere, code, ligne);
       for (const [tranche, periode] of tranches.entries()) {
@@ -1762,17 +1775,14 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
             && (invalidites.get(code)?.has(ligne.annee) ?? false)) {
           continue;
         }
-        // L'AFFILIATION À PARTIR D'UN ÂGE. Voir `partAffiliee`.
-        // LES SERVICES PASSÉS AVANT UN ÂGE. Voir `partDesServicesPasses`.
-        // Ceux d'une année où le régime existait, quand la règle le dit
-        // (`age_du_regime`), valent ceux d'une année cotisée, âge compris :
-        // le non-cadre d'un secteur généralisé en 1973 (fiche
+        // L'AFFILIATION À PARTIR D'UN ÂGE, ET LES SERVICES PASSÉS. Voir
+        // `partServie`. Ceux d'une année où le régime existait, quand la
+        // règle le dit (`age_du_regime`), valent ceux d'une année cotisée,
+        // âge compris : le non-cadre d'un secteur généralisé en 1973 (fiche
         // `services_passes_generalisation_1973`).
-        const commeCotisee = services.has(code) && ageDuRegime
-          && ligne.annee >= regime.creation;
-        const affiliee = services.has(code) && !commeCotisee
-          ? partDesServicesPasses(moteur, regime, carriere, ligne)
-          : partAffiliee(periode, carriere, ligne);
+        const commeCotisee = ageDuRegime && ligne.annee >= regime.creation;
+        const affiliee = partServie(moteur, regime, periode, carriere, ligne,
+          services.has(code) && !commeCotisee);
         if (affiliee <= 0) {
           continue;
         }

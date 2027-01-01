@@ -168,8 +168,9 @@ approximations:
     Nouvelle-Calédonie selon les « opérations supplémentaires » d'avant 1992, au taux de
     l'adhésion — 4 % en 1995, 4,5 % en 1996 —, à 100 % pour les salariés en activité si leur
     âge moyen ne passe pas cinquante-deux ans, selon une pesée démographique globale pour les
-    anciens salariés et les retraités : le modèle valide tout à 100 %. Les années accomplies
-    entre seize et vingt et un ans, que l'Arrco valide à 75 %, comptent entières.
+    anciens salariés et les retraités : le modèle valide tout à 100 %, et aux trois quarts
+    les années accomplies entre seize et vingt et un ans, comme en métropole (fiche
+    services_passes_unirs).
   effet: non mesuré
 - version: [avant_les_generalisations, saint_pierre_et_miquelon_depuis_1988]
   ecart: >-

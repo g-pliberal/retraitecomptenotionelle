@@ -61,6 +61,9 @@
 #     proratisée d'une carrière hors de France compris ;
 #   pension_regime_general_mensuelle — pension du régime général après
 #     minimum, en euros par mois ;
+#   pension_agirc_arrco_mensuelle — la retraite complémentaire du salarié du
+#     privé, en euros par mois : une seule depuis 2019, points de l'Arrco et
+#     de l'Agirc compris, que le modèle suit encore régime par régime ;
 #   trimestres_de_majoration_enfants — ÉCART de durée d'assurance entre cette
 #     carrière et la MÊME carrière sans enfant. La caisse publie le nombre de
 #     trimestres qu'elle ajoute par enfant, jamais le total d'une carrière :
@@ -4445,6 +4448,18 @@ exemples:
     attendu: {trimestres_requis: 168, taux_liquidation: 0.5, pension_regime_general_mensuelle: 781}
     a_pres: {pourcent: 0.5, parce_que: "la source ne dit ni le salaire de chaque année, ni la garantie qu'il a suivie au passage aux 35 heures"}
 
+  - id: dss_2023_complementaire_au_smic
+    source: {editeur: "Direction de la sécurité sociale", reference: "Rapport sur les objectifs et les effets du projet de réforme des retraites, janvier 2023, cas type 8, page 75", verifie_le: "2027-01-01"}
+    enonce: >-
+      Au Smic toute sa carrière de salariée, sans interruption, et partie en 2023,
+      en l'absence de réforme, avec la durée requise : 781 € de pension de base,
+      et « la retraite complémentaire qu'elle perçoit, soit 337 € ». La source la
+      dit née en septembre 1961 ; elle l'est ici en juin, et part le 1er juillet
+      2023, la réforme ayant eu lieu.
+    carriere: {naissance: "1961-06", sexe: F, affiliation: salarie_prive_non_cadre, liquidation: "2023-07", releve_entier: [[1981, 2583], [1982, 6080], [1983, 6816], [1984, 7460], [1985, 7930], [1986, 8201], [1987, 8532], [1988, 8766], [1989, 9131], [1990, 9522], [1991, 9986], [1992, 10381], [1993, 10649], [1994, 10881], [1995, 11213], [1996, 11615], [1997, 11955], [1998, 12313], [1999, 12512], [2000, 12790], [2001, 13254], [2002, 13689], [2003, 13962], [2004, 14221], [2005, 14492], [2006, 14833], [2007, 15206], [2008, 15664], [2009, 15952], [2010, 16125], [2011, 16409], [2012, 16944], [2013, 17163], [2014, 17345], [2015, 17490], [2016, 17599], [2017, 17763], [2018, 17982], [2019, 18255], [2020, 18473], [2021, 18760], [2022, 19744], [2023, 20815]]}
+    attendu: {pension_agirc_arrco_mensuelle: 337}
+    a_pres: {pourcent: 1.5, parce_que: "la source ne dit ni le salaire de chaque année, ni le taux que l'entreprise cotisait à la complémentaire"}
+
   - id: dss_2023_80_pour_cent_du_smic
     source: {editeur: "Direction de la sécurité sociale", reference: "Rapport sur les objectifs et les effets du projet de réforme des retraites, janvier 2023, page 46", verifie_le: "2027-01-01"}
     enonce: >-
@@ -4495,6 +4510,394 @@ exemples:
     carriere: {naissance: "1961-09-01", sexe: H, affiliation: commercant, liquidation: "2023-12", releve_entier: [[1981, 1722], [1982, 6080], [1983, 6816], [1984, 7460], [1985, 7930], [1986, 8201], [1987, 8532], [1988, 8766], [1989, 9131], [1990, 9522], [1991, 9986], [1992, 10381], [1993, 10649], [1994, 10881], [1995, 11213], [1996, 11615], [1997, 11955], [1998, 12313], [1999, 12512], [2000, 12790], [2001, 13254], [2002, 13689], [2003, 13962], [2004, 14221], [2005, 14492], [2006, 14833], [2007, 15206], [2008, 15664], [2009, 15952], [2010, 16125], [2011, 16409], [2012, 16944], [2013, 17163], [2014, 17345], [2015, 17490], [2016, 17599], [2017, 17763], [2018, 17982], [2019, 18255], [2020, 18473], [2021, 18760], [2022, 19744], [2023, 20815]]}
     attendu: {trimestres_requis: 169, taux_liquidation: 0.5, pension_regime_general_mensuelle: 847}
     a_pres: {pourcent: 0.1, parce_que: "un cas type, dont la source arrondit chaque montant à l'euro"}
+
+  # ---- L'Arrco et l'Agirc, en euros, avec la carrière (action 194) ---------
+  # La Direction de la sécurité sociale a remis au Conseil d'orientation des
+  # retraites, en septembre 2012, la pension que chaque régime verse à des
+  # carrières simples, calculée par sa maquette OSIRIS : né en 1948, parti à 60
+  # ans en 2008. Elle cotise à l'Arrco et à l'Agirc aux « taux moyens » des
+  # entreprises. Le salaire est une même part du plafond chaque année, sauf aux
+  # cas 2, où il monte ou descend sans que la note dise comment. Elle publie en
+  # revanche quatre salaires qu'il doit retrouver : le dernier, la moyenne de la
+  # carrière, la même une fois plafonnée, celle des vingt-cinq meilleures années.
+  # Une montée régulière les retrouve tous à l'euro près en 2g, 2h et 2i ; pour
+  # les neuf autres, le salaire de chaque année se déduit d'eux, sur une courbe
+  # simple, et une ligne brisée qui les retrouve aussi rend la même pension à
+  # 0,3 % près. Aucune pension publiée n'entre dans ce calcul.
+  # N'y sont pas : le cas 1a, à un huitième du plafond, dont la durée dépend
+  # d'heures que la note ne donne pas ; les cas 1k et 1l, à huit et douze
+  # plafonds, au-delà de ce que l'Agirc rendait obligatoire ; les départs de
+  # 2013, aux valeurs du point supposées. Six cas restent en écart connu : 3a,
+  # 3d, 4a et 4d, où la maquette compte entières les années d'avant 21 ans, que
+  # la caisse valide aux trois quarts ; 2e et 2f, où elle laisse de côté la
+  # garantie minimale de points de l'Agirc.
+  - id: dss_2012_cas_1b
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 1b, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, salarié de 20 à 60 ans, au quart du plafond chaque année : 634 €
+      de la Cnav, 137 € de l'Arrco par mois au départ, à 60 ans.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2008-01", releve_entier: [[1968, 548.75], [1969, 622], [1970, 686], [1971, 754.5], [1972, 837], [1973, 933], [1974, 1061], [1975, 1257.75], [1976, 1445.25], [1977, 1651], [1978, 1829.5], [1979, 2044.25], [1980, 2291.25], [1981, 2620.5], [1982, 3126], [1983, 3494.25], [1984, 3796], [1985, 4068], [1986, 4276.25], [1987, 4452.25], [1988, 4587.25], [1989, 4774.75], [1990, 4994.25], [1991, 5250.25], [1992, 5492.75], [1993, 5710], [1994, 5835.75], [1995, 5943.25], [1996, 6144.5], [1997, 6274.75], [1998, 6444], [1999, 6617.75], [2000, 6723], [2001, 6837.25], [2002, 7056], [2003, 7296], [2004, 7428], [2005, 7548], [2006, 7767], [2007, 8046]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 7608, arrco: 1644}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_1c
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 1c, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, salarié de 20 à 60 ans, à la moitié du plafond chaque année :
+      634 € de la Cnav, 274 € de l'Arrco par mois au départ, à 60 ans.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2008-01", releve_entier: [[1968, 1097.5], [1969, 1244], [1970, 1372], [1971, 1509], [1972, 1674], [1973, 1866], [1974, 2122], [1975, 2515.5], [1976, 2890.5], [1977, 3302], [1978, 3659], [1979, 4088.5], [1980, 4582.5], [1981, 5241], [1982, 6252], [1983, 6988.5], [1984, 7592], [1985, 8136], [1986, 8552.5], [1987, 8904.5], [1988, 9174.5], [1989, 9549.5], [1990, 9988.5], [1991, 10500.5], [1992, 10985.5], [1993, 11420], [1994, 11671.5], [1995, 11886.5], [1996, 12289], [1997, 12549.5], [1998, 12888], [1999, 13235.5], [2000, 13446], [2001, 13674.5], [2002, 14112], [2003, 14592], [2004, 14856], [2005, 15096], [2006, 15534], [2007, 16092]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 7608, arrco: 3288}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_1d
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 1d, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, salarié de 20 à 60 ans, aux trois quarts du plafond chaque année
+      : 894 € de la Cnav, 412 € de l'Arrco par mois au départ, à 60 ans.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2008-01", releve_entier: [[1968, 1646.25], [1969, 1866], [1970, 2058], [1971, 2263.5], [1972, 2511], [1973, 2799], [1974, 3183], [1975, 3773.25], [1976, 4335.75], [1977, 4953], [1978, 5488.5], [1979, 6132.75], [1980, 6873.75], [1981, 7861.5], [1982, 9378], [1983, 10482.75], [1984, 11388], [1985, 12204], [1986, 12828.75], [1987, 13356.75], [1988, 13761.75], [1989, 14324.25], [1990, 14982.75], [1991, 15750.75], [1992, 16478.25], [1993, 17130], [1994, 17507.25], [1995, 17829.75], [1996, 18433.5], [1997, 18824.25], [1998, 19332], [1999, 19853.25], [2000, 20169], [2001, 20511.75], [2002, 21168], [2003, 21888], [2004, 22284], [2005, 22644], [2006, 23301], [2007, 24138]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 10728, arrco: 4944}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_1e
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 1e, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, salarié de 20 à 60 ans, au plafond chaque année : 1 193 € de la
+      Cnav, 549 € de l'Arrco par mois au départ, à 60 ans.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2008-01", releve_entier: [[1968, 2195], [1969, 2488], [1970, 2744], [1971, 3018], [1972, 3348], [1973, 3732], [1974, 4244], [1975, 5031], [1976, 5781], [1977, 6604], [1978, 7318], [1979, 8177], [1980, 9165], [1981, 10482], [1982, 12504], [1983, 13977], [1984, 15184], [1985, 16272], [1986, 17105], [1987, 17809], [1988, 18349], [1989, 19099], [1990, 19977], [1991, 21001], [1992, 21971], [1993, 22840], [1994, 23343], [1995, 23773], [1996, 24578], [1997, 25099], [1998, 25776], [1999, 26471], [2000, 26892], [2001, 27349], [2002, 28224], [2003, 29184], [2004, 29712], [2005, 30192], [2006, 31068], [2007, 32184]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 14316, arrco: 6588}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_1f
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 1f, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, cadre de 20 à 60 ans, à un plafond et quart chaque année : 1 193
+      € de la Cnav, 549 € de l'Arrco et 336 € de l'Agirc par mois au départ, à 60
+      ans.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_cadre, liquidation: "2008-01", releve_entier: [[1968, 2743.75], [1969, 3110], [1970, 3430], [1971, 3772.5], [1972, 4185], [1973, 4665], [1974, 5305], [1975, 6288.75], [1976, 7226.25], [1977, 8255], [1978, 9147.5], [1979, 10221.25], [1980, 11456.25], [1981, 13102.5], [1982, 15630], [1983, 17471.25], [1984, 18980], [1985, 20340], [1986, 21381.25], [1987, 22261.25], [1988, 22936.25], [1989, 23873.75], [1990, 24971.25], [1991, 26251.25], [1992, 27463.75], [1993, 28550], [1994, 29178.75], [1995, 29716.25], [1996, 30722.5], [1997, 31373.75], [1998, 32220], [1999, 33088.75], [2000, 33615], [2001, 34186.25], [2002, 35280], [2003, 36480], [2004, 37140], [2005, 37740], [2006, 38835], [2007, 40230]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 14316, arrco: 6588, agirc: 4032}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_1g
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 1g, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, cadre de 20 à 60 ans, à un plafond et demi chaque année : 1 193
+      € de la Cnav, 549 € de l'Arrco et 672 € de l'Agirc par mois au départ, à 60
+      ans.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_cadre, liquidation: "2008-01", releve_entier: [[1968, 3292.5], [1969, 3732], [1970, 4116], [1971, 4527], [1972, 5022], [1973, 5598], [1974, 6366], [1975, 7546.5], [1976, 8671.5], [1977, 9906], [1978, 10977], [1979, 12265.5], [1980, 13747.5], [1981, 15723], [1982, 18756], [1983, 20965.5], [1984, 22776], [1985, 24408], [1986, 25657.5], [1987, 26713.5], [1988, 27523.5], [1989, 28648.5], [1990, 29965.5], [1991, 31501.5], [1992, 32956.5], [1993, 34260], [1994, 35014.5], [1995, 35659.5], [1996, 36867], [1997, 37648.5], [1998, 38664], [1999, 39706.5], [2000, 40338], [2001, 41023.5], [2002, 42336], [2003, 43776], [2004, 44568], [2005, 45288], [2006, 46602], [2007, 48276]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 14316, arrco: 6588, agirc: 8064}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_1h
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 1h, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, cadre de 20 à 60 ans, à deux plafonds chaque année : 1 193 € de
+      la Cnav, 549 € de l'Arrco et 1 345 € de l'Agirc par mois au départ, à 60
+      ans.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_cadre, liquidation: "2008-01", releve_entier: [[1968, 4390], [1969, 4976], [1970, 5488], [1971, 6036], [1972, 6696], [1973, 7464], [1974, 8488], [1975, 10062], [1976, 11562], [1977, 13208], [1978, 14636], [1979, 16354], [1980, 18330], [1981, 20964], [1982, 25008], [1983, 27954], [1984, 30368], [1985, 32544], [1986, 34210], [1987, 35618], [1988, 36698], [1989, 38198], [1990, 39954], [1991, 42002], [1992, 43942], [1993, 45680], [1994, 46686], [1995, 47546], [1996, 49156], [1997, 50198], [1998, 51552], [1999, 52942], [2000, 53784], [2001, 54698], [2002, 56448], [2003, 58368], [2004, 59424], [2005, 60384], [2006, 62136], [2007, 64368]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 14316, arrco: 6588, agirc: 16140}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_1i
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 1i, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, cadre de 20 à 60 ans, à trois plafonds chaque année : 1 193 € de
+      la Cnav, 549 € de l'Arrco et 2 690 € de l'Agirc par mois au départ, à 60
+      ans.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_cadre, liquidation: "2008-01", releve_entier: [[1968, 6585], [1969, 7464], [1970, 8232], [1971, 9054], [1972, 10044], [1973, 11196], [1974, 12732], [1975, 15093], [1976, 17343], [1977, 19812], [1978, 21954], [1979, 24531], [1980, 27495], [1981, 31446], [1982, 37512], [1983, 41931], [1984, 45552], [1985, 48816], [1986, 51315], [1987, 53427], [1988, 55047], [1989, 57297], [1990, 59931], [1991, 63003], [1992, 65913], [1993, 68520], [1994, 70029], [1995, 71319], [1996, 73734], [1997, 75297], [1998, 77328], [1999, 79413], [2000, 80676], [2001, 82047], [2002, 84672], [2003, 87552], [2004, 89136], [2005, 90576], [2006, 93204], [2007, 96552]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 14316, arrco: 6588, agirc: 32280}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_1j
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 1j, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, cadre de 20 à 60 ans, à quatre plafonds chaque année : 1 193 €
+      de la Cnav, 549 € de l'Arrco et 4 035 € de l'Agirc par mois au départ, à 60
+      ans.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_cadre, liquidation: "2008-01", releve_entier: [[1968, 8780], [1969, 9952], [1970, 10976], [1971, 12072], [1972, 13392], [1973, 14928], [1974, 16976], [1975, 20124], [1976, 23124], [1977, 26416], [1978, 29272], [1979, 32708], [1980, 36660], [1981, 41928], [1982, 50016], [1983, 55908], [1984, 60736], [1985, 65088], [1986, 68420], [1987, 71236], [1988, 73396], [1989, 76396], [1990, 79908], [1991, 84004], [1992, 87884], [1993, 91360], [1994, 93372], [1995, 95092], [1996, 98312], [1997, 100396], [1998, 103104], [1999, 105884], [2000, 107568], [2001, 109396], [2002, 112896], [2003, 116736], [2004, 118848], [2005, 120768], [2006, 124272], [2007, 128736]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 14316, arrco: 6588, agirc: 48420}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_2a
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 2a, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, salarié de 20 à 60 ans, au salaire qui monte d'un quart à trois
+      quarts du plafond : 745 € de la Cnav, 290 € de l'Arrco par mois au départ, à
+      60 ans. Le salaire de chaque année est celui d'une courbe simple qui
+      retrouve les salaires que la source publie : le dernier, 1 985 €, la moyenne
+      de la carrière, 1 166 €, toujours sous le plafond, et celle des vingt-cinq
+      meilleures années, 1 490 €.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2008-01", releve_entier: [[1968, 557.78], [1969, 667.83], [1970, 775.97], [1971, 896.95], [1972, 1043.38], [1973, 1217.04], [1974, 1445.42], [1975, 1786.24], [1976, 2136.06], [1977, 2535.38], [1978, 2914.71], [1979, 3373.95], [1980, 3912.24], [1981, 4622.99], [1982, 5690.83], [1983, 6556.54], [1984, 7333.14], [1985, 8081.93], [1986, 8727.98], [1987, 9326.32], [1988, 9852.38], [1989, 10504.84], [1990, 11245.12], [1991, 12087.77], [1992, 12919.8], [1993, 13710.07], [1994, 14291.73], [1995, 14833.77], [1996, 15617.68], [1997, 16229.24], [1998, 16947.48], [1999, 17684.37], [2000, 18241.42], [2001, 18822.82], [2002, 19695.4], [2003, 20634.45], [2004, 21270.79], [2005, 21870.16], [2006, 22755.6], [2007, 23819.8]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 8940, arrco: 3480}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_2b
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 2b, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, salarié de 20 à 60 ans, au salaire qui monte de 0,3 à 0,7
+      plafond : 722 € de la Cnav, 290 € de l'Arrco par mois au départ, à 60 ans.
+      Le salaire de chaque année est celui d'une courbe simple qui retrouve les
+      salaires que la source publie : le dernier, 1 855 €, la moyenne de la
+      carrière, 1 159 €, toujours sous le plafond, et celle des vingt-cinq
+      meilleures années, 1 444 €.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2008-01", releve_entier: [[1968, 668.34], [1969, 786.94], [1970, 900.49], [1971, 1026.37], [1972, 1178.61], [1973, 1358.45], [1974, 1595.65], [1975, 1951.76], [1976, 2311.81], [1977, 2719.65], [1978, 3100.6], [1979, 3561.19], [1980, 4099.17], [1981, 4810.51], [1982, 5883.16], [1983, 6736.45], [1984, 7490.43], [1985, 8209.57], [1986, 8819.09], [1987, 9376.29], [1988, 9857.55], [1989, 10461.97], [1990, 11149.74], [1991, 11934.28], [1992, 12703.48], [1993, 13427.15], [1994, 13943.15], [1995, 14418.16], [1996, 15125.22], [1997, 15662.13], [1998, 16299], [1999, 16950.42], [2000, 17426.59], [2001, 17923.62], [2002, 18694.5], [2003, 19523.94], [2004, 20063.08], [2005, 20564.41], [2006, 21330.96], [2007, 22259.87]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 8664, arrco: 3480}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_2c
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 2c, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, salarié de 20 à 60 ans, au salaire qui monte de 0,4 à 0,6
+      plafond : 670 € de la Cnav, 286 € de l'Arrco par mois au départ, à 60 ans.
+      Le salaire de chaque année est celui d'une courbe simple qui retrouve les
+      salaires que la source publie : le dernier, 1 601 €, la moyenne de la
+      carrière, 1 134 €, toujours sous le plafond, et celle des vingt-cinq
+      meilleures années, 1 339 €.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2008-01", releve_entier: [[1968, 886.21], [1969, 1020.5], [1970, 1143.27], [1971, 1277.08], [1972, 1438.61], [1973, 1628.06], [1974, 1879.24], [1975, 2260.69], [1976, 2635.51], [1977, 3053.72], [1978, 3431.3], [1979, 3886.69], [1980, 4414.78], [1981, 5115.39], [1982, 6180.21], [1983, 6994.31], [1984, 7690.38], [1985, 8338.39], [1986, 8865.22], [1987, 9331.97], [1988, 9717.43], [1989, 10218.56], [1990, 10793.94], [1991, 11454.83], [1992, 12092.64], [1993, 12679.77], [1994, 13065.71], [1995, 13410.2], [1996, 13966.36], [1997, 14361.02], [1998, 14843.61], [1999, 15335.17], [2000, 15665.02], [2001, 16011.43], [2002, 16598.72], [2003, 17232.59], [2004, 17606.17], [2005, 17944.23], [2006, 18510.3], [2007, 19211.85]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 8040, arrco: 3432}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_2d
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 2d, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, cadre de 20 à 60 ans, au salaire qui monte d'un demi-plafond à
+      un plafond et demi : 1 190 € de la Cnav, 493 € de l'Arrco et 222 € de
+      l'Agirc par mois au départ, à 60 ans. Le salaire de chaque année est celui
+      d'une courbe simple qui retrouve les salaires que la source publie : le
+      dernier, 3 970 €, la moyenne de la carrière, 2 333 €, 1 958 € une fois
+      plafonnée, et celle des vingt-cinq meilleures années, 2 380 €.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_cadre, liquidation: "2008-01", releve_entier: [[1968, 1055.17], [1969, 1284.5], [1970, 1512.52], [1971, 1767.09], [1972, 2073.11], [1973, 2434.38], [1974, 2906.26], [1975, 3605.71], [1976, 4324.34], [1977, 5143.09], [1978, 5920.12], [1979, 6857.45], [1980, 7952.72], [1981, 9394.96], [1982, 11557.9], [1983, 13304.16], [1984, 14863.27], [1985, 16359.78], [1986, 17642.45], [1987, 18823.5], [1988, 19854.31], [1989, 21135.81], [1990, 22589.94], [1991, 24245.71], [1992, 25876.8], [1993, 27421.92], [1994, 28549.14], [1995, 29598.22], [1996, 31131.46], [1997, 32323.74], [1998, 33732.41], [1999, 35183.25], [2000, 36282.85], [2001, 37438.84], [2002, 39183.44], [2003, 41071.63], [2004, 42370.31], [2005, 43609.61], [2006, 45436.04], [2007, 47639.59]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 14280, arrco: 5916, agirc: 2664}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_2e
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 2e, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, cadre de 20 à 60 ans, au salaire qui monte de 0,6 à 1,4 plafond
+      : 1 176 € de la Cnav, 493 € de l'Arrco et 135 € de l'Agirc par mois au
+      départ, à 60 ans. Le salaire de chaque année est celui d'une courbe simple
+      qui retrouve les salaires que la source publie : le dernier, 3 693 €, la
+      moyenne de la carrière, 2 187 €, 1 955 € une fois plafonnée, et celle des
+      vingt-cinq meilleures années, 2 352 €.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_cadre, liquidation: "2008-01", releve_entier: [[1968, 1341.92], [1969, 1561.41], [1970, 1767.44], [1971, 1994.72], [1972, 2270.14], [1973, 2595.45], [1974, 3026.49], [1975, 3677.89], [1976, 4331.2], [1977, 5069.34], [1978, 5753.75], [1979, 6583.22], [1980, 7553.22], [1981, 8840.3], [1982, 10788.5], [1983, 12333.31], [1984, 13698.38], [1985, 15003.9], [1986, 16114.95], [1987, 17137.6], [1988, 18029.73], [1989, 19156.48], [1990, 20446.81], [1991, 21927.42], [1992, 23394.42], [1993, 24793.41], [1994, 25824.88], [1995, 26796.06], [1996, 28216.54], [1997, 29339.27], [1998, 30669.76], [1999, 32050.45], [2000, 33122.55], [2001, 34256.86], [2002, 35941.78], [2003, 37772.1], [2004, 39072.81], [2005, 40329.54], [2006, 42141.14], [2007, 44316.79]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 14112, arrco: 5916, agirc: 1620}}
+    ecart_connu:
+      modele: {pensions_annuelles_des_regimes: {agirc: 1794.91, arrco: 5857.03, regime_general: 14112.24}}
+      explication: >-
+        La maquette du ministère laisse de côté la garantie minimale de points :
+        depuis 1989, un cadre payé sous un seuil, ou à peine au-dessus, reçoit 120
+        points par an contre une cotisation forfaitaire. Sans elle, les mêmes
+        salaires donnent 135,6 € par mois, la valeur publiée ; le modèle suit la
+        caisse.
+      fiche: garantie_minimale_points_agirc
+      depuis: "2027-01-01"
+
+  - id: dss_2012_cas_2f
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 2f, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, cadre de 20 à 60 ans, au salaire qui monte de 0,8 à 1,2 plafond
+      : 1 121 € de la Cnav, 490 € de l'Arrco et 37 € de l'Agirc par mois au
+      départ, à 60 ans. Le salaire de chaque année est celui d'une courbe simple
+      qui retrouve les salaires que la source publie : le dernier, 3 170 €, la
+      moyenne de la carrière, 2 004 €, 1 938 € une fois plafonnée, et celle des
+      vingt-cinq meilleures années, 2 241 €.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_cadre, liquidation: "2008-01", releve_entier: [[1968, 1954.94], [1969, 2164.5], [1970, 2337.24], [1971, 2522.79], [1972, 2753.23], [1973, 3026.63], [1974, 3402.7], [1975, 3997.59], [1976, 4563.47], [1977, 5191.31], [1978, 5741.68], [1979, 6417.72], [1980, 7210.7], [1981, 8283.54], [1982, 9944.04], [1983, 11205.38], [1984, 12291.22], [1985, 13319.3], [1986, 14176.48], [1987, 14962.39], [1988, 15643.7], [1989, 16538.41], [1990, 17583.35], [1991, 18800.8], [1992, 20015.9], [1993, 21182.82], [1994, 22046.17], [1995, 22868.16], [1996, 24082.69], [1997, 25051.15], [1998, 26203.85], [1999, 27405.05], [2000, 28346.21], [2001, 29342.51], [2002, 30810.86], [2003, 32402.62], [2004, 33536.28], [2005, 34625.69], [2006, 36182.53], [2007, 38040.06]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 13452, arrco: 5880, agirc: 444}}
+    ecart_connu:
+      modele: {pensions_annuelles_des_regimes: {agirc: 1041.17, arrco: 5808.16, regime_general: 13447.01}}
+      explication: >-
+        La maquette du ministère laisse de côté la garantie minimale de points :
+        depuis 1989, un cadre payé sous un seuil, ou à peine au-dessus, reçoit 120
+        points par an contre une cotisation forfaitaire. Sans elle, les mêmes
+        salaires donnent 37,5 € par mois, la valeur publiée ; le modèle suit la
+        caisse.
+      fiche: garantie_minimale_points_agirc
+      depuis: "2027-01-01"
+
+  - id: dss_2012_cas_2g
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 2g, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, cadre de 20 à 60 ans, au salaire qui monte d'un demi-plafond à
+      deux plafonds et demi : 1 193 € de la Cnav, 515 € de l'Arrco et 804 € de
+      l'Agirc par mois au départ, à 60 ans. La montée, que la source ne détaille
+      pas, est prise régulière : le dernier salaire tombe alors sur celui qu'elle
+      donne, 6 571 € par mois.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_cadre, liquidation: "2008-01", releve_entier: [[1968, 1097.5], [1969, 1368.4], [1970, 1646.4], [1971, 1961.7], [1972, 2343.6], [1973, 2799], [1974, 3395.2], [1975, 4276.35], [1976, 5202.9], [1977, 6273.8], [1978, 7318], [1979, 8585.85], [1980, 10081.5], [1981, 12054.3], [1982, 15004.8], [1983, 17471.25], [1984, 19739.2], [1985, 21967.2], [1986, 23947], [1987, 25823.05], [1988, 27523.5], [1989, 29603.45], [1990, 31963.2], [1991, 34651.65], [1992, 37350.7], [1993, 39970], [1994, 42017.4], [1995, 43980.05], [1996, 46698.2], [1997, 48943.05], [1998, 51552], [1999, 54265.55], [2000, 56473.2], [2001, 58800.35], [2002, 62092.8], [2003, 65664], [2004, 68337.6], [2005, 70951.2], [2006, 74563.2], [2007, 78850.8]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 14316, arrco: 6180, agirc: 9648}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_2h
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 2h, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, cadre de 20 à 60 ans, au salaire qui monte d'un demi-plafond à
+      trois plafonds et demi : 1 193 € de la Cnav, 525 € de l'Arrco et 1 482 € de
+      l'Agirc par mois au départ, à 60 ans. La montée, que la source ne détaille
+      pas, est prise régulière : le dernier salaire tombe alors sur celui qu'elle
+      donne, 9 186 € par mois.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_cadre, liquidation: "2008-01", releve_entier: [[1968, 1097.5], [1969, 1430.6], [1970, 1783.6], [1971, 2188.05], [1972, 2678.4], [1973, 3265.5], [1974, 4031.8], [1975, 5156.77], [1976, 6359.1], [1977, 7759.7], [1978, 9147.5], [1979, 10834.52], [1980, 12831], [1981, 15460.95], [1982, 19381.2], [1983, 22712.62], [1984, 25812.8], [1985, 28882.8], [1986, 31644.25], [1987, 34282.33], [1988, 36698], [1989, 39630.43], [1990, 42950.55], [1991, 46727.22], [1992, 50533.3], [1993, 54245], [1994, 57190.35], [1995, 60026.82], [1996, 63902.8], [1997, 67139.82], [1998, 70884], [1999, 74780.58], [2000, 77986.8], [2001, 81363.28], [2002, 86083.2], [2003, 91200], [2004, 95078.4], [2005, 98878.8], [2006, 104077.8], [2007, 110230.2]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 14316, arrco: 6300, agirc: 17784}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_2i
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 2i, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, cadre de 20 à 60 ans, au salaire qui monte d'un plafond à trois
+      : 1 193 € de la Cnav, 549 € de l'Arrco et 1 402 € de l'Agirc par mois au
+      départ, à 60 ans. La montée, que la source ne détaille pas, est prise
+      régulière : le dernier salaire tombe alors sur celui qu'elle donne, 7 912 €
+      par mois.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_cadre, liquidation: "2008-01", releve_entier: [[1968, 2195], [1969, 2612.4], [1970, 3018.4], [1971, 3470.7], [1972, 4017.6], [1973, 4665], [1974, 5517.2], [1975, 6791.85], [1976, 8093.4], [1977, 9575.8], [1978, 10977], [1979, 12674.35], [1980, 14664], [1981, 17295.3], [1982, 21256.8], [1983, 24459.75], [1984, 27331.2], [1985, 30103.2], [1986, 32499.5], [1987, 34727.55], [1988, 36698], [1989, 39152.95], [1990, 41951.7], [1991, 45152.15], [1992, 48336.2], [1993, 51390], [1994, 53688.9], [1995, 55866.55], [1996, 58987.2], [1997, 61492.55], [1998, 64440], [1999, 67501.05], [2000, 69919.2], [2001, 72474.85], [2002, 76204.8], [2003, 80256], [2004, 83193.6], [2005, 86047.2], [2006, 90097.2], [2007, 94942.8]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 14316, arrco: 6588, agirc: 16824}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_2j
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 2j, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, cadre de 20 à 60 ans, au salaire qui monte de 1,2 à 2,8 plafonds
+      : 1 193 € de la Cnav, 549 € de l'Arrco et 1 447 € de l'Agirc par mois au
+      départ, à 60 ans. Le salaire de chaque année est celui d'une courbe simple
+      qui retrouve les salaires que la source publie : le dernier, 7 403 €, la
+      moyenne de la carrière, 4 505 €, 2 152 € une fois plafonnée, et celle des
+      vingt-cinq meilleures années, 2 385 €.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_cadre, liquidation: "2008-01", releve_entier: [[1968, 2794.14], [1969, 3265.04], [1970, 3708.81], [1971, 4197.51], [1972, 4787.56], [1973, 5482.52], [1974, 6400.25], [1975, 7783.03], [1976, 9168.05], [1977, 10729.54], [1978, 12173.1], [1979, 13918.27], [1980, 15953.85], [1981, 18650.45], [1982, 22729.35], [1983, 25943.89], [1984, 28766.68], [1985, 31451.02], [1986, 33714.98], [1987, 35782.32], [1988, 37566.49], [1989, 39828.59], [1990, 42418.34], [1991, 45389.08], [1992, 48317.41], [1993, 51091.91], [1994, 53098.18], [1995, 54972.23], [1996, 57758.54], [1997, 59925.91], [1998, 62509.29], [1999, 65186.3], [2000, 67228.87], [2001, 69392.76], [2002, 72665.45], [2003, 76223.81], [2004, 78707.68], [2005, 81100.26], [2006, 84605.26], [2007, 88836]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 14316, arrco: 6588, agirc: 17364}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_2k
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 2k, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, cadre de 20 à 60 ans, au salaire qui monte de 1,6 à 2,4 plafonds
+      : 1 193 € de la Cnav, 549 € de l'Arrco et 1 481 € de l'Agirc par mois au
+      départ, à 60 ans. Le salaire de chaque année est celui d'une courbe simple
+      qui retrouve les salaires que la source publie : le dernier, 6 405 €, la
+      moyenne de la carrière, 4 537 €, 2 152 € une fois plafonnée, et celle des
+      vingt-cinq meilleures années, 2 385 €.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_cadre, liquidation: "2008-01", releve_entier: [[1968, 3818.9], [1969, 4375.7], [1970, 4877.44], [1971, 5420.74], [1972, 6075.45], [1973, 6840.89], [1974, 7856.89], [1975, 9405.08], [1976, 10911.25], [1977, 12582.69], [1978, 14073.04], [1979, 15869.15], [1980, 17947.07], [1981, 20708.34], [1982, 24918.97], [1983, 28094.21], [1984, 30778.95], [1985, 33259.64], [1986, 35249.61], [1987, 36997.5], [1988, 38423.33], [1989, 40308.1], [1990, 42487.53], [1991, 45006.2], [1992, 47439.05], [1993, 49680.94], [1994, 51146.12], [1995, 52463.6], [1996, 54625.49], [1997, 56174.28], [1998, 58088.15], [1999, 60061.01], [2000, 61426.51], [2001, 62884.82], [2002, 65321.54], [2003, 67979.63], [2004, 69650.7], [2005, 71221.2], [2006, 73742.76], [2007, 76860]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 14316, arrco: 6588, agirc: 17772}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_2l
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 2l, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, salarié de 20 à 60 ans, au salaire qui descend d'un plafond et
+      demi à un demi-plafond : 1 050 € de la Cnav, 671 € de l'Arrco par mois au
+      départ, à 60 ans. Le salaire de chaque année est celui d'une courbe simple
+      qui retrouve les salaires que la source publie : le dernier, 1 430 €, la
+      moyenne de la carrière, 2 357 €, 1 950 € une fois plafonnée, et celle des
+      vingt-cinq meilleures années, 2 100 €.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2008-01", releve_entier: [[1968, 3107.9], [1969, 3556.36], [1970, 3951.11], [1971, 4368.58], [1972, 4862.25], [1973, 5427.57], [1974, 6169.66], [1975, 7297.91], [1976, 8353.4], [1977, 9489.85], [1978, 10440.65], [1979, 11564.19], [1980, 12827.79], [1981, 14497.09], [1982, 17061.83], [1983, 18786.93], [1984, 20073.23], [1985, 21124.33], [1986, 21771.71], [1987, 22189.4], [1988, 22343.68], [1989, 22692.2], [1990, 23120.28], [1991, 23634.99], [1992, 24002.35], [1993, 24176.95], [1994, 23897.37], [1995, 23492.15], [1996, 23396.66], [1997, 22967.72], [1998, 22624.24], [1999, 22234.14], [2000, 21562.78], [2001, 20880.16], [2002, 20461.21], [2003, 20031.28], [2004, 19248.1], [2005, 18398.33], [2006, 17743.97], [2007, 17159.81]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 12600}, pension_agirc_arrco_mensuelle: 671}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_3a
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 3a, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, salarié de 15 à 60 ans, à la moitié du plafond chaque année :
+      634 € de la Cnav, 306 € de l'Arrco par mois au départ, à 60 ans.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2008-01", releve_entier: [[1963, 796], [1964, 869], [1965, 933], [1966, 988], [1967, 1043], [1968, 1097.5], [1969, 1244], [1970, 1372], [1971, 1509], [1972, 1674], [1973, 1866], [1974, 2122], [1975, 2515.5], [1976, 2890.5], [1977, 3302], [1978, 3659], [1979, 4088.5], [1980, 4582.5], [1981, 5241], [1982, 6252], [1983, 6988.5], [1984, 7592], [1985, 8136], [1986, 8552.5], [1987, 8904.5], [1988, 9174.5], [1989, 9549.5], [1990, 9988.5], [1991, 10500.5], [1992, 10985.5], [1993, 11420], [1994, 11671.5], [1995, 11886.5], [1996, 12289], [1997, 12549.5], [1998, 12888], [1999, 13235.5], [2000, 13446], [2001, 13674.5], [2002, 14112], [2003, 14592], [2004, 14856], [2005, 15096], [2006, 15534], [2007, 16092]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 7608, arrco: 3672}}
+    ecart_connu:
+      modele: {pensions_annuelles_des_regimes: {arrco: 3475.02, regime_general: 7603.41}}
+      explication: >-
+        La maquette du ministère compte entières les années de 15 à 20 ans. L'Arrco
+        n'affiliait qu'à 21 ans jusqu'à la fin de 1973 : ces années sont des
+        services passés, que le régime unique valide aux trois quarts depuis 16 ans,
+        et pas du tout avant (circulaires n° 97-50 et 98-15, GERESO, fiches B60.1 et
+        B60.2). Le modèle suit la caisse ; à 25 ou 40 ans d'entrée (cas 3b et 3c),
+        les deux se rejoignent à moins de 1 %.
+      fiche: services_passes_unirs
+      depuis: "2027-01-01"
+
+  - id: dss_2012_cas_3b
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 3b, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, salarié de 25 à 60 ans, à la moitié du plafond chaque année :
+      326 € de la Cnav, 190 € de l'Arrco par mois au départ, à 60 ans.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2008-01", releve_entier: [[1973, 1866], [1974, 2122], [1975, 2515.5], [1976, 2890.5], [1977, 3302], [1978, 3659], [1979, 4088.5], [1980, 4582.5], [1981, 5241], [1982, 6252], [1983, 6988.5], [1984, 7592], [1985, 8136], [1986, 8552.5], [1987, 8904.5], [1988, 9174.5], [1989, 9549.5], [1990, 9988.5], [1991, 10500.5], [1992, 10985.5], [1993, 11420], [1994, 11671.5], [1995, 11886.5], [1996, 12289], [1997, 12549.5], [1998, 12888], [1999, 13235.5], [2000, 13446], [2001, 13674.5], [2002, 14112], [2003, 14592], [2004, 14856], [2005, 15096], [2006, 15534], [2007, 16092]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 3912, arrco: 2280}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_3c
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 3c, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, salarié de 40 à 60 ans, à la moitié du plafond chaque année :
+      193 € de la Cnav, 113 € de l'Arrco par mois au départ, à 60 ans.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2008-01", releve_entier: [[1988, 9174.5], [1989, 9549.5], [1990, 9988.5], [1991, 10500.5], [1992, 10985.5], [1993, 11420], [1994, 11671.5], [1995, 11886.5], [1996, 12289], [1997, 12549.5], [1998, 12888], [1999, 13235.5], [2000, 13446], [2001, 13674.5], [2002, 14112], [2003, 14592], [2004, 14856], [2005, 15096], [2006, 15534], [2007, 16092]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 2316, arrco: 1356}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_3d
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 3d, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, salarié de 20 à 40 ans, à la moitié du plafond chaque année :
+      144 € de la Cnav, 102 € de l'Arrco par mois au départ, à 60 ans.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2008-01", releve_entier: [[1968, 1097.5], [1969, 1244], [1970, 1372], [1971, 1509], [1972, 1674], [1973, 1866], [1974, 2122], [1975, 2515.5], [1976, 2890.5], [1977, 3302], [1978, 3659], [1979, 4088.5], [1980, 4582.5], [1981, 5241], [1982, 6252], [1983, 6988.5], [1984, 7592], [1985, 8136], [1986, 8552.5], [1987, 8904.5]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 1728, arrco: 1224}}
+    ecart_connu:
+      modele: {pensions_annuelles_des_regimes: {arrco: 1190.34, regime_general: 1724.18}}
+      explication: >-
+        La maquette du ministère compte entière l'année des 20 ans. L'Arrco
+        n'affiliait qu'à 21 ans jusqu'à la fin de 1973 : l'année 1968 est un service
+        passé, que le régime unique valide aux trois quarts (circulaire n° 98-15,
+        GERESO, fiche B60.2). Une carrière de vingt ans, faite de ces seules années
+        1968 à 1987, le montre plus qu'une carrière de quarante (cas 1b à 1j).
+      fiche: services_passes_unirs
+      depuis: "2027-01-01"
+
+  - id: dss_2012_cas_4a
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 4a, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, cadre de 15 à 60 ans, à deux plafonds chaque année : 1 193 € de
+      la Cnav, 612 € de l'Arrco et 1 470 € de l'Agirc par mois au départ, à 60
+      ans.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_cadre, liquidation: "2008-01", releve_entier: [[1963, 3184], [1964, 3476], [1965, 3732], [1966, 3952], [1967, 4172], [1968, 4390], [1969, 4976], [1970, 5488], [1971, 6036], [1972, 6696], [1973, 7464], [1974, 8488], [1975, 10062], [1976, 11562], [1977, 13208], [1978, 14636], [1979, 16354], [1980, 18330], [1981, 20964], [1982, 25008], [1983, 27954], [1984, 30368], [1985, 32544], [1986, 34210], [1987, 35618], [1988, 36698], [1989, 38198], [1990, 39954], [1991, 42002], [1992, 43942], [1993, 45680], [1994, 46686], [1995, 47546], [1996, 49156], [1997, 50198], [1998, 51552], [1999, 52942], [2000, 53784], [2001, 54698], [2002, 56448], [2003, 58368], [2004, 59424], [2005, 60384], [2006, 62136], [2007, 64368]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 14316, arrco: 7344, agirc: 17640}}
+    ecart_connu:
+      modele: {pensions_annuelles_des_regimes: {agirc: 17576.7, arrco: 6950.04, regime_general: 14311.8}}
+      explication: >-
+        La maquette du ministère compte entières les années de 15 à 20 ans. L'Arrco
+        n'affiliait qu'à 21 ans jusqu'à la fin de 1973 : ces années sont des
+        services passés, que le régime unique valide aux trois quarts depuis 16 ans,
+        et pas du tout avant (circulaires n° 97-50 et 98-15, GERESO, fiches B60.1 et
+        B60.2). Le modèle suit la caisse ; à 25 ou 40 ans d'entrée (cas 4b et 4c),
+        les deux se rejoignent à moins de 1 %.
+      fiche: services_passes_unirs
+      depuis: "2027-01-01"
+
+  - id: dss_2012_cas_4b
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 4b, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, cadre de 25 à 60 ans, à deux plafonds chaque année : 652 € de la
+      Cnav, 379 € de l'Arrco et 946 € de l'Agirc par mois au départ, à 60 ans.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_cadre, liquidation: "2008-01", releve_entier: [[1973, 7464], [1974, 8488], [1975, 10062], [1976, 11562], [1977, 13208], [1978, 14636], [1979, 16354], [1980, 18330], [1981, 20964], [1982, 25008], [1983, 27954], [1984, 30368], [1985, 32544], [1986, 34210], [1987, 35618], [1988, 36698], [1989, 38198], [1990, 39954], [1991, 42002], [1992, 43942], [1993, 45680], [1994, 46686], [1995, 47546], [1996, 49156], [1997, 50198], [1998, 51552], [1999, 52942], [2000, 53784], [2001, 54698], [2002, 56448], [2003, 58368], [2004, 59424], [2005, 60384], [2006, 62136], [2007, 64368]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 7824, arrco: 4548, agirc: 11352}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_4c
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 4c, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, cadre de 40 à 60 ans, à deux plafonds chaque année : 385 € de la
+      Cnav, 225 € de l'Arrco et 580 € de l'Agirc par mois au départ, à 60 ans.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_cadre, liquidation: "2008-01", releve_entier: [[1988, 36698], [1989, 38198], [1990, 39954], [1991, 42002], [1992, 43942], [1993, 45680], [1994, 46686], [1995, 47546], [1996, 49156], [1997, 50198], [1998, 51552], [1999, 52942], [2000, 53784], [2001, 54698], [2002, 56448], [2003, 58368], [2004, 59424], [2005, 60384], [2006, 62136], [2007, 64368]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 4620, arrco: 2700, agirc: 6960}}
+    a_pres: {pourcent: 1.5, parce_que: "la valeur du point monte de 1,5 % au 1er avril 2008, et la source, en « euros 2008 », ne dit pas laquelle elle retient, ni ses « taux moyens »"}
+
+  - id: dss_2012_cas_4d
+    source: {editeur: "Direction de la sécurité sociale", reference: "Analyse de cas-types illustrant les règles de calcul des pensions dans le secteur privé, septembre 2012, cas 4d, document n° 2 (II) de la séance du Conseil d'orientation des retraites du 25 septembre 2012", verifie_le: "2027-01-01"}
+    enonce: >-
+      Né en 1948, cadre de 20 à 40 ans, à deux plafonds chaque année : 287 € de la
+      Cnav, 203 € de l'Arrco et 469 € de l'Agirc par mois au départ, à 60 ans.
+    carriere: {naissance: "1948-01-01", sexe: H, affiliation: salarie_prive_cadre, liquidation: "2008-01", releve_entier: [[1968, 4390], [1969, 4976], [1970, 5488], [1971, 6036], [1972, 6696], [1973, 7464], [1974, 8488], [1975, 10062], [1976, 11562], [1977, 13208], [1978, 14636], [1979, 16354], [1980, 18330], [1981, 20964], [1982, 25008], [1983, 27954], [1984, 30368], [1985, 32544], [1986, 34210], [1987, 35618]]}
+    attendu: {pensions_annuelles_des_regimes: {regime_general: 3444, arrco: 2436, agirc: 5628}}
+    ecart_connu:
+      modele: {pensions_annuelles_des_regimes: {agirc: 5603.07, arrco: 2380.68, regime_general: 3448.36}}
+      explication: >-
+        La maquette du ministère compte entière l'année des 20 ans. L'Arrco
+        n'affiliait qu'à 21 ans jusqu'à la fin de 1973 : l'année 1968 est un service
+        passé, que le régime unique valide aux trois quarts (circulaire n° 98-15,
+        GERESO, fiche B60.2). Une carrière de vingt ans, faite de ces seules années
+        1968 à 1987, le montre plus qu'une carrière de quarante (cas 1b à 1j).
+      fiche: services_passes_unirs
+      depuis: "2027-01-01"
 
   # Deux pages lues le même jour : celle du portail public Mon parcours
   # handicap, et une actualité de l'Assurance retraite.

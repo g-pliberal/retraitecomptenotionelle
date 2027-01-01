@@ -3959,7 +3959,7 @@ def test_les_precurseurs_de_l_ircantec_ne_se_recouvrent_pas(catalogue):
 def test_les_entreprises_nouvelles_ont_leur_bareme_et_leurs_statuts(catalogue):
     """L'Agirc a imposé 12 % dès 1983 aux entreprises créées après 1981, l'Arrco
     14 % de tranche 2 dès 1997 à celles créées après 1997 : deux fiches
-    parallèles, deux statuts, et rien avant la création de l'entreprise."""
+    parallèles, deux statuts, et le barème de tous avant la création."""
 
     affiliations = _affiliations()
     nouvelles = catalogue["agirc_entreprises_nouvelles"]
@@ -3976,7 +3976,7 @@ def test_les_entreprises_nouvelles_ont_leur_bareme_et_leurs_statuts(catalogue):
     assert list(affiliations.regimes("salarie_prive_cadre_entreprise_recente", 1990)) == [
         "regime_general", "arrco", "agirc_entreprises_nouvelles"]
     assert list(affiliations.regimes("salarie_prive_non_cadre_entreprise_recente", 1990)) == [
-        "regime_general", "arrco"]
+        "regime_general", "arrco", "arrco_tranche_2"]
     assert list(affiliations.regimes("salarie_prive_non_cadre_entreprise_recente", 2000)) == [
         "regime_general", "arrco", "arrco_tranche_2_entreprises_nouvelles"]
 

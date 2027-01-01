@@ -15,8 +15,8 @@ paie: [chomage_retraite_complementaire]
 etat: approchee
 lit:
 - le motif de l'année chômée (assurance ou solidarité) et son salaire de référence
-- la cotisation qu'une année travaillée porterait à chaque régime, garantie minimale de
-  points comprise, et son assiette
+- la cotisation d'une année travaillée à chaque régime, aux taux obligatoires, garantie
+  minimale de points comprise, et son assiette
 - legislation/chomage_complementaires.yaml (part de la cotisation, participation reversée,
   participation de l'allocataire, versement de l'État)
 ecrit:
@@ -192,8 +192,9 @@ versions:
     revenu.annee: [1990-01-01, 2019-01-01]
   contenu:
     assurance: >-
-      60 % de la cotisation qu'une année travaillée porterait, au taux d'appel, garantie
-      minimale de points comprise à ses 60 %, et 0,8 % de l'assiette de chaque régime ; à
+      60 % de la cotisation d'une année travaillée aux taux obligatoires, appel compris,
+      quel que soit le taux de l'entreprise, garantie minimale de points comprise à ses
+      60 %, et 0,8 % de l'assiette de chaque régime ; à
       l'Arrco depuis 1990, à l'Agirc depuis 1996
     participation: >-
       0,4 % du salaire de référence de mars 1988 à 1989, 0,8 % de 1990 à juillet 1992,
@@ -275,7 +276,7 @@ versions:
 approximations:
 - version: [soixante_pour_cent_et_participation, convention_unedic_agirc_arrco]
   ecart: >-
-    Le compte porte 60 % de la cotisation qu'une année travaillée porterait sur le salaire
+    Le compte porte 60 % de la cotisation obligatoire d'une année travaillée sur le salaire
     entier, comme le disent les textes jusqu'en 2018. Depuis 2019, la convention assied
     les cotisations « sur 60 % du salaire journalier de référence », sans dire si les
     tranches se découpent sur le salaire entier ou sur ses 60 % : le compte garde la

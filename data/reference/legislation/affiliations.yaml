@@ -53,7 +53,9 @@
 # `taux_propres: <fiche>` nomme la fiche de `regles/` qui porte les taux
 # contractuels du statut, année par année, là où un texte lui en fixe d'autres
 # que le minimum des fiches de ses régimes (`Affiliations.tranches` du portage) :
-# le maître du privé, à l'Arrco, à l'Agirc et à l'Agirc-Arrco (décret n° 80-6).
+# le maître du privé, à l'Arrco, à l'Agirc et à l'Agirc-Arrco (décret n° 80-6) ;
+# ou là où l'entreprise choisissait le sien, que le modèle prend à la moyenne :
+# le salarié du privé, à l'Arrco et à l'Agirc jusqu'en 2018.
 #
 # Une période peut porter `services_passes: {regimes: [...], pension_depuis:
 # AAAA}` : ceux de ses régimes qui VALIDENT l'année sans cotisation, parce
@@ -125,6 +127,7 @@ affiliations:
   salarie_prive_non_cadre:
     libelle: Salarié du secteur privé, non cadre
     famille: prive
+    taux_propres: taux_des_entreprises_agirc_arrco
     periodes:
       - {debut: 1930, fin: 1944, regimes: [assurances_sociales]}
       - {debut: 1945, fin: 1948, regimes: [regime_general]}
@@ -140,13 +143,14 @@ affiliations:
       services_passes_unirs) : leurs points, au barème de la ligne de 1949 de
       regimes/unirs.yaml, ne servent qu'une pension prise depuis 1958, et le
       compte notionnel n'en porte rien. Avant 1949, faute de salaire de
-      référence, rien encore. L'année d'avant 21 ans suit la version de la
-      fiche à la date d'effet : rien au règlement de 1958, 75 % depuis sa
-      rédaction d'avril 1982.
+      référence, rien encore. L'année d'avant 21 ans, jusqu'en 1973, suit la
+      version de la fiche à la date d'effet : rien au règlement de 1958, 75 %
+      depuis sa rédaction d'avril 1982 et au régime unique de 1999.
 
   salarie_prive_non_cadre_generalise_en_1973:
     libelle: Salarié du secteur privé, non cadre, d'un secteur sans complémentaire avant 1973
     famille: prive
+    taux_propres: taux_des_entreprises_agirc_arrco
     periodes:
       - {debut: 1930, fin: 1944, regimes: [assurances_sociales]}
       - {debut: 1945, fin: 1948, regimes: [regime_general]}
@@ -168,8 +172,9 @@ affiliations:
       1973 (art. 6 ; arrêté d'extension du 25 juin 1973, art. 4), et fait
       valider leurs services antérieurs (art. 5, devenu L. 921-3). Le
       scénario 1 sert donc les points d'avant 1973, ceux du statut « salarié
-      non cadre », âge d'affiliation compris (`age_du_regime` : rien avant 21
-      ans à l'UNIRS), à une pension prise depuis 1973 ; le compte notionnel
+      non cadre », âge d'affiliation compris (`age_du_regime` : avant 21 ans,
+      ce que l'UNIRS et l'Arrco en valident), à une pension prise depuis 1973 ;
+      le compte notionnel
       n'en porte rien, personne n'ayant cotisé. 1973 est comptée cotisée en
       entier, la maille étant l'année. Le statut « salarié non cadre » reste
       celui de l'entreprise couverte, la plus nombreuse (fiche
@@ -178,6 +183,7 @@ affiliations:
   salarie_prive_cadre:
     libelle: Salarié du secteur privé, cadre
     famille: prive
+    taux_propres: taux_des_entreprises_agirc_arrco
     periodes:
       - {debut: 1930, fin: 1944, regimes: [assurances_sociales]}
       - {debut: 1945, fin: 1946, regimes: [regime_general]}
@@ -191,20 +197,23 @@ affiliations:
       29 décembre 1974, p. 13222-13223), les affilie à l'Arrco à 4 % sous le
       plafond le 1er janvier 1974 si leur taux de tranche B est d'au plus 12 %,
       le 1er janvier 1975 jusqu'à 15 %, le 1er janvier 1976 au-delà (art. 3).
-      Le statut porte le taux contractuel de 8 % de la fiche de l'Agirc, donc
-      1974. Les années de 1961 à 1973 sont des services passés, validés à une
+      Le modèle retient 1974, la date des entreprises au taux minimal de 8 %,
+      quand la moyenne des entreprises, 14,24 %, mènerait à 1975. Les années de
+      1961 à 1973 sont des services passés, validés à une
       pension prise depuis 1974 (accord consolidé de 2018, annexe A, art. 21,
       § 2) ; le compte notionnel n'en porte rien (fiche services_passes_cadres_1974).
 
   salarie_prive_non_cadre_entreprise_recente:
     libelle: Salarié du secteur privé, non cadre, entreprise créée après 1997
     famille: prive
+    taux_propres: taux_des_entreprises_agirc_arrco
+    taux_propres_jusqu_en: 1996
     periodes:
       - {debut: 1930, fin: 1944, regimes: [assurances_sociales]}
       - {debut: 1945, fin: 1948, regimes: [regime_general]}
       - {debut: 1949, fin: 1957, regimes: [regime_general, unirs], services_passes: {regimes: [unirs], pension_depuis: 1958}}
       - {debut: 1958, fin: 1961, regimes: [regime_general, unirs]}
-      - {debut: 1962, fin: 1996, regimes: [regime_general, arrco]}
+      - {debut: 1962, fin: 1996, regimes: [regime_general, arrco, arrco_tranche_2]}
       - {debut: 1997, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2_entreprises_nouvelles]}
       - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco]}
     note: >-
@@ -212,12 +221,15 @@ affiliations:
       du 1er janvier 1997 un taux de tranche 2 de 14 % d'emblée (16 % en 2000),
       quand les entreprises déjà adhérentes montaient par marches de 4 % à 16 %
       jusqu'en 2005. Ce statut porte ce barème-là ; avant 1997, l'entreprise
-      n'existant pas, la tranche 2 n'est pas cotisée. Le statut « salarié non
-      cadre » porte le barème des entreprises existantes, le plus nombreux.
+      n'existant pas, il suit le non-cadre de droit commun, qui travaillait
+      dans une autre (fiche taux_des_entreprises_agirc_arrco). Le statut « salarié
+      non cadre » porte le barème des entreprises existantes, le plus nombreux.
 
   salarie_prive_cadre_entreprise_recente:
     libelle: Salarié du secteur privé, cadre, entreprise créée après 1981
     famille: prive
+    taux_propres: taux_des_entreprises_agirc_arrco
+    taux_propres_jusqu_en: 1980
     periodes:
       - {debut: 1930, fin: 1944, regimes: [assurances_sociales]}
       - {debut: 1945, fin: 1946, regimes: [regime_general]}

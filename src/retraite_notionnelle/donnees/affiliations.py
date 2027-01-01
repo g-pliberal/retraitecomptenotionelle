@@ -162,9 +162,15 @@ class Affiliations:
 
     def taux_propres(self, affiliation: str) -> str | None:
         """La fiche des taux de cotisation propres à ce statut, que le portage
-        lit (``Affiliations.tranches``) ; ``None`` pour qui cotise à ceux des
-        fiches de ses régimes."""
+        lit (``Affiliations.tranches``) : ceux du maître du privé, et la moyenne
+        des entreprises pour le salarié du privé ; ``None`` pour qui cotise à
+        ceux des fiches de ses régimes."""
         return self._profils[affiliation].get("taux_propres")
+
+    def taux_propres_jusqu_en(self, affiliation: str) -> int | None:
+        """La dernière année où la fiche de :meth:`taux_propres` vaut : celle
+        d'avant la création, pour l'entreprise récente ; ``None`` sans borne."""
+        return self._profils[affiliation].get("taux_propres_jusqu_en")
 
     def statuts_du_contrat(self, affiliation: str) -> tuple[str, ...]:
         """Ce statut, et ceux du même contrat (:meth:`meme_contrat_que`)."""

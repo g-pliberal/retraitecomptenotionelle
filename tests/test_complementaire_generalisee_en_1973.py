@@ -72,18 +72,22 @@ def test_une_pension_d_avant_1973_n_a_pas_de_complementaire(simulateur):
 
 def test_avant_21_ans_le_service_valide_vaut_l_annee_du_salarie_couvert(simulateur):
     """Né le 15 janvier 1940, au travail dès 16 ans : de 1958 à 1960, l'UNIRS
-    existe et n'affilie qu'à 21 ans (règlement, CEE 1967, p. 50) ; le salarié
-    couvert n'y a aucun point. Validées en 1973, ces années ne valent pas plus
-    que si elles avaient été cotisées : la validation suit « les règles
-    auxquelles sont soumises ces institutions » (loi n° 72-1223, art. 5)."""
-    def points(statut):
+    existe et n'affilie qu'à 21 ans (règlement, CEE 1967, p. 50). Ces années sont
+    donc, pour le salarié couvert aussi, des services passés, que le régime unique
+    valide aux trois quarts (circulaire Arrco n° 98-15, GERESO B60.2) : même
+    salaire, même année, 0,75 fois les points de l'aîné, qui a plus de 21 ans. La
+    validation de 1973 suit « les règles auxquelles sont soumises ces
+    institutions » (loi n° 72-1223, art. 5) : elle ne donne ni plus ni moins."""
+    def points(statut, naissance=1940):
         carriere = simulateur.carriere_simple(
-            annee_naissance=1940, sexe="H", affiliation=statut, mois_naissance=1,
+            annee_naissance=naissance, sexe="H", affiliation=statut, mois_naissance=1,
             jour_naissance=15, age_debut=16, age_liquidation=65, niveau_salaire=1.0,
             profil_carriere="plat")
         droits = _releve.construire(simulateur.scenario_actuel, carriere).droits
         return {(code, annee): valeur for code, annee, valeur, _ in droits.points}
-    generalise, couvert = points(GENERALISE), points(COUVERT)
+    generalise, couvert, aine = points(GENERALISE), points(COUVERT), points(COUVERT, 1935)
     for annee in (1958, 1959, 1960):
-        assert generalise.get(("unirs", annee), 0.0) == couvert.get(("unirs", annee), 0.0) == 0.0
+        cle = ("unirs", annee)
+        assert couvert[cle] == pytest.approx(0.75 * aine[cle]), annee
+        assert generalise[cle] == pytest.approx(couvert[cle]), annee
     assert generalise[("unirs", 1961)] == pytest.approx(couvert[("unirs", 1961)])
