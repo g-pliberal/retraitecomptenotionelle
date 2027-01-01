@@ -7,11 +7,11 @@
  * Nouvelle-Calédonie, ni la Polynésie française, ni Wallis-et-Futuna, ni Mayotte avant 2028.
  * Chacune a la sienne (fiches `complement_retraite_de_solidarite_nouvelle_caledonie`,
  * `allocation_complementaire_de_retraite_polynesie`,
- * `allocation_speciale_personnes_agees_mayotte`), Wallis-et-Futuna aucune que l'on ait
- * trouvée ; Saint-Pierre-et-Miquelon sert celle de la métropole à ses montants (fiche
- * `aspa_saint_pierre_et_miquelon`). L'étape « foyer et net » les demande à la date où elle lit
- * les ressources. Avant 2007, la CAFAT portait la pension elle-même à un minimum, que la
- * liquidation demande (fiche `cafat_minimum_de_pension`).
+ * `allocation_speciale_personnes_agees_mayotte`), Wallis-et-Futuna aussi, que rien ne calcule
+ * ici, faute du texte qui en fixe le montant ; Saint-Pierre-et-Miquelon sert celle de la
+ * métropole à ses montants (fiche `aspa_saint_pierre_et_miquelon`). L'étape « foyer et net » les
+ * demande à la date où elle lit les ressources. Avant 2007, la CAFAT portait la pension
+ * elle-même à un minimum, que la liquidation demande (fiche `cafat_minimum_de_pension`).
  */
 
 import { DateMois, MOIS_PAR_AN } from "../calendrier.js";

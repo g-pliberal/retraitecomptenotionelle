@@ -56,4 +56,7 @@ suivant. La garantie de la proposition est servie dans ces territoires comme en
 métropole : au propriétaire de dire si elle doit l'être.
 
 *Suite, le 1er janvier 2027* : la garantie ne s'y sert plus, sauf à Mayotte (décision 160
-du programme, note `186/2027-01-01-garantie-pacifique.md`).
+du programme, note `186/2027-01-01-garantie-pacifique.md`). Wallis-et-Futuna a bien une
+aide aux personnes âgées, dès 60 ans et sous condition de ressources (note
+`186/2027-01-01-aides-outre-mer.md`) : la page disait qu'aucun texte n'avait été trouvé,
+elle dit maintenant que le calcul ne la compte pas, faute de son montant.

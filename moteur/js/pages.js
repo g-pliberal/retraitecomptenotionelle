@@ -5978,8 +5978,9 @@ place, à qui a une pension de la Caisse de prévoyance sociale, l'allocation co
 cette caisse, qui porte les ressources du ménage au revenu minimum, à l'âge légal et après
 quinze ans de résidence. L'allocation du régime de solidarité, pour qui n'a aucune pension,
 n'est pas comptée.`,
-  WF: `L'allocation de solidarité aux personnes âgées n'y existe pas, et nous n'avons trouvé
-aucun texte qui la remplace : le système 1 n'y sert aucun minimum.`,
+  WF: `L'allocation de solidarité aux personnes âgées n'y existe pas. Le territoire verse à sa
+place, dès 60 ans et sous condition de ressources, une aide aux personnes âgées. Le calcul ne
+la compte pas : nous n'avons pas trouvé le texte qui en fixe le montant.`,
   YT: `Jusqu'en 2028, Mayotte sert à la place de l'allocation de solidarité aux personnes
 âgées la sienne, plus basse ; le calcul suppose qu'elle rejoint ensuite, par étapes égales,
 le montant de la métropole en 2035.`,
@@ -10693,7 +10694,9 @@ function garantieVieillesse(comparaison, saisie) {
       + (garantie.complement > 0
         ? "Ce territoire garde son aide, et la paie : "
           + `<strong>${g.eurosCentimes(garantie.complement / 12)} par mois</strong> au départ.`
-        : "Aucune aide du territoire ne s'y ajoute ici.")
+        : territoire.libelle
+          ? "Aucune aide du territoire ne s'y ajoute ici."
+          : "Ce territoire a son aide, que le calcul ne compte pas.")
       + "</p>";
   } else if (garantie.residence) {
     lecture = "<p>Ici, vous déclarez résider hors de France après votre départ : la "

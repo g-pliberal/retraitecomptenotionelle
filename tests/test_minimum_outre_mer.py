@@ -3,8 +3,8 @@
 L'allocation de solidarité aux personnes âgées n'est servie qu'à qui réside « sur
 le territoire métropolitain ou dans une collectivité mentionnée à l'article
 L. 751-1 » (L. 815-1) : la Nouvelle-Calédonie, la Polynésie française et Mayotte
-servent la leur, Saint-Pierre-et-Miquelon d'autres montants, Wallis-et-Futuna rien
-que l'on ait trouvé. Fiches ``complement_retraite_de_solidarite_nouvelle_caledonie``,
+servent la leur, Saint-Pierre-et-Miquelon d'autres montants ; celle de
+Wallis-et-Futuna n'est pas calculée, faute du texte qui en fixe le montant. Fiches ``complement_retraite_de_solidarite_nouvelle_caledonie``,
 ``allocation_complementaire_de_retraite_polynesie``,
 ``allocation_speciale_personnes_agees_mayotte`` et ``aspa_saint_pierre_et_miquelon``.
 
@@ -81,8 +81,8 @@ def test_la_saisie_mene_au_minimum_de_la_collectivite(minimum, champs, debut_du_
 
 
 def test_wallis_et_futuna_et_le_fonctionnaire_caledonien_n_en_ont_aucun(minimum):
-    """Aucun texte trouvé à Wallis-et-Futuna ; à Nouméa, le complément demande cinq années
-    d'affiliation à la CAFAT, que le fonctionnaire n'a pas."""
+    """Le montant de l'aide de Wallis-et-Futuna n'est pas trouvé ; à Nouméa, le complément
+    demande cinq années d'affiliation à la CAFAT, que le fonctionnaire n'a pas."""
     assert minimum(statut="salarie_wallis_et_futuna") is None
     assert minimum(statut="fonctionnaire_pacifique") is None
 
@@ -123,7 +123,9 @@ def _texte(page: str, **champs) -> str:
       "due, comptée sur la pension que la proposition verse. Le net")),
     ({"statut": "salarie_wallis_et_futuna"},
      ("Votre carrière finit à Wallis-et-Futuna",
-      "nous n'avons trouvé aucun texte qui la remplace",
+      "Le territoire verse à sa place, dès 60 ans et sous condition de ressources, une aide "
+      "aux personnes âgées. Le calcul ne la compte pas : nous n'avons pas trouvé le texte qui "
+      "en fixe le montant.",
       "La garantie vieillesse de la proposition ne s'y sert pas non plus. Le net")),
     ({"statut": "salarie_mayotte", "mois_en_france": "6"},
      ("La garantie vieillesse de la proposition est comptée comme en métropole. Vous déclarez "
@@ -164,7 +166,9 @@ def test_la_page_ne_sert_pas_la_garantie_dans_ces_territoires(depart, statut, li
     assert f"Ici, vous résidez {lieu}, qui décide de sa protection sociale" in texte
     assert (f"g′) + {aide}" in texte) is (aide is not None)
     assert ("Ce territoire garde son aide, et la paie" in texte) is (aide is not None)
-    assert ("Aucune aide du territoire ne s'y ajoute ici" in texte) is (aide is None)
+    # Wallis-et-Futuna a la sienne aussi, que le calcul ne sait pas chiffrer.
+    assert ("Ce territoire a son aide, que le calcul ne compte pas" in texte) is (aide is None)
+    assert "Aucune aide du territoire" not in texte
     # Rien n'y est dit payé par la garantie.
     assert "l'impôt en finance" not in texte
     assert "la garantie y ajoute" not in texte
