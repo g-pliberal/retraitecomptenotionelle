@@ -1,22 +1,22 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: c033b6b13d087952921ba8f7410809ef98cbf668
-date: 2027-01-01T15:36:13Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53157855284
+sources: afbb0e034b9bd3aa134096d5924110d3e7d35488
+date: 2027-01-01T15:48:49Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53159239714
 presomptions: vert
 durees:
-  fabrique: 504
-  suite: 311
-  tranche_1: 311
-  tranche_2: 130
-  tranche_3: 265
-  tranche_4: 295
-  tranche_5: 199
-  tranche_6: 287
-  tranche_7: 139
-  tranche_8: 205
-  garde: 268
+  fabrique: 542
+  suite: 316
+  tranche_1: 219
+  tranche_2: 150
+  tranche_3: 234
+  tranche_4: 316
+  tranche_5: 200
+  tranche_6: 242
+  tranche_7: 134
+  tranche_8: 245
+  garde: 275
 bouge:
   temoins: 520 sur 1076
   plus_grand_ecart: "reversion_maximum_des_pensions, scénario 2 : 1 598 € → 2 825 € par an (+76,76 %)"
