@@ -18,6 +18,7 @@ from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
+from ..somme import somme_ordonnee
 from .chargement import Fiabilite
 
 #: Les quatre taux d'une ligne : l'assuré et l'employeur sur l'assiette de la
@@ -124,7 +125,7 @@ def de_l_annee(marches: tuple[Marche, ...], annee: int
     poids = [part - suivante for part, suivante in zip(parts, parts[1:])]
     moyennes = [
         None if cours[0].taux[rang] is None
-        else round(sum(p * m.taux[rang] for p, m in zip(poids, cours)), _DECIMALES)
+        else round(somme_ordonnee(p * m.taux[rang] for p, m in zip(poids, cours)), _DECIMALES)
         for rang in range(len(COLONNES))]
     dits = [m.fiabilite for m in cours if any(t is not None for t in m.taux)]
     return (*moyennes, min(dits, default=Fiabilite.CERTIFIEE))
