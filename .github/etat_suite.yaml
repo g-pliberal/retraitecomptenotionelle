@@ -1,22 +1,11 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: vert
-sources: 60a31e767083a7586ddb464a50989fe905c8d169
-date: 2027-01-01T12:10:53Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53135409034
-presomptions: vert
+etat: rouge
+sources: 4d7e1c18758bcd256f6b7e20e7d1071449744d24
+date: 2027-01-01T12:20:24Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53136287403
+echecs:
+  - "scripts/regenerer.py a échoué"
+presomptions: non_jouee
 durees:
-  fabrique: 530
-  suite: 534
-  tranche_1: 318
-  tranche_2: 234
-  tranche_3: 530
-  tranche_4: 534
-  tranche_5: 457
-  tranche_6: 522
-  tranche_7: 301
-  tranche_8: 367
-  garde: 180
-bouge:
-  temoins: 34 sur 1076
-  plus_grand_ecart: "statut_salarie_polynesie_1925, scénario 6 : 459 € → 4 474 € par an (+874,42 %)"
+  fabrique: 648
