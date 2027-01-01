@@ -8609,6 +8609,8 @@ const MOTIFS_DE_REVERSION = Object.freeze({
   non_portee: "non calculée : ce régime n'est pas encore porté",
   veuve_seule: "rien : ce régime ne la sert qu'à la veuve",
   capital: "versée en capital, dix fois ce montant annuel en une fois",
+  minoree: "réduite tant qu'il n'a pas celle du régime général ou des salariés agricoles : "
+    + "servie avant ses soixante ans",
 });
 
 /**
@@ -8636,17 +8638,17 @@ const PERIODES_DES_RESSOURCES = Object.freeze({
  * Ce que chaque régime reverse de la majoration pour enfants du défunt :
  * l'Agirc-Arrco en entier, hors du taux (accord du 17 novembre 2017, article
  * 109), comme l'Arrco avant lui, quand l'Agirc la calculait sur la réversion
- * (guide réglementaire de mars 2016, X.3.3.4.2 et X.4.1.2) ; les IEG et la SNCF
- * la moitié, avec la pension (annexe 3 au statut national, article 22 ; décret
- * n° 2008-639, article 18).
+ * (guide réglementaire de mars 2016, X.3.3.4.2 et X.4.1.2), sauf où l'Arrco la
+ * règle (`regles_de_l_arrco`) ; les IEG et la SNCF la moitié, avec la pension
+ * (annexe 3 au statut national, article 22 ; décret n° 2008-639, article 18).
  */
 const MAJORATION_REVERSEE = Object.freeze({
   reversion_agirc_arrco: "reversée en entier",
   reversion_ieg: "la moitié de la vôtre",
   reversion_sncf: "la moitié de la vôtre",
 });
-const majorationReversee = ({ fiche, version, regime }) => (
-  fiche === "reversion_agirc_arrco" && version !== "accord_2017" && deLAgirc(regime)
+const majorationReversee = ({ fiche, version, regime, regles_de_l_arrco: parLArrco }) => (
+  fiche === "reversion_agirc_arrco" && version !== "accord_2017" && deLAgirc(regime) && !parLArrco
     ? "calculée sur la réversion" : MAJORATION_REVERSEE[fiche]);
 
 /**
@@ -8791,7 +8793,9 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
     // Depuis, la révision sous le plafond de ressources (R. 353-1-1) : ce que
     // chacune retire ou ajoute à la précédente, chaque réduction que le modèle
     // rend se comptant depuis la date d'effet, et les ressources qu'elle retient ;
-    // puis jusqu'à quand la réversion reste révisable.
+    // puis jusqu'à quand la réversion reste révisable. À l'Agirc d'avant 2019, la
+    // seule révision est celle qui rend le taux plein à une réversion minorée.
+    const auTauxPlein = ligne.fiche === "reversion_agirc_arrco";
     const retenues = new Map(ligne.ressources_des_revisions ?? []);
     let retiree = 0;
     (ligne.revisions ?? []).forEach(([jour, reduction], rang) => {
@@ -8804,9 +8808,14 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
         ? `, révisée sur ${g.euros(retenues.get(jour) * coefficient)}`
           + (rang === 0 ? " de ressources par an" : "")
         : "";
-      parts.push(`${sens} ${aPartirDe(jour)}${minimal}${sur}`);
+      parts.push(`${sens} ${aPartirDe(jour)}${minimal}${sur}${auTauxPlein
+        ? ", avec celle du régime général ou des salariés agricoles" : ""}`);
       retiree = reduction;
     });
+    if (ligne.motif === "minoree" && !(ligne.revisions ?? []).length) {
+      parts.push(reversion.avant_le_depart ? "60 % si elle prend effet depuis décembre 2023"
+        : "60 % si elle est demandée à soixante ans");
+    }
     // Révisable, elle l'est aussi sans révision depuis juillet 2004, quand son
     // plafond la mesure à sa date d'effet ; rien ne le dit de celle qui ne
     // l'est plus dès son point de départ, ni de celle que ses ressources ne
@@ -8815,7 +8824,7 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
     if (revueChaqueAnnee(ligne)) {
       parts.push(`revue chaque année${ressources === null
         ? " sur ses ressources de l'année précédente" : ""}`);
-    } else if ((ligne.revisions ?? []).length > 0
+    } else if (((ligne.revisions ?? []).length > 0 && !auTauxPlein)
         || (ligne.ressources_examinees_au === "date_d_effet"
           && (derniere === null || derniere > ligne.date_effet))) {
       parts.push(derniere === null
@@ -8923,7 +8932,9 @@ function reversionDuConjoint(contexte, comparaison, saisie, montants) {
       ? ' <span class="discret">(calculée, pour la réversion seule, sur le salaire minimal '
         + "de la branche)</span>"
       : ""),
-    ligne.fiche === null ? "—" : g.pourcentage(ligne.taux, false, 0),
+    // 60 %, mais 55,2 % à l'Agirc que l'âge du conjoint minore.
+    ligne.fiche === null ? "—" : g.pourcentage(ligne.taux, false,
+      Number.isInteger(Math.round(ligne.taux * 1000) / 10) ? 0 : 1),
     ligne.motif === "servie" ? g.euros(reverse(ligne.montant, ligne)) + dont(ligne)
       : `${g.euros(reverse(ligne.montant, ligne))} <span class="discret">`
         + `(${motif(ligne)})</span>` + dont(ligne),

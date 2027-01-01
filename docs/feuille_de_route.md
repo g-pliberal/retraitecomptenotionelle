@@ -7266,17 +7266,17 @@ plutôt que déplacer celui qui existe, et l'ordre des groupes.
 
 ### 153. L'oracle au-delà des carrières simples : ce qu'OpenFisca calcule et que le dépôt ne lui confronte pas — `en cours`
 
-**Reprise, au 31 décembre 2026.** Les deux étapes sont faites. Le compte est de
+**Reprise, au 1er janvier 2027.** Les deux étapes sont faites. Le compte est de
 vingt-six erreurs chez OpenFisca et de sept chez nous. Reste une décision du
 propriétaire : signaler les premières ou non, chacune relue d'abord dans toutes les
-rédactions du texte ; l'action se clôt ensuite. Le 31 décembre, cinq erreurs ont été
-corrigées chez nous : l'assiette de l'Ircantec, le plafond de qui a deux employeurs,
+rédactions du texte ; l'action se clôt ensuite. Depuis le 31 décembre, six erreurs ont
+été corrigées chez nous : l'assiette de l'Ircantec, le plafond de qui a deux employeurs,
 la majoration pour enfants de l'Arrco de 1999 à 2011, la bonification du cinquième
-des anciens policiers et surveillants de prison, et la réversion de l'Agirc et de
-l'Arrco pour un décès d'avant 2019. Trois règles restent à corriger : la réversion
-de l'Agirc, que la caisse servait dès cinquante-cinq ans et non soixante ; la
-bonification des surveillants de prison avant 1999 ; les durées demandées aux
-sapeurs-pompiers depuis 2005. Détail : les cinq notes du 31 décembre, sous `153/`.
+des anciens policiers et surveillants de prison, la réversion de l'Agirc et de l'Arrco
+pour un décès d'avant 2019, et l'âge où l'Agirc la sert, cinquante-cinq ans et non
+soixante. Deux règles restent à corriger : la bonification des surveillants de prison
+avant 1999 ; les durées demandées aux sapeurs-pompiers depuis 2005. Détail : les six
+notes du 31 décembre et du 1er janvier, sous `153/`.
 
 **D'où elle vient.** L'action 136 (étape 2). Le 1er octobre 2026, les
 48 profils que l'oracle confrontait à OpenFisca-France-Pension

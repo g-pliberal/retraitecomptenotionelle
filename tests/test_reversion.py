@@ -1367,14 +1367,14 @@ def test_la_sncf_partage_avec_le_conjoint_divorce_non_remarie(simulateur, remari
 
 # -- l'Agirc-Arrco -------------------------------------------------------------------
 
-def test_l_agirc_attend_soixante_ans_avant_2019(simulateur):
-    """Pour un décès d'avant 2019, l'Arrco sert la réversion à cinquante-cinq
-    ans, l'Agirc à soixante — le moteur ne sert pas la réversion minorée de
-    cinquante-cinq ans ; depuis 2019, cinquante-cinq ans partout."""
+def test_l_agirc_et_l_arrco_servent_des_cinquante_cinq_ans(simulateur):
+    """Pour un décès de 2010, l'Arrco sert la réversion à cinquante-cinq ans, et
+    l'Agirc aussi, au taux que ``test_reversion_agirc_avant_soixante_ans.py``
+    vérifie ; depuis 2019, cinquante-cinq ans partout."""
     carriere = _carriere(simulateur, 1945, 62.0, "1953-01-15", "2010-05-10")
     lignes = _lignes(simulateur, carriere, [("agirc", 5000.0), ("arrco", 5000.0)], 2010)
     assert [(l[0], l[4], l[5]) for l in lignes] == [
-        ("agirc", "arrco_1996", "2013-02-01"), ("arrco", "arrco_1996", "2010-06-01")]
+        ("agirc", "arrco_1996", "2010-06-01"), ("arrco", "arrco_1996", "2010-06-01")]
     carriere = _carriere(simulateur, 1945, 62.0, "1966-01-15", "2019-05-10")
     lignes = _lignes(simulateur, carriere, [("agirc", 5000.0)], 2019)
     assert [(l[4], l[5]) for l in lignes] == [("accord_2017", "2021-02-01")]

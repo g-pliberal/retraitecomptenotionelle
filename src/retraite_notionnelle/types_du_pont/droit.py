@@ -859,7 +859,9 @@ class ReversionRegime:
     #: retraite, le ménage qu'il forme ou ses cinquante-cinq ans sinon —, et ce
     #: qu'elle en retire alors, majoration de 10 % comprise, négatif quand elle
     #: y ajoute, hors du montant : ``None`` et 0 sans révision. ``revisions``
-    #: les dit toutes, ``(jour, ce qu'elle retire)``, dans l'ordre.
+    #: les dit toutes, ``(jour, ce qu'elle retire)``, dans l'ordre. À l'Agirc
+    #: d'un décès d'avant 2019, le jour où la réversion du régime de base rend à
+    #: la réversion minorée son taux plein, et ce qu'elle y ajoute.
     revision_effet: str | None = None
     reduction_de_la_revision: float = 0.0
     revisions: tuple[tuple[str, float], ...] = ()
@@ -891,6 +893,10 @@ class ReversionRegime:
     #: la limite de ``base`` pour la réversion ; ou, au médecin, sa minoration
     #: d'avant 2017 et ce qui manque à sa majoration depuis ; 0 sans eux.
     abattement_repris: float = 0.0
+    #: La réversion de l'Agirc que l'Arrco règle, celle d'un assuré mort en
+    #: activité avant 2019 et liquidée depuis décembre 2023 (avenant n° 19 du 14
+    #: décembre 2023) : la majoration pour enfants s'y reverse en entier.
+    regles_de_l_arrco: bool = False
 
     def donnees(self) -> dict:
         return {"regime": self.regime, "base": self.base, "taux": self.taux,
@@ -938,7 +944,8 @@ class ReversionRegime:
                                   for jour, montant in self.orphelins]}
                    if self.orphelins else {}),
                 **({"abattement_repris": self.abattement_repris}
-                   if self.abattement_repris else {})}
+                   if self.abattement_repris else {}),
+                **({"regles_de_l_arrco": True} if self.regles_de_l_arrco else {})}
 
 
 @dataclass(frozen=True)

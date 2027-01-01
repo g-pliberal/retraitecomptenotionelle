@@ -50906,7 +50906,7 @@ null
 "fermeture":null,
 "gestionnaires":["cafat"],
 "integre_dans":null,
-"manque":"Le rendement est celui que la caisse fixe chaque année, de 12,45 % en 2001 à 10,35 % de 2008 à 2015, puis 9 % en 2026 (2 845,44 FCFP de valeur de référence pour un point de 256,09) ; avant 2001 rien n'est publié, et la valeur de 2001 est prolongée ; le moteur le sert, à l'année de la liquidation, aux cotisations revalorisées sur les prix, quand la caisse achète les points à la valeur de référence de chaque année. Le taux d'avant avril 2009, non lu, que deux avis du conseil économique et social font de 13 % (calcul du dépôt), n'est pas porté ; l'anticipation est portée depuis 2009 (délibération n° 458, articles 2 à 4 : vingt puis dix trimestres, 1,5 % d'abattement par trimestre compté sur l'âge, sans abattement avec la durée de la date d'effet), et avant 2009 dès 55 ans (délibération n° 300 du 17 juin 1961, article 3, et ses rédactions : 1,25 % puis 1,5 % par trimestre, sans abattement avec 25 puis 30 ans), sur la durée de toute la carrière ; la majoration du report au-delà de 60 ans l'est de 1961 à mai 1985 (n° 51, article 5), à la place des points d'après 60 ans ; taux de 2026 projeté sur toute la période ; plafond de 548 600 FCFP remplacé par le plafond national. Le statut `salarie_nouvelle_caledonie` route aussi l'Agirc-Arrco du non-cadre, obligatoire depuis le 1er janvier 1995 ; les années d'avant, depuis 1958, en sont des services passés, validés sans cotisation à une pension prise depuis 1995 et absents du compte notionnel, sur les barèmes de métropole faute de ceux de la généralisation (fiche `services_passes_outre_mer`). Le chômage, que la CAFAT indemnise, ne vaut aucun point complémentaire ; il cotise à la CAFAT et y vaut des points (loi du pays n° 2001-016, Lp. 100-7), que le modèle ne porte pas.",
+"manque":"Les points s'achètent au prix de chaque année, et se servent au point que la caisse fixe chaque 1er avril (fiche `cafat_valeurs_du_point`) : le prix est lu depuis 2015, le point depuis 2014 ; avant, l'un et l'autre sont estimés, sur deux arrêtés et trois rapports. Le taux d'avant avril 2009, 13 % depuis janvier 1999 (délibération n° 264/CP du 17 mars 1998) et moindre avant, est lu et n'est pas porté : la pension n'en dépend pas, le compte notionnel si. L'anticipation est portée depuis 2009 (délibération n° 458, articles 2 à 4 : vingt puis dix trimestres, 1,5 % d'abattement par trimestre compté sur l'âge, sans abattement avec la durée de la date d'effet), et avant 2009 dès 55 ans (délibération n° 300 du 17 juin 1961, article 3, et ses rédactions : 1,25 % puis 1,5 % par trimestre, sans abattement avec 25 puis 30 ans), sur la durée de toute la carrière ; la majoration du report au-delà de 60 ans l'est de 1961 à mai 1985 (n° 51, article 5), à la place des points d'après 60 ans ; taux de 2026 projeté sur toute la période ; plafond de 548 600 FCFP remplacé par le plafond national. Le statut `salarie_nouvelle_caledonie` route aussi l'Agirc-Arrco du non-cadre, obligatoire depuis le 1er janvier 1995 ; les années d'avant, depuis 1958, en sont des services passés, validés sans cotisation à une pension prise depuis 1995 et absents du compte notionnel, sur les barèmes de métropole faute de ceux de la généralisation (fiche `services_passes_outre_mer`). Le chômage, que la CAFAT indemnise, ne vaut aucun point complémentaire ; il cotise à la CAFAT et y vaut des points (loi du pays n° 2001-016, Lp. 100-7), que le modèle ne porte pas.",
 "nom":"Régime de retraite des travailleurs salariés de Nouvelle-Calédonie (CAFAT)",
 "population":"Les salariés du privé et les contractuels publics de Nouvelle-Calédonie, à la place du régime général. Les indépendants n'y cotisent que s'ils le demandent, après cinq ans d'affiliation.",
 "raison_hors_champ":"",
@@ -247210,6 +247210,7 @@ null
 "majoration_reversible_arrco_depuis":"1999-01-01",
 "majoration_sans_anticipation":true,
 "perte_au_remariage":["mariage"],
+"regles_de_l_arrco_aux_actifs_depuis":"2023-12-01",
 "rien_apres_un_capital":true,
 "sans_abattement":true,
 "taux":0.6
@@ -247235,6 +247236,7 @@ null
 "majoration_reversible_arrco_depuis":"1999-01-01",
 "majoration_sans_anticipation":true,
 "perte_au_remariage":["mariage"],
+"regles_de_l_arrco_aux_actifs_depuis":"2023-12-01",
 "rien_apres_un_capital":true,
 "sans_abattement":true,
 "taux":0.6
@@ -247259,10 +247261,13 @@ null
 "majoration_reversible_arrco":1.0,
 "majoration_reversible_arrco_depuis":"1999-01-01",
 "majoration_sans_anticipation":true,
+"minoration_levee_par":["reversion","reversion_cnavpl"],
 "perte_au_remariage":["mariage"],
+"regles_de_l_arrco_aux_actifs_depuis":"2023-12-01",
 "rien_apres_un_capital":true,
 "sans_abattement":true,
-"taux":0.6
+"taux":0.6,
+"taux_minores":{"55":0.52,"56":0.536,"57":0.552,"58":0.568,"59":0.584}
 },
 "texte":"guide réglementaire Agirc-Arrco, « Mise à jour du: 10 mars 2016 », titre VIII, « Conditions d'ouverture des droits », page reglementation.agirc-arrco.eu/guides_html/guide_1/titre_niveau_1_10.html, lue dans sa capture par Common Crawl du 17 janvier 2017 (hors JORF ; le site ne répond plus)"
 },
@@ -247284,10 +247289,13 @@ null
 "majoration_reversible_arrco":1.0,
 "majoration_reversible_arrco_depuis":"1999-01-01",
 "majoration_sans_anticipation":true,
+"minoration_levee_par":["reversion","reversion_cnavpl"],
 "perte_au_remariage":["mariage"],
+"regles_de_l_arrco_aux_actifs_depuis":"2023-12-01",
 "rien_apres_un_capital":true,
 "sans_abattement":true,
-"taux":0.6
+"taux":0.6,
+"taux_minores":{"55":0.52,"56":0.536,"57":0.552,"58":0.568,"59":0.584}
 },
 "texte":"guide réglementaire Agirc-Arrco, « Mise à jour du: 10 mars 2016 », titre VIII, « Conditions d'ouverture des droits », page reglementation.agirc-arrco.eu/guides_html/guide_1/titre_niveau_1_10.html, lue dans sa capture par Common Crawl du 17 janvier 2017 (hors JORF ; le site ne répond plus)"
 },

@@ -7,7 +7,8 @@ intitule: >-
   décès depuis 2019, sans condition de ressources ; ni au partenaire de PACS ni au
   concubin, sauf dans quelques caisses de l'Arrco pour un décès d'avant 1999, et perdue
   au remariage ; avant 2019, les âges de l'Arrco et de l'Agirc, que la date du décès
-  choisit.
+  choisit, et à l'Agirc, avant soixante ans, un taux que la réversion du régime de base
+  décide.
 domaine: reversion
 regimes:
 - agirc_arrco
@@ -30,6 +31,10 @@ lit:
   le partage au prorata des mariages lit
 - la naissance du survivant, qui dit son âge
 - les enfants à charge du survivant, et son invalidité, qui lèvent la condition d'âge
+- le jour où le survivant obtient la réversion du régime général ou d'un régime aligné,
+  qui lui donne avant soixante ans le taux plein de l'Agirc, pour un décès de mars 1994
+  à 2018 ; et si l'assuré est mort avant son départ, que l'Arrco règle seule depuis
+  décembre 2023 pour un décès d'avant 2019
 - les points de l'assuré décédé, par régime avant 2019 ; son coefficient
   d'anticipation, sa majoration pour enfants et le plafond de cette majoration ; le
   capital unique qu'il a reçu au lieu de sa retraite
@@ -40,7 +45,15 @@ dates_qui_decident:
 # Les versions forment un partage de la date du décès (§ 4.1), qui choisit les
 # âges : l'accord de 2017 pour un décès depuis 2019, l'Arrco et l'Agirc avant.
 # `contenu.parametres` dit l'âge de chaque régime ; `age_minimum_minore` est
-# l'âge auquel l'Agirc sert une réversion minorée, avant soixante ans ;
+# l'âge auquel l'Agirc sert la réversion avant soixante ans, `taux_minores` son taux
+# à chaque âge entier du survivant à la date d'effet, et `minoration_levee_par` les
+# fiches dont la réversion lui donne le taux plein, aussitôt ou plus tard. Le texte
+# nomme le régime général, les salariés agricoles et les mines ; celles des artisans,
+# des commerçants et des libéraux en sont aussi, parce qu'un seul plafond de ressources
+# les borne toutes et que le modèle le compte à l'une avant l'autre : le conjoint à qui
+# il sert la leur est admis à celle du régime général, que laisse aussi le cadre. Et
+# `regles_de_l_arrco_aux_actifs_depuis` : la réversion de l'Agirc de l'assuré mort en
+# activité, liquidée depuis ce jour, suit les règles de l'Arrco.
 # `invalidite_sans_age`, que l'invalidité du survivant lève la condition d'âge,
 # « quel que soit la date du décès », dit la fédération ; `ex_conjoints`, les
 # précédents conjoints qui partagent la réversion, et `entiere_au_conjoint`, les
@@ -205,6 +218,21 @@ versions:
       réversion. »
     lu_le: 2026-12-31
     empreinte: sha256:d324011d6ad8c869ebb94ba8a318e16a2c2a4fd81935db816bd2dd9561fcd1ea
+  # Sans `en_vigueur` : il ajoute, après coup, à des versions connues bien avant lui.
+  - &actifs_d_avant_2019
+    id: KALIARTI000049366701
+    article: >-
+      avenant n° 19 du 14 décembre 2023 à l'accord national interprofessionnel du 17 novembre
+      2017, qui complète ses articles 109, 112 et 113 (KALIARTI000049404094,
+      KALIARTI000049404092 et KALIARTI000049404090)
+    citation: >-
+      « Par exception, si le participant était actif au moment de son décès avant le 1er
+      janvier 2019, les règles applicables aux droits de réversion des conjoints survivants
+      sont celles prévues par la réglementation du régime Arrco, institué par l'accord national
+      interprofessionnel de retraite complémentaire du 8 décembre 1961, en vigueur à la date du
+      décès. » ; « Le présent avenant entre en vigueur à la date de sa signature pour toutes
+      les pensions de réversion liquidées à compter du 1er décembre 2023. »
+    lu_le: 2026-12-31
   bornes:
     conjoint.deces: [null, 1990-05-17]
   contenu:
@@ -212,7 +240,8 @@ versions:
       60 % des points de l'assuré, sans son coefficient d'anticipation, et au plus sa
       retraite ; la majoration pour enfants du défunt, sans son coefficient d'anticipation :
       entière à l'Arrco pour une réversion prenant effet depuis le 1er janvier 1999, au taux
-      de la réversion à l'Agirc
+      de la réversion à l'Agirc ; de l'assuré mort en activité, une réversion de l'Agirc
+      liquidée depuis le 1er décembre 2023 suit les règles de l'Arrco
     beneficiaire: la veuve à cinquante ans ; le veuf à soixante-cinq ans à l'Agirc, selon la caisse à l'Arrco
     parametres:
       taux: 0.60
@@ -229,6 +258,7 @@ versions:
       majoration_reversible_arrco: 1.0
       majoration_reversible_arrco_depuis: "1999-01-01"
       majoration_agirc_au_taux_de_la_reversion: true
+      regles_de_l_arrco_aux_actifs_depuis: "2023-12-01"
       majoration_sans_anticipation: true
       rien_apres_un_capital: true
       fiabilite: moyenne
@@ -246,6 +276,7 @@ versions:
   - *majoration_agirc_avant_2019
   - *majoration_arrco_avant_2019
   - *capital_avant_2019
+  - *actifs_d_avant_2019
   bornes:
     conjoint.deces: [1990-05-17, 1994-03-01]
   contenu:
@@ -253,7 +284,8 @@ versions:
       60 % des points de l'assuré, sans son coefficient d'anticipation, et au plus sa
       retraite ; la majoration pour enfants du défunt, sans son coefficient d'anticipation :
       entière à l'Arrco pour une réversion prenant effet depuis le 1er janvier 1999, au taux
-      de la réversion à l'Agirc
+      de la réversion à l'Agirc ; de l'assuré mort en activité, une réversion de l'Agirc
+      liquidée depuis le 1er décembre 2023 suit les règles de l'Arrco
     beneficiaire: >-
       la veuve à cinquante ans ; le veuf à cinquante ans pour les droits acquis depuis
       le 1er janvier 1990, soixante-cinq ans à l'Agirc pour les autres
@@ -272,6 +304,7 @@ versions:
       majoration_reversible_arrco: 1.0
       majoration_reversible_arrco_depuis: "1999-01-01"
       majoration_agirc_au_taux_de_la_reversion: true
+      regles_de_l_arrco_aux_actifs_depuis: "2023-12-01"
       majoration_sans_anticipation: true
       rien_apres_un_capital: true
       fiabilite: moyenne
@@ -293,10 +326,15 @@ versions:
     citation: >-
       « L'âge de la réversion est fixé à 60 ans pour les veuves et pour les veufs. » ; « Le
       veuf ou la veuve d'un participant peut demander la liquidation de l'allocation de
-      réversion par anticipation, à partir de 55 ans » ; « le veuf ou la veuve peut bénéficier
-      de la pension de réversion à partir de 55 ans sans coefficient d'anticipation, dès lors
-      qu'il (elle) est admis(e) au bénéfice de la pension de réversion du régime d'assurance
-      vieillesse de la Sécurité sociale » ; « Lorsque les conditions pour une réversion à taux
+      réversion par anticipation, à partir de 55 ans. Celle-ci est alors affectée d'un
+      coefficient d'anticipation variable selon l'âge entier révolu de l'ayant droit à la date
+      d'effet de la pension » ; « le veuf ou la veuve peut bénéficier de la pension de
+      réversion à partir de 55 ans sans coefficient d'anticipation, dès lors qu'il (elle) est
+      admis(e) au bénéfice de la pension de réversion du régime d'assurance vieillesse de la
+      Sécurité sociale ou du régime des assurances sociales agricoles, ou du régime de la
+      Caisse autonome nationale de Sécurité sociale dans les mines, que cette admission soit
+      concomitante ou postérieure au décès du participant » ; « La condition d'âge de 55 ans
+      [...] doit toujours être remplie » ; « Lorsque les conditions pour une réversion à taux
       plein sont remplies, le taux de réversion applicable est de 60 % des droits de
       l'ancien(ne) salarié(e) déterminés sans qu'il soit tenu compte des coefficients
       d'anticipation dont ces droits ont pu être éventuellement affectés. Toutefois, dans
@@ -305,13 +343,42 @@ versions:
       au moment de la liquidation de ses droits après application éventuelle des coefficients
       d'anticipation. » ; « 52 % pour une liquidation à 55 ans, 53,6 % pour une liquidation à
       56 ans, 55,2 % pour une liquidation à 57 ans, 56,8 % pour une liquidation à 58 ans, 58,4 %
-      pour une liquidation à 59 ans »
+      pour une liquidation à 59 ans. Ces coefficients sont d'application définitive. Toutefois,
+      cette application cesse lorsque le veuf ou la veuve obtient ultérieurement à sa pension
+      de réversion, la pension de réversion du régime de base de Sécurité sociale. »
     lu_le: 2026-12-31
     empreinte: sha256:a6c090f1ee8f5cdf4d1c6c9556b05f3834639f4a5efb54d4c732c2f51d1d14e8
+  - &convention_de_1947
+    reference: >-
+      convention collective nationale de retraite et de prévoyance des cadres du 14 mars 1947
+      et délibérations prises pour son application, « Textes mis à jour au 18 février 2015 »,
+      http://www.lpa-association.fr/upload/contenu/CCN_14mars1947.pdf (hors JORF), gardés au
+      dossier du projet, sources/agirc-arrco/
+    article: >-
+      annexe I, article 12, § 1er, « Ouverture et calcul des droits » (pages 41 et 42), et
+      délibération D 49 de la Commission paritaire (page 142)
+    citation: >-
+      « Le conjoint, veuf ou veuve, d'un participant décédé après le 28 février 1994 bénéficie,
+      à partir de 60 ans, à condition de n'être pas remarié, d'une allocation de réversion
+      calculée sur la base de 60 % des droits du participant décédé » ; « Si le conjoint
+      survivant demande la liquidation de l'allocation de réversion à 55 ans, cette allocation
+      est calculée sur la base d'un nombre de points correspondant à 52 % de ceux du
+      participant décédé ; pour une liquidation à 56 ans, le taux est de 53,6 % ; à 57 ans :
+      55,2 % ; à 58 ans : 56,8 % et à 59 ans : 58,4 %. Toutefois, dans le cas où le conjoint
+      survivant d'un participant a droit à 55 ans (ou au-delà de cet âge si le décès intervient
+      alors qu'il a plus de 55 ans) au bénéfice de la pension de réversion du régime
+      d'assurance vieillesse de la Sécurité sociale, il peut bénéficier d'une allocation de
+      réversion calculée sur la base d'un nombre de points correspondant à 60 % de ceux du
+      participant décédé » ; de même « dès lors qu'il a droit au bénéfice d'une pension de
+      réversion du régime des assurances sociales agricoles ou du régime de la Caisse autonome
+      nationale de Sécurité sociale dans les mines » (D 49)
+    lu_le: 2026-12-31
+    empreinte: sha256:a7310522e0c6a380eec4a8fd1ede1d226b0165b281dfdd076947aab2ffa503bd
   - *partage_avant_2019
   - *majoration_agirc_avant_2019
   - *majoration_arrco_avant_2019
   - *capital_avant_2019
+  - *actifs_d_avant_2019
   bornes:
     conjoint.deces: [1994-03-01, 1996-07-01]
   contenu:
@@ -319,10 +386,12 @@ versions:
       60 % des points de l'assuré, sans son coefficient d'anticipation, et au plus sa
       retraite ; à l'Agirc, à soixante ans, ou dès cinquante-cinq ans au taux minoré de 52 %
       à 55 ans, 53,6, 55,2 et 56,8 % ensuite, 58,4 % à 59 ans, au lieu de 60 %, sauf si le
-      survivant obtient la réversion du régime de base ;
+      survivant obtient la réversion du régime de base, qui le ramène à 60 % quand elle vient
+      après ; une invalidité reconnue après ne le relève pas ;
       la majoration pour enfants du défunt, sans son coefficient d'anticipation :
       entière à l'Arrco pour une réversion prenant effet depuis le 1er janvier 1999, au taux
-      de la réversion à l'Agirc
+      de la réversion à l'Agirc ; de l'assuré mort en activité, une réversion de l'Agirc
+      liquidée depuis le 1er décembre 2023 suit les règles de l'Arrco
     parametres:
       taux: 0.60
       sans_abattement: true
@@ -332,12 +401,15 @@ versions:
       age_minimum_arrco: 50
       age_minimum_agirc: 60
       age_minimum_minore: 55
+      taux_minores: {55: 0.52, 56: 0.536, 57: 0.552, 58: 0.568, 59: 0.584}
+      minoration_levee_par: [reversion, reversion_cnavpl]
       perte_au_remariage: [mariage]
       invalidite_sans_age: true
       deux_enfants_a_charge_moins_de_ans: 18
       majoration_reversible_arrco: 1.0
       majoration_reversible_arrco_depuis: "1999-01-01"
       majoration_agirc_au_taux_de_la_reversion: true
+      regles_de_l_arrco_aux_actifs_depuis: "2023-12-01"
       majoration_sans_anticipation: true
       rien_apres_un_capital: true
       fiabilite: moyenne
@@ -368,10 +440,12 @@ versions:
     lu_le: 2026-12-31
     empreinte: sha256:a6c090f1ee8f5cdf4d1c6c9556b05f3834639f4a5efb54d4c732c2f51d1d14e8
   - *agirc_depuis_mars_1994
+  - *convention_de_1947
   - *partage_avant_2019
   - *majoration_agirc_avant_2019
   - *majoration_arrco_avant_2019
   - *capital_avant_2019
+  - *actifs_d_avant_2019
   bornes:
     conjoint.deces: [1996-07-01, 2019-01-01]
   contenu:
@@ -379,10 +453,12 @@ versions:
       60 % des points de l'assuré, sans son coefficient d'anticipation, et au plus sa
       retraite ; à l'Arrco à cinquante-cinq ans ; à l'Agirc à soixante ans, ou dès
       cinquante-cinq ans, au même taux si le survivant obtient la réversion du régime de base,
-      minorée sinon, de 52 % à 55 ans à 58,4 % à 59 ans ;
+      minorée sinon, de 52 % à 55 ans à 58,4 % à 59 ans, jusqu'à ce qu'il l'obtienne, même
+      s'il devient invalide ensuite ;
       la majoration pour enfants du défunt, sans son coefficient d'anticipation :
       entière à l'Arrco pour une réversion prenant effet depuis le 1er janvier 1999, au taux
-      de la réversion à l'Agirc
+      de la réversion à l'Agirc ; de l'assuré mort en activité, une réversion de l'Agirc
+      liquidée depuis le 1er décembre 2023 suit les règles de l'Arrco
     parametres:
       taux: 0.60
       sans_abattement: true
@@ -392,12 +468,15 @@ versions:
       age_minimum_arrco: 55
       age_minimum_agirc: 60
       age_minimum_minore: 55
+      taux_minores: {55: 0.52, 56: 0.536, 57: 0.552, 58: 0.568, 59: 0.584}
+      minoration_levee_par: [reversion, reversion_cnavpl]
       perte_au_remariage: [mariage]
       invalidite_sans_age: true
       deux_enfants_a_charge_moins_de_ans: 18
       majoration_reversible_arrco: 1.0
       majoration_reversible_arrco_depuis: "1999-01-01"
       majoration_agirc_au_taux_de_la_reversion: true
+      regles_de_l_arrco_aux_actifs_depuis: "2023-12-01"
       majoration_sans_anticipation: true
       rien_apres_un_capital: true
       fiabilite: moyenne
@@ -584,29 +663,68 @@ approximations:
   effet: non mesuré ; les seules réversions partagées d'avant 1998
 - version: [agirc_1994, arrco_1996]
   ecart: >-
-    la réversion que l'Agirc sert dès cinquante-cinq ans n'est pas servie, le moteur attend
-    soixante ans : ni les 60 % du survivant admis à la réversion du régime de base, ni, sans
-    elle, le taux minoré de 52 % à cinquante-cinq ans à 58,4 % à cinquante-neuf, que
-    l'admission ultérieure à la réversion du régime de base ramène à 60 % (VIII.4.4, 2, 3, c,
-    et 4)
+    la réversion que l'Agirc minore revient à 60 % le jour où celle du régime de base prend
+    effet ; la caisse la révise au premier jour du mois civil qui suit la demande, ou depuis
+    l'origine si le survivant la fait dans les six mois de la notification (convention du 14
+    mars 1947, annexe I, article 6, § 3, d ; guide, X.1.3.1) ; une fiche de la CFE-CGC de
+    novembre 2010 dit de ce cas le premier jour du trimestre civil
   effet: >-
-    la réversion de l'Agirc du survivant qui a entre cinquante-cinq et soixante ans part
-    jusqu'à cinq ans trop tard : 26 510 € pour le conjoint, né en avril 1965, d'un cadre père
-    de trois enfants parti en 2003 et mort en 2005, à qui le régime général sert sa réversion
-    depuis 2016 et l'Agirc 5 302,10 € par an, en mai 2025 au lieu de mai 2020
+    1,6 à 8 % des droits du défunt par an, servis un à quelques mois trop tôt, ou non rappelés
+    jusqu'à l'origine ; non mesuré
+- version: [agirc_1994, arrco_1996]
+  ecart: >-
+    le taux plein avant soixante ans va à qui reçoit la réversion du régime de base le jour où
+    l'Agirc ouvre la sienne, ou ensuite : « a droit à 55 ans » (article 12) ; qui l'avait avant
+    ses cinquante-cinq ans, et l'a vue suspendue pour ses ressources, a le taux minoré, quand
+    le guide, « dès lors qu'il (elle) est admis(e) », s'en tient peut-être à la notification
+  effet: >-
+    pour un décès d'avant 2009, que le régime général couvre plus tôt que l'Agirc : 52 à
+    58,4 % au lieu de 60 % ; non mesuré
+- version: [agirc_1994, arrco_1996]
+  ecart: >-
+    la réversion des mines, qui n'est pas portée, et celle de Monaco, que le modèle ne connaît
+    pas, ne donnent pas le taux plein avant soixante ans, quand la délibération D 49 le leur
+    attache ; ni celle du régime général refusée avant juillet 2004 pour les ressources du
+    survivant, que le modèle ne réexamine pas ensuite
+  effet: >-
+    la réversion de l'Agirc d'un tel survivant reste minorée, de 52 à 58,4 % au lieu de 60 % ;
+    non mesuré
 - version: [avant_1990, veufs_1990, agirc_1994, arrco_1996]
   ecart: >-
-    le conjoint d'un assuré mort en activité avant 2019 attend l'âge de l'Agirc pour les points
-    de l'Agirc et n'en reçoit que 60 % de la majoration pour enfants, quand l'avenant n° 19 du
-    14 décembre 2023 à l'accord de 2017 lui donne les règles « prévues par la réglementation du
-    régime Arrco [...] en vigueur à la date du décès », « pour toutes les pensions de réversion
-    liquidées à compter du 1er décembre 2023 » : cinquante-cinq ans, cinquante pour un décès
-    d'avant juillet 1996, et la majoration entière (circulaire 2024-5-DRJ du 12 février 2024)
+    l'assuré « actif au moment de son décès » de l'avenant n° 19 est ici celui qui n'avait pas
+    pris sa retraite : le guide oppose les « réversions d'actifs » à celles « d'allocataires »
+    (X.3.4.2 et X.4.2.2.3) ; la convention de 1947, « l'ayant droit d'un retraité » à celui
+    « d'un participant décédé alors qu'il était en activité » (annexe I, article 13 sextiès) ;
+    le guide salariés de 2020, « Si le défunt était actif » à « Si le défunt était retraité » ;
+    mais celui de septembre 2024 écrit « si la personne décédée travaillait au moment de son
+    décès ». Question à poser par écrit à la caisse : l'ancien salarié mort sans emploi, avant
+    sa retraite, en est-il ?
   effet: >-
-    la réversion de l'Agirc du survivant de moins de soixante ans part jusqu'à cinq ans trop
-    tard depuis décembre 2023, ou dix pour un décès d'avant juillet 1996 : en février 2029 au
-    lieu de février 2024, 5 342,13 € par an, pour le conjoint né en janvier 1969 d'un cadre
-    mort en activité en mai 2016
+    s'il n'en est pas, la réversion de l'Agirc qu'il laisse, liquidée depuis décembre 2023, est
+    surestimée : entre cinquante-cinq et soixante ans, 60 % au lieu de 52 à 58,4 % sans celle
+    du régime de base, dès cinquante ans pour un décès de mars 1994 à juin 1996, et la
+    majoration pour enfants entière au lieu de ce taux ; non mesuré
+- version: [avant_1990, veufs_1990, agirc_1994, arrco_1996]
+  ecart: >-
+    les pensions « liquidées à compter du 1er décembre 2023 » de cet avenant sont celles qui
+    prennent effet depuis ce jour, au sens où la convention de 1947 parle de « la date de la
+    liquidation » (annexe I, article 6, § 3, d) ; le survivant d'un actif qui a eu l'âge dans
+    l'année d'avant, et ne demande sa réversion qu'après, la voit prendre effet plus tôt : le
+    modèle lui garde les règles de l'Agirc, ou, quand celles de l'Arrco seules la lui ouvraient,
+    ne la sert que du 1er décembre 2023. Question à poser par écrit à la caisse, avec la
+    précédente : la demande ou la date d'effet ?
+  effet: >-
+    si c'est la demande, le conjoint né le 15 juin 1968 d'une cadre morte en activité en mai
+    2016, qui a 60 000 € de ressources, recevrait de l'Agirc 8 345,65 € par an au lieu de
+    6 882,80 €, depuis juillet 2023
+- version: [avant_1990, veufs_1990, agirc_1994, arrco_1996]
+  ecart: >-
+    la majoration pour enfants que l'actif laisse sur ses points de l'Agirc, reversée entière
+    par les règles de l'Arrco, garde le barème de l'Agirc : pour trois enfants, 8 % des droits
+    d'avant 2012, quand l'Arrco en servait 5 % sur ceux de 1999 à 2011 (X.3.2.2 et X.3.3.2)
+  effet: >-
+    si le barème de l'Arrco valait aussi, elle serait surestimée de 3 % des droits de ces
+    années pour trois enfants, de 7 % pour quatre ; non mesuré
 - version: [avant_1990, veufs_1990, agirc_1994, arrco_1996]
   ecart: >-
     à l'Agirc, la réversion ramenée à la retraite du défunt n'en porte que la majoration pour
@@ -693,9 +811,10 @@ approximations:
     le guide de 2016 à la même durée, « dans la limite » de 154 trimestres en 2005 à 166
     depuis 2015 (VIII.4.7.1.2) ; le conjoint marié avant le 13 janvier 1998 partage avec
     les deux précédents quand le défunt a divorcé une fois avant juillet 1980 et une fois
-    après, quand le guide lui donne un rapport à lui, dont la formule est une image que la
-    capture n'a pas (VIII.4.7.1.4) ; le remariage du survivant éteint la réversion au mois
-    qui le suit
+    après, quand le texte lui donne la somme des durées de son mariage et du mariage dissous
+    avant juillet 1980, rapportée à celle des trois (convention du 14 mars 1947, annexe I,
+    article 13 quinquiès, § 2 ; accord du 17 novembre 2017, article 113) ; le remariage du
+    survivant éteint la réversion au mois qui le suit
   effet: non mesuré
 - ecart: >-
     l'invalidité du survivant lève l'âge depuis le mois qui suit sa reconnaissance, et
@@ -747,7 +866,13 @@ presomptions:
     l'âge du veuf ou de la veuve, avant 1994, quand le sexe du conjoint n'est pas dit
   reversion_demandee_dans_l_annee: >-
     la date d'effet, au premier jour du mois qui suit le décès, ou qui suit l'âge
-    requis
+    requis ; à l'Agirc d'un décès de mars 1994 à 2018, cet âge est de cinquante-cinq ans même
+    au taux minoré. À qui vient de les avoir, attendre cinq ans les 60 % ne rapporte davantage
+    qu'après quatre-vingt-douze ans ; mais attendre un anniversaire proche, et 1,6 point de
+    plus à vie, se rattrape en trois ans par mois attendu. Le conjoint, né le 15 juin 1956 et
+    sans réversion du régime général, d'une cadre morte en mai 2016 reçoit 2 290,67 € par an
+    dès juin ; à la demander pour juillet, il en aurait 2 353,43 €. La page dit que la
+    réversion reste réduite, et qu'elle serait de 60 % demandée à soixante ans
   deces_apres_le_depart: >-
     la réversion que la page montre sans décès déclaré, pour un décès supposé juste
     après le départ, ou cette année pour qui est déjà parti
@@ -759,16 +884,18 @@ sources:
     Ouverte le 28 septembre 2026 avec le domaine de la réversion (docs/architecture.md,
     § 11). Le moteur la lit depuis la deuxième étape du domaine, le même jour.
   - >-
-    Les textes que le guide de 2016 résume pour les décès d'avant 2019 : l'annexe I à la
-    convention du 14 mars 1947, articles 12 à 13 quinquies, et l'annexe A à l'accord du 8
-    décembre 1961, articles 27 à 29, que ni KALI ni le site de la caisse ne servent ; et
-    l'annexe 3 du titre X du guide, sur les majorations que chaque caisse de l'Arrco servait
-    avant 1999.
+    Le texte de l'Arrco que le guide de 2016 résume pour les décès d'avant 2019, l'annexe A à
+    l'accord du 8 décembre 1961, articles 27 à 29, que ni KALI ni le site de la caisse ne
+    servent ; et l'annexe 3 du titre X du guide, sur les majorations que chaque caisse de
+    l'Arrco servait avant 1999.
   - >-
-    La version consolidée de l'accord de 2017, que la fédération publie sur Calaméo :
-    l'avenant n° 19 a récrit les articles 109, 112 et 113 pour les décès d'actifs d'avant
-    2019 ; le plafond de l'article 112 y est peut-être celui que la fédération applique, de
-    169 à 172 trimestres.
+    La circulaire 2024-5-DRJ du 12 février 2024, qui diffuse l'avenant n° 19, pour le sens
+    qu'elle donne à « actif » : le site de la fédération ne la servait pas le 31 décembre 2026
+    (sha256 83577e9af778c96ef6520a0ed602e75ed9e3d3521bc8d80aaf6adc2c4bf9688f le 3 novembre).
+  - >-
+    La version consolidée de l'accord de 2017, que la fédération publie sur Calaméo : le
+    plafond de l'article 112 y est peut-être celui que la fédération applique, de 169 à 172
+    trimestres.
   - >-
     Les exemples datés du site sont aux exemples officiels depuis la troisième étape du
     domaine : Leïla, Kim, Annie et Eric concordent ; François, David et Simone, dont
@@ -780,6 +907,44 @@ sources:
     depuis le 5 octobre 2026. Léo, qui demande sa réversion dix-huit mois après le
     décès, n'y est pas : le modèle ne date pas la demande.
   lectures:
+  - type: autre
+    reference: >-
+      convention collective nationale de retraite et de prévoyance des cadres du 14 mars 1947,
+      « Textes mis à jour au 18 février 2015 », lue le 31 décembre 2026, sha256
+      a7310522e0c6a380eec4a8fd1ede1d226b0165b281dfdd076947aab2ffa503bd : annexe I, articles
+      6, § 3 (la révision, au mois qui suit la demande), 12 (l'âge, le taux, la limite, le
+      maintien et la suppression), 13 quinquiès (les conjoints divorcés) et 13 sextiès (la
+      date d'effet) ; délibérations D 49 (salariés agricoles, mines, Monaco) et D 60 (décès
+      d'avant mars 1994)
+    date: 2015-02-18
+    url: http://www.lpa-association.fr/upload/contenu/CCN_14mars1947.pdf
+  - type: autre
+    reference: >-
+      index KALI de la DILA, avenant n° 19 du 14 décembre 2023 (KALIARTI000049366701), et les
+      articles 109, 112 et 113 de l'accord de 2017 dans leur rédaction du 14 décembre 2023, lus
+      en entier le 31 décembre 2026
+    date: 2023-12-14
+    url: https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000036731682
+  - type: autre
+    reference: >-
+      CFE-CGC, « Fiche 6 : La pension de réversion à l'AGIRC et à l'ARRCO : Comment ça
+      marche ? », lue le 31 décembre 2026, gardée au dossier du projet
+      (sources/agirc-arrco/cfe-cgc-fiche-6-reversion-2010-11.pdf), sha256
+      1196f8850928eb272eff182cd232b46e9e655c903539c2d0301feebc290d7976 : « Le taux appliqué est
+      définitif sauf si le conjoint survivant ou l'ex-conjoint obtient ultérieurement la pension
+      de réversion de la sécurité sociale ou de la MSA. Dans ce cas, le taux sera de 60 % à la
+      date du premier jour du trimestre civil qui suit l'attribution de la pension de réversion
+      de la sécurité sociale. »
+    date: 2010-11-25
+  - type: autre
+    reference: >-
+      Agirc-Arrco, guide salariés n° 8, « La réversion » (Lourmel, février 2020), lu le 31
+      décembre 2026, sha256 261e999c1f3b3dfef3f1e4ff946ae12d3251faf2168b8006cd8210b307b7ea93 :
+      à l'Agirc d'un décès de mars 1994 à 2018, « Le taux de minoration appliqué est définitif,
+      sauf si le conjoint ou l'ex-conjoint obtient par la suite la pension de réversion de la
+      Sécurité sociale. Dans ce cas, le nouveau taux appliqué sera de 60 %. »
+    date: 2020-02-01
+    url: https://www.lourmel.com/wp-content/uploads/2021/03/Pension_Reversion_2020.pdf
   - type: autre
     reference: >-
       guide réglementaire Agirc-Arrco, titre VIII, « Conditions d'ouverture des droits »
@@ -891,8 +1056,9 @@ sources:
 code:
   javascript: >-
     moteur/js/droit/reversion.js : reversion, deLAgirc, ageAgircArrco, aLAge,
-    partReversible, repriseDuCoefficient, partDuSurvivant, admisAilleurs,
-    entiereAuConjoint, jusquAuRemariage, periodeSuivante, allocationDuDefunt ;
+    ouvertureAgircArrco, premierJourServi, partReversible, repriseDuCoefficient,
+    partDuSurvivant, admisAilleurs, entiereAuConjoint, jusquAuRemariage, periodeSuivante,
+    allocationDuDefunt ;
     moteur/js/regimes.js : Reversions ; moteur/js/echeancier.js : Echeancier._pensionsAuDeces,
     avecSonPlafond ; moteur/js/pages.js : majorationReversee
   parametres: >-
@@ -902,10 +1068,12 @@ code:
     age_minimum_arrco, age_minimum_agirc, age_minimum, majoration_reversible,
     rien_apres_un_capital, majoration_sans_anticipation, periodicite, sans_abattement,
     au_plus_la_pension_du_defunt, majoration_reversible_arrco,
-    majoration_reversible_arrco_depuis, majoration_agirc_au_taux_de_la_reversion
+    majoration_reversible_arrco_depuis, majoration_agirc_au_taux_de_la_reversion,
+    taux_minores, minoration_levee_par, regles_de_l_arrco_aux_actifs_depuis
   tests: >-
-    tests/test_reversion.py, tests/test_reversion_agirc_arrco_avant_2019.py ; les témoins
-    reversion_* des simulations
+    tests/test_reversion.py, tests/test_reversion_agirc_arrco_avant_2019.py,
+    tests/test_reversion_agirc_avant_soixante_ans.py ; les témoins reversion_* des
+    simulations
   moteur: >-
     La majoration de chaque régime du défunt et son coefficient d'anticipation, que la
     réversion lit, lui viennent de l'échéancier (Echeancier._pensionsAuDeces) ; la majoration
@@ -960,6 +1128,14 @@ historique:
   gardaient ce coefficient. Le capital unique versé au défunt avant 2019 supprime la
   réversion. Et le plafond de la majoration se compare à ce que reçoit chaque conjoint.
   Note docs/feuille_de_route/153/2026-12-31-la-reversion-agirc-arrco-d-avant-2019.md.
+- >-
+  2027-01-01 — action 153, lue à la convention du 14 mars 1947 et à l'avenant n° 19. Pour un
+  décès de mars 1994 à 2018, l'Agirc sert la réversion dès cinquante-cinq ans, à 60 % au
+  survivant qui obtient celle du régime de base, de 52 à 58,4 % sinon, jusqu'à ce qu'il
+  l'obtienne (`taux_minores`, `minoration_levee_par`) ; le modèle attendait soixante ans.
+  Celle de l'assuré mort en activité avant 2019, liquidée depuis le 1er décembre 2023, suit
+  les règles de l'Arrco (`regles_de_l_arrco_aux_actifs_depuis`). Note
+  docs/feuille_de_route/153/2027-01-01-la-reversion-de-l-agirc-des-cinquante-cinq-ans.md.
 effet: >-
   Tout conjoint, ou ex-conjoint marié, d'un salarié ou ancien salarié du privé qui
   décède. Le modèle la calcule pour le conjoint que la saisie déclare, sur les droits du
@@ -969,4 +1145,7 @@ effet: >-
   reçoit de l'Arrco 3 737,77 € par an au lieu de 3 279,69 €. Celui d'une cadre née en 1950,
   mère de trois enfants, partie en 2012 avec un coefficient de 0,88 et morte en mai 2016
   reçoit de l'Agirc et de l'Arrco 3 797,98 € au lieu de 3 007,21 € ; morte en mai 2020,
-  3 977,02 € au lieu de 3 560,37 €.
+  3 977,02 € au lieu de 3 560,37 €. Depuis le 1er janvier 2027, le conjoint, né en mars
+  1963, de cette cadre morte en 2016 reçoit de l'Agirc ses 2 353,43 € par an dès avril 2018,
+  et non avril 2023 ; celui, né en janvier 1969, d'une cadre morte en activité en mai 2016,
+  8 345,65 € dès février 2024, au lieu de 7 941,69 € dès février 2029.

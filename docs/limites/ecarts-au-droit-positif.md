@@ -23,9 +23,14 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   en entier à l'Arrco et au taux de la réversion à l'Agirc (guide réglementaire
   de mars 2016), sauf à l'Arrco quand la réversion prend effet avant 1999, que le
   modèle sert sans majoration, faute d'un texte qui dise ce que chaque caisse
-  reversait ; pour un décès de mars 1994 à décembre 2018, le modèle ne sert la
-  réversion de l'Agirc qu'à soixante ans, quand la caisse la servait dès
-  cinquante-cinq ans à qui obtenait celle du régime de base. Le régime général
+  reversait ; pour un décès de mars 1994 à décembre 2018, l'Agirc la sert dès
+  cinquante-cinq ans : au même taux si le survivant obtient celle du régime
+  général ou des salariés agricoles, sinon à un taux plus bas, que fixe son âge
+  quand elle commence et qu'il garde tant qu'il ne l'obtient pas (convention du
+  14 mars 1947, annexe I, article 12) ; quand l'assuré est mort avant sa
+  retraite, les règles de l'Arrco valent aussi pour ses points de l'Agirc, si la
+  réversion est liquidée depuis décembre 2023 (avenant n° 19 à l'accord du 17
+  novembre 2017). Le régime général
   sert depuis le 7 octobre 2026 son minimum (D. 353-1), la majoration du
   survivant de trois enfants (R. 353-2) et celle des petites retraites
   (L. 353-6), et calcule la réversion, comme la caisse, sur la pension du

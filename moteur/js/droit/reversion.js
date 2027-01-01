@@ -71,6 +71,7 @@ export const MOTIFS = Object.freeze({
   non_portee: "la réversion de ce régime n'est pas encore portée",
   veuve_seule: "le texte ne la donne qu'à la veuve",
   capital: "versée en capital, dix annuités en une fois ; comptée ici en rente",
+  minoree: "servie avant l'âge du taux plein, au taux de l'âge du survivant",
 });
 
 /**
@@ -162,7 +163,8 @@ export class ReversionRegime {
     majorations_forfaitaires = [], cumul_effet = null, reduction_du_cumul = 0.0,
     revision_effet = null, reduction_de_la_revision = 0.0, revisions = [],
     ressources_des_revisions = [], releves_du_salaire_minimal = [],
-    derniere_revision = null, orphelins = [], abattement_repris = 0.0 }) {
+    derniere_revision = null, orphelins = [], abattement_repris = 0.0,
+    regles_de_l_arrco = false }) {
     this.regime = regime;
     this.base = base;
     this.montant = montant;
@@ -254,8 +256,9 @@ export class ReversionRegime {
     // retraite, le ménage qu'il forme ou ses cinquante-cinq ans sinon —, et ce
     // qu'elle en retire alors, négatif quand elle y ajoute, hors du montant ;
     // null et 0 sans révision. `revisions` les dit toutes, `[jour, ce qu'elle
-    // retire]`, dans l'ordre. Puis le jour d'où elle n'est plus révisable :
-    // voir le Python.
+    // retire]`, dans l'ordre. À l'Agirc d'avant 2019, celle qui rend le taux
+    // plein à la réversion minorée. Puis le jour d'où elle n'est plus
+    // révisable : voir le Python.
     this.revision_effet = revision_effet;
     this.reduction_de_la_revision = reduction_de_la_revision;
     this.revisions = Object.freeze([...revisions]);
@@ -274,6 +277,9 @@ export class ReversionRegime {
     // d'anticipation de l'Agirc-Arrco, avait retiré de `base`, et que leur
     // réversion reprend ; 0 sans lui.
     this.abattement_repris = abattement_repris;
+    // La réversion de l'Agirc que l'Arrco règle, celle d'un assuré mort en
+    // activité avant 2019 et liquidée depuis décembre 2023 (`ouvertureAgircArrco`).
+    this.regles_de_l_arrco = regles_de_l_arrco;
     Object.freeze(this);
   }
 
@@ -322,6 +328,7 @@ export class ReversionRegime {
       ...(this.orphelins.length > 0
         ? { orphelins: this.orphelins.map(([date, montant]) => ({ date, montant })) } : {}),
       ...(this.abattement_repris > 0 ? { abattement_repris: this.abattement_repris } : {}),
+      ...(this.regles_de_l_arrco ? { regles_de_l_arrco: true } : {}),
     };
   }
 }
@@ -336,10 +343,11 @@ export class ReversionRegime {
  * partie avec la première, au jour `depart` ; il manque au défunt mort avant tout
  * départ. La pension que son `deces` devance n'a pas de majoration à relever ;
  * supposé (`null`), il suit le départ, et les trouve toutes prises. À l'Agirc-Arrco,
- * la réversion ne dépasse pas pour autant la pension du défunt
+ * la réversion, au `taux` servi, ne dépasse pas pour autant la pension du défunt
  * (`au_plus_la_pension_du_defunt`) : elle n'en reprend que ce qu'il faut pour l'égaler.
  */
-function repriseDuCoefficient(parametres, depart, deces, base, abattement = null) {
+function repriseDuCoefficient(parametres, depart, deces, base, abattement = null,
+  taux = Number(parametres.taux)) {
   if (abattement === null || !parametres.sans_abattement) return 0.0;
   const effet = abattement.effet ?? depart;
   const depuis = parametres.majoration_minimale_depuis ?? null;
@@ -349,7 +357,7 @@ function repriseDuCoefficient(parametres, depart, deces, base, abattement = null
   if (abattement.coefficient >= plancher) return 0.0;
   const repris = base * plancher / abattement.coefficient - base;
   return parametres.au_plus_la_pension_du_defunt
-    ? Math.min(repris, base / Number(parametres.taux) - base) : repris;
+    ? Math.min(repris, base / taux - base) : repris;
 }
 
 /** Ce que la liquidation d'une réversion écrit : régime par régime. */
@@ -629,15 +637,58 @@ function ageAgircArrco(parametres, regime, sexe) {
 }
 
 /**
+ * Quand la réversion de l'Agirc-Arrco s'ouvre, à quel taux et par les règles de quel régime :
+ * `effetA` rend sa date d'effet à un âge requis. L'Agirc d'un décès de mars 1994 à 2018 la sert
+ * dès `age_minimum_minore` : au taux plein si le survivant a, ce jour-là, celle du régime de base
+ * (`admission`, le premier jour où il la reçoit depuis, `null` sans elle) ; sinon au taux de son
+ * âge entier (`taux_minores`), « d'application définitive » sauf s'il l'obtient ensuite, qui lui
+ * rend le taux plein (`pleinDepuis`) (convention du 14 mars 1947, annexe I, article 12 ; guide
+ * réglementaire de mars 2016, VIII.4.4). Celle de l'assuré mort `actif`, liquidée depuis
+ * `regles_de_l_arrco_aux_actifs_depuis`, suit les règles de l'Arrco, et ne part pas avant ce
+ * jour-là quand elles l'ouvraient plus tôt (avenant n° 19 du 14 décembre 2023).
+ */
+function ouvertureAgircArrco(parametres, regime, conjoint, actif, admission, effetA) {
+  const plein = Number(parametres.taux);
+  const auTauxPlein = effetA(ageAgircArrco(parametres, regime, conjoint.sexe));
+  if (!deLAgirc(regime)) {
+    return { regles: regime, dateEffet: auTauxPlein, taux: plein, pleinDepuis: null };
+  }
+  const dateEffet = parametres.age_minimum_minore
+    ? effetA(Number(parametres.age_minimum_minore)) : auTauxPlein;
+  const depuis = parametres.regles_de_l_arrco_aux_actifs_depuis ?? null;
+  if (actif && depuis !== null && dateEffet >= depuis) {
+    const parLArrco = effetA(ageAgircArrco(parametres, "arrco", conjoint.sexe));
+    return { regles: "arrco", dateEffet: parLArrco > depuis ? parLArrco : depuis, taux: plein,
+      pleinDepuis: null };
+  }
+  const minore = dateEffet < auTauxPlein && (admission === null || admission > dateEffet)
+    ? parametres.taux_minores[chrono.anneesRevolues(conjoint.naissance, dateEffet)] ?? null
+    : null;
+  return { regles: regime, dateEffet, taux: minore === null ? plein : Number(minore),
+    pleinDepuis: minore === null ? null : admission };
+}
+
+/**
+ * Le premier jour, à compter de `depuis`, où le survivant reçoit la réversion d'un des régimes de
+ * base de ces `fiches`, qu'une révision de ses ressources lui ouvre ou lui rend ; `null` sans elle.
+ */
+function premierJourServi(lignes, fiches, depuis) {
+  return lignes.filter((ligne) => fiches.includes(ligne.fiche))
+    .flatMap((ligne) => [depuis, ligne.date_effet, ...ligne.revisions.map(([jour]) => jour)]
+      .filter((jour) => jour !== null && jour >= depuis && ligneAu(ligne, jour) > 0))
+    .sort()[0] ?? null;
+}
+
+/**
  * Ce que la réversion garde de la majoration pour enfants du défunt : la part que la version
- * dit (`majoration_reversible`) ; pour un décès d'avant 2019, « au taux de la réversion » à
+ * dit (`majoration_reversible`) ; pour un décès d'avant 2019, « au `taux` de la réversion » à
  * l'Agirc — celui du `coefficient` du défunt s'il est plus bas, sa réversion ne dépassant pas
  * sa retraite —, et à l'Arrco en entier si elle prend effet depuis
  * `majoration_reversible_arrco_depuis` (guide réglementaire Agirc-Arrco de mars 2016, titre X).
  */
-function partReversible(parametres, regime, dateEffet, coefficient) {
-  if (deLAgirc(regime) && parametres.majoration_agirc_au_taux_de_la_reversion) {
-    return Math.min(Number(parametres.taux), coefficient);
+function partReversible(parametres, regles, dateEffet, coefficient, taux) {
+  if (deLAgirc(regles) && parametres.majoration_agirc_au_taux_de_la_reversion) {
+    return Math.min(taux, coefficient);
   }
   const depuis = parametres.majoration_reversible_arrco_depuis ?? null;
   if (depuis !== null) {
@@ -2546,6 +2597,8 @@ function reversionDesRegimes(echeancesIeg, moteur, pensions, carriere, annee, de
   const revueDesIeg = (jour) => servieAu(0.0, (echeancesIeg ?? []).map(
     (echeance) => [echeance.jour, echeance.montant - echeancesIeg[0].montant]), jour);
   const lignes = new Map();
+  // Les réversions de l'Agirc que celle du régime de base porte au taux plein.
+  const minorables = [];
   // La fonction publique, le RAFP, l'Ircantec et l'Agirc-Arrco d'abord : la
   // réversion d'un autre régime de base compte aux ressources du régime
   // général ; celle des complémentaires du régime général et des
@@ -2696,58 +2749,83 @@ function reversionDesRegimes(echeancesIeg, moteur, pensions, carriere, annee, de
       ? periodeSuivante(moteur, parametres.periodicite, carriere, deces, annee,
         allocationDuDefunt(table, fiche, servies, enCapital, majorations))
       : lendemain;
-    let dateEffet = aLAge(conjoint.naissance, debut,
-      ageAgircArrco(parametres, regime, conjoint.sexe));
-    const releveDepuis = parametres.age_minimum_releve_depuis ?? null;
-    if (releveDepuis !== null && dateEffet >= String(releveDepuis)) {
-      // L'âge est celui du texte en vigueur quand la réversion prend effet :
-      // relevé depuis le décès, il la reporte (`age_minimum_releve`).
-      dateEffet = aLAge(conjoint.naissance, debut, Number(parametres.age_minimum_releve));
-    }
-    if (conjoint.invalidite !== null && conjoint.invalidite !== undefined
-        && parametres.invalidite_sans_age) {
-      // L'invalidité du survivant, au décès ou plus tard, lève l'âge : la
-      // réversion part au premier jour du mois qui la suit.
-      const levee = moisSuivant(conjoint.invalidite);
-      const plusTot = levee > debut ? levee : debut;
-      if (plusTot < dateEffet) {
-        dateEffet = plusTot;
+    const effetA = (age) => {
+      let dateEffet = aLAge(conjoint.naissance, debut, age);
+      const releveDepuis = parametres.age_minimum_releve_depuis ?? null;
+      if (releveDepuis !== null && dateEffet >= String(releveDepuis)) {
+        // L'âge est celui du texte en vigueur quand la réversion prend effet :
+        // relevé depuis le décès, il la reporte (`age_minimum_releve`).
+        dateEffet = aLAge(conjoint.naissance, debut, Number(parametres.age_minimum_releve));
       }
-    }
-    const enfantsACharge = parametres.deux_enfants_a_charge_moins_de_ans;
-    if (enfantsACharge !== null && enfantsACharge !== undefined
-        && enfantsDeMoinsDe(carriere, deces, Math.trunc(Number(enfantsACharge))) >= 2) {
-      // Deux enfants à charge du survivant au décès lèvent l'âge (article
-      // 110), et la réversion reste servie quand ils cessent de l'être
-      // (article 111) : elle part au mois qui suit le décès, ou au terme de
-      // la période du défunt.
-      dateEffet = debut;
-    }
+      if (conjoint.invalidite !== null && conjoint.invalidite !== undefined
+          && parametres.invalidite_sans_age) {
+        // L'invalidité du survivant, au décès ou plus tard, lève l'âge : la
+        // réversion part au premier jour du mois qui la suit.
+        const levee = moisSuivant(conjoint.invalidite);
+        const plusTot = levee > debut ? levee : debut;
+        if (plusTot < dateEffet) {
+          dateEffet = plusTot;
+        }
+      }
+      const enfantsACharge = parametres.deux_enfants_a_charge_moins_de_ans;
+      if (enfantsACharge !== null && enfantsACharge !== undefined
+          && enfantsDeMoinsDe(carriere, deces, Math.trunc(Number(enfantsACharge))) >= 2) {
+        // Deux enfants à charge du survivant au décès lèvent l'âge (article
+        // 110), et la réversion reste servie quand ils cessent de l'être
+        // (article 111) : elle part au mois qui suit le décès, ou au terme de
+        // la période du défunt.
+        dateEffet = debut;
+      }
+      return dateEffet;
+    };
     // La durée du mariage au décès que la version demande, sauf enfant issu du
     // mariage (`mariage_minimum_annees` : la CARCDSF et la CAVAMAC, deux ans).
     const servie = mariageDure(conjoint, deces, enfants, parametres.mariage_minimum_annees);
-    // Ce que le coefficient de la pension du défunt en retirait, que la
-    // réversion reprend, et sa majoration pour enfants avec elle.
-    const repris = servie
-      ? repriseDuCoefficient(parametres, depart, carriere.deces, base, abattements?.[regime])
-      : 0.0;
-    // La majoration pour enfants du défunt, en plus des 60 %, qui ne la comptent
-    // pas ; à l'Agirc-Arrco, « sans tenir compte d'un éventuel coefficient
-    // d'anticipation dont les droits directs ont pu être affectés » (circulaire
-    // 2020-02-DRJ, fiche 6, I.1.2.2), et sous le plafond, qui « s'applique
-    // distinctement pour les droits directs et les droits de réversion ».
-    const reversible = servie ? partReversible(parametres, regime, dateEffet,
-      abattements?.[regime]?.coefficient ?? 1.0) : 0.0;
-    const sansAnticipation = parametres.majoration_sans_anticipation
-      ? (majorationsSansAnticipation ?? {})[regime] ?? null : null;
-    const majoration = sansAnticipation !== null
-      ? Math.min(reversible * part * sansAnticipation[1], sansAnticipation[0])
-      : reversible * ((majorations ?? {})[regime] ?? 0.0)
-        * (repris > 0.0 ? 1.0 + repris / base : 1.0) * part;
-    lignes.set(regime, jusquAuRemariage(ligne(regime, base,
-      servie ? taux * (base + repris) * part + majoration : 0.0, servie ? "servie" : "mariage",
-      fiche, version, taux, dateEffet, fiabilite, majoration)
-      .avec({ part, abattement_repris: repris }), parametres, conjoint));
+    // Ce que la caisse sert depuis `dateEffet` à ce taux, par les règles de ce
+    // régime : le montant, la majoration pour enfants qu'il comprend, et la reprise.
+    const auTaux = (tauxServi, regles, dateEffet) => {
+      // Ce que le coefficient de la pension du défunt en retirait, que la
+      // réversion reprend, et sa majoration pour enfants avec elle.
+      const repris = servie ? repriseDuCoefficient(parametres, depart, carriere.deces, base,
+        abattements?.[regime], tauxServi) : 0.0;
+      // La majoration pour enfants du défunt, en plus des 60 %, qui ne la comptent
+      // pas ; à l'Agirc-Arrco, « sans tenir compte d'un éventuel coefficient
+      // d'anticipation dont les droits directs ont pu être affectés » (circulaire
+      // 2020-02-DRJ, fiche 6, I.1.2.2), et sous le plafond, qui « s'applique
+      // distinctement pour les droits directs et les droits de réversion ».
+      const reversible = servie ? partReversible(parametres, regles, dateEffet,
+        abattements?.[regime]?.coefficient ?? 1.0, tauxServi) : 0.0;
+      const sansAnticipation = parametres.majoration_sans_anticipation
+        ? (majorationsSansAnticipation ?? {})[regime] ?? null : null;
+      const majoration = sansAnticipation !== null
+        ? Math.min(reversible * part * sansAnticipation[1], sansAnticipation[0])
+        : reversible * ((majorations ?? {})[regime] ?? 0.0)
+          * (repris > 0.0 ? 1.0 + repris / base : 1.0) * part;
+      return [servie ? tauxServi * (base + repris) * part + majoration : 0.0, majoration, repris];
+    };
+    // La ligne, quand le survivant obtient la réversion du régime de base au
+    // jour `admission` ; ce que le taux plein y ajoute ensuite s'y dit en révision.
+    const ouverteAvec = (admission) => {
+      const { regles, dateEffet, taux: tauxServi, pleinDepuis } = ouvertureAgircArrco(parametres,
+        regime, conjoint, avantLeDepart, admission, effetA);
+      const [montant, majoration, repris] = auTaux(tauxServi, regles, dateEffet);
+      // Bornée à la pension du défunt, elle peut être la même au taux plein.
+      const motif = montant < auTaux(taux, regles, dateEffet)[0] - 0.01 ? "minoree" : "servie";
+      const ouverte = jusquAuRemariage(ligne(regime, base, montant, servie ? motif : "mariage",
+        fiche, version, tauxServi, dateEffet, fiabilite, majoration)
+        .avec({ part, abattement_repris: repris, regles_de_l_arrco: regles !== regime }),
+      parametres, conjoint);
+      if (pleinDepuis === null || (ouverte.fin !== null && ouverte.fin <= pleinDepuis)) {
+        return ouverte;
+      }
+      const retire = montant - auTaux(taux, regles, pleinDepuis)[0];
+      return ouverte.montant > 0 && retire < -0.01 ? ouverte.avec({ revision_effet: pleinDepuis,
+        reduction_de_la_revision: retire, revisions: [[pleinDepuis, retire]] }) : ouverte;
+    };
+    lignes.set(regime, ouverteAvec(null));
+    if (parametres.minoration_levee_par) {
+      minorables.push([regime, parametres.minoration_levee_par, ouverteAvec]);
+    }
   }
 
   // Le plafond de ressources est un : les réversions des régimes alignés se
@@ -3024,6 +3102,13 @@ function reversionDesRegimes(echeancesIeg, moteur, pensions, carriere, annee, de
       derniere_revision: parametres.ressources === "ecretement" || revisions.length > 0
         ? derniere : null,
     }));
+  }
+
+  // Le régime de base chiffré, l'Agirc sait si le survivant y a droit quand elle ouvre sa
+  // réversion, ou depuis quand.
+  for (const [regime, fiches, ouverteAvec] of minorables) {
+    lignes.set(regime, ouverteAvec(premierJourServi([...lignes.values()], fiches,
+      lignes.get(regime).date_effet)));
   }
 
   // La complémentaire des indépendants en dernier : ses ressources sont celles

@@ -2370,6 +2370,22 @@ def _cas() -> list[dict]:
         **apres_le_depart, "naissances": "2023-05", "conjoint": "1980", "deces": "2035-06"}))
     cas.append(("reversion_enfant_posthume", {
         **apres_le_depart, "naissances": "2031-02", "conjoint": "1975", "deces": "2030-06"}))
+    # Le 31 décembre 2026, la réversion de l'Agirc d'un décès d'avant 2019 (action
+    # 153) : dès les cinquante-cinq ans du veuf, à 60 % quand le régime général lui
+    # sert la sienne ; à 55,2 %, le taux de ses cinquante-sept ans, quand ses
+    # revenus l'en privent, jusqu'en juillet 2021, où ils ne comptent plus ; et
+    # celle d'une cadre morte en activité, ouverte en février 2024, par les règles
+    # de l'Arrco, sa majoration pour enfants entière.
+    cadre_morte = {"naissance": "1950-03-15", "sexe": "F", "liquidation": "62",
+                   "statut": "salarie_prive_cadre", "salaire": "2", "deces": "2016-05",
+                   "enfants": "3", "naissances": "1976-04, 1978-06, 1980-06"}
+    cas.append(("reversion_agirc_des_cinquante_cinq_ans", {
+        **cadre_morte, "conjoint": "1963-03-15"}))
+    cas.append(("reversion_agirc_minoree_puis_entiere", {
+        **cadre_morte, "conjoint": "1959-03-15", "ressources_conjoint": "60000",
+        "activite_conjoint": "60000", "activite_conjoint_fin": "2021-03"}))
+    cas.append(("reversion_agirc_d_une_cadre_active", {
+        **cadre_morte, "naissance": "1956-03-15", "conjoint": "1969-01-15"}))
 
     # Les carrières LUES sur un relevé, plutôt que reconstituées.
     cas.extend(_cas_releve())
