@@ -168,27 +168,29 @@ def test_le_plafond_se_compare_a_la_part_de_chaque_conjoint(simulateur, deces, r
 
 
 # LES MÊMES RÈGLES SUR DES CARRIÈRES ENTIÈRES, que l'échéancier mène jusqu'au décès. Les points
-# sont ceux que la formule de la pension affiche ; la valeur du point, celle de l'année du
+# sont ceux que la formule de la pension affiche, et que redonnent hors du moteur, au centième,
+# le salaire de chaque année, le plafond, le taux moyen des entreprises et le salaire de
+# référence (calcul posé le 1er janvier 2027) ; la valeur du point, celle de l'année du
 # décès : en 2015 et 2016, 0,4352 € à l'Agirc et 1,2513 € à l'Arrco ; en 2005, 0,3940 € à
 # l'Agirc (data/reference/regimes/valeurs_service_datees.csv).
 
 #: Chaque cas : ce qu'il change à ``CADRE_AUX_TROIS_ENFANTS`` ; la majoration que l'Agirc
 #: reverse, puis celle de l'Arrco, ``None`` quand elle ne se pose pas à la main.
 MAJORATION_REVERSEE_AVANT_2019 = {
-    # Née en 1950, partie en 2012 avec un coefficient de 0,88, sans plafond : 8 % des 8 345,20
-    # points de l'Agirc, 10 % des 1 649,20 de l'Arrco, tous d'avant 1999.
+    # Née en 1950, partie en 2012 avec un coefficient de 0,88, sans plafond : 8 % des 14 606,32
+    # points de l'Agirc, 10 % des 2 137,43 de l'Arrco, tous d'avant 1999.
     "retraite prise depuis 2012, sans plafond": (
         {"naissance": "1950-03-15", "conjoint": "1950", "salaire": "2",
          "interruptions": "1985:2012:sans_activite", "deces": "2016-05"},
-        0.60 * 0.08 * 8_345.20 * 0.4352, 0.10 * 1_649.20 * 1.2513),
-    # Née en 1952, partie en 2014 avec 0,8425 : 8 % de 32 693,28 points font 1 138,25 €, que le
+        0.60 * 0.08 * 14_606.32 * 0.4352, 0.10 * 2_137.43 * 1.2513),
+    # Née en 1952, partie en 2014 avec 0,8425 : 8 % de 38 970,26 points font 1 356,79 €, que le
     # plafond de l'Agirc, 1 000 € × 0,4352 / 0,4233 = 1 028,11 €, borne pour elle ; 60 % en
-    # font 682,95 €, qu'il ne borne pas pour son conjoint.
+    # font 814,07 €, qu'il ne borne pas pour son conjoint.
     "au plafond pour la défunte, non pour son conjoint": (
         {"naissance": "1952-03-15", "conjoint": "1952", "salaire": "6",
-         "interruptions": "1991:2014:sans_activite", "deces": "2016-05"},
-        0.60 * 0.08 * 32_693.28 * 0.4352, 0.10 * 2_101.77 * 1.2513),
-    # 8 % de 65 611,76 points font 2 284,34 €, dont 60 % passent encore le plafond.
+         "interruptions": "1985:2014:sans_activite", "deces": "2016-05"},
+        0.60 * 0.08 * 38_970.26 * 0.4352, 0.10 * 1_883.96 * 1.2513),
+    # 8 % de 99 630,63 points font 3 468,74 €, dont 60 % passent encore le plafond.
     "au plafond pour les deux": (
         {"naissance": "1952-03-15", "conjoint": "1952", "salaire": "6",
          "interruptions": "2000:2014:sans_activite", "deces": "2016-05"},
@@ -199,19 +201,19 @@ MAJORATION_REVERSEE_AVANT_2019 = {
     "retraite prise avant 2012": (
         {"naissance": "1947-03-15", "conjoint": "1947", "salaire": "2",
          "interruptions": "1985:2009:sans_activite", "deces": "2015-05"},
-        0.60 * 0.08 * 9_508.57 * 0.4352, 0.10 * 1_869.21 * 1.2513),
+        0.60 * 0.08 * 16_613.40 * 0.4352, 0.10 * 2_522.64 * 1.2513),
     # Parti en 1990 : « Le pourcentage de service ne s'applique donc pas aux réversions
     # d'allocataires dont les droits directs ont été liquidés avant le 1er mars 1994 »
     # (X.4.1.2) ; 10 % entiers.
     "retraite prise avant mars 1994": (
         {"sexe": "H", "naissance": "1930-03-15", "conjoint": "1932", "salaire": "2",
          "liquidation": "60", "naissances": "1956-04, 1958-06, 1960-06", "deces": "2005-05"},
-        0.60 * 0.10 * 18_580.61 * 0.3940, None),
+        0.60 * 0.10 * 30_999.72 * 0.3940, None),
     # Morte avant sa retraite, à soixante ans : ses points, sans coefficient.
     "morte avant sa retraite": (
         {"naissance": "1955-03-15", "conjoint": "1953", "salaire": "1",
          "interruptions": "1999:2017:sans_activite", "deces": "2015-05"},
-        0.60 * 0.08 * 992.89 * 0.4352, 0.10 * 2_551.65 * 1.2513),
+        0.60 * 0.08 * 1_450.58 * 0.4352, 0.10 * 3_388.37 * 1.2513),
 }
 
 
@@ -323,14 +325,14 @@ POINT_AGIRC_EN_2020 = 0.4378 * 1.2714 / 1.2588
     # Née en 1950, partie en 2012 avec 0,88.
     ({"naissance": "1950-03-15", "conjoint": "1950", "salaire": "2",
       "interruptions": "1985:2012:sans_activite", "deces": "2016-05"},
-     8_345.20 * 0.4352, 1_649.20 * 1.2513),
+     14_606.32 * 0.4352, 2_137.43 * 1.2513),
     ({"naissance": "1950-03-15", "conjoint": "1950", "salaire": "2",
       "interruptions": "1985:2012:sans_activite", "deces": "2020-05"},
-     8_345.20 * POINT_AGIRC_EN_2020, 1_649.20 * 1.2714),
+     14_606.32 * POINT_AGIRC_EN_2020, 2_137.43 * 1.2714),
     # Morte avant sa retraite : ses points n'ont jamais eu de coefficient.
     ({"naissance": "1955-03-15", "conjoint": "1953", "salaire": "1",
       "interruptions": "1999:2017:sans_activite", "deces": "2015-05"},
-     992.89 * 0.4352, 2_551.65 * 1.2513),
+     1_450.58 * 0.4352, 3_388.37 * 1.2513),
 ], ids=["morte en 2016", "morte en 2020", "morte avant sa retraite"])
 def test_l_echeancier_reverse_soixante_pour_cent_des_points(saisies, champs, agirc, arrco):
     """Les points que la formule de la pension affiche, à la valeur du point de l'année du

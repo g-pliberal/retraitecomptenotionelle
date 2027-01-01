@@ -86,9 +86,10 @@ approximations:
 - version: [avant_l_affiliation_des_cadres, depuis_l_affiliation_des_cadres]
   ecart: >-
     L'obligation tombe en 1974, 1975 ou 1976 selon le taux de tranche B du cadre à l'Agirc
-    (protocole, art. 3). Le statut porte le taux contractuel de 8 % de la fiche de l'Agirc,
-    d'où 1974 ; le cadre d'une entreprise cotisant à plus de 12 % reste compté cotisant en
-    1974, voire en 1975. L'entreprise qui cotisait déjà pour ses cadres sous le plafond
+    (protocole, art. 3). Le modèle retient 1974, la date d'une entreprise au taux minimal de
+    8 % ; celle qui cotise au taux moyen, 14,24 % cette année-là (fiche
+    taux_des_entreprises_agirc_arrco), n'y vient qu'en 1975, et le cadre d'une entreprise à
+    plus de 12 % reste compté cotisant en 1974, voire en 1975. L'entreprise qui cotisait déjà pour ses cadres sous le plafond
     avant le 6 juin 1973 (art. 4, 1°), affiliée en 1974 quel que soit son taux, ou qui a
     devancé l'obligation (art. 4, 2°), n'est pas distinguée : le modèle ne connaît pas
     l'employeur, et le compte notionnel de ce cadre-là perd des cotisations versées. La

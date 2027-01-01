@@ -371,7 +371,9 @@ def test_l_annee_du_depart_ne_partage_que_ses_mois(simulateur):
 # -- la loi : à deux ce qu'un seul emploi aurait donné ------------------------------
 
 
-#: Deux statuts aux mêmes régimes et aux mêmes taux, les années où on les prend.
+#: Deux statuts aux mêmes régimes et aux mêmes taux, les années où on les prend, sauf un : en
+#: 2010, l'entreprise récente cotise à l'Arrco aux 6 % de l'accord, l'autre aux 6,45 % de la
+#: moyenne.
 NON_CADRES = ("salarie_prive_non_cadre", "salarie_prive_non_cadre_generalise_en_1973")
 CADRES = ("salarie_prive_cadre", "salarie_prive_cadre_entreprise_recente")
 
@@ -390,12 +392,17 @@ def test_deux_emplois_valent_un_seul_au_meme_salaire(
     plafond = _plafond(simulateur, annee)
     deux = _carriere(annee, *zip(statuts, (premier * plafond, second * plafond)))
     un = _carriere(annee, (statuts[0], (premier + second) * plafond))
-    regimes = ARRCO | AGIRC | {"agirc_entreprises_nouvelles", "agirc_arrco"}
-    assert sum(_points(simulateur, deux, regimes)) == pytest.approx(
-        sum(_points(simulateur, un, regimes)), rel=1e-3)
-    cotisations = [simulateur.constructeur.cotisation_annuelle(carriere, annee).cotisation
+    cotisations = [simulateur.constructeur.cotisation_annuelle(carriere, annee)
                    for carriere in (deux, un)]
-    assert cotisations[0] == pytest.approx(cotisations[1], rel=1e-9)
+    # La part du plafond de l'entreprise récente, en 2010, à son taux.
+    moins = second / (premier + second) * (1 - 6 / 6.45) if annee == 2010 else 0.0
+    a_l_arrco = dict(cotisations[1].par_regime).get("arrco", 0.0)
+    assert cotisations[0].cotisation == pytest.approx(
+        cotisations[1].cotisation - moins * a_l_arrco, rel=1e-9)
+    for regimes, part in ((ARRCO, 1 - moins),
+                          (AGIRC | {"agirc_entreprises_nouvelles", "agirc_arrco"}, 1.0)):
+        assert sum(_points(simulateur, deux, regimes)) == pytest.approx(
+            part * sum(_points(simulateur, un, regimes)), rel=1e-3)
 
 
 # -- le compte notionnel porte ce qui a été versé -----------------------------------

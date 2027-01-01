@@ -874,7 +874,7 @@ class FichesDatees:
     ``plafondDeLAnneeDEmploi`` du portage lit à l'année de la ligne, et les
     valeurs de service des ASV par tranche d'années d'acquisition, que
     ``serviceParTranche`` du portage lit à la date d'effet de la pension, et
-    la borne d'âge des services passés de l'UNIRS, que
+    la borne d'âge des services passés de l'UNIRS et de l'Arrco, que
     ``partDesServicesPasses`` du portage lit à la date d'effet de la pension,
     et l'allocation temporaire complémentaire des ICNA et l'indemnité qu'elle
     sert en fraction, que ``allocationIcna`` (``moteur/js/droit/temporaire.js``)
@@ -1015,6 +1015,7 @@ class FichesDatees:
             "carcdsf_minoration_age_seul", "cavamac_minoration_age_seul",
             "abattement_nrco", "ravgdt_rente_ou_capital",
             "organic_conjoints_prestations", "taux_complementaires_des_maitres_du_prive",
+            "taux_des_entreprises_agirc_arrco",
             "clr_nouvelle_caledonie_minoration_des_pensions",
             "plafond_partage_entre_employeurs",
             "clr_nouvelle_caledonie_revalorisation_des_pensions",

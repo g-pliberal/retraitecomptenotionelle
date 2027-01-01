@@ -70,6 +70,7 @@ D_UN_REGIME = {
     "pension_base_sur_sam": "regime_general",
     "pension_base_sur_plafond": "regime_general",
     "pension_regime_general_mensuelle": "regime_general",
+    "pension_agirc_arrco_mensuelle": "agirc_arrco",
     "pension_et_rente_d_invalidite_sur_traitement": "fonction_publique_etat",
 }
 #: Celles qui nomment leurs régimes ; un régime qui ne sert rien n'y compte pas.

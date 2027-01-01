@@ -141,7 +141,7 @@ CALIBRATIONS = DONNEES / "derive" / "calibrations_mortalite.json"
 #: qu'un site en cache ne lise pas un paquet qu'il ne comprend pas : le site
 #: attend la sienne (``VERSION_PAQUET``, ``moteur/js/contexte.js``), et redemande
 #: au serveur un paquet qui n'a pas celle-là, depuis le 11 octobre 2026.
-VERSION = 58
+VERSION = 59
 
 
 def _serie(serie: SerieAnnuelle) -> dict:
@@ -1456,6 +1456,8 @@ def _affiliations() -> dict:
                else {"emploi": emploi}),
             **({} if (fiche := affiliations.taux_propres(code)) is None
                else {"taux_propres": fiche}),
+            **({} if (fin := affiliations.taux_propres_jusqu_en(code)) is None
+               else {"taux_propres_jusqu_en": fin}),
             **_sans_prise_en_charge(affiliations, code),
             **({} if affiliations.au_menu(code) else {"menu": False}),
             **({} if (bareme := affiliations.assurance_volontaire(code)) is None

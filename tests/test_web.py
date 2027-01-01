@@ -487,6 +487,28 @@ def test_aucun_renvoi_vers_un_service_qui_n_existe_pas():
     assert "Les résultats complets en JSON" in corps
 
 
+@pytest.mark.parametrize(("naissance", "statut", "debut", "liquidation", "dite"), [
+    ("1960", "salarie_prive_non_cadre", "20", "62", True),   # déjà parti
+    ("1975", "salarie_prive_cadre", "22", "64", True),       # pas encore
+    ("2000", "salarie_prive_non_cadre", "20", "64", False),  # au taux unique de 2019
+    ("1975", "salarie_agricole", "22", "64", False),         # au taux obligatoire
+    ("1900", "salarie_prive_non_cadre", "20", "60", False),  # parti en 1960, sous l'UNIRS
+    ("1975", "fonctionnaire_etat", "22", "64", False),
+])
+def test_la_bulle_du_systeme_1_dit_la_moyenne_des_entreprises(
+        naissance, statut, debut, liquidation, dite):
+    """Jusqu'en 2018, l'entreprise choisissait son taux à l'Arrco et à l'Agirc,
+    au-dessus du minimum de l'accord, et la saisie ne le demande pas : la page dit
+    qu'elle prend la moyenne, et où lire les points que l'on a vraiment."""
+    corps = rendre("/simuler", {"naissance": naissance, "statut": statut,
+                                "debut": debut, "liquidation": liquidation})[1]
+    bulle = re.search(r'Comment la complémentaire est-elle comptée.*?role="note" popover>'
+                      r"(.*?)</span>", corps, re.S)
+    texte = bulle.group(1) if bulle else ""
+    assert ("nous prenons la moyenne des entreprises" in texte) is dite, texte
+    assert ("votre relevé de carrière" in texte) is dite, texte
+
+
 # -- ce que charge le site ---------------------------------------------------
 
 

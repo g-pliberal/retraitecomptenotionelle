@@ -108,9 +108,9 @@ approximations:
 - version: [depuis_la_generalisation]
   ecart: >-
     Les points d'un service passé sont ceux du statut « salarié non cadre » pour la même
-    année : ceux d'une année cotisée depuis 1958, âge d'affiliation compris — rien avant 21
-    ans à l'UNIRS (`age_du_regime`) —, ceux des services passés de l'UNIRS avant (fiche
-    services_passes_unirs). C'est une convention : la loi renvoie aux règles des
+    année : ceux d'une année cotisée depuis 1958 — avant 21 ans, que ni l'UNIRS ni l'Arrco
+    n'affiliaient, les trois quarts, comme lui (`age_du_regime`) —, ceux des services passés
+    de l'UNIRS avant (fiche services_passes_unirs). C'est une convention : la loi renvoie aux règles des
     institutions, non lues. Le droit valide « conformément aux règles » de
     l'institution de 1973, qui ne sont pas lues ; la règle de 2018 en fait un forfait de
     65 points par année d'avant 1976.

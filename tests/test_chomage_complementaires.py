@@ -14,6 +14,7 @@ import pytest
 
 from retraite_notionnelle.config import RACINE_DONNEES, PartCotisation
 from retraite_notionnelle.donnees.chargement import charger_chomage_complementaires
+from retraite_notionnelle.donnees.regimes import charger_taux_moyens
 from retraite_notionnelle.types_du_pont.carriere import Metier
 
 import facade
@@ -68,7 +69,7 @@ def test_les_regles_du_chomage_se_lisent(regles):
     assert [regles.part_validee("agirc", a) for a in (1966, 1967, 1968)] == [0.0, 0.25, 1.0]
     assert regles.part_validee("ircantec", 1977) == pytest.approx(5 / 12)
     assert regles.part_validee("agirc_arrco", 2020) == 1.0
-    # L'Arrco valide aux taux obligatoires la solidarité des ruptures d'avant
+    # L'Arrco valide aux taux de l'assurance la solidarité des ruptures d'avant
     # juin 2000, que l'État finance pourtant à 4 %.
     assert regles.taux_solidarite("arrco", 1995, points=True) is None
     assert regles.taux_solidarite("arrco", 1995, points=False) == 0.04
@@ -109,10 +110,19 @@ def test_rien_n_est_valide_avant_1967(simulateur):
     assert _compte(simulateur, carriere, 1968, PartCotisation.TOTALE).cotisation > 0.0
 
 
+def _taux_moyen(regime: str, assiette: str, annee: int) -> float:
+    """Le taux contractuel moyen des entreprises (``taux_moyens_agirc_arrco.csv``),
+    celui du salarié du privé qui travaille."""
+    serie = charger_taux_moyens(RACINE_DONNEES)[(regime, assiette)]
+    return serie[max(a for a in serie if a <= annee)]
+
+
 def test_le_compte_porte_le_versement_de_l_unedic(simulateur):
-    """Une année d'assurance porte 60 % de ce qu'une année travaillée porterait
-    à chaque régime, et 0,8 % de son assiette ; les scénarios 2 et 3, la
-    participation de l'allocataire, 3 % du salaire de référence en 2010."""
+    """Une année d'assurance porte 60 % de la cotisation d'une année travaillée au
+    taux obligatoire de chaque régime (protocole du 2 janvier 1990, art. 3), et
+    0,8 % de son assiette ; les entreprises, elles, cotisaient en moyenne à 6,45 %
+    à l'Arrco ; les scénarios 2 et 3, la participation de l'allocataire, 3 % du
+    salaire de référence en 2010."""
     chomee = _carriere(simulateur, {2010: "chomage_indemnise"})
     revenu = _ligne(chomee, 2010).revenu_reference
     plafond = simulateur.macro.plafond_securite_sociale(2010)
@@ -120,7 +130,10 @@ def test_le_compte_porte_le_versement_de_l_unedic(simulateur):
     travaillee = dict(_compte(simulateur, _carriere(simulateur, {}), 2010,
                               PartCotisation.TOTALE).par_regime)
     verse = dict(_compte(simulateur, chomee, 2010, PartCotisation.TOTALE).par_regime)
-    assert verse["arrco"] == pytest.approx(0.6 * travaillee["arrco"] + 0.008 * plafond)
+    appel = simulateur.scenario_actuel.valeurs_point.achat("arrco", 2010)[1]
+    assert travaillee["arrco"] == pytest.approx(
+        plafond * _taux_moyen("arrco", "tranche_1", 2010) * appel)
+    assert verse["arrco"] == pytest.approx(0.6 * plafond * 0.06 * appel + 0.008 * plafond)
     assert verse["agirc"] == pytest.approx(
         0.6 * travaillee["agirc"] + 0.008 * (revenu - plafond))
     salariale = _compte(simulateur, chomee, 2010, PartCotisation.SALARIALE)
@@ -147,18 +160,18 @@ def test_le_compte_porte_le_versement_de_l_etat_pour_la_solidarite(simulateur):
 
 def test_la_solidarite_vaut_des_points_a_son_taux(simulateur):
     """Au scénario 1, une année d'assurance vaut les points d'une année
-    travaillée ; une année de solidarité, ceux de 4 % à l'Arrco et de 8 % sur la
-    tranche B de l'Agirc, au lieu des taux contractuels de l'année."""
-    for regime, taux in (("arrco", 0.04), ("agirc", 0.08)):
+    travaillée, dans la limite de 6 % sous le plafond à l'Arrco ; une année de
+    solidarité, ceux de 4 % à l'Arrco et de 8 % sur la tranche B de l'Agirc, au
+    lieu des taux contractuels de l'année."""
+    for regime, assiette, taux, assure in (("arrco", "tranche_1", 0.04, 0.06),
+                                           ("agirc", "tranche_b", 0.08, 0.1624)):
         sans = _points(simulateur, regime, {2010: "sans_activite"})
         travaillee = _points(simulateur, regime, {})
         assurance = _points(simulateur, regime, {2010: "chomage_indemnise"})
         solidarite = _points(simulateur, regime, {2010: "chomage_solidarite"})
-        assert assurance == pytest.approx(travaillee, abs=0.01)
-        (periode,) = [p for p in simulateur.catalogue[regime].de_l_annee(2010)
-                      if p.assiette in ("tranche_1", "tranche_a", "tranche_b")]
-        appel = simulateur.scenario_actuel.valeurs_point.achat(regime, 2010)[1]
-        contractuel = periode.taux_cotisation_retraite / appel
+        contractuel = _taux_moyen(regime, assiette, 2010)
+        assert (assurance - sans) / (travaillee - sans) == pytest.approx(
+            assure / contractuel, abs=0.001)
         assert (solidarite - sans) / (travaillee - sans) == pytest.approx(
             taux / contractuel, abs=0.001)
 
@@ -423,9 +436,10 @@ def test_un_depart_d_avant_1945_n_a_pas_le_regime_general(simulateur):
 
 
 def test_l_arrco_suit_la_date_de_la_rupture(simulateur):
-    """L'Arrco valide aux taux obligatoires l'ASS qui suit une rupture d'avant
-    le 1er juin 2000, quelle que soit l'année de l'allocation, et à 4 % celle
-    qui suit une rupture d'après (guide, VII.3.1.6.2, 2, a) : le modèle prend
+    """L'Arrco valide aux taux obligatoires, ou à ceux de l'entreprise s'ils
+    sont supérieurs, l'ASS qui suit une rupture d'avant le 1er juin 2000,
+    quelle que soit l'année de l'allocation, et à 4 % celle qui suit une rupture
+    d'après (guide, VII.3.1.6.2, 2, a ; annexe A, art. 23, § 4) : le modèle prend
     la rupture au premier millésime du chômage qui précède l'ASS sans
     emploi."""
     def arrco(interruptions):
@@ -446,8 +460,8 @@ def test_la_preretraite_d_avant_1984_garde_les_regles_de_l_assurance(simulateur,
     « dans les mêmes conditions que les allocataires du régime d'assurance
     chômage » (guide, VII.3.1.6.2, 2, a), même pour les années d'après 1984 :
     le compte en porte ce que l'assurance versait. Une convention de 1984, ce
-    que l'État verse, à ses taux. Le taux minimal de l'Agirc, de 8 % jusqu'en
-    1994, rend les points égaux : c'est le versement qui les sépare."""
+    que l'État verse, à ses taux : les 8 % de l'Agirc, sous la moyenne des
+    entreprises, lui donnent aussi moins de points."""
     avant = _carriere(simulateur, {a: "preretraite_fne" for a in range(1982, 1986)},
                       naissance=1926)
     debut = regles.debuts(avant.lignes)[(1985, "preretraite_fne")]
@@ -463,6 +477,16 @@ def test_la_preretraite_d_avant_1984_garde_les_regles_de_l_assurance(simulateur,
 
     assert verse(avant) == pytest.approx(verse(assurance))
     assert verse(apres) < verse(assurance) - 1
+
+    def agirc(interruptions):
+        return _points(simulateur, "agirc", interruptions, naissance=1926)
+
+    assert agirc({a: "preretraite_fne" for a in range(1982, 1986)}) == pytest.approx(
+        agirc({a: "chomage_indemnise" for a in range(1982, 1986)}))
+    travaillees, chomees = (agirc({1985: motif}) - agirc({1985: "sans_activite"})
+                            for motif in ("chomage_indemnise", "chomage_solidarite"))
+    assert chomees / travaillees == pytest.approx(
+        0.08 / _taux_moyen("agirc", "tranche_b", 1985), abs=0.001)
 
 
 def test_la_coupure_respecte_le_releve(simulateur):

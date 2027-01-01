@@ -43,10 +43,10 @@ Ce que la première confrontation a montré, le 7 octobre 2026 :
   espérance de vie à 60 ans dépasse celle de l'INSEE de 0,3 an pour les
   hommes et de 0,2 pour les femmes, et son diviseur en hérite. À reprendre
   avec les données.
-* **Des conventions** — le dépôt ne porte pas les contributions d'équilibre
-  de l'Agirc-Arrco (AGFF, CEG, CET), que TRAJECTOiRE compte, et cotise à
+* **Des conventions** — le dépôt ne portait pas les contributions d'équilibre
+  de l'Agirc-Arrco (AGFF, CEG, CET), que TRAJECTOiRE compte, et cotisait à
   l'Arrco au taux minimal, TRAJECTOiRE au taux moyen des entreprises : son
-  taux de cotisation du privé est inférieur de 10 à 12 %. Pour l'État, le dépôt
+  taux de cotisation du privé était inférieur de 10 à 12 %. Pour l'État, le dépôt
   compte la part de la contribution que la Cour des comptes rattache à la
   retraite de l'agent, TRAJECTOiRE et le COR la seule retenue. L'Agirc-Arrco
   que l'OCDE projette sert un quart de plus que celui du dépôt, sous la
@@ -113,7 +113,6 @@ from __future__ import annotations
 
 import datetime as dt
 import json
-import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -469,8 +468,8 @@ def flux_trajectoire(trajectoire, simulateur, portage) -> dict[str, dict]:
     programme) : l'âge du départ et les années de carrière ; les indicateurs
     sous le décès que le rapport de TRAJECTOiRE implique, les deux sexes
     réunis, ceux du flux recalé sur sa pension de départ, et ceux des
-    cotisations refaites aux taux moyens de l'Arrco, ou à la seule retenue de
-    l'agent les années à l'État ; le remplacement net de sa pension nette."""
+    cotisations refaites à la seule retenue de l'agent les années à l'État ;
+    le remplacement net de sa pension nette."""
     historique = charger_prelevements_historiques(simulateur.parametres.racine_donnees)
     cas = []
     for cle, contenu in sorted(trajectoire["cas"].items()):
@@ -484,8 +483,7 @@ def flux_trajectoire(trajectoire, simulateur, portage) -> dict[str, dict]:
             "pension_nette": _pension_nette_de_trajectoire(contenu, historique),
         })
     return _au_portage(trajectoire={
-        "cas": cas, "taux_moyens_arrco": _taux_moyens_arrco(trajectoire),
-        "regimes_arrco": list(REGIMES_ARRCO), "regimes_etat": sorted(REGIMES_ETAT),
+        "cas": cas, "regimes_etat": sorted(REGIMES_ETAT),
     })["trajectoire"]
 
 
@@ -546,50 +544,31 @@ PRIVE_NON_CADRE = ("cor_2_", "cor_2bis_", "rg_salaire_moyen", "rg_bas_salaire",
                    "rg_pere_trois_enfants", "rg_ne_en_octobre", "loi_2023_salaire_moyen")
 
 
-#: Les régimes de l'Arrco, dont TRAJECTOiRE prend le taux contractuel moyen.
-REGIMES_ARRCO = ("arrco", "agirc_arrco")
-
-
 def _taux_de_cotisation(indicateurs: dict) -> float:
     """Cotisations sur revenus, en salaire moyen : le taux d'annuité divisé
     par le taux de récupération."""
     return indicateurs["taux_annuite"] / indicateurs["taux_recuperation"]
 
 
-def _taux_moyens_arrco(trajectoire: dict) -> dict[int, float]:
-    """Le rapport du taux contractuel moyen de l'Arrco au taux minimal, par
-    année, sous le plafond : les paramètres que le témoin garde."""
-    rapports = {}
-    for ligne in trajectoire["parametres_trajectoire"]["annuels"]:
-        valeurs = dict(re.findall(r"(\w+)=([\d.]+)", ligne))
-        if "txCotMIN_ARRCOsalempl_t1" in valeurs:
-            rapports[int(ligne.split()[0])] = (float(valeurs["txCotARRCOsalempl_t1"])
-                                               / float(valeurs["txCotMIN_ARRCOsalempl_t1"]))
-    return rapports
-
-
-def test_le_taux_de_cotisation_du_prive_est_celui_de_trajectoire_aux_conventions_pres(
+def test_le_taux_de_cotisation_du_prive_est_celui_de_trajectoire(
         trajectoire, flux_trajectoire):
     """TRAJECTOiRE compte, comme le dépôt depuis le 9 octobre 2026, les
     contributions d'équilibre de l'Agirc-Arrco — l'ASF de 1984 au 31 mars
     2001, l'AGFF jusqu'en 2018, la CEG depuis 2019 —, que le compte
     notionnel ne porte pas, par un choix que les limites déclarent, mais que
-    la paie supporte. Il ne cotise plus davantage que pour une raison : il
-    prend à l'Arrco le taux contractuel moyen des entreprises — 5,42 % de
-    1960 à 1998, contre 4 % au minimum. Le taux de cotisation du dépôt est de
-    3 à 5 % sous le sien ; aux taux moyens de TRAJECTOiRE, il est le sien à
-    0,4 % près. Le 7 octobre, sans les contributions d'équilibre, il était de
-    10 à 12 % sous le sien, et de 7 à 8 % aux taux moyens."""
+    la paie supporte ; et, comme lui depuis le 1er janvier 2027, le taux
+    contractuel moyen des entreprises à l'Arrco, 5,42 % jusqu'en 1993 quand le
+    minimum est de 4 %. Le taux de cotisation du dépôt est le sien à un pour
+    cent près, et toujours un peu dessous : TRAJECTOiRE garde 6,61 % depuis
+    2019, le dépôt le taux unique de 6,20 %. Au minimum, il était de 3 à 5 %
+    sous le sien."""
     for cle, lus in flux_trajectoire.items():
         if not cle.startswith(PRIVE_NON_CADRE):
             continue
         indicateurs = trajectoire["cas"][cle]["trajectoire"]["indicateurs"]
         publie = indicateurs["txAnnuite"] / indicateurs["txRecuperation"]
         rapport = _taux_de_cotisation(lus["indicateurs"]) / publie
-        assert 0.94 <= rapport <= 0.98, (cle, rapport)
-        refait = _taux_de_cotisation(lus["aux_taux_moyens"]) / publie
-        assert refait - rapport >= 0.02, (cle, rapport, refait)
-        assert 0.99 <= refait <= 1.005, (cle, refait)
+        assert 0.99 <= rapport <= 1.0, (cle, rapport)
 
 
 #: Les fonctionnaires de l'État des cas types du COR et du témoin de Destinie.

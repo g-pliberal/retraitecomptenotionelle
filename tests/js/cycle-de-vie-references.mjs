@@ -22,13 +22,12 @@
  *   Cnav et de l'Agirc-Arrco (les régimes `agirc_arrco`), avec et sans les
  *   contributions d'équilibre, chacun sur ses cotisations et sa pension ;
  * - `trajectoire` : `{cas: [{cle, requete, duree_relative, pension,
- *   pension_nette}], taux_moyens_arrco, regimes_arrco, regimes_etat}` — de
- *   chaque saisie, l'âge du départ et les années de carrière ; les indicateurs
- *   du scénario 1 sous le décès que la durée de retraite rapportée à la
- *   carrière (`duree_relative`) implique, les deux sexes réunis, et, sous la
- *   même convention, ceux du flux recalé sur la `pension` de départ, ceux des
- *   cotisations aux taux moyens de l'Arrco, ceux de la seule retenue de
- *   l'agent les années à l'État ; et le remplacement net de `pension_nette` ;
+ *   pension_nette}], regimes_etat}` — de chaque saisie, l'âge du départ et les
+ *   années de carrière ; les indicateurs du scénario 1 sous le décès que la
+ *   durée de retraite rapportée à la carrière (`duree_relative`) implique, les
+ *   deux sexes réunis, et, sous la même convention, ceux du flux recalé sur la
+ *   `pension` de départ, ceux de la seule retenue de l'agent les années à
+ *   l'État ; et le remplacement net de `pension_nette` ;
  * - `ocde` : `{projection, indexation, cas: [{cle, options, taux_brut}]}` —
  *   de chaque carrière, sous le jeu de projection `projection`, le taux de
  *   remplacement brut et le patrimoine retraite ; sous l'impôt au barème
@@ -87,11 +86,6 @@ function carriereDesOptions(simulateur, options) {
   const interruptions = new Map(Object.entries(options.interruptions ?? {})
     .map(([annee, motif]) => [Number(annee), motif]));
   return simulateur.carriereSimple({ ...options, interruptions });
-}
-
-/** Une `Map` des années d'un objet JSON, dont les clés sont des chaînes. */
-function parAnnee(objet) {
-  return new Map(Object.entries(objet).map(([annee, valeur]) => [Number(annee), valeur]));
 }
 
 /** Ajoute `montant` à l'année `annee` de `sommes`. */
@@ -175,26 +169,6 @@ function lireRendementsParRegime({ cas, agirc_arrco: regimes }) {
 }
 
 /**
- * Les cotisations du compte aux taux contractuels moyens de l'Arrco, que
- * TRAJECTOiRE prend : celles des régimes de `arrco`, multipliées par le
- * rapport du taux moyen au taux minimal de leur année (`moyens`), les autres
- * telles quelles, et les contributions d'équilibre.
- */
-function auxTauxMoyens(simulateur, carriere, lignes, moyens, arrco) {
-  const cotisations = new Map();
-  for (const ligne of lignes) {
-    for (const [regime, montant] of ligne.par_regime) {
-      ajouter(cotisations, ligne.annee,
-        arrco.has(regime) ? montant * (moyens.get(ligne.annee) ?? 1.0) : montant);
-    }
-  }
-  for (const [annee, montant] of contributionsDUneCarriere(simulateur, carriere)) {
-    ajouter(cotisations, annee, montant);
-  }
-  return cotisations;
-}
-
-/**
  * Les cotisations du compte (`entieres`), réduites à la seule retenue de
  * l'agent (`retenues`, le compte de la part salariale) les années où elles
  * vont à l'un des régimes de `etat`.
@@ -212,13 +186,11 @@ function retenueDeLEtat(retenues, entieres, etat) {
   return cotisations;
 }
 
-function lireTrajectoire({ cas, taux_moyens_arrco: moyens, regimes_arrco: arrco,
-  regimes_etat: etat }) {
+function lireTrajectoire({ cas, regimes_etat: etat }) {
   const simulateur = contexte.simulateur();
   const salariale = simulateur.constructeurDe(simulateur.calculs.notionnel_retroactif);
-  const tauxMoyens = parAnnee(moyens);
   const sansMutuelle = contexte.simulateur({ ...PARAMETRES_DEFAUT, mutuelle_mensuelle: 0 });
-  const [regimesArrco, regimesEtat] = [new Set(arrco), new Set(etat)];
+  const regimesEtat = new Set(etat);
   return parCle(cas, ({ requete, duree_relative: dureeRelative, pension,
     pension_nette: pensionNette }) => {
     const comparaison = simulerLaRequete(requete);
@@ -244,9 +216,6 @@ function lireTrajectoire({ cas, taux_moyens_arrco: moyens, regimes_arrco: arrco,
       indicateurs: indicateurs(flux, simulateur, convention).dictionnaire(),
       recale: sous({ niveaux: new Map([...flux.niveaux]
         .map(([annee, niveau]) => [annee, niveau * rapport])) }),
-      aux_taux_moyens: sous({
-        cotisations: auxTauxMoyens(simulateur, carriere, entieres, tauxMoyens, regimesArrco),
-      }),
       retenue_de_l_etat: sous({
         cotisations: retenueDeLEtat(salariale.construire(...bornes).cotisations, entieres,
           regimesEtat),

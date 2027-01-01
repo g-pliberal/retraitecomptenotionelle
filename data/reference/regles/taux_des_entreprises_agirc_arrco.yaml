@@ -1,0 +1,259 @@
+schema_version: 1
+id: taux_des_entreprises_agirc_arrco
+intitule: >-
+  Jusqu'en 2018, l'Arrco et l'Agirc fixent un taux contractuel minimal, et chaque entreprise
+  peut cotiser au-dessus : ses salariés en acquièrent plus de points. Le salarié du privé
+  est tenu pour employé au taux moyen des entreprises ; depuis 2019, au taux unique de
+  l'Agirc-Arrco, 6,20 % et 17 %.
+domaine: cotisations
+regimes: [arrco, arrco_tranche_2, agirc, agirc_arrco]
+etape: acquerir_les_droits
+face: droit
+etat: approchee
+lit:
+- le statut de l'année, salarié du privé non cadre ou cadre
+- la nature de l'année, un salaire ou un chômage indemnisé
+- la tranche que le régime cotise, sous le plafond ou au-dessus, et le taux d'appel de l'année
+ecrit:
+- au scénario 1, les points de l'année, au taux contractuel de l'entreprise, et la garantie
+  minimale de points de l'Agirc à ce taux
+- au compte notionnel et sur la fiche de paie, la cotisation d'une année travaillée, ce taux
+  multiplié par l'appel ; celle d'une année de chômage reste au taux obligatoire (fiche
+  `financement_chomage_complementaire`)
+dates_qui_decident:
+- revenu.annee
+versions:
+- id: taux_choisi_par_l_entreprise
+  statut: lue
+  hypothese: >-
+    la saisie ne demande pas le taux de l'entreprise, que la personne ignore le plus
+    souvent : le modèle prend la moyenne que la DREES publie, comme la Direction de la
+    sécurité sociale et le COR pour leurs cas types
+  textes:
+  - reference: >-
+      guide réglementaire Agirc-Arrco, mis à jour le 10 mars 2016, titre V, « Cotisations »,
+      capture de Common Crawl du 17 janvier 2017 (hors JORF)
+    article: V.2.1.1.1 (Agirc) ; V.2.2.1.1 et V.2.2.2.1 (Arrco)
+    citation: >-
+      à l'Agirc, « le texte originel de la Convention fixait le taux minimal obligatoire au
+      moment de l'adhésion à 8 %, en prévoyant la possibilité de cotiser à un taux
+      supérieur ; à compter du 1er janvier 1949, le taux minimal obligatoire a été limité à
+      16 % » ; à l'Arrco, « les entreprises visées par l'Accord du 8 décembre 1961 ont pu
+      décider de souscrire des engagements au titre des opérations supplémentaires afin que
+      leurs salariés puissent acquérir davantage de droits que ceux résultant du seul taux
+      obligatoire. [...] Depuis le 2 janvier 1993, les entreprises ne sont plus autorisées à
+      relever leur taux de cotisation au-delà des taux contractuels obligatoires de
+      cotisation. Les obligations nées antérieurement au 2 janvier 1993 sont maintenues »
+    lu_le: 2027-01-01
+    empreinte: sha256:3b1b56c7c66e7c7e4c72689c4816a874f649e727220be2cc8396477ae242bf9b
+  - reference: >-
+      annexe A à l'accord du 8 décembre 1961 (Arrco), article 23, rédaction du 12 juin 2001,
+      copie que publie l'Unédic (regulatory_texts/pdf/Art201961ARRCO12062001.pdf)
+    article: article 23, § 1er, D
+    citation: >-
+      « si, à la date de la rupture du contrat de travail, l'entreprise au titre de laquelle
+      l'allocation de chômage est versée cotise sur la base de taux supérieurs aux taux
+      obligatoires, des droits peuvent être inscrits à hauteur des taux en vigueur à la date
+      de la rupture, dans les limites visées ci-dessous. Pour toute rupture du contrat de
+      travail intervenant postérieurement au 30 juin 1996, les droits [...] ne peuvent
+      dépasser ceux calculés sur la base d'un taux contractuel de cotisation égal à 6 % des
+      rémunérations versées avant la cessation d'activité, limitées au plafond de la
+      sécurité sociale et, pour les personnes ne relevant pas du régime de retraite des
+      cadres, sur la base d'un taux contractuel de cotisation égal à 16 % sur T2 »
+    lu_le: 2027-01-01
+    empreinte: sha256:64cd73feaf539687b544f42547e9c3d04a160431cd0d8a92ce8b639e9d1a9eb2
+  - reference: >-
+      GERESO, « Les retraites », fiche B60, « Chômeurs indemnisés », mise à jour 09-2014
+      (hors JORF)
+    article: « Taux de validation »
+    citation: >-
+      les anciens salariés des entreprises au-dessus du taux obligatoire « doivent obtenir
+      des droits sur la base de ce taux supplémentaire et, au minimum, sur la base du taux
+      obligatoire applicable à chaque exercice », dans la limite de « 8 % sur T1 et 16 % sur
+      T2 si la rupture du contrat de travail est antérieure au 1er juillet 1996 », de 6 % et
+      16 % ensuite
+    lu_le: 2027-01-01
+    empreinte: sha256:0e8120f2549187b8c15aeee6d16db50a44a8dd83408d2cc4ef5ecda822f456b3
+  - reference: >-
+      guide réglementaire Agirc-Arrco, mis à jour le 10 mars 2016, titre VII, capture de
+      Common Crawl du 21 octobre 2018 (hors JORF)
+    article: VII.3.1.6.2, 1, a
+    citation: >-
+      pour le chômage du cadre, à l'Agirc, « il est tenu compte du système de cotisation en
+      vigueur à la date de la rupture du contrat de travail de l'intéressé dans
+      l'entreprise »
+    lu_le: 2026-10-02
+    empreinte: sha256:466b9b0452b388ed136af482db6959fa6f81783e1c28288979c00c3d05175e90
+  bornes:
+    revenu.annee: [null, 2019-01-01]
+  contenu:
+    droit: >-
+      l'entreprise cotise au taux qu'elle a choisi, le minimum de l'accord ou au-dessus ; ses
+      salariés en ont les points, au chômage aussi, dans la limite, à l'Arrco, de 6 % sous le
+      plafond et de 16 % au-dessus — 8 % sous le plafond pour une rupture d'avant juillet
+      1996, que la moyenne n'atteint pas —, ou du taux obligatoire quand il les dépasse. À
+      l'Arrco, le salarié en paie deux cinquièmes ; à l'Agirc, un quart de huit points et la
+      moitié du reste, le partage de tous les taux obligatoires de 1983 à 1999 (12 %, 4 au
+      salarié ; 16 %, 6)
+    parametres:
+      taux_moyens:
+        arrco: {limite_du_chomage: 0.06}
+        arrco_tranche_2: {limite_du_chomage: 0.16}
+        agirc:
+          partage: {des_premiers: 0.08, part_salariale: 0.25, part_salariale_au_dela: 0.5}
+  exemples: [dss_2012_cas_1c, dss_2012_cas_1h, dss_2012_cas_2l, dss_2023_complementaire_au_smic]
+- id: taux_unique_depuis_2019
+  statut: lue
+  hypothese: >-
+    l'entreprise qui cotisait au-dessus avant 2019 a gardé son taux, que la saisie ne demande
+    pas : le modèle prend le taux de tous les autres, celui que portent la fiche de paie du
+    simulateur de l'Urssaf et les exemples de la caisse
+  textes:
+  - reference: >-
+      accord national interprofessionnel du 17 novembre 2017 instituant le régime
+      Agirc-Arrco, applicable au 1er janvier 2019
+    article: article 35, 2, « Accords spécifiques »
+    citation: >-
+      les taux supérieurs nés d'une obligation antérieure au 2 janvier 1993 continuent de
+      s'appliquer, sauf contribution de maintien des droits, taux d'équivalence ou démission
+      (résumé : le texte n'est pas copié mot pour mot)
+    lu_le: 2026-10-13
+  bornes:
+    revenu.annee: [2019-01-01, null]
+  contenu:
+    droit: >-
+      le taux de calcul des points est de 6,20 % sur la tranche 1 et de 17 % sur la tranche 2
+      pour toutes les entreprises, sauf celles qui gardent un taux plus haut
+    parametres: {}
+  exemples: [aa_livret3_points_2023]
+approximations:
+- version: taux_choisi_par_l_entreprise
+  ecart: >-
+    Une moyenne n'est le taux d'aucune entreprise : le salarié d'une entreprise restée au
+    minimum a moins de points que le modèle n'en compte, celui d'une entreprise à 8 % sous
+    le plafond ou à 16 % au-dessus en a davantage. Le relevé de points de la personne dit
+    les siens, que la saisie ne demande pas. Une année de chômage suit la moyenne de
+    l'année, et non le taux de l'entreprise à la date de la rupture.
+  effet: >-
+    en 1990, de 26 % de points de moins (4 %) à 48 % de plus (8 %) à l'Arrco ; de 42 % de
+    moins (8 %) à 15 % de plus (16 %) à l'Agirc
+- version: taux_choisi_par_l_entreprise
+  ecart: >-
+    La moyenne est celle d'un modélisateur : 5,42 % sous le plafond de 1961 à 1993, sans
+    variation. Les premières années en sont sans doute surestimées : les entreprises de
+    l'UNIRS cotisaient de 2,5 à 4 %, et 3,51 % en moyenne en décembre 1965 (CEE 1967, p. 49),
+    avant que l'accord du 18 novembre 1965 ne compte toutes leurs retraites à 4 %. La
+    Direction de la sécurité sociale prend la même moyenne dans ses cas types.
+  effet: >-
+    sous le plafond, au plus 35 % de points en trop sur les années de 1962 à 1965, si
+    l'entreprise était à 4 % ; au-dessus, le double au plus, la moyenne y étant de 8 %
+- version: taux_choisi_par_l_entreprise
+  ecart: >-
+    De 1958 à 1961, l'UNIRS n'admettait pas plus de 4 % : le modèle compte les points à 4 %,
+    et laisse la cotisation du compte notionnel au minimum, 2,5 %, quand la moyenne était de
+    3,4 % en décembre 1960 (CEE 1967, tableau n° 20 ; fiche du régime, `regimes/unirs.yaml`).
+  effet: >-
+    au compte notionnel, un quart de cotisation en moins sur ces quatre années ; aucun au
+    scénario 1
+- version: taux_choisi_par_l_entreprise
+  ecart: >-
+    Au-dessus de 8 %, l'Agirc laissait avant 1994 les entreprises partager la cotisation : le
+    partage des taux obligatoires est une déduction, non un texte lu.
+  effet: aucun sur les points ; la part du salarié, sur la fiche de paie et aux scénarios 2 et 3
+- version: taux_choisi_par_l_entreprise
+  ecart: >-
+    L'allocation de solidarité et la préretraite du FNE qui suivent une rupture de juillet
+    1996 à mai 2000 : l'Arrco inscrivait les droits au-dessus du taux obligatoire « à titre
+    conservatoire », et ils « n'ont pas, à ce jour, été mis en paiement » (GERESO, septembre
+    2014). Le modèle les sert.
+  effet: >-
+    sous le plafond, 29 % de points de trop au plus en 1996, 20 % en 1997, 9 % en 1998 ; aucun
+    depuis 1999, où le taux obligatoire atteint les 6 % de la limite
+- version: taux_choisi_par_l_entreprise
+  ecart: >-
+    Seuls les statuts « salarié du privé » en suivent la moyenne. L'entreprise créée depuis
+    1981 (à l'Agirc) ou 1997 (à l'Arrco) prend à sa création le taux obligatoire des
+    entreprises nouvelles, et la moyenne avant (`taux_propres_jusqu_en`), son salarié
+    travaillant alors ailleurs ; créée de 1981 à 1992, elle pouvait encore en choisir un plus
+    élevé à l'Arrco. Gardent le minimum, aucune source lue ne donnant leur moyenne : le salarié
+    agricole, le mineur, les salariés de Saint-Pierre-et-Miquelon et de Nouvelle-Calédonie, ceux
+    des banques et des organismes de sécurité sociale passés à l'Arrco en 1994, les agents des
+    chambres de commerce de Paris et de Roubaix, de la SEITA, de la Compagnie générale des eaux
+    et des chemins de fer secondaires, et l'agent d'un régime spécial que la coordination
+    rétablit à l'Arrco.
+  effet: non mesuré
+- version: taux_choisi_par_l_entreprise
+  ecart: >-
+    Le cadre reste affilié à l'Arrco au 1er janvier 1974, date des entreprises qui cotisaient
+    12 % au plus à l'Agirc, quand la moyenne, 14,24 %, la mettrait en 1975 (fiche
+    `services_passes_cadres_1974`).
+  effet: une année de cotisations à l'Arrco au compte notionnel ; aucun au scénario 1
+- version: taux_choisi_par_l_entreprise
+  ecart: >-
+    Une seule pension publiée éprouve la moyenne de la tranche 2 de l'Arrco, 8 % jusqu'en 1998 :
+    le cas 2l de la Direction de la sécurité sociale, un non-cadre dont le salaire descend d'un
+    plafond et demi à un demi-plafond. Elle en publie 671 € par mois, le modèle en rend 661,
+    dont 165 de la tranche 2, et en rendrait moitié moins au taux obligatoire.
+  effet: 1,4 % de moins que la source sur ce cas
+- version: taux_unique_depuis_2019
+  ecart: >-
+    La DREES garde une moyenne de 6,61 % sous le plafond depuis 2019 : des entreprises
+    cotisent encore au-dessus de 6,20 %, et leurs salariés ont plus de points.
+  effet: 6,6 % des points de la tranche 1 acquis depuis 2019, en moyenne
+sources:
+  lu_le: 2027-01-01
+  prochaine_relecture: 2028-01-01
+  lectures:
+  - type: autre
+    reference: >-
+      Direction de la sécurité sociale, « Analyse de cas-types illustrant les règles de calcul
+      des pensions dans le secteur privé », septembre 2012, COR, séance du 25 septembre 2012,
+      II, document n° 2 : « Taux de cotisation à l'ARRCO et à l'AGIRC : taux moyens », et la
+      pension de chaque régime pour des carrières données en plafonds
+    url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-1823.pdf
+    date: 2027-01-01
+    empreinte: sha256:a44d19a9acf2caf0014895045082e94ce298ca719526e5ec4314b746cf656de8
+  - type: autre
+    reference: >-
+      convention collective nationale du 14 mars 1947, textes mis à jour au 18 février 2015,
+      article 6, § 2, D, et § 3, C : 10,20 % à l'employeur et 6,24 % au cadre sur 16,44 % ;
+      sur la tranche C, un accord de l'entreprise
+    date: 2027-01-01
+    empreinte: sha256:a7310522e0c6a380eec4a8fd1ede1d226b0165b281dfdd076947aab2ffa503bd
+  a_relire:
+  - >-
+    Combien d'entreprises cotisaient à chaque taux, et depuis quand : les annuaires
+    statistiques de l'Agirc et de l'Arrco d'avant 1999, que le site de la caisse ne sert pas.
+  - >-
+    Le répertoire des branches dont un accord prévoit plus de 6 % sur T1 (guide
+    réglementaire, annexe 6 du titre IV), dont aucune capture n'est trouvée.
+code:
+  javascript: >-
+    moteur/js/regimes.js : Affiliations.tranches, Affiliations._tauxDeLEntreprise,
+    PeriodeRegime.auTaux ; moteur/js/droit/acquerir.js : acquerir ; moteur/js/compte.js :
+    ConstructeurCompte._cotisationLigne ; moteur/js/remuneration.js : blocDroitEnVigueur
+  parametres: >-
+    regimes/taux_moyens_agirc_arrco.csv ; contenu.parametres de chaque version :
+    taux_moyens ; legislation/affiliations.yaml : affiliations.salarie_prive_non_cadre,
+    affiliations.salarie_prive_non_cadre_generalise_en_1973, affiliations.salarie_prive_cadre,
+    affiliations.salarie_prive_non_cadre_entreprise_recente,
+    affiliations.salarie_prive_cadre_entreprise_recente, et leur taux_propres_jusqu_en ;
+    regimes/valeurs_point.csv : taux_appel
+  tests:
+  - tests/test_taux_des_entreprises.py
+  - tests/test_oracle.py
+  moteur: >-
+    chaque tranche que le salarié du privé cotise à l'Arrco ou à l'Agirc prend, jusqu'en
+    2018, le taux moyen de l'année, multiplié par le taux d'appel ; une année de chômage donne
+    les points du même taux, dans la limite de l'accord, et le compte n'en reçoit que ce que
+    l'Unédic verse, au taux obligatoire.
+effet: >-
+  Tout salarié du privé qui a travaillé avant 2019. Le taux moyen contre le taux
+  obligatoire, mesuré le 1er janvier 2027 : le cadre payé deux plafonds né en 1948, 1 340 €
+  d'Agirc par mois au lieu de 962, quand la Direction de la sécurité sociale en publie
+  1 345 ; une carrière entière au Smic liquidée en 2023, 340 € de complémentaire par mois au
+  lieu de 295, pour 337 publiés ; le non-cadre né en 1950, au salaire moyen de 16 à 62 ans,
+  1 316 € de plus par an en 2012. Les points du salarié du privé sont désormais, jusqu'en
+  2018, ceux du modèle Destinie 2 de l'Insee, à 0,15 % près, et ceux de TRAJECTOiRE, le
+  modèle de la DREES, à 0,1 % près ; il en manquait de 10 à 30 %. La projection de la page
+  « Coût » n'en bouge pas : elle prenait déjà une moyenne.

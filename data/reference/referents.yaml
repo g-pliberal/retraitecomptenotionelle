@@ -3819,10 +3819,10 @@ referents:
           contractuels moyens des entreprises (ParamRetrComp : 5,42 %
           à l'Arrco de 1970 à 1990, 13,9 % à l'Agirc vers 1980, 6,61 %
           depuis 2015, à l'Agirc-Arrco unifiée aussi), quand le dépôt
-          prête à chaque salarié le taux contractuel minimal de l'accord
-          (4 %, 8 %, 6,2 % ; fiches `arrco` et `agirc`). Exécuté : 15 à
-          26 % de points de plus chez lui pour les mêmes salaires, à la
-          même valeur du point.
+          prêtait à chaque salarié, jusqu'au 1er janvier 2027, le taux
+          contractuel minimal de l'accord (4 %, 8 %, 6,2 % ; fiches
+          `arrco` et `agirc`). Exécuté : 15 à 26 % de points de plus
+          chez lui pour les mêmes salaires, à la même valeur du point.
         preuve: >-
           tests/temoins/destinie_2.json (parametres_destinie :
           TauxARRCO_1, TauxAGIRC_B, TauxAGIRC_ARRCO_1) ;
@@ -3831,18 +3831,19 @@ referents:
           data/reference/regimes/arrco.yaml et agirc.yaml : le taux
           contractuel minimal de chaque période, que l'accord impose à
           toute entreprise ; un taux supérieur n'engage que celle qui
-          l'a souscrit.
-        etat: a_trancher
+          l'a souscrit. Le 1er janvier 2027, dix-huit pensions que la
+          Direction de la sécurité sociale a publiées avec leur
+          carrière départagent : au taux minimal, le modèle servait à
+          l'Agirc 28 % de moins qu'elles ; au taux moyen, 0,3 à 0,4 %
+          (tests/temoins/exemples_officiels.yaml, `dss_2012_*`).
+          Repris pour le salarié du privé jusqu'en 2018, l'accord
+          fixant un taux unique ensuite : les 6,61 % que Destinie garde
+          après 2019 ne valent que pour qui dépassait déjà. La page
+          Coût le suivait depuis le 5 octobre 2026 (action 147, étape
+          10).
+        etat: repris
         chantier: "138.13"
-        raison: >-
-          une convention de cas type, non l'erreur de l'un ou de
-          l'autre : le taux minimal est le seul opposable à tout
-          salarié, le taux moyen décrit mieux la carrière moyenne. La
-          page Coût suit le taux moyen depuis le 5 octobre 2026, comme
-          les cas types du COR (taux_moyens_agirc_arrco.csv, de
-          TRAJECTOiRE ; action 147, étape 10) ; le simulateur
-          individuel garde le minimal : au propriétaire de le changer,
-          ou de montrer les deux.
+        fiche: taux_des_entreprises_agirc_arrco
     bilan: >-
       Au-delà de la réversion et de l'ASPA du ménage, il fait mieux par
       ses séries annuelles longues (minimum contributif depuis 1984,

@@ -47,10 +47,12 @@ plus un également. Ce que la première exécution a montré, le 5 octobre 2026 
   charge ; sa valeur du point de 2024 est une projection ; il sert la valeur
   du point du 31 décembre de l'année du départ, et le dépôt celle du jour
   depuis l'étape 20 de l'action 138 (−0,6 % en février 2018).
-* **Une convention, à trancher** — Destinie acquiert les points de l'Arrco et
-  de l'Agirc aux taux contractuels MOYENS des entreprises, le dépôt aux taux
-  minimaux obligatoires : 15 à 26 % de points de plus chez lui. La série des
-  valeurs du point, elle, est la même des deux côtés.
+* **Le taux des entreprises, repris** — Destinie acquiert les points de
+  l'Arrco et de l'Agirc aux taux contractuels MOYENS des entreprises. Le dépôt
+  les comptait aux taux minimaux, 15 à 26 % plus bas ; depuis le 1er janvier
+  2027 (fiche ``taux_des_entreprises_agirc_arrco``), aux mêmes, et les points
+  des deux se rejoignent à 0,15 % près jusqu'en 2018. Depuis 2019, Destinie
+  garde 6,61 % quand l'accord fixe 6,20 %.
 * **Ouvert** — Destinie reverse la majoration pour enfants de l'Agirc-Arrco du
   défunt avec sa retraite, le dépôt non ; l'accord reste à lire sur ce point.
 
@@ -128,17 +130,16 @@ TOLERANCES = {
     "reversion_complementaires_sur_retraite": 0.005,
 }
 
-#: Les taux contractuels : Destinie acquiert les points aux taux moyens des
-#: entreprises (`ParamRetrComp` : 5,42 % à l'Arrco de 1970 à 1990, 13,9 % à
-#: l'Agirc vers 1980, 6,61 % depuis 2015, même à l'Agirc-Arrco unifiée), le
-#: dépôt aux taux minimaux obligatoires (4 %, 8 %, 6,2 % ; fiches `arrco` et
-#: `agirc`). Une convention de cas type, que le propriétaire tranchera
-#: (registre, `destinie_2`) ; l'écart des points se borne par famille.
-TAUX_CONTRACTUELS = ("Destinie acquiert les points aux taux contractuels moyens des "
-                     "entreprises, le dépôt aux taux minimaux obligatoires")
+#: Les taux contractuels : des deux côtés, les taux moyens des entreprises
+#: jusqu'en 2018 (`ParamRetrComp` : 5,42 % à l'Arrco de 1970 à 1990, 13,9 % à
+#: l'Agirc vers 1980 ; au dépôt, la série de TRAJECTOiRE, 5,4157 % et 13,94 %) ;
+#: ensuite, le taux unique de l'accord au dépôt, 6,20 %, quand Destinie garde la
+#: moyenne, 6,61 %. L'écart des points se borne par famille.
+TAUX_CONTRACTUELS = ("Destinie arrondit les taux moyens des entreprises que le dépôt prend "
+                     "jusqu'en 2018, et les garde à l'Agirc-Arrco, dont le taux est unique")
 ECARTS_DES_POINTS = {
-    "arrco": (-0.30, -0.10),
-    "agirc": (-0.30, -0.15),
+    "arrco": (-0.002, 0.001),
+    "agirc": (-0.002, 0.001),
     "agirc_arrco": (-0.10, -0.03),
 }
 
@@ -165,6 +166,11 @@ MAJORATION_ARRCO = ("les points de l'Arrco d'avant 1999 valent 10 % au dépôt (
                     "novembre 2017, art. 94, fiche majoration_enfants_agirc_arrco), 5 % chez "
                     "Destinie, qui sert 5 % à tous les points d'avant 2012")
 ECARTS = {
+    **{(cas, "points_arrco"): (
+        -0.0125, -0.0117,
+        "né en janvier 1950, au travail dès 1970 : l'Arrco n'affiliait qu'à 21 ans, et "
+        "valide l'année aux trois quarts (fiche services_passes_unirs) ; Destinie la "
+        "compte entière") for cas in ("reversion_minimum", "reversion_minimum_age")},
     ("loi_2023_salaire_moyen", "regime_general"): (-0.040, -0.032, SAM_2024),
     ("rg_ne_en_octobre", "regime_general"): (-0.076, -0.066, SAM_2024 + ", et trois "
                                              "trimestres de surcote (voir le taux)"),
@@ -205,8 +211,10 @@ ECARTS = {
         "la revalorisation de 2020 de la pension civile du défunt, de 1 % pour une "
         "pension de moins de 2 000 € par mois au dépôt, de 0,58 % en moyenne chez Destinie"),
     ("reversion_trois_enfants", "reversion_regime_general"): (
-        -0.0070, -0.0045,
-        "la base de la réversion : Destinie la prend sur la pension du défunt "
+        -0.0136, -0.0116,
+        "la revalorisation de 2020, de 0,3 % à qui touche plus de 2 014 € par mois tous "
+        "régimes confondus, le défunt depuis que sa complémentaire est au taux moyen "
+        "(0,7 % d'écart) ; et la base de la réversion : Destinie la prend sur la pension du défunt "
         "revalorisée, moins sa majoration pour enfants NON revalorisée (`src/Reversion.cpp`, "
         "`pension_rg - liq->majo_3enf_rg`), qui excède de 0,6 % en cinq ans celle du "
         "dépôt, la pension sans sa majoration, revalorisée ; la majoration de 10 % de la "
@@ -222,7 +230,7 @@ ECARTS = {
         "charge ; R. 353-1 attend cinquante-cinq ans, et le dépôt aussi : l'écart est "
         "celui de Destinie (registre)"),
     ("reversion_trois_enfants", "reversion_complementaires_sur_retraite"): (
-        0.065, 0.085,
+        0.075, 0.095,
         "Destinie reverse la majoration pour enfants du défunt avec sa retraite "
         "Agirc-Arrco, au taux de 60 % ; l'accord du 17 novembre 2017 la dit "
         "« réversible au taux de 100% » (article 109), et le dépôt le suit depuis le "

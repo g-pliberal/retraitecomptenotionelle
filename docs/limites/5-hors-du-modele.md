@@ -242,7 +242,7 @@ n'est plus une limite : c'est un paramètre connu du résultat.
   <!--chiffre:valeur(data/reference/legislation/chomage_complementaires.yaml:solidarite.taux.agirc.taux*100)-->8<!--/--> et <!--chiffre:valeur(data/reference/legislation/chomage_complementaires.yaml:solidarite.taux.agirc_entreprises_nouvelles.taux*100)-->12<!--/--> % à l'Agirc
   avant 2019 — pour l'allocation de solidarité spécifique ; le compte notionnel
   ne porte que ce qui a été versé : <!--chiffre:valeur(data/reference/legislation/chomage_complementaires.yaml:assurance.part_cotisation*100)-->60<!--/--> %
-  de la cotisation et <!--chiffre:valeur(data/reference/legislation/chomage_complementaires.yaml:assurance.participation_reversee*100)-->0,8<!--/--> % de
+  de la cotisation obligatoire et <!--chiffre:valeur(data/reference/legislation/chomage_complementaires.yaml:assurance.participation_reversee*100)-->0,8<!--/--> % de
   l'assiette par l'Unédic, <!--chiffre:valeur(data/reference/legislation/chomage_complementaires.yaml:solidarite.versement*100)-->70<!--/--> % de la
   cotisation de solidarité par l'État, et aux scénarios 2 et 3 la participation
   de l'allocataire. La préretraite du FNE a les taux de la solidarité, garantie
@@ -258,8 +258,8 @@ n'est plus une limite : c'est un paramètre connu du résultat.
   rupture, que l'Arrco regarde pour la solidarité, ni celle de la convention
   du FNE : le modèle les prend au premier millésime du chômage ou de la
   préretraite. Il ne connaît ni les jours de différé, ni le salaire de
-  référence calculé sur vingt-quatre mois, ni le taux d'une entreprise qui
-  cotisait au-dessus du minimum, ni le premier jour propre aux départements
+  référence calculé sur vingt-quatre mois, ni le taux de l'entreprise quittée,
+  qu'il tient pour la moyenne jusqu'en 2018, ni le premier jour propre aux départements
   d'outre-mer, en 1980 ; la préretraite progressive et l'activité partielle ne se saisissent
   pas, l'Ircantec sans cotisations et la convention de la CNBF avec l'Unédic ne
   sont pas portées, et la durée de l'allocation d'assurance n'est bornée que par la

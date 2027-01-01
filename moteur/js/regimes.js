@@ -3666,7 +3666,15 @@ export const FAMILLES_STATUT = Object.freeze({
 
 /** Correspondance statut -> régimes, année par année. */
 export class Affiliations {
-  constructor(paquet) {
+  /**
+   * `tauxDesEntreprises` prête au salarié du privé le taux moyen des
+   * entreprises à l'Arrco et à l'Agirc (`tranches`). La page Coût l'éteint :
+   * son catalogue porte déjà, pour tous les statuts, les taux moyens des cas
+   * types du COR (`CatalogueRegimes`, `tauxMoyens`).
+   */
+  constructor(paquet, { tauxDesEntreprises = true } = {}) {
+    this._tauxDesEntreprises = tauxDesEntreprises;
+    this._tauxMoyens = paquet.taux_moyens ?? {};
     this._profils = paquet.affiliations;
     if (!this._profils || Object.keys(this._profils).length === 0) {
       throw new Error("aucun profil d'affiliation chargé");
@@ -3682,6 +3690,7 @@ export class Affiliations {
     // Les taux propres d'un statut, `tranches` : la fiche, et les taux d'appel.
     this._fiches = new FichesDatees(paquet);
     this._valeursPoint = paquet.valeurs_point ?? {};
+    this._parametresPropres = new Map();
     this._tranchesPropres = new Map();
   }
 
@@ -3803,33 +3812,91 @@ export class Affiliations {
 
   /**
    * Les tranches que ce statut cotise à `regime` cette année-là : celles de la
-   * fiche du régime (`Regime.deLAnnee`), au taux propre du statut quand il en a
-   * un. Le maître du privé sous contrat cotise au-dessus du minimum de l'Arrco
-   * et de l'Agirc (décret n° 80-6) : sa fiche, `taux_propres`, porte le taux
-   * CONTRACTUEL, qui achète les points, et le taux d'appel de l'année s'y
-   * ajoute, réparti comme lui (article 2).
+   * fiche du régime (`Regime.deLAnnee`), au taux CONTRACTUEL du statut quand sa
+   * fiche, `taux_propres`, en donne un. Ce taux achète les points, et le taux
+   * d'appel de l'année s'y ajoute, réparti comme lui.
+   *
+   * Le maître du privé sous contrat a le sien (décret n° 80-6) ; son chômage se
+   * valide aux taux obligatoires. Le salarié du privé a celui de son entreprise,
+   * que l'accord laissait libre au-dessus d'un minimum jusqu'en 2018 et que la
+   * saisie ne dit pas : le taux moyen des entreprises, que son chômage
+   * (`chomage`) suit aussi, dans la limite de l'accord (`_tauxDeLEntreprise`).
    */
-  tranches(regime, annee, affiliation) {
+  tranches(regime, annee, affiliation, chomage = false) {
     const tranches = regime.deLAnnee(annee);
-    const fiche = this.contient(affiliation)
-      ? this._profils[affiliation].taux_propres ?? null : null;
-    if (fiche === null) return tranches;
-    const version = this._fiches.versionAuxDates(fiche, { "revenu.annee": `${annee}-01-01` });
-    const taux = version?.parametres.taux[affiliation]?.[regime.code] ?? null;
-    if (taux === null) return tranches;
-    const cle = `${affiliation}|${annee}`;
+    const parametres = this._tauxDuStatut(affiliation, annee);
+    if (parametres === null) return tranches;
+    const duStatut = chomage ? null : parametres.taux?.[affiliation]?.[regime.code] ?? null;
+    const entreprise = this._tauxDesEntreprises
+      ? parametres.taux_moyens?.[regime.code] ?? null : null;
+    if (duStatut === null && entreprise === null) return tranches;
+    const cle = `${affiliation}|${annee}|${chomage}`;
     if (!this._tranchesPropres.has(cle)) this._tranchesPropres.set(cle, new WeakMap());
     const gardees = this._tranchesPropres.get(cle);
     return tranches.map((tranche) => {
-      const contractuel = taux[tranche.assiette] ?? null;
-      if (contractuel === null) return tranche;
       if (!gardees.has(tranche)) {
         const appels = this._valeursPoint[`${tranche.points_de ?? regime.code}|taux_appel`];
-        gardees.set(tranche, tranche.auTaux(
-          contractuel, enVigueurAnnuelle(appels, annee), taux.part_salariale));
+        const appel = enVigueurAnnuelle(appels ?? {}, annee) ?? 1.0;
+        const [contractuel, partSalariale] = duStatut !== null
+          ? [duStatut[tranche.assiette] ?? null, duStatut.part_salariale]
+          : this._tauxDeLEntreprise(entreprise, regime.code, tranche, annee, appel, chomage);
+        gardees.set(tranche, contractuel === null ? tranche
+          : tranche.auTaux(contractuel, appel, partSalariale));
       }
       return gardees.get(tranche);
     });
+  }
+
+  /**
+   * Ce que la fiche des taux propres du statut dit de l'année ; `null` sans fiche,
+   * ou passé `taux_propres_jusqu_en` : l'entreprise récente naît avec le taux de
+   * l'accord, et qui y travaille était avant dans une autre.
+   */
+  _tauxDuStatut(affiliation, annee) {
+    const profil = this.contient(affiliation) ? this._profils[affiliation] : {};
+    const fiche = profil.taux_propres ?? null;
+    if (fiche === null || annee > (profil.taux_propres_jusqu_en ?? Infinity)) return null;
+    const millesime = `${affiliation}|${annee}`;
+    if (!this._parametresPropres.has(millesime)) {
+      this._parametresPropres.set(millesime, this._fiches.versionAuxDates(
+        fiche, { "revenu.annee": `${annee}-01-01` })?.parametres ?? {});
+    }
+    return this._parametresPropres.get(millesime);
+  }
+
+  /**
+   * L'entreprise de ce statut choisissait-elle, cette année-là, son taux à
+   * l'Arrco ou à l'Agirc ? Le modèle le prend alors à la moyenne (`tranches`), et
+   * la page le dit.
+   */
+  auTauxDesEntreprises(affiliation, annee) {
+    const moyens = this._tauxDuStatut(affiliation, annee)?.taux_moyens ?? null;
+    return moyens !== null
+      && this.regimes(affiliation, annee).some((code) => code in moyens);
+  }
+
+  /**
+   * Le taux contractuel moyen des entreprises sur cette tranche, et la part que
+   * le salarié en paie (fiche `taux_des_entreprises_agirc_arrco`) ; `[null, null]`
+   * quand il est le taux obligatoire, celui de la fiche du régime, ou qu'aucune
+   * moyenne n'est lue. Une année de chômage ne dépasse pas `limite_du_chomage`,
+   * ni le taux obligatoire quand il est au-dessus. À l'Agirc, le salarié paie un
+   * quart des huit premiers points et la moitié du reste (`partage`) ; à
+   * l'Arrco, la part de la fiche du régime.
+   */
+  _tauxDeLEntreprise(regle, code, tranche, annee, appel, chomage) {
+    const moyen = enVigueur(this._tauxMoyens[`${code}|${tranche.assiette}`] ?? {}, annee);
+    if (moyen === null) return [null, null];
+    const obligatoire = tranche.taux_cotisation_retraite / appel;
+    const limite = chomage ? regle.limite_du_chomage ?? null : null;
+    const contractuel = limite === null ? moyen
+      : Math.min(moyen, Math.max(limite, obligatoire));
+    if (Math.abs(contractuel - obligatoire) < 1e-9) return [null, null];
+    const partage = regle.partage ?? null;
+    if (partage === null) return [contractuel, tranche.part_salariale];
+    const premiers = Math.min(contractuel, partage.des_premiers);
+    return [contractuel, (premiers * partage.part_salariale
+      + (contractuel - premiers) * partage.part_salariale_au_dela) / contractuel];
   }
 
   /** Le mois où la carrière entre dans ce contrat de travail (`statutsDuContrat`), ou `null`. */

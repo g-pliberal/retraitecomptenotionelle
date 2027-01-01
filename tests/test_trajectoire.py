@@ -79,10 +79,11 @@ Ce que la première exécution a montré, le 5 octobre 2026 :
   bonification du cinquième du policier servie en majoration du taux, bornée à
   cinq points et proratisée (`majoreBonifFonc`), et non aux services. Le RAFP
   servi en rente sous 5 125 points. Ses paramètres projetés depuis 2024.
-* **Une convention, à trancher** — les taux d'acquisition des points : le
-  dépôt les minimaux, TRAJECTOiRE les moyens des entreprises, comme Destinie ;
-  refaits, les points du dépôt sont ceux de TRAJECTOiRE aux taux minimaux, à
-  0,1 % près.
+* **Le taux des entreprises, repris** — TRAJECTOiRE acquiert les points aux taux
+  moyens des entreprises, comme Destinie ; le dépôt, aux minimaux de l'accord
+  jusqu'au 1er janvier 2027, à la même moyenne depuis pour le salarié du privé
+  (fiche ``taux_des_entreprises_agirc_arrco``). Jusqu'en 2018, les points des deux
+  sont les mêmes à 0,1 % près ; depuis 2019, le dépôt compte le taux unique.
 * **Ouverts** — le RAFP des primes variables, que la requête ne sait pas dire
   année par année, et son coefficient de majoration, au mois au dépôt depuis
   la délibération de l'ERAFP, à l'âge entier chez TRAJECTOiRE.
@@ -355,21 +356,20 @@ TOLERANCES = {
     "majoration_complementaires": 0.002, "minimum": 0.0,
 }
 
-#: La convention des taux d'acquisition des points : TRAJECTOiRE les taux
+#: Les taux d'acquisition des points : des deux côtés, jusqu'en 2018, les taux
 #: contractuels MOYENS des entreprises (`paramCotis`, txCotARRCOsalempl_t1 :
-#: 5,42 % de 1962 à 1993, 6,61 % depuis 2016 ; txCotAGIRCsalempl_TB : 13,9 % vers
-#: 1980), le dépôt les taux MINIMAUX de l'accord, que TRAJECTOiRE porte aussi
-#: (txCotMIN… : 4 %, 6 %, 6,2 % ; 8 % puis 16 %). Le même choix que Destinie :
-#: une convention de cas type, que le propriétaire tranchera (registre, 138.13).
-#: Refaite, elle explique tout l'écart (`test_les_points_du_depot_sont_ceux_de_
-#: trajectoire_aux_taux_minimaux`). Le chômage du cas type 3 y ajoute ses
-#: points, que le dépôt sert et TRAJECTOiRE non.
-TAUX_CONTRACTUELS = ("TRAJECTOiRE acquiert les points aux taux contractuels moyens des "
-                     "entreprises, le dépôt aux taux minimaux de l'accord")
+#: 5,42 % de 1962 à 1993 ; txCotAGIRCsalempl_TB : 13,9 % vers 1980), que le dépôt
+#: lui prend pour le salarié du privé (fiche `taux_des_entreprises_agirc_arrco`,
+#: 1er janvier 2027) ; il comptait avant les taux MINIMAUX de l'accord, 11 à 27 %
+#: de points de moins. Depuis 2019, le dépôt compte le taux unique de l'accord,
+#: 6,20 %, et TRAJECTOiRE garde la moyenne, 6,61 %. Refaits aux mêmes taux, les
+#: points sont les mêmes (`test_les_points_du_depot_sont_ceux_de_trajectoire`).
+TAUX_CONTRACTUELS = ("TRAJECTOiRE garde depuis 2019 le taux moyen des entreprises, 6,61 %, "
+                     "quand l'accord fixe 6,20 % ; avant, les deux prennent le même")
 ECARTS_DES_POINTS = {
-    "arrco": (-0.27, -0.02),
-    "agirc": (-0.21, -0.11),
-    "agirc_arrco": (-0.30, 0.03),
+    "arrco": (-0.0015, 0.0015),
+    "agirc": (-0.0015, 0.0015),
+    "agirc_arrco": (-0.011, 0.0015),
 }
 
 LOI_2025 = (
@@ -516,11 +516,23 @@ def _ecarts(cause: str, quantite: str, observes: dict[str, float],
 #: valeur que la première exécution a mesurée.
 ECARTS: dict[tuple[str, str], tuple[float, float, str]] = {}
 ARRCO_AVANT_21_ANS = (
-    "le dépôt ne donne aucun point Arrco avant 21 ans jusqu'en 1973 : l'accord du "
-    "8 décembre 1961 ne vise que le personnel « âgé de vingt et un ans » (annexe I, "
-    "art. 4), seuil que l'avenant n° 7 lève au 1er janvier 1974 ; TRAJECTOiRE compte "
-    "les points de 1972 et 1973, à 17 et 18 ans, en sus de la convention des taux")
-ECARTS.update(_ecarts(ARRCO_AVANT_21_ANS, "points_arrco", {"cor_10_1955": -0.2934}, 0.002))
+    "l'accord du 8 décembre 1961 ne vise que le personnel « âgé de vingt et un ans » "
+    "(annexe I, art. 4), seuil que l'avenant n° 7 lève au 1er janvier 1974 : les années "
+    "1972 et 1973, à 17 et 18 ans, sont des services passés, que le dépôt valide aux "
+    "trois quarts comme la caisse (fiche services_passes_unirs), et TRAJECTOiRE entiers")
+ECARTS.update(_ecarts(ARRCO_AVANT_21_ANS, "points_arrco", {"cor_10_1955": -0.0097}, 0.001))
+CHOMAGE_EN_POINTS = (
+    "le chômage indemnisé du cas type 3 : le dépôt en sert les points à l'Arrco, que "
+    "l'Unédic finance (fiche chomage_retraite_complementaire), TRAJECTOiRE non")
+ECARTS.update(_ecarts(CHOMAGE_EN_POINTS, "points_arrco", {"cor_3_1955": 0.1667}, 0.002))
+ECARTS.update(_ecarts(CHOMAGE_EN_POINTS, "points_agirc_arrco",
+                      {"cor_3_1960": 0.1874, "cor_3_1963": 0.1324}, 0.002))
+ECARTS.update(_ecarts(ANNEE_PARTAGEE, "points_arrco",
+                      {"cor_1_1955": -0.0239, "cor_4_1955": -0.0077}, 0.001))
+ECARTS.update(_ecarts(ANNEE_PARTAGEE, "points_agirc", {"cor_1_1955": -0.0106}, 0.001))
+ECARTS.update(_ecarts(ANNEE_PARTAGEE + " ; et " + TAUX_CONTRACTUELS, "points_agirc_arrco",
+                      {"cor_1_1960": -0.0161, "cor_4_1963": -0.0295,
+                       "cor_10_1960": -0.0353}, 0.001))
 _A_1964 = ("cor_1_1964", "cor_3_1964", "cor_4_1964", "cor_5_1964",
            "cor_5_primes_constantes_1964", "cor_6_1964", "cor_7_1964", "cor_11_1964")
 ECARTS.update(_ecarts(LOI_2025, "age_ouverture", {c: -0.25 for c in _A_1964}, 1e-6))
@@ -821,14 +833,14 @@ def test_l_ecart_du_salaire_annuel_moyen_est_celui_des_coefficients(temoin, mesu
     assert verifies >= 20
 
 
-def test_les_points_du_depot_sont_ceux_de_trajectoire_aux_taux_minimaux(temoin, mesures):
+def test_les_points_du_depot_sont_ceux_de_trajectoire(temoin, mesures):
     """L'acquisition des points de l'Arrco et de l'Agirc-Arrco, refaite sur les
     revenus que TRAJECTOiRE a portés au compte (`calculePtCotisesComplementaire` :
     le revenu au plafond, fois le taux, divisé par la valeur d'achat de l'année) :
-    aux taux MOYENS, ce sont les points de TRAJECTOiRE ; aux taux MINIMAUX, ceux
-    du dépôt, à 0,5 % près. L'écart des points n'est donc que la convention des
-    taux (TAUX_CONTRACTUELS). Les carrières de non-cadres seules, sans chômage, ni
-    AVPF, ni année partagée."""
+    aux taux MOYENS, ce sont les points de TRAJECTOiRE ; aux mêmes jusqu'en 2018, et
+    au taux unique de l'accord ensuite, ceux du dépôt, à 0,5 % près. L'écart des
+    points n'est donc que le taux d'après 2019 (TAUX_CONTRACTUELS). Les carrières de
+    non-cadres seules, sans chômage, ni AVPF, ni année partagée."""
     parametres = _parametres(temoin)
     achat: dict[str, dict[int, float]] = {}
     for ligne in temoin["parametres_trajectoire"]["valeur_achat"]:
@@ -846,16 +858,17 @@ def test_les_points_du_depot_sont_ceux_de_trajectoire_aux_taux_minimaux(temoin, 
                 or code.startswith(("cor_1_", "cor_3_", "cor_4_", "cor_10_", "rg_cadre"))
                 or not montants_confrontes(cas)):
             continue
-        moyens = minimaux = 0.0
+        moyens = au_droit = 0.0
         for annee, revenu, _, _ in _annees_cnav(cas):
             caisse = "Arrco" if annee < 2019 else "Agirc-Arrco"
             assiette = min(revenu, parametres[annee]["pss"]) / valeur_achat(caisse, annee)
             moyens += assiette * parametres[annee]["txCotARRCOsalempl_t1"]
-            minimaux += assiette * parametres[annee]["txCotMIN_ARRCOsalempl_t1"]
+            au_droit += assiette * parametres[annee][
+                "txCotARRCOsalempl_t1" if annee < 2019 else "txCotMIN_ARRCOsalempl_t1"]
         depot, _ = mesures[code]
         points_depot = sum(p for r, p in depot["points"].items() if r in COMPLEMENTAIRES)
         assert sum(traj["points"].values()) == pytest.approx(moyens, rel=5e-3), code
-        assert points_depot == pytest.approx(minimaux, rel=5e-3), code
+        assert points_depot == pytest.approx(au_droit, rel=5e-3), code
         verifies += 1
     assert verifies >= 12
 

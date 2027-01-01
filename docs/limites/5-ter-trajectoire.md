@@ -408,8 +408,8 @@ moyen des entreprises, comme les cas types du COR, quand les fiches portent le
 taux minimal de l'accord, que le taux moyen dépasse d'un tiers sur la tranche 1
 et des trois quarts sur la tranche B avant 1994
 (`regimes/taux_moyens_agirc_arrco.csv`, de TRAJECTOiRE). Le simulateur
-individuel garde le taux minimal, le seul que la caisse oppose à toute
-entreprise ; le choix reste au propriétaire (registre des modèles, 138.13).
+individuel y cotise aussi le salarié du privé jusqu'en 2018, le taux de son
+entreprise n'étant pas demandé, et au taux unique ensuite (§ 3).
 
 **Les carrières que la grille ne connaît pas (action 147, étape 11).** La
 grille représente directement quelques interruptions pour enfants,

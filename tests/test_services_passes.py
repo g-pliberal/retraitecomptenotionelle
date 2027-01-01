@@ -26,10 +26,10 @@ def simulateur(request) -> Simulateur:
     return facade.simulateur_du_test(request)
 
 
-def _carriere(simulateur, affiliation, naissance):
+def _carriere(simulateur, affiliation, naissance, age_debut=21):
     return simulateur.carriere_simple(
         annee_naissance=naissance, sexe="F", affiliation=affiliation, mois_naissance=1,
-        age_debut=21, age_liquidation=64, niveau_salaire=1.0, profil_carriere="plat")
+        age_debut=age_debut, age_liquidation=64, niveau_salaire=1.0, profil_carriere="plat")
 
 
 def _points(simulateur, carriere) -> dict[tuple[str, int], float]:
@@ -97,15 +97,29 @@ def test_le_compte_ne_porte_pas_les_services_passes(simulateur):
 
 def test_les_services_passes_valent_une_annee_cotisee(simulateur):
     """À une pension prise depuis 1995, l'année calédonienne de 1980 vaut les
-    points de la même année cotisée en métropole, et 1958 ceux de l'UNIRS ;
-    leurs points sont estimés."""
+    points de la même année cotisée en métropole au taux obligatoire, celui de
+    l'adhésion de 1995 (accord du 29 août 1994), et 1958 ceux de l'UNIRS ; leurs
+    points sont estimés. L'agricole dit le taux obligatoire de l'Arrco : le
+    privé cotise au taux de son entreprise (`taux_des_entreprises_agirc_arrco`)."""
     caledonienne = _points(simulateur, _carriere(simulateur, CALEDONIEN, 1937))
     metropole = _points(simulateur, _carriere(simulateur, "salarie_prive_non_cadre", 1937))
-    assert caledonienne[("arrco", 1980)] == pytest.approx(metropole[("arrco", 1980)])
+    agricole = _points(simulateur, _carriere(simulateur, "salarie_agricole", 1937))
+    assert caledonienne[("arrco", 1980)] == pytest.approx(agricole[("arrco", 1980)])
+    assert caledonienne[("arrco", 1980)] < metropole[("arrco", 1980)]
     assert caledonienne[("unirs", 1958)] == pytest.approx(metropole[("unirs", 1958)])
     resultat = simulateur.scenario_actuel.calculer(_carriere(simulateur, CALEDONIEN, 1937))
     arrco = {p.regime: p for p in resultat.pensions_par_regime}["arrco"]
     assert arrco.fiabilite.name == "ESTIMEE"
+
+
+def test_avant_21_ans_le_service_passe_caledonien_vaut_les_trois_quarts(simulateur):
+    """L'Arrco valide « 75 % des bases » avant 21 ans (circulaire n° 98-15, GERESO
+    B60.2) : au même salaire, l'année 1960 de celle qui a 18 ans vaut les trois
+    quarts de l'année de celle qui en a 23."""
+    jeune = _points(simulateur, _carriere(simulateur, CALEDONIEN, 1942, age_debut=16))
+    adulte = _points(simulateur, _carriere(simulateur, CALEDONIEN, 1937))
+    assert jeune[("unirs", 1960)] == pytest.approx(0.75 * adulte[("unirs", 1960)])
+    assert jeune[("arrco", 1963)] == pytest.approx(adulte[("arrco", 1963)])
 
 
 def test_une_pension_d_avant_la_generalisation_n_a_pas_d_arrco(simulateur):

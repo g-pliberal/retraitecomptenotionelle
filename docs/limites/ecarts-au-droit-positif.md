@@ -577,7 +577,10 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   demandés à la fédération : la borne haute tombe au soixante-cinquième
   anniversaire, l'âge se comptant en continu, et non la veille du
   soixante-sixième ; l'avenant n° 6, introuvable dans les Journaux officiels
-  lus, est présumé ne pas toucher l'article 4.
+  lus, est présumé ne pas toucher l'article 4. Ces bornes règlent la
+  cotisation : les années travaillées avant vingt et un ans valent pourtant
+  des points, au titre des services passés (fiche `services_passes_unirs`,
+  [système actuel](3-systeme-actuel.md)).
 - **Pénibilité ; le handicap, l'invalidité et l'inaptitude en partie.** La
   pénibilité est une autre porte du départ anticipé, qui demande des
   informations professionnelles que le modèle ne collecte pas : un assuré qui

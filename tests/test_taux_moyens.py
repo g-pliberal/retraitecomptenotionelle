@@ -4,7 +4,8 @@ Les fiches de l'Arrco et de l'Agirc portent le taux contractuel MINIMAL de
 l'accord ; les cas types du COR cotisent au taux MOYEN des entreprises, et la
 page Coût, sous ses conventions, aussi (``taux_moyens_agirc_arrco.csv``,
 ``donnees/regimes.py``, ``dater_les_taux_moyens`` ; action 147 de la feuille
-de route, étape 10).
+de route, étape 10). Le simulateur individuel prend la même moyenne par la fiche
+du seul salarié du privé, jusqu'en 2018 (``tests/test_taux_des_entreprises.py``).
 """
 
 from __future__ import annotations
@@ -31,10 +32,11 @@ def _taux(catalogue: CatalogueRegimes, code: str, assiette: str, annee: int):
     return next(p for p in catalogue[code].de_l_annee(annee) if p.assiette == assiette)
 
 
-def test_le_simulateur_individuel_garde_le_taux_minimal():
-    """La convention est celle de la page Coût : le simulateur individuel
-    cotise au minimum de l'accord, 4 % appelés à 120 % en 1990 ; son jumeau de
-    projection au taux moyen de Trajectoire, 5,42 %."""
+def test_les_fiches_du_simulateur_individuel_gardent_le_taux_minimal():
+    """Redater toutes les fiches est la convention de la page Coût. Celles du
+    simulateur individuel gardent le minimum de l'accord, 4 % appelés à 120 % en
+    1990, que cotisent l'agricole ou le salarié d'outre-mer ; son jumeau de
+    projection les porte au taux moyen de Trajectoire, 5,42 %."""
     from facade import Simulateur
 
     simulateur = Simulateur()

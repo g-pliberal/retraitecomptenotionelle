@@ -210,13 +210,15 @@ versions:
   contenu:
     assurance: >-
       les points d'une année travaillée sur le salaire journalier de référence de
-      l'allocation, aux taux obligatoires de la période — le modèle prête à toute
-      entreprise le taux minimal —, garantie minimale de points comprise de 1989 à 2018
+      l'allocation, aux taux de l'entreprise, dans la limite de 6 % sous le plafond et de
+      16 % au-dessus à l'Arrco, et au moins aux taux obligatoires — le modèle prend pour le
+      salarié du privé la moyenne des entreprises (fiche `taux_des_entreprises_agirc_arrco`)
+      —, garantie minimale de points comprise de 1989 à 2018
     solidarite: >-
       depuis le 1er avril 1984, 8 % sur la tranche B de l'Agirc (12 % pour une entreprise
       née après 1981, `agirc_entreprises_nouvelles`), sans garantie minimale de points ;
-      4 % à l'Arrco, pour les ruptures postérieures au 31 mai 2000 — les taux
-      obligatoires avant, même pour une allocation d'après —, le modèle prenant pour la
+      4 % à l'Arrco, pour les ruptures postérieures au 31 mai 2000 — les taux de
+      l'assurance avant, même pour une allocation d'après —, le modèle prenant pour la
       rupture le premier millésime du chômage qui précède l'ASS sans emploi
       (`points_depuis: 2001`, `ChomageComplementaires.debuts`) ; l'AER, comme l'ASS
     preretraite_fne: >-
@@ -225,9 +227,9 @@ versions:
       `taux_contractuel`) ; un salaire de référence borné à deux plafonds pour une
       convention conclue depuis le 5 mai 1997 ; les taux de l'assurance pour une
       convention d'avant le 1er avril 1984 ; à l'Arrco, 4 % pour une convention du 1er juin
-      2000 ou d'après, les taux obligatoires avant. Le modèle date la convention du premier
-      millésime de la préretraite : deux plafonds dès 1998, l'assurance avant 1984, les
-      taux obligatoires de l'Arrco avant 2001 (`fne`, `solidarite`)
+      2000 ou d'après, les taux de l'assurance avant. Le modèle date la convention du
+      premier millésime de la préretraite : deux plafonds dès 1998, l'assurance avant 1984,
+      et à l'Arrco les taux de l'assurance avant 2001 (`fne`, `solidarite`)
     borne: quatre plafonds de la sécurité sociale (`plafond_salaire_reference`)
     ircantec: les points d'une année travaillée, depuis le 1er août 1977
     salaries_agricoles: >-
@@ -341,12 +343,12 @@ approximations:
   effet: non mesuré
 - version: assurance_et_solidarite_jusqu_en_2018
   ecart: >-
-    Le modèle prête à toute entreprise le taux minimal, et au maître du privé sous contrat
-    aussi, dont le chômage n'était pas validé en 1994 (fiche
-    `taux_complementaires_des_maitres_du_prive`), quand l'Arrco suit le taux d'une
-    entreprise qui cotisait au-dessus, dans la limite de 6 % sur T1 et 16 % sur T2 pour une
-    rupture postérieure au 30 juin 1996, et l'Agirc « le système contractuel de
-    cotisations en vigueur dans l'entreprise » ; avant 1997, le guide renvoie aux « règles
+    L'Arrco suit le taux de l'entreprise à la date de la rupture, et l'Agirc « le système
+    contractuel de cotisations en vigueur dans l'entreprise » : le modèle, qui ne connaît ni
+    l'un ni l'autre, prend la moyenne de l'année chômée pour le salarié du privé (fiche
+    `taux_des_entreprises_agirc_arrco`), et le taux obligatoire pour les autres statuts, le
+    maître du privé sous contrat compris, dont le chômage n'était pas validé en 1994 (fiche
+    `taux_complementaires_des_maitres_du_prive`) ; avant 1997, le guide renvoie aux « règles
     antérieures » et aux automates de calcul de la PRC, « par référence à une période
     d'activité de rattachement » : le salaire d'avant l'interruption en tient lieu.
   effet: non mesuré
@@ -358,8 +360,8 @@ approximations:
     pour antérieure au 1er juin ; la seconde au premier millésime de la préretraite. L'année
     qui départage reste ambiguë : une préretraite commencée en 1984 prend les règles d'après
     le 1er avril 1984, sa convention eût-elle été conclue avant ; une préretraite commencée
-    en 1997 garde quatre plafonds, et une préretraite ou une rupture de 2000 les taux
-    obligatoires de l'Arrco, leur date eût-elle été d'après. Le premier jour propre aux
+    en 1997 garde quatre plafonds, et une préretraite ou une rupture de 2000 les taux de
+    l'assurance à l'Arrco, leur date eût-elle été d'après. Le premier jour propre aux
     départements d'outre-mer (1er mars ou 1er septembre 1980) n'est pas porté : un
     salarié du régime général n'y dit pas où il travaille. La durée minimale de trente
     jours des périodes de 1967 à 1973 se lit sur la ligne, qui compte en mois : elle ne

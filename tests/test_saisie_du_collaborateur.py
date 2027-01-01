@@ -52,7 +52,7 @@ CHEF = {**COLLABORATRICE, "statut": "artisan"}
 #: en juillet 2017, qui saisit sa pension.
 PAR_PENSION = {
     "naissance": "1955-06-01", "sexe": "F", "situation": "retraite",
-    "saisie_par": "pension", "pension": "1200", "montants": "brut",
+    "saisie_par": "pension", "pension": "1300", "montants": "brut",
     "debut": "1975-09-01", "statut": "salarie_prive_non_cadre", "profil": "plat",
     "metier2_debut": "2000-01-01", "metier2_statut": "conjoint_collaborateur_commercant",
     "liquidation": "2017-07-01",

@@ -78,7 +78,8 @@ from pathlib import Path
 
 import pytest
 
-from outils_pont import base_au_depart_declare, droit_et_fige, periode_a_l_effet
+from outils_pont import (base_au_depart_declare, droit_au_taux_minimal, droit_et_fige,
+                         periode_a_l_effet)
 from outils_traitement import du_depot_a_openfisca
 from retraite_notionnelle import pont
 from retraite_notionnelle.calendrier import DateMois
@@ -708,8 +709,9 @@ def _nos_points_arrco(profils: dict[str, dict], droit=droit_et_fige,
 
 @pytest.fixture(scope="module")
 def nos_points_arrco(oracle_arrco) -> dict[str, dict[str, float]]:
-    """L'Arrco du scénario 1 sur chaque profil du témoin, sous son code."""
-    return _nos_points_arrco(_profils(oracle_arrco))
+    """L'Arrco du scénario 1 sur chaque profil du témoin, sous son code, au
+    taux obligatoire : le seul qu'OpenFisca connaisse."""
+    return _nos_points_arrco(_profils(oracle_arrco), droit=droit_au_taux_minimal)
 
 
 def test_le_temoin_de_l_arrco_couvre_le_perimetre_annonce(oracle_arrco):
@@ -959,8 +961,10 @@ def bareme_agirc(oracle_agirc) -> dict:
 
 @pytest.fixture(scope="module")
 def nos_points_agirc(oracle_agirc) -> dict[str, dict[str, float]]:
-    """Les points Agirc du scénario 1 sur chaque profil du témoin, sous son code."""
-    return _nos_points(_profils(oracle_agirc), "agirc", "salarie_prive_cadre")
+    """Les points Agirc du scénario 1 sur chaque profil du témoin, sous son
+    code, au taux obligatoire : le seul qu'OpenFisca connaisse."""
+    return _nos_points(_profils(oracle_agirc), "agirc", "salarie_prive_cadre",
+                       droit=droit_au_taux_minimal)
 
 
 @pytest.fixture(scope="module")
@@ -1923,7 +1927,7 @@ def _mesurer_la_section_b(exemple: dict, carriere, cle: str, droit) -> dict:
 
 GRANDEURS_DU_RESULTAT = {"trimestres_valides", "trimestres_requis", "taux_liquidation",
                          "pension_base_sur_sam", "trimestres_de_coordination",
-                         "pensions_annuelles_des_regimes"}
+                         "pension_agirc_arrco_mensuelle", "pensions_annuelles_des_regimes"}
 
 
 def _carriere_exemple(exemple: dict, decalage_mois: int = 0, sans_enfants: bool = False,
@@ -2347,6 +2351,9 @@ def _mesurer(exemple: dict, carriere, resultat, cle: str, droit=droit_et_fige):
         base = next(p["montant"] for p in resultat["pensions_par_regime"]
                     if p["regime"] == "regime_general")
         return base / 12
+    if cle == "pension_agirc_arrco_mensuelle":
+        return sum(p["montant"] for p in resultat["pensions_par_regime"]
+                   if p["regime"] in REGIMES_DE_L_AGIRC_ARRCO) / 12
     if cle == "pensions_annuelles_des_regimes":
         # La pension annuelle brute d'un régime nommé : ce que publie un
         # régime dont la pension ne tient ni à un taux ni à un salaire.
@@ -2670,6 +2677,7 @@ TOLERANCES = {
     # La formule écrit le taux au millième de point.
     "taux_des_regimes": {"abs": 5e-6},
     "pension_regime_general_mensuelle": {"abs": 0.05},
+    "pension_agirc_arrco_mensuelle": {"abs": 0.05},
     # Tronquée au centime, comme la caisse la calcule.
     "majoration_exceptionnelle_mensuelle": {"abs": 1e-9},
     "pensions_annuelles_des_regimes": {"abs": 0.5},
@@ -2697,7 +2705,12 @@ TOLERANCES = {
 
 
 #: Les montants qu'un exemple peut publier à peu près (``a_pres``).
-MONTANTS_ENTIERS = ("pension_regime_general_mensuelle", "pensions_annuelles_des_regimes")
+MONTANTS_ENTIERS = ("pension_regime_general_mensuelle", "pension_agirc_arrco_mensuelle",
+                    "pensions_annuelles_des_regimes")
+
+#: Les lignes du modèle dont les points font, depuis 2019, une seule retraite
+#: complémentaire : ceux de l'Arrco et de l'Agirc y sont convertis.
+REGIMES_DE_L_AGIRC_ARRCO = ("unirs", "arrco", "arrco_tranche_2", "agirc", "agirc_arrco")
 
 
 def _concorde(cle: str, mesure, valeur, a_pres: float | None = None) -> bool:

@@ -621,7 +621,8 @@ export class Simulateur {
     // points au taux moyen des entreprises, comme ses cas types.
     this.catalogue = new CatalogueRegimes(
       paquet, { tauxMoyens: Boolean(parametres.conventions_cor) });
-    this.affiliations = new Affiliations(paquet);
+    this.affiliations = new Affiliations(
+      paquet, { tauxDesEntreprises: !parametres.conventions_cor });
     // Aucune pension n'en dépend : les effectifs de retraités par caisse ne
     // servent qu'aux AGRÉGATS, où ils disent ce que chaque cas type pèse.
     this.effectifs = new EffectifsRetraites(paquet);

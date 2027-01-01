@@ -1606,7 +1606,9 @@ n'agit qu'au 1er janvier suivant. Ce que la règle déplace, dans le dépôt mê
    douze plafonds mensuels, les années où il a changé en cours d'année.
 6. **L'Arrco et l'Agirc au-delà du taux obligatoire** (données) : ce que les
    accords en disent, et, à défaut, ce que les points du relevé en montrent
-   (action 180).
+   (action 180). **Fait le 1er janvier 2027** par l'action 194 : l'entreprise
+   choisissait son taux jusqu'en 2018, le modèle prend la moyenne que publie la
+   DREES (fiche `taux_des_entreprises_agirc_arrco`).
 
 **Ce que le propriétaire tranche** : si la règle du 1er janvier tombe partout,
 paramètres du scénario 1 compris, ou pour les seuls taux de cotisation.
@@ -8595,16 +8597,17 @@ Il a validé la maquette des caisses et choisi de l'intégrer au site.
 ### 194. La carte de justesse : l'état de chaque partie du simulateur calculé depuis ses preuves, puis prouvé régime par régime — `en cours`
 
 **Reprise, au 1er janvier 2027.** Le propriétaire a choisi de faire passer les
-chiffres extérieurs avant tout nouveau test. Chaque test dit maintenant ce
-qu'il prouve, et le tableau de bord (`docs/etat.md`, section 1) compte, régime
-par régime, les pensions entières comparées à celles qu'on publie. Le régime
-général est fait : vingt pensions publiées, aucune erreur chez nous
-(`194/2027-01-01-regime-general-pensions-publiees.md`). Le propriétaire décide
-du rythme des autres régimes. Le prochain est l'Agirc-Arrco : pour une carrière
-au Smic, le ministère publie 337 € par mois et le modèle rend 295 €, parce qu'il
-compte le taux minimal de cotisation et non le taux moyen des entreprises. L'ordre
-et la consigne sont dans `194/2027-01-01-ce-que-prouvent-les-tests.md`. Restent
-aussi 145 versions de règles qui nomment un texte sans le citer
+chiffres extérieurs avant tout nouveau test. Chaque test dit ce qu'il prouve, et
+le tableau de bord (`docs/etat.md`, section 1) compte, régime par régime, les
+pensions entières comparées à celles qu'on publie. Deux régimes sont faits. Le
+régime général : vingt pensions, aucune erreur chez nous
+(`194/2027-01-01-regime-general-pensions-publiees.md`). L'Agirc-Arrco :
+trente et une pensions, vingt-quatre retrouvées, deux erreurs à nous corrigées, le
+taux minimal prêté à toutes les entreprises et les années d'avant 21 ans
+(`194/2027-01-01-agirc-arrco-pensions-publiees.md`). Le propriétaire décide du
+rythme ; les prochains sont l'Ircantec, puis la fonction publique, avec la même
+consigne (`194/2027-01-01-ce-que-prouvent-les-tests.md`). Restent aussi 145
+versions de règles qui nomment un texte sans le citer
 (`194/2026-12-06-inventaire-de-la-tracabilite.md`), et une question au
 propriétaire : l'Agirc-Arrco se présume-t-elle demandée avant le régime
 général ?

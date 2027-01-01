@@ -1,0 +1,19 @@
+date: "2027-01-01"
+session: "action 194 : l'Agirc-Arrco comparée aux pensions publiées, le taux de l'entreprise jusqu'en 2018 et les années d'avant vingt et un ans"
+consulte: >-
+  Le guide réglementaire Agirc-Arrco du 10 mars 2016, titres V (cotisations) et VII (chômage) ; l'annexe A à l'accord du 8 décembre
+  1961, article 23 ; les fiches B60 et B63 des « Retraites » de GERESO ; l'article 6 de la convention du 14 mars 1947 ; les protocoles
+  de l'Unédic du 2 janvier 1990, du 19 septembre 1996 et du 16 décembre 2009, et l'accord du 19 octobre 1998 ; l'étude des régimes
+  complémentaires de la CEE de 1967, pour l'UNIRS ; les circulaires Arrco n° 97-50 et 98-15. Les cas types de la Direction de la sécurité
+  sociale de septembre 2012 et de janvier 2023. La veille du jour (python scripts/veille_droit.py) : rien sur ce sujet ; la base de la
+  Cnav n'a pas répondu (« Service Unavailable »), le site de l'Agirc-Arrco n'est pas joignable d'ici.
+trouve: >-
+  Jusqu'en 2018, l'entreprise cotisait au minimum de l'accord ou au-dessus, et ses salariés en avaient les points. Le modèle prêtait le
+  minimum à tous ; il prend la moyenne que publie la DREES (taux_des_entreprises_agirc_arrco). Au chômage, les points suivent
+  l'entreprise, dans une limite, mais l'Unédic ne cotise qu'aux taux obligatoires : le compte notionnel ne bouge pas. Les années d'avant
+  vingt et un ans, jusqu'en 1973, ne donnaient rien ; la caisse les valide aux trois quarts (services_passes_unirs). Un cadre au double
+  du plafond, né en 1948 : 1 340 € par mois de l'Agirc au lieu de 962, quand le ministère publie 1 345.
+reste: >-
+  Le taux de chaque entreprise, que la saisie ne demande pas. Les taux moyens d'avant 1993, que la DREES tient constants, et ceux du
+  salarié agricole et de l'outre-mer, que rien de ce qui a été lu ne donne. Les institutions de l'UNIRS qui validaient entières les
+  années d'avant vingt et un ans. Le partage des taux de l'Agirc avant 1994, déduit des taux obligatoires et non lu.

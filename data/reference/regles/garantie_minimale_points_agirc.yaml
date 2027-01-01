@@ -158,9 +158,10 @@ versions:
       22 décembre 1995 « à titre conservatoire et précaire » pendant la négociation, en
       disant qu'il « permet de calculer » la garantie, il précède l'accord du 25 avril
       1996, qui majore de 4 % celui de 1996 (article 1er). Le modèle prête à
-      l'entreprise le taux minimal de la tranche B — 8 % jusqu'en 1993 (12 % aux
-      entreprises nouvelles), 10 % en 1994, 12 % en 1995, 13 % en 1996 — et sert la part
-      du forfait qui lui revient, au prix de l'année : 72 points en 1989 et en 1990. Il ne
+      l'entreprise le taux moyen de la tranche B — 13,9 % en 1989, 15,16 % en 1996 (fiche
+      `taux_des_entreprises_agirc_arrco` ; 12 %, le minimum, aux entreprises nouvelles) —
+      et sert la part du forfait qui lui revient, au prix de l'année : 125 points en 1989
+      et en 1990, entre les 72 d'une entreprise à 8 % et les 144 d'une entreprise à 16 %. Il ne
       connaît que des cadres : l'article 36, que l'accord de 1988 nomme, que le guide de
       2016 nomme encore avec l'annexe IV, et que la rédaction de 2018 de l'article 6 ne
       nomme plus, lui est étranger.
@@ -374,7 +375,7 @@ versions:
         contractuel de la période et divisé par 16 %, sans pouvoir dépasser le forfait
       prix_du_point: le salaire de référence de l'année, au taux d'appel de l'année
   exemples: [agirc_gmp_2004, agirc_gmp_2005, agirc_gmp_2006, agirc_gmp_2007, agirc_gmp_2008,
-    agirc_arrco_gmp_2017, audiens_gmp_2018, agirc_arrco_gmp_2018]
+    agirc_arrco_gmp_2017, audiens_gmp_2018, agirc_arrco_gmp_2018, dss_2012_cas_2e, dss_2012_cas_2f]
 - id: eteinte_avec_la_fusion
   statut: lue
   textes:
@@ -427,10 +428,10 @@ approximations:
   effet: non mesuré
 - version: cent_quarante_quatre_points
   ecart: >-
-    Le modèle prête à l'entreprise le taux contractuel minimal de la tranche B, et sert la
-    garantie à ce taux : 72 points de 1989 à 1993, quand une entreprise à 16 % en donnait
-    144. Le taux de l'entreprise, que la saisie ne porte pas, décidait aussi de ses autres
-    points de tranche B ; la garantie le suit.
+    Le modèle prête à l'entreprise le taux moyen de la tranche B, et sert la garantie à ce
+    taux : 125 points en 1990, quand une entreprise à 8 % en donnait 72 et une entreprise à
+    16 %, 144. Le taux de l'entreprise, que la saisie ne porte pas, décidait aussi de ses
+    autres points de tranche B ; la garantie le suit.
   effet: non mesuré
 - version: cent_vingt_points
   ecart: >-
@@ -450,17 +451,18 @@ approximations:
   ecart: >-
     L'allocation chômeurs âgés — une allocation de l'Unédic, créée en 1997 pour le
     chômeur qui réunit 160 trimestres et fermée aux entrées nouvelles le 1er janvier 2002
-    — n'est pas distinguée des autres : le modèle, qui prête à toute entreprise le taux
-    minimal, sert à tout allocataire le taux minimal assorti de la garantie, ce que la
-    décision du 10 mars 1997 donnait au titulaire de l'ACA, et porte au compte ce que
+    — n'est pas distinguée des autres : le modèle sert à tout allocataire le taux moyen des
+    entreprises assorti de la garantie, quand la décision du 10 mars 1997 ne donnait au
+    titulaire de l'ACA que le taux minimal et la sienne, et porte au compte ce que
     l'Unédic verse pour lui comme pour les autres — le protocole du 2 janvier 2004 range
     cette allocation parmi celles pour lesquelles elle cotise à l'Agirc (art. 1er et 3),
     quand la décision de 1997 parle de points « sans contrepartie de cotisations ».
     L'achat facultatif du reste du système de l'entreprise, pour la moitié de la
     cotisation, n'est pas modélisé.
   effet: >-
-    aucun au taux minimal que le modèle prête à toute entreprise : l'allocataire de l'ACA
-    et les autres y valident les mêmes points
+    sous le plafond, le titulaire de l'ACA reçoit du modèle 116 points au lieu de 105 en
+    1997, et 118 au lieu de 112,5 en 1998 ; aucun écart depuis 1999, où le taux minimal
+    atteint 16 %
 - version: [cent_quarante_quatre_points, cent_vingt_points]
   ecart: >-
     Pour une année de chômage indemnisé, le compte notionnel porte 60 % du forfait de
@@ -970,6 +972,11 @@ historique:
   entrées nouvelles le 1er janvier 2002, gardait la garantie comme les autres. Restent,
   hors d'atteinte en ligne, l'avenant de 1991, l'avenant A-145, les circulaires de
   l'Agirc de 1989 à 1998 et le texte de la décision du 10 mars 1997.
+- >-
+  2027-01-01 — le salarié du privé cotise au taux moyen des entreprises, et non au minimum
+  de l'accord (fiche `taux_des_entreprises_agirc_arrco`, action 194) : la garantie, qui se
+  proratise sur ce taux, passe de 72 à 125 points en 1990, et rejoint 120 en 1999. Les
+  entreprises nouvelles gardent le leur.
 effet: >-
   Tout cadre payé sous le salaire charnière entre 1989 et 2018 — 1,11 plafond en 2018 —,
   surtout en début de carrière. Pour une cadre née en 1975, entrée à 22 ans et payée
@@ -977,10 +984,11 @@ effet: >-
   (5 802 € de part salariale) : mesurée avec et sans elles, sa pension monte de 563 € par
   an au scénario 2, de 1 496 € au scénario 4 et de 1 588 € au scénario 6 ; le scénario 1,
   qui sert ses 2 618 points, et les scénarios 3 et 5, qui les convertissent à la bascule,
-  ne bougent pas. Avant 1999, la garantie suit le taux minimal de l'entreprise : un cadre
-  entré en 1990 sous le plafond acquiert 3 217 points Agirc, et non les 3 645 qu'une
-  garantie de 144 points à tout taux lui donnait, soit 177 € de pension par an de moins
-  au scénario 1 et 160 € aux scénarios 4 et 6. Une année
+  ne bougent pas. Ces mesures sont d'octobre 2026, au taux obligatoire ; la moyenne des
+  entreprises y ajoute 16 points, ceux de 1997 et de 1998. Avant 1999, la garantie suit le taux moyen des entreprises : un cadre
+  entré en 1990 sous le plafond acquiert 3 543 points Agirc, 1 881,71 € de pension par an au
+  scénario 1, entre les 3 217 du taux minimal (1 708,74 €) et les 3 645 qu'une garantie de
+  144 points à tout taux lui donnerait. Une année
   de chômage indemnisé, sous le plafond, vaut les points de la garantie comme une année
   travaillée, et le compte en reçoit le forfait : le témoin
   `garantie_minimale_cadre_sous_le_plafond`, une cadre née en 1975 au chômage en 2005,
