@@ -2429,7 +2429,7 @@ class ValeursPoint:
     """
 
     #: Les indices qu'un prix d'achat peut suivre au-delà du dernier barème.
-    INDICES_DU_PROLONGEMENT = ("salaire_moyen",)
+    INDICES_DU_PROLONGEMENT = ("prix", "salaire_moyen")
     #: Ceux qu'une convention de projection peut faire suivre à une valeur du
     #: point (``conventions_points`` de ``macro/hypotheses_projection.yaml``).
     INDICES_DES_CONVENTIONS = ("prix", "salaire_moyen")

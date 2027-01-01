@@ -306,6 +306,23 @@ garde le rendement au plafond du règlement, <!--chiffre:cellule(data/reference/
 sur une carrière entière à venir, un revenu qui croît avec les salaires y passe de
 plus en plus dans les tranches hautes, et la pension en ressort trop haute.
 
+**Celles des artistes-auteurs (IRCEC) le sont** depuis le 1er janvier 2027, par
+`scripts/fetch/ircec_points.py` : le RAAP de tous, le RACD des auteurs dramatiques, le
+RACL des auteurs lyriques. Le prix et la valeur du point sont publiés depuis 2017, et
+en 2014 ; le décret donne le prix du RAAP depuis l'origine, par la classe de six points.
+Le rendement du RACL a perdu un quart de 2012 à 2026, et servir toute une carrière au
+dernier ôtait près d'un cinquième de ses deux complémentaires à l'auteur lyrique né en
+1959 et payé au salaire moyen. Cinq réserves. Avant 2012, le rendement du RACL est estimé,
+entre celui que donne le prix de 1964 et celui de 2012 ; celui du RACD, que la caisse dit
+constant depuis 2006, est supposé l'être plus tôt ; et la valeur du point du RAAP d'avant
+2010 est estimée, d'après les rendements publiés. Les minimums et les maximums de points,
+par an et par carrière, sont lus depuis 2014, et supposés avant. Passé
+<!--chiffre:valeur(data/reference/regimes/ircec_racd.yaml:liquidation.du=2014-01-01.points_maximum_de_la_carriere)-->120 000<!--/--> points, le RACD n'appelle plus qu'une cotisation de solidarité : le modèle
+prélève encore le taux entier, ce qui touche le compte notionnel, non la pension. À qui
+part avec peu de points et le demande, le RACD rembourse ses cotisations : le modèle sert
+la pension. Après 2026, le prix et la valeur du point suivent les prix, ce qu'aucun texte
+ne dit.
+
 **La complémentaire des médecins est raccordée** : la chronologie de la CARMF
 donne, pour chaque année depuis que la cotisation est toute proportionnelle,
 la cotisation maximale, les dix points qu'elle attribue et la valeur du point,

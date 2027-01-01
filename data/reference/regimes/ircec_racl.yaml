@@ -4,7 +4,7 @@ nom: >-
   Régime de retraite complémentaire des auteurs et compositeurs lyriques (RACL, IRCEC)
 famille: liberal
 etage: complementaire
-source_id: legifrance_textes
+source_id: ircec_points
 fiabilite: estimee
 creation: 1962
 fermeture: null
@@ -34,12 +34,16 @@ inventaire:
     - {reference: "décret n° 61-1304 du 4 décembre 1961 relatif au régime d'assurance vieillesse complémentaire des auteurs et compositeurs de musique, article 1", id: LEGIARTI000018123908, fiche: "décret n° 61-1304 du 4 décembre 1961, article 1er : le régime"}
     - {reference: "décret n° 61-1304, article 3 : 5 % des droits de l'année précédente, 6,5 % depuis le 1er janvier 2012", id: LEGIARTI000025102783, fiche: "décret n° 61-1304, article 3 : 6,5 % des droits depuis 2012"}
     - {reference: "arrêté du 9 mars 1987 portant approbation des modifications apportées aux régimes complémentaires de retraite", id: LEGIARTI000006784842}
+    - {reference: "arrêté du 10 juillet 1964 : fixation à 2,24 F du coefficient de référence, le prix du point", id: JORFTEXT000000442797}
+    - {reference: "règlement du RACL, articles 16, 17 et 20, rédaction du 17 avril 2024 (ircec.fr) : 20 à 2 750 points par an, arrondis à l'unité, 55 000 au plus par carrière", id: null}
     - {reference: "mémo des valeurs 2026 de l'IRCEC (6,5 % des droits, prix d'achat 10,304 €, valeur de service 0,618 €)", id: null}
   manque: >-
-    Le barème du point vient du seul mémo 2026 de l'IRCEC, appliqué à
-    toute la carrière ; le seuil d'affiliation (3 170
-    €) est ignoré et le plafond de 435 938 € arrondi à huit plafonds de la
-    Sécurité sociale.
+    Le prix d'achat et la valeur de service du point sont publiés depuis 2017, et
+    en 2014 ; de 2012 à 2016, ils sont déduits du rendement que trace la Cour des
+    comptes ; avant, ils sont estimés, entre le prix de 1964, que fixe un arrêté,
+    et le rendement de 2012. Le minimum de 85 points par an, en vigueur en 2013,
+    est supposé depuis l'origine, comme les maximums de 2 750 points par an et de
+    55 000 par carrière.
     La minoration de l'IRCEC est lue depuis 2014 ; avant, le coefficient
     de 2013 est présumé depuis l'origine du régime, et les générations
     nées avant 1955 jusqu'en 2024 restent approchées (voir
@@ -47,7 +51,7 @@ inventaire:
 structure:
   type_calcul: points
 liquidation:
-  - du: 1962-01-01
+  - du: 1961-01-01
     au: 2014-01-01
     age_ouverture: 60
     age_taux_plein: 65
@@ -57,6 +61,7 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.015
     surcote_par_trimestre: null
+    points_maximum_de_la_carriere: 55000
     abattement_points: minoration_ircec_avant_2014
     age_sans_coefficient_de_l_inapte: 60
     textes:
@@ -64,6 +69,9 @@ liquidation:
       age_ouverture: {id: JORFARTI000028254004, depuis: "2013-11-21"}
     avantages_non_contributifs: [reversion]
     notes: >-
+      LA LIGNE COMMENCE EN 1961, avec les revenus que le premier exercice, 1962,
+      appelle (cotisation) : le chargeur veut couverte chaque année cotisée.
+      Aucune pension n'en vient avant 1962.
       ÂGE MINIMUM : soixante ans, quelle que soit la génération : « Age
       minimum de liquidation 60 » à la colonne « COEFFICIENT ACTUEL » de
       l'annexe de l'arrêté du 21 novembre 2013 ; l'âge de L. 161-17-2 n'entre
@@ -80,17 +88,13 @@ liquidation:
       l'ancien article n'étant pas lu, et le moteur le servait déjà par la
       décote du régime de base. Avant soixante ans, âge minimum de
       l'annexe, la décote du régime de base, comme avant.
-      TAUX : l'article 3 du décret n° 61-1304 le fixe, 5 % jusqu'aux
-      droits de 2010 et 6,5 % depuis (voir les périodes de cotisation) ;
-      l'article 1er ne fixe qu'un seuil d'affiliation et renvoie au
-      règlement (LEGIARTI000006781613, LEGIARTI000018123908 dès 2004 ;
-      arrêté du 9 mars 1987, LEGIARTI000006784842, statuts modifiés sans
-      être reproduits) ; le mémo 2026 de l'IRCEC écrit 6,5 % des droits compris entre 3 170,46 €
-      et 435 938,46 € — un peu plus de neuf plafonds, la fiche s'arrête à
-      huit, borne la plus proche, et ignore le seuil. POINTS : prix
-      d'achat 10,304 €, valeur de service 0,618 € en 2026, soit 6,0
-      centimes de rente par euro dans `rendements_points.csv`, appliqués à
-      toute la carrière ; niveau `estimee`. Âges de la fiche
+      TAUX, MINIMUM ET MAXIMUM : voir les périodes de cotisation. LE POINT : le
+      prix d'achat et la valeur de service de chaque exercice sont dans
+      `valeurs_point.csv`, publiés par la caisse depuis 2017, et en 2014, déduits
+      ou estimés les autres années (`scripts/fetch/ircec_points.py`). Au-delà de
+      2026, les deux suivent les prix (`prolongement_points.csv`). Jusqu'au 1er
+      janvier 2027, la fiche servait toute la carrière au rendement de 2026,
+      6,00 %, quand la caisse en a servi plus de 8 % en 2012. Âges de la fiche
       `ircec_raap`.
   - du: 2014-01-01
     au: 2024-05-03
@@ -104,6 +108,7 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
+    points_maximum_de_la_carriere: 55000
     abattement_points: minoration_racl_2014_2024
     age_sans_coefficient_de_l_inapte: age_legal_par_generation
     avantages_non_contributifs: [reversion]
@@ -142,6 +147,7 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
+    points_maximum_de_la_carriere: 55000
     abattement_points: minoration_racl_2014_2024
     age_sans_coefficient_de_l_inapte: age_legal_par_generation
     avantages_non_contributifs: [reversion]
@@ -168,6 +174,7 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
+    points_maximum_de_la_carriere: 55000
     abattement_points: minoration_ircec
     avantages_non_contributifs: [reversion]
     sans_coefficient_du_handicape: true
@@ -201,28 +208,68 @@ cotisation:
   # perçus pendant l'année précédente » de 1961 (JO du 6 décembre 1961) à la
   # rédaction du 29 mai 2004 (LEGIARTI000006781615), lu aussi aux décrets
   # n° 66-315 et n° 78-853 ; « 6,5 % » depuis le 1er janvier 2012 (décret
-  # n° 2011-2074, LEGIARTI000025102783), donc sur les droits de 2011.
-  - du: 1962-01-01
+  # n° 2011-2074, LEGIARTI000025102783), donc sur les droits de 2011. Le premier
+  # exercice, 1962, est celui des droits de 1961.
+  - du: 1961-01-01
     au: 2011-01-01
-    assiette: plafonnee_8_pass
+    assiette: deplafonnee
     taux_cotisation_retraite: 0.0500
+    bornes_en_points: {minimum: 85, maximum: 2750}
+    cotisation_appelee_l_annee_suivante: true
+    arrondi_des_points_de_l_annee: 1
+    notes: >-
+      LES DROITS DE L'ANNÉE, AU PRIX DE L'ANNÉE SUIVANTE : la cotisation est un
+      pourcentage « des droits perçus pendant l'année précédente » (décret
+      n° 61-1304, article 3). Les droits de 2016, appelés en 2017, achètent leurs
+      points à 8,258 €.
+      LE MINIMUM ET LE MAXIMUM SONT EN POINTS. L'adhérent cotise « dans les
+      limites d'une attribution annuelle de 20 points au minimum et de 2 750
+      points au maximum » (règlement du 17 avril 2024, article 17) ; qui n'a pas
+      perçu de quoi ouvrir ce minimum n'est pas tenu de cotiser (article 16).
+      L'arrêté du 21 novembre 2013 (JORFARTI000028254004) remplace « 85 » par
+      « 20 » à l'article du minimum : 85 points jusqu'à l'exercice 2013, 20
+      depuis. Les 85 et les 2 750 points sont supposés depuis l'origine, faute
+      des règlements d'avant. Qui n'atteint pas le minimum peut cotiser
+      volontairement (article 19) : le modèle ne le présume pas.
+      L'ARRONDI : le quotient est arrondi « à l'unité la plus voisine » (article
+      20). Le guide de 2026 imprime « 145 points » pour 145,57, quand ceux de
+      2017, 2019 et 2020 arrondissent au plus proche.
   - du: 2011-01-01
-    au: 2014-01-01
-    assiette: plafonnee_8_pass
+    au: 2013-01-01
+    assiette: deplafonnee
     taux_cotisation_retraite: 0.0650
+    bornes_en_points: {minimum: 85, maximum: 2750}
+    cotisation_appelee_l_annee_suivante: true
+    arrondi_des_points_de_l_annee: 1
+  - du: 2013-01-01
+    au: 2014-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.0650
+    bornes_en_points: {minimum: 20, maximum: 2750}
+    cotisation_appelee_l_annee_suivante: true
+    arrondi_des_points_de_l_annee: 1
+    notes: >-
+      Les droits de 2013, que l'exercice 2014 appelle : le minimum passe de 85 à
+      20 points.
   - du: 2014-01-01
     au: 2025-01-01
-    assiette: plafonnee_8_pass
+    assiette: deplafonnee
     taux_cotisation_retraite: 0.0650
+    bornes_en_points: {minimum: 20, maximum: 2750}
+    cotisation_appelee_l_annee_suivante: true
+    arrondi_des_points_de_l_annee: 1
   - du: 2025-01-01
-    assiette: plafonnee_8_pass
+    assiette: deplafonnee
     taux_cotisation_retraite: 0.0650
+    bornes_en_points: {minimum: 20, maximum: 2750}
+    cotisation_appelee_l_annee_suivante: true
+    arrondi_des_points_de_l_annee: 1
 
 # LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "5e72c39a26e1"}
+  relue: {le: 2027-01-01, regle: "4469fee4e020"}
   ident: ircec_racl
   rang: 400
   famille: independant
@@ -244,6 +291,6 @@ caisse:
     {cotisants} cotisants en {annee}, {cotisants_premiere_annee} en
     {premiere_annee}.
   simulateur: >-
-    Ce que rapporte un point en 2026 est appliqué à toute la carrière, et le
-    revenu minimum pour être affilié est ignoré.
+    Le prix et la valeur du point sont publiés depuis 2017, et estimés avant ; le
+    minimum de points à acheter dans l'année est supposé avant 2013.
   chiffres: {suivi: caisse}

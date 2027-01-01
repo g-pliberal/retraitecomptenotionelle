@@ -992,6 +992,20 @@ def _champs_du_paquet(p) -> dict:
                        ("trimestres", "affilies_depuis", "affilies_avant", "avant_l_age"),
                        p.premiers_trimestres_dispenses))}
                    if p.premiers_trimestres_dispenses else {}),
+                # Le RAAP et le RACL : absent, l'exercice est l'année du revenu.
+                **({"cotisation_appelee_l_annee_suivante": True}
+                   if p.cotisation_appelee_l_annee_suivante else {}),
+                # Les trois régimes de l'IRCEC : absent, l'arrondi que la table
+                # du moteur dit, ou aucun.
+                **({"arrondi_des_points_de_l_annee": p.arrondi_des_points_de_l_annee}
+                   if p.arrondi_des_points_de_l_annee is not None else {}),
+                # Le RACL et le RACD : absent, aucune borne en points.
+                **({"bornes_en_points": dict(zip(("minimum", "maximum"),
+                                                 p.bornes_en_points))}
+                   if p.bornes_en_points is not None else {}),
+                # Les mêmes : absent, la pension compte tous les points acquis.
+                **({"points_maximum_de_la_carriere": p.points_maximum_de_la_carriere}
+                   if p.points_maximum_de_la_carriere is not None else {}),
                 # Celles de la CAVAMAC : absent, toute la cotisation versée
                 # ouvre des droits.
                 **({"droits_au_taux_de_calcul": True}

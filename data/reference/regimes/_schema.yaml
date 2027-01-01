@@ -1864,6 +1864,15 @@ champs_periode:
     description: "âge avant lequel les trimestres échappent à `trimestres_maximum`"
     defaut: null
 
+  points_maximum_de_la_carriere:
+    description: >-
+      Le total de points au-delà duquel la pension n'en compte pas davantage :
+      « le nombre total des points pris en considération pour le calcul de la
+      pension de retraite ne peut excéder 120 000 » au RACD, 90 000 avant 2014,
+      et 55 000 au RACL (règlements, articles 19 et 20). Le relevé garde les
+      points acquis. `null` : aucun.
+    defaut: null
+
   points_maximum:
     description: >-
       Nombre de points attribués quand l'assiette atteint le repère décrit par
@@ -2295,6 +2304,42 @@ champs_periode:
       « prend fin » cotise « au prorata du nombre de trimestres restant à courir »
       (article 4). Le compte notionnel ne porte pas davantage la cotisation
       dispensée. `null` : aucun.
+    defaut: null
+
+  cotisation_appelee_l_annee_suivante:
+    description: >-
+      La cotisation d'un exercice porte sur le revenu de l'année d'avant. La
+      période reste datée par l'année du revenu, dont elle donne le taux et le
+      seuil d'affiliation ; l'exercice qui suit donne le plafond, le montant de
+      la classe et le prix du point. Le RAAP : « en pourcentage des revenus de
+      la dernière année écoulée », sous le plafond « en vigueur le 1er janvier
+      de l'année au cours de laquelle la cotisation est appelée » (décret
+      n° 62-420, article 2) ; le RACL : « des droits perçus pendant l'année
+      précédente » (décret n° 61-1304, article 3). Cette cotisation est
+      annuelle : ses bornes et sa classe ne se réduisent pas aux mois
+      d'activité, et se partagent entre les métiers d'une même année. Le revenu
+      de l'année du départ n'est jamais appelé (règlement du RAAP, article 23).
+      `false` : le revenu de l'exercice même.
+    defaut: false
+
+  arrondi_des_points_de_l_annee:
+    description: >-
+      Ce à quoi la caisse arrondit les points de chaque année, au plus proche :
+      `1`, l'unité ; `100`, le centième. Le RACL et le RACD, « à l'unité la plus
+      voisine » (règlements, articles 20 et 19) ; le RAAP, à l'entier, puis « au
+      centième le plus proche » depuis l'exercice 2021 (article 20). `null` :
+      celui de `POINTS_ARRONDIS_A_L_ANNEE` (`moteur/js/droit/acquerir.js`), ou
+      aucun.
+    defaut: null
+
+  bornes_en_points:
+    description: >-
+      Les points que la cotisation d'une année ouvre au moins et au plus :
+      `minimum`, sous lequel rien n'est dû, et `maximum`, au-delà duquel la
+      cotisation ne croît plus. Le RACL : « dans les limites d'une attribution
+      annuelle de 20 points au minimum et de 2 750 points au maximum »
+      (règlement, article 17) ; le RACD, 10 000 points. Le prix du point de
+      l'exercice les porte en euros. `null` : aucune.
     defaut: null
 
   droits_au_taux_de_calcul:

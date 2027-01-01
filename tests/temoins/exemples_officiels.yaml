@@ -2339,6 +2339,41 @@ exemples:
     carriere: {naissance: "1962-05-15", sexe: H, affiliation: medecin_liberal, liquidation: "2024-07", age_debut: 30, inaptitude: true}
     attendu: {liquidation_ouverte: true, coefficients_des_regimes: {carmf_complementaire: 1.13, asv_conventionnes: 1.13}}
 
+  # ---- IRCEC : les points d'une année d'auteur ------------------------------
+  # Les guides de la caisse divisent une cotisation par le prix de l'exercice. Au
+  # RAAP et au RACL, l'année est celle des revenus, que l'exercice suivant appelle.
+  - id: ircec_raap_points_des_revenus_de_2016
+    source: {editeur: "IRCEC", reference: "guide de la retraite des artistes-auteurs, édition de 2017, exemple de Spike", verifie_le: "2027-01-01"}
+    enonce: >-
+      20 000 € de revenus de 2016, une cotisation de 1 000 € en 2017, à 5 %, et un
+      prix d'achat de 74,89 € : « 13 » points.
+    carriere: {naissance: "1975-03", sexe: F, affiliation: artiste_auteur, liquidation: "2042-04", age_debut: 22, releve: {2016: 20000}}
+    attendu: {points_de_l_annee: {annee: 2016, ircec_raap: 13}}
+
+  - id: ircec_racd_points_de_2017
+    source: {editeur: "IRCEC", reference: "guide de la retraite des artistes-auteurs, édition de 2017, « Comment calculer votre nombre de points ? », RACD", verifie_le: "2027-01-01"}
+    enonce: >-
+      « Votre cotisation annuelle est de 1 500 euros. Votre nombre de points sera de
+      410 (1 500 euros/3,66 euros = 410 points) » : 8 % de 18 750 € de droits de 2017.
+    carriere: {naissance: "1975-03", sexe: F, affiliation: auteur_dramatique, liquidation: "2042-04", age_debut: 22, releve: {2017: 18750}}
+    attendu: {points_de_l_annee: {annee: 2017, ircec_racd: 410}}
+
+  - id: ircec_racl_points_des_droits_de_2016
+    source: {editeur: "IRCEC", reference: "guide de la retraite des artistes-auteurs, édition de 2017, « Comment calculer votre nombre de points ? », RACL", verifie_le: "2027-01-01"}
+    enonce: >-
+      « 1 500 euros/8,258 euros = 182 points » : 6,5 % de 23 076,92 € de droits de
+      2016, appelés en 2017.
+    carriere: {naissance: "1975-03", sexe: F, affiliation: auteur_lyrique, liquidation: "2042-04", age_debut: 22, releve: {2016: 23076.92}}
+    attendu: {points_de_l_annee: {annee: 2016, ircec_racl: 182}}
+
+  - id: ircec_racd_points_de_2020
+    source: {editeur: "IRCEC", reference: "guide de la retraite des artistes-auteurs, édition de 2020, « Comment calculer votre nombre de points ? », RACD", verifie_le: "2027-01-01"}
+    enonce: >-
+      1 500 € de cotisation à 3,88 € le point en 2020 : « 387 points », pour 18 750 €
+      de droits de 2020.
+    carriere: {naissance: "1975-03", sexe: F, affiliation: auteur_dramatique, liquidation: "2042-04", age_debut: 22, releve: {2020: 18750}}
+    attendu: {points_de_l_annee: {annee: 2020, ircec_racd: 387}}
+
   # ---- Agirc-Arrco : les points d'un salaire ------------------------------
   # Le livret n° 3 de la fédération, « Cotisations et points » (mai 2024),
   # calcule les points de deux salaires au « taux de 6,20 % » et de 17 %, et

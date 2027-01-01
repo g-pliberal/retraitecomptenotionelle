@@ -17,9 +17,11 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   le prix et les tranches que depuis 2015, et ceux d'avant sont estimés. La CAFAT
   de Nouvelle-Calédonie de même : le prix de ses points est lu depuis 2015, leur
   valeur depuis 2014, et l'un et l'autre sont estimés avant (fiche
-  `cafat_valeurs_du_point`).
-  Restent au rendement instantané, faute d'une série de prix d'achat, les
-  complémentaires des pharmaciens et de l'IRCEC, celle des notaires avant 2004,
+  `cafat_valeurs_du_point`). Les trois complémentaires des artistes-auteurs (IRCEC) aussi :
+  leurs prix et leurs valeurs sont lus depuis 2017, et en 2014, et estimés en partie
+  avant (fiche `ircec_points_de_l_annee`).
+  Restent au rendement instantané, faute d'une série de prix d'achat, la
+  complémentaire des pharmaciens, celle des notaires avant 2004,
   quelques petits régimes — tranche B de la Polynésie,
   additionnel des enseignants du privé, gérants de débits de tabac avant 2005, conjoints du
   bâtiment —, et les années postérieures au dernier barème publié de

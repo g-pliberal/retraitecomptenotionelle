@@ -50,6 +50,8 @@ export const COTISATION = new Set([
   "forfait_entier_l_annee_partielle", "cotisation_entiere_l_annee_de_cessation",
   "prorata_au_trimestre_civil", "obligatoire_depuis",
   "premiers_trimestres_dispenses",
+  "cotisation_appelee_l_annee_suivante", "arrondi_des_points_de_l_annee",
+  "bornes_en_points",
   "droits_au_taux_de_calcul",
   "cotisation_par_classes", "part_assurance_maladie_forfait",
   "part_assurance_maladie_taux", "dispense_de_debut", "exemption_passe_l_age",

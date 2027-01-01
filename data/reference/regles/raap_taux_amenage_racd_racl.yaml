@@ -1,9 +1,9 @@
 schema_version: 1
 id: raap_taux_amenage_racd_racl
 intitule: >-
-  Le taux de cotisation au RAAP est la moitié du taux de droit commun pour les personnes
-  tenues de cotiser au RACD ou au RACL : 4 % depuis les revenus de 2019, la moitié
-  de la montée en charge de 2016 à 2018.
+  Le taux de cotisation au RAAP est de 4 % pour les personnes tenues de cotiser au RACD
+  ou au RACL, la moitié de celui de 8 % des autres, dès les revenus de 2016 : la montée
+  en charge de 5 à 8 %, de 2016 à 2019, ne vaut que pour ces derniers.
 regimes: [ircec_raap, ircec_raap_taux_amenage]
 etat: conforme
 effet: >-
@@ -15,10 +15,12 @@ effet: >-
   la pension du RAAP d'un auteur dramatique est exactement la moitié de celle d'un
   artiste-auteur au même revenu. Le texte vise la PERSONNE, la caisse écrit « sur
   les revenus déjà soumis » au RACD ou au RACL : les deux lectures coïncident pour
-  ces statuts, qui portent tout leur revenu au RACD ou au RACL. La moitié des taux
-  de montée en charge de 2016 à 2018 cumule deux textes qu'aucun n'écrit en chiffres.
+  ces statuts, qui portent tout leur revenu au RACD ou au RACL. Jusqu'au 1er janvier
+  2027, la fiche prélevait 2,5, 3 et 3,5 % sur les revenus de 2016 à 2018, la moitié de
+  la montée en charge : le décret n° 2015-1877 n'y déroge qu'« au troisième alinéa du I
+  de l'article 2 », celui du taux des autres, et la caisse prélève 4 % dès 2016.
 sources:
-  lu_le: 2026-09-22
+  lu_le: 2027-01-01
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
@@ -39,6 +41,14 @@ sources:
     url: >-
       https://www.ircec.fr/vos-regimes/raap/cotisations/calcul-taux-cotisations-raap/
     date: 2026-09-22
+  - type: autre
+    reference: >-
+      IRCEC, communiqué du 27 janvier 2016 (« limité à 4 % ») et guide de la retraite de
+      2017, dont l'exemple de Martha, sur ses revenus de 2016, dit « (15 000 x 5% = 750) +
+      (25 000 x 4% = 1 000) » ; celui de 2019 dit de même 7 % et 4 %
+    url: >-
+      https://www.mobilis-paysdelaloire.fr/sites/default/files/p_files/ircec_2017guideretraite_g1ir032017.pdf
+    date: 2027-01-01
 textes_a_rattacher:
 - reference: >-
     décret n° 62-420 du 11 avril 1962, article 2 II, rédaction du décret n° 2015-1877
@@ -46,7 +56,7 @@ textes_a_rattacher:
     avril 2020)
 - reference: >-
     décret n° 2015-1877 du 30 décembre 2015, article 3 II (taux de 5 à 8 % de 2016
-    à 2019)
+    à 2019, « par dérogation au troisième alinéa du I »)
 reformes:
 - ircec_2016
 code:
@@ -54,24 +64,24 @@ code:
     Depuis 2016, `legislation/affiliations.yaml` affilie l'auteur dramatique (SACD) et
     l'auteur lyrique (SACEM), avec le régime général et le RACD ou le RACL, à
     `ircec_raap_taux_amenage` au lieu du RAAP (`Affiliations.regimes`) : ses périodes
-    cotisent jusqu'à trois plafonds à 2,5 % en 2016, 3 % en 2017, 3,5 % en 2018 et 4 %
-    depuis 2019, la moitié des taux du RAAP, et son barème est celui du RAAP
-    (`points_de`) : `acquerir` en cumule les cotisations, revalorisées par les prix
-    jusqu'à la liquidation, que `liquider_chaque_regime` sert au rendement du RAAP
-    (`Rendements.rendement`), et le compte notionnel les reçoit
-    (`ConstructeurCompte._cotisation_ligne`). Le taux vaut pour tout le revenu de ces
+    cotisent à 4 % jusqu'à trois plafonds, et son barème est celui du RAAP
+    (`points_de`) : `acquerir` en compte les points au prix de l'exercice, que
+    `liquiderChaqueRegime` sert à la valeur du point du RAAP (fiche
+    ircec_points_de_l_annee), et le compte notionnel reçoit les cotisations
+    (`ConstructeurCompte._cotisationLigne`). Le taux vaut pour tout le revenu de ces
     deux statuts, qui le portent entier au RACD ou au RACL.
   javascript: >-
-    moteur/js/regimes.js : Affiliations.regimes, Rendements.rendement ;
+    moteur/js/regimes.js : Affiliations.regimes, ValeursPoint.achatProlonge ;
     moteur/js/droit/acquerir.js : acquerir ; moteur/js/droit/liquider.js :
     liquiderChaqueRegime ; moteur/js/compte.js : ConstructeurCompte._cotisationLigne
   parametres: >-
     regimes/ircec_raap.yaml, regimes/ircec_raap_taux_amenage.yaml :
     taux_cotisation_retraite, assiette, points_de ; legislation/affiliations.yaml :
     affiliations.auteur_dramatique.periodes, affiliations.auteur_lyrique.periodes ;
-    regimes/rendements_points.csv : ircec_raap, rendement
+    regimes/valeurs_point.csv : ircec_raap, salaire_reference, valeur_service
   tests:
   - tests/test_ircec_auteurs.py
+  - tests/test_ircec_points.py
   - >-
     tests/test_coupures_au_mois.py, tests/test_cumul_activites.py, tests/test_droit.py
     et tests/test_liquidation.py, qui confrontent les deux moteurs sur des carrières qui

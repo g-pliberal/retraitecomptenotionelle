@@ -104,6 +104,8 @@ cnbf_complementaire,2029,2100,0.0750,estimee
 rafp,2005,2100,0.0389,haute
 # RAAP : 9,05 / 83,03 en 2023 et 9,55 / 87,60 en 2024 font 10,9 % ; le guide
 # 2026 de l'IRCEC donne 9,75 € de service pour 90,30 € d'achat, 10,8 %.
+# Un filet depuis le 1er janvier 2027 : valeurs_point.csv porte toutes les années
+# du RAAP, du RACD et du RACL, et prolongement_points.csv celles d'après 2026.
 ircec_raap,1962,2025,0.1090,haute
 ircec_raap,2026,2100,0.1080,haute
 # CARCDSF complémentaire : rendement RECALCULÉ ANNÉE PAR ANNÉE depuis les

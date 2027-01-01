@@ -1398,6 +1398,25 @@ class PeriodeRegime:
     #: inscription à la caisse entre 1997 et 2005 » (statuts captés en 2013, article
     #: 8 bis). ``None`` : aucun. Voir ``acquerir``.
     premiers_trimestres_dispenses: tuple[int, int, int, int] | None = None
+    #: LA COTISATION APPELÉE L'ANNÉE SUIVANTE : le revenu de l'année est celui
+    #: qu'appelle l'exercice d'après, à son plafond, à sa classe et à son prix
+    #: du point, sans que les mois d'activité réduisent ses bornes — le RAAP
+    #: (décret n° 62-420, article 2) et le RACL (décret n° 61-1304, article 3).
+    #: Faux : l'exercice du revenu. Voir ``acquerir``, ``exerciceDAppel``.
+    cotisation_appelee_l_annee_suivante: bool = False
+    #: L'ARRONDI DES POINTS DE L'ANNÉE, au plus proche : 1, l'unité ; 100, le
+    #: centième — les trois régimes de l'IRCEC. ``None`` : celui que la table
+    #: du moteur dit, ou aucun. Voir ``acquerir``.
+    arrondi_des_points_de_l_annee: int | None = None
+    #: LES BORNES EN POINTS d'une cotisation annuelle, (minimum, maximum) :
+    #: ``(20, 2750)`` au RACL, ``(0, 10000)`` au RACD. Sous le minimum, rien
+    #: n'est dû ; au maximum, la cotisation ne croît plus. ``None`` : aucune.
+    #: Voir ``acquerir``, ``bornesDesPoints``.
+    bornes_en_points: tuple[int, int] | None = None
+    #: LE MAXIMUM DE POINTS DE LA CARRIÈRE, que la pension ne dépasse pas :
+    #: 120 000 au RACD, 90 000 avant 2014, 55 000 au RACL (règlements, articles
+    #: 19 et 20). ``None`` : aucun. Voir ``acquerir``.
+    points_maximum_de_la_carriere: int | None = None
     #: LES DROITS AU SEUL TAUX DE CALCUL, sur le chemin des cotisations portées
     #: au rendement : la part de la cotisation versée que ``taux_calcul_points``
     #: dit génératrice, la fraction du taux d'appel au-delà de 100 % n'ouvrant
@@ -3103,6 +3122,15 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
                    for cle in ("trimestres", "affilies_depuis", "affilies_avant",
                                "avant_l_age"))
     ),
+    "cotisation_appelee_l_annee_suivante": lambda p, lieu: bool(
+        p.get("cotisation_appelee_l_annee_suivante") or False),
+    "arrondi_des_points_de_l_annee": lambda p, lieu: (
+        None if p.get("arrondi_des_points_de_l_annee") is None
+        else int(p["arrondi_des_points_de_l_annee"])),
+    "bornes_en_points": lambda p, lieu: (
+        None if p.get("bornes_en_points") is None
+        else (int(p["bornes_en_points"].get("minimum") or 0),
+              int(p["bornes_en_points"]["maximum"]))),
     "reduction_du_forfait_a_l_accouchement": lambda p, lieu: float(
         p.get("reduction_du_forfait_a_l_accouchement") or 0.0),
     "assiette_de_debut_en_bases_mensuelles": lambda p, lieu: tuple(sorted(
@@ -3245,6 +3273,9 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         None if p.get("trimestres_maximum_leve_avant_age") is None
         else float(p["trimestres_maximum_leve_avant_age"])
     ),
+    "points_maximum_de_la_carriere": lambda p, lieu: (
+        None if p.get("points_maximum_de_la_carriere") is None
+        else int(p["points_maximum_de_la_carriere"])),
     "assiette_repere_smic": lambda p, lieu: (
         None if p.get("assiette_repere_smic") is None
         else float(p["assiette_repere_smic"])

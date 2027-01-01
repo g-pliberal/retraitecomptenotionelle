@@ -30,8 +30,9 @@ inventaire:
   manque: >-
     Un barème du RAAP, non un régime : la moitié du taux pour qui cotise au
     RACD ou au RACL, dont les points sont ceux du RAAP. Il en partage le
-    seuil d'affiliation de 900 SMIC horaires, qui tient à la personne, et
-    le manque : le minimum de trente points n'est pas appliqué.
+    seuil d'affiliation de 900 SMIC horaires, qui tient à la personne, le
+    minimum de trente points, que leurs deux comptes font ensemble, et les
+    limites.
 structure:
   type_calcul: points
   points_de: ircec_raap
@@ -68,11 +69,8 @@ liquidation:
       les affiliés du régime ne cotisent pas, que l'affiliation donne aux
       uns et pas aux autres, et dont les points restent des points du RAAP
       (`points_de: ircec_raap`) — même prix d'achat, même valeur de
-      service, même rendement. Liquidation : celle du RAAP.
-      2,5 % EN 2016 : la moitié des 5 % de la montée en charge du décret
-      n° 2015-1877 (article 3 II), qui déroge au taux du I ; la moitié des
-      6 %, 7 % et 8 % ensuite. Ce cumul des deux textes est une lecture,
-      non une citation : aucun des deux ne l'écrit en chiffres.
+      service, même arrondi. Liquidation : celle du RAAP.
+      LE TAUX : voir les périodes de cotisation.
   - du: 2024-05-03
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
@@ -100,35 +98,35 @@ liquidation:
       ses valeurs de repli, recopiées, relèvent d'autant le cliquet du droit daté.
 cotisation:
   - du: 2016-01-01
-    au: 2017-01-01
-    assiette: plafonnee_3_pass
-    taux_cotisation_retraite: 0.025
-    seuil_d_affiliation_smic: 900
-  - du: 2017-01-01
-    au: 2018-01-01
-    assiette: plafonnee_3_pass
-    taux_cotisation_retraite: 0.03
-    seuil_d_affiliation_smic: 900
-    notes: >-
-      Moitié des 6 % de 2017.
-  - du: 2018-01-01
-    au: 2019-01-01
-    assiette: plafonnee_3_pass
-    taux_cotisation_retraite: 0.035
-    seuil_d_affiliation_smic: 900
-    notes: >-
-      Moitié des 7 % de 2018.
-  - du: 2019-01-01
+    au: 2020-01-01
     assiette: plafonnee_3_pass
     taux_cotisation_retraite: 0.04
     seuil_d_affiliation_smic: 900
+    cotisation_appelee_l_annee_suivante: true
+    arrondi_des_points_de_l_annee: 1
     notes: >-
-      Moitié des 8 % du RAAP : 4 %, le « taux aménagé » que le guide, le
-      mémo et la page de calcul de l'IRCEC publient pour 2026. Assiette,
-      seuil d'affiliation et plafond de trois plafonds de la Sécurité
+      4 % DÈS LES REVENUS DE 2016, la moitié des 8 % du I, et non celle des 5, 6
+      et 7 % de la montée en charge : le décret n° 2015-1877 (article 3, II) n'y
+      déroge que pour « le troisième alinéa du I », et la caisse l'applique ainsi.
+      Son communiqué du 27 janvier 2016 « limite à 4 % » le taux des auteurs du
+      RACD et du RACL ; son guide de 2017 donne un « taux aménagé au RAAP de 4 % »
+      à côté du taux de 5 %, et l'exemple de Martha : « (15 000 x 5% = 750) + (25
+      000 x 4% = 1 000) » ; celui de 2019, 7 % et 4 %. Jusqu'au 1er janvier 2027,
+      la fiche prélevait 2,5, 3 et 3,5 % sur les revenus de 2016 à 2018, une
+      lecture que la caisse dément.
+      Assiette, seuil d'affiliation et plafond de trois plafonds de la Sécurité
       sociale : ceux du RAAP, que la fiche `ircec_raap` décrit.
+  - du: 2020-01-01
+    assiette: plafonnee_3_pass
+    taux_cotisation_retraite: 0.04
+    seuil_d_affiliation_smic: 900
+    cotisation_appelee_l_annee_suivante: true
+    arrondi_des_points_de_l_annee: 100
+    notes: >-
+      Les points au centième depuis l'exercice 2021 : voir la même période de la
+      fiche `ircec_raap`.
 caisse:
-  relue: {le: 2026-12-23, regle: "abc6f7a32b2e"}
+  relue: {le: 2027-01-01, regle: "9ccacfd66a4f"}
   ident: ircec_raap_taux_amenage
   rang: 436
   famille: independant
@@ -156,5 +154,4 @@ caisse:
     Un barème du RAAP plus qu'un régime : moitié moins de cotisation, moitié moins
     de points.
   simulateur: >-
-    Ce n'est qu'un demi-tarif du RAAP, dont il a les limites : le minimum de
-    trente points par an n'est pas appliqué.
+    Ce n'est qu'un demi-tarif du RAAP, dont il a les limites.

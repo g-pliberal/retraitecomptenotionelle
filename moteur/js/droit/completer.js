@@ -3127,10 +3127,9 @@ export function verserEnCapital(moteur, carriere, pensions, avantages, pointsAcq
           membres.push(indice);
         }
       });
-      // Un régime que le modèle sert, en tout ou en partie, au rendement de
-      // cotisations sans prix d'achat lu — le RACL, dont la valeur de service
-      // n'est pas lue, les années du RAAP sans barème — ne se compare pas au
-      // seuil : son compte de points est inconnu, ou incomplet.
+      // Un régime dont une année serait servie au rendement, faute de prix
+      // d'achat, ne se compare pas au seuil : son compte de points serait
+      // incomplet. Aucune ne l'est depuis que le barème couvre la carrière.
       const comptes = membres.every((indice) => pointsAcquis.has(pensions[indice].regime)
         && !auRendement.has(pensions[indice].regime));
       const total = membres.reduce(

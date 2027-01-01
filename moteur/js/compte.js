@@ -25,7 +25,7 @@ import { Fiabilite } from "./serie.js";
 import { REGIME_DE_MAYOTTE } from "./macro.js";
 import { primesSoumises } from "./primes.js";
 import {
-  assietteDeLExercice, assietteDuCollaborateur, dispenseDeDebut, forfaitDeLExercice, exemptionPasseLAge, moisDObligation, partAffiliee, partDuPlafond, sousLeSeuilDAffiliation, partDeLExercice, secondePartDeRco,
+  assietteDeLExercice, assietteDuCollaborateur, bornesDesPoints, dispenseDeDebut, exerciceDAppel, forfaitDeLExercice, exemptionPasseLAge, moisDObligation, partAffiliee, partDeLaCotisationAnnuelle, partDuPlafond, sousLeSeuilDAffiliation, partDeLExercice, secondePartDeRco,
 } from "./droit/acquerir.js";
 import {
   REGIMES_DES_NAVIGANTS, regleDesAnneesSansVol, salaireDesMois, versementsSansVol,
@@ -748,7 +748,13 @@ export class ConstructeurCompte {
         const part = acquisitionCommune && (moisDObligation(periode, annee) !== null
             || periode.premiers_trimestres_dispenses)
           ? partDeLaLigne : partDeLExercice(periode, carriere, ligne, partDeLaLigne);
-        if (part <= 0) {
+        // LE REVENU APPELÉ L'ANNÉE SUIVANTE : le compte porte la cotisation à
+        // l'année du revenu, au plafond, à la classe et au prix du point de
+        // l'exercice, et rien de l'année du départ, que la caisse n'appelle
+        // pas. Sous le taux commun, le régime ne fait que délimiter l'assiette,
+        // et reste. Voir `exerciceDAppel`.
+        const appel = acquisitionCommune ? annee : exerciceDAppel(periode, carriere, ligne);
+        if (part <= 0 || appel === null) {
           continue;
         }
         // LA DISPENSE DE DÉBUT D'EXERCICE : le compte porte ce qui a été
@@ -774,9 +780,16 @@ export class ConstructeurCompte {
         if (affiliee <= 0) {
           continue;
         }
+        // La cotisation annuelle ne suit pas les mois : voir
+        // `partDeLaCotisationAnnuelle`.
+        const annuelle = acquisitionCommune ? null : partDeLaCotisationAnnuelle(
+          this.catalogue, this.affiliations, carriere, code, periode, ligne);
         const [borneBasse, borneHaute] = this._bornesProratisees(
-          periode, annee, part * partage, code === REGIME_DE_MAYOTTE,
+          periode, appel, annuelle ?? part * partage, code === REGIME_DE_MAYOTTE,
         );
+        // LES BORNES EN POINTS, comme au scénario 1 : `bornesDesPoints`.
+        const [minimum, maximum] = bornesDesPoints(
+          this.valeursPoint, this.macro, code, periode, appel);
 
         // Traitement seul ou primes seules, celles du RAFP dans la limite de
         // 20 % du traitement, sans la prime soumise à retenue :
@@ -819,7 +832,8 @@ export class ConstructeurCompte {
             if (!intervalles.has(groupe)) {
               intervalles.set(groupe, []);
             }
-            intervalles.get(groupe).push([borneBasse, borneHaute]);
+            intervalles.get(groupe).push([borneBasse,
+              maximum < (borneHaute ?? Infinity) ? maximum : borneHaute]);
             retenus.push(code);
           }
           continue;
@@ -872,6 +886,10 @@ export class ConstructeurCompte {
         if (dispensee === "proportionnelle") {
           assiette = 0.0;
         }
+        if (assiette < minimum) {
+          continue;
+        }
+        assiette = Math.min(assiette, maximum);
         // LA GARANTIE MINIMALE DE POINTS DE L'AGIRC. De 1989 à 2018, le cadre
         // dont la tranche B n'achetait pas 120 points par an payait une
         // cotisation forfaitaire qui les achetait : 72,71 € par mois en 2018,
@@ -909,7 +927,7 @@ export class ConstructeurCompte {
         // ENTIER de l'année, et le montant est proratisé comme un forfait pour
         // une année incomplète.
         const classe = this._cotisationParClasses(
-          code, periode, base / partDeLaLigne, annee, carriere, ligne.affiliation);
+          code, periode, base / partDeLaLigne, appel, carriere, ligne.affiliation);
         if (classe !== null) {
           fiabilite = Math.min(fiabilite, classe[1]);
         } else if (assiette <= 0 && forfait <= 0) {
@@ -924,7 +942,7 @@ export class ConstructeurCompte {
           fiabilite = Math.min(fiabilite, fiabiliteTaux);
         }
         let montant = classe !== null
-          ? classe[0] * part
+          ? classe[0] * (annuelle ?? part)
           : assiette * taux + forfait;
         let patronale = assiette * tauxEmployeur;
 

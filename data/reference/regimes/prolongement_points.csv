@@ -14,8 +14,15 @@
 # désigne, au dernier taux d'appel. La valeur de service qui sert ces points
 # reste prolongée par les prix (droit/liquider.py, valeur_du_point).
 #
+# Les trois régimes de l'IRCEC suivent les prix : aucun texte ne dit ce que
+# deviennent leurs deux valeurs, et le rendement de 2026 tient, comme il le ferait
+# sans ligne ici. Mais leurs points se comptent alors après 2026, et la règle en
+# dépend : la pension ou le versement unique (moins de 30 points au RAAP, de 850 au
+# RACL), le minimum et le maximum de points de l'année.
+#
 #   suit       salaire_moyen : le salaire moyen par tête du modèle, nominal
 #              (macro/salaire_moyen.csv, puis le scénario de projection)
+#              prix : les prix du modèle (macro/ipc_annuel.csv, puis le scénario)
 #   decalage   le retard de l'indice sur le barème, en années. La valeur
 #              d'achat de l'Agirc-Arrco « évolue au premier janvier de chaque
 #              année [...] comme le salaire annuel moyen des ressortissants du
@@ -26,3 +33,6 @@
 #              barème lu.
 regime,suit,decalage,fiabilite
 agirc_arrco,salaire_moyen,1,moyenne
+ircec_racd,prix,1,moyenne
+ircec_racl,prix,1,moyenne
+ircec_raap,prix,1,moyenne

@@ -33,13 +33,13 @@
   "valeur": "314c4bb9a605d0f3"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/07": {
-  "valeur": "3387b700426af339"
+  "valeur": "b68828f383620111"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/08": {
   "valeur": "62b957fe5504f30d"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/09": {
-  "valeur": "720632b25696dd75"
+  "valeur": "6726443ef8936e65"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/10": {
   "valeur": "bb358057ad56086d"
@@ -90,7 +90,7 @@
   "valeur": "16032c1cdb8522f5"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/26": {
-  "valeur": "7983b4ba6b109c3a"
+  "valeur": "8d0cb5195c9b08fb"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/27": {
   "valeur": "da4c50aac7325bfe"
@@ -99,7 +99,7 @@
   "valeur": "0a25f6dc6c4d0edd"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/29": {
-  "valeur": "2f3ba34e55a6e7a3"
+  "valeur": "49a3a1bf7c9910e8"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/30": {
   "valeur": "a7025fe42d2f95c9"
@@ -108,7 +108,7 @@
   "valeur": "6c45e32c01e965e8"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/32": {
-  "valeur": "39598ccbcea951ff"
+  "valeur": "2805e7739e96dd87"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/33": {
   "valeur": "cb07d761b5a254b7"
@@ -117,7 +117,7 @@
   "valeur": "37348fee39a94cd4"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/35": {
-  "valeur": "331713485afae3ff"
+  "valeur": "875dda768baae8ea"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/36": {
   "valeur": "7a94a35abf0ed2a1"
@@ -426,7 +426,7 @@
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/27": {
-  "valeur": "dfed46c0bdaf0c43"
+  "valeur": "71a4838ef7f41ae6"
  },
  "test_web.py::carrières tirées au hasard/28": {
   "valeur": "bfec6ab74c74280e"
@@ -504,7 +504,7 @@
   "valeur": "293b1597f926a626"
  },
  "test_web.py::carrières tirées au hasard/53": {
-  "valeur": "c4cb4016b4584e82"
+  "valeur": "4ba23e4312dfe58a"
  },
  "test_web.py::carrières tirées au hasard/54": {
   "valeur": "8cecc6249747d6df"

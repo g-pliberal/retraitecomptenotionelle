@@ -4230,6 +4230,19 @@ def source_valeurs_point_cavamac(niveau: str) -> Callable[[], dict[tuple, float]
     return source
 
 
+def source_valeurs_point_ircec(niveau: str) -> Callable[[], dict[tuple, float]]:
+    """Prix d'achat et valeur de service du point du RAAP, du RACD et du RACL,
+    les complémentaires des artistes-auteurs, à un niveau de fiabilité : ce que
+    publient l'IRCEC et les décrets (``publiees``) ; ce que d'autres rapportent
+    d'elle (``relayees``) ; ce qui se tire d'un rendement publié, de la classe
+    d'office du décret ou des prix (``estimees``)."""
+    def source() -> dict[tuple, float]:
+        charge = _lire_json("ircec_points.json", "scripts/fetch/ircec_points.py")
+        return {tuple(cle.split("|")): valeur
+                for cle, valeur in sorted(charge[niveau].items())}
+    return source
+
+
 def source_valeurs_point_cprn(section: str, niveau: str) -> Callable[[], dict[tuple, float]]:
     """Le point d'une section de la complémentaire des notaires, à un niveau de
     fiabilité (action 193) : la valeur de service du point B, le prix d'achat et
@@ -11242,6 +11255,32 @@ CERTIFICATIONS = (
          "Valeur de service de 2005 à 2021, croissance tracée au rapport annuel "
          "2025 de la CAVAMAC ; prix au rendement de 5,04 % depuis 2005, à celui "
          "que la CNAVPL a tracé pour le COR de 2000 à 2004, ramené aux prix avant"),
+    )),
+    # Le point des trois complémentaires des artistes-auteurs, à trois niveaux.
+    *(Certification(
+        nom=f"valeurs_point_ircec_{niveau}",
+        chemin=REFERENCE / "regimes" / "valeurs_point.csv",
+        cles=("regime", "annee", "mesure"),
+        colonne="valeur",
+        source=source_valeurs_point_ircec(lot),
+        origine=origine,
+        decimales=6,
+        tolerance=5e-7,
+        niveau=niveau,
+    ) for lot, niveau, origine in (
+        ("publiees", "haute",
+         "IRCEC, guides de la retraite de 2017, 2019, 2020, 2022 et 2026, rapports "
+         "d'activité 2017 à 2025, mémos des valeurs ; décrets annuels du RAAP "
+         "(coefficient de référence)"),
+        ("relayees", "moyenne",
+         "RAAP de 2010 à 2016, le-trait.fr et CAAP, recoupés par les classes des "
+         "décrets ; RACD et RACL en 2014, guide de la retraite de 2014 lu par extraits"),
+        ("estimees", "estimee",
+         "RAAP avant 2010 : classe d'office du décret divisée par six points, et "
+         "valeur de service au rendement publié (12,9 % en 2003, 12,2 % en 2007 et "
+         "2008) ; RACD : 10 % de rendement, valeur de service ramenée aux prix avant "
+         "2014 ; RACL : rendements de la Cour des comptes de 2012 à 2016, puis "
+         "interpolés entre 1964 (2,24 F au décret), 1996 et 2012"),
     )),
     # Les deux points de la complémentaire des notaires, à trois niveaux
     # chacun (action 191 pour la section B, 193 pour la section C).

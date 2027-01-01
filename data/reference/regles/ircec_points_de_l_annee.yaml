@@ -1,0 +1,293 @@
+schema_version: 1
+id: ircec_points_de_l_annee
+intitule: >-
+  Au RAAP, au RACD et au RACL, la cotisation d'un exercice achète des points au prix de cet
+  exercice, et la caisse les sert à la valeur du point, qu'elle fixe chaque année, aux pensions
+  déjà prises comme aux nouvelles. Le RAAP et le RACL appellent les revenus de l'année d'avant,
+  le RACD les droits de l'année même. Les points de l'année sont arrondis ; au RACD et au RACL,
+  ils sont bornés par an, et par carrière : 120 000 au RACD, 55 000 au RACL.
+domaine: points
+regimes: [ircec_raap, ircec_raap_taux_amenage, ircec_racd, ircec_racl]
+etape: acquerir_les_droits
+face: droit
+etat: approchee
+lit:
+- le revenu artistique de chaque année, et le taux que le décret lui donne (regimes/ircec_*.yaml)
+- le prix d'achat du point de l'exercice et la valeur de service de l'année (regimes/valeurs_point.csv)
+- le plafond de la sécurité sociale du 1er janvier de l'exercice, au RAAP
+- les prix, après 2026
+ecrit:
+- les points de chaque année de revenu, arrondis et bornés
+- la valeur à laquelle ils sont servis, au départ puis chaque année
+dates_qui_decident:
+- revenu.annee
+# Le conseil d'administration de l'IRCEC fixe les deux valeurs, et le Journal officiel ne publie
+# que celles du RAAP, depuis 2017. Les autres viennent des guides, des rapports d'activité et des
+# mémos de la caisse, et de la Cour des comptes (scripts/fetch/ircec_points.py).
+versions:
+- id: reglements_d_avant_2014
+  statut: lue
+  textes:
+  - id: LEGIARTI000006781615
+    article: décret n° 61-1304 du 4 décembre 1961, article 3 (RACL)
+    en_vigueur: 2004-05-29
+    citation: >-
+      « La cotisation du régime complémentaire prévue à l'article 1er est fixée à 5 % des droits
+      perçus pendant l'année précédente dans les limites fixées par le règlement prévu à
+      l'article 2. »
+    lu_le: 2027-01-01
+  - id: LEGIARTI000025102797
+    article: décret n° 64-226 du 11 mars 1964, article 2 (RACD)
+    en_vigueur: 2012-01-01
+    citation: >-
+      « La cotisation complémentaire prévue à l'article 1er est fixée à 8 % de la totalité du
+      montant des droits perçus pendant l'année dans la limite d'un maximum fixé par le règlement
+      prévu à l'article 3. »
+    lu_le: 2027-01-01
+  - id: JORFTEXT000000442797
+    article: arrêté du 10 juillet 1964 (RACL)
+    en_vigueur: 1964-07-25
+    citation: >-
+      « fixation à 2,24 du coefficient de référence »
+    lu_le: 2027-01-01
+  - id: JORFARTI000028254004
+    article: arrêté du 21 novembre 2013, annexe, règlements du RACL (article 17) et du RACD (article 16)
+    publie_le: 2013-12-01
+    citation: >-
+      « les mots : "de 85 points” sont remplacés par les mots : "de 20 points” » ; « les mots :
+      "90 000 points de retraite” sont remplacés par les mots : "120 000 points de retraite” »
+    lu_le: 2027-01-01
+  bornes:
+    revenu.annee: [null, 2013-01-01]
+  contenu:
+    droit: >-
+      au RAAP, la classe de l'exercice donne six points, et son sixième est le prix du point (fiche
+      raap_classe_speciale) ; au RACL, 5 % des droits de l'année d'avant, 6,5 % depuis l'exercice
+      2012, à partir de 85 points ; au RACD, 8 % des droits de l'année, et 90 000 points au plus par
+      carrière. Les points de chaque année sont ronds
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    les guides et les rapports de la caisse d'avant 2014, cherchés le 1er janvier 2027 sur son site
+    et par un moteur de recherche : aucun n'est en ligne, et les archives du web sont hors d'atteinte
+- id: reglements_de_2014
+  statut: lue
+  nee_de: JORFARTI000028254004
+  textes:
+  - id: JORFARTI000028254004
+    article: arrêté du 21 novembre 2013, annexe, règlements du RACL (article 17) et du RACD (article 16)
+    en_vigueur: 2014-01-01
+    publie_le: 2013-12-01
+    citation: >-
+      « les mots : "de 85 points” sont remplacés par les mots : "de 20 points” » ; « les mots :
+      "90 000 points de retraite” sont remplacés par les mots : "120 000 points de retraite” »
+    lu_le: 2027-01-01
+  - reference: >-
+      règlement du RACL, rédaction du 17 avril 2024, articles 17 et 20 (ircec.fr) ; le minimum de 20
+      points et le taux du décret y sont depuis l'arrêté du 21 novembre 2013
+    article: articles 17 et 20
+    en_vigueur: 2014-01-01
+    citation: >-
+      « dans les limites d'une attribution annuelle de 20 points au minimum et de 2 750 points au
+      maximum » ; « Le quotient obtenu est arrondi à l'unité la plus voisine. Le nombre total des
+      points pris en considération pour le calcul de la retraite ne peut excéder 55 000. »
+    lu_le: 2027-01-01
+  - reference: >-
+      règlement du RACD, rédaction du 17 avril 2024, article 19 (ircec.fr) ; le maximum de 120 000
+      points y est depuis l'arrêté du 21 novembre 2013
+    article: article 19
+    en_vigueur: 2014-01-01
+    citation: >-
+      « Le quotient obtenu est arrondi à l'unité la plus voisine. Le nombre total des points pris en
+      considération pour le calcul de la pension de retraite ne peut excéder 120 000. »
+    lu_le: 2027-01-01
+  - id: LEGIARTI000031832007
+    article: décret n° 62-420, article 2, I (RAAP), rédaction du décret n° 2015-1877
+    en_vigueur: 2016-01-01
+    citation: >-
+      « La cotisation est fixée en pourcentage des revenus de la dernière année écoulée tels que
+      définis à l'article L. 382-3 du code de la sécurité sociale, dans la limite d'un plafond égal à
+      3 fois le plafond prévu à l'article L. 241-3 du même code en vigueur le 1er janvier de l'année
+      au cours de laquelle la cotisation est appelée. »
+    lu_le: 2027-01-01
+  - id: JORFARTI000035259078
+    article: arrêté du 13 juillet 2017, règlement du RAAP, article 20
+    en_vigueur: 2017-07-23
+    citation: >-
+      « Le quotient obtenu est arrondi au nombre entier inférieur ou supérieur le plus proche. Si la
+      décimale est 5, l'arrondi se fait au point supérieur. »
+    lu_le: 2027-01-01
+  bornes:
+    revenu.annee: [2013-01-01, 2020-01-01]
+  contenu:
+    droit: >-
+      au RACL, 20 points suffisent dès l'exercice 2014, sur les droits de 2013 ; au RACD, 10 000
+      points par an au plus, et 120 000 par carrière ; au RAAP, sur les revenus de 2016, le taux
+      remplace la classe, et l'exercice 2017 est le premier où il achète des points, au nombre entier
+    conditions: >-
+      la cotisation du RAAP et du RACL est due l'année entière, jusqu'à l'exercice du départ compris :
+      le revenu de l'année du départ n'est jamais appelé (règlement du RAAP, article 23)
+  exemples:
+  - ircec_raap_points_des_revenus_de_2016
+  - ircec_racd_points_de_2017
+  - ircec_racl_points_des_droits_de_2016
+- id: raap_au_centieme
+  statut: lue
+  nee_de: JORFARTI000044170479
+  textes:
+  - id: JORFARTI000044170479
+    article: arrêté du 22 septembre 2021, règlement du RAAP, article 20, dernier alinéa
+    en_vigueur: 2021-10-08
+    citation: >-
+      « Le quotient obtenu est arrondi au centième le plus proche. »
+    lu_le: 2027-01-01
+  # Le I n'a pas bougé depuis 2016 ; le IV, ajouté le 1er avril 2020, met un quart de la cotisation
+  # à la charge du producteur audiovisuel : le montant qui fait les points reste le même.
+  - id: LEGIARTI000041766050
+    article: décret n° 62-420, article 2, III (RAAP), rédaction en vigueur
+    en_vigueur: 2020-04-01
+    citation: >-
+      « La cotisation porte attribution d'un nombre de points égal à son montant divisé par un
+      coefficient de référence fixé par décret sur proposition du conseil d'administration. »
+    lu_le: 2027-01-01
+  - reference: >-
+      mémo des valeurs 2026 de l'IRCEC (ircec.fr) ; décret n° 2026-1179 du 15 décembre 2026
+      (JORFARTI000055260097) pour le prix du RAAP
+    article: les valeurs de l'exercice 2026
+    en_vigueur: 2026-01-01
+    citation: >-
+      prix d'achat de 90,30 € au RAAP, de 4,78 € au RACD et de 10,304 € au RACL ; valeurs de service
+      de 9,75 €, 0,421 € et 0,618 €
+    lu_le: 2027-01-01
+  bornes:
+    revenu.annee: [2020-01-01, 2026-01-01]
+  contenu:
+    droit: >-
+      les points du RAAP se comptent au centième dès l'exercice 2021, que l'arrêté précède de trois
+      mois ; ceux du RACD et du RACL restent ronds
+  exemples: [ircec_racd_points_de_2020]
+- id: apres_la_derniere_valeur
+  statut: supposee
+  hypothese: >-
+    après 2026, le prix d'achat et la valeur de service suivent les prix, au rendement de 2026 ;
+    les points restent comptés, bornés, et comparés à ce qui ouvre la pension
+  fiabilite: faible
+  textes:
+  - reference: >-
+      mémo des valeurs 2026 de l'IRCEC (ircec.fr), le dernier publié
+    article: les valeurs de l'exercice 2026
+    en_vigueur: 2026-01-01
+    citation: >-
+      valeurs de service de 9,75 € au RAAP, 0,421 € au RACD et 0,618 € au RACL
+    lu_le: 2027-01-01
+  textes_cherches: >-
+    Cherché le 1er janvier 2027 : les valeurs de 2027 ne sont ni au Journal officiel ni sur le site
+    de la caisse
+  bornes:
+    revenu.annee: [2026-01-01, null]
+  contenu:
+    droit: >-
+      les revenus de 2026, au RAAP et au RACL, et les droits de 2027, au RACD, sont les premiers
+      qu'un exercice sans prix publié appelle
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    sans objet : aucune valeur n'est fixée
+approximations:
+- version: [reglements_d_avant_2014, reglements_de_2014]
+  ecart: >-
+    Les deux valeurs sont publiées depuis 2017, et en 2014. Le prix du RAAP se lit dans le décret de
+    la classe ; sa valeur de service de 2008 et de 2009, sur un graphique de la caisse ; avant, elle
+    est estimée par le rendement, 12,9 % au plus. Le rendement du RACL de 2012 à 2018 est lu dans
+    un graphique de la Cour des comptes ; avant, trois jalons, et un rythme constant de l'un à l'autre :
+    17,97 % en 1964, que donnent les 2,24 F de l'arrêté et la valeur de service ramenée aux prix ;
+    12,84 % en 1996, le double de 2017, où il était « plus de moitié moins qu'en 1996 » (rapport
+    d'activité de 2017) ; 8,1 % en 2012. Celui du RACD, 10 % « depuis 2006 » selon la caisse, est
+    supposé plus tôt.
+  effet: >-
+    non mesuré ; un rendement d'un dixième plus haut une année ajoute un dixième à ce que rapportent
+    les cotisations de cette année
+- version: [reglements_d_avant_2014]
+  ecart: >-
+    Les 85 et 2 750 points du RACL par an, ses 55 000 par carrière, les 10 000 du RACD par an et ses
+    90 000 par carrière sont supposés depuis l'origine des deux régimes, faute des règlements d'avant
+    2013. Au RACD, les cotisations de 1964 et de 1965 portaient sur les droits de l'année d'avant
+    (décret n° 65-817) : le modèle compte ces deux années comme les suivantes.
+  effet: >-
+    non mesuré ; ces bornes ne touchent que les petits droits du RACL et les revenus de plusieurs fois
+    le salaire moyen
+- version: [reglements_de_2014, raap_au_centieme, apres_la_derniere_valeur]
+  ecart: >-
+    Dès l'année qui suit celle où l'adhérent du RACD a 120 000 points, la caisse n'appelle plus qu'une
+    cotisation de solidarité sans points, de 1 % jusqu'en 2024 à 4 % depuis 2027 (règlement, article
+    16) : le modèle continue de prélever 8 %. Il ne porte pas davantage les cotisations de solidarité
+    du RACL, au-delà de 2 750 points par an.
+  effet: >-
+    nul sur la pension du système actuel, qui s'arrête au maximum ; le compte notionnel reçoit trop
+    pendant quatre ans, pour un auteur dramatique né en 1990 et payé quatre fois le salaire moyen
+sources:
+  lu_le: 2027-01-01
+  prochaine_relecture: 2027-03-31
+  a_relire:
+  - >-
+    Le mémo des valeurs 2027 de l'IRCEC et le décret du RAAP de décembre 2027 : les valeurs de
+    l'année, à saisir dans `scripts/fetch/ircec_points.py`.
+  - >-
+    Le prix et la valeur du point du RACD et du RACL de 1962 à 2013, que la caisse garde : à lui
+    demander ; et quatre arrêtés sur ces régimes que nos fac-similés n'ont pas, aux Journaux officiels
+    du 30 juin et du 28 novembre 1970, du 25 mars 1975 et du 26 avril 1977.
+  lectures:
+  - type: jorf
+    reference: >-
+      décrets annuels du RAAP de 2015 à 2026, dans l'index JORF ; celui de 2019 (JORFARTI000039684604)
+      imprime le coefficient de 2018, 75,58, quand la caisse publie 76,91 €, que confirme le montant
+      de la classe : la table garde 76,91
+    date: 2027-01-01
+  - type: jorf
+    reference: >-
+      arrêté du 10 novembre 2026 (JORFARTI000055087392), qui borne à deux fois son plafond annuel la
+      cotisation de solidarité du RACL (règlement, article 17) : aucun effet sur les points
+    date: 2027-01-01
+  - type: autre
+    reference: >-
+      IRCEC, guides de la retraite de 2014 (extraits), 2017, 2019, 2020, 2022 et 2026, rapports
+      d'activité de 2017 à 2025, règlements du RAAP, du RACD et du RACL du 17 avril 2024
+    url: https://www.ircec.fr/wp-content/uploads/2026/02/guide-de-la-retraite-ircec.pdf
+    date: 2027-01-01
+  - type: autre
+    reference: >-
+      Cour des comptes, observations définitives sur l'IRCEC, 16 juillet 2025, graphique n° 1 : les
+      rendements du RAAP, du RACD et du RACL de 2012 à 2023
+    url: https://www.ccomptes.fr/sites/default/files/2025-07/20250716-S2025-0834-Ircec.pdf
+    date: 2027-01-01
+code:
+  moteur: >-
+    acquérir choisit l'exercice qui appelle le revenu (`cotisation_appelee_l_annee_suivante`), borne
+    l'assiette aux points de l'année (`bornes_en_points`), divise la cotisation par le prix de
+    l'exercice, arrondit l'année (`arrondi_des_points_de_l_annee`) et borne la carrière
+    (`points_maximum_de_la_carriere`, à la date d'effet) ; la valeur du point du jour les convertit en
+    pension, puis la mène à l'échéance. Le compte notionnel reçoit la même cotisation.
+  javascript: >-
+    moteur/js/droit/acquerir.js : acquerir, exerciceDAppel, partDeLaCotisationAnnuelle,
+    bornesDesPoints, arrondirLesPointsDeLAnnee ; moteur/js/compte.js :
+    ConstructeurCompte._cotisationLigne ; moteur/js/regimes.js : ValeursPoint.achatProlonge ;
+    moteur/js/droit/liquider.js : valeurDuPoint ; moteur/js/revalorisation.js :
+    PensionServie.revalorisation
+  parametres: >-
+    regimes/valeurs_point.csv : ircec_raap, ircec_racd, ircec_racl, salaire_reference, valeur_service ;
+    regimes/prolongement_points.csv : ircec_raap, ircec_racd, ircec_racl, suit ;
+    regimes/ircec_raap.yaml, regimes/ircec_raap_taux_amenage.yaml :
+    cotisation_appelee_l_annee_suivante, arrondi_des_points_de_l_annee ; regimes/ircec_racd.yaml,
+    regimes/ircec_racl.yaml : arrondi_des_points_de_l_annee, bornes_en_points,
+    points_maximum_de_la_carriere
+  tests: [tests/test_ircec_points.py, tests/test_ircec_auteurs.py]
+historique:
+- >-
+  2027-01-01 — écrite avec la correction (action 191) : le modèle portait chaque cotisation aux prix
+  du départ et les servait toutes au rendement de cette seule année, 6,00 % au RACL et 8,81 % au RACD.
+  Un auteur lyrique payé au salaire moyen depuis vingt-cinq ans et parti en juin 2026 touche 11 934 €
+  par an de ses deux complémentaires, au lieu de 9 622.
+effet: >-
+  Les complémentaires des artistes-auteurs. Au salaire moyen depuis vingt-cinq ans, sur toute la
+  pension, pour qui est né en 1945 et en 1959 : l'auteur lyrique gagne 17,0 et 7,2 %, l'auteur
+  dramatique 4,4 et 2,1 %, l'artiste-auteur et l'écrivain bougent de moins de 1 %. À quatre fois le
+  salaire moyen, l'auteur dramatique né en 1990 perd 6,4 %, au maximum de 120 000 points. Une fois
+  servie, la pension suit la valeur du point.

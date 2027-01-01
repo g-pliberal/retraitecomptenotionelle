@@ -4,7 +4,7 @@ nom: >-
   Régime des artistes et auteurs professionnels (RAAP), géré par l'IRCEC
 famille: liberal
 etage: complementaire
-source_id: ircec_memos
+source_id: ircec_points
 fiabilite: haute
 creation: 1962
 fermeture: null
@@ -43,11 +43,13 @@ inventaire:
     - {reference: "loi n° 2003-517 du 18 juin 2003, article 2 : la complémentaire des écrivains et des traducteurs", id: JORFARTI000001844133}
     - {reference: "décret n° 62-420, article 1er, rédaction du décret n° 2004-461 : toutes les personnes de L. 382-12, au 1er janvier 2004", id: LEGIARTI000006781618}
     - {reference: "ordonnance n° 2002-411 du 27 mars 2002, article 23-8-1, de l'ordonnance n° 2026-647 du 22 juillet 2026 : les artistes-auteurs qui résident à Mayotte relèvent des régimes de L. 382-12", id: LEGIARTI000054468946}
+    - {reference: "règlement du RAAP, articles 20 et 23, rédaction du 17 avril 2024 (ircec.fr) : les points au centième, l'année entière due dès le 1er janvier", id: null}
   manque: >-
-    De 1962 à 2015 la cotisation est la classe d'office, six points par an au
-    montant du décret de l'exercice (1969 à 1971 reportés de 1968) ; qui
-    choisissait une classe plus haute, ou refusait le régime en 1962, n'est
-    pas connu. Le minimum de trente points n'est pas appliqué.
+    Jusqu'à l'exercice 2016 la cotisation est la classe d'office, six points par
+    an au montant du décret (1969 à 1971 reportés de 1968) ; qui choisissait une
+    classe plus haute, ou refusait le régime en 1962, n'est pas connu.
+    La valeur de service est estimée avant 2010, d'après les rendements publiés :
+    elle ne sert que les pensions qui commencent avant.
     La minoration de l'IRCEC est lue depuis 2014 ; avant, le coefficient
     de 2013 est présumé depuis l'origine du régime, et les générations
     nées avant 1955 jusqu'en 2024 restent approchées (voir
@@ -55,7 +57,7 @@ inventaire:
 structure:
   type_calcul: points
 liquidation:
-  - du: 1962-01-01
+  - du: 1961-01-01
     au: 2014-01-01
     age_ouverture: 60
     age_taux_plein: 65
@@ -72,6 +74,9 @@ liquidation:
       age_ouverture: {id: JORFARTI000028254004, depuis: "2013-11-21"}
     avantages_non_contributifs: [reversion]
     notes: >-
+      LA LIGNE COMMENCE EN 1961, avec les revenus que le premier exercice, 1962,
+      appelle (cotisation) : le chargeur veut couverte chaque année cotisée.
+      Aucune pension n'en vient avant 1962.
       ÂGE MINIMUM : soixante ans, quelle que soit la génération : « Age
       minimum de liquidation 60 » à la colonne « COEFFICIENT ACTUEL » de
       l'annexe de l'arrêté du 21 novembre 2013 ; l'âge de L. 161-17-2 n'entre
@@ -88,11 +93,13 @@ liquidation:
       l'ancien article n'étant pas lu, et le moteur le servait déjà par la
       décote du régime de base. Avant soixante ans, âge minimum de
       l'annexe, la décote du régime de base, comme avant.
-      VALEUR DE SERVICE : 9,75 € en 2026, publiée par la caisse (guide et
-      mémo 2026), revalorisée sur les prix vers l'année de liquidation.
-      Elle sert les points des classes de 1962 à 2015 ; les cotisations
-      proportionnelles passent, elles, par le rendement de
-      `rendements_points.csv`.
+      LE POINT : le prix d'achat et la valeur de service de chaque exercice sont
+      dans `valeurs_point.csv`, publiés par la caisse depuis 2017, rapportés par
+      des tiers de 2010 à 2016, estimés avant (`scripts/fetch/ircec_points.py`).
+      Au-delà de 2026, les deux suivent les prix (`prolongement_points.csv`).
+      Jusqu'au 1er janvier 2027, la fiche servait les points des classes à la
+      valeur de 2026 ramenée par les prix, et les cotisations proportionnelles au
+      rendement de l'année du départ.
   - du: 2014-01-01
     au: 2024-05-03
     age_ouverture: 62
@@ -154,17 +161,34 @@ liquidation:
       Le reste : celui de la période précédente, dont les notes le justifient ;
       ses valeurs de repli, recopiées, relèvent d'autant le cliquet du droit daté.
 cotisation:
-  - du: 1962-01-01
-    au: 1981-01-01
+  # Les périodes suivent l'année du REVENU, que l'exercice d'après appelle
+  # (`cotisation_appelee_l_annee_suivante`) : le premier exercice, 1962, est celui
+  # des revenus de 1961 ; le dernier par classes, 2016, celui des revenus de 2015.
+  - du: 1961-01-01
+    au: 1980-01-01
     assiette: plafonnee_3_pass
     taux_cotisation_retraite: 0.0
     cotisation_par_classes: raap_classe_speciale
     points_maximum: 6
     assiette_forfaitaire: raap_classe_speciale
     assiette_repere_smic: 1
+    cotisation_appelee_l_annee_suivante: true
+    arrondi_des_points_de_l_annee: 1
     textes:
       cotisation_par_classes: {id: JORFTEXT000000305256, depuis: "1962-01-01"}
     notes: >-
+      LA COTISATION DE L'ANNÉE, SUR LE REVENU DE L'ANNÉE D'AVANT. « La
+      cotisation, qui est portable, est exigible pour l'année entière dès le 1er
+      janvier », « à compter du 1er janvier suivant la date de début d'activité »
+      et « jusqu'à la fin de l'année […] au cours de laquelle intervient la date
+      d'effet de la liquidation » (règlement du RAAP du 17 avril 2024, article
+      23). Une activité commencée en 1984 doit donc la classe de 1985 ; qui part
+      en 2010 doit celle de 2010, et non celle de 2011. L'article écrit « jusqu'à
+      la fin de l'année au cours de laquelle l'adhérent atteint » l'âge du taux
+      plein « ou celle » du départ, sans dire laquelle prime : le modèle retient
+      le départ, même après cet âge. La règle est présumée
+      avant le règlement de 2017, qu'on n'a pas lu plus tôt. La classe est due
+      entière l'année d'une activité partielle.
       LA CLASSE I, SIX POINTS PAR AN. Le décret n° 62-420, lu dans son texte
       d'origine (Journal officiel du 13 avril 1962, p. 3828-3829), institue
       quatre classes : « Classe I : 150 NF : 6 points », puis 12, 18 et 30
@@ -189,8 +213,8 @@ cotisation:
       qui « peuvent être accordées » la première année avant vingt-huit ans,
       ou en cas d'infortune ou d'incapacité (article 3). Le décret paraît le
       13 avril et ne dit pas de quel jour la cotisation est due : le modèle
-      compte l'année 1962 entière.
-  - du: 1981-01-01
+      compte l'exercice 1962 entier.
+  - du: 1980-01-01
     au: 2014-01-01
     assiette: plafonnee_3_pass
     taux_cotisation_retraite: 0.0
@@ -198,10 +222,12 @@ cotisation:
     points_maximum: 6
     assiette_forfaitaire: raap_classe_speciale
     assiette_repere_smic: 1
+    cotisation_appelee_l_annee_suivante: true
+    arrondi_des_points_de_l_annee: 1
     textes:
       cotisation_par_classes: {id: LEGIARTI000006781619, depuis: "1981-01-01"}
     notes: >-
-      LA CLASSE SPÉCIALE, SIX POINTS PAR AN. De 1981 à 2015, « le régime
+      LA CLASSE SPÉCIALE, SIX POINTS PAR AN. De 1981 à 2016, « le régime
       comporte cinq classes de cotisation ainsi définies : Classe
       spéciale : portant attribution annuelle de 6 points de retraite ;
       Classe A : […] 12 points ; Classe B : […] 24 points ; Classe C : […]
@@ -219,10 +245,10 @@ cotisation:
       condition de demande —, et la caisse écrit que « 80 % des adhérents
       cotisent sur la base » la plus basse : la période sert la classe
       d'office. Six points par an (`points_maximum`, l'assiette n'étant
-      qu'un repère), valorisés à la valeur de service de la fiche ; au
-      compte notionnel, le montant de la classe que fixe le décret de
-      l'exercice (`cotisation_par_classes`, `classes_cotisation.csv`) —
-      876 F en 1984, 1 500 F en 2000, 409 € en 2012, 448 € en 2015.
+      qu'un repère), servis à la valeur de l'année du départ ; au compte
+      notionnel, le montant de la classe que fixe le décret de l'exercice
+      (`cotisation_par_classes`, `classes_cotisation.csv`) — 876 F en 1984,
+      1 500 F en 2000, 409 € en 2012, 449 € en 2016.
       QUI EST D'OFFICE EN CLASSE SPÉCIALE. De 1981 à 2004, « les artistes
       auteurs mentionnés au a de l'article 1er » ; « les assujettis
       mentionnés au b » étaient d'office en classe A, douze points pour le
@@ -237,9 +263,9 @@ cotisation:
       (LEGIARTI000006742875) réservait jusque-là le régime à qui entrait dans
       son champ « tel qu'il était fixé antérieurement au 1er janvier 1977 » ;
       la loi n° 2003-517 (article 2) et le décret n° 2004-461 (articles 11 et
-      13) l'ouvrent à tous ceux de L. 382-1. Le statut `ecrivain` commence
-      donc en 2004.
-      Les montants sont tous lus, de 1981 à 2015
+      13) l'ouvrent à tous ceux de L. 382-1. Le statut `ecrivain` y cotise
+      donc depuis ses revenus de 2003, que l'exercice 2004 appelle.
+      Les montants sont tous lus, de 1981 à 2016
       (`classes_cotisation.csv`).
       LIQUIDATION : celle de la période précédente.
   - du: 2014-01-01
@@ -250,13 +276,19 @@ cotisation:
     points_maximum: 6
     assiette_forfaitaire: raap_classe_speciale
     assiette_repere_smic: 1
+    cotisation_appelee_l_annee_suivante: true
+    arrondi_des_points_de_l_annee: 1
   - du: 2016-01-01
     au: 2017-01-01
     assiette: plafonnee_3_pass
     taux_cotisation_retraite: 0.05
     seuil_d_affiliation_smic: 900
+    cotisation_appelee_l_annee_suivante: true
+    arrondi_des_points_de_l_annee: 1
     textes:
       seuil_d_affiliation_smic: {id: LEGIARTI000031832007, depuis: "2016-01-01"}
+      cotisation_appelee_l_annee_suivante: {id: LEGIARTI000031832007, depuis: "2016-01-01"}
+      arrondi_des_points_de_l_annee: {id: JORFARTI000035259078, depuis: "2017-07-23"}
     notes: >-
       SEUIL D'AFFILIATION, depuis les revenus de 2016 : « Seules sont tenues
       de cotiser les personnes […] qui, au cours de la dernière année
@@ -278,13 +310,28 @@ cotisation:
       les revenus perçus en 2017, 7 % en 2019 sur les revenus perçus en
       2018 et 8 % en 2020 sur les revenus perçus en 2019 ».
       Les périodes suivent l'ANNÉE DU REVENU, comme tout le catalogue : le
-      taux porté ici est celui qui frappe les revenus de l'exercice, non
-      celui appelé cette année-là.
+      taux porté ici est celui qui frappe les revenus de l'année, que
+      l'exercice suivant appelle.
+      LE PLAFOND ET LE PRIX DU POINT SONT CEUX DE L'EXERCICE. La cotisation est
+      « en pourcentage des revenus de la dernière année écoulée […], dans la
+      limite d'un plafond égal à 3 fois le plafond […] en vigueur le 1er janvier
+      de l'année au cours de laquelle la cotisation est appelée », et « porte
+      attribution d'un nombre de points égal à son montant divisé par un
+      coefficient de référence fixé par décret » chaque année (article 2, I et
+      III ; JORFARTI000031740741). Le guide de 2017 le chiffre : 20 000 € de
+      revenus de 2016, 1 000 € de cotisation, 13 points à 74,89 €. Le plafond
+      est celui de l'année entière, même quand l'activité n'en couvre qu'une
+      partie.
+      L'ARRONDI. « Le quotient obtenu est arrondi » à l'entier (règlement,
+      article 20, arrêté du 13 juillet 2017), puis « au centième le plus
+      proche » (arrêté du 22 septembre 2021) : voir la période de 2020.
   - du: 2017-01-01
     au: 2018-01-01
     assiette: plafonnee_3_pass
     taux_cotisation_retraite: 0.06
     seuil_d_affiliation_smic: 900
+    cotisation_appelee_l_annee_suivante: true
+    arrondi_des_points_de_l_annee: 1
     notes: >-
       Deuxième palier de la montée en charge : 6 % des revenus de 2017,
       appelés en 2018.
@@ -293,40 +340,54 @@ cotisation:
     assiette: plafonnee_3_pass
     taux_cotisation_retraite: 0.07
     seuil_d_affiliation_smic: 900
+    cotisation_appelee_l_annee_suivante: true
+    arrondi_des_points_de_l_annee: 1
     notes: >-
       Troisième palier : 7 % des revenus de 2018, appelés en 2019.
   - du: 2019-01-01
+    au: 2020-01-01
     assiette: plafonnee_3_pass
     taux_cotisation_retraite: 0.08
     seuil_d_affiliation_smic: 900
+    cotisation_appelee_l_annee_suivante: true
+    arrondi_des_points_de_l_annee: 1
     notes: >-
       TAUX PLEIN DE LA RÉFORME, atteint sur les revenus de 2019 au terme
       d'une montée en charge de quatre ans — voir les trois périodes qui
       précèdent.
       8 % de l'assiette sociale, plafonnée à trois fois le plafond de la
-      Sécurité sociale — 144 180 € en 2026. La conversion en pension passe
-      par le RENDEMENT, que la caisse publie elle-même dans ses mémos
-      annuels — 10,9 % en 2023 et 2024, 10,8 % en 2026 — plutôt que par
-      `valeurs_point.csv`, dont les contrôles de `verifier_donnees.py`
-      possèdent le contenu. Les valeurs sont pourtant connues : 83,03 €
-      d'achat et 9,05 € de service en 2023, 87,60 et 9,55 en 2024, 90,30 et
-      9,75 en 2026. Un taux réduit de 4 % est
+      Sécurité sociale — 144 180 € en 2026, sur les revenus de 2025 —, et des
+      points au prix de l'exercice (`valeurs_point.csv`) : 90,30 € en 2026. Un
+      taux réduit de 4 % est
       ouvert sur demande aux revenus inférieurs à 2 700 SMIC horaires, et
       divise les droits par deux ; il n'est pas modélisé, le modèle ne
       sachant pas si un assuré l'a demandé. En dessous du seuil
       d'affiliation — 900 SMIC horaires, 10 692 € sur les revenus de 2025 —
       la cotisation n'est pas due du tout, et n'ouvre aucun point
       (`seuil_d_affiliation_smic`, voir la période de 2016).
-servi:
-  - du: 1962-01-01
-    valeur_point_euros: 9.75
-    valeur_point_annee: 2026
+  - du: 2020-01-01
+    assiette: plafonnee_3_pass
+    taux_cotisation_retraite: 0.08
+    seuil_d_affiliation_smic: 900
+    cotisation_appelee_l_annee_suivante: true
+    arrondi_des_points_de_l_annee: 100
+    textes:
+      arrondi_des_points_de_l_annee: {id: JORFARTI000044170479, depuis: "2021-10-08"}
+    notes: >-
+      LES POINTS AU CENTIÈME. L'arrêté du 22 septembre 2021 (Journal officiel du
+      7 octobre) remplace l'arrondi à l'entier par « arrondi au centième le plus
+      proche » (règlement, article 20). Les points ne s'inscrivent qu'« une fois
+      la cotisation […] intégralement soldée » : l'exercice 2021, appelé sur les
+      revenus de 2020 et encore en cours, le prend déjà. Le guide de 2026 écrit
+      « 9 ou 18 points » pour 8,86 et 17,72, mais ses pensions ne sont pas
+      arrondies à l'entier : 950 € par an pour dix ans à 11 000 € de revenu.
+      Le reste est celui de la période précédente.
 
 # LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-26, regle: "fdb349dc4f4a"}
+  relue: {le: 2027-01-01, regle: "9e51d761d22a"}
   ident: ircec_raap
   rang: 380
   famille: independant
@@ -339,7 +400,7 @@ caisse:
   droits: Des points, achetés par une cotisation de {regle.cotisation.1.taux_cotisation_retraite} % des revenus artistiques.
   calcul: >-
     Pension = points × valeur du point. En 2026, un point coûte 90,30 € et
-    rapporte {regle.servi.1.valeur_point_euros} € de pension par an.
+    rapporte 9,75 € de pension par an.
   argent: >-
     Les cotisations des artistes-auteurs ; la Sofia en paie la moitié pour
     5 657 auteurs du livre, au titre du prêt en bibliothèque (7,1 millions

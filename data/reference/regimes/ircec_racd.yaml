@@ -4,7 +4,7 @@ nom: >-
   Régime de retraite complémentaire des auteurs et compositeurs dramatiques (RACD, IRCEC)
 famille: liberal
 etage: complementaire
-source_id: legifrance_textes
+source_id: ircec_points
 fiabilite: estimee
 creation: 1964
 fermeture: null
@@ -28,11 +28,17 @@ inventaire:
   statuts: [auteur_dramatique]
   textes:
     - {reference: "décret n° 64-226 du 11 mars 1964 relatif au régime d'assurance vieillesse complémentaire des auteurs et compositeurs dramatiques, article 2 (8 % des droits)", id: LEGIARTI000025102797, fiche: "décret n° 64-226 du 11 mars 1964, article 2 : 8 % des droits"}
+    - {reference: "règlement du RACD, articles 16 et 19, rédaction du 17 avril 2024 (ircec.fr) : points arrondis à l'unité, 120 000 au plus par carrière", id: null}
     - {reference: "mémo des valeurs 2026 de l'IRCEC (prix d'achat 4,78 €, valeur de service 0,421 €)", id: null}
   manque: >-
-    Le barème du point est celui du seul mémo 2026 de l'IRCEC, appliqué en
-    rendement à toute la carrière ; le plafond de 597 500 € est arrondi à
-    treize plafonds de la Sécurité sociale.
+    Le prix d'achat et la valeur de service du point sont publiés depuis 2017, et
+    en 2014 ; avant, le prix est estimé au rendement de 10 %, que la caisse dit
+    tenir depuis 2006, et que le modèle suppose plus tôt. Le maximum de 10 000
+    points par an est lu depuis 2017, et supposé avant ; celui de la carrière,
+    120 000 points, et 90 000 avant 2014, borne la pension, mais le modèle prélève
+    encore 8 % à qui l'a atteint, quand la caisse n'appelle plus qu'une solidarité de
+    1 à 4 %. Sous 900 points, elle rembourse les cotisations à qui le demande : le
+    modèle sert la pension.
     La minoration de l'IRCEC est lue depuis 2014 ; avant, le coefficient
     de 2013 est présumé depuis l'origine du régime, et les générations
     nées avant 1955 jusqu'en 2024 restent approchées (voir
@@ -50,6 +56,7 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.015
     surcote_par_trimestre: null
+    points_maximum_de_la_carriere: 90000
     abattement_points: minoration_ircec_avant_2014
     textes:
       abattement_points: {id: JORFARTI000028254004, depuis: "2013-11-21"}
@@ -74,17 +81,15 @@ liquidation:
       pension entière à qui était « âgé d'au moins 65 ans ou d'au moins
       60 ans en cas d'inaptitude au travail ». Avant soixante ans, âge
       minimum de l'annexe, la décote du régime de base, comme avant.
-      TAUX : « la cotisation complémentaire […] est fixée à 8 % de la
-      totalité du montant des droits perçus pendant l'année dans la limite
-      d'un maximum fixé par le règlement » (décret n° 64-226, art. 2,
-      LEGIARTI000006761271, puis LEGIARTI000006761272 dès 2004) ; 8 %
-      encore au mémo 2026 de l'IRCEC, sous un plafond de 597 500 € —
-      treize plafonds de la Sécurité sociale, la borne la plus proche du
-      catalogue. POINTS : le règlement, hors index, fixe le prix d'achat
-      (4,78 € en 2026) et la valeur de service (0,421 €) :
-      `rendements_points.csv` porte leur rapport, 8,8 centimes de rente
-      par euro, appliqué à toute la carrière faute de série ancienne ;
-      niveau `estimee`. Âges de la fiche `ircec_raap`.
+      TAUX : voir les périodes de cotisation. LE POINT : le prix d'achat et la
+      valeur de service de chaque exercice sont dans `valeurs_point.csv`, publiés
+      par la caisse depuis 2017, et en 2014 ; entre les deux et avant, le
+      rendement de 10 % « maintenu à ce niveau depuis 2006 » (rapport d'activité
+      2017), et avant 2014 la valeur de service ramenée aux prix
+      (`scripts/fetch/ircec_points.py`). Au-delà de 2026, les deux suivent les
+      prix (`prolongement_points.csv`). Jusqu'au 1er janvier 2027, la fiche
+      servait toute la carrière au rendement de 2026, 8,81 %. Âges de la fiche
+      `ircec_raap`.
   - du: 2014-01-01
     au: 2024-01-01
     age_ouverture: 62
@@ -97,6 +102,7 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
+    points_maximum_de_la_carriere: 120000
     abattement_points: minoration_ircec
     avantages_non_contributifs: [reversion]
     notes: >-
@@ -128,6 +134,7 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
+    points_maximum_de_la_carriere: 120000
     abattement_points: minoration_ircec
     avantages_non_contributifs: [reversion, majoration_enfants]
     notes: >-
@@ -150,6 +157,7 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
+    points_maximum_de_la_carriere: 120000
     abattement_points: minoration_ircec
     avantages_non_contributifs: [reversion, majoration_enfants]
     sans_coefficient_du_handicape: true
@@ -167,21 +175,44 @@ liquidation:
 cotisation:
   - du: 1964-01-01
     au: 2014-01-01
-    assiette: plafonnee_13_pass
+    assiette: deplafonnee
     taux_cotisation_retraite: 0.0800
+    bornes_en_points: {maximum: 10000}
+    arrondi_des_points_de_l_annee: 1
+    notes: >-
+      8 % DES DROITS DE L'ANNÉE : « la cotisation complémentaire […] est fixée
+      à 8 % de la totalité du montant des droits perçus pendant l'année dans la
+      limite d'un maximum fixé par le règlement » (décret n° 64-226, art. 2,
+      LEGIARTI000006761271, puis LEGIARTI000006761272 dès 2004). La cotisation
+      est retenue sur les droits au moment où ils sont versés : l'exercice est
+      l'année des droits, à la différence du RAAP et du RACL. En 1964 et 1965,
+      elle portait sur les droits de l'année d'avant (décret n° 65-817, en
+      vigueur le 1er janvier 1966) : le modèle compte ces deux années comme les
+      suivantes.
+      LE MAXIMUM EST EN POINTS, 10 000 PAR AN. Les guides de la caisse le donnent
+      en euros de droits, 485 000 € en 2020, 501 250 € en 2022, 597 500 € en
+      2026 : c'est chaque fois 10 000 points au prix de l'année, à 8 %, et à dix
+      points près en 2017 et en 2019. Supposé avant 2017.
+      L'ARRONDI : le nombre de points de l'année « est arrondi à l'unité la plus
+      voisine » (règlement du 17 avril 2024, article 19). Le guide de 2026 en
+      donne 314 pour 1 500 € à 4,78 €. Supposé avant 2014.
   - du: 2014-01-01
     au: 2024-01-01
-    assiette: plafonnee_13_pass
+    assiette: deplafonnee
     taux_cotisation_retraite: 0.0800
+    bornes_en_points: {maximum: 10000}
+    arrondi_des_points_de_l_annee: 1
   - du: 2024-01-01
-    assiette: plafonnee_13_pass
+    assiette: deplafonnee
     taux_cotisation_retraite: 0.0800
+    bornes_en_points: {maximum: 10000}
+    arrondi_des_points_de_l_annee: 1
 
 # LA BULLE DE « LES CAISSES » (action 196) : ce que la page dit de la caisse,
 # que le calcul ne lit pas. Les chiffres viennent des tableaux annuels ; un
 # code entre accolades, dans `fait`, est un chiffre que la page y écrit.
 caisse:
-  relue: {le: 2026-12-23, regle: "7515e19fe976"}
+  relue: {le: 2027-01-01, regle: "0104588e57cd"}
   ident: ircec_racd
   rang: 390
   famille: independant
@@ -205,5 +236,5 @@ caisse:
     {cotisants} auteurs cotisent en {annee}, {cotisants_premiere_annee} en
     {premiere_annee}.
   simulateur: >-
-    Ce que rapporte un point en 2026 est appliqué à toute la carrière.
+    Le prix et la valeur du point sont publiés depuis 2017, et estimés avant.
   chiffres: {suivi: caisse}

@@ -470,8 +470,9 @@ affiliations:
     famille: prive
     part_salariale_seule: true
     periodes:
-      - {debut: 1960, fin: 1961, regimes: [cnavpl]}
-      - {debut: 1962, fin: 1963, regimes: [cnavpl, ircec_raap]}
+      - {debut: 1960, fin: 1960, regimes: [cnavpl]}
+      # Les revenus de 1961 sont les premiers que l'IRCEC appelle, à l'exercice 1962.
+      - {debut: 1961, fin: 1963, regimes: [cnavpl, ircec_raap]}
       - {debut: 1964, fin: 1976, regimes: [cnavpl, ircec_raap, ircec_racd]}
       - {debut: 1977, fin: 2015, regimes: [regime_general, ircec_raap, ircec_racd]}
       - {debut: 2016, fin: null, regimes: [regime_general, ircec_raap_taux_amenage, ircec_racd]}
@@ -500,8 +501,9 @@ affiliations:
     famille: prive
     part_salariale_seule: true
     periodes:
-      - {debut: 1957, fin: 1961, regimes: [cnavpl]}
-      - {debut: 1962, fin: 1976, regimes: [cnavpl, ircec_raap, ircec_racl]}
+      - {debut: 1957, fin: 1960, regimes: [cnavpl]}
+      # Les revenus de 1961 sont les premiers que l'IRCEC appelle, à l'exercice 1962.
+      - {debut: 1961, fin: 1976, regimes: [cnavpl, ircec_raap, ircec_racl]}
       - {debut: 1977, fin: 2015, regimes: [regime_general, ircec_raap, ircec_racl]}
       - {debut: 2016, fin: null, regimes: [regime_general, ircec_raap_taux_amenage, ircec_racl]}
     note: >-
@@ -1718,8 +1720,9 @@ affiliations:
     famille: prive
     part_salariale_seule: true
     periodes:
-      - {debut: 1949, fin: 1961, regimes: [cnavpl]}
-      - {debut: 1962, fin: 1976, regimes: [cnavpl, ircec_raap]}
+      - {debut: 1949, fin: 1960, regimes: [cnavpl]}
+      # Les revenus de 1961 sont les premiers que l'IRCEC appelle, à l'exercice 1962.
+      - {debut: 1961, fin: 1976, regimes: [cnavpl, ircec_raap]}
       - {debut: 1977, fin: null, regimes: [regime_general, ircec_raap]}
     note: >-
       Le peintre, le sculpteur, le graveur, l'illustrateur, le graphiste, le
@@ -1745,8 +1748,9 @@ affiliations:
     famille: prive
     part_salariale_seule: true
     periodes:
-      - {debut: 1957, fin: 2003, regimes: [regime_general]}
-      - {debut: 2004, fin: null, regimes: [regime_general, ircec_raap]}
+      - {debut: 1957, fin: 2002, regimes: [regime_general]}
+      # Les revenus de 2003 sont les premiers que l'IRCEC appelle, à l'exercice 2004.
+      - {debut: 2003, fin: null, regimes: [regime_general, ircec_raap]}
     note: >-
       L'écrivain dont les livres paraissent chez un éditeur, depuis 1957, et le
       traducteur, depuis 1977 seulement : le statut ne les distingue pas, et un

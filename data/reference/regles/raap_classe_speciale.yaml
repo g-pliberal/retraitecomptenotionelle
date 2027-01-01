@@ -1,10 +1,10 @@
 schema_version: 1
 id: raap_classe_speciale
 intitule: >-
-  De 1962 à 2015, le RAAP prélevait une classe et non un taux : quatre classes de 6
-  à 30 points par an jusqu'en 1980, puis cinq de 6 à 48 points, dont le montant est
-  fixé par décret ; à défaut d'option, l'assuré est inscrit d'office dans la plus
-  basse, six points par an.
+  De l'exercice 1962 à l'exercice 2016, sur les revenus de 1961 à 2015, le RAAP
+  prélevait une classe et non un taux : quatre classes de 6 à 30 points par an
+  jusqu'en 1980, puis cinq de 6 à 48 points, dont le montant est fixé par décret ; à
+  défaut d'option, l'assuré est inscrit d'office dans la plus basse, six points par an.
 regimes: [ircec_raap]
 etat: approchee
 effet: >-
@@ -17,11 +17,14 @@ effet: >-
   d'origine ; tenu par tests/test_ircec_auteurs.py. Les témoins des trois statuts
   d'auteur ont perdu de 7 à 27 % au scénario 1 à la première étape. La classe d'office
   est la bonne pour tous les statuts du modèle, compositeurs et auteurs dramatiques
-  compris : le décret n° 77-1517 les range au a de l'article 1er. Approximations : les
+  compris : le décret n° 77-1517 les range au a de l'article 1er. Depuis le 1er janvier
+  2027, la classe est celle de l'exercice qui appelle les revenus : 449 € sur ceux de
+  2015, et non 448 €. Elle est due entière, même pour une année incomplète, et une
+  seule fois pour deux métiers (fiche ircec_points_de_l_annee). Approximations : les
   montants de 1969 à 1971 sont reportés de 1968 au rapport des plafonds, faute du
   décret n° 69-251 ; le modèle ne sait pas qui a choisi une classe plus haute.
 sources:
-  lu_le: 2026-12-26
+  lu_le: 2027-01-01
   prochaine_relecture: 2027-06-30
   a_relire:
   - >-
@@ -58,6 +61,13 @@ sources:
     url: >-
       https://www.ircec.fr/wp-content/uploads/2026/02/guide-de-la-retraite-ircec.pdf
     date: 2026-09-22
+  - type: autre
+    reference: >-
+      IRCEC, guide de la retraite de 2017 : « 449 euros de cotisation au titre de ses revenus
+      perçus en 2015 », la classe spéciale de l'exercice 2016
+    url: >-
+      https://www.mobilis-paysdelaloire.fr/sites/default/files/p_files/ircec_2017guideretraite_g1ir032017.pdf
+    date: 2027-01-01
   - type: jorf
     reference: >-
       décret n° 62-420 du 11 avril 1962 dans son texte d'origine (Journal officiel du 13
@@ -86,7 +96,7 @@ textes_a_rattacher:
     (LEGIARTI000006781619) au 1er janvier 2016 (LEGIARTI000026885109)
 - reference: >-
     décrets annuels fixant les cotisations des régimes complémentaires des professions
-    libérales et des artistes, 1984 à 2015 (n° 84-435 à n° 2015-1802)
+    libérales et des artistes, 1984 à 2016 (n° 84-435 à n° 2015-1802)
 reformes:
 - ircec_1981_classes
 code:
@@ -94,11 +104,11 @@ code:
     assiette_forfaitaire: true
     cotisation_par_classes: true
   moteur: >-
-    `cotisation_par_classes` : de 1962 à 2015, le RAAP prélève le montant de sa classe
-    (`classes_cotisation.csv`), et non un taux ; `assiette_forfaitaire` : l'assiette est
-    le repère de la période, quel que soit le revenu.
+    `cotisation_par_classes` : sur les revenus de 1961 à 2015, le RAAP prélève le montant
+    de la classe de l'exercice suivant (`classes_cotisation.csv`), et non un taux ;
+    `assiette_forfaitaire` : l'assiette est le repère de la période, quel que soit le revenu.
   javascript: >-
-    moteur/js/droit/acquerir.js : acquerir ; moteur/js/regimes.js :
+    moteur/js/droit/acquerir.js : acquerir, exerciceDAppel ; moteur/js/regimes.js :
     PeriodeRegime.repereAssiette, ClassesCotisation.anneeGrille,
     ClassesCotisation.cotisation ; moteur/js/compte.js :
     ConstructeurCompte._cotisationLigne, ConstructeurCompte._cotisationParClasses ;
@@ -107,5 +117,5 @@ code:
     regimes/ircec_raap.yaml : points_maximum, assiette_repere_smic,
     taux_cotisation_retraite ; regimes/classes_cotisation.csv : ircec_raap, annee,
     cotisation
-  tests: [tests/test_ircec_auteurs.py, tests/js/moteur.test.js,
+  tests: [tests/test_ircec_auteurs.py, tests/test_ircec_points.py, tests/js/moteur.test.js,
     tests/temoins/simulations.json]

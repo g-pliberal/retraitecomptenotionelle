@@ -2915,7 +2915,7 @@ def test_le_temoin_des_exemples_officiels_est_source():
             "CAVAMAC", "Cour des comptes", "SRE", "COR", "CNRACL", "CNIEG",
             "Agirc-Arrco", "CRPCEN", "CLEISS", "Direction de la sécurité sociale",
             "Union Retraite", "Audiens", "Ircantec", "ERAFP", "Cipav", "RSI", "CAVP",
-            "CRPN", "CPRN", "CRP RATP", "Gouvernement de la Nouvelle-Calédonie",
+            "CRPN", "CPRN", "CRP RATP", "IRCEC", "Gouvernement de la Nouvelle-Calédonie",
             "Caisse locale de retraites de Nouvelle-Calédonie",
             "Conseil d'orientation et de suivi des retraites de Polynésie française",
             "Ministère de la justice",

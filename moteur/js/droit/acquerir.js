@@ -52,17 +52,24 @@ export const POINTS_ARRONDIS_A_L_ANNEE = Object.freeze(new Map([
   ["cnbf_complementaire", auPointLePlusProche],
 ]));
 
+/** Au plus proche, à l'unité (`parts` vaut 1) ou au centième (100). */
+const auPlusProche = (parts) => (points) => Math.floor(points * parts + 0.5 + 1e-6) / parts;
+
 /**
- * Les crédits de points, ceux des régimes de `POINTS_ARRONDIS_A_L_ANNEE`
- * regroupés par année et arrondis comme il le dit, les autres tels quels.
- * Un total entier, à l'erreur d'arrondi près, ne monte pas d'un point.
+ * Les crédits de points, ceux des régimes de `POINTS_ARRONDIS_A_L_ANNEE`, et
+ * ceux des années dont la fiche du régime écrit l'arrondi (`parts`, de
+ * « régime|année » à `arrondi_des_points_de_l_annee`), regroupés par année et
+ * arrondis, les autres tels quels. Un total entier, à l'erreur d'arrondi près,
+ * ne monte pas d'un point.
  */
-export function arrondirLesPointsDeLAnnee(credits) {
+export function arrondirLesPointsDeLAnnee(credits, parts = new Map()) {
+  const arrondi = (code, annee) => POINTS_ARRONDIS_A_L_ANNEE.get(code)
+    ?? (parts.has(`${code}|${annee}`) ? auPlusProche(parts.get(`${code}|${annee}`)) : null);
   const rendus = [];
   const parAnnee = new Map();
   for (const credit of credits) {
     const [code, annee, points] = credit;
-    if (!POINTS_ARRONDIS_A_L_ANNEE.has(code)) {
+    if (arrondi(code, annee) === null) {
       rendus.push(credit);
       continue;
     }
@@ -77,7 +84,8 @@ export function arrondirLesPointsDeLAnnee(credits) {
     }
   }
   for (const regroupe of parAnnee.values()) {
-    regroupe[2] = POINTS_ARRONDIS_A_L_ANNEE.get(regroupe[0])(regroupe[2]);
+    const [code, annee, points] = regroupe;
+    regroupe[2] = arrondi(code, annee)(points);
   }
   return rendus;
 }
@@ -499,17 +507,74 @@ export function sousLeSeuilDAffiliation(macro, catalogue, affiliations, carriere
   if (heures === null || heures === undefined || !ligne.cotise) {
     return false;
   }
-  const annee = ligne.annee;
+  const revenu = lignesDuBareme(catalogue, affiliations, carriere, code, periode, ligne)
+    .reduce((somme, l) => somme + l.revenu, 0.0);
+  return revenu < heures * macro.smic_horaire.valeur(ligne.annee);
+}
+
+/**
+ * Les lignes cotisées de l'année dont un régime a le barème de points de cette
+ * période (`points_de`) : une seule personne, une seule cotisation, quels que
+ * soient ses métiers.
+ */
+function lignesDuBareme(catalogue, affiliations, carriere, code, periode, { annee }) {
   const bareme = periode.points_de ?? code;
   const memeBareme = (c) => catalogue.contient(c)
     && catalogue.obtenir(c).deLAnnee(annee).some((p) => (p.points_de ?? c) === bareme);
-  let revenu = 0.0;
-  for (const l of carriere.lignesDe(annee)) {
-    if (l.cotise && affiliations.regimes(l.affiliation, annee).some(memeBareme)) {
-      revenu += l.revenu;
-    }
+  return carriere.lignesDe(annee).filter(
+    (l) => l.cotise && affiliations.regimes(l.affiliation, annee).some(memeBareme));
+}
+
+/**
+ * L'EXERCICE QUI APPELLE la cotisation de la ligne : l'année du revenu, ou la
+ * suivante quand la période le dit (`cotisation_appelee_l_annee_suivante`, le
+ * RAAP et le RACL) ; `null` si elle suit l'année du départ, et que le revenu
+ * n'est jamais appelé. La cotisation « est due et exigible à compter du 1er
+ * janvier suivant la date de début d'activité », pour l'année entière, « jusqu'à
+ * la fin de l'année » du départ (règlement du RAAP, article 23) ; au RACL, à
+ * compter du 1er janvier d'après, l'adhérent ne doit plus qu'une cotisation
+ * « non attributive de point » (règlement, article 17).
+ */
+export function exerciceDAppel(periode, carriere, ligne) {
+  if (!periode.cotisation_appelee_l_annee_suivante || !ligne.cotise) {
+    return ligne.annee;
   }
-  return revenu < heures * macro.smic_horaire.valeur(annee);
+  return ligne.annee < carriere.anneeLiquidation ? ligne.annee + 1 : null;
+}
+
+/**
+ * La part que la ligne prend d'une COTISATION ANNUELLE, appelée l'année
+ * suivante : la classe d'office du RAAP, ses six points et le plafond de son
+ * assiette valent une fois par personne et par an, sans égard aux mois
+ * d'activité, et se partagent entre ses métiers au prorata de leurs revenus.
+ * `null` : la cotisation suit les mois de la ligne.
+ */
+export function partDeLaCotisationAnnuelle(catalogue, affiliations, carriere,
+  code, periode, ligne) {
+  if (!periode.cotisation_appelee_l_annee_suivante || !ligne.cotise) {
+    return null;
+  }
+  const lignes = lignesDuBareme(catalogue, affiliations, carriere, code, periode, ligne);
+  const total = lignes.reduce((somme, l) => somme + l.revenu, 0.0);
+  return total > 0.0 ? ligne.revenu / total : 1.0 / Math.max(1, lignes.length);
+}
+
+/**
+ * LES BORNES EN POINTS (`bornes_en_points`), en euros de l'exercice : l'assiette
+ * sous laquelle rien n'est dû, et celle au-delà de laquelle la cotisation ne
+ * croît plus. Le RACL, « dans les limites d'une attribution annuelle de 20
+ * points au minimum et de 2 750 points au maximum » (règlement, article 17) :
+ * 3 170,46 € et 435 938,46 € de droits en 2026. Le RACD, 10 000 points, 597 500 €.
+ */
+export function bornesDesPoints(valeursPoint, macro, code, periode, exercice) {
+  const bornes = periode.bornes_en_points;
+  const achat = bornes
+    ? valeursPoint.achatProlonge(periode.points_de ?? code, exercice, macro) : null;
+  if (achat === null) {
+    return [0.0, Infinity];
+  }
+  const droitsDUnPoint = achat[0] * achat[1] / periode.taux_cotisation_retraite;
+  return [bornes.minimum * droitsDUnPoint, bornes.maximum * droitsDUnPoint];
 }
 
 /** La fiche du plafond que se partagent plusieurs employeurs à la fois. */
@@ -1477,6 +1542,8 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
   const credits = [];
   // Ceux d'entre eux qui gardent le coefficient pour âge au taux plein.
   const abattus = [];
+  // L'arrondi que la fiche écrit, par « régime|année » : `arrondirLesPointsDeLAnnee`.
+  const arrondis = new Map();
   const crediter = (code, annee, points, abattu = false) => {
     // Servis à la date d'effet : l'Agirc y prend le pourcentage de service de
     // son année (accord du 9 février 1994, article 2).
@@ -1632,7 +1699,10 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
         // L'ANNÉE DE CESSATION DUE ENTIÈRE, celle où le régime devient
         // obligatoire : voir `partDeLExercice`.
         const part = partDeLExercice(periode, carriere, ligne, partDeLaLigne);
-        if (part <= 0) {
+        // LE REVENU APPELÉ L'ANNÉE SUIVANTE, et celui de l'année du départ,
+        // qui ne l'est pas : voir `exerciceDAppel`.
+        const appel = exerciceDAppel(periode, carriere, ligne);
+        if (part <= 0 || appel === null) {
           continue;
         }
         // LA DISPENSE DE DÉBUT D'EXERCICE : ni cotisation ni points, ou la
@@ -1673,15 +1743,20 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
         // cotisent pas forme une fiche à part, dont les points restent ceux
         // du régime d'origine. Voir `points_de`.
         const bareme = periode.points_de ?? code;
+        if (periode.arrondi_des_points_de_l_annee) {
+          arrondis.set(`${code}|${ligne.annee}`, periode.arrondi_des_points_de_l_annee);
+        }
         // Les bornes d'assiette et le repère en points sont ANNUELS : une
         // année incomplète ne les atteint qu'à proportion de ses mois, comme
         // le plafond lui-même, et un employeur sur plusieurs, qu'à celle de
-        // sa part.
-        const passPlein = moteur.macro.plafond_securite_sociale.valeur(ligne.annee);
+        // sa part. Celles d'une cotisation appelée l'année suivante ignorent
+        // les mois : `partDeLaCotisationAnnuelle`.
+        const annuelle = partDeLaCotisationAnnuelle(
+          moteur.catalogue, moteur.affiliations, carriere, code, periode, ligne);
+        const passPlein = moteur.macro.plafond_securite_sociale.valeur(appel);
         const pass = passPlein * part;
-        let [borneBasse, borneHaute] = periode.bornesAssietteEnEuros(
-          passPlein, ligne.annee);
-        const partDesBornes = part * partage;
+        let [borneBasse, borneHaute] = periode.bornesAssietteEnEuros(passPlein, appel);
+        const partDesBornes = annuelle ?? part * partage;
         if (partDesBornes < 1.0) {
           borneBasse *= partDesBornes;
           borneHaute = borneHaute === null ? null : borneHaute * partDesBornes;
@@ -1765,6 +1840,13 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
         if (dispensee === "proportionnelle") {
           assiette = 0.0;
         }
+        // LES BORNES EN POINTS : sous le minimum, ni cotisation ni points.
+        const [minimum, maximum] = bornesDesPoints(
+          moteur.valeursPoint, moteur.macro, code, periode, appel);
+        if (assiette < minimum) {
+          continue;
+        }
+        assiette = Math.min(assiette, maximum);
         // La cotisation forfaitaire s'ajoute à la proportionnelle, et elle est
         // due quel que soit le revenu — même convention que dans compte.js :
         // au prorata de l'année incomplète (CARCDSF, statuts, article 10 : « la
@@ -1791,22 +1873,20 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
         // « 3 600 € / 47,40 € = 75,9 points », écrit la caisse —, et c'est
         // donc ici, avant la conversion, qu'il se substitue.
         if (periode.cotisation_par_classes) {
-          const millesime = moteur.classes.anneeGrille(code, ligne.annee);
+          const millesime = moteur.classes.anneeGrille(code, appel);
           const reference = millesime === null
             ? 0.0
             : moteur.macro.plafond_securite_sociale.valeur(millesime);
           // Le revenu de l'année que le texte désigne, et la classe du début
           // d'activité : `revenuRetenu`.
           const [revenuClasse, rang] = moteur.classes.revenuRetenu(
-            code, ligne.annee, base / partDeLaLigne, carriere, ligne.affiliation);
+            code, appel, base / partDeLaLigne, carriere, ligne.affiliation);
           const parClasse = reference <= 0 ? null : moteur.classes.cotisation(
-            code, ligne.annee, revenuClasse,
-            moteur.macro.plafond_securite_sociale.valeur(ligne.annee) / reference,
-            rang,
+            code, appel, revenuClasse, passPlein / reference, rang,
           );
           if (parClasse !== null) {
-            cotisation = parClasse[0] * part
-              * moteur.classes.majoration(code, ligne.annee, carriere, ligne.affiliation);
+            cotisation = parClasse[0] * (annuelle ?? part)
+              * moteur.classes.majoration(code, appel, carriere, ligne.affiliation);
           }
           // LES POINTS DE LA CLASSE, quand le texte les écrit : la section B
           // des notaires ouvre dix points par rang de classe, quel que soit
@@ -1814,9 +1894,7 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
           // assermenté depuis 2014 ne majorent que la cotisation (fiche
           // `cprn_section_b_classes`). Au prorata des mois de l'année.
           const pointsDeLaClasse = reference <= 0 ? null : moteur.classes.points(
-            code, ligne.annee, revenuClasse,
-            moteur.macro.plafond_securite_sociale.valeur(ligne.annee) / reference,
-            rang,
+            code, appel, revenuClasse, passPlein / reference, rang,
           );
           if (pointsDeLaClasse !== null) {
             crediter(code, ligne.annee, pointsDeLaClasse * part,
@@ -1970,9 +2048,10 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
           // 66, 77 et 88 (D. 732-155, II).
           // Les points de la cotisation ANNUELLE au repère : une année
           // incomplète n'en a que la part de ses mois (D. 643-1), à la RCO depuis
-          // que ses points sont ceux de la cotisation acquittée.
-          const auProrata = periode.points_au_prorata_des_cotisations
-            || rcoEnDeuxParts(moteur.fichesDatees, code, ligne) !== null ? part : 1;
+          // que ses points sont ceux de la cotisation acquittée ; la classe
+          // d'office du RAAP, la part du métier (`partDeLaCotisationAnnuelle`).
+          const auProrata = annuelle ?? (periode.points_au_prorata_des_cotisations
+            || rcoEnDeuxParts(moteur.fichesDatees, code, ligne) !== null ? part : 1);
           let pointsAnnee = forfaitCollaborateur === null
             ? periode.points_maximum * assiette / repere * auProrata
             : Math.floor(periode.points_maximum * forfaitCollaborateur
@@ -1999,7 +2078,7 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
         // prolonge : la valeur d'achat de l'Agirc-Arrco suit le salaire moyen.
         // Voir acquerir.py.
         const achat = (periode.type_calcul === "points" || periode.type_calcul === "mixte")
-          ? moteur.valeursPoint.achatProlonge(bareme, ligne.annee, moteur.macro)
+          ? moteur.valeursPoint.achatProlonge(bareme, appel, moteur.macro)
           : null;
         if (achat !== null) {
           const [reference, tauxAppel] = achat;
@@ -2079,7 +2158,7 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
             ? periode.taux_calcul_points / periode.taux_cotisation_retraite : 1.0;
           cotisations.push([code, ligne.annee,
             cotisation * generatrice * affiliee
-              * moteur.macro.coefficientPrix(ligne.annee, anneeLiquidation)]);
+              * moteur.macro.coefficientPrix(appel, anneeLiquidation)]);
         }
       }
     }
@@ -2104,7 +2183,7 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
 
   // Le relevé lui-même porte les points arrondis : la pension, le relevé et
   // la conversion inverse lisent les mêmes.
-  credits.splice(0, credits.length, ...arrondirLesPointsDeLAnnee(credits));
+  credits.splice(0, credits.length, ...arrondirLesPointsDeLAnnee(credits, arrondis));
   const pointsAcquis = new Map();
   const majorationPoints = new Map();
   const pointsMajores = new Map();
@@ -2155,6 +2234,19 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
         majorationPoints.set(code, majorationPoints.get(code) * rapport);
         pointsMajores.set(code, pointsMajores.get(code) * rapport);
       }
+    }
+  }
+
+  // LE MAXIMUM DE POINTS DE LA CARRIÈRE (`points_maximum_de_la_carriere`) : « le
+  // nombre total des points pris en considération pour le calcul de la pension de
+  // retraite ne peut excéder 120 000 » au RACD (règlement, article 19), 55 000 au
+  // RACL (article 20). Le relevé, lui, garde les points acquis.
+  for (const [code, points] of pointsAcquis) {
+    const maximum = periodeDeLiquidation(
+      moteur.catalogue.obtenir(code), carriere.dateLiquidation,
+    )?.points_maximum_de_la_carriere ?? Infinity;
+    if (points > maximum) {
+      pointsAcquis.set(code, maximum);
     }
   }
 

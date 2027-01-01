@@ -27,9 +27,8 @@ dates_qui_decident: [liquidation.date_effet]
 # `annuites` du versement, sa `base` — `points`, les points par la valeur de
 # service ; `pension`, la pension annuelle remplacée — et la `fiabilite` de la règle. Le remboursement des cotisations
 # du RACD sous 900 points n'est servi que sur demande : le modèle ne le prête pas.
-# Le moteur ne compare au seuil que les régimes dont il compte les points : il sert
-# le RACL au rendement de ses cotisations, faute de la valeur de service d'avant
-# 2026, et son groupe, lu, reste sans effet tant que ces points ne sont pas comptés.
+# Le moteur compte les points des trois régimes (fiche `ircec_points_de_l_annee`) : une
+# pension dont des cotisations seraient servies au rendement ne se comparerait pas au seuil.
 versions:
 - id: avant_2014
   statut: supposee
@@ -124,29 +123,23 @@ approximations:
   ecart: >-
     Le montant annuel de la pension reste celui de la pension que le versement remplace,
     comme pour l'Ircantec ; le versement est dit dans la formule et dans le champ capital.
-    Le seuil ne se compare qu'aux régimes dont le modèle compte tous les points : le RACL,
-    servi au rendement de ses cotisations, et le RAAP d'une carrière dont des années sont
-    servies au rendement faute de prix d'achat lu, gardent leur pension. La réversion qui
-    suivrait un versement unique n'est pas lue : le modèle ne la retire pas.
+    La réversion qui suivrait un versement unique n'est pas lue : le modèle ne la retire pas.
   effet: >-
-    le RACL n'est jamais versé en capital ; un RAAP de moins de 30 points dont une part est
-    servie au rendement reste une rente
+    non mesuré ; la réversion de l'IRCEC n'est pas calculée (docs/limites.md)
 effet: >-
   Le modèle servait la pension du RAAP quel qu'en soit le nombre de points. Un artiste-auteur
   né en 1960, artiste-auteur de 1982 à 1985 puis salarié, parti en 2024 avec 24 points,
   touchait 227,83 € par an du RAAP ; il reçoit une fois 3 417,41 €, quinze annuités, et plus
-  aucune pension. Le RACL, servi au rendement de ses cotisations sans compte de points, n'est
-  pas encore comparé à son seuil de 850 points.
+  aucune pension. Depuis le 1er janvier 2027, les points du RACL sont comptés eux aussi : un
+  auteur lyrique né en 1960 et payé un dixième du salaire moyen de trente à soixante-quatre ans
+  en a 332, et reçoit une fois 2 548,27 €, au lieu d'une pension de 397,83 € par an.
 sources:
-  lu_le: 2026-12-05
+  lu_le: 2027-01-01
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
     Les règlements du RAAP et du RACL d'avant 2014, au Bulletin officiel : le seuil du
     versement unique d'alors et ce que le RACL servait en deçà de quinze ans de cotisations.
-  - >-
-    Les valeurs de service du point du RACL avant 2026, sans lesquelles le modèle ne compte
-    pas les points du RACL et ne peut appliquer le seuil de 850 points.
   lectures:
   - type: jorf
     reference: >-
@@ -166,7 +159,7 @@ code:
     FichesDatees
   parametres: >-
     contenu.parametres de chaque version : existe, groupes
-  tests: [tests/test_ircec_auteurs.py]
+  tests: [tests/test_ircec_auteurs.py, tests/test_ircec_points.py]
   moteur: >-
     verser_en_capital compte les points acquis du groupe, et saute un groupe dont un régime
     n'a pas de points comptés ou a des cotisations servies au rendement ; il verse les
@@ -177,3 +170,6 @@ historique:
 - >-
   2026-12-05 — écrite sur le dossier de l'IRCEC (cas 2 et 3), à l'action 191 : le RAAP
   verse en capital sous 30 points depuis 2014 ; le RACL, lu, attend le compte de ses points.
+- >-
+  2027-01-01 — le RACL est comparé à ses 850 points, que le modèle compte désormais au prix de
+  chaque année (fiche `ircec_points_de_l_annee`).

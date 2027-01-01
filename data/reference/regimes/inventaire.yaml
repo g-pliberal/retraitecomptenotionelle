@@ -1129,12 +1129,16 @@ inventaire:
     - {reference: "ordonnance n° 2002-411 du 27 mars 2002, article 23-8-1, de l'ordonnance\
         \ n° 2026-647 du 22 juillet 2026 : les artistes-auteurs qui résident à Mayotte\
         \ relèvent des régimes de L. 382-12", id: LEGIARTI000054468946}
+    - {reference: "règlement du RAAP, articles 20 et 23, rédaction du 17 avril 2024\
+        \ (ircec.fr) : les points au centième, l'année entière due dès le 1er janvier",
+      id: null}
     manque: >-
-      De 1962 à 2015 la cotisation est la classe d'office, six points par an au montant
-      du décret de l'exercice (1969 à 1971 reportés de 1968) ; qui choisissait une classe
-      plus haute, ou refusait le régime en 1962, n'est pas connu. Le minimum de trente
-      points n'est pas appliqué. La minoration de l'IRCEC est lue depuis 2014 ; avant,
-      le coefficient de 2013 est présumé depuis l'origine du régime, et les générations
+      Jusqu'à l'exercice 2016 la cotisation est la classe d'office, six points par an
+      au montant du décret (1969 à 1971 reportés de 1968) ; qui choisissait une classe
+      plus haute, ou refusait le régime en 1962, n'est pas connu. La valeur de service
+      est estimée avant 2010, d'après les rendements publiés : elle ne sert que les
+      pensions qui commencent avant. La minoration de l'IRCEC est lue depuis 2014 ;
+      avant, le coefficient de 2013 est présumé depuis l'origine du régime, et les générations
       nées avant 1955 jusqu'en 2024 restent approchées (voir `docs/limites.md`).
 
   - code: ircec_raap_taux_amenage
@@ -1159,8 +1163,8 @@ inventaire:
     manque: >-
       Un barème du RAAP, non un régime : la moitié du taux pour qui cotise au RACD ou
       au RACL, dont les points sont ceux du RAAP. Il en partage le seuil d'affiliation
-      de 900 SMIC horaires, qui tient à la personne, et le manque : le minimum de trente
-      points n'est pas appliqué.
+      de 900 SMIC horaires, qui tient à la personne, le minimum de trente points, que
+      leurs deux comptes font ensemble, et les limites.
 
   - code: ircec_racd
     nom: Régime des auteurs et compositeurs dramatiques (IRCEC)
@@ -1180,14 +1184,21 @@ inventaire:
     - {reference: "décret n° 64-226 du 11 mars 1964 relatif au régime d'assurance vieillesse\
         \ complémentaire des auteurs et compositeurs dramatiques, article 2 (8 % des\
         \ droits)", id: LEGIARTI000025102797}
+    - {reference: "règlement du RACD, articles 16 et 19, rédaction du 17 avril 2024\
+        \ (ircec.fr) : points arrondis à l'unité, 120 000 au plus par carrière", id: null}
     - {reference: "mémo des valeurs 2026 de l'IRCEC (prix d'achat 4,78 €, valeur de\
         \ service 0,421 €)", id: null}
     manque: >-
-      Le barème du point est celui du seul mémo 2026 de l'IRCEC, appliqué en rendement
-      à toute la carrière ; le plafond de 597 500 € est arrondi à treize plafonds de
-      la Sécurité sociale. La minoration de l'IRCEC est lue depuis 2014 ; avant, le
-      coefficient de 2013 est présumé depuis l'origine du régime, et les générations
-      nées avant 1955 jusqu'en 2024 restent approchées (voir `docs/limites.md`).
+      Le prix d'achat et la valeur de service du point sont publiés depuis 2017, et
+      en 2014 ; avant, le prix est estimé au rendement de 10 %, que la caisse dit tenir
+      depuis 2006, et que le modèle suppose plus tôt. Le maximum de 10 000 points par
+      an est lu depuis 2017, et supposé avant ; celui de la carrière, 120 000 points,
+      et 90 000 avant 2014, borne la pension, mais le modèle prélève encore 8 % à qui
+      l'a atteint, quand la caisse n'appelle plus qu'une solidarité de 1 à 4 %. Sous
+      900 points, elle rembourse les cotisations à qui le demande : le modèle sert la
+      pension. La minoration de l'IRCEC est lue depuis 2014 ; avant, le coefficient
+      de 2013 est présumé depuis l'origine du régime, et les générations nées avant
+      1955 jusqu'en 2024 restent approchées (voir `docs/limites.md`).
 
   - code: ircec_racl
     nom: Régime des auteurs et compositeurs lyriques (IRCEC)
@@ -1211,14 +1222,22 @@ inventaire:
         \ 6,5 % depuis le 1er janvier 2012", id: LEGIARTI000025102783}
     - {reference: "arrêté du 9 mars 1987 portant approbation des modifications apportées\
         \ aux régimes complémentaires de retraite", id: LEGIARTI000006784842}
+    - {reference: "arrêté du 10 juillet 1964 : fixation à 2,24 F du coefficient de référence,\
+        \ le prix du point", id: JORFTEXT000000442797}
+    - {reference: "règlement du RACL, articles 16, 17 et 20, rédaction du 17 avril 2024\
+        \ (ircec.fr) : 20 à 2 750 points par an, arrondis à l'unité, 55 000 au plus\
+        \ par carrière", id: null}
     - {reference: "mémo des valeurs 2026 de l'IRCEC (6,5 % des droits, prix d'achat\
         \ 10,304 €, valeur de service 0,618 €)", id: null}
     manque: >-
-      Le barème du point vient du seul mémo 2026 de l'IRCEC, appliqué à toute la carrière
-      ; le seuil d'affiliation (3 170 €) est ignoré et le plafond de 435 938 € arrondi
-      à huit plafonds de la Sécurité sociale. La minoration de l'IRCEC est lue depuis
-      2014 ; avant, le coefficient de 2013 est présumé depuis l'origine du régime, et
-      les générations nées avant 1955 jusqu'en 2024 restent approchées (voir `docs/limites.md`).
+      Le prix d'achat et la valeur de service du point sont publiés depuis 2017, et
+      en 2014 ; de 2012 à 2016, ils sont déduits du rendement que trace la Cour des
+      comptes ; avant, ils sont estimés, entre le prix de 1964, que fixe un arrêté,
+      et le rendement de 2012. Le minimum de 85 points par an, en vigueur en 2013, est
+      supposé depuis l'origine, comme les maximums de 2 750 points par an et de 55 000
+      par carrière. La minoration de l'IRCEC est lue depuis 2014 ; avant, le coefficient
+      de 2013 est présumé depuis l'origine du régime, et les générations nées avant
+      1955 jusqu'en 2024 restent approchées (voir `docs/limites.md`).
 
   - code: sacem_entraide
     nom: Régime d'allocations d'entraide de la Sacem (RAES)

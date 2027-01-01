@@ -7931,6 +7931,34 @@ institutions:
           coefficient de référence est publié en 2009 (6,46 €), en 2018 et depuis
           2023 ; entre les deux, la valeur de service divisée par 5,04 %.
 
+      - id: ircec_points
+        titre: >-
+          Le prix d'achat et la valeur de service du point du RAAP, du RACD et
+          du RACL, les complémentaires des artistes-auteurs (IRCEC), de 1962 à
+          2026
+        url: https://www.ircec.fr/wp-content/uploads/2026/02/guide-de-la-retraite-ircec.pdf
+        acces: document
+        urls_secondaires:
+          - https://www.mobilis-paysdelaloire.fr/sites/default/files/p_files/ircec_2017guideretraite_g1ir032017.pdf
+          - https://fill-livrelecture.org/wp-content/uploads/2023/06/01-auteurs-04-documentation-guide-retraite-artistes-auteurs.pdf
+          - https://www.upad.fr/wp-content/uploads/2021/04/2020_guide-ircec.pdf
+          - https://www.ircec.fr/wp-content/uploads/2018/11/rapport-activite-ircec-2017-web.pdf
+          - https://www.ircec.fr/wp-content/uploads/2026/10/rda-ircec-2025-web_rgaa.pdf
+          - https://www.ccomptes.fr/sites/default/files/2025-07/20250716-S2025-0834-Ircec.pdf
+          - https://le-trait.fr/comprendre-sa-retraite-complementaire-raap/
+        statut_integration: saisi
+        cible: data/reference/regimes/valeurs_point.csv
+        recuperation: scripts/fetch/ircec_points.py
+        note: >-
+          La caisse publie les deux valeurs des trois régimes depuis 2017, et le
+          décret annuel le coefficient du RAAP. De 2010 à 2016 au RAAP, un site
+          d'auteurs les a relevées, que les classes du décret recoupent. Avant, le
+          prix du RAAP est la classe d'office du décret divisée par ses six points,
+          et les rendements publiés donnent la valeur de service : 12,9 % en 2003,
+          11,9 % en 2010. Au RACD et au RACL, la Cour des comptes trace le rendement
+          depuis 2012 ; avant, rien n'est publié en ligne hors les 2,24 F du RACL en
+          1964, et ces années sont estimées.
+
       - id: cipav_fiches_pratiques
         titre: >-
           Fiches pratiques annuelles de la Cipav — cotisations, classes,

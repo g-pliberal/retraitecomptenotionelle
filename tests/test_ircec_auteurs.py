@@ -17,13 +17,17 @@ personnes tenues de cotiser aux régimes […] institués par les décrets
 n° 61-1304 [le RACL] et n° 64-226 [le RACD], le taux de la cotisation au
 régime institué par le présent décret est égal à la moitié de celui prévu au
 I ». Le modèle prélevait 8 % aux auteurs dramatiques et aux compositeurs, et
-leur servait donc le double des points du RAAP qu'ils acquièrent.
+leur servait donc le double des points du RAAP qu'ils acquièrent. C'est 4 % dès les
+revenus de 2016 : la montée en charge, 5, 6 puis 7 %, ne les a pas réduits.
 
 **La classe spéciale d'avant 2016.** Le RAAP ne prélevait pas un taux mais
 une classe — six points par an pour la classe spéciale, douze à quarante-huit
 pour les classes A à D —, que l'assuré choisissait ; « à défaut d'option »,
 il était « inscrit d'office en classe spéciale » (décret n° 62-420, article 2,
 de 1981 à 2015). La fiche prélevait 8 % du revenu, qu'aucun texte ne porte.
+
+**Le prix et la valeur du point**, l'exercice qui appelle le revenu, l'arrondi et
+les bornes de points de l'année sont dans `tests/test_ircec_points.py`.
 
 **Qui cotisait où, de 1949 à 2003** (26 décembre 2026). Avant 1977, la retraite
 de base des artistes était celle des professions libérales ; le RAAP prélevait
@@ -38,6 +42,7 @@ import pytest
 from retraite_notionnelle.types_du_pont.carriere import Metier
 
 from facade import Carriere, Simulateur
+from test_ircec_points import _points
 
 
 @pytest.fixture(scope="module")
@@ -45,21 +50,25 @@ def simulateur() -> Simulateur:
     return Simulateur()
 
 
-def _calculer(simulateur: Simulateur, affiliation: str, naissance: int,
-              debut: float, liquidation: float, enfants: int = 0,
-              jour_de_janvier: int | None = None):
+def _parcours(simulateur: Simulateur, affiliation: str, naissance: int, debut: float,
+              liquidation: float, enfants: int = 0, jour_de_janvier: int | None = None,
+              niveau: float = 1.0):
     ne_le = {} if jour_de_janvier is None else {
         "mois_naissance": 1, "jour_naissance": jour_de_janvier}
-    carriere = Carriere.depuis_parcours(
+    return Carriere.depuis_parcours(
         annee_naissance=naissance, **ne_le,
         sexe="H",
         metiers=[Metier(affiliation=affiliation, age_debut=debut,
-                        niveau_salaire=1.0)],
+                        niveau_salaire=niveau)],
         age_liquidation=liquidation,
         macro=simulateur.macro,
         nombre_enfants=enfants,
     )
-    resultat = simulateur.scenario_actuel.calculer(carriere)
+
+
+def _calculer(simulateur: Simulateur, *parcours, **options):
+    resultat = simulateur.scenario_actuel.calculer(
+        _parcours(simulateur, *parcours, **options))
     return resultat, {p.regime: p for p in resultat.pensions_par_regime}
 
 
@@ -116,61 +125,67 @@ def test_sans_trois_enfants_rien_n_est_majore(simulateur):
 @pytest.mark.parametrize("statut", ["auteur_dramatique", "auteur_lyrique"])
 def test_le_raap_des_auteurs_du_racd_et_du_racl_est_a_la_moitie_du_taux(
         simulateur, statut):
-    """Une carrière entière depuis 2016 : exactement la moitié du RAAP d'un
-    artiste-auteur au même revenu — la moitié de la cotisation, donc la moitié
-    des points, au même rendement et à la même minoration."""
-    _, artiste = _calculer(simulateur, "artiste_auteur", 1994, 22.0, 64.0)
-    _, auteur = _calculer(simulateur, statut, 1994, 22.0, 64.0)
-    assert "ircec_raap" not in auteur
-    assert auteur["ircec_raap_taux_amenage"].montant == pytest.approx(
-        artiste["ircec_raap"].montant / 2, rel=1e-9)
+    """Une carrière entière depuis 2016 : chaque année, la moitié des points d'un
+    artiste-auteur au même revenu — la moitié de la cotisation, au même prix —,
+    aux arrondis près, au point jusqu'aux revenus de 2019, au centième ensuite.
+    De 2016 à 2018, les 4 % se comparent à la montée en charge de tous, 5, 6 et 7 %."""
+    artiste, auteur = (_parcours(simulateur, metier, 1994, 22.0, 64.0)
+                       for metier in ("artiste_auteur", statut))
+    entiers = _points(simulateur, artiste, "ircec_raap")
+    moities = _points(simulateur, auteur, "ircec_raap_taux_amenage")
+    assert not _points(simulateur, auteur, "ircec_raap")
+    assert min(entiers) == 2016 and entiers.keys() == moities.keys()
+    for annee, points in entiers.items():
+        rapport = 0.04 / {2016: 0.05, 2017: 0.06, 2018: 0.07}.get(annee, 0.08)
+        unite = 1.0 if annee < 2020 else 0.01
+        assert abs(moities[annee] - rapport * points) <= (1 + rapport) / 2 * unite + 1e-9, annee
 
 
 def test_avant_2016_le_raap_des_auteurs_n_est_pas_divise(simulateur):
     """Le II de l'article 2 date de la réforme de 2016 : une carrière qui la
-    traverse garde ses points d'avant au RAAP, et ne divise que la suite."""
-    _, artiste = _calculer(simulateur, "artiste_auteur", 1975, 22.0, 64.0)
-    _, auteur = _calculer(simulateur, "auteur_dramatique", 1975, 22.0, 64.0)
-    avant, apres = auteur["ircec_raap"].montant, auteur["ircec_raap_taux_amenage"].montant
-    assert avant > 0 and apres > 0
-    assert avant + 2 * apres == pytest.approx(artiste["ircec_raap"].montant, rel=1e-9)
+    traverse garde les six points par an de la classe spéciale au RAAP, et ne
+    divise que la suite."""
+    auteur = _parcours(simulateur, "auteur_dramatique", 1975, 22.0, 64.0)
+    avant = _points(simulateur, auteur, "ircec_raap")
+    assert avant == pytest.approx({annee: 6.0 for annee in range(1997, 2016)})
+    assert min(_points(simulateur, auteur, "ircec_raap_taux_amenage")) == 2016
 
 
-def test_la_fiche_au_taux_amenage_emprunte_le_rendement_du_raap(simulateur):
-    """Le rendement fait partie du barème du point : une fiche qui emprunte ce
-    barème (`points_de`) l'emprunte aussi. Lu sous son propre code, il n'aurait
-    trouvé aucune ligne, et la pension serait tombée à zéro sans rien dire."""
+def test_la_fiche_au_taux_amenage_emprunte_le_point_du_raap(simulateur):
+    """Une fiche qui emprunte le barème du point (`points_de`) en prend le prix,
+    la valeur de service et leur prolongement : lus sous son propre code, ils
+    n'auraient trouvé aucune ligne, et la pension serait tombée à zéro sans rien
+    dire."""
+    _, artiste = _calculer(simulateur, "artiste_auteur", 1994, 22.0, 64.0)
     _, auteur = _calculer(simulateur, "auteur_lyrique", 1994, 22.0, 64.0)
-    assert "rendement 10.80%" in auteur["ircec_raap_taux_amenage"].detail
+    valeurs = {pension.detail.split(" × ")[1] for pension in (
+        artiste["ircec_raap"], auteur["ircec_raap_taux_amenage"])}
+    assert len(valeurs) == 1 and valeurs.pop().startswith("valeur de service")
 
 
 def test_la_classe_speciale_sert_six_points_par_an_quel_que_soit_le_revenu(
         simulateur):
-    """Né en 1960, entré en 1982 : trente-quatre années de classe spéciale
-    jusqu'en 2015, soit 204 points — au revenu moyen comme au triple."""
+    """Né en 1960, entré en 1982 : trente-quatre années de classe spéciale, sur
+    ses revenus de 1982 à 2015, soit 204 points — au revenu moyen comme au
+    triple. Les revenus de 2016 achètent les leurs au prix du point."""
     for niveau in (1.0, 3.0):
-        carriere = Carriere.depuis_parcours(
-            annee_naissance=1960, sexe="H",
-            metiers=[Metier(affiliation="artiste_auteur", age_debut=22.0,
-                            niveau_salaire=niveau)],
-            age_liquidation=64.0, macro=simulateur.macro,
-        )
-        resultat = simulateur.scenario_actuel.calculer(carriere)
-        raap = next(p for p in resultat.pensions_par_regime
-                    if p.regime == "ircec_raap")
-        assert "204.00 points" in raap.detail, (niveau, raap.detail)
+        points = _points(simulateur, _parcours(
+            simulateur, "artiste_auteur", 1960, 22.0, 64.0, niveau=niveau), "ircec_raap")
+        assert sum(n for annee, n in points.items() if annee <= 2015) == 204, niveau
+        assert points[2016] > 6, niveau
 
 
 def test_la_classe_speciale_coute_ce_que_le_decret_de_l_exercice_fixe(
         simulateur):
     """Au compte notionnel, le montant de la classe : 876 F en 1984, la moitié
-    de la classe A de 3 000 F en 2000, 448 € en 2015 — quel que soit le revenu."""
+    de la classe A de 3 000 F en 2000, 448 € en 2015, 449 € en 2016 (décret
+    n° 2015-1802) — quel que soit le revenu."""
     from retraite_notionnelle.config import RACINE_DONNEES
     from retraite_notionnelle.donnees.regimes import ClassesCotisation
 
     classes = ClassesCotisation(RACINE_DONNEES)
     for annee, attendu in ((1984, 876 / 6.55957), (2000, 1500 / 6.55957),
-                           (2015, 448.0)):
+                           (2015, 448.0), (2016, 449.0)):
         for revenu in (10_000.0, 90_000.0):
             montant, _ = classes.cotisation("ircec_raap", annee, revenu)
             assert montant == pytest.approx(attendu, abs=0.01), (annee, revenu)
@@ -196,27 +211,32 @@ def test_la_classe_speciale_coute_ce_que_le_decret_de_l_exercice_fixe(
 # régimes tel qu'il était fixé antérieurement au 1er janvier 1977 ». Les
 # photographes y étaient déjà, avec les illustrateurs (rapports du Sénat n° 1,
 # 2002-2003, et de l'Assemblée nationale n° 703, 2003).
+#
+# Le RAAP et le RACL appellent le revenu de l'année d'AVANT : leurs deux premiers
+# exercices, 1962, puis 2004 pour les écrivains, sont ceux des revenus de 1961 et
+# de 2003, que l'affiliation date donc.
 
 @pytest.mark.parametrize("statut,annee,attendus", [
     ("artiste_auteur", 1949, {"cnavpl"}),
-    ("artiste_auteur", 1961, {"cnavpl"}),
-    ("artiste_auteur", 1962, {"cnavpl", "ircec_raap"}),
+    ("artiste_auteur", 1960, {"cnavpl"}),
+    ("artiste_auteur", 1961, {"cnavpl", "ircec_raap"}),
     ("artiste_auteur", 1976, {"cnavpl", "ircec_raap"}),
     ("artiste_auteur", 1977, {"regime_general", "ircec_raap"}),
     ("auteur_lyrique", 1957, {"cnavpl"}),
-    ("auteur_lyrique", 1961, {"cnavpl"}),
-    ("auteur_lyrique", 1962, {"cnavpl", "ircec_raap", "ircec_racl"}),
+    ("auteur_lyrique", 1960, {"cnavpl"}),
+    ("auteur_lyrique", 1961, {"cnavpl", "ircec_raap", "ircec_racl"}),
     ("auteur_lyrique", 1976, {"cnavpl", "ircec_raap", "ircec_racl"}),
     ("auteur_lyrique", 1977, {"regime_general", "ircec_raap", "ircec_racl"}),
     ("auteur_dramatique", 1960, {"cnavpl"}),
+    ("auteur_dramatique", 1961, {"cnavpl", "ircec_raap"}),
     ("auteur_dramatique", 1963, {"cnavpl", "ircec_raap"}),
     ("auteur_dramatique", 1964, {"cnavpl", "ircec_raap", "ircec_racd"}),
     ("auteur_dramatique", 1976, {"cnavpl", "ircec_raap", "ircec_racd"}),
     ("auteur_dramatique", 1977, {"regime_general", "ircec_raap", "ircec_racd"}),
     ("ecrivain", 1957, {"regime_general"}),
     ("ecrivain", 1976, {"regime_general"}),
-    ("ecrivain", 2003, {"regime_general"}),
-    ("ecrivain", 2004, {"regime_general", "ircec_raap"}),
+    ("ecrivain", 2002, {"regime_general"}),
+    ("ecrivain", 2003, {"regime_general", "ircec_raap"}),
     ("ecrivain", 2026, {"regime_general", "ircec_raap"}),
 ])
 def test_chaque_metier_d_auteur_cotise_aux_regimes_de_son_epoque(
@@ -244,9 +264,9 @@ def test_de_1962_a_1980_la_classe_d_office_vaut_aussi_six_points(simulateur, sta
     """« L'assujetti qui […] n'a pas expressément opté pour une des classes de
     cotisations prévues ci-dessus est inscrit d'office dans la classe I »,
     « 6 points » (décret n° 62-420, article 2, JO du 13 avril 1962, p. 3829).
-    Né le 1er janvier 1945, entré en 1965, parti le 1er janvier 2010 :
-    quarante-cinq années pleines à six points, et plus rien à 8 % du revenu
-    avant 1981."""
+    Né le 1er janvier 1945, entré en 1965, parti le 1er janvier 2010 : ses
+    revenus de 1965 à 2009, quarante-cinq exercices à six points, et plus rien à
+    8 % du revenu avant 1981."""
     _, pensions = _calculer(simulateur, statut, 1945, 20.0, 65.0, jour_de_janvier=1)
     detail = pensions["ircec_raap"].detail
     assert "270.00 points" in detail, detail
@@ -254,12 +274,16 @@ def test_de_1962_a_1980_la_classe_d_office_vaut_aussi_six_points(simulateur, sta
 
 
 def test_l_ecrivain_n_a_de_complementaire_que_depuis_2004(simulateur):
-    """Né en 1960, entré en 1982 : douze années de classe spéciale, de 2004 à
-    2015, soit 72 points, quand l'illustrateur en a trente-quatre, soit 204."""
+    """Né en 1960, entré en 1982 : treize classes spéciales, des exercices 2004 à
+    2016, sur ses revenus de 2003 à 2015, soit 78 points, quand l'illustrateur en
+    a trente-quatre, soit 204. La suite est la même."""
     _, ecrivain = _calculer(simulateur, "ecrivain", 1960, 22.0, 64.0)
-    assert "72.00 points" in ecrivain["ircec_raap"].detail
     _, illustrateur = _calculer(simulateur, "artiste_auteur", 1960, 22.0, 64.0)
-    assert "204.00 points" in illustrateur["ircec_raap"].detail
+    siens, autres = (_points(simulateur, _parcours(
+        simulateur, metier, 1960, 22.0, 64.0), "ircec_raap")
+        for metier in ("ecrivain", "artiste_auteur"))
+    assert siens == {annee: n for annee, n in autres.items() if annee >= 2003}
+    assert sum(autres.values()) - sum(siens.values()) == 204 - 78
     assert ecrivain["regime_general"].montant == pytest.approx(
         illustrateur["regime_general"].montant, rel=1e-9)
 
@@ -503,9 +527,10 @@ def test_le_seuil_vaut_aussi_pour_le_taux_amenage(compte):
 
 
 def test_avant_2016_la_classe_speciale_reste_due_sans_seuil(compte):
-    """Aucun seuil au décret avant 2016 : la classe spéciale de 448 € en 2015,
-    même sur 5 000 € de revenu."""
-    assert _raap_verse(compte, 2015, 5_000.0) == pytest.approx(448.0, abs=0.01)
+    """Aucun seuil sur les revenus d'avant 2016 : ceux de 2014 doivent la classe
+    spéciale de 2015, 448 €, et ceux de 2015 celle de 2016, 449 €, même à 5 000 €."""
+    assert _raap_verse(compte, 2014, 5_000.0) == pytest.approx(448.0, abs=0.01)
+    assert _raap_verse(compte, 2015, 5_000.0) == pytest.approx(449.0, abs=0.01)
 
 
 def _pensions_d_une_annee(simulateur, annee: int, revenu: float) -> dict:
@@ -673,28 +698,24 @@ def test_quatre_ans_d_artiste_auteur_ne_laissent_qu_un_capital(simulateur):
     assert raap.capital == pytest.approx(15 * raap.montant)
 
 
-def test_le_racl_servi_au_rendement_n_est_jamais_compte_a_zero_point(simulateur):
-    """Le modèle sert le RACL au rendement de ses cotisations, sans compter de
-    points, faute de la valeur de service d'avant 2026 : ce compte inconnu
-    n'est pas zéro point, et la pension d'un auteur lyrique à trois salaires
-    moyens pendant quarante ans reste une rente."""
-    carriere = Carriere.depuis_parcours(
-        annee_naissance=1960, sexe="H",
-        metiers=[Metier(affiliation="auteur_lyrique", age_debut=25.0, niveau_salaire=3.0)],
-        age_liquidation=65.0, macro=simulateur.macro,
-    )
-    resultat = simulateur.scenario_actuel.calculer(carriere)
-    racl, = [p for p in resultat.pensions_par_regime if p.regime == "ircec_racl"]
-    assert racl.montant > 1_000.0
-    assert racl.capital is None
+@pytest.mark.parametrize("naissance", [1960, 1980])
+def test_quarante_ans_d_auteur_lyrique_passent_850_points(simulateur, naissance):
+    """À trois salaires moyens pendant quarante ans, le RACL reste une rente, pour
+    un départ de 2025 comme pour un départ de 2045, dont les derniers points
+    s'achètent au prix prolongé."""
+    parcours = ("auteur_lyrique", naissance, 25.0, 65.0)
+    points = _points(simulateur, _parcours(simulateur, *parcours, niveau=3.0), "ircec_racl")
+    assert sum(points.values()) > 850
+    _, pensions = _calculer(simulateur, *parcours, niveau=3.0)
+    assert pensions["ircec_racl"].montant > 1_000.0
+    assert pensions["ircec_racl"].capital is None
 
 
-def test_un_raap_servi_en_partie_au_rendement_n_est_pas_compte_a_ses_seuls_points(
-        simulateur):
+def test_les_points_de_classe_et_les_points_achetes_se_comptent_ensemble(simulateur):
     """Né en 1962, artiste-auteur de 50 à 62 ans à la moitié du salaire moyen,
-    parti à 64 ans : 24 points comptés, mais les cotisations des années sans
-    prix d'achat lu sont servies au rendement, bien au-delà de six points. Le
-    compte de points est incomplet : la pension reste une rente."""
+    parti à 64 ans : 24 points de classe spéciale, sous les trente qu'il faut,
+    mais bien davantage avec ceux que ses revenus achètent depuis 2016 : la
+    pension est une rente."""
     carriere = Carriere.depuis_parcours(
         annee_naissance=1962, sexe="H",
         metiers=[Metier(affiliation="artiste_auteur", age_debut=50.0, niveau_salaire=0.5),
@@ -704,7 +725,8 @@ def test_un_raap_servi_en_partie_au_rendement_n_est_pas_compte_a_ses_seuls_point
     )
     resultat = simulateur.scenario_actuel.calculer(carriere)
     raap, = [p for p in resultat.pensions_par_regime if p.regime == "ircec_raap"]
-    assert "rendement" in raap.detail
+    points = _points(simulateur, carriere, "ircec_raap")
+    assert sum(n for annee, n in points.items() if annee <= 2015) < 30 < sum(points.values())
     assert raap.capital is None
 
 
