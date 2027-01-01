@@ -1,22 +1,25 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: vert
-sources: 3c901b2a0c8f71f86b9c06afe0c52ca5cd6027fd
-date: 2027-01-01T04:19:31Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53086297015
+etat: rouge
+sources: acc12eefd587f58d161f7a1934d597460aa57d79
+date: 2027-01-01T04:47:15Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53088365147
+echecs:
+  - "FAILED tests/test_diagnostic_liquidations.py::test_tous_les_departs_de_2035_a_2045_et_les_deux_sens_de_correction - assert 104 == 102"
+  - "FAILED tests/test_chiffrage_plf.py::test_le_pilier_obligatoire_ne_se_prend_que_sur_qui_verse_le_taux_unique - AssertionError: 2030"
 presomptions: vert
 durees:
-  fabrique: 295
-  suite: 276
-  tranche_1: 71
-  tranche_2: 251
-  tranche_3: 276
-  tranche_4: 235
-  tranche_5: 221
-  tranche_6: 172
-  tranche_7: 179
-  tranche_8: 243
-  garde: 288
+  fabrique: 729
+  suite: 323
+  tranche_1: 58
+  tranche_2: 198
+  tranche_3: 213
+  tranche_4: 176
+  tranche_5: 192
+  tranche_6: 246
+  tranche_7: 161
+  tranche_8: 323
+  garde: 257
 bouge:
-  temoins: 897 sur 1076
-  plus_grand_ecart: "statut_agent_banque_de_france_1925, scénario 6 : 2 205 € → 16 130 € par an (+631,67 %)"
+  temoins: 22 sur 1076
+  plus_grand_ecart: "statut_profession_liberale_1945, scénario 6 : 8 758 € → 5 904 € par an (−32,59 %)"
