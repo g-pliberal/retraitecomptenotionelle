@@ -24,6 +24,9 @@ Le remède : recopier `index.html`, `sitemap.xml`, les neuf dossiers de pages
 nommés plus bas et tout `moteur/`, ou bien le dépôt entier, sans trier les
 fichiers ; puis dérouler la liste de vérification, à la fin de ce document.
 
+Le dossier `neutre/`, depuis le 1er janvier 2027, est l'édition du site sans le
+parti : la copie n'en a pas besoin, et rien n'y renvoie.
+
 L'onglet « Retraites notionnelles » du site est toujours masqué : on n'arrive
 ici que par un lien direct, un partage ou un moteur de recherche.
 

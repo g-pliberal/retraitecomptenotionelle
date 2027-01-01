@@ -207,6 +207,10 @@ Le site du Parti libéral français le sert aussi, sous
 la même page, copiée telle quelle. Ce que ce site doit savoir du simulateur —
 peu de chose — est dans `docs/integration-partiliberalfrancais.md`.
 
+Le dossier `neutre/` en porte une seconde édition, sans le parti ni sa proposition : le
+système actuel et les deux comptes théoriques, pour qui voudrait reprendre l'outil. Elle
+attend son nom et son porteur ; aucun lien n'y mène encore.
+
 Rien à installer, rien à lancer : une adresse à ouvrir. Le modèle et ses données
 de référence s'exécutent **dans votre navigateur**. Aucune donnée saisie ne
 quitte votre machine, puisqu'il n'y a pas de serveur de calcul. Lire une page transfère son
@@ -1465,10 +1469,12 @@ src/retraite_notionnelle/
 index.html                      l'accueil du site, écrit tout fait par scripts/construire_pages.py
 simuler/ cout/ risque/ ...      les neuf autres pages, chacune son index.html, faite de même
 sitemap.xml                     le plan du site, que lisent les moteurs de recherche
+neutre/                         l'édition sans le parti : huit pages, faites de même
 .nojekyll                       servir les fichiers sans transformation
 moteur/                         ce que le navigateur charge, et rien d'autre
   donnees.json                  séries, tables, régimes et inventaire (produit par script)
   style.css                     la feuille de style, écrite une fois
+  theme-neutre.css              les couleurs de l'édition neutre
   js/                           moteur d'une carrière, qui fait foi, et texte du site,
                                 écrit une fois : sans bibliothèque ni étape de build
 

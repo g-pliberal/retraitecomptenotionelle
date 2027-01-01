@@ -112,7 +112,11 @@ PAGES = Etape("pages", "construire_pages.py", (), ("--verifier",),
               "index.html, simuler/index.html, cout/index.html, risque/index.html, "
               "partager/index.html, saviez-vous/index.html, regimes/index.html, "
               "cas-types/index.html, "
-              "avantages/index.html, methode/index.html, sitemap.xml")
+              "avantages/index.html, methode/index.html, sitemap.xml, "
+              "neutre/index.html, neutre/cout/index.html, neutre/risque/index.html, "
+              "neutre/saviez-vous/index.html, neutre/regimes/index.html, "
+              "neutre/cas-types/index.html, neutre/avantages/index.html, "
+              "neutre/methode/index.html")
 CHIFFRAGE = Etape("chiffrage", "chiffrage_plf.py", (), ("--verifier",),
                   "docs/chiffrage_plf.md, docs/chiffrage_plf.csv")
 TABLEAUX = Etape("tableaux", "construire_tableaux_md.py", (), ("--verifier",),

@@ -51,7 +51,7 @@ ETAPES: dict[str, tuple[str, ...]] = {
                   "docs/chiffrage_plf.md", "docs/chiffrage_plf.csv"),
     "pages": ("src", "data", "scripts", "moteur", "index.html", "simuler", "cout", "risque",
               "partager", "saviez-vous", "regimes", "cas-types", "avantages", "methode",
-              "sitemap.xml"),
+              "sitemap.xml", "neutre"),
     "prose": ("src", "data", "scripts", "moteur", "index.html", "tests", "docs",
               "README.md", "CLAUDE.md", ".claude/rules"),
 }

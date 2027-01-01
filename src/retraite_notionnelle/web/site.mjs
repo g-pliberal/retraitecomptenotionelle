@@ -56,7 +56,9 @@ let contexte = null;
 async function leContexte() {
   if (contexte === null) {
     const { Contexte } = await module("contexte");
-    contexte = new Contexte(JSON.parse(readFileSync(join(RACINE, "moteur", "donnees.json"), "utf8")));
+    const { paquetDeLEdition } = await module("edition");
+    contexte = new Contexte(paquetDeLEdition(
+      JSON.parse(readFileSync(join(RACINE, "moteur", "donnees.json"), "utf8"))));
   }
   return contexte;
 }

@@ -1584,10 +1584,14 @@ grossit pas quand les domaines s'ajoutent.
   et `format.js` compris, que le démarrage lit aussi, et
   `tests/test_moteur_a_part.py` le garde. Un calcul dont une page a besoin
   s'écrit dans un module du calcul, avec son test, et la page le lit.
-  Le site se fabrique dans une édition : celle du parti, et bientôt une
-  neutre, qui s'en tient au système actuel et aux comptes théoriques.
-  `edition.js` tient ce qui change de l'une à l'autre, le nom, la marque, le
-  menu, l'accueil, l'adresse et la signature des images (action 200, étape 4).
+  Le site se fabrique dans deux éditions (action 200, étape 4) : celle du
+  parti, à la racine, et la neutre, dans `neutre/`, qui s'en tient au système
+  actuel et aux deux comptes théoriques, sans un mot du parti. `edition.js`
+  tient ce qui change de l'une à l'autre, le nom, la marque, le menu,
+  l'accueil, l'adresse, la signature des images, les couleurs et le scénario
+  que l'édition défend. Les pages sont écrites une fois : un passage qui ne
+  vaut que pour l'une le dit là où il est. Le moteur de la neutre reçoit un
+  paquet sans la proposition, et rend les mêmes scénarios 1 à 5.
 - **Ce que d'autres utilisent** — les adresses du site, les paramètres d'une
   simulation dans l'adresse, les variables de thème qu'un hôte redéfinit — est
   la surface publique (annexe C). `docs/integration-partiliberalfrancais.md`

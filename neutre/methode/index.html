@@ -1,0 +1,1685 @@
+<!doctype html>
+<!-- Page fabriquée par scripts/construire_pages.py, depuis moteur/page.html : ne la retouchez pas, refaites-la. -->
+<html lang="fr" data-edition="neutre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26323f">
+<title>Méthode et sources — Retraite en comptes notionnels</title>
+<meta name="description" content="Comment une pension se calcule dans un compte notionnel, et d'où viennent les chiffres du site.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Retraite à comptes notionnels">
+<meta property="og:title" content="Méthode et sources — Retraite en comptes notionnels">
+<meta property="og:description" content="Comment une pension se calcule dans un compte notionnel, et d'où viennent les chiffres du site.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../moteur/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../moteur/icone.svg">
+
+<link rel="preload" href="../../moteur/polices/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function () {
+  try {
+    var choix = JSON.parse(localStorage.getItem("retraite-notionnelle.affichage") || "{}");
+    var admis = { taille: ["grand", "tres-grand"], police: ["lisible"], interligne: ["large"] };
+    for (var nom in admis) {
+      if (admis[nom].indexOf(choix[nom]) >= 0) { document.documentElement.dataset[nom] = choix[nom]; }
+    }
+    if (choix.police === "lisible") {
+      ["400", "700"].forEach(function (graisse) {
+        var lien = document.createElement("link");
+        lien.rel = "preload"; lien.as = "font"; lien.type = "font/woff2"; lien.crossOrigin = "";
+        lien.href = "../../moteur/polices/atkinson-hyperlegible-" + graisse + ".woff2";
+        document.head.appendChild(lien);
+      });
+    }
+  } catch (erreur) { /* pas de stockage : les réglages par défaut */ }
+})();</script>
+<style>
+@font-face {
+  font-family: "Public Sans"; font-style: normal; font-weight: 100 900;
+  font-display: swap; src: url(../../moteur/polices/public-sans-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Public Sans"; font-style: normal; font-weight: 100 900;
+  font-display: swap; src: url(../../moteur/polices/public-sans-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Jost"; font-style: normal; font-weight: 400 800;
+  font-display: swap; src: url(../../moteur/polices/jost-latin.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Jost repli"; font-weight: 400 500;
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 95.5%; ascent-override: 112%; descent-override: 39.8%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Jost repli"; font-weight: 600 800;
+  src: local("Arial Bold"), local("Arial-BoldMT"),
+    local("Liberation Sans Bold"), local("Roboto Bold");
+  size-adjust: 96.4%; ascent-override: 111%; descent-override: 39.4%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Public Sans repli"; font-weight: 100 500;
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 102.8%; ascent-override: 92.4%; descent-override: 22.4%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Public Sans repli"; font-weight: 600 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"),
+    local("Liberation Sans Bold"), local("Roboto Bold");
+  size-adjust: 98.2%; ascent-override: 96.8%; descent-override: 23.4%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400;
+  font-display: swap; src: url(../../moteur/polices/atkinson-hyperlegible-400.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700;
+  font-display: swap; src: url(../../moteur/polices/atkinson-hyperlegible-700.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible"; font-style: italic; font-weight: 400;
+  font-display: swap; src: url(../../moteur/polices/atkinson-hyperlegible-400-italic.woff2) format("woff2");
+}
+:root {
+  
+  color-scheme: light;
+  
+  --fond: #f4f7f7;
+  --fond-carte: #ffffff;
+  --fond-appui: #e9f0f1;
+  
+  --fond-defilant: var(--fond);
+  
+  --texte: #0f2930;
+  --texte-doux: #44606a;
+  --texte-tres-doux: #557079;
+  --trait: #c3d3d6;
+  
+  --surlignage: #fdf4d2;
+  
+  --trait-champ: #6b858c;
+  
+  --petrole: #003340;
+  --petrole-fonce: #00242e;
+  
+  --lueur: #0a5a62;
+  --turquoise: #05c1ad;
+  --safran: #e9c53d;
+  
+  --accent: #00695f;
+  --accent-doux: #e3f4f1;
+  
+  --info-fond: #e3f4f1;
+  --info-bord: #00695f;
+  --alerte-fond: #fff6db;
+  --alerte-bord: #b8860b;
+  
+  --lueur-appel: #0f6f72;
+  
+  --or: #e9c53d;
+  --or-texte: #003340;
+  --sur-or: #00242e;
+  --titre: #003340;
+  --lien: #00695f;
+  
+  --focus: #9a6a00;
+  
+  --creme: #ffffff;
+  --sur-creme: #0f2930;
+  --sur-creme-doux: #44606a;
+  --sur-creme-accent: #00695f;
+  --creme-trait: #c3d3d6;
+  --bandeau: #003340;
+  --bandeau-texte: #ffffff;
+  --bandeau-doux: #cfe7e9;
+  --bandeau-vif: #e9c53d;
+  
+  --rayon: 14px;
+  --rayon-petit: 8px;
+  --ombre: 0 1px 2px rgb(0 36 46 / 0.06), 0 4px 16px rgb(0 36 46 / 0.07);
+  
+  --actuel: #2936b7;
+  --retroactif: #1a93b6;
+  --retroactif-employeur: #902731;
+  --liberal: #ac7d1b;
+  
+  --alerte: #855c00;
+  
+  --manque: #e0605e;
+  --manque-texte: #b42318;
+  --reste: #5c9e31;
+  
+  --serie-1: #5a6b70;
+  --serie-2: #c25a00;
+  --serie-3: #0b84c9;
+  --serie-4: #c03a7a;
+  --serie-5: #007d70;
+  --serie-6: #b8860b;
+  --serie-7: #2e7d32;
+  --serie-8: #8a6a58;
+  --serie-9: #7458d6;
+  
+  --echelle: 1;
+  --point: calc(1rem / var(--echelle));
+  
+  --marge: clamp(1.125 * var(--point), 5vw, 2.5 * var(--point));
+  
+  --largeur: calc(80 * var(--point));
+  
+  --t-meta: 0.8125rem;
+  --t-petit: 0.9375rem;
+  --t-texte: 1.0625rem;
+  --t-lead: 1.25rem;
+  --t-serif: clamp(1.25rem, 2vw, 1.5rem);
+  --t-intertitre: clamp(1.625rem, 3vw, 2.25rem);
+  --t-chiffre: clamp(2.25rem, 4.5vw, 3rem);
+  --t-titre: clamp(2.25rem, 5vw, 3.5rem);
+  
+  --jost: "Jost", "Jost repli", "Futura", "Century Gothic", "Avenir Next", system-ui,
+    sans-serif;
+  --titres: var(--jost);
+  --serif: var(--titres);
+  
+  --police: "Public Sans", "Public Sans repli", system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root[data-taille] { font-size: calc(100% * var(--echelle)); }
+:root[data-taille="grand"] { --echelle: 1.17647; }
+:root[data-taille="tres-grand"] { --echelle: 1.41176; }
+:root[data-taille] header.bandeau { position: relative; }
+:root[data-police="lisible"] {
+  --police: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --titres: "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+:root[data-interligne="large"] body {
+  line-height: 1.9; letter-spacing: 0.02em; word-spacing: 0.08em;
+}
+:root[data-interligne="large"] :is(svg, .carte-partage) { letter-spacing: 0; word-spacing: 0; }
+:root[data-police="lisible"] .carte-partage { --titres: var(--jost); }
+header.bandeau, .affiche, .carte-partage, .carte-appel, .zone-petrole {
+  color-scheme: dark;
+  --fond: #003340;
+  --fond-carte: #00242e;
+  --fond-appui: #0a3f4c;
+  --fond-defilant: #003340;
+  --texte: #ffffff;
+  --texte-doux: #cfe7e9;
+  --texte-tres-doux: #b3d0d4;
+  --trait: #1d5664;
+  --trait-champ: #6f9ca6;
+  --accent: #e9c53d;
+  --accent-doux: #0a4a57;
+  --or-texte: #e9c53d;
+  --titre: #ffffff;
+  --lien: #ffffff;
+  --focus: #e9c53d;
+  background-color: var(--fond);
+  color: var(--texte);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police);
+  
+  font-size: var(--t-texte);
+  line-height: 1.6;
+  
+  font-synthesis-weight: none;
+  
+  overflow-x: hidden;
+}
+main { max-width: var(--largeur); margin: 0 auto; padding: 0 var(--marge); }
+strong, b { font-weight: 600; }
+th { font-weight: 500; }
+.evitement {
+  position: absolute; left: 0.5rem; top: -4rem; z-index: 30;
+  background: var(--or); color: var(--sur-or);
+  border: 1px solid var(--or); border-radius: 0 0 4px 4px;
+  padding: 0.5rem 1rem; font-size: var(--t-petit); font-weight: 500;
+  text-decoration: none; transition: top 0.15s;
+}
+.evitement:focus { top: 0; }
+main:focus { outline: none; }
+header.bandeau {
+  background: var(--bandeau);
+  color: var(--bandeau-texte);
+  padding: 0;
+  margin-bottom: 0;
+  position: sticky; top: 0; z-index: 20;
+}
+header.bandeau::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, var(--petrole) 40%, var(--lueur));
+}
+header.bandeau .interieur {
+  max-width: var(--largeur); margin: 0 auto; padding: 0 var(--marge);
+  display: flex; flex-wrap: wrap; gap: 0 1rem;
+  align-items: center; justify-content: space-between;
+}
+header.bandeau .nom {
+  margin: 0; line-height: 1.2; flex: 1 1 0%;
+  display: flex; align-items: center; min-height: 4rem; min-width: 0;
+}
+header.bandeau .nom a {
+  color: inherit; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 0.75rem; min-width: 0;
+}
+header.bandeau .nom .logo { width: auto; height: 2.5rem; flex: none; }
+header.bandeau .nom .marque { display: flex; flex-direction: column; min-width: 0; }
+header.bandeau .nom .site { font-size: var(--t-meta); color: var(--bandeau-doux); }
+header.bandeau nav {
+  display: flex; flex-wrap: wrap; gap: 0.125rem; width: 100%;
+  padding: 0.5rem 0; border-top: 1px solid rgb(255 255 255 / 0.12);
+}
+nav .groupe { display: contents; }
+nav .etiquette {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+nav .liens { display: contents; }
+nav .groupe.secondaire { display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem; }
+nav .groupe.secondaire .etiquette {
+  position: static; width: auto; height: auto; margin: 0 0 0 0.25rem;
+  overflow: visible; clip-path: none; white-space: nowrap;
+  display: inline-flex; align-items: center;
+  padding: 0 0 0 0.5rem; border-left: 1px solid var(--trait-champ);
+  font-size: var(--t-meta); font-weight: 500; color: var(--texte-tres-doux);
+}
+nav .deplier { display: none; }
+@media (max-width: 48rem) {
+  nav .groupe.secondaire { display: contents; }
+  nav .groupe.secondaire .etiquette { display: none; }
+  nav .deplier {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    min-height: 2.75rem; margin: 0; padding: 0 0.75rem;
+    background: none; border: 0; border-radius: var(--rayon-petit);
+    font: inherit; font-size: var(--t-petit); font-weight: 500;
+    white-space: nowrap; color: var(--texte-doux); cursor: pointer;
+  }
+  nav .deplier:hover { color: var(--bandeau-texte); }
+  nav .deplier .icone { transition: transform 0.15s; }
+  nav .deplier[aria-expanded="true"] .icone { transform: rotate(180deg); }
+  nav .deplier[aria-expanded="false"] + .liens { display: none; }
+}
+header.bandeau nav a {
+  color: var(--bandeau-texte); text-decoration: none;
+  font-size: var(--t-petit); font-weight: 600; white-space: nowrap;
+  display: inline-flex; align-items: center; min-height: 2.75rem;
+  padding: 0 0.5rem; border-radius: var(--rayon-petit);
+  background: var(--petrole-fonce); border-bottom: 4px solid transparent;
+  transition: color 0.15s, background-color 0.15s;
+}
+@media (min-width: 48.01rem) {
+  header.bandeau nav a { font-size: 0.875rem; }
+  nav .groupe.secondaire .etiquette { margin: 0 0.25rem 0 0; padding-left: 0.25rem; }
+  header.bandeau nav, nav .groupe.secondaire { gap: 0.0625rem; }
+}
+header.bandeau nav a:hover { color: var(--or); }
+header.bandeau nav a[aria-current="page"] {
+  color: var(--sur-or); background: var(--or);
+  border-bottom-color: var(--sur-or);
+}
+header.bandeau .affichage {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  flex: none; min-height: 2.75rem; min-width: 2.75rem; margin: 0; padding: 0 0.75rem;
+  background: none; border: 2px solid rgb(255 255 255 / 0.55);
+  border-radius: var(--rayon-petit); color: var(--texte);
+  font: inherit; font-size: var(--t-petit); font-weight: 600; line-height: 1.2;
+  cursor: pointer;
+}
+header.bandeau .affichage:hover { background: rgb(255 255 255 / 0.1); border-color: #fff; opacity: 1; }
+header.bandeau .affichage .icone { width: 1.25em; height: 1.25em; }
+#affichage {
+  border: 0; padding: 0; width: 32rem; max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  border-radius: var(--rayon); background: var(--fond-carte); color: var(--texte);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.35);
+}
+#affichage::backdrop { background: rgb(0 20 26 / 0.55); backdrop-filter: blur(3px); }
+#affichage .reglages { padding: 1.25rem 1.5rem 1.5rem; }
+#affichage .tete {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 0.5rem 1rem;
+}
+#affichage h2 {
+  margin: 0; font-family: var(--titres); font-size: var(--t-serif); font-weight: 700;
+  line-height: 1.2; color: var(--titre);
+}
+#affichage fieldset { border: 0; padding: 0; margin: 1.25rem 0 0; min-width: 0; }
+#affichage legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
+#affichage .pastilles { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+#affichage label {
+  position: relative; display: inline-flex; align-items: center; min-height: 2.75rem;
+  margin: 0; padding: 0.25rem 1rem; font-size: var(--t-petit); font-weight: 600;
+  line-height: 1.2; color: var(--texte); cursor: pointer;
+  border: 2px solid var(--trait-champ); border-radius: 999px; background: var(--fond-carte);
+}
+#affichage label input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+#affichage label:hover { border-color: var(--accent); }
+#affichage label:has(input:checked) {
+  background: var(--petrole); color: #fff; border-color: var(--petrole);
+}
+#affichage label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+#affichage button {
+  min-height: 2.75rem; padding: 0.25rem 1rem; font-size: var(--t-petit); font-weight: 600;
+  line-height: 1.2; background: transparent; color: var(--texte);
+  border: 2px solid var(--trait-champ); border-radius: var(--rayon-petit);
+}
+#affichage button:hover { border-color: var(--accent); opacity: 1; }
+#affichage p { margin: 1.25rem 0 0; max-width: none; }
+#affichage p.ou { margin-top: 1rem; font-size: var(--t-petit); color: var(--texte-doux); }
+header.bandeau .menu { display: none; }
+@media (max-width: 48rem) {
+  header.bandeau .menu {
+    display: inline-flex; align-items: center; gap: 0.5rem; align-self: center;
+    min-height: 2.75rem; min-width: 2.75rem; margin: 0; padding: 0 0.75rem;
+    justify-content: center;
+    background: none; border: 2px solid rgb(255 255 255 / 0.55);
+    border-radius: var(--rayon-petit); color: var(--texte);
+    font: inherit; font-size: var(--t-petit); font-weight: 600; cursor: pointer;
+  }
+  header.bandeau .menu:hover,
+  header.bandeau .menu[aria-expanded="true"] {
+    background: rgb(255 255 255 / 0.1); border-color: #fff;
+  }
+  header.bandeau .menu[aria-expanded="false"] + nav { display: none; }
+  header.bandeau .nom { flex: 1 1 0%; min-height: 3.5rem; }
+  header.bandeau .nom .logo { height: 2rem; }
+  header.bandeau .menu { flex: none; }
+  header.bandeau nav { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 36rem) {
+  header.bandeau .menu, header.bandeau .affichage { padding: 0; }
+  header.bandeau .interieur { gap: 0 0.5rem; }
+  header.bandeau .menu span, header.bandeau .affichage span {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+}
+h1, h2, h3, h4 { text-wrap: balance; }
+h1 {
+  margin: 0; font-family: var(--titres); color: var(--titre);
+  font-size: var(--t-titre); line-height: 1.1;
+  font-weight: 700; letter-spacing: -0.005em;
+}
+h2 {
+  font-family: var(--titres); font-size: var(--t-intertitre); line-height: 1.15;
+  margin: 3rem 0 1rem; font-weight: 700; color: var(--titre);
+}
+h3 { font-size: var(--t-lead); margin: 2rem 0 0.5rem; font-weight: 700; }
+.serif {
+  font-family: var(--titres);
+  font-weight: 500; text-transform: none; letter-spacing: 0;
+  line-height: 1.15;
+}
+:is(h2, h3).serif { font-weight: 700; }
+p { margin: 0.75rem 0; max-width: 46rem; }
+a {
+  color: var(--lien); text-decoration-color: var(--trait-champ);
+  text-underline-offset: 0.2em; transition: text-decoration-color 0.15s;
+}
+a:hover { text-decoration-color: var(--or); }
+.surtitre {
+  margin: 0 0 0.5rem; font-family: var(--titres); font-size: var(--t-petit);
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--accent); line-height: 1.3;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.surtitre::before {
+  content: ""; flex: none; width: 1.5rem; height: 4px;
+  background: var(--or); border-radius: 2px;
+}
+.surtitre + h2 { margin-top: 0; }
+.chapeau {
+  font-size: var(--t-lead); line-height: 1.5;
+  color: var(--texte-doux); max-width: 46rem; margin: 1.25rem 0 0;
+}
+.chapeau strong, .chapeau .cle-texte { color: var(--or-texte); font-weight: 600; }
+.affiche {
+  padding: 2.5rem 0 3rem; margin-bottom: 2rem;
+  position: relative; isolation: isolate;
+}
+.affiche::before {
+  content: ""; position: absolute; z-index: -1;
+  top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw);
+  background:
+    linear-gradient(to bottom, rgb(0 51 64 / 0), var(--petrole)),
+    linear-gradient(90deg, var(--petrole) 40%, var(--lueur));
+}
+.affiche .surtitre { letter-spacing: 0.1em; color: var(--or-texte); }
+.affiche .actions { margin-top: 1.25rem; gap: 0.75rem; }
+.tranche {
+  position: relative; isolation: isolate;
+  padding: clamp(2rem, 6vw, 3rem) 0;
+}
+.tranche.alt {
+  background-color: var(--fond-appui); --fond-defilant: var(--fond-appui);
+}
+.tranche.alt::before {
+  content: ""; position: absolute; z-index: -1;
+  top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw);
+  background-color: var(--fond-appui);
+}
+:not(.tranche, .affiche) + .tranche { margin-top: clamp(2rem, 6vw, 3rem); }
+.tranche > :first-child { margin-top: 0; }
+.tranche > :last-child { margin-bottom: 0; }
+.affiche + .tranche:not(.alt) { padding-top: 0; }
+.affiche:has(+ .tranche.alt) { margin-bottom: 0; }
+main:has(> .tranche:last-child) + footer { margin-top: 0; }
+.affiche h1 .cle-texte {
+  color: inherit; font-weight: inherit;
+  background: linear-gradient(transparent 62%, rgb(233 197 61 / 0.55) 62%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.cle-texte, strong.cle-texte { color: var(--or-texte); font-weight: 600; }
+h1 .cle-texte, h2 .cle-texte { font-weight: inherit; }
+.carte {
+  background: var(--fond-carte); border: 1px solid var(--trait);
+  border-radius: var(--rayon); padding: 1.25rem 1.5rem; margin: 1.5rem 0;
+  box-shadow: var(--ombre);
+}
+.note {
+  border-left: 5px solid var(--info-bord); background: var(--info-fond);
+  padding: 0.75rem 1rem; margin: 1.5rem 0; font-size: var(--t-petit);
+  border-radius: 0 var(--rayon-petit) var(--rayon-petit) 0;
+  --fond-defilant: var(--info-fond);
+}
+.note.resume { font-size: 1rem; }
+.discret { color: var(--texte-tres-doux); font-size: var(--t-petit); }
+.simulateur-court .tete {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.25rem;
+}
+.simulateur-court .tete h2 { margin: 0; }
+.simulateur-court .tete .etiquette {
+  font-size: var(--t-petit); font-weight: 500; color: var(--sur-creme-accent);
+}
+.simulateur-court .grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10.625rem, 100%), 1fr));
+  
+  gap: 1rem; align-items: start;
+}
+.simulateur-court .grille button {
+  white-space: nowrap; min-height: 2.75rem; padding: 0.5rem 1.25rem;
+}
+form .grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 1rem 1.5rem;
+}
+form .grille > div { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; }
+@supports not (grid-template-rows: subgrid) {
+  form .grille > div { display: flex; flex-direction: column; }
+  form .grille > div > label { flex: 1 0 auto; }
+}
+form .grille > div[hidden] { display: none; }
+form .grille > .action { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+form .grille > .action > button { grid-row: 2; }
+label {
+  display: block; font-size: var(--t-petit); font-weight: 500; line-height: 1.2;
+  color: var(--texte); margin-bottom: 0.5rem;
+}
+label .aide {
+  display: block; font-size: var(--t-petit); font-weight: 400;
+  color: var(--texte-doux);
+}
+.calcul {
+  display: block; font-size: var(--t-petit); color: var(--texte-doux);
+  margin-top: 0.25rem;
+}
+input, select, textarea {
+  width: 100%; padding: 0.75rem; font: inherit; font-size: var(--t-texte);
+  color: var(--texte); background: var(--fond-carte); border: 2px solid var(--trait-champ);
+  border-radius: var(--rayon-petit);
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select {
+  
+  height: 2.75rem; padding: 0.5rem 0.75rem;
+}
+textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88rem; line-height: 1.45; resize: vertical;
+}
+:focus-visible {
+  outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 0;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 3px solid var(--focus); outline-offset: 2px;
+}
+button {
+  font: inherit; font-size: var(--t-texte); font-weight: 600;
+  padding: 1rem 1.5rem; min-height: 3rem; cursor: pointer;
+  color: var(--sur-or); background: var(--or);
+  border: 2px solid var(--or); border-radius: var(--rayon-petit);
+}
+button:hover { opacity: 0.88; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center;
+           margin: 1.5rem 0 0; }
+a.bouton {
+  display: inline-flex; align-items: center; min-height: 3rem;
+  text-decoration: none;
+  color: var(--sur-or); background: var(--or);
+  border: 2px solid var(--or); border-radius: var(--rayon-petit);
+  padding: 0.75rem 1.5rem; font-size: var(--t-texte); font-weight: 600;
+}
+a.bouton:hover { opacity: 0.88; }
+p.discret > a:only-child, p.actions > a:not(.bouton) {
+  display: inline-flex; align-items: center; min-height: 1.5rem;
+}
+form .memoire {
+  margin: 0.3rem 0 0; padding: 0.55rem 0.85rem; font-size: 0.92rem;
+  border-left: 3px solid var(--or); background: var(--fond-appui);
+}
+.metiers { display: grid; gap: 0.9rem; margin: 0.9rem 0 0; }
+.metier, .ligne-etrangere {
+  border: 1px solid var(--creme-trait); border-radius: 4px; padding: 0.9rem 1rem;
+  
+  margin: 0; min-width: 0;
+}
+.metier.facultatif, .ligne-etrangere.facultatif { border-style: dashed; }
+button.retirer { padding: 0.45rem 0.9rem; min-height: 2.75rem; font-size: 0.9rem; }
+.metier > .rang, .ligne-etrangere > .rang {
+  margin: 0; padding: 0 0.35rem; font-size: 0.78rem; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--texte-doux); font-weight: 700;
+}
+.icone {
+  width: 1.05em; height: 1.05em; flex: none; vertical-align: -0.16em;
+}
+details { margin-top: 1.25rem; }
+summary {
+  cursor: pointer; color: var(--texte-doux); font-size: var(--t-petit);
+  display: flex; align-items: center; gap: 0.5rem; list-style: none;
+  min-height: 2.75rem;
+}
+summary::-webkit-details-marker { display: none; }
+summary::marker { content: ""; }
+summary > .icone { color: var(--texte-doux); transition: transform 0.15s; }
+details[open] > summary > .icone { transform: rotate(180deg); }
+summary:hover { color: var(--texte); }
+details > .grille { margin-top: 1rem; }
+.depot {
+  border: 1px dashed var(--trait); border-radius: 4px;
+  padding: 1rem 1.1rem; margin-top: 1rem; background: var(--fond-carte);
+}
+.depot.survol { border-style: solid; border-color: var(--or); }
+.depot > :first-child { margin-top: 0; }
+.depot > :last-child { margin-bottom: 0; }
+.depot input[type="file"] { font: inherit; font-size: 0.88rem; max-width: 100%; }
+.rapport-releve:empty { display: none; }
+.rapport-releve {
+  border-left: 3px solid var(--reste); padding: 0.1rem 0 0.1rem 0.8rem;
+  font-size: 0.92rem; margin: 1rem 0 0;
+}
+.rapport-releve.echec { border-left-color: var(--manque); }
+.rapport-releve ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+.rapport-releve li { margin: 0.2rem 0; color: var(--texte-doux); }
+.rapport-releve code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.85em;
+}
+details.section { margin: 0; border-top: 1px solid var(--trait); }
+details.section:last-of-type { border-bottom: 1px solid var(--trait); }
+details.section > summary {
+  color: var(--texte); font-size: var(--t-texte); font-weight: 500;
+  padding: 0.75rem 0.25rem; gap: 0.5rem;
+}
+details.section > summary:hover { color: var(--or-texte); }
+details.section > .dedans { padding: 0 0 1.25rem 1.75rem; }
+details.section > .dedans > :first-child { margin-top: 0; }
+details.section > .dedans > h4,
+.dedans > h3.intertitre {
+  font-size: var(--t-texte); font-weight: 500; margin: 1.5rem 0 0.5rem;
+}
+.defilant {
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  
+  container-type: inline-size;
+}
+.defilant {
+  background:
+    linear-gradient(to right, var(--fond-defilant) 30%, transparent) left center,
+    linear-gradient(to left, var(--fond-defilant) 30%, transparent) right center,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.4), transparent) left center,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.4), transparent) right center;
+  background-repeat: no-repeat;
+  background-size: 2.5rem 100%, 2.5rem 100%, 0.9rem 100%, 0.9rem 100%;
+  background-attachment: local, local, scroll, scroll;
+  
+  border: 1px solid var(--trait); border-radius: var(--rayon-petit);
+  background-color: var(--fond-carte); --fond-defilant: var(--fond-carte);
+}
+.carte, .plan, .erreur, .cadre-carte, section.cle {
+  --fond-defilant: var(--fond-carte);
+}
+table { border-collapse: collapse; width: 100%; font-size: var(--t-texte);
+        font-variant-numeric: tabular-nums; }
+caption {
+  caption-side: top; text-align: left; font-size: var(--t-petit);
+  color: var(--texte-doux); padding: 0;
+}
+caption > span, caption:not(:has(> span)) { padding: 0.5rem var(--retrait-case); }
+caption > span {
+  display: block; position: sticky; left: 0; width: 100cqw; box-sizing: border-box;
+}
+tbody th { font-weight: 500; }
+tbody th .dont { font-weight: 400; color: var(--texte-doux); padding-left: 1.2rem; display: inline-block; }
+table { --retrait-case: clamp(0.375rem, 2.5vw - 1px, 0.75rem); }
+th, td { text-align: right; padding: 0.75rem var(--retrait-case);
+         border-bottom: 1px solid var(--trait); }
+th:first-child, td:first-child { text-align: left; }
+thead th {
+  font-size: var(--t-petit); color: var(--texte); font-weight: 700;
+  background: var(--fond-appui);
+}
+tbody tr:hover { background: var(--surlignage); }
+tbody tr:last-child :is(th, td) { border-bottom: none; }
+td.nombre, th.nombre { font-variant-numeric: tabular-nums; }
+td.nombre, td.date, th.date { white-space: nowrap; }
+table#series:not([data-plie]) { min-width: 40rem; }
+td.texte, th.texte { text-align: left; }
+th > .tri {
+  
+  font: inherit; color: inherit; background: none; border: none;
+  padding: 0.25rem 0; min-height: 1.5rem;
+  text-transform: inherit; letter-spacing: inherit;
+  cursor: pointer; border-bottom: 1px dotted currentColor;
+}
+th > .tri:hover { color: var(--or-texte); }
+th[aria-sort="ascending"] > .tri::after { content: " \2191"; }
+th[aria-sort="descending"] > .tri::after { content: " \2193"; }
+.filtres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: 0.8rem 1.2rem; margin: 1rem 0 0.5rem;
+}
+.filtres + .compte { margin: 0.2rem 0 0.8rem; }
+tbody tr[hidden] { display: none; }
+table[data-plie], table[data-plie] > :is(thead, tbody) { display: block; min-width: 0; }
+table[data-plie] { padding: 0 var(--retrait-case); box-sizing: border-box; }
+table[data-plie] caption > span, table[data-plie] caption:not(:has(> span)) {
+  padding-left: 0; padding-right: 0;
+}
+table[data-plie] caption > span { width: calc(100cqw - 2 * var(--retrait-case)); }
+table[data-plie] thead th { background: none; }
+table[data-pli="rangee"][data-plie] tr:not([hidden]) {
+  display: grid; grid-template-columns: repeat(var(--colonnes), minmax(0, 1fr));
+  column-gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--trait);
+}
+table[data-pli="rangee"][data-plie] thead tr { border-bottom: 1px solid var(--texte-tres-doux); }
+table[data-pli="rangee"][data-plie] tbody tr:last-child { border-bottom: 0; }
+table[data-pli="rangee"][data-plie] :is(th, td) {
+  padding: 0.1rem 0; border: 0; min-width: 0; overflow-wrap: anywhere;
+}
+table[data-pli="rangee"][data-plie] tr > :first-child { grid-column: 1 / -1; }
+table[data-pli="rangee"][data-plie] thead tr > :first-child:empty { display: none; }
+table[data-pli="rangee"][data-plie] thead th { font-size: var(--t-meta); }
+table[data-pli="fiche"][data-plie] thead:not(:has(.tri)) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+table[data-pli="fiche"][data-plie] thead tr {
+  display: flex; flex-wrap: wrap; gap: 0 1rem; border-bottom: 1px solid var(--texte-tres-doux);
+}
+table[data-pli="fiche"][data-plie] thead th { border: 0; padding: 0.25rem 0; min-width: 0; }
+table[data-pli="fiche"][data-plie] tbody tr:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(calc(50% - 0.5rem), 8.5rem), 1fr));
+  gap: 0.4rem 1rem; padding: 0.65rem 0; border-bottom: 1px solid var(--trait);
+}
+table[data-pli="fiche"][data-plie]:not(:has(tr > :nth-child(4))) tbody tr:not([hidden]) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+table[data-grille][data-pli="rangee"][data-plie] tr:not([hidden]) { column-gap: 0.3rem; }
+table[data-grille][data-pli="fiche"][data-plie] tbody tr:not([hidden]) {
+  grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+  
+  column-gap: 0.5rem;
+}
+table[data-pli="fiche"][data-plie] tbody tr:last-child { border-bottom: 0; }
+table[data-pli="fiche"][data-plie] tbody :is(th, td) {
+  padding: 0; border: 0; text-align: left; min-width: 0; white-space: normal;
+  overflow-wrap: anywhere;
+}
+table[data-pli="fiche"][data-plie] tbody tr > :first-child,
+table[data-pli="fiche"][data-plie] tbody .pleine { grid-column: 1 / -1; }
+table[data-pli="fiche"][data-plie] tbody td[data-titre]::before {
+  content: attr(data-titre) / ""; display: block;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--texte-doux);
+  hyphens: auto; hyphenate-limit-chars: 12 5 5;
+}
+.bascule {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
+  
+  margin: 0.9rem 1.25rem 0 0; max-width: calc(100% - 1.25rem);
+}
+.scenario { margin: 0; padding: 1.125rem 0; border-bottom: 1px solid var(--trait); }
+.scenario:first-of-type { border-top: 1px solid var(--trait); }
+.scenario .entete { display: flex; justify-content: space-between; gap: 0.2rem 1rem;
+                    align-items: baseline; flex-wrap: wrap; }
+.scenario .titre { flex: 1 1 14rem; font-size: 1.0625rem; font-weight: 700; }
+.scenario .montant { display: flex; justify-content: flex-end; align-items: baseline;
+                     gap: 1.1rem; flex-wrap: nowrap; margin-left: auto;
+                     font-variant-numeric: tabular-nums; }
+.scenario .chiffre { display: flex; flex-direction: column; align-items: flex-end;
+                     white-space: nowrap; }
+.scenario .chiffre .somme { line-height: 1.2; }
+.scenario .chiffre .unite { font-size: 0.8rem; color: var(--texte-doux); }
+.scenario .chiffre .categorie {
+  font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--texte-doux); line-height: 1.4;
+}
+.scenario .principal .somme {
+  font-family: var(--titres);
+  font-size: 1.875rem; font-weight: 600; letter-spacing: -0.01em;
+}
+@media (max-width: 48rem) {
+  .scenario .montant { flex-wrap: wrap; justify-content: flex-start;
+                       gap: 0.4rem 1.1rem; }
+}
+.scenarios {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1rem; margin: 0.75rem 0 0.5rem;
+}
+@media (min-width: 48rem) {
+  .scenarios { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.scenarios > .scenario {
+  display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0.4rem;
+  align-content: start; padding: 0.7rem 0 0.8rem; border-top: 1px solid var(--trait);
+  border-bottom: 0; min-width: 0;
+}
+.scenarios > .scenario > .entete, .scenarios .scenario .montant { display: contents; }
+.scenarios .scenario .titre {
+  grid-row: 1; font-size: 0.9375rem; line-height: 1.3; max-width: none;
+}
+.scenarios .scenario .principal { grid-row: 3; }
+.scenarios .scenario .barre { grid-row: 5; margin-top: 0.15rem; align-self: end; }
+.scenarios .scenario .chiffre {
+  display: block; white-space: normal; min-width: 0; padding: 0; box-shadow: none;
+  border: 0; line-height: 1.25;
+}
+.scenarios .scenario .chiffre .categorie {
+  display: block; font-size: 0.6875rem; letter-spacing: 0.1em;
+}
+.scenarios .scenario .chiffre .unite { margin-left: 0.25em; white-space: nowrap; }
+.scenarios .scenario :is(.salaire, .principal) .somme { font-size: 1.5rem; }
+.barre { height: 14px; background: var(--fond-carte); margin-top: 0.75rem;
+         display: flex; align-items: center; }
+.barre > span { display: block; height: 10px; }
+.fiches { display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+          gap: 1rem; }
+.fiche .valeur { font-size: 1.25rem; font-variant-numeric: tabular-nums;
+                 font-weight: 700; }
+.fiche .etiquette { font-size: 0.85rem; color: var(--texte-doux); }
+.fiche .precision { font-size: 0.85rem; color: var(--texte-doux); margin-top: 0.3rem; }
+.fiches.reperes {
+  gap: 1rem; margin: 2rem 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(max(13.75rem, 30%), 100%), 1fr));
+}
+.fiches.reperes .fiche {
+  background: var(--fond-carte); border: 1px solid var(--trait);
+  border-radius: var(--rayon); box-shadow: var(--ombre);
+  padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.fiches.reperes .fiche::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 6px;
+  background: var(--or);
+}
+@supports (grid-template-rows: subgrid) {
+  .fiches.reperes .fiche {
+    display: grid; grid-template-rows: subgrid; grid-row: span 3;
+    align-content: start;
+  }
+}
+.fiches.reperes .fiche .valeur {
+  font-family: var(--titres);
+  font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.05; font-weight: 700;
+  letter-spacing: -0.01em; color: var(--titre);
+}
+.fiches.reperes .fiche .etiquette {
+  font-size: var(--t-texte); font-weight: 600;
+  color: var(--texte); margin-top: 0.5rem;
+}
+.fiches.reperes .fiche .precision { margin-top: 0.25rem; }
+.points { display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+          gap: 1.5rem; margin: 2rem 0; }
+.points .point {
+  background: var(--fond-carte); border: 1px solid var(--trait);
+  border-top: 4px solid var(--or); border-radius: var(--rayon);
+  box-shadow: var(--ombre); padding: 1.25rem 1.5rem;
+}
+.points .point > h2 {
+  margin: 0 0 0.5rem; font-family: var(--titres); font-size: 1.25rem;
+  font-weight: 700; line-height: 1.25;
+}
+.points .point > p { margin: 0; font-size: 1rem; color: var(--texte-doux); }
+section.cle {
+  background: var(--fond-carte); border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 1.5rem clamp(1.25 * var(--point), 3vw, 1.75 * var(--point)) 1.25rem;
+  margin: 2.5rem 0;
+}
+section.cle > :is(h2, h3) {
+  margin: 0; font-family: var(--titres); font-size: clamp(1.375rem, 3vw, 1.75rem);
+  font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; color: var(--titre);
+}
+section.cle > .reponse {
+  font-size: 1.1875rem; line-height: 1.5; max-width: 46rem; margin: 0.5rem 0 0.2rem;
+  color: var(--texte-doux);
+}
+section.cle > .source {
+  font-size: 0.875rem; color: var(--texte-tres-doux); margin: 0.2rem 0 0;
+}
+.partage {
+  margin: 1.25rem 0 0; padding-top: 1.125rem;
+  border-top: 3px solid var(--or);
+  display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;
+}
+.partage > .partager,
+.partage > .partager-x {
+  font: inherit; font-size: 0.9375rem; cursor: pointer;
+  min-height: 3rem; padding: 0.85rem 1.125rem;
+  border-radius: var(--rayon-petit); display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.partage > .partager {
+  font-weight: 600;
+  color: var(--sur-or); background: var(--or); border: 2px solid var(--or);
+}
+.partage > .partager-x {
+  font-weight: 600; color: var(--texte); background: transparent;
+  border: 2px solid var(--trait-champ);
+}
+.partage > .partager:hover { opacity: 0.88; }
+.partage > .partager-x:hover { border-color: var(--or); }
+.partage > .etat {
+  font-size: 0.9375rem; line-height: 1.35; color: var(--texte-doux);
+  min-width: 0; flex: 1 1 8rem;
+}
+.partage > .etat:empty { display: none; }
+.partage > .repli {
+  flex: 1 1 100%; margin: 0; font-family: inherit; font-size: 0.9375rem;
+  background: var(--fond); color: var(--texte); border: 2px solid var(--or);
+}
+.partage > .repli[hidden] { display: none; }
+section.cle > .partage { max-width: none; border-top: 1px solid var(--trait); }
+.mot > .terme {
+  
+  font: inherit; color: inherit; background: none; border: none;
+  border-bottom: 1px dotted var(--trait-champ); border-radius: 0;
+  padding: 0; margin: 0; min-height: 0; cursor: help;
+  text-transform: inherit; letter-spacing: inherit;
+  
+  text-align: inherit;
+}
+.mot > .terme:hover, .mot > .terme[aria-expanded="true"] { color: var(--or-texte); }
+.mot > .terme[aria-expanded="true"] { border-bottom-style: solid; }
+.mot > .bulle {
+  position: fixed; inset: auto 0.75rem 0.75rem; margin: 0;
+  width: auto; max-width: none; overflow: visible;
+  background: var(--fond-carte); color: var(--texte);
+  border: 1px solid var(--trait-champ); border-radius: 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  padding: 0.9rem 1rem; font-size: 1rem; line-height: 1.45;
+  
+  font-weight: 400; font-style: normal; text-align: left; white-space: normal;
+  font-family: "Public Sans", system-ui, sans-serif; text-transform: none;
+  letter-spacing: 0;
+}
+@supports not selector(:popover-open) {
+  .mot > .bulle { display: none; }
+}
+@supports (position-anchor: --mot-ouvert) {
+  @media (width > 34rem) {
+  .mot > .terme[aria-expanded="true"] { anchor-name: --mot-ouvert; }
+  .mot > .bulle {
+      position-anchor: --mot-ouvert; inset: auto;
+      top: anchor(bottom); left: anchor(left); margin: 0.5rem 0;
+      width: max(14rem, min(22rem, 70vw));
+      padding: 0.75rem 1rem; font-size: var(--t-petit);
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+}
+}
+.graphique { margin: 1.5rem 0 1.75rem; position: relative; }
+.graphique svg { display: block; width: 100%; height: auto; overflow: visible;
+                 touch-action: pan-y; }
+.graphique:has(> figcaption) {
+  display: flex; flex-direction: column; gap: 0.6rem;
+}
+.graphique:has(> figcaption) > svg { flex: none; }
+.graphique > figcaption { order: -1; min-width: 0; }
+.graphique:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.graphique .survol .guide { stroke: var(--texte); stroke-width: 1; }
+.graphique .survol .point { stroke-width: 3; fill: var(--fond); }
+.graphique .lecture {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.graphique .lecture[hidden] { display: none; }
+.graphique .annee-lue {
+  font-family: inherit; font-size: 13px; font-weight: 800;
+  fill: var(--or-texte); paint-order: stroke; stroke: var(--fond); stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.graphique .grille { stroke: var(--trait); stroke-width: 1; }
+.graphique .courbe {
+  fill: none; stroke-width: 3;
+  stroke-linejoin: round; stroke-linecap: round;
+}
+.graphique .graduation {
+  fill: var(--texte-tres-doux); font-family: inherit; font-size: 13px;
+  font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.cascade { margin: 1.5rem 0 1.75rem; }
+.cascade svg { display: block; width: 100%; height: auto; }
+.cascade:has(> figcaption) { display: flex; flex-direction: column; gap: 0.6rem; }
+.cascade > svg { flex: none; min-width: 0; }
+.cascade > figcaption { order: -1; min-width: 0; }
+.cascade:has(> figcaption) > .lecture { order: 1; }
+.cascade:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.cascade .grille { stroke: var(--trait); stroke-width: 1; }
+.cascade .marche.total { fill: var(--serie-9); }
+.cascade .graduation {
+  fill: var(--texte-tres-doux); font-family: inherit; font-size: 12px;
+  font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.cascade :is(.valeur, .etiquette) {
+  paint-order: stroke; stroke: var(--fond-defilant); stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.cascade .valeur {
+  fill: var(--texte); font-family: inherit; font-size: 14px; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.cascade .etiquette {
+  fill: var(--texte-doux); font-family: inherit; font-size: 13px;
+}
+.cascade .etiquette.total { fill: var(--texte); font-weight: 700; }
+.cascade .survol .cadre {
+  fill: none; stroke: var(--texte); stroke-width: 2;
+}
+.cascade:has(.survol .cadre) .marche { opacity: 0.55; }
+.cascade:has(.survol .cadre) .marche.visee { opacity: 1; }
+.cascade .lecture {
+  margin-top: 0.5rem; font-size: 0.9375rem; font-weight: 600;
+  color: var(--texte); min-height: 1.5rem;
+}
+.cascade .lecture[hidden] { display: none; }
+.cascade .lecture .part { color: var(--texte-doux); font-weight: 400; }
+.cascade .defilant:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.sankey { margin: 1.75rem 0 1.5rem; }
+.sankey > figcaption {
+  margin: 0 0 0.35rem; font-size: 1.0625rem; font-weight: 800; color: var(--texte);
+}
+.sankey .defilant { padding-bottom: 0.25rem; }
+.sankey svg { display: block; width: 100%; max-width: 56rem; height: auto; }
+.sankey .defilant:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.sankey .nom {
+  fill: var(--texte); font-family: inherit; font-size: 13px; font-weight: 700;
+}
+.sankey .montant {
+  fill: var(--texte-doux); font-family: inherit; font-size: 13px; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.sankey .colonne {
+  fill: var(--texte-tres-doux); font-family: inherit; font-size: 12px;
+  font-weight: 600;
+}
+.de-front {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.5rem; align-items: start;
+}
+.de-front > * { min-width: 0; }
+.pastille {
+  display: inline-block; flex: none;
+  width: 0.75rem; height: 0.75rem; border-radius: 0;
+}
+.cadre-carte {
+  container-type: inline-size;
+  background: var(--fond-carte); padding: 0.5rem; min-width: 0;
+}
+.carte-partage {
+  aspect-ratio: 1200 / 675; box-sizing: border-box;
+  background: var(--fond); color: var(--texte); padding: 4.667cqw;
+  display: flex; flex-direction: column;
+  font-family: "Public Sans", system-ui, sans-serif;
+}
+.carte-partage > div:not(.pied) { margin: auto 0; }
+.carte-partage .surtitre {
+  margin: 0; font-family: inherit; font-size: 13px; font-size: 2.167cqw; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--or-texte);
+  line-height: 1;
+}
+.carte-partage .chiffre {
+  font-size: 75px; font-size: 12.5cqw; line-height: 0.85; font-weight: 900;
+  letter-spacing: -0.05em; color: var(--or-texte);
+}
+.carte-partage .phrase {
+  margin-top: 1.833cqw; font-family: var(--titres);
+  font-size: 26px; font-size: 4.333cqw; line-height: 1.12; color: var(--texte);
+}
+.carte-partage .detail {
+  margin-top: 1.667cqw; max-width: 83.333cqw;
+  font-size: 14px; font-size: 2.333cqw; line-height: 1.45;
+  color: var(--texte-doux);
+}
+.carte-partage .pied {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 2cqw; border-top: 1px solid var(--trait); padding-top: 2.167cqw;
+  font-size: 16px; font-size: 2.667cqw; font-weight: 700;
+}
+.carte-partage .pied .compte { color: var(--or-texte); }
+.carte-partage .pied .adresse {
+  color: var(--texte-tres-doux); font-weight: 400;
+  font-size: 13px; font-size: 2.167cqw;
+}
+footer {
+  color-scheme: dark;
+  --texte: #d7e9eb; --lien: #05c1ad; --focus: #e9c53d; --trait-champ: #5f8f99;
+  margin-top: 3rem; padding: 2rem 0;
+  background: var(--petrole-fonce); color: var(--texte);
+  font-size: var(--t-petit);
+}
+footer .interieur { max-width: var(--largeur); margin: 0 auto; padding: 0 var(--marge); }
+footer .colonnes {
+  display: grid; gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+footer h2 {
+  margin: 0 0 0.5rem; font-size: var(--t-texte); font-weight: 700;
+  color: var(--safran);
+}
+footer p { margin: 0; max-width: none; }
+footer a:hover { color: var(--safran); }
+.erreur {
+  border-left: 3px solid var(--manque); background: var(--fond-carte);
+  padding: 0.85rem 1.1rem; margin: 1.5rem 0;
+}
+.chargement { text-align: center; padding: 4rem 1rem; color: var(--texte-doux); }
+.chargement .jauge {
+  height: 6px; width: min(24rem, 80%); margin: 1.5rem auto 0;
+  background: var(--fond-carte); overflow: hidden;
+}
+.chargement .jauge > span {
+  display: block; height: 100%; width: 30%; background: var(--or);
+  animation: glisse 1.4s ease-in-out infinite;
+}
+body.calcul-en-cours main { opacity: 0.45; transition: opacity 0.2s; }
+body.calcul-en-cours::after {
+  content: ""; position: fixed; top: 0; left: 0; z-index: 30;
+  width: 30%; height: 3px; background: var(--or);
+  animation: glisse 1.4s ease-in-out infinite;
+}
+.hors-ecran {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+@media (max-width: 34rem) {
+  body { font-size: 1rem; }
+  header.bandeau { position: relative; }
+  header.bandeau nav { margin-left: -0.5rem; margin-right: -0.5rem; }
+  .carte { padding: 1rem 0.85rem; }
+  .scenarios { column-gap: 0.75rem; }
+  .scenarios > .scenario { row-gap: 0.3rem; padding: 0.6rem 0 0.6rem; }
+  .scenarios .scenario :is(.salaire, .principal) .somme { font-size: 1.375rem; }
+  .affiche { padding: 2rem 0 1.5rem; }
+  .scenario .entete { flex-direction: column; gap: 0.15rem; }
+  .scenario .titre { flex: 0 1 auto; max-width: 100%; }
+  .scenario .montant { justify-content: flex-start; flex-wrap: wrap;
+                       column-gap: 0.9rem; row-gap: 0.3rem; max-width: 100%;
+                       margin-left: 0; }
+  .scenario .chiffre { align-items: flex-start; white-space: normal;
+                       min-width: 0; max-width: 100%; }
+  .scenario .chiffre .somme { white-space: nowrap; }
+  table { font-size: 0.9rem; }
+  th, td { padding: 0.5rem 0.45rem; }
+  details.section > .dedans { padding-left: 0.6rem; }
+  .fiches { grid-template-columns: 1fr; }
+  .fiches.reperes { grid-template-columns: 1fr; }
+  h2 { margin-top: 2.25rem; }
+  section.cle { padding: 1.25rem 1rem 1rem; }
+  .partage > .partager,
+  .partage > .partager-x { flex: 1 1 100%; justify-content: center; }
+  .partage > .etat { flex: 1 1 100%; }
+  form .grille { gap: 0.9rem; }
+}
+.cadre-carte.en-image { min-width: 36rem; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .chargement .jauge > span { width: 100%; }
+  body.calcul-en-cours::after { width: 100%; }
+}
+.variante-etroite { display: none; }
+@media (max-width: 799.98px) {
+  .variante-etroite { display: block; }
+}
+.pastilles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+@keyframes glisse {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(333%); }
+}
+:root[data-edition="neutre"] {
+  --fond: #f6f7f8;
+  --fond-appui: #ebeef1;
+  --texte: #1b2530;
+  --texte-doux: #475463;
+  --texte-tres-doux: #586574;
+  --trait: #cdd4dc;
+  --surlignage: #faf3e6;
+  --trait-champ: #6f7c8b;
+  --petrole: #26323f;
+  --petrole-fonce: #1b2530;
+  --lueur: #40566b;
+  --lueur-appel: #4a6078;
+  --turquoise: #8fc1b5;
+  --safran: #ead3ac;
+  --accent: #1f5a96;
+  --accent-doux: #e6eef7;
+  --info-fond: #e6eef7;
+  --info-bord: #1f5a96;
+  --or: #1f5a96;
+  --or-texte: #26323f;
+  --sur-or: #ffffff;
+  --titre: #26323f;
+  --lien: #1f5a96;
+  --focus: #b45309;
+  --sur-creme: #1b2530;
+  --sur-creme-doux: #475463;
+  --sur-creme-accent: #1f5a96;
+  --creme-trait: #cdd4dc;
+  --bandeau: #26323f;
+  --bandeau-doux: #d3dce5;
+  --bandeau-vif: #ead3ac;
+  --ombre: 0 1px 2px rgb(27 37 48 / 0.06), 0 4px 16px rgb(27 37 48 / 0.07);
+  
+  --jost: "Public Sans", "Public Sans repli", system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root[data-edition="neutre"] :is(header.bandeau, .affiche, .carte-partage, .carte-appel, .zone-petrole) {
+  --fond: #26323f;
+  --fond-carte: #1b2530;
+  --fond-appui: #334252;
+  --fond-defilant: #26323f;
+  --texte-doux: #d3dce5;
+  --texte-tres-doux: #b4c0cc;
+  --trait: #46586a;
+  --trait-champ: #8496a8;
+  --accent: #ead3ac;
+  --accent-doux: #3a4a5b;
+  --or: #ead3ac;
+  --sur-or: #1b2530;
+  --or-texte: #ead3ac;
+  --focus: #ead3ac;
+}
+:root[data-edition="neutre"] footer {
+  --texte: #dbe2e9; --lien: #a9cbea; --focus: #ead3ac; --trait-champ: #6f8194;
+}
+:root[data-edition="neutre"] .affiche::before {
+  background:
+    linear-gradient(to bottom, rgb(38 50 63 / 0), var(--petrole)),
+    linear-gradient(90deg, var(--petrole) 40%, var(--lueur));
+}
+:root[data-edition="neutre"] .affiche h1 .cle-texte {
+  background: linear-gradient(transparent 62%, rgb(234 211 172 / 0.35) 62%);
+}
+:root[data-edition="neutre"] header.bandeau .nom .site {
+  font-family: var(--titres); font-size: var(--t-lead); font-weight: 700; color: inherit;
+}
+:root[data-edition="neutre"] header.bandeau .nom a:hover .site { color: var(--or); }
+@media (min-width: 48rem) {
+  :root[data-edition="neutre"] .scenarios { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+</style>
+<link rel="stylesheet" href="../../moteur/style.css" media="print" onload="this.media='all'" data-feuille>
+<noscript><link rel="stylesheet" href="../../moteur/style.css"></noscript>
+</head>
+<body>
+
+<p id="annonce" class="hors-ecran" role="status" aria-live="polite"></p>
+<noscript><div class="erreur">Le calcul se fait dans votre navigateur et a besoin de JavaScript : les pages se lisent sans, mais le simulateur ne calcule pas.</div></noscript>
+<div id="entete"><a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="bandeau"><div class="interieur">
+  <p class="nom"><a href="../"><img class="logo" src="../../moteur/icone.svg" alt="" width="32" height="32"><span class="marque"><span class="site">Retraite à comptes notionnels</span></span></a></p>
+  <button type="button" class="affichage" aria-haspopup="dialog" aria-controls="affichage"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg><span>Affichage</span></button>
+  <button type="button" class="menu" aria-expanded="false" aria-controls="navigation"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg><span>Menu</span></button>
+  <nav id="navigation" aria-label="Navigation principale"><span class="groupe"><span class="etiquette">L&#x27;essentiel</span><span class="liens"><a href="../">Simuler</a><a href="../cout/">Coût</a><a href="../risque/">Les risques</a><a href="../saviez-vous/">Le saviez-vous ?</a></span></span><span class="groupe secondaire"><span class="etiquette">Pour vérifier</span><button type="button" class="deplier" aria-expanded="true" aria-controls="pages-a-verifier">Pour vérifier<svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></button><span class="liens" id="pages-a-verifier"><a href="../regimes/">Les régimes de retraite</a><a href="../cas-types/">Carrières types</a><a href="../avantages/">Droits non cotisés</a><a href="./" aria-current="page">Méthode et sources</a></span></span></nav>
+</div></header></div>
+<main id="contenu" tabindex="-1" data-prerendu="/methode">
+<div class="affiche"><p class="surtitre">Méthode et sources</p><h1>Comment c'est calculé, <span class="cle-texte">en trois opérations.</span></h1><p class="chapeau">Ce compte n'est pas une épargne : les cotisations de l'année paient les pensions de l'année. Ce qui change, c'est la façon de calculer votre pension.</p></div>
+
+<div class="note resume"><strong>En clair.</strong> Sur un compte notionnel, la pension est le
+compte divisé par le nombre d'années qu'il reste à vivre, en moyenne, à l'âge du
+départ. Chaque euro cotisé compte, et rien d'autre : ni trimestres, ni majoration.
+Chaque année, le compte grossit comme l'ensemble des salaires, sur lesquels les
+cotisations sont prélevées.</div>
+
+<div class="points"><div class="point"><h2>1. On inscrit</h2><p>Chaque cotisation retraite réellement versée, au taux de votre régime cette année-là.</p></div><div class="point"><h2>2. On revalorise</h2><p>Chaque année, le compte grossit au rythme des salaires du pays.</p></div><div class="point"><h2>3. On divise</h2><p>Au départ, le compte est divisé par les années qu'il reste à vivre, en moyenne, aux gens de votre génération. C'est votre pension.</p></div></div>
+
+<p>La pension est donc exactement proportionnelle aux cotisations, et partir tôt
+coûte deux fois : moins de cotisations, et une pension à servir plus longtemps.
+C'est la règle d'un compte notionnel : <a href="../cas-types/">treize carrières types</a> montrent ce
+qu'elle déplace, génération par génération.</p>
+
+<h2>Trois calculs pour une même carrière</h2>
+<p>Le système 1 est le système actuel : le droit en vigueur, tel que les caisses
+l'appliquent. Les systèmes 2 et 3 sont des calculs théoriques, qui refont la
+carrière comme si le compte avait toujours existé. Le système 2 n'inscrit au
+compte que la part du salarié. Le système 3 y inscrit la cotisation entière,
+salarié et employeur, comme le font les pays qui ont de tels comptes.</p>
+<p>Ils répondent à une question : que vaudrait ma retraite si cette règle avait
+toujours été la sienne ? Ce ne sont pas des projets de réforme.</p>
+
+<section class="cle"><h2>Qu&#x27;est-ce qui décide du résultat ?</h2><p class="reponse">Ce qui entre au compte, puis la règle qui le revalorise. Face au système
+actuel, un salarié moyen né en 1975 perd 72 % avec la part
+salariale seule, 30 % avec les deux parts,
+55 % sous la
+règle la plus sévère.</p><div class="defilant" tabindex="0" role="region" aria-label="Ce que chaque règle d&#x27;indexation aurait conservé du pouvoir d&#x27;achat, 1941-2025"><table><caption><span>Ce que chaque règle d&#x27;indexation aurait conservé du pouvoir d&#x27;achat, 1941-2025</span></caption><thead><tr><th class="" scope="col">Règle appliquée 1941-2025</th><th class="nombre" scope="col">Comptes</th><th class="nombre" scope="col">Pouvoir d&#x27;achat conservé</th></tr></thead><tbody><tr><th class="" scope="row">Triple lock inversé, littéral</th><td class="nombre">×4,9</td><td class="nombre"><strong>1,5 %</strong></td></tr><tr><th class="" scope="row">Moyenne des trois taux</th><td class="nombre">×175,7</td><td class="nombre">54,5 %</td></tr><tr><th class="" scope="row">Triple lock inversé, tout en nominal</th><td class="nombre">×223,3</td><td class="nombre">69,3 %</td></tr><tr><th class="" scope="row">Indexation sur les prix</th><td class="nombre">×322,2</td><td class="nombre">100,0 %</td></tr><tr><th class="" scope="row">Médiane des trois taux</th><td class="nombre">×397,6</td><td class="nombre">123,4 %</td></tr><tr><th class="" scope="row">Revalorisation réellement pratiquée</th><td class="nombre">×1 538,2</td><td class="nombre">477,4 %</td></tr><tr><th class="" scope="row">Masse salariale (règle d'équilibre)</th><td class="nombre">×3 685,1</td><td class="nombre">1 143,7 %</td></tr><tr><th class="" scope="row">PIB nominal</th><td class="nombre">×3 442,3</td><td class="nombre">1 068,3 %</td></tr><tr><th class="" scope="row">PIB nominal lissé sur 5 ans (Italie)</th><td class="nombre">×4 152,7</td><td class="nombre">1 288,8 %</td></tr></tbody></table></div><p class="source">Le simulateur applique la masse salariale : elle réduit l'écart au système
+actuel, elle ne le creuse pas. Les huit autres sont dans ses options.</p></section>
+
+<p class="actions"><a class="bouton" href="../">Voir le calcul
+sur une carrière</a><a href="https://github.com/g-pliberal/retraitecomptenotionelle/blob/main/docs/comptes_notionnels.md">La
+théorie et ses sources</a></p>
+
+<div class="tranche alt"><h2>Pour aller plus loin</h2>
+
+<details class="section" id="indexation"><summary><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg><span>Le détail des neuf règles d&#x27;indexation</span></summary><div class="dedans">
+<p><strong>Le triple lock inversé</strong> —
+<code>min(inflation, croissance du salaire moyen, productivité réelle)</code> —
+est la règle la plus sévère des neuf. Prise à la
+lettre, elle compare deux taux nominaux à un taux réel, et c'est ce qui la rend
+si sévère.</p>
+
+<p><strong>« Revalorisation réellement pratiquée » est la seule ligne qui ne soit
+pas une hypothèse</strong> : c'est le coefficient que les arrêtés annuels ont
+appliqué aux salaires portés au compte, celui dont le système 1 se sert pour
+calculer le <span class="mot"><span class="terme" role="button" tabindex="0" aria-expanded="false">salaire de référence</span><span class="bulle" role="note" popover>Le salaire sur lequel le système actuel calcule la pension : la moyenne des 25 meilleures années au régime général (24 pour le parent d&#x27;un enfant, 23 à partir de deux, depuis septembre 2026), le dernier traitement dans la fonction publique.</span></span>. Il vaut
+<strong>×1 538</strong> sur la période, près de cinq
+fois les prix, parce que le régime général a revalorisé sur les SALAIRES
+jusqu'en 1986 et sur les prix seulement depuis 1987. C'est donc elle, plutôt que
+« Indexation sur les prix », qui revalorise le compte comme le régime général.
+Sur une carrière
+(un salarié du privé non cadre au salaire moyen, entré à 20 ans et parti
+à 62), la correction reste modeste : +5,5 points pour la génération 1920,
++0,0 pour 1945, -0,5 pour 1958. Les cotisations se concentrent sur les dernières années, là où
+les deux règles coïncident.</p>
+
+<p><strong>« Masse salariale » est ce que la théorie désigne.</strong> En
+répartition, le rendement qu'un système peut servir sans changer son taux est la
+croissance de son assiette, le salaire moyen multiplié par l'emploi salarié
+(Samuelson 1958, Aaron 1966). C'est le taux d'indexation des comptes notionnels
+polonais et lettons ; la Suède et l'Italie s'en approchent, par le revenu moyen
+et par le PIB nominal lissé sur cinq ans. Sur 1941-2025 il
+vaut ×3 685, onze fois les prix : l'emploi salarié a
+doublé depuis 1950, et cette croissance-là s'ajoute chaque année à celle des
+salaires. C'est un taux : il vaut pour chaque euro cotisé, aux systèmes 2
+et 3.</p>
+
+<p><strong>Le PIB nominal</strong> pousse la même idée à l'assiette la plus
+large : il gagne ce que la masse salariale perd quand la valeur ajoutée se
+déplace vers les revenus non salariaux.</p>
+
+<p><strong>Le lissage est un réglage à part</strong>, qui s'ajoute à n'importe
+quelle règle : une moyenne glissante du taux qu'elle produit. Il vise moins
+le niveau que la <strong>loterie de
+cohorte</strong> : sur le PIB nominal brut, une cotisation de
+1980 vaut ×5,44 à une liquidation de 2019 et
+×5,18 en 2020 : attendre un an fait <em>perdre</em>, parce que
+l'année traversée s'est mal passée. Lissée sur cinq ans, elle vaut
+×6,64 puis ×6,71 : le trou de 2020 est absorbé par
+les quatre années qui l'entourent au lieu d'être porté en entier par qui a eu le
+tort de liquider cette année-là. Sur 1950-2025, le PIB nominal brut compte deux
+années où liquider plus tard rapporte moins ; lissé sur trois ou cinq ans,
+aucune.</p>
+
+<p class="discret">Sur quatre-vingts ans, une moyenne glissante n'est pas
+neutre : elle mesure la croissance depuis une base reculée d'environ la moitié
+de la fenêtre, ce qui gonfle le cumul d'une vingtaine de pour cent à cinq ans,
+sans qu'aucune série ait changé ; sur une carrière, l'écart reste d'un à deux
+points. La règle italienne n'est reprise ici que par son taux, non par le reste
+du système italien. Et le minimum n'est pas la seule statistique possible sur
+ces trois séries : la
+<strong>médiane</strong> est un taux nominal trois années sur quatre, donc elle
+suit les prix et cesse d'être une règle d'austérité ; la <strong>moyenne</strong>
+est plus sévère que les prix, parce qu'elle incorpore un tiers de productivité
+réelle <em>chaque</em> année. Les deux sont dans les options.</p></div></details>
+<details class="section"><summary><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg><span>Ce que font les pays qui ont de tels comptes</span></summary><div class="dedans">
+<p>La Suède, l'Italie, la Pologne, la Lettonie et la Norvège calculent leurs
+retraites sur un compte notionnel, chacune à sa façon. Chaque nom ouvre la loi du
+pays.</p>
+<div class="defilant" tabindex="0" role="region" aria-label="Les règles des cinq pays qui ont des comptes notionnels"><table><caption><span>Les règles des cinq pays qui ont des comptes notionnels</span></caption><thead><tr><th class="" scope="col">Pays</th><th class="texte" scope="col">Entre au compte</th><th class="texte" scope="col">Le compte suit</th><th class="texte" scope="col">Rendement servi d&#x27;avance</th><th class="texte" scope="col">Petites retraites</th></tr></thead><tbody><tr><th class="" scope="row"><a href="https://data.riksdagen.se/dokument/sfs-2010-110.text">Suède</a></th><td class="texte">16 % du revenu</td><td class="texte">le revenu moyen</td><td class="texte">1,6 % par an</td><td class="texte">pension garantie</td></tr><tr><th class="" scope="row"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1995-08-08;335~art1">Italie</a></th><td class="texte">33 % du salaire</td><td class="texte">le PIB, en moyenne sur cinq ans</td><td class="texte">1,5 % par an</td><td class="texte">allocation sociale, hors du compte</td></tr><tr><th class="" scope="row"><a href="https://api.sejm.gov.pl/eli/acts/DU/2025/1749/text.pdf">Pologne</a></th><td class="texte">la cotisation de vieillesse</td><td class="texte">les prix et la croissance réelle des cotisations</td><td class="texte">aucun</td><td class="texte">minimum payé par l'État</td></tr><tr><th class="" scope="row"><a href="https://likumi.lv/ta/id/38048-par-valsts-pensijam">Lettonie</a></th><td class="texte">la cotisation de vieillesse</td><td class="texte">la somme des salaires</td><td class="texte">aucun</td><td class="texte">minimum payé par l'État</td></tr><tr><th class="" scope="row"><a href="https://lovdata.no/lov/1997-02-28-19/§20-5">Norvège</a></th><td class="texte">18,1 % du revenu, sous un plafond</td><td class="texte">les salaires</td><td class="texte">0,75 % par an</td><td class="texte">pension garantie</td></tr></tbody></table></div>
+<p>Servir un rendement d'avance donne une première pension plus haute, qui monte
+ensuite moins vite. Les calculs d'ici n'avancent rien ; un réglage du simulateur le
+permet.</p>
+<p class="discret">Les articles de loi sont cités un à un dans
+<a href="https://github.com/g-pliberal/retraitecomptenotionelle/blob/main/data/reference/comptes_notionnels_etrangers.yaml">la
+fiche des lois étrangères</a>.</p></div></details>
+<details class="section"><summary><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg><span>Ce que le système 1 applique du droit en vigueur</span></summary><div class="dedans">
+<p>L'étalon applique la
+<span class="mot"><span class="terme" role="button" tabindex="0" aria-expanded="false">décote</span><span class="bulle" role="note" popover>La réduction appliquée à toute la pension quand on part avant d&#x27;avoir la durée exigée, tant qu&#x27;on n&#x27;a pas atteint l&#x27;âge du taux plein. Elle se compte par trimestre manquant.</span></span> et la <span class="mot"><span class="terme" role="button" tabindex="0" aria-expanded="false">surcote</span><span class="bulle" role="note" popover>La majoration accordée pour chaque trimestre travaillé au-delà de l&#x27;âge légal, une fois la durée exigée atteinte.</span></span>, la proratisation par la
+<span class="mot"><span class="terme" role="button" tabindex="0" aria-expanded="false">durée</span><span class="bulle" role="note" popover>Le nombre de trimestres qu&#x27;une carrière a validés, cotisés ou non : c&#x27;est elle que le système actuel compare à la durée exigée de votre génération pour servir la pension entière.</span></span>, le <span class="mot"><span class="terme" role="button" tabindex="0" aria-expanded="false">salaire de référence</span><span class="bulle" role="note" popover>Le salaire sur lequel le système actuel calcule la pension : la moyenne des 25 meilleures années au régime général (24 pour le parent d&#x27;un enfant, 23 à partir de deux, depuis septembre 2026), le dernier traitement dans la fonction publique.</span></span>
+de chaque régime (sur ses seules années, jamais sur toute la carrière), et cinq
+paramètres lus à la génération plutôt qu'à l'année de liquidation : durée requise,
+âge légal, âge d'annulation de la décote, coefficient de minoration, nombre
+d'années retenues au salaire de référence. Dans les régimes spéciaux, l'Opéra
+et la Banque de France compris, la durée requise se lit à la date où l'assuré
+réunit les conditions de son départ, comme le fait chacun d'eux.</p>
+<p>Il applique aussi, dans l'ordre où le droit les applique, les avantages non
+contributifs que la carrière suffit à déterminer :</p>
+<ul>
+  <li><strong>l'assurance vieillesse des parents au foyer</strong>, qui porte au
+  compte un salaire forfaitaire égal au SMIC — c'est ce qui la distingue d'une
+  période assimilée, laquelle valide des trimestres sans jamais ajouter de
+  salaire ;</li>
+  <li><strong>les trimestres accordés au titre des enfants</strong>, datés : la
+  majoration de durée d'assurance du régime général et des régimes alignés naît
+  en 1972 à un an par enfant, passe à deux ans pour les pensions prenant effet
+  après le 30 juin 1974 et va à la mère ; la
+  fonction publique et les régimes spéciaux servent leur bonification, un an par
+  enfant né avant 2004 et deux trimestres pour les enfants nés depuis. Ils sont
+  attribués à l'intérieur d'un régime, jamais au-dessus des régimes : ils comptent donc aussi dans
+  sa proratisation ;</li>
+  <li><strong>le minimum contributif</strong>, réservé aux pensions liquidées au
+  taux plein, proratisé par la durée d'assurance acquise dans le régime, et sa
+  majoration au titre des périodes cotisées proratisée par la seule durée
+  cotisée, puis écrêté quand le total des pensions personnelles, majoration
+  pour enfants comprise et surcote exclue, dépasse le plafond de l'article
+  L. 173-2. La surcote se calcule sur la pension d'avant le minimum et s'y
+  ajoute, comme le veut l'article D. 351-2-1 depuis avril 2009 ;</li>
+  <li><strong>le minimum garanti</strong> de la fonction publique, barème en
+  escalier sur la durée de services — 57,5 % de la référence à quinze ans, 95 %
+  à trente, la totalité à quarante ;</li>
+  <li><strong>la surcote parentale</strong>, créée par la loi du 14 avril 2023 :
+  1,25 % par trimestre cotisé dans l'année qui précède l'âge légal au-delà de la
+  durée requise, quatre au plus, dès que cet âge atteint 63 ans, à qui détient
+  un trimestre de majoration pour enfants. Dans les régimes spéciaux qui la
+  servent, l'année précède l'âge que leur règlement donne à la surcote. C'est la
+  contrepartie du recul de l'âge légal, et elle se cumule avec la surcote
+  ordinaire, qui ne compte qu'au-delà de cet âge ;</li>
+  <li><strong>la majoration pour enfants</strong>, calculée sur le montant
+  déjà relevé par les minima et plafonnée en euros à la complémentaire : 10 %
+  dès trois enfants, 5 % de plus par enfant au-delà dans la fonction publique
+  et la plupart des régimes spéciaux, 8,5 % puis 4,25 % à la Banque de France,
+  et 5 % dès deux enfants chez les marins. À l'Agirc-Arrco, chaque point a le
+  taux de son année d'acquisition : 5 % pour l'Arrco de 1999 à 2011, 8 à 24 %
+  selon le nombre d'enfants pour l'Agirc d'avant 2012, 10 % depuis ;</li>
+  <li><strong>le minimum vieillesse</strong>, allocation différentielle servie à
+  partir de 65 ans sous le barème d'une personne seule, ou sous celui du couple
+  quand un conjoint est déclaré, ses ressources comptées. Ce n'est pas une
+  pension : elle apparaît toujours comme une ligne séparée de la cascade.</li>
+</ul>
+<p>Deux barèmes propres complètent l'ensemble : la décote de la fonction
+publique, dont le coefficient et l'âge d'annulation montent en charge de 2006 à
+2020 et dont l'âge d'annulation est la limite d'âge du grade et non 67 ans ; et
+la garantie minimale de points de l'Agirc, de 1989 à 2018, même quand la
+tranche B est nulle : les points qu'achetait une cotisation forfaitaire publiée
+chaque année, 144 jusqu'en 1996 et 120 ensuite pour un taux de 16 %, au prorata
+du taux de l'entreprise et du temps de travail — une cotisation que les comptes
+notionnels reçoivent aussi.</p>
+<p>Enfin, le système dit si le droit <strong>ouvre</strong> la liquidation
+demandée : âge légal du régime, avancé par la durée de services là où le
+régime le prévoit (emplois classés, militaires, marins), ou départ anticipé
+pour carrière longue. Quand
+il ne l'ouvre pas, le montant reste calculé, parce qu'il faut comparer les
+trois systèmes sur la même carrière, mais la page le signale : il ne décrit alors
+aucune pension que le système actuel servirait.</p></div></details>
+<details class="section"><summary><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg><span>Ce que ces comptes laissent de côté, et pourquoi</span></summary><div class="dedans">
+<p>Le principe « seules les cotisations comptent » est appliqué sans exception :
+ni minimum contributif, ni minimum garanti, ni ASPA, ni majoration pour enfants,
+ni majoration de durée d'assurance, ni AVPF, ni bonifications, ni catégorie
+active, ni périodes assimilées, ni réversion, ni décote ni surcote.</p>
+<p>C'est une convention de mesure, pas un avis. Choisir quels droits garder, et
+qui les paierait, serait déjà écrire une réforme. L'Insee a retiré ces droits lui
+aussi dans ses calculs pour le Conseil d'orientation des retraites (COR), en 2010.</p>
+<p>La technique n'en interdit aucun. « Le degré de solidarité dans un régime de
+retraite relève avant tout de choix politiques et non de la technique de calcul
+des retraites », écrit le COR dans son
+<a href="https://www.vie-publique.fr/files/rapport/pdf/104000045.pdf">septième rapport</a> (p. 145). Les cinq pays qui ont de
+tels comptes protègent tous les petites retraites.</p>
+<p>L'écart avec le système actuel ne vient donc pas de la seule technique : il
+compte aussi ces droits laissés de côté et, au système 2, la part de
+l'employeur.</p></div></details><details class="section"><summary><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg><span>Ce que ces calculs ne disent pas</span></summary><div class="dedans">
+<ul>
+  <li><strong>Le régime n'est pas à l'équilibre chaque année.</strong> Quand la
+  population vieillit, « le seul changement de technique de calcul des pensions ne
+  permet pas le retour à l'équilibre », écrit le COR
+  (<a href="https://www.vie-publique.fr/files/rapport/pdf/104000045.pdf">septième rapport</a>, p. 177). La Suède a ajouté un
+  frein automatique. Ces calculs n'en ont pas : la page
+  <a href="../cout/">Coût</a> donne leur solde à part.</li>
+  <li><strong>Les comptes des personnes mortes avant la retraite ne profitent à
+  personne.</strong> La Suède les partage entre les survivants de la même génération.
+  Ces calculs ne le font pas, et leurs pensions en sont plus basses de quelques
+  pour cent.</li>
+  <li><strong>Les générations anciennes y perdent pour une raison simple.</strong>
+  Elles ont cotisé à des taux plus faibles.</li>
+  <li><strong>Personne ne change de conduite.</strong> La carrière, le salaire et
+  l'âge du départ sont les mêmes dans les trois systèmes.</li>
+</ul></div></details>
+<details class="section"><summary><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg><span>Comment une carrière est décrite</span></summary><div class="dedans">
+<h3 class="intertitre">Ce qui entre au compte</h3>
+<p>Le compte reçoit les cotisations réellement versées à chaque régime, aux taux
+de chaque date, puis, après 2026, aux derniers connus : la part du
+salarié seule au système 2, les deux parts au système 3. De ce que verse l'État
+employeur, il ne retient que la part que la Cour des comptes rattache à la retraite
+de l'agent lui-même. La retraite additionnelle de la fonction publique reste hors du
+compte, parce qu'elle est placée ; elle est servie à l'identique, et affichée à
+côté. Il n'y a ni trimestres requis ni âge du taux plein : l'espérance de vie au
+départ fait seule la pension.</p>
+
+<h3 class="intertitre">Une carrière, plusieurs métiers</h3>
+<p>Une carrière se décrit comme une <strong>suite de métiers</strong> : chacun
+porte un statut d'affiliation, un âge de début et un niveau de revenu, et court
+jusqu'au début du suivant. Chaque changement fait passer d'un régime à un
+autre, donc d'un taux, d'une assiette et d'un barème à un autre. Les
+rachats de trimestres et les versements pour la retraite ne se saisissent pas,
+et le calcul les ignore.</p>
+<p>L'<strong>année d'un changement</strong> se partage au mois : chaque métier y
+garde son revenu, ses trimestres et son régime.</p>
+<p>Deux conventions la bornent. Le <strong>profil de carrière</strong> vaut pour
+la vie active entière : c'est une progression de carrière, quel que soit
+l'emploi, et le niveau propre à chaque métier s'y superpose au lieu de la
+remettre à zéro. Et une <strong>période sans emploi</strong> compte par années
+entières : celle où elle commence ou finit revient à ce qui en occupe le plus de
+mois, et à égalité à ce qui l'ouvre, avec le revenu que le reste a payé.</p>
+<p>Un statut ne se déclare qu'<strong>aux dates où son régime recrutait</strong>.
+Le menu date chacun (« depuis 1949 » pour l'artiste-auteur, « recrutés avant
+septembre 2010 » pour le mineur) et grise ceux que l'entrée saisie ferme. La
+date opposée est celle de l'entrée dans le métier, au mois près : qui est entré
+à la RATP en octobre 2022 garde son régime, fermé aux recrutés du
+1<sup>er</sup> septembre 2023. C'est la clause du grand-père.</p></div></details>
+<details class="section"><summary><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg><span>En quelles unités, et sur quel périmètre</span></summary><div class="dedans">
+<h3 class="intertitre" id="unites">Brut, et pas net</h3>
+<p>Tout ce que le modèle manipule est <strong>brut</strong> : le revenu saisi,
+les cotisations versées, le capital notionnel, les trois pensions. « Brut » a ici
+le sens des comptes nationaux : <strong>avant</strong>
+cotisations salariales, CSG, CRDS et impôt sur le revenu, et <strong>hors</strong>
+cotisations patronales. C'est l'assiette sur laquelle les régimes appellent leurs
+cotisations, donc la seule grandeur qu'un compte notionnel puisse enregistrer.
+Le simulateur sait néanmoins AFFICHER des nets : une bascule convertit les
+pensions et les salaires au moment de les écrire, le calcul restant brut de bout
+en bout. Le taux de remplacement suit cette bascule — un brut sur un brut, plus
+bas qu'un taux calculé sur des nets, ou un net sur un net.</p>
+<p>Le revenu d'activité se saisit en <strong>euros d'aujourd'hui</strong>. Le
+modèle, lui, ne connaît que le <strong>multiple du salaire moyen</strong>, seule
+unité qui garde son sens sur quatre-vingts ans. La page fait donc une division,
+et une seule : <code>niveau = revenu mensuel × 12 ÷ salaire moyen annuel</code>.
+Ce niveau suit ensuite le salaire moyen d'une année à l'autre, déformé par le
+profil de carrière : le revenu saisi est celui du milieu de carrière. Un lien
+sous les métiers bascule entre les deux unités, montants convertis.</p>
+<p>Ce salaire moyen est celui des comptes nationaux de l'INSEE : les
+<em>salaires et traitements bruts</em> (D11) rapportés à l'emploi salarié
+intérieur. Le modèle en cumule les
+<em>taux de croissance</em> à partir du niveau d'une année, lu à la même
+source — <strong>40 897 € bruts annuels en 2024</strong>.
+Ce niveau déplace proportionnellement tous les revenus reconstitués, donc
+toutes les pensions, mais presque pas les <strong>rapports</strong> entre
+systèmes, qui sont l'objet du modèle : seuls le plafond de la Sécurité sociale
+et les minima, qui ne le suivent pas, en tirent de petits écarts.</p>
+
+<h3 class="intertitre">Périmètre</h3>
+<p>Origine 1941 (allocation aux vieux travailleurs salariés), premier dispositif
+où les cotisations des actifs financent les prestations des retraités. Les
+assurances sociales de 1930, en capitalisation individuelle jusqu'à la fin de
+1940, n'entrent au compte que depuis 1941. Le RAFP est isolé dans un
+compartiment séparé, jamais converti.</p>
+<p class="discret"><a href="https://github.com/g-pliberal/retraitecomptenotionelle/blob/main/docs/comptes_notionnels.md">La théorie
+et ses sources</a> · <a href="https://github.com/g-pliberal/retraitecomptenotionelle/blob/main/docs/limites.md">Limites
+connues</a></p></div></details>
+<details class="section"><summary><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg><span>Comment ce site est construit, et comment on le vérifie</span></summary><div class="dedans">
+<p>Le moteur qui calcule une carrière est écrit en JavaScript, sans aucune
+bibliothèque, dans
+<a href="https://github.com/g-pliberal/retraitecomptenotionelle/tree/main/moteur/js">le dossier <code>moteur/js/</code></a>,
+et tourne entièrement dans votre navigateur : rien de ce que vous saisissez
+n'est envoyé nulle part. <strong>C'est lui qui fait foi.</strong></p>
+<p>Le modèle est confronté aux sources — les textes, les barèmes, et des
+calculateurs extérieurs comme OpenFisca, qui servent d'oracle au système 1,
+jusqu'au temps partiel, aux enfants et à la catégorie active des fonctionnaires.
+Sur des centaines de carrières témoins (chaque statut d'affiliation, à six
+générations), ce que le moteur rend est conservé dans le dépôt, jusqu'au
+dernier chiffre que l'ordinateur retient : un seul nombre qui change fait
+échouer les tests.</p>
+<p>Le coût pour toute la population se calcule en Python, une fois, quand le
+site est fabriqué, sur des carrières que le moteur du site simule, et arrive
+tout fait avec les données. Le texte des pages n'est écrit qu'une fois, en
+JavaScript : chaque page est figée en témoin, et le moindre mot qui change se
+lit dans l'historique du dépôt.</p>
+<p>Les données que le site charge sont produites par un script à partir des
+mêmes fichiers que le modèle, et un test refuse un paquet périmé. Les séries
+sont recontrôlées contre le fichier de l'institution qui les produit — la
+partie <a href="./#sources" data-vers="sources">« D'où viennent les
+chiffres »</a>, plus bas, dit lesquelles, et à quelle date.</p>
+<p class="discret"><a href="https://github.com/g-pliberal/retraitecomptenotionelle">Le dépôt</a> ·
+<a href="https://github.com/g-pliberal/retraitecomptenotionelle/blob/main/README.md">ce qu'il contient, et combien de tests
+le tiennent</a> · <a href="https://github.com/g-pliberal/retraitecomptenotionelle/tree/main/tests">les tests</a></p></div></details></div>
+
+<div class="tranche">
+<h2 id="sources" tabindex="-1">D'où viennent les chiffres</h2>
+<p>Rien ici n'est à croire sur parole. Les chiffres de ce site viennent des
+institutions qui les produisent : l'INSEE pour les prix et les salaires, le
+Conseil d'orientation des retraites pour les comptes, les caisses pour leurs
+barèmes. Un programme les retélécharge et les compare, valeur par valeur, à ce
+que le site utilise ; ce qui n'a pas pu être vérifié ainsi est marqué comme
+tel.</p>
+
+<div class="fiches reperes"><div class="fiche"><div class="valeur">450 167</div><div class="etiquette">Valeurs recontrôlées contre leur source</div><div class="precision">sur 286 séries, vérifiées entre le 13 septembre 2026 et le 1er janvier 2027</div></div><div class="fiche"><div class="valeur">67</div><div class="etiquette">Régimes recensés</div><div class="precision">dont 58 calculés, <a href="../regimes/#les-regimes">un par un</a> ; 25 autres, fermés, versent leurs dernières pensions</div></div><div class="fiche"><div class="valeur">45</div><div class="etiquette">Institutions citées</div><div class="precision">INSEE, COR, DREES, Cnav, Légifrance…</div></div></div>
+
+<div class="note"><strong>Les séries macroéconomiques sont
+certifiées de 1950 à 2025</strong>, les tables de mortalité sont celles
+réellement observées depuis 1986, et le plafond de la Sécurité sociale remonte à
+1931 daté décret par décret. Ce qui précède 1950 et les
+paramètres propres à chaque régime restent saisis à la main : les
+<em>niveaux</em> de pension des carrières les plus anciennes gardent une marge,
+les <em>écarts entre systèmes</em>, qui sont l'objet du modèle, sont plus
+robustes encore.</div>
+
+<details class="section" id="donnees-series"><summary><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg><span>Quelles séries, et contre quelle source</span></summary><div class="dedans">
+<div class="filtres" role="group" aria-label="Filtrer les séries" data-cible="series"><div><label for="series-recherche">Chercher une série<span class="aide">un nom, une source…</span></label><input type="search" id="series-recherche" name="series-recherche" value="" data-filtre="texte" autocomplete="off"></div><div><label for="series-niveau">Niveau</label><select id="series-niveau" name="series-niveau" data-filtre="niveau"><option value="" selected>Tous</option><option value="certifiee">certifiée</option><option value="haute">haute</option><option value="moyenne">moyenne</option><option value="estimee">estimée</option></select></div></div><p class="compte discret" aria-live="polite" data-compte-de="series" data-unite="séries">286 séries</p>
+<div class="defilant" tabindex="0" role="region" aria-label="Séries recontrôlées contre la source qui les produit"><table id="series"><caption><span>Séries recontrôlées contre la source qui les produit</span></caption><thead><tr><th class="" scope="col"><button type="button" class="tri" data-colonne="0">Série</button></th><th class="nombre" scope="col"><button type="button" class="tri" data-colonne="1">Valeurs</button></th><th class="" scope="col"><button type="button" class="tri" data-colonne="2">Niveau</button></th><th class="texte date" scope="col"><button type="button" class="tri" data-colonne="3">Vérifiée le</button></th><th class="texte" scope="col"><button type="button" class="tri" data-colonne="4">Source</button></th></tr></thead><tbody><tr data-niveau="haute"><th class="" scope="row">age_annulation_decote</th><td class="nombre">77</td><td class="">haute</td><td class="texte date">2027-01-01</td><td class="texte">DILA, base LEGI, code de la sécurité sociale L. 351-8, 1°, et R. 351-27, par les versions de la fiche age_annulation_decote</td></tr><tr data-niveau="certifiee"><th class="" scope="row">age_conjoncturel_depart</th><td class="nombre">57</td><td class="">certifiée</td><td class="texte date">2026-09-21</td><td class="texte">DREES, panorama « Les retraités et les retraites »</td></tr><tr data-niveau="certifiee"><th class="" scope="row">age_conjoncturel_depart_panorama</th><td class="nombre">6</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DREES, panorama « Les retraités et les retraites » 2026, fiche 15</td></tr><tr data-niveau="haute"><th class="" scope="row">age_depart_csp</th><td class="nombre">56</td><td class="">haute</td><td class="texte date">2026-09-21</td><td class="texte">DREES, enquête Emploi de l&#x27;INSEE (âge de départ par CSP)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">age_legal_par_version</th><td class="nombre">38</td><td class="">certifiée</td><td class="texte date">2026-11-21</td><td class="texte">DILA, base LEGI, code de la sécurité sociale L. 161-17-2 et D. 161-2-1-9, rédaction par rédaction</td></tr><tr data-niveau="certifiee"><th class="" scope="row">age_ouverture_requis</th><td class="nombre">79</td><td class="">certifiée</td><td class="texte date">2027-01-01</td><td class="texte">DILA, base LEGI, code de la sécurité sociale L. 161-17-2 et D. 161-2-1-9, par les versions de la fiche age_legal_par_generation</td></tr><tr data-niveau="haute"><th class="" scope="row">allocation_supplementaire_cnav</th><td class="nombre">17</td><td class="">haute</td><td class="texte date">2026-12-01</td><td class="texte">Cnav, barème « Allocation supplémentaire - Montant »</td></tr><tr data-niveau="certifiee"><th class="" scope="row">allocation_supplementaire_journal_officiel</th><td class="nombre">34</td><td class="">certifiée</td><td class="texte date">2026-12-01</td><td class="texte">DILA, bases JORF et LEGI, décrets fixant le montant de divers avantages de vieillesse et de l&#x27;allocation supplémentaire</td></tr><tr data-niveau="haute"><th class="" scope="row">allocation_supplementaire_menage_cnav</th><td class="nombre">3</td><td class="">haute</td><td class="texte date">2026-10-16</td><td class="texte">Cnav, barème « Allocation supplémentaire - Montant »</td></tr><tr data-niveau="certifiee"><th class="" scope="row">allocation_supplementaire_menage_journal_officiel</th><td class="nombre">22</td><td class="">certifiée</td><td class="texte date">2026-10-16</td><td class="texte">DILA, bases JORF et LEGI, décrets fixant le montant de divers avantages de vieillesse et de l&#x27;allocation supplémentaire</td></tr><tr data-niveau="certifiee"><th class="" scope="row">annees_revenu_annuel_moyen_independants</th><td class="nombre">21</td><td class="">certifiée</td><td class="texte date">2026-11-21</td><td class="texte">DILA, base LEGI, code de la sécurité sociale R. 634-1-1</td></tr><tr data-niveau="certifiee"><th class="" scope="row">annees_salaire_reference</th><td class="nombre">16</td><td class="">certifiée</td><td class="texte date">2026-11-21</td><td class="texte">DILA, base LEGI, code de la sécurité sociale R. 351-29-1</td></tr><tr data-niveau="estimee"><th class="" scope="row">arrivees_tardives</th><td class="nombre">130</td><td class="">estimée</td><td class="texte date">2026-10-24</td><td class="texte">INSEE, projections de population 2026, scénario central : population au 1er janvier et décès par âge, 1962-2070</td></tr><tr data-niveau="estimee"><th class="" scope="row">arrivees_tardives_variantes</th><td class="nombre">260</td><td class="">estimée</td><td class="texte date">2026-10-24</td><td class="texte">INSEE, projections de population 2026, scénarios de solde migratoire bas et haut : population au 1er janvier et décès par âge, 1962-2070</td></tr><tr data-niveau="certifiee"><th class="" scope="row">assiette_revenu_mixte</th><td class="nombre">77</td><td class="">certifiée</td><td class="texte date">2026-09-19</td><td class="texte">INSEE Melodi, DD_CNA_TEE (B3G du secteur S14)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">assiette_salaires</th><td class="nombre">77</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">INSEE BDM, idbank 011785411 (D11, total des branches)</td></tr><tr data-niveau="haute"><th class="" scope="row">avts_cnav</th><td class="nombre">32</td><td class="">haute</td><td class="texte date">2026-12-01</td><td class="texte">Cnav, barème « Allocation aux vieux travailleurs salariés […] - Montant »</td></tr><tr data-niveau="certifiee"><th class="" scope="row">avts_journal_officiel</th><td class="nombre">34</td><td class="">certifiée</td><td class="texte date">2026-12-01</td><td class="texte">DILA, bases JORF et LEGI, décrets fixant le montant de divers avantages de vieillesse et de l&#x27;allocation supplémentaire</td></tr><tr data-niveau="haute"><th class="" scope="row">bareme_indices</th><td class="nombre">12115</td><td class="">haute</td><td class="texte date">2026-11-03</td><td class="texte">Épicycle, data.gouv.fr, correspondances des indices bruts et majorés</td></tr><tr data-niveau="estimee"><th class="" scope="row">bareme_indices_corriges</th><td class="nombre">7</td><td class="">estimée</td><td class="texte date">2026-11-03</td><td class="texte">Épicycle, data.gouv.fr, correspondances des indices bruts et majorés</td></tr><tr data-niveau="certifiee"><th class="" scope="row">bonifications_jaune_effectifs</th><td class="nombre">100</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">Direction du budget, jaune pensions annexé au PLF 2027 (données du Service des retraites de l&#x27;État, de la CNRACL et du FSPOEIE), tableaux A-7, 50, B-1 et B-22</td></tr><tr data-niveau="certifiee"><th class="" scope="row">bonifications_jaune_taux</th><td class="nombre">102</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">Direction du budget, jaune pensions annexé au PLF 2027, tableaux A-7, 50 et B-22 (durées et proportions)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">caracteristiques_fonction_publique</th><td class="nombre">8166</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">Direction du budget, jaune pensions annexé au PLF 2027 (données du Service des retraites de l&#x27;État, de la CNRACL et du FSPOEIE), tableaux A-1 à A-6, A-8, B-1 à B-21 et 60 à 108</td></tr><tr data-niveau="certifiee"><th class="" scope="row">caracteristiques_retraites</th><td class="nombre">120</td><td class="">certifiée</td><td class="texte date">2026-10-28</td><td class="texte">DREES, échantillon interrégimes de retraités (EIR)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">carriere_longue</th><td class="nombre">80</td><td class="">certifiée</td><td class="texte date">2026-11-21</td><td class="texte">DILA, base LEGI, code de la sécurité sociale L. 351-1-1 et D. 351-1-1 (I et II)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">carriere_longue_par_version</th><td class="nombre">69</td><td class="">certifiée</td><td class="texte date">2026-11-21</td><td class="texte">DILA, base LEGI, code de la sécurité sociale D. 351-1-1 (I et II), rédaction par rédaction</td></tr><tr data-niveau="certifiee"><th class="" scope="row">coefficient_minoration</th><td class="nombre">76</td><td class="">certifiée</td><td class="texte date">2026-11-21</td><td class="texte">DILA, base LEGI, code de la sécurité sociale R. 351-27</td></tr><tr data-niveau="haute"><th class="" scope="row">comptes_complementaires</th><td class="nombre">1617</td><td class="">haute</td><td class="texte date">2026-12-22</td><td class="texte">COR, compléments du rapport annuel de juin 2024, projections détaillées par régime</td></tr><tr data-niveau="haute"><th class="" scope="row">comptes_regimes</th><td class="nombre">2684</td><td class="">haute</td><td class="texte date">2026-12-22</td><td class="texte">COR, compléments du rapport annuel de juin 2024, projections détaillées par régime</td></tr><tr data-niveau="haute"><th class="" scope="row">comptes_retraite</th><td class="nombre">48</td><td class="">haute</td><td class="texte date">2026-10-06</td><td class="texte">COR, rapport annuel, comptes du système de retraite (rapports à la CCSS consolidés)</td></tr><tr data-niveau="projetee"><th class="" scope="row">comptes_retraite_projetes</th><td class="nombre">90</td><td class="">projetee</td><td class="texte date">2026-10-06</td><td class="texte">COR, rapport annuel, scénario de référence</td></tr><tr data-niveau="projetee"><th class="" scope="row">comptes_retraite_variantes</th><td class="nombre">360</td><td class="">projetee</td><td class="texte date">2026-10-06</td><td class="texte">COR, rapport annuel, figures de sensibilité de la dépense et du solde aux hypothèses de productivité et de chômage</td></tr><tr data-niveau="certifiee"><th class="" scope="row">conditions_selon_l_age_residents</th><td class="nombre">810</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DREES, échantillon interrégimes de retraités (EIR)</td></tr><tr data-niveau="haute"><th class="" scope="row">cotisants_regimes</th><td class="nombre">1148</td><td class="">haute</td><td class="texte date">2026-12-22</td><td class="texte">COR, compléments du rapport annuel de juin 2024, projections détaillées par régime</td></tr><tr data-niveau="certifiee"><th class="" scope="row">courbe_taux_sans_risque</th><td class="nombre">30</td><td class="">certifiée</td><td class="texte date">2026-09-18</td><td class="texte">BCE, portail de données, jeu YC (souverains AAA, Svensson)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">credits_ministeres</th><td class="nombre">69</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">Direction du budget, jaune pensions annexé au PLF 2027, figure 3B (décomposition des crédits budgétaires des ministères), lue sur ses tracés</td></tr><tr data-niveau="haute"><th class="" scope="row">croissance_depense_retraite</th><td class="nombre">4</td><td class="">haute</td><td class="texte date">2026-10-06</td><td class="texte">COR, rapport annuel, taux de croissance par sous-période</td></tr><tr data-niveau="projetee"><th class="" scope="row">croissance_depense_retraite_projetee</th><td class="nombre">12</td><td class="">projetee</td><td class="texte date">2026-10-06</td><td class="texte">COR, rapport annuel, scénario de référence</td></tr><tr data-niveau="haute"><th class="" scope="row">cumul_emploi_retraite</th><td class="nombre">33</td><td class="">haute</td><td class="texte date">2026-11-03</td><td class="texte">DREES, panorama « Les retraités et les retraites » 2026, fiche 22, tableau 1</td></tr><tr data-niveau="haute"><th class="" scope="row">cumul_profil_enquete_emploi</th><td class="nombre">552</td><td class="">haute</td><td class="texte date">2026-11-03</td><td class="texte">DREES, panorama « Les retraités et les retraites » 2026, fiche 23, tableaux 1 à 3 (enquête Emploi)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">cumul_profil_regimes</th><td class="nombre">139</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DREES, panorama « Les retraités et les retraites » 2026, fiche 23, tableaux 4 à 6 et graphique 1 (EACR, EIC, EIR)</td></tr><tr data-niveau="haute"><th class="" scope="row">decomposition_depense_retraite</th><td class="nombre">44</td><td class="">haute</td><td class="texte date">2026-10-06</td><td class="texte">COR, rapport annuel, déterminants de la masse des pensions</td></tr><tr data-niveau="projetee"><th class="" scope="row">decomposition_depense_retraite_projetee</th><td class="nombre">733</td><td class="">projetee</td><td class="texte date">2026-10-06</td><td class="texte">COR, rapport annuel, scénario de référence</td></tr><tr data-niveau="certifiee"><th class="" scope="row">decote_fonction_publique_coefficient</th><td class="nombre">14</td><td class="">certifiée</td><td class="texte date">2026-09-17</td><td class="texte">DILA, base LEGI, loi n° 2003-775 du 21 août 2003, article 66 III</td></tr><tr data-niveau="certifiee"><th class="" scope="row">decote_fonction_publique_trimestres</th><td class="nombre">14</td><td class="">certifiée</td><td class="texte date">2026-09-17</td><td class="texte">DILA, base LEGI, loi n° 2003-775 du 21 août 2003, article 66 III</td></tr><tr data-niveau="certifiee"><th class="" scope="row">departs_generations</th><td class="nombre">1512</td><td class="">certifiée</td><td class="texte date">2026-10-28</td><td class="texte">DREES, échantillon interrégimes de retraités (EIR), classeurs d&#x27;une génération</td></tr><tr data-niveau="certifiee"><th class="" scope="row">depenses_retraite</th><td class="nombre">66</td><td class="">certifiée</td><td class="texte date">2026-09-19</td><td class="texte">DREES, Comptes de la protection sociale, risque vieillesse-survie</td></tr><tr data-niveau="certifiee"><th class="" scope="row">depenses_retraite_regimes</th><td class="nombre">455</td><td class="">certifiée</td><td class="texte date">2026-09-19</td><td class="texte">DREES, Comptes de la protection sociale, risque vieillesse-survie par organisme</td></tr><tr data-niveau="certifiee"><th class="" scope="row">dette_publique</th><td class="nombre">31</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">INSEE BDM, idbank 010777608 (quatrième trimestre)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">dispersion_salaires</th><td class="nombre">382</td><td class="">certifiée</td><td class="texte date">2026-10-05</td><td class="texte">INSEE Melodi, DS_DERA_PRIVE_SERIES_LONGUES (centiles)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">dispersion_salaires_sexe</th><td class="nombre">790</td><td class="">certifiée</td><td class="texte date">2026-10-11</td><td class="texte">INSEE Melodi, DS_DERA_PRIVE_SERIES_LONGUES (centiles par sexe)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">distribution_pensions</th><td class="nombre">138</td><td class="">certifiée</td><td class="texte date">2026-09-14</td><td class="texte">DREES, échantillon interrégimes de retraités (EIR)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">droits_derives</th><td class="nombre">305</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">DREES, enquête annuelle auprès des caisses de retraite (EACR)</td></tr><tr data-niveau="haute"><th class="" scope="row">duree_assurance_generations</th><td class="nombre">22</td><td class="">haute</td><td class="texte date">2026-10-06</td><td class="texte">COR, rapport annuel, durée moyenne d&#x27;assurance par génération (EIR 2020)</td></tr><tr data-niveau="projetee"><th class="" scope="row">duree_assurance_generations_projetee</th><td class="nombre">94</td><td class="">projetee</td><td class="texte date">2026-10-06</td><td class="texte">COR, rapport annuel, durée moyenne d&#x27;assurance par génération (TRAJECTOiRE)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">duree_assurance_requise</th><td class="nombre">20</td><td class="">certifiée</td><td class="texte date">2026-11-21</td><td class="texte">DILA, base LEGI, code de la sécurité sociale L. 161-17-3</td></tr><tr data-niveau="certifiee"><th class="" scope="row">duree_assurance_requise_1993</th><td class="nombre">9</td><td class="">certifiée</td><td class="texte date">2026-11-21</td><td class="texte">DILA, base LEGI, code de la sécurité sociale R. 351-45 II</td></tr><tr data-niveau="certifiee"><th class="" scope="row">duree_assurance_requise_decrets</th><td class="nombre">5</td><td class="">certifiée</td><td class="texte date">2026-09-17</td><td class="texte">DILA, base LEGI, décrets pris pour l&#x27;application de la loi du 21 août 2003 et de celle du 9 novembre 2010</td></tr><tr data-niveau="haute"><th class="" scope="row">duree_assurance_requise_openfisca</th><td class="nombre">11</td><td class="">haute</td><td class="texte date">2026-11-21</td><td class="texte">OpenFisca-France-Pension, trimtp.yaml du régime général</td></tr><tr data-niveau="certifiee"><th class="" scope="row">duree_proratisation</th><td class="nombre">5</td><td class="">certifiée</td><td class="texte date">2026-11-21</td><td class="texte">DILA, base LEGI, code de la sécurité sociale R. 351-6 II</td></tr><tr data-niveau="haute"><th class="" scope="row">duree_requise_fonction_publique_openfisca</th><td class="nombre">5</td><td class="">haute</td><td class="texte date">2026-11-21</td><td class="texte">OpenFisca-France-Pension, trimtp.yaml de la pension civile, colonne de 2003</td></tr><tr data-niveau="certifiee"><th class="" scope="row">duree_requise_par_version</th><td class="nombre">30</td><td class="">certifiée</td><td class="texte date">2026-11-21</td><td class="texte">DILA, base LEGI, code de la sécurité sociale L. 161-17-3, R. 351-27 et R. 351-45, rédaction par rédaction</td></tr><tr data-niveau="certifiee"><th class="" scope="row">duree_requise_par_version_decrets</th><td class="nombre">4</td><td class="">certifiée</td><td class="texte date">2026-11-21</td><td class="texte">DILA, base LEGI, décrets pris pour l&#x27;application de la loi du 21 août 2003 et de celle du 9 novembre 2010</td></tr><tr data-niveau="certifiee"><th class="" scope="row">durees_echelon_duree</th><td class="nombre">8639</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DILA, base LEGI, tableaux de durées d&#x27;échelon des statuts, par l&#x27;index du dépôt</td></tr><tr data-niveau="certifiee"><th class="" scope="row">durees_echelon_duree_maximale</th><td class="nombre">1060</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DILA, base LEGI, tableaux de durées d&#x27;échelon des statuts, par l&#x27;index du dépôt</td></tr><tr data-niveau="certifiee"><th class="" scope="row">durees_echelon_duree_minimale</th><td class="nombre">3462</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DILA, base LEGI, tableaux de durées d&#x27;échelon des statuts, par l&#x27;index du dépôt</td></tr><tr data-niveau="certifiee"><th class="" scope="row">durees_echelon_duree_moyenne</th><td class="nombre">3323</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DILA, base LEGI, tableaux de durées d&#x27;échelon des statuts, par l&#x27;index du dépôt</td></tr><tr data-niveau="certifiee"><th class="" scope="row">durees_echelon_rang</th><td class="nombre">14521</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DILA, base LEGI, tableaux de durées d&#x27;échelon des statuts, par l&#x27;index du dépôt</td></tr><tr data-niveau="certifiee"><th class="" scope="row">durees_validees_actifs</th><td class="nombre">1134</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DREES, panorama « Les retraités et les retraites » 2026, fiche 12 (EIC 2021)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">effectifs_retraites</th><td class="nombre">334</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">DREES, enquête annuelle auprès des caisses de retraite (EACR)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">effectifs_reversions</th><td class="nombre">331</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">DREES, enquête annuelle auprès des caisses de retraite (EACR)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">employeur_public_chemins_fer_secondaires</th><td class="nombre">38</td><td class="">certifiée</td><td class="texte date">2027-01-01</td><td class="texte">fiche cotisation_chemins_fer_secondaires : décret n° 54-953, loi n° 55-359, article 49, décrets n° 70-685, n° 74-171, n° 77-171 et n° 91-227, n° 91-613, article 12</td></tr><tr data-niveau="haute"><th class="" scope="row">employeur_public_chemins_fer_secondaires_avant_1955</th><td class="nombre">32</td><td class="">haute</td><td class="texte date">2027-01-01</td><td class="texte">fiche cotisation_chemins_fer_secondaires : loi du 22 juillet 1922, article 7, loi du 18 novembre 1942, article 6, ordonnance du 29 novembre 1944, article 8 (l&#x27;État « au moins » 1 %)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">employeur_public_cnracl_gestionnaire</th><td class="nombre">40</td><td class="">certifiée</td><td class="texte date">2026-09-22</td><td class="texte">CNRACL, documentation juridique, « Cotisations — historique des taux applicables »</td></tr><tr data-niveau="certifiee"><th class="" scope="row">employeur_public_cnracl_journal_officiel</th><td class="nombre">41</td><td class="">certifiée</td><td class="texte date">2026-09-22</td><td class="texte">DILA, base LEGI, décret n° 91-613 du 28 juin 1991, article 5 II, et décret n° 47-1846 du 19 septembre 1947, article 3</td></tr><tr data-niveau="certifiee"><th class="" scope="row">employeur_public_comedie_francaise</th><td class="nombre">35</td><td class="">certifiée</td><td class="texte date">2026-10-17</td><td class="texte">DILA, base LEGI, décret n° 91-613 du 28 juin 1991, article 7 II</td></tr><tr data-niveau="certifiee"><th class="" scope="row">employeur_public_etat</th><td class="nombre">21</td><td class="">certifiée</td><td class="texte date">2026-09-22</td><td class="texte">Service des retraites de l&#x27;État, fiche « Historique des taux de cotisations »</td></tr><tr data-niveau="haute"><th class="" scope="row">employeur_public_etat_implicite</th><td class="nombre">11</td><td class="">haute</td><td class="texte date">2026-09-22</td><td class="texte">OpenFisca-France, taux implicite du jaune « pensions » du PLF 2011</td></tr><tr data-niveau="certifiee"><th class="" scope="row">employeur_public_etat_militaires</th><td class="nombre">21</td><td class="">certifiée</td><td class="texte date">2026-10-17</td><td class="texte">DILA, base LEGI, décrets fixant le taux de la contribution employeur de l&#x27;État pour les personnels militaires (n° 2006-23 à n° 2012-1507)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">employeur_public_fspoeie</th><td class="nombre">27</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">Direction du budget, jaune pensions annexé au PLF 2027, tableau 14 (taux de contribution employeur)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">employeur_public_fspoeie_avant_2000</th><td class="nombre">17</td><td class="">certifiée</td><td class="texte date">2026-10-17</td><td class="texte">DILA, base LEGI, décret n° 65-836 du 24 septembre 1965, article 28 IV, puis décrets n° 91-239 du 1er mars 1991, article 3, et n° 98-1169 du 21 décembre 1998, article 1er</td></tr><tr data-niveau="certifiee"><th class="" scope="row">employeur_public_ieg</th><td class="nombre">16</td><td class="">certifiée</td><td class="texte date">2026-10-17</td><td class="texte">DILA, arrêtés annuels pris pour l&#x27;article 3 du décret n° 2005-278 du 24 mars 2005</td></tr><tr data-niveau="certifiee"><th class="" scope="row">employeur_public_mines</th><td class="nombre">43</td><td class="">certifiée</td><td class="texte date">2026-10-17</td><td class="texte">DILA, base LEGI, décret n° 46-2769 du 27 novembre 1946, articles 52 puis 90</td></tr><tr data-niveau="certifiee"><th class="" scope="row">employeur_public_opera</th><td class="nombre">35</td><td class="">certifiée</td><td class="texte date">2026-10-17</td><td class="texte">DILA, base LEGI, décret n° 91-613 du 28 juin 1991, article 6 II</td></tr><tr data-niveau="certifiee"><th class="" scope="row">employeur_public_ratp</th><td class="nombre">19</td><td class="">certifiée</td><td class="texte date">2026-10-17</td><td class="texte">DILA, arrêtés annuels pris pour l&#x27;article 2 du décret n° 2005-1637 du 26 décembre 2005</td></tr><tr data-niveau="haute"><th class="" scope="row">employeur_public_sncf</th><td class="nombre">7</td><td class="">haute</td><td class="texte date">2026-09-22</td><td class="texte">OpenFisca-France, arrêtés annuels fixant les composantes T1 et T2</td></tr><tr data-niveau="certifiee"><th class="" scope="row">employeur_public_sncf_avant_2007</th><td class="nombre">15</td><td class="">certifiée</td><td class="texte date">2026-10-17</td><td class="texte">DILA, base LEGI, décret n° 91-613 du 28 juin 1991, article 8 II</td></tr><tr data-niveau="certifiee"><th class="" scope="row">employeur_public_sncf_textes</th><td class="nombre">5</td><td class="">certifiée</td><td class="texte date">2026-09-22</td><td class="texte">DILA, arrêtés annuels du taux T1 (base JORF) et décret n° 2007-1056 du 28 juin 2007, article 2 IV (base LEGI)</td></tr><tr data-niveau="haute"><th class="" scope="row">engagements_retraite</th><td class="nombre">6</td><td class="">haute</td><td class="texte date">2026-09-20</td><td class="texte">Eurostat, tableau supplémentaire sur les retraites du SEC 2010 (nasa_10_pens1, poste F63_LE)</td></tr><tr data-niveau="haute"><th class="" scope="row">esperance_65_derivee</th><td class="nombre">28</td><td class="">haute</td><td class="texte date">2027-01-01</td><td class="texte">dérivée des quotients INED de Vallin et Meslé</td></tr><tr data-niveau="projetee"><th class="" scope="row">esperances_projetees</th><td class="nombre">600</td><td class="">projetee</td><td class="texte date">2026-10-07</td><td class="texte">INSEE, projections de population 2026, espérances publiées sous les quotients projetés</td></tr><tr data-niveau="projetee"><th class="" scope="row">esperances_projetees_variantes</th><td class="nombre">1200</td><td class="">projetee</td><td class="texte date">2026-10-13</td><td class="texte">INSEE, projections de population 2026, espérances publiées sous les quotients des hypothèses d&#x27;espérance de vie basse et haute</td></tr><tr data-niveau="certifiee"><th class="" scope="row">esperances_vie</th><td class="nombre">450</td><td class="">certifiée</td><td class="texte date">2026-09-13</td><td class="texte">INSEE BDM (e0, e60) et OCDE DSD_HEALTH_STAT@DF_LE (e65)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">fins_de_carriere</th><td class="nombre">759</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DREES, panorama « Les retraités et les retraites » 2026, fiche 21 (EIC 2021)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">grilles_etat_duree_max</th><td class="nombre">32198</td><td class="">certifiée</td><td class="texte date">2026-11-02</td><td class="texte">CISIRH, Noyau RH de l&#x27;État, juillet 2026 (version 26.00.00)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">grilles_etat_duree_min</th><td class="nombre">32198</td><td class="">certifiée</td><td class="texte date">2026-11-02</td><td class="texte">CISIRH, Noyau RH de l&#x27;État, juillet 2026 (version 26.00.00)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">grilles_etat_duree_moy</th><td class="nombre">32198</td><td class="">certifiée</td><td class="texte date">2026-11-02</td><td class="texte">CISIRH, Noyau RH de l&#x27;État, juillet 2026 (version 26.00.00)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">grilles_etat_indice</th><td class="nombre">31459</td><td class="">certifiée</td><td class="texte date">2026-11-02</td><td class="texte">CISIRH, Noyau RH de l&#x27;État, juillet 2026 (version 26.00.00)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">grilles_etat_indice_majore</th><td class="nombre">5426</td><td class="">certifiée</td><td class="texte date">2026-11-02</td><td class="texte">CISIRH, Noyau RH de l&#x27;État, juillet 2026 (version 26.00.00)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">grilles_etat_legi_indice</th><td class="nombre">19943</td><td class="">certifiée</td><td class="texte date">2026-11-05</td><td class="texte">DILA, base LEGI, textes d&#x27;échelonnement indiciaire, par l&#x27;index du dépôt</td></tr><tr data-niveau="estimee"><th class="" scope="row">grilles_etat_legi_indice_presume</th><td class="nombre">4</td><td class="">estimée</td><td class="texte date">2026-11-05</td><td class="texte">DILA, base LEGI, textes d&#x27;échelonnement indiciaire, par l&#x27;index du dépôt</td></tr><tr data-niveau="certifiee"><th class="" scope="row">grilles_etat_legi_rang</th><td class="nombre">21068</td><td class="">certifiée</td><td class="texte date">2026-11-05</td><td class="texte">DILA, base LEGI, textes d&#x27;échelonnement indiciaire, par l&#x27;index du dépôt</td></tr><tr data-niveau="estimee"><th class="" scope="row">grilles_etat_legi_rang_presume</th><td class="nombre">7</td><td class="">estimée</td><td class="texte date">2026-11-05</td><td class="texte">DILA, base LEGI, textes d&#x27;échelonnement indiciaire, par l&#x27;index du dépôt</td></tr><tr data-niveau="certifiee"><th class="" scope="row">grilles_etat_rang</th><td class="nombre">33169</td><td class="">certifiée</td><td class="texte date">2026-11-02</td><td class="texte">CISIRH, Noyau RH de l&#x27;État, juillet 2026 (version 26.00.00)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">grilles_hospitaliere_indice</th><td class="nombre">3412</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DILA, base LEGI, textes d&#x27;échelonnement indiciaire, par l&#x27;index du dépôt</td></tr><tr data-niveau="estimee"><th class="" scope="row">grilles_hospitaliere_indice_presume</th><td class="nombre">8</td><td class="">estimée</td><td class="texte date">2026-11-03</td><td class="texte">DILA, base LEGI, textes d&#x27;échelonnement indiciaire, par l&#x27;index du dépôt</td></tr><tr data-niveau="certifiee"><th class="" scope="row">grilles_hospitaliere_rang</th><td class="nombre">3452</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DILA, base LEGI, textes d&#x27;échelonnement indiciaire, par l&#x27;index du dépôt</td></tr><tr data-niveau="estimee"><th class="" scope="row">grilles_hospitaliere_rang_presume</th><td class="nombre">8</td><td class="">estimée</td><td class="texte date">2026-11-03</td><td class="texte">DILA, base LEGI, textes d&#x27;échelonnement indiciaire, par l&#x27;index du dépôt</td></tr><tr data-niveau="certifiee"><th class="" scope="row">grilles_militaires_indice</th><td class="nombre">2875</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DILA, base LEGI, textes d&#x27;échelonnement indiciaire, par l&#x27;index du dépôt</td></tr><tr data-niveau="certifiee"><th class="" scope="row">grilles_militaires_rang</th><td class="nombre">2959</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DILA, base LEGI, textes d&#x27;échelonnement indiciaire, par l&#x27;index du dépôt</td></tr><tr data-niveau="certifiee"><th class="" scope="row">grilles_territoriale_indice</th><td class="nombre">5311</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DILA, base LEGI, textes d&#x27;échelonnement indiciaire, par l&#x27;index du dépôt</td></tr><tr data-niveau="estimee"><th class="" scope="row">grilles_territoriale_indice_presume</th><td class="nombre">3</td><td class="">estimée</td><td class="texte date">2026-11-03</td><td class="texte">DILA, base LEGI, textes d&#x27;échelonnement indiciaire, par l&#x27;index du dépôt</td></tr><tr data-niveau="certifiee"><th class="" scope="row">grilles_territoriale_rang</th><td class="nombre">5398</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DILA, base LEGI, textes d&#x27;échelonnement indiciaire, par l&#x27;index du dépôt</td></tr><tr data-niveau="estimee"><th class="" scope="row">grilles_territoriale_rang_presume</th><td class="nombre">3</td><td class="">estimée</td><td class="texte date">2026-11-03</td><td class="texte">DILA, base LEGI, textes d&#x27;échelonnement indiciaire, par l&#x27;index du dépôt</td></tr><tr data-niveau="certifiee"><th class="" scope="row">heures_salariees</th><td class="nombre">200</td><td class="">certifiée</td><td class="texte date">2026-10-11</td><td class="texte">INSEE et Dares, Emploi, chômage, revenus du travail 2024, dossier bas revenus salariaux</td></tr><tr data-niveau="haute"><th class="" scope="row">impots_retraite_remuneration</th><td class="nombre">14</td><td class="">haute</td><td class="texte date">2026-09-20</td><td class="texte">rapports à la Commission des comptes de la Sécurité sociale, fiche « contributions sociales et recettes fiscales brutes », section CNAV</td></tr><tr data-niveau="certifiee"><th class="" scope="row">indice_liquidation_fonction_publique</th><td class="nombre">78</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">DGAFP, séries longues de l&#x27;édition 2021 (figure 5.3-2), puis jaune pensions annexé au PLF 2027 (tableau B-14)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">inflation</th><td class="nombre">76</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">INSEE BDM, idbanks 000008965 et 001764363</td></tr><tr data-niveau="certifiee"><th class="" scope="row">ipc_decembre</th><td class="nombre">36</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">INSEE BDM, idbank 001759970</td></tr><tr data-niveau="haute"><th class="" scope="row">limite_cumul_reversion_cnav</th><td class="nombre">54</td><td class="">haute</td><td class="texte date">2026-12-28</td><td class="texte">Cnav, barème « Limite forfaitaire de cumul pour la retraite de réversion »</td></tr><tr data-niveau="haute"><th class="" scope="row">majoration_forfaitaire_enfant_reversion_cnav</th><td class="nombre">39</td><td class="">haute</td><td class="texte date">2026-10-09</td><td class="texte">Cnav, barème « Montant mensuel de la majoration forfaitaire pour charge d&#x27;enfant »</td></tr><tr data-niveau="certifiee"><th class="" scope="row">masse_salariale</th><td class="nombre">76</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">INSEE BDM, idbank 011785411</td></tr><tr data-niveau="certifiee"><th class="" scope="row">masse_salariale_privee</th><td class="nombre">29</td><td class="">certifiée</td><td class="texte date">2026-09-21</td><td class="texte">Urssaf, jeu open data « masse salariale du secteur privé, France entière »</td></tr><tr data-niveau="certifiee"><th class="" scope="row">minimum_contributif</th><td class="nombre">11</td><td class="">certifiée</td><td class="texte date">2026-12-28</td><td class="texte">DILA, base LEGI, code de la sécurité sociale R. 351-25, D. 351-2-1 et D. 173-21-0-0-1</td></tr><tr data-niveau="haute"><th class="" scope="row">minimum_contributif_cnav</th><td class="nombre">94</td><td class="">haute</td><td class="texte date">2026-12-28</td><td class="texte">Cnav, barèmes « Montant minimum de la retraite personnelle » et « Plafond de retraites personnelles pour l&#x27;attribution du minimum »</td></tr><tr data-niveau="certifiee"><th class="" scope="row">minimum_contributif_liquidants</th><td class="nombre">50</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">DREES, enquête annuelle auprès des caisses de retraite (EACR)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">minimum_contributif_montant</th><td class="nombre">35</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">DREES, enquête annuelle auprès des caisses de retraite (EACR)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">minimum_garanti_bonifications</th><td class="nombre">10</td><td class="">certifiée</td><td class="texte date">2026-12-27</td><td class="texte">DILA, base LEGI, loi n° 2003-775 du 21 août 2003, article 66 V</td></tr><tr data-niveau="certifiee"><th class="" scope="row">minimum_garanti_indice</th><td class="nombre">10</td><td class="">certifiée</td><td class="texte date">2026-12-27</td><td class="texte">DILA, base LEGI, loi n° 2003-775 du 21 août 2003, article 66 V</td></tr><tr data-niveau="certifiee"><th class="" scope="row">minimum_garanti_part</th><td class="nombre">10</td><td class="">certifiée</td><td class="texte date">2026-12-27</td><td class="texte">DILA, base LEGI, loi n° 2003-775 du 21 août 2003, article 66 V</td></tr><tr data-niveau="certifiee"><th class="" scope="row">minimum_garanti_points_15_30</th><td class="nombre">10</td><td class="">certifiée</td><td class="texte date">2026-12-27</td><td class="texte">DILA, base LEGI, loi n° 2003-775 du 21 août 2003, article 66 V</td></tr><tr data-niveau="certifiee"><th class="" scope="row">minimum_garanti_points_30_40</th><td class="nombre">10</td><td class="">certifiée</td><td class="texte date">2026-12-27</td><td class="texte">DILA, base LEGI, loi n° 2003-775 du 21 août 2003, article 66 V</td></tr><tr data-niveau="certifiee"><th class="" scope="row">minimum_garanti_reference</th><td class="nombre">2</td><td class="">certifiée</td><td class="texte date">2026-09-13</td><td class="texte">Service des retraites de l&#x27;État, page du minimum garanti</td></tr><tr data-niveau="certifiee"><th class="" scope="row">minimum_garanti_seuil</th><td class="nombre">10</td><td class="">certifiée</td><td class="texte date">2026-12-27</td><td class="texte">DILA, base LEGI, loi n° 2003-775 du 21 août 2003, article 66 V</td></tr><tr data-niveau="haute"><th class="" scope="row">minimum_reversion_cnav</th><td class="nombre">86</td><td class="">haute</td><td class="texte date">2026-10-09</td><td class="texte">Cnav, barème « Montant minimum de la retraite de réversion »</td></tr><tr data-niveau="certifiee"><th class="" scope="row">minimum_vieillesse</th><td class="nombre">9</td><td class="">certifiée</td><td class="texte date">2026-09-17</td><td class="texte">DILA, base LEGI, code de la sécurité sociale, article D. 815-1</td></tr><tr data-niveau="certifiee"><th class="" scope="row">minimum_vieillesse_couple</th><td class="nombre">6</td><td class="">certifiée</td><td class="texte date">2026-10-05</td><td class="texte">DILA, base LEGI, code de la sécurité sociale, article D. 815-1, b</td></tr><tr data-niveau="haute"><th class="" scope="row">minimum_vieillesse_couple_cnav</th><td class="nombre">15</td><td class="">haute</td><td class="texte date">2026-10-05</td><td class="texte">Cnav, barèmes « Montant de l&#x27;allocation de solidarité aux personnes âgées » et « Plafond de ressources pour l&#x27;allocation de solidarité aux personnes âgées »</td></tr><tr data-niveau="certifiee"><th class="" scope="row">minimum_vieillesse_effectifs</th><td class="nombre">116</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DREES, panorama « Les retraités et les retraites » 2026, fiche 27, graphique 1</td></tr><tr data-niveau="certifiee"><th class="" scope="row">minimum_vieillesse_regimes</th><td class="nombre">78</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DREES, panorama « Les retraités et les retraites » 2026, fiche 27, tableau 1</td></tr><tr data-niveau="certifiee"><th class="" scope="row">natures_assimilees</th><td class="nombre">580</td><td class="">certifiée</td><td class="texte date">2026-10-24</td><td class="texte">DREES, échantillon interrégimes de cotisants (EIC) 2017, données détaillées</td></tr><tr data-niveau="haute"><th class="" scope="row">pap_regimes_subventionnes</th><td class="nombre">242</td><td class="">haute</td><td class="texte date">2026-09-20</td><td class="texte">Direction du budget, projets annuels de performances annexés au PLF 2026 (mission Régimes sociaux et de retraite, CAS Pensions), lus dans le PDF</td></tr><tr data-niveau="haute"><th class="" scope="row">part_droits_derives</th><td class="nombre">61</td><td class="">haute</td><td class="texte date">2026-12-22</td><td class="texte">COR, compléments du rapport annuel de juin 2024, masses de pensions de droit direct et de droit dérivé</td></tr><tr data-niveau="certifiee"><th class="" scope="row">part_minimum_garanti_fonction_publique</th><td class="nombre">20</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">Direction du budget, jaune pensions annexé au PLF 2027, tableau B-21</td></tr><tr data-niveau="haute"><th class="" scope="row">pension_minimum_avant_1983_cnav</th><td class="nombre">53</td><td class="">haute</td><td class="texte date">2026-12-01</td><td class="texte">Cnav, barème « Allocation aux vieux travailleurs salariés […] - Montant »</td></tr><tr data-niveau="certifiee"><th class="" scope="row">pension_minimum_avant_1983_journal_officiel</th><td class="nombre">51</td><td class="">certifiée</td><td class="texte date">2026-12-01</td><td class="texte">DILA, bases JORF et LEGI, décrets fixant le montant de divers avantages de vieillesse</td></tr><tr data-niveau="certifiee"><th class="" scope="row">pensions_brutes_nettes</th><td class="nombre">60</td><td class="">certifiée</td><td class="texte date">2026-10-24</td><td class="texte">DREES, tableau 2.1-a (EIR, modèle Ancetre)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">pensions_brutes_nettes_panorama</th><td class="nombre">8</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DREES, panorama « Les retraités et les retraites » 2026, fiche 5</td></tr><tr data-niveau="certifiee"><th class="" scope="row">pensions_droits</th><td class="nombre">10</td><td class="">certifiée</td><td class="texte date">2026-09-19</td><td class="texte">DREES, Comptes de la protection sociale, postes E11-21.1 et E11-22.1</td></tr><tr data-niveau="certifiee"><th class="" scope="row">pensions_invalidite</th><td class="nombre">67</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DREES, panorama « Les retraités et les retraites » 2026, fiche 25</td></tr><tr data-niveau="certifiee"><th class="" scope="row">pensions_invalidite_age</th><td class="nombre">1086</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DREES, panorama « Les retraités et les retraites » 2026, fiche 25, graphique 2</td></tr><tr data-niveau="certifiee"><th class="" scope="row">pensions_moyennes</th><td class="nombre">330</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">DREES, enquête annuelle auprès des caisses de retraite (EACR)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">pensions_non_salaries</th><td class="nombre">75</td><td class="">certifiée</td><td class="texte date">2026-10-17</td><td class="texte">INSEE, Emploi et revenus des indépendants 2025, fiche 1.11 (DREES, EIR 2020)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">pensions_residence</th><td class="nombre">126</td><td class="">certifiée</td><td class="texte date">2026-10-28</td><td class="texte">DREES, échantillon interrégimes de retraités (EIR)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">persistance_smic</th><td class="nombre">336</td><td class="">certifiée</td><td class="texte date">2026-10-11</td><td class="texte">DG Trésor, document de travail n° 2018/3 (panel DADS 2007-2013)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">pib_courant</th><td class="nombre">77</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">INSEE BDM, idbank 011779992</td></tr><tr data-niveau="certifiee"><th class="" scope="row">pib_nominal</th><td class="nombre">76</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">INSEE BDM, idbank 011779992</td></tr><tr data-niveau="certifiee"><th class="" scope="row">plafond</th><td class="nombre">25</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">INSEE BDM, idbank 000822494</td></tr><tr data-niveau="haute"><th class="" scope="row">plafond_ancien</th><td class="nombre">40</td><td class="">haute</td><td class="texte date">2026-09-13</td><td class="texte">OpenFisca-France, plafond_securite_sociale_annuel.yaml</td></tr><tr data-niveau="haute"><th class="" scope="row">plafond_couple_minimum_vieillesse_cnav</th><td class="nombre">17</td><td class="">haute</td><td class="texte date">2026-12-01</td><td class="texte">Cnav, barème « Allocation supplémentaire - Plafond de ressources »</td></tr><tr data-niveau="certifiee"><th class="" scope="row">plafond_couple_minimum_vieillesse_journal_officiel</th><td class="nombre">34</td><td class="">certifiée</td><td class="texte date">2026-12-01</td><td class="texte">DILA, bases JORF et LEGI, décrets fixant le montant de divers avantages de vieillesse et de l&#x27;allocation supplémentaire</td></tr><tr data-niveau="certifiee"><th class="" scope="row">plafond_journal_officiel</th><td class="nombre">32</td><td class="">certifiée</td><td class="texte date">2026-12-28</td><td class="texte">DILA, base JORF, décrets portant fixation du plafond de la sécurité sociale</td></tr><tr data-niveau="haute"><th class="" scope="row">plafond_majoration_reversion_cnav</th><td class="nombre">17</td><td class="">haute</td><td class="texte date">2026-10-09</td><td class="texte">Cnav, barème « Plafond de ressources pour la majoration de la retraite de réversion »</td></tr><tr data-niveau="haute"><th class="" scope="row">plafond_minimum_vieillesse_cnav</th><td class="nombre">17</td><td class="">haute</td><td class="texte date">2026-12-01</td><td class="texte">Cnav, barème « Allocation supplémentaire - Plafond de ressources »</td></tr><tr data-niveau="certifiee"><th class="" scope="row">plafond_minimum_vieillesse_journal_officiel</th><td class="nombre">34</td><td class="">certifiée</td><td class="texte date">2026-12-01</td><td class="texte">DILA, bases JORF et LEGI, décrets fixant le montant de divers avantages de vieillesse et de l&#x27;allocation supplémentaire</td></tr><tr data-niveau="haute"><th class="" scope="row">point_indice_fonction_publique</th><td class="nombre">36</td><td class="">haute</td><td class="texte date">2026-09-13</td><td class="texte">OpenFisca-France, point_indice_en_euros.yaml</td></tr><tr data-niveau="certifiee"><th class="" scope="row">point_indice_journal_officiel</th><td class="nombre">32</td><td class="">certifiée</td><td class="texte date">2026-09-17</td><td class="texte">DILA, base LEGI, décret n° 85-1148 du 24 octobre 1985, article 3</td></tr><tr data-niveau="certifiee"><th class="" scope="row">population_active</th><td class="nombre">62</td><td class="">certifiée</td><td class="texte date">2026-10-24</td><td class="texte">INSEE, estimations de population, scénario central des projections 2026</td></tr><tr data-niveau="projetee"><th class="" scope="row">population_active_projetee</th><td class="nombre">47</td><td class="">projetee</td><td class="texte date">2026-10-24</td><td class="texte">INSEE, projections de population 2026, scénario central</td></tr><tr data-niveau="projetee"><th class="" scope="row">population_active_variantes</th><td class="nombre">270</td><td class="">projetee</td><td class="texte date">2026-10-24</td><td class="texte">INSEE, projections de population 2026, scénarios d&#x27;espérance de vie, de fécondité et de migrations bas et hauts</td></tr><tr data-niveau="certifiee"><th class="" scope="row">population_par_age</th><td class="nombre">3534</td><td class="">certifiée</td><td class="texte date">2026-10-24</td><td class="texte">INSEE, estimations de population, scénario central des projections 2026</td></tr><tr data-niveau="projetee"><th class="" scope="row">population_par_age_projetee</th><td class="nombre">2679</td><td class="">projetee</td><td class="texte date">2026-10-24</td><td class="texte">INSEE, projections de population 2026, scénario central</td></tr><tr data-niveau="projetee"><th class="" scope="row">population_par_age_variantes</th><td class="nombre">10260</td><td class="">projetee</td><td class="texte date">2026-10-24</td><td class="texte">INSEE, projections de population 2026, scénarios d&#x27;espérance de vie et de migrations bas et hauts</td></tr><tr data-niveau="certifiee"><th class="" scope="row">premier_trimestre</th><td class="nombre">768</td><td class="">certifiée</td><td class="texte date">2026-10-18</td><td class="texte">DREES, échantillon interrégimes de cotisants (EIC) 2017, données détaillées</td></tr><tr data-niveau="certifiee"><th class="" scope="row">prestations_non_contributives</th><td class="nombre">60</td><td class="">certifiée</td><td class="texte date">2026-09-19</td><td class="texte">DREES, Comptes de la protection sociale</td></tr><tr data-niveau="certifiee"><th class="" scope="row">productivite</th><td class="nombre">76</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">INSEE BDM, idbanks 011785223 et 011793334</td></tr><tr data-niveau="certifiee"><th class="" scope="row">profil_salaire_age</th><td class="nombre">310</td><td class="">certifiée</td><td class="texte date">2026-10-05</td><td class="texte">INSEE Melodi, DS_DERA_PRIVE_SERIES_LONGUES</td></tr><tr data-niveau="certifiee"><th class="" scope="row">profil_salaire_categorie</th><td class="nombre">20</td><td class="">certifiée</td><td class="texte date">2026-10-05</td><td class="texte">INSEE Melodi, DS_DERA_PRIVE_ANNUEL (2024)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">profil_salaire_public</th><td class="nombre">35</td><td class="">certifiée</td><td class="texte date">2026-10-05</td><td class="texte">INSEE Melodi, DS_DERA_PUBLIC_ANNUEL (2023)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">profil_salaire_secteur</th><td class="nombre">174</td><td class="">certifiée</td><td class="texte date">2026-09-19</td><td class="texte">Eurostat, earn_ses18_20 et earn_ses22_20 (France)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">quintiles_eqcc</th><td class="nombre">198</td><td class="">certifiée</td><td class="texte date">2026-10-28</td><td class="texte">DREES, échantillon interrégimes de retraités (EIR)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">quintiles_eqcc_generations</th><td class="nombre">540</td><td class="">certifiée</td><td class="texte date">2026-10-28</td><td class="texte">DREES, échantillon interrégimes de retraités (EIR), classeurs d&#x27;une génération</td></tr><tr data-niveau="certifiee"><th class="" scope="row">quintiles_eqcc_residents</th><td class="nombre">540</td><td class="">certifiée</td><td class="texte date">2026-10-28</td><td class="texte">DREES, échantillon interrégimes de retraités (EIR)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">quotients_mortalite</th><td class="nombre">7716</td><td class="">certifiée</td><td class="texte date">2026-10-18</td><td class="texte">Eurostat, décès par année de naissance et population au 1er janvier, quotients par génération convertis à l&#x27;âge exact</td></tr><tr data-niveau="certifiee"><th class="" scope="row">quotients_mortalite_anciens</th><td class="nombre">18370</td><td class="">certifiée</td><td class="texte date">2026-10-10</td><td class="texte">INED, tables de Vallin et Meslé, quotients du moment par âge</td></tr><tr data-niveau="projetee"><th class="" scope="row">quotients_mortalite_projetes</th><td class="nombre">24200</td><td class="">projetee</td><td class="texte date">2026-10-07</td><td class="texte">INSEE, projections de population 2026, quotients de l&#x27;hypothèse centrale convertis à l&#x27;âge exact</td></tr><tr data-niveau="projetee"><th class="" scope="row">quotients_mortalite_projetes_basse</th><td class="nombre">24200</td><td class="">projetee</td><td class="texte date">2026-10-13</td><td class="texte">INSEE, projections de population 2026, quotients de l&#x27;hypothèse d&#x27;espérance de vie basse convertis à l&#x27;âge exact</td></tr><tr data-niveau="projetee"><th class="" scope="row">quotients_mortalite_projetes_haute</th><td class="nombre">24200</td><td class="">projetee</td><td class="texte date">2026-10-13</td><td class="texte">INSEE, projections de population 2026, quotients de l&#x27;hypothèse d&#x27;espérance de vie haute convertis à l&#x27;âge exact</td></tr><tr data-niveau="certifiee"><th class="" scope="row">quotite_temps_partiel</th><td class="nombre">516</td><td class="">certifiée</td><td class="texte date">2026-10-11</td><td class="texte">Eurostat, lfsa_ewhuis (France, salariés, durée habituelle)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">rapport_emploi_retraites</th><td class="nombre">42</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DREES, panorama « Les retraités et les retraites » 2026, fiche 1, graphique 1</td></tr><tr data-niveau="haute"><th class="" scope="row">rapport_emploi_retraites_emploi</th><td class="nombre">21</td><td class="">haute</td><td class="texte date">2026-11-03</td><td class="texte">DREES, panorama « Les retraités et les retraites » 2026, fiche 1, graphique 1 (INSEE, comptes nationaux)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">reclassements_rang_nouveau</th><td class="nombre">7365</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DILA, base LEGI, tableaux de reclassement des statuts, par l&#x27;index du dépôt</td></tr><tr data-niveau="certifiee"><th class="" scope="row">reclassements_rang_origine</th><td class="nombre">7365</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DILA, base LEGI, tableaux de reclassement des statuts, par l&#x27;index du dépôt</td></tr><tr data-niveau="projetee"><th class="" scope="row">ressources_eec_retraite</th><td class="nombre">46</td><td class="">projetee</td><td class="texte date">2026-10-06</td><td class="texte">COR, rapport annuel, ressources du système de retraite, données complémentaires sous convention EEC</td></tr><tr data-niveau="certifiee"><th class="" scope="row">retraite_progressive</th><td class="nombre">36</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DREES, panorama « Les retraités et les retraites » 2026, fiche 22, tableau 2</td></tr><tr data-niveau="haute"><th class="" scope="row">retraite_progressive_cnav</th><td class="nombre">33</td><td class="">haute</td><td class="texte date">2026-11-03</td><td class="texte">DREES, panorama « Les retraités et les retraites » 2026, fiche 22, graphique 1 (recueil statistique de la Cnav)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">retraites_generations</th><td class="nombre">627</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DREES, panorama « Les retraités et les retraites » 2026, fiches 1, 16 et 17 (EIR 2020, EACR)</td></tr><tr data-niveau="haute"><th class="" scope="row">retraites_generations_ancetre</th><td class="nombre">12</td><td class="">haute</td><td class="texte date">2026-11-03</td><td class="texte">DREES, panorama « Les retraités et les retraites » 2026, fiche 1, graphique 3 (modèle Ancetre)</td></tr><tr data-niveau="haute"><th class="" scope="row">retraites_regimes</th><td class="nombre">1340</td><td class="">haute</td><td class="texte date">2026-12-22</td><td class="texte">COR, compléments du rapport annuel de juin 2024, projections détaillées par régime</td></tr><tr data-niveau="certifiee"><th class="" scope="row">revenus_non_salaries</th><td class="nombre">78</td><td class="">certifiée</td><td class="texte date">2026-10-17</td><td class="texte">INSEE, Emploi et revenus des indépendants 2025, fiches 1.3 et 1.6</td></tr><tr data-niveau="certifiee"><th class="" scope="row">reversion_beneficiaires</th><td class="nombre">78</td><td class="">certifiée</td><td class="texte date">2026-11-03</td><td class="texte">DREES, panorama « Les retraités et les retraites » 2026, fiche 3, graphiques 2 et 4</td></tr><tr data-niveau="certifiee"><th class="" scope="row">salaire_moyen</th><td class="nombre">76</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">INSEE BDM, idbanks 011785411 et 011793486</td></tr><tr data-niveau="certifiee"><th class="" scope="row">salaire_moyen_niveau</th><td class="nombre">77</td><td class="">certifiée</td><td class="texte date">2026-12-26</td><td class="texte">INSEE BDM, idbanks 011785411 et 011793486</td></tr><tr data-niveau="haute"><th class="" scope="row">salaire_validant_outre_mer_antilles_guyane_cnav</th><td class="nombre">48</td><td class="">haute</td><td class="texte date">2026-10-18</td><td class="texte">Cnav, barème « Salaire validant un trimestre », colonne « Guadeloupe, Guyane, Martinique »</td></tr><tr data-niveau="haute"><th class="" scope="row">salaire_validant_outre_mer_reunion_cnav</th><td class="nombre">48</td><td class="">haute</td><td class="texte date">2026-10-18</td><td class="texte">Cnav, barème « Salaire validant un trimestre », colonne « Réunion »</td></tr><tr data-niveau="haute"><th class="" scope="row">salaire_validant_trimestre_cnav</th><td class="nombre">22</td><td class="">haute</td><td class="texte date">2026-10-16</td><td class="texte">Cnav, barèmes « Allocation aux vieux travailleurs salariés […] - Montant » et « Salaire validant un trimestre »</td></tr><tr data-niveau="certifiee"><th class="" scope="row">salaire_validant_trimestre_journal_officiel</th><td class="nombre">4</td><td class="">certifiée</td><td class="texte date">2026-10-16</td><td class="texte">DILA, base LEGI (R. 351-9) et base JORF (l&#x27;AVTS au 1er janvier)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">salaires_forfaitaires_marins</th><td class="nombre">1499</td><td class="">certifiée</td><td class="texte date">2026-11-29</td><td class="texte">DILA, base JORF, décrets et arrêtés portant majoration des salaires forfaitaires des marins ; ceux de 1948 à 2007, du Journal officiel imprimé puis électronique, par leurs transcriptions</td></tr><tr data-niveau="haute"><th class="" scope="row">salaires_forfaitaires_marins_haute</th><td class="nombre">40</td><td class="">haute</td><td class="texte date">2026-11-29</td><td class="texte">DILA, Journal officiel imprimé, décrets et arrêtés portant majoration des salaires forfaitaires des marins, par leurs transcriptions ; un texte suivant, non lu, peut avoir changé la grille avant le 1er juillet</td></tr><tr data-niveau="moyenne"><th class="" scope="row">salaires_forfaitaires_marins_moyenne</th><td class="nombre">21</td><td class="">moyenne</td><td class="texte date">2026-11-29</td><td class="texte">DILA, Journal officiel imprimé, décret n° 48-1709 et arrêté du 23 décembre 1982, par leurs transcriptions ; le montant même reste en doute</td></tr><tr data-niveau="certifiee"><th class="" scope="row">smic_annuel</th><td class="nombre">75</td><td class="">certifiée</td><td class="texte date">2026-10-06</td><td class="texte">INSEE, séries longues sur les salaires (tableaux SM02 et SM01), puis BDM, idbank 000822484</td></tr><tr data-niveau="certifiee"><th class="" scope="row">smic_horaire</th><td class="nombre">21</td><td class="">certifiée</td><td class="texte date">2026-11-06</td><td class="texte">DILA, base LEGI, décrets portant relèvement du salaire minimum de croissance</td></tr><tr data-niveau="certifiee"><th class="" scope="row">smic_horaire_releves</th><td class="nombre">13</td><td class="">certifiée</td><td class="texte date">2026-11-06</td><td class="texte">DILA, base LEGI, décrets portant relèvement du salaire minimum de croissance (relèvements en cours d&#x27;année)</td></tr><tr data-niveau="haute"><th class="" scope="row">structure_financement_regimes</th><td class="nombre">930</td><td class="">haute</td><td class="texte date">2026-12-22</td><td class="texte">COR, compléments du rapport annuel de juin 2024, projections détaillées par régime</td></tr><tr data-niveau="haute"><th class="" scope="row">structure_ressources_retraite</th><td class="nombre">132</td><td class="">haute</td><td class="texte date">2026-10-06</td><td class="texte">COR, rapport annuel, structure des ressources du système de retraite</td></tr><tr data-niveau="haute"><th class="" scope="row">taux_cotisation_alignes</th><td class="nombre">192</td><td class="">haute</td><td class="texte date">2027-01-01</td><td class="texte">la série du régime général du dépôt, que les cultes portent faute d&#x27;un barème propre</td></tr><tr data-niveau="haute"><th class="" scope="row">taux_cotisation_annuels</th><td class="nombre">194</td><td class="">haute</td><td class="texte date">2026-09-15</td><td class="texte">OpenFisca-France, barèmes datés de la cotisation vieillesse (cnav, artisans, commerçants, indépendants)</td></tr><tr data-niveau="estimee"><th class="" scope="row">taux_cotisation_avant_1967</th><td class="nombre">132</td><td class="">estimée</td><td class="texte date">2026-09-14</td><td class="texte">COR d&#x27;après la Cnav, taux des assurances sociales 1945-1967 ; part vieillesse conventionnelle de 8,5/21</td></tr><tr data-niveau="certifiee"><th class="" scope="row">taux_cotisation_journal_officiel</th><td class="nombre">368</td><td class="">certifiée</td><td class="texte date">2026-09-15</td><td class="texte">DILA, base LEGI, code de la sécurité sociale D. 242-4 et décret n° 81-1013 ; code rural D. 741-35 et décret n° 50-444</td></tr><tr data-niveau="certifiee"><th class="" scope="row">taux_cotisation_mayotte</th><td class="nombre">16</td><td class="">certifiée</td><td class="texte date">2026-12-04</td><td class="texte">DILA, base LEGI, décret n° 2011-2085 du 30 décembre 2011, article 4-2</td></tr><tr data-niveau="certifiee"><th class="" scope="row">taux_cotisation_mayotte_decret_2003</th><td class="nombre">36</td><td class="">certifiée</td><td class="texte date">2027-01-01</td><td class="texte">DILA, base LEGI, décret n° 2003-589 du 1er juillet 2003, article 21</td></tr><tr data-niveau="estimee"><th class="" scope="row">taux_cotisation_mayotte_montee</th><td class="nombre">60</td><td class="">estimée</td><td class="texte date">2027-01-01</td><td class="texte">présomption : le taux de 2002, de 1987 à 2001 (arrêtés préfectoraux non lus)</td></tr><tr data-niveau="moyenne"><th class="" scope="row">taux_cotisation_mayotte_notice</th><td class="nombre">4</td><td class="">moyenne</td><td class="texte date">2027-01-01</td><td class="texte">DILA, base JORF, notice du décret n° 2003-589 (JORFTEXT000000240389)</td></tr><tr data-niveau="estimee"><th class="" scope="row">taux_cotisation_mayotte_presume</th><td class="nombre">14</td><td class="">estimée</td><td class="texte date">2026-12-04</td><td class="texte">DILA, base LEGI, décret n° 2011-2085 du 30 décembre 2011, article 4 ; attribution à l&#x27;indépendant présumée</td></tr><tr data-niveau="certifiee"><th class="" scope="row">taux_cotisation_mayotte_salaries</th><td class="nombre">60</td><td class="">certifiée</td><td class="texte date">2026-12-04</td><td class="texte">DILA, base LEGI, décret n° 2011-2085 du 30 décembre 2011, article 4</td></tr><tr data-niveau="certifiee"><th class="" scope="row">taux_cotisation_non_salaries</th><td class="nombre">18</td><td class="">certifiée</td><td class="texte date">2026-10-13</td><td class="texte">DILA, base LEGI, code de la sécurité sociale D. 633-3</td></tr><tr data-niveau="certifiee"><th class="" scope="row">taux_cotisation_saint_pierre_et_miquelon</th><td class="nombre">132</td><td class="">certifiée</td><td class="texte date">2027-01-01</td><td class="texte">DILA, bases JORF et LEGI, arrêté du 12 septembre 1983 art. 6 (rédaction de 1984), arrêté du 29 janvier 1996, décret n° 89-110 art. 38-3, décret n° 2017-1000 art. 6-2, loi n° 87-563 art. 4</td></tr><tr data-niveau="haute"><th class="" scope="row">taux_cotisation_saint_pierre_et_miquelon_analyse</th><td class="nombre">28</td><td class="">haute</td><td class="texte date">2027-01-01</td><td class="texte">DILA, base JORF, analyse de l&#x27;arrêté du 11 juillet 1989 (Saint-Pierre-et-Miquelon)</td></tr><tr data-niveau="haute"><th class="" scope="row">taux_moyens_agirc_arrco</th><td class="nombre">90</td><td class="">haute</td><td class="texte date">2026-10-05</td><td class="texte">DREES, modèle Trajectoire 1.1.2, paramètres de cotisation (paramCotis.csv)</td></tr><tr data-niveau="haute"><th class="" scope="row">taux_prelevement_retraite</th><td class="nombre">24</td><td class="">haute</td><td class="texte date">2026-10-06</td><td class="texte">COR, rapport annuel, déterminants de l&#x27;évolution des ressources du système de retraite</td></tr><tr data-niveau="projetee"><th class="" scope="row">taux_prelevement_retraite_projete</th><td class="nombre">45</td><td class="">projetee</td><td class="texte date">2026-10-06</td><td class="texte">COR, rapport annuel, scénario de référence</td></tr><tr data-niveau="certifiee"><th class="" scope="row">temps_partiel</th><td class="nombre">612</td><td class="">certifiée</td><td class="texte date">2026-10-11</td><td class="texte">INSEE Melodi, DD_EEC_SERIES (enquête Emploi, temps partiel)</td></tr><tr data-niveau="haute"><th class="" scope="row">transferts_retraite</th><td class="nombre">87</td><td class="">haute</td><td class="texte date">2026-09-19</td><td class="texte">rapports à la Commission des comptes de la Sécurité sociale, fiches CNAF, Agirc-Arrco, Ircantec et CNAV</td></tr><tr data-niveau="haute"><th class="" scope="row">valeurs_point</th><td class="nombre">255</td><td class="">haute</td><td class="texte date">2026-10-05</td><td class="texte">OpenFisca-France-Pension, paramètres des régimes en points</td></tr><tr data-niveau="certifiee"><th class="" scope="row">valeurs_point_agirc_arrco</th><td class="nombre">276</td><td class="">certifiée</td><td class="texte date">2026-10-19</td><td class="texte">Fédération Agirc-Arrco, compilation des valeurs de point (régime unifié, Agirc, Arrco et UNIRS)</td></tr><tr data-niveau="haute"><th class="" scope="row">valeurs_point_avant_1973</th><td class="nombre">121</td><td class="">haute</td><td class="texte date">2026-10-14</td><td class="texte">Cnav, base de législation : barème de la valeur du point des droits d&#x27;avant 1973 (circulaires 2020/5 à 2025/29) et fiches RVB du RSI de 1988 à 2019 ; IPP avant 1988</td></tr><tr data-niveau="estimee"><th class="" scope="row">valeurs_point_cafat_estimee</th><td class="nombre">107</td><td class="">estimée</td><td class="texte date">2026-12-31</td><td class="texte">Valeur de service interpolée entre deux années connues, sur les prix avant 2006 ; prix d&#x27;achat d&#x27;avant 2015 au rendement de l&#x27;année, porté au taux de 14 % (conseil économique et social, avis n° 12/2008 ; délibération n° 300 de 1961)</td></tr><tr data-niveau="haute"><th class="" scope="row">valeurs_point_cafat_haute</th><td class="nombre">24</td><td class="">haute</td><td class="texte date">2026-12-31</td><td class="texte">CAFAT, fiches des paramètres de janvier 2017 à juillet 2026 ; chambre territoriale des comptes de Nouvelle-Calédonie, « CAFAT, exercices 2020 et suivants », 2022, annexe 7 ; CLEISS, guide de 2014</td></tr><tr data-niveau="moyenne"><th class="" scope="row">valeurs_point_cafat_moyenne</th><td class="nombre">7</td><td class="">moyenne</td><td class="texte date">2026-12-31</td><td class="texte">Valeur de service déduite : 1958 à 1960 et 1969, du salaire horaire de référence (arrêtés n° 61/472 et n° 69-488) ; 2006, 2008 et 2015, de l&#x27;avis n° 09/2006 du conseil économique et social et du rapport de la chambre, page 62 et annexe 7</td></tr><tr data-niveau="estimee"><th class="" scope="row">valeurs_point_carcdsf_estimees</th><td class="nombre">82</td><td class="">estimée</td><td class="texte date">2026-12-05</td><td class="texte">Prix du point présumé avant 1981, interpolé en 1983, de 1986 à 1988 et en 1991 ; valeur de service ramenée sur les prix avant 1991, lue sur un graphique de 1991 à 1998, interpolée ou tenue d&#x27;un tiers ensuite</td></tr><tr data-niveau="moyenne"><th class="" scope="row">valeurs_point_carcdsf_saisies</th><td class="nombre">134</td><td class="">moyenne</td><td class="texte date">2026-12-05</td><td class="texte">Décret n° 50-28, article 2 (points du forfait), décrets annuels des cotisations de 1981 à 2025, bulletins, mémentos et guides de la CARCDSF de 1999 à 2026</td></tr><tr data-niveau="certifiee"><th class="" scope="row">valeurs_point_carmf</th><td class="nombre">231</td><td class="">certifiée</td><td class="texte date">2026-11-20</td><td class="texte">CARMF, La chronologie des chiffres de la CARMF 2025 : cotisation maximale et points attribués, valeur du point</td></tr><tr data-niveau="moyenne"><th class="" scope="row">valeurs_point_carmf_saisies</th><td class="nombre">3</td><td class="">moyenne</td><td class="texte date">2026-11-20</td><td class="texte">CARMF, chiffres clés de 2026 lus sur le site de la caisse le 20 novembre 2026 : 19 849 € de cotisation maximale pour 11,52 points, 77,14 € le point</td></tr><tr data-niveau="estimee"><th class="" scope="row">valeurs_point_carpimko_estimee</th><td class="nombre">33</td><td class="">estimée</td><td class="texte date">2026-12-31</td><td class="texte">Prix du point ramené sur les prix avant 1980, interpolé en 1982 ; valeur de service de 2001 à 2008, graphique de la CNAVPL (COR, 8 avril 2009, p. 16), interpolée en 2004</td></tr><tr data-niveau="haute"><th class="" scope="row">valeurs_point_carpimko_haute</th><td class="nombre">62</td><td class="">haute</td><td class="texte date">2026-12-31</td><td class="texte">Décrets annuels des cotisations de 1980 à 2025 (forfait divisé par ses points, règlement de 2026, III, article 1er) ; CARPIMKO, « Evolution de la valeur du point », 2010 à 2025, et « Calcul de ma retraite », 2026 ; CNAVPL, 18 € en 2009 (COR, 8 avril 2009)</td></tr><tr data-niveau="moyenne"><th class="" scope="row">valeurs_point_carpimko_moyenne</th><td class="nombre">3</td><td class="">moyenne</td><td class="texte date">2026-12-31</td><td class="texte">Coût d&#x27;acquisition de 2026, calculette de la CARPIMKO ; valeur de service de 2000, déduite des 23,07 % de rendement que la CNAVPL écrit (COR, 8 avril 2009), et de 2016, que la caisse ne liste pas, inchangée depuis 2015</td></tr><tr data-niveau="estimee"><th class="" scope="row">valeurs_point_carpv_estimees</th><td class="nombre">5</td><td class="">estimée</td><td class="texte date">2026-12-04</td><td class="texte">Valeur de service de 2014, 2018, 2020, 2021 et 2022, lue sur des pages de tiers</td></tr><tr data-niveau="moyenne"><th class="" scope="row">valeurs_point_carpv_saisies</th><td class="nombre">75</td><td class="">moyenne</td><td class="texte date">2026-12-04</td><td class="texte">Décret n° 50-1318, article 2 (points des classes), site de la CARPV (prix d&#x27;achat de 2001 à 2015, valeur de service de 1996 à 2015), décrets annuels de 2016 à 2025, livrets et rapport annuel de 2023 à 2026</td></tr><tr data-niveau="estimee"><th class="" scope="row">valeurs_point_cavamac_estimees</th><td class="nombre">68</td><td class="">estimée</td><td class="texte date">2026-12-31</td><td class="texte">Valeur de service de 2005 à 2021, croissance tracée au rapport annuel 2025 de la CAVAMAC ; prix au rendement de 5,04 % depuis 2005, à celui que la CNAVPL a tracé pour le COR de 2000 à 2004, ramené aux prix avant</td></tr><tr data-niveau="moyenne"><th class="" scope="row">valeurs_point_cavamac_saisies</th><td class="nombre">15</td><td class="">moyenne</td><td class="texte date">2026-12-31</td><td class="texte">Coefficient de référence et valeur de service de 2009 et 2018 (COR), de 2022 à 2027 (CAVAMAC, guides de la CNAVPL)</td></tr><tr data-niveau="estimee"><th class="" scope="row">valeurs_point_cavec_estimees</th><td class="nombre">81</td><td class="">estimée</td><td class="texte date">2026-12-31</td><td class="texte">Prix d&#x27;une année sans décret lu : la classe ramenée au rapport des plafonds ; valeur de service de 2000 à 2008, rendement tracé par la CNAVPL pour le COR en 2009 × prix ; de 2014, 2017 et 2020, lue chez des tiers ; entre deux années lues, interpolée</td></tr><tr data-niveau="moyenne"><th class="" scope="row">valeurs_point_cavec_saisies</th><td class="nombre">62</td><td class="">moyenne</td><td class="texte date">2026-12-31</td><td class="texte">Décret n° 53-506, article 2 (points des classes, multipliés par cinq au 1er janvier 2009 : COR, 8 avril 2009), décrets annuels des cotisations de 1984 à 2025 ; valeur de service : CAVEC, CNAVPL et COR</td></tr><tr data-niveau="estimee"><th class="" scope="row">valeurs_point_cavom_estimees</th><td class="nombre">20</td><td class="">estimée</td><td class="texte date">2026-12-31</td><td class="texte">Valeur de service : de 2000 à 2008, rendement tracé par la CNAVPL pour le COR en 2009 × prix du décret ; de 2014 à 2016, mémoire d&#x27;actuariat ; en 2017, 2019, 2020 et 2022, 6,12 % du prix ; entre 2009 et 2014, interpolée</td></tr><tr data-niveau="moyenne"><th class="" scope="row">valeurs_point_cavom_saisies</th><td class="nombre">44</td><td class="">moyenne</td><td class="texte date">2026-12-31</td><td class="texte">Décret n° 79-265, article 2 (points des classes), décrets annuels des cotisations de 1979 à 2015 ; valeur de service de 2009, 2018, 2021 et 2023 à 2026 : CNAVPL et COR, guides de la CAVOM</td></tr><tr data-niveau="haute"><th class="" scope="row">valeurs_point_cavom_textes</th><td class="nombre">11</td><td class="">haute</td><td class="texte date">2026-12-31</td><td class="texte">Valeur d&#x27;achat du point fixée par le décret des cotisations de chaque exercice, de 2016 à 2026</td></tr><tr data-niveau="estimee"><th class="" scope="row">valeurs_point_cavp_estimees</th><td class="nombre">5</td><td class="">estimée</td><td class="texte date">2026-12-02</td><td class="texte">Valeur du trimestre de 2009 à 2011, 2014 et 2015, interpolée au taux constant entre deux valeurs publiées</td></tr><tr data-niveau="moyenne"><th class="" scope="row">valeurs_point_cavp_saisies</th><td class="nombre">14</td><td class="">moyenne</td><td class="texte date">2026-12-02</td><td class="texte">Mémentos, guides pratiques et chiffres clés de la CAVP de 2012 à 2026, COR (2008 et 2018) : valeur de l&#x27;année validée, divisée par quatre</td></tr><tr data-niveau="estimee"><th class="" scope="row">valeurs_point_cipav_estimees</th><td class="nombre">14</td><td class="">estimée</td><td class="texte date">2027-01-01</td><td class="texte">Valeur de service : de 2000 à 2008, rendement du graphique de la CNAVPL (COR, 8 avril 2009, document n° 11), multiplié par le prix ; de 2011 à 2014, lue chez des tiers qui citent la caisse ; 2010, entre les deux, à croissance constante</td></tr><tr data-niveau="moyenne"><th class="" scope="row">valeurs_point_cipav_saisies</th><td class="nombre">61</td><td class="">moyenne</td><td class="texte date">2027-01-01</td><td class="texte">Décret n° 79-262, article 2 (points des classes, coût d&#x27;acquisition du point), décrets annuels des cotisations, guide de 2009 et fiches pratiques de 2018 à 2026 de la Cipav (valeur de service)</td></tr><tr data-niveau="certifiee"><th class="" scope="row">valeurs_point_cnavpl</th><td class="nombre">14</td><td class="">certifiée</td><td class="texte date">2026-09-23</td><td class="texte">CNAVPL, recueils statistiques annuels</td></tr><tr data-niveau="certifiee"><th class="" scope="row">valeurs_point_cnbf</th><td class="nombre">20</td><td class="">certifiée</td><td class="texte date">2026-09-22</td><td class="texte">CNBF, barèmes annuels des cotisations et prestations</td></tr><tr data-niveau="estimee"><th class="" scope="row">valeurs_point_cnbf_estimee</th><td class="nombre">70</td><td class="">estimée</td><td class="texte date">2026-12-31</td><td class="texte">Prix de 1979 déduit des points gratuits du règlement (décret n° 79-316, articles 15 et 16), et jusqu&#x27;en 2013 porté par le plafond de la sécurité sociale ; valeur de service de 2012 et 2013 au rendement d&#x27;un mémoire d&#x27;actuariat (Institut des actuaires, 2017, annexe 6)</td></tr><tr data-niveau="haute"><th class="" scope="row">valeurs_point_cnbf_haute</th><td class="nombre">4</td><td class="">haute</td><td class="texte date">2026-12-31</td><td class="texte">CNBF, barèmes des cotisations et prestations de 2015 et de 2016 (une image)</td></tr><tr data-niveau="moyenne"><th class="" scope="row">valeurs_point_cnbf_moyenne</th><td class="nombre">2</td><td class="">moyenne</td><td class="texte date">2026-12-31</td><td class="texte">Barème de la CNBF de 2015 : valeur de service « sans changement », prix divisé par les 2,4 points de l&#x27;arrêté du 20 juin 2014</td></tr><tr data-niveau="certifiee"><th class="" scope="row">valeurs_point_cprn_section_b_certifiee</th><td class="nombre">10</td><td class="">certifiée</td><td class="texte date">2026-12-25</td><td class="texte">CPRN, rapports d&#x27;activité 2016 à 2025 et Fil d&#x27;info n° 10 (valeur de service du point B)</td></tr><tr data-niveau="estimee"><th class="" scope="row">valeurs_point_cprn_section_b_estimee</th><td class="nombre">2</td><td class="">estimée</td><td class="texte date">2026-12-25</td><td class="texte">CPRN : 2013 et 2014 lues sur la courbe du rapport d&#x27;activité 2023, p. 17</td></tr><tr data-niveau="haute"><th class="" scope="row">valeurs_point_cprn_section_b_haute</th><td class="nombre">11</td><td class="">haute</td><td class="texte date">2026-12-25</td><td class="texte">IGAS, rapport n° 2012-110P, tableau 4 (valeur de service du point B, 2004 à 2012), et les valeurs de 2020 et de 2024 déduites de deux hausses publiées</td></tr><tr data-niveau="certifiee"><th class="" scope="row">valeurs_point_cprn_section_c_certifiee</th><td class="nombre">23</td><td class="">certifiée</td><td class="texte date">2026-12-25</td><td class="texte">CPRN, rapports d&#x27;activité 2016 à 2025, guide du nouvel affilié 2024 et Fil d&#x27;info n° 10 (coût d&#x27;acquisition et valeur de service du point C)</td></tr><tr data-niveau="estimee"><th class="" scope="row">valeurs_point_cprn_section_c_estimee</th><td class="nombre">3</td><td class="">estimée</td><td class="texte date">2026-12-25</td><td class="texte">CPRN : valeur de service de 2013 et 2014 lue sur la courbe du rapport d&#x27;activité 2023, p. 17 ; coût de 2013 interpolé</td></tr><tr data-niveau="haute"><th class="" scope="row">valeurs_point_cprn_section_c_haute</th><td class="nombre">20</td><td class="">haute</td><td class="texte date">2026-12-25</td><td class="texte">IGAS, rapport n° 2012-110P, tableau 4 (coût d&#x27;acquisition et valeur de service du point C, 2004 à 2012) ; CPRN, Fil d&#x27;info n° 9 (coût de 2014) et n° 8 et 10 (valeur de 2020, déduite de deux hausses publiées)</td></tr><tr data-niveau="estimee"><th class="" scope="row">valeurs_point_estimees</th><td class="nombre">9</td><td class="">estimée</td><td class="texte date">2026-10-05</td><td class="texte">Taux d&#x27;appel de l&#x27;Ircantec de 1971 prolongé sur les années de la série de l&#x27;IGRANTE d&#x27;avant sa création (1951-1959)</td></tr><tr data-niveau="haute"><th class="" scope="row">valeurs_point_gmp</th><td class="nombre">29</td><td class="">haute</td><td class="texte date">2027-01-01</td><td class="texte">OpenFisca-France, barème IPP de la cotisation forfaitaire annuelle de la garantie minimale de points (gmp_cot_f_a), transcrit le 2 octobre 2026</td></tr><tr data-niveau="haute"><th class="" scope="row">valeurs_point_independants</th><td class="nombre">85</td><td class="">haute</td><td class="texte date">2026-10-31</td><td class="texte">IPP, barèmes des régimes de retraite des indépendants ; huit valeurs des tables de l&#x27;ex-RSI que publie la Cnav</td></tr><tr data-niveau="certifiee"><th class="" scope="row">valeurs_point_ircantec</th><td class="nombre">153</td><td class="">certifiée</td><td class="texte date">2026-10-05</td><td class="texte">Caisse des dépôts, barèmes Ircantec (IRC_BAR_01 et IRC_BAR_02)</td></tr><tr data-niveau="haute"><th class="" scope="row">valeurs_point_ircantec_publiees</th><td class="nombre">23</td><td class="">haute</td><td class="texte date">2027-01-01</td><td class="texte">Ircantec, page « Valeur du point » et paramètres annuels, 2022-2026, lus le 23 septembre 2026</td></tr><tr data-niveau="estimee"><th class="" scope="row">valeurs_point_ircec_estimee</th><td class="nombre">308</td><td class="">estimée</td><td class="texte date">2027-01-01</td><td class="texte">RAAP avant 2010 : classe d&#x27;office du décret divisée par six points, et valeur de service au rendement publié (12,9 % en 2003, 12,2 % en 2007 et 2008) ; RACD : 10 % de rendement, valeur de service ramenée aux prix avant 2014 ; RACL : rendements de la Cour des comptes de 2012 à 2016, puis interpolés entre 1964 (2,24 F au décret), 1996 et 2012</td></tr><tr data-niveau="haute"><th class="" scope="row">valeurs_point_ircec_haute</th><td class="nombre">60</td><td class="">haute</td><td class="texte date">2027-01-01</td><td class="texte">IRCEC, guides de la retraite de 2017, 2019, 2020, 2022 et 2026, rapports d&#x27;activité 2017 à 2025, mémos des valeurs ; décrets annuels du RAAP (coefficient de référence)</td></tr><tr data-niveau="moyenne"><th class="" scope="row">valeurs_point_ircec_moyenne</th><td class="nombre">18</td><td class="">moyenne</td><td class="texte date">2027-01-01</td><td class="texte">RAAP de 2010 à 2016, le-trait.fr et CAAP, recoupés par les classes des décrets ; RACD et RACL en 2014, guide de la retraite de 2014 lu par extraits</td></tr><tr data-niveau="certifiee"><th class="" scope="row">valeurs_point_msa</th><td class="nombre">22</td><td class="">certifiée</td><td class="texte date">2026-10-19</td><td class="texte">DILA, base LEGI, code rural D. 732-166</td></tr><tr data-niveau="certifiee"><th class="" scope="row">valeurs_point_rafp</th><td class="nombre">44</td><td class="">certifiée</td><td class="texte date">2026-10-05</td><td class="texte">ERAFP, évolution des valeurs du point depuis la création du RAFP</td></tr><tr data-niveau="haute"><th class="" scope="row">valeurs_point_rci_cnav</th><td class="nombre">6</td><td class="">haute</td><td class="texte date">2026-10-05</td><td class="texte">Cnav, base de législation : barèmes du point RCI (circulaires Cnav 2023/33, 2024/36 et 2025/31)</td></tr><tr data-niveau="moyenne"><th class="" scope="row">valeurs_point_texte</th><td class="nombre">82</td><td class="">moyenne</td><td class="texte date">2026-12-03</td><td class="texte">Valeurs saisies dans le texte : ANI du 17 novembre 2017, art. 3 ; arrêté du 12 décembre 1951, art. 8 et annexe III (salaires de référence de l&#x27;IPACTE, prêtés à l&#x27;IGRANTE) ; arrêtés des 31 décembre 1953, 20 février 1959, 21 janvier 1963 et 26 novembre 1968 (part appelée), aux fac-similés du Journal officiel</td></tr><tr data-niveau="moyenne"><th class="" scope="row">valeurs_point_unirs</th><td class="nombre">123</td><td class="">moyenne</td><td class="texte date">2026-10-05</td><td class="texte">UNIRS tenant lieu de point Arrco avant 1999 — barème de la fédération Agirc-Arrco, substitution du dépôt</td></tr><tr data-niveau="certifiee"><th class="" scope="row">valeurs_service_cnavpl</th><td class="nombre">23</td><td class="">certifiée</td><td class="texte date">2026-09-23</td><td class="texte">CNAVPL, « Cotiser pour sa retraite », valeur de service du point depuis 2004, au 31 décembre</td></tr><tr data-niveau="certifiee"><th class="" scope="row">validation_trimestres</th><td class="nombre">2</td><td class="">certifiée</td><td class="texte date">2026-11-21</td><td class="texte">DILA, base LEGI, code de la sécurité sociale R. 351-9</td></tr><tr data-niveau="certifiee"><th class="" scope="row">volume_travail</th><td class="nombre">21</td><td class="">certifiée</td><td class="texte date">2026-10-11</td><td class="texte">INSEE, Emploi, chômage, revenus du travail 2026, fiche Revenu salarial</td></tr></tbody></table></div>
+<p class="discret">Une valeur n'est « certifiée » que si elle a été confrontée au
+fichier téléchargé depuis le <em>producteur</em> de la donnée. Une transcription
+tierce, même sourcée et reprise automatiquement, plafonne à « haute ». Hors de
+cette liste : les séries d'avant 1950, les taux de cotisation d'avant 1967, le
+plafond d'avant 2002 et le point d'indice de la fonction publique, repris
+d'OpenFisca, les montants servis du minimum contributif, du minimum garanti et
+du minimum vieillesse — transcrits de leur publication, et préférés à toute
+projection parce qu'ils disent ce qui a été payé —, et les âges, durées et
+coefficients propres à chaque régime, repris des textes.</p></div></details><details class="section" id="donnees-fiabilite"><summary><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg><span>Ce que vaut chaque décennie, et chaque régime</span></summary><div class="dedans">
+<h3 class="intertitre">Les séries macroéconomiques, décennie par décennie</h3>
+<div class="defilant" tabindex="0" role="region" aria-label="Fiabilité des séries macroéconomiques, décennie par décennie"><table><caption><span>Fiabilité des séries macroéconomiques, décennie par décennie</span></caption><thead><tr><th class="" scope="col">Période</th><th class="" scope="col">Inflation</th><th class="" scope="col">Salaire moyen</th><th class="" scope="col">Productivité</th><th class="" scope="col">Ensemble</th></tr></thead><tbody><tr><th class="" scope="row">1940-1949</th><td class="">estimée</td><td class="">estimée</td><td class="">estimée</td><td class=""><strong>estimée</strong></td></tr><tr><th class="" scope="row">1950-1959</th><td class="">certifiée</td><td class="">certifiée</td><td class="">certifiée</td><td class=""><strong>certifiée</strong></td></tr><tr><th class="" scope="row">1960-1969</th><td class="">certifiée</td><td class="">certifiée</td><td class="">certifiée</td><td class=""><strong>certifiée</strong></td></tr><tr><th class="" scope="row">1970-1979</th><td class="">certifiée</td><td class="">certifiée</td><td class="">certifiée</td><td class=""><strong>certifiée</strong></td></tr><tr><th class="" scope="row">1980-1989</th><td class="">certifiée</td><td class="">certifiée</td><td class="">certifiée</td><td class=""><strong>certifiée</strong></td></tr><tr><th class="" scope="row">1990-1999</th><td class="">certifiée</td><td class="">certifiée</td><td class="">certifiée</td><td class=""><strong>certifiée</strong></td></tr><tr><th class="" scope="row">2000-2009</th><td class="">certifiée</td><td class="">certifiée</td><td class="">certifiée</td><td class=""><strong>certifiée</strong></td></tr><tr><th class="" scope="row">2010-2019</th><td class="">certifiée</td><td class="">certifiée</td><td class="">certifiée</td><td class=""><strong>certifiée</strong></td></tr><tr><th class="" scope="row">2020-2029</th><td class="">estimée</td><td class="">estimée</td><td class="">estimée</td><td class=""><strong>estimée</strong></td></tr></tbody></table></div>
+<p class="discret">Une projection ne se fait jamais passer pour une observation :
+au-delà de la dernière année observée, la fiabilité retombe à « estimée ».</p>
+
+<h3 class="intertitre">Les régimes calculés, par fiabilité</h3>
+<p>Le simulateur calcule 58 des 67 régimes en cours. Il
+garde aussi les règles de 23 régimes fermés ou disparus et de
+9 parts de régime, où des carrières passées ont ouvert des droits.</p>
+<div class="defilant" tabindex="0" role="region" aria-label="Nombre de régimes par niveau de fiabilité"><table><caption><span>Nombre de régimes par niveau de fiabilité</span></caption><thead><tr><th class="" scope="col">Niveau</th><th class="nombre" scope="col">Nombre</th><th class="texte" scope="col">Régimes</th></tr></thead><tbody><tr><th class="" scope="row">haute</th><td class="nombre">20</td><td class="texte">agirc, agirc_arrco, agirc_entreprises_nouvelles, arrco, arrco_cultes, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, carmf_complementaire, carpimko_complementaire, cavimac, cnbf_complementaire, crpnpac, crpnpac_tranche_2, ircec_raap, ircec_raap_taux_amenage, msa_rco, nric, rafp, rci, rco_artisans</td></tr><tr><th class="" scope="row">moyenne</th><td class="nombre">37</td><td class="texte">banque_de_france, cancava_avant_1973, canssm_personnel, carcdsf_complementaire, carpv_complementaire, cavamac_complementaire, cavec_complementaire, cavom_complementaire, cavp_complementaire, cci_paris, cci_roubaix, chemins_fer_secondaires, cipav_complementaire, cnavpl, cnbf, cnracl, comedie_francaise, compagnie_generale_eaux, crpcen, cultes_alsace_moselle, fonction_publique_etat, fspoeie, ieg, igrante, igrante_tranche_2, ipacte, ircantec, msa_non_salaries, msa_salaries, opera_de_paris, organic_avant_1973, organic_conjoints_batiment, ratp, regime_general, rsi, seita, sncf</td></tr><tr><th class="" scope="row">estimee</th><td class="nombre">33</td><td class="texte">assemblees_parlementaires, assurances_sociales, asv_auxiliaires_medicaux, asv_chirurgiens_dentistes, asv_conventionnes, asv_directeurs_laboratoire, asv_sages_femmes, avts, cafat_nouvelle_caledonie, cancava, carcom, cese_membres, cprn_colmar_metz, cprn_complementaire, cprn_section_b, cps_polynesie, cps_polynesie_tranche_b, cps_saint_pierre_et_miquelon, cssm_mayotte, enseignants_prive_additionnel, fonctionnaires_pacifique, gerants_debits_tabac, ircec_racd, ircec_racl, marins, mines, organic, pensions_civiles_1853, port_strasbourg, regimes_professionnels_integres, senateurs, unirs, wallis_et_futuna</td></tr></tbody></table></div></div></details><details class="section" id="donnees-sources"><summary><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg><span>D&#x27;où viennent les chiffres, et comment on arbitre</span></summary><div class="dedans">
+<p>Les 45 institutions citées sont recensées dans
+<a href="https://github.com/g-pliberal/retraitecomptenotionelle/blob/main/data/sources.yaml">data/sources.yaml</a>, chacune
+avec ce qu'elle produit et les jeux de données qu'on y prend.</p>
+<p>Chaque valeur porte son niveau de fiabilité, <code>certifiee</code>,
+<code>haute</code>, <code>moyenne</code> ou <code>estimee</code>, et la fiabilité
+d'un résultat est celle de son maillon le plus faible.</p>
+<p>Quand deux institutions publient le même chiffre, quatre critères disent
+laquelle aller chercher : le <strong>producteur</strong> prime sur le repreneur,
+l'<strong>observé</strong> sur le projeté, le <strong>montant servi</strong> sur
+le montant calculé, le <strong>recontrôlable</strong> sur le saisi. Ce n'est pas
+un classement d'institutions mais de natures de données : l'INSEE pour ce qu'il
+mesure, le COR pour ce qu'il décide.</p>
+<p class="discret"><a href="https://github.com/g-pliberal/retraitecomptenotionelle/blob/main/docs/limites.md">Limites
+détaillées</a></p></div></details><details class="section" id="donnees-reutilisation"><summary><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg><span>Licences et réutilisation</span></summary><div class="dedans">
+<p>Le code du modèle et du site est publié sous
+<a href="https://github.com/g-pliberal/retraitecomptenotionelle/blob/main/LICENSE">licence Apache 2.0</a> : réutilisable, y
+compris commercialement, à condition d'en conserver la mention. Les pictogrammes
+viennent de <a href="https://lucide.dev">Lucide</a> (licence ISC) ; ils sont
+recopiés dans le dépôt, et le site ne les charge donc chez personne.</p>
+<p>Les infographies, graphiques, tableaux et textes que le site affiche sont
+sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">Creative
+Commons Attribution – Partage dans les mêmes conditions 4.0</a> (CC BY-SA) :
+libres de reprise et d'adaptation, à condition de citer ce site et d'en indiquer
+l'adresse, de signaler les modifications, et de republier toute version modifiée
+sous la même licence.</p>
+<p>Les données, elles, ne sont pas la propriété de l'éditeur. Les séries
+françaises reprises ici — INSEE, DREES, DILA et Légifrance, Service des
+retraites de l'État, caisses — sont des informations publiques, réutilisables
+au titre des articles L321-1 et suivants du code des relations entre le public
+et l'administration, le plus souvent sous Licence Ouverte (Etalab). Eurostat et
+l'OCDE posent leurs propres conditions de réutilisation. Toutes imposent la
+citation de la source : chaque valeur du dépôt porte la sienne dans
+<a href="https://github.com/g-pliberal/retraitecomptenotionelle/blob/main/data/sources.yaml">data/sources.yaml</a>.
+<strong>Qui reprend un chiffre d'ici cite le producteur, pas ce site.</strong></p></div></details>
+</div>
+</main>
+<footer>
+<div class="interieur">
+  <div class="colonnes">
+    <div class="colonne"><h2>Retraite à comptes notionnels</h2>
+    <p><strong>Ce simulateur n'a aucune valeur officielle.</strong> Il n'émane
+    d'aucune caisse et ne vaut ni relevé de carrière, ni estimation de vos droits.
+    Seule votre caisse fait foi
+    (<a href="https://www.info-retraite.fr/">info-retraite.fr</a>).
+    Comment marche chaque régime : <a href="../regimes/">les régimes de retraite</a>.</p></div>
+    <div class="colonne"><h2>Modèle ouvert</h2>
+    <p>Code et données sur <a href="https://github.com/g-pliberal/retraitecomptenotionelle">GitHub</a> (code sous licence
+    Apache 2.0, infographies et textes sous
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>).</p></div>
+    <div class="colonne"><h2>Avant de citer un chiffre</h2>
+    <p>Pensions et salaires s'affichent au net ou au brut, à votre choix, par la
+    bascule « Montants » ; le tout en euros constants de l'année de référence.
+    Les séries d'avant 1950 et les paramètres de régime restent saisis à la main :
+    <a href="https://github.com/g-pliberal/retraitecomptenotionelle/blob/main/docs/limites.md">lire les limites</a>.</p></div>
+  </div>
+</div>
+</footer>
+<dialog id="affichage" closedby="any" aria-labelledby="titre-affichage"><div class="reglages">
+<div class="tete"><h2 id="titre-affichage">Affichage</h2><button type="button" data-fermer>Fermer</button></div>
+<fieldset><legend>Taille du texte</legend><div class="pastilles"><label><input type="radio" name="taille" value="normal" checked>Normale</label><label><input type="radio" name="taille" value="grand">Grande</label><label><input type="radio" name="taille" value="tres-grand">Très grande</label></div></fieldset>
+<fieldset><legend>Police de caractères</legend><div class="pastilles"><label><input type="radio" name="police" value="standard" checked>Standard</label><label><input type="radio" name="police" value="lisible">Très lisible</label></div></fieldset>
+<fieldset><legend>Espacement du texte</legend><div class="pastilles"><label><input type="radio" name="interligne" value="normal" checked>Normal</label><label><input type="radio" name="interligne" value="large">Aéré</label></div></fieldset>
+<p><button type="button" data-retablir>Rétablir les réglages par défaut</button></p>
+<p class="ou">Ces choix restent dans votre navigateur : rien n'en sort.</p>
+</div></dialog>
+<script type="module" src="../../moteur/js/routeur.js"></script>
+</body>
+</html>

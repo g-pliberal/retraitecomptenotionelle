@@ -353,6 +353,8 @@ const MESURER = (ecran) => `(() => {
     etendue: Math.round(Math.max(...sommes.map((s) => s.bottom))
       - Math.min(...sommes.map((s) => s.top), ...titres.map((t) => t.top))),
     place: Math.round(hauteur - sousLeBandeau),
+    colonnes: getComputedStyle(document.querySelector(".scenarios"))
+      .gridTemplateColumns.split(" ").length,
   } : null;
 
   // Les valeurs courtes d'une rangée repliée — « aujourd'hui », « avec notre

@@ -31,7 +31,8 @@
 # Champs :
 #   id        libre, unique
 #   page      le chemin de la page (`/`, `/cout`…), ou une liste de chemins ;
-#             `*` pour le pied de page, commun à toutes
+#             `*` pour le pied de page, commun à toutes ; `neutre:/cout` pour
+#             la page de l'édition neutre, quand elle affirme autre chose
 #   extrait   verbatim, balises retirées et blancs repliés, assez long pour
 #             ne pas se retrouver par hasard (huit caractères au moins) et
 #             assez court pour survivre à une retouche de mise en page
@@ -561,8 +562,8 @@ affirmations:
 
   - id: simuler.quatre_calculs
     page: /simuler
-    extrait: "Quatre calculs pour votre carrière."
-    porte: quatre systèmes calculés sur la même carrière, le premier servant de référence
+    extrait: "calculs pour votre carrière."
+    porte: quatre systèmes calculés sur la même carrière, trois dans l'édition neutre, le premier servant de référence
     etat: verifiee
     controle: quatre_systemes_meme_carriere
 
@@ -1281,8 +1282,8 @@ affirmations:
     controle: transferts_ensemble_somme
 
   - id: cout.recettes_droits_supprimes
-    page: /cout
-    extrait: "Deux de ces recettes financent des droits que les systèmes 2 à 4 ne servent pas ici."
+    page: [/cout, "neutre:/cout"]
+    extrait: "Deux de ces recettes financent des droits que les systèmes 2"
     porte: le régime unique ne sert ni l'AVPF, ni les majorations, ni ce que le fonds de solidarité finance, et ces recettes sont retirées
     etat: verifiee
     controle: retrait_des_transferts
@@ -2813,4 +2814,80 @@ affirmations:
     page: /regimes
     extrait: "D'où viennent les chiffres"
     porte: le titre du dépliant de la note des sources
+    etat: sans_portee
+
+  # .. ce que l'édition neutre affirme à sa façon (action 200) ................
+
+  - id: neutre.regime_sans_equilibre
+    page: neutre:/methode
+    extrait: "Le régime n'est pas à l'équilibre chaque année."
+    porte: les deux comptes théoriques n'ont aucun frein automatique, et leur solde est donné à part
+    etat: verifiee
+    controle: coefficient_calcule_jamais_applique
+
+  - id: neutre.comptes_des_morts
+    page: neutre:/methode
+    extrait: "Les comptes des personnes mortes avant la retraite ne profitent à personne."
+    porte: un compte ne reçoit que ses propres cotisations, revalorisées
+    etat: verifiee
+    controle: le_compte_ne_recoit_que_ses_cotisations
+
+  - id: neutre.generations_anciennes
+    page: neutre:/methode
+    extrait: "Les générations anciennes y perdent pour une raison simple."
+    porte: elles ont cotisé à des taux plus faibles que les suivantes
+    etat: verifiee
+    controle: generations_anciennes_cotisaient_moins
+
+  - id: neutre.meme_conduite
+    page: neutre:/methode
+    extrait: "Personne ne change de conduite."
+    porte: la carrière, le salaire et l'année du départ sont les mêmes dans les trois systèmes
+    etat: verifiee
+    controle: meme_carriere_meme_depart
+
+  - id: neutre.leviers_recessifs
+    page: neutre:/risque
+    extrait: "Relever les cotisations comme baisser les pensions réduit donc l'activité"
+    porte: trois des quatre leviers que le COR étudie ont un effet récessif
+    etat: hors_modele
+    source: "Conseil d'orientation des retraites"
+
+  - id: neutre.pauvrete
+    page: neutre:/risque
+    extrait: "La pauvreté touche moins les retraités que les autres."
+    porte: le taux de pauvreté des retraités est sous celui de la population
+    etat: hors_modele
+    source: "INSEE"
+
+  - id: neutre.patrimoine
+    page: neutre:/risque
+    extrait: "Le patrimoine s'accumule avec l'âge."
+    porte: le patrimoine médian des ménages est plus haut à soixante ans qu'à trente
+    etat: hors_modele
+    source: "INSEE"
+
+  - id: neutre.pensions_baissees_ailleurs
+    page: neutre:/risque
+    extrait: "Ailleurs, des pensions déjà servies ont baissé."
+    porte: la Grèce et la Suède ont réduit des pensions en cours de service
+    etat: hors_modele
+    source: "Tinios"
+
+  - id: neutre.renvoi_du_cout
+    page: neutre:/cout
+    extrait: "Et avec un compte notionnel ?"
+    porte: un titre, la réponse suit
+    etat: sans_portee
+
+  - id: neutre.renvoi_du_risque
+    page: neutre:/risque
+    extrait: "Et un compte notionnel ?"
+    porte: un titre, la réponse suit
+    etat: sans_portee
+
+  - id: neutre.renvoi_du_saviez_vous
+    page: neutre:/saviez-vous
+    extrait: "Et pour vous ?"
+    porte: un titre, qui mène au simulateur
     etat: sans_portee

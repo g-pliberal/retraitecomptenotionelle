@@ -163,6 +163,12 @@ rien envoyer.
 Les pages précalculées montrent toujours la référence : une adresse qui leur
 porte d'autres réglages rend la référence, sous un encadré qui le dit.
 
+Le même site se fabrique une seconde fois sans le parti : l'édition neutre, dans
+`neutre/`. Elle s'ouvre sur le simulateur, compare le système actuel aux deux comptes
+théoriques, et n'a ni Programme ni Partager ; ses sept autres pages gardent leur
+adresse (`moteur/js/edition.js`). Aucun lien n'y mène et les moteurs de recherche ne la
+retiennent pas, tant qu'elle n'a ni nom ni porteur (action 200).
+
 ## 3. Six scénarios, un seul droit réel
 
 Chaque scénario est un univers de droit (`data/reference/univers/`) : le droit

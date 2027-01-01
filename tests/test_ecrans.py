@@ -82,6 +82,11 @@ RETRECIR = {"depuis": 1440, "vers": [{"largeur": 1024, "hauteur": 768},
 #: mobile puis en bureau, pour mesurer ce qu'elle décale en se chargeant.
 CHARGEMENTS = [(390, 800), (1440, 900)]
 
+#: Les pages de l'édition neutre (action 200) : son accueil est le simulateur, vide
+#: puis calculé ; les sept autres gardent le nom qu'elles ont chez le parti.
+ROUTES_NEUTRES = ["neutre/", f"neutre/#{REQUETE}"] + [
+    f"neutre/{route}" for route in ROUTES[3:] if route != "partager/"]
+
 
 def navigateur() -> str | None:
     """Un Chromium ou un Chrome : celui que désigne ``NAVIGATEUR``, celui des
@@ -141,6 +146,21 @@ def mesures() -> tuple:
     """Ce que le navigateur a mesuré : chaque route à chaque largeur,
     dépliants fermés puis ouverts."""
     return tuple(_pilote()["visites"])
+
+
+@functools.lru_cache(maxsize=None)
+def mesures_neutres() -> tuple:
+    """Les pages de l'édition neutre, au téléphone et au bureau : le même code,
+    d'autres couleurs, trois systèmes au lieu de quatre."""
+    rendus = jouer_ensemble(
+        *({"ecrans": [{"largeur": l, "hauteur": h}], "routes": ROUTES_NEUTRES}
+          for l, h in CHARGEMENTS))
+    return tuple(visite for rendu in rendus for visite in rendu["visites"])
+
+
+def mesures_des_deux_editions() -> tuple:
+    """Ce qui vaut de toute page du site, quelle qu'en soit l'édition."""
+    return mesures() + mesures_neutres()
 
 
 def chargements() -> tuple:
@@ -305,7 +325,7 @@ def test_aucune_page_ne_deborde_en_largeur():
     l'écran.
     """
     fautes = []
-    for visite in mesures():
+    for visite in mesures_des_deux_editions():
         for etat in ("replie", "deplie"):
             mesure = visite[etat]
             lieu = _ou(visite, "fermés" if etat == "replie" else "ouverts")
@@ -329,7 +349,7 @@ def test_aucune_case_de_tableau_ne_deborde_sur_sa_voisine():
     173, étape 6).
     """
     fautes = [f"{_ou(visite, 'fermés' if etat == 'replie' else 'ouverts')} : {case}"
-              for visite in mesures() for etat in ("replie", "deplie")
+              for visite in mesures_des_deux_editions() for etat in ("replie", "deplie")
               for case in visite[etat]["chevauchees"]]
     assert not fautes, f"{len(fautes)} cases débordent :\n" + "\n".join(fautes[:60])
 
@@ -708,7 +728,7 @@ def test_tout_texte_se_detache_de_son_fond():
     comme axe le laisse.
     """
     fautes = [f"{_ou(visite, 'fermés' if etat == 'replie' else 'ouverts')} : {texte}"
-              for visite in mesures() for etat in ("replie", "deplie")
+              for visite in mesures_des_deux_editions() for etat in ("replie", "deplie")
               for texte in visite[etat]["contrastes"]]
     assert not fautes, f"{len(fautes)} textes trop pâles :\n" + "\n".join(fautes[:60])
 
@@ -729,7 +749,7 @@ def test_aucune_page_ne_laisse_de_grand_vide():
     clavier invisible. Le plus grand vide de chaque page est tenu.
     """
     fautes = []
-    for visite in mesures():
+    for visite in mesures_des_deux_editions():
         seuil = VIDE_MAXIMAL[visite["largeur"]]
         for vide in visite["replie"]["vides"]:
             if vide["vide"] > seuil:
@@ -791,7 +811,7 @@ def test_aucune_page_ne_leve_d_erreur_a_aucune_largeur():
     """Redessiner un graphique à la largeur de l'écran passe par le script :
     une exception y laisserait la page à moitié rendue."""
     fautes = [f"{_ou(visite, 'fermés')} : {erreur}"
-              for visite in mesures() for erreur in visite["erreurs"]]
+              for visite in mesures_des_deux_editions() for erreur in visite["erreurs"]]
     assert not fautes, "\n".join(fautes)
 
 
@@ -812,7 +832,7 @@ def test_aucune_page_ne_porte_d_alerte_dans_l_onglet_issues():
     ne connaît pas — se voit de qui ouvre la console : chaque alerte se
     corrige, ou se déclare dans `ALERTES_ADMISES` avec sa raison."""
     fautes = sorted({f"{visite['route'][:40]} : {alerte}"
-                     for visite in mesures() for alerte in visite["alertes"]
+                     for visite in mesures_des_deux_editions() for alerte in visite["alertes"]
                      if alerte not in ALERTES_ADMISES})
     assert not fautes, f"{len(fautes)} alertes :\n" + "\n".join(fautes)
 
@@ -822,7 +842,7 @@ def test_un_trace_et_sa_legende_se_voient_ensemble():
     dans un seul écran : la lecture au survol écrit ses valeurs dans la
     légende, qu'il faut donc voir en même temps que la courbe qu'on touche."""
     fautes = []
-    for visite in mesures():
+    for visite in mesures_des_deux_editions():
         for trace in visite["deplie"]["traces"]:
             lieu = f"{_ou(visite, 'ouverts')}, « {trace['nom'][:60]} »"
             if trace["ecart"] > 24:
@@ -881,7 +901,7 @@ def test_une_grille_repliee_garde_ses_colonnes():
     351 (action 173, étape 8).
     """
     fautes = [f"{_ou(visite, 'fermés' if etat == 'replie' else 'ouverts')} : {rangee}"
-              for visite in mesures() for etat in ("replie", "deplie")
+              for visite in mesures_des_deux_editions() for etat in ("replie", "deplie")
               for rangee in visite[etat]["grilles"]]
     assert not fautes, f"{len(fautes)} rangées de grille éparpillées :\n" + "\n".join(fautes[:60])
 
@@ -1081,6 +1101,19 @@ def test_les_quatre_systemes_se_comparent_d_un_seul_regard():
             fautes.append(f"{_ou(visite, 'fermés')} : les quatre montants s'étagent sur "
                           f"{montants['etendue']} points, pour {montants['place']} à l'écran")
     assert not fautes, "\n".join(fautes)
+
+
+def test_les_trois_systemes_de_l_edition_neutre_se_comparent_d_un_seul_regard():
+    """Comme les quatre du parti, et de front au bureau : trois colonnes, sans la
+    place vide du quatrième."""
+    vues = [visite for visite in mesures_neutres() if "#" in visite["route"]]
+    assert len(vues) == len(CHARGEMENTS)
+    for visite in vues:
+        montants = visite["replie"]["montants"]
+        assert montants and montants["nombre"] == 3, f"{_ou(visite, 'fermés')} : {montants}"
+        assert montants["etendue"] <= montants["place"], f"{_ou(visite, 'fermés')} : {montants}"
+        if visite["largeur"] >= 768:
+            assert montants["colonnes"] == 3, f"{_ou(visite, 'fermés')} : {montants}"
 
 
 #: Dès cette largeur, les cartes à publier vont deux par ligne. À 1 024 points,

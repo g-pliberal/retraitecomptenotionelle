@@ -13,7 +13,7 @@
 <!-- La couleur du bandeau de tête, la même dans les deux thèmes : sur un
      téléphone, la barre du navigateur la reprend, et la page commence où elle
      commence. -->
-<meta name="theme-color" content="#003340">
+<meta name="theme-color" content="{{couleur_barre}}">
 <title>{{titre}}</title>
 <meta name="description" content="{{description}}">
 <meta name="robots" content="{{robots}}">
@@ -52,7 +52,7 @@
      elles partent les premières. `crossorigin` est celui de toute police, même
      servie d'ici. -->
 <link rel="preload" href="{{racine}}moteur/polices/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{racine}}moteur/polices/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{police_titres}}" as="font" type="font/woff2" crossorigin>
 <!-- LES RÉGLAGES D'AFFICHAGE DU LECTEUR, AVANT LA PREMIÈRE PEINTURE (action 189,
      étape 7). Ce qu'il a choisi dans le panneau « Affichage » — la taille du
      texte, la police très lisible, l'espacement — est gardé par son

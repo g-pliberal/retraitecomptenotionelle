@@ -80,7 +80,9 @@ def test_les_pages_de_la_carte_sont_celles_du_site():
     js = (RACINE / "moteur" / "js" / "pages.js").read_text(encoding="utf-8")
     bloc = re.search(r"export const TITRES = \{(.*?)\};", js, re.DOTALL)
     assert bloc, "TITRES introuvable dans moteur/js/pages.js"
-    site = dict(re.findall(r'"([^"]+)":\s*"([^"]+)"', bloc.group(1)))
+    # Un titre que l'édition neutre dit autrement s'écrit
+    # ``surLaProposition("celui du parti", "le sien")`` : la carte montre le premier.
+    site = dict(re.findall(r'"([^"]+)":\s*(?:surLaProposition\()?"([^"]+)"', bloc.group(1)))
     carte = {}
     for page, adresse, *_ in _tableau(_texte(), "Page |")[1:]:
         # Chaque page est un dossier de la racine du site (action 174) ; l'accueil

@@ -20,6 +20,10 @@
  * - `marque` : le dessin du bandeau, son chemin depuis la racine du site servi,
  *   et le nom de qui porte le site, écrit au-dessus du sien ; nul, le nom du
  *   site est seul.
+ * - `theme` : la couleur que la barre d'un navigateur de téléphone reprend, la
+ *   police des titres que la page demande d'avance (nulle, celle du texte), et la
+ *   feuille qui redéfinit les variables de `style.css`, son chemin depuis la
+ *   racine du site servi ; nulle, ce sont celles de `style.css`.
  * - `siteParent` : le site dont celui-ci est un outil, nommé en pied de page.
  * - `adresse` : l'adresse qui fait foi, pour les moteurs de recherche et les
  *   aperçus de partage ; nulle, les pages n'en déclarent aucune.
@@ -29,6 +33,9 @@
  * - `signature` : ce qu'emporte une image exportée — le compte, en filigrane et
  *   en pied, ce qu'est le site, et où aller ; nulle, l'adresse est celle où la
  *   page est servie.
+ * - `proposition` : le scénario qu'un parti ou un tiers défend, montré à la suite
+ *   des comptes théoriques ; nul, l'édition ne montre que ceux-ci et le système
+ *   actuel, et aucune de ses pages n'en parle.
  * - `accueil` : la page qu'ouvre sa racine.
  * - `navigation` : ses pages, par groupe, dans l'ordre du bandeau.
  */
@@ -48,6 +55,7 @@ const PARTI = {
     logo: "moteur/logo-plf.svg", largeur: 566, hauteur: 378,
     porteur: "Parti Libéral Français",
   },
+  theme: { barre: "#003340", policeDesTitres: "moteur/polices/jost-latin.woff2", feuille: null },
   // Il sert cette page sous `/retraite/` ; elle ne charge rien de lui, et n'y
   // renvoie que par ce lien, en pied de page, pour qui a tout lu. Le bandeau n'y
   // renvoie plus.
@@ -82,6 +90,7 @@ const PARTI = {
     site: "Parti libéral français — le simulateur de retraite",
     adresse: "partiliberalfrancais.fr/#simulateur",
   },
+  proposition: "notionnel_liberal",
   accueil: "/",
   // La navigation, en deux voix : ce que l'électeur vient chercher, puis ce qui
   // permet de le vérifier, derrière une étiquette qui se voit.
@@ -131,6 +140,8 @@ const NEUTRE = {
   suffixeDuTitre: SUFFIXE,
   // L'icône du site, qui n'est à personne.
   marque: { logo: "moteur/icone.svg", largeur: 32, hauteur: 32, porteur: null },
+  // Ni les couleurs ni la police du parti : une ardoise et un bleu de lien.
+  theme: { barre: "#26323f", policeDesTitres: null, feuille: "moteur/theme-neutre.css" },
   siteParent: null,
   // Elle n'a pas encore d'adresse à elle : rien à déclarer, et rien à faire
   // retenir aux moteurs de recherche, qui la prendraient pour une copie.
@@ -138,6 +149,7 @@ const NEUTRE = {
   apercu: null,
   indexable: false,
   signature: { compte: NOM, site: "Un simulateur de retraite ouvert", adresse: null },
+  proposition: null,
   accueil: "/simuler",
   // Ni le programme, ni les cartes à publier : ils sont au parti.
   navigation: [
@@ -163,3 +175,16 @@ if (!Object.hasOwn(EDITIONS, demandee)) {
 
 /** L'édition de ce site : elle ne change pas d'une page à l'autre. */
 export const EDITION = EDITIONS[demandee];
+
+/**
+ * Le paquet de données, tel que cette édition le calcule : sans l'univers de la
+ * proposition, ni le sort qu'elle fait à chaque caisse, quand l'édition n'en
+ * montre aucune. Le moteur tourne alors sans elle, et rend les mêmes scénarios 1
+ * à 5 (`tests/js/proposition-branchee.test.js`).
+ */
+export function paquetDeLEdition(paquet, edition = EDITION) {
+  if (edition.proposition !== null) { return paquet; }
+  const { transition_des_pensions_en_cours: _sonSort, ...reste } = paquet;
+  const proposees = new Set(Object.values(EDITIONS).map(({ proposition }) => proposition));
+  return { ...reste, univers: paquet.univers.filter(({ id }) => !proposees.has(id)) };
+}

@@ -1,0 +1,92 @@
+/* LE THÈME DE L'ÉDITION NEUTRE (moteur/js/edition.js, action 200, étape 4).
+
+   Un site qui reprend l'outil n'a pas à porter la charte d'un parti. Cette
+   feuille redéfinit les variables de `style.css`, seul point de contact prévu
+   pour un hôte (docs/architecture.md, annexe C.9), et le peu qu'il écrit en
+   clair. `scripts/construire_pages.py` la met en tête de chaque page de
+   l'édition : rien de plus à télécharger. Ses sélecteurs nomment l'édition, et
+   l'emportent sur ceux de `style.css`, que la feuille entière soit déjà
+   arrivée ou non.
+
+   Une ardoise pour le bandeau et l'affiche, un sable pour ce qui s'y détache, un
+   bleu de lien, des fonds gris très clairs. Les couleurs des courbes et celles
+   des alertes ne changent pas. Chaque texte tient 4,5:1 sur ses fonds, chaque
+   contour de champ 3:1 (`tests/test_editions.py` le mesure). */
+:root[data-edition="neutre"] {
+  --fond: #f6f7f8;
+  --fond-appui: #ebeef1;
+  --texte: #1b2530;
+  --texte-doux: #475463;
+  --texte-tres-doux: #586574;
+  --trait: #cdd4dc;
+  --surlignage: #faf3e6;
+  --trait-champ: #6f7c8b;
+  --petrole: #26323f;
+  --petrole-fonce: #1b2530;
+  --lueur: #40566b;
+  --lueur-appel: #4a6078;
+  --turquoise: #8fc1b5;
+  --safran: #ead3ac;
+  --accent: #1f5a96;
+  --accent-doux: #e6eef7;
+  --info-fond: #e6eef7;
+  --info-bord: #1f5a96;
+  --or: #1f5a96;
+  --or-texte: #26323f;
+  --sur-or: #ffffff;
+  --titre: #26323f;
+  --lien: #1f5a96;
+  --focus: #b45309;
+  --sur-creme: #1b2530;
+  --sur-creme-doux: #475463;
+  --sur-creme-accent: #1f5a96;
+  --creme-trait: #cdd4dc;
+  --bandeau: #26323f;
+  --bandeau-doux: #d3dce5;
+  --bandeau-vif: #ead3ac;
+  --ombre: 0 1px 2px rgb(27 37 48 / 0.06), 0 4px 16px rgb(27 37 48 / 0.07);
+  /* Les titres sont dans la police du texte : Jost est celle du parti. */
+  --jost: "Public Sans", "Public Sans repli", system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+/* Les zones sombres de `style.css`, « les zones pétrole » : le bandeau, l'affiche,
+   les cartes à publier et la carte d'appel. Le bouton plein y est clair. */
+:root[data-edition="neutre"] :is(header.bandeau, .affiche, .carte-partage, .carte-appel, .zone-petrole) {
+  --fond: #26323f;
+  --fond-carte: #1b2530;
+  --fond-appui: #334252;
+  --fond-defilant: #26323f;
+  --texte-doux: #d3dce5;
+  --texte-tres-doux: #b4c0cc;
+  --trait: #46586a;
+  --trait-champ: #8496a8;
+  --accent: #ead3ac;
+  --accent-doux: #3a4a5b;
+  --or: #ead3ac;
+  --sur-or: #1b2530;
+  --or-texte: #ead3ac;
+  --focus: #ead3ac;
+}
+:root[data-edition="neutre"] footer {
+  --texte: #dbe2e9; --lien: #a9cbea; --focus: #ead3ac; --trait-champ: #6f8194;
+}
+/* Ce que `style.css` écrit en clair, faute de pouvoir rendre une variable
+   transparente : le fondu de l'affiche et le surligné de son titre. */
+:root[data-edition="neutre"] .affiche::before {
+  background:
+    linear-gradient(to bottom, rgb(38 50 63 / 0), var(--petrole)),
+    linear-gradient(90deg, var(--petrole) 40%, var(--lueur));
+}
+:root[data-edition="neutre"] .affiche h1 .cle-texte {
+  background: linear-gradient(transparent 62%, rgb(234 211 172 / 0.35) 62%);
+}
+/* Sans porteur au-dessus de lui, le nom du site est seul au bandeau : il prend la
+   taille de celui du porteur. */
+:root[data-edition="neutre"] header.bandeau .nom .site {
+  font-family: var(--titres); font-size: var(--t-lead); font-weight: 700; color: inherit;
+}
+:root[data-edition="neutre"] header.bandeau .nom a:hover .site { color: var(--or); }
+/* Trois systèmes au lieu de quatre : au large, trois colonnes. */
+@media (min-width: 48rem) {
+  :root[data-edition="neutre"] .scenarios { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

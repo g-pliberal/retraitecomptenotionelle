@@ -125,3 +125,13 @@ regimes/index.html       -merge
 cas-types/index.html     -merge
 avantages/index.html     -merge
 methode/index.html       -merge
+
+# Celles de l'édition neutre (action 200), du même script.
+neutre/index.html             -merge
+neutre/cout/index.html        -merge
+neutre/risque/index.html      -merge
+neutre/saviez-vous/index.html -merge
+neutre/regimes/index.html     -merge
+neutre/cas-types/index.html   -merge
+neutre/avantages/index.html   -merge
+neutre/methode/index.html     -merge

@@ -22,6 +22,7 @@ import { fileURLToPath } from "node:url";
 import { PARAMETRES_DEFAUT } from "../../moteur/js/config.js";
 import { Contexte, Montants } from "../../moteur/js/contexte.js";
 import { fluxDesSystemes } from "../../moteur/js/cycle-de-vie.js";
+import { EDITIONS, paquetDeLEdition } from "../../moteur/js/edition.js";
 import { Saisie } from "../../moteur/js/saisie.js";
 import { Simulateur } from "../../moteur/js/simulateur.js";
 
@@ -32,12 +33,9 @@ const paquet = lire("moteur/donnees.json");
 const DU_PARTI = "notionnel_liberal";
 const D_UN_TIERS = "proposition_d_un_tiers";
 
-/** Le paquet sans la proposition : ni son univers, ni le sort qu'elle fait à
- *  chaque caisse. */
-function sansElle() {
-  const { transition_des_pensions_en_cours: _sonSort, ...reste } = paquet;
-  return { ...reste, univers: paquet.univers.filter((u) => u.id !== DU_PARTI) };
-}
+/** Le paquet sans la proposition, tel que l'édition neutre du site le calcule :
+ *  ni son univers, ni le sort qu'elle fait à chaque caisse. */
+const sansElle = () => paquetDeLEdition(paquet, EDITIONS.neutre);
 
 /** Le paquet où la même proposition porte un autre nom. */
 const renommee = () => ({
@@ -68,6 +66,15 @@ function sortieSansElle({ liquidation_liberal: _sonDepart, aujourd_hui: servie, 
   return { ...sortie, scenarios,
     aujourd_hui: { annee, actuel, notionnels, coefficients_notionnels: coefficients } };
 }
+
+test("l'édition neutre ôte du paquet la proposition, et rien d'autre ; celle du parti, rien", () => {
+  const reste = sansElle();
+  assert.ok(paquet.univers.some(({ id }) => id === DU_PARTI));
+  assert.deepEqual(Object.keys(paquet).filter((cle) => !(cle in reste)),
+    ["transition_des_pensions_en_cours"]);
+  assert.deepEqual(reste.univers, paquet.univers.filter(({ id }) => id !== DU_PARTI));
+  assert.equal(paquetDeLEdition(paquet, EDITIONS.parti), paquet);
+});
 
 test("sans la proposition, le moteur rend les mêmes scénarios 1 à 5, et rien d'elle", () => {
   const sans = new Contexte(sansElle(), PARAMETRES_DEFAUT);

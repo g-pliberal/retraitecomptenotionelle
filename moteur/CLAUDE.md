@@ -54,13 +54,18 @@ comme les types que le pont échange.
   retenue à reprendre, un tracé qui ne convient plus à la colonne
   (`dessinConvient`) — et garde alors la hauteur de la page le temps du premier
   calcul. Une page recalculée perd sa marque `data-prerendu`.
-- **Le site se fabrique dans une édition** (action 200, étape 4) : celle du
-  parti, et bientôt une neutre, sans rien du parti. Ce qui change de l'une à
-  l'autre — le nom, la marque, le menu, l'accueil, l'adresse, la signature des
-  images — est dans `edition.js`, et nulle part ailleurs
-  (`tests/test_editions.py`). Une édition se choisit au lancement :
-  `data-edition` sur `<html>` dans le navigateur, `site("neutre")` en Python ;
-  sans rien dire, c'est celle du parti.
+- **Le site se fabrique dans deux éditions** (action 200, étape 4) : celle du
+  parti, à la racine, et la neutre, dans `neutre/`, qui s'en tient au système
+  actuel et aux deux comptes théoriques. Ce qui change de l'une à l'autre — le
+  nom, la marque, le menu, l'accueil, l'adresse, la signature des images, les
+  couleurs (`theme-neutre.css`), le scénario défendu — est dans `edition.js`.
+  Dans `pages.js`, un passage qui parle de la proposition, ou qui plaide,
+  s'écrit `surLaProposition(pourLeParti, pourLaNeutre)` ; un système se cherche
+  dans `SCENARIOS_MONTRES`, jamais par son rang ; sans la proposition, ses
+  résultats et sa fiche de paie sont nuls. `tests/test_editions.py` refuse un
+  mot du parti dans la neutre et compare les montants des deux. Une édition se
+  choisit au lancement : `data-edition` sur `<html>` dans le navigateur,
+  `site("neutre")` en Python ; sans rien dire, c'est celle du parti.
 - **Le moteur n'importe rien du site** (action 187, étape 2) : le site, c'est
   `pages.js`, `edition.js`, `gabarit.js`, `routeur.js` et `adresses.js` (`SITE`,
   dans `tests/test_moteur_a_part.py`) ; tout autre module de `moteur/js/` est du
@@ -137,11 +142,12 @@ comme les types que le pont échange.
   voisins) ; le budget de mots du formulaire vierge
   (`test_le_simulateur_tient_en_peu_de_mots`) ; toute phrase en gras d'une
   page figée au catalogue `data/reference/site/affirmations.yaml`, avec son
-  contrôle ; `python scripts/construire_temoins.py`, puis
+  contrôle, sous `neutre:/cout` si seule l'édition neutre l'écrit ;
+  `python scripts/construire_temoins.py`, puis
   `python scripts/resumer_temoins.py` ; `python scripts/construire_pages.py`,
-  qui refait les dix pages (`regenerer.py` aussi, `tests/test_pages_en_dossier.py`
-  les juge périmées) ; `python -m pytest -m site`, qui joue aussi le site dans
-  le navigateur.
+  qui refait les pages des deux éditions (`regenerer.py` aussi,
+  `tests/test_pages_en_dossier.py` les juge périmées) ;
+  `python -m pytest -m site`, qui joue aussi le site dans le navigateur.
 - **Une retouche de `moteur/style.css` ou d'un dessin du gabarit** : d'abord
   la mesure qui dit ce qui doit changer, vue rouge, dans
   `tests/test_ecrans.py` ; puis `python scripts/construire_pages.py`, chaque

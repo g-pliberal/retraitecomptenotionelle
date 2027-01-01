@@ -26,6 +26,13 @@ suprême l'a jugé dès 1960 dans *Flemming v. Nestor* (363 U.S. 603) : le
 bénéficiaire n'a pas de « droit de propriété acquis » sur sa prestation, le
 Congrès s'étant réservé le droit de modifier le régime **[résumé]**.
 
+En France, le Conseil d'État a jugé le 28 juillet 2011
+([n° 327174](https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2011-07-28/327174))
+**[lu]** que l'indemnité temporaire des retraités de l'État établis outre-mer est
+un « bien » au sens du premier protocole de la Convention européenne des droits
+de l'homme, mais que cette protection n'a « ni pour objet, ni pour effet de
+conférer un droit au maintien des réglementations en vigueur ».
+
 La littérature travaille donc avec une échelle. McHale (1999, NBER WP 7031)
 **[résumé]** la pose en comparant les réformes des pays du G7 dans les années
 1990 : elles ont « souvent un impact majeur sur la valeur actualisée des

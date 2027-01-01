@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fabrique les dix pages du site, toutes faites (action 174).
+"""Fabrique les pages du site, toutes faites (action 174), dans ses deux éditions.
 
     python scripts/construire_pages.py             # écrit les pages
     python scripts/construire_pages.py --verifier  # n'écrit rien : échoue si l'une est périmée
@@ -20,16 +20,20 @@ exige (``docs/integration-partiliberalfrancais.md``).
 Ce qu'il écrit
 --------------
 
-* **Neuf pages** : l'accueil, ``index.html`` à la racine, et les huit autres
-  chacune dans son dossier. Chacune est le gabarit ``moteur/page.html`` — le
-  titre de l'onglet, la description, l'adresse canonique de la copie du parti,
-  l'aperçu de partage (``og:``), le bandeau, le pied, le routeur — autour du
-  rendu de la page pour ses réglages
-  par défaut, celui que ``rendre`` de ``moteur/js/pages.js`` écrirait. Le rendu
-  vient de node, par ``retraite_notionnelle.web.site`` : rien n'est écrit ici
-  qu'ailleurs on lirait autrement. Le nom, la marque, les pages et l'adresse
-  sont ceux de l'édition du site (``moteur/js/edition.js``, action 200) : ce
-  script n'en nomme aucun.
+* **Deux éditions** d'un même site (``moteur/js/edition.js``, action 200) :
+  celle du parti, à la racine, dix pages et leur plan ; la neutre, dans
+  ``neutre/``, huit pages qui s'ouvrent sur le simulateur, comparent trois
+  systèmes et ne montrent aucune proposition. Le nom, la marque, les couleurs,
+  les pages et l'adresse sont ceux de l'édition : ce script n'en nomme aucun, et
+  une ligne du gabarit dont l'édition n'a pas la matière — une adresse
+  canonique, un aperçu de partage — ne s'écrit pas.
+* **Chaque page** dans son dossier, celle d'accueil à la racine de l'édition.
+  Elle est le gabarit ``moteur/page.html`` — le titre de l'onglet, la
+  description, l'adresse canonique de la copie du parti, l'aperçu de partage
+  (``og:``), le bandeau, le pied, le routeur — autour du rendu de la page pour
+  ses réglages par défaut, celui que ``rendre`` de ``moteur/js/pages.js``
+  écrirait. Le rendu vient de node, par ``retraite_notionnelle.web.site`` : rien
+  n'est écrit ici qu'ailleurs on lirait autrement.
 * **Les tracés, deux fois.** Coût et Droits non cotisés dessinent leurs
   graphiques à la largeur de la colonne, que le serveur ne connaît pas, et les
   deux schémas de Sankey d'une carte vont de front au large. La page est donc
@@ -41,8 +45,9 @@ Ce qu'il écrit
 * **Le style de la page**, en tête : les règles de ``moteur/style.css`` qui
   peuvent la toucher (``scripts/feuille_de_page.py``). La page se peint sans
   attendre la feuille entière, qui suit sans retenir l'affichage.
-* **Le plan du site**, ``sitemap.xml``, qui liste les dix adresses de la copie
-  du parti : celles que les moteurs de recherche retiennent.
+* **Le plan du site**, ``sitemap.xml``, qui liste les adresses de la copie du
+  parti : celles que les moteurs de recherche retiennent. L'édition neutre n'a
+  pas d'adresse à elle, donc pas de plan, et demande à ne pas être référencée.
 
 Ce qui les rafraîchit
 ---------------------
@@ -59,6 +64,7 @@ import argparse
 import html
 import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -82,9 +88,11 @@ MENTION = ("<!-- Page fabriquée par scripts/construire_pages.py, depuis moteur/
 
 SITEMAP = "sitemap.xml"
 
-#: L'édition que ce script fabrique, celle du parti : la neutre attend le texte
-#: de ses pages (action 200, étape 4).
-EDITION = "parti"
+#: Les éditions que ce script fabrique (``moteur/js/edition.js``, action 200,
+#: étape 4) : celle du parti, à la racine du site, et la neutre, dans son dossier.
+EDITIONS = ("parti", "neutre")
+#: Celle que lit une fonction à qui l'on n'en nomme aucune.
+EDITION = EDITIONS[0]
 
 
 def edition_du_site(edition: str = EDITION) -> Donnee:
@@ -253,6 +261,9 @@ def coquille(route: str, contenu: str, description: str, gabarit: str | None = N
         "hauteur_apercu": apercu and str(apercu.hauteur),
         "texte_apercu": apercu and _echapper(apercu.texte),
         "carte": "summary_large_image" if apercu else "summary",
+        "couleur_barre": identite.theme.barre,
+        "police_titres": (identite.theme.policeDesTitres
+                          and g.racineDe(route) + identite.theme.policeDesTitres),
         "racine": g.racineDe(route),
         "route": route,
         "entete": g.entete(route),
@@ -263,9 +274,13 @@ def coquille(route: str, contenu: str, description: str, gabarit: str | None = N
         "style": "{{style}}",
     }
     ecrite = _remplir(_sans_commentaires(gabarit), valeurs)
-    style = feuille_de_la_page(FEUILLE.read_text(encoding="utf-8"),
-                               jetons(ecrite, ROUTEUR.read_text(encoding="utf-8")),
-                               valeurs["racine"])
+    presents = jetons(ecrite, ROUTEUR.read_text(encoding="utf-8"))
+    style = feuille_de_la_page(FEUILLE.read_text(encoding="utf-8"), presents, valeurs["racine"])
+    if identite.theme.feuille:
+        # Ses variables l'emportent par leur sélecteur, qui nomme l'édition : la
+        # feuille entière, qui arrive ensuite, ne les défait pas.
+        style += feuille_de_la_page((RACINE / identite.theme.feuille).read_text(encoding="utf-8"),
+                                    presents, valeurs["racine"])
     return ecrite.replace("<style>{{style}}</style>", f"<style>\n{style}</style>", 1)
 
 
@@ -278,7 +293,7 @@ def page(route: str, gabarit: str | None = None, edition: str = EDITION) -> str:
 
 
 def plan_du_site(edition: str = EDITION) -> str:
-    """``sitemap.xml`` : les dix adresses de la copie du parti."""
+    """``sitemap.xml`` : les adresses d'une édition, sous celle qui fait foi."""
     g, adresse = site(edition).module("gabarit"), edition_du_site(edition).adresse
     adresses = [f"{adresse}{g.dossierDe(route)}" for route in g.PAGES]
     lignes = "".join(f"  <url><loc>{adresse}</loc></url>\n" for adresse in adresses)
@@ -287,14 +302,30 @@ def plan_du_site(edition: str = EDITION) -> str:
             f"{lignes}</urlset>\n")
 
 
-def attendues() -> dict[str, str]:
-    """Les fichiers que le dépôt doit porter : chemin relatif à la racine, puis
-    contenu. L'accueil d'abord, les pages dans l'ordre du bandeau, le plan."""
-    g = site(EDITION).module("gabarit")
+def chemins(edition: str = EDITION) -> list[str]:
+    """Les fichiers d'une édition, depuis la racine du site servi : son accueil
+    d'abord, ses pages dans l'ordre du bandeau, puis son plan si elle a une adresse."""
+    g, identite = site(edition).module("gabarit"), edition_du_site(edition)
+    fichiers = [f"{g.dossierDe(route)}index.html" for route in g.PAGES]
+    return [identite.dossier + fichier
+            for fichier in (*fichiers, *([SITEMAP] if identite.adresse else []))]
+
+
+def attendues_de(edition: str) -> dict[str, str]:
+    """Les fichiers d'une édition : chemin relatif à la racine, puis contenu."""
     gabarit = GABARIT.read_text(encoding="utf-8")
-    fichiers = {f"{g.dossierDe(route)}index.html": page(route, gabarit) for route in g.PAGES}
-    fichiers[SITEMAP] = plan_du_site()
-    return fichiers
+    contenus = [page(route, gabarit, edition) for route in site(edition).module("gabarit").PAGES]
+    if edition_du_site(edition).adresse:
+        contenus.append(plan_du_site(edition))
+    return dict(zip(chemins(edition), contenus, strict=True))
+
+
+def attendues() -> dict[str, str]:
+    """Les fichiers que le dépôt doit porter, ceux des deux éditions : chacune
+    dans son processus node, les deux de front."""
+    with ThreadPoolExecutor(max_workers=len(EDITIONS)) as fils:
+        faites = list(fils.map(attendues_de, EDITIONS))
+    return {chemin: contenu for fichiers in faites for chemin, contenu in fichiers.items()}
 
 
 def perimees(voulues: dict[str, str] | None = None) -> list[str]:

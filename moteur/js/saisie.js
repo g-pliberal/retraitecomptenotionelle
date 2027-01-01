@@ -63,7 +63,7 @@ export const PROFILS = [
 export const INDEXATIONS = [
   ["masse_salariale", "Masse salariale — règle d'équilibre (défaut)"],
   ["revalorisation_portee_au_compte", "Revalorisation réellement pratiquée (arrêtés Cnav)"],
-  ["triple_lock_inverse", "Triple lock inversé (règle demandée)"],
+  ["triple_lock_inverse", "Triple lock inversé (le plus bas des trois taux)"],
   ["triple_lock_inverse_nominal", "Triple lock inversé, tout en nominal"],
   ["mediane_trois_taux", "Médiane des trois taux"],
   ["moyenne_trois_taux", "Moyenne des trois taux"],

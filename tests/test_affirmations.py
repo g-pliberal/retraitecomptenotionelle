@@ -90,6 +90,7 @@ TITRES = pages.TITRES if disponible() else {}
 RACINE = Path(__file__).resolve().parents[1]
 CATALOGUE = RACINE / "data" / "reference" / "site" / "affirmations.yaml"
 TEMOINS = RACINE / "tests" / "temoins" / "pages.json"
+NEUTRE = RACINE / "neutre"
 FEUILLE_DE_ROUTE = RACINE / "docs" / "feuille_de_route.md"
 ARCHIVE_DE_LA_FEUILLE = RACINE / "docs" / "archives" / "feuille_de_route.md"
 ETATS = ("verifiee", "contredite", "hors_modele", "sans_portee")
@@ -163,6 +164,14 @@ def _charger_temoins() -> dict[str, dict]:
     pied = g.pied() if disponible() else ""
     temoins["*pied"] = {"chemin": "*", "parametres": {}, "corps": pied,
                         "texte": normaliser(pied)}
+    # L'édition neutre n'a pas de témoin : ses pages toutes faites en tiennent
+    # lieu, et le catalogue les nomme « neutre:/cout ».
+    for fichier in sorted(NEUTRE.rglob("index.html")):
+        route = fichier.parent.relative_to(NEUTRE).as_posix()
+        corps = re.search(r"<body.*</body>", fichier.read_text(encoding="utf-8"), re.S).group(0)
+        temoins[f"neutre, {route}"] = {
+            "chemin": "neutre:/" + ("simuler" if route == "." else route),
+            "parametres": {}, "corps": corps, "texte": normaliser(corps)}
     return temoins
 
 
@@ -839,6 +848,31 @@ def _(m: Modele):
                        parametres=replace(m.base, mode_indexation=mode))
             for mode in (ModeIndexation.MASSE_SALARIALE, ModeIndexation.PRIX))
         assert indice > prix, arrivee
+
+
+@controle("le_compte_ne_recoit_que_ses_cotisations")
+def _(m: Modele):
+    """Ni partage de ce que laissent les morts, ni autre apport : le capital d'un
+    compte est la somme de ses cotisations, chacune portée à l'année du départ."""
+    for cle in ("notionnel_retroactif", "notionnel_retroactif_employeur"):
+        compte = getattr(m.defaut, cle).compte
+        portees = (c.cotisation * du_portage("indexation.coefficient", c.annee,
+                                             compte.annee_liquidation)
+                   for c in compte.cotisations)
+        assert _proche(compte.capital, sum(portees)), cle
+
+
+@controle("meme_carriere_meme_depart")
+def _(m: Modele):
+    """Les trois systèmes lisent une seule carrière, arrêtée au même départ :
+    aucun ne suppose qu'on travaille plus ou qu'on parte plus tard."""
+    for simulation in (m.defaut, m.fonctionnaire, m.artisan):
+        revenus = [(l.annee, l.revenu) for l in simulation.carriere.lignes if l.revenu]
+        seule, deux = (getattr(simulation, cle).compte for cle in (
+            "notionnel_retroactif", "notionnel_retroactif_employeur"))
+        assert seule.annee_liquidation == deux.annee_liquidation
+        for compte in (seule, deux):
+            assert [(c.annee, c.revenu) for c in compte.cotisations if c.revenu] == revenus
 
 
 @controle("quatre_systemes_meme_carriere")
@@ -3490,7 +3524,7 @@ def test_le_catalogue_est_bien_forme():
     assert AFFIRMATIONS, "catalogue vide"
     assert len(PAR_ID) == len(AFFIRMATIONS), "identifiants en double"
     actions = _etats_des_actions()
-    chemins = set(TITRES) | {"*"}
+    chemins = set(TITRES) | {"*"} | {f"neutre:{route}" for route in TITRES}
     for entree in AFFIRMATIONS:
         ident = entree["id"]
         assert entree["etat"] in ETATS, ident

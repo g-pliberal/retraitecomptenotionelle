@@ -287,7 +287,6 @@ def figer_cout(cout, scenarios, bilan, garantie: str, masse_du_scenario,
     avec_garantie = (*scenarios, garantie)
     avenir = cout.avenir
     notionnels = [scenario for scenario in scenarios if scenario != "actuel"]
-    liberal = [scenario for scenario in scenarios if scenario == "notionnel_liberal"]
     return {
         "annee_euros": cout.annee_euros,
         "generations": list(cout.generations),
@@ -350,7 +349,7 @@ def figer_cout(cout, scenarios, bilan, garantie: str, masse_du_scenario,
                     "couts_constants": {scenario: ligne.cout_constants(scenario)
                                         for scenario in avec_garantie},
                     "parts_pib_derive": {scenario: ligne.part_pib_derive(scenario)
-                                         for scenario in liberal},
+                                         for scenario in notionnels},
                     "parts_pib": {scenario: ligne.part_pib(scenario)
                                   for scenario in avec_garantie},
                     "reprises_constants": ligne.reprises_constants(),

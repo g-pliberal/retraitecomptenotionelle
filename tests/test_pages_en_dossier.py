@@ -7,6 +7,10 @@ son adresse, son titre, sa description, et son contenu avant qu'aucun script
 ne tourne. Ces fichiers sont fabriqués par ``scripts/construire_pages.py``,
 depuis le gabarit de page ``moteur/page.html`` et le rendu de chaque page pour
 ses réglages par défaut ; ils ne se retouchent pas et ne se fusionnent pas.
+
+L'édition neutre (action 200) a les siennes sous ``neutre/``, son simulateur à
+la racine de ce dossier. Ce qu'elles disent est dans ``test_editions.py`` ; ce
+qui tient à leur fabrique est ici.
 """
 
 from __future__ import annotations
@@ -44,6 +48,11 @@ TITRE_DE_L_ACCUEIL = "Retraite à comptes notionnels — programme et simulateur
 #: Les pages qui dessinent des tracés, donc deux dessins.
 AVEC_TRACES = ("cout", "avantages", "regimes")
 
+#: Les pages de l'édition neutre : sans le programme, ni les cartes à publier, qui
+#: sont au parti, et le simulateur pour accueil.
+NEUTRES = ["neutre/index.html"] + [
+    f"neutre/{dossier}/index.html" for dossier in DOSSIERS if dossier not in ("simuler", "partager")]
+
 g = module("gabarit")
 
 
@@ -71,17 +80,19 @@ def test_les_pages_toutes_faites_sont_celles_du_site(attendues):
     titres = module("pages").TITRES
     assert {route.lstrip("/"): titre for route, titre in titres.items() if route != "/"} \
         == DOSSIERS
-    assert sorted(attendues) == sorted([*_chemins(), "sitemap.xml"])
+    assert sorted(attendues) == sorted([*_chemins(), "sitemap.xml", *NEUTRES])
 
 
 def test_aucune_page_sortie_du_site_ne_reste_servie():
     """Un dossier qui porte un ``index.html`` est servi à son adresse. Le
     22 décembre 2026, ``caisses/`` devenait ``regimes/``, et le rebasage de
     l'envoi a rendu l'ancienne page au dépôt, avec son titre faux."""
-    assert {page.parent.name for page in RACINE.glob("*/index.html")} == set(DOSSIERS)
+    servies = {page.relative_to(RACINE).as_posix() for motif in ("*/index.html", "*/*/index.html")
+               for page in RACINE.glob(motif)}
+    assert servies == {*_chemins()[1:], *NEUTRES}
 
 
-@pytest.mark.parametrize("chemin", [*_chemins(), "sitemap.xml"])
+@pytest.mark.parametrize("chemin", [*_chemins(), "sitemap.xml", *NEUTRES])
 def test_une_page_toute_faite_est_a_jour(attendues, chemin):
     """Le fichier du dépôt est celui que le script fabriquerait : une retouche du
     gabarit, d'un titre, d'une description, d'une page ou du modèle doit le
@@ -289,12 +300,12 @@ def test_les_liens_d_une_page_toute_faite_vont_aux_pages_du_site(chemin):
         assert cible.path[len("/retraite/"):] in pages, f"{chemin} : {adresse!r}"
 
 
-@pytest.mark.parametrize("chemin", _chemins())
+@pytest.mark.parametrize("chemin", [*_chemins(), *NEUTRES])
 def test_tout_ce_que_une_page_toute_faite_charge_existe(chemin):
     """Un chemin relatif mal remonté ne charge rien : chaque ressource que la
     page nomme, résolue depuis son dossier, est un fichier du dépôt."""
     texte = _page(chemin)
-    dossier = "" if chemin == "index.html" else chemin.split("/")[0] + "/"
+    dossier = chemin.removesuffix("index.html")
     chargees = re.findall(r'<(?:link|script)\b[^>]*\b(?:href|src)="([^"]+)"', texte)
     assert len(chargees) >= 5
     for adresse in chargees:
@@ -338,9 +349,9 @@ def test_les_pages_toutes_faites_se_fabriquent_et_ne_se_fusionnent_pas():
     fabriques = {ligne.split()[0] for ligne in
                  (RACINE / ".gitattributes").read_text(encoding="utf-8").splitlines()
                  if ligne.strip() and not ligne.startswith("#") and ligne.split()[-1] == "-merge"}
-    for chemin in [*_chemins(), "sitemap.xml"]:
+    for chemin in [*_chemins(), "sitemap.xml", *NEUTRES]:
         assert chemin in fabriques
-        assert chemin in regenerer.PAGES.ecrit
+        assert chemin in regenerer.PAGES.ecrit.split(", ")
     ordre = [etape for branches in regenerer.TEMPS for branche in branches for etape in branche]
     assert ordre.index(regenerer.PAGES) > ordre.index(regenerer.PAQUET)
     assert ordre.index(regenerer.PAGES) > ordre.index(regenerer.ACCUEIL)

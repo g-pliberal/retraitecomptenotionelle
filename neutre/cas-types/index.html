@@ -1,0 +1,1409 @@
+<!doctype html>
+<!-- Page fabriquée par scripts/construire_pages.py, depuis moteur/page.html : ne la retouchez pas, refaites-la. -->
+<html lang="fr" data-edition="neutre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#26323f">
+<title>Carrières types — Retraite en comptes notionnels</title>
+<meta name="description" content="Treize métiers, sept générations : la pension d'aujourd'hui, et ce que vaudraient les seules cotisations de chaque carrière.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Retraite à comptes notionnels">
+<meta property="og:title" content="Carrières types — Retraite en comptes notionnels">
+<meta property="og:description" content="Treize métiers, sept générations : la pension d'aujourd'hui, et ce que vaudraient les seules cotisations de chaque carrière.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../moteur/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../moteur/icone.svg">
+
+<link rel="preload" href="../../moteur/polices/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function () {
+  try {
+    var choix = JSON.parse(localStorage.getItem("retraite-notionnelle.affichage") || "{}");
+    var admis = { taille: ["grand", "tres-grand"], police: ["lisible"], interligne: ["large"] };
+    for (var nom in admis) {
+      if (admis[nom].indexOf(choix[nom]) >= 0) { document.documentElement.dataset[nom] = choix[nom]; }
+    }
+    if (choix.police === "lisible") {
+      ["400", "700"].forEach(function (graisse) {
+        var lien = document.createElement("link");
+        lien.rel = "preload"; lien.as = "font"; lien.type = "font/woff2"; lien.crossOrigin = "";
+        lien.href = "../../moteur/polices/atkinson-hyperlegible-" + graisse + ".woff2";
+        document.head.appendChild(lien);
+      });
+    }
+  } catch (erreur) { /* pas de stockage : les réglages par défaut */ }
+})();</script>
+<style>
+@font-face {
+  font-family: "Public Sans"; font-style: normal; font-weight: 100 900;
+  font-display: swap; src: url(../../moteur/polices/public-sans-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Public Sans"; font-style: normal; font-weight: 100 900;
+  font-display: swap; src: url(../../moteur/polices/public-sans-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Jost"; font-style: normal; font-weight: 400 800;
+  font-display: swap; src: url(../../moteur/polices/jost-latin.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Jost repli"; font-weight: 400 500;
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 95.5%; ascent-override: 112%; descent-override: 39.8%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Jost repli"; font-weight: 600 800;
+  src: local("Arial Bold"), local("Arial-BoldMT"),
+    local("Liberation Sans Bold"), local("Roboto Bold");
+  size-adjust: 96.4%; ascent-override: 111%; descent-override: 39.4%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Public Sans repli"; font-weight: 100 500;
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 102.8%; ascent-override: 92.4%; descent-override: 22.4%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Public Sans repli"; font-weight: 600 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"),
+    local("Liberation Sans Bold"), local("Roboto Bold");
+  size-adjust: 98.2%; ascent-override: 96.8%; descent-override: 23.4%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400;
+  font-display: swap; src: url(../../moteur/polices/atkinson-hyperlegible-400.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700;
+  font-display: swap; src: url(../../moteur/polices/atkinson-hyperlegible-700.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible"; font-style: italic; font-weight: 400;
+  font-display: swap; src: url(../../moteur/polices/atkinson-hyperlegible-400-italic.woff2) format("woff2");
+}
+:root {
+  
+  color-scheme: light;
+  
+  --fond: #f4f7f7;
+  --fond-carte: #ffffff;
+  --fond-appui: #e9f0f1;
+  
+  --fond-defilant: var(--fond);
+  
+  --texte: #0f2930;
+  --texte-doux: #44606a;
+  --texte-tres-doux: #557079;
+  --trait: #c3d3d6;
+  
+  --surlignage: #fdf4d2;
+  
+  --trait-champ: #6b858c;
+  
+  --petrole: #003340;
+  --petrole-fonce: #00242e;
+  
+  --lueur: #0a5a62;
+  --turquoise: #05c1ad;
+  --safran: #e9c53d;
+  
+  --accent: #00695f;
+  --accent-doux: #e3f4f1;
+  
+  --info-fond: #e3f4f1;
+  --info-bord: #00695f;
+  --alerte-fond: #fff6db;
+  --alerte-bord: #b8860b;
+  
+  --lueur-appel: #0f6f72;
+  
+  --or: #e9c53d;
+  --or-texte: #003340;
+  --sur-or: #00242e;
+  --titre: #003340;
+  --lien: #00695f;
+  
+  --focus: #9a6a00;
+  
+  --creme: #ffffff;
+  --sur-creme: #0f2930;
+  --sur-creme-doux: #44606a;
+  --sur-creme-accent: #00695f;
+  --creme-trait: #c3d3d6;
+  --bandeau: #003340;
+  --bandeau-texte: #ffffff;
+  --bandeau-doux: #cfe7e9;
+  --bandeau-vif: #e9c53d;
+  
+  --rayon: 14px;
+  --rayon-petit: 8px;
+  --ombre: 0 1px 2px rgb(0 36 46 / 0.06), 0 4px 16px rgb(0 36 46 / 0.07);
+  
+  --actuel: #2936b7;
+  --retroactif: #1a93b6;
+  --retroactif-employeur: #902731;
+  --liberal: #ac7d1b;
+  
+  --alerte: #855c00;
+  
+  --manque: #e0605e;
+  --manque-texte: #b42318;
+  --reste: #5c9e31;
+  
+  --serie-1: #5a6b70;
+  --serie-2: #c25a00;
+  --serie-3: #0b84c9;
+  --serie-4: #c03a7a;
+  --serie-5: #007d70;
+  --serie-6: #b8860b;
+  --serie-7: #2e7d32;
+  --serie-8: #8a6a58;
+  --serie-9: #7458d6;
+  
+  --echelle: 1;
+  --point: calc(1rem / var(--echelle));
+  
+  --marge: clamp(1.125 * var(--point), 5vw, 2.5 * var(--point));
+  
+  --largeur: calc(80 * var(--point));
+  
+  --t-meta: 0.8125rem;
+  --t-petit: 0.9375rem;
+  --t-texte: 1.0625rem;
+  --t-lead: 1.25rem;
+  --t-serif: clamp(1.25rem, 2vw, 1.5rem);
+  --t-intertitre: clamp(1.625rem, 3vw, 2.25rem);
+  --t-chiffre: clamp(2.25rem, 4.5vw, 3rem);
+  --t-titre: clamp(2.25rem, 5vw, 3.5rem);
+  
+  --jost: "Jost", "Jost repli", "Futura", "Century Gothic", "Avenir Next", system-ui,
+    sans-serif;
+  --titres: var(--jost);
+  --serif: var(--titres);
+  
+  --police: "Public Sans", "Public Sans repli", system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root[data-taille] { font-size: calc(100% * var(--echelle)); }
+:root[data-taille="grand"] { --echelle: 1.17647; }
+:root[data-taille="tres-grand"] { --echelle: 1.41176; }
+:root[data-taille] header.bandeau { position: relative; }
+:root[data-police="lisible"] {
+  --police: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --titres: "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+:root[data-interligne="large"] body {
+  line-height: 1.9; letter-spacing: 0.02em; word-spacing: 0.08em;
+}
+:root[data-interligne="large"] :is(svg, .carte-partage) { letter-spacing: 0; word-spacing: 0; }
+:root[data-police="lisible"] .carte-partage { --titres: var(--jost); }
+header.bandeau, .affiche, .carte-partage, .carte-appel, .zone-petrole {
+  color-scheme: dark;
+  --fond: #003340;
+  --fond-carte: #00242e;
+  --fond-appui: #0a3f4c;
+  --fond-defilant: #003340;
+  --texte: #ffffff;
+  --texte-doux: #cfe7e9;
+  --texte-tres-doux: #b3d0d4;
+  --trait: #1d5664;
+  --trait-champ: #6f9ca6;
+  --accent: #e9c53d;
+  --accent-doux: #0a4a57;
+  --or-texte: #e9c53d;
+  --titre: #ffffff;
+  --lien: #ffffff;
+  --focus: #e9c53d;
+  background-color: var(--fond);
+  color: var(--texte);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police);
+  
+  font-size: var(--t-texte);
+  line-height: 1.6;
+  
+  font-synthesis-weight: none;
+  
+  overflow-x: hidden;
+}
+main { max-width: var(--largeur); margin: 0 auto; padding: 0 var(--marge); }
+strong, b { font-weight: 600; }
+th { font-weight: 500; }
+.evitement {
+  position: absolute; left: 0.5rem; top: -4rem; z-index: 30;
+  background: var(--or); color: var(--sur-or);
+  border: 1px solid var(--or); border-radius: 0 0 4px 4px;
+  padding: 0.5rem 1rem; font-size: var(--t-petit); font-weight: 500;
+  text-decoration: none; transition: top 0.15s;
+}
+.evitement:focus { top: 0; }
+main:focus { outline: none; }
+header.bandeau {
+  background: var(--bandeau);
+  color: var(--bandeau-texte);
+  padding: 0;
+  margin-bottom: 0;
+  position: sticky; top: 0; z-index: 20;
+}
+header.bandeau::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, var(--petrole) 40%, var(--lueur));
+}
+header.bandeau .interieur {
+  max-width: var(--largeur); margin: 0 auto; padding: 0 var(--marge);
+  display: flex; flex-wrap: wrap; gap: 0 1rem;
+  align-items: center; justify-content: space-between;
+}
+header.bandeau .nom {
+  margin: 0; line-height: 1.2; flex: 1 1 0%;
+  display: flex; align-items: center; min-height: 4rem; min-width: 0;
+}
+header.bandeau .nom a {
+  color: inherit; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 0.75rem; min-width: 0;
+}
+header.bandeau .nom .logo { width: auto; height: 2.5rem; flex: none; }
+header.bandeau .nom .marque { display: flex; flex-direction: column; min-width: 0; }
+header.bandeau .nom .site { font-size: var(--t-meta); color: var(--bandeau-doux); }
+header.bandeau nav {
+  display: flex; flex-wrap: wrap; gap: 0.125rem; width: 100%;
+  padding: 0.5rem 0; border-top: 1px solid rgb(255 255 255 / 0.12);
+}
+nav .groupe { display: contents; }
+nav .etiquette {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+nav .liens { display: contents; }
+nav .groupe.secondaire { display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem; }
+nav .groupe.secondaire .etiquette {
+  position: static; width: auto; height: auto; margin: 0 0 0 0.25rem;
+  overflow: visible; clip-path: none; white-space: nowrap;
+  display: inline-flex; align-items: center;
+  padding: 0 0 0 0.5rem; border-left: 1px solid var(--trait-champ);
+  font-size: var(--t-meta); font-weight: 500; color: var(--texte-tres-doux);
+}
+nav .deplier { display: none; }
+@media (max-width: 48rem) {
+  nav .groupe.secondaire { display: contents; }
+  nav .groupe.secondaire .etiquette { display: none; }
+  nav .deplier {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    min-height: 2.75rem; margin: 0; padding: 0 0.75rem;
+    background: none; border: 0; border-radius: var(--rayon-petit);
+    font: inherit; font-size: var(--t-petit); font-weight: 500;
+    white-space: nowrap; color: var(--texte-doux); cursor: pointer;
+  }
+  nav .deplier:hover { color: var(--bandeau-texte); }
+  nav .deplier .icone { transition: transform 0.15s; }
+  nav .deplier[aria-expanded="true"] .icone { transform: rotate(180deg); }
+  nav .deplier[aria-expanded="false"] + .liens { display: none; }
+}
+header.bandeau nav a {
+  color: var(--bandeau-texte); text-decoration: none;
+  font-size: var(--t-petit); font-weight: 600; white-space: nowrap;
+  display: inline-flex; align-items: center; min-height: 2.75rem;
+  padding: 0 0.5rem; border-radius: var(--rayon-petit);
+  background: var(--petrole-fonce); border-bottom: 4px solid transparent;
+  transition: color 0.15s, background-color 0.15s;
+}
+@media (min-width: 48.01rem) {
+  header.bandeau nav a { font-size: 0.875rem; }
+  nav .groupe.secondaire .etiquette { margin: 0 0.25rem 0 0; padding-left: 0.25rem; }
+  header.bandeau nav, nav .groupe.secondaire { gap: 0.0625rem; }
+}
+header.bandeau nav a:hover { color: var(--or); }
+header.bandeau nav a[aria-current="page"] {
+  color: var(--sur-or); background: var(--or);
+  border-bottom-color: var(--sur-or);
+}
+header.bandeau .affichage {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  flex: none; min-height: 2.75rem; min-width: 2.75rem; margin: 0; padding: 0 0.75rem;
+  background: none; border: 2px solid rgb(255 255 255 / 0.55);
+  border-radius: var(--rayon-petit); color: var(--texte);
+  font: inherit; font-size: var(--t-petit); font-weight: 600; line-height: 1.2;
+  cursor: pointer;
+}
+header.bandeau .affichage:hover { background: rgb(255 255 255 / 0.1); border-color: #fff; opacity: 1; }
+header.bandeau .affichage .icone { width: 1.25em; height: 1.25em; }
+#affichage {
+  border: 0; padding: 0; width: 32rem; max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  border-radius: var(--rayon); background: var(--fond-carte); color: var(--texte);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.35);
+}
+#affichage::backdrop { background: rgb(0 20 26 / 0.55); backdrop-filter: blur(3px); }
+#affichage .reglages { padding: 1.25rem 1.5rem 1.5rem; }
+#affichage .tete {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 0.5rem 1rem;
+}
+#affichage h2 {
+  margin: 0; font-family: var(--titres); font-size: var(--t-serif); font-weight: 700;
+  line-height: 1.2; color: var(--titre);
+}
+#affichage fieldset { border: 0; padding: 0; margin: 1.25rem 0 0; min-width: 0; }
+#affichage legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
+#affichage .pastilles { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+#affichage label {
+  position: relative; display: inline-flex; align-items: center; min-height: 2.75rem;
+  margin: 0; padding: 0.25rem 1rem; font-size: var(--t-petit); font-weight: 600;
+  line-height: 1.2; color: var(--texte); cursor: pointer;
+  border: 2px solid var(--trait-champ); border-radius: 999px; background: var(--fond-carte);
+}
+#affichage label input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+#affichage label:hover { border-color: var(--accent); }
+#affichage label:has(input:checked) {
+  background: var(--petrole); color: #fff; border-color: var(--petrole);
+}
+#affichage label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+#affichage button {
+  min-height: 2.75rem; padding: 0.25rem 1rem; font-size: var(--t-petit); font-weight: 600;
+  line-height: 1.2; background: transparent; color: var(--texte);
+  border: 2px solid var(--trait-champ); border-radius: var(--rayon-petit);
+}
+#affichage button:hover { border-color: var(--accent); opacity: 1; }
+#affichage p { margin: 1.25rem 0 0; max-width: none; }
+#affichage p.ou { margin-top: 1rem; font-size: var(--t-petit); color: var(--texte-doux); }
+header.bandeau .menu { display: none; }
+@media (max-width: 48rem) {
+  header.bandeau .menu {
+    display: inline-flex; align-items: center; gap: 0.5rem; align-self: center;
+    min-height: 2.75rem; min-width: 2.75rem; margin: 0; padding: 0 0.75rem;
+    justify-content: center;
+    background: none; border: 2px solid rgb(255 255 255 / 0.55);
+    border-radius: var(--rayon-petit); color: var(--texte);
+    font: inherit; font-size: var(--t-petit); font-weight: 600; cursor: pointer;
+  }
+  header.bandeau .menu:hover,
+  header.bandeau .menu[aria-expanded="true"] {
+    background: rgb(255 255 255 / 0.1); border-color: #fff;
+  }
+  header.bandeau .menu[aria-expanded="false"] + nav { display: none; }
+  header.bandeau .nom { flex: 1 1 0%; min-height: 3.5rem; }
+  header.bandeau .nom .logo { height: 2rem; }
+  header.bandeau .menu { flex: none; }
+  header.bandeau nav { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 36rem) {
+  header.bandeau .menu, header.bandeau .affichage { padding: 0; }
+  header.bandeau .interieur { gap: 0 0.5rem; }
+  header.bandeau .menu span, header.bandeau .affichage span {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+}
+h1, h2, h3, h4 { text-wrap: balance; }
+h1 {
+  margin: 0; font-family: var(--titres); color: var(--titre);
+  font-size: var(--t-titre); line-height: 1.1;
+  font-weight: 700; letter-spacing: -0.005em;
+}
+h2 {
+  font-family: var(--titres); font-size: var(--t-intertitre); line-height: 1.15;
+  margin: 3rem 0 1rem; font-weight: 700; color: var(--titre);
+}
+.serif {
+  font-family: var(--titres);
+  font-weight: 500; text-transform: none; letter-spacing: 0;
+  line-height: 1.15;
+}
+:is(h2, h3).serif { font-weight: 700; }
+p { margin: 0.75rem 0; max-width: 46rem; }
+a {
+  color: var(--lien); text-decoration-color: var(--trait-champ);
+  text-underline-offset: 0.2em; transition: text-decoration-color 0.15s;
+}
+a:hover { text-decoration-color: var(--or); }
+.surtitre {
+  margin: 0 0 0.5rem; font-family: var(--titres); font-size: var(--t-petit);
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--accent); line-height: 1.3;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.surtitre::before {
+  content: ""; flex: none; width: 1.5rem; height: 4px;
+  background: var(--or); border-radius: 2px;
+}
+.surtitre + h2 { margin-top: 0; }
+.chapeau {
+  font-size: var(--t-lead); line-height: 1.5;
+  color: var(--texte-doux); max-width: 46rem; margin: 1.25rem 0 0;
+}
+.chapeau strong, .chapeau .cle-texte { color: var(--or-texte); font-weight: 600; }
+.affiche {
+  padding: 2.5rem 0 3rem; margin-bottom: 2rem;
+  position: relative; isolation: isolate;
+}
+.affiche::before {
+  content: ""; position: absolute; z-index: -1;
+  top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw);
+  background:
+    linear-gradient(to bottom, rgb(0 51 64 / 0), var(--petrole)),
+    linear-gradient(90deg, var(--petrole) 40%, var(--lueur));
+}
+.affiche .surtitre { letter-spacing: 0.1em; color: var(--or-texte); }
+.affiche .actions { margin-top: 1.25rem; gap: 0.75rem; }
+.tranche {
+  position: relative; isolation: isolate;
+  padding: clamp(2rem, 6vw, 3rem) 0;
+}
+.tranche.alt {
+  background-color: var(--fond-appui); --fond-defilant: var(--fond-appui);
+}
+.tranche.alt::before {
+  content: ""; position: absolute; z-index: -1;
+  top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw);
+  background-color: var(--fond-appui);
+}
+:not(.tranche, .affiche) + .tranche { margin-top: clamp(2rem, 6vw, 3rem); }
+.tranche > :first-child { margin-top: 0; }
+.tranche > :last-child { margin-bottom: 0; }
+.affiche + .tranche:not(.alt) { padding-top: 0; }
+.affiche:has(+ .tranche.alt) { margin-bottom: 0; }
+main:has(> .tranche:last-child) + footer { margin-top: 0; }
+.affiche h1 .cle-texte {
+  color: inherit; font-weight: inherit;
+  background: linear-gradient(transparent 62%, rgb(233 197 61 / 0.55) 62%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.cle-texte, strong.cle-texte { color: var(--or-texte); font-weight: 600; }
+h1 .cle-texte, h2 .cle-texte { font-weight: inherit; }
+.carte {
+  background: var(--fond-carte); border: 1px solid var(--trait);
+  border-radius: var(--rayon); padding: 1.25rem 1.5rem; margin: 1.5rem 0;
+  box-shadow: var(--ombre);
+}
+.note {
+  border-left: 5px solid var(--info-bord); background: var(--info-fond);
+  padding: 0.75rem 1rem; margin: 1.5rem 0; font-size: var(--t-petit);
+  border-radius: 0 var(--rayon-petit) var(--rayon-petit) 0;
+  --fond-defilant: var(--info-fond);
+}
+.badge {
+  display: inline-block; font-size: 0.68rem; letter-spacing: 0.06em;
+  text-transform: uppercase; font-weight: 700; line-height: 1.4;
+  padding: 0.05em 0.45em; border-radius: 3px; vertical-align: 0.15em;
+  border: 1px solid var(--trait-champ); color: var(--texte-doux);
+  white-space: nowrap;
+}
+.discret { color: var(--texte-tres-doux); font-size: var(--t-petit); }
+.simulateur-court .tete {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.25rem;
+}
+.simulateur-court .tete h2 { margin: 0; }
+.simulateur-court .tete .etiquette {
+  font-size: var(--t-petit); font-weight: 500; color: var(--sur-creme-accent);
+}
+.simulateur-court .grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10.625rem, 100%), 1fr));
+  
+  gap: 1rem; align-items: start;
+}
+.simulateur-court .grille button {
+  white-space: nowrap; min-height: 2.75rem; padding: 0.5rem 1.25rem;
+}
+form .grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 1rem 1.5rem;
+}
+form .grille > div { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; }
+@supports not (grid-template-rows: subgrid) {
+  form .grille > div { display: flex; flex-direction: column; }
+  form .grille > div > label { flex: 1 0 auto; }
+}
+form .grille > div[hidden] { display: none; }
+form .grille > .action { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+form .grille > .action > button { grid-row: 2; }
+label {
+  display: block; font-size: var(--t-petit); font-weight: 500; line-height: 1.2;
+  color: var(--texte); margin-bottom: 0.5rem;
+}
+.calcul {
+  display: block; font-size: var(--t-petit); color: var(--texte-doux);
+  margin-top: 0.25rem;
+}
+input, select, textarea {
+  width: 100%; padding: 0.75rem; font: inherit; font-size: var(--t-texte);
+  color: var(--texte); background: var(--fond-carte); border: 2px solid var(--trait-champ);
+  border-radius: var(--rayon-petit);
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select {
+  
+  height: 2.75rem; padding: 0.5rem 0.75rem;
+}
+textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88rem; line-height: 1.45; resize: vertical;
+}
+:focus-visible {
+  outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 0;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 3px solid var(--focus); outline-offset: 2px;
+}
+button {
+  font: inherit; font-size: var(--t-texte); font-weight: 600;
+  padding: 1rem 1.5rem; min-height: 3rem; cursor: pointer;
+  color: var(--sur-or); background: var(--or);
+  border: 2px solid var(--or); border-radius: var(--rayon-petit);
+}
+button:hover { opacity: 0.88; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center;
+           margin: 1.5rem 0 0; }
+a.bouton {
+  display: inline-flex; align-items: center; min-height: 3rem;
+  text-decoration: none;
+  color: var(--sur-or); background: var(--or);
+  border: 2px solid var(--or); border-radius: var(--rayon-petit);
+  padding: 0.75rem 1.5rem; font-size: var(--t-texte); font-weight: 600;
+}
+a.bouton:hover { opacity: 0.88; }
+p.discret > a:only-child, p.actions > a:not(.bouton) {
+  display: inline-flex; align-items: center; min-height: 1.5rem;
+}
+form .memoire {
+  margin: 0.3rem 0 0; padding: 0.55rem 0.85rem; font-size: 0.92rem;
+  border-left: 3px solid var(--or); background: var(--fond-appui);
+}
+.metiers { display: grid; gap: 0.9rem; margin: 0.9rem 0 0; }
+.metier, .ligne-etrangere {
+  border: 1px solid var(--creme-trait); border-radius: 4px; padding: 0.9rem 1rem;
+  
+  margin: 0; min-width: 0;
+}
+.metier.facultatif, .ligne-etrangere.facultatif { border-style: dashed; }
+button.retirer { padding: 0.45rem 0.9rem; min-height: 2.75rem; font-size: 0.9rem; }
+.metier > .rang, .ligne-etrangere > .rang {
+  margin: 0; padding: 0 0.35rem; font-size: 0.78rem; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--texte-doux); font-weight: 700;
+}
+.icone {
+  width: 1.05em; height: 1.05em; flex: none; vertical-align: -0.16em;
+}
+details { margin-top: 1.25rem; }
+summary {
+  cursor: pointer; color: var(--texte-doux); font-size: var(--t-petit);
+  display: flex; align-items: center; gap: 0.5rem; list-style: none;
+  min-height: 2.75rem;
+}
+summary::-webkit-details-marker { display: none; }
+summary::marker { content: ""; }
+summary > .icone { color: var(--texte-doux); transition: transform 0.15s; }
+details[open] > summary > .icone { transform: rotate(180deg); }
+summary:hover { color: var(--texte); }
+details > .grille { margin-top: 1rem; }
+.depot {
+  border: 1px dashed var(--trait); border-radius: 4px;
+  padding: 1rem 1.1rem; margin-top: 1rem; background: var(--fond-carte);
+}
+.depot.survol { border-style: solid; border-color: var(--or); }
+.depot > :first-child { margin-top: 0; }
+.depot > :last-child { margin-bottom: 0; }
+.depot input[type="file"] { font: inherit; font-size: 0.88rem; max-width: 100%; }
+.rapport-releve:empty { display: none; }
+.rapport-releve {
+  border-left: 3px solid var(--reste); padding: 0.1rem 0 0.1rem 0.8rem;
+  font-size: 0.92rem; margin: 1rem 0 0;
+}
+.rapport-releve.echec { border-left-color: var(--manque); }
+.rapport-releve ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+.rapport-releve li { margin: 0.2rem 0; color: var(--texte-doux); }
+.rapport-releve code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.85em;
+}
+details.section { margin: 0; border-top: 1px solid var(--trait); }
+details.section:last-of-type { border-bottom: 1px solid var(--trait); }
+details.section > summary {
+  color: var(--texte); font-size: var(--t-texte); font-weight: 500;
+  padding: 0.75rem 0.25rem; gap: 0.5rem;
+}
+details.section > summary:hover { color: var(--or-texte); }
+details.section > .dedans { padding: 0 0 1.25rem 1.75rem; }
+details.section > .dedans > :first-child { margin-top: 0; }
+.defilant {
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  
+  container-type: inline-size;
+}
+.defilant {
+  background:
+    linear-gradient(to right, var(--fond-defilant) 30%, transparent) left center,
+    linear-gradient(to left, var(--fond-defilant) 30%, transparent) right center,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.4), transparent) left center,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.4), transparent) right center;
+  background-repeat: no-repeat;
+  background-size: 2.5rem 100%, 2.5rem 100%, 0.9rem 100%, 0.9rem 100%;
+  background-attachment: local, local, scroll, scroll;
+  
+  border: 1px solid var(--trait); border-radius: var(--rayon-petit);
+  background-color: var(--fond-carte); --fond-defilant: var(--fond-carte);
+}
+.carte, .plan, .erreur, .cadre-carte, section.cle {
+  --fond-defilant: var(--fond-carte);
+}
+table { border-collapse: collapse; width: 100%; font-size: var(--t-texte);
+        font-variant-numeric: tabular-nums; }
+caption {
+  caption-side: top; text-align: left; font-size: var(--t-petit);
+  color: var(--texte-doux); padding: 0;
+}
+caption > span, caption:not(:has(> span)) { padding: 0.5rem var(--retrait-case); }
+caption > span {
+  display: block; position: sticky; left: 0; width: 100cqw; box-sizing: border-box;
+}
+tbody th { font-weight: 500; }
+tbody th .dont { font-weight: 400; color: var(--texte-doux); padding-left: 1.2rem; display: inline-block; }
+table { --retrait-case: clamp(0.375rem, 2.5vw - 1px, 0.75rem); }
+th, td { text-align: right; padding: 0.75rem var(--retrait-case);
+         border-bottom: 1px solid var(--trait); }
+th:first-child, td:first-child { text-align: left; }
+thead th {
+  font-size: var(--t-petit); color: var(--texte); font-weight: 700;
+  background: var(--fond-appui);
+}
+tbody tr:hover { background: var(--surlignage); }
+tbody tr:last-child :is(th, td) { border-bottom: none; }
+td.nombre, th.nombre { font-variant-numeric: tabular-nums; }
+td.nombre, td.date, th.date { white-space: nowrap; }
+td.texte, th.texte { text-align: left; }
+th > .tri {
+  
+  font: inherit; color: inherit; background: none; border: none;
+  padding: 0.25rem 0; min-height: 1.5rem;
+  text-transform: inherit; letter-spacing: inherit;
+  cursor: pointer; border-bottom: 1px dotted currentColor;
+}
+th > .tri:hover { color: var(--or-texte); }
+th[aria-sort="ascending"] > .tri::after { content: " \2191"; }
+th[aria-sort="descending"] > .tri::after { content: " \2193"; }
+.filtres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: 0.8rem 1.2rem; margin: 1rem 0 0.5rem;
+}
+.filtres + .compte { margin: 0.2rem 0 0.8rem; }
+tbody tr[hidden] { display: none; }
+table[data-plie], table[data-plie] > :is(thead, tbody) { display: block; min-width: 0; }
+table[data-plie] { padding: 0 var(--retrait-case); box-sizing: border-box; }
+table[data-plie] caption > span, table[data-plie] caption:not(:has(> span)) {
+  padding-left: 0; padding-right: 0;
+}
+table[data-plie] caption > span { width: calc(100cqw - 2 * var(--retrait-case)); }
+table[data-plie] thead th { background: none; }
+table[data-pli="rangee"][data-plie] tr:not([hidden]) {
+  display: grid; grid-template-columns: repeat(var(--colonnes), minmax(0, 1fr));
+  column-gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--trait);
+}
+table[data-pli="rangee"][data-plie] thead tr { border-bottom: 1px solid var(--texte-tres-doux); }
+table[data-pli="rangee"][data-plie] tbody tr:last-child { border-bottom: 0; }
+table[data-pli="rangee"][data-plie] :is(th, td) {
+  padding: 0.1rem 0; border: 0; min-width: 0; overflow-wrap: anywhere;
+}
+table[data-pli="rangee"][data-plie] tr > :first-child { grid-column: 1 / -1; }
+table[data-pli="rangee"][data-plie] thead tr > :first-child:empty { display: none; }
+table[data-pli="rangee"][data-plie] thead th { font-size: var(--t-meta); }
+table[data-pli="fiche"][data-plie] thead:not(:has(.tri)) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+table[data-pli="fiche"][data-plie] thead tr {
+  display: flex; flex-wrap: wrap; gap: 0 1rem; border-bottom: 1px solid var(--texte-tres-doux);
+}
+table[data-pli="fiche"][data-plie] thead th { border: 0; padding: 0.25rem 0; min-width: 0; }
+table[data-pli="fiche"][data-plie] tbody tr:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(calc(50% - 0.5rem), 8.5rem), 1fr));
+  gap: 0.4rem 1rem; padding: 0.65rem 0; border-bottom: 1px solid var(--trait);
+}
+table[data-pli="fiche"][data-plie]:not(:has(tr > :nth-child(4))) tbody tr:not([hidden]) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+table[data-grille][data-pli="rangee"][data-plie] tr:not([hidden]) { column-gap: 0.3rem; }
+table[data-grille][data-pli="fiche"][data-plie] tbody tr:not([hidden]) {
+  grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+  
+  column-gap: 0.5rem;
+}
+table[data-pli="fiche"][data-plie] tbody tr:last-child { border-bottom: 0; }
+table[data-pli="fiche"][data-plie] tbody :is(th, td) {
+  padding: 0; border: 0; text-align: left; min-width: 0; white-space: normal;
+  overflow-wrap: anywhere;
+}
+table[data-pli="fiche"][data-plie] tbody tr > :first-child,
+table[data-pli="fiche"][data-plie] tbody .pleine { grid-column: 1 / -1; }
+table[data-pli="fiche"][data-plie] tbody td[data-titre]::before {
+  content: attr(data-titre) / ""; display: block;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--texte-doux);
+  hyphens: auto; hyphenate-limit-chars: 12 5 5;
+}
+.onglets { border: none; padding: 0; margin: 1.25rem 0 0.75rem;
+           display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.onglets legend { float: left; font-size: 0.9rem; color: var(--texte-doux);
+                  padding: 0; margin-right: 0.4rem; }
+.onglets input {
+  position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0;
+  overflow: hidden; clip-path: inset(50%);
+}
+.onglets label {
+  display: inline-flex; align-items: center; min-height: 2.75rem;
+  margin: 0; font-size: 0.9375rem; font-weight: 600; color: var(--texte);
+  padding: 0 1rem; border: 2px solid var(--trait-champ);
+  
+  border-radius: 999px; background: var(--fond-carte); cursor: pointer;
+}
+.onglets input:checked + label {
+  background: var(--petrole); color: #fff; border-color: var(--petrole);
+}
+.onglets input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 3px; }
+.onglets label:hover { border-color: var(--accent); }
+.bascule {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
+  
+  margin: 0.9rem 1.25rem 0 0; max-width: calc(100% - 1.25rem);
+}
+.panneaux > .panneau[hidden] { display: none; }
+.onglets:has(input:checked) ~ .panneaux > .panneau { display: none; }
+.onglets:has(#grille-actuel:checked) ~ .panneaux > .panneau[data-onglet="actuel"],
+.onglets:has(#grille-notionnel_liberal:checked) ~ .panneaux > .panneau[data-onglet="notionnel_liberal"],
+.onglets:has(#grille-notionnel_retroactif:checked) ~ .panneaux > .panneau[data-onglet="notionnel_retroactif"],
+.onglets:has(#grille-notionnel_retroactif_employeur:checked) ~ .panneaux > .panneau[data-onglet="notionnel_retroactif_employeur"] {
+  display: block;
+}
+.panneaux > .panneau > h2 {
+  font-size: 1.25rem; margin: 2rem 0 0.5rem; font-weight: 700; line-height: inherit;
+  letter-spacing: -0.01em; text-transform: none;
+}
+.scenario { margin: 0; padding: 1.125rem 0; border-bottom: 1px solid var(--trait); }
+.scenario:first-of-type { border-top: 1px solid var(--trait); }
+.scenario .entete { display: flex; justify-content: space-between; gap: 0.2rem 1rem;
+                    align-items: baseline; flex-wrap: wrap; }
+.scenario .titre { flex: 1 1 14rem; font-size: 1.0625rem; font-weight: 700; }
+.scenario .montant { display: flex; justify-content: flex-end; align-items: baseline;
+                     gap: 1.1rem; flex-wrap: nowrap; margin-left: auto;
+                     font-variant-numeric: tabular-nums; }
+.scenario .chiffre { display: flex; flex-direction: column; align-items: flex-end;
+                     white-space: nowrap; }
+.scenario .chiffre .somme { line-height: 1.2; }
+.scenario .chiffre .unite { font-size: 0.8rem; color: var(--texte-doux); }
+.scenario .chiffre .categorie {
+  font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--texte-doux); line-height: 1.4;
+}
+.scenario .principal .somme {
+  font-family: var(--titres);
+  font-size: 1.875rem; font-weight: 600; letter-spacing: -0.01em;
+}
+@media (max-width: 48rem) {
+  .scenario .montant { flex-wrap: wrap; justify-content: flex-start;
+                       gap: 0.4rem 1.1rem; }
+}
+.scenarios {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1rem; margin: 0.75rem 0 0.5rem;
+}
+@media (min-width: 48rem) {
+  .scenarios { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.scenarios > .scenario {
+  display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0.4rem;
+  align-content: start; padding: 0.7rem 0 0.8rem; border-top: 1px solid var(--trait);
+  border-bottom: 0; min-width: 0;
+}
+.scenarios > .scenario > .entete, .scenarios .scenario .montant { display: contents; }
+.scenarios .scenario .titre {
+  grid-row: 1; font-size: 0.9375rem; line-height: 1.3; max-width: none;
+}
+.scenarios .scenario .principal { grid-row: 3; }
+.scenarios .scenario .barre { grid-row: 5; margin-top: 0.15rem; align-self: end; }
+.scenarios .scenario .chiffre {
+  display: block; white-space: normal; min-width: 0; padding: 0; box-shadow: none;
+  border: 0; line-height: 1.25;
+}
+.scenarios .scenario .chiffre .categorie {
+  display: block; font-size: 0.6875rem; letter-spacing: 0.1em;
+}
+.scenarios .scenario .chiffre .unite { margin-left: 0.25em; white-space: nowrap; }
+.scenarios .scenario :is(.salaire, .principal) .somme { font-size: 1.5rem; }
+.barre { height: 14px; background: var(--fond-carte); margin-top: 0.75rem;
+         display: flex; align-items: center; }
+.barre > span { display: block; height: 10px; }
+.fiches { display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+          gap: 1rem; }
+.fiche .valeur { font-size: 1.25rem; font-variant-numeric: tabular-nums;
+                 font-weight: 700; }
+.fiche .etiquette { font-size: 0.85rem; color: var(--texte-doux); }
+.fiche .precision { font-size: 0.85rem; color: var(--texte-doux); margin-top: 0.3rem; }
+.fiches.reperes {
+  gap: 1rem; margin: 2rem 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(max(13.75rem, 30%), 100%), 1fr));
+}
+.fiches.reperes .fiche {
+  background: var(--fond-carte); border: 1px solid var(--trait);
+  border-radius: var(--rayon); box-shadow: var(--ombre);
+  padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.fiches.reperes .fiche::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 6px;
+  background: var(--or);
+}
+@supports (grid-template-rows: subgrid) {
+  .fiches.reperes .fiche {
+    display: grid; grid-template-rows: subgrid; grid-row: span 3;
+    align-content: start;
+  }
+}
+.fiches.reperes .fiche .valeur {
+  font-family: var(--titres);
+  font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.05; font-weight: 700;
+  letter-spacing: -0.01em; color: var(--titre);
+}
+.fiches.reperes .fiche .etiquette {
+  font-size: var(--t-texte); font-weight: 600;
+  color: var(--texte); margin-top: 0.5rem;
+}
+.fiches.reperes .fiche .precision { margin-top: 0.25rem; }
+.points { display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+          gap: 1.5rem; margin: 2rem 0; }
+.points .point {
+  background: var(--fond-carte); border: 1px solid var(--trait);
+  border-top: 4px solid var(--or); border-radius: var(--rayon);
+  box-shadow: var(--ombre); padding: 1.25rem 1.5rem;
+}
+.points .point > h2 {
+  margin: 0 0 0.5rem; font-family: var(--titres); font-size: 1.25rem;
+  font-weight: 700; line-height: 1.25;
+}
+.points .point > p { margin: 0; font-size: 1rem; color: var(--texte-doux); }
+section.cle {
+  background: var(--fond-carte); border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 1.5rem clamp(1.25 * var(--point), 3vw, 1.75 * var(--point)) 1.25rem;
+  margin: 2.5rem 0;
+}
+section.cle > :is(h2, h3) {
+  margin: 0; font-family: var(--titres); font-size: clamp(1.375rem, 3vw, 1.75rem);
+  font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; color: var(--titre);
+}
+section.cle > .reponse {
+  font-size: 1.1875rem; line-height: 1.5; max-width: 46rem; margin: 0.5rem 0 0.2rem;
+  color: var(--texte-doux);
+}
+section.cle > .source {
+  font-size: 0.875rem; color: var(--texte-tres-doux); margin: 0.2rem 0 0;
+}
+.partage {
+  margin: 1.25rem 0 0; padding-top: 1.125rem;
+  border-top: 3px solid var(--or);
+  display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;
+}
+.partage > .partager,
+.partage > .partager-x {
+  font: inherit; font-size: 0.9375rem; cursor: pointer;
+  min-height: 3rem; padding: 0.85rem 1.125rem;
+  border-radius: var(--rayon-petit); display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.partage > .partager {
+  font-weight: 600;
+  color: var(--sur-or); background: var(--or); border: 2px solid var(--or);
+}
+.partage > .partager-x {
+  font-weight: 600; color: var(--texte); background: transparent;
+  border: 2px solid var(--trait-champ);
+}
+.partage > .partager:hover { opacity: 0.88; }
+.partage > .partager-x:hover { border-color: var(--or); }
+.partage > .etat {
+  font-size: 0.9375rem; line-height: 1.35; color: var(--texte-doux);
+  min-width: 0; flex: 1 1 8rem;
+}
+.partage > .etat:empty { display: none; }
+.partage > .repli {
+  flex: 1 1 100%; margin: 0; font-family: inherit; font-size: 0.9375rem;
+  background: var(--fond); color: var(--texte); border: 2px solid var(--or);
+}
+.partage > .repli[hidden] { display: none; }
+section.cle > .partage { max-width: none; border-top: 1px solid var(--trait); }
+.mot > .terme {
+  
+  font: inherit; color: inherit; background: none; border: none;
+  border-bottom: 1px dotted var(--trait-champ); border-radius: 0;
+  padding: 0; margin: 0; min-height: 0; cursor: help;
+  text-transform: inherit; letter-spacing: inherit;
+  
+  text-align: inherit;
+}
+.mot > .terme.appel {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-left: 0.25em; padding: 0.2em; font-size: 0.95em; line-height: 1;
+  min-width: 1.5rem; min-height: 1.5rem;
+  color: var(--texte-doux); border-bottom: none; vertical-align: -0.1em;
+}
+.mot > .terme:hover, .mot > .terme[aria-expanded="true"] { color: var(--or-texte); }
+.mot > .terme[aria-expanded="true"] { border-bottom-style: solid; }
+.mot > .bulle {
+  position: fixed; inset: auto 0.75rem 0.75rem; margin: 0;
+  width: auto; max-width: none; overflow: visible;
+  background: var(--fond-carte); color: var(--texte);
+  border: 1px solid var(--trait-champ); border-radius: 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  padding: 0.9rem 1rem; font-size: 1rem; line-height: 1.45;
+  
+  font-weight: 400; font-style: normal; text-align: left; white-space: normal;
+  font-family: "Public Sans", system-ui, sans-serif; text-transform: none;
+  letter-spacing: 0;
+}
+@supports not selector(:popover-open) {
+  .mot > .bulle { display: none; }
+}
+@supports (position-anchor: --mot-ouvert) {
+  @media (width > 34rem) {
+  .mot > .terme[aria-expanded="true"] { anchor-name: --mot-ouvert; }
+  .mot > .bulle {
+      position-anchor: --mot-ouvert; inset: auto;
+      top: anchor(bottom); left: anchor(left); margin: 0.5rem 0;
+      width: max(14rem, min(22rem, 70vw));
+      padding: 0.75rem 1rem; font-size: var(--t-petit);
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+}
+}
+.graphique { margin: 1.5rem 0 1.75rem; position: relative; }
+.graphique svg { display: block; width: 100%; height: auto; overflow: visible;
+                 touch-action: pan-y; }
+.graphique:has(> figcaption) {
+  display: flex; flex-direction: column; gap: 0.6rem;
+}
+.graphique:has(> figcaption) > svg { flex: none; }
+.graphique > figcaption { order: -1; min-width: 0; }
+.graphique:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.graphique .survol .guide { stroke: var(--texte); stroke-width: 1; }
+.graphique .survol .point { stroke-width: 3; fill: var(--fond); }
+.graphique .lecture {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.graphique .lecture[hidden] { display: none; }
+.graphique .annee-lue {
+  font-family: inherit; font-size: 13px; font-weight: 800;
+  fill: var(--or-texte); paint-order: stroke; stroke: var(--fond); stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.graphique .grille { stroke: var(--trait); stroke-width: 1; }
+.graphique .courbe {
+  fill: none; stroke-width: 3;
+  stroke-linejoin: round; stroke-linecap: round;
+}
+.graphique .graduation {
+  fill: var(--texte-tres-doux); font-family: inherit; font-size: 13px;
+  font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.cascade { margin: 1.5rem 0 1.75rem; }
+.cascade svg { display: block; width: 100%; height: auto; }
+.cascade:has(> figcaption) { display: flex; flex-direction: column; gap: 0.6rem; }
+.cascade > svg { flex: none; min-width: 0; }
+.cascade > figcaption { order: -1; min-width: 0; }
+.cascade:has(> figcaption) > .lecture { order: 1; }
+.cascade:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.cascade .grille { stroke: var(--trait); stroke-width: 1; }
+.cascade .marche.total { fill: var(--serie-9); }
+.cascade .graduation {
+  fill: var(--texte-tres-doux); font-family: inherit; font-size: 12px;
+  font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.cascade :is(.valeur, .etiquette) {
+  paint-order: stroke; stroke: var(--fond-defilant); stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.cascade .valeur {
+  fill: var(--texte); font-family: inherit; font-size: 14px; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.cascade .etiquette {
+  fill: var(--texte-doux); font-family: inherit; font-size: 13px;
+}
+.cascade .etiquette.total { fill: var(--texte); font-weight: 700; }
+.cascade .survol .cadre {
+  fill: none; stroke: var(--texte); stroke-width: 2;
+}
+.cascade:has(.survol .cadre) .marche { opacity: 0.55; }
+.cascade:has(.survol .cadre) .marche.visee { opacity: 1; }
+.cascade .lecture {
+  margin-top: 0.5rem; font-size: 0.9375rem; font-weight: 600;
+  color: var(--texte); min-height: 1.5rem;
+}
+.cascade .lecture[hidden] { display: none; }
+.cascade .lecture .part { color: var(--texte-doux); font-weight: 400; }
+.cascade .defilant:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.sankey { margin: 1.75rem 0 1.5rem; }
+.sankey > figcaption {
+  margin: 0 0 0.35rem; font-size: 1.0625rem; font-weight: 800; color: var(--texte);
+}
+.sankey .defilant { padding-bottom: 0.25rem; }
+.sankey svg { display: block; width: 100%; max-width: 56rem; height: auto; }
+.sankey .defilant:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.sankey .nom {
+  fill: var(--texte); font-family: inherit; font-size: 13px; font-weight: 700;
+}
+.sankey .montant {
+  fill: var(--texte-doux); font-family: inherit; font-size: 13px; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.sankey .colonne {
+  fill: var(--texte-tres-doux); font-family: inherit; font-size: 12px;
+  font-weight: 600;
+}
+.de-front {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.5rem; align-items: start;
+}
+.de-front > * { min-width: 0; }
+.pastille {
+  display: inline-block; flex: none;
+  width: 0.75rem; height: 0.75rem; border-radius: 0;
+}
+dl.gloses { margin: 0.8rem 0 0; font-size: 0.95rem; }
+dl.gloses dt { font-weight: 700; margin-top: 0.7rem; }
+dl.gloses dd { margin: 0.15rem 0 0; padding: 0; color: var(--texte-doux); }
+.cadre-carte {
+  container-type: inline-size;
+  background: var(--fond-carte); padding: 0.5rem; min-width: 0;
+}
+.carte-partage {
+  aspect-ratio: 1200 / 675; box-sizing: border-box;
+  background: var(--fond); color: var(--texte); padding: 4.667cqw;
+  display: flex; flex-direction: column;
+  font-family: "Public Sans", system-ui, sans-serif;
+}
+.carte-partage > div:not(.pied) { margin: auto 0; }
+.carte-partage .surtitre {
+  margin: 0; font-family: inherit; font-size: 13px; font-size: 2.167cqw; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--or-texte);
+  line-height: 1;
+}
+.carte-partage .chiffre {
+  font-size: 75px; font-size: 12.5cqw; line-height: 0.85; font-weight: 900;
+  letter-spacing: -0.05em; color: var(--or-texte);
+}
+.carte-partage.appel .chiffre {
+  font-family: var(--titres);
+  font-size: 48px; font-size: 8cqw; line-height: 0.95; font-weight: 400;
+  letter-spacing: 0; color: inherit;
+}
+.carte-partage.appel .phrase {
+  font-family: "Public Sans", system-ui, sans-serif;
+  font-size: 20px; font-size: 3.333cqw; line-height: 1.3; font-weight: 700;
+}
+.carte-partage .phrase {
+  margin-top: 1.833cqw; font-family: var(--titres);
+  font-size: 26px; font-size: 4.333cqw; line-height: 1.12; color: var(--texte);
+}
+.carte-partage .detail {
+  margin-top: 1.667cqw; max-width: 83.333cqw;
+  font-size: 14px; font-size: 2.333cqw; line-height: 1.45;
+  color: var(--texte-doux);
+}
+.carte-partage .pied {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 2cqw; border-top: 1px solid var(--trait); padding-top: 2.167cqw;
+  font-size: 16px; font-size: 2.667cqw; font-weight: 700;
+}
+.carte-partage .pied .compte { color: var(--or-texte); }
+.carte-partage .pied .adresse {
+  color: var(--texte-tres-doux); font-weight: 400;
+  font-size: 13px; font-size: 2.167cqw;
+}
+footer {
+  color-scheme: dark;
+  --texte: #d7e9eb; --lien: #05c1ad; --focus: #e9c53d; --trait-champ: #5f8f99;
+  margin-top: 3rem; padding: 2rem 0;
+  background: var(--petrole-fonce); color: var(--texte);
+  font-size: var(--t-petit);
+}
+footer .interieur { max-width: var(--largeur); margin: 0 auto; padding: 0 var(--marge); }
+footer .colonnes {
+  display: grid; gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+footer h2 {
+  margin: 0 0 0.5rem; font-size: var(--t-texte); font-weight: 700;
+  color: var(--safran);
+}
+footer p { margin: 0; max-width: none; }
+footer a:hover { color: var(--safran); }
+.erreur {
+  border-left: 3px solid var(--manque); background: var(--fond-carte);
+  padding: 0.85rem 1.1rem; margin: 1.5rem 0;
+}
+.chargement { text-align: center; padding: 4rem 1rem; color: var(--texte-doux); }
+.chargement .jauge {
+  height: 6px; width: min(24rem, 80%); margin: 1.5rem auto 0;
+  background: var(--fond-carte); overflow: hidden;
+}
+.chargement .jauge > span {
+  display: block; height: 100%; width: 30%; background: var(--or);
+  animation: glisse 1.4s ease-in-out infinite;
+}
+body.calcul-en-cours main { opacity: 0.45; transition: opacity 0.2s; }
+body.calcul-en-cours::after {
+  content: ""; position: fixed; top: 0; left: 0; z-index: 30;
+  width: 30%; height: 3px; background: var(--or);
+  animation: glisse 1.4s ease-in-out infinite;
+}
+.hors-ecran {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+@media (max-width: 34rem) {
+  body { font-size: 1rem; }
+  header.bandeau { position: relative; }
+  header.bandeau nav { margin-left: -0.5rem; margin-right: -0.5rem; }
+  .carte { padding: 1rem 0.85rem; }
+  .scenarios { column-gap: 0.75rem; }
+  .scenarios > .scenario { row-gap: 0.3rem; padding: 0.6rem 0 0.6rem; }
+  .scenarios .scenario :is(.salaire, .principal) .somme { font-size: 1.375rem; }
+  .affiche { padding: 2rem 0 1.5rem; }
+  .scenario .entete { flex-direction: column; gap: 0.15rem; }
+  .scenario .titre { flex: 0 1 auto; max-width: 100%; }
+  .scenario .montant { justify-content: flex-start; flex-wrap: wrap;
+                       column-gap: 0.9rem; row-gap: 0.3rem; max-width: 100%;
+                       margin-left: 0; }
+  .scenario .chiffre { align-items: flex-start; white-space: normal;
+                       min-width: 0; max-width: 100%; }
+  .scenario .chiffre .somme { white-space: nowrap; }
+  table { font-size: 0.9rem; }
+  th, td { padding: 0.5rem 0.45rem; }
+  details.section > .dedans { padding-left: 0.6rem; }
+  .fiches { grid-template-columns: 1fr; }
+  .fiches.reperes { grid-template-columns: 1fr; }
+  h2 { margin-top: 2.25rem; }
+  section.cle { padding: 1.25rem 1rem 1rem; }
+  .partage > .partager,
+  .partage > .partager-x { flex: 1 1 100%; justify-content: center; }
+  .partage > .etat { flex: 1 1 100%; }
+  form .grille { gap: 0.9rem; }
+}
+.cadre-carte.en-image { min-width: 36rem; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .chargement .jauge > span { width: 100%; }
+  body.calcul-en-cours::after { width: 100%; }
+}
+.variante-etroite { display: none; }
+@media (max-width: 799.98px) {
+  .variante-etroite { display: block; }
+}
+.pastilles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+@keyframes glisse {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(333%); }
+}
+:root[data-edition="neutre"] {
+  --fond: #f6f7f8;
+  --fond-appui: #ebeef1;
+  --texte: #1b2530;
+  --texte-doux: #475463;
+  --texte-tres-doux: #586574;
+  --trait: #cdd4dc;
+  --surlignage: #faf3e6;
+  --trait-champ: #6f7c8b;
+  --petrole: #26323f;
+  --petrole-fonce: #1b2530;
+  --lueur: #40566b;
+  --lueur-appel: #4a6078;
+  --turquoise: #8fc1b5;
+  --safran: #ead3ac;
+  --accent: #1f5a96;
+  --accent-doux: #e6eef7;
+  --info-fond: #e6eef7;
+  --info-bord: #1f5a96;
+  --or: #1f5a96;
+  --or-texte: #26323f;
+  --sur-or: #ffffff;
+  --titre: #26323f;
+  --lien: #1f5a96;
+  --focus: #b45309;
+  --sur-creme: #1b2530;
+  --sur-creme-doux: #475463;
+  --sur-creme-accent: #1f5a96;
+  --creme-trait: #cdd4dc;
+  --bandeau: #26323f;
+  --bandeau-doux: #d3dce5;
+  --bandeau-vif: #ead3ac;
+  --ombre: 0 1px 2px rgb(27 37 48 / 0.06), 0 4px 16px rgb(27 37 48 / 0.07);
+  
+  --jost: "Public Sans", "Public Sans repli", system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root[data-edition="neutre"] :is(header.bandeau, .affiche, .carte-partage, .carte-appel, .zone-petrole) {
+  --fond: #26323f;
+  --fond-carte: #1b2530;
+  --fond-appui: #334252;
+  --fond-defilant: #26323f;
+  --texte-doux: #d3dce5;
+  --texte-tres-doux: #b4c0cc;
+  --trait: #46586a;
+  --trait-champ: #8496a8;
+  --accent: #ead3ac;
+  --accent-doux: #3a4a5b;
+  --or: #ead3ac;
+  --sur-or: #1b2530;
+  --or-texte: #ead3ac;
+  --focus: #ead3ac;
+}
+:root[data-edition="neutre"] footer {
+  --texte: #dbe2e9; --lien: #a9cbea; --focus: #ead3ac; --trait-champ: #6f8194;
+}
+:root[data-edition="neutre"] .affiche::before {
+  background:
+    linear-gradient(to bottom, rgb(38 50 63 / 0), var(--petrole)),
+    linear-gradient(90deg, var(--petrole) 40%, var(--lueur));
+}
+:root[data-edition="neutre"] .affiche h1 .cle-texte {
+  background: linear-gradient(transparent 62%, rgb(234 211 172 / 0.35) 62%);
+}
+:root[data-edition="neutre"] header.bandeau .nom .site {
+  font-family: var(--titres); font-size: var(--t-lead); font-weight: 700; color: inherit;
+}
+:root[data-edition="neutre"] header.bandeau .nom a:hover .site { color: var(--or); }
+@media (min-width: 48rem) {
+  :root[data-edition="neutre"] .scenarios { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+</style>
+<link rel="stylesheet" href="../../moteur/style.css" media="print" onload="this.media='all'" data-feuille>
+<noscript><link rel="stylesheet" href="../../moteur/style.css"></noscript>
+</head>
+<body>
+
+<p id="annonce" class="hors-ecran" role="status" aria-live="polite"></p>
+<noscript><div class="erreur">Le calcul se fait dans votre navigateur et a besoin de JavaScript : les pages se lisent sans, mais le simulateur ne calcule pas.</div></noscript>
+<div id="entete"><a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="bandeau"><div class="interieur">
+  <p class="nom"><a href="../"><img class="logo" src="../../moteur/icone.svg" alt="" width="32" height="32"><span class="marque"><span class="site">Retraite à comptes notionnels</span></span></a></p>
+  <button type="button" class="affichage" aria-haspopup="dialog" aria-controls="affichage"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg><span>Affichage</span></button>
+  <button type="button" class="menu" aria-expanded="false" aria-controls="navigation"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg><span>Menu</span></button>
+  <nav id="navigation" aria-label="Navigation principale"><span class="groupe"><span class="etiquette">L&#x27;essentiel</span><span class="liens"><a href="../">Simuler</a><a href="../cout/">Coût</a><a href="../risque/">Les risques</a><a href="../saviez-vous/">Le saviez-vous ?</a></span></span><span class="groupe secondaire"><span class="etiquette">Pour vérifier</span><button type="button" class="deplier" aria-expanded="true" aria-controls="pages-a-verifier">Pour vérifier<svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></button><span class="liens" id="pages-a-verifier"><a href="../regimes/">Les régimes de retraite</a><a href="./" aria-current="page">Carrières types</a><a href="../avantages/">Droits non cotisés</a><a href="../methode/">Méthode et sources</a></span></span></nav>
+</div></header></div>
+<main id="contenu" tabindex="-1" data-prerendu="/cas-types">
+<div class="affiche"><p class="surtitre">Carrières types</p><h1>Treize carrières, <span class="cle-texte">sept générations.</span></h1><p class="chapeau">Pour chaque métier et chaque année de naissance, ce que vaudraient les seules cotisations, comparé à celle d'aujourd'hui. <strong>Rouge : moins. Vert : plus.</strong></p></div>
+
+<div class="note"><strong>Ces pourcentages comparent deux promesses</strong>,
+pour la même carrière. Le plus sûr est l'écart entre les lignes : à cotisation
+égale, ce qu'un militaire touche de plus ou de moins qu'un artisan.<span class="mot"><button type="button" class="terme appel" aria-expanded="false" aria-label="Et le niveau général ?"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></svg></button><span class="bulle" role="note" popover>Il dépend aussi d'un réglage annuel : le
+facteur commun qui, chaque année, ramènerait toutes les pensions à ce que les
+cotisations permettent de payer. Le modèle le calcule mais ne l'applique
+jamais, et chaque système a le sien. Un facteur commun laisserait ces cases inchangées, une case
+étant déjà un rapport de deux pensions. Mais il y a trois coefficients, un par
+système : les ramener chacun à SON équilibre déplacerait les écarts, de 61
+points en médiane sur les 80 cases de cette grille. Le simulateur montre, carrière par carrière, ce que les recettes
+de chaque système paient de la pension qu'il promet.
+
+<a href="../cout/#cout-equilibre" data-vers="cout-equilibre">La page Coût le
+chiffre</a>.</span></span></div>
+
+<div class="fiches reperes"><div class="fiche"><div class="valeur">Profession libérale</div><div class="etiquette">La carrière la mieux traitée</div><div class="precision">-32 %, génération 2000, système 2</div></div><div class="fiche"><div class="valeur">Militaire non officier</div><div class="etiquette">La moins bien traitée</div><div class="precision">-89 %, génération 2000, système 2</div></div><div class="fiche"><div class="valeur">57 points</div><div class="etiquette">Ce qui les sépare</div></div></div>
+
+<p class="discret">Les systèmes 2 et 3 sont des calculs théoriques : un compte notionnel pur, sur la part salariale seule, puis
+sur les deux parts. Aucun n'est un projet de réforme.
+Le modèle calcule aussi deux variantes qui conservent les droits acquis à la
+bascule ; le site ne les compare pas.</p>
+<fieldset class="onglets"><legend>Système affiché</legend><input type="radio" name="grille" id="grille-notionnel_retroactif" checked><label for="grille-notionnel_retroactif">2. Part salariale seule</label><input type="radio" name="grille" id="grille-notionnel_retroactif_employeur"><label for="grille-notionnel_retroactif_employeur">3. Les deux parts</label></fieldset>
+<div class="panneaux"><div class="panneau" data-onglet="notionnel_retroactif"><h2>Le compte notionnel sur la seule part salariale <span class="badge contrefactuel">théorique</span></h2><div class="defilant" tabindex="0" role="region" aria-label="Compte notionnel, part salariale seule, carrière recalculée depuis 1941 : écart de pension au système actuel, par cas type et par génération"><table><caption><span>Compte notionnel, part salariale seule, carrière recalculée depuis 1941 : écart de pension au système actuel, par cas type et par génération</span></caption><thead><tr><th class="" scope="col">Cas type</th><th class="nombre" scope="col">1940</th><th class="nombre" scope="col">1950</th><th class="nombre" scope="col">1960</th><th class="nombre" scope="col">1970</th><th class="nombre" scope="col">1980</th><th class="nombre" scope="col">1990</th><th class="nombre" scope="col">2000</th></tr></thead><tbody><tr><th class="" scope="row">Salarié au niveau du SMIC, carrière complète</th><td class="nombre" style="background: rgba(162, 71, 46, 0.24)">-80 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.23)">-76 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.22)">-73 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.21)">-69 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.21)">-70 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.22)">-72 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.22)">-74 %</td></tr><tr><th class="" scope="row">Salarié au salaire moyen</th><td class="nombre" style="background: rgba(162, 71, 46, 0.25)">-82 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.23)">-77 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.22)">-73 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.21)">-71 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.22)">-72 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.22)">-74 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.23)">-76 %</td></tr><tr><th class="" scope="row">Cadre du privé</th><td class="nombre" style="background: rgba(162, 71, 46, 0.25)">-83 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.23)">-78 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.21)">-71 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.20)">-68 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.21)">-69 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.21)">-70 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.21)">-71 %</td></tr><tr><th class="" scope="row">Carrière interrompue (5 ans hors emploi)</th><td class="nombre" style="background: rgba(162, 71, 46, 0.25)">-83 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.24)">-80 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.23)">-75 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.22)">-74 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.23)">-75 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.23)">-77 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.23)">-78 %</td></tr><tr><th class="" scope="row">Fonctionnaire sédentaire (catégorie B)</th><td class="nombre" style="background: rgba(162, 71, 46, 0.26)">-86 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.25)">-84 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.24)">-81 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.24)">-78 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.24)">-78 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.24)">-79 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.24)">-80 %</td></tr><tr><th class="" scope="row">Fonctionnaire de catégorie active (départ anticipé)</th><td class="nombre" style="background: rgba(162, 71, 46, 0.26)">-85 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.25)">-84 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.24)">-80 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.24)">-79 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.24)">-79 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.24)">-79 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.24)">-80 %</td></tr><tr><th class="" scope="row">Militaire non officier (radiation après vingt-sept ans et demi de services)</th><td class="nombre" style="background: rgba(162, 71, 46, 0.28)">-93 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.28)">-93 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.28)">-92 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.28)">-92 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.27)">-90 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.27)">-89 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.27)">-89 %</td></tr><tr><th class="" scope="row">Agent de conduite SNCF</th><td class="nombre" style="background: rgba(162, 71, 46, 0.27)">-92 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.27)">-91 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.27)">-91 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.26)">-87 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.26)">-86 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.25)">-82 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.23)">-76 %</td></tr><tr><th class="" scope="row">Agent des industries électriques et gazières</th><td class="nombre" style="background: rgba(162, 71, 46, 0.27)">-90 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.27)">-89 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.26)">-86 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.24)">-79 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.23)">-78 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.23)">-76 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.23)">-78 %</td></tr><tr><th class="" scope="row">Artisan</th><td class="nombre" style="background: rgba(162, 71, 46, 0.13)">-44 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.11)">-37 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.08)">-27 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.07)">-22 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.08)">-26 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.10)">-32 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.11)">-37 %</td></tr><tr><th class="" scope="row">Chef d&#x27;exploitation agricole</th><td class="nombre" style="background: rgba(162, 71, 46, 0.18)">-58 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.17)">-55 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.14)">-46 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.13)">-44 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.12)">-42 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.13)">-44 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.14)">-47 %</td></tr><tr><th class="" scope="row">Profession libérale</th><td class="nombre" style="background: rgba(162, 71, 46, 0.18)">-60 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.16)">-52 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.09)">-30 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.08)">-27 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.08)">-27 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.09)">-29 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.10)">-32 %</td></tr><tr><th class="" scope="row">Agent contractuel de la fonction publique</th><td class="nombre" style="background: rgba(162, 71, 46, 0.24)">-81 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.23)">-78 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.22)">-73 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.22)">-72 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.22)">-73 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.22)">-75 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.23)">-76 %</td></tr></tbody></table></div><p class="discret">Les générations anciennes sont les plus touchées : elles ont cotisé à des taux plus bas que les suivantes, pour une pension à peu près aussi élevée au regard du salaire.</p></div><div class="panneau" data-onglet="notionnel_retroactif_employeur" hidden><h2>Le compte notionnel sur les deux parts <span class="badge contrefactuel">théorique</span></h2><div class="defilant" tabindex="0" role="region" aria-label="Compte notionnel, part salariale et patronale, carrière recalculée depuis 1941 : écart de pension au système actuel, par cas type et par génération"><table><caption><span>Compte notionnel, part salariale et patronale, carrière recalculée depuis 1941 : écart de pension au système actuel, par cas type et par génération</span></caption><thead><tr><th class="" scope="col">Cas type</th><th class="nombre" scope="col">1940</th><th class="nombre" scope="col">1950</th><th class="nombre" scope="col">1960</th><th class="nombre" scope="col">1970</th><th class="nombre" scope="col">1980</th><th class="nombre" scope="col">1990</th><th class="nombre" scope="col">2000</th></tr></thead><tbody><tr><th class="" scope="row">Salarié au niveau du SMIC, carrière complète</th><td class="nombre" style="background: rgba(162, 71, 46, 0.14)">-47 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.11)">-38 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.10)">-33 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.07)">-25 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.08)">-26 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.09)">-31 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.11)">-36 %</td></tr><tr><th class="" scope="row">Salarié au salaire moyen</th><td class="nombre" style="background: rgba(162, 71, 46, 0.16)">-53 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.12)">-42 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.10)">-33 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.09)">-29 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.10)">-32 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.11)">-36 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.12)">-40 %</td></tr><tr><th class="" scope="row">Cadre du privé</th><td class="nombre" style="background: rgba(162, 71, 46, 0.15)">-50 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.12)">-39 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.07)">-25 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.05)">-18 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.06)">-20 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.07)">-23 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.08)">-25 %</td></tr><tr><th class="" scope="row">Carrière interrompue (5 ans hors emploi)</th><td class="nombre" style="background: rgba(162, 71, 46, 0.17)">-56 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.15)">-50 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.11)">-38 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.11)">-37 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.12)">-39 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.13)">-43 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.14)">-46 %</td></tr><tr><th class="" scope="row">Fonctionnaire sédentaire (catégorie B)</th><td class="nombre" style="background: rgba(162, 71, 46, 0.18)">-62 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.13)">-42 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.05)">-16 %</td><td class="nombre" style="background: rgba(90, 116, 80, 0.02)">+5 %</td><td class="nombre" style="background: rgba(90, 116, 80, 0.03)">+10 %</td><td class="nombre" style="background: rgba(90, 116, 80, 0.02)">+8 %</td><td class="nombre" style="background: rgba(90, 116, 80, 0.01)">+2 %</td></tr><tr><th class="" scope="row">Fonctionnaire de catégorie active (départ anticipé)</th><td class="nombre" style="background: rgba(162, 71, 46, 0.13)">-45 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.12)">-40 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.06)">-21 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.03)">-11 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.01)">-4 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.01)">-3 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.01)">-4 %</td></tr><tr><th class="" scope="row">Militaire non officier (radiation après vingt-sept ans et demi de services)</th><td class="nombre" style="background: rgba(162, 71, 46, 0.25)">-83 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.23)">-78 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.20)">-68 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.17)">-57 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.13)">-43 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.12)">-39 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.12)">-41 %</td></tr><tr><th class="" scope="row">Agent de conduite SNCF</th><td class="nombre" style="background: rgba(162, 71, 46, 0.24)">-81 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.21)">-71 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.19)">-63 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.11)">-36 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.10)">-33 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.05)">-17 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.12)">-40 %</td></tr><tr><th class="" scope="row">Agent des industries électriques et gazières</th><td class="nombre" style="background: rgba(162, 71, 46, 0.23)">-77 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.21)">-71 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.18)">-60 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.11)">-35 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.09)">-29 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.07)">-22 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.08)">-27 %</td></tr><tr><th class="" scope="row">Artisan</th><td class="nombre" style="background: rgba(162, 71, 46, 0.13)">-44 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.11)">-37 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.08)">-27 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.07)">-22 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.08)">-26 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.10)">-32 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.11)">-37 %</td></tr><tr><th class="" scope="row">Chef d&#x27;exploitation agricole</th><td class="nombre" style="background: rgba(162, 71, 46, 0.18)">-58 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.17)">-55 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.14)">-46 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.13)">-44 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.12)">-42 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.13)">-44 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.14)">-47 %</td></tr><tr><th class="" scope="row">Profession libérale</th><td class="nombre" style="background: rgba(162, 71, 46, 0.18)">-60 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.16)">-52 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.09)">-30 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.08)">-27 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.08)">-27 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.09)">-29 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.10)">-32 %</td></tr><tr><th class="" scope="row">Agent contractuel de la fonction publique</th><td class="nombre" style="background: rgba(162, 71, 46, 0.15)">-51 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.13)">-44 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.10)">-34 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.09)">-30 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.10)">-34 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.11)">-38 %</td><td class="nombre" style="background: rgba(162, 71, 46, 0.13)">-42 %</td></tr></tbody></table></div><p class="discret">Toutes les lignes bougent, sauf celles des non-salariés — artisan, exploitant agricole, profession libérale — qui n&#x27;ont pas d&#x27;employeur et pour qui ce système est le système 2. Les lignes publiques bougent le plus : la contribution de leur employeur est un taux d&#x27;équilibre, sans commune mesure avec la part patronale d&#x27;un salarié.</p></div></div>
+<p class="discret">« Aujourd'hui » n'est pas un point fixe : le système actuel
+manque déjà de 0,17 % du PIB en 2025,
+5,1 Md €, et le Conseil d'orientation
+des retraites projette qu'il en manquera
+2,39 % en 2070,
+71 Md € au PIB de 2025.
+Comparer un calcul au système actuel, c'est donc le comparer à un système
+qui dérive.</p>
+
+<p class="actions"><a class="bouton" href="../">Calculer sur ma
+carrière</a><a href="../methode/">Comment c'est calculé</a></p>
+
+<div class="tranche alt"><h2>Pour aller plus loin</h2>
+
+<details class="section"><summary><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg><span>Qui sont ces treize carrières</span></summary><div class="dedans"><dl class="gloses"><dt>Salarié au niveau du SMIC, carrière complète</dt><dd>Carrière longue à bas salaire : le cas où les minima pèsent le plus.</dd><dt>Salarié au salaire moyen</dt><dd>Référence centrale.</dd><dt>Cadre du privé</dt><dd>Forte part de rémunération au-dessus du plafond.</dd><dt>Carrière interrompue (5 ans hors emploi)</dt><dd>Cinq années sans cotisation. Le système actuel les couvre par des trimestres assimilés, par l&#x27;AVPF (qui porte au compte un salaire au SMIC) et par la majoration de durée d&#x27;assurance ; le compte notionnel ne couvre rien. Les deux premiers ne se voient guère ici : sur une carrière de plus de vingt-cinq années portées au compte, les années au SMIC n&#x27;entrent pas dans les vingt-cinq meilleures, et les trimestres assimilés ne servent que si la durée requise n&#x27;est pas atteinte. C&#x27;est un résultat, pas une omission.</dd><dt>Fonctionnaire sédentaire (catégorie B)</dt><dd>Traitement indiciaire hors primes ; les primes relèvent du RAFP.</dd><dt>Fonctionnaire de catégorie active (départ anticipé)</dt><dd>Aide-soignant, agent technique territorial : l&#x27;emploi est classé, et l&#x27;article L. 24 lui ouvre la pension cinq ans avant les sédentaires — cinquante-cinq ans jusqu&#x27;à la génération 1956, cinquante-sept ensuite, cinquante-neuf pour celles que la réforme de 2023 atteint. Il ne part pas pour autant à cet âge : comme les actifs de la CNRACL, mis en paiement à 61 ans en 2025 et presque tous sans décote, il attend le taux plein, que le classement lui ouvre plus tôt qu&#x27;aux sédentaires.</dd><dt>Militaire non officier (radiation après vingt-sept ans et demi de services)</dt><dd>La pension militaire ne s&#x27;ouvre pas à un âge mais à une durée : dix-sept ans de services pour un non-officier. C&#x27;est le départ le plus précoce du système, et celui qu&#x27;un compte notionnel déplace le plus : plus de trente ans de rente pour vingt-sept ans et demi de cotisations. Le cas type est le militaire moyen des départs de 2024, radié à quarante-huit ans et demi, à la solde moyenne de tous, officiers compris. Il lui manque les bénéfices de campagne et les bonifications de service aérien, que le simulateur ne saisit pas. La solde indiciaire seule ouvre des droits ; les indemnités, plus lourdes que les primes de la fonction publique civile, relèvent du RAFP.</dd><dt>Agent de conduite SNCF</dt><dd>Écart à l&#x27;âge de référence parmi les plus élevés du système : cinquante ans jusqu&#x27;aux départs de 2016, cinquante-quatre au terme de la montée en charge. Entré avant 2009, il ajoute à ses services jusqu&#x27;à cinq ans de bonification de traction. Le régime est fermé aux embauches depuis 2020, et la règle en tire la conséquence : la génération 2000, entrée après la fermeture, relève du régime général et liquide à l&#x27;âge de celui-ci.</dd><dt>Agent des industries électriques et gazières</dt><dd>Régime spécial fermé aux embauches depuis 2023. L&#x27;agent, à qui le calcul prête dix-sept ans de services actifs, part à l&#x27;âge du millésime de départ : cinquante-cinq ans jusqu&#x27;en 2016, cinquante-neuf à compter de 2034.</dd><dt>Artisan</dt><dd>Assiette de cotisation plus faible que celle d&#x27;un salarié.</dd><dt>Chef d&#x27;exploitation agricole</dt><dd>Retraite majoritairement forfaitaire aujourd&#x27;hui : la part non contributive disparaît intégralement dans les systèmes notionnels.</dd><dt>Profession libérale</dt><dd>Régime de base CNAVPL et complémentaire Cipav, la section par défaut, à 1,9 salaire moyen depuis le 1er janvier 2027 : il y touche 2 282 € par mois en 2024, sept dixièmes des carrières complètes que la DREES observe (3 220 €), comme il le faisait à 1,5 quand la Cipav était servie trop haut ; il en touchait la moitié une fois ses classes corrigées. Un libéral d&#x27;une section spécialisée — auxiliaires médicaux, pharmaciens, notaires — aurait un complémentaire différent, et celui-là n&#x27;est pas paramétré. Il a porté jusqu&#x27;au 22 septembre 2026 une règle à lui, « ouverture plus deux ans », qui n&#x27;était qu&#x27;un contournement : le moteur ne savait pas opposer de durée à une carrière tout en points, et le taux plein lui rendait donc l&#x27;âge d&#x27;ouverture. Le défaut corrigé, la règle ordinaire le date comme les autres, et le COR la confirme — son cas type n° 13, un médecin libéral de secteur 1 né en 1960, « peut prétendre à un départ à 62 ans » et « atteint le taux plein à 66 ans et 9 mois », quand cette fiche donne 62,00 et 67,00 pour la même génération.</dd><dt>Agent contractuel de la fonction publique</dt><dd>Régime général + Ircantec.</dd></dl></div></details>
+<details class="section"><summary><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg><span>Fonctionnaire et salarié : la comparaison que cette grille ne fait pas</span></summary><div class="dedans">
+<p>Le jaune budgétaire « Pensions » annexé au projet de loi de finances pour
+2027 cite deux mesures de la DREES. Pour la génération née en 1958,
+<strong>appliquer aux fonctionnaires de l'État les règles de calcul du régime
+général relèverait leur pension de 1,5 % en moyenne</strong> : 62 % y
+gagneraient, 32 % y perdraient, et 6 % n'y verraient pas de différence notable
+(<em>Les Dossiers de la DREES</em> n° 103, novembre 2022). Et le
+<span class="mot"><span class="terme" role="button" tabindex="0" aria-expanded="false">taux de remplacement</span><span class="bulle" role="note" popover>La première pension rapportée au dernier revenu d&#x27;activité : 60 % veut dire que la pension vaut 60 % de ce que vous gagniez juste avant de partir. Les deux termes sont pris dans la MÊME unité : deux bruts, ou deux nets là où la page affiche des nets.</span></span> est un peu plus haut au régime général que
+dans la fonction publique de l'État : 74,8 % contre 73,8 % (DREES, <em>Les
+retraités et les retraites</em>, 2025). Selon le jaune, l'avantage apparent
+d'une pension calculée sur les six derniers mois de traitement est compensé par
+une assiette qui laisse de côté les primes, plus d'un cinquième de la
+rémunération brute.</p>
+<p>La grille ne compare pas deux jeux de règles sur un même salaire : l'écart
+entre la ligne du fonctionnaire sédentaire et celle du salarié mêle ce que
+chacun a cotisé et ce que ses règles lui promettent, sans dire lequel des deux
+régimes est le plus généreux. La comparaison de la DREES se refait sur une
+carrière, au <a href="../">simulateur</a> : la même saisie,
+primes comprises, sous le statut de fonctionnaire de l'État, puis sous celui de
+salarié du privé.</p></div></details>
+<details class="section"><summary><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg><span>À quel âge chacun part, et pourquoi</span></summary><div class="dedans"><p class="discret">Un cas type ne porte pas un âge de départ mais une RÈGLE, et chaque génération liquide donc au sien. La plupart partent dès le <span class="mot"><span class="terme" role="button" tabindex="0" aria-expanded="false">taux plein</span><span class="bulle" role="note" popover>Le taux de pension entier, sans décote : on l&#x27;obtient avec la durée exigée, ou à l&#x27;âge où la décote s&#x27;annule quelle que soit la durée.</span></span>, qui dépend à la fois de l'âge légal et de la durée requise de leur génération. Ceux dont un statut commande le départ (agent de conduite, agent des IEG) partent à l'âge que ce statut leur ouvre. L'agent de catégorie active pourrait partir ainsi, mais il attend, comme les actifs de la CNRACL, le taux plein que son classement avance. Le militaire, lui, part à une DURÉE de services, pas à un âge. Ce sont les âges des systèmes 1 à 3.</p><div class="defilant" tabindex="0" role="region" aria-label="Âge de liquidation de chaque cas type, par génération"><table><caption><span>Âge de liquidation de chaque cas type, par génération</span></caption><thead><tr><th class="" scope="col">Cas type</th><th class="nombre" scope="col">1940</th><th class="nombre" scope="col">1950</th><th class="nombre" scope="col">1960</th><th class="nombre" scope="col">1970</th><th class="nombre" scope="col">1980</th><th class="nombre" scope="col">1990</th><th class="nombre" scope="col">2000</th></tr></thead><tbody><tr><th class="" scope="row">Salarié au niveau du SMIC, carrière complète</th><td class="nombre">60 ans</td><td class="nombre">60 ans</td><td class="nombre">60 ans</td><td class="nombre">61 ans et 9 mois</td><td class="nombre">62 ans</td><td class="nombre">62 ans</td><td class="nombre">62 ans</td></tr><tr><th class="" scope="row">Salarié au salaire moyen</th><td class="nombre">60 ans et 3 mois</td><td class="nombre">61 ans et 6 mois</td><td class="nombre">62 ans et 9 mois</td><td class="nombre">64 ans</td><td class="nombre">64 ans</td><td class="nombre">64 ans</td><td class="nombre">64 ans</td></tr><tr><th class="" scope="row">Cadre du privé</th><td class="nombre">62 ans et 3 mois</td><td class="nombre">63 ans et 6 mois</td><td class="nombre">64 ans et 9 mois</td><td class="nombre">66 ans</td><td class="nombre">66 ans</td><td class="nombre">66 ans</td><td class="nombre">66 ans</td></tr><tr><th class="" scope="row">Carrière interrompue (5 ans hors emploi)</th><td class="nombre">60 ans</td><td class="nombre">60 ans</td><td class="nombre">62 ans</td><td class="nombre">64 ans</td><td class="nombre">64 ans</td><td class="nombre">64 ans</td><td class="nombre">64 ans</td></tr><tr><th class="" scope="row">Fonctionnaire sédentaire (catégorie B)</th><td class="nombre">60 ans</td><td class="nombre">62 ans et 6 mois</td><td class="nombre">63 ans et 9 mois</td><td class="nombre">65 ans</td><td class="nombre">65 ans</td><td class="nombre">65 ans</td><td class="nombre">65 ans</td></tr><tr><th class="" scope="row">Fonctionnaire de catégorie active (départ anticipé)</th><td class="nombre">59 ans et 6 mois</td><td class="nombre">60 ans</td><td class="nombre">62 ans</td><td class="nombre">62 ans</td><td class="nombre">62 ans</td><td class="nombre">62 ans</td><td class="nombre">62 ans</td></tr><tr><th class="" scope="row">Militaire non officier (radiation après vingt-sept ans et demi de services)</th><td class="nombre">48 ans et 6 mois</td><td class="nombre">48 ans et 6 mois</td><td class="nombre">48 ans et 6 mois</td><td class="nombre">48 ans et 6 mois</td><td class="nombre">48 ans et 6 mois</td><td class="nombre">48 ans et 6 mois</td><td class="nombre">48 ans et 6 mois</td></tr><tr><th class="" scope="row">Agent de conduite SNCF</th><td class="nombre">50 ans</td><td class="nombre">50 ans</td><td class="nombre">50 ans</td><td class="nombre">51 ans et 4 mois</td><td class="nombre">54 ans</td><td class="nombre">54 ans</td><td class="nombre">63 ans</td></tr><tr><th class="" scope="row">Agent des industries électriques et gazières</th><td class="nombre">55 ans</td><td class="nombre">55 ans</td><td class="nombre">55 ans</td><td class="nombre">57 ans et 9 mois</td><td class="nombre">59 ans</td><td class="nombre">59 ans</td><td class="nombre">59 ans</td></tr><tr><th class="" scope="row">Artisan</th><td class="nombre">64 ans</td><td class="nombre">64 ans et 6 mois</td><td class="nombre">65 ans et 9 mois</td><td class="nombre">67 ans</td><td class="nombre">67 ans</td><td class="nombre">67 ans</td><td class="nombre">67 ans</td></tr><tr><th class="" scope="row">Chef d&#x27;exploitation agricole</th><td class="nombre">60 ans</td><td class="nombre">60 ans</td><td class="nombre">61 ans</td><td class="nombre">62 ans</td><td class="nombre">62 ans</td><td class="nombre">62 ans</td><td class="nombre">62 ans</td></tr><tr><th class="" scope="row">Profession libérale</th><td class="nombre">65 ans</td><td class="nombre">65 ans</td><td class="nombre">67 ans</td><td class="nombre">67 ans</td><td class="nombre">67 ans</td><td class="nombre">67 ans</td><td class="nombre">67 ans</td></tr><tr><th class="" scope="row">Agent contractuel de la fonction publique</th><td class="nombre">64 ans</td><td class="nombre">64 ans et 6 mois</td><td class="nombre">65 ans et 9 mois</td><td class="nombre">67 ans</td><td class="nombre">67 ans</td><td class="nombre">67 ans</td><td class="nombre">67 ans</td></tr></tbody></table></div></div></details>
+</div>
+</main>
+<footer>
+<div class="interieur">
+  <div class="colonnes">
+    <div class="colonne"><h2>Retraite à comptes notionnels</h2>
+    <p><strong>Ce simulateur n'a aucune valeur officielle.</strong> Il n'émane
+    d'aucune caisse et ne vaut ni relevé de carrière, ni estimation de vos droits.
+    Seule votre caisse fait foi
+    (<a href="https://www.info-retraite.fr/">info-retraite.fr</a>).
+    Comment marche chaque régime : <a href="../regimes/">les régimes de retraite</a>.</p></div>
+    <div class="colonne"><h2>Modèle ouvert</h2>
+    <p>Code et données sur <a href="https://github.com/g-pliberal/retraitecomptenotionelle">GitHub</a> (code sous licence
+    Apache 2.0, infographies et textes sous
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>).</p></div>
+    <div class="colonne"><h2>Avant de citer un chiffre</h2>
+    <p>Pensions et salaires s'affichent au net ou au brut, à votre choix, par la
+    bascule « Montants » ; le tout en euros constants de l'année de référence.
+    Les séries d'avant 1950 et les paramètres de régime restent saisis à la main :
+    <a href="https://github.com/g-pliberal/retraitecomptenotionelle/blob/main/docs/limites.md">lire les limites</a>.</p></div>
+  </div>
+</div>
+</footer>
+<dialog id="affichage" closedby="any" aria-labelledby="titre-affichage"><div class="reglages">
+<div class="tete"><h2 id="titre-affichage">Affichage</h2><button type="button" data-fermer>Fermer</button></div>
+<fieldset><legend>Taille du texte</legend><div class="pastilles"><label><input type="radio" name="taille" value="normal" checked>Normale</label><label><input type="radio" name="taille" value="grand">Grande</label><label><input type="radio" name="taille" value="tres-grand">Très grande</label></div></fieldset>
+<fieldset><legend>Police de caractères</legend><div class="pastilles"><label><input type="radio" name="police" value="standard" checked>Standard</label><label><input type="radio" name="police" value="lisible">Très lisible</label></div></fieldset>
+<fieldset><legend>Espacement du texte</legend><div class="pastilles"><label><input type="radio" name="interligne" value="normal" checked>Normal</label><label><input type="radio" name="interligne" value="large">Aéré</label></div></fieldset>
+<p><button type="button" data-retablir>Rétablir les réglages par défaut</button></p>
+<p class="ou">Ces choix restent dans votre navigateur : rien n'en sort.</p>
+</div></dialog>
+<script type="module" src="../../moteur/js/routeur.js"></script>
+</body>
+</html>

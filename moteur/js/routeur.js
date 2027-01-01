@@ -26,7 +26,7 @@
  */
 import { CLES_MODELISATION, CODES_SANS_EMPLOI } from "./cles.js";
 import { ecrireAdresse, lireAdresse } from "./adresses.js";
-import { EDITION } from "./edition.js";
+import { EDITION, paquetDeLEdition } from "./edition.js";
 import * as gabarit from "./gabarit.js";
 import { NOMS_DE_MOIS } from "./calendrier.js";
 
@@ -156,7 +156,7 @@ async function preparer() {
     }
   }
 
-  contexte = new Contexte(paquet);
+  contexte = new Contexte(paquetDeLEdition(paquet));
   // Construit le simulateur du jeu de paramètres par défaut — séries, tables de
   // mortalité et catalogue des régimes. C'est la seule opération qui coûte, et
   // les simulations suivantes la réutilisent.
@@ -2550,7 +2550,7 @@ function polices() {
     policesDemandees = Promise.all([
       document.fonts?.load(`900 150px "Public Sans"`),
       document.fonts?.load(`700 32px "Public Sans"`),
-      document.fonts?.load(`500 52px "Jost"`),
+      EDITION.theme.policeDesTitres && document.fonts?.load(`500 52px "Jost"`),
     ].filter(Boolean)).catch(() => {});
   }
   return policesDemandees;
