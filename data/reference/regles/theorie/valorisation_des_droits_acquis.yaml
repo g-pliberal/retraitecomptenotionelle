@@ -20,7 +20,7 @@ ecrit:
 - le capital d'ouverture du compte, revalorisé jusqu'à la liquidation
 dates_qui_decident: [revenu.annee, liquidation.date_effet]
 versions:
-- id: valorisation_des_droits_acquis_proposition
+- id: valorisation_des_droits_acquis_theorie
   textes:
   - reference: docs/comptes_notionnels.md, le texte de la théorie (docs/architecture.md, § 3.1)
     article: § 3, les droits acquis à la bascule

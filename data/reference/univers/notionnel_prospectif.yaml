@@ -1,5 +1,5 @@
-# La proposition prospective, sur la part salariale : le droit réel jusqu'à la
-# bascule, la valorisation des droits acquis, puis les comptes notionnels.
+# Le compte ouvert à la bascule, sur la part salariale : le droit réel jusqu'à
+# elle, la valorisation des droits acquis, puis les comptes notionnels.
 schema_version: 1
 id: notionnel_prospectif
 nom: Notionnel dès {bascule}, part salariale

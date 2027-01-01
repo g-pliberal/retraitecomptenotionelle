@@ -40,7 +40,7 @@ PURS = ("notionnel_retroactif", "notionnel_prospectif",
 D_UN_PARTI = re.compile(
     r"parti libéral|libéral français|\bPLF\b|\bla proposition\b|\bdu parti\b|"
     r"scénarios? 6|scénarios 2 à 6|six scénarios|six totaux|garantie vieillesse|"
-    r"taux unique|fonds des mauvaises années|README", re.IGNORECASE)
+    r"taux unique|fonds des mauvaises années|README|\w+_proposition\b", re.IGNORECASE)
 
 
 @pytest.fixture(scope="module")
@@ -74,10 +74,17 @@ def test_chaque_fiche_de_la_theorie_cite_son_texte_et_une_source_publique(theori
 
 
 def test_rien_de_la_theorie_ne_nomme_un_parti():
-    """Ni son texte, ni ses fiches, ni le registre des lois."""
-    for chemin in (TEXTE, LOIS, *sorted(carte.THEORIE.glob("*.yaml"))):
-        trouves = D_UN_PARTI.findall(" ".join(chemin.read_text(encoding="utf-8").split()))
-        assert not trouves, f"{chemin.relative_to(RACINE)} : {trouves}"
+    """Ni son texte, ni ses fiches, ni le registre des lois, ni les comptes purs et
+    les couches qui les font."""
+    reference = RACINE_DONNEES / "reference"
+    tous = univers.charger()
+    piles = {couche for cle in PURS for couche in tous[cle].couches} - {univers.DROIT_REEL}
+    chemins = (TEXTE, LOIS, *sorted(carte.THEORIE.glob("*.yaml")),
+               *(reference / "univers" / f"{cle}.yaml" for cle in PURS),
+               *(reference / "couches" / f"{couche}.yaml" for couche in sorted(piles)))
+    trouves = {chemin.name: D_UN_PARTI.findall(" ".join(
+        chemin.read_text(encoding="utf-8").split())) for chemin in chemins}
+    assert {nom: mots for nom, mots in trouves.items() if mots} == {}
 
 
 def test_le_controle_refuse_une_theorie_mal_sourcee(theorie):

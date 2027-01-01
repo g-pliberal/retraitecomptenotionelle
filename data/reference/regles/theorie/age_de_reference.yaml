@@ -20,7 +20,7 @@ ecrit:
 - l'écart entre l'âge du départ et l'âge de référence
 dates_qui_decident: [liquidation.date_effet]
 versions:
-- id: age_de_reference_proposition
+- id: age_de_reference_theorie
   textes:
   - reference: docs/comptes_notionnels.md, le texte de la théorie (docs/architecture.md, § 3.1)
     article: § 3, l'âge

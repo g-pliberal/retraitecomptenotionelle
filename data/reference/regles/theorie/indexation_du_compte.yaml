@@ -20,7 +20,7 @@ ecrit:
 - le coefficient qui porte une cotisation de son année à la liquidation, et une pension de la liquidation à l'échéance
 dates_qui_decident: [revenu.annee, liquidation.date_effet, pension.echeance]
 versions:
-- id: indexation_du_compte_proposition
+- id: indexation_du_compte_theorie
   textes:
   - reference: docs/comptes_notionnels.md, le texte de la théorie (docs/architecture.md, § 3.1)
     article: § 1, les trois temps

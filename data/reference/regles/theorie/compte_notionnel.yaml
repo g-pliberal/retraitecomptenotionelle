@@ -20,7 +20,7 @@ ecrit:
 - le capital notionnel à la liquidation
 dates_qui_decident: [revenu.annee, liquidation.date_effet]
 versions:
-- id: compte_notionnel_proposition
+- id: compte_notionnel_theorie
   textes:
   - reference: docs/comptes_notionnels.md, le texte de la théorie (docs/architecture.md, § 3.1)
     article: § 1, les trois temps

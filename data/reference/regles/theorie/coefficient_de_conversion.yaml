@@ -20,7 +20,7 @@ ecrit:
 - la pension annuelle de répartition
 dates_qui_decident: [assure.naissance, liquidation.date_effet]
 versions:
-- id: coefficient_de_conversion_proposition
+- id: coefficient_de_conversion_theorie
   textes:
   - reference: docs/comptes_notionnels.md, le texte de la théorie (docs/architecture.md, § 3.1)
     article: § 1, les trois temps
@@ -76,7 +76,7 @@ versions:
     d'où son domaine.
   exemples: aucun trouvé
 approximations:
-- version: coefficient_de_conversion_proposition
+- version: coefficient_de_conversion_theorie
   ecart: >-
     En 2025, qu'Eurostat ne publie pas encore et que la projection de l'INSEE,
     ouverte en 2026, ne couvre pas, la table lit à tous les âges la loi de

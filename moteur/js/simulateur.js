@@ -776,7 +776,7 @@ export class Simulateur {
   }
 
   /**
-   * Un univers de la proposition sur cette carrière, telle quelle : l'âge légal
+   * Un univers notionnel sur cette carrière, telle quelle : l'âge légal
    * que l'univers ajoute, c'est à `carriereProposition` de l'appliquer. Le
    * régime unique ne remplace les autres que dans l'univers qui l'ajoute :
    * ailleurs, chaque régime prélève après la bascule ce qu'il prélève. Une
