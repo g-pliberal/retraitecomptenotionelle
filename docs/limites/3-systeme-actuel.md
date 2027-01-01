@@ -1141,7 +1141,7 @@ services liquidés, sous le pourcentage maximum.
 OpenFisca est un autre modèle ; les caisses, elles, publient des EXEMPLES —
 une carrière de trois lignes dont la réponse est écrite par l'organisme qui
 applique la règle. `tests/temoins/exemples_officiels.yaml` en transcrit
-<!--chiffre:entrees(tests/temoins/exemples_officiels.yaml:exemples)-->308<!--/-->, chacun avec sa source et sa date de vérification, et
+<!--chiffre:entrees(tests/temoins/exemples_officiels.yaml:exemples)-->338<!--/-->, chacun avec sa source et sa date de vérification, et
 `tests/test_oracle.py` les rejoue : le test construit la carrière — une
 affiliation, un salaire constant, le nombre de trimestres de l'exemple, l'âge
 d'entrée cherché au mois près — et compare la grandeur que l'exemple nomme.
@@ -1247,7 +1247,7 @@ de veille dit toujours.
 circulaire est antérieur à la règle qui le suit — ceux de 2018 valent pour le
 droit de 2018 — et une fiche de service-public est réécrite sans que son
 exemple le soit toujours : chaque désaccord se tranche par le texte, jamais
-par l'exemple seul. Mais quand les <!--chiffre:entrees(tests/temoins/exemples_officiels.yaml:exemples)-->308<!--/--> tombent justes ensemble, hors
+par l'exemple seul. Mais quand les <!--chiffre:entrees(tests/temoins/exemples_officiels.yaml:exemples)-->338<!--/--> tombent justes ensemble, hors
 les écarts connus que chacun déclare, sur une douzaine de sources et autant de
 règles, c'est le droit que le modèle applique, et non une
 lecture qu'il aurait de lui.
@@ -1258,7 +1258,7 @@ Le simulateur montre à qui est déjà parti la pension qu'il touche cette anné
 et non plus celle de son premier mois ramenée par l'indice des prix. Chaque
 régime la revalorise par son texte (`moteur/js/revalorisation.js`). L'écart n'est pas un détail : le
 salarié non cadre du cas type, parti en janvier 2012, touche en 2026
-<!--chiffre:mesure(aujourd_hui?generation=1950&niveau=0.8)-->−2,5<!--/--> % de
+<!--chiffre:mesure(aujourd_hui?generation=1950&niveau=0.8)-->−2,6<!--/--> % de
 moins que sa pension de départ ramenée par les prix — ce que la page lui
 affichait. Le calcul est exact là où un texte donne un coefficient ou une
 valeur de point ; ailleurs il est reconstitué, et le dépliant « Votre pension,

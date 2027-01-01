@@ -7260,9 +7260,9 @@ function bulleConventionAgircArrco(comparaison, simulateur) {
     (pension) => pension.montant > 0 && aboutit(pension.regime));
   if (!complementaire) return "";
   const duTaux = "Jusqu'en 2018, chaque entreprise choisissait son taux de "
-    + "cotisation à l'Agirc-Arrco, à partir d'un minimum. Nous ne connaissons pas "
-    + "celui de la vôtre : nous prenons la moyenne des entreprises. Les points que "
-    + "vous avez vraiment sont sur votre relevé de carrière.";
+    + "cotisation à l'Agirc-Arrco. Nous ne connaissons pas celui de la vôtre : "
+    + "nous prenons la moyenne des entreprises. Vos vrais points sont sur votre "
+    + "relevé de carrière.";
   const duPoint = "Votre complémentaire Agirc-Arrco est comptée à la valeur du point "
     + "d'aujourd'hui, revalorisée comme les prix jusqu'à votre départ : la "
     + "convention de « Mon estimation retraite », le simulateur officiel, "
@@ -20725,7 +20725,7 @@ export const MESURES_BLOCAGES = {
   // 18 % à 2,2 points.
   solde_moyen_proposition: -0.8,
   solde_moyen_actuel: -1.1,
-  dette_2070_proposition: 58,
+  dette_2070_proposition: 57,
   dette_2070_actuel: 66,
   coefficient_minimum: 0.86,
   decennie_coefficient_minimum: 2020,

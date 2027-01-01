@@ -5685,9 +5685,10 @@ def test_la_tranche_c_d_avant_2016_garde_le_coefficient_pour_age(simulateur):
     et « ne peuvent pas être attribués à taux plein avant l'âge de 67 ans »
     (Agirc-Arrco). Un cadre né le 15 janvier 1955 — le jour déclaré, puisque
     le mois du départ en dépend —, payé huit fois le salaire moyen et parti à
-    soixante-deux ans avec la durée, a 41 % de ses points Agirc sur la
+    soixante-deux ans avec la durée, a 38 % de ses points Agirc sur la
     tranche C d'avant 2016 : ils prennent 0,78, cinq ans avant soixante-sept
-    ans, les autres rien.
+    ans, les autres rien. Les deux comptes de points se retrouvent hors du
+    moteur, aux taux moyens des entreprises : 83 830,67 et 220 474,67.
     """
     scenario = simulateur.scenario_actuel
 
@@ -5701,11 +5702,11 @@ def test_la_tranche_c_d_avant_2016_garde_le_coefficient_pour_age(simulateur):
 
     pension = agirc(62)
     assert pension.detail.endswith(
-        "× coefficient d'anticipation 0.9093, dont 77,442.08 points de la tranche C "
+        "× coefficient d'anticipation 0.9163, dont 83,830.66 points de la tranche C "
         "d'avant 2016 au coefficient pour âge 0.7800")
-    part = 77_442.08 / 187_836.66
+    part = 83_830.66 / 220_474.65
     assert pension.montant == pytest.approx(
-        187_836.66 * 0.4352 * (1 - part + 0.78 * part), rel=1e-6)
+        220_474.65 * 0.4352 * (1 - part + 0.78 * part), rel=1e-6)
     # À soixante-sept ans, plus rien ; sous quatre plafonds, pas de tranche C.
     assert "coefficient" not in agirc(67).detail
     assert "coefficient" not in agirc(62, niveau=1.0).detail
@@ -5716,7 +5717,7 @@ def test_la_tranche_c_d_avant_2016_garde_le_coefficient_pour_age(simulateur):
     # 0,78 sur ces points, servis à 1,2841 € × 0,347798.
     apres = agirc(62, naissance=1960)
     assert apres.detail.endswith(
-        "dont 77,442.08 points de la tranche C d'avant 2016 au coefficient "
+        "dont 83,830.66 points de la tranche C d'avant 2016 au coefficient "
         "pour âge 0.7800")
     assert "valeur de service 0.446599 €" in apres.detail
 

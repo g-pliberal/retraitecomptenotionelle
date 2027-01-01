@@ -907,8 +907,8 @@ appliqué, année par année, à la distribution des pensions de l'échantillon
 interrégimes de 2020, déplacée du facteur que la grille donne : la pension
 moyenne que la garantie regarde, rapportée à celle du système actuel en 2020.
 Ce facteur vaut <!--chiffre:mesure(garantie?annee=2020&quoi=facteur)-->0,61<!--/--> en 2020 et <!--chiffre:mesure(garantie?annee=2070&quoi=facteur)-->0,94<!--/--> en 2070. La garantie coûte
-<!--chiffre:mesure(part_pib?scenario=garantie&annee=2026)-->0,92<!--/--> % du PIB en 2026 — <!--chiffre:mesure(cout_annee?scenario=garantie&annee=2026)-->28<!--/--> milliards d'euros de 2026, <!--chiffre:mesure(garantie?annee=2026&quoi=beneficiaires)-->6,7<!--/--> millions de
-bénéficiaires — et <!--chiffre:mesure(part_pib?scenario=garantie&annee=2070)-->1,00<!--/--> % en 2070 — <!--chiffre:mesure(cout_annee?scenario=garantie&annee=2070)-->40<!--/--> milliards, <!--chiffre:mesure(garantie?annee=2070&quoi=beneficiaires)-->9,3<!--/--> millions —, soit
+<!--chiffre:mesure(part_pib?scenario=garantie&annee=2026)-->0,91<!--/--> % du PIB en 2026 — <!--chiffre:mesure(cout_annee?scenario=garantie&annee=2026)-->28<!--/--> milliards d'euros de 2026, <!--chiffre:mesure(garantie?annee=2026&quoi=beneficiaires)-->6,7<!--/--> millions de
+bénéficiaires — et <!--chiffre:mesure(part_pib?scenario=garantie&annee=2070)-->1,00<!--/--> % en 2070 — <!--chiffre:mesure(cout_annee?scenario=garantie&annee=2070)-->39<!--/--> milliards, <!--chiffre:mesure(garantie?annee=2070&quoi=beneficiaires)-->9,3<!--/--> millions —, soit
 <!--chiffre:mesure(cumul_avenir?scenario=garantie)-->1615<!--/--> milliards constants cumulés sur la projection ; le passé, où le même
 déplacement est appliqué à rebours, en porte <!--chiffre:mesure(cumul_passe?scenario=garantie)-->3 152<!--/--> depuis 1959. Ces chiffres
 sont bruts des reprises sur succession ; la sous-section qui suit dit comment
@@ -1001,7 +1001,7 @@ sert ensuite des pensions plus fortes. Une recette hors du travail couvre une
 part de ce qui reste, depuis le 9 novembre 2026 : un point de taxe sur la valeur
 du terrain. La part de TVA qui va déjà aux retraites, gardée elle aussi jusqu'au
 31 décembre, leur est retirée dès la bascule. Les déficits s'accumulent en une
-dette : celle de la proposition en 2070 est de <!--chiffre:mesure(dette?scenario=6)-->58<!--/--> % du
+dette : celle de la proposition en 2070 est de <!--chiffre:mesure(dette?scenario=6)-->57<!--/--> % du
 PIB quand la moitié des reportés travaillent, de <!--chiffre:mesure(dette?scenario=6&emploi_reportes=1)-->48<!--/--> % quand tous le font,
 de <!--chiffre:mesure(dette?scenario=6&emploi_reportes=0)-->67<!--/--> % quand aucun, contre <!--chiffre:mesure(dette?scenario=1)-->66<!--/--> % pour le système actuel et <!--chiffre:mesure(dette?scenario=6&age_legal=aucun)-->78<!--/--> % pour
 la proposition sans âge légal. Son avantage sur le système actuel tient donc à

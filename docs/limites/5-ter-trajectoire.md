@@ -170,7 +170,7 @@ un modèle de population complet et une méthode qui n'a rien de commun avec
 celle-ci : il trouve <!--chiffre:cellule(data/reference/macro/comptes_retraite.csv:part_pib*100?annee=2024&poste=depenses)-->13,9<!--/--> % du PIB en 2024 et **<!--chiffre:cellule(data/reference/macro/comptes_retraite.csv:part_pib*100?annee=2070&poste=depenses)-->15,3<!--/--> % en 2070** (rapport annuel
 de juin 2026, champ « ensemble des régimes légalement obligatoires, y compris
 FSV, hors RAFP »). Le modèle, laissé à lui-même — sa masse de pensions mise à
-l'échelle de la dernière année publiée —, trouve <!--chiffre:mesure(part_pib?scenario=1&annee=2024)-->13,6<!--/--> % et **<!--chiffre:mesure(trajectoire_propre?annee=2070)-->14,88<!--/--> %**.
+l'échelle de la dernière année publiée —, trouve <!--chiffre:mesure(part_pib?scenario=1&annee=2024)-->13,6<!--/--> % et **<!--chiffre:mesure(trajectoire_propre?annee=2070)-->14,89<!--/--> %**.
 La grille retient les organismes de répartition de la DREES. Le COR
 consolide les dépenses des régimes obligatoires, FSV compris. Leur
 différence inclut aussi des écarts de mesure. Le [rapprochement de 2024](../feuille_de_route/197/2026-12-29-le-perimetre-des-depenses.md)
@@ -290,7 +290,7 @@ route, qui en était le chantier, s'est close sur un écart déclaré (ci-dessou
 de la DREES compte, depuis 2004, les personnes qui touchent un droit direct,
 tous régimes réunis, et la masse de la réversion ; l'écart de la reconstitution
 en est le produit de trois (`Avenir.reconstitution_decomposee`). En 2009, le
-pire depuis 2000 : <!--chiffre:mesure(reconstitution?annee=2009&facteur=retraites)-->−5,1<!--/--> % de têtes,
+pire depuis 2000 : <!--chiffre:mesure(reconstitution?annee=2009&facteur=retraites)-->−5,0<!--/--> % de têtes,
 <!--chiffre:mesure(reconstitution?annee=2009&facteur=pension)-->−0,4<!--/--> % de pension de droit direct par tête,
 <!--chiffre:mesure(reconstitution?annee=2009&facteur=reversion)-->−0,1<!--/--> % de réversion ; en 2004,
 <!--chiffre:mesure(reconstitution?annee=2004&facteur=retraites)-->-0,8<!--/--> %, <!--chiffre:mesure(reconstitution?annee=2004&facteur=pension)-->+1,2<!--/--> % et
@@ -547,17 +547,17 @@ vigueur que la grille sert autrement que le COR —, la masse des systèmes
 notionnels est juste et seule celle du système actuel est fausse : le rapport
 doit être multiplié par la dérive de l'année, la croissance de la masse du
 modèle rapportée à celle de la dépense du COR depuis la première année
-projetée. Le rapport de masses varie ainsi de <!--chiffre:mesure(derive_cor?annee=2050)-->−1,4<!--/--> % en 2050 et de <!--chiffre:mesure(derive_cor?annee=2070)-->−0,10<!--/--> % à l'horizon
+projetée. Le rapport de masses varie ainsi de <!--chiffre:mesure(derive_cor?annee=2050)-->−1,4<!--/--> % en 2050 et de <!--chiffre:mesure(derive_cor?annee=2070)-->−0,09<!--/--> % à l'horizon
 (`rapport_derive`, `Cout.solde_derive`, `Cout.dette_derive`).
 
 **La seconde lecture améliore le solde moyen.** Elle réduit la dépense
 de la proposition quatre années sur cinq, et chaque année de 2042 à 2069.
 En 2070, les pensions contributives représentent
-<!--chiffre:mesure(part_pib?scenario=6&annee=2070&borne=haute)-->8,813<!--/--> % du PIB (<!--chiffre:mesure(part_pib?scenario=6&annee=2070)-->8,822<!--/--> % dans la première lecture).
+<!--chiffre:mesure(part_pib?scenario=6&annee=2070&borne=haute)-->8,814<!--/--> % du PIB (<!--chiffre:mesure(part_pib?scenario=6&annee=2070)-->8,822<!--/--> % dans la première lecture).
 Sur 2026-2070, le solde moyen atteint <!--chiffre:mesure(solde_moyen?scenario=6&borne=haute)-->−0,69<!--/--> % du PIB
 (<!--chiffre:mesure(solde_moyen?scenario=6)-->−0,77<!--/--> % dans la première lecture). En 2070, le coefficient d'équilibre
 est de <!--chiffre:mesure(coefficient?scenario=6&borne=haute)-->1,087<!--/--> (<!--chiffre:mesure(coefficient?scenario=6)-->1,086<!--/-->) et la dette nette de
-<!--chiffre:mesure(dette?scenario=6&borne=haute)-->53<!--/--> % du PIB (<!--chiffre:mesure(dette?scenario=6)-->58<!--/--> %). Le signe négatif correspond à une réserve,
+<!--chiffre:mesure(dette?scenario=6&borne=haute)-->53<!--/--> % du PIB (<!--chiffre:mesure(dette?scenario=6)-->57<!--/--> %). Le signe négatif correspond à une réserve,
 plus importante dans la seconde lecture. Les deux colonnes de la page Coût
 gardent la même dépense du système actuel et la même garantie vieillesse,
 calculée à partir de la distribution des pensions.

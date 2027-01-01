@@ -186,7 +186,8 @@ export class ConstructeurCompte {
   }
 
   /**
-   * Taux total salarié + employeur du statut pivot privé, cette année-là.
+   * Taux total salarié + employeur du statut pivot privé, cette année-là, au
+   * taux qu'on lui compte (`Affiliations.tranches`).
    * Sert de référence aux régimes dont la fiche ne stocke que la retenue de
    * l'agent. On somme les régimes dont l'assiette commence au premier euro,
    * pour ne pas compter deux fois les tranches hautes.
@@ -206,7 +207,8 @@ export class ConstructeurCompte {
       if (regime.provisionne(annee)) {
         continue;
       }
-      for (const periode of regime.deLAnnee(annee)) {
+      for (const periode of this.affiliations.tranches(
+        regime, annee, this.parametres.statut_pivot_cotisations)) {
         const [borneBasse] = periode.bornesAssietteEnPass();
         if (borneBasse > 0) {
           continue;
