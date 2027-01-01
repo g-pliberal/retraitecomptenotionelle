@@ -58,9 +58,9 @@ Scénario                                                          Courants   Co
 1. Système actuel                                                  23,133€     32,388€    2,699€     réf.
 2. Notionnel rétroactif, part salariale                             2,129€      2,981€      248€   -90.8%
 3. Notionnel dès 2026, part salariale                              23,133€     32,388€    2,699€    +0.0%
-4. Notionnel rétroactif, salariale + patronale                      7,607€     10,651€      888€   -67.1%
+4. Notionnel rétroactif, salariale + patronale                      7,874€     11,024€      919€   -66.0%
 5. Notionnel dès 2026, salariale + patronale                       23,133€     32,388€    2,699€    +0.0%
-6. Notionnel rétroactif, taux unique de 18 %, garantie vieillesse      7,607€     10,651€      888€   -67.1%
+6. Notionnel rétroactif, taux unique de 18 %, garantie vieillesse      7,874€     11,024€      919€   -66.0%
 ```
 <!-- exemple_sncf:fin -->
 
@@ -539,10 +539,10 @@ cadre entré à <!--chiffre:mesure(constante?de=construire_tableaux_md&nom=AGE_D
 <!-- generations:debut -->
 | Génération | Carrière | Ligne de référence « Prix » | Ligne corrigée | Écart |
 |---|---|---|---|---|
-| 1920 | 1940-1982 | -91,1 % | -85,6 % | **+5,5 pt** |
-| 1930 | 1950-1992 | -89,5 % | -87,8 % | +1,7 pt |
-| 1945 | 1965-2007 | -84,8 % | -84,7 % | 0,0 pt |
-| 1958 | 1978-2020 | -80,4 % | -80,9 % | **-0,5 pt** |
+| 1920 | 1940-1982 | -90,6 % | -85,2 % | **+5,4 pt** |
+| 1930 | 1950-1992 | -89,3 % | -87,6 % | +1,7 pt |
+| 1945 | 1965-2007 | -84,8 % | -84,8 % | 0,0 pt |
+| 1958 | 1978-2020 | -80,5 % | -81,0 % | **-0,5 pt** |
 | 1990 | 2010-2052 | -76,8 % | -76,8 % | -0,1 pt |
 <!-- generations:fin -->
 

@@ -293,8 +293,8 @@ Trois choses à montrer :
   <!--chiffre:valeur(moteur/donnees.json:agregats.cas_types.cas.code=militaire.ages.-1)-->48,5<!--/--> ans, après vingt-sept ans et demi de services, et la proposition
   le fait servir jusqu'à <!--chiffre:mesure(parametre?nom=age_legal_liberal)-->65<!--/--> ans —
   une pension mensuelle bien plus forte, servie <!--chiffre:difference(mesure:parametre?nom=age_legal_liberal;valeur:moteur/donnees.json:agregats.cas_types.cas.code=militaire.ages.-1)-->seize ans et demi<!--/--> plus tard.
-- La ligne **« Fonctionnaire sédentaire (catégorie B) »**, qui va de <!--chiffre:valeur(moteur/donnees.json:agregats.cas_types.resultats.fonctionnaire_sedentaire|1940.variations.notionnel_liberal*100)-->-62<!--/--> %
-  pour la génération 1940 à <!--chiffre:valeur(moteur/donnees.json:agregats.cas_types.resultats.fonctionnaire_sedentaire|1970.variations.notionnel_liberal*100)-->-8<!--/--> % pour la génération 1970 : la même règle
+- La ligne **« Fonctionnaire sédentaire (catégorie B) »**, qui va de <!--chiffre:valeur(moteur/donnees.json:agregats.cas_types.resultats.fonctionnaire_sedentaire|1940.variations.notionnel_liberal*100)-->-58<!--/--> %
+  pour la génération 1940 à <!--chiffre:valeur(moteur/donnees.json:agregats.cas_types.resultats.fonctionnaire_sedentaire|1970.variations.notionnel_liberal*100)-->-7<!--/--> % pour la génération 1970 : la même règle
   donne des résultats très éloignés selon ce que l'État a versé à chaque
   époque, et le compte n'en reçoit que la part que la Cour des comptes
   rattache à la retraite de l'agent.

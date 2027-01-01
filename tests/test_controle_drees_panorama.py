@@ -1893,7 +1893,9 @@ def test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l
     # cotisé) et le libéral type ramené à 1,5 salaire moyen ; 0,7365 avant.
     # 0,7199 le 3 décembre 2026 : l'UNIRS de 1958 à 1961 comptée à 4 %, et ses
     # services passés de 1949 à 1957, servent plus aux générations d'avant 1940.
-    assert 0.715 < garantie.facteur < 0.73
+    # 0,7152 le 1er janvier 2027, l'Agirc-Arrco au taux moyen des entreprises
+    # (action 194) : le système actuel sert plus aux salariés du privé.
+    assert 0.712 < garantie.facteur < 0.73
     en_courants = ligne.cout(module_cout.COMPOSANTE_GARANTIE)
     assert en_courants == pytest.approx(
         ligne.cout_constants(module_cout.COMPOSANTE_GARANTIE)
@@ -2042,8 +2044,13 @@ def test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l
         # au compte, et la garantie passe de 37 704 à 38 066 au 15 ; avant,
         # 31 072,91 au 15 et 30 927,58 au 1er, ce jeu-là décalé du même écart, non
         # remesuré.
-        15: ((6_581, 6_681), (31_405, 31_465)),   # mesuré : 6 630,94 et 31 434,67
-        1: ((6_587, 6_687), (31_259, 31_319)),    # estimé : 6 637,49 et 31 289,34
+        # Remesuré le même jour, l'Agirc-Arrco au taux moyen des entreprises jusqu'en
+        # 2018 (action 194) : la complémentaire monte, prend une plus grande part du
+        # plafond du minimum contributif, qui passe de 1 562 à 1 476 millions, et la
+        # garantie passe de 38 066 à 38 084 au 15 ; avant, 6 630,94 et 31 434,67 au
+        # 15, 6 637,49 et 31 289,34 au 1er. Les deux jeux sont mesurés.
+        15: ((6_487, 6_587), (31_517, 31_577)),   # mesuré : 6 537,24 et 31 546,81
+        1: ((6_493, 6_593), (31_376, 31_436)),    # mesuré : 6 543,28 et 31 406,20
     }[jour]
     assert bas_minima < minima < haut_minima
     assert bas_net < en_courants - minima < haut_net
