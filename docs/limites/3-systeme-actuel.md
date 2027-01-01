@@ -19,8 +19,8 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   valeur depuis 2014, et l'un et l'autre sont estimés avant (fiche
   `cafat_valeurs_du_point`).
   Restent au rendement instantané, faute d'une série de prix d'achat, les
-  complémentaires des pharmaciens et de l'IRCEC, celles des notaires avant 2004
-  et des vétérinaires avant 2001, quelques petits régimes — tranche B de la Polynésie,
+  complémentaires des pharmaciens et de l'IRCEC, celle des notaires avant 2004,
+  quelques petits régimes — tranche B de la Polynésie,
   additionnel des enseignants du privé, gérants de débits de tabac avant 2005, conjoints du
   bâtiment —, et les années postérieures au dernier barème publié de
   l'Agirc-Arrco, de l'Ircantec, du RCI, de la complémentaire des avocats et de la

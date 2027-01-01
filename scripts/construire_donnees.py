@@ -975,6 +975,11 @@ def _champs_du_paquet(p) -> dict:
                 # laboratoire : absent, l'année entière.
                 **({"obligatoire_depuis": p.obligatoire_depuis}
                    if p.obligatoire_depuis else {}),
+                # La CARPV de 1997 à 2012 : absent, aucun trimestre dispensé.
+                **({"premiers_trimestres_dispenses": dict(zip(
+                       ("trimestres", "affilies_depuis", "affilies_avant", "avant_l_age"),
+                       p.premiers_trimestres_dispenses))}
+                   if p.premiers_trimestres_dispenses else {}),
                 # Celles de la CAVAMAC : absent, toute la cotisation versée
                 # ouvre des droits.
                 **({"droits_au_taux_de_calcul": True}

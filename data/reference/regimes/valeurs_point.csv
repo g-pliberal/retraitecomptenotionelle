@@ -105,9 +105,10 @@
 # d'appel de 1 : 30 actes ordinaux × l'appel de 2001 à 2015 (site de la
 # caisse), le décret annuel de 2016 à 2025 (460 € en 2018, décret n°
 # 2018-1033), 10 234 € pour 17 points en 2026. Valeur de service de 1996 à
-# 2026, sauf 2014, 2016, 2017, 2019, 2020 et 2022, qui gardent la dernière
-# connue ; 2018 et 2021, de pages de tiers, sont estimées. Avant 2001, le prix
-# n'est pas publié : ces années restent au rendement (docs/limites.md).
+# 2026, sauf 2016, 2017 et 2019, qui gardent la dernière connue ; 2014, 2018 et
+# 2020 à 2022, de pages de tiers, sont estimées. Avant 2001, le prix
+# n'est pas publié : la classe ouvre ses points d'elle-même
+# (`classes_cotisation_epoques.yaml`, `points_de_la_classe`).
 # CARPIMKO, régime complémentaire des auxiliaires médicaux, depuis 1956
 # (carpimko_points, saisi le 31 décembre 2026). Le point s'achète au forfait
 # du décret de l'année divisé par ses points, quatre de 1956 à 1967, six en

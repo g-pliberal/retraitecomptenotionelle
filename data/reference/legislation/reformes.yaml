@@ -1377,6 +1377,14 @@ reformes:
     absorbee_par: [age_table]
     non_appliquee: {}
 
+  - code: carpv_statuts_1999
+    date: 1999-08-01
+    texte: {reference: "arrêté du 5 juillet 1999 portant approbation de modifications apportées aux statuts du régime d'assurance vieillesse complémentaire de la section professionnelle des vétérinaires (CARPV), articles 3 à 40 du titre II, publié le 31 juillet 1999 ; la bonification de 10 % pour trois enfants y est l'article 26, lu dans les statuts que la caisse consolidait en novembre 2013", id: JORFARTI000001562289}
+    parametres: [avantages_non_contributifs]
+    regimes: [carpv_complementaire]
+    absorbee_par: []
+    non_appliquee: {}
+
   - code: carpv_statuts_2021
     date: 2021-10-19
     texte: {reference: "arrêté du 18 octobre 2021 portant approbation des modifications apportées aux statuts de la section professionnelle des vétérinaires (CARPV), articles 34 et 37 (taux plein à 65 ans, anticipation de 1,25 % par trimestre à l'âge seul, bonification de 10 % pour trois enfants)", id: JORFTEXT000044220734}

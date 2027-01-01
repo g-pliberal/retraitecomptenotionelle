@@ -192,7 +192,9 @@ cavec_complementaire,2027,2100,0.0812,haute
 # Avant 2023 la valeur de service n'est pas publiée et le décret ne donne que le
 # prix du point ; c'est donc le plus ancien rapport connu qui est reconduit vers
 # l'amont. La pente étant descendante, il s'agit d'un PLANCHER : les années
-# anciennes valaient probablement davantage.
+# anciennes valaient probablement davantage. Il ne sert plus qu'au-delà du dernier
+# prix publié : jusqu'en 2000 la classe ouvre ses points d'elle-même, et de 2001 à
+# 2026 le prix de l'année les compte (`valeurs_point.csv`).
 # Avant 2016 le décret ne fixait pas un prix du point mais un taux d'appel.
 carpv_complementaire,1950,2022,0.0701,estimee
 carpv_complementaire,2023,2023,0.0701,haute

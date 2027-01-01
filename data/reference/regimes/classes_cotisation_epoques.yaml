@@ -47,15 +47,15 @@
 #    c'est une convention, que rien ne publie, et la fiche
 #    `cotisation_par_classes_liberales` la déclare.
 #
-# La CARPV de 1998 à 2015, dont les classes sont écrites en actes médicaux
-# vétérinaires, que rien ne publie en euros, a sa propre convention : le taux
-# d'appel de chaque décret annuel, sur un acte tiré de la valeur d'achat du
-# point de 2016 (action 131, 16 octobre 2026 ; voir son bloc).
+# La CARPV, dont les classes sont écrites en actes médicaux vétérinaires, que
+# la caisse ne publie en euros que depuis 2001, a sa propre convention : l'acte
+# de 2000 ramené aux PRIX (`ramene_aux_prix`), et non au plafond, au taux
+# d'appel de l'exercice depuis 1997 ; avant, ses classes suivent l'âge,
+# et `points_de_la_classe` écrit ce que chacune ouvre (voir son bloc).
 #
-# Ce que ce fichier ne porte pas : la CARPV d'avant 1998, en actes selon
-# l'âge, sans égard au revenu ; la CAVEC d'avant 1980, dont le décret de 1953
-# fait opter l'assujetti sans nommer le revenu. L'une et l'autre gardent la
-# grille la plus ancienne ramenée.
+# Ce que ce fichier ne porte pas : la CAVEC d'avant 1980, dont le décret de
+# 1953 fait opter l'assujetti sans nommer le revenu : elle garde la grille la
+# plus ancienne ramenée.
 
 cipav_complementaire:
   reference: classe 1 (quatre points) jusqu'en 2012, classe A (36 points) ensuite
@@ -285,8 +285,74 @@ cavec_complementaire:
     2025: [16190, 32350, 44790, 64560, 79040, 94850, 132780]
 
 carpv_complementaire:
-  reference: classe B (480 actes médicaux vétérinaires, 16 points)
+  reference: classe B (480 actes médicaux vétérinaires, 16 points) ; un acte avant 1997
+  # L'ACTE SUIT LES PRIX, et non le plafond : il était « fixé chaque année par le
+  # conseil national de l'ordre des vétérinaires (CNOV) en fonction de l'évolution
+  # de l'indice INSEE des prix à la consommation » (CGAAER, rapport n° 15046,
+  # décembre 2015, 1.1.2) ; de 2001 à 2015 il a pris 25,8 %, les prix 23,2 %, le
+  # plafond 39,1 %. SUPPOSÉ de même avant 2001 : un exercice sans acte publié, donc
+  # sans montant ni bornes, en prend l'indice (`ramene_aux_prix`), `estimee`.
+  ramene_aux_prix: true
   epoques:
+  # JUSQU'EN 1996, L'ÂGE ET NON LE REVENU. Décret n° 50-1318, article 2 : « La
+  # cotisation annuelle des vétérinaires est calculée en fonction d'un certain
+  # nombre d'actes médicaux, compte tenu de l'âge des intéressés ». Une classe
+  # obligatoire, au plein tarif de 35 à 65 ans et au tarif réduit avant et
+  # après (`regles`, `classe_selon_l_age`) : 80 et 50 actes (version du 14
+  # octobre 1954, LEGIARTI000006776819, dont la réduction transitoire remonte à
+  # 1950 : le tableau vaut depuis l'origine), 152 et 95 (20 août 1967,
+  # LEGIARTI000006776820), 228 et 144 (4 août 1982, LEGIARTI000006776821, puis
+  # 1er janvier 1993, LEGIARTI000006776822). 1982, dont le Journal officiel ne dit
+  # pas l'effet, est prise du 1er janvier.
+  #
+  # L'ACTE d'alors, que l'ordre constatait, n'est pas publié : celui de 2000 est
+  # ramené aux prix, `estimee`. Il ne joue que sur la cotisation, non sur la pension.
+  #
+  # LES POINTS NE SONT ÉCRITS PAR AUCUN TEXTE LU. DÉDUITS du décret n° 97-1112,
+  # article 3, II (LEGIARTI000006772123), qui garde à des cotisants de moins de
+  # trente-trois ans l'ancien tarif de chaque classe : 76 actes pour la spéciale I,
+  # 152 pour la spéciale II, 228 pour la classe A, quand l'article 2 leur donne 4,
+  # 8 et 12 points : 19 actes le point. La classe A de 1982, de 228 actes, ouvre
+  # donc 12 points, ceux que les statuts captés en 2013 donnent « par an » à
+  # l'invalide exonéré (titre II, article 9) ; les 152 actes dus depuis 1967, que
+  # la spéciale II reprend en 1982, 8 points. Les 80 actes d'avant, 4 points, à 20
+  # actes l'un : à 8 points, le décret de 1967 aurait presque doublé la cotisation
+  # sans un droit de plus, et les statuts n'arrêteraient pas « avant le 1er juillet
+  # 1967 » les années où se rachètent « 4 points de retraite par année » (article
+  # 16). 1967 est donc partagée à ce jour, un semestre de chaque tarif : 116 et 72,5
+  # actes, 6 points. SUPPOSÉ : les points de la classe entière à qui paie le tarif
+  # réduit, comme l'article 3 de 1997 les donne aux moins de trente-trois ans ; pour
+  # les plus de soixante-cinq ans, aucun texte ne le dit.
+  #
+  # N'ENTRENT PAS, faute d'être de droit : les classes facultatives (B, C et D, le
+  # « 1er juillet 1955, date d'instauration des options », article 16), les classes réduites (spéciales
+  # I et II depuis 1982) et les rachats ; ni, sur la seule cotisation, la réduction
+  # transitoire des moins de quarante-cinq ans de 1950 à 1956.
+  - debut: 1950
+    fin: 1966
+    multiples: [80, 50]
+    points_de_la_classe: [4, 4]
+    sans_bornes: true
+    montants: &acte_de_2000
+      2000: {montant: 11.00, source: "254,05 € le point de 30 actes appelés à 77 %"}
+  - debut: 1967
+    fin: 1967
+    multiples: [116, 72.5]
+    points_de_la_classe: [6, 6]
+    sans_bornes: true
+    montants: *acte_de_2000
+  - debut: 1968
+    fin: 1981
+    multiples: [152, 95]
+    points_de_la_classe: [8, 8]
+    sans_bornes: true
+    montants: *acte_de_2000
+  - debut: 1982
+    fin: 1996
+    multiples: [228, 144]
+    points_de_la_classe: [12, 12]
+    sans_bornes: true
+    montants: *acte_de_2000
   # Décret n° 50-1318, article 2, version du 2 décembre 1997
   # (LEGIARTI000006776823), et du 30 décembre 2012 (LEGIARTI000026885093),
   # le même barème : « La cotisation est exprimée sous la forme d'un
@@ -308,9 +374,13 @@ carpv_complementaire:
   # « 2015 | 104,00% | 14,14 | 441,17 ») ; le rapport annuel de l'ordre
   # recoupe l'acte de 2010 à 2015. Le prix publié prime sur 30 × acte × appel
   # (259,64 € en 2001) : c'est lui que la caisse appelle. La caisse ne donne
-  # pas l'acte de 1997 à 2000 (« 1997 à 2001 | 77,0% | 11,24 * », « * Valeur
-  # en 2001 ») : 1998 à 2000 prennent le montant de 2001 au rapport des
-  # plafonds, `estimee`. Chaque montant est noté à son taux d'appel : le
+  # pas l'acte de 1997 à 2000 (« 1997 à 2001 | 77,0% | 11,24 * | 260,00 *
+  # (+ 2,20%) », « * Valeur en 2001 »). Le prix de 2000 se DÉDUIT : la valeur de
+  # service de 31,40 € au rendement de 12,36 % que la CNAVPL donne à 2000 (COR,
+  # séance du 8 avril 2009, document n° 11, page 16) fait 254,05 €, à dix centimes
+  # près, et les 259,64 € de 2001 moins cette hausse y mènent aussi : un acte de
+  # 11,00 €. 1997 à 1999 le ramènent aux prix, `estimee`. Chaque montant est
+  # noté à son taux d'appel : le
   # chargeur le ramène à 100 % avant d'appliquer celui de l'exercice. Le
   # montant de 2016, 16 points à 446 €, est noté à son taux de 104 %.
   #
@@ -320,15 +390,25 @@ carpv_complementaire:
   # janvier 1997 inscrits avant cette date, jusqu'à l'année qui suit leur
   # trente-troisième anniversaire, qui dépend de l'âge et de la date
   # d'inscription ; et le passage progressif, sur demande, de 1997 (même
-  # article, I). Avant 1998 (actes selon l'âge, sans égard au revenu), la
-  # grille de 1998 ramenée s'applique, comme avant elle celle de 2016.
-  - debut: 1998
-    fin: 2015
+  # article, I).
+  #
+  # DE 1997 À 2000, LES POINTS DE LA CLASSE, que l'article 2 écrit : le prix du
+  # point n'est pas publié, et la classe ouvre les siens quel que soit l'appel.
+  # 1997 est le premier exercice : l'article 4 du décret n° 97-1112 en fixe le
+  # taux d'appel.
+  - debut: 1997
+    fin: 2000
     multiples: [1, 1.25, 1.5]
+    points_de_la_classe: [16, 20, 24]
     taux_appel:
+      1997: {taux: 0.77, texte: LEGIARTI000006772124, decret: "n° 97-1112, art. 4"}
       1998: {taux: 0.77, texte: LEGIARTI000006772562, decret: "n° 98-599, art. 4"}
       1999: {taux: 0.77, texte: LEGIARTI000006779463, decret: "n° 99-959, art. 4"}
       2000: {taux: 0.77, texte: LEGIARTI000006779649, decret: "n° 2000-1082, art. 4"}
+  - debut: 2001
+    fin: 2015
+    multiples: [1, 1.25, 1.5]
+    taux_appel:
       2001: {taux: 0.77, texte: LEGIARTI000006780641, decret: "n° 2001-1182, art. 4"}
       2002: {taux: 0.785, texte: LEGIARTI000006216022, decret: "n° 2002-1525, art. 4"}
       2003: {taux: 0.8, texte: LEGIARTI000006226335, decret: "n° 2003-1214, art. 4"}
@@ -345,6 +425,7 @@ carpv_complementaire:
       2014: {taux: 1.015, texte: LEGIARTI000029994686, decret: "n° 2014-1639, art. 1"}
       2015: {taux: 1.04, texte: LEGIARTI000031845891, decret: "n° 2015-1802, art. 1"}
   montants:
+      2000: {montant: 4064.80, taux_appel: 0.77, source: "16 × 254,05 €, déduit de la caisse et de la CNAVPL"}
       2001: {montant: 4160.00, taux_appel: 0.77, source: "caisse, 16 × 260,00 €"}
       2002: {montant: 4325.12, taux_appel: 0.785, source: "caisse, 16 × 270,32 €"}
       2003: {montant: 4485.12, taux_appel: 0.8, source: "caisse, 16 × 280,32 €"}
@@ -364,12 +445,13 @@ carpv_complementaire:
   bornes:
     # Les bornes sont 4 500 et 6 000 AMV jusqu'en 2015 (article 2, versions
     # de 1997 et de 2012), à l'acte de l'exercice que la caisse publie (plus
-    # haut) ; 1998 à 2000 prennent celles de 2001 au rapport des plafonds.
+    # haut) ; 2000 à 11,00 €, et 1997 à 1999 ramenées de là aux prix.
     # Depuis 2016, 4 500 et 6 000 fois l'indice de référence (article 2,
     # version du 25 juin 2015, LEGIARTI000030774327), que nul ne publie : les
     # plus anciennes bornes de la caisse, celles de son livret de 2024
     # (classes_cotisation.csv), ramenées au rapport des plafonds, comme le
     # CSV le fait déjà pour 2016 à 2023.
+    2000: [49500, 66000]
     2001: [50580, 67440]
     2002: [51660, 68880]
     2003: [52560, 70080]
@@ -612,11 +694,23 @@ regles:
     # en vigueur le 1er janvier 2022, article 44 : « la première année civile
     # d'activité ».
     annee_de_revenu:
-    - {debut: 1998, fin: 2021, decalage: 2}
+    - {debut: 1997, fin: 2021, decalage: 2}
     - {debut: 2022, fin: null, decalage: 1}
     classe_de_debut:
     - {debut: 2014, fin: 2021, rang: 0, annees: 2}
     - {debut: 2022, fin: null, rang: 0, annees: 1}
+    # Jusqu'en 1996, le tarif suit l'âge, « de » et « a » compris, le tarif
+    # réduit avant et après : « Moins de 35 ans », « 35 ans à 65 ans », « Plus
+    # de 65 ans », « selon l'âge atteint par les intéressés au cours de l'année
+    # pour laquelle la cotisation est versée » (article 2, versions de 1954 à
+    # 1982). Depuis le décret n° 93-191, « l'âge du vétérinaire au premier jour
+    # du semestre », lu au 1er janvier : le semestre de l'anniversaire passé,
+    # seule la cotisation y perd. Trente-quatre ans « pour les années 1993 et
+    # 1994 », trente-trois « pour les années 1995 et 1996 ».
+    classe_selon_l_age:
+    - {debut: 1950, fin: 1992, de: 35, a: 65, au_1er_janvier: false}
+    - {debut: 1993, fin: 1994, de: 34, a: 65, au_1er_janvier: true}
+    - {debut: 1995, fin: 1996, de: 33, a: 65, au_1er_janvier: true}
   cprn_section_b:
     # La classe d'office, faute d'option : la classe de base pour le notaire
     # assermenté avant 1983, lu à l'année (le décret n° 83-519, du 26 juin

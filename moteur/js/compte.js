@@ -721,7 +721,8 @@ export class ConstructeurCompte {
         // L'ANNÉE DE CESSATION DUE ENTIÈRE, celle où le régime devient
         // obligatoire : voir `partDeLExercice`. Sous le taux commun, ce régime
         // délimite l'assiette de l'année entière.
-        const part = acquisitionCommune && moisDObligation(periode, annee) !== null
+        const part = acquisitionCommune && (moisDObligation(periode, annee) !== null
+            || periode.premiers_trimestres_dispenses)
           ? partDeLaLigne : partDeLExercice(periode, carriere, ligne, partDeLaLigne);
         if (part <= 0) {
           continue;

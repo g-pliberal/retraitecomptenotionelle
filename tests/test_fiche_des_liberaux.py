@@ -141,7 +141,10 @@ def test_la_fiche_preleve_ce_que_le_compte_recoit(simulateur, statut):
     depuis 2014, comme le compte. La fiche ne connaît pas
     l'âge : l'assuré, né en 1954, n'a 75 ans qu'en 2029, et la CARMF, qui
     exempte de cotisation les années civiles d'après (décret n° 49-579,
-    article 4, II), ne l'exempte d'aucune de celles-ci."""
+    article 4, II), ne l'exempte d'aucune de celles-ci. Au vétérinaire
+    d'avant 1997, elle montre le tarif de trente-cinq à soixante-cinq ans
+    (décret n° 50-1318, article 2) : ses années se comparent depuis 1989,
+    l'année de ses trente-cinq ans."""
     revenu = 60_000.0
     carriere = Carriere(
         annee_naissance=1954, sexe="H", age_liquidation=76,
@@ -151,7 +154,7 @@ def test_la_fiche_preleve_ce_que_le_compte_recoit(simulateur, statut):
         simulateur.macro, simulateur.catalogue, simulateur.affiliations,
         simulateur.indexation, PARAMETRES.avec(part_cotisation=PartCotisation.SALARIALE))
     ecarts = []
-    for annee in range(1972, 2030):
+    for annee in range(1989 if statut == "veterinaire" else 1972, 2030):
         recu = dict(compte.cotisation_annuelle(carriere, annee).par_regime)
         preleve = _retraite(simulateur, statut, annee, revenu, annee_entree=1960)
         for code in sorted(set(recu) | set(preleve)):

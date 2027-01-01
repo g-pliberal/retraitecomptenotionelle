@@ -357,7 +357,7 @@ effet: >-
   opposait la durée de la carrière, qui annulait la minoration : un vétérinaire
   parti à 64 ans avec sa durée ne perdait rien, là où la caisse lui retire 5 %.
   `decote_annulee_par_la_duree: false` sur toutes les périodes, et `majoration_enfants`
-  depuis 2022. Lue au droit le 3 novembre 2026 (action 130) : six versions, la règle
+  depuis 2022, puis, le 31 décembre 2026, depuis le 1er août 1999. Lue au droit le 3 novembre 2026 (action 130) : six versions, la règle
   des statuts de 2021, en vigueur le 1er janvier 2022, supposée avant, et les alinéas
   de l'inapte de 2011, 2014 et 2015 ; l'inapte sans minoration n'est pas servi, ni
   aucune réversion (relecture R-E, corrigée par la file E-bis).
@@ -366,8 +366,12 @@ sources:
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
-    Lire des statuts de la CARPV antérieurs à 2021, au Bulletin officiel (titre II,
-    article 21 puis 13), pour dater la règle d'âge, son taux et la bonification.
+    Récrire en « lues » les versions de 2011 à 2015 : les statuts consolidés par la caisse
+    et captés le 6 novembre 2013 portent en entier les articles 21 et 22, aux valeurs que
+    la fiche présume (soixante-cinq ans, soixante ans à 1,25 % par trimestre manquant).
+    Lire ceux d'avant, au Bulletin officiel, pour dater la règle d'âge et son taux ; la
+    bonification est à l'article 26, que nul arrêté ne touche depuis celui du 5 juillet
+    1999.
   - >-
     Comment la caisse compte un trimestre entamé : la pension prend effet au premier
     jour d'un mois, et l'article dit « par trimestre manquant » sans dire l'arrondi ;
@@ -379,6 +383,16 @@ sources:
     De 2011 à 2021, si l'inaptitude reconnue « en application de l'article L. 643-4 »
     peut l'être avant l'âge du I de L. 643-3, où la base liquide l'inapte.
   lectures:
+  - type: autre
+    reference: >-
+      CARPV, statuts du régime complémentaire, titre II, consolidés par la caisse et captés
+      le 6 novembre 2013 : articles 21, 22 et 26 (« Une bonification de 10 % du montant de
+      la retraite complémentaire est accordée aux bénéficiaires ayant eu au moins trois
+      enfants »). Les arrêtés du 27 février et du 28 août 2006 (JORFARTI000002071126,
+      JORFARTI000001494755) et du 11 janvier 2011 énumèrent les articles qu'ils changent,
+      sans le 26 ; celui du 5 juillet 1999 (JORFARTI000001562289) récrit les articles 3 à 40
+    url: https://web.archive.org/web/20131106054639/http://www.carpv.fr/la-carpv-2/les-statuts/statuts-rc/
+    date: 2026-12-31
   - type: jorf
     reference: >-
       Dans l'index JORF du dépôt, à jour au 3 novembre 2026 : les textes de la CARPV

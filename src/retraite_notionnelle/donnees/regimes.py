@@ -1370,6 +1370,14 @@ class PeriodeRegime:
     #: pour les mois d'exercice qui le suivent — l'ASV des médecins, « à compter
     #: du 1er juillet 1972 ». ``None`` : l'année entière. Voir ``acquerir``.
     obligatoire_depuis: str | None = None
+    #: LES PREMIERS TRIMESTRES CIVILS D'EXERCICE DISPENSÉS, ni cotisation ni
+    #: points : leur nombre, les années où prend effet l'affiliation de ceux qui en
+    #: bénéficient, et l'âge qu'ils n'ont pas ce jour-là, ``(4, 1997, 2006, 30)`` —
+    #: la CARPV, « Les vétérinaires qui avaient été dispensés de cotisations pour
+    #: les quatre premiers trimestres de leur activité libérale lors de leur
+    #: inscription à la caisse entre 1997 et 2005 » (statuts captés en 2013, article
+    #: 8 bis). ``None`` : aucun. Voir ``acquerir``.
+    premiers_trimestres_dispenses: tuple[int, int, int, int] | None = None
     #: LES DROITS AU SEUL TAUX DE CALCUL, sur le chemin des cotisations portées
     #: au rendement : la part de la cotisation versée que ``taux_calcul_points``
     #: dit génératrice, la fraction du taux d'appel au-delà de 100 % n'ouvrant
@@ -1858,9 +1866,23 @@ def _montants_du_fichier(racine: Path, renvoi: dict | None) -> dict[int, float]:
                 for l in csv.DictReader(lignes) if l[renvoi["colonne"]].strip()}
 
 
-def _au_plus_proche(valeurs: dict, annee: int, plafond):
+def _indice_des_prix(racine: Path):
+    """L'indice des prix à la consommation en niveau, ses variations chaînées."""
+    from .chargement import charger_serie_annuelle
+
+    variations = charger_serie_annuelle(
+        racine / "reference" / "macro" / "ipc_annuel.csv",
+        colonne_valeur="variation", nom="inflation",
+    )
+    niveaux = {variations.premiere_annee: 1.0}
+    for annee in range(variations.premiere_annee + 1, variations.derniere_annee + 1):
+        niveaux[annee] = niveaux[annee - 1] * (1 + variations(annee))
+    return niveaux.__getitem__
+
+
+def _au_plus_proche(valeurs: dict, annee: int, indice):
     """La valeur lue de cet exercice, ``haute`` ; sinon la plus proche qui le
-    précède, ou la première, ramenée au rapport des plafonds, ``estimee``.
+    précède, ou la première, ramenée au rapport de l'indice, ``estimee``.
 
     Une valeur est un nombre ou une liste de nombres (des bornes).
     ``(None, ESTIMEE)`` si rien n'est lu.
@@ -1871,7 +1893,7 @@ def _au_plus_proche(valeurs: dict, annee: int, plafond):
         return valeurs[annee], Fiabilite.HAUTE
     anterieures = [a for a in valeurs if a < annee]
     source = max(anterieures) if anterieures else min(valeurs)
-    rapport = plafond(annee) / plafond(source)
+    rapport = indice(annee) / indice(source)
     valeur = valeurs[source]
     if isinstance(valeur, list):
         return [v * rapport for v in valeur], Fiabilite.ESTIMEE
@@ -1889,7 +1911,8 @@ class ClasseCotisation:
     fiabilite: Fiabilite
     #: Les points que la classe ouvre, quand le texte les écrit et que le
     #: régime les sert tels quels, sans les acheter au prix du point : la
-    #: section B des notaires (``points_de_la_classe``). ``None`` ailleurs.
+    #: section B des notaires, la CARPV jusqu'en 2000, dont le prix du point
+    #: n'est pas publié (``points_de_la_classe``). ``None`` ailleurs.
     points: float | None = None
 
 
@@ -1954,13 +1977,17 @@ class ClassesCotisation:
         le décret annuel, et les bornes que la caisse publie ; son en-tête dit
         les conventions, que voici. Un exercice sans montant lu prend le
         montant lu le plus proche qui le précède, ou le premier, ramené au
-        rapport des plafonds ; de même des bornes, qu'une époque de moins de
+        rapport des plafonds, ou des prix sous `ramene_aux_prix` (la CARPV, dont
+        l'acte les suivait) ; de même des bornes, qu'une époque de moins de
         classes prend rang pour rang, et qui suivent, sous
         `bornes_au_plafond_du_revenu`, le plafond de l'année du revenu qu'elles
         rangent. Une époque qui a un `taux_appel` (la
-        CARPV de 1998 à 2015) multiplie chaque année le montant par le taux
+        CARPV de 1997 à 2015) multiplie chaque année le montant par le taux
         que le décret de l'exercice fixe, le montant lu étant d'abord ramené
-        à un appel de 100 % par le `taux_appel` qu'il porte. Une grille
+        à un appel de 100 % par le `taux_appel` qu'il porte. Une époque peut
+        écrire les points que chacune de ses classes ouvre
+        (`points_de_la_classe`), et n'avoir pas de bornes (`sans_bornes`) :
+        la CARPV d'avant 1997, dont la classe suit l'âge. Une grille
         entière publiée, lue dans le CSV, l'emporte.
         """
         chemin = racine / "reference" / "regimes" / "classes_cotisation_epoques.yaml"
@@ -1975,17 +2002,19 @@ class ClassesCotisation:
         contenu = charger_yaml(chemin)
         self._regles = {
             regime: {cle: [dict(r) for r in (regles.get(cle) or [])]
-                     for cle in ("annee_de_revenu", "classe_de_debut", "majoration")}
+                     for cle in ("annee_de_revenu", "classe_de_debut", "majoration",
+                                 "classe_selon_l_age")}
             for regime, regles in (contenu.pop("regles", None) or {}).items()
         }
         for regime, spec in contenu.items():
             publiees = self._table.setdefault(regime, {})
             bornes = {int(a): [float(b) for b in v]
                       for a, v in (spec.get("bornes") or {}).items()}
-            plafond_des_bornes = (
+            indice = _indice_des_prix(racine) if spec.get("ramene_aux_prix") else plafond
+            indice_des_bornes = (
                 (lambda annee, regime=regime:
                  plafond(annee - self._decalage_du_revenu(regime, annee)))
-                if spec.get("bornes_au_plafond_du_revenu") else plafond)
+                if spec.get("bornes_au_plafond_du_revenu") else indice)
             reference_points = float(spec.get("points_reference") or 1.0)
             # Les points de chaque classe, servis tels quels (la section B des
             # notaires), et les montants lus dans un fichier à part.
@@ -2004,28 +2033,32 @@ class ClassesCotisation:
                 multiples = epoque.get("multiples") or [
                     p / reference_points for p in epoque["points"]
                 ]
+                points = epoque.get("points_de_la_classe") or (
+                    [m * reference_points for m in multiples] if avec_points
+                    else [None] * len(multiples))
                 for annee in range(int(epoque["debut"]), int(epoque["fin"]) + 1):
                     if annee in publiees:
                         continue
-                    unite, fiab_unite = _au_plus_proche(montants, annee, plafond)
+                    unite, fiab_unite = _au_plus_proche(montants, annee, indice)
                     if unite is None:
                         continue
                     if taux_appel:
                         unite *= taux_appel[annee]
-                    seuils, fiab_bornes = _au_plus_proche(bornes, annee, plafond_des_bornes)
+                    seuils, fiab_bornes = _au_plus_proche(bornes, annee, indice_des_bornes)
                     if not bornes and spec.get("sans_bornes"):
                         # Une classe qui ne suit pas le revenu n'a pas de
                         # borne à estimer : seul le montant fait la fiabilité.
                         fiab_bornes = Fiabilite.HAUTE
                     fiabilite = min(fiab_unite, fiab_bornes)
-                    seuils = list(seuils or [])[: len(multiples) - 1]
+                    seuils = ([] if epoque.get("sans_bornes")
+                              else list(seuils or [])[: len(multiples) - 1])
                     publiees[annee] = [
                         ClasseCotisation(
                             revenu_maximum=(seuils[rang] if rang < len(seuils)
                                             else None),
                             cotisation=round(unite * multiple, 2),
                             fiabilite=fiabilite,
-                            points=(multiple * reference_points if avec_points else None),
+                            points=points[rang],
                         )
                         for rang, multiple in enumerate(multiples)
                     ]
@@ -3026,6 +3059,12 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     "prorata_au_trimestre_civil": lambda p, lieu: bool(
         p.get("prorata_au_trimestre_civil") or False),
     "obligatoire_depuis": lambda p, lieu: _jour_iso(p.get("obligatoire_depuis")),
+    "premiers_trimestres_dispenses": lambda p, lieu: (
+        None if p.get("premiers_trimestres_dispenses") is None
+        else tuple(int(p["premiers_trimestres_dispenses"][cle])
+                   for cle in ("trimestres", "affilies_depuis", "affilies_avant",
+                               "avant_l_age"))
+    ),
     "reduction_du_forfait_a_l_accouchement": lambda p, lieu: float(
         p.get("reduction_du_forfait_a_l_accouchement") or 0.0),
     "assiette_de_debut_en_bases_mensuelles": lambda p, lieu: tuple(sorted(

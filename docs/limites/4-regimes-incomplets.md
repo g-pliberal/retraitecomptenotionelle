@@ -329,14 +329,21 @@ chez des tiers qui citent la caisse ; avant 2011 la valeur de service n'est
 pas connue, et une pension prise plus tôt lit celle de 2011 ramenée par les
 prix.
 
-**Celle de la CARPV depuis 2001** : chaque classe ouvre ses points, 16 en
-classe B, achetés au prix de l'année, que la caisse publiait de 2001 à 2015 et
-que le décret annuel fixe depuis 2016 ; `scripts/fetch/carpv_points.py` le
-verse avec la valeur de service ; la grille de 2001 à 2015 est celle que la
-caisse publiait. Deux réserves. Avant 2001, le prix n'est pas publié : ces
-années restent au rendement de l'année du départ, et leur grille est celle de
-2001 ramenée par les plafonds. Le modèle proratise au mois la première et la
-dernière année, la caisse au trimestre civil (statuts de 2021, article 44).
+**Celle de la CARPV aussi** : chaque classe ouvre ses points, 16 en classe B,
+achetés depuis 2001 au prix de l'année, que la caisse publiait jusqu'en 2015 et
+que le décret annuel fixe ensuite (`scripts/fetch/carpv_points.py`). Jusqu'en
+1996, la cotisation se compte en actes médicaux, selon l'âge et non le revenu.
+Quatre réserves. Aucun texte lu n'écrit les points d'avant 1997 : 4 par an
+jusqu'en juin 1967, 8 jusqu'en 1981 et 12 ensuite, ils se déduisent du décret
+n° 97-1112 et des statuts que la caisse consolidait en 2013. Ces statuts
+rappellent que des vétérinaires affiliés de 1997 à 2005 avaient été dispensés
+de leurs quatre premiers trimestres : le modèle le suppose de qui n'avait pas
+trente ans, la condition du régime de base des libéraux. Avant 2013 il proratise
+au mois la première et la dernière année, quand la caisse compte des trimestres
+civils. Et les classes supérieures comme les rachats, sur demande, n'entrent pas :
+les pensions réelles d'alors comptaient sans doute plus de points. La fiche de
+paie ne lit pas l'âge : elle prélève le plein tarif d'avant 1997 aux plus jeunes,
+et la première année à qui en était dispensé.
 
 **Au-delà du dernier barème publié, l'Agirc-Arrco achète ses points au salaire
 de référence que ses accords indexent sur le salaire moyen** : celui du modèle,

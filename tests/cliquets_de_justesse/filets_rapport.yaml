@@ -11692,7 +11692,7 @@ neutralisation:
     refusee: false
     changes: 36
   - fiche: cotisation_par_classes_liberales
-    version: carpv_de_1998
+    version: carpv_de_1997
     famille: liberal
     etat: gardee
     mutation: source

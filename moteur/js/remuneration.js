@@ -1286,7 +1286,10 @@ function exigeLaMacro(macro, code, annee) {
  * par le rapport des plafonds, comme au compte (`_cotisationParClasses`), ses
  * bornes divisées par le facteur de l'assiette. Vide sans grille. Pour l'assuré
  * entré l'année `premiere`, la seule classe d'office du notaire et les 115 % de
- * l'assermenté depuis 2014, comme au compte. Jumeau de `_classes_de_l_annee`.
+ * l'assermenté depuis 2014, comme au compte. La fiche ne connaît pas l'âge : la
+ * CARPV d'avant 1997 y est au tarif plein, celui de trente-cinq à soixante-cinq
+ * ans, et ses jeunes affiliés de 1997 à 2005 y cotisent dès leur premier trimestre.
+ * Jumeau de `_classes_de_l_annee`.
  */
 function classesDeLAnnee(catalogue, code, annee, macro, facteur, premiere = annee) {
   const table = classesCotisation(catalogue.paquet);

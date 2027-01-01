@@ -11,7 +11,7 @@ toutes ont le défaut, sur tout ou partie de la carrière.
 | CAVEC (experts-comptables) | toute la carrière, à 8,33 % | corrigée ici |
 | CAVAMAC (agents d'assurance) | toute la carrière, à 5,04 % | corrigée ici |
 | CNBF (avocats), complémentaire | 1979 à 2016, à 8,5 % | corrigée le même jour, avec son taux d'avant 2015 : `2026-12-31-cnbf-points-au-prix-de-l-annee.md` |
-| CARPV (vétérinaires) | avant 2001, à 7,01 % | à faire |
+| CARPV (vétérinaires) | avant 2001, à 7,01 % | corrigée le même jour : `2026-12-31-carpv-points-d-avant-2001.md` |
 | CPRN (notaires), section C | avant 2004, à 4,49 % | le prix du point n'est publié nulle part |
 
 ## Ce qui les remplace

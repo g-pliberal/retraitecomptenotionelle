@@ -22,8 +22,10 @@ captures de 2008 à 2013 ; les-cotisations/rc, 2015 et 2016) ; de 2016 à 2025,
 le décret annuel des cotisations (en 2018, 460 € : décret n° 2018-1033,
 article 1er, qui remplace les 461 € du décret n° 2017-730) ; 2026, 10 234 €
 pour 17 points (livret 2026 de la caisse). Avant 2001, la caisse ne donne que
-« 1997 à 2001 | 77,0 % | 11,24 * » avec « * Valeur en 2001 » : ces années
-restent au rendement.
+« 1997 à 2001 | 77,0 % | 11,24 * » avec « * Valeur en 2001 » : aucun prix n'est
+saisi, et ces années comptent les points de leur classe, que le décret de 1997
+écrit et qui se déduisent avant lui (`classes_cotisation_epoques.yaml`,
+`points_de_la_classe`).
 
 LA VALEUR DE SERVICE, fixée chaque 1er janvier par le conseil
 d'administration : table « Point de retraite / Variation » de la caisse de

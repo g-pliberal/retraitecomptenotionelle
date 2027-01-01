@@ -4164,13 +4164,20 @@ export class ClassesCotisation {
    * d'activité impose. `revenu`, celui de l'année même, est comme celui d'une autre
    * rapporté à l'année entière, et seule la cotisation suit les mois : la règle que le
    * code écrit depuis 2012 pour les cotisations provisionnelles des indépendants
-   * (D. 131-2, puis R. 131-3-1).
+   * (D. 131-2, puis R. 131-3-1). La CARPV d'avant 1997 range par l'âge, sans égard au
+   * revenu : le plein tarif de `de` à `a` ans compris (rang 0), le tarif réduit avant
+   * et après (rang 1).
    * @returns {[number, number|null]}
    */
   revenuRetenu(regime, annee, revenu, carriere, affiliation) {
     const regles = this._regles[regime];
     if (!regles) {
       return [revenu, null];
+    }
+    const ages = ClassesCotisation._regle(regles.classe_selon_l_age, annee);
+    if (ages !== null) {
+      const age = annee - carriere.annee_naissance - (ages.au_1er_janvier ? 1 : 0);
+      return [revenu, age < ages.de || age > ages.a ? 1 : 0];
     }
     const premiere = ClassesCotisation._premiere(carriere, affiliation, annee);
     const debut = ClassesCotisation._regle(

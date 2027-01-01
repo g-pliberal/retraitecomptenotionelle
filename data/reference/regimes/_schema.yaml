@@ -2225,7 +2225,24 @@ champs_periode:
       premiers. L'ASV des médecins, « à compter du 1er juillet 1972 » (décret
       n° 72-968) ; des auxiliaires médicaux, le 1er juillet 1975 (décret
       n° 75-891) ; des directeurs de laboratoire, le 1er juillet 1981 (décret
-      n° 81-1046). `null` : l'année entière.
+      n° 81-1046) ; la complémentaire des vétérinaires, « à compter du 1er
+      juillet 1950 » (statuts, titre II, article premier). `null` : l'année
+      entière.
+    defaut: null
+
+  premiers_trimestres_dispenses:
+    description: >-
+      Les premiers trimestres civils d'exercice dispensés, ni cotisation ni
+      points : `trimestres`, leur nombre ; `affilies_depuis` et `affilies_avant`,
+      les années où l'affiliation de qui en bénéficie prend effet, au trimestre que
+      l'installation ouvre ou au suivant ; `avant_l_age`, l'âge qu'il n'a pas
+      encore ce jour-là. La CARPV : « Les vétérinaires qui avaient été dispensés de
+      cotisations pour les quatre premiers trimestres de leur activité libérale
+      lors de leur inscription à la caisse entre 1997 et 2005 » (statuts captés en
+      2013, titre II, article 8 bis), l'âge étant SUPPOSÉ. L'année où la dispense
+      « prend fin » cotise « au prorata du nombre de trimestres restant à courir »
+      (article 4). Le compte notionnel ne porte pas davantage la cotisation
+      dispensée. `null` : aucun.
     defaut: null
 
   droits_au_taux_de_calcul:

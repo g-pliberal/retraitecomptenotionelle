@@ -1409,21 +1409,23 @@ def test_la_carpv_de_2001_a_2015_appelle_le_prix_d_achat_que_la_caisse_publie(
     assert grille[0].fiabilite == Fiabilite.HAUTE
 
 
-def test_la_carpv_de_1998_a_2000_ramene_la_grille_de_2001_aux_plafonds():
+def test_la_carpv_de_1997_a_1999_ramene_la_grille_de_2000_aux_prix():
     """Action 191 : la caisse ne publie pas l'acte de 1997 à 2000 (« 1997 à
-    2001 | 77,0% | 11,24 * », « * Valeur en 2001 ») ; CONVENTION, la grille de
-    2001 ramenée au rapport des plafonds (26 471 € en 1999, 27 349 € en
-    2001), au même appel de 77 %, et notée estimée."""
+    2001 | 77,0% | 11,24 * », « * Valeur en 2001 »), « fixé chaque année […] en
+    fonction de l'évolution de l'indice INSEE des prix à la consommation »
+    (CGAAER, rapport n° 15046, 1.1.2) ; CONVENTION, la grille de 2000, à
+    254,05 € le point, ramenée aux prix (+ 1,65 % en 2000), au même appel de
+    77 %, et notée estimée."""
     from pathlib import Path
 
     from retraite_notionnelle.donnees.regimes import ClassesCotisation, Fiabilite
 
     classes = ClassesCotisation(Path(__file__).resolve().parents[1] / "data")
     grille = classes.grille("carpv_complementaire", 1999)
-    rapport = 26471 / 27349
     assert [c.cotisation for c in grille] == pytest.approx(
-        [4160 * rapport, 5200 * rapport, 6240 * rapport], abs=0.01)
-    assert grille[0].revenu_maximum == pytest.approx(50580 * rapport, abs=0.01)
+        [points * 254.05 / 1.0165 for points in (16, 20, 24)], rel=1e-4)
+    assert [c.revenu_maximum for c in grille[:2]] == pytest.approx(
+        [actes * 11.00 / 1.0165 for actes in (4500, 6000)], rel=1e-4)
     assert grille[0].fiabilite == Fiabilite.ESTIMEE
 
 

@@ -215,12 +215,48 @@ export function assietteDeLExercice(macro, periode, carriere, ligne, base, part,
  * (`prorata_au_trimestre_civil`, la CARPV) : `partAuTrimestreCivil`. Et sauf
  * L'ANNÉE OÙ LE RÉGIME DEVIENT OBLIGATOIRE (`obligatoire_depuis`, l'ASV des
  * médecins en 1972) : ses mois depuis ce jour, à leur date quand un métier y succède à un
- * autre, sinon `partDepuis`. Les points (`acquerirLesDroits`) et le compte
- * (`ConstructeurCompte`) la lisent tous deux.
+ * autre, sinon `partDepuis`. Enfin sans LES PREMIERS TRIMESTRES DISPENSÉS
+ * (`premiers_trimestres_dispenses`, la CARPV) : `partHorsDispense`. Les points
+ * (`acquerirLesDroits`) et le compte (`ConstructeurCompte`) la lisent tous deux.
  *
  * @returns {number}
  */
 export function partDeLExercice(periode, carriere, ligne, part) {
+  const due = partDue(periode, carriere, ligne, part);
+  const dispense = periode.premiers_trimestres_dispenses;
+  return dispense && ligne.cotise ? partHorsDispense(dispense, carriere, ligne, due) : due;
+}
+
+/**
+ * Ce que l'année cotise une fois ôtés les premiers trimestres civils de l'exercice, dont la
+ * CARPV dispensait des vétérinaires « lors de leur inscription à la caisse entre 1997 et
+ * 2005 » (statuts captés en 2013, titre II, article 8 bis) : ceux que l'affiliation prend
+ * avant l'âge de la règle, SUPPOSÉ. Elle prend effet au trimestre que l'installation ouvre,
+ * ou au suivant (`partAuTrimestreCivil`). Quand la dispense « prend fin en cours d'année, la
+ * cotisation est calculée au prorata du nombre de trimestres restant à courir » (article 4) :
+ * les mois d'après, à leur date quand un métier y succède à un autre, sinon comptés de
+ * janvier, comme `tranchesDeLaLigne` le fait d'une activité menée de front.
+ */
+export function partHorsDispense(regle, carriere, ligne, part) {
+  const entree = carriere.dateEntree(ligne.affiliation);
+  if (entree === null) {
+    return part;
+  }
+  const effet = entree.plusMois((13 - entree.mois) % 3);
+  if (effet.annee < regle.affilies_depuis || effet.annee >= regle.affilies_avant
+      || effet.rang >= carriere.dateDeLAge(regle.avant_l_age).rang) {
+    return part;
+  }
+  const dispenses = effet.plusMois(3 * regle.trimestres).rang - new DateMois(ligne.annee, 1).rang;
+  if (dispenses <= 0) {
+    return part;
+  }
+  const avant = partAvantLeMois(ligne, dispenses + 1);
+  return avant === null ? Math.max(0.0, part - dispenses / 12) : part * (1 - avant);
+}
+
+/** Ce que l'année doit, dispense à part : voir `partDeLExercice`. */
+function partDue(periode, carriere, ligne, part) {
   const depuis = periode.cotisation_entiere_l_annee_de_cessation?.[ligne.affiliation];
   const auTrimestre = Boolean(periode.prorata_au_trimestre_civil);
   const obligation = moisDObligation(periode, ligne.annee);

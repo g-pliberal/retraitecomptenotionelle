@@ -31,7 +31,7 @@ générations 1955 et antérieures, quatre mois de plus par génération jusqu'�
 
 **Trois enfants majorent de 10 % les cinq complémentaires** — la CARMF depuis
 1964, l'ASV depuis 1981, la CARCDSF et la CAVP depuis leurs premiers statuts
-lus, la CARPV depuis 2022, la CARPIMKO depuis 2024. Aucune fiche ne la
+lus, la CARPV depuis août 1999, la CARPIMKO depuis 2024. Aucune fiche ne la
 portait.
 """
 
@@ -2285,7 +2285,7 @@ def test_la_carpv_proratise_au_trimestre_depuis_les_statuts_lus_de_2013():
     au_trimestre = {ligne["du"].year: bool(ligne.get("prorata_au_trimestre_civil"))
                     for ligne in fiche["cotisation"]}
     assert au_trimestre == {1950: False, 1954: False, 1967: False, 1982: False,
-                            1993: False, 1998: False, 2013: True, 2015: True,
+                            1993: False, 1997: False, 2013: True, 2015: True,
                             2022: True, 2026: True}
 
 
