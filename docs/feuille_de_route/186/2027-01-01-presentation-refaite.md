@@ -45,3 +45,20 @@ serait environ 69, estimé à côté. Les deux s'arrondissent à 70.
 - *Les deux autres diaporamas*, du 10 novembre, gardent leurs chiffres d'alors.
 - *Le fonds de 1 %* est dit à part des courbes ; ce qu'il devient s'il ne sert
   pas revient au propriétaire.
+
+## Suite, le même jour
+
+Le propriétaire a répondu à trois questions (décisions 157 à 159), et deux endroits
+changent.
+
+- *Diapositive 19* : elle baissait la CSG sur les pensions et sur les revenus du
+  capital, comme les décisions du 9 novembre, quand le calcul la baisse sur les
+  salaires. Il garde la règle du calcul : 1,03 point de moins sur les salaires, et
+  rien sur les deux autres. Le tableau a donc six lignes au lieu de sept.
+- *Notes des diapositives 16 à 18* : la retenue de 1 % ne s'arrête pas, et le fonds,
+  s'il ne sert jamais, contient 357 Md€ fin 2070.
+
+| Diapositive | Ce qu'elle dit | Où le lire |
+| --- | --- | --- |
+| 16 à 18, notes | 357 Md€ au fonds fin 2070 | page Coût, le fonds des mauvaises années |
+| 19 | 1,03 point de CSG de moins ; en notes, 62 Md€ partagés en deux, dont 18 de taxe sur les salaires et de forfait social | page Coût, ce que deviennent les impôts |

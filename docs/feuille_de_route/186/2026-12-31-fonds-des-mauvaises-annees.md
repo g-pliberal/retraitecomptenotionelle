@@ -78,3 +78,6 @@ ne sert pas, et grossit.
   exemple, atteint en 2036, ou rendre chaque année ce qui dépasse.
 - Les réversions déjà versées doivent-elles suivre les salaires (153), et donc y
   verser aussi ?
+
+*Suite, le 1er janvier 2027* : la retenue continue toujours (décision 158), et ces
+réversions suivent les prix, sans rien y verser (159).

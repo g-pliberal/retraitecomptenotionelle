@@ -3940,10 +3940,10 @@ def test_la_page_cout_ne_prete_pas_la_theorie_a_la_proposition():
 
 def test_la_page_cout_dit_ce_que_le_fonds_des_mauvaises_annees_recoit_et_contient():
     """Un centième de chaque pension que la masse salariale mène va à un fonds,
-    qui tient les pensions l'année où elle recule (décisions 73, 107, 138 et
-    147). La page dit ce qu'il reçoit, ce qu'il contient tant qu'il ne sert pas,
+    qui tient les pensions l'année où elle recule (décisions 73, 107, 138, 147
+    et 158). La page dit ce qu'il reçoit, ce qu'il contient tant qu'il ne sert pas,
     la baisse qu'il couvrirait, que ni le solde ni la dette ne le comptent, et
-    que ce qu'il deviendrait s'il ne servait jamais n'est pas décidé.
+    que la retenue ne s'arrête pas, même s'il ne sert jamais (décision 158).
 
     À la main : en 2040 toutes les grandes caisses sont au compte, et seules les
     réversions gardées et les petites caisses à réserves n'y versent pas ; il
@@ -3959,7 +3959,7 @@ def test_la_page_cout_dit_ce_que_le_fonds_des_mauvaises_annees_recoit_et_contien
     assert ("dès 2026, 1 % de chaque pension que la masse salariale revalorise va à un fonds"
             ) in carte
     assert "celles de l'Agirc-Arrco jusqu'en 2030" in carte
-    assert "Ce qu'il deviendrait alors n'est pas décidé." in carte
+    assert "le fonds ne sert pas, et grossit. La retenue ne s'arrête pas pour autant." in carte
     assert "ni les dépenses, ni le solde, ni la dette de cette page ne le comptent" in carte
     assert "en part du PIB et en milliards d'euros au PIB de 2025" in carte
 

@@ -99,3 +99,6 @@ leurs pensions ne baissent plus avant leur entrée.
 - Que devient le fonds de 1 %, qui ne sert jamais sur les hypothèses du COR ? La
   piste : cesser de prélever quand il couvre un recul de 10 %.
 - Les réversions déjà versées suivent-elles les salaires (153), ou les prix (16) ?
+
+*Suite, le même jour* : la retenue ne s'arrête pas (décision 158), et ces réversions
+suivent les prix (159). Le calcul ne change pas.

@@ -15845,7 +15845,7 @@ les ait dépensées.${rendement}</p>`,
 
 /**
  * Le fonds des mauvaises années : 1 % de chaque pension de la proposition
- * (décisions 73, 107, 138 et 147 du programme).
+ * (décisions 73, 107, 138, 147 et 158 du programme).
  *
  * Il est à côté du régime, qui paie la même pension avec ou sans lui : rien
  * d'autre sur cette page ne le compte. Sur les hypothèses du site la masse
@@ -15911,8 +15911,8 @@ des caisses encore à part, celles de l'Agirc-Arrco jusqu'en
 ${entreeAgircArrco(contexte)}. Le calcul prête à cet argent le rendement de la
 masse salariale. Il est à côté du régime : ni les dépenses, ni le solde, ni la
 dette de cette page ne le comptent. ${aSec ? `Sur les hypothèses de la page, la
-masse salariale ne recule jamais : le fonds ne sert pas, et grossit. Ce qu'il
-deviendrait alors n'est pas décidé. ` : ""}La garantie vieillesse complète la
+masse salariale ne recule jamais : le fonds ne sert pas, et grossit. La retenue
+ne s'arrête pas pour autant. ` : ""}La garantie vieillesse complète la
 pension qui reste une fois ce versement ôté : son plancher est entier.</p>`,
     "cout-fonds",
   );

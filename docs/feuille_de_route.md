@@ -8275,8 +8275,8 @@ qu'en 2063. La présentation des adhérents est refaite sur ces chiffres (note
 `186/2027-01-01-presentation-refaite.md`), et le simulateur montre la pension de
 chaque année (note `186/2027-01-01-courbe-de-la-pension.md`). Restent, au modèle,
 les cotisations des parents au foyer (décision 57). Le propriétaire doit encore dire
-ce que devient le fonds de 1 %, qui ne sert jamais sur les hypothèses du site, et si
-les réversions déjà versées suivent les salaires ou les prix.
+si la garantie vieillesse se verse dans les territoires du Pacifique, où l'ASPA
+n'existe pas (note `186/2027-01-01-aides-outre-mer.md`).
 
 **D'où elle vient.** Le 6 novembre 2026, le propriétaire demande un bilan :
 les vagues se succèdent, et le chantier semble sans fin. La session mesure

@@ -953,6 +953,25 @@ Le 31 décembre 2026, en revenant sur ses décisions :
      58 % du PIB au lieu de 31. C'est un peu moins bon que la mesure faite à côté,
      qui ne comptait à part que l'Agirc-Arrco.
 
+Le 1er janvier 2027, aux questions que laissaient la présentation refaite et la
+note `186/2027-01-01-recettes-au-calcul.md` :
+
+157. **Les impôts que les retraites n'encaissent plus vont pour moitié aux
+     salariés, pour moitié à la dette** : « Aux salariés et à la dette ». La
+     moitié rendue supprime d'abord la part retraite de la taxe sur les salaires
+     et du forfait social (145) ; le reste baisse la CSG sur les salaires, de
+     1,03 point en 2026. La CSG sur les pensions et celle sur les revenus du
+     capital ne bougent pas : les décisions 91 et 104 tombent, et la 95 pour la
+     CSG sur les salaires. La 94 reste : on ne rend que sur les impôts retirés.
+     Le modèle et le site le font déjà.
+158. **La retenue de 1 % ne s'arrête pas** : « Non, la garder toujours ». Elle
+     continue même quand le fonds suffirait à combler un recul de 10 % de la
+     masse salariale, à partir de 2037. La décision 147 est complétée, et les 75
+     et 133 n'ont plus d'objet. Le modèle le fait déjà ; le site le dit.
+159. **Les réversions déjà versées suivent les prix** : « Les prix », même quand
+     la caisse qui les verse est entrée au compte. La décision 16 est confirmée,
+     par exception à la 153. Le modèle le fait déjà.
+
 ## Ce qui est écarté
 
 - **Une transition sans baisse nominale des pensions en cours** — bâtir le

@@ -39,6 +39,10 @@ versions:
       structurelle
     lu_le: 2026-12-31
   - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
+    article: décision 158, du 1er janvier 2027, la retenue ne s'arrête pas
+    citation: « Non, la garder toujours »
+    lu_le: 2027-01-01
+  - reference: docs/feuille_de_route_programme.md, les décisions du propriétaire
     article: décision 138, du 13 novembre 2026, les pensions qui y versent
     citation: >-
       « Toutes les pensions », celles d'aujourd'hui et celles à venir
@@ -77,11 +81,13 @@ versions:
       vieillesse complète la pension qui reste après elle, si bien que son
       plancher est entier.
 
-      CE QUI N'EST PAS DÉCIDÉ : ce que devient un fonds qui ne sert pas
-      (décisions 75 et 133, que la 147 laisse sans objet clair). Le modèle le
-      laisse grossir. Le modèle ne prend rien sur les réversions déjà servies,
-      qui gardent les prix (décision 16) : l'indice du compte ne les fait pas
-      baisser.
+      CE QUI NE S'ARRÊTE PAS. La retenue continue même quand le fonds suffirait
+      à combler un recul bien plus fort que celui de 2020, et un fonds qui ne
+      sert pas grossit (décision 158, qui laisse les 75 et 133 sans objet).
+
+      CE QUI N'Y VERSE PAS. Les réversions déjà servies gardent les prix
+      (décisions 16 et 159) : l'indice du compte ne les fait pas baisser, et le
+      fonds ne leur prend rien.
     parametres: {}
   exemples: aucun trouvé
 sources:
@@ -94,8 +100,8 @@ sources:
   - type: autre
     reference: >-
       docs/feuille_de_route_programme.md, décisions 16, 44, 46, 49, 73, 75 à 77,
-      107, 133, 138 et 147
-    date: 2026-12-31
+      107, 133, 138, 147, 158 et 159
+    date: 2027-01-01
 code:
   javascript:
     moteur/js/revalorisation.js: [menerLeFonds, RevalorisationServie, coefficientSoutenu, coefficientsDeLaProposition, parLaProposition, pensionAujourdhui]

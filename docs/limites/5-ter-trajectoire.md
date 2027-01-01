@@ -119,8 +119,8 @@ celui d'un placement. Dans le calcul d'une carrière, sa force est mesurée comm
 si toutes les pensions y versaient depuis la bascule : un recul survenu peu après
 l'entrée de l'Agirc-Arrco, dont les pensions y puisent sans y avoir versé, serait
 un peu moins couvert qu'il ne le dit ; le coût agrégé, lui, compte ce que chaque
-caisse y met. Et ce que devient un fonds qui ne sert jamais n'est pas décidé : le
-calcul le laisse grossir.
+caisse y met. La retenue ne s'arrête jamais, même quand le fonds suffirait : c'est
+une décision du parti, et le calcul laisse grossir un fonds qui ne sert pas.
 
 **Ce que le pas de la grille laisse passer.** Une génération sur cinq est
 simulée, et chacune représente les cinq classes d'âge qui l'entourent, décalées
