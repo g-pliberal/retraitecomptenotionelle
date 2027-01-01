@@ -189,6 +189,41 @@ def test_une_preuve_par_etapes_ne_cache_pas_un_contre_exemple(regles):
         assert r.surprises[0]["champs"]["x"] < 0
 
 
+def test_une_question_enlisee_se_repose_sous_une_autre_graine(regles, monkeypatch):
+    """La même question répond en une seconde, ou pas en dix minutes, selon ce
+    que Z3 a rangé avant elle : trois courses de la nuit du 1er janvier 2027 y
+    ont passé leurs dix minutes, dont deux pour finir « indécises ». Un essai
+    court resté sans réponse se repose sous une autre graine, et le délai
+    entier ne revient qu'au dernier."""
+    controle, _, questions, _ = regles
+    import z3
+    x = z3.Int("enlisee_x")
+    prop = questions.Propriete("essai.enlisee", "essai", [x >= 0, x > 3],
+                               {"x": (x, "entier")}, lambda mod: "")
+    attendu = {"propriete": prop.id, "cas": {"x": [5, 7]}}
+    repondre, regler, delais, graines = z3.Solver.check, z3.Solver.set, [], []
+    enlisees = 1
+
+    def note(solveur, cle, valeur):
+        {"timeout": delais, "random_seed": graines}[cle].append(valeur)
+        regler(solveur, cle, valeur)
+
+    def repond_ou_s_enlise(solveur, *a):
+        return z3.unknown if len(delais) <= enlisees else repondre(solveur, *a)
+
+    monkeypatch.setattr(z3.Solver, "set", note)
+    monkeypatch.setattr(z3.Solver, "check", repond_ou_s_enlise)
+    assert controle.verifier(prop, [], maximum=1).statut == "surprise"
+    assert len(set(graines)) == len(graines) == 2
+    delais.clear()
+    assert controle.realise(prop, attendu)["champs"]["x"] in (5, 6, 7)
+    assert sum(delais) <= 60_000, "un exemple enlisé attend tout le délai"
+    enlisees = 1_000
+    delais.clear()
+    assert controle.verifier(prop, [], maximum=1).statut == "indecise"
+    assert delais[-1] == controle.DELAI_MS and sum(delais[:-1]) <= 60_000, delais
+
+
 def test_la_comparaison_au_moteur_signale_un_ecart(regles):
     controle, duree, _questions, extrait = regles
     from regles_z3.calcul import Py

@@ -63,6 +63,13 @@ Relu par un second Opus 5.6, qui a refait 72 carrières hors du moteur, sans éc
 comparé 93 statuts avant et après : seuls les quatre statuts d'auteurs bougent. Il a trouvé
 deux phrases fausses, corrigées, et l'arrondi du dernier point ci-dessous.
 
+L'envoi a cassé un contrôle que la suite ne joue pas, « Propriétés du droit » (Z3) : la ligne
+du RAAP s'ouvre en 1961, un an avant le décret, et l'arrondi au centième vaut pour tout
+l'exercice 2021, quand l'arrêté est d'octobre. Textes relus, ce sont deux cas attendus
+(`proprietes_attendues.yaml`). Le contrôle durait aussi dix minutes : selon ce qu'il a rangé
+avant elle, Z3 s'enlise sur une question qu'il résout d'ordinaire en une seconde. Elle se
+repose maintenant au bout de vingt secondes, sous une autre graine.
+
 ## Ce qui reste
 
 - **Les valeurs d'avant 2014** du RACD et du RACL : à demander à la caisse, ou à lire aux

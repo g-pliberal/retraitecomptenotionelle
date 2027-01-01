@@ -18,6 +18,10 @@ from .calcul import ecrire_jour, ecrire_mois, entier_du_jour
 
 DELAI_MS = 600_000      # au-delà, la propriété est « indécise »
 DELAI_ETAPE_MS = 60_000  # au-delà, l'étape n'est pas prouvée, et la question se pose d'un bloc
+#: Une même question répond en une seconde ou s'enlise, selon ce que Z3 a rangé
+#: avant elle : elle se pose par essais courts, chacun sous sa graine, avant
+#: d'avoir tout le délai.
+ESSAIS, ESSAI_MS = 3, 20_000
 
 
 @dataclass
@@ -66,11 +70,22 @@ def _exemple(prop, mod) -> dict:
     return {"champs": champs, "texte": prop.lire(mod)}
 
 
-def _solveur(*contraintes, delai: int | None = None):
+def _solveur(*contraintes, delai: int):
     s = z3.Solver()
-    s.set("timeout", delai or DELAI_MS)
+    s.set("timeout", delai)
     s.add(*contraintes)
     return s
+
+
+def _demander(contraintes, delai: int):
+    """La réponse de Z3, et le modèle qui la montre s'il y en a un."""
+    for graine in range(ESSAIS + 1):
+        s = _solveur(*contraintes, delai=delai if graine == ESSAIS else min(ESSAI_MS, delai))
+        s.set("random_seed", graine)
+        issue = s.check()
+        if issue != z3.unknown:
+            break
+    return issue, s.model() if issue == z3.sat else None
 
 
 def prouvee_par_etapes(prop, *exclus) -> bool:
@@ -98,15 +113,15 @@ def prouvee_par_etapes(prop, *exclus) -> bool:
 def realise(prop, attendu):
     """Un contre-exemple que le cas attendu couvre ; None s'il n'y en a plus.
     De préférence né depuis 1900 et pensionné depuis 1945 : l'exemple se lit
-    mieux."""
-    s = _solveur(*prop.hypotheses, contrainte(prop, attendu))
-    s.push()
-    s.add(*[t >= (1900 * 12 if nom.startswith("ne") else 1945 * 12)
-            for nom, (t, genre) in prop.champs.items() if genre == "mois"])
-    if s.check() == z3.sat:
-        return _exemple(prop, s.model())
-    s.pop()
-    return _exemple(prop, s.model()) if s.check() == z3.sat else None
+    mieux, et ne se cherche pas longtemps."""
+    question = [*prop.hypotheses, contrainte(prop, attendu)]
+    lisible = [t >= (1900 * 12 if nom.startswith("ne") else 1945 * 12)
+               for nom, (t, genre) in prop.champs.items() if genre == "mois"]
+    for contraintes, delai in (([*question, *lisible], ESSAI_MS), (question, DELAI_MS)):
+        issue, mod = _demander(contraintes, delai)
+        if issue == z3.sat:
+            return _exemple(prop, mod)
+    return None
 
 
 def verifier(prop, attendus, maximum: int = 3) -> Resultat:
@@ -114,18 +129,18 @@ def verifier(prop, attendus, maximum: int = 3) -> Resultat:
     miens = [a for a in attendus if a["propriete"] == prop.id]
     r = Resultat(prop)
     exclus = [z3.Not(contrainte(prop, a)) for a in miens]
-    s = _solveur(*prop.hypotheses, *exclus)
+    question = [*prop.hypotheses, *exclus]
     par_etapes = prouvee_par_etapes(prop, *exclus)
     while not par_etapes and len(r.surprises) < maximum:
-        issue = s.check()
+        issue, mod = _demander(question, DELAI_MS)
         if issue == z3.unknown:
             r.statut = "indecise"
             break
         if issue == z3.unsat:
             break
-        mod = s.model()
         r.surprises.append(_exemple(prop, mod))
-        s.add(z3.Or(*[t != mod.eval(t, model_completion=True) for t, _ in prop.champs.values()]))
+        question.append(z3.Or(*[t != mod.eval(t, model_completion=True)
+                                for t, _ in prop.champs.values()]))
     for a in miens:
         ex = realise(prop, a)
         if ex is None:
