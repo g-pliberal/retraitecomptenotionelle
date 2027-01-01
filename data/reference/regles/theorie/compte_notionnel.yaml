@@ -31,8 +31,8 @@ versions:
   - reference: docs/comptes_notionnels.md, le texte de la théorie (docs/architecture.md, § 3.1)
     article: § 2, purs par convention
     citation: >-
-      Ni majorations enfants, ni MDA, ni AVPF, ni bonifications, ni réversion,
-      ni trimestres gratuits : ce qui n'a pas été cotisé n'existe pas.
+      Ni majorations enfants, ni MDA, ni bonifications, ni réversion, ni
+      trimestres gratuits : ce que personne n'a cotisé n'existe pas.
     lu_le: 2027-01-01
   - reference: docs/comptes_notionnels.md, le texte de la théorie (docs/architecture.md, § 3.1)
     article: § 3, ce qui entre au compte

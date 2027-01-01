@@ -34,12 +34,11 @@ REFERENCE = RACINE_DONNEES / "reference"
 PROPOSITION = ("notionnel_retroactif", "notionnel_prospectif",
                "notionnel_retroactif_employeur", "notionnel_prospectif_employeur",
                "notionnel_liberal")
-#: Ce que la liquidation fictive des droits acquis neutralise : ce que le texte
-#: de la proposition retire — « Ni majorations enfants, ni MDA, ni AVPF, ni
-#: bonifications, ni réversion, ni trimestres gratuits » —, et la décote, qui
-#: n'est pas d'un droit déjà ouvert. L'AVPF et les périodes assimilées y
-#: manquaient jusqu'au 31 décembre 2026.
-CONTRIBUTIF_SEUL = frozenset({"avantages_non_contributifs", "avpf", "periodes_assimilees",
+#: Ce que la liquidation fictive des droits acquis neutralise : ce que la théorie
+#: retire — « Ni majorations enfants, ni MDA, ni bonifications, ni réversion, ni
+#: trimestres gratuits » —, et la décote, qui n'est pas d'un droit déjà ouvert.
+#: L'AVPF n'y est plus : la branche famille la cotise (1er janvier 2027).
+CONTRIBUTIF_SEUL = frozenset({"avantages_non_contributifs", "periodes_assimilees",
                               "points_gratuits", "decote_surcote"})
 
 

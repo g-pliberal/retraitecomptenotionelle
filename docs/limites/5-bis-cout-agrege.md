@@ -62,7 +62,7 @@ le 19 septembre 2026 :
    plutôt qu'argumenté, et **le sens du biais annoncé était le bon**. On disait le rapport
    affiché « plutôt un plancher », les départs très précoces que le notionnel
    pénalise le plus étant surreprésentés. C'est vrai des scénarios qui portent
-   la part patronale — le scénario 4 passe de <!--chiffre:mesure(ecart_passe?scenario=4&ponderation=egale)-->−61,5<!--/--> % à <!--chiffre:mesure(ecart_passe?scenario=4)-->−55,5<!--/--> % — et, de peu,
+   la part patronale — le scénario 4 passe de <!--chiffre:mesure(ecart_passe?scenario=4&ponderation=egale)-->−61,5<!--/--> % à <!--chiffre:mesure(ecart_passe?scenario=4)-->−55,4<!--/--> % — et, de peu,
    du scénario 2, qui passe de <!--chiffre:mesure(ecart_passe?scenario=2&ponderation=egale)-->−83,8<!--/--> % à <!--chiffre:mesure(ecart_passe?scenario=2)-->−81,8<!--/--> % : la pondération donne aux
    carrières du privé, que le compte salarial seul pénalise davantage encore,
    les deux tiers du poids.
@@ -275,6 +275,17 @@ le 19 septembre 2026 :
    grille, ne gagne assez pour être concerné. La recette supplémentaire qu'un
    vrai déplafonnement apporterait n'est donc pas chiffrée ici, et la dépense
    supplémentaire non plus.
+
+**Les cotisations versées par un tiers, comptées des deux côtés, mais pas au même
+grain** (1er janvier 2027, action 199). Leur recette est celle des comptes de la
+Sécurité sociale, entière : la branche famille pour les parents au foyer, le fonds de
+solidarité vieillesse pour les chômeurs et les malades, l'Unédic pour les points des
+chômeurs, <!--chiffre:mesure(somme_postes?serie=transferts_retraite.csv&annee=2024&postes=fsv_cotisations|cnaf_avpf|unedic_agirc_arrco|unedic_ircantec)-->24,3<!--/--> milliards en 2024. Les droits qu'elles ouvrent, la grille ne les
+porte que dans ses carrières interrompues : la mère de deux enfants, l'inapte,
+l'ex-invalide. Ailleurs, une année validée sans travail y compte comme une année
+d'emploi, et pour davantage : la durée de chaque génération est celle que publie le COR,
+périodes assimilées comprises. Les deux écarts jouent en sens contraires. Les départager
+demanderait les interruptions par motif et par génération, que rien ne publie.
 
 **Ce que la grille de treize cas types déplace, mesuré le 5 octobre 2026**
 (`scripts/grille_large.py`, action 136, étape 6). La page refaite sur une

@@ -569,13 +569,13 @@ export class ScenarioNotionnel {
   }
 
   /**
-   * La même ligne de carrière, sans ce que personne n'a cotisé : « ce qui n'a
-   * pas été cotisé n'existe pas ». Une interruption ne valide plus de
-   * trimestre, ne compte plus dans les services, ne porte plus le salaire de
-   * l'AVPF. Restent ce qu'un tiers a VERSÉ, et que le compte des scénarios 2
-   * et 4 porte aussi : les points que l'Unédic ou l'État paie à la
-   * complémentaire d'un chômeur, et l'année sans vol que l'employeur d'un
-   * navigant cotise.
+   * La même ligne de carrière, sans ce que personne n'a cotisé : « ce que
+   * personne n'a cotisé n'existe pas ». Une interruption ne valide plus de
+   * trimestre et ne compte plus dans les services. Restent ce qu'un tiers a
+   * VERSÉ, et que le compte des scénarios 2 et 4 porte aussi : l'année sans vol
+   * que l'employeur d'un navigant cotise, les points que l'Unédic ou l'État paie
+   * à la complémentaire d'un chômeur, et, à la retraite de base, les trimestres
+   * et le salaire de l'année qu'un tiers a cotisée (`CotisationsDeTiers`).
    */
   _auSeulCotise(carriere, ligne) {
     if (ligne.cotise || ligne.type_periode === "emploi") return ligne;
@@ -589,11 +589,12 @@ export class ScenarioNotionnel {
     const payee = affiliations.regimes(ligne.affiliation, ligne.annee,
       affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee))
       .some((code) => catalogue.contient(code) && financees.has(catalogue.obtenir(code).famille));
+    const cotisee = constructeur.tiers.assiette(carriere, ligne) !== null;
     return new AnneeCarriere({
       ...ligne,
-      type_periode: payee ? ligne.type_periode : "sans_activite",
-      trimestres_valides: 0,
-      revenu_avpf: 0.0,
+      type_periode: payee || cotisee ? ligne.type_periode : "sans_activite",
+      trimestres_valides: cotisee ? ligne.trimestres_valides : 0,
+      revenu_avpf: cotisee ? ligne.revenu_avpf : 0.0,
       reputes_cotises_nature: "",
       services_fonction_publique: false,
       services_plafond_trimestres_par_enfant: 0,

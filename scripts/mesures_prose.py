@@ -1600,7 +1600,7 @@ def recette(**reglages: str) -> float:
     """Ce qui entre dans le compte du système actuel une année, en % du PIB.
 
     ``quoi=retrait`` : ce que les scénarios notionnels ne peuvent pas compter
-    — les versements de la CNAF et du FSV ; ``quoi=versement`` : ce que les
+    — les prestations que paient la CNAF et le FSV ; ``quoi=versement`` : ce que les
     payeurs versent, qu'un scénario notionnel le garde ou non — l'Unédic
     comprise. ``payeurs=famille|chomage`` n'en garde que ceux-là, et
     ``sur=ressources`` le rapporte aux ressources de l'année plutôt qu'au PIB.
@@ -1613,13 +1613,11 @@ def recette(**reglages: str) -> float:
     versement, la TVA, ce remboursement ou les impôts en Md€, à la règle de
     ``_milliards_de_part``.
     """
-    from retraite_notionnelle.donnees.equilibre import ORGANISMES
-
     ligne = _solde_annee(reglages)
     quoi = reglages["quoi"]
     en_milliards = reglages.get("en") == "milliards"
     if quoi in ("retrait", "versement"):
-        retires = {o.code for o in ORGANISMES if o.droit_supprime}
+        sommes = ligne.retraits if quoi == "retrait" else ligne.versements
         retrait = ligne.retrait if quoi == "retrait" else somme_ordonnee(ligne.versements.values())
         if "payeurs" in reglages:
             payeurs = reglages["payeurs"].split("|")
@@ -1628,11 +1626,11 @@ def recette(**reglages: str) -> float:
                 raise ValueError(f"payeurs inconnus : {', '.join(inconnus)} ; "
                                  f"il y a {', '.join(ligne.versements)}")
             if quoi == "retrait":
-                ignores = [p for p in payeurs if p not in retires]
+                ignores = [p for p in payeurs if not ligne.retraits[p]]
                 if ignores:
                     raise ValueError(f"rien n'est retiré de {', '.join(ignores)} : "
                                      "écrire quoi=versement")
-            retrait = somme_ordonnee(ligne.versements[p] for p in payeurs)
+            retrait = somme_ordonnee(sommes[p] for p in payeurs)
         if reglages.get("sur") == "ressources":
             return retrait / ligne.ressources * 100
         if en_milliards:

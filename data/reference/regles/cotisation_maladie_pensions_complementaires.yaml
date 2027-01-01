@@ -102,11 +102,12 @@ approximations:
   effet: non mesuré
 - version: un_pour_cent
   ecart: >-
-    Les cinq scénarios notionnels, qui n'ont qu'un compte, gardent le taux de la
-    personne au scénario 1 : c'est une hypothèse — la réforme ne change pas ses
-    prélèvements —, et non une règle de la proposition. Décidé le 4 octobre 2026 par
-    le propriétaire (action 138, étape 2).
-  effet: le net de chaque scénario garde le rapport de son brut à celui du scénario 1
+    Les cinq scénarios notionnels, qui n'ont qu'un compte, la prélèvent sur la part que
+    ces régimes servent au scénario 1 de la même personne, quand leur propre tranche de
+    CSG le veut : c'est une hypothèse, et non une règle de la proposition. La part a été
+    décidée le 4 octobre 2026 par le propriétaire (action 138, étape 2), la tranche
+    propre à chaque scénario le 1er janvier 2027 (action 199).
+  effet: un pour cent de la part complémentaire, au plus
 - version: un_pour_cent
   ecart: >-
     Ni la cotisation de 1,30 % du régime local d'Alsace-Moselle, ni les taux des

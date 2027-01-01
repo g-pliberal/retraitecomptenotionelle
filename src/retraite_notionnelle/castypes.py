@@ -781,9 +781,10 @@ INAPTE_CNAV = replace(
         "trois, sans activité après quarante-huit ans : reconnu inapte au "
         "travail à la demande de sa pension, il a le taux plein dès l'âge "
         "légal, quelle que soit sa durée — soixante-deux ans, que la réforme "
-        "de 2023 lui garde. Sous la proposition, son compte ne porte de son "
-        "chômage que ce que l'Unédic verse aux complémentaires ; il se liquide "
-        "à l'âge légal de tous, et l'invalidité le couvre jusque-là."
+        "de 2023 lui garde. Sous la proposition, son compte porte de son "
+        "chômage ce que d'autres cotisent pour lui, à la base depuis 1994 et aux "
+        "complémentaires ; il se liquide à l'âge légal de tous, et l'invalidité "
+        "le couvre jusque-là."
     ),
 )
 
@@ -820,8 +821,8 @@ EX_INVALIDE_CNAV = replace(
         "à l'âge légal, la pension de vieillesse remplace sa pension "
         "d'invalidité, au taux plein quelle que soit sa durée — soixante-deux "
         "ans, que la réforme de 2023 lui garde. Sous la proposition, son compte "
-        "se liquide à l'âge légal de tous, et l'invalidité, qui ne cotise pas, "
-        "le couvre jusque-là."
+        "se liquide à l'âge légal de tous, et l'invalidité, où seul un tiers "
+        "cotise, sur un forfait, le couvre jusque-là."
     ),
 )
 
@@ -869,8 +870,8 @@ CARRIERE_HEURTEE = CasType(
         "Vingt ans d'emploi, puis le chômage et l'inactivité. Le système "
         "actuel valide les trimestres de l'ARE, de l'ASS et d'un an "
         "de chômage non indemnisé, et l'Agirc-Arrco donne des points "
-        "pendant l'indemnisation ; le compte notionnel ne porte de ces "
-        "années que ce que l'Unédic et l'État versent aux complémentaires. "
+        "pendant l'indemnisation ; le compte notionnel porte de ces années ce "
+        "que d'autres cotisent, à la base depuis 1994 et aux complémentaires. "
         "Loin de la durée requise, il part au taux plein par l'âge."
     ),
 )

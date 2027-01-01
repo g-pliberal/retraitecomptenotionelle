@@ -24,11 +24,12 @@ LES TROIS CHIFFRAGES, ET CE QU'ILS SUPPOSENT
 --------------------------------------------
 ``impots`` — les impôts et taxes affectés reconduits tels quels : CSG, taxe
     sur les salaires, forfait social, C3S, taxes agricoles. **Un tiers de ce
-    poste est la CSG du fonds de solidarité vieillesse**, qui sortait déjà
-    par le retrait, lu du côté de ce que le fonds verse aux régimes. Elle
-    rentre avec le poste, et le retrait reprend donc sa valeur pleine :
-    faute de quoi la même somme rentrerait deux fois. C'est
-    ``retrait_par_impot``, et c'est la seule subtilité du calcul.
+    poste est la CSG du fonds de solidarité vieillesse**. Elle paie le minimum
+    vieillesse, que la proposition ne sert pas et qui sortirait alors par le
+    retrait (``retrait_par_impot``), et les cotisations des chômeurs et des
+    malades, que l'assurance chômage et l'assurance maladie y versent déjà
+    (``cotisations_des_assurances``). Ni l'une ni l'autre part ne rentre donc :
+    la même somme compterait deux fois. C'est la seule subtilité du calcul.
 
 ``contribution`` — la contribution d'équilibre de l'État reconduite telle
     quelle : ce que l'État verse au régime de ses fonctionnaires au taux qui
@@ -97,14 +98,15 @@ def montant(ligne: C.SoldeAnnuel, poste: str) -> float:
 
     Le poste des impôts rend son montant NET de la CSG du fonds de solidarité
     vieillesse : c'est ce que sa reconduction ajoute réellement aux ressources
-    de la proposition, le reste rentrant d'une main pour ressortir de l'autre
-    par le retrait. Et net de la part de TVA des retraites quand un calcul la
+    de la proposition, le reste ressortant par le retrait ou y étant déjà, versé
+    par l'assurance chômage et l'assurance maladie. Et net de la part de TVA des retraites quand un calcul la
     garde (``Parametres.tva_des_retraites_gardee``, la règle d'avant la
     décision 155 du programme) : la reconduire la ferait entrer deux fois.
     Les deux autres postes n'ont pas ce double compte.
     """
     if poste == POSTE_IMPOTS:
         return (ligne.ressources * ligne.part_impots - ligne.retrait_par_impot
+                - ligne.cotisations_des_assurances_de(LIBERAL)
                 - ligne.tva_gardee_de(LIBERAL))
     if poste == POSTE_CONTRIBUTION:
         return ligne.ressources * ligne.parts.get("contribution_equilibre_etat", 0.0)

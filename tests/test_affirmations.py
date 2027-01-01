@@ -511,19 +511,24 @@ def _(m: Modele):
 
 @controle("interruption_ne_coute_que_ses_cotisations")
 def _(m: Modele):
+    """Trois ans sans travail : le compte y porte ce qu'un autre a cotisé, rien où personne ne
+    paie, ce que verse la branche famille pour un parent au foyer ; les autres années ne
+    bougent pas."""
     pleine = {c.annee: c for c in m.defaut.notionnel_retroactif.compte.cotisations}
-    hachee = m.simuler_requete(interruptions="2035:2037:education_enfant").notionnel_retroactif
-    trouee = {c.annee: c for c in hachee.compte.cotisations}
-    assert set(trouee) == set(pleine)
     # Des années de la carrière : l'exemple du site a commencé en 2021.
     assert not any(pleine[annee].nulle for annee in (2035, 2036, 2037))
-    for annee, cotisation in trouee.items():
-        if 2035 <= annee <= 2037:
-            assert cotisation.nulle
-        else:
-            assert _proche(cotisation.cotisation, pleine[annee].cotisation)
-    assert _proche(hachee.pension_annuelle * hachee.conversion.diviseur,
-                   hachee.capital_notionnel)
+    for motif, payee in (("sans_activite", False), ("education_enfant", True)):
+        hachee = m.simuler_requete(interruptions=f"2035:2037:{motif}").notionnel_retroactif
+        trouee = {c.annee: c for c in hachee.compte.cotisations}
+        assert set(trouee) == set(pleine)
+        for annee, cotisation in trouee.items():
+            if 2035 <= annee <= 2037:
+                assert cotisation.cotisation == cotisation.verse_par_un_tiers
+                assert (cotisation.cotisation > 0) is payee, motif
+            else:
+                assert _proche(cotisation.cotisation, pleine[annee].cotisation)
+        assert _proche(hachee.pension_annuelle * hachee.conversion.diviseur,
+                       hachee.capital_notionnel)
 
 
 @controle("assiette_deplafonnee_apres_la_bascule")
@@ -2379,18 +2384,41 @@ def _(m: Modele):
 @controle("d_autres_cotisent_pour_qui_ne_travaille_pas")
 def _(m: Modele):
     """La branche famille et le fonds de solidarité cotisent, chaque année
-    connue, et le compte n'en reçoit rien : les années d'un parent au foyer y
-    sont nulles, quand le système actuel y porte un salaire."""
+    connue : la recette en reste aux comptes, et les années d'un parent au foyer
+    y portent ce que la branche famille verse pour lui."""
     comptes = m.contexte.comptes()
     for annee in range(2011, comptes.derniere_annee_observee + 1):
         for poste in ("cnaf_avpf", "fsv_cotisations"):
             assert comptes.transfert(poste, annee) > 0, (poste, annee)
+    postes = m.observe.postes_ressources("notionnel_retroactif")
+    assert _proche(postes["transferts_famille"],
+                   comptes.versement_ligne(m.observe.annee, "cnaf_avpf"))
+    assert _proche(postes["transferts_chomage"], m.observe.versements["chomage"])
+    assert _proche(postes["impots_solidarite"],
+                   comptes.versement_ligne(m.observe.annee, "fsv_cotisations"))
     au_foyer = m.simuler_requete(interruptions="2035:2037:education_enfant")
     absences = {ligne.annee for ligne in au_foyer.carriere.lignes if ligne.revenu_avpf > 0}
     assert absences == {2035, 2036, 2037}
-    for cle in ("notionnel_retroactif", "notionnel_retroactif_employeur"):
-        assert absences == {ligne.annee for ligne in getattr(au_foyer, cle).compte.cotisations
-                            if ligne.nulle}, cle
+    for cle in ("notionnel_retroactif", "notionnel_retroactif_employeur",
+                "notionnel_liberal"):
+        payees = {ligne.annee: ligne for ligne in getattr(au_foyer, cle).compte.cotisations
+                  if ligne.verse_par_un_tiers > 0}
+        assert absences == set(payees), cle
+        assert all(_proche(ligne.cotisation, ligne.verse_par_un_tiers)
+                   for ligne in payees.values()), cle
+
+
+@controle("cotisations_des_tiers_datees")
+def _(m: Modele):
+    """Un chômeur de 1993 et un malade de 2009 ne reçoivent rien, ceux de 1994 et
+    de 2011 une cotisation : la table datée des textes, `cotisations_de_tiers.csv`."""
+    for motif, sans, avec in (("chomage_indemnise", 1993, 1994), ("maladie", 2009, 2011)):
+        compte = m.simuler_requete(
+            naissance="1960", interruptions=f"{sans}:{avec}:{motif}",
+        ).notionnel_retroactif_employeur.compte
+        verse = {ligne.annee: ligne.verse_par_un_tiers for ligne in compte.cotisations}
+        assert verse[sans] == 0.0, motif
+        assert verse[avec] > 0.0, motif
 
 
 @controle("systeme_2_ne_porte_que_la_part_salariale")
@@ -2515,7 +2543,9 @@ def _(m: Modele):
 @controle("retrait_des_transferts")
 def _(m: Modele):
     ligne = m.observe
-    assert ligne.retrait > 0
+    comptes = m.contexte.comptes()
+    assert _proche(ligne.retrait, sum(comptes.versement_ligne(ligne.annee, code)
+                                      for code in ("cnaf_majorations", "fsv_prestations")))
     assert _proche(ligne.ressources_de("notionnel_retroactif"), ligne.ressources - ligne.retrait)
     assert m.sim.regime_fusionne.avantages_non_contributifs == ()
 

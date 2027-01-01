@@ -178,7 +178,9 @@
 # droit sur les places et une subvention pour l'Opéra. C'est la convention déjà
 # retenue pour la SNCF, dont la somme T1 + T2 laisse dehors la subvention
 # d'équilibre. La ligne de l'État est la seule exception : son taux EST un taux
-# d'équilibre, et le fichier le dit plus bas.
+# d'équilibre, et le fichier le dit plus bas. Le compte notionnel, lui, porte les
+# 22 % des mines depuis le 1er janvier 2027, par `taux_verses.csv` : une cotisation
+# assise sur le salaire compte quel que soit celui qui la paie.
 #
 # L'ASSIETTE EST CELLE DE LA RETENUE, ET C'EST CE QUI REND LA SOMME LISIBLE.
 # Pour ces six régimes, le texte qui fixe la contribution de l'employeur est

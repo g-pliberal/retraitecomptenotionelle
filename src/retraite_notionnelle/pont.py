@@ -699,6 +699,7 @@ def _volet_du_cout(lu: dict) -> dict:
         "caisses": [(_regime_lu(caisse), _flottant(droit), _flottant(compte))
                     for caisse, droit, compte in lu["caisses"]],
         "cotisations": _serie(lu["cotisations"]),
+        "par_un_tiers": _serie(lu["par_un_tiers"]),
         "a_part": _versements_a_part(lu["a_part"]),
         "pilier": None if pilier is None else {
             "annees": {annee: tuple(_flottant(nombre) for nombre in flux)

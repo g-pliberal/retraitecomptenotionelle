@@ -21,6 +21,7 @@ import {
   ClassesCotisation, ContributionsEmployeurPubliques, PartRetraiteSeuleEtat,
   CotisationsDesCultes, FichesDatees, ForfaitsVerses, SalairesForfaitaires, TauxVerses, ValeursPoint,
 } from "./regimes.js";
+import { CotisationsDeTiers, REGIME_DU_TAUX } from "./cotisations-de-tiers.js";
 import { Fiabilite } from "./serie.js";
 import { REGIME_DE_MAYOTTE } from "./macro.js";
 import { primesSoumises } from "./primes.js";
@@ -124,6 +125,8 @@ export class ConstructeurCompte {
     this.tauxVerses = new TauxVerses(macro.paquet);
     // Et les sommes fixes que les professions libérales ont versées.
     this.forfaitsVerses = new ForfaitsVerses(macro.paquet);
+    // Et ce qu'un tiers a cotisé pour qui ne travaillait pas.
+    this.tiers = new CotisationsDeTiers(macro, affiliations);
     this.classes = new ClassesCotisation(macro.paquet);
     this.grilles = new SalairesForfaitaires(macro.paquet);
     this.cotisationsCultes = new CotisationsDesCultes(macro.paquet);
@@ -579,12 +582,12 @@ export class ConstructeurCompte {
   cotisationAnnuelle(carriere, annee, regimeFusionne = null) {
     const lignes = carriere.lignesDe(annee);
     if (lignes.length <= 1) {
-      return this._cotisationLigne(
+      return this._ligneEtSonTiers(
         carriere, lignes.length ? lignes[0] : null, annee, regimeFusionne,
       );
     }
     const details = lignes.map(
-      (ligne) => this._cotisationLigne(carriere, ligne, annee, regimeFusionne),
+      (ligne) => this._ligneEtSonTiers(carriere, ligne, annee, regimeFusionne),
     );
     const somme = (cle) => details.reduce((total, d) => total + d[cle], 0);
     const revenu = somme("revenu");
@@ -611,7 +614,62 @@ export class ConstructeurCompte {
       part_employeur: somme("part_employeur"),
       par_regime: [...parRegime],
       assiette_unique: somme("assiette_unique"),
+      verse_par_un_tiers: somme("verse_par_un_tiers"),
     };
+  }
+
+  /** Les cotisations d'une ligne de l'année, et ce qu'un tiers a versé à la retraite de
+   *  base pour elle (`verse_par_un_tiers`, compris dans la cotisation). */
+  _ligneEtSonTiers(carriere, ligne, annee, regimeFusionne) {
+    const detail = this._cotisationLigne(carriere, ligne, annee, regimeFusionne);
+    const tiers = this._versementDeTiers(carriere, ligne, annee, regimeFusionne);
+    if (tiers === null) return { ...detail, verse_par_un_tiers: 0.0 };
+    const cotisation = detail.cotisation + tiers.cotisation;
+    const parRegime = new Map(detail.par_regime);
+    parRegime.set(tiers.regime, (parRegime.get(tiers.regime) ?? 0.0) + tiers.cotisation);
+    return {
+      ...detail,
+      assiette_retenue: detail.assiette_retenue + tiers.assiette,
+      cotisation,
+      regimes: [...new Set([...detail.regimes, tiers.regime])],
+      taux_effectif: detail.revenu ? cotisation / detail.revenu : 0.0,
+      fiabilite: Math.min(detail.fiabilite, tiers.fiabilite),
+      nulle: cotisation <= 0,
+      part_employeur: detail.part_employeur + tiers.partEmployeur,
+      par_regime: [...parRegime],
+      verse_par_un_tiers: tiers.cotisation,
+    };
+  }
+
+  /**
+   * Ce qu'un tiers a cotisé à la retraite de base pour une année sans travail
+   * (`CotisationsDeTiers`), au taux du régime général, l'assuré et l'employeur réunis ; la
+   * part de l'assuré dans ce taux sous `salariale`, le taux unique une fois le régime qui
+   * reçoit la cotisation fondu dans le régime unique. `null` où personne n'a cotisé.
+   */
+  _versementDeTiers(carriere, ligne, annee, regimeFusionne) {
+    const lue = this.tiers.assiette(carriere, ligne);
+    if (lue === null) return null;
+    const { montant: assiette, regime } = lue;
+    let cotisation = 0.0;
+    let partEmployeur = 0.0;
+    let fiabilite = lue.fiabilite ?? Fiabilite.CERTIFIEE;
+    if (regimeFusionne !== null && annee >= regimeFusionne.annee_bascule
+        && (this.transition?.tousEntres([regime], annee) ?? true)) {
+      const [taux, tauxEmployeur] = this.tauxUnifie(ligne, annee, regimeFusionne, assiette);
+      return { assiette, regime: "regime_unifie", cotisation: assiette * taux,
+        partEmployeur: assiette * tauxEmployeur,
+        fiabilite: Math.min(fiabilite, regimeFusionne.fiabilite) };
+    }
+    const salariale = this.parametres.part_cotisation === PartCotisation.SALARIALE;
+    for (const periode of this.catalogue.obtenir(REGIME_DU_TAUX).deLAnnee(annee)) {
+      const [taux, tauxEmployeur, , fiable] = this.tauxEffectif(REGIME_DU_TAUX, periode, annee);
+      const [totalite, part] = this.tauxVerses.surLaTotalite(REGIME_DU_TAUX, periode, annee);
+      cotisation += assiette * (taux + (salariale ? totalite * part : totalite));
+      partEmployeur += assiette * (tauxEmployeur + (salariale ? 0.0 : totalite * (1.0 - part)));
+      fiabilite = Math.min(fiabilite, fiable);
+    }
+    return { assiette, regime, cotisation, partEmployeur, fiabilite };
   }
 
   /**
@@ -1379,6 +1437,10 @@ export class ConstructeurCompte {
       fiabilite,
       /** Somme des cotisations en euros courants, sans revalorisation. */
       cotisations_versees: cotisationsVersees,
+      /** Ce qu'un tiers en a payé, pour des années sans travail. */
+      verse_par_un_tiers: cotisations.reduce(
+        (total, c) => total + (c.verse_par_un_tiers ?? 0.0), 0.0,
+      ),
       annees_cotisees: cotisations.filter((c) => !c.nulle).length,
       /** Rapport entre capital revalorisé et cotisations versées. */
       rendement_cumule: cotisationsVersees ? capital / cotisationsVersees : 0.0,

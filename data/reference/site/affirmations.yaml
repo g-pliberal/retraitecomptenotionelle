@@ -212,7 +212,7 @@ affirmations:
   - id: accueil.carriere_hachee
     page: /
     extrait: "Une carrière hachée n'est plus punie deux fois."
-    porte: une interruption retire les cotisations de ses années, et rien de plus
+    porte: une interruption retire ce que personne ne cotise pour ses années, et rien de plus
     etat: verifiee
     controle: interruption_ne_coute_que_ses_cotisations
 
@@ -1284,20 +1284,23 @@ affirmations:
   - id: cout.recettes_droits_supprimes
     page: [/cout, "neutre:/cout"]
     extrait: "Deux de ces recettes financent des droits que les systèmes 2"
-    porte: le régime unique ne sert ni l'AVPF, ni les majorations, ni ce que le fonds de solidarité finance, et ces recettes sont retirées
+    porte: >-
+      les majorations pour enfants et le minimum vieillesse, que les comptes ne
+      servent pas, sont retirés de leurs ressources, et eux seuls
     etat: verifiee
     controle: retrait_des_transferts
 
   # La page disait du chômage indemnisé « c'est la seule [période] que quelqu'un
-  # paie » jusqu'au 31 décembre 2026, à côté du tableau de ce que la branche
-  # famille et le fonds de solidarité versent (action 199).
+  # paie » jusqu'au 31 décembre 2026, puis que les autres cotisations payées pour
+  # quelqu'un n'entraient pas au compte, « un choix de calcul » ; elles y entrent
+  # depuis le 1er janvier 2027 (action 199).
   - id: cout.d_autres_cotisent_pour_qui_ne_travaille_pas
-    page: /cout
-    extrait: "la branche famille et le fonds de solidarité cotisent aussi"
+    page: [/cout, "neutre:/cout"]
+    extrait: "Une cotisation compte, quel que soit celui qui la verse."
     porte: >-
-      les comptes de la Sécurité sociale portent chaque année des cotisations de
-      la branche famille pour les parents au foyer et du fonds de solidarité pour
-      les chômeurs et les malades, et le compte notionnel n'en crédite aucune
+      les cotisations de la branche famille pour les parents au foyer, du fonds
+      de solidarité pour les chômeurs et les malades et de l'assurance chômage
+      pour les points des chômeurs vont à leur compte, et leur recette y reste
     etat: verifiee
     controle: d_autres_cotisent_pour_qui_ne_travaille_pas
 
@@ -1318,9 +1321,11 @@ affirmations:
     controle: systemes_theoriques_accumulent_une_reserve
 
   - id: cout.coefficient_retire
-    page: /cout
-    extrait: "Le coefficient d'équilibre retire les deux autres"
-    porte: les ressources des scénarios notionnels sont celles du système actuel moins le retrait, qui ne compte que la branche famille et le fonds
+    page: [/cout, "neutre:/cout"]
+    extrait: "Le coefficient d'équilibre les retire"
+    porte: >-
+      les ressources des scénarios notionnels sont celles du système actuel moins le
+      retrait, qui ne compte que les majorations pour enfants et le minimum vieillesse
     etat: verifiee
     controle: retrait_des_transferts
 
@@ -2269,6 +2274,16 @@ affirmations:
     porte: l'étalon applique cet avantage, et le modèle le chiffre
     etat: verifiee
     controle: etalon_applique_les_avantages
+
+  - id: methode.cotisations_des_tiers
+    page: [/methode, "neutre:/methode"]
+    extrait: "Une cotisation compte quel que soit celui qui la verse."
+    porte: >-
+      le compte reçoit ce que la branche famille cotise pour un parent au foyer,
+      et le fonds de solidarité pour un chômeur depuis 1994 et un malade depuis
+      2010 ; avant, personne ne payait, et l'année ne porte rien
+    etat: verifiee
+    controle: cotisations_des_tiers_datees
 
   - id: methode.minimum_garanti
     page: /methode

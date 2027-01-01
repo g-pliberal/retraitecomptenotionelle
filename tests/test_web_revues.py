@@ -3111,7 +3111,7 @@ def test_la_complementaire_paie_sa_cotisation_maladie_sur_la_page():
     """En net, l'étage complémentaire du système 1 paie un point de plus que la
     base, celui de la cotisation maladie : la composition sous le montant le
     montre, et la note du mode dit le taux de la personne, le revenu fiscal
-    présumé et l'hypothèse des autres systèmes (action 138, étape 2). Un
+    présumé et le taux des autres systèmes (action 138, étape 2 ; 199). Un
     revenu en multiple du salaire moyen ne dépend pas du mode : la carrière est
     la même des deux côtés."""
     commun = {"naissance": "1985-03-01", "sexe": "F",
@@ -3140,7 +3140,7 @@ def test_la_complementaire_paie_sa_cotisation_maladie_sur_la_page():
     assert note.group(1) == f"{taux * 100:.1f}".replace(".", ",")
     assert "1 % de cotisation maladie" in corps
     assert "présumé fait de vos seules pensions" in corps
-    assert "ne change pas vos prélèvements" in corps
+    assert "Chaque autre système a le sien" in corps
     # Le taux se lit d'un coup d'œil ; ce qui le fixe s'ouvre sous un point
     # d'interrogation : le net est le défaut depuis le 5 novembre 2026, et sa
     # note entière dépassait le budget de mots des résultats.
@@ -3148,7 +3148,7 @@ def test_la_complementaire_paie_sa_cotisation_maladie_sur_la_page():
                        r'<span class="bulle"[^>]*popover>(.*?)</span></span>', corps, re.S)
     assert detail, "le détail du net n'est plus sous un point d'interrogation"
     for morceau in ("1 % de cotisation maladie", "présumé fait de vos seules pensions",
-                    "ne change pas vos prélèvements"):
+                    "Chaque autre système a le sien"):
         assert morceau in detail.group(1), morceau
 
 
@@ -3202,7 +3202,8 @@ def test_le_taux_de_remplacement_parle_la_langue_du_mode():
         # valider un dixième de point, mais pour attraper un taux resté brut.
         # La proposition, quatrième ligne, se rapporte à SA fiche de paie, qui
         # prélève moins sur le même brut : son rapport est plus bas.
-        bornes = (1.03, 1.12) if rang == 3 else (1.10, 1.20)
+        # Le système 2 sert ici une pension que la CSG épargne : 1 contre 0,79.
+        bornes = {1: (1.20, 1.30), 3: (1.03, 1.14)}.get(rang, (1.10, 1.20))
         assert bornes[0] < net / brut < bornes[1], f"{net} / {brut}"
 
 
@@ -3971,8 +3972,9 @@ def test_la_page_cout_dit_ce_que_le_fonds_des_mauvaises_annees_recoit_et_contien
     verse = {annee: 100 * solde.annee(annee).depense("notionnel_liberal") for annee in lignes}
     assert 0.0060 * verse[2026] < lignes[2026][0] < 0.0070 * verse[2026]
     for annee in (2040, 2050, 2060, 2070):
-        # La page écrit deux décimales : la borne basse vaut à cet arrondi près.
-        assert 0.0090 * verse[annee] - 0.005 < lignes[annee][0] < 0.0100 * verse[annee], annee
+        # La page écrit deux décimales : les bornes valent à cet arrondi près.
+        assert (0.0090 * verse[annee] - 0.005 < lignes[annee][0]
+                < 0.0100 * verse[annee] + 0.005), annee
     # La première année il ne contient que ce qu'il a reçu : il couvrirait alors
     # (1 % + 1 %) / (1 + 1 %) = 2,0 % de baisse. En 2030, plus que celle de 2020.
     assert lignes[2026][0] == lignes[2026][2]
@@ -4017,10 +4019,12 @@ def test_la_page_cout_dit_que_les_pensions_servies_baissent_par_etapes():
     plus_haute = [ligne.annee for ligne in dette.annees
                   if dette.stock("notionnel_liberal", ligne.annee)
                   > dette.stock("actuel", ligne.annee)]
-    assert plus_haute == list(range(2026, plus_haute[-1] + 1))
-    assert (f"Elle dépasse celle du système actuel jusqu'en {plus_haute[-1]} : l'État cesse de "
-            "combler les caisses dès 2026, les cotisations du privé baissent en 2030, les "
-            "pensions servies par étapes") in page
+    assert plus_haute[0] == 2026
+    plages = re.search(r"Elle dépasse celle du système actuel ([^:]+) : l'État cesse de combler "
+                       "les caisses dès 2026, les cotisations du privé baissent en 2030, les "
+                       "pensions servies par étapes", page).group(1)
+    assert [annee for debut, fin in re.findall(r"(?:de|en) (\d{4})(?: à (\d{4}))?", plages)
+            for annee in range(int(debut), int(fin or debut) + 1)] == plus_haute
     # Ce que la garantie regarde repart de haut à la bascule, où les pensions
     # servies n'ont fait qu'un cinquième du chemin, retombe avec elles, puis
     # suit les salaires : la page disait qu'il ne faisait que monter.

@@ -19,11 +19,18 @@
 # moyenne de ses douze mois, un mois entamé au prorata de ses jours : une case est
 # donc remplie, ou vide, d'un bout à l'autre d'une année.
 #
+# CE QUE L'ÉTAT COTISE. Une contribution assise sur le salaire est une cotisation,
+# quel que soit celui qui la paie (propriétaire, 1er janvier 2027) ; ce qui est versé en
+# bloc pour équilibrer un régime n'en est pas une. Aux mines, l'article 52 du décret
+# n° 46-2769 sépare les deux : « une cotisation correspondant à 22 % des salaires », que
+# `employeur` ajoute à celle de l'exploitant, et « une contribution complémentaire
+# annuelle destinée à assurer l'équilibre », qui n'y est pas. La première rédaction lue
+# est celle de 1984 ; l'article 90 ne la reprend plus au 1er janvier 1993. Aux chemins de
+# fer secondaires, la série des employeurs publics compte déjà la part de l'État.
+#
 # CE QUI N'Y EST PAS. La Polynésie a sa propre table
-# (`cps_polynesie_cotisations.csv`), que le même chargeur lit. Les contributions
-# de l'État aux mines et aux chemins de fer secondaires n'ont qu'un taux au
-# 1er janvier, dans la série des employeurs publics. L'assurance veuvage, 0,10 %
-# du salarié de 1981 à juin 2004, n'est pas de la vieillesse.
+# (`cps_polynesie_cotisations.csv`), que le même chargeur lit. L'assurance veuvage,
+# 0,10 % du salarié de 1981 à juin 2004, n'est pas de la vieillesse.
 #
 # LES CLERCS DE NOTAIRE ont une seule cotisation, vieillesse et maladie ensemble,
 # jusqu'en 2017. La vieillesse est ce qui reste une fois ôtée la maladie du régime
@@ -251,13 +258,15 @@ seita,1989-01-01,,,,,,haute,la fiche reprend
 seita,1995-01-01,8.9,,,,,haute,"fiche seita.yaml : retenue de 7,7 % depuis 1984, 7,9 % au 1er juillet 1987, 8,9 % au 30 décembre 1988"
 seita,1995-02-02,7.85,,,,,haute,arrêté du 9 mai 1995 (JORFTEXT000000169500) : la retenue des fonctionnaires depuis le 2 février 1995
 seita,1996-01-01,,,,,,haute,la fiche reprend
-mines,1986-01-01,7,,,,,haute,le taux de la fiche au 1er janvier
-mines,1986-08-01,7.7,,,,,haute,"décret n° 46-2769, article 52 (LEGIARTI000006764770)"
-mines,1987-07-01,7.9,,,,,haute,décret n° 87-469 (JORFTEXT000000521037)
-mines,1988-01-01,,,,,,haute,la fiche reprend
-mines,1991-01-01,8.9,,,0,,haute,le taux de la fiche au 1er janvier
-mines,1991-02-01,7.85,,,1.6,,haute,"décret n° 91-159 (LEGIARTI000006764773) : 1,60 % de l'exploitant sur tout le salaire, en plus"
-mines,1992-01-01,,,,1.6,,haute,"décret n° 46-2769, article 90 depuis 1993 (LEGIARTI000037456829, en vigueur)"
+mines,1984-01-01,,29.75,,,,haute,"décret n° 46-2769, article 52 (LEGIARTI000006764769) : 7,75 % de l'exploitant et 22 % de l'État"
+mines,1986-01-01,7,29.75,,,,haute,le taux de la fiche au 1er janvier
+mines,1986-08-01,7.7,29.75,,,,haute,"décret n° 46-2769, article 52 (LEGIARTI000006764770)"
+mines,1987-07-01,7.9,29.75,,,,haute,décret n° 87-469 (JORFTEXT000000521037)
+mines,1988-01-01,,29.75,,,,haute,la fiche reprend pour l'assuré
+mines,1991-01-01,8.9,29.75,,0,,haute,le taux de la fiche au 1er janvier
+mines,1991-02-01,7.85,29.75,,1.6,,haute,"décret n° 91-159 (LEGIARTI000006764773) : 1,60 % de l'exploitant sur tout le salaire, en plus"
+mines,1992-01-01,,29.75,,1.6,,haute,la fiche reprend pour l'assuré
+mines,1993-01-01,,,,1.6,,haute,"décret n° 46-2769, article 90 (LEGIARTI000037456829, en vigueur) : plus de cotisation de l'État"
 marins,1941-01-01,5,4.25,,,,haute,"loi du 12 avril 1941, article 56"
 marins,1947-07-01,6,6.25,,,,haute,"loi n° 47-1683, article 2"
 marins,1951-01-01,6.5,7.25,,,,haute,"loi n° 51-238, article 3 (armateur à la pêche : 6,75 %)"

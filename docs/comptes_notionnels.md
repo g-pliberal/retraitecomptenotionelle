@@ -67,12 +67,22 @@ non-salarié, qui n'a pas d'employeur, les quatre se réduisent à deux.
 
 **Purs, par convention.** Ces scénarios ne gardent que le calcul. Ni minimum
 contributif, ni minimum garanti, ni ASPA : peu cotisé, peu de retraite. Ni
-majorations enfants, ni MDA, ni AVPF, ni bonifications, ni réversion, ni
-trimestres gratuits : ce qui n'a pas été cotisé n'existe pas. C'est une
+majorations enfants, ni MDA, ni bonifications, ni réversion, ni
+trimestres gratuits : ce que personne n'a cotisé n'existe pas. C'est une
 convention de mesure, et non un avis. Choisir quels droits garder, et qui les
 paierait, serait déjà écrire une réforme. Dans ses calculs pour le COR, l'Insee
 avait retiré ces droits lui aussi, « afin d'éviter d'avoir à formuler des
 hypothèses sur la transposition des éléments de solidarité » (p. 221 et 222).
+
+**Une cotisation compte quel que soit celui qui la verse.** La branche famille
+cotise pour le parent qui s'arrête de travailler, le fonds de solidarité
+vieillesse pour le chômeur depuis 1994 et pour le malade depuis juillet 2010,
+l'assurance chômage pour les points de retraite complémentaire du chômeur. Ces
+sommes sont calculées pour une personne et versées à son régime : le compte les
+reçoit, au taux du régime général, sur l'assiette que la règle fixe. Les pays
+cités font de même : la Suède inscrit au compte les années d'enfant, payées par
+une cotisation de l'État. Avant ces dates, les trimestres étaient accordés sans
+que personne ne paie, et le compte ne les connaît pas.
 
 La technique n'interdit aucun de ces droits. « Le degré de solidarité dans un
 régime de retraite relève avant tout de choix politiques et non de la technique

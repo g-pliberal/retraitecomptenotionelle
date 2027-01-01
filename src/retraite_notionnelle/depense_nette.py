@@ -38,11 +38,11 @@ de PIB : un ordre de grandeur, que l'agrégation de l'impôt (étape 5) dira.
 
 Ce que la convention suppose, et que la proposition ne dit pas : que ses
 retraités paient les mêmes prélèvements, en part de leur pension, que ceux du
-droit en vigueur. C'est l'hypothèse que le site fait déjà pour la pension
-nette d'une personne (« la réforme ne change pas vos prélèvements », décision
-du 4 octobre 2026, étape 2) ; le taux effectif de chaque système n'en diffère
-donc que par la répartition de ses pensions entre les tranches, que le modèle
-ne projette pas.
+droit en vigueur. Le barème est le même, mais une pension plus petite y tombe
+dans une tranche plus basse, comme le site le compte pour une personne
+(``Montants.duSysteme``, ``moteur/js/contexte.js``) ; le taux effectif de chaque
+système en diffère donc par la répartition de ses pensions entre les tranches,
+que le modèle ne projette pas.
 """
 
 from __future__ import annotations

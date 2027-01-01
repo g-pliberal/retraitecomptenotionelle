@@ -25,9 +25,20 @@ lissage par l'antépénultième année ne joue pas ; ni les demi-parts des
 enfants à charge, des invalides ou des parents isolés ; les seuils de la
 métropole partout ; et la majoration d'un quart de part, que la caisse
 arrondit à l'euro (instruction de la DSS du 11 décembre 2025) et le dépôt
-non, d'où un euro de revenu fiscal au seuil du taux réduit. Les cinq
-systèmes notionnels gardent le taux de la
-personne au système 1, et la page le dit sous la clé de lecture.
+non, d'où un euro de revenu fiscal au seuil du taux réduit.
+
+**Chaque système a son propre taux**, lu de la même façon sur la pension qu'il
+verserait, et la page les dit sous la clé de lecture : une pension plus petite
+passe dans une tranche plus basse, et le net y perd moins que le brut (décision
+du propriétaire, 1er janvier 2027 ; jusque-là les systèmes notionnels gardaient
+le taux du système 1). Le revenu fiscal que la personne dit contient sa pension
+du système 1 : il suit l'écart des deux pensions. La garantie vieillesse de la
+proposition n'est, comme l'ASPA, ni comptée dans ce revenu ni prélevée : une
+convention, que le programme ne dit pas. La courbe de la pension année après
+année suit, pour la proposition, la tranche de chaque année ; les pensions n'y
+portent pas le lissage de deux ans que la loi accorde au passage du taux réduit
+au taux médian. Ce que les comptes ne paieraient pas d'une pension est dit au
+taux de la pension entière.
 
 **La pension étrangère de qui réside en France pèse sur l'impôt de sa
 pension française.** Le foyer la déclare, chaque année où elle est servie,
@@ -52,8 +63,8 @@ cotisations sociales ne sont calculés ; la CSG déductible se retire l'année
 même, et non l'année suivante où elle est payée ; une convention qui
 l'exonérerait sans taux effectif n'est pas lue.
 
-**2. La cotisation maladie des pensions est comptée au système 1, et les cinq
-autres gardent le taux qui en résulte.** Trois ont survécu, réduites, à la
+**2. La cotisation maladie des pensions est comptée au système 1, et les
+autres gardent la part qui la paie.** Trois ont survécu, réduites, à la
 hausse de la CSG de 1998 : <!--chiffre:valeur(data/reference/legislation/prelevements_remuneration.yaml:pensions.maladie_complementaire.taux*100)-->1<!--/--> % sur ce que servent les complémentaires de
 salariés (L. 131-2, 1° ; D. 242-8), et non sur la base ; <!--chiffre:valeur(data/reference/legislation/prelevements_remuneration.yaml:pensions.maladie_regimes_speciaux.serie=maladie_sncf_sous_plafond.taux*100)-->0,70<!--/--> % de la
 pension de la SNCF sous un plafond, rien au-delà (décret n° 2007-1056, art. 7,
@@ -75,9 +86,9 @@ marins, des cultes, des assemblées et du Conseil économique, social et
 environnemental n'est pas lue, ni aujourd'hui ni dans l'histoire, et le dépôt
 n'y prélève rien. La cotisation des complémentaires laisse l'Ircec et l'Arrco
 des cultes, à relire. Les scénarios notionnels n'ont qu'un compte, sans base ni
-complémentaire : ils appliquent à la pension de chacun son taux du système 1.
-C'est une hypothèse, que la page dit — la réforme ne change pas les
-prélèvements —, et le net y garde les rapports du brut.
+complémentaire : chacun y applique la cotisation, quand sa tranche la prélève, à
+la part que ces régimes servent au système 1. C'est une hypothèse : le compte ne
+dit pas ce qui y serait complémentaire.
 
 **Les années passées prennent la cotisation de leur date.** L'histoire des
 prélèvements, que lisent les indicateurs de cycle de vie, la prend à ses textes,

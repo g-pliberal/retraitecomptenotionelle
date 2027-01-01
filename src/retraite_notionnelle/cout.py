@@ -79,11 +79,12 @@ CE QUE CE MODULE NE FAIT TOUJOURS PAS
    système actuel, corrigées de ce que le système en question ne peut pas
    encaisser.
 
-   LA RECETTE SUIT LE DROIT. Ce que la branche famille et l'assurance chômage
-   versent pour des droits que les scénarios notionnels ne servent pas — AVPF,
-   majorations pour enfants, points des chômeurs — leur est RETIRÉ, année par
-   année là où on le connaît (2013-2024), à part constante des ressources
-   ailleurs.
+   LA RECETTE SUIT LE DROIT. Ce que la branche famille et le fonds de
+   solidarité vieillesse versent pour des droits que les scénarios notionnels
+   ne servent pas — majorations pour enfants, minimum vieillesse — leur est
+   RETIRÉ, année par année là où on le connaît (2013-2024), à part constante
+   des ressources ailleurs. Ce qu'ils COTISENT au nom des parents au foyer, des
+   chômeurs et des malades leur reste : le compte le crédite.
 
    LA RECETTE SUIT LE TAUX. Le scénario 6 remplace tous les taux par 18 % à
    compter de la bascule : sa part COTISÉE des ressources est multipliée par le
@@ -330,7 +331,7 @@ CLES_REVERSION_GARDEE: frozenset[str] = frozenset({"notionnel_liberal"})
 #: poste la règle que ``ressources_de`` applique au total : les deux se
 #: somment exactement, et un test le tient. Les six premiers codes sont ceux
 #: de ``equilibre.POSTES`` ; un « dont » dit ce que les cotisations de la
-#: proposition doivent aux caisses encore à part ; trois ventilent le poste des
+#: proposition doivent aux caisses encore à part ; quatre ventilent le poste des
 #: transferts par celui qui paie, et les suivants l'impôt : ce qu'en verse le
 #: fonds de solidarité vieillesse, seule part de ce poste que le modèle sache
 #: nommer au système actuel, la TVA à taux unique que la proposition y
@@ -342,7 +343,7 @@ CLES_REVERSION_GARDEE: frozenset[str] = frozenset({"notionnel_liberal"})
 POSTES_RESSOURCES: tuple[str, ...] = tuple(poste.code for poste in POSTES)
 DONT_COTISATIONS: tuple[str, ...] = ("cotisations_au_dela",)
 DONT_TRANSFERTS: tuple[str, ...] = (
-    "transferts_famille", "transferts_chomage", "transferts_autres",
+    "transferts_famille", "transferts_chomage", "transferts_assurances", "transferts_autres",
 )
 DONT_IMPOTS: tuple[str, ...] = (
     "impots_solidarite", "impots_tva", "impots_tva_gardee", "impots_lvt", "impots_autres",
@@ -701,8 +702,11 @@ class VoletLiberal:
     #: Ce que la garantie regarde — pension contributive et rente du pilier —,
     #: en euros constants.
     ressources_garantie: float
-    #: Ce que la proposition prélève, année par année, en euros courants.
+    #: Ce que le compte de la proposition reçoit, année par année, en euros courants.
     cotisations: dict[int, float] = field(default_factory=dict)
+    #: Ce qu'un autre que l'assuré et son employeur y verse, pour une année sans
+    #: travail (``legislation/cotisations_de_tiers.csv``).
+    par_un_tiers: dict[int, float] = field(default_factory=dict)
     #: Les revenus d'activité de la carrière qu'elle fait travailler.
     assiette: dict[int, float] = field(default_factory=dict)
     #: Ce qu'elle verse, année par année, aux caisses qui restent à part : rien
@@ -722,6 +726,11 @@ class VoletLiberal:
     rente_garantie: float = 0.0
     #: La pension, caisse par caisse, au départ. Vide, elle est toute de la base.
     caisses: tuple[CaisseDeLaProposition, ...] = ()
+
+    def versee(self, annee: int) -> float:
+        """Ce que la proposition prélève une année : sans ce qu'un tiers verse, que
+        la page Coût compte parmi les transferts."""
+        return self.cotisations.get(annee, 0.0) - self.par_un_tiers.get(annee, 0.0)
 
     @property
     def par_caisse(self) -> tuple[CaisseDeLaProposition, ...]:
@@ -771,6 +780,7 @@ class VoletLiberal:
             pension=somme(self.pension, autre.pension),
             ressources_garantie=somme(self.ressources_garantie, autre.ressources_garantie),
             cotisations=serie(self.cotisations, autre.cotisations),
+            par_un_tiers=serie(self.par_un_tiers, autre.par_un_tiers),
             assiette=serie(self.assiette, autre.assiette),
             a_part={
                 annee: par_caisse(self.a_part.get(annee, ()), autre.a_part.get(annee, ()),
@@ -1667,11 +1677,19 @@ class SoldeAnnuel:
     parts: dict[str, float] = field(default_factory=dict)
     #: Ce que chaque payeur verse, en part de PIB : la branche famille,
     #: l'assurance chômage, le fonds de solidarité vieillesse. Les « dont »
-    #: du tableau poste par poste. Seuls ceux dont le droit est supprimé
-    #: (``Organisme.droit_supprime``) sont retirés aux scénarios notionnels, et
-    #: font ``retrait`` ; l'assurance chômage ne l'est plus, le compte portant
-    #: les cotisations qu'elle verse.
+    #: du tableau poste par poste.
     versements: dict[str, float] = field(default_factory=dict)
+    #: Ce que les scénarios notionnels en perdent, payeur par payeur : les
+    #: seules lignes dont le droit est supprimé (``PosteTransfert.
+    #: droit_supprime``), dont la somme est ``retrait``. Les cotisations
+    #: versées au nom d'une personne leur restent, le compte les crédite.
+    retraits: dict[str, float] = field(default_factory=dict)
+    #: Ce que l'assurance chômage et l'assurance maladie cotisent dans la
+    #: proposition, à compter de la bascule, pour les chômeurs et les malades
+    #: (décisions 97 et 99 du programme), en part de PIB : ce que le fonds de
+    #: solidarité cotise pour eux dans le système actuel, au même tarif. Le
+    #: fonds vit d'une CSG que la proposition ne garde pas.
+    cotisations_des_assurances: float = 0.0
     #: Ce que la TVA à taux unique rapporte DE PLUS que les quatre taux
     #: d'aujourd'hui, en part de PIB, et que la proposition affecte à sa
     #: retraite : zéro avant la bascule, et zéro quand la TVA n'est pas
@@ -1788,6 +1806,23 @@ class SoldeAnnuel:
             return 0.0
         return max(self.lvt_retraites, 0.0)
 
+    def cotisations_des_assurances_de(self, scenario: str) -> float:
+        """Ce que l'assurance chômage et l'assurance maladie versent au régime
+        d'un système pour les chômeurs et les malades, en part de PIB.
+
+        DÉCISIONS 97 ET 99 DU PROGRAMME, 9 NOVEMBRE 2026 : « L'assurance
+        maladie et l'assurance chômage » cotisent pour eux, et leurs propres
+        cotisations montent pour le payer. À la proposition seule, à compter de
+        sa bascule et sous la convention de l'assiette : l'ancienne reconduit
+        les impôts affectés, d'où le fonds de solidarité tire ce qu'il cotise
+        dans les autres systèmes. Le prix est le forfait d'aujourd'hui, 90 % du
+        Smic ; l'autre qu'envisage la décision 97, 18 % de l'allocation, reste
+        à choisir.
+        """
+        if not self._proposition_en_vigueur(scenario) or not self.recette_par_assiette:
+            return 0.0
+        return self.cotisations_des_assurances
+
     def recettes_affectees_de(self, scenario: str) -> float:
         """Les recettes hors du travail de la proposition, en part de PIB : le
         point de LVT et, sous la variante qui la garde, la part de TVA. Elles
@@ -1821,15 +1856,18 @@ class SoldeAnnuel:
         choses, et il faut les distinguer parce qu'elles n'ont pas la même
         cause.
 
-        LA RECETTE SUIT LE DROIT. Aucun scénario notionnel ne sert l'AVPF, les
-        majorations pour enfants, les trimestres des périodes non travaillées
-        ni le minimum vieillesse : il ne peut pas compter ce que la CNAF et le
-        fonds de solidarité vieillesse versent pour ces droits-là. C'est
-        ``retrait``, et il vaut pour les cinq — à compter du jour où chacun
-        cesse de servir ces droits : dès l'origine pour les rétroactifs, à la
-        bascule pour les scénarios 3 et 5, qui sont avant elle le système
-        actuel. Ce que l'Unédic verse, il le garde : son compte porte les
-        cotisations complémentaires qu'elle paie pendant un chômage indemnisé.
+        LA RECETTE SUIT LE DROIT. Aucun scénario notionnel ne sert les
+        majorations pour enfants ni le minimum vieillesse : il ne peut pas
+        compter ce que la CNAF et le fonds de solidarité vieillesse versent
+        pour ces droits-là. C'est ``retrait``, et il vaut pour les cinq — à
+        compter du jour où chacun cesse de servir ces droits : dès l'origine
+        pour les rétroactifs, à la bascule pour les scénarios 3 et 5, qui sont
+        avant elle le système actuel. Ce qui est COTISÉ au nom d'une personne,
+        il le garde, quel que soit le payeur : son compte porte les cotisations
+        de la CNAF pour les parents au foyer, celles du fonds de solidarité
+        pour les chômeurs et les malades, et celles de l'Unédic pour les points
+        des chômeurs. Le dépôt retirait les deux premières jusqu'au 1er janvier
+        2027, et laissait vides les années qu'elles paient.
         Et les scénarios 3 et 5 gardent, après leur bascule, ce que la
         branche famille rembourse des majorations des pensions liquidées avant
         elle : ils les servent toujours (``majorations_stock``). Ils les
@@ -1904,12 +1942,15 @@ class SoldeAnnuel:
         impôts affectés depuis le 31 décembre 2026 (décision 155), et n'est plus
         qu'une variante (``tva_gardee_de``).
 
-        ET IL FAUT LE RETIRER UNE FOIS, PAS DEUX. Un tiers de ce poste est la
-        CSG du fonds de solidarité vieillesse — ce que le fonds verse aux
-        régimes, 19,6 des 57 milliards de 2024 —, et elle sortait DÉJÀ par
-        ``retrait``, lu du côté de ce versement. Retirer le poste en entier sans toucher au retrait
-        la ferait sortir deux fois. ``retrait_par_impot`` est cette somme, et
-        elle est rendue au retrait à l'instant où le poste s'en va.
+        ET IL FAUT LE RETIRER UNE FOIS, PAS DEUX. Ce que le fonds de solidarité
+        vieillesse verse pour le minimum vieillesse vient d'une CSG rangée dans
+        ce poste, et il sortait DÉJÀ par ``retrait``, lu du côté de ce
+        versement. Retirer le poste en entier sans toucher au retrait le ferait
+        sortir deux fois. ``retrait_par_impot`` est cette somme, et elle est
+        rendue au retrait à l'instant où le poste s'en va.
+
+        CE QUE LE FONDS COTISAIT, LES ASSURANCES LE COTISENT (décisions 97 et
+        99 du programme, 9 novembre 2026) : ``cotisations_des_assurances_de``.
         """
         if scenario == "actuel":
             return self.ressources
@@ -1938,6 +1979,7 @@ class SoldeAnnuel:
             # taux unique y rentre, à sa place : voir ``tva_de`` ; le point de
             # LVT aussi (``recettes_affectees_de``).
             return (pleine + autres - (self.retrait - self.retrait_par_impot)
+                    + self.cotisations_des_assurances_de(scenario)
                     + self.tva_de(scenario) + self.recettes_affectees_de(scenario))
         rapport = self.rapports_recettes.get(scenario, 1.0)
         cotisees = self.ressources * self.part_contributive
@@ -2049,10 +2091,9 @@ class SoldeAnnuel:
         famille = self.versements.get("famille", 0.0)
         chomage = self.versements.get("chomage", 0.0)
         solidarite = self.versements.get("solidarite", 0.0)
-        # Ce qu'un scénario notionnel perd de chaque versement : tout, si son
-        # droit est supprimé, rien sinon.
-        retire = {organisme.code: self.versements.get(organisme.code, 0.0)
-                  for organisme in ORGANISMES if organisme.droit_supprime}
+        # Ce qu'un scénario notionnel perd de chaque versement : les lignes
+        # dont le droit est supprimé, et elles seules.
+        retire = dict(self.retraits)
         if scenario in CLES_PROSPECTIVES and "famille" in retire:
             # Les majorations du stock restent remboursées : ``_retrait_de``.
             retire["famille"] -= self.majorations_stock
@@ -2064,6 +2105,7 @@ class SoldeAnnuel:
             postes = {code: total * parts.get(code, 0.0) for code in POSTES_RESSOURCES}
             postes["transferts_famille"] = famille
             postes["transferts_chomage"] = chomage
+            postes["transferts_assurances"] = 0.0
             postes["impots_solidarite"] = solidarite
             postes["impots_tva"] = 0.0
             postes["impots_tva_gardee"] = 0.0
@@ -2071,6 +2113,7 @@ class SoldeAnnuel:
         elif scenario == "notionnel_liberal" and self.recette_par_assiette:
             tva = self.tva_de(scenario)
             gardee, lvt = self.tva_gardee_de(scenario), self.lvt_de(scenario)
+            assurances = self.cotisations_des_assurances_de(scenario)
             postes = {
                 "cotisations": (total * self.taux_liberal / self.taux_prelevement
                                 * self.facteur_assiette + self.cotisations_au_dela_de(scenario)),
@@ -2079,10 +2122,11 @@ class SoldeAnnuel:
                 "impots_et_taxes": tva + gardee + lvt,
                 "transferts": (total * parts.get("transferts", 0.0)
                                - retire.get("famille", 0.0)
-                               - retire.get("chomage", 0.0)),
+                               - retire.get("chomage", 0.0) + assurances),
                 "autres_produits": total * parts.get("autres_produits", 0.0),
                 "transferts_famille": garde_famille,
                 "transferts_chomage": garde_chomage,
+                "transferts_assurances": assurances,
                 "impots_solidarite": 0.0,
                 "impots_tva": tva,
                 "impots_tva_gardee": gardee,
@@ -2105,6 +2149,7 @@ class SoldeAnnuel:
                 "autres_produits": total * parts.get("autres_produits", 0.0),
                 "transferts_famille": garde_famille,
                 "transferts_chomage": garde_chomage,
+                "transferts_assurances": 0.0,
                 "impots_solidarite": garde_solidarite,
                 "impots_tva": tva,
                 "impots_tva_gardee": gardee,
@@ -2112,7 +2157,8 @@ class SoldeAnnuel:
             }
         postes["cotisations_au_dela"] = self.cotisations_au_dela_de(scenario)
         postes["transferts_autres"] = (postes["transferts"] - postes["transferts_famille"]
-                                       - postes["transferts_chomage"])
+                                       - postes["transferts_chomage"]
+                                       - postes["transferts_assurances"])
         postes["impots_autres"] = (postes["impots_et_taxes"] - postes["impots_solidarite"]
                                    - postes["impots_tva"] - postes["impots_tva_gardee"]
                                    - postes["impots_lvt"])
@@ -3279,6 +3325,7 @@ def _volet(brut: dict, coefficient: float) -> VoletLiberal:
         pension=garantie["pension_contributive"] * coefficient,
         ressources_garantie=garantie["ressources"] * coefficient,
         cotisations=dict(brut["cotisations"]),
+        par_un_tiers=dict(brut["par_un_tiers"]),
         assiette=dict(brut["revenus"]),
         a_part={annee: tuple(VersementAPart(*versement) for versement in versements)
                 for annee, versements in brut["a_part"].items()},
@@ -4484,12 +4531,11 @@ def _masses_cotisations(pensionnes: list[Pensionne], population: Population | Co
             volet = pensionne.volet(decalage)
             for cle in cles:
                 if cle == "notionnel_liberal":
-                    serie = volet.cotisations
+                    versee = volet.versee(annee - decalage)
                 elif cle == ASSIETTE_LIBERALE:
-                    serie = volet.assiette
+                    versee = volet.assiette.get(annee - decalage, 0.0)
                 else:
-                    serie = pensionne.cotisations.get(cle, {})
-                versee = serie.get(annee - decalage, 0.0)
+                    versee = pensionne.cotisations.get(cle, {}).get(annee - decalage, 0.0)
                 if versee:
                     masses[cle] += part * poids * versee
     return masses
@@ -6102,6 +6148,13 @@ def _solde(avenir: Avenir, comptes: ComptesRetraite,
                 organisme.code: comptes.versement(annee, organisme.code)
                 for organisme in ORGANISMES
             },
+            retraits={
+                organisme.code: comptes.recette_non_acquise(
+                    annee, organisme=organisme.code)
+                for organisme in ORGANISMES
+            },
+            cotisations_des_assurances=(comptes.versement_ligne(annee, "fsv_cotisations")
+                                        if annee >= annee_bascule else 0.0),
             tva_liberal=tva_liberal if annee >= annee_bascule else 0.0,
             tva_gardee=(tva_gardee.part_pib(annee, pib_de)
                         if tva_gardee is not None and annee >= annee_bascule else 0.0),

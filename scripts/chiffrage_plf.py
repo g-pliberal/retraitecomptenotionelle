@@ -249,8 +249,8 @@ class Chiffrage:
         """Ce que d'autres administrations cessent de verser au système.
 
         La contribution d'équilibre de l'État employeur, les subventions
-        d'équilibre de son budget, et ce que la branche famille verse pour
-        l'assurance vieillesse des parents au foyer. Ce sont des recettes pour
+        d'équilibre de son budget, et ce que la branche famille rembourse de
+        majorations pour enfants. Ce sont des recettes pour
         la retraite, mais des DÉPENSES pour leur payeur : au niveau des
         administrations publiques consolidées, elles s'annulent. Le solde du
         document est celui de la retraite, garantie comprise, et non le solde

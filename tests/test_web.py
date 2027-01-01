@@ -5539,11 +5539,11 @@ def test_la_page_cout_ventile_ce_que_d_autres_caisses_versent():
     assert "Assurance vieillesse des parents au foyer" in texte
     assert "Points Agirc-Arrco des chômeurs" in texte
     assert "Deux de ces recettes financent des droits que les systèmes" in texte
-    # L'assurance chômage paie ce que le compte porte : sa recette reste.
-    assert "L'assurance chômage, elle, paie ce que le compte notionnel porte" in texte
-    # Le dépliant dit que le coefficient retire les deux autres, et ce qu'on
-    # lirait sans ce retrait, sur deux des systèmes comparés.
-    assert "Le coefficient d'équilibre retire les deux autres" in texte
+    # Ce qu'un autre cotise au nom de quelqu'un va à son compte : sa recette reste.
+    assert "Une cotisation compte, quel que soit celui qui la verse." in texte
+    # Le dépliant dit que le coefficient retire les deux qui ne cotisent pour personne, et ce
+    # qu'on lirait sans ce retrait, sur deux des systèmes comparés.
+    assert "Le coefficient d'équilibre les retire" in texte
     assert re.search(r"la proposition afficherait \d,\d\d en 20\d\d au lieu de \d,\d\d", texte)
     assert "et le système 2" in texte
 

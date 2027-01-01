@@ -13,10 +13,11 @@ points de retraite complémentaire des chômeurs, et quelques transferts plus
 petits s'y ajoutent. Le COR ne ventile cet agrégat que pour la dernière année
 de chaque rapport, et seulement depuis 2023.
 
-Le compte notionnel du dépôt SUPPRIME les droits que la CNAF finance (ni AVPF,
-ni majorations) ; il ne peut pas compter la recette qui les finance comme
-acquise. Pour la retirer, il faut la connaître année par année : c'est ce que
-ce script va chercher.
+Le compte notionnel du dépôt ne sert pas les majorations que la CNAF finance, ni
+le minimum vieillesse du fonds de solidarité ; il ne peut pas compter la recette
+qui les finance comme acquise. Pour la retirer, et garder celle des cotisations
+versées au nom de quelqu'un, il faut les connaître année par année : c'est ce
+que ce script va chercher.
 
 OÙ, ET POURQUOI LÀ
 -------------------

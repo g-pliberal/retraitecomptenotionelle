@@ -187,9 +187,8 @@ def profils_par_age(pensionnes: Sequence[Pensionne], population: Population | Co
             completude = pensionne.completude(decalage)
             for cle in cles:
                 liberal = cle in CLES_LIBERALES
-                serie = (volet.cotisations if liberal
-                         else pensionne.cotisations.get(TAUX_REELS, {}))
-                versee = serie.get(annee - decalage, 0.0)
+                versee = (volet.versee(annee - decalage) if liberal else
+                          pensionne.cotisations.get(TAUX_REELS, {}).get(annee - decalage, 0.0))
                 if versee and part_cotisants > 0.0:
                     cotisations[cle][age] = (cotisations[cle].get(age, 0.0)
                                              + part_cotisants * effectif * versee)
