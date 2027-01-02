@@ -13,9 +13,14 @@ calcul passe à la session du modèle.
 from __future__ import annotations
 
 import csv
+import datetime as dt
 from pathlib import Path
 
 import pytest
+from retraite_notionnelle.donnees import taux_verses
+from retraite_notionnelle.donnees.prelevements_historiques import (
+    charger_prelevements_historiques,
+)
 from retraite_notionnelle.donnees.regimes import lire_fiche_de_regime
 from outils_fiches import periodes_ecrites
 
@@ -207,6 +212,39 @@ def test_les_assurances_sociales_de_1930_cotisent_la_moitie_de_ce_que_la_cnav_pu
         assert periode["taux_cotisation_retraite"] == pytest.approx(
             (salarie + employeur) / 100 * PART_VIEILLESSE_DE_1930), annee
         assert periode["part_salariale"] == pytest.approx(salarie / (salarie + employeur)), annee
+
+
+def _vieillesse_du_salarie(annee: int) -> float:
+    """Ce que le modèle retient au salarié pour sa vieillesse, en moyenne de
+    l'année : la table des taux versés où elle parle, la fiche ailleurs."""
+    regime = "assurances_sociales" if annee < 1945 else "regime_general"
+    verse = taux_verses.de_l_annee(taux_verses.charger(RACINE / "data")[regime], annee)[0]
+    if verse is not None:
+        return verse
+    if annee >= 1945:
+        serie = _taux_annuels(regime)
+        return serie[(annee, "taux_plafonne")] * serie[(annee, "part_salariale")]
+    (periode,) = [p for p in periodes_ecrites(_fiche(regime))
+                  if p["taux_cotisation_retraite"] and p["debut"] <= annee <= p["fin"]]
+    return periode["taux_cotisation_retraite"] * periode["part_salariale"]
+
+
+def test_la_maladie_d_avant_1967_complete_la_vieillesse():
+    """Avant le 1er octobre 1967, le salarié ne paie qu'une cotisation
+    d'assurances sociales. Ce que le modèle lui retient pour sa vieillesse et ce
+    que l'histoire lui prélève pour sa maladie (`prelevements_historiques.yaml`)
+    font ensemble, chaque année, le taux que la Cnav publie, sous le plafond, et
+    rien au-delà : les « rémunérations dépassant » le plafond « ne sont comptées
+    que pour ce montant » (ordonnance n° 45-2250, article 31). En 1930, six mois
+    sur douze : la cotisation naît le 1er juillet."""
+    maladie = charger_prelevements_historiques(RACINE / "data").salaires["maladie_prive"]
+    for annee in range(1930, 1967):
+        mois = [dt.date(annee, rang, 1) for rang in range(1, 13)]
+        publie = sum(_en_vigueur((("0000-00-00", 0.0, 0.0), *ASSURANCES_SOCIALES),
+                                 jour.isoformat())[1] for jour in mois) / 1200
+        prelevee = sum(maladie.valeur(jour, "sous_plafond") for jour in mois) / 12
+        assert _vieillesse_du_salarie(annee) + prelevee == pytest.approx(publie, abs=1e-6), annee
+        assert not any(maladie.valeur(jour, "tout_salaire") for jour in mois), annee
 
 
 # -- les taux des indépendants -------------------------------------------------

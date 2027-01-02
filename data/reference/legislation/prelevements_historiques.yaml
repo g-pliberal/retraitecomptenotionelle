@@ -3,7 +3,7 @@
 # source_id: ipp_prelevements_sociaux
 #
 # ÉCRIT PAR `scripts/fetch/ipp_prelevements_sociaux.py`, jamais à la main : les
-# barèmes de l'Institut des politiques publiques, lus le 2026-10-24, chacun avec la
+# barèmes de l'Institut des politiques publiques, lus le 2027-01-02, chacun avec la
 # référence que l'IPP cite pour sa marche. Une transcription, non une source
 # productrice : `haute` au plus (data/sources.yaml, `ipp`).
 #
@@ -11,7 +11,7 @@
 # que l'index JORF de la DILA le trouve, au numéro — pour un arrêté, au jour,
 # au risque de sa série et à la convention qu'il agrée — et à la date de
 # publication qu'il annonce : 149 des 206 marches de
-# l'IPP le sont (index à jour au 20261024-014834). Les autres disent, en `ancrage`, ce
+# l'IPP le sont (index à jour au 20261227-212704). Les autres disent, en `ancrage`, ce
 # qui manque : une date au Journal officiel, un texte numéroté — un article de
 # code, une convention, une circulaire —, ou la date que l'index donne quand
 # il dément celle de l'IPP. Une marche lue aux textes porte le texte du Journal
@@ -34,9 +34,10 @@
 #
 # LES SÉRIES. Un taux s'entend en part de son assiette ; chaque marche dit
 # tous les taux en vigueur à sa date, zéro compris. Une contribution n'existait
-# pas avant sa première marche, sauf celles de `tenues_avant_leur_premiere_marche`,
-# la maladie, que les barèmes de l'IPP ne prennent qu'en 1967 : leurs taux de
-# 1967 valent en deçà.
+# pas avant sa première marche, sauf celles de `tenues_avant_leur_premiere_marche` :
+# la maladie des agents publics, que les barèmes de l'IPP ne prennent qu'en 1967,
+# et la cotisation familiale des indépendants ; leurs premiers taux valent en
+# deçà.
 #   pensions : la CSG au taux plein, médian, réduit ; la CRDS ; la CASA ; la
 #     cotisation maladie des pensions du régime général, celle des
 #     complémentaires (les régimes de `maladie_complementaire`), celle des
@@ -48,8 +49,8 @@
 #     `abattement` (sans limite) ou de `abattement_jusqu_a_quatre_plafonds`
 #     (jusqu'à quatre plafonds, depuis 2011) — l'IPP n'en donne pas avant 1998,
 #     et le dépôt n'en retient pas ; la maladie, le veuvage et l'assurance
-#     chômage du salarié du privé, `tout_salaire`, `sous_plafond`,
-#     `au_dela_du_plafond`, `de_un_a_quatre_plafonds` ; la maladie des agents de
+#     chômage du salarié du privé, `tout_salaire`, à quoi s'ajoutent
+#     `sous_plafond` et `de_un_a_quatre_plafonds` ; la maladie des agents de
 #     l'État et des collectivités ; la contribution exceptionnelle de solidarité
 #     des agents publics, au-delà d'un seuil mensuel en euros.
 #   independants, où une colonne absente d'une marche vaut zéro : la maladie
@@ -93,6 +94,29 @@
 # contribution de solidarité change le 1er mars et le 1er septembre 1988, avec
 # la valeur du point (décret n° 85-1148, article 3), et non le 21 et le 23.
 #
+# LA MALADIE DU SALARIÉ DU PRIVÉ AVANT 1980. De 1967 à 1979, elle a deux étages
+# qui s'ajoutent, l'un sur tout le salaire, l'autre sous le plafond : 1 % et
+# 2,5 % font les « 3,50 % A LA CHARGE DU SALARIE » du titre du décret n° 67-803.
+# Avant le 1er octobre 1967, le salarié paie une cotisation d'assurances
+# sociales, tous risques réunis et sous le plafond, 4 % en 1930, 3,5 % en 1936,
+# 6 % depuis 1945 ; la série en porte ce que le modèle ne compte pas à la
+# vieillesse : la moitié jusqu'en 1935, que dit la loi du 5 avril 1928, et
+# jusqu'en 1944 par l'hypothèse de la fiche des assurances sociales ; 12,5 points
+# sur 21 depuis 1945, par la convention de la part vieillesse
+# (`taux_cotisation_annuels.csv`). Le total est celui que publie la Cnav, et
+# l'Insee depuis 1950 ; le partage, lui, est une estimation, les arrêtés qui
+# ventilaient la cotisation n'étant pas lus.
+#
+# CE QU'ELLE NE DISTINGUE PAS. Le salarié de plus de 65 ans, à 2 % en tout de
+# juillet 1948 à septembre 1967 ; ensuite, sa vieillesse « cesse d'être
+# exigible » (décret n° 67-803, article 5), et sa maladie perd un point de
+# juillet 1968 à juin 1977. Les statuts du privé qui n'étaient pas au régime
+# général — clercs de notaire, industries électriques et gazières, cultes,
+# contractuels publics d'avant 1945 — prennent cette série faute de la leur, et
+# leur total n'est pas celui d'un texte. Les agents publics, aux taux de 1967,
+# paient dès avant la naissance de leur régime (décret n° 46-2971 du
+# 31 décembre 1946).
+#
 # LES DÉCRETS QU'AUCUNE MARCHE NE REJOINT. Chaque décret du Journal officiel
 # dont le titre annonce, depuis 1967, des taux de ces cotisations est cité par
 # une marche, ou dit ce qu'il fait à l'histoire : rien, le plus souvent — une
@@ -129,9 +153,9 @@
 # art. 3). Ce sont les valeurs de l'IPP, que le script confronte aux versions
 # de l'article (`DEDUCTIBLE_AUX_TEXTES`). Le reste de la CSG, la CRDS et la
 # CASA ne se déduisent pas ; les cotisations, si (CGI, art. 83).
-lu_le: "2026-10-24"
+lu_le: "2027-01-02"
 fiabilite: haute
-tenues_avant_leur_premiere_marche: [maladie_prive, maladie_etat, maladie_collectivites, famille]
+tenues_avant_leur_premiere_marche: [maladie_etat, maladie_collectivites, famille]
 
 regimes_des_pensions:
   maladie_regime_general: [regime_general, msa_salaries]
@@ -272,19 +296,23 @@ salaires:
   crds:
     - {depuis: "1996-02-01", taux: 0.005, texte: "Article 1600-0 J du Code général des impôts", jorf: "JORFTEXT000000190291"}
   maladie_prive:
-    - {depuis: "1967-10-01", tout_salaire: 0, sous_plafond: 0.025, au_dela_du_plafond: 0.01, texte: "Décret 67-803 du 20/09/1967", jorf: "JORFTEXT000000330826"}
-    - {depuis: "1976-01-01", tout_salaire: 0, sous_plafond: 0.025, au_dela_du_plafond: 0.015, texte: "Décret 75-1273 du 29/12/1975", jorf: "JORFTEXT000000861785"}
-    - {depuis: "1976-10-01", tout_salaire: 0, sous_plafond: 0.03, au_dela_du_plafond: 0.015, texte: "Décret 76-894 du 29/09/1976", jorf: "JORFTEXT000000689446"}
-    - {depuis: "1979-01-01", tout_salaire: 0, sous_plafond: 0.01, au_dela_du_plafond: 0.035, texte: "Décret 78-1213 du 26/12/1978", jorf: "JORFTEXT000000328707"}
-    - {depuis: "1979-08-01", tout_salaire: 0, sous_plafond: 0.01, au_dela_du_plafond: 0.045, texte: "Décret 79-650 du 30/07/1979", jorf: "JORFTEXT000000518706"}
-    - {depuis: "1980-01-01", tout_salaire: 0.055, sous_plafond: 0, au_dela_du_plafond: 0, texte: "Décret 79-650 du 30/07/1979", jorf: "JORFTEXT000000518706"}
-    - {depuis: "1981-02-01", tout_salaire: 0.045, sous_plafond: 0, au_dela_du_plafond: 0, texte: "Décret 79-650 du 30/07/1979 : la majoration exceptionnelle prend fin au 31 janvier 1981 ; décret 67-803, art. 2 (LEGIARTI000006761083)", jorf: "JORFTEXT000000518706"}
-    - {depuis: "1981-11-14", tout_salaire: 0.055, sous_plafond: 0, au_dela_du_plafond: 0, texte: "Décret 81-1013 du 13/11/1981, art. 1 et 6 (JORFTEXT000000503485) : sur les gains versés dès sa publication (LEGIARTI000006762049)", jorf: "JORFTEXT000000503485"}
-    - {depuis: "1987-07-01", tout_salaire: 0.059, sous_plafond: 0, au_dela_du_plafond: 0, texte: "Décret 87-453 du 29/06/1987", jorf: "JORFTEXT000000516870"}
-    - {depuis: "1991-07-01", tout_salaire: 0.068, sous_plafond: 0, au_dela_du_plafond: 0, texte: "Décret 91-614 du 28/06/1991", jorf: "JORFTEXT000000719897"}
-    - {depuis: "1997-01-01", tout_salaire: 0.055, sous_plafond: 0, au_dela_du_plafond: 0, texte: "Décret 96-1167 du 26/12/1996", jorf: "JORFTEXT000000197223"}
-    - {depuis: "1998-01-01", tout_salaire: 0.0075, sous_plafond: 0, au_dela_du_plafond: 0, texte: "Décret 97-1249 du 29/12/1997", jorf: "JORFTEXT000000753405"}
-    - {depuis: "2018-01-01", tout_salaire: 0, sous_plafond: 0, au_dela_du_plafond: 0, texte: "Article D242-3 du Code de la Sécurité Sociale", jorf: "JORFTEXT000036342284"}
+    - {depuis: "1930-07-01", tout_salaire: 0, sous_plafond: 0.02, texte: "Loi du 5/04/1928, modifiée le 30/04/1930, art. 2 : 4 % à la charge du salarié, dont la moitié à la vieillesse et la moitié à la maladie, à la maternité, au décès et aux soins des invalides", ancrage: "sans texte numéroté du Journal officiel"}
+    - {depuis: "1936-01-01", tout_salaire: 0, sous_plafond: 0.0175, texte: "Décret-loi du 28/10/1935, art. 40 : 3,5 % à la charge du salarié pour la seule année 1936 ; la moitié, par hypothèse, les arrêtés de ventilation n'étant pas lus", ancrage: "sans texte numéroté du Journal officiel"}
+    - {depuis: "1937-01-01", tout_salaire: 0, sous_plafond: 0.02, texte: "Décret-loi du 28/10/1935, art. 2 : 4 % à la charge du salarié ; la moitié, par la même hypothèse", ancrage: "sans texte numéroté du Journal officiel"}
+    - {depuis: "1945-01-01", tout_salaire: 0, sous_plafond: 0.0357143, texte: "Ordonnance du 30/12/1944, puis ordonnance 45-2250 du 4/10/1945, art. 31 et 32 (LEGIARTI000038154243) : 6 % à la charge du salarié, tous risques réunis, sous le plafond ; la maladie en a 12,5 points sur 21, ce que la part de la vieillesse, une convention, lui laisse", jorf: "JORFTEXT000000698857"}
+    - {depuis: "1967-10-01", tout_salaire: 0.01, sous_plafond: 0.025, texte: "Décret 67-803 du 20/09/1967", jorf: "JORFTEXT000000330826"}
+    - {depuis: "1976-01-01", tout_salaire: 0.015, sous_plafond: 0.025, texte: "Décret 75-1273 du 29/12/1975", jorf: "JORFTEXT000000861785"}
+    - {depuis: "1976-10-01", tout_salaire: 0.015, sous_plafond: 0.03, texte: "Décret 76-894 du 29/09/1976", jorf: "JORFTEXT000000689446"}
+    - {depuis: "1979-01-01", tout_salaire: 0.035, sous_plafond: 0.01, texte: "Décret 78-1213 du 26/12/1978", jorf: "JORFTEXT000000328707"}
+    - {depuis: "1979-08-01", tout_salaire: 0.045, sous_plafond: 0.01, texte: "Décret 79-650 du 30/07/1979", jorf: "JORFTEXT000000518706"}
+    - {depuis: "1980-01-01", tout_salaire: 0.055, sous_plafond: 0, texte: "Décret 79-650 du 30/07/1979", jorf: "JORFTEXT000000518706"}
+    - {depuis: "1981-02-01", tout_salaire: 0.045, sous_plafond: 0, texte: "Décret 79-650 du 30/07/1979 : la majoration exceptionnelle prend fin au 31 janvier 1981 ; décret 67-803, art. 2 (LEGIARTI000006761083)", jorf: "JORFTEXT000000518706"}
+    - {depuis: "1981-11-14", tout_salaire: 0.055, sous_plafond: 0, texte: "Décret 81-1013 du 13/11/1981, art. 1 et 6 (JORFTEXT000000503485) : sur les gains versés dès sa publication (LEGIARTI000006762049)", jorf: "JORFTEXT000000503485"}
+    - {depuis: "1987-07-01", tout_salaire: 0.059, sous_plafond: 0, texte: "Décret 87-453 du 29/06/1987", jorf: "JORFTEXT000000516870"}
+    - {depuis: "1991-07-01", tout_salaire: 0.068, sous_plafond: 0, texte: "Décret 91-614 du 28/06/1991", jorf: "JORFTEXT000000719897"}
+    - {depuis: "1997-01-01", tout_salaire: 0.055, sous_plafond: 0, texte: "Décret 96-1167 du 26/12/1996", jorf: "JORFTEXT000000197223"}
+    - {depuis: "1998-01-01", tout_salaire: 0.0075, sous_plafond: 0, texte: "Décret 97-1249 du 29/12/1997", jorf: "JORFTEXT000000753405"}
+    - {depuis: "2018-01-01", tout_salaire: 0, sous_plafond: 0, texte: "Article D242-3 du Code de la Sécurité Sociale", jorf: "JORFTEXT000036342284"}
   veuvage_prive:
     - {depuis: "1981-01-01", tout_salaire: 0, sous_plafond: 0.001, texte: "Décret 80-1098 du 30/12/1980", jorf: "JORFTEXT000000861526"}
     - {depuis: "1982-01-01", tout_salaire: 0.001, sous_plafond: 0, texte: "Loi 82-1 du 04/01/1982", jorf: "JORFTEXT000000319734"}

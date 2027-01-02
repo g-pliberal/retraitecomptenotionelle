@@ -29,9 +29,23 @@ valeur dit qu'un taux n'existe pas encore (le taux médian de CSG avant 2019).
 AVANT LA PREMIÈRE MARCHE. La CSG (1991), la CRDS (1996), la CASA (2013), la
 maladie des pensions (1980), le veuvage (1981), la solidarité (1982) et
 l'assurance chômage (1959) sont nés à leur première marche, et ne prélèvent
-rien avant. La maladie des salariés et des agents publics existait avant 1967,
-où commencent les barèmes de l'IPP : ses taux de 1967 sont tenus en deçà
-(`tenues_avant_leur_premiere_marche`), et le dépôt le dit.
+rien avant. La maladie des agents publics existait avant 1967, où commencent
+les barèmes de l'IPP : ses taux de 1967 sont tenus en deçà
+(`tenues_avant_leur_premiere_marche`), et le dépôt le dit. Celle du salarié du
+privé n'avait pas de taux à elle : il payait une cotisation d'assurances
+sociales, tous risques réunis, 4 % en 1930, 6 % depuis 1945, dont le modèle
+prend déjà une part pour sa vieillesse ; la maladie est le reste
+(``CORRECTIONS``).
+
+DEUX ÉTAGES QUI S'AJOUTENT. De 1967 à 1979, l'IPP donne la maladie du salarié du
+privé en deux colonnes, ``0-1`` et ``1-``. La seconde n'est pas le taux de la
+seule part du salaire au-delà du plafond : elle porte sur tout le salaire, et la
+première s'y ajoute sous le plafond. 2,5 % et 1 % font les « 3,50 % A LA CHARGE
+DU SALARIE » du titre du décret n° 67-803, 3 % et 1,5 % les « 4,50 % à la charge
+du salarié » de son article 1er au 1er octobre 1976 (LEGIARTI000006761082) ; et
+le décret n° 68-579 parle du « taux de la cotisation fixé dans la limite du
+plafond », qui n'est donc que l'un des deux. L'Insee publie les mêmes sommes de
+1968 à 1980 (un test les confronte).
 
 LES INDÉPENDANTS (action 138, étape 9, septième partie). La maladie des
 artisans et commerçants et celle des professions libérales, la cotisation
@@ -132,7 +146,8 @@ ENTETES = {"User-Agent": "retraite-notionnelle/0.1 (recherche publique)"}
 FRANC = 6.55957
 
 #: Chaque série écrite : son chemin dans la donnée, le barème de l'IPP, et ses
-#: colonnes — le nom qu'elles prennent, la colonne de l'IPP.
+#: colonnes — le nom qu'elles prennent, la colonne de l'IPP, ou celles dont les
+#: taux s'ajoutent sur la même assiette.
 SERIES = {
     ("pensions", "csg_taux_plein"): (
         "prelevements_sociaux.contributions_sociales.csg.remplacement",
@@ -175,8 +190,8 @@ SERIES = {
         {"taux": "prelevements_sociaux.contributions_sociales.crds"}),
     ("salaires", "maladie_prive"): (
         "prelevements_sociaux.cotisations_securite_sociale_regime_general.mmid",
-        {"tout_salaire": "salarie.maladie.0-", "sous_plafond": "salarie.maladie.0-1",
-         "au_dela_du_plafond": "salarie.maladie.1-"}),
+        {"tout_salaire": ("salarie.maladie.0-", "salarie.maladie.1-"),
+         "sous_plafond": "salarie.maladie.0-1"}),
     ("salaires", "veuvage_prive"): (
         "prelevements_sociaux.cotisations_securite_sociale_regime_general.veuvage",
         {"tout_salaire": "salaries.sur_tout_salaire", "sous_plafond": "salaries.sous_plafond"}),
@@ -232,8 +247,9 @@ SEUIL_FAMILLE_FRANCS = 10_000
 #: tenue en deçà d'elle, au lieu de zéro. La cotisation familiale des
 #: indépendants était forfaitaire avant 1974 (arrêté du 20 juin 1963, que l'IPP
 #: cite sans le chiffrer) : ses taux de 1974 valent en deçà, comme la maladie
-#: des salariés.
-TENUES_AVANT = ("maladie_prive", "maladie_etat", "maladie_collectivites", "famille")
+#: des agents publics, née du décret n° 46-2971, dont les taux d'avant 1967 ne
+#: sont pas lus.
+TENUES_AVANT = ("maladie_etat", "maladie_collectivites", "famille")
 
 
 def _taux_reduit_2018(revenu_en_plafonds: float) -> float:
@@ -380,7 +396,36 @@ CORRECTIONS["maladie_independants"] = [{"ipp": "1986-01-01", "lue": None}]
 #: 1er juillet 1987, un an avant le décret n° 88-795, que l'IPP cite. Et une date :
 #: le décret n° 91-615 porte celle des collectivités à 6,05 % des traitements
 #: versés à compter du 1er juillet 1991 (article 5), que l'IPP met au 1er janvier.
+#:
+#: Avant le 1er octobre 1967, le salarié du privé paie une cotisation
+#: d'assurances sociales, tous risques réunis et sous le plafond : 4 % en 1930,
+#: 3,5 % en 1936, 4 % en 1937, 6 % depuis 1945 (Cnav et IPP). Le modèle en
+#: compte une part à la vieillesse : la moitié jusqu'en 1935, que dit la loi, et
+#: jusqu'en 1944 par l'hypothèse de la fiche ``assurances_sociales.yaml`` ;
+#: 8,5 points sur 21 ensuite, par la convention de ``verifier_donnees.py``
+#: (``PART_VIEILLESSE_AVANT_1967``). La maladie prend le reste, pour que le
+#: salarié paie en tout ce que la loi lui retient : un test le tient. Le partage
+#: véritable est dans des arrêtés de « ventilation des cotisations » que l'index
+#: JORF n'a qu'en titre, de 1945 (JORFTEXT000000467798) à 1967
+#: (JORFTEXT000000667098).
+_MALADIE_AVANT_1967 = round(0.06 * (1.0 - 8.5 / 21.0), 7)
 CORRECTIONS["maladie_prive"] = [
+    {"ipp": None, "lue": {"depuis": "1930-07-01", "tout_salaire": 0.0, "sous_plafond": 0.02},
+     "texte": "Loi du 5/04/1928, modifiée le 30/04/1930, art. 2 : 4 % à la charge du salarié, "
+              "dont la moitié à la vieillesse et la moitié à la maladie, à la maternité, au "
+              "décès et aux soins des invalides"},
+    {"ipp": None, "lue": {"depuis": "1936-01-01", "sous_plafond": 0.0175},
+     "texte": "Décret-loi du 28/10/1935, art. 40 : 3,5 % à la charge du salarié pour la seule "
+              "année 1936 ; la moitié, par hypothèse, les arrêtés de ventilation n'étant pas "
+              "lus"},
+    {"ipp": None, "lue": {"depuis": "1937-01-01", "sous_plafond": 0.02},
+     "texte": "Décret-loi du 28/10/1935, art. 2 : 4 % à la charge du salarié ; la moitié, par "
+              "la même hypothèse"},
+    {"ipp": None, "lue": {"depuis": "1945-01-01", "sous_plafond": _MALADIE_AVANT_1967},
+     "texte": "Ordonnance du 30/12/1944, puis ordonnance 45-2250 du 4/10/1945, art. 31 et 32 "
+              "(LEGIARTI000038154243) : 6 % à la charge du salarié, tous risques réunis, sous "
+              "le plafond ; la maladie en a 12,5 points sur 21, ce que la part de la "
+              "vieillesse, une convention, lui laisse"},
     {"ipp": None, "lue": {"depuis": "1981-02-01", "tout_salaire": 0.045},
      "texte": "Décret 79-650 du 30/07/1979 : la majoration exceptionnelle prend fin au "
               "31 janvier 1981 ; décret 67-803, art. 2 (LEGIARTI000006761083)"},
@@ -668,18 +713,27 @@ def _nombre(brut: str) -> float | None:
     return round(nombre / FRANC, 2) if francs else nombre
 
 
+def _taux(ligne: dict[str, str], colonnes: str | tuple[str, ...]) -> float | None:
+    """Ce que porte une colonne de l'IPP, ou la somme de plusieurs, dont les taux
+    s'ajoutent ; ``None`` quand toutes sont vides."""
+    noms = (colonnes,) if isinstance(colonnes, str) else colonnes
+    lus = [taux for taux in (_nombre(ligne.get(nom, "")) for nom in noms) if taux is not None]
+    return round(sum(lus), 8) if lus else None
+
+
 def _jour(brut: str) -> str:
     jour, mois, annee = (int(x) for x in brut.split("/"))
     return dt.date(annee, mois, jour).isoformat()
 
 
-def marches(lignes: list[dict[str, str]], colonnes: dict[str, str]) -> list[dict]:
+def marches(lignes: list[dict[str, str]],
+            colonnes: dict[str, str | tuple[str, ...]]) -> list[dict]:
     """Les marches d'une série, de la plus ancienne à la plus récente : une
     marche par date où ses valeurs changent. Chaque ligne est une photographie
     des taux en vigueur ; une colonne vide après une valeur vaut zéro."""
     lues: list[dict] = []
     for ligne in sorted(lignes, key=lambda l: _jour(l["date"])):
-        valeurs = {nom: _nombre(ligne.get(colonne, "")) for nom, colonne in colonnes.items()}
+        valeurs = {nom: _taux(ligne, colonne) for nom, colonne in colonnes.items()}
         if not lues and all(v is None for v in valeurs.values()):
             continue
         valeurs = {nom: (0.0 if v is None else v) for nom, v in valeurs.items()}
@@ -1034,9 +1088,10 @@ ENTETE = """\
 #
 # LES SÉRIES. Un taux s'entend en part de son assiette ; chaque marche dit
 # tous les taux en vigueur à sa date, zéro compris. Une contribution n'existait
-# pas avant sa première marche, sauf celles de `tenues_avant_leur_premiere_marche`,
-# la maladie, que les barèmes de l'IPP ne prennent qu'en 1967 : leurs taux de
-# 1967 valent en deçà.
+# pas avant sa première marche, sauf celles de `tenues_avant_leur_premiere_marche` :
+# la maladie des agents publics, que les barèmes de l'IPP ne prennent qu'en 1967,
+# et la cotisation familiale des indépendants ; leurs premiers taux valent en
+# deçà.
 #   pensions : la CSG au taux plein, médian, réduit ; la CRDS ; la CASA ; la
 #     cotisation maladie des pensions du régime général, celle des
 #     complémentaires (les régimes de `maladie_complementaire`), celle des
@@ -1048,8 +1103,8 @@ ENTETE = """\
 #     `abattement` (sans limite) ou de `abattement_jusqu_a_quatre_plafonds`
 #     (jusqu'à quatre plafonds, depuis 2011) — l'IPP n'en donne pas avant 1998,
 #     et le dépôt n'en retient pas ; la maladie, le veuvage et l'assurance
-#     chômage du salarié du privé, `tout_salaire`, `sous_plafond`,
-#     `au_dela_du_plafond`, `de_un_a_quatre_plafonds` ; la maladie des agents de
+#     chômage du salarié du privé, `tout_salaire`, à quoi s'ajoutent
+#     `sous_plafond` et `de_un_a_quatre_plafonds` ; la maladie des agents de
 #     l'État et des collectivités ; la contribution exceptionnelle de solidarité
 #     des agents publics, au-delà d'un seuil mensuel en euros.
 #   independants, où une colonne absente d'une marche vaut zéro : la maladie
@@ -1092,6 +1147,29 @@ ENTETE = """\
 # l'État, et non au 1er janvier (décret n° 91-615, article 5) ; le seuil de la
 # contribution de solidarité change le 1er mars et le 1er septembre 1988, avec
 # la valeur du point (décret n° 85-1148, article 3), et non le 21 et le 23.
+#
+# LA MALADIE DU SALARIÉ DU PRIVÉ AVANT 1980. De 1967 à 1979, elle a deux étages
+# qui s'ajoutent, l'un sur tout le salaire, l'autre sous le plafond : 1 % et
+# 2,5 % font les « 3,50 % A LA CHARGE DU SALARIE » du titre du décret n° 67-803.
+# Avant le 1er octobre 1967, le salarié paie une cotisation d'assurances
+# sociales, tous risques réunis et sous le plafond, 4 % en 1930, 3,5 % en 1936,
+# 6 % depuis 1945 ; la série en porte ce que le modèle ne compte pas à la
+# vieillesse : la moitié jusqu'en 1935, que dit la loi du 5 avril 1928, et
+# jusqu'en 1944 par l'hypothèse de la fiche des assurances sociales ; 12,5 points
+# sur 21 depuis 1945, par la convention de la part vieillesse
+# (`taux_cotisation_annuels.csv`). Le total est celui que publie la Cnav, et
+# l'Insee depuis 1950 ; le partage, lui, est une estimation, les arrêtés qui
+# ventilaient la cotisation n'étant pas lus.
+#
+# CE QU'ELLE NE DISTINGUE PAS. Le salarié de plus de 65 ans, à 2 % en tout de
+# juillet 1948 à septembre 1967 ; ensuite, sa vieillesse « cesse d'être
+# exigible » (décret n° 67-803, article 5), et sa maladie perd un point de
+# juillet 1968 à juin 1977. Les statuts du privé qui n'étaient pas au régime
+# général — clercs de notaire, industries électriques et gazières, cultes,
+# contractuels publics d'avant 1945 — prennent cette série faute de la leur, et
+# leur total n'est pas celui d'un texte. Les agents publics, aux taux de 1967,
+# paient dès avant la naissance de leur régime (décret n° 46-2971 du
+# 31 décembre 1946).
 #
 # LES DÉCRETS QU'AUCUNE MARCHE NE REJOINT. Chaque décret du Journal officiel
 # dont le titre annonce, depuis 1967, des taux de ces cotisations est cité par

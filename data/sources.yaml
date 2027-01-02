@@ -8282,9 +8282,16 @@ institutions:
           l'index n'a pas — sauf cinq, dont l'index dément la date : les
           décrets n° 98-945, 2002-1295, 2009-1158, 2012-853 et 2014-1531,
           que l'IPP date de quelques jours, de deux mois ou d'un an de
-          travers. La maladie d'avant 1967, où ses barèmes commencent, tient
-          les taux de 1967. La dernière marche de chaque série est le
-          barème du site de l'année courante (test_prelevements_historiques).
+          travers. La maladie des agents publics d'avant 1967, où ses barèmes
+          commencent, tient les taux de 1967. Celle du salarié du privé, relue
+          le 2 janvier 2027 : de 1967 à 1979, ses deux colonnes sont deux
+          étages qui s'ajoutent, et le dépôt n'en comptait qu'un sous le
+          plafond ; avant octobre 1967, elle est ce que la cotisation
+          d'assurances sociales (barème `ss`) laisse à la vieillesse. Ses
+          totaux sont ceux de la Cnav et de l'Insee (test_cnav_baremes,
+          test_prelevements_historiques). La dernière marche de chaque série
+          est le barème du site de l'année courante
+          (test_prelevements_historiques).
           LES INDÉPENDANTS, relus le 10 octobre 2026 (étape 9, septième
           partie) : la maladie des artisans et commerçants et celle des
           professions libérales (mmid_ac, mmid_pl), la cotisation

@@ -62,6 +62,9 @@ A_LA_MAIN = (
     # La Polynésie : trois mois à 5,25 %, neuf à 6 %.
     ("cps_polynesie", 1988, (1.75 * 3 + 2.0 * 9) / 12, (3.5 * 3 + 4.0 * 9) / 12, None, None),
     ("cps_polynesie_tranche_b", 1996, 1.07, 2.14, None, None),
+    # Les assurances sociales : six mois de 1930 à 2 %, la moitié des 4 % de
+    # chacun (loi du 5 avril 1928, article 2, paragraphe 3).
+    ("assurances_sociales", 1930, 1.0, 1.0, 0.0, 0.0),
     # Le collaborateur agricole : en 2026, 14,15 + 0,72 % (décret n° 2025-1417).
     ("msa_non_salaries/collaborateur_agricole", 2026, 14.87, 0.0, 0.0, None),
 )
@@ -98,6 +101,7 @@ PAS_LE_MEME_TAUX = {
     "cafat_nouvelle_caledonie": "14 %, le taux auquel se lit le prix de ses points",
     "cps_polynesie_tranche_b": "17,43 %, le taux de 2016, à toutes ses années",
     ("cps_polynesie", 1968): "aucune cotisation avant le 1er avril",
+    ("assurances_sociales", 1930): "aucune cotisation avant le 1er juillet",
     ("regime_general", 1966): "la fiche prend le taux du 1er septembre",
     ("regime_general", 1967): "la fiche prend le partage du 1er octobre",
     ("msa_salaries", 1966): "id.",

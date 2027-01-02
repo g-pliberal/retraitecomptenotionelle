@@ -215,11 +215,11 @@ export class PrelevementsHistoriques {
     return brut - abattement;
   }
 
+  /** Une cotisation à deux étages, qui s'ajoutent sous le plafond. */
   maladie(jour, serie, brut, plafond) {
     const taux = this.salaires[serie].enVigueur(jour);
     return (taux.tout_salaire ?? 0.0) * brut
-      + (taux.sous_plafond ?? 0.0) * Math.min(brut, plafond)
-      + (taux.au_dela_du_plafond ?? 0.0) * Math.max(brut - plafond, 0.0);
+      + (taux.sous_plafond ?? 0.0) * Math.min(brut, plafond);
   }
 
   chomage(jour, brut, plafond) {

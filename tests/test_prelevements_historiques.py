@@ -28,6 +28,7 @@ import sys
 import pytest
 
 from retraite_notionnelle.config import RACINE_DONNEES, RACINE_PROJET, Parametres
+from retraite_notionnelle.donnees import taux_verses
 from retraite_notionnelle.donnees.chargement import charger_yaml
 from retraite_notionnelle.donnees.prelevements_historiques import (
     CHEMIN,
@@ -179,13 +180,76 @@ def test_la_maladie_des_agents_de_1991_suit_les_traitements_de_juillet(historiqu
         assert salaire.valeur(dt.date(1991, 7, 1), "tout_salaire") == pytest.approx(0.0605), serie
 
 
-def test_la_maladie_d_avant_1967_tient_les_taux_de_1967(historique):
-    """Les barèmes de l'IPP prennent la maladie en 1967 ; elle existait
-    avant : ses premiers taux valent en deçà, et la donnée le dit. La CSG,
-    née en 1991, ne prélève rien avant."""
-    maladie = historique.salaires["maladie_prive"]
-    assert maladie.en_vigueur(dt.date(1960, 1, 1)) == maladie.marches[0][1]
+def test_la_maladie_des_agents_d_avant_1967_tient_les_taux_de_1967(historique):
+    """Les barèmes de l'IPP prennent la maladie des agents publics en 1967 ;
+    elle existait avant : ses premiers taux valent en deçà, et la donnée le dit.
+    La CSG, née en 1991, ne prélève rien avant."""
+    for serie in ("maladie_etat", "maladie_collectivites"):
+        maladie = historique.salaires[serie]
+        assert maladie.en_vigueur(dt.date(1960, 1, 1)) == maladie.marches[0][1], serie
     assert historique.salaires["csg"].en_vigueur(dt.date(1960, 1, 1)) == {}
+
+
+#: Le taux salarial « maladie, maternité, invalidité, décès » que publie
+#: l'Insee (« Séries longues sur les salaires dans le secteur privé », édition de
+#: décembre 2025, https://www.insee.fr/fr/statistiques/8660332, fichier CS1), en
+#: pour cent et en moyenne de l'année : les années de début et de fin, sous le
+#: plafond (SS1), au-delà (SS2). Sans 1967, dont l'Insee donne un autre total que
+#: les textes (``test_l_annee_1967_retient_neuf_mois_d_assurances_sociales``), ni
+#: 1981, où il garde 5,5 % toute l'année
+#: (``test_la_maladie_du_salarie_de_1981_suit_le_point_exceptionnel``).
+MALADIE_DU_SALARIE_A_L_INSEE = (
+    (1968, 1975, 3.5, 1.0), (1976, 1976, 4.13, 1.5), (1977, 1978, 4.5, 1.5),
+    (1979, 1979, 4.92, 3.92), (1980, 1980, 5.5, 5.5), (1982, 1986, 5.5, 5.5),
+    (1987, 1987, 5.7, 5.7), (1988, 1990, 5.9, 5.9), (1991, 1991, 6.35, 6.35),
+    (1992, 1996, 6.8, 6.8), (1997, 1997, 5.5, 5.5), (1998, 2017, 0.75, 0.75),
+)
+
+
+@pytest.mark.exterieure("Insee, séries longues sur les salaires du privé, fichier CS1, "
+                        "décembre 2025")
+def test_la_maladie_du_salarie_est_celle_que_publie_l_insee(prelevements):
+    """La maladie du salarié du privé, de 1968 à 2017, sous le plafond et
+    au-delà : 3,5 % et 1 % en 1968, comme le titre du décret n° 67-803 dit
+    « 3,50 % A LA CHARGE DU SALARIE ». De 1967 à 1979, l'IPP la donne en deux
+    étages, l'un sous le plafond, l'autre sur tout le salaire : ils s'ajoutent."""
+    for debut, fin, sous_le_plafond, au_dela in MALADIE_DU_SALARIE_A_L_INSEE:
+        for annee in range(debut, fin + 1):
+            un, deux = (sum(prelevements.maladie(dt.date(annee, mois, 1), "maladie_prive",
+                                                 brut, 1.0) for mois in range(1, 13)) / 12
+                        for brut in (1.0, 2.0))
+            assert 100 * un == pytest.approx(sous_le_plafond, abs=0.006), annee
+            assert 100 * (deux - un) == pytest.approx(au_dela, abs=0.006), annee
+
+
+def test_l_annee_1967_retient_neuf_mois_d_assurances_sociales(prelevements):
+    """Neuf mois de la cotisation unique, 6 % sous le plafond et rien au-delà,
+    puis trois des deux qui la remplacent le 1er octobre : 3,5 % de maladie, dont
+    1 % sur tout le salaire, et 3 % de vieillesse. Posé à la main :
+    (9 × 6 + 3 × 6,5) / 12 = 6,125 % sous le plafond, 3 × 1 / 12 = 0,25 % au-delà."""
+    vieillesse = taux_verses.de_l_annee(
+        taux_verses.charger(RACINE_DONNEES)["regime_general"], 1967)[0]
+    un, deux = (sum(prelevements.maladie(dt.date(1967, mois, 1), "maladie_prive", brut, 1.0)
+                    for mois in range(1, 13)) / 12 for brut in (1.0, 2.0))
+    assert 100 * (vieillesse + un) == pytest.approx(6.125, abs=1e-4)
+    assert 100 * (deux - un) == pytest.approx(0.25, abs=1e-4)
+
+
+@pytest.mark.exterieure("Insee, séries longues sur les salaires du privé, fichier CS3, "
+                        "décembre 2025")
+def test_le_salaire_net_des_annees_cinquante_est_celui_que_publie_l_insee(
+        portage, simulateur_du_portage):
+    """De 1950 à 1957, un non-cadre payé sous le plafond ne perd que les 6 % des
+    assurances sociales, tous risques réunis (ordonnance n° 45-2250, article 32 :
+    12 %, « la moitié […] à la charge du salarié ») : son net fait 94 % de son
+    brut."""
+    carriere = _au_portage(simulateur_du_portage, annee_naissance=1928, sexe="H",
+                           affiliation="salarie_prive_non_cadre", age_debut=22,
+                           age_liquidation=65, niveau_salaire=0.7)
+    bruts = portage.revenus_d_activite(carriere)
+    nets = portage.revenus_nets(simulateur_du_portage, carriere)
+    for annee in range(1950, 1958):
+        assert nets[annee] / bruts[annee] == pytest.approx(0.94, abs=1e-5), annee
 
 
 def test_une_annee_qui_change_de_taux_preleve_la_moyenne_de_ses_mois():
