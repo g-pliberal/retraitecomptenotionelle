@@ -11,8 +11,9 @@ partir à soixante ans, à demi-pension, les salariés nés de 1905 à 1920 (act
 138, étape 9).
 
 Les dates attendues sont posées depuis les textes. La grille fait naître ses
-carrières en janvier, sans dire le jour, et l'âge y compte du 1er février : né
-en 1920, le salarié a soixante-trois ans et deux mois le 1er avril 1983.
+carrières en janvier, sans dire le jour, que le modèle présume être le 15 : l'âge
+y compte du 1er février, et le salarié né en 1920 a soixante-trois ans et deux mois
+le 1er avril 1983.
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ import pytest
 
 from retraite_notionnelle.castypes import GRILLE_DU_COUT, departs_au_portage
 from retraite_notionnelle.config import Parametres
+from retraite_notionnelle.noyau import vocabulaire
 
 from facade import Simulateur
 
@@ -43,8 +45,10 @@ def _departs(simulateur, cas, generations) -> dict[int, tuple[int, int]]:
 
 
 def _a_l_age(age: float, *generations: int) -> dict[int, tuple[int, int]]:
-    """Le mois où chaque génération, née en janvier, atteint ``age``."""
-    mois = 1 + round(12 * age)
+    """Le mois où chaque génération, née en janvier, atteint ``age`` : il compte du
+    1er janvier pour qui est né ce jour-là, du 1er février pour tout autre."""
+    le_premier = vocabulaire.presomptions()["jour_de_naissance"]["valeur"] == 1
+    mois = round(12 * age) + (0 if le_premier else 1)
     return {generation: (generation + mois // 12, mois % 12 + 1) for generation in generations}
 
 

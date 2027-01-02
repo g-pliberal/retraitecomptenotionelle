@@ -147,8 +147,10 @@ def test_reconstitution_des_dix_secteurs_sans_cible_de_projection(avenir, monkey
     assert set(essais) == set(range(1990, 2025))
     assert essais[2024] == pytest.approx((0, 0), abs=1e-10)
     avant, apres = zip(*essais.values())
-    assert sum(map(abs, avant)) / len(avant) == pytest.approx(0.30, abs=0.01)
-    assert sum(map(abs, apres)) / len(apres) == pytest.approx(0.34, abs=0.01)
+    # 0,30 et 0,34 jusqu'au 2 janvier 2027 : les salariés partis avant avril 1983 sur une
+    # demi-pension cachaient l'excès de la grille de 1990 à 2004, le plus fort en 1996.
+    assert sum(map(abs, avant)) / len(avant) == pytest.approx(0.34, abs=0.01)
+    assert sum(map(abs, apres)) / len(apres) == pytest.approx(0.40, abs=0.01)
 
 
 def test_seule_la_variation_observee_du_fsv_remplace_le_minimum(avenir, cor, monkeypatch):
