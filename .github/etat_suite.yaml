@@ -1,21 +1,38 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: vert
-sources: 718aafa4607fa97e3f6450c22550a4e31e3f3810
-date: 2027-01-02T15:31:57Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53316545291
-presomptions: vert
+etat: rouge
+sources: 2fed62b923cf4d0c0cb7902f78225cab88f5cb66
+date: 2027-01-02T17:46:02Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/53332769746
+echecs:
+  - "FAILED tests/test_perimetre.py::test_reconstitution_des_dix_secteurs_sans_cible_de_projection - assert 0.3388456039884142 == 0.3 ± 0.01"
+presomptions: rouge
+presomptions_echecs:
+  - "FAILED tests/test_depart_avant_1983.py::test_avant_avril_1983_le_salarie_part_a_soixante_cinq_ans[salaire_moyen] - assert {1900: (1965,...1980, 1), ...} == {1900: (1965,...1980, 2), ...}"
+  - "FAILED tests/test_depart_avant_1983.py::test_avant_avril_1983_le_salarie_part_a_soixante_cinq_ans[cadre] - assert {1900: (1965,...1980, 1), ...} == {1900: (1965,...1980, 2), ...}"
+  - "FAILED tests/test_depart_avant_1983.py::test_avant_avril_1983_le_salarie_part_a_soixante_cinq_ans[contractuel_public] - assert {1900: (1965,...1980, 1), ...} == {1900: (1965,...1980, 2), ...}"
+  - "FAILED tests/test_depart_avant_1983.py::test_l_agent_non_titulaire_part_des_soixante_trois_ans_en_juillet_1982 - assert {1918: (1982,...21: (1983, 4)} == {1918: (1982,...21: (1983, 4)}"
+  - "FAILED tests/test_depart_avant_1983.py::test_le_1er_avril_1983_ouvre_la_pension_entiere_a_qui_a_sa_duree - assert {1918: (1983,...1983, 4), ...} == {1918: (1983,...1983, 4), ...}"
+  - "FAILED tests/test_depart_avant_1983.py::test_la_salariee_de_cent_cinquante_trimestres_part_plus_tot_des_1978 - assert {1905: (1970,...1978, 1), ...} == {1905: (1970,...1978, 1), ...}"
+  - "FAILED tests/test_depart_avant_1983.py::test_l_inapte_part_toujours_a_soixante_ans[smic_carriere_complete~inapte] - assert {1905: (1965,...20: (1980, 1)} == {1905: (1965,...20: (1980, 2)}"
+  - "FAILED tests/test_depart_avant_1983.py::test_l_inapte_part_toujours_a_soixante_ans[smic_carriere_complete~ex_invalide] - assert {1905: (1965,...20: (1980, 1)} == {1905: (1965,...20: (1980, 2)}"
+  - "FAILED tests/test_depart_avant_1983.py::test_l_independant_attend_l_ouverture_de_ses_droits_d_avant_1973[artisan] - assert {1905: (1970,...1984, 1), ...} == {1905: (1970,...1984, 2), ...}"
+  - "FAILED tests/test_depart_avant_1983.py::test_l_independant_attend_l_ouverture_de_ses_droits_d_avant_1973[commercant] - assert {1905: (1970,...1984, 1), ...} == {1905: (1970,...1984, 2), ...}"
+  - "FAILED tests/test_depart_avant_1983.py::test_le_liberal_part_a_soixante_cinq_ans_jusqu_en_2003 - assert {1925: (1990,...40: (2004, 1)} == {1925: (1990,...40: (2004, 1)}"
+  - "FAILED tests/test_depart_avant_1983.py::test_l_agent_des_collectivites_part_a_soixante_ans_avec_la_pension_de_sa_caisse[fonctionnaire_actif] - assert {1890: (1950,...99: (1959, 1)} == {1890: (1950,...99: (1959, 2)}"
+  - "FAILED tests/test_depart_avant_1983.py::test_l_agent_des_collectivites_part_a_soixante_ans_avec_la_pension_de_sa_caisse[fonctionnaire_actif~sedentaire] - assert {1890: (1950,...99: (1959, 1)} == {1890: (1950,...99: (1959, 2)}"
+  - "FAILED tests/test_depart_avant_1983.py::test_l_agent_des_collectivites_part_a_soixante_ans_avec_la_pension_de_sa_caisse[fonctionnaire_actif~au_minimum] - assert {1890: (1950,...99: (1959, 1)} == {1890: (1950,...99: (1959, 2)}"
 durees:
-  fabrique: 655
-  suite: 595
-  tranche_1: 391
-  tranche_2: 318
-  tranche_3: 594
-  tranche_4: 451
-  tranche_5: 373
-  tranche_6: 595
-  tranche_7: 266
-  tranche_8: 519
-  garde: 313
+  fabrique: 593
+  suite: 622
+  tranche_1: 376
+  tranche_2: 414
+  tranche_3: 534
+  tranche_4: 375
+  tranche_5: 622
+  tranche_6: 530
+  tranche_7: 314
+  tranche_8: 360
+  garde: 315
 bouge:
   temoins: 0 sur 1076
