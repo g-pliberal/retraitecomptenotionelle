@@ -202,6 +202,7 @@ sans_date:
   "moteur/js/cycle-de-vie.js : AGE_EQUILIBRE_MINIMAL": {classe: hors, raison: technique}
   "moteur/js/cycle-de-vie.js : ANNEES_AUTOUR_DU_DEPART": {classe: hors, raison: technique}
   "moteur/js/cycle-de-vie.js : BORNES_RENDEMENT": {classe: hors, raison: technique}
+  "moteur/js/cycle-de-vie.js : DOUTE_ADMIS": {classe: hors, raison: reglage}
   "moteur/js/cycle-de-vie.js : PAS_DES_AGES": {classe: hors, raison: technique}
   "moteur/js/cycle-de-vie.js : REPORT_MAXIMAL": {classe: hors, raison: technique}
   "moteur/js/cycle-de-vie.js : TAUX_ACTUALISATION_OCDE": {classe: hors, raison: reglage}

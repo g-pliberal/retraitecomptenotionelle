@@ -221,6 +221,7 @@ import {
   chargerBaremesImpotRevenu, croissanceMacro, Declarant, Foyer, impotAuxParametres, INDEXATIONS,
   ParametresImpot, taxeComplementaireDesRevenus,
 } from "./impot-revenu.js";
+import { ForfaitsVerses } from "./regimes.js";
 import { agesDeLEstimation } from "./pilote.js";
 import {
   caissesDeLaProposition, effetDesMinorations, faireVivre, foyerALEcheance, partDejaServie,
@@ -2836,8 +2837,12 @@ export function ageDePartDeVieConstante(simulateur, naissance, sexe = null, cor 
 
 // -- le bilan d'une vie, d'une génération à l'autre --------------------------
 
-/** Six générations repères, du baby-boom à celle qui entre en activité. */
-export const GENERATIONS_BILAN_DE_VIE = Object.freeze([1948, 1955, 1965, 1975, 1990, 2005]);
+/**
+ * Huit générations repères, de celles qui ont travaillé avant que les
+ * cotisations montent à celle qui entre en activité.
+ */
+export const GENERATIONS_BILAN_DE_VIE = Object.freeze(
+  [1930, 1940, 1948, 1955, 1965, 1975, 1990, 2005]);
 
 /**
  * Ce qu'une carrière laisse sur toute une vie, et ce qu'elle cotise, sous un
@@ -2857,38 +2862,43 @@ export const GENERATIONS_BILAN_DE_VIE = Object.freeze([1948, 1955, 1965, 1975, 1
  *   l'année de référence du simulateur (`annee_euros_constants`), l'unité des
  *   pensions que le site affiche. Une pension que les prix revalorisent y garde
  *   sa valeur, quand elle recule en part du salaire moyen ;
- * - `cotisations_retraite` : celles du salarié et de son employeur.
+ * - `cotisations_retraite` : celles du salarié et de son employeur ;
+ * - `cotisations_retraite_constantes` : les mêmes en euros constants.
  *
  * Il en tire le total de la vie, net et après impôt, ce total par année
  * travaillée, et `taux_recuperation`, la retraite nette rapportée aux
  * cotisations : celui d'`Indicateurs` sous la même convention, `null` sans
- * cotisation.
+ * cotisation. `taux_recuperation_constant` rapporte les deux en euros
+ * constants : la hausse des salaires entre la cotisation et la pension y compte
+ * comme un gain du cotisant.
  */
 export class BilanDeVie {
   constructor({
     scenario, generation, age_depart, annees_travaillees, duree_retraite, salaires_bruts,
     salaires_nets, salaires_apres_impot, retraite_nette, retraite_apres_impot,
-    retraite_nette_constante, cotisations_retraite,
+    retraite_nette_constante, cotisations_retraite, cotisations_retraite_constantes,
   }) {
     const totalNet = salaires_nets + retraite_nette;
     Object.assign(this, {
       scenario, generation, age_depart, annees_travaillees, duree_retraite, salaires_bruts,
       salaires_nets, salaires_apres_impot, retraite_nette, retraite_apres_impot,
-      retraite_nette_constante, cotisations_retraite,
+      retraite_nette_constante, cotisations_retraite, cotisations_retraite_constantes,
       total_vie_net: totalNet,
       total_vie_apres_impot: salaires_apres_impot !== null && retraite_apres_impot !== null
         ? salaires_apres_impot + retraite_apres_impot : null,
       gain_par_annee_travaillee: annees_travaillees > 0.0 ? totalNet / annees_travaillees : null,
       taux_recuperation: cotisations_retraite > 0.0
         ? retraite_nette / cotisations_retraite : null,
+      taux_recuperation_constant: cotisations_retraite_constantes > 0.0
+        ? retraite_nette_constante / cotisations_retraite_constantes : null,
     });
     Object.freeze(this);
   }
 
   /**
    * Les mêmes montants en euros, au niveau de vie de `anneeReference` : une
-   * année de salaire moyen y vaut le salaire moyen de cette année-là. La
-   * retraite en euros constants, qui l'est déjà, n'en bouge pas.
+   * année de salaire moyen y vaut le salaire moyen de cette année-là. Ce qui
+   * est en euros constants l'est déjà, et n'en bouge pas.
    */
   enEurosNiveauDeVie(macro, anneeReference) {
     const echelle = salaireMoyenAnnuel(macro, anneeReference);
@@ -2903,6 +2913,7 @@ export class BilanDeVie {
       retraite_apres_impot: fois(this.retraite_apres_impot),
       retraite_nette_constante: this.retraite_nette_constante,
       cotisations_retraite: fois(this.cotisations_retraite),
+      cotisations_retraite_constantes: this.cotisations_retraite_constantes,
       total_vie_net: fois(this.total_vie_net),
       total_vie_apres_impot: fois(this.total_vie_apres_impot),
       gain_par_annee_travaillee: fois(this.gain_par_annee_travaillee),
@@ -2956,12 +2967,13 @@ export function bilanDeVie(simulateur, comparaison, scenario = "actuel", systeme
     return total;
   };
   const euros = simulateur.parametres.annee_euros_constants;
-  let constante = 0.0;
+  const enEurosConstants = (montants) => {
+    let total = 0.0;
+    for (const [annee, montant] of montants) total += montant * macro.coefficientPrix(annee, euros);
+    return total;
+  };
   let duree = 0.0;
-  for (const [annee, montant, , vie] of pensions) {
-    constante += montant * macro.coefficientPrix(annee, euros);
-    duree += vie;
-  }
+  for (const [, , , vie] of pensions) duree += vie;
   const impose = flux.revenus_apres_impot !== null && flux.indexation_impot !== null;
   const carriere = comparaison.carriereDe(scenario);
   return new BilanDeVie({
@@ -2976,9 +2988,44 @@ export function bilanDeVie(simulateur, comparaison, scenario = "actuel", systeme
     retraite_nette: enSalaireMoyen(pensions),
     retraite_apres_impot: impose ? enSalaireMoyen(pensionsEsperees(flux, simulateur,
       nette.avecLImpot(flux.indexation_impot))) : null,
-    retraite_nette_constante: constante,
+    retraite_nette_constante: enEurosConstants(pensions),
     cotisations_retraite: enSalaireMoyen(flux.cotisations),
+    cotisations_retraite_constantes: enEurosConstants(flux.cotisations),
   });
+}
+
+/**
+ * La part des cotisations d'une vie que le dépôt peut mal connaître sans ôter
+ * son bilan à une génération : une convention de l'affichage.
+ */
+const DOUTE_ADMIS = 0.1;
+
+/**
+ * Ce que les forfaits mal connus d'une carrière y pèsent de trop, en années de
+ * salaire moyen. Un forfait que le dépôt n'a lu que plus tard se ramène par les
+ * prix (`montantEntreDeuxLus`), quand les salaires ont monté bien plus vite : le
+ * doute est ce qu'il prend alors de plus que s'il les suivait. Celui du
+ * pharmacien, lu en 2008, prendrait ainsi 61 % d'un salaire moyen de 1952.
+ */
+function cotisationsEnDoute({ affiliations, catalogue, macro }, carriere) {
+  const verses = new ForfaitsVerses(macro.paquet);
+  const payees = carriere.lignes.filter((ligne) => ligne.remuneree);
+  const annees = payees.map((ligne) => ligne.annee);
+  const moyens = indiceSalaireMoyen(macro, Math.min(...annees), Math.max(...annees));
+  let doute = 0.0;
+  for (const { affiliation, annee } of payees) {
+    for (const code of affiliations.regimes(affiliation, annee)) {
+      if (verses.de(code, annee, affiliation) !== null) continue;
+      for (const tranche of affiliations.tranches(catalogue.obtenir(code), annee, affiliation)) {
+        const lu = tranche.cotisation_forfaitaire_annee;
+        if (lu > annee) {
+          doute += tranche.cotisation_forfaitaire_euros / moyens.get(annee)
+            * (macro.coefficientPrix(lu, annee) - macro.coefficientSalaireMoyen(lu, annee));
+        }
+      }
+    }
+  }
+  return doute;
 }
 
 /**
@@ -2986,8 +3033,11 @@ export function bilanDeVie(simulateur, comparaison, scenario = "actuel", systeme
  * `batirPourGeneration(generation, age)` bâtit : chacune part au taux plein que
  * le droit lui oppose, celui de toutes ses pensions quand ses régimes n'ont pas
  * les mêmes âges (`agesDeLEstimation`), cherché depuis `ageReference`. Rend
- * leurs bilans, sans l'impôt. Une génération que la saisie ou le modèle
- * refusent, un statut fermé avant elle, n'y est pas.
+ * leurs bilans, sans l'impôt. N'y est pas la génération que la saisie ou le
+ * modèle refusent, un statut fermé avant elle ; ni celle qui aurait travaillé
+ * avant que le statut existe, sans cotiser ni acquérir de droits — le corps des
+ * ingénieurs du contrôle aérien date de 1990 — ; ni celle dont plus de
+ * `DOUTE_ADMIS` des cotisations sont en doute (`cotisationsEnDoute`).
  */
 export function bilanDeVieParGeneration(
   simulateur, batirPourGeneration, generations = GENERATIONS_BILAN_DE_VIE,
@@ -3002,11 +3052,14 @@ export function bilanDeVieParGeneration(
       const ages = estimation.unites
         .map((unite) => unite.ages.taux_plein ?? unite.ages.automatique ?? unite.ages.legal)
         .filter((age) => age !== null);
-      const comparaison = simulateur.simuler(
-        batir(ages.length > 0 ? Math.max(...ages) : estimation.dernier), { actuelSeul: true });
+      const carriere = batir(ages.length > 0 ? Math.max(...ages) : estimation.dernier);
+      if (carriere.lignes.some((ligne) => ligne.remuneree
+          && ligne.annee < simulateur.affiliations.ouverture(ligne.affiliation))) continue;
+      const comparaison = simulateur.simuler(carriere, { actuelSeul: true });
       const bilan = bilanDeVie(simulateur, comparaison, scenario,
         fluxDesSystemes(simulateur, comparaison, { nets: true }));
-      if (bilan !== null) bilans.push(bilan);
+      if (bilan !== null && cotisationsEnDoute(simulateur, carriere)
+          <= DOUTE_ADMIS * bilan.cotisations_retraite) bilans.push(bilan);
     } catch (erreur) {
       if (erreur instanceof TypeError || erreur instanceof ReferenceError
           || erreur instanceof RangeError || erreur instanceof SyntaxError) {

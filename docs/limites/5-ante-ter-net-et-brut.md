@@ -212,7 +212,9 @@ que l'index de la DILA ne garde qu'en notice, à lire depuis un poste : les
 décrets annuels de la protection sociale des exploitants de 1980 à 1989 et de
 1993, les arrêtés des mines du 27 octobre 1972 et du 30 juin 1987, la
 cotisation des chemins de fer secondaires de 1952 à 1954, la réduction du taux
-maladie du décret n° 67-803 de 1968 à 1977, les barèmes A du décret n° 82-1105
+maladie du décret n° 67-803 de 1968 à 1977, les arrêtés qui partageaient entre
+ses risques, de 1945 à 1967, la cotisation d'assurances sociales, les barèmes A
+du décret n° 82-1105
 de 1988 à 1991 et les décrets de 1987 sur la valeur du point, qui diraient le
 seuil de la contribution de solidarité ; la liste entière est dans les notes de
 l'étape 9 de l'action 138.
@@ -243,27 +245,41 @@ l'employeur — restent donc en brut dans les deux modes, et c'est leur seule
 lecture possible. La bascule ne gouverne que ce qu'on TOUCHE : le salaire et la
 pension.
 
-**5. Le bilan sur la vie entière est celui d'une carrière type.** La section
-« Tout ce qu'on gagne sur une vie » de la page Simuler, comme
+**5. Le bilan sur la vie entière est celui d'une carrière type.** La section «
+Tout ce qu'on gagne sur une vie » de la page Simuler, comme
 `scripts/cycle_de_vie.py --bilan-vie`, additionne sous le seul système 1 les
 salaires nets et la retraite nette espérée, chaque année comptée en part du
-salaire moyen de son époque. Ce que ces sommes supposent. La CSG des pensions
-est au taux plein : une petite pension, qui en est exonérée en tout ou partie, y
-paraît plus faible qu'en haut de la page, et la section le dit. L'impôt est
-celui d'une personne seule. La survie est celle de la génération et du sexe,
-sans égard au revenu ni au métier. L'État employeur ne compte que pour la part
-de sa contribution que la Cour des comptes rattache à la retraite de l'agent,
-mesurée une année et gardée en proportion les autres. Les autres générations
-reprennent le même métier au même âge et à la même part du salaire moyen, quand
-les métiers et leurs salaires ont changé ; elles partent au taux plein de leur
-droit, et la carrière saisie à l'âge saisi. Un parcours qui porte
-des faits datés (un relevé, une interruption, une naissance, un séjour à
-l'étranger, une pension demandée à sa date) ne se rejoue pas pour une autre
-génération : la section ne montre alors que son propre bilan. Un statut sans
-fiche de paie, comme celui de l'exploitant agricole, n'a ni salaire net ni bilan.
+salaire moyen de son époque. Ce que rend un euro cotisé s'y lit de deux façons :
+dans cette unité, celle du COR et de l'Insee, la hausse des salaires n'est pas
+un gain ; en euros constants, elle en est un, et l'écart entre les générations
+est plus grand. Ce que ces sommes supposent. La CSG des pensions est au taux
+plein : une petite pension, qui en est exonérée en tout ou partie, y paraît plus
+faible qu'en haut de la page, et la section le dit. L'impôt est celui d'une
+personne seule. La survie est celle de la génération et du sexe, sans égard au
+revenu ni au métier. L'État employeur ne compte que pour la part de sa
+contribution que la Cour des comptes rattache à la retraite de l'agent, mesurée
+une année et gardée en proportion les autres. Ni les autres charges de
+l'employeur, ni les impôts affectés aux retraites, ni le déficit n'y comptent.
+Avant octobre 1967, la vieillesse n'avait pas de taux à elle dans la cotisation
+d'assurances sociales : sa part et celle de la maladie sont une estimation, dont
+la ligne de la génération 1930 dépend le plus. Les autres générations reprennent
+le même métier au même âge et à la même part du salaire moyen, quand les métiers
+et leurs salaires ont changé ; elles partent au taux plein de leur droit, et la
+carrière saisie à l'âge saisi. Un parcours qui porte des faits datés (un relevé,
+une interruption, une naissance, un séjour à l'étranger, une pension demandée à
+sa date) ne se rejoue pas pour une autre génération : la section ne montre alors
+que son propre bilan. Un statut sans fiche de paie, comme celui de l'exploitant
+agricole, n'a ni salaire net ni bilan. Une génération n'a pas de ligne si elle
+avait commencé avant que son statut existe, comme les contrôleurs aériens entrés
+avant 1990, ou si plus d'un dixième de ses cotisations venait d'un forfait que
+le dépôt n'a lu que bien plus tard et ramène par les prix : les plus anciennes
+des pharmaciens, des biologistes, des avocats et des chirurgiens-dentistes.
 Aucune source publiée ne donne un tel total par génération : seules ses
 composantes sont confrontées, les cotisations et la durée de retraite au COR, le
-salaire net à la loi (`tests/test_cycle_de_vie_references.py`).
+salaire net à la loi et à l'Insee, et le rendement des cotisations au COR depuis
+la génération 1940, la plus ancienne qu'il publie
+(`tests/test_cycle_de_vie_references.py`). Rien d'extérieur ne tient la ligne de
+la génération 1930.
 
 **Et un mot sur la saisie.** En mode net, le nombre tapé est un net mensuel que
 le modèle convertit en brut en résolvant la fiche de paie du statut — ce n'est

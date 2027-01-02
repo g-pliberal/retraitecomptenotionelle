@@ -79,6 +79,28 @@ test("une pension que les prix revalorisent garde sa valeur en euros constants",
 });
 
 /**
+ * Cent euros de 2026 cotisés chacune des quarante-deux années font 4 200 € en
+ * euros constants, et chaque euro cotisé y rend la retraite, en euros constants
+ * elle aussi, divisée par 4 200. Au niveau de vie, le même euro rend moins : les
+ * salaires montent plus vite que les prix de la cotisation à la pension.
+ */
+test("un euro cotisé rend davantage en euros constants qu'au niveau de vie", () => {
+  const comparaison = contexte.simuler(saisieDe());
+  const { actuel } = fluxDesSystemes(simulateur, comparaison, { nets: true });
+  const { macro } = simulateur;
+  const annees = Array.from({ length: 42 }, (_, rang) => 2004 + rang);
+  const flux = actuel.remplace({
+    cotisations: new Map(annees.map((annee) => [annee, 100 * macro.coefficientPrix(2026, annee)])),
+  });
+  const bilan = bilanDeVie(simulateur, comparaison, "actuel", { actuel: flux });
+  proche(bilan.cotisations_retraite_constantes, 4_200, 1e-6, "cotisations");
+  proche(bilan.taux_recuperation_constant, bilan.retraite_nette_constante / 4_200, 1e-9, "rendu");
+  assert.ok(bilan.taux_recuperation < bilan.taux_recuperation_constant);
+  const euros = bilan.enEurosNiveauDeVie(macro, 2026);
+  assert.equal(euros.cotisations_retraite_constantes, bilan.cotisations_retraite_constantes);
+});
+
+/**
  * Le bilan d'une carrière entière et ses indicateurs de cycle de vie, sous la
  * même convention nette, sont les mêmes sommes : le taux de récupération rend
  * ses cotisations, le taux d'annuité ses salaires nets. Les indicateurs sont
@@ -206,6 +228,36 @@ test("le droit en vigueur seul est celui de la comparaison entière", () => {
   }
 });
 
+const generationsDe = (statut) => contexte.bilanDeVieGenerations(saisieDe({ statut }))
+  .map((bilan) => bilan.generation);
+
+/**
+ * Le corps des ingénieurs du contrôle de la navigation aérienne naît de la loi
+ * n° 89-1007 du 31 décembre 1989 : entré à 22 ans en 1962, en 1970, en 1977 ou
+ * en 1987, on y aurait travaillé des années sans cotiser ni acquérir de droits.
+ */
+test("une génération entrée avant la naissance du statut n'a pas de ligne", () => {
+  assert.deepEqual(generationsDe("icna"), [1975, 1990, 2005]);
+});
+
+/**
+ * Le forfait du pharmacien n'est lu qu'à partir de 2008 (4 600 €), celui du
+ * chirurgien-dentiste qu'à partir de 1980, celui de l'avocat qu'à partir de
+ * 1978. Ramenés par les prix seuls, quand les salaires montaient bien plus vite,
+ * ils prendraient 61 % d'un salaire moyen de 1952 au premier. La génération dont
+ * plus d'un dixième des cotisations en viendrait n'a pas de ligne.
+ */
+test("un vieux forfait qu'on ne connaît pas n'invente pas de bilan", () => {
+  assert.deepEqual(generationsDe("pharmacien"), [1955, 1965, 1975, 1990, 2005]);
+  assert.deepEqual(generationsDe("avocat"), [1948, 1955, 1965, 1975, 1990, 2005]);
+  assert.deepEqual(generationsDe("chirurgien_dentiste_ou_sage_femme"),
+    [1940, 1948, 1955, 1965, 1975, 1990, 2005]);
+  for (const statut of ["salarie_prive_non_cadre", "medecin_liberal", "artisan", "notaire",
+    "auxiliaire_medical"]) {
+    assert.deepEqual(generationsDe(statut), [...GENERATIONS_BILAN_DE_VIE], statut);
+  }
+});
+
 /** Qui est né un 29 février se rejoue aussi dans une année qui n'en a pas. */
 test("un 29 février se rejoue dans toutes les générations", () => {
   const serie = contexte.bilanDeVieGenerations(saisieDe({ naissance: "1984-02-29" }));
@@ -220,7 +272,8 @@ test("un 29 février se rejoue dans toutes les générations", () => {
 test("la série suit les réglages du site, et non les conventions du COR", () => {
   assert.equal(PARAMETRES_DEFAUT.conventions_cor, false);
   const saisie = saisieDe();
-  const [, , , , , jeune] = contexte.bilanDeVieGenerations(saisie);
+  const jeune = contexte.bilanDeVieGenerations(saisie).at(-1);
+  assert.equal(jeune.generation, 2005);
   const sousLeCor = contexte.simulateur({
     ...saisie.parametres(contexte.base), conventions_cor: true });
   const comparaison = sousLeCor.simuler(contexte.carriere(saisieDe({

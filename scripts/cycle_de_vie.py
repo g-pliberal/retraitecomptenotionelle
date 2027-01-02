@@ -522,7 +522,7 @@ def _imprimer_l_equilibre(arguments) -> None:
 
 #: Les générations du bilan d'une vie, celles que la page des résultats compare
 #: (``GENERATIONS_BILAN_DE_VIE``, cycle-de-vie.js).
-GENERATIONS_BILAN = (1948, 1955, 1965, 1975, 1990, 2005)
+GENERATIONS_BILAN = (1930, 1940, 1948, 1955, 1965, 1975, 1990, 2005)
 
 #: Les colonnes du bilan d'une vie, après la génération et son départ :
 #: l'en-tête, sa largeur, et ce qu'elle lit d'un bilan, en clair.
@@ -535,6 +535,7 @@ COLONNES_BILAN = (
     ("/an trav.", 10, lambda bilan: _milliers(bilan["euros"]["gain_par_annee_travaillee"])),
     ("Cotis.", 11, lambda bilan: _milliers(bilan["euros"]["cotisations_retraite"])),
     ("Pour 1 €", 9, lambda bilan: f"{bilan['taux_recuperation']:.2f}"),
+    ("€ const.", 9, lambda bilan: f"{bilan['taux_recuperation_constant']:.2f}"),
 )
 
 

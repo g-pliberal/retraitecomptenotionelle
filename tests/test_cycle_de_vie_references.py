@@ -126,6 +126,7 @@ from retraite_notionnelle.donnees.mortalite import DonneesMortalite
 from retraite_notionnelle.donnees.prelevements_historiques import (
     charger_prelevements_historiques,
 )
+from retraite_notionnelle.donnees.salaire_moyen import salaire_moyen_annuel
 from facade import Simulateur
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -328,6 +329,40 @@ def test_le_rendement_brut_du_cas_type_2_est_celui_du_cor_de_2025(cor, cas_type_
         assert bas <= revision <= haut, (generation, revision)
     assert abs((bruts[1955] - bruts[1970])
                - (brut_2025["1955"] - brut_2025["1970"])) <= 0.001
+
+
+#: Les générations du bilan d'une vie que TRAJECTOiRE n'a pas bâties, dont deux
+#: des trois ont cotisé avant 1967. Le COR ne remonte pas au-delà de 1940.
+GENERATIONS_ANCIENNES = (1940, 1945, 1950)
+
+
+@pytest.mark.exterieure("COR, rapport annuel de juin 2025, figure 3.7")
+def test_le_rendement_des_generations_d_avant_1955_est_celui_du_cor_de_2025(
+        cor, trajectoire, simulateur, portage):
+    """Le bilan d'une vie remonte à la génération 1930, celui de TRAJECTOiRE à
+    1955. Le cas type n° 2 de 1955, payé au même âge la même part du salaire
+    moyen et parti à 60 ans, a en 1940, 1945 et 1950 le rendement brut que le COR
+    publie, à 0,2 point près, la tolérance du test précédent : 2,56, 2,19 et
+    1,90 % au dépôt, 2,40, 2,11 et 1,89 % au COR (mesures du 2 janvier 2027)."""
+    requete = trajectoire["cas"]["cor_2_1955"]["requete"]
+    parts = {}
+    for ligne in requete["releve"].split(","):
+        annee, _, salaire = ligne.split(":")
+        parts[int(annee) - 1955] = (float(salaire)
+                                    / salaire_moyen_annuel(simulateur.macro, int(annee)))
+    lus = _au_portage(indicateurs={"conventions": ["cor_brute"], "cas": [
+        {"cle": str(generation), "requete": {
+            "naissance": f"{generation}-01-01", "sexe": requete["sexe"],
+            "liquidation": f"{generation + 60}-01",
+            "releve": ",".join(
+                f"{generation + age}:salarie_prive_non_cadre:"
+                f"{part * salaire_moyen_annuel(simulateur.macro, generation + age):.0f}"
+                for age, part in parts.items() if age < 60)}}
+        for generation in GENERATIONS_ANCIENNES]})["indicateurs"]
+    publie = cor["rendement_cas_type_2_brut_2025"]
+    for cle, indicateurs in lus.items():
+        calcule = indicateurs["cor_brute"]["rendement_smpt"]
+        assert abs(calcule - publie[cle]) <= 0.002, (cle, calcule, publie[cle])
 
 
 #: Le rendement brut du cas type n° 2 de la génération 2000, actualisé selon les

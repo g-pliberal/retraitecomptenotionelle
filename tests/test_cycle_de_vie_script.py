@@ -223,11 +223,15 @@ def test_le_script_imprime_le_bilan_de_vie_des_generations_de_la_page(portage, c
     sortie = capsys.readouterr().out
     assert all(cas.libelle in sortie for cas in CAS_TYPES)
     assert sortie.count("Pour 1 €") == len(CAS_TYPES) - 1
+    assert sortie.count("€ const.") == len(CAS_TYPES) - 1
     assert sortie.count("sans bilan") == 1
     assert "au niveau de vie de 2026" in sortie
     militaire = sortie.split(_cas("militaire").libelle)[1].split("\n\n")[0]
-    assert [ligne.split()[:2] for ligne in militaire.splitlines()[2:4]] == [
-        ["1965", "48a06m"], ["1990", "48a06m"]]
+    rangees = [ligne.split() for ligne in militaire.splitlines()[2:4]]
+    assert [rangee[:2] for rangee in rangees] == [["1965", "48a06m"], ["1990", "48a06m"]]
+    for rangee in rangees:
+        niveau_de_vie, constants = map(float, rangee[-2:])
+        assert constants > niveau_de_vie > 0, rangee
 
 
 def test_la_carriere_d_un_cas_type_se_batit_de_ses_options(simulateur):

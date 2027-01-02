@@ -7501,7 +7501,12 @@ _VIE_AU_SALAIRE_MOYEN = {
     "naissance": "1982", "sexe": "H", "statut": "salarie_prive_non_cadre", "debut": "22",
     "liquidation": "64", "unite_revenu": "moyen", "salaire": "1.0", "profil": "ascendant"}
 #: Les générations du tableau, hors celle du lecteur.
-_GENERATIONS_DU_BILAN = ["1948 (baby-boom)", "1955", "1965", "1975", "1990", "2005 (gén. Z)"]
+_GENERATIONS_DU_BILAN = ["1930", "1940", "1948 (baby-boom)", "1955", "1965", "1975", "1990",
+                         "2005 (gén. Z)"]
+
+
+#: La colonne de ce que rend un euro cotisé dans l'unité du reste de la page.
+_EN_EUROS_CONSTANTS = "Pour 1 € cotisé, en euros constants"
 
 
 def _depliant_du_bilan_de_vie(corps: str) -> str:
@@ -7549,7 +7554,7 @@ def test_la_ligne_vous_du_bilan_de_vie_est_celle_de_la_phrase(page, nom, change,
         vous = rangees[f"{requete['naissance']} (vous)"]
         assert vous["Départ"] == depart, nom
         for colonne in ("Salaires nets", "Retraite nette", "Total sur la vie",
-                        "Cotisations retraite", "Pour 1 € cotisé"):
+                        "Cotisations retraite", "Pour 1 € cotisé", _EN_EUROS_CONSTANTS):
             assert vous[colonne] in texte, (nom, colonne, vous[colonne], texte)
         assert sorted(rangees) == sorted([f"{requete['naissance']} (vous)",
                                           *_GENERATIONS_DU_BILAN]), nom
@@ -7576,6 +7581,39 @@ def test_le_bilan_de_vie_dit_son_unite_et_celle_du_reste_de_la_page(page):
                             corps[debut:], re.S)
     assert f"{_texte_lu(au_meme_age.group(1))} par mois" in texte
     assert _texte_lu(au_meme_age.group(1)) != rangees["1982 (vous)"]["Retraite nette"]
+
+
+def test_le_bilan_de_vie_donne_les_deux_mesures_de_ce_que_rend_un_euro(page):
+    """Au niveau de vie, l'unité du COR et de l'Insee, la hausse des salaires
+    n'est pas un gain ; en euros constants, celle des graphiques qui circulent et
+    du reste de la page, elle en est un. Le tableau donne les deux, et la phrase
+    les deux bouts de chacune : un euro rend toujours plus en euros constants, et
+    d'autant plus que sa génération a vu monter les salaires."""
+    corps = page("/simuler", **_VIE_AU_SALAIRE_MOYEN)
+    assert re.findall(r'scope="col">Pour 1(.)€', corps) == ["\u202f", "\u202f"], (
+        "l'en-tête étroit coupe la ligne entre 1 et son unité")
+    texte, rangees = _bilan_de_vie(corps)
+    rapports = {}
+    for generation, rangee in rangees.items():
+        niveau, constants = (_nombre_lu(rangee[colonne].removesuffix("€"))
+                             for colonne in ("Pour 1 € cotisé", _EN_EUROS_CONSTANTS))
+        rapports[generation] = constants / niveau
+        assert constants > niveau, generation
+    assert rapports["1930"] > rapports["1948 (baby-boom)"] > rapports["1965"]
+    premiere, derniere = (rangees[_GENERATIONS_DU_BILAN[rang]] for rang in (0, -1))
+    for colonne in ("Pour 1 € cotisé", _EN_EUROS_CONSTANTS):
+        assert f"{derniere[colonne]} au lieu de {premiere[colonne]}" in texte, (colonne, texte)
+
+
+def test_le_bilan_de_vie_dit_ce_que_son_net_retire(page):
+    """Le net du bilan est celui de la feuille de paie, non un brut moins les
+    seules cotisations de retraite. Ce que l'employeur paie d'autre n'est ni
+    dans les salaires ni dans les cotisations, et la part de la retraite d'avant
+    octobre 1967 est une estimation : la page dit les trois."""
+    texte, _ = _bilan_de_vie(page("/simuler", **_VIE_AU_SALAIRE_MOYEN))
+    assert "de salaires nets, toutes cotisations et CSG déduites" in texte, texte
+    assert "les autres charges de l'employeur" in texte, texte
+    assert "Avant octobre 1967" in texte, texte
 
 
 @pytest.mark.parametrize("change,prevenu", [

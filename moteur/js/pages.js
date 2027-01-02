@@ -8225,10 +8225,10 @@ function toutCeQuOnGagneSurUneVie(contexte, comparaison, saisie, montants) {
   return g.depliant("Tout ce qu'on gagne sur une vie : d'une génération à l'autre", `
 <p>Votre carrière, ${enAns(bilan.annees_travaillees)} de travail puis
 ${enAns(bilan.duree_retraite)} de retraite espérés, laisse sous le système actuel
-${g.euros(vie.salaires_nets)} de salaires nets et ${g.euros(vie.retraite_nette)} de
-retraite nette, soit ${g.euros(vie.total_vie_net)} sur toute la vie${apresImpot}. Elle
-verse ${g.euros(vie.cotisations_retraite)} de cotisations retraite, part de
-l'employeur comprise${rendu}.${g.bulle(
+${g.euros(vie.salaires_nets)} de salaires nets, toutes cotisations et CSG déduites, et
+${g.euros(vie.retraite_nette)} de retraite nette, soit ${g.euros(vie.total_vie_net)} sur
+toute la vie${apresImpot}. Elle verse ${g.euros(vie.cotisations_retraite)} de cotisations
+retraite, part de l'employeur comprise${rendu}.${g.bulle(
     "Comment ces montants sont comptés",
     "Une année travaillée apporte son salaire net : le brut, moins les cotisations "
     + "salariales, la mutuelle d'entreprise, la CSG et la CRDS de cette année-là. Une année "
@@ -8236,16 +8236,22 @@ l'employeur comprise${rendu}.${g.bulle(
     + "pension du système 1, revalorisée selon le droit, nette des prélèvements de son "
     + "année, la CSG au taux plein, et pesée par la chance d'être en vie que l'INSEE "
     + "projette pour la génération et le sexe. Les cotisations sont celles de la retraite "
-    + "de base et complémentaire : les impôts affectés aux retraites et le déficit n'y sont "
-    + "pas. L'impôt sur le revenu est celui d'une personne seule, prime pour l'emploi des "
-    + "revenus de 2000 à 2014 comprise. « Pour 1 € cotisé » divise la retraite nette par les "
-    + "cotisations : c'est le taux de récupération du modèle TRAJECTOiRE, de la DREES.",
+    + "de base et complémentaire : les autres charges de l'employeur, les impôts affectés "
+    + "aux retraites et le déficit n'y sont pas. Avant octobre 1967, où elle n'avait pas de "
+    + "taux à elle, la retraite de base compte pour une part estimée de la cotisation "
+    + "d'assurances sociales. L'impôt sur le revenu est celui d'une personne seule, prime "
+    + "pour l'emploi des revenus de 2000 à 2014 comprise. « Pour 1 € cotisé » divise la "
+    + "retraite nette par les cotisations : c'est le taux de récupération du modèle "
+    + "TRAJECTOiRE, de la DREES. Le COR et l'Insee comparent aussi les générations en part du "
+    + "salaire moyen.",
   )}</p>
 <p>Ces euros sont au niveau de vie de ${saisie.euros} : chaque année y compte pour ce
 qu'elle valait en part du salaire moyen de son époque, ce qui rend comparables un salaire
 de 1970 et une pension de 2060. En euros constants, l'unité du reste de la page, la même
 retraite nette fait ${g.euros(vie.retraite_nette_constante)}, ou ${g.euros(parMois)} par
-mois en moyenne.${autreCsg}</p>${"retraite_seule" in comparaison.contributionEmployeur.annees_par_origine ? `
+mois en moyenne${bilan.taux_recuperation_constant === null ? ""
+    : `, et chaque euro cotisé rend ${pourUnEuro(bilan.taux_recuperation_constant)}`} : la hausse
+des salaires entre la cotisation et la pension y compte comme un gain.${autreCsg}</p>${"retraite_seule" in comparaison.contributionEmployeur.annees_par_origine ? `
 <p>L'État employeur équilibre son régime : il ne compte ici que pour la part que la Cour des
 comptes rattache à la retraite de l'agent, mesurée une année et gardée en proportion les
 autres. Sa hausse d'une génération à l'autre suit donc aussi la démographie du régime.</p>` : ""}
@@ -8286,7 +8292,8 @@ votre génération : la comparaison avec les autres n'est pas faite.</p>`;
   ].sort(([a], [b]) => a.generation - b.generation);
   const tableau = g.tableau(
     ["Génération", "Départ", "Travail / retraite", "Salaires nets", "Retraite nette",
-      "Total sur la vie", "Par an travaillé", "Cotisations retraite", "Pour 1 € cotisé"],
+      "Total sur la vie", "Par an travaillé", "Cotisations retraite", "Pour 1\u202f€ cotisé",
+      "Pour 1\u202f€ cotisé, en euros constants"],
     rangees.map(([b, nom]) => {
       const e = enEuros(b);
       return [
@@ -8299,9 +8306,11 @@ votre génération : la comparaison avec les autres n'est pas faite.</p>`;
         e.gain_par_annee_travaillee === null ? "—" : g.euros(e.gain_par_annee_travaillee),
         g.euros(e.cotisations_retraite),
         pourUnEuro(b.taux_recuperation),
+        pourUnEuro(b.taux_recuperation_constant),
       ];
     }),
-    ["", "nombre", "nombre", "nombre", "nombre", "nombre", "nombre", "nombre", "nombre"],
+    ["", "nombre", "nombre", "nombre", "nombre", "nombre", "nombre", "nombre", "nombre",
+      "nombre"],
     "Le même métier d'une génération à l'autre : vous à l'âge saisi, les autres au taux "
       + `plein de leur droit (niveau de vie de ${saisie.euros})`,
     true,
@@ -8312,7 +8321,9 @@ génération ${autres[0].generation} à la génération ${autres.at(-1).generati
 cotisations varient de ${evolution("cotisations_retraite")}, la retraite nette de
 ${evolution("retraite_nette")}, et un euro cotisé rend
 ${pourUnEuro(autres.at(-1).taux_recuperation)} au lieu de
-${pourUnEuro(autres[0].taux_recuperation)}.</p>
+${pourUnEuro(autres[0].taux_recuperation)}. En euros constants, il rend
+${pourUnEuro(autres.at(-1).taux_recuperation_constant)} au lieu de
+${pourUnEuro(autres[0].taux_recuperation_constant)}.</p>
 ${graphique}${tableau}`;
 }
 
