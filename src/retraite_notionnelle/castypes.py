@@ -83,7 +83,9 @@ class CasType:
     #: ``taux_plein`` — le premier âge auquel la pension est SERVIE ENTIÈRE :
     #: l'âge d'ouverture si la durée requise y est atteinte, l'âge auquel elle
     #: l'est sinon, et de toute façon pas au-delà de l'âge d'annulation de la
-    #: décote. C'est la règle du plus grand nombre, et celle des cas types du
+    #: décote. Quand l'âge seul fait le taux, au régime général avant le 1er
+    #: avril 1983, la durée n'y suffit pas (fiche ``decote_avant_1983``).
+    #: C'est la règle du plus grand nombre, et celle des cas types du
     #: Conseil d'orientation des retraites : personne ne liquide volontairement
     #: avec huit trimestres de décote.
     #:

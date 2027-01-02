@@ -488,6 +488,11 @@ AGENTS_DE_SOIXANTE_TROIS_ANS = [
     ({**PRIVE_PUIS_AGENT, "naissance": "1919-01-15", "liquidation": "63",
       "liquidation_mois": "6", "metier3_debut": "1975-01",
       "metier3_statut": "salarie_prive_non_cadre"}, _attendus("1982-08-01", 0.92)),
+    # Élu local depuis 1975, à l'Ircantec lui aussi : ce n'est pas un agent non
+    # titulaire. La même ligne.
+    ({**PRIVE_PUIS_AGENT, "naissance": "1919-01-15", "liquidation": "63",
+      "liquidation_mois": "6", "metier3_debut": "1975-01",
+      "metier3_statut": "elu_local"}, _attendus("1982-08-01", 0.92)),
 ]
 
 
@@ -495,8 +500,8 @@ def test_l_agent_de_soixante_trois_ans_et_cent_cinquante_trimestres_des_juillet_
     """Du 1er juillet 1982 au 31 mars 1983, avant la durée du 6° c), l'agent
     non titulaire de soixante-trois ans qui a cent cinquante trimestres n'a
     pas de coefficient (6° a), aux trois régimes, dans les deux moteurs ;
-    l'ancien agent, l'agent plus jeune ou à la durée courte gardent la
-    table."""
+    l'ancien agent, l'élu local, l'agent plus jeune ou à la durée courte
+    gardent la table."""
     portage = _servis_par_le_portage(json.dumps([retouche for retouche, _ in
                                                 AGENTS_DE_SOIXANTE_TROIS_ANS]))
     attendus = [attendu for _, attendu in AGENTS_DE_SOIXANTE_TROIS_ANS]

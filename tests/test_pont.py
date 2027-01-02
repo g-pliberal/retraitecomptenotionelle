@@ -257,14 +257,13 @@ def test_chaque_case_passe_au_portage_partant_a_l_age_que_le_pilote_fixe():
 #: Des cohortes de la grille du coût où passe chaque chemin du pilote : le point
 #: fixe qui monte ; la règle de l'ouverture, celle des services ; l'inaptitude ;
 #: les primes des fonctionnaires, que les conventions du COR projettent ; et la
-#: descente d'un an en un an (``pilote.descendre``), que prennent l'agent de
-#: conduite né en 1879, l'actif né en 1884, l'artisan né en 1911, l'exploitant
-#: né en 1925 et le contractuel né en 1884.
+#: descente d'un an en un an (``pilote.descendre``), sans laquelle l'artisan et
+#: le contractuel nés en 1939 et l'exploitant né en 1926 partiraient plus tard.
 DEPARTS_D_ESSAI = (("salaire_moyen", 1960), ("smic_carriere_complete~inapte", 1965),
                    ("agent_sncf_conduite", 1879), ("agent_ieg", 2000), ("militaire", 1980),
                    ("fonctionnaire_sedentaire", 1990), ("fonctionnaire_actif", 1884),
-                   ("fonctionnaire_sedentaire~super_actif", 1970), ("artisan", 1911),
-                   ("exploitant_agricole", 1925), ("contractuel_public", 1884))
+                   ("fonctionnaire_sedentaire~super_actif", 1970), ("artisan", 1939),
+                   ("exploitant_agricole", 1926), ("contractuel_public", 1939))
 
 
 def _ages_au_portage(simulateur, cohortes, variante: str = "droit"):
@@ -299,8 +298,11 @@ def test_le_portage_date_les_cas_types():
         assert not refus
         valeur_figee(f"âges des cas types sous les paramètres de {nom}", ages)
         assert all(type(age) is float for age in ages.values())
-        # La descente : un an plus tôt que l'âge écrit, et plus.
-        assert ages["artisan|1911"] == 62.0 and ages["contractuel_public|1884"] == 61.0
+        # La descente : entrés à vingt-quatre ans, les nés en 1939 ont leurs 156
+        # trimestres (R. 351-45, II) à soixante-trois ans ; l'exploitant part à
+        # soixante-deux ans en 1988, l'âge de cette année-là.
+        assert ages["artisan|1939"] == ages["contractuel_public|1939"] == 63.0
+        assert ages["exploitant_agricole|1926"] == 62.0
     absolus, _ = _ages_au_portage(simulateur, cohortes, "absolu")
     assert absolus == {f"{cas.code}|{generation}": float(cas.age_liquidation)
                        for cas, generation in cohortes}

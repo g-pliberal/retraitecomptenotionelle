@@ -22,9 +22,9 @@ import { formatFixe, formatG, formatPourcentage } from "../format.js";
 import { dateIso } from "../revalorisation.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import {
-  FICHE_DES_ENFANTS_NES_OU_ELEVES, MAJORATION_ENFANTS, dateDEffet, derniereAnnee, etapeAu,
-  ligneCotisee, majorationDuConjoint, majorationDuRegime, minorationServie, minoreSesPensions,
-  partsDeLaMajoration, periodeDeLiquidation,
+  DROITS_D_AVANT_1973, FICHE_DES_ENFANTS_NES_OU_ELEVES, MAJORATION_ENFANTS, dateDEffet,
+  derniereAnnee, etapeAu, ligneCotisee, majorationDuConjoint, majorationDuRegime,
+  minorationServie, minoreSesPensions, partsDeLaMajoration, periodeDeLiquidation,
 } from "./commun.js";
 import { pointsGratuits } from "./acquerir.js";
 import { dernieresAnnees, titreDeLaCciParis, trimestresAvpf } from "./compter.js";
@@ -1321,10 +1321,6 @@ export function avpfRetenue(moteur, carriere, plafond) {
 /** Les catégories de la pension d'invalidité, comme le détail les nomme. */
 export const ORDINAUX_DES_CATEGORIES = Object.freeze({ 1: "première", 2: "deuxième",
   3: "troisième" });
-
-/** Le régime de chaque pension d'avant 1973 des artisans et des commerçants. */
-export const DROITS_D_AVANT_1973 = new Map([
-  ["cancava", "cancava_avant_1973"], ["organic", "organic_avant_1973"]]);
 
 /**
  * Le minimum garanti de la pension d'un régime, à la durée de ses services, ou, à la

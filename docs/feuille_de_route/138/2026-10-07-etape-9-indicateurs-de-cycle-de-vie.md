@@ -2,18 +2,18 @@
 
 **Reprise, au 2 janvier 2027.** Fait : `cycle_de_vie.py`, onze indicateurs des
 six systèmes, chaque âge de départ, l'âge d'équilibre, leur portage ; la
-révision de 2026 du COR, que rien ne publie, tient aux flux ; le point de
-Typfallsmodellen, repris : la pension par étage et le revenu autour du départ
-(`pension_par_etage`, `revenus_autour_du_depart`, leurs jumeaux,
-`scripts/cycle_de_vie.py --etages`), que la page des résultats montre
+révision de 2026 du COR, que rien ne publie, tient aux flux ; la pension par
+étage et le revenu autour du départ, reprises de Typfallsmodellen
 (`2026-10-28-etape-9-pension-par-etage-au-site.md`) ; le bilan de la vie entière
-par génération, sur la même page (`2027-01-02-etape-9-bilan-sur-la-vie.md`), de
-la génération 1915 à celle de 2005. Reste : la grille du coût, qui fait partir à
-60 ans, à pension réduite, le salarié né de 1905 à 1920
-(`2027-01-02-etape-9-la-generation-1915-et-l-age-moyen-du-cor.md`) ; la
-révision, à la réponse du COR. Au propriétaire : demander à son secrétariat
-général ce qui a changé dans les cotisations ou les pensions du cas type n° 2
-(la question est dans `2026-10-18-etape-9-revision-de-2026.md`).
+par génération, de 1915 à 2005, sur la page des résultats
+(`2027-01-02-etape-9-bilan-sur-la-vie.md`) ; les départs d'avant avril 1983, à
+65 ans et non à 60 ans sur une demi-pension
+(`2027-01-02-etape-9-les-departs-d-avant-1983.md`, qui dit ce qui manque encore
+aux agents des collectivités). Reste : pourquoi la grille refait trop haute la
+dépense de 1990 à 2004, depuis cette correction ; la révision, à la réponse du
+COR. Au propriétaire : demander à son secrétariat général ce qui a changé dans
+les cotisations ou les pensions du cas type n° 2 (la question est dans
+`2026-10-18-etape-9-revision-de-2026.md`).
 
 **La demande.** L'étape 9 de l'action : « les indicateurs de cycle de vie, par
 cas type et génération, sous les six systèmes : rendement interne, durée de

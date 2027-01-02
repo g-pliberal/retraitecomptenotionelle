@@ -6768,7 +6768,7 @@ function baremeCavamac(moteur, periode, carriere) {
 /**
  * La version `bareme` de l'article 16 exonère-t-elle l'assuré par l'âge et la
  * durée qu'elle nomme ? L'agent non titulaire, encore agent à la liquidation
- * (`agentALaLiquidation`), d'au moins l'âge et la durée d'assurance tous
+ * (`categories.agentALaLiquidation`), d'au moins l'âge et la durée d'assurance tous
  * régimes de `exoneration_des_agents_de_soixante_trois_ans` (6° a) ; la femme
  * de l'âge que `exoneration_des_femmes_de_1977` exige l'année d'effet de sa
  * pension, qui a la durée dans les régimes qu'elle nomme (5°). Voir
@@ -6779,7 +6779,7 @@ export function exonereParLAgeEtLaDuree(moteur, bareme, carriere, trimestres, ag
   const agents = bareme.exoneration_des_agents_de_soixante_trois_ans ?? null;
   if (agents !== null && ageLiquidation + 1e-9 >= Number(agents.age)
       && trimestres >= Math.trunc(Number(agents.trimestres))
-      && agentALaLiquidation(moteur, carriere, anneeLiquidation)) {
+      && categories.agentALaLiquidation(carriere)) {
     return true;
   }
   const femmes = bareme.exoneration_des_femmes_de_1977 ?? null;
@@ -6796,25 +6796,6 @@ export function exonereParLAgeEtLaDuree(moteur, bareme, carriere, trimestres, ag
   return age !== null && ageLiquidation + 1e-9 >= age
     && durees.cumulPlafonne("assurance", femmes.regimes_de_la_duree)
       >= Math.trunc(Number(femmes.trimestres));
-}
-
-/**
- * L'assuré est-il encore agent de l'Ircantec à la liquidation : la dernière
- * ligne de sa carrière, jusqu'à l'année de la liquidation, est-elle un emploi
- * affilié à l'Ircantec ? Voir `liquider.agent_a_la_liquidation`.
- */
-export function agentALaLiquidation(moteur, carriere, anneeLiquidation) {
-  let derniere = null;
-  for (const ligne of carriere.lignes) {
-    if (ligne.annee <= anneeLiquidation && (derniere === null || ligne.annee > derniere.annee)) {
-      derniere = ligne;
-    }
-  }
-  return derniere !== null && derniere.type_periode === "emploi"
-    && [...moteur.affiliations.regimes(
-      derniere.affiliation, derniere.annee,
-      moteur.affiliations.dateEntree(carriere, derniere.affiliation, derniere.annee),
-    )].includes("ircantec");
 }
 
 /**

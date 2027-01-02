@@ -39,6 +39,10 @@ export const FICHE_DES_COEFFICIENTS_AGIRC_ARRCO = "coefficients_anticipation_agi
  */
 export const FICHE_DES_ENFANTS_NES_OU_ELEVES = "majoration_enfants_agirc_arrco";
 
+/** Le régime de chaque pension d'avant 1973 des artisans et des commerçants. */
+export const DROITS_D_AVANT_1973 = new Map([
+  ["cancava", "cancava_avant_1973"], ["organic", "organic_avant_1973"]]);
+
 /**
  * Dernière année pour laquelle le régime a des paramètres : celle où finit sa
  * dernière ligne de cotisation, 2100 au plus.

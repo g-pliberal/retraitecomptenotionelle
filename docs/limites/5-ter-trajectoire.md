@@ -170,7 +170,7 @@ un modèle de population complet et une méthode qui n'a rien de commun avec
 celle-ci : il trouve <!--chiffre:cellule(data/reference/macro/comptes_retraite.csv:part_pib*100?annee=2024&poste=depenses)-->13,9<!--/--> % du PIB en 2024 et **<!--chiffre:cellule(data/reference/macro/comptes_retraite.csv:part_pib*100?annee=2070&poste=depenses)-->15,3<!--/--> % en 2070** (rapport annuel
 de juin 2026, champ « ensemble des régimes légalement obligatoires, y compris
 FSV, hors RAFP »). Le modèle, laissé à lui-même — sa masse de pensions mise à
-l'échelle de la dernière année publiée —, trouve <!--chiffre:mesure(part_pib?scenario=1&annee=2024)-->13,6<!--/--> % et **<!--chiffre:mesure(trajectoire_propre?annee=2070)-->14,89<!--/--> %**.
+l'échelle de la dernière année publiée —, trouve <!--chiffre:mesure(part_pib?scenario=1&annee=2024)-->13,6<!--/--> % et **<!--chiffre:mesure(trajectoire_propre?annee=2070)-->14,88<!--/--> %**.
 La grille retient les organismes de répartition de la DREES. Le COR
 consolide les dépenses des régimes obligatoires, FSV compris. Leur
 différence inclut aussi des écarts de mesure. Le [rapprochement de 2024](../feuille_de_route/197/2026-12-29-le-perimetre-des-depenses.md)
@@ -264,13 +264,15 @@ demeure dans le rapport, et les deux contrôles qui suivent le mesurent.
 publiée, le coût du système actuel est la masse de pensions des cas types, mise
 à l'échelle par l'ancrage qui la rend égale à la dépense de cette année-là. La
 même formule, appliquée aux années publiées, devrait retrouver ce qui a été
-dépensé (`Avenir.reconstitution`) ; elle s'en écarte de <!--chiffre:mesure(reconstitution?annee=2000)-->−0,6<!--/--> % en 2000, de
-<!--chiffre:mesure(reconstitution?annee=2009)-->−5,5<!--/--> % en 2009 et de <!--chiffre:mesure(reconstitution?annee=2020)-->+0,1<!--/--> % en 2020, et de <!--chiffre:mesure(reconstitution?annee=1990)-->−9,3<!--/--> % en 1990. Jusqu'au
+dépensé (`Avenir.reconstitution`) ; elle s'en écarte de <!--chiffre:mesure(reconstitution?annee=2000)-->+4,4<!--/--> % en 2000, de
+<!--chiffre:mesure(reconstitution?annee=2009)-->−4,3<!--/--> % en 2009 et de <!--chiffre:mesure(reconstitution?annee=2020)-->+0,1<!--/--> % en 2020, et de <!--chiffre:mesure(reconstitution?annee=1990)-->+3,5<!--/--> % en 1990. Jusqu'au
 26 décembre 2026, la masse du modèle croissait plus vite que la dépense réelle,
-et l'ancrage reportait cette dérive sur l'avenir. Elle la suit désormais à
-quelques pour cent près depuis 1995, sans pente : l'écart se creuse de 2004 à
-2009 et s'est refermé en 2020. Avant 1995, elle reste sous la dépense, d'autant
-plus qu'on remonte. L'ancrage suppose, sans le vérifier, que l'écart des cas types au réel est le
+et l'ancrage reportait cette dérive sur l'avenir. Elle dépasse désormais la
+dépense de 1990 à 2004, de <!--chiffre:mesure(reconstitution?annee=1996)-->+8,3<!--/--> % au plus, en 1996, passe dessous jusqu'en
+2019, et la rejoint en 2020. Jusqu'au 2 janvier 2027, les salariés partis avant
+avril 1983 touchaient une demi-pension dans la grille : la masse restait sous la
+dépense de 1990, et cet excès de la fin du siècle, dont la cause n'est pas
+trouvée, ne se voyait pas. L'ancrage suppose, sans le vérifier, que l'écart des cas types au réel est le
 même pour toutes les générations. Il ne suppose plus que la réversion garde sa
 part de l'année d'ancrage : la base la porte chaque année à celle de la série
 du COR que le dépôt porte, de
@@ -290,17 +292,17 @@ route, qui en était le chantier, s'est close sur un écart déclaré (ci-dessou
 de la DREES compte, depuis 2004, les personnes qui touchent un droit direct,
 tous régimes réunis, et la masse de la réversion ; l'écart de la reconstitution
 en est le produit de trois (`Avenir.reconstitution_decomposee`). En 2009, le
-pire depuis 2000 : <!--chiffre:mesure(reconstitution?annee=2009&facteur=retraites)-->−5,0<!--/--> % de têtes,
-<!--chiffre:mesure(reconstitution?annee=2009&facteur=pension)-->−0,4<!--/--> % de pension de droit direct par tête,
+point le plus bas : <!--chiffre:mesure(reconstitution?annee=2009&facteur=retraites)-->−5,0<!--/--> % de têtes,
+<!--chiffre:mesure(reconstitution?annee=2009&facteur=pension)-->+0,9<!--/--> % de pension de droit direct par tête,
 <!--chiffre:mesure(reconstitution?annee=2009&facteur=reversion)-->−0,1<!--/--> % de réversion ; en 2004,
-<!--chiffre:mesure(reconstitution?annee=2004&facteur=retraites)-->-0,8<!--/--> %, <!--chiffre:mesure(reconstitution?annee=2004&facteur=pension)-->+1,2<!--/--> % et
+<!--chiffre:mesure(reconstitution?annee=2004&facteur=retraites)-->-0,7<!--/--> %, <!--chiffre:mesure(reconstitution?annee=2004&facteur=pension)-->+4,3<!--/--> % et
 <!--chiffre:mesure(reconstitution?annee=2004&facteur=reversion)-->−1,9<!--/--> %. Les têtes suivent l'enquête en 2004,
 s'en écartent jusqu'en 2009 et y reviennent ensuite : le dessin des départs
 anticipés pour carrière longue, de 2004 à 2008, que la grille ne connaît pas,
-ses cas types partant à l'âge du taux plein ; c'est lui qui fait de 2009 le
-pire. La réversion, dont la part est celle de 2010 avant 2010, ne pèse qu'en
-début de fenêtre. La pension par tête suit l'enquête à deux pour cent près
-chaque année : c'est ce que l'action 197 a changé, en donnant à chaque groupe
+ses cas types partant à l'âge du taux plein ; c'est lui qui creuse
+2009. La réversion, dont la part est celle de 2010 avant 2010, ne pèse qu'en
+début de fenêtre. La pension par tête dépasse l'enquête en 2004 et en 2005, et
+la suit ensuite à deux pour cent près : c'est ce que l'action 197 a changé, en donnant à chaque groupe
 de régimes le poids de l'année et à chaque fonctionnaire le traitement de
 l'année de son départ, quand elle croissait plus vite dans le modèle que dans
 les comptes. Elle porte aussi les revalorisations que le droit a servies
@@ -346,9 +348,10 @@ chez le COR et de
 dans le modèle ; et sur le passé, de 2005 à 2025, elle a crû de
 <!--chiffre:mesure(decomposition?facteur=pension_relative&de=2005&a=2025&source=cor)-->8,9<!--/--> %
 quand le modèle la fait croître de
-<!--chiffre:mesure(decomposition?facteur=pension_relative&de=2005&a=2025)-->4,1<!--/--> %. Les
-deux écarts n'ont pas la même cause. Celui du passé n'est pas dans la pension,
-qui suit l'enquête de la DREES (ci-dessus), mais dans ce à quoi on la rapporte :
+<!--chiffre:mesure(decomposition?facteur=pension_relative&de=2005&a=2025)-->1,4<!--/--> %. Les
+deux écarts n'ont pas la même cause. Celui du passé tient pour un bon tiers à la
+pension de 2005, que le modèle sert plus haute que l'enquête de la DREES
+(ci-dessus), et pour le reste à ce à quoi on la rapporte :
 le revenu d'activité moyen du COR, non-salariés compris, a crû moins vite depuis
 2005 que le salaire moyen du modèle. Celui de 2070 est dans la pension : celle
 que la grille sert à chaque retraité recule un peu moins que celle du COR. Deux

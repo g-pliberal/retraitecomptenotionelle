@@ -30,7 +30,9 @@ lit:
   de l'assurée et sa durée d'assurance au régime général, aux assurances sociales et chez
   les salariés agricoles (5°) ; du 1er juillet 1982 au 31 décembre 2003, la durée tous
   régimes de l'agent (décret n° 82-628, article 13), et s'il est encore agent à la
-  liquidation — la dernière ligne de sa carrière est un emploi à l'Ircantec (6° a)
+  liquidation — un emploi d'agent non titulaire, ou son congé, court encore cette
+  année-là, ou la précédente quand un départ du premier trimestre n'en laisse pas au
+  relevé (6° a)
 - la date d'effet de la pension, qui choisit la rédaction de l'article 16
 ecrit:
 - >-
@@ -427,8 +429,8 @@ versions:
       moteur sert le 6° a) depuis le 5 novembre 2026 (`exoneration_des_agents_de_soixante_trois_ans`),
       sur la durée d'assurance tous régimes de base, que l'article 13 du décret n° 82-628
       admet (« dans le régime général ou dans ce régime et un ou plusieurs autres régimes
-      de base obligatoires »), à l'agent dont la dernière ligne de carrière est un emploi
-      à l'Ircantec ; le 6° b) depuis le 1er décembre 2026, à l'ancien agent que la fiche
+      de base obligatoires »), à l'agent non titulaire encore en fonctions (approximations) ;
+      le 6° b) depuis le 1er décembre 2026, à l'ancien agent que la fiche
       taux_plein_chomeurs_de_1982 met au taux plein du régime général, par les périodes
       de chômage de sa carrière ; non la cessation anticipée d'activité (approximations)
   exemples: aucun trouvé
@@ -872,13 +874,15 @@ approximations:
     collectivités locales, des établissements et entreprises publiques qui n'ont pas accès
     actuellement au dispositif de la garantie de ressources ») et sur l'analyse de l'arrêté
     du 26 juillet 1983 (« AUX AGENTS NON TITULAIRES AYANT AU MOINS 63 ANS »). Le modèle tient
-    pour agent celui dont la dernière ligne de carrière, jusqu'à l'année de la liquidation,
-    est un emploi à l'Ircantec ; il ne connaît ni le mois où l'agent a quitté son emploi,
-    ni son accès à la garantie de ressources, que le rapport exclut. L'article 15 du
+    pour tel celui dont un emploi d'agent non titulaire, ou son congé de maladie, de
+    maternité ou d'accident du travail, court encore l'année de la liquidation : ni l'élu
+    local, affilié à l'Ircantec lui aussi, ni l'ancien agent. Un relevé ne lui dit pas le
+    mois où l'agent a quitté son emploi, ni rien son accès à la garantie de ressources, que
+    le rapport exclut. L'article 15 du
     décret n° 82-628 dit que les articles L. 351-16 et L. 351-17 servent des allocations
     aux travailleurs privés d'emploi : les « personnels » qu'ils visent pourraient
-    comprendre l'agent qui a perdu son emploi et qu'ils indemnisent, que le modèle, sans
-    dernière ligne d'emploi à l'Ircantec, abat ; le texte ne le tranche pas
+    comprendre l'agent qui a perdu son emploi et qu'ils indemnisent, que le modèle abat ; le
+    texte ne le tranche pas
   effet: >-
     l'agent qui a quitté son emploi dans l'année de la liquidation, celui qui avait accès
     à la garantie de ressources, ou l'agent privé d'emploi qu'indemnisent ces articles : un
@@ -1171,7 +1175,7 @@ code:
     que la version nomme exonèrent, que `exonere_par_l_age_et_la_duree` lit
     (`exoneration_des_femmes_de_1977`, 5°, jusqu'au 31 mars 1983 ;
     `exoneration_des_agents_de_soixante_trois_ans`, 6° a), jusqu'au 31 décembre 2003),
-    l'agent encore en fonction par `agent_a_la_liquidation`. Avant l'âge légal, hors la
+    l'agent encore en fonction par `agentALaLiquidation`. Avant l'âge légal, hors la
     carrière longue, l'âge seul : ni la seconde table ni la durée n'y valent (II, I, 2°).
     L'Ircantec, l'IPACTE et l'IGRANTE suivent la base, mais la devancent au départ
     déclaré quand elle n'ouvre pas encore, dès `anticipation_maximale_annees` avant l'âge
@@ -1181,8 +1185,10 @@ code:
     moteur/js/droit/ouvrir.js : ageAuPlusTotSansLaBase, ouvrir ; moteur/js/droit/departs.js :
     ouvertureSous, departsEtDemandes ;
     moteur/js/droit/liquider.js : liquiderChaqueRegime, abattementPoints, baremeIrcantec,
-    exonereParLAgeEtLaDuree, agentALaLiquidation, coefficientParAnneeDAge, coefficientPourAge, coefficientAnticipation, PALIERS_ANTICIPATION,
-    COEFFICIENT_ANTICIPATION_PLANCHER ; moteur/js/droit/ouvrir.js : ageTauxPlein ;
+    exonereParLAgeEtLaDuree, coefficientParAnneeDAge, coefficientPourAge,
+    coefficientAnticipation, PALIERS_ANTICIPATION, COEFFICIENT_ANTICIPATION_PLANCHER ;
+    moteur/js/droit/categories.js : agentALaLiquidation ;
+    moteur/js/droit/ouvrir.js : ageTauxPlein ;
     moteur/js/droit/invalidite.js : tauxPleinDeLInapte
   parametres: >-
     contenu.parametres de chaque version : age_taux_plein, age_taux_plein_par_generation,

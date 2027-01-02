@@ -244,6 +244,13 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   sans condition de durée : le modèle ne le sait que s'il déclare une période
   d'invalidité, et la page de résultats le lui dit. Il ne la lui sert qu'à l'âge de
   son emploi, et avec la décote, quand le droit la sert à tout âge et sans elle.
+- **Les services d'un agent des collectivités avant 1945.** Le décret du 5 octobre
+  1949 compte les services rendus à une mairie, à un département ou à un hôpital
+  sans borne de date (article 11), et la CNRACL a repris en 1947 les engagements
+  des caisses locales. Le modèle ne les lit que depuis 1945 : parti à soixante ans
+  en 1960, l'agent n'y a que quinze ans de services. Il compte en revanche entiers
+  les services sédentaires des pensions d'avant décembre 1964, que ce décret ne
+  comptait que pour les cinq sixièmes (article 14).
 - **La garantie du régime général à l'agent que son régime spécial
   pensionne.** Quand cette même part, calculée comme au régime général, dépasse
   la pension de la SNCF, de la RATP ou des industries électriques et gazières,
@@ -640,7 +647,11 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   rien déclarer d'autre que ses périodes de chômage, qu'un relevé date à
   l'année ; l'Agirc et l'Arrco gardent leur coefficient, faute d'un texte lu
   qui l'en exonère, et la préretraite du Fonds national de l'emploi n'en est
-  pas (fiche `taux_plein_chomeurs_de_1982`). Le parent de
+  pas (fiche `taux_plein_chomeurs_de_1982`). De même, dès le 1er juillet 1982,
+  l'agent non titulaire de soixante-trois ans et de cent cinquante trimestres,
+  que le modèle reconnaît à l'emploi de sa dernière année : le salarié d'une
+  entreprise publique à l'Agirc et à l'Arrco n'en est donc pas, ni l'élu local
+  (fiche `taux_plein_agents_non_titulaires_de_1982`). Le parent de
   trois enfants né de juillet 1951 à décembre 1955 qui a cessé ou réduit son
   activité après une naissance que la saisie dit a l'âge du taux plein à
   soixante-cinq ans, d'où se compte aussi sa décote, au régime général, chez

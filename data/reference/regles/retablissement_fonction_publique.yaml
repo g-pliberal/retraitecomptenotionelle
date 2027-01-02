@@ -9,12 +9,17 @@ intitule: >-
   les services ; moins de quinze pour le militaire engagé avant le 1er janvier 2014. Le
   fonctionnaire de l'État qui atteint soixante ans en fonctions n'est jamais sans droit s'il
   est parti depuis le 21 septembre 1948 (loi n° 48-1450, art. 6, III, 3°) et, depuis le 1er
-  décembre 1964, s'il était en fonctions ce jour-là (loi n° 64-1339, art. 6). Le régime
-  général porte au compte, chaque année, le dernier traitement soumis à retenue, dans la
-  limite du plafond ; l'Ircantec valide les services suivant sa propre réglementation ; les
-  primes restent au RAFP. Pour qui a quitté son régime après le 28 janvier 1950. Le retour
-  dans un régime interpénétré annule le rétablissement. Les services militaires comptent
-  dans la durée qui ouvre la pension civile, même quand une pension les rémunère.
+  décembre 1964, s'il était en fonctions ce jour-là (loi n° 64-1339, art. 6). L'agent
+  des collectivités et des hôpitaux a ce droit du 14 octobre 1949 (décret n° 49-1416,
+  art. 8, 2°) au 31 décembre 2003, l'ouvrier de l'État du 1er décembre 1964 au 31
+  décembre 2003, tous deux s'ils étaient en fonctions le 1er décembre 1964 quand ils
+  partent depuis (décrets n° 65-773, art. 71, et n° 65-836, art. 36). Le régime général
+  porte au compte, chaque année, le dernier traitement soumis à retenue, dans la limite
+  du plafond ; l'Ircantec valide les services suivant sa propre réglementation ; les
+  primes restent au RAFP. Pour qui a quitté son régime après le 28 janvier 1950. Le
+  retour dans un régime interpénétré annule le rétablissement. Les services militaires
+  comptent dans la durée qui ouvre la pension civile, même quand une pension les
+  rémunère.
 regimes: [assurances_sociales, cnracl, fonction_publique_etat, fspoeie, igrante, ipacte,
   ircantec, pensions_civiles_1853, regime_general, seita]
 etat: transcrite
@@ -31,7 +36,10 @@ effet: >-
   et six témoins de parcours rejouent la règle dans les deux moteurs. Jusqu'au 27
   décembre 2026, il datait la radiation du dernier jour travaillé : l'agent hospitalier
   en fonctions de 2007 à 2009, puis malade jusqu'à la fin de 2011, était rétabli
-  faute de quinze ans, quand deux lui suffisaient.
+  faute de quinze ans, quand deux lui suffisaient. Jusqu'au 2 janvier 2027, il rétablissait
+  l'agent des collectivités et l'ouvrier de l'État partis à soixante ans sans quinze ans de
+  services, à qui leurs décrets donnent une pension : tous ceux de la CNRACL partis de 1950
+  à 1959, dont le modèle ne lit les services que depuis 1945.
 presomptions:
   radiation_au_1er_janvier_suivant: >-
     la date à laquelle se lit la durée de services qui ouvre une pension, sur un relevé
@@ -56,14 +64,16 @@ sources:
     décret n° 70-1277 nomme ; l'Imprimerie nationale, que D. 173-15 nomme aussi, est un
     régime éteint que le modèle ne calcule pas. La pension sans durée de qui atteint
     en fonctions « la limite d'âge de son emploi ou l'âge de soixante ans » (lois
-    n° 48-1450, art. 6, III, 3°, et n° 64-1339, art. 6) est lue à soixante ans
-    seulement, sans la limite d'âge plus basse de certains emplois actifs, et pour
-    les seuls fonctionnaires civils de l'État : l'article 6 de 1964 nomme aussi les
-    militaires, dont la limite d'âge n'est pas lue ; la durée exigée est celle du
-    régime que l'agent quitte, les trois régimes interpénétrés comptant leurs années
-    ensemble. L'année d'invalidité ne retarde pas la radiation : la date où son régime
-    radie l'invalide se saisit à part. Élever un enfant garde dans les cadres un temps compté
-    sur le nombre des enfants et non sur leur âge (fiche `disponibilite_pour_elever_un_enfant`).
+    n° 48-1450, art. 6, III, 3°, et n° 64-1339, art. 6 ; décrets n° 49-1416, art. 8, 2°,
+    n° 65-773, art. 71, et n° 65-836, art. 36) est lue à soixante ans seulement, sans la
+    limite d'âge plus basse de certains emplois actifs, et pour les seuls civils :
+    l'article 6 de 1964 nomme aussi les militaires, dont la limite d'âge n'est pas lue ;
+    de 1949 à 1964, le droit des ouvriers de l'État (loi n° 49-1097) n'est pas lu, faute
+    du texte ; la durée exigée est celle du régime que l'agent quitte, les trois régimes
+    interpénétrés comptant leurs années ensemble. L'année d'invalidité ne retarde pas la
+    radiation : la date où son régime radie l'invalide se saisit à part. Élever un
+    enfant garde dans les cadres un temps compté sur le nombre des enfants et non sur
+    leur âge (fiche `disponibilite_pour_elever_un_enfant`).
   lectures:
   - type: legifrance
     reference: >-
@@ -85,6 +95,26 @@ sources:
       activité ou placés dans une position statutaire régulière à la date d'effet
       de la présente loi »
     date: 2026-12-05
+  - type: legifrance
+    reference: >-
+      décret n° 49-1416 du 5 octobre 1949, article 8 (LEGIARTI000006351698) : « Le droit à
+      pension proportionnelle est acquis : [...] 2° Sans condition de durée de services aux
+      agents se trouvant dans une position valable pour la retraite dès qu'ils atteignent la
+      limite d'âge de leur emploi ou l'âge de soixante ans sans pouvoir prétendre à une
+      pension d'ancienneté », pour les droits ouverts après sa publication (article 66,
+      LEGIARTI000006351765) ; décret n° 65-773 du 9 septembre 1965, article 71
+      (LEGIARTI000006368330) : « A titre transitoire, pourront prétendre à pension les agents
+      en activité ou placés dans une position statutaire régulière à la date du 1er décembre
+      1964 qui, se trouvant dans une position valable pour la retraite, atteindront la limite
+      d'âge de leur emploi ou l'âge de soixante ans sans avoir accompli quinze ans de services
+      effectifs » ; décret n° 65-836 du 24 septembre 1965, article 36
+      (LEGIARTI000006766796) : « A titre transitoire, pourront prétendre à pension les agents
+      qui, figurant sur les contrôles à la date d'effet du présent décret, atteindront l'âge
+      de soixante ans sans avoir accompli quinze ans de services effectifs », effet au 1er
+      décembre 1964 (article 32, LEGIARTI000006766792). Les décrets n° 2003-1306 (articles 7 et
+      67) et n° 2004-1056 (articles 3 et 51) les abrogent au 1er janvier 2004 sans les
+      reprendre. Lu dans l'index LEGI du dépôt
+    date: 2027-01-02
   - type: jorf
     reference: >-
       loi n° 2014-40, article 42, II, lu dans l'index JORF : les deux ans ne valent
@@ -139,6 +169,18 @@ textes_a_rattacher:
 - reference: >-
     L. 6 du code des pensions (LEGIARTI000006362671, LEGIARTI000006362672, LEGIARTI000028498970)
     et loi n° 2014-40, article 42 (JORFARTI000028493863)
+- id: LEGIARTI000006351698
+  reference: >-
+    décret n° 49-1416 du 5 octobre 1949, article 8 : la pension proportionnelle sans durée de
+    services à soixante ans, en fonctions, aux agents des collectivités
+- id: LEGIARTI000006368330
+  reference: >-
+    décret n° 65-773 du 9 septembre 1965, article 71 : ce droit gardé aux agents en fonctions
+    le 1er décembre 1964
+- id: LEGIARTI000006766796
+  reference: >-
+    décret n° 65-836 du 24 septembre 1965, article 36 : le même droit aux ouvriers de l'État
+    présents le 1er décembre 1964
 code:
   moteur: >-
     `retablir` lit, pour chaque régime rétabli (`REGIMES_RETABLIS` : l'État, pensions
@@ -172,6 +214,7 @@ code:
   - tests/test_services_au_mois.py
   - tests/test_chomage_et_conge_des_fonctionnaires.py
   - tests/test_code_des_pensions_de_1964.py
+  - tests/test_depart_avant_1983.py
   - tests/test_droit.py
   - >-
     tests/test_cumul_activites.py, tests/test_liquidation.py et tests/test_web.py,

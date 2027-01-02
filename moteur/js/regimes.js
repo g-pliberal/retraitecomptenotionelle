@@ -2414,10 +2414,10 @@ export class ServicesOuvrantPension {
    * plus tard, et qui servait déjà à une date (`en_service_au`). `agent` le
    * dit : `{ age (à la radiation), servaitLe(date ISO) }` ; sans lui, ces
    * conditions ne sont pas remplies.
-   * C'est l'État : la pension sans durée de services de qui atteint soixante
-   * ans en fonctions (loi n° 48-1450, art. 6, III, 3°), gardée par le code de
-   * 1964 aux agents en fonctions le 1er décembre 1964 (loi n° 64-1339,
-   * art. 6).
+   * C'est la fonction publique : la pension sans durée de services de qui atteint
+   * soixante ans en fonctions (loi n° 48-1450, art. 6, III, 3° ; décret n° 49-1416,
+   * art. 8, 2°), gardée aux agents en fonctions le 1er décembre 1964 (loi
+   * n° 64-1339, art. 6 ; décrets n° 65-773, art. 71, et n° 65-836, art. 36).
    *
    * Une ligne peut aussi valoir pour l'agent radié avant sa date, si sa pension
    * prend effet depuis celle qu'elle donne (`pension_depuis`) : `agent.effet`,

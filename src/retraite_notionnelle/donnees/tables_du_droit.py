@@ -956,7 +956,8 @@ class FichesDatees:
             "pension_maximale_regime_general",
             "taux_plein_anciens_deportes_internes", "taux_plein_meres_de_famille_ouvrieres",
             "taux_plein_travailleurs_manuels", "taux_plein_anciens_combattants_prisonniers",
-            "taux_plein_chomeurs_de_1982", "taux_plein_a_soixante_cinq_ans",
+            "taux_plein_chomeurs_de_1982", "taux_plein_agents_non_titulaires_de_1982",
+            "taux_plein_a_soixante_cinq_ans",
             "majoration_enfants_a_charge_agirc_arrco", "majoration_enfants_agirc_arrco",
             "majoration_conjoint_a_charge",
             "coefficients_anticipation_agirc_arrco", "agirc_arrco_taux_plein_outre_mer",
@@ -1553,34 +1554,6 @@ class ServicesOuvrantPension:
                 ))
         for regles in self._table.values():
             regles.sort(key=lambda regle: regle[0])
-
-    def annees(self, regime: str, radiation: str,
-               en_fonctions: bool) -> tuple[float, Fiabilite] | None:
-        """Années de services exigées de l'agent radié à cette date (ISO), et
-        la fiabilité de la ligne ; ``None`` pour un régime que la table ne
-        porte pas. La clé des militaires se lit, elle, à la date du premier
-        engagement.
-
-        ``en_fonctions`` dit que l'agent part en fonctions, sa radiation ne
-        précédant pas son départ : la SEITA n'exige alors plus rien
-        (article 110 du décret n° 62-766).
-
-        Les lignes qui disent ``age_en_fonctions`` ou ``en_service_au`` (l'État,
-        loi n° 48-1450, art. 6, III, 3°, et loi n° 64-1339, art. 6) ne valent
-        qu'au moteur, qui connaît l'âge et les années de l'agent : ici,
-        l'agent qui part en fonctions n'y remplit pas leurs conditions.
-        """
-        retenue = None
-        for (depuis, annees, annees_en_fonctions, fiabilite,
-             age, en_service_au) in self._table.get(regime, ()):
-            if depuis > radiation:
-                break
-            sans_condition = age is None and en_service_au is None
-            exigees = (annees_en_fonctions
-                       if en_fonctions and annees_en_fonctions is not None and sans_condition
-                       else annees)
-            retenue = (exigees, fiabilite)
-        return retenue
 
 
 class SurcoteParentale:

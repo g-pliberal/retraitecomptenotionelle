@@ -153,11 +153,35 @@
 #       garde ce droit, sans terme, aux agents « en activité ou placés dans
 #       une position statutaire régulière à la date d'effet de la présente
 #       loi », le 1er décembre 1964 (loi n° 64-1339, art. 6, même dossier).
-#       Le modèle lit la limite d'âge à soixante ans, atteints à la
-#       radiation, que l'agent liquide alors ou plus tard : celle, plus basse,
-#       de certains emplois actifs n'y est pas. En fonctions le 1er décembre
-#       1964 : à l'État, non à la CNRACL ni aux ouvriers de l'État. Avant le 21 septembre 1948, la
-#       loi de 1924 n'est pas lue : quinze ans, prolongés.
+#       Le modèle lit la limite d'âge à soixante ans, atteints le mois de la
+#       radiation, que l'agent liquide alors ou plus tard : qui la prend le
+#       1er d'un mois et les a dans ce mois a donc ce droit quelques jours trop
+#       tôt. Celle, plus basse, de certains emplois actifs n'y est pas. Avant
+#       le 21 septembre 1948, la loi de 1924 n'est pas lue : quinze ans,
+#       prolongés.
+#   cnracl, de 1949 et de 1964 ; fspoeie, de 1964  Le même droit, dans leurs
+#       décrets. Aux agents des collectivités, « sans condition de durée de
+#       services [...] dès qu'ils atteignent la limite d'âge de leur emploi ou
+#       l'âge de soixante ans » (décret n° 49-1416, article 8, 2°,
+#       LEGIARTI000006351698), pour les droits ouverts après sa publication, le
+#       14 octobre 1949 (article 66, LEGIARTI000006351765) ; puis à ceux « en
+#       activité ou placés dans une position statutaire régulière à la date du
+#       1er décembre 1964 » (décret n° 65-773, article 71,
+#       LEGIARTI000006368330). Aux ouvriers de l'État « figurant sur les
+#       contrôles » le 1er décembre 1964 (décret n° 65-836, article 36,
+#       LEGIARTI000006766796, et article 32, LEGIARTI000006766792). Les décrets
+#       de 2003 et de 2004, qui les abrogent au 1er janvier 2004 (articles 67,
+#       LEGIARTI000006400939, et 51, LEGIARTI000006781530), ne le reprennent
+#       pas. Chaque décret ne vise que les agents affiliés à sa caisse (n° 65-773,
+#       article 1er, LEGIARTI000006368177) : le modèle lit donc « en fonctions le
+#       1er décembre 1964 » au régime que l'agent quitte, une interprétation pour
+#       qui est passé de l'un à l'autre depuis. Avant octobre 1949 pour les
+#       uns, décembre 1964 pour les autres (loi n° 49-1097, absente de
+#       l'index), le droit n'est pas lu : quinze ans, prolongés.
+#       Les quinze ans de la ligne de 1949 sont d'abord ceux des seules « agents
+#       féminins, mariées ou mères de famille » (article 8, 3°) ; de tous depuis
+#       le décret n° 1507 du 22 novembre 1955 (4°), absent de l'index. La ligne
+#       les lit pour tous dès 1949, en fiabilité moyenne.
 #
 # CE QUE LA TABLE NE PORTE PAS, ET CE QUE LE MODÈLE EN FAIT. Un régime spécial
 # absent — le port autonome de Strasbourg, la caisse locale de Nouvelle-
@@ -175,8 +199,13 @@ fonction_publique_etat,2011-01-01,2,0,"code des pensions civiles et militaires, 
 militaires,1900-01-01,15,,"code des pensions civiles et militaires, L. 6 (1°)",LEGIARTI000006362671,haute,,,
 militaires,2014-01-01,2,,"code des pensions civiles et militaires, L. 6 et R. 4-1 ; loi n° 2014-40, art. 42, II",LEGIARTI000028498970,haute,,,
 cnracl,1900-01-01,15,,"décret n° 65-773, art. 6 ; décret n° 2003-1306, art. 7",LEGIARTI000006400865,haute,,,
+cnracl,1949-10-14,15,0,"décret n° 49-1416, art. 8 et 66",LEGIARTI000006351698,moyenne,60,,
+cnracl,1964-12-01,15,0,"décret n° 65-773, art. 6 et 71",LEGIARTI000006368330,haute,60,1964-12-01,
+cnracl,2004-01-01,15,,"décret n° 2003-1306, art. 7",LEGIARTI000006400865,haute,,,
 cnracl,2011-01-01,2,,"décret n° 2003-1306, art. 7",LEGIARTI000023414028,haute,,,
 fspoeie,1900-01-01,15,,"décret n° 65-836, art. 3 ; décret n° 2004-1056, art. 3",LEGIARTI000006781471,haute,,,
+fspoeie,1964-12-01,15,0,"décret n° 65-836, art. 3 et 36",LEGIARTI000006766796,haute,60,1964-12-01,
+fspoeie,2004-01-01,15,,"décret n° 2004-1056, art. 3",LEGIARTI000006781471,haute,,,
 fspoeie,2011-01-01,2,,"décret n° 2004-1056, art. 3",LEGIARTI000023414025,haute,,,
 sncf,1900-01-01,15,,"règlement des retraites de la SNCF, art. 10 et 11 (réponse à la question écrite n° 2213, 4 mai 1998)",,moyenne,,,
 sncf,2008-07-01,1,,"décret n° 2008-639, art. 3",LEGIARTI000019108259,haute,,,

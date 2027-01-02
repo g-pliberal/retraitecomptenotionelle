@@ -305,19 +305,21 @@ textes_a_rattacher:
 code:
   javascript: >-
     moteur/js/droit/acquerir.js : acquerir ; moteur/js/droit/liquider.js :
-    valeurDuPoint, abattementRegimeDeBase
+    valeurDuPoint, abattementRegimeDeBase ; moteur/js/droit/commun.js :
+    DROITS_D_AVANT_1973 ; moteur/js/droit/ouvrir.js : ageOuLaDureeSuffit
   parametres: >-
     contenu.parametres de chaque version : points_par_pourcentage_du_plafond ;
     regimes/cancava_avant_1973.yaml, regimes/organic_avant_1973.yaml : points_maximum,
     assiette ; legislation/affiliations.yaml ; regimes/valeurs_point.csv :
     cancava_avant_1973, organic_avant_1973 ; regimes/valeurs_service_datees.csv :
     cancava_avant_1973, organic_avant_1973
-  tests: tests/test_independants.py
+  tests: [tests/test_independants.py, tests/test_depart_avant_1983.py]
   moteur: >-
     acquerir compte les points d'un barème en points : le maximum de la période
     (points_maximum) rapporté à l'assiette plafonnée. Ils se servent à la valeur du
     point de la date d'effet (valeur_du_point), décotés comme au régime de base
-    (abattement_regime_de_base).
+    (abattement_regime_de_base). Le cas type d'un artisan ou d'un commerçant attend leur
+    ouverture pour partir (`ageOuLaDureeSuffit`).
 referents:
   baremes_ipp: porte la valeur du point des commerçants depuis 1951 et des artisans depuis 1974
   openfisca_france: porte la valeur du point, sans le barème d'acquisition

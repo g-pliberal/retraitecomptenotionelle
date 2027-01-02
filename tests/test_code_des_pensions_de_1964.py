@@ -209,6 +209,9 @@ def _regimes_servis(saisies: Saisies, requete: dict) -> set[str]:
     # Dix ans, de 1960 à 1969, en fonctions au 1er décembre 1964, parti en
     # janvier 1970 à soixante ans.
     (_requete("1910-01-01", SEDENTAIRE, 1960, 1969, "1970-01"), "40/150"),
+    # Soixante ans le 15 janvier 1970, pension du 1er février : le relevé, qui ne dit que des
+    # années, s'arrête à 1969.
+    (_requete("1910-01-15", SEDENTAIRE, 1960, 1969, "1970-02"), "40/150"),
     # La loi de 1948 : dix ans, de 1950 à 1959, parti en janvier 1960 à
     # soixante ans.
     (_requete("1900-01-01", SEDENTAIRE, 1950, 1959, "1960-01"), "34/150"),
@@ -244,6 +247,73 @@ def test_l_agent_qui_a_eu_soixante_ans_en_fonctions_liquide_plus_tard(saisies):
     detail = _pension_de_l_etat(
         saisies, _requete("1910-01-01", SEDENTAIRE, 1958, 1971, "1975-01")).detail
     assert "× 56/150" in detail
+
+
+# -- les agents des collectivités et les ouvriers de l'État ------------------
+#
+# Leurs décrets ont les mêmes mots. Les collectivités et les hôpitaux : « Le
+# droit à pension proportionnelle est acquis : [...] 2° Sans condition de durée
+# de services aux agents se trouvant dans une position valable pour la retraite
+# dès qu'ils atteignent la limite d'âge de leur emploi ou l'âge de soixante
+# ans » (décret n° 49-1416, art. 8, publié le 14 octobre 1949) ; « A titre
+# transitoire, pourront prétendre à pension les agents en activité [...] à la
+# date du 1er décembre 1964 qui [...] atteindront la limite d'âge de leur emploi
+# ou l'âge de soixante ans sans avoir accompli quinze ans de services effectifs »
+# (décret n° 65-773, art. 71). Les ouvriers de l'État : « les agents qui,
+# figurant sur les contrôles à la date d'effet du présent décret, atteindront
+# l'âge de soixante ans sans avoir accompli quinze ans » (décret n° 65-836,
+# art. 36 ; effet au 1er décembre 1964, art. 32). Les décrets n° 2003-1306
+# (art. 7) et n° 2004-1056 (art. 3) ne le reprennent pas.
+
+TERRITORIAL = "fonctionnaire_territorial_hospitalier"
+OUVRIER = "ouvrier_etat"
+
+
+@pytest.mark.parametrize(("requete", "regime"), [
+    # Dix ans, de 1950 à 1959, parti en janvier 1960 à soixante ans.
+    (_requete("1900-01-01", TERRITORIAL, 1950, 1959, "1960-01"), "cnracl"),
+    # Dix ans, de 1960 à 1969, en fonctions au 1er décembre 1964.
+    (_requete("1910-01-01", TERRITORIAL, 1960, 1969, "1970-01"), "cnracl"),
+    (_requete("1910-01-01", OUVRIER, 1960, 1969, "1970-01"), "fspoeie"),
+])
+def test_l_agent_des_collectivites_et_l_ouvrier_de_l_etat_l_ont_aussi(saisies, requete, regime):
+    assert _regimes_servis(saisies, requete) == {regime}
+
+
+@pytest.mark.parametrize("requete", [
+    # Recrutés en 1965, après la date d'effet : quinze ans.
+    _requete("1910-01-01", TERRITORIAL, 1965, 1969, "1970-01"),
+    _requete("1910-01-01", OUVRIER, 1965, 1969, "1970-01"),
+    # Parti en fonctions, mais à cinquante-six ans.
+    _requete("1914-01-01", TERRITORIAL, 1960, 1969, "1970-01"),
+    # À l'État le 1er décembre 1964, à la CNRACL ensuite : l'article 71 ne vise
+    # que les agents des collectivités en activité ce jour-là.
+    {"naissance": "1910-01-01", "sexe": "H", "liquidation": "1970-01",
+     "releve": ",".join([f"{a}:{SEDENTAIRE}:20000:4" for a in range(1960, 1965)]
+                        + [f"{a}:{TERRITORIAL}:20000:4" for a in range(1965, 1970)])},
+    # En fonctions en 1964, revenu de 1998 à 2003 : il a soixante ans en janvier
+    # 2004, sous le décret de 2003.
+    {"naissance": "1944-01-01", "sexe": "H", "liquidation": "2004-01",
+     "releve": ",".join(f"{a}:{TERRITORIAL}:20000:4"
+                        for a in (1963, 1964, 1965, *range(1998, 2004)))},
+])
+def test_hors_de_ces_decrets_ils_sont_retablis(saisies, requete):
+    assert not {"cnracl", "fspoeie"} & _regimes_servis(saisies, requete)
+
+
+@pytest.mark.parametrize("liquidation", ["1964-11", "1964-12", "1965-01"])
+@pytest.mark.parametrize(("statut", "regime"), [
+    (SEDENTAIRE, "fonction_publique_etat"), (TERRITORIAL, "cnracl")])
+def test_la_pension_du_1er_decembre_1964_n_echappe_pas_aux_deux_textes(
+        saisies, statut, regime, liquidation):
+    """Soixante ans le 15 octobre 1964, en fonctions, dix ans de services. L'ancien
+    texte lui donne sa pension à cet âge ; le nouveau la garde à l'agent « en activité
+    [...] à la date d'effet », le 1er décembre : radié ce jour-là même, il y était encore
+    en fonctions."""
+    mois = [f"{a}:{statut}:20000:4" for a in range(1955, 1965)]
+    requete = {"naissance": "1904-10-15", "sexe": "H", "liquidation": liquidation,
+               "releve": ",".join(mois)}
+    assert _regimes_servis(saisies, requete) == {regime}
 
 
 # -- art. 4 : les pensions d'avant le code, liquidées à nouveau par quarts ----

@@ -2358,6 +2358,10 @@ hors_inventaire:
   taux_plein_et_proratisation: >-
     La règle commune du taux plein et du prorata : elle dit ce que la durée
     cotisée achète, et rien de ce qu'elle n'achète pas.
+  taux_plein_agents_non_titulaires_de_1982: >-
+    La règle commune de 1983 encore, avancée de neuf mois pour les agents non
+    titulaires de soixante-trois ans : elle leur demande les mêmes cent
+    cinquante trimestres (ordonnance n° 82-270, article 9).
   recul_limite_age_enfants: >-
     Un recul de la limite d'âge permet de travailler plus longtemps, en
     cotisant : la pension n'en reçoit rien qu'une cotisation n'ait payé.

@@ -385,6 +385,10 @@ const regimesDesTranches = uneFoisParCarriere(({ affiliations }, carriere) => {
   };
 });
 
+/** Le régime dont ces services sont : les pensions civiles d'avant 1948 sont celles de l'État. */
+const regimeDesServices = (code) => (
+  code === "pensions_civiles_1853" ? "fonction_publique_etat" : code);
+
 /**
  * Les services que la pension de ce régime réunit — ceux des trois régimes
  * interpénétrés ensemble —, tranche par tranche (`Carriere.tranchesDeService`),
@@ -394,8 +398,7 @@ const regimesDesTranches = uneFoisParCarriere(({ affiliations }, carriere) => {
  */
 export function servicesDeLaPension(moteur, code, carriere,
   interpenetres = interpenetresDe(moteur, carriere)) {
-  // Les pensions civiles d'avant 1948 sont celles de l'État.
-  const regime = code === "pensions_civiles_1853" ? "fonction_publique_etat" : code;
+  const regime = regimeDesServices(code);
   let regimes;
   let cle;
   if (interpenetres.has(regime)) {
@@ -420,10 +423,9 @@ export function servicesDeLaPension(moteur, code, carriere,
     cle = "militaires";
   } else if (cle !== "militaires" && dernier !== undefined) {
     // Les régimes interpénétrés comptent leurs années ensemble, mais la durée
-    // exigée est celle du régime que l'agent quitte : la loi n° 64-1339
-    // (art. 6) ne la remet qu'aux fonctionnaires de l'État.
-    cle = regimesDuStatut(dernier.statut, dernier.annee)
-      .map((c) => (c === "pensions_civiles_1853" ? "fonction_publique_etat" : c))
+    // exigée est celle du régime que l'agent quitte : chacun la remet aux siens
+    // (loi n° 64-1339, art. 6 ; décret n° 65-773, art. 71 ; décret n° 65-836, art. 36).
+    cle = regimesDuStatut(dernier.statut, dernier.annee).map(regimeDesServices)
       .find((c) => regimes.has(c)) ?? cle;
   }
   return { regimes, cle, services, regimesDuStatut };
@@ -685,17 +687,21 @@ function droitALaRadiation(moteur, code, carriere, anneeLiquidation, interpenetr
     !motif && Object.hasOwn(moteur.affiliations.categoriesMilitaires, statut)));
   const lueLe = cle === "militaires" && engagement !== undefined
     ? new DateMois(engagement.annee, engagement.debut) : radiation;
-  // L'âge à la radiation, et le service de l'État à une date, pour les
-  // conditions de l'État (loi n° 48-1450, art. 6, III, 3° ; loi n° 64-1339,
-  // art. 6) ; la date d'effet, pour celle des IEG.
+  // L'âge à la radiation, et le service à une date dans le régime qu'il quitte, pour la
+  // pension sans durée de qui atteint soixante ans en fonctions (à l'État, loi n° 48-1450,
+  // art. 6, III, 3°, et loi n° 64-1339, art. 6 ; à la CNRACL, décrets n° 49-1416, art. 8,
+  // et n° 65-773, art. 71 ; au FSPOEIE, décret n° 65-836, art. 36) ; la date d'effet,
+  // pour celle des IEG. L'agent radié le jour même où le nouveau texte prend effet y était
+  // encore en fonctions.
   const agent = {
     effet: premierDuMois(depart),
     age: (radiation.rang - carriere.dateNaissance.rang) / MOIS_PAR_AN,
-    servaitLe: (date) => services.some(({ statut, annee, debut, mois }) => {
-      const servis = moisDe(date).rang - new DateMois(annee, debut).rang;
-      return servis >= 0 && servis < mois && regimesDuStatut(statut, annee)
-        .some((c) => c === "fonction_publique_etat" || c === "pensions_civiles_1853");
-    }),
+    servaitLe: (date) => radiation.rang === moisDe(date).rang
+      || services.some(({ statut, annee, debut, mois }) => {
+        const servis = moisDe(date).rang - new DateMois(annee, debut).rang;
+        return servis >= 0 && servis < mois && regimesDuStatut(statut, annee)
+          .some((c) => regimeDesServices(c) === cle);
+      }),
   };
   const regle = moteur.servicesOuvrantPension.annees(cle, premierDuMois(lueLe), enFonctions,
     agent);

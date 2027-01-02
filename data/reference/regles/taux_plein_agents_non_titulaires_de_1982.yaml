@@ -1,0 +1,230 @@
+schema_version: 1
+id: taux_plein_agents_non_titulaires_de_1982
+intitule: >-
+  Du 1er juillet 1982 au 31 mars 1983, l'agent non titulaire de l'État, des collectivités
+  locales, des établissements ou des entreprises publiques, d'au moins soixante-trois ans et
+  de cent cinquante trimestres d'assurance au régime général, ou dans ce régime et d'autres
+  régimes de base, a le taux plein de l'ordonnance du 26 mars 1982 au régime général et chez
+  les salariés agricoles, neuf mois avant les autres salariés, qui l'ont dès soixante ans pour
+  la même durée.
+domaine: decote_surcote
+regimes: [regime_general, msa_salaries]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- >-
+  l'année du départ, ou la précédente quand un départ du premier trimestre n'en laisse pas
+  au relevé : un emploi d'agent non titulaire, ou son congé, qui y court encore
+- la durée d'assurance tous régimes
+- l'âge à la date d'effet de la pension
+- liquidation.date_effet
+ecrit:
+- >-
+  le taux plein, sans décote, que « liquider chaque régime » applique au régime général et
+  aux salariés agricoles
+- l'âge où le cas type qui part au taux plein l'atteint
+dates_qui_decident:
+- liquidation.date_effet
+# Les versions forment un partage de la date d'effet de la pension (§ 4.1). Le
+# moteur (droit/categories.js, `tauxPleinParCategorie`, `remplit` ; droit/ouvrir.js,
+# `ageDuTauxPleinDesAgents`) lit : `existe` ; `regimes` ; `trimestres`, la durée tous
+# régimes à réunir ; `age`, l'âge dès lequel le taux se sert.
+versions:
+- id: avant_le_1er_juillet_1982
+  statut: lue
+  textes:
+  - id: LEGIARTI000006275868
+    article: ordonnance n° 82-270 du 26 mars 1982, article 9
+    publie_le: 1982-03-28
+    citation: >-
+      « Toutefois, les personnels visés aux articles L. 351-16 et L. 351-17 du code du
+      travail, âgés d'au moins soixante-trois ans et justifiant d'une durée d'assurance de
+      150 trimestres, bénéficient, dès le 1er juillet 1982, du taux plein »
+    lu_le: 2027-01-02
+  nee_de: LEGIARTI000006275868
+  bornes:
+    liquidation.date_effet: [null, 1982-07-01]
+  contenu:
+    droit: >-
+      aucun taux propre aux agents non titulaires : la mesure ne vaut que « dès le 1er
+      juillet 1982 »
+    parametres:
+      existe: false
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 2 janvier 2027, dans les exemples officiels du dépôt
+    (tests/temoins/exemples_officiels.yaml), dont aucun ne porte d'agent non titulaire parti
+    avant 1983
+- id: ordonnance_du_26_mars_1982
+  statut: lue
+  textes:
+  - id: LEGIARTI000006275868
+    article: ordonnance n° 82-270 du 26 mars 1982, article 9
+    publie_le: 1982-03-28
+    citation: >-
+      « Les dispositions de la présente ordonnance entreront en vigueur le 1er avril 1983.
+      Toutefois, les personnels visés aux articles L. 351-16 et L. 351-17 du code du travail,
+      âgés d'au moins soixante-trois ans et justifiant d'une durée d'assurance de 150
+      trimestres, bénéficient, dès le 1er juillet 1982, du taux plein défini à l'article 1er
+      de la présente ordonnance. »
+    lu_le: 2027-01-02
+  - id: LEGIARTI000006759661
+    article: ordonnance n° 82-270, rapport au Président de la République
+    publie_le: 1982-03-28
+    citation: >-
+      « elle entrera en vigueur, selon des modalités spécifiques, dès le 1er juillet 1982 pour
+      les agents non titulaires de l'Etat, des collectivités locales, des établissements et
+      entreprises publiques qui n'ont pas accès actuellement au dispositif de la garantie de
+      ressources »
+    lu_le: 2027-01-02
+  - id: LEGIARTI000006763435
+    article: décret n° 82-628 du 21 juillet 1982, article 13
+    publie_le: 1982-07-23
+    citation: >-
+      « La durée d'assurance dont doivent justifier les personnels visés à l'article 9,
+      deuxième alinéa, de l'ordonnance du 26 mars 1982 susvisée pour bénéficier, dès le 1er
+      juillet 1982, du taux plein peut avoir été accomplie dans le régime général ou dans ce
+      régime et un ou plusieurs autres régimes de base obligatoires. »
+    lu_le: 2027-01-02
+  - id: LEGIARTI000006272103
+    article: décret n° 82-1054 du 13 décembre 1982, article 2
+    publie_le: 1982-12-15
+    citation: >-
+      « Toutefois, les personnels visés aux articles L. 351-16 et L. 351-17 du code du
+      travail, âgés d'au moins soixante-trois ans et justifiant d'une durée d'assurance de 150
+      trimestres, bénéficient, dès le 1er juillet 1982, du taux plein défini à l'article 1er,
+      paragraphe 1er, du présent décret. »
+    lu_le: 2027-01-02
+  nee_de: LEGIARTI000006275868
+  bornes:
+    liquidation.date_effet: [1982-07-01, 1983-04-01]
+  contenu:
+    droit: >-
+      l'agent non titulaire de soixante-trois ans, qui réunit cent cinquante trimestres
+      d'assurance au régime général, ou dans ce régime et d'autres régimes de base
+      obligatoires, a le taux plein, 50 %, neuf mois avant que l'ordonnance vaille pour tous
+      (ordonnance n° 82-270, article 9 ; décret n° 82-628, article 13) ; les salariés
+      agricoles de même (décret n° 82-1054, article 2)
+    beneficiaire: >-
+      l'agent non titulaire de soixante-trois ans, encore agent à la date d'effet, de cent
+      cinquante trimestres d'assurance
+    parametres:
+      existe: true
+      regimes: [regime_general, msa_salaries]
+      trimestres: 150
+      age: 63
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 2 janvier 2027, sur le web, une circulaire de la Cnav de l'été 1982 sur l'article 9 de
+    l'ordonnance, que la recherche ne rend pas ; et dans les exemples officiels du dépôt
+    (tests/temoins/exemples_officiels.yaml), dont aucun ne prend effet entre le 1er juillet
+    1982 et le 31 mars 1983
+- id: sans_objet_depuis_1983
+  statut: supposee
+  hypothese: >-
+    depuis que l'ordonnance vaut pour tous, la mesure n'ajoute rien : l'article 9 ne lui
+    écrit pas de terme (voir les approximations)
+  fiabilite: moyenne
+  textes:
+  - id: LEGIARTI000006275868
+    article: ordonnance n° 82-270 du 26 mars 1982, article 9
+    publie_le: 1982-03-28
+    citation: >-
+      « Les dispositions de la présente ordonnance entreront en vigueur le 1er avril 1983. »
+    lu_le: 2027-01-02
+  nee_de: LEGIARTI000006275868
+  bornes:
+    liquidation.date_effet: [1983-04-01, null]
+  contenu:
+    droit: >-
+      l'ordonnance vaut pour tous les salariés : le taux plein se sert dès soixante ans pour
+      cent cinquante trimestres (fiche `decote_avant_1983`)
+    parametres:
+      existe: false
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 2 janvier 2027, dans les exemples officiels du dépôt
+    (tests/temoins/exemples_officiels.yaml), dont aucun n'oppose l'agent non titulaire aux
+    autres salariés depuis le 1er avril 1983
+approximations:
+- version: [ordonnance_du_26_mars_1982]
+  ecart: >-
+    Les articles L. 351-16 et L. 351-17 du code du travail de 1982 ne sont pas dans l'index
+    LEGI : que ces « personnels » soient les agents non titulaires repose sur le rapport au
+    Président de la République. Le modèle tient pour tel, comme la fiche
+    coefficient_anticipation_ircantec, celui dont un emploi d'agent non titulaire court encore
+    l'année du départ, ou son congé de maladie, de maternité ou d'accident du travail (décret
+    n° 80-552, article 9) ; l'élu local, affilié à l'Ircantec lui aussi, n'en est pas. Un
+    relevé ne dit que des années : qui a cessé d'être agent dans celle de son départ y est
+    compté, comme qui n'a cumulé un emploi d'agent que quelques mois de cette année-là. Le
+    modèle ne sert la mesure ni au salarié d'une entreprise publique affilié à l'Agirc et à
+    l'Arrco, ni à l'agent qui a perdu son emploi avant cette année-là et que ces articles
+    indemnisent ; il ignore l'accès à la garantie de ressources, que le rapport exclut.
+  effet: >-
+    non mesuré ; de un à huit trimestres de taux, pour une pension prise de juillet 1982 à
+    mars 1983
+- version: [ordonnance_du_26_mars_1982]
+  ecart: >-
+    Chez les salariés agricoles, l'article 2 du décret n° 82-1054 dit « une durée d'assurance
+    de 150 trimestres » sans dire où elle s'accomplit. Le modèle la compte dans tous les
+    régimes de base, comme l'article 13 du décret n° 82-628 l'écrit du régime général, et
+    l'article 55 du décret n° 50-1225 (LEGIARTI000006774002) du taux plein agricole depuis le
+    1er avril 1983.
+  effet: >-
+    l'agent dont une part des cent cinquante trimestres est hors du régime agricole, pour sa
+    seule pension agricole de ces neuf mois ; non mesuré
+- version: [sans_objet_depuis_1983]
+  ecart: >-
+    La phrase de l'article 9 n'a pas de terme. Lue à la lettre, elle garderait le taux plein à
+    l'agent de soixante-trois ans et de cent cinquante trimestres des générations 1934 et
+    suivantes, à qui le décret n° 93-1022 en demande davantage depuis août 1993. Le modèle la
+    tient pour ce qu'en dit le rapport au Président de la République, une entrée en vigueur
+    avancée, sans objet depuis le 1er avril 1983 : l'article 1er, auquel elle renvoie, est
+    entré au code de la sécurité sociale, dont l'article R. 351-45 écrit la durée de tous les
+    assurés. L'Ircantec, dont l'arrêté répète l'exonération en 1983 et en 1990, la sert
+    jusqu'au 31 décembre 2003 (fiche coefficient_anticipation_ircantec).
+  effet: >-
+    à la lettre, l'agent né de 1934 à 1940 et parti à soixante-trois ou soixante-quatre ans
+    avec cent cinquante trimestres, sans la durée de sa génération, aurait le taux plein ; non
+    mesuré
+sources:
+  lu_le: 2027-01-02
+  prochaine_relecture: 2027-07-31
+  a_relire:
+  - >-
+    Une circulaire de la Cnav de l'été 1982 sur l'article 9 de l'ordonnance, que ni le dépôt
+    ni une recherche sur le web ne donnent : qui elle tenait pour ces personnels, et si
+    l'agent privé d'emploi en était.
+  - >-
+    Les articles L. 351-16 et L. 351-17 du code du travail dans leur rédaction de 1982 (loi
+    n° 79-32 du 16 janvier 1979), absents de l'index LEGI.
+  lectures:
+  - type: legifrance
+    reference: >-
+      ordonnance n° 82-270 du 26 mars 1982, article 9 et rapport au Président de la République
+      (LEGIARTI000006275868, LEGIARTI000006759661) ; décret n° 82-628 du 21 juillet 1982,
+      article 13 (LEGIARTI000006763435) ; décret n° 82-1054 du 13 décembre 1982, article 2
+      (LEGIARTI000006272103) ; lus dans l'index LEGI du dépôt
+    date: 1982-03-28
+code:
+  javascript: >-
+    moteur/js/droit/categories.js : tauxPleinParCategorie, remplit, agentALaLiquidation ;
+    moteur/js/carriere.js : activitesEnFinDe ; moteur/js/droit/liquider.js :
+    liquiderChaqueRegime ; moteur/js/droit/ouvrir.js : ageTauxPleinDroit,
+    ageDuTauxPleinDesAgents, premierAge
+  parametres: >-
+    contenu.parametres de chaque version : existe, regimes, trimestres, age
+  tests: [tests/test_agents_non_titulaires_de_1982.py, tests/test_depart_avant_1983.py]
+  moteur: >-
+    Le paquet du site porte ses versions.
+historique:
+- >-
+  2027-01-02 — écrite à la relecture des départs d'avant avril 1983 (action 138, étape 9) :
+  la fiche `decote_avant_1983` déclarait la mesure non portée, et l'Ircantec la servait déjà.
+  Né le 15 juin 1919, 150 trimestres, salaire annuel moyen de 40 000 F, pension du 1er
+  juillet 1982 : 20 000 F par an au régime général au lieu de 16 000 F.
+effet: >-
+  L'agent non titulaire de soixante-trois ou soixante-quatre ans, parti du 1er juillet 1982 au
+  1er mars 1983 avec cent cinquante trimestres : 50 % au lieu de 40 à 48,75 %. L'agent de la
+  grille né en 1918 ou en 1919 part le 1er juillet 1982, celui de 1920 en février 1983.

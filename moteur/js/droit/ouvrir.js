@@ -26,9 +26,9 @@ import { DUREES_AVANT_LE_DECRET } from "../regimes.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import * as categories from "./categories.js";
 import {
-  FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC, SANS_DATE_D_EFFET, SANS_LEUR_BASE,
-  ageDuTauxPleinDeLaPension, ageLegalDeLAssure, auTrimestreCivil, dateDEffet, ligneCotisee,
-  periodeDeLiquidation,
+  DROITS_D_AVANT_1973, FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC,
+  SANS_DATE_D_EFFET, SANS_LEUR_BASE, ageDuTauxPleinDeLaPension, ageLegalDeLAssure,
+  auTrimestreCivil, dateDEffet, jourDeLiquidation, ligneCotisee, periodeDeLiquidation,
 } from "./commun.js";
 import * as compter from "./compter.js";
 import * as coordonner from "./coordonner.js";
@@ -2464,15 +2464,16 @@ export function periodesParcourues(moteur, carriere, regimes = null) {
  * Les périodes qui commandent le départ de la carrière, ou celui des seuls
  * `regimes` : `retenues`, dont on lit les âges — les régimes en ANNUITÉS, ou,
  * quand il n'y en a aucun, les autres, moins les complémentaires qui ont leurs
- * âges (`sansAgesPropres`) —, et `opposent`, dont on lit la durée requise.
+ * âges (`sansAgesPropres`) —, et `opposent`, dont on lit la durée requise ;
+ * `autres`, ceux qui ne sont pas en annuités.
  */
 function periodesDuDepart(moteur, carriere, regimes = null) {
   const { annuites, autres } = periodesParcourues(moteur, carriere, regimes);
   if (annuites.length > 0) {
-    return { retenues: annuites, opposent: annuites };
+    return { retenues: annuites, opposent: annuites, autres };
   }
   const retenues = sansAgesPropres(moteur, autres);
-  return { retenues, opposent: periodesOpposantUneDuree(retenues) };
+  return { retenues, opposent: periodesOpposantUneDuree(retenues), autres };
 }
 
 /**
@@ -2881,23 +2882,109 @@ function plusLongueDuree(moteur, carriere, periodes) {
  * dataient le taux plein du fonctionnaire un trimestre après lui, celui du
  * militaire devenu libéral jusqu'à trois ans et demi.
  */
-export function trimestresDuTauxPlein(moteur, carriereSaisie, codes) {
-  const durees = compter.compter(moteur, coordonner.coordonner(moteur,
-    indemnisationBornee(moteur, carriereSaisie)));
+export function trimestresDuTauxPlein(moteur, carriereSaisie, codes,
+  durees = dureesDuDepart(moteur, carriereSaisie)) {
   return Math.floor(durees.pourLeTaux(etranger.familleDesRegimes(moteur, codes))
     + durees.majorationsDesEmplois(codes)
     + (durees.dureeAuJour(codes) ? durees.ecartAuJourDe(codes) : 0.0) + 1e-9);
 }
 
+/** Les durées de cette carrière à sa date, telles que l'étape « compter » les écrit. */
+const dureesDuDepart = (moteur, carriereSaisie) => compter.compter(moteur,
+  coordonner.coordonner(moteur, indemnisationBornee(moteur, carriereSaisie)));
+
+/**
+ * Le premier âge que des règles datées, `{du, au, regle}`, donnent à l'assuré,
+ * `age(regle)` sous chacune : celle du jour de la carrière, puis les suivantes, qui ne
+ * valent qu'à partir de leur premier jour. L'infini quand aucune n'en donne avant que
+ * la suivante la remplace.
+ */
+function premierAge(carriere, jour, regles, age) {
+  const ageLe = (date) => carriere.ageAu(premierMoisDepuis(date));
+  return Math.min(...regles.filter(({ au }) => au === null || au > jour)
+    .map(({ du, au, regle }) => {
+      const donne = du === null || du <= jour ? age(regle) : Math.max(ageLe(du), age(regle));
+      return au === null || donne < ageLe(au) - 1e-9 ? donne : Infinity;
+    }));
+}
+
+/** Le premier âge que donnent les lignes de liquidation d'un régime (`premierAge`). */
+function premierAgeDesRegles(moteur, code, carriere, age) {
+  const regime = moteur.catalogue.obtenir(code);
+  const jour = jourDeLiquidation(regime, carriere.dateLiquidation);
+  return premierAge(carriere, jour, regime.liquidation.map(({ du, au }) => (
+    { du, au, regle: regime.aLaDate(du > jour ? du : jour) })), age);
+}
+
+/**
+ * L'âge depuis lequel la durée requise suffit à la pension entière de ce régime :
+ * zéro, sauf sous les règles qui ne lisent que l'âge (`decote_annulee_par_la_duree`
+ * faux), où il faut attendre celle qui lit la durée. Au régime général, chez les
+ * salariés agricoles et les indépendants, le 1er avril 1983 (fiche
+ * `decote_avant_1983`) ; chez les libéraux, le 1er janvier 2004 (fiche
+ * `cnavpl_allocation_avant_2004`).
+ *
+ * Les droits d'avant 1973 de l'artisan et du commerçant s'ouvrent à leur date, et la
+ * pension de ce régime n'est entière qu'avec eux : à soixante-cinq ans jusqu'au 30 juin
+ * 1984, à soixante depuis (fiche `points_avant_1973_independants`).
+ */
+function ageOuLaDureeSuffit(moteur, carriere, [code, periode], autres) {
+  const lue = periode.decote_annulee_par_la_duree ? 0.0
+    : premierAgeDesRegles(moteur, code, carriere,
+      (regle) => (regle.decote_annulee_par_la_duree ? 0.0 : Infinity));
+  const avant = DROITS_D_AVANT_1973.get(code);
+  return autres.some(([autre]) => autre === avant)
+    ? Math.max(lue, premierAgeDesRegles(moteur, avant, carriere,
+      (regle) => ageOuverture(moteur, regle, carriere)))
+    : lue;
+}
+
+/**
+ * L'âge où la durée d'assurance de la salariée lui donne, avant avril 1983, le taux de
+ * soixante-cinq ans (`liquider.tauxPleinDesFemmes`) ; l'infini à tout autre.
+ */
+function ageDuTauxPleinDesFemmes(moteur, carriere, [code, periode], durees) {
+  if (carriere.sexe !== "F" || periode.decote_annulee_par_la_duree) {
+    return Infinity;
+  }
+  return premierAgeDesRegles(moteur, code, carriere, (regle) => (
+    regle.age_taux_plein_femmes == null ? Infinity
+      : Math.max(regle.age_taux_plein_femmes, carriere.age_liquidation
+        + (regle.duree_taux_plein_femmes_trimestres
+          - durees.cumulPlafonne("assurance", regle.duree_taux_plein_femmes_regimes)) / 4.0)));
+}
+
+/**
+ * L'âge où l'agent non titulaire a le taux plein avant les autres salariés, entre juillet
+ * 1982 et avril 1983 (fiche `taux_plein_agents_non_titulaires_de_1982`) ; l'infini à tout
+ * autre.
+ */
+function ageDuTauxPleinDesAgents(moteur, carriere, opposent, durees) {
+  if (!categories.agentALaLiquidation(carriere)) {
+    return Infinity;
+  }
+  const versions = moteur.fichesDatees.fiches()[categories.FICHE_DES_AGENTS_DE_1982]?.versions ?? [];
+  return premierAge(carriere, dateDEffet(carriere), versions.map(({ bornes, parametres }) => {
+    const [du, au] = bornes["liquidation.date_effet"];
+    return { du, au, regle: parametres };
+  }), (regle) => (
+    regle.existe && opposent.some(([code]) => regle.regimes.includes(code))
+      ? Math.max(Number(regle.age),
+        carriere.age_liquidation + (Number(regle.trimestres) - durees.trimestres) / 4.0)
+      : Infinity));
+}
+
 /**
  * L'âge auquel la pension de cette carrière est ENTIÈRE, sans décote : la durée
- * requise atteinte, ou l'âge où la décote s'annule, au plus tôt à l'ouverture.
- * C'est l'âge des cas types ; celui de l'estimation se lit sur la pension même
+ * requise atteinte, depuis qu'elle y suffit (`ageOuLaDureeSuffit`), ou l'âge où la
+ * décote s'annule, au plus tôt à l'ouverture. De plusieurs régimes en annuités, le
+ * premier entier commande (convention) : la pension des autres peut alors être encore
+ * réduite. C'est l'âge des cas types ; celui de l'estimation se lit sur la pension même
  * (`agesDeLEstimation`, pilote.js).
  */
 export function ageTauxPleinDroit(moteur, carriereSaisie) {
   const carriere = coordonner.retablir(moteur, carriereSaisie);
-  const { retenues, opposent } = periodesDuDepart(moteur, carriere);
+  const { retenues, opposent, autres } = periodesDuDepart(moteur, carriere);
   if (retenues.length === 0) {
     return null;
   }
@@ -2919,10 +3006,14 @@ export function ageTauxPleinDroit(moteur, carriereSaisie) {
   if (!requis) {
     return ouverture;
   }
+  const durees = dureesDuDepart(moteur, carriereSaisie);
   const acquis = trimestresDuTauxPlein(moteur, carriereSaisie,
-    opposent.map(([code]) => code));
-  const duree = carriere.age_liquidation + (requis - acquis) / 4.0;
-  let tauxPlein = Math.min(annulation, Math.max(ouverture, duree));
+    opposent.map(([code]) => code), durees);
+  const duree = Math.max(carriere.age_liquidation + (requis - acquis) / 4.0,
+    Math.min(...opposent.map((oppose) => ageOuLaDureeSuffit(moteur, carriere, oppose, autres))));
+  let tauxPlein = Math.min(annulation, Math.max(ouverture, duree),
+    ...opposent.map((oppose) => ageDuTauxPleinDesFemmes(moteur, carriere, oppose, durees)),
+    ageDuTauxPleinDesAgents(moteur, carriere, opposent, durees));
   // L'inapte a le taux plein dès son âge, quelle que soit sa durée
   // (L. 351-8, 2°).
   const inaptes = retenues

@@ -2280,6 +2280,18 @@ export class Carriere {
     return entiere._auMoisDuDeces;
   }
 
+  /**
+   * Les activités de cette année, celle du départ ou la précédente, qui courent encore à sa fin :
+   * sans le métier qu'un autre y a remplacé, ni l'activité cumulée, déjà là l'année d'avant, qui
+   * s'arrête avant la principale.
+   */
+  activitesEnFinDe(annee) {
+    const finales = enFinDAnnee(this.lignesDe(annee));
+    const veille = new Set(this.lignesDe(annee - 1).map((l) => l.affiliation));
+    return finales.filter((ligne) => ligne === finales[0]
+      || dernierMoisDe(ligne) >= dernierMoisDe(finales[0]) || !veille.has(ligne.affiliation));
+  }
+
   prolongee(ageLiquidation, macro, attenteTravaillee = true) {
     if (this.age_liquidation === null
         || enMois(ageLiquidation) <= enMois(this.age_liquidation)) {
@@ -2305,13 +2317,6 @@ export class Carriere {
     const initiale = this.dateLiquidation;
     const fin = this.dateDeLAge(ageLiquidation);
     const derniereAnnee = this.lignes[this.lignes.length - 1].annee;
-    const finales = enFinDAnnee(this.lignesDe(derniereAnnee));
-    const principale = finales[0];
-    const veille = new Set(this.lignesDe(derniereAnnee - 1).map((l) => l.affiliation));
-    // L'activité de cette ligne court-elle encore au départ initial ?
-    const poursuivie = (ligne) => ligne === principale
-      || dernierMoisDe(ligne) >= dernierMoisDe(principale)
-      || !veille.has(ligne.affiliation);
     const reference = salaireMoyenAnnuel(macro, derniereAnnee);
 
     // `source` poursuivie `mois` mois de `annee`.
@@ -2357,7 +2362,7 @@ export class Carriere {
       || (derniereAnnee === initiale.annee - 1 && initiale.mois === 1);
     const lignes = [...this.lignes];
     if (contigue) {
-      const sources = finales.filter(poursuivie);
+      const sources = this.activitesEnFinDe(derniereAnnee);
       const ajoutes = finTravaillee(derniereAnnee, fin)
         - finTravaillee(derniereAnnee, initiale);
       if (ajoutes > 0) {

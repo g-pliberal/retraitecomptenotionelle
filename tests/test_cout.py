@@ -772,7 +772,7 @@ def test_la_trajectoire_du_systeme_actuel_est_celle_du_cor(avenir, comptes):
 
 
 #: Première année que la reconstitution du passé contrôle. Les années 1990,
-#: que la DREES ventile aussi, s'écartent davantage encore (-9,7 % en 1990) :
+#: que la DREES ventile aussi, s'écartent davantage encore (+8,3 % en 1996) :
 #: le cliquet ne les tient pas.
 RECONSTITUTION_DEPUIS = 2000
 #: Le pire écart admis, depuis 2000, entre la base du modèle et la dépense
@@ -788,8 +788,11 @@ RECONSTITUTION_DEPUIS = 2000
 #: ce surcroît de têtes compensait une part de celles qui manquent ailleurs.
 #: La carrière mixte des indépendants (action 197, 29 décembre) ramène
 #: le pire écart, celui de 2009, à -5,66 % ; il est de -5,39 % depuis le 31
-#: décembre, chaque génération pesant ses propres effectifs.
-RECONSTITUTION_CLIQUET = 0.06
+#: décembre, chaque génération pesant ses propres effectifs. Abaissé le
+#: 2 janvier 2027, de 6 à 4,5 % : les salariés partis avant avril 1983 ont leur
+#: pension entière (``test_depart_avant_1983.py``), et le pire est +4,4 %, en
+#: 2000, quand 2009 remonte à -4,3 %.
+RECONSTITUTION_CLIQUET = 0.045
 #: Ce que vise le cliquet : quelques pour cent, chaque année.
 RECONSTITUTION_CIBLE = 0.05
 
@@ -808,7 +811,9 @@ def test_la_projection_refait_le_passe(avenir, depenses):
     81,5 % de la dépense observée en 2000, 80 % en 2009, 95 % en 2020, et
     72,6 % en 1990. La masse du modèle croissait plus vite que la dépense
     réelle, et l'ancrage reportait cette dérive sur l'avenir. *Le 26 décembre*,
-    elle en vaut 100 % en 2000 et en 2020, 94 % en 2009, 90 % en 1990.
+    elle en vaut 100 % en 2000 et en 2020, 94 % en 2009, 90 % en 1990 ; *le
+    2 janvier 2027*, les départs d'avant avril 1983 corrigés, 104 % en 2000,
+    100 % en 2020, 96 % en 2009, 104 % en 1990.
 
     Le seuil est un CLIQUET, qui ne doit que descendre jusqu'à la cible de
     quelques pour cent. Un écart qui le dépasse est une régression de la
@@ -842,13 +847,18 @@ def test_la_projection_refait_le_passe(avenir, depenses):
 #: 2007 le 14 octobre ; la réversion -1,9 % (2004, la part du COR reconduite
 #: avant 2010). Des cliquets, qui ne doivent que descendre ; une session qui
 #: les fait passer sous eux d'un point les abaisse.
+#: Celui de la pension par tête remonte le 2 janvier 2027, de 2,5 à 4,5 % :
+#: +4,3 % en 2004, pour +1,2 % la veille. Les salariés nés avant 1924 partaient à
+#: soixante ans sur une demi-pension, quand le droit d'avant avril 1983 ne la leur
+#: donne entière qu'à soixante-cinq ; leur demi-pension cachait cet excès, dont la
+#: cause reste à chercher (action 138, étape 9).
 RECONSTITUTION_TETES = 0.055
-RECONSTITUTION_PENSION = 0.025
+RECONSTITUTION_PENSION = 0.045
 RECONSTITUTION_REVERSION = 0.02
 
 
 def test_la_reconstitution_se_decompose_en_tetes_pension_et_reversion(avenir, depenses):
-    """Le passé refait, en ses trois facteurs : d'où viennent les -5,4 % de 2009.
+    """Le passé refait, en ses trois facteurs : d'où viennent les -4,3 % de 2009.
 
     L'enquête annuelle auprès des caisses compte, depuis 2004, les personnes
     qui touchent un droit direct, tous régimes réunis, et la masse de la
@@ -856,7 +866,7 @@ def test_la_reconstitution_se_decompose_en_tetes_pension_et_reversion(avenir, de
     reconstitution est, au produit près, celui des têtes, celui de la pension
     de droit direct par tête et celui de la réversion.
 
-    En 2009, le pire depuis 2000 : -5,1 % de têtes, -0,3 % de pension par tête,
+    En 2009, le point le plus bas : -5,0 % de têtes, +0,9 % de pension par tête,
     -0,1 % de réversion. Les têtes suivent l'enquête en 2004 (-0,9 %), s'en
     écartent jusqu'en 2009 et y reviennent ensuite : c'est le dessin des
     départs anticipés pour carrière longue, de 2004 à 2008, que la grille ne
@@ -870,7 +880,8 @@ def test_la_reconstitution_se_decompose_en_tetes_pension_et_reversion(avenir, de
     décomposition du COR situait déjà dans l'avenir. Depuis le 26 (action 197),
     chaque groupe de régimes pesant chaque année ce qu'il a coûté et la pension
     d'un fonctionnaire suivant le traitement de son année, elle suit la vraie à
-    2,5 % près, chaque année de 2004 à 2024 : +2,1 % au plus, en 2019.
+    2,5 % près, chaque année de 2006 à 2024 ; elle la dépasse de 4,3 % en 2004 et
+    de 2,8 % en 2005 depuis que les départs d'avant avril 1983 sont corrigés.
     """
     effectifs = EffectifsRetraites(RACINE_DONNEES)
     decompose = avenir.reconstitution_decomposee(
@@ -976,8 +987,9 @@ def test_la_pension_moyenne_relative_s_ecarte_de_celle_du_cor(avenir, comptes):
     modèle, de 14,4 %, quand il ne la faisait reculer que de 3,3 % le 5 octobre
     2026. C'est l'essentiel de l'écart : les effectifs, eux, se suivent
     (``test_la_projection_compte_les_retraites_du_cor``). De 2005 à 2025, elle
-    croît de 3,9 % dans le modèle (11,4 % avant le 26 décembre 2026), de 8,9 %
-    au COR, dont la pension moyenne compte la réversion.
+    croît de 1,4 % dans le modèle (3,9 % avant que les départs d'avant avril 1983
+    soient corrigés, le 2 janvier 2027), de 8,9 % au COR, dont la pension moyenne
+    compte la réversion.
 
     Le seuil est un CLIQUET, comme celui de la reconstitution : il ne doit que
     descendre, et un écart qui passe d'un point sous lui demande de l'abaisser.

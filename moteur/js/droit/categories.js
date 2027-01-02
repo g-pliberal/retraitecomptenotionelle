@@ -10,13 +10,18 @@
  *
  * Et le taux de soixante-cinq ans que l'ordonnance n° 82-270, article 9, sert
  * du 1er juillet 1982 au 31 mars 1983 au chômeur inscrit au 1er février 1982
- * (fiche `taux_plein_chomeurs_de_1982`), qui n'a pas à déclarer de titre.
+ * (fiche `taux_plein_chomeurs_de_1982`) et à l'agent non titulaire de
+ * soixante-trois ans qui a cent cinquante trimestres (fiche
+ * `taux_plein_agents_non_titulaires_de_1982`), sans qu'ils déclarent de titre.
  */
 
+import { trimestresCivils } from "../calendrier.js";
 import * as chrono from "../chronologie.js";
 import {
   ageDuTauxPleinDeLAssure, ageLegalDeLAssure, dateDEffet, ligneCotisee,
 } from "./commun.js";
+import { CONGES_EN_ACTIVITE } from "./coordonner.js";
+import { STATUTS_CONTRACTUELS } from "./limite_age.js";
 
 /** Les fiches des catégories, dans l'ordre où le moteur les essaie. */
 export const FICHE_DES_DEPORTES = "taux_plein_anciens_deportes_internes";
@@ -33,6 +38,12 @@ export const FICHES_DES_CATEGORIES = Object.freeze([
  * L. 351-8 : la carrière la remplit par ses périodes de chômage.
  */
 export const FICHE_DES_CHOMEURS_DE_1982 = "taux_plein_chomeurs_de_1982";
+
+/**
+ * La fiche des agents non titulaires de 1982, que le moteur essaie de même : la
+ * carrière la remplit par son dernier emploi (`agentALaLiquidation`).
+ */
+export const FICHE_DES_AGENTS_DE_1982 = "taux_plein_agents_non_titulaires_de_1982";
 
 /** L'âge qu'une version écrit pour dire l'âge légal de la génération. */
 export const AGE_LEGAL = "age_legal_par_generation";
@@ -119,6 +130,22 @@ export function chomeurAuxDatesDeLaVersion(carriere, chomage) {
 }
 
 /**
+ * L'assuré est-il encore agent non titulaire à la liquidation : une activité de
+ * ce statut, ou son congé, court-elle encore cette année-là ? Le départ du
+ * premier trimestre n'en laisse aucun écoulé : sans ligne cette année-là, la
+ * carrière finit la précédente. L'élu local, affilié à l'Ircantec lui aussi,
+ * n'en est pas.
+ */
+export function agentALaLiquidation(carriere) {
+  const { annee, mois } = carriere.dateLiquidation;
+  const derniere = trimestresCivils(mois - 1) === 0 && carriere.lignesDe(annee).length === 0
+    ? annee - 1 : annee;
+  return carriere.activitesEnFinDe(derniere).some(({ affiliation, type_periode: nature }) => (
+    STATUTS_CONTRACTUELS.has(affiliation)
+      && (nature === "emploi" || CONGES_EN_ACTIVITE.has(nature))));
+}
+
+/**
  * L'assuré remplit-il, à la date d'effet, les conditions que la version de la
  * fiche `nom` écrit, dans ce `regime` ? Voir `remplit` du Python.
  */
@@ -129,6 +156,12 @@ export function remplit(moteur, nom, regle, carriere, durees, ageLiquidation, re
     // obligatoires de base » (ordonnance n° 82-270, article 9).
     return durees !== null && durees.trimestres >= Math.trunc(Number(regle.trimestres))
       && chomeurAuxDatesDeLaVersion(carriere, regle.chomage)
+      && ageAtteint(moteur, carriere, regle, ageLiquidation);
+  }
+  if (nom === FICHE_DES_AGENTS_DE_1982) {
+    // La même durée tous régimes de base (décret n° 82-628, article 13).
+    return durees !== null && durees.trimestres >= Math.trunc(Number(regle.trimestres))
+      && agentALaLiquidation(carriere)
       && ageAtteint(moteur, carriere, regle, ageLiquidation);
   }
   if (nom === FICHE_DES_DEPORTES) {
@@ -383,8 +416,8 @@ export function ageDuFonctionnaireParentDeTroisEnfants(moteur, regime, carriere)
 
 /**
  * La fiche de la catégorie de L. 351-8 qui donne à l'assuré le taux plein dans
- * `regime`, à la date d'effet de sa pension, ou celle des chômeurs de 1982, ou
- * `null`. Voir `taux_plein_par_categorie` du Python.
+ * `regime`, à la date d'effet de sa pension, ou celle des chômeurs ou des agents
+ * non titulaires de 1982, ou `null`. Voir `taux_plein_par_categorie` du Python.
  */
 export function tauxPleinParCategorie(moteur, regime, carriere, durees, ageLiquidation,
   ouverture = null) {
@@ -392,8 +425,8 @@ export function tauxPleinParCategorie(moteur, regime, carriere, durees, ageLiqui
   if (date === null) {
     return null;
   }
-  const noms = carriere.titresAuTauxPlein
-    ? [...FICHES_DES_CATEGORIES, FICHE_DES_CHOMEURS_DE_1982] : [FICHE_DES_CHOMEURS_DE_1982];
+  const noms = [...(carriere.titresAuTauxPlein ? FICHES_DES_CATEGORIES : []),
+    FICHE_DES_CHOMEURS_DE_1982, FICHE_DES_AGENTS_DE_1982];
   for (const nom of noms) {
     const regle = moteur.fichesDatees.regle(nom, date);
     if (regle && regle.existe && regle.regimes.includes(regime)

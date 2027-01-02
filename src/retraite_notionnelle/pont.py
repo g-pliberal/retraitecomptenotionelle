@@ -3394,7 +3394,8 @@ CONSTANTES_DE_LA_FACADE: dict[str, tuple[str, ...]] = {
     # Les noms que les tests lisaient sur les modules de règles Python — les
     # fiches, les statuts, les motifs, les versions —, que le portage exporte
     # sous les mêmes noms (action 161, troisième lot de la suppression).
-    "categories": ("AGE_LEGAL", "FICHES_DES_CATEGORIES", "FICHE_DES_ANCIENS_COMBATTANTS",
+    "categories": ("AGE_LEGAL", "FICHES_DES_CATEGORIES", "FICHE_DES_AGENTS_DE_1982",
+                   "FICHE_DES_ANCIENS_COMBATTANTS",
                    "FICHE_DES_CHOMEURS_DE_1982", "FICHE_DES_DEPORTES", "FICHE_DES_MERES_OUVRIERES",
                    "FICHE_DES_SOIXANTE_CINQ_ANS", "FICHE_DES_TRAVAILLEURS_MANUELS",
                    "FICHE_DE_LA_CARRIERE_LONGUE"),

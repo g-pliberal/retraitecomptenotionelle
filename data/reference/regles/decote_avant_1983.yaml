@@ -38,8 +38,9 @@ effet: >-
   pleins d'avant 1983 tiennent à des faits que la personne déclare — l'inaptitude (fiche
   `inaptitude_au_travail`), la déportation, les services de guerre, le travail manuel des
   travailleurs manuels et des ouvrières mères de famille (fiches `taux_plein_*`) —, sauf
-  deux, que le modèle ne porte pas : les travaux pénibles de l'ordonnance de 1945, les
-  agents non titulaires de soixante-trois ans dès le 1er juillet 1982. Chez les salariés
+  les travaux pénibles de l'ordonnance de 1945, que le modèle ne porte pas ; il sert
+  depuis le 2 janvier 2027 les agents non titulaires de soixante-trois ans, dès le 1er
+  juillet 1982 (fiche `taux_plein_agents_non_titulaires_de_1982`). Chez les salariés
   agricoles, la rédaction du 6 juin 1951 ne majorait le taux que pour une liquidation
   demandée « après soixante et un ans » : si la caisse la lisait ainsi, le moteur sert
   jusqu'à trois points de trop entre soixante et soixante et un ans, d'une date de 1951 à
@@ -52,6 +53,10 @@ effet: >-
   ne relèvent plus de cette fiche depuis le 23 novembre 2026 : ils ne s'ouvrent qu'à
   soixante-cinq ans jusqu'au 30 juin 1984, puis à soixante ans, sans abattement pour 150
   trimestres (décret n° 73-937, article 12-2 ; fiche `points_avant_1973_independants`).
+  La règle date aussi le départ des cas types, qui partent au premier âge où la pension
+  est entière : le salarié au salaire moyen né en 1920 part le 1er avril 1983, à
+  soixante-trois ans, au taux de 50 % ; jusqu'au 2 janvier 2027, le modèle tenait sa durée
+  pour suffisante et le faisait partir en février 1980, à soixante ans, au taux de 25 %.
 sources:
   lu_le: 2026-11-12
   prochaine_relecture: 2026-12-31
@@ -491,12 +496,18 @@ code:
     années d'assurance accomplies après l'âge d'ouverture au lieu de l'âge. Les paramètres
     `age_taux_plein_femmes`, `duree_taux_plein_femmes_trimestres` et
     `duree_taux_plein_femmes_regimes` des périodes de 1978 et de 1979 à 1982 annulent la
-    décote des femmes qui réunissent la durée (`liquider.taux_plein_des_femmes`).
+    décote des femmes qui réunissent la durée (`liquider.taux_plein_des_femmes`). Le
+    départ des cas types (`ageTauxPleinDroit`) attend l'âge où la durée y suffit
+    (`ageOuLaDureeSuffit`), celui que les règles de ces périodes donnent aux femmes
+    (`ageDuTauxPleinDesFemmes`), celui des agents non titulaires de 1982
+    (`ageDuTauxPleinDesAgents`), ou soixante-cinq ans.
   javascript: >-
     moteur/js/droit/liquider.js : liquiderChaqueRegime, decoteOpposable,
     trimestresDeDecote, ecartAuTauxPlein, tauxPleinDesFemmes, tauxAcquisAu31Mars1983,
     tauxAcquisLEmporte, trimestresCotisesApres, ORDONNANCE_DU_26_MARS_1982 ;
-    moteur/js/droit/ouvrir.js : ageOuverture, ageTauxPlein
+    moteur/js/droit/ouvrir.js : ageOuverture, ageTauxPlein, ageTauxPleinDroit,
+    premierAge, premierAgeDesRegles, ageOuLaDureeSuffit, ageDuTauxPleinDesFemmes,
+    ageDuTauxPleinDesAgents
   parametres: >-
     regimes/cancava.yaml, regimes/msa_salaries.yaml, regimes/organic.yaml,
     regimes/regime_general.yaml :
@@ -504,5 +515,5 @@ code:
     age_taux_plein_femmes, duree_taux_plein_femmes_trimestres,
     duree_taux_plein_femmes_regimes
   tests: [tests/test_simulateur.py, tests/test_coupures_au_mois.py,
-    tests/test_pension_maximale.py, tests/test_oracle.py, tests/js/moteur.test.js,
-    tests/temoins/simulations.json]
+    tests/test_pension_maximale.py, tests/test_oracle.py, tests/test_depart_avant_1983.py,
+    tests/js/moteur.test.js, tests/temoins/simulations.json]
