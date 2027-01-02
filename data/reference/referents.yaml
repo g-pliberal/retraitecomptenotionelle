@@ -4356,11 +4356,21 @@ referents:
       « modélisés comme la médecine », exploitants —, avec l'Agirc-Arrco,
       l'Ircantec, le RAFP et les complémentaires des indépendants et de la
       MSA. Droits directs seulement, ni réversion ni ASPA ; générations 1942
-      et suivantes ; la réforme de 2023, sans la loi du 30 décembre 2025.
+      et suivantes ; la réforme de 2023, sans la loi du 30 décembre 2025, que
+      la version 3.3.2 porte.
     depend_de: [baremes_ipp, calcul_pension, caliper]
-    version: "1.1.1 (paquet), commit 0963b57 (« trajectoire v1.1.2 »)"
+    version: >-
+      3.3.2, commit ce13fe7, épinglée et rejouée chaque semaine ; 3.8.0, commit
+      773221e, rejouée le 28 décembre 2026 ; 1.1.2, commit 0963b57 (1.1.1 au
+      fichier DESCRIPTION), celle du 5 octobre 2026 et des constats ci-dessous
     confrontation: >-
-      Un calcul rejoué, fait le 5 octobre 2026 : exécuté à part dans R (la
+      Un calcul rejoué chaque semaine depuis le 20 novembre 2026, sans poste :
+      `.github/workflows/trajectoire.yml` exécute la version 3.3.2 et la
+      dernière étiquette publiée sur les cas types du COR et les carrières du
+      dépôt, et `scripts/confronter_trajectoire.py` compare leurs écarts avec
+      le scénario 1 à la référence figée
+      (`tests/temoins/trajectoire_3/ecarts.json`).
+      Le premier, fait le 5 octobre 2026 : exécuté à part dans R (la
       WSL Ubuntu du poste), sans les données du CASD, sous sa législation la
       plus récente (la loi du 14 avril 2023), sur soixante-quatre cas types
       du COR que son propre script construit (générations 1955, 1960, 1963,

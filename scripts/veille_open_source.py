@@ -298,16 +298,17 @@ def comparer_referent(entree: dict, distant: EtatDistant) -> VerdictReferent:
         raisons.append(f"version {distant.version} (locale : {version_locale})")
 
     # 2. Commit épinglé dans `version` dépassé
-    if sha_court and shas_locaux and not any(
+    commit_cite = bool(sha_court) and any(
         (distant.commit or "").lower().startswith(s) or s.startswith(sha_court.lower())
         for s in shas_locaux
-    ):
+    )
+    if sha_court and shas_locaux and not commit_cite:
         # Si le modèle a plusieurs commits cités, vérifier aussi la date
         if not lu_le or not distant.date_commit or distant.date_commit > lu_le or not raisons:
             raisons.append(f"commit {sha_court} ({distant.date_commit or '?'})")
 
-    # 3. Sans version ni SHA local, tout commit postérieur à `lu_le` est neuf
-    if distant.date_commit and lu_le and distant.date_commit > lu_le:
+    # 3. Tout commit postérieur à `lu_le` est neuf, hors celui que la ligne cite
+    if not commit_cite and distant.date_commit and lu_le and distant.date_commit > lu_le:
         mention = f"activité du {distant.date_commit} > lu_le {lu_le}"
         if not raisons:
             raisons.append(mention)
@@ -455,6 +456,26 @@ def executer_veille(chercher_nouveaux: bool = True) -> tuple[list[VerdictReferen
     return verdicts, nouveaux
 
 
+def texte_d_autrui(texte: str, longueur: int = 160) -> str:
+    """Un texte écrit par un inconnu (description d'un dépôt, nom d'une
+    étiquette, message d'erreur), rendu en bout de code sur une ligne : dans le
+    ticket, GitHub n'y lit ni mention, ni renvoi, ni lien, ni balise, ni colonne."""
+    ligne = " ".join(texte.replace("`", "'").replace("|", "/").split())
+    if len(ligne) > longueur:
+        ligne = ligne[:longueur - 1].rstrip() + "…"
+    return f"`{ligne}`" if ligne else "—"
+
+
+def lien_du_depot(depot: DepotDecouvert) -> str:
+    """Le lien vers un dépôt trouvé, si son adresse n'est que celle de son nom
+    chez une forge que la veille interroge ; sinon son nom seul, sans lien."""
+    nom_simple = re.fullmatch(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+", depot.nom)
+    forges = (f"https://github.com/{depot.nom}", f"https://gitlab.com/{depot.nom}")
+    if nom_simple and depot.url in forges:
+        return f"[{depot.nom}]({depot.url})"
+    return texte_d_autrui(depot.nom)
+
+
 def rendre_markdown(
     verdicts: list[VerdictReferent], nouveaux: list[DepotDecouvert]
 ) -> str:
@@ -486,10 +507,11 @@ def rendre_markdown(
         ])
         for v in bouges:
             distant_txt = (
-                f"`{v.version_distante}` / `{v.commit_distant}` ({v.date_distante})"
+                f"{texte_d_autrui(v.version_distante)} / `{v.commit_distant}` ({v.date_distante})"
             )
             lignes.append(
-                f"| [{v.nom}]({v.url}) (`{v.id}`) | {v.lu_le} | `{v.version_locale}` | {distant_txt} | {v.raison} |"
+                f"| [{v.nom}]({v.url}) (`{v.id}`) | {v.lu_le} | `{v.version_locale}` | {distant_txt} | "
+                f"{texte_d_autrui(v.raison)} |"
             )
         lignes.append("")
 
@@ -501,8 +523,9 @@ def rendre_markdown(
             "|---|---|---:|---|",
         ])
         for d in nouveaux[:20]:
-            desc = d.description.replace("|", "/") or "—"
-            lignes.append(f"| [{d.nom}]({d.url}) | {d.pousse_le} | {d.etoiles} | {desc} |")
+            lignes.append(
+                f"| {lien_du_depot(d)} | {d.pousse_le} | {d.etoiles} | {texte_d_autrui(d.description)} |"
+            )
         lignes.append("")
 
     if a_jour:
@@ -510,7 +533,7 @@ def rendre_markdown(
         lignes.extend([f"**Modèles stables :** {noms}.", ""])
 
     if injoignables:
-        noms = ", ".join(f"`{v.id}` ({v.raison})" for v in injoignables)
+        noms = ", ".join(f"`{v.id}` ({texte_d_autrui(v.raison)})" for v in injoignables)
         lignes.extend([f"**Hors API git :** {noms}.", ""])
 
     return "\n".join(lignes)

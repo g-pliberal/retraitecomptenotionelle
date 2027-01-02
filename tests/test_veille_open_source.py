@@ -4,12 +4,14 @@ Vérifie hors réseau :
 1. l'extraction des cibles GitHub, GitLab, npm et PyPI depuis referents.yaml ;
 2. la détection d'une version ou d'un commit plus récent que `version` / `lu_le` ;
 3. la découverte de nouveaux dépôts en filtrant ceux déjà connus du dépôt ;
-4. la validité du workflow hebdomadaire `.github/workflows/veille-open-source.yml`.
+4. la validité du workflow hebdomadaire `.github/workflows/veille-open-source.yml` ;
+5. que rien de ce que des inconnus écrivent n'agit dans le ticket public.
 """
 
 from __future__ import annotations
 
 import datetime as dt
+import re
 import sys
 from pathlib import Path
 
@@ -63,6 +65,63 @@ def test_comparaison_detecte_nouvelle_version_ou_nouveau_commit():
     verdict_neuf = vos.comparer_referent(entree_a_jour, distant_plus_recent)
     assert verdict_neuf.statut == "nouveau"
     assert "v2.1" in verdict_neuf.raison or "9f8e7d6" in verdict_neuf.raison
+
+
+def test_un_commit_que_la_ligne_cite_n_est_pas_neuf():
+    """La ligne dit la version que le dépôt confronte : ni elle ni son commit ne
+    sont à signaler, même publiés après la dernière lecture de la ligne
+    (`lu_le`). Un commit de plus, si."""
+    entree = {
+        "id": "trajectoire",
+        "nom": "TRAJECTOiRE",
+        "code": "https://git.drees.fr/drees_code_public/modeles/trajectoire",
+        "version": "3.8.0, commit 773221e ; 3.3.2 épinglée, commit ce13fe7",
+        "lu_le": dt.date(2026, 10, 11),
+    }
+    confrontee = vos.EtatDistant(version="v3.8.0", commit="773221ee0c" + "0" * 30,
+                                 date_commit="2026-12-17")
+    assert vos.comparer_referent(entree, confrontee).statut == "a_jour"
+    suivante = vos.EtatDistant(version="v3.8.0", commit="a" * 40, date_commit="2026-12-29")
+    assert vos.comparer_referent(entree, suivante).statut == "nouveau"
+
+
+def test_le_registre_nomme_la_version_de_trajectoire_que_le_depot_confronte():
+    """La confrontation hebdomadaire (`trajectoire.yml`) rejoue une version
+    épinglée : la ligne du registre la nomme, avec son commit, sans quoi la
+    veille signale comme neuve une version déjà lue."""
+    import confronter_trajectoire
+
+    (version,) = [str(entree["version"]) for entree in vos.charger_referents_ouverts()
+                  if entree["id"] == "trajectoire"]
+    assert confronter_trajectoire.ETIQUETTE.removeprefix("v") in version, version
+    assert confronter_trajectoire.COMMIT[:7] in version, version
+
+
+def test_le_rapport_ne_laisse_rien_agir_de_ce_que_des_inconnus_ecrivent():
+    """Le rapport devient un ticket public. La description d'un dépôt, le nom
+    d'une étiquette sont écrits par des inconnus : hors d'un bout de code,
+    GitHub y lirait une mention, qui notifie quelqu'un, un renvoi, qui
+    s'affiche chez un tiers, un lien, une balise, une colonne de plus."""
+    hostile = ("Merci @quelqu_un `code` | voir autre/depot#12\n[ici](https://exemple.org) "
+               "<img src=x> ## titre")
+    verdict = vos.comparer_referent(
+        {"id": "m", "nom": "Modèle", "code": "https://github.com/a/b", "version": "1.0.0",
+         "lu_le": dt.date(2026, 10, 1)},
+        vos.EtatDistant(version="@equipe/paquet@2.0.0", commit="b" * 40,
+                        date_commit="2026-12-01"))
+    rapport = vos.rendre_markdown([verdict], [
+        vos.DepotDecouvert(nom="x/retraite", url="https://github.com/x/retraite", etoiles=1,
+                           pousse_le="2026-12-28", description=hostile),
+        vos.DepotDecouvert(nom="y/@equipe", url="https://github.com/y/z) @equipe", etoiles=1,
+                           pousse_le="2026-12-28", description="")])
+    hors_code = re.sub(r"`[^`\n]*`", "", rapport)
+    for actif in ("@", "#12", "exemple.org", "<img", "## titre"):
+        assert actif not in hors_code, (actif, hors_code)
+    assert "@quelqu_un" in rapport and "@equipe/paquet@2.0.0" in rapport
+    assert "[x/retraite](https://github.com/x/retraite)" in rapport
+    tableaux = [ligne for ligne in rapport.splitlines() if ligne.startswith("|")]
+    assert {ligne.count("|") for ligne in tableaux[:3]} == {6}
+    assert {ligne.count("|") for ligne in tableaux[3:]} == {5}
 
 
 def test_comparaison_paquet_npm_publicodes():
