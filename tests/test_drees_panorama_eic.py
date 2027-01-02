@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import csv
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -401,6 +402,23 @@ def test_les_trimestres_valides_a_30_ans_viennent_du_panorama():
     generations = {g for g, champ, *_ in valeurs if champ == "debut_de_carriere"}
     assert generations == {1942, 1946, 1950, *range(1954, 1991, 2)}
     assert {l["fiabilite"] for l in _lire(MACRO / "durees_validees_actifs.csv")} == {"certifiee"}
+
+
+def test_le_paquet_porte_l_age_de_la_premiere_annee_complete_du_panorama():
+    """Le bilan d'une vie, sur la page Simuler, fait commencer chaque génération
+    à l'âge de son époque (``Contexte.debutDansLaGeneration``). Pages 113 à 115 :
+    première année complète à 19,3 ans pour les femmes et 19,1 pour les hommes
+    nés en 1946, 19,3 et 18,9 en 1950, 23,0 et 22,2 en 1976. Une génération sur
+    deux est publiée, de 1942 à 1990 : entre deux, l'âge s'interpole."""
+    paquet = json.loads((RACINE / "moteur" / "donnees.json").read_text(encoding="utf-8"))
+    debuts = paquet["debuts_de_carriere"]
+    lus = {sexe: dict(zip(serie["annees"], serie["valeurs"], strict=True))
+           for sexe, serie in debuts.items()}
+    assert [lus[s][g] for g in (1946, 1950, 1976) for s in ("F", "H")] == [
+        19.3, 19.1, 19.3, 18.9, 23.0, 22.2]
+    assert {s: sorted(ages) for s, ages in lus.items()} == {
+        s: [1942, 1946, 1950, *range(1954, 1991, 2)] for s in ("F", "H")}
+    assert {serie["interpolation"] for serie in debuts.values()} == {"lineaire"}
 
 
 def test_le_rythme_de_validation_et_la_nature_des_trimestres_viennent_du_panorama():

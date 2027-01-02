@@ -56,8 +56,10 @@
 # données (premier_trimestre.csv, natures_assimilees.csv, le témoin de
 # la durée validée) : quatre ans de plus, jusqu'à la génération 1998,
 # pour les carrières de la grille et de la population de la page Coût,
-# qu'une confrontation lira ; aucun calcul du site ne la lit (action
-# 178, étape 3).
+# qu'une confrontation lira. La page Simuler en lit l'âge moyen de la
+# première année de quatre trimestres, d'où part chaque génération du
+# bilan d'une vie ; aucun autre calcul du site ne la lit (action 178,
+# étape 3, et action 138, étape 9).
 #
 # Ne pas modifier les valeurs certifiées à la main : elles seraient
 # écrasées au prochain scripts/verifier_donnees.py --appliquer.

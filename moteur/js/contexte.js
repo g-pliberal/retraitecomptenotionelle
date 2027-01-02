@@ -30,12 +30,13 @@ import { collectiviteDeResidence } from "./droit/outre_mer.js";
 import { dureeOpposee, ouvrir } from "./droit/ouvrir.js";
 import { construire } from "./droit/releve.js";
 import { euros } from "./format.js";
+import { SerieAnnuelle } from "./serie.js";
 import { DEPARTS_DE_L_ESTIMATION, agesDeLEstimation } from "./pilote.js";
 import {
   GENERATIONS_BILAN_DE_VIE, agesBalayes, bilanDeVieParGeneration, depart as departDuCycle,
 } from "./cycle-de-vie.js";
 import {
-  AUTRE_ETAT, Echelle, ErreurSaisie, NIVEAU_MAXIMAL, NIVEAU_MINIMAL,
+  AGE_DEBUT_MAXIMAL, AUTRE_ETAT, Echelle, ErreurSaisie, NIVEAU_MAXIMAL, NIVEAU_MINIMAL,
   Saisie, refus,
 } from "./saisie.js";
 
@@ -79,6 +80,15 @@ function refusDePension(trouve, constants) {
 }
 
 /**
+ * L'école est obligatoire jusqu'à quatorze ans (loi du 9 août 1936), et jusqu'à
+ * seize pour les enfants qui ont six ans à partir du 1er janvier 1959 (ordonnance
+ * n° 59-45 du 6 janvier 1959, art. 1er) : ceux nés depuis 1953.
+ */
+const PREMIERE_GENERATION_A_L_ECOLE_JUSQU_A_SEIZE_ANS = 1953;
+const finDeLEcole = (generation) => (
+  generation < PREMIERE_GENERATION_A_L_ECOLE_JUSQU_A_SEIZE_ANS ? 14 : 16);
+
+/**
  * La version du paquet que ce code lit (`VERSION`, dans
  * `scripts/construire_donnees.py`).
  *
@@ -89,7 +99,7 @@ function refusDePension(trouve, constants) {
  * 11 octobre 2026, `index.html` redemande au serveur tout paquet qui n'a pas
  * cette version, et aucune page n'a plus à savoir qu'il en existe d'autres.
  */
-export const VERSION_PAQUET = 60;
+export const VERSION_PAQUET = 61;
 
 /**
  * Combien d'agrégats le contexte garde en mémoire, tous jeux de règles
@@ -448,13 +458,38 @@ export class Contexte {
   }
 
   /**
+   * L'âge moyen de la première année de quatre trimestres, hommes ou femmes, que
+   * la DREES mesure pour une génération sur deux (`durees_validees_actifs.csv`).
+   * Les années de la série sont des générations ; avant la première et après la
+   * dernière, elle rend l'âge de la plus proche.
+   */
+  debutsDeCarriere(sexe) {
+    return SerieAnnuelle.depuisPaquet("debuts_de_carriere", this.paquet.debuts_de_carriere[sexe]);
+  }
+
+  /**
+   * L'âge, au mois, où la carrière saisie aurait commencé dans une autre
+   * génération : le lecteur y garde son écart à la moyenne de la sienne
+   * (`debutsDeCarriere`). Jamais avant la fin de l'école obligatoire, sauf à avoir
+   * lui-même commencé plus tôt, ni après le dernier âge que la saisie accepte.
+   */
+  debutDansLaGeneration(saisie, generation) {
+    const moyens = this.debutsDeCarriere(saisie.sexe);
+    const ecart = Math.round(MOIS_PAR_AN
+      * (moyens.valeur(generation) - moyens.valeur(saisie.naissance))) / MOIS_PAR_AN;
+    return Math.min(AGE_DEBUT_MAXIMAL,
+      Math.max(saisie.debut + ecart, Math.min(saisie.debut, finDeLEcole(generation))));
+  }
+
+  /**
    * Le parcours de la saisie rejoué pour chacune des générations repères
    * (`GENERATIONS_BILAN_DE_VIE`) : mêmes réglages, mêmes métiers, mêmes périodes
-   * sans emploi aux mêmes âges, même revenu d'aujourd'hui, chacune au taux plein
-   * de son droit (`bilanDeVieParGeneration`). La carrière saisie n'en est pas :
-   * elle part à l'âge que le lecteur a dit, et son bilan est celui de sa propre
-   * comparaison (`bilanDeVie`), que la page met en regard. Vide quand le
-   * parcours ne se transpose pas (`Saisie.tientASaGeneration`).
+   * sans emploi, même revenu d'aujourd'hui, chacune du début de son époque
+   * (`debutDansLaGeneration`) au taux plein de son droit
+   * (`bilanDeVieParGeneration`). La carrière saisie n'en est pas : elle part à
+   * l'âge que le lecteur a dit, et son bilan est celui de sa propre comparaison
+   * (`bilanDeVie`), que la page met en regard. Vide quand le parcours ne se
+   * transpose pas (`Saisie.tientASaGeneration`).
    */
   bilanDeVieGenerations(saisie) {
     if (saisie.tientASaGeneration) {
@@ -463,7 +498,8 @@ export class Contexte {
     return bilanDeVieParGeneration(
       this.simulateur(saisie.parametres(this.base)),
       (generation, age) => {
-        const autre = saisie.neEn(generation).partantA(age);
+        const autre = saisie.neEn(generation, this.debutDansLaGeneration(saisie, generation))
+          .partantA(age);
         autre.verifier();
         return this.carriere(autre);
       },

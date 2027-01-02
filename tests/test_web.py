@@ -7568,6 +7568,25 @@ def test_la_ligne_vous_du_bilan_de_vie_est_celle_de_la_phrase(page, nom, change,
                 rangee["Pour 1 € cotisé"].removesuffix("€"))) <= 0.0051, (nom, generation)
 
 
+def test_le_bilan_de_vie_fait_commencer_chaque_generation_a_l_age_de_son_epoque(page):
+    """Les hommes nés en 1982 ont eu leur première année complète à 22,3 ans, ceux
+    nés en 1955 à 19,4 ans (DREES, « Les retraités et les retraites », édition
+    2026, fiche 12) : qui est né en 1982 et commence à 22 ans aurait commencé à
+    19 ans et 1 mois, né en 1955. Le tableau dit le début de chacun, et la bulle,
+    d'où il vient et ce qu'elle suppose où la DREES ne mesure pas."""
+    for corps in (page("/simuler", **_VIE_AU_SALAIRE_MOYEN),
+                  site("neutre").rendre("/simuler", _VIE_AU_SALAIRE_MOYEN)[1]):
+        texte, rangees = _bilan_de_vie(corps)
+        assert {nom: rangee["Début"] for nom, rangee in rangees.items()} == {
+            "1930": "19 ans 4 mois", "1940": "19 ans 4 mois",
+            "1948 (baby-boom)": "18 ans 8 mois", "1955": "19 ans 1 mois",
+            "1965": "20 ans 4 mois", "1975": "21 ans 10 mois", "1982 (vous)": "22 ans",
+            "1990": "22 ans 5 mois", "2005 (gén. Z)": "22 ans 5 mois"}
+        assert "commencé à l'âge de son époque" in texte, texte
+        assert ("19,6 ans pour les hommes nés en 1942, 22,7 ans pour ceux nés en 1990" in texte
+                ), texte
+
+
 def test_le_bilan_de_vie_dit_son_unite_et_celle_du_reste_de_la_page(page):
     """Ses euros sont au niveau de vie de l'année de référence, quand la page est
     en euros constants : il le dit, et la même retraite, en euros constants et

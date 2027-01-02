@@ -146,10 +146,55 @@ test("les années travaillées se comptent au mois, sans les périodes sans empl
 
 // -- d'une génération à l'autre ------------------------------------------------
 
+/** Les débuts de la saisie dans chaque génération repère, en mois. */
+const debutsDe = (champs = {}) => GENERATIONS_BILAN_DE_VIE.map((generation) => Math.round(
+  12 * contexte.debutDansLaGeneration(saisieDe(champs), generation)));
+const enMois = (...ages) => ages.map(([ans, mois = 0]) => 12 * ans + mois);
+
+/**
+ * L'âge moyen de la première année de quatre trimestres, que la DREES publie pour
+ * une génération sur deux (« Les retraités et les retraites », édition 2026,
+ * fiche 12, graphique 1). Hommes : 22,3 ans pour la génération 1982 ; 19,6 pour
+ * 1942, la plus ancienne ; 19,1 et 18,9 pour 1946 et 1950 ; 19,3 et 19,5 pour
+ * 1954 et 1956 ; 20,3 et 20,9 pour 1964 et 1966 ; 22,1 et 22,2 pour 1974 et
+ * 1976 ; 22,7 pour 1990, la dernière. Femmes : 22,6 pour 1982, puis 19,7 ; 19,3
+ * et 19,3 ; 19,8 et 19,9 ; 21,3 et 21,8 ; 22,9 et 23,0 ; 22,7. Qui est né en
+ * 1982 et commence à 22 ans devance la moyenne de trois dixièmes d'année, et la
+ * devance d'autant dans chaque génération.
+ */
+test("chaque génération commence à l'âge de son époque", () => {
+  assert.deepEqual(debutsDe(), enMois(
+    [19, 4], [19, 4], [18, 8], [19, 1], [20, 4], [21, 10], [22, 5], [22, 5]));
+  assert.deepEqual(debutsDe({ sexe: "F" }), enMois(
+    [19, 1], [19, 1], [18, 8], [19, 3], [20, 11], [22, 4], [22, 1], [22, 1]));
+  // Un médecin installé à 28 ans reste un débutant tardif de chaque génération.
+  assert.deepEqual(debutsDe({ statut: "medecin_liberal", debut: "28" }),
+    debutsDe().map((mois) => mois + 12 * 6));
+  // Dans la sienne, le lecteur commence à l'âge qu'il a dit.
+  assert.equal(contexte.debutDansLaGeneration(saisieDe({ debut: "19.5" }), 1982), 19.5);
+});
+
+/**
+ * L'école est obligatoire jusqu'à quatorze ans (loi du 9 août 1936), et jusqu'à
+ * seize pour qui a six ans à partir du 1er janvier 1959 (ordonnance n° 59-45 du
+ * 6 janvier 1959, art. 1er), donc né depuis 1953. Qui a commencé plus tôt que
+ * cela, en apprentissage, garde son âge. À l'autre bout, la saisie n'accepte pas
+ * de début après quarante ans.
+ */
+test("aucune génération ne commence avant la fin de l'école, ni après quarante ans", () => {
+  assert.deepEqual(debutsDe({ debut: "16" }), enMois(
+    [14], [14], [14], [16], [16], [16], [16, 5], [16, 5]));
+  assert.deepEqual(debutsDe({ debut: "15" }), enMois(
+    [14], [14], [14], [15], [15], [15], [15, 5], [15, 5]));
+  const ne = (champs) => saisieDe({ naissance: "1950-01-01", ...champs });
+  assert.equal(contexte.debutDansLaGeneration(ne({ debut: "38" }), 2005), 40);
+  assert.equal(contexte.debutDansLaGeneration(ne({ debut: "30" }), 2005), 33 + 10 / 12);
+});
+
 /**
  * Chaque génération de la série est celle qu'on obtient en saisissant sa
- * naissance et son départ : mêmes réglages, même métier, même revenu. C'est ce
- * qui la rend comparable à la carrière saisie, que la page met en regard.
+ * naissance, son début et son départ : mêmes réglages, même métier, même revenu.
+ * C'est ce qui la rend comparable à la carrière saisie, que la page met en regard.
  */
 test("chaque génération est celle que la page chiffrerait si on la saisissait", () => {
   const serie = contexte.bilanDeVieGenerations(saisieDe());
@@ -157,6 +202,7 @@ test("chaque génération est celle que la page chiffrerait si on la saisissait"
   for (const bilan of serie) {
     const seule = bilanDe(saisieDe({
       naissance: `${bilan.generation}-01-01`, liquidation: String(bilan.age_depart),
+      debut: String(contexte.debutDansLaGeneration(saisieDe(), bilan.generation)),
     }));
     for (const grandeur of ["salaires_nets", "retraite_nette", "cotisations_retraite",
       "annees_travaillees", "duree_retraite"]) {
@@ -167,17 +213,32 @@ test("chaque génération est celle que la page chiffrerait si on la saisissait"
 
 /**
  * Une période sans emploi, que le formulaire range parmi les métiers, suit le
- * parcours dans chaque génération, au même âge.
+ * parcours dans chaque génération : elle y dure autant, et y vient aussi
+ * longtemps après le début.
  */
 test("une période sans emploi suit le parcours d'une génération à l'autre", () => {
-  const serie = contexte.bilanDeVieGenerations(saisieDe({
+  const saisie = saisieDe({
     metier2_debut: "30", metier2_statut: "chomage_non_indemnise",
     metier3_debut: "36", metier3_statut: "salarie_prive_non_cadre", metier3_salaire: "1.0",
-  }));
+  });
+  const serie = contexte.bilanDeVieGenerations(saisie);
   assert.equal(serie.length, GENERATIONS_BILAN_DE_VIE.length);
-  for (const bilan of serie) {
-    proche(bilan.annees_travaillees, bilan.age_depart - 22 - 6, 1e-9, `${bilan.generation}`);
+  for (const { generation, age_depart, annees_travaillees } of serie) {
+    const debut = contexte.debutDansLaGeneration(saisie, generation);
+    proche(annees_travaillees, age_depart - debut - 6, 1e-9, `${generation}`);
   }
+  const ne = saisie.neEn(1955, 19.5);
+  assert.deepEqual([ne.debut, ...ne.metiers.map((metier) => metier.debut)], [19.5, 27.5, 33.5]);
+});
+
+/** Une activité ajoutée commence et finit, elle aussi, aussi longtemps après le début. */
+test("une activité ajoutée suit le parcours d'une génération à l'autre", () => {
+  const saisie = saisieDe({
+    metier2_debut: "30", metier2_statut: "artisan", metier2_salaire: "0.5",
+    metier2_cumul: "oui", metier2_fin: "40",
+  });
+  const [ajoutee] = saisie.neEn(1955, 20).metiers;
+  assert.deepEqual([ajoutee.cumul, ajoutee.debut, ajoutee.fin], [true, 28, 38]);
 });
 
 /**
@@ -277,7 +338,8 @@ test("la série suit les réglages du site, et non les conventions du COR", () =
   const sousLeCor = contexte.simulateur({
     ...saisie.parametres(contexte.base), conventions_cor: true });
   const comparaison = sousLeCor.simuler(contexte.carriere(saisieDe({
-    naissance: "2005-01-01", liquidation: String(jeune.age_depart) })));
+    naissance: "2005-01-01", liquidation: String(jeune.age_depart),
+    debut: String(contexte.debutDansLaGeneration(saisie, 2005)) })));
   const duCor = bilanDeVie(sousLeCor, comparaison);
   assert.ok(Math.abs(jeune.retraite_nette / duCor.retraite_nette - 1) > 1e-3);
 });

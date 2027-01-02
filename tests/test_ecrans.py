@@ -1299,6 +1299,18 @@ COURSES = [
         "rendre": "({ grisees: window.conduite })",
     },
     {
+        # Le bilan d'une vie au salaire moyen, sa section ouverte par l'adresse.
+        "nom": "d'une génération à l'autre", "depart": "simuler/#bilan-de-vie&naissance=1982"
+            "&debut=22&liquidation=64&unite_revenu=moyen&salaire=1.0", "retenir": [],
+        "etapes": [{"jusqua": PRETE}, {"pause": 300}],
+        "rendre": """(() => {
+          const table = [...document.querySelectorAll("#bilan-de-vie table")]
+            .find((t) => t.tHead.textContent.includes("Total sur la vie"));
+          return { large: table.getBoundingClientRect().width > 0,
+                   colonnes: table.tHead.rows[0].cells.length, plie: "plie" in table.dataset };
+        })()""",
+    },
+    {
         # Un PDF déposé, dont la lecture attend son module ; puis un relevé en
         # texte, lu jusqu'au bout pendant ce temps ; puis le module du PDF.
         "nom": "deux relevés", "depart": "simuler/", "retenir": [LECTURE_PDF],
@@ -1348,6 +1360,15 @@ def test_le_menu_laisse_changer_d_emploi_dans_l_entreprise():
     la conduite des trains, le salarié du privé non."""
     course = _courses()["changement d'emploi"]
     assert not course["fautes"] and course["grisees"] == [False, True], course
+
+
+def test_les_generations_se_comparent_en_colonnes_au_bureau():
+    """Le tableau du bilan d'une vie se lit de haut en bas, une génération sous
+    l'autre. Ses onze colonnes tiennent tout juste sur un écran d'ordinateur : deux
+    âges écrits d'un seul tenant le faisaient replier, une fiche par génération."""
+    course = _courses()["d'une génération à l'autre"]
+    assert not course["fautes"], course["fautes"]
+    assert (course["large"], course["colonnes"], course["plie"]) == (True, 11, False), course
 
 
 def test_un_moteur_qui_ne_se_charge_pas_ne_le_dit_qu_une_fois():

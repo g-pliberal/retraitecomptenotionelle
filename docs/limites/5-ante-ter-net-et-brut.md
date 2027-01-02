@@ -263,23 +263,34 @@ l'employeur, ni les impôts affectés aux retraites, ni le déficit n'y comptent
 Avant octobre 1967, la vieillesse n'avait pas de taux à elle dans la cotisation
 d'assurances sociales : sa part et celle de la maladie sont une estimation, dont
 la ligne de la génération 1930 dépend le plus. Les autres générations reprennent
-le même métier au même âge et à la même part du salaire moyen, quand les métiers
-et leurs salaires ont changé ; elles partent au taux plein de leur droit, et la
-carrière saisie à l'âge saisi. Un parcours qui porte des faits datés (un relevé,
-une interruption, une naissance, un séjour à l'étranger, une pension demandée à
-sa date) ne se rejoue pas pour une autre génération : la section ne montre alors
-que son propre bilan. Un statut sans fiche de paie, comme celui de l'exploitant
-agricole, n'a ni salaire net ni bilan. Une génération n'a pas de ligne si elle
-avait commencé avant que son statut existe, comme les contrôleurs aériens entrés
-avant 1990, ou si plus d'un dixième de ses cotisations venait d'un forfait que
-le dépôt n'a lu que bien plus tard et ramène par les prix : les plus anciennes
-des pharmaciens, des biologistes, des avocats et des chirurgiens-dentistes.
-Aucune source publiée ne donne un tel total par génération : seules ses
-composantes sont confrontées, les cotisations et la durée de retraite au COR, le
-salaire net à la loi et à l'Insee, et le rendement des cotisations au COR depuis
-la génération 1940, la plus ancienne qu'il publie
-(`tests/test_cycle_de_vie_references.py`). Rien d'extérieur ne tient la ligne de
-la génération 1930.
+le même métier à la même part du salaire moyen, quand les métiers et leurs
+salaires ont changé. Sur la page, chacune commence à l'âge de son époque : celui
+de la première année de quatre trimestres, que la DREES mesure en moyenne, pour
+les hommes et pour les femmes ; la carrière saisie garde dans toutes son écart à
+la moyenne de sa génération. Trois conventions y sont. La DREES ne mesure ni
+avant la génération 1942 ni après celle de 1990 : la plus proche en tient lieu,
+et l'âge prêté aux générations 1930, 1940 et 2005 est une hypothèse. L'écart est
+le même pour tous les métiers, quand l'allongement des études n'a pas retardé
+également l'entrée dans chacun. Personne ne commence avant la fin de l'école
+obligatoire de sa génération. Le script, lui, garde à chaque cas type son âge de
+début. Toutes les générations partent au taux plein de leur droit, et la
+carrière saisie à l'âge saisi : ce départ est celui d'une carrière sans
+interruption, et non l'âge moyen auquel leur génération est partie, que les
+carrières incomplètes retardent et que les retraites anticipées avancent. Un
+parcours qui porte des faits datés (un relevé, une interruption, une naissance,
+un séjour à l'étranger, une pension demandée à sa date) ne se rejoue pas pour
+une autre génération : la section ne montre alors que son propre bilan. Un
+statut sans fiche de paie, comme celui de l'exploitant agricole, n'a ni salaire
+net ni bilan. Une génération n'a pas de ligne si elle avait commencé avant que
+son statut existe, comme les contrôleurs aériens entrés avant 1990, ou si plus
+d'un dixième de ses cotisations venait d'un forfait que le dépôt n'a lu que bien
+plus tard et ramène par les prix : les plus anciennes des pharmaciens, des
+biologistes, des avocats et des chirurgiens-dentistes. Aucune source publiée ne
+donne un tel total par génération : seules ses composantes sont confrontées, les
+cotisations et la durée de retraite au COR, le salaire net à la loi et à
+l'Insee, et le rendement des cotisations au COR depuis la génération 1940, la
+plus ancienne qu'il publie (`tests/test_cycle_de_vie_references.py`). Rien
+d'extérieur ne tient la ligne de la génération 1930.
 
 **Et un mot sur la saisie.** En mode net, le nombre tapé est un net mensuel que
 le modèle convertit en brut en résolvant la fiche de paie du statut — ce n'est

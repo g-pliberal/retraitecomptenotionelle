@@ -49,6 +49,7 @@ from retraite_notionnelle.donnees.assiette import POSTES_ASSIETTE  # noqa: E402
 from retraite_notionnelle.donnees.chargement import (  # noqa: E402
     Fiabilite,
     SerieAnnuelle,
+    ValeurAnnuelle,
     charger_accords_internationaux,
     charger_serie_annuelle,
     charger_yaml,
@@ -141,7 +142,7 @@ CALIBRATIONS = DONNEES / "derive" / "calibrations_mortalite.json"
 #: qu'un site en cache ne lise pas un paquet qu'il ne comprend pas : le site
 #: attend la sienne (``VERSION_PAQUET``, ``moteur/js/contexte.js``), et redemande
 #: au serveur un paquet qui n'a pas celle-là, depuis le 11 octobre 2026.
-VERSION = 60
+VERSION = 61
 
 
 def _serie(serie: SerieAnnuelle) -> dict:
@@ -539,6 +540,25 @@ def _vie_en_couple() -> dict:
             for mode in ("couple", "seul")
         },
     }
+
+
+def _debuts_de_carriere() -> dict:
+    """L'âge moyen de la première année de quatre trimestres, par sexe : d'où le
+    bilan d'une vie fait commencer chaque génération
+    (`Contexte.debutDansLaGeneration`, `contexte.js`). Les années de la série sont
+    des générations ; la DREES en mesure une sur deux, l'âge s'interpole entre."""
+    import csv
+
+    ages: dict[str, dict[int, ValeurAnnuelle]] = {"F": {}, "H": {}}
+    chemin = DONNEES / "reference" / "macro" / "durees_validees_actifs.csv"
+    with chemin.open(encoding="utf-8") as flux:
+        for ligne in csv.DictReader(l for l in flux if not l.lstrip().startswith("#")):
+            if ligne["indicateur"] == "age_premiere_annee_complete" and ligne["sexe"] in ages:
+                generation = int(ligne["generation"])
+                ages[ligne["sexe"]][generation] = ValeurAnnuelle(
+                    generation, float(ligne["valeur"]), Fiabilite.depuis_texte(ligne["fiabilite"]))
+    return {sexe: _serie(SerieAnnuelle(valeurs, "debuts_de_carriere", "lineaire"))
+            for sexe, valeurs in ages.items()}
 
 
 def _caracteristiques_retraites() -> dict:
@@ -3251,6 +3271,7 @@ def construire(bilan: bytes, agregats: bytes) -> bytes:
         "caracteristiques_retraites": _caracteristiques_retraites(),
         "credits_ministeres": _credits_ministeres(),
         "vie_en_couple": _vie_en_couple(),
+        "debuts_de_carriere": _debuts_de_carriere(),
         "certification": journal_certification(DONNEES),
         # Le manifeste des sources n'entre pas dans le paquet — le site n'en
         # affiche pas le détail —, mais son COMPTE est un repère de la page

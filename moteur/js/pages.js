@@ -8190,8 +8190,8 @@ const GENERATIONS_NOMMEES = new Map([[1948, "baby-boom"], [2005, "gén. Z"]]);
  * Tout ce qu'une vie rapporte sous le système 1, et ce qu'elle cotise
  * (`bilanDeVie`, cycle-de-vie.js) : la carrière de la comparaison d'abord, à
  * l'âge saisi, dans la phrase et dans la ligne « vous » du tableau ; puis le
- * même parcours né à chaque génération repère, au taux plein de son droit
- * (`bilanDeVieGenerations`, contexte.js), en un graphique — ce qu'elle cotise,
+ * même parcours né à chaque génération repère, du début de son époque au taux
+ * plein de son droit (`bilanDeVieGenerations`, contexte.js), en un graphique — ce qu'elle cotise,
  * ce qu'elle touche — et un tableau. Les euros y sont au niveau de vie de
  * l'année de référence, quand la page est en euros constants : la phrase le
  * dit, et donne la même retraite dans les deux unités. Sa CSG est au taux
@@ -8255,21 +8255,21 @@ des salaires entre la cotisation et la pension y compte comme un gain.${autreCsg
 <p>L'État employeur équilibre son régime : il ne compte ici que pour la part que la Cour des
 comptes rattache à la retraite de l'agent, mesurée une année et gardée en proportion les
 autres. Sa hausse d'une génération à l'autre suit donc aussi la démographie du régime.</p>` : ""}
-${bilansParGeneration(contexte.bilanDeVieGenerations(saisie), bilan, saisie, enEuros,
-    enAns, pourUnEuro)}`, "bilan-de-vie");
+${bilansParGeneration(contexte, bilan, saisie, enEuros, enAns, pourUnEuro)}`, "bilan-de-vie");
 }
 
 /**
- * Le bilan `mien` au milieu de ceux des générations repères, `autres` : ce qui
- * change de la première à la dernière, le graphique, le tableau. Sans elles, ce
- * qui empêche de transposer la saisie (`Saisie.tientASaGeneration`), ou rien.
+ * Le bilan `mien` au milieu de ceux des générations repères : ce qui change de
+ * la première à la dernière, le graphique, le tableau. Sans elles, ce qui empêche
+ * de transposer la saisie (`Saisie.tientASaGeneration`), ou rien.
  */
-function bilansParGeneration(autres, mien, saisie, enEuros, enAns, pourUnEuro) {
+function bilansParGeneration(contexte, mien, saisie, enEuros, enAns, pourUnEuro) {
   if (saisie.tientASaGeneration) {
     return `<p class="discret">Votre saisie porte des années ou des dates précises
 (relevé de carrière, interruption, enfants, séjour à l'étranger…), qui ne valent que pour
 votre génération : la comparaison avec les autres n'est pas faite.</p>`;
   }
+  const autres = contexte.bilanDeVieGenerations(saisie);
   if (autres.length < 2) return "";
   const euros = autres.map(enEuros);
   const evolution = (champ) => g.pourcentage(euros.at(-1)[champ] / euros[0][champ] - 1, true, 0);
@@ -8290,16 +8290,21 @@ votre génération : la comparaison avec les autres n'est pas faite.</p>`;
       .map((b) => [b, GENERATIONS_NOMMEES.get(b.generation) ?? null]),
     [mien, "vous"],
   ].sort(([a], [b]) => a.generation - b.generation);
+  // « 19 ans 4 mois », que la case coupe avant les mois : d'un seul tenant, deux
+  // colonnes d'âges ne laissent plus tenir le tableau sur un écran d'ordinateur.
+  const ageCoupe = (v) => age(v).replace(" et ", " ").replace(/ (ans|mois)/g, "\u00a0$1");
   const tableau = g.tableau(
-    ["Génération", "Départ", "Travail / retraite", "Salaires nets", "Retraite nette",
-      "Total sur la vie", "Par an travaillé", "Cotisations retraite", "Pour 1\u202f€ cotisé",
-      "Pour 1\u202f€ cotisé, en euros constants"],
+    ["Génération", "Début", "Départ", "Travail / retraite, en années", "Salaires nets",
+      "Retraite nette", "Total sur la vie", "Par an travaillé", "Cotisations retraite",
+      "Pour 1\u202f€ cotisé", "Pour 1\u202f€ cotisé, en euros constants"],
     rangees.map(([b, nom]) => {
       const e = enEuros(b);
       return [
         echapper(nom === null ? String(b.generation) : `${b.generation} (${nom})`),
-        age(b.age_depart),
-        `${g.nombre(b.annees_travaillees, 1)} / ${enAns(b.duree_retraite)}`,
+        ageCoupe(b === mien ? saisie.debut
+          : contexte.debutDansLaGeneration(saisie, b.generation)),
+        ageCoupe(b.age_depart),
+        `${g.nombre(b.annees_travaillees, 1)} / ${g.nombre(b.duree_retraite, 1)}`,
         g.euros(e.salaires_nets),
         g.euros(e.retraite_nette),
         g.euros(e.total_vie_net),
@@ -8309,21 +8314,31 @@ votre génération : la comparaison avec les autres n'est pas faite.</p>`;
         pourUnEuro(b.taux_recuperation_constant),
       ];
     }),
-    ["", "nombre", "nombre", "nombre", "nombre", "nombre", "nombre", "nombre", "nombre",
-      "nombre"],
-    "Le même métier d'une génération à l'autre : vous à l'âge saisi, les autres au taux "
-      + `plein de leur droit (niveau de vie de ${saisie.euros})`,
+    ["", "", "", "nombre", "nombre", "nombre", "nombre", "nombre", "nombre", "nombre", "nombre"],
+    "Le même métier d'une génération à l'autre : vous aux âges saisis, les autres du début "
+      + `de leur époque au taux plein de leur droit (niveau de vie de ${saisie.euros})`,
     true,
   );
+  const debuts = contexte.debutsDeCarriere(saisie.sexe);
+  const [nes, ceux] = saisie.sexe === "F" ? ["femmes nées", "celles nées"] : ["hommes nés", "ceux nés"];
   return `
-<p>Le même métier, commencé au même âge et payé la même part du salaire moyen : de la
-génération ${autres[0].generation} à la génération ${autres.at(-1).generation}, les
+<p>Le même métier, payé la même part du salaire moyen, mais commencé à l'âge de son
+époque\u00a0: de la génération ${autres[0].generation} à la génération ${autres.at(-1).generation}, les
 cotisations varient de ${evolution("cotisations_retraite")}, la retraite nette de
 ${evolution("retraite_nette")}, et un euro cotisé rend
 ${pourUnEuro(autres.at(-1).taux_recuperation)} au lieu de
 ${pourUnEuro(autres[0].taux_recuperation)}. En euros constants, il rend
 ${pourUnEuro(autres.at(-1).taux_recuperation_constant)} au lieu de
-${pourUnEuro(autres[0].taux_recuperation_constant)}.</p>
+${pourUnEuro(autres[0].taux_recuperation_constant)}.${g.bulle(
+    "À quel âge chaque génération commence",
+    "La DREES publie l'âge moyen de la première année de quatre trimestres validés : "
+    + `${enAns(debuts.valeur(debuts.premiereAnnee))} pour les ${nes} en ${debuts.premiereAnnee}, `
+    + `${enAns(debuts.valeur(debuts.derniereAnnee))} pour ${ceux} en ${debuts.derniereAnnee} `
+    + "(« Les retraités et les retraites », édition 2026). Les générations d'avant prennent le "
+    + "premier âge, celles d'après le second. Votre écart à la moyenne de votre génération est "
+    + "gardé dans les autres. Personne ne commence avant la fin de l'école obligatoire, 14 ans, "
+    + "ou 16 ans pour qui est né depuis 1953, sauf si vous avez commencé plus tôt.",
+  )}</p>
 ${graphique}${tableau}`;
 }
 

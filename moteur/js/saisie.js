@@ -2298,17 +2298,25 @@ export class Saisie {
   /**
    * La saisie de qui suit le même parcours en naissant l'année `annee`, au même
    * mois et au même jour, ou au dernier de son mois quand il y manque, un 29
-   * février : les métiers, les périodes sans emploi, les âges et les revenus ne
+   * février, et en commençant à l'âge `debut` : les métiers et les périodes sans
+   * emploi avancent ou reculent avec lui, et durent autant ; les revenus ne
    * bougent pas. Le conjoint n'en est pas (`CHAMPS_DU_CONJOINT`). Ne se demande
    * que d'un parcours qui se transpose (`tientASaGeneration`).
    */
-  neEn(annee) {
+  neEn(annee, debut = this.debut) {
     const dernierJour = new Date(Date.UTC(annee, this.naissance_mois, 0)).getUTCDate();
+    const ecart = debut - this.debut;
     return new Saisie({
       ...this,
       ...Object.fromEntries(CHAMPS_DU_CONJOINT.map((champ) => [champ, DEFAUTS[champ]])),
       naissance: annee,
       naissance_jour: Math.min(this.naissance_jour, dernierJour),
+      debut,
+      metiers: this.metiers.map((metier) => ({
+        ...metier,
+        debut: metier.debut + ecart,
+        fin: metier.fin === null ? null : metier.fin + ecart,
+      })),
     });
   }
 
