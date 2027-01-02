@@ -1,6 +1,7 @@
 """Rien de perdu : ce qui se déplace se retrouve dans le nouveau rangement.
 
     python scripts/conservation.py                  # contre la référence figée
+    python scripts/conservation.py --paragraphes    # tous les récits qu'elle tient compris
     python scripts/conservation.py --depuis HEAD    # un déplacement, avant de le commiter
     python scripts/conservation.py --figer          # fige la référence
 
@@ -8,7 +9,7 @@
 chaque paragraphe des documents et chaque entrée des registres se retrouvent
 dans le nouveau rangement. » Né pour les phases 1 à 8, qui réorganisaient le
 dépôt sans changer un résultat, il reste après elles (version 5.13) : les
-domaines déplacent encore des fichiers, et un récit ne se réécrit pas,
+domaines déplacent encore des fichiers, et une archive ne se réécrit pas,
 quelle que soit la phase.
 
 Il sert de deux façons.
@@ -28,18 +29,23 @@ décision, des versions de l'architecture (``docs/architecture/versions/``,
 gelées dès leur fichier écrit) et des archives — hors les actions de la
 feuille de route encore en cours, qui vivent, comme leurs notes
 (``docs/feuille_de_route/<action>/``, gelées avec l'action close sous
-``docs/archives/``), et les tableaux que ``proposition/scripts/chiffrage_plf.py``
-réécrit —, et l'identifiant de chaque entrée des registres. Un récit est
-gelé : s'il manque, il a été perdu ou réécrit. Une section d'état, elle,
-change avec le dépôt, et l'historique git garde ses versions. Un document
-``tenu`` aussi, qui dit ce que le site affiche : le test que ``zones.yaml``
-lui nomme le tient, et ce filet ne le gèle pas — il gelait le parcours de
-présentation, et chaque chiffre qui bougeait sur une page le disait perdu,
-quand son test l'obligeait à suivre la page. La référence ne
-se fige pas par dessus une perte : ``--figer`` refuse tant que le filet n'est
-pas vert. Elle se refige à la fin de chaque domaine, pour tenir à leur tour
-les récits nés depuis : ce qui n'est pas encore dans la référence n'est
-protégé que par ``--depuis``, quand on le lance.
+``docs/archives/``), et les tableaux que
+``proposition/scripts/chiffrage_plf.py`` réécrit —, et l'identifiant de chaque
+entrée des registres. Le test refuse qu'une entrée disparaisse, et qu'un
+paragraphe des archives, des notes de décision ou des versions de
+l'architecture (``GARDES``) manque : il a été perdu ou réécrit. Le récit qu'un
+autre document porte encore se corrige depuis le 1er janvier 2027, par
+décision du propriétaire, l'historique git en gardant le texte ;
+``--paragraphes`` dit ce qui en a changé. Une section d'état, elle, change
+avec le dépôt, et l'historique git garde ses versions. Un document ``tenu``
+aussi, qui dit ce que le site affiche : le test que ``zones.yaml`` lui nomme
+le tient, et ce filet ne le gèle pas — il gelait le parcours de présentation,
+et chaque chiffre qui bougeait sur une page le disait perdu, quand son test
+l'obligeait à suivre la page. La référence ne se fige pas par dessus une
+perte : ``--figer`` refuse tant que le filet n'est pas vert. Elle se refige à
+la fin de chaque domaine, pour tenir à leur tour les récits nés depuis : ce
+qui n'est pas encore dans la référence n'est protégé que par ``--depuis``,
+quand on le lance.
 
 Deux paragraphes sont les mêmes s'ils ne diffèrent que par les blancs, les
 dièses d'un titre, ou la valeur d'un chiffre ancré, que
@@ -119,6 +125,11 @@ VERSIONS = "docs/architecture/versions"
 
 #: Les dossiers gelés en entier, que zones.yaml les déclare ou non.
 TOUT_GELES = ("docs/decisions/", "docs/archives/", VERSIONS + "/")
+
+#: Ce dont le filet ne laisse rien se perdre ni se réécrire : ces dossiers, et
+#: la liste close des versions que le document d'architecture porte encore. Le
+#: récit d'un autre document se corrige, l'historique git en gardant le texte.
+GARDES = (*TOUT_GELES, "docs/architecture.md")
 
 #: Les états d'une ligne de veille, sous le nom que le vocabulaire des fiches
 #: leur a donné.
@@ -492,27 +503,28 @@ def figer(arbre: Arbre | None = None) -> dict:
 
 
 def verifier(reference: dict | None = None, arbre: Arbre | None = None, *,
-             verifier_paragraphes: bool | None = None) -> list[str]:
+             tous_les_recits: bool | None = None) -> list[str]:
     """Ce que la référence figée tient et que le dépôt n'a plus.
 
-    Par défaut sur le dépôt (`reference is None`), seules les entrées des
-    registres de données sont bloquantes : l'historique git garde la prose, qui
-    peut être nettoyée ou corrigée librement sans bloquer les sessions.
+    Par défaut sur le dépôt (`reference is None`), les entrées des registres et
+    les paragraphes que :data:`GARDES` nomme ; avec ``tous_les_recits``, ceux des
+    récits que les autres documents portent aussi.
     """
-    if verifier_paragraphes is None:
-        verifier_paragraphes = reference is not None
+    if tous_les_recits is None:
+        tous_les_recits = reference is not None
     if reference is None:
         reference = json.loads(REFERENCE.read_text(encoding="utf-8"))
     arbre = arbre or Arbre()
+    ici = tous_les_paragraphes(arbre)
     pertes = []
-    if verifier_paragraphes:
-        ici = tous_les_paragraphes(arbre)
-        for chemin, sections in reference.get("paragraphes", {}).items():
-            for section, empreintes in sections.items():
-                perdus = [e for e in empreintes if e not in ici]
-                if perdus:
-                    pertes.append(f"{chemin}, « {section} » : {len(perdus)} paragraphe(s) "
-                                  "gelé(s) introuvable(s) — perdu(s) ou réécrit(s)")
+    for chemin, sections in reference.get("paragraphes", {}).items():
+        if not (tous_les_recits or chemin.startswith(GARDES)):
+            continue
+        for section, empreintes in sections.items():
+            perdus = [e for e in empreintes if e not in ici]
+            if perdus:
+                pertes.append(f"{chemin}, « {section} » : {len(perdus)} paragraphe(s) "
+                              "gelé(s) introuvable(s) — perdu(s) ou réécrit(s)")
     registres = entrees(arbre)
     for registre, cles in reference.get("entrees", {}).items():
         disparues = sorted(set(cles) - set(registres.get(registre, {})))
@@ -526,7 +538,7 @@ def main() -> int:
     analyseur.add_argument("--depuis", metavar="REVISION",
                            help="compare cette révision au répertoire de travail")
     analyseur.add_argument("--paragraphes", action="store_true",
-                           help="vérifie aussi le gel mot-à-mot des anciens paragraphes de récit")
+                           help="vérifie aussi les récits que les autres documents portent")
     analyseur.add_argument("--figer", action="store_true",
                            help="écrit la référence figée, si rien n'est perdu")
     analyseur.add_argument("--accepter-les-pertes", action="store_true",
@@ -543,13 +555,13 @@ def main() -> int:
         return 1 if pertes else 0
 
     if arguments.figer:
-        pertes = (verifier(verifier_paragraphes=arguments.paragraphes)
+        pertes = (verifier(tous_les_recits=arguments.paragraphes)
                   if REFERENCE.is_file() else [])
         for perte in pertes:
             print(perte)
         if pertes and not arguments.accepter_les_pertes:
-            print("la référence ne se fige pas par-dessus une perte : retrouver ces "
-                  "entrées, ou, si elles ont été retirées exprès, refiger avec "
+            print("la référence ne se fige pas par-dessus une perte : retrouver ce qui "
+                  "manque, ou, s'il a été retiré ou réécrit exprès, refiger avec "
                   "--accepter-les-pertes et dire pourquoi dans le commit")
             return 1
         reference = figer()
@@ -562,7 +574,7 @@ def main() -> int:
         print(f"référence figée : {n} paragraphes gelés, {m} entrées de registres")
         return 0
 
-    pertes = verifier(verifier_paragraphes=arguments.paragraphes)
+    pertes = verifier(tous_les_recits=arguments.paragraphes)
     for perte in pertes:
         print(perte)
     print(f"{len(pertes)} perte(s)" if pertes else "rien de perdu")

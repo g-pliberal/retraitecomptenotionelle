@@ -178,9 +178,11 @@ pension, tel que la caisse l'applique. Une session qui y touche commence par
 `python scripts/veille_droit.py` et suit `docs/veille_droit.md`, en cherchant
 dans le JORF, LEGI et KALI par l'index de la DILA sans retélécharger les dumps.
 
-- **Autonomie complète sur le droit positif** : ne jamais demander au
-  propriétaire de trancher une règle juridique du système actuel. Si la source
-  n'est pas immédiate, escalader dans l'ordre sans rien inventer : (1) JORF,
+- **Autonomie sur le droit positif** : une règle que le texte tranche ne se
+  demande pas au propriétaire. Son avis ne se prend que si le texte est ambigu,
+  si la pratique de la caisse est inconnue et pourrait s'en écarter, ou si la
+  correction est un chantier lourd ou risqué (sa règle du 20 novembre 2026). Si
+  la source n'est pas immédiate, escalader sans rien inventer : (1) JORF,
   LEGI, circulaires et guides des caisses, BOSS, jurisprudence ; (2) archives
   publiques (JORF numérisé Gallica/BnF, rapports financiers des caisses, annexes
   PLF/PLFSS, Cour des comptes) ; (3) exemples publiés et calculettes officielles

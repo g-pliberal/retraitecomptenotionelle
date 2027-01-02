@@ -13,7 +13,7 @@ la règle, et ce qu'une session en fait.
 | Régime | Ce que le document affirme | Ce que le contrôle exige |
 |---|---|---|
 | `etat` | ce qui est vrai **aujourd'hui** | tout chiffre y est ancré sur une sonde qui le recalcule ; un chiffre nu est refusé |
-| `recit` | ce qui s'est passé **un jour** | qu'on n'y touche plus : ses chiffres sont justes à leur date, et `scripts/conservation.py` refuse qu'il se perde ou se réécrive |
+| `recit` | ce qui s'est passé **un jour** | que ses chiffres restent ceux de leur date ; aux archives, aux notes de décision et aux versions de l'architecture, `scripts/conservation.py` refuse qu'il se perde ou se réécrive, ailleurs il se corrige s'il est faux |
 | `produit` | ce qu'un script écrit | rien ici : le script a son test de péremption |
 | `tenu` | ce qui est vrai **aujourd'hui**, mais qu'aucune sonde ne sait recalculer : ce qu'une page du site affiche | que le test qu'il nomme (`test`) existe, le lise et le confronte à ce qu'il décrit ; ni ancre, ni gel, et sans ce test, `scripts/conservation.py` le gèle comme un récit |
 

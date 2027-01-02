@@ -1998,10 +1998,12 @@ action 130).
   chaque entrée des registres se retrouvent dans le nouveau rangement.
   C'est `scripts/conservation.py` : `--depuis HEAD` vérifie un déplacement
   avant qu'on le commite, et un test tient, contre une référence figée
-  (`tests/temoins/conservation.json`), les récits, les notes de décision, les
-  archives et les entrées des registres.
+  (`tests/temoins/conservation.json`), les archives, les notes de décision,
+  les versions de l'architecture et les entrées des registres. Le récit qu'un
+  autre document porte encore se corrige, l'historique git en gardant le
+  texte ; `--paragraphes` dit ce qui en a changé.
 - Il reste après la phase 8 : les domaines déplacent encore des fichiers, et
-  un récit ne se réécrit pas, quelle que soit la phase. Sa référence se
+  une archive ne se réécrit pas, quelle que soit la phase. Sa référence se
   refige à la fin de chaque domaine (`python scripts/conservation.py
   --figer`), pour tenir à leur tour les récits nés depuis. Elle ne se fige
   pas par-dessus une perte, sauf à l'accepter (`--accepter-les-pertes`) et

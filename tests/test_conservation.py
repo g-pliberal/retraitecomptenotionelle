@@ -2,14 +2,15 @@
 
 Les phases 1 à 8 ont déplacé la documentation et les registres sans changer
 un résultat, et les domaines en déplacent encore. Ce test joue le filet de
-``scripts/conservation.py`` : les paragraphes des récits, des notes de
-décision et des archives, et les entrées des registres, que la référence
-figée tient, doivent se retrouver quelque part dans le dépôt. Un récit
-réécrit y apparaît comme perdu : un récit est gelé.
+``scripts/conservation.py`` : les paragraphes des archives, des notes de
+décision et des versions de l'architecture, et les entrées des registres, que
+la référence figée tient, doivent se retrouver quelque part dans le dépôt. Une
+archive réécrite y apparaît comme perdue : une archive est gelée.
 """
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -38,7 +39,6 @@ def test_sur_le_depot_les_registres_restent_gardes_sans_geler_la_prose(tmp_path,
     registre.write_text("institutions:\n  insee:\n    jeux:\n      - id: ipc\n", encoding="utf-8")
     arbre = conservation.Arbre(racine=tmp_path)
     ref_fichier = tmp_path / "conservation.json"
-    import json
     ref_fichier.write_text(json.dumps(conservation.figer(arbre)), encoding="utf-8")
     monkeypatch.setattr(conservation, "REFERENCE", ref_fichier)
     monkeypatch.setattr(conservation, "RACINE", tmp_path)
@@ -51,6 +51,48 @@ def test_sur_le_depot_les_registres_restent_gardes_sans_geler_la_prose(tmp_path,
     registre.write_text("institutions:\n  insee:\n    jeux: []\n", encoding="utf-8")
     pertes = conservation.verifier()
     assert any("ipc" in perte for perte in pertes), pertes
+
+
+def test_sur_le_depot_les_archives_et_les_decisions_ne_s_effacent_pas(tmp_path, monkeypatch):
+    """Une archive, une note de décision, une version de l'architecture ne se
+    corrigent pas : elles disent ce qui a été, et leur effacement bloque l'envoi,
+    à la demande du propriétaire (27 septembre 2026, version 5.13 de
+    l'architecture). Le récit qu'un document vivant porte encore se corrige ; déplacé
+    vers une archive, un paragraphe gardé se retrouve."""
+    gardes = ["docs/archives/ancien.md", "docs/decisions/0001-un-choix.md",
+              "docs/architecture/versions/2027-01-01-un-domaine.md", "docs/architecture.md"]
+    (tmp_path / "data" / "reference" / "prose").mkdir(parents=True)
+    (tmp_path / conservation.ZONES).write_text(
+        "fichiers:\n  docs/recit.md:\n    defaut: recit\n"
+        "  docs/architecture.md:\n    defaut: recit\n", encoding="utf-8")
+    for chemin in [*gardes, "docs/recit.md"]:
+        fichier = tmp_path / chemin
+        fichier.parent.mkdir(parents=True, exist_ok=True)
+        fichier.write_text(f"# {fichier.stem}\n\nCe que dit {chemin}.\n\nLa suite.\n",
+                           encoding="utf-8")
+    reference = tmp_path / "conservation.json"
+    reference.write_text(json.dumps(conservation.figer(conservation.Arbre(racine=tmp_path))),
+                         encoding="utf-8")
+    monkeypatch.setattr(conservation, "REFERENCE", reference)
+    monkeypatch.setattr(conservation, "RACINE", tmp_path)
+    assert conservation.verifier() == []
+
+    def sans(chemin: str) -> str:
+        texte = (tmp_path / chemin).read_text(encoding="utf-8")
+        (tmp_path / chemin).write_text(texte.replace(f"Ce que dit {chemin}.\n\n", ""),
+                                       encoding="utf-8")
+        return texte
+
+    sans("docs/recit.md")
+    assert conservation.verifier() == []
+    for chemin in gardes:
+        texte = sans(chemin)
+        pertes = conservation.verifier()
+        assert len(pertes) == 1 and pertes[0].startswith(chemin), (chemin, pertes)
+        (tmp_path / "docs" / "archives" / "deplace.md").write_text(texte, encoding="utf-8")
+        assert conservation.verifier() == [], chemin
+        (tmp_path / "docs" / "archives" / "deplace.md").unlink()
+        (tmp_path / chemin).write_text(texte, encoding="utf-8")
 
 
 def test_un_paragraphe_deplace_se_reconnait():

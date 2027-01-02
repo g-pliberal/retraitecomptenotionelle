@@ -26,13 +26,15 @@ documentation, et où : `documentation.md`.
   prose : `python scripts/verifier_prose.py --corriger`. Les tableaux de
   `proposition/docs/chiffrage_plf.md` s'écrivent par
   `python proposition/scripts/chiffrage_plf.py`, jamais à la main.
-- **Les registres sont gardés, la prose se corrige librement** : l'historique
-  git conserve les anciens textes, donc un paragraphe périmé ou contradictoire
-  se corrige, se simplifie ou se supprime directement sans rituel. En revanche,
-  `scripts/conservation.py` protège toujours les entrées des registres de
-  données (`sources.yaml`, `inventaire.yaml`, `reformes.yaml`, `referents.yaml`)
-  contre toute perte accidentelle (`python scripts/conservation.py --figer`
-  quand des entrées neuves s'y ajoutent).
+- **Les registres et les archives sont gardés, le reste de la prose se corrige
+  librement** : l'historique git conserve les anciens textes, donc un
+  paragraphe périmé ou contradictoire se corrige, se simplifie ou se supprime
+  directement sans rituel. En revanche, `scripts/conservation.py` refuse
+  toujours la perte d'une entrée des registres de données (`sources.yaml`,
+  `inventaire.yaml`, `reformes.yaml`, `referents.yaml`) et celle d'un
+  paragraphe des archives (`docs/archives/`), des notes de décision ou des
+  versions de l'architecture (`docs/architecture.md`, § 12) ; `--figer` y
+  ajoute ce qui est né depuis, `--depuis HEAD` vérifie un déplacement.
 - **Les conflits du rebasage.** `pousser.sh` règle seul, au rebasage, ce que
   les scripts écrivent : un fichier marqué `-merge` dans `.gitattributes`
   garde la version de `main` ; un conflit de prose qui ne porte que sur des

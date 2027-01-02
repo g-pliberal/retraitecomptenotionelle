@@ -25,7 +25,10 @@ la conservation : `prose.md`.
   qui a été prouvé, ce qui bouge, ce qui reste non retrouvé). Une version de
   l'architecture (`docs/architecture/versions/<AAAA-MM-JJ>-<sujet>.md`, ouverte
   sur « # Version du <date> : <sujet> », sans numéro) ne s'écrit que lorsqu'une
-  décision modifie réellement l'architecture.
+  décision modifie réellement l'architecture. Les fiches et les limites
+  (`docs/limites/`, une partie par fichier) s'écrivent une fois, à la fin de
+  l'étape, sauf ce qu'un test exige plus tôt : une convention que le lecteur ne
+  peut pas deviner s'y déclare.
 - **Le bloc « Reprise »**, que récrit la session qui avance l'action
   (`CLAUDE.md`, « Économiser le contexte »), s'écrit pour un lecteur
   intelligent mais sans contexte — la session neuve, qui n'a vu ni les
