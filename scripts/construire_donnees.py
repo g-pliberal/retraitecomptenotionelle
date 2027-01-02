@@ -142,7 +142,7 @@ CALIBRATIONS = DONNEES / "derive" / "calibrations_mortalite.json"
 #: qu'un site en cache ne lise pas un paquet qu'il ne comprend pas : le site
 #: attend la sienne (``VERSION_PAQUET``, ``moteur/js/contexte.js``), et redemande
 #: au serveur un paquet qui n'a pas celle-là, depuis le 11 octobre 2026.
-VERSION = 61
+VERSION = 62
 
 
 def _serie(serie: SerieAnnuelle) -> dict:
@@ -559,6 +559,21 @@ def _debuts_de_carriere() -> dict:
                     generation, float(ligne["valeur"]), Fiabilite.depuis_texte(ligne["fiabilite"]))
     return {sexe: _serie(SerieAnnuelle(valeurs, "debuts_de_carriere", "lineaire"))
             for sexe, valeurs in ages.items()}
+
+
+def _ages_moyens_de_depart() -> dict:
+    """L'âge moyen de départ de chaque génération, que publie le COR : le bilan
+    d'une vie le met en regard du départ qu'il calcule
+    (`Contexte.ageMoyenDeDepart`, `contexte.js`)."""
+    import csv
+
+    chemin = DONNEES / "reference" / "macro" / "age_depart_generations.csv"
+    with chemin.open(encoding="utf-8") as flux:
+        ages = {int(ligne["generation"]): ValeurAnnuelle(
+                    int(ligne["generation"]), float(ligne["age"]),
+                    Fiabilite.depuis_texte(ligne["fiabilite"]))
+                for ligne in csv.DictReader(l for l in flux if not l.startswith("#"))}
+    return _serie(SerieAnnuelle(ages, "ages_moyens_de_depart", "lineaire"))
 
 
 def _caracteristiques_retraites() -> dict:
@@ -3272,6 +3287,7 @@ def construire(bilan: bytes, agregats: bytes) -> bytes:
         "credits_ministeres": _credits_ministeres(),
         "vie_en_couple": _vie_en_couple(),
         "debuts_de_carriere": _debuts_de_carriere(),
+        "ages_moyens_de_depart": _ages_moyens_de_depart(),
         "certification": journal_certification(DONNEES),
         # Le manifeste des sources n'entre pas dans le paquet — le site n'en
         # affiche pas le détail —, mais son COMPTE est un repère de la page

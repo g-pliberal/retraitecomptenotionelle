@@ -1,0 +1,13 @@
+date: "2027-01-02"
+session: "action 138, étape 9 : la génération 1915 au bilan d'une vie, partie avant la retraite à soixante ans"
+consulte: >-
+  Les fiches `decote_avant_1983` et `coefficients_anticipation_agirc_arrco`, et les textes qu'elles citent : le décret n° 45-0179, articles 70 et 70-2 ;
+  l'ordonnance n° 82-270 du 26 mars 1982. La loi du 28 mars 1882, article 4, et la loi du 9 août 1936 (LEGIARTI000006435589), sur l'âge de l'école obligatoire.
+  Du COR, le rapport annuel de juin 2026 (figures 2.5 et 4.5) et le document n° 10 de la séance du 15 février 2012 (graphiques 10 et 11).
+trouve: >-
+  Le taux plein de l'estimation se lisait sur la pension ramenée au maximum : avant 1983, une pension à 43,75 % y passait pour entière dès qu'elle était plafonnée.
+  Corrigé : le salarié né en 1915 a sa pension de base entière à 65 ans, la salariée à 63 ans en 1978. Aucun montant de pension ne bouge. Les cotisations
+  d'assurances sociales d'avant 1941 entrent dans ce que verse une vie.
+reste: >-
+  L'âge du taux plein des cas types (`ageTauxPleinDroit`) lit la durée comme si elle annulait la minoration avant le 1er avril 1983 : la grille du coût fait partir à
+  60 ans, à pension réduite, le salarié au salaire moyen né de 1905 à 1920. Les arrêtés qui partageaient la cotisation d'assurances sociales, à lire au fac-similé.

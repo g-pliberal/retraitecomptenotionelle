@@ -2031,8 +2031,8 @@ institutions:
           annuel de juin 2026, partie 4, chapitre 2
         url: https://www.cor-retraites.fr/sites/default/files/2026-06/Donn%C3%A9es_RA2026_P4_0.xlsx
         acces: fichier
-        statut_integration: controle
-        cible: tests/temoins/cor_age_depart_generations_2026.json
+        statut_integration: automatise
+        cible: data/reference/macro/age_depart_generations.csv
         recuperation: scripts/fetch/cor_age_depart_generations.py
         millesime: juin 2026
         note: >-
@@ -2042,8 +2042,11 @@ institutions:
           pour la génération 1906, 60,4 pour celle de 1948, puis autour de
           64,6 depuis les générations des années 1975 (64,5 au sommaire du
           classeur). La part des résidents de chaque âge retraités au 31
-          décembre 2024 (figure 4.6) s'y est ajoutée. Il n'alimente aucune
-          valeur : `tests/test_facteurs_depense.py` y confronte l'âge moyen de
+          décembre 2024 (figure 4.6) s'y est ajoutée. La page Simuler affiche
+          l'âge moyen de chaque génération sous celui que le bilan d'une vie
+          calcule (action 138, étape 9) ; aucun calcul ne s'en sert. Les trois
+          figures sont dans `tests/temoins/cor_age_depart_generations_2026.json` :
+          `tests/test_facteurs_depense.py` y confronte l'âge moyen de
           départ de la grille du coût, pesé à ses poids, et la forme de ses
           départs (`scripts/facteurs_depense.py --ages`, action 138, étape 3) :
           telle que `cout.py` la fait partir, la grille précède le COR de sept

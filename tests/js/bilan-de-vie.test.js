@@ -164,9 +164,9 @@ const enMois = (...ages) => ages.map(([ans, mois = 0]) => 12 * ans + mois);
  */
 test("chaque génération commence à l'âge de son époque", () => {
   assert.deepEqual(debutsDe(), enMois(
-    [19, 4], [19, 4], [18, 8], [19, 1], [20, 4], [21, 10], [22, 5], [22, 5]));
+    [19, 4], [19, 4], [19, 4], [18, 8], [19, 1], [20, 4], [21, 10], [22, 5], [22, 5]));
   assert.deepEqual(debutsDe({ sexe: "F" }), enMois(
-    [19, 1], [19, 1], [18, 8], [19, 3], [20, 11], [22, 4], [22, 1], [22, 1]));
+    [19, 1], [19, 1], [19, 1], [18, 8], [19, 3], [20, 11], [22, 4], [22, 1], [22, 1]));
   // Un médecin installé à 28 ans reste un débutant tardif de chaque génération.
   assert.deepEqual(debutsDe({ statut: "medecin_liberal", debut: "28" }),
     debutsDe().map((mois) => mois + 12 * 6));
@@ -175,7 +175,8 @@ test("chaque génération commence à l'âge de son époque", () => {
 });
 
 /**
- * L'école est obligatoire jusqu'à quatorze ans (loi du 9 août 1936), et jusqu'à
+ * L'école est obligatoire jusqu'à treize ans (loi du 28 mars 1882, art. 4), jusqu'à
+ * quatorze pour qui ne les a pas le 13 août 1936 (loi du 9 août 1936), et jusqu'à
  * seize pour qui a six ans à partir du 1er janvier 1959 (ordonnance n° 59-45 du
  * 6 janvier 1959, art. 1er), donc né depuis 1953. Qui a commencé plus tôt que
  * cela, en apprentissage, garde son âge. À l'autre bout, la saisie n'accepte pas
@@ -183,12 +184,99 @@ test("chaque génération commence à l'âge de son époque", () => {
  */
 test("aucune génération ne commence avant la fin de l'école, ni après quarante ans", () => {
   assert.deepEqual(debutsDe({ debut: "16" }), enMois(
-    [14], [14], [14], [16], [16], [16], [16, 5], [16, 5]));
+    [13, 4], [14], [14], [14], [16], [16], [16], [16, 5], [16, 5]));
   assert.deepEqual(debutsDe({ debut: "15" }), enMois(
-    [14], [14], [14], [15], [15], [15], [15, 5], [15, 5]));
+    [13], [14], [14], [14], [15], [15], [15], [15, 5], [15, 5]));
   const ne = (champs) => saisieDe({ naissance: "1950-01-01", ...champs });
   assert.equal(contexte.debutDansLaGeneration(ne({ debut: "38" }), 2005), 40);
   assert.equal(contexte.debutDansLaGeneration(ne({ debut: "30" }), 2005), 33 + 10 / 12);
+});
+
+/**
+ * Depuis juillet 1930, les assurances sociales prélèvent 8 % du salaire, moitié sur
+ * l'assuré, moitié sur l'employeur, et en affectent la moitié « à la couverture du
+ * risque vieillesse » (loi du 5 avril 1928, art. 2, § 3, rédaction du 30 avril 1930) ;
+ * 7 % en 1936 (décret-loi du 28 octobre 1935, art. 40). Placées jusqu'à la fin de
+ * 1940, ces cotisations n'entrent dans aucun compte notionnel. La paie les a
+ * supportées pourtant, et leurs trimestres sont dans la pension (CSS, R. 351-9) :
+ * chaque système les verse, comme le reste de la carrière.
+ */
+test("les cotisations d'avant 1941 sont versées, quoiqu'aucun compte ne les porte", () => {
+  const comparaison = contexte.simuler(saisieDe({
+    naissance: "1915-01-01", debut: "19", liquidation: "65", salaire: "0.5" }));
+  const aSesRegles = contexte.simulateur(comparaison.parametres);
+  const systemes = Object.entries(fluxDesSystemes(aSesRegles, comparaison));
+  assert.ok(systemes.length > 1);
+  for (const [scenario, { cotisations, revenus }] of systemes) {
+    assert.equal(Math.min(...cotisations.keys()), 1934, scenario);
+    for (let annee = 1934; annee <= 1941; annee += 1) {
+      proche(cotisations.get(annee) / revenus.get(annee), annee === 1936 ? 0.035 : 0.04, 1e-9,
+        `${scenario}, ${annee}`);
+    }
+  }
+});
+
+/**
+ * Hors des assurances sociales, les années d'avant 1941 se comptent comme les
+ * suivantes : les chemins de fer prélèvent « une part ouvrière de 5 % » jusqu'en 1946
+ * (Institut d'histoire sociale des cheminots, cahier n° 42, 2011, p. 7) ; aucun texte
+ * lu ne change en 1941 la retenue du fonctionnaire.
+ */
+test("la retenue des régimes spéciaux est la même en 1940 et en 1941", () => {
+  const tauxDe = (statut) => {
+    const comparaison = contexte.simuler(saisieDe({
+      naissance: "1915-01-01", debut: "19", liquidation: "60", statut }));
+    const { cotisations, revenus } = fluxDesSystemes(
+      contexte.simulateur(comparaison.parametres), comparaison).actuel;
+    return [1934, 1940, 1941].map((annee) => cotisations.get(annee) / revenus.get(annee));
+  };
+  for (const taux of tauxDe("agent_sncf")) proche(taux, 0.05, 1e-9, "SNCF");
+  const [debut, avant, apres] = tauxDe("fonctionnaire_etat");
+  proche(debut, apres, 1e-9, "fonctionnaire, 1934");
+  proche(avant, apres, 1e-9, "fonctionnaire, 1940");
+});
+
+/**
+ * Avant le 1er avril 1983, le taux de la pension du régime général croît avec
+ * l'âge seul : 25 % à soixante ans, cinq points de plus par an, 50 % à
+ * soixante-cinq (décret n° 45-0179 du 29 décembre 1945, art. 70). L'homme né le
+ * 1er janvier 1915 n'a donc le taux plein qu'en 1980 ; la femme de trente-sept ans
+ * et demi d'assurance l'a dès soixante-trois ans en 1978 (loi n° 77-774 du 12 juillet
+ * 1977 ; art. 70-2, c). L'ordonnance n° 82-270 le donne à soixante ans à la
+ * génération 1930. Un maximum n'est pas un taux plein : au salaire moyen, la
+ * pension de 1978 atteint la moitié du plafond dès 43,75 %, et l'âge ne dépend pas
+ * du salaire.
+ */
+test("avant 1983, une pension ramenée au maximum n'est pas au taux plein", () => {
+  const departs = (champs) => contexte.bilanDeVieGenerations(saisieDe(champs))
+    .slice(0, 2).map((bilan) => [bilan.generation, bilan.age_depart]);
+  for (const salaire of ["0.5", "1.0", "2.0"]) {
+    assert.deepEqual(departs({ salaire }), [[1915, 65], [1930, 60]], salaire);
+    assert.deepEqual(departs({ salaire, sexe: "F" }), [[1915, 63], [1930, 60]], salaire);
+  }
+});
+
+/**
+ * L'âge moyen de départ de chaque génération, tous métiers et toutes carrières,
+ * que publie le COR (rapport annuel de juin 2026, figure 4.5), de 1906 à 2000, une
+ * sur deux ou sur trois avant 1942 : il ne dit rien de celles de 1917 ni de 2005, et
+ * la page n'en déduit rien. Le tableau suit une carrière sans interruption,
+ * partie dès le taux plein. De 1930 à 1975, elle devance la moyenne d'un an et demi
+ * au plus : celle-ci compte les carrières incomplètes, qui attendent. En 1915, elle
+ * la suit de deux ans : la moyenne compte les fonctionnaires, les régimes spéciaux
+ * et les départs à pension réduite. En 1990, les deux se tiennent à six mois près.
+ */
+test("les départs du tableau suivent l'âge moyen de chaque génération", () => {
+  const serie = contexte.bilanDeVieGenerations(saisieDe());
+  const publies = serie.map(({ generation }) => contexte.ageMoyenDeDepart(generation));
+  assert.deepEqual(publies.map((age) => (age === null ? null : Number(age.toFixed(1)))),
+    [62.8, 61.0, 60.9, 60.4, 61.9, 63.5, 64.5, 64.6, null]);
+  assert.deepEqual(
+    [1905, 1906, 1915, 1917, 1918, 2000, 2001].map((g) => contexte.ageMoyenDeDepart(g) === null),
+    [true, false, false, true, false, false, true]);
+  const ecarts = serie.slice(0, -1).map(({ age_depart }, rang) => age_depart - publies[rang]);
+  proche(ecarts[0], 2.2, 0.05, "1915");
+  for (const ecart of ecarts.slice(1)) assert.ok(ecart > -1.5 && ecart < 0.45, `${ecarts}`);
 });
 
 /**
@@ -294,11 +382,29 @@ const generationsDe = (statut) => contexte.bilanDeVieGenerations(saisieDe({ stat
 
 /**
  * Le corps des ingénieurs du contrôle de la navigation aérienne naît de la loi
- * n° 89-1007 du 31 décembre 1989 : entré à 22 ans en 1962, en 1970, en 1977 ou
- * en 1987, on y aurait travaillé des années sans cotiser ni acquérir de droits.
+ * n° 89-1007 du 31 décembre 1989 : entré en 1959, en 1966, en 1974 ou en 1985, on y
+ * aurait travaillé des années sans cotiser ni acquérir de droits. De même du
+ * non-salarié entré en 1934 : ses régimes naissent en 1949 (loi n° 48-101 du
+ * 17 janvier 1948).
  */
 test("une génération entrée avant la naissance du statut n'a pas de ligne", () => {
   assert.deepEqual(generationsDe("icna"), [1975, 1990, 2005]);
+  for (const statut of ["medecin_liberal", "artisan", "notaire", "auxiliaire_medical"]) {
+    assert.deepEqual(generationsDe(statut), GENERATIONS_BILAN_DE_VIE.slice(1), statut);
+  }
+});
+
+/**
+ * Le régime des cultes, créé par la loi n° 78-4 du 2 janvier 1978, ne cotise que
+ * depuis le 1er janvier 1979, et valide sans rien demander les années d'avant : au
+ * ministre né en 1915, une seule année de cotisations pour toute une carrière, un
+ * euro en aurait rendu quarante. La première génération qui n'a travaillé qu'après
+ * est celle de 1965.
+ */
+test("une génération validée sans cotiser n'a pas de ligne", () => {
+  for (const statut of ["ministre_du_culte", "membre_congregation"]) {
+    assert.deepEqual(generationsDe(statut), [1965, 1975, 1990, 2005], statut);
+  }
 });
 
 /**
@@ -313,10 +419,7 @@ test("un vieux forfait qu'on ne connaît pas n'invente pas de bilan", () => {
   assert.deepEqual(generationsDe("avocat"), [1948, 1955, 1965, 1975, 1990, 2005]);
   assert.deepEqual(generationsDe("chirurgien_dentiste_ou_sage_femme"),
     [1940, 1948, 1955, 1965, 1975, 1990, 2005]);
-  for (const statut of ["salarie_prive_non_cadre", "medecin_liberal", "artisan", "notaire",
-    "auxiliaire_medical"]) {
-    assert.deepEqual(generationsDe(statut), [...GENERATIONS_BILAN_DE_VIE], statut);
-  }
+  assert.deepEqual(generationsDe("salarie_prive_non_cadre"), [...GENERATIONS_BILAN_DE_VIE]);
 });
 
 /** Qui est né un 29 février se rejoue aussi dans une année qui n'en a pas. */

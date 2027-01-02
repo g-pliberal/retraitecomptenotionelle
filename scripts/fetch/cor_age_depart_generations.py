@@ -38,6 +38,11 @@ toutes les personnes qui ont liquidé un droit, mortes avant 66 ans comprises.
 
 Le témoin est versionné : les tests le relisent sans réseau. ``--fichier``
 lit le classeur déjà téléchargé.
+
+CE QUE LE SITE EN LIT. La figure 4.5 seule, dans
+``data/reference/macro/age_depart_generations.csv`` : le bilan d'une vie, sur la
+page Simuler, met l'âge moyen de chaque génération en regard du départ qu'il
+calcule (action 138, étape 9). Aucun calcul ne s'en sert.
 """
 
 from __future__ import annotations
@@ -57,6 +62,34 @@ RACINE = Path(__file__).resolve().parents[2]
 URL = ("https://www.cor-retraites.fr/sites/default/files/2026-06/"
        "Donn%C3%A9es_RA2026_P4_0.xlsx")
 SORTIE = RACINE / "tests" / "temoins" / "cor_age_depart_generations_2026.json"
+SERIE = RACINE / "data" / "reference" / "macro" / "age_depart_generations.csv"
+ENTETE_SERIE = """\
+# Âge moyen de départ à la retraite par génération, tous régimes et toutes carrières
+# source_id: cor_age_depart_generations
+# unite: années
+# fiabilite:
+#   haute    (1906-1954) : observé par la DREES, dans l'EIR et le modèle
+#             Ancetre, et publié par le COR (rapport annuel de juin 2026,
+#             figure 4.5) ; une génération sur deux ou sur trois avant 1942.
+#   projetee (1955-2000) : projeté par le COR des évolutions du modèle
+#             TRAJECTOiRE, sous la législation de juin 2026, suspension de la
+#             réforme de 2023 comprise.
+#
+# CE QUE CET ÂGE EST, ET CE QU'IL N'EST PAS
+# ------------------------------------------
+# La moyenne de tous ceux qui ont liquidé un droit, morts avant 66 ans
+# compris : carrières complètes et incomplètes, privé, public et régimes
+# spéciaux, pensions entières et réduites. Ce n'est l'âge d'aucune carrière en
+# particulier.
+#
+# À QUOI CETTE SÉRIE SERT
+# ------------------------
+# Au bilan d'une vie de la page Simuler, qui la met en regard du départ qu'il
+# calcule pour chaque génération. Aucun calcul ne s'en sert.
+#
+# Écrit par scripts/fetch/cor_age_depart_generations.py : ne pas modifier à la
+# main. Un test la confronte au témoin que le même script écrit.
+"""
 ENTETES = {"User-Agent": "retraite-notionnelle/0.1 (recherche publique)"}
 FEUILLE_AGES = "Fig. 4.5"
 FEUILLE_AVANT = "Fig. 4.7"
@@ -169,6 +202,14 @@ def lire_par_age(grille: dict) -> dict[str, dict[str, float]]:
     return resultat
 
 
+def serie_du_site(ages: dict[str, dict[str, float]]) -> str:
+    """La figure 4.5 en CSV : l'âge observé où la DREES l'observe, l'âge projeté
+    après."""
+    lignes = [f"{generation},{age:.3f},{'haute' if generation in ages['observe'] else 'projetee'}"
+              for generation, age in sorted((ages["projete"] | ages["observe"]).items())]
+    return ENTETE_SERIE + "\n".join(["generation,age,fiabilite", *lignes]) + "\n"
+
+
 def controler(temoin: dict) -> list[str]:
     """Ce que le chapitre 2 de la partie 4 imprime, à l'arrondi près : 64,2
     ans pour la génération 1906, 60,9 pour celle de 1932, autour de 64,6 depuis
@@ -250,7 +291,9 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     SORTIE.write_text(json.dumps(temoin, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
                       encoding="utf-8")
-    print(f"{SORTIE.relative_to(RACINE)} écrit")
+    SERIE.write_text(serie_du_site(temoin["age_moyen_de_depart"]), encoding="utf-8")
+    for chemin in (SORTIE, SERIE):
+        print(f"{chemin.relative_to(RACINE)} écrit")
     return 0
 
 

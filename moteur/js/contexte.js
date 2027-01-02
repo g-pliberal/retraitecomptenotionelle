@@ -80,13 +80,18 @@ function refusDePension(trouve, constants) {
 }
 
 /**
- * L'école est obligatoire jusqu'à quatorze ans (loi du 9 août 1936), et jusqu'à
- * seize pour les enfants qui ont six ans à partir du 1er janvier 1959 (ordonnance
- * n° 59-45 du 6 janvier 1959, art. 1er) : ceux nés depuis 1953.
+ * L'école est obligatoire jusqu'à treize ans (loi du 28 mars 1882, art. 4). Elle
+ * l'est jusqu'à quatorze pour qui n'en a pas treize le 13 août 1936, où la loi du
+ * 9 août 1936 prend effet : la génération 1924 est la première à l'être entière.
+ * Et jusqu'à seize pour les enfants qui ont six ans à partir du 1er janvier 1959
+ * (ordonnance n° 59-45 du 6 janvier 1959, art. 1er) : ceux nés depuis 1953.
  */
+const PREMIERE_GENERATION_A_L_ECOLE_JUSQU_A_QUATORZE_ANS = 1924;
 const PREMIERE_GENERATION_A_L_ECOLE_JUSQU_A_SEIZE_ANS = 1953;
-const finDeLEcole = (generation) => (
-  generation < PREMIERE_GENERATION_A_L_ECOLE_JUSQU_A_SEIZE_ANS ? 14 : 16);
+const finDeLEcole = (generation) => {
+  if (generation < PREMIERE_GENERATION_A_L_ECOLE_JUSQU_A_QUATORZE_ANS) return 13;
+  return generation < PREMIERE_GENERATION_A_L_ECOLE_JUSQU_A_SEIZE_ANS ? 14 : 16;
+};
 
 /**
  * La version du paquet que ce code lit (`VERSION`, dans
@@ -99,7 +104,7 @@ const finDeLEcole = (generation) => (
  * 11 octobre 2026, `index.html` redemande au serveur tout paquet qui n'a pas
  * cette version, et aucune page n'a plus à savoir qu'il en existe d'autres.
  */
-export const VERSION_PAQUET = 61;
+export const VERSION_PAQUET = 62;
 
 /**
  * Combien d'agrégats le contexte garde en mémoire, tous jeux de règles
@@ -465,6 +470,17 @@ export class Contexte {
    */
   debutsDeCarriere(sexe) {
     return SerieAnnuelle.depuisPaquet("debuts_de_carriere", this.paquet.debuts_de_carriere[sexe]);
+  }
+
+  /**
+   * L'âge moyen de départ à la retraite d'une génération, tous métiers et toutes
+   * carrières, tel que le COR le publie (`age_depart_generations.csv`) ; `null` pour
+   * celles qu'il ne publie pas : avant 1906, après 2000, et une sur deux ou deux sur
+   * trois avant 1942.
+   */
+  ageMoyenDeDepart(generation) {
+    const { annees, valeurs } = this.paquet.ages_moyens_de_depart;
+    return valeurs[annees.indexOf(generation)] ?? null;
   }
 
   /**

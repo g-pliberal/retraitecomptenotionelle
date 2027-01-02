@@ -278,7 +278,9 @@ export class Liquidation {
  * décote et la surcote neutralisées : c'est la seule réponse qui vaille pour
  * tous, car chaque régime compte sa décote à sa façon — sur la durée de tous
  * les régimes, sur ses seules annuités, sur les services du militaire. Une
- * carrière courte la proratise encore, sans la minorer.
+ * carrière courte la proratise encore, sans la minorer. Le maximum des pensions
+ * non plus ne fait pas un taux plein : les deux se comparent avant lui, sans quoi
+ * la pension de 1978, à 43,75 %, passait pour entière dès qu'il la ramenait.
  */
 export function sansMinoration(moteur, carriere, regimes) {
   const releve = construire(moteur, carriere);
@@ -286,7 +288,7 @@ export function sansMinoration(moteur, carriere, regimes) {
   const contexte = new Contexte(moteur);
   const montants = (sous) => new Map(
     liquiderChaqueRegime(moteur, releve, ouverture, sous, regimes).regimes
-      .map(({ regime, montant }) => [regime, montant]));
+      .map((p) => [p.regime, p.montant + (p.ecretement_du_maximum ?? 0.0)]));
   const servis = montants(contexte);
   return [...montants(contexte.neutralisant("decote_surcote"))].every(
     ([code, entier]) => (servis.get(code) ?? 0.0) > entier - 0.005);

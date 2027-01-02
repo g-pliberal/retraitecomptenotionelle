@@ -1,0 +1,101 @@
+# Âge moyen de départ à la retraite par génération, tous régimes et toutes carrières
+# source_id: cor_age_depart_generations
+# unite: années
+# fiabilite:
+#   haute    (1906-1954) : observé par la DREES, dans l'EIR et le modèle
+#             Ancetre, et publié par le COR (rapport annuel de juin 2026,
+#             figure 4.5) ; une génération sur deux ou sur trois avant 1942.
+#   projetee (1955-2000) : projeté par le COR des évolutions du modèle
+#             TRAJECTOiRE, sous la législation de juin 2026, suspension de la
+#             réforme de 2023 comprise.
+#
+# CE QUE CET ÂGE EST, ET CE QU'IL N'EST PAS
+# ------------------------------------------
+# La moyenne de tous ceux qui ont liquidé un droit, morts avant 66 ans
+# compris : carrières complètes et incomplètes, privé, public et régimes
+# spéciaux, pensions entières et réduites. Ce n'est l'âge d'aucune carrière en
+# particulier.
+#
+# À QUOI CETTE SÉRIE SERT
+# ------------------------
+# Au bilan d'une vie de la page Simuler, qui la met en regard du départ qu'il
+# calcule pour chaque génération. Aucun calcul ne s'en sert.
+#
+# Écrit par scripts/fetch/cor_age_depart_generations.py : ne pas modifier à la
+# main. Un test la confronte au témoin que le même script écrit.
+generation,age,fiabilite
+1906,64.219,haute
+1909,64.208,haute
+1912,63.009,haute
+1915,62.796,haute
+1918,62.172,haute
+1920,62.619,haute
+1922,62.270,haute
+1924,61.983,haute
+1926,61.566,haute
+1928,61.176,haute
+1930,60.970,haute
+1932,60.900,haute
+1934,60.781,haute
+1936,60.967,haute
+1938,60.830,haute
+1940,60.932,haute
+1942,60.815,haute
+1943,60.747,haute
+1944,60.815,haute
+1945,60.783,haute
+1946,60.581,haute
+1947,60.449,haute
+1948,60.384,haute
+1949,60.350,haute
+1950,60.477,haute
+1951,60.631,haute
+1952,61.105,haute
+1953,61.472,haute
+1954,61.765,haute
+1955,61.918,projetee
+1956,62.046,projetee
+1957,62.139,projetee
+1958,62.283,projetee
+1959,62.291,projetee
+1960,62.445,projetee
+1961,62.642,projetee
+1962,62.910,projetee
+1963,63.083,projetee
+1964,63.225,projetee
+1965,63.481,projetee
+1966,63.698,projetee
+1967,63.970,projetee
+1968,64.064,projetee
+1969,64.151,projetee
+1970,64.180,projetee
+1971,64.187,projetee
+1972,64.222,projetee
+1973,64.322,projetee
+1974,64.417,projetee
+1975,64.496,projetee
+1976,64.511,projetee
+1977,64.493,projetee
+1978,64.486,projetee
+1979,64.475,projetee
+1980,64.474,projetee
+1981,64.440,projetee
+1982,64.440,projetee
+1983,64.476,projetee
+1984,64.513,projetee
+1985,64.558,projetee
+1986,64.565,projetee
+1987,64.564,projetee
+1988,64.549,projetee
+1989,64.559,projetee
+1990,64.583,projetee
+1991,64.592,projetee
+1992,64.594,projetee
+1993,64.589,projetee
+1994,64.601,projetee
+1995,64.591,projetee
+1996,64.598,projetee
+1997,64.568,projetee
+1998,64.571,projetee
+1999,64.571,projetee
+2000,64.557,projetee

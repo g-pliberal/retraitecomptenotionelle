@@ -43,6 +43,7 @@ Ce module tient trois choses :
 
 from __future__ import annotations
 
+import csv
 import importlib.util
 import json
 import math
@@ -674,6 +675,35 @@ def test_le_temoin_du_cor_dit_sa_source_et_redonne_ses_ages_de_depart():
     assert round(partis["59"]["1949"], 2) == 0.22
     assert round(partis["60"]["1953"], 1) == 0.3
     assert round(temoin["retraites_par_age_en_2024"]["ensemble"]["62"], 3) == 0.481
+
+
+def test_le_site_affiche_l_age_moyen_de_depart_que_le_cor_publie():
+    """Le bilan d'une vie, sur la page Simuler, met cet âge en regard de celui de
+    chaque génération (``Contexte.ageMoyenDeDepart``, ``moteur/js/contexte.js``).
+    « 64,2 ans pour la génération née en 1906 à 60,9 ans pour celle née en
+    1932 » (p. 215) ; observé jusqu'à la génération 1954, projeté jusqu'à celle
+    de 2000. Le fichier que le paquet lit redonne toute la figure 4.5, au
+    millième d'an près, et le paquet tout le fichier."""
+    from retraite_notionnelle.donnees.chargement import Fiabilite
+
+    figure = json.loads(TEMOIN_COR_AGES.read_text(encoding="utf-8"))["age_moyen_de_depart"]
+    publies = {int(g): age for g, age in (figure["projete"] | figure["observe"]).items()}
+    with (RACINE / "data/reference/macro/age_depart_generations.csv").open(encoding="utf-8") as flux:
+        lignes = {int(l["generation"]): l
+                  for l in csv.DictReader(l for l in flux if not l.startswith("#"))}
+    assert sorted(lignes) == sorted(publies)
+    assert {g: float(l["age"]) for g, l in lignes.items()} == pytest.approx(publies, abs=5.01e-4)
+    assert {g for g, l in lignes.items() if l["fiabilite"] == "haute"} == {
+        int(g) for g in figure["observe"]}
+
+    paquet = json.loads((RACINE / "moteur" / "donnees.json").read_text(encoding="utf-8"))
+    serie = paquet["ages_moyens_de_depart"]
+    ages = dict(zip(serie["annees"], serie["valeurs"], strict=True))
+    assert ages == {g: float(l["age"]) for g, l in lignes.items()}
+    assert (round(ages[1906], 1), round(ages[1932], 1), round(ages[2000], 1)) == (64.2, 60.9, 64.6)
+    assert serie["fiabilites"] == [int(Fiabilite.depuis_texte(l["fiabilite"]))
+                                   for _g, l in sorted(lignes.items())]
+    assert serie["interpolation"] == "lineaire"
 
 
 def test_l_age_moyen_de_depart_pese_chaque_cohorte_du_poids_de_son_cas_type_a_65_ans():

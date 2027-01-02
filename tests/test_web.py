@@ -7512,9 +7512,12 @@ def test_la_page_ne_dit_aucune_prestation_temporaire_a_qui_n_en_a_pas(page):
 _VIE_AU_SALAIRE_MOYEN = {
     "naissance": "1982", "sexe": "H", "statut": "salarie_prive_non_cadre", "debut": "22",
     "liquidation": "64", "unite_revenu": "moyen", "salaire": "1.0", "profil": "ascendant"}
+#: Ce que le tableau dit de la génération partie avant la réforme de 1983, quand
+#: elle aurait eu droit à soixante ans après elle.
+_AVANT_SOIXANTE_ANS = " (avant la retraite à 60 ans)"
 #: Les générations du tableau, hors celle du lecteur.
-_GENERATIONS_DU_BILAN = ["1930", "1940", "1948 (baby-boom)", "1955", "1965", "1975", "1990",
-                         "2005 (gén. Z)"]
+_GENERATIONS_DU_BILAN = [f"1915{_AVANT_SOIXANTE_ANS}", "1930", "1940", "1948 (baby-boom)",
+                         "1955", "1965", "1975", "1990", "2005 (gén. Z)"]
 
 
 #: La colonne de ce que rend un euro cotisé dans l'unité du reste de la page.
@@ -7564,12 +7567,13 @@ def test_la_ligne_vous_du_bilan_de_vie_est_celle_de_la_phrase(page, nom, change,
     for corps in (page("/simuler", **requete), site("neutre").rendre("/simuler", requete)[1]):
         texte, rangees = _bilan_de_vie(corps)
         vous = rangees[f"{requete['naissance']} (vous)"]
-        assert vous["Départ"] == depart, nom
+        assert vous["Départ"].startswith(f"{depart} moyenne 64,"), (nom, vous["Départ"])
         for colonne in ("Salaires nets", "Retraite nette", "Total sur la vie",
                         "Cotisations retraite", "Pour 1 € cotisé", _EN_EUROS_CONSTANTS):
             assert vous[colonne] in texte, (nom, colonne, vous[colonne], texte)
-        assert sorted(rangees) == sorted([f"{requete['naissance']} (vous)",
-                                          *_GENERATIONS_DU_BILAN]), nom
+        assert sorted(tete.removesuffix(_AVANT_SOIXANTE_ANS) for tete in rangees) == sorted(
+            [f"{requete['naissance']} (vous)",
+             *(tete.removesuffix(_AVANT_SOIXANTE_ANS) for tete in _GENERATIONS_DU_BILAN)]), nom
         assert list(rangees) == sorted(rangees, key=lambda tete: (tete[:4], "vous" in tete)), nom
         for generation, rangee in rangees.items():
             salaires, retraite, total, cotisations = (
@@ -7589,14 +7593,82 @@ def test_le_bilan_de_vie_fait_commencer_chaque_generation_a_l_age_de_son_epoque(
     for corps in (page("/simuler", **_VIE_AU_SALAIRE_MOYEN),
                   site("neutre").rendre("/simuler", _VIE_AU_SALAIRE_MOYEN)[1]):
         texte, rangees = _bilan_de_vie(corps)
-        assert {nom: rangee["Début"] for nom, rangee in rangees.items()} == {
-            "1930": "19 ans 4 mois", "1940": "19 ans 4 mois",
+        assert {nom.removesuffix(_AVANT_SOIXANTE_ANS): rangee["Début"]
+                for nom, rangee in rangees.items()} == {
+            "1915": "19 ans 4 mois", "1930": "19 ans 4 mois", "1940": "19 ans 4 mois",
             "1948 (baby-boom)": "18 ans 8 mois", "1955": "19 ans 1 mois",
             "1965": "20 ans 4 mois", "1975": "21 ans 10 mois", "1982 (vous)": "22 ans",
             "1990": "22 ans 5 mois", "2005 (gén. Z)": "22 ans 5 mois"}
         assert "commencé à l'âge de son époque" in texte, texte
         assert ("19,6 ans pour les hommes nés en 1942, 22,7 ans pour ceux nés en 1990" in texte
                 ), texte
+
+
+@pytest.mark.parametrize("nom,change,avant", [
+    ("salarié du privé", {}, "65 ans"),
+    ("salariée du privé", {"sexe": "F"}, "63 ans"),
+    ("fonctionnaire de l'État", {"statut": "fonctionnaire_etat"}, None),
+    ("agent de conduite", {"statut": "agent_sncf_conduite", "liquidation": "57"}, None),
+    ("médecin", {"statut": "medecin_liberal"}, None),
+    ("chirurgien-dentiste", {"statut": "chirurgien_dentiste_ou_sage_femme"}, None),
+    ("agent de la chambre de commerce de Paris", {"statut": "agent_cci_paris"}, None),
+])
+def test_le_bilan_de_vie_montre_la_retraite_a_soixante_ans(page, nom, change, avant):
+    """Le 1er avril 1983 donne dès 60 ans la pension de base entière que le salarié
+    n'avait qu'à 65 (décret n° 45-0179, article 70 ; ordonnance n° 82-270) ; la
+    salariée de 37 ans et demi d'assurance l'avait à 63 ans en 1978, à 60 depuis 1979
+    (article 70-2, c). La complémentaire, elle, attendait 65 ans : la phrase ne parle
+    que de la base. La génération 1930 est la première du tableau à partir à 60 ans ;
+    la ligne d'avant le montre, et la phrase dit ce que la suivante y gagne, aux
+    années que le tableau compte. Le fonctionnaire partait déjà à 60 ans, l'agent de
+    conduite à 50 ; le régime du médecin naît en 1949, et la génération 1915 n'y a pas
+    de ligne. Le dentiste né en 1940, le premier du sien, part lui aussi après 60 ans,
+    et le suivant à 60 : mais c'est en 2003. Et l'agent de la chambre de commerce de
+    Paris a son propre régime depuis 1949 : la réforme de 1983 n'y est pour rien."""
+    texte, rangees = _bilan_de_vie(page("/simuler", **{**_VIE_AU_SALAIRE_MOYEN, **change}))
+    if avant is None:
+        assert "avant la retraite à 60 ans" not in texte + " ".join(rangees), (nom, texte)
+        return
+    premiere, suivante = rangees[f"1915{_AVANT_SOIXANTE_ANS}"], rangees["1930"]
+    assert premiere["Départ"].startswith(f"{avant} "), (nom, premiere["Départ"])
+    assert suivante["Départ"].startswith("60 ans "), (nom, suivante["Départ"])
+    (travail, retraite), (travail_apres, retraite_apres) = (
+        [_nombre_lu(part) for part in rangee["Travail / retraite, en années"].split("/")]
+        for rangee in (premiere, suivante))
+    assert (f"La génération 1915 est partie avant la retraite à 60 ans : sa pension de base "
+            f"n'était entière qu'à {avant}.") in texte, texte
+    phrase = re.search(r"Elle a travaillé ([\d,]+) ans de plus que la génération 1930, "
+                       r"pour ([\d,]+) ans de retraite en moins", texte)
+    assert _nombre_lu(phrase.group(1)) == pytest.approx(travail - travail_apres, abs=0.11), texte
+    assert _nombre_lu(phrase.group(2)) == pytest.approx(retraite_apres - retraite, abs=0.11), texte
+    assert "25 % du salaire de référence à 60 ans et 50 % à 65 ans" in texte, texte
+    assert ("les femmes de 37 ans et demi d'assurance, à 63 ans en 1978, à 60 ans ensuite : pour "
+            "elles, la complémentaire restait réduite avant 65 ans") in texte, texte
+
+
+def test_le_bilan_de_vie_met_en_regard_l_age_moyen_que_publie_le_cor(page):
+    """Sous l'âge où part chaque génération, la moyenne de toute la génération, tous
+    métiers et toutes carrières : le rapport annuel du COR de juin 2026, figure
+    4.5, que son classeur chiffre et qui s'arrête à la génération 2000. La bulle dit
+    d'où elle vient, et pourquoi les deux diffèrent."""
+    temoins = Path(__file__).resolve().parent / "temoins"
+    figure = json.loads((temoins / "cor_age_depart_generations_2026.json").read_text(
+        encoding="utf-8"))["age_moyen_de_depart"]
+    publies = figure["projete"] | figure["observe"]
+    for corps in (page("/simuler", **_VIE_AU_SALAIRE_MOYEN),
+                  site("neutre").rendre("/simuler", _VIE_AU_SALAIRE_MOYEN)[1]):
+        texte, rangees = _bilan_de_vie(corps)
+        for generation, rangee in rangees.items():
+            publie = publies.get(generation[:4])
+            lue = rangee["Départ"].partition(" moyenne ")[2]
+            assert lue == ("" if publie is None else f"{publie:.1f} ans".replace(".", ",")), (
+                generation, rangee["Départ"])
+        assert rangees["1930"]["Départ"] == "60 ans moyenne 61,0 ans"
+        assert rangees["2005 (gén. Z)"]["Départ"] == "64 ans 11 mois"
+        assert "rapport annuel de juin 2026" in texte, texte
+        assert "ceux dont la carrière est incomplète attendent" in texte, texte
+        assert ("Les autres générations partent ici dès que leur pension de base est entière, "
+                "et vous à l'âge que vous avez choisi.") in texte, texte
 
 
 def test_le_bilan_de_vie_dit_son_unite_et_celle_du_reste_de_la_page(page):

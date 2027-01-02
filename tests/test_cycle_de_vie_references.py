@@ -339,7 +339,7 @@ GENERATIONS_ANCIENNES = (1940, 1945, 1950)
 @pytest.mark.exterieure("COR, rapport annuel de juin 2025, figure 3.7")
 def test_le_rendement_des_generations_d_avant_1955_est_celui_du_cor_de_2025(
         cor, trajectoire, simulateur, portage):
-    """Le bilan d'une vie remonte à la génération 1930, celui de TRAJECTOiRE à
+    """Le bilan d'une vie remonte à la génération 1915, celui de TRAJECTOiRE à
     1955. Le cas type n° 2 de 1955, payé au même âge la même part du salaire
     moyen et parti à 60 ans, a en 1940, 1945 et 1950 le rendement brut que le COR
     publie, à 0,2 point près, la tolérance du test précédent : 2,56, 2,19 et

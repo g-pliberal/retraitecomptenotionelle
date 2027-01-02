@@ -50,7 +50,9 @@
  * deux parts de son pilier capitalisé, puisque la rente qu'il sert entre dans ce
  * qu'il reçoit (`cotisationsLiberales`). Ce que les régimes provisionnés — le
  * RAFP — encaissent et servent est hors des deux flux, comme il est hors de la
- * comparaison des six systèmes.
+ * comparaison des six systèmes. Les assurances sociales d'avant 1941, placées
+ * elles aussi, y sont : leurs trimestres sont dans la pension
+ * (`versementsDAvantLeCompte`).
  *
  * CE QUI EST REÇU, C'EST CE QUI EST SERVI, année après année (`niveauxActuels`,
  * `niveauxNotionnels`). Le scénario 1 suit le droit : chaque régime revalorisé
@@ -552,7 +554,8 @@ function trieesParAnnee(map) {
  * impôts et taxes affectés et les transferts ». Le COR et TRAJECTOiRE ne
  * comptent, pour l'État, que la retenue de l'agent ; la recette de la page Coût,
  * le taux entier (`TAUX_REELS`, `cout.py`). Ce que les régimes provisionnés
- * encaissent n'y est pas.
+ * encaissent depuis 1941 n'y est pas ; avant, aucun compte n'est ouvert, et tout y
+ * est (`versementsDAvantLeCompte`).
  *
  * Le compte ne porte pas les contributions d'équilibre de l'Agirc-Arrco, qui
  * n'achètent aucun point et ne sont pas des cotisations (décision du 2 octobre
@@ -567,9 +570,27 @@ export function cotisationsVersees(simulateur, carriere) {
   const compte = simulateur.constructeurEmployeur.construire(
     carriere, carriere.anneeLiquidation, carriere.premiereAnnee);
   return parAnnee([
+    ...versementsDAvantLeCompte(simulateur, carriere),
     ...compte.cotisations.map((ligne) => [ligne.annee, sansLesTiers(ligne)]),
     ...trieesParAnnee(contributionsDUneCarriere(simulateur, carriere)),
   ]);
+}
+
+/**
+ * Les cotisations des années où aucun compte n'est encore ouvert, avant
+ * `annee_debut_repartition` : aux mêmes taux du droit en vigueur, ce que les
+ * assurances sociales ont placé jusqu'à la fin de 1940 compris
+ * (`Regime.provisionne`). Le compte notionnel les ignore ; la paie les a
+ * supportées, et la pension compte leurs trimestres.
+ */
+function versementsDAvantLeCompte({ constructeurEmployeur, parametres }, carriere) {
+  const versements = [];
+  const fin = Math.min(carriere.anneeLiquidation, parametres.annee_debut_repartition - 1);
+  for (let annee = carriere.premiereAnnee; annee <= fin; annee += 1) {
+    const ligne = constructeurEmployeur.cotisationAnnuelle(carriere, annee);
+    versements.push([annee, sansLesTiers(ligne) + ligne.hors_repartition]);
+  }
+  return versements;
 }
 
 /**
@@ -2838,11 +2859,11 @@ export function ageDePartDeVieConstante(simulateur, naissance, sexe = null, cor 
 // -- le bilan d'une vie, d'une génération à l'autre --------------------------
 
 /**
- * Huit générations repères, de celles qui ont travaillé avant que les
- * cotisations montent à celle qui entre en activité.
+ * Neuf générations repères, de celle qui est partie avant la retraite à soixante
+ * ans du 1er avril 1983 à celle qui entre en activité.
  */
 export const GENERATIONS_BILAN_DE_VIE = Object.freeze(
-  [1930, 1940, 1948, 1955, 1965, 1975, 1990, 2005]);
+  [1915, 1930, 1940, 1948, 1955, 1965, 1975, 1990, 2005]);
 
 /**
  * Ce qu'une carrière laisse sur toute une vie, et ce qu'elle cotise, sous un
@@ -3036,7 +3057,9 @@ function cotisationsEnDoute({ affiliations, catalogue, macro }, carriere) {
  * leurs bilans, sans l'impôt. N'y est pas la génération que la saisie ou le
  * modèle refusent, un statut fermé avant elle ; ni celle qui aurait travaillé
  * avant que le statut existe, sans cotiser ni acquérir de droits — le corps des
- * ingénieurs du contrôle aérien date de 1990 — ; ni celle dont plus de
+ * ingénieurs du contrôle aérien date de 1990 — ; ni celle dont une année payée n'a
+ * rien cotisé — les ministres du culte d'avant 1979, que leur régime valide sans rien
+ * demander : ce que rend un euro n'y compare rien — ; ni celle dont plus de
  * `DOUTE_ADMIS` des cotisations sont en doute (`cotisationsEnDoute`).
  */
 export function bilanDeVieParGeneration(
@@ -3056,8 +3079,12 @@ export function bilanDeVieParGeneration(
       if (carriere.lignes.some((ligne) => ligne.remuneree
           && ligne.annee < simulateur.affiliations.ouverture(ligne.affiliation))) continue;
       const comparaison = simulateur.simuler(carriere, { actuelSeul: true });
-      const bilan = bilanDeVie(simulateur, comparaison, scenario,
-        fluxDesSystemes(simulateur, comparaison, { nets: true }));
+      const systemes = fluxDesSystemes(simulateur, comparaison, { nets: true });
+      const { revenus, cotisations } = systemes[scenario];
+      if ([...revenus].some(([annee, revenu]) => revenu > 0 && !(cotisations.get(annee) > 0))) {
+        continue;
+      }
+      const bilan = bilanDeVie(simulateur, comparaison, scenario, systemes);
       if (bilan !== null && cotisationsEnDoute(simulateur, carriere)
           <= DOUTE_ADMIS * bilan.cotisations_retraite) bilans.push(bilan);
     } catch (erreur) {

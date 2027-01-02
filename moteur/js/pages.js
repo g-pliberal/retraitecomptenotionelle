@@ -8187,6 +8187,15 @@ ${revenus}`);
 const GENERATIONS_NOMMEES = new Map([[1948, "baby-boom"], [2005, "gén. Z"]]);
 
 /**
+ * L'ordonnance n° 82-270 du 26 mars 1982 ouvre au régime général, le 1er avril 1983,
+ * le taux plein à cet âge à qui a sa durée ; la femme de trente-sept ans et demi
+ * d'assurance l'y avait depuis 1979 (loi n° 77-774 du 12 juillet 1977). Le tableau du
+ * bilan nomme la génération partie avant, quand elle part plus tard que cet âge, la
+ * suivante non, et l'une et l'autre du régime général.
+ */
+const RETRAITE_A_SOIXANTE_ANS = Object.freeze({ age: 60, annee: 1983 });
+
+/**
  * Tout ce qu'une vie rapporte sous le système 1, et ce qu'elle cotise
  * (`bilanDeVie`, cycle-de-vie.js) : la carrière de la comparaison d'abord, à
  * l'âge saisi, dans la phrase et dans la ligne « vous » du tableau ; puis le
@@ -8285,14 +8294,31 @@ votre génération : la comparaison avec les autres n'est pas faite.</p>`;
     "milliers d'euros", false, 0, true, saisie.naissance, "Votre génération", [], "Génération",
   );
 
+  const [premiere, suivante] = autres;
+  const { affiliations } = contexte.simulateur(saisie.parametres(contexte.base));
+  const { affiliation } = saisie.parcours(contexte.echelle(saisie)).at(-1);
+  const auRegimeGeneral = (b) => affiliations
+    .regimes(affiliation, Math.floor(b.generation + b.age_depart) - 1).includes("regime_general");
+  const avant1983 = premiere.generation + premiere.age_depart < RETRAITE_A_SOIXANTE_ANS.annee
+    && premiere.age_depart > RETRAITE_A_SOIXANTE_ANS.age
+    && suivante.age_depart <= RETRAITE_A_SOIXANTE_ANS.age
+    && [premiere, suivante].every(auRegimeGeneral);
+  const nomDe = (b) => (b === premiere && avant1983
+    ? `avant la retraite à ${RETRAITE_A_SOIXANTE_ANS.age} ans`
+    : GENERATIONS_NOMMEES.get(b.generation) ?? null);
   const rangees = [
     ...autres.filter((b) => b.generation !== mien.generation || b.age_depart !== mien.age_depart)
-      .map((b) => [b, GENERATIONS_NOMMEES.get(b.generation) ?? null]),
+      .map((b) => [b, nomDe(b)]),
     [mien, "vous"],
   ].sort(([a], [b]) => a.generation - b.generation);
   // « 19 ans 4 mois », que la case coupe avant les mois : d'un seul tenant, deux
   // colonnes d'âges ne laissent plus tenir le tableau sur un écran d'ordinateur.
   const ageCoupe = (v) => age(v).replace(" et ", " ").replace(/ (ans|mois)/g, "\u00a0$1");
+  const depart = (b) => {
+    const moyen = contexte.ageMoyenDeDepart(b.generation);
+    return ageCoupe(b.age_depart) + (moyen === null ? ""
+      : `<br><span class="discret">moyenne ${enAns(moyen)}</span>`);
+  };
   const tableau = g.tableau(
     ["Génération", "Début", "Départ", "Travail / retraite, en années", "Salaires nets",
       "Retraite nette", "Total sur la vie", "Par an travaillé", "Cotisations retraite",
@@ -8303,7 +8329,7 @@ votre génération : la comparaison avec les autres n'est pas faite.</p>`;
         echapper(nom === null ? String(b.generation) : `${b.generation} (${nom})`),
         ageCoupe(b === mien ? saisie.debut
           : contexte.debutDansLaGeneration(saisie, b.generation)),
-        ageCoupe(b.age_depart),
+        depart(b),
         `${g.nombre(b.annees_travaillees, 1)} / ${g.nombre(b.duree_retraite, 1)}`,
         g.euros(e.salaires_nets),
         g.euros(e.retraite_nette),
@@ -8337,7 +8363,28 @@ ${pourUnEuro(autres[0].taux_recuperation_constant)}.${g.bulle(
     + "(« Les retraités et les retraites », édition 2026). Les générations d'avant prennent le "
     + "premier âge, celles d'après le second. Votre écart à la moyenne de votre génération est "
     + "gardé dans les autres. Personne ne commence avant la fin de l'école obligatoire, 14 ans, "
-    + "ou 16 ans pour qui est né depuis 1953, sauf si vous avez commencé plus tôt.",
+    + "13 ans pour qui est né avant 1924 et 16 ans depuis 1953, sauf si vous avez commencé "
+    + "plus tôt.",
+  )}</p>
+<p>${avant1983 ? `La génération ${premiere.generation} est partie avant la retraite à
+${RETRAITE_A_SOIXANTE_ANS.age} ans\u00a0: sa pension de base n'était entière qu'à
+${age(premiere.age_depart)}. Elle a travaillé
+${enAns(premiere.annees_travaillees - suivante.annees_travaillees)} de plus que la génération
+${suivante.generation}, pour ${enAns(suivante.duree_retraite - premiere.duree_retraite)} de
+retraite en moins. ` : ""}Les autres générations partent ici dès que leur pension de base est
+entière, et vous à l'âge que vous avez choisi. Sous cet âge, le tableau donne la moyenne de
+toute la génération, tous métiers et toutes carrières, que publie le COR.${g.bulle(
+    "À quel âge chaque génération part",
+    "Le tableau suit une carrière sans interruption, arrêtée dès que la pension de base n'est "
+    + "plus réduite. La moyenne compte tout le monde : ceux dont la carrière est incomplète "
+    + "attendent davantage, d'autres partent plus tôt, avec un régime spécial ou une pension "
+    + "réduite. Le COR la publie dans son rapport annuel de juin 2026 (figure 4.5), "
+    + "observée jusqu'à la génération 1954, projetée jusqu'à celle de 2000."
+    + (avant1983 ? " Jusqu'au 31 mars 1983, la pension de base des salariés valait 25 % du "
+      + "salaire de référence à 60 ans et 50 % à 65 ans. Les 50 % venaient plus tôt pour les "
+      + "inaptes, les anciens déportés et combattants, certains travailleurs manuels et les "
+      + "femmes de 37 ans et demi d'assurance, à 63 ans en 1978, à 60 ans ensuite : pour "
+      + "elles, la complémentaire restait réduite avant 65 ans." : ""),
   )}</p>
 ${graphique}${tableau}`;
 }

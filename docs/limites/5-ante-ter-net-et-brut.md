@@ -262,35 +262,58 @@ une année et gardée en proportion les autres. Ni les autres charges de
 l'employeur, ni les impôts affectés aux retraites, ni le déficit n'y comptent.
 Avant octobre 1967, la vieillesse n'avait pas de taux à elle dans la cotisation
 d'assurances sociales : sa part et celle de la maladie sont une estimation, dont
-la ligne de la génération 1930 dépend le plus. Les autres générations reprennent
-le même métier à la même part du salaire moyen, quand les métiers et leurs
-salaires ont changé. Sur la page, chacune commence à l'âge de son époque : celui
-de la première année de quatre trimestres, que la DREES mesure en moyenne, pour
-les hommes et pour les femmes ; la carrière saisie garde dans toutes son écart à
-la moyenne de sa génération. Trois conventions y sont. La DREES ne mesure ni
-avant la génération 1942 ni après celle de 1990 : la plus proche en tient lieu,
-et l'âge prêté aux générations 1930, 1940 et 2005 est une hypothèse. L'écart est
-le même pour tous les métiers, quand l'allongement des études n'a pas retardé
-également l'entrée dans chacun. Personne ne commence avant la fin de l'école
-obligatoire de sa génération. Le script, lui, garde à chaque cas type son âge de
-début. Toutes les générations partent au taux plein de leur droit, et la
-carrière saisie à l'âge saisi : ce départ est celui d'une carrière sans
-interruption, et non l'âge moyen auquel leur génération est partie, que les
-carrières incomplètes retardent et que les retraites anticipées avancent. Un
-parcours qui porte des faits datés (un relevé, une interruption, une naissance,
-un séjour à l'étranger, une pension demandée à sa date) ne se rejoue pas pour
-une autre génération : la section ne montre alors que son propre bilan. Un
-statut sans fiche de paie, comme celui de l'exploitant agricole, n'a ni salaire
-net ni bilan. Une génération n'a pas de ligne si elle avait commencé avant que
-son statut existe, comme les contrôleurs aériens entrés avant 1990, ou si plus
-d'un dixième de ses cotisations venait d'un forfait que le dépôt n'a lu que bien
-plus tard et ramène par les prix : les plus anciennes des pharmaciens, des
+les lignes des générations 1915 et 1930 dépendent le plus. Les autres
+générations reprennent le même métier à la même part du salaire moyen, quand les
+métiers et leurs salaires ont changé. Sur la page, chacune commence à l'âge de
+son époque : celui de la première année de quatre trimestres, que la DREES
+mesure en moyenne, pour les hommes et pour les femmes ; la carrière saisie garde
+dans toutes son écart à la moyenne de sa génération. Trois conventions y sont.
+La DREES ne mesure ni avant la génération 1942 ni après celle de 1990 : la plus
+proche en tient lieu, et l'âge prêté aux générations 1915, 1930, 1940 et 2005
+est une hypothèse. L'écart est le même pour tous les métiers, quand
+l'allongement des études n'a pas retardé également l'entrée dans chacun.
+Personne ne commence avant la fin de l'école obligatoire de sa génération. Le
+script, lui, garde à chaque cas type son âge de début, et l'âge où la grille du
+coût le fait partir : soixante ans, à pension réduite, pour le salarié au
+salaire moyen né en 1915, quand la page attend la pension de base entière. Sur
+la page, toutes les générations partent au taux plein de leur droit, et la
+carrière saisie à l'âge saisi. Un parcours qui porte des faits datés (un relevé,
+une interruption, une naissance, un séjour à l'étranger, une pension demandée à
+sa date) ne se rejoue pas pour une autre génération : la section ne montre alors
+que son propre bilan. Un statut sans fiche de paie, comme celui de l'exploitant
+agricole, n'a ni salaire net ni bilan. Une génération n'a pas de ligne si elle
+avait commencé avant que son statut existe, comme les contrôleurs aériens entrés
+avant 1990 ; si une de ses années payées n'a rien cotisé, comme celles des
+ministres du culte d'avant 1979, que leur régime valide gratuitement ; ou si
+plus d'un dixième de ses cotisations venait d'un forfait que le dépôt n'a lu que
+bien plus tard et ramène par les prix : les plus anciennes des pharmaciens, des
 biologistes, des avocats et des chirurgiens-dentistes. Aucune source publiée ne
 donne un tel total par génération : seules ses composantes sont confrontées, les
 cotisations et la durée de retraite au COR, le salaire net à la loi et à
 l'Insee, et le rendement des cotisations au COR depuis la génération 1940, la
-plus ancienne qu'il publie (`tests/test_cycle_de_vie_references.py`). Rien
-d'extérieur ne tient la ligne de la génération 1930.
+plus ancienne qu'il publie (`tests/test_cycle_de_vie_references.py`).
+
+**Ses âges de départ ne sont pas les âges moyens.** Ils sont ceux d'une carrière
+sans interruption, arrêtée dès que la pension de base est entière : la
+complémentaire de la salariée née en 1915, partie avant soixante-cinq ans, est
+encore réduite. L'âge moyen d'une génération, que les carrières incomplètes
+retardent et que les retraites anticipées avancent, est à côté, tel que le COR
+le publie (rapport annuel de juin 2026, figure 4.5). Partir à cet âge-là
+rapprocherait les générations : celles de 1930 à 1965, qui partent ici plus tôt
+que leur moyenne, y perdraient quelques centimes par euro cotisé (mesuré dans
+`docs/feuille_de_route/138/2027-01-02-etape-9-la-generation-1915-et-l-age-moyen-du-cor.md`).
+
+**Ses deux lignes les plus anciennes sont les moins sûres.** Rien d'extérieur ne
+les tient en entier. Le COR trouve à la génération 1930 des cotisations plus
+fortes : sous le plafond, la moyenne des taux de ses vingt à ses soixante ans
+(document n° 10 de la séance du 15 février 2012, graphique 10) dépasse d'un
+dixième celle du dépôt, et un euro cotisé y rendrait un dixième de moins. Il ne
+dit ni quelle part il donne à la vieillesse avant octobre 1967, ni s'il compte
+une retraite complémentaire avant qu'elle existe. Celle de 1915 doit davantage
+encore à des hypothèses : elle commence à l'âge de celle de 1942, les années de
+guerre y comptent comme travaillées, et ses cotisations d'avant 1945 sont la
+moitié de celles d'assurances sociales, le partage de la loi du 5 avril 1928,
+que le dépôt garde après 1936 faute d'avoir lu les arrêtés annuels.
 
 **Et un mot sur la saisie.** En mode net, le nombre tapé est un net mensuel que
 le modèle convertit en brut en résolvant la fiche de paie du statut — ce n'est
