@@ -40,6 +40,11 @@ pension, ni la carrière du lecteur. Pour l'homme non cadre au salaire moyen né
 
 De 1955 à 2005, la baisse passe de 7 % à 19 %.
 
+**Au passage.** Dans les chiffres dépliés des graphiques, l'unité était échappée
+deux fois : les pages Simuler et Régimes affichaient « milliers d&#x27;euros ».
+`gabarit.js` n'échappe plus ce que `tableau` échappe déjà, et
+`test_aucune_page_n_echappe_deux_fois_un_caractere` relit chaque page.
+
 **Ce qui reste.** Une source de l'âge de début avant la génération 1942. Le départ
 du tableau reste celui d'une carrière sans interruption, et non l'âge moyen
 observé.

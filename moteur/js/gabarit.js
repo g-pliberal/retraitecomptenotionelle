@@ -1981,7 +1981,7 @@ export function donneesDuGraphique(titre, annees, series, unite = "",
   }
   // Avec `pib`, chaque case porte ses deux unités et l'en-tête n'en répète
   // aucune : c'est la case que la lecture au survol affiche.
-  const enTete = unite && pib === null ? echapper(unite) : "";
+  const enTete = pib === null ? unite : "";
   const entetes = [nomAbscisse].concat(
     series.map((serie) => serie.libelle + (enTete ? ` (${enTete})` : "")));
   const caseDe = (valeur, rang) => (pib === null
@@ -2367,7 +2367,7 @@ export function cascade(titre, marches, unite = "", decimales = 1,
   // qu'un dessin complexe doit au RGAA. Pour une cascade, c'est la suite des
   // marches ET le cumul qu'elles laissent — c'est le cumul qui dit que le compte
   // tombe juste, et c'est lui qu'on ne peut pas lire sur le tracé.
-  const enTete = unite ? ` (${echapper(unite)})` : "";
+  const enTete = unite ? ` (${unite})` : "";
   const lignesTableau = marches.map((marche, rang) => [
     echapper(marche.libelle)
       + (marche.glose ? ` <span class="discret">${echapper(marche.glose)}</span>` : ""),

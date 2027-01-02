@@ -4837,6 +4837,18 @@ def test_aucune_page_ne_montre_de_balise_echappee(chemin):
     assert not echappees, f"{chemin} : balises affichées en clair, {echappees[:3]}"
 
 
+@pytest.mark.parametrize("chemin", list(TITRES))
+def test_aucune_page_n_echappe_deux_fois_un_caractere(page, chemin):
+    """Une apostrophe échappée deux fois s'affiche « &#x27; ». ``g.tableau``
+    échappe ses en-têtes, et l'unité d'un graphique l'était déjà : dans les
+    chiffres dépliés de leurs graphiques, la page Régimes comptait en « milliards
+    d&#x27;euros » et la page Simuler en « milliers d&#x27;euros », relevé le
+    2 janvier 2027."""
+    corps = page(chemin, **(_VIE_AU_SALAIRE_MOYEN if chemin == "/simuler" else {}))
+    doubles = re.findall(r"[^<>]*&amp;#?\w+;[^<>]*", corps)
+    assert not doubles, f"{chemin} : caractères affichés en code, {doubles[:3]}"
+
+
 # -- la bibliothèque de pictogrammes -----------------------------------------
 
 
