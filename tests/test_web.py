@@ -7489,16 +7489,141 @@ def test_la_page_ne_dit_aucune_prestation_temporaire_a_qui_n_en_a_pas(page):
                          corps)
 
 
-def test_la_page_montre_tout_ce_qu_on_gagne_sur_une_vie_par_generation(page):
-    options = dict(naissance="1982", sexe="H", statut="salarie_prive_non_cadre",
-                   debut="22", liquidation="64", unite_revenu="moyen", salaire="1.0",
-                   profil="ascendant")
-    for corps in (
-        page("/simuler", **options),
-        site("neutre").rendre("/simuler", options)[1],
-    ):
-        texte = html.unescape(corps)
-        assert "Tout ce qu'on gagne sur une vie" in texte
-        for attendu in ("Salaires nets", "Retraite nette", "Total sur la vie", "1948", "1982", "2005"):
-            assert attendu in texte, attendu
-        assert 'id="bilan-de-vie"' in corps
+# ── Tout ce qu'on gagne sur une vie ──────────────────────────────────────────
+#
+# Le bilan d'une vie (`bilanDeVie`, `cycle-de-vie.js`), que ses propres tests
+# confrontent au COR et à la loi (`test_cycle_de_vie_references.py`) ; ici, ce
+# que la page en dit, et que sa phrase, son tableau et le reste de la page ne se
+# contredisent pas.
+
+#: Un salarié au salaire moyen, né en 1982, qui travaille de 22 à 64 ans.
+_VIE_AU_SALAIRE_MOYEN = {
+    "naissance": "1982", "sexe": "H", "statut": "salarie_prive_non_cadre", "debut": "22",
+    "liquidation": "64", "unite_revenu": "moyen", "salaire": "1.0", "profil": "ascendant"}
+#: Les générations du tableau, hors celle du lecteur.
+_GENERATIONS_DU_BILAN = ["1948 (baby-boom)", "1955", "1965", "1975", "1990", "2005 (gén. Z)"]
+
+
+def _depliant_du_bilan_de_vie(corps: str) -> str:
+    """Le dépliant « Tout ce qu'on gagne sur une vie », jusqu'au suivant : les
+    chiffres de son graphique sont eux-mêmes un dépliant."""
+    return corps[corps.index('id="bilan-de-vie"'):].split('<details class="section"', 1)[0]
+
+
+def _bilan_de_vie(corps: str) -> tuple[str, dict[str, dict[str, str]]]:
+    """Les phrases du dépliant, sans son graphique, et les rangées de son
+    tableau, chaque cellule sous son en-tête."""
+    bloc = _depliant_du_bilan_de_vie(corps)
+    phrases = " ".join(_texte_lu(phrase) for phrase in re.findall(r"<p[ >].*?</p>", bloc, re.S))
+    tableau = next((t for t in re.findall(r"<table.*?</table>", bloc, re.S)
+                    if "Total sur la vie" in t), "")
+    entetes = [_texte_lu(tete)
+               for tete in re.findall(r'<th[^>]*scope="col">(.*?)</th>', tableau, re.S)]
+    rangees = {}
+    for tete, cellules in re.findall(r'<tr><th[^>]*scope="row">(.*?)</th>(.*?)</tr>', tableau, re.S):
+        valeurs = [_texte_lu(cellule)
+                   for cellule in re.findall(r"<td[^>]*>(.*?)</td>", cellules, re.S)]
+        rangees[_texte_lu(tete)] = dict(zip(entetes[1:], valeurs, strict=True))
+    return phrases, rangees
+
+
+def _nombre_lu(cellule: str) -> float:
+    """Le nombre qu'une cellule écrit à la française, son unité ôtée."""
+    return float(re.sub(r"[^\d,]", "", cellule).replace(",", "."))
+
+
+@pytest.mark.parametrize("nom,change,depart", [
+    ("salarié du privé", {}, "64 ans"),
+    ("militaire parti à 48 ans", {"naissance": "1980", "statut": "militaire", "debut": "20",
+                                  "liquidation": "48"}, "48 ans"),
+    ("né comme une génération du tableau", {"naissance": "1975", "liquidation": "67"}, "67 ans"),
+])
+def test_la_ligne_vous_du_bilan_de_vie_est_celle_de_la_phrase(page, nom, change, depart):
+    """La ligne « vous » du tableau part à l'âge saisi, et dit les montants de la
+    phrase, qui sont ceux de la même carrière ; les autres générations
+    l'encadrent, chacune au taux plein de son droit. Les montants s'additionnent
+    et se divisent comme les en-têtes le disent."""
+    requete = {**_VIE_AU_SALAIRE_MOYEN, **change}
+    for corps in (page("/simuler", **requete), site("neutre").rendre("/simuler", requete)[1]):
+        texte, rangees = _bilan_de_vie(corps)
+        vous = rangees[f"{requete['naissance']} (vous)"]
+        assert vous["Départ"] == depart, nom
+        for colonne in ("Salaires nets", "Retraite nette", "Total sur la vie",
+                        "Cotisations retraite", "Pour 1 € cotisé"):
+            assert vous[colonne] in texte, (nom, colonne, vous[colonne], texte)
+        assert sorted(rangees) == sorted([f"{requete['naissance']} (vous)",
+                                          *_GENERATIONS_DU_BILAN]), nom
+        assert list(rangees) == sorted(rangees, key=lambda tete: (tete[:4], "vous" in tete)), nom
+        for generation, rangee in rangees.items():
+            salaires, retraite, total, cotisations = (
+                _nombre_lu(rangee[colonne]) for colonne in
+                ("Salaires nets", "Retraite nette", "Total sur la vie", "Cotisations retraite"))
+            assert abs(salaires + retraite - total) <= 1, (nom, generation)
+            assert abs(retraite / cotisations - _nombre_lu(
+                rangee["Pour 1 € cotisé"].removesuffix("€"))) <= 0.0051, (nom, generation)
+
+
+def test_le_bilan_de_vie_dit_son_unite_et_celle_du_reste_de_la_page(page):
+    """Ses euros sont au niveau de vie de l'année de référence, quand la page est
+    en euros constants : il le dit, et la même retraite, en euros constants et
+    par mois, y est la pension nette que la page donne à cet âge."""
+    corps = page("/simuler", **_VIE_AU_SALAIRE_MOYEN)
+    texte, rangees = _bilan_de_vie(corps)
+    assert "au niveau de vie de 2026" in texte
+    assert "en euros constants" in texte.lower()
+    debut = corps.index("Partir plus tôt ou plus tard")
+    au_meme_age = re.search(r'<th[^>]*scope="row">64 ans<.*?</th><td[^>]*>(.*?)</td>',
+                            corps[debut:], re.S)
+    assert f"{_texte_lu(au_meme_age.group(1))} par mois" in texte
+    assert _texte_lu(au_meme_age.group(1)) != rangees["1982 (vous)"]["Retraite nette"]
+
+
+@pytest.mark.parametrize("change,prevenu", [
+    ({}, False), ({"salaire": "0.5"}, True), ({"residence": "ES"}, True)])
+def test_le_bilan_de_vie_previent_quand_sa_csg_n_est_pas_celle_du_haut(page, change, prevenu):
+    """Le bilan prélève la CSG au taux plein, comme toutes les comparaisons du
+    site ; une petite pension en paie moins (CSS, L. 136-8), un non-résident
+    n'en paie pas (L. 136-1), et le haut de la page le compte. Là où les deux
+    nets diffèrent, la phrase le dit."""
+    texte, _ = _bilan_de_vie(page("/simuler", **{**_VIE_AU_SALAIRE_MOYEN, **change}))
+    assert ("le haut de la page suit votre cas" in texte) is prevenu, texte
+
+
+@pytest.mark.parametrize("statut,convention", [
+    ("fonctionnaire_etat", True), ("militaire", True),
+    ("fonctionnaire_territorial_hospitalier", False), ("salarie_prive_non_cadre", False)])
+def test_le_bilan_de_vie_dit_ce_que_valent_les_cotisations_de_l_etat(page, statut, convention):
+    """L'État ne cotise pas, il équilibre son régime : ce que le bilan compte pour
+    lui est une convention, et sa hausse d'une génération à l'autre aussi. La
+    page le dit de ses agents, et d'eux seuls."""
+    texte, rangees = _bilan_de_vie(page("/simuler", **{**_VIE_AU_SALAIRE_MOYEN, "statut": statut}))
+    assert rangees
+    assert ("L'État employeur équilibre son régime" in texte) is convention, texte
+
+
+def test_le_bilan_de_vie_ne_se_transpose_pas_avec_des_faits_dates(page):
+    """Un fait que la saisie date — ici une année sans emploi du relevé
+    d'interruptions — ne vaut que pour la génération qui l'a vécu : la phrase
+    reste, la comparaison se tait et dit pourquoi."""
+    texte, rangees = _bilan_de_vie(page(
+        "/simuler", **_VIE_AU_SALAIRE_MOYEN, interruptions="2010:2011:education_enfant"))
+    assert "de salaires nets" in texte
+    assert rangees == {}
+    assert "ne valent que pour votre génération" in texte
+
+
+def test_le_graphique_du_bilan_de_vie_oppose_cotisations_et_retraite(page):
+    """Deux courbes, ce que chaque génération cotise et ce qu'elle touche, et le
+    repère de celle du lecteur ; la phrase qui le précède en dit les deux bouts."""
+    corps = page("/simuler", **_VIE_AU_SALAIRE_MOYEN)
+    figure = re.search(r"<figure.*?</figure>", _depliant_du_bilan_de_vie(corps), re.S)
+    assert len(re.findall(r'<path class="courbe"', figure.group(0))) == 2
+    assert 'class="bande"' not in figure.group(0)
+    assert "Votre génération" in figure.group(0)
+    texte, rangees = _bilan_de_vie(corps)
+    premiere, derniere = (rangees[_GENERATIONS_DU_BILAN[rang]] for rang in (0, -1))
+    for colonne in ("Cotisations retraite", "Retraite nette"):
+        ecart = _nombre_lu(derniere[colonne]) / _nombre_lu(premiere[colonne]) - 1
+        assert _texte_lu(g.pourcentage(ecart, True, 0)) in texte, colonne
+    assert (f"{derniere['Pour 1 € cotisé']} au lieu de {premiere['Pour 1 € cotisé']}"
+            in texte), texte

@@ -924,15 +924,19 @@ export class Simulateur {
     return this.calculerUnivers(this.cleProposition, carriere);
   }
 
-  /** Calcule le droit en vigueur et chaque scénario du paquet pour une carrière. */
-  simuler(carriere) {
+  /**
+   * Calcule le droit en vigueur et chaque scénario du paquet pour une carrière ;
+   * avec `actuelSeul`, le droit en vigueur sans eux, pour qui ne compare pas les
+   * systèmes : la comparaison n'a alors ni scénario, ni pension d'aujourd'hui.
+   */
+  simuler(carriere, { actuelSeul = false } = {}) {
     this._verifierFiabilite(carriere);
     // Le chômage cesse d'être indemnisé au taux plein (L. 5421-4 du code du
     // travail) : les comptes notionnels et la proposition partent de la
     // carrière ainsi bornée, le scénario 1 borne la sienne à son relevé. Voir
     // simulateur.py.
     const bornee = indemnisationBornee(this.scenarioActuel, carriere);
-    const proposition = this.carriereProposition(bornee);
+    const proposition = actuelSeul ? bornee : this.carriereProposition(bornee);
     const reporte = proposition !== bornee;
     if (reporte) {
       // Les années que le report fait travailler entrent dans le calcul :
@@ -948,7 +952,7 @@ export class Simulateur {
     // Les autres sont les univers du paquet, dans l'ordre de leurs numéros ;
     // celui qui ajoute l'âge légal part à cet âge.
     const notionnels = {};
-    for (const [cle, calcul] of Object.entries(this.calculs)) {
+    for (const [cle, calcul] of actuelSeul ? [] : Object.entries(this.calculs)) {
       const sienne = calcul.age_legal ? proposition : bornee;
       notionnels[cle] = this.calculerUnivers(cle, sienne,
         sienne === bornee ? echeancier.auDepart : null);
@@ -957,7 +961,7 @@ export class Simulateur {
       carriere,
       actuel: echeancier.auDepart,
       notionnels,
-      scenarios: this.scenarios,
+      scenarios: actuelSeul ? [] : this.scenarios,
       regimeFusionne: this.regimeFusionne,
       parametres: this.parametres,
       coefficientEurosConstants: this.macro.coefficientPrix(
@@ -978,11 +982,11 @@ export class Simulateur {
       dernierRevenuAnnualiseLiberal: reporte
         ? dernierRevenuAnnualise(proposition, this.macro)
         : null,
-      proposition: this.cleProposition,
+      proposition: actuelSeul ? null : this.cleProposition,
     });
     comparaison.journal = echeancier.journal;
     comparaison.reversion = echeancier.reversion;
-    if (carriere.anneeLiquidation < this.parametres.annee_courante) {
+    if (!actuelSeul && carriere.anneeLiquidation < this.parametres.annee_courante) {
       comparaison.aujourd_hui = pensionAujourdhui(this, comparaison, echeancier.aujourdhui);
       comparaison.coefficient_euros_aujourd_hui = this.macro.coefficientPrix(
         this.parametres.annee_courante, this.parametres.annee_euros_constants,

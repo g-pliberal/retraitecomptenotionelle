@@ -6,7 +6,7 @@
  * coût lit) : le script en résout chaque case — les options de sa carrière,
  * l'âge où le pilote la fait partir — et ce programme fait le reste, comme le
  * site le fait d'une saisie (action 161, étape 5, le pont). Il reçoit sur son
- * entrée standard une demande JSON, une seule de ces quatre :
+ * entrée standard une demande JSON, une seule de ces cinq :
  *
  * - `grille` : `{cas: [{cle, options}], cor, impot}` — les indicateurs des six
  *   systèmes de chaque case, sous la convention du dépôt, du COR, ou après
@@ -22,6 +22,10 @@
  *   et ceux de chaque cas type, sur la mortalité de la population où son
  *   salaire le range, celle de son diviseur (`ageDEquilibre`,
  *   `ageDePartDeVieConstante`) ;
+ * - `bilan_vie` : `{cas: [{cle, options}], annee_reference}` — ce que la vie de
+ *   chaque case gagne et cotise sous le système actuel (`bilanDeVie`), en
+ *   années de salaire moyen et, sous `euros`, au niveau de vie de l'année de
+ *   référence ;
  *
  * et écrit sur la sortie standard ce que le script écrit sous `--json`. Une
  * case que le portage refuse en est absente, comme la grille Python écarte
@@ -37,9 +41,9 @@ import { fileURLToPath } from "node:url";
 import { PARAMETRES_DEFAUT } from "../moteur/js/config.js";
 import { Contexte } from "../moteur/js/contexte.js";
 import {
-  GENERATIONS_BILAN_DE_VIE, ageDEquilibre, ageDePartDeVieConstante, balayageDUneCarriere,
-  bilanDeVieParGeneration, Convention, conventionApresImpot, conventionCor, fluxDesSystemes,
-  indicateursDesSystemes, pensionParEtage, referenceDuCompte,
+  Convention, ageDEquilibre, ageDePartDeVieConstante, balayageDUneCarriere, bilanDeVie,
+  conventionApresImpot, conventionCor, fluxDesSystemes, indicateursDesSystemes,
+  pensionParEtage, referenceDuCompte,
 } from "../moteur/js/cycle-de-vie.js";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -153,19 +157,14 @@ function equilibre({ generations, cas }) {
            cas_types: resultats, echecs };
 }
 
-function bilan_vie({ cas, generations, annee_reference }) {
-  const simulateur = contexte.simulateur({ ...PARAMETRES_DEFAUT, conventions_cor: true });
-  const lesGenerations = generations && generations.length ? generations : GENERATIONS_BILAN_DE_VIE;
-  return parCase(cas, ({ options }) => bilanDeVieParGeneration(
-    simulateur,
-    (generation, age) => carriere(simulateur, { ...options, annee_naissance: generation }, age),
-    lesGenerations,
-    "actuel",
-    options.age_liquidation ?? 64.0,
-  ).map((b) => ({
-    ...b.dictionnaire(),
-    euros: b.enEurosNiveauDeVie(simulateur.macro, annee_reference ?? 2026),
-  })));
+function bilan_vie({ cas, annee_reference: annee }) {
+  const simulateur = contexte.simulateur();
+  return parCase(cas, ({ options }) => {
+    const comparaison = simulateur.simuler(carriere(simulateur, options), { actuelSeul: true });
+    const bilan = bilanDeVie(simulateur, comparaison);
+    if (bilan === null) throw new Error("aucune fiche de paie ne dit son revenu net");
+    return { ...bilan.dictionnaire(), euros: bilan.enEurosNiveauDeVie(simulateur.macro, annee) };
+  });
 }
 
 const MODES = { grille, etages, ages, equilibre, bilan_vie };

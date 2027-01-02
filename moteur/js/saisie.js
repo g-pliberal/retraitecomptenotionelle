@@ -274,6 +274,18 @@ export const CHAMPS_ESTIMATION = Object.freeze(
   ["estimation_legal", "estimation_taux_plein", "estimation_automatique"]);
 
 /**
+ * Ce que la saisie dit du conjoint, des précédents et du décès de l'assuré
+ * (`verifierConjoint`) : des dates et des ressources qui sont les leurs, qu'un
+ * parcours rejoué pour une autre génération n'emporte pas (`neEn`).
+ */
+const CHAMPS_DU_CONJOINT = Object.freeze([
+  "conjoint", "conjoint_sexe", "mariage", "ressources_conjoint", "activite_conjoint",
+  "activite_conjoint_fin", "activite_conjoint_variations", "nouvelle_union",
+  "ressources_nouveau_conjoint", "nouvelle_union_depuis", "nouvelle_union_fin",
+  "ressources_nouveau_conjoint_variations", "conjoint_invalidite", "conjoint_retraite",
+  "ex_conjoints", "deces"]);
+
+/**
  * Les bornes du niveau de revenu, en multiples du salaire moyen. Le formulaire
  * les impose au champ, et l'inversion balaie l'intervalle qu'elles ferment :
  * c'est le même domaine, et il n'y en a qu'un.
@@ -2281,6 +2293,43 @@ export class Saisie {
       autre.apprentissage = gardees.indexOf(lignes[this.apprentissage - 1]) + 1 || null;
     }
     return autre;
+  }
+
+  /**
+   * La saisie de qui suit le même parcours en naissant l'année `annee`, au même
+   * mois et au même jour, ou au dernier de son mois quand il y manque, un 29
+   * février : les métiers, les périodes sans emploi, les âges et les revenus ne
+   * bougent pas. Le conjoint n'en est pas (`CHAMPS_DU_CONJOINT`). Ne se demande
+   * que d'un parcours qui se transpose (`tientASaGeneration`).
+   */
+  neEn(annee) {
+    const dernierJour = new Date(Date.UTC(annee, this.naissance_mois, 0)).getUTCDate();
+    return new Saisie({
+      ...this,
+      ...Object.fromEntries(CHAMPS_DU_CONJOINT.map((champ) => [champ, DEFAUTS[champ]])),
+      naissance: annee,
+      naissance_jour: Math.min(this.naissance_jour, dernierJour),
+    });
+  }
+
+  /**
+   * Le parcours tient-il à sa génération ? Oui dès que la saisie porte ce
+   * qu'une autre n'aurait pas au même âge : un relevé, une pension saisie ; des
+   * années désignées une à une — sans emploi, à temps partiel, outre-mer,
+   * dispensées — ; une naissance d'enfant, une période assimilée, une réversion
+   * agricole, une entrée dans un statut ; une période ou une pension d'un autre
+   * État ; une pension demandée à sa date, l'invalidité, la radiation, la
+   * retraite progressive, un emploi après le départ. Un tel parcours ne se
+   * rejoue pas : il perdrait ces faits sans le dire.
+   */
+  get tientASaGeneration() {
+    return this.parPension || this.releveActif
+      || [this.interruptions, this.temps_partiel, this.outre_mer, this.dispenses,
+        this.naissances, this.reversion_agricole].some((champ) => champ !== "")
+      || [this.assimilees, this.entrees, this.etranger, this.pensions_etrangeres,
+        this.demandes].some((faits) => faits.length > 0)
+      || [this.invalidite, this.radiation_invalidite, this.progressive,
+        this.emploi_retraite].some((age_) => age_ !== null);
   }
 
   /**

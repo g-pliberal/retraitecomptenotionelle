@@ -191,6 +191,45 @@ def test_le_script_imprime_chaque_etage_en_part_du_dernier_revenu(portage, capsy
     assert set(ligne[46:].split()) == {"—"}
 
 
+def test_le_bilan_de_vie_d_un_cas_type_part_et_travaille_comme_lui(portage, simulateur):
+    """``--bilan-vie`` : chaque cas type part, à chaque génération, à l'âge où le
+    pilote du droit le fait partir — le militaire au bout de ses services,
+    l'agent de conduite à l'ouverture — et travaille de son entrée à ce départ,
+    moins les années que sa définition passe hors de l'emploi, datées dans la
+    vie de cette génération-là. L'exploitant agricole n'en a pas : aucune fiche
+    de paie ne dit son revenu net (`remuneration.js`)."""
+    generations = (1955, 1990)
+    bilans, echecs = script.bilans(simulateur, generations)
+    assert set(echecs) == {f"exploitant_agricole|{generation}" for generation in generations}
+    chiffres = [cas for cas in CAS_TYPES if cas.code != "exploitant_agricole"]
+    assert set(bilans) == {f"{cas.code}|{generation}" for cas in chiffres
+                           for generation in generations}
+    for cas in chiffres:
+        for generation in generations:
+            bilan = bilans[f"{cas.code}|{generation}"]
+            depart = pilote.age_de_depart(simulateur, cas, generation)
+            assert bilan["generation"] == generation
+            assert _proches(bilan["age_depart"], depart), (cas.code, generation)
+            attendues = depart - cas.age_debut - len(cas.interruptions_relatives)
+            assert abs(bilan["annees_travaillees"] - attendues) <= 1 / 12 + 1e-9, (
+                cas.code, generation, bilan["annees_travaillees"], attendues)
+
+
+def test_le_script_imprime_le_bilan_de_vie_des_generations_de_la_page(portage, capsys):
+    """Un tableau par cas type, une ligne par génération, dans l'unité de la page
+    des résultats ; sans ``--generations``, celles de la page."""
+    assert script.GENERATIONS_BILAN == tuple(module("cycle-de-vie").GENERATIONS_BILAN_DE_VIE)
+    assert script.main(["--bilan-vie", "--generations", "1965,1990"]) == 0
+    sortie = capsys.readouterr().out
+    assert all(cas.libelle in sortie for cas in CAS_TYPES)
+    assert sortie.count("Pour 1 €") == len(CAS_TYPES) - 1
+    assert sortie.count("sans bilan") == 1
+    assert "au niveau de vie de 2026" in sortie
+    militaire = sortie.split(_cas("militaire").libelle)[1].split("\n\n")[0]
+    assert [ligne.split()[:2] for ligne in militaire.splitlines()[2:4]] == [
+        ["1965", "48a06m"], ["1990", "48a06m"]]
+
+
 def test_la_carriere_d_un_cas_type_se_batit_de_ses_options(simulateur):
     """Une seule source : la carrière que le simulateur bâtit des options est
     celle du cas type."""

@@ -207,7 +207,7 @@
  */
 
 import { contributionsDUneCarriere, partSalarialeAnnualisee } from "./contributions-equilibre.js";
-import { indiceSalaireMoyen, salaireMoyenAnnuel } from "./carriere.js";
+import { indiceSalaireMoyen, partCouverte, salaireMoyenAnnuel } from "./carriere.js";
 import { sansLesTiers } from "./cotisations-de-tiers.js";
 import { AGE_TERMINAL } from "./mortalite.js";
 import {
@@ -2834,62 +2834,61 @@ export function ageDePartDeVieConstante(simulateur, naissance, sexe = null, cor 
   return 0.5 * (bas + haut);
 }
 
-// -- le bilan complet d'une vie, d'une génération à l'autre ------------------
+// -- le bilan d'une vie, d'une génération à l'autre --------------------------
 
-/**
- * Six générations repères, du baby-boom d'après-guerre à la génération Z.
- */
+/** Six générations repères, du baby-boom à celle qui entre en activité. */
 export const GENERATIONS_BILAN_DE_VIE = Object.freeze([1948, 1955, 1965, 1975, 1990, 2005]);
 
 /**
- * Tout ce qu'une personne gagne et cotise au cours de sa vie entière, exprimé
- * en années de salaire moyen de chaque époque traversée (l'unité qui compare
- * deux générations à gâteau économique égal, indépendamment de l'inflation et
- * de la croissance générale de la productivité), convertible en euros au niveau
- * de vie d'une année de référence (`enEurosNiveauDeVie`).
+ * Ce qu'une carrière laisse sur toute une vie, et ce qu'elle cotise, sous un
+ * système. Chaque montant est en années de salaire moyen, celui de son année :
+ * l'unité de `Indicateurs.taux_recuperation`, qui compare deux générations sans
+ * leur compter ce que le pays s'est enrichi entre elles ; `enEurosNiveauDeVie`
+ * les passe en euros. Ses champs, que le constructeur reçoit en un objet :
+ *
+ * - `scenario`, `generation` et `age_depart` ;
+ * - `annees_travaillees` : au mois près (`anneesTravaillees`), quand
+ *   `Flux.duree_carriere` compte, comme TRAJECTOiRE, toute année entamée ;
+ * - `duree_retraite` : les années de retraite espérées ;
+ * - `salaires_bruts`, `salaires_nets` et `salaires_apres_impot`, celui-ci
+ *   `null` quand l'impôt n'est pas demandé : les revenus d'activité ;
+ * - `retraite_nette` et `retraite_apres_impot` : les pensions espérées ;
+ * - `retraite_nette_constante` : la même retraite nette en euros constants de
+ *   l'année de référence du simulateur (`annee_euros_constants`), l'unité des
+ *   pensions que le site affiche. Une pension que les prix revalorisent y garde
+ *   sa valeur, quand elle recule en part du salaire moyen ;
+ * - `cotisations_retraite` : celles du salarié et de son employeur.
+ *
+ * Il en tire le total de la vie, net et après impôt, ce total par année
+ * travaillée, et `taux_recuperation`, la retraite nette rapportée aux
+ * cotisations : celui d'`Indicateurs` sous la même convention, `null` sans
+ * cotisation.
  */
 export class BilanDeVie {
   constructor({
-    scenario,
-    generation,
-    age_depart,
-    duree_carriere,
-    duree_retraite,
-    salaires_bruts,
-    salaires_nets,
-    salaires_apres_impot,
-    retraite_nette,
-    retraite_apres_impot,
-    cotisations_retraite,
+    scenario, generation, age_depart, annees_travaillees, duree_retraite, salaires_bruts,
+    salaires_nets, salaires_apres_impot, retraite_nette, retraite_apres_impot,
+    retraite_nette_constante, cotisations_retraite,
   }) {
-    const totalVieNet = salaires_nets + retraite_nette;
-    const totalVieApresImpot = (salaires_apres_impot !== null && retraite_apres_impot !== null)
-      ? salaires_apres_impot + retraite_apres_impot : null;
-    const effortTotal = salaires_nets + cotisations_retraite;
+    const totalNet = salaires_nets + retraite_nette;
     Object.assign(this, {
-      scenario,
-      generation,
-      age_depart,
-      duree_carriere,
-      duree_retraite,
-      salaires_bruts,
-      salaires_nets,
-      salaires_apres_impot,
-      retraite_nette,
-      retraite_apres_impot,
-      cotisations_retraite,
-      total_vie_net: totalVieNet,
-      total_vie_apres_impot: totalVieApresImpot,
-      solde_retraite: retraite_nette - cotisations_retraite,
-      gain_par_annee_travaillee: duree_carriere > 0.0 ? totalVieNet / duree_carriere : null,
-      retour_sur_effort: effortTotal > 0.0 ? totalVieNet / effortTotal : null,
+      scenario, generation, age_depart, annees_travaillees, duree_retraite, salaires_bruts,
+      salaires_nets, salaires_apres_impot, retraite_nette, retraite_apres_impot,
+      retraite_nette_constante, cotisations_retraite,
+      total_vie_net: totalNet,
+      total_vie_apres_impot: salaires_apres_impot !== null && retraite_apres_impot !== null
+        ? salaires_apres_impot + retraite_apres_impot : null,
+      gain_par_annee_travaillee: annees_travaillees > 0.0 ? totalNet / annees_travaillees : null,
+      taux_recuperation: cotisations_retraite > 0.0
+        ? retraite_nette / cotisations_retraite : null,
     });
     Object.freeze(this);
   }
 
   /**
-   * Traduit chaque masse de vie en euros au niveau de vie de `anneeReference`
-   * (chaque année de salaire moyen valorisée au salaire moyen de `anneeReference`).
+   * Les mêmes montants en euros, au niveau de vie de `anneeReference` : une
+   * année de salaire moyen y vaut le salaire moyen de cette année-là. La
+   * retraite en euros constants, qui l'est déjà, n'en bouge pas.
    */
   enEurosNiveauDeVie(macro, anneeReference) {
     const echelle = salaireMoyenAnnuel(macro, anneeReference);
@@ -2902,12 +2901,11 @@ export class BilanDeVie {
       salaires_apres_impot: fois(this.salaires_apres_impot),
       retraite_nette: fois(this.retraite_nette),
       retraite_apres_impot: fois(this.retraite_apres_impot),
+      retraite_nette_constante: this.retraite_nette_constante,
       cotisations_retraite: fois(this.cotisations_retraite),
       total_vie_net: fois(this.total_vie_net),
       total_vie_apres_impot: fois(this.total_vie_apres_impot),
-      solde_retraite: fois(this.solde_retraite),
       gain_par_annee_travaillee: fois(this.gain_par_annee_travaillee),
-      retour_sur_effort: this.retour_sur_effort,
     };
   }
 
@@ -2917,111 +2915,98 @@ export class BilanDeVie {
 }
 
 /**
- * Calcule le bilan complet d'une vie (`Salaires nets cumulés + Retraite nette
- * espérée cumulée`) pour `scenario` ; rend `null` quand la carrière n'a pas de
- * fiche de paie permettant de calculer le salaire net.
+ * Les années travaillées d'une carrière, au mois près : la part de chaque année
+ * que ses activités rémunérées couvrent ensemble (`partCouverte`).
+ */
+function anneesTravaillees(carriere) {
+  const parAnnee = new Map();
+  for (const ligne of carriere.lignes) {
+    if (!ligne.remuneree) continue;
+    if (!parAnnee.has(ligne.annee)) parAnnee.set(ligne.annee, []);
+    parAnnee.get(ligne.annee).push(ligne);
+  }
+  let total = 0.0;
+  for (const lignes of parAnnee.values()) total += Math.min(1.0, partCouverte(lignes));
+  return total;
+}
+
+/**
+ * Le bilan d'une vie sous `scenario`, sous la convention nette du dépôt
+ * (`conventionNette`) : la survie de la génération et du sexe, chaque année aux
+ * prélèvements de son année. Sans `systemes`, les flux de la comparaison se
+ * calculent ici, l'impôt d'une personne seule compris ; avec des flux sans
+ * impôt, l'après-impôt est `null`. `null` quand un statut n'a pas de fiche de
+ * paie, sans laquelle aucun salaire net ne se calcule.
  */
 export function bilanDeVie(simulateur, comparaison, scenario = "actuel", systemes = null) {
-  const lesSystemes = systemes
-    ?? fluxDesSystemes(simulateur, comparaison, { nets: true, impot: "prix" });
-  const flux = lesSystemes[scenario];
+  const flux = (systemes
+    ?? fluxDesSystemes(simulateur, comparaison, { nets: true, impot: "prix" }))[scenario];
   if (flux === undefined || flux.revenus_nets === null || flux.revenus.size === 0) {
     return null;
   }
-  const convNette = conventionNette(simulateur, comparaison, false);
-  const espereesNettes = pensionsEsperees(flux, simulateur, convNette);
-  const avecImpot = flux.revenus_apres_impot !== null && flux.indexation_impot !== null;
-  const espereesApresImpot = avecImpot
-    ? pensionsEsperees(flux, simulateur, convNette.avecLImpot(flux.indexation_impot))
-    : null;
-
-  const annees = [
-    ...flux.revenus.keys(),
-    ...flux.cotisations.keys(),
-    ...espereesNettes.map(([annee]) => annee),
-  ];
-  const salairesMoyens = indiceSalaireMoyen(
-    simulateur.macro, Math.min(...annees), Math.max(...annees),
-  );
-
-  let salairesBruts = 0.0;
-  let salairesNets = 0.0;
-  let salairesApresImpot = avecImpot ? 0.0 : null;
-  for (const [annee, brut] of flux.revenus.entries()) {
-    const sm = salairesMoyens.get(annee);
-    salairesBruts += brut / sm;
-    salairesNets += (flux.revenus_nets.get(annee) ?? 0.0) / sm;
-    if (avecImpot) {
-      salairesApresImpot += (flux.revenus_apres_impot.get(annee) ?? 0.0) / sm;
-    }
+  const { macro } = simulateur;
+  const nette = conventionNette(simulateur, comparaison);
+  const pensions = pensionsEsperees(flux, simulateur, nette);
+  const annees = [...flux.revenus.keys(), ...flux.cotisations.keys(),
+    ...pensions.map(([annee]) => annee)];
+  const moyens = indiceSalaireMoyen(macro, Math.min(...annees), Math.max(...annees));
+  const enSalaireMoyen = (montants) => {
+    let total = 0.0;
+    for (const [annee, montant] of montants) total += montant / moyens.get(annee);
+    return total;
+  };
+  const euros = simulateur.parametres.annee_euros_constants;
+  let constante = 0.0;
+  let duree = 0.0;
+  for (const [annee, montant, , vie] of pensions) {
+    constante += montant * macro.coefficientPrix(annee, euros);
+    duree += vie;
   }
-
-  let cotisationsRetraite = 0.0;
-  for (const [annee, cotisation] of flux.cotisations.entries()) {
-    cotisationsRetraite += cotisation / salairesMoyens.get(annee);
-  }
-
-  let dureeRetraite = 0.0;
-  let retraiteNette = 0.0;
-  for (const [annee, montant, , vie] of espereesNettes) {
-    retraiteNette += montant / salairesMoyens.get(annee);
-    dureeRetraite += vie;
-  }
-
-  let retraiteApresImpot = null;
-  if (espereesApresImpot !== null) {
-    retraiteApresImpot = 0.0;
-    for (const [annee, montant] of espereesApresImpot) {
-      retraiteApresImpot += montant / salairesMoyens.get(annee);
-    }
-  }
-
+  const impose = flux.revenus_apres_impot !== null && flux.indexation_impot !== null;
   const carriere = comparaison.carriereDe(scenario);
   return new BilanDeVie({
     scenario,
     generation: carriere.annee_naissance ?? Math.floor(flux.naissance + 1e-9),
     age_depart: flux.age,
-    duree_carriere: flux.duree_carriere,
-    duree_retraite: dureeRetraite,
-    salaires_bruts: salairesBruts,
-    salaires_nets: salairesNets,
-    salaires_apres_impot: salairesApresImpot,
-    retraite_nette: retraiteNette,
-    retraite_apres_impot: retraiteApresImpot,
-    cotisations_retraite: cotisationsRetraite,
+    annees_travaillees: anneesTravaillees(carriere),
+    duree_retraite: duree,
+    salaires_bruts: enSalaireMoyen(flux.revenus),
+    salaires_nets: enSalaireMoyen(flux.revenus_nets),
+    salaires_apres_impot: impose ? enSalaireMoyen(flux.revenus_apres_impot) : null,
+    retraite_nette: enSalaireMoyen(pensions),
+    retraite_apres_impot: impose ? enSalaireMoyen(pensionsEsperees(flux, simulateur,
+      nette.avecLImpot(flux.indexation_impot))) : null,
+    retraite_nette_constante: constante,
+    cotisations_retraite: enSalaireMoyen(flux.cotisations),
   });
 }
 
 /**
- * Rejoue un même profil de carrière à travers `generations`, chacune liquidée
- * au taux plein que le droit lui oppose (`agesDeLEstimation`), et rend la suite
- * de leurs `BilanDeVie` sous `scenario`. Les générations qu'un régime fermé ou
- * une borne refuse sont écartées sans masquer les autres.
+ * Le même parcours rejoué pour chaque génération de `generations`, que
+ * `batirPourGeneration(generation, age)` bâtit : chacune part au taux plein que
+ * le droit lui oppose, celui de toutes ses pensions quand ses régimes n'ont pas
+ * les mêmes âges (`agesDeLEstimation`), cherché depuis `ageReference`. Rend
+ * leurs bilans, sans l'impôt. Une génération que la saisie ou le modèle
+ * refusent, un statut fermé avant elle, n'y est pas.
  */
 export function bilanDeVieParGeneration(
-  simulateur,
-  batirPourGeneration,
-  generations = GENERATIONS_BILAN_DE_VIE,
-  scenario = "actuel",
-  ageReference = 64.0,
+  simulateur, batirPourGeneration, generations = GENERATIONS_BILAN_DE_VIE,
+  scenario = "actuel", ageReference = 64.0,
 ) {
   const bilans = [];
   for (const generation of generations) {
+    const batir = (age) => batirPourGeneration(generation, age);
     try {
-      const batir = (age) => batirPourGeneration(generation, age);
       const estimation = agesDeLEstimation(simulateur.scenarioActuel, batir, ageReference);
       if (estimation === null) continue;
-      const agesTauxPlein = estimation.unites
-        .map((u) => u.ages.taux_plein ?? u.ages.automatique ?? u.ages.legal)
-        .filter((a) => a !== null);
-      const ageDepart = agesTauxPlein.length > 0
-        ? Math.max(...agesTauxPlein)
-        : estimation.dernier;
-      const comparaison = simulateur.simuler(batir(ageDepart));
-      const bilan = bilanDeVie(simulateur, comparaison, scenario);
-      if (bilan !== null) {
-        bilans.push(bilan);
-      }
+      const ages = estimation.unites
+        .map((unite) => unite.ages.taux_plein ?? unite.ages.automatique ?? unite.ages.legal)
+        .filter((age) => age !== null);
+      const comparaison = simulateur.simuler(
+        batir(ages.length > 0 ? Math.max(...ages) : estimation.dernier), { actuelSeul: true });
+      const bilan = bilanDeVie(simulateur, comparaison, scenario,
+        fluxDesSystemes(simulateur, comparaison, { nets: true }));
+      if (bilan !== null) bilans.push(bilan);
     } catch (erreur) {
       if (erreur instanceof TypeError || erreur instanceof ReferenceError
           || erreur instanceof RangeError || erreur instanceof SyntaxError) {

@@ -448,68 +448,27 @@ export class Contexte {
   }
 
   /**
-   * Le bilan complet d'une vie (`Salaires nets + Retraite nette`) de la carrière
-   * saisie, rejouée à travers les générations repères (1948 à 2005) et la
-   * génération saisie, chacune au taux plein de son droit. Rend `[]` quand la
-   * saisie fixe des années calendaires (relevé, interruptions datées…) ou n'a
-   * pas de fiche de paie.
+   * Le parcours de la saisie rejoué pour chacune des générations repères
+   * (`GENERATIONS_BILAN_DE_VIE`) : mêmes réglages, mêmes métiers, mêmes périodes
+   * sans emploi aux mêmes âges, même revenu d'aujourd'hui, chacune au taux plein
+   * de son droit (`bilanDeVieParGeneration`). La carrière saisie n'en est pas :
+   * elle part à l'âge que le lecteur a dit, et son bilan est celui de sa propre
+   * comparaison (`bilanDeVie`), que la page met en regard. Vide quand le
+   * parcours ne se transpose pas (`Saisie.tientASaGeneration`).
    */
   bilanDeVieGenerations(saisie) {
-    const nonVide = (v) => typeof v === "string" && v.trim() !== "";
-    if (saisie.parPension || saisie.releveActif
-        || nonVide(saisie.interruptions) || nonVide(saisie.temps_partiel)
-        || nonVide(saisie.naissances_enfants) || Boolean(saisie.deces)
-        || Boolean(saisie.retraite_progressive) || nonVide(saisie.emploi_retraite)
-        || (saisie.demandes && saisie.demandes.length > 0) || Boolean(saisie.invalidite)
-        || Boolean(saisie.radiation_invalidite) || nonVide(saisie.etranger)
-        || nonVide(saisie.periodes_assimilees)
-        || nonVide(saisie.assurance_volontaire)
-        || nonVide(saisie.outre_mer)) {
+    if (saisie.tientASaGeneration) {
       return [];
     }
-    try {
-      const parametres = { ...saisie.parametres(this.base), conventions_cor: true };
-      const simulateur = this.simulateur(parametres);
-      const parcours = saisie.parcours(this.echelle(saisie));
-      const dispenses = saisie.dispensesAnalysees(dispensesConnues(this.paquet));
-      const generations = [...new Set([...GENERATIONS_BILAN_DE_VIE, saisie.naissance])]
-        .sort((a, b) => a - b);
-      return bilanDeVieParGeneration(
-        simulateur,
-        (generation, age) => {
-          const metiers = parcours
-            .filter((m, rang) => rang === 0 || m.age_debut < age)
-            .map((m) => ({
-              ...m,
-              age_fin: m.age_fin !== null && m.age_fin > age ? null : m.age_fin,
-            }));
-          const carriere = simulateur.carriereParcours({
-            annee_naissance: generation,
-            mois_naissance: saisie.naissance_mois,
-            jour_naissance: saisie.jourDeclare,
-            sexe: saisie.sexe,
-            metiers,
-            age_liquidation: age,
-            profil_carriere: saisie.profil,
-            nombre_enfants: saisie.enfants,
-            dispenses,
-            part_primes: saisie.primes,
-            identifiant: "assuré",
-          });
-          verifierStatutsOuverts(simulateur.affiliations, carriere, metiers);
-          return carriere;
-        },
-        generations,
-        "actuel",
-        saisie.liquidation,
-      );
-    } catch (erreur) {
-      if (erreur instanceof TypeError || erreur instanceof ReferenceError
-          || erreur instanceof RangeError || erreur instanceof SyntaxError) {
-        throw erreur;
-      }
-      return [];
-    }
+    return bilanDeVieParGeneration(
+      this.simulateur(saisie.parametres(this.base)),
+      (generation, age) => {
+        const autre = saisie.neEn(generation).partantA(age);
+        autre.verifier();
+        return this.carriere(autre);
+      },
+      GENERATIONS_BILAN_DE_VIE, "actuel", saisie.liquidation,
+    );
   }
 
   /**

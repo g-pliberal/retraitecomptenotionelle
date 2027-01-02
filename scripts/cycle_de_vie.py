@@ -13,6 +13,7 @@
     python scripts/cycle_de_vie.py --equilibre        # les âges d'équilibre
     python scripts/cycle_de_vie.py --equilibre --generations 1962,1970 --json equilibre.json
     python scripts/cycle_de_vie.py --etages --impot   # la pension par étage, après impôt
+    python scripts/cycle_de_vie.py --bilan-vie        # ce qu'une vie gagne et cotise
 
 Ce qu'il imprime : pour chaque indicateur et chaque système, un tableau des
 treize cas types sur les sept générations de la grille
@@ -68,6 +69,13 @@ la génération de référence à l'âge de référence — exact, et au premier
 comme l'ETK compte son âge cible —, et l'âge qui tient la part de la vie
 passée en retraite de la référence, sous la convention du COR et sous celle du
 dépôt (``ageDEquilibre``, ``ageDePartDeVieConstante``).
+
+LE BILAN D'UNE VIE (``--bilan-vie``, action 138, étape 9) : pour chaque cas type,
+aux générations que la page des résultats compare ou à celles de
+``--generations``, ce que le système actuel laisse de salaires nets et de
+retraite nette, et ce que la carrière cotise, au niveau de vie de l'année de
+référence (``bilanDeVie``). Chaque case est la carrière de la génération, à l'âge
+où son droit la fait partir, ses interruptions dans sa propre vie.
 """
 
 from __future__ import annotations
@@ -187,6 +195,16 @@ def _cases(simulateur: SimulateurDeDonnees) -> list[dict]:
     datees, _ecartees = cases_de_la_grille(simulateur, paquet=_paquet(simulateur))
     return [{"cle": f"{code}|{generation}", "options": datees[(code, generation)]}
             for code, generation in sorted(datees)]
+
+
+def _cases_des_generations(simulateur: SimulateurDeDonnees, generations) -> list[dict]:
+    """Chaque cas type né en chacune des ``generations``, sous
+    ``"<code>|<génération>"`` : les options de sa carrière à l'âge où le pilote du
+    portage le fait partir (:func:`_ages`)."""
+    ages = _ages(simulateur, CAS_TYPES, generations)
+    return [{"cle": f"{cas.code}|{generation}",
+             "options": options(simulateur, cas, generation, ages[(cas.code, generation)])}
+            for cas in CAS_TYPES for generation in generations]
 
 
 def calculer(simulateur: SimulateurDeDonnees, cor: bool = False, impot: str | None = None) -> dict:
@@ -451,11 +469,9 @@ def equilibres(simulateur: SimulateurDeDonnees, generations, generations_des_cas
     génération de ``generations_des_cas``, sur la mortalité de la population
     où son salaire le range, à l'âge où le pilote du portage le fait partir
     (:func:`_ages`)."""
-    ages = _ages(simulateur, CAS_TYPES, generations_des_cas)
-    cas = [{"cle": f"{type_.code}|{generation}", "options": options(
-                simulateur, type_, generation, ages[(type_.code, generation)])}
-           for type_ in CAS_TYPES for generation in generations_des_cas]
-    reponse = portage({"equilibre": {"generations": list(generations), "cas": cas}})
+    reponse = portage({"equilibre": {
+        "generations": list(generations),
+        "cas": _cases_des_generations(simulateur, generations_des_cas)}})
     _sans_echec(reponse)
     return reponse
 
@@ -504,44 +520,63 @@ def _imprimer_l_equilibre(arguments) -> None:
                                         encoding="utf-8")
 
 
+#: Les générations du bilan d'une vie, celles que la page des résultats compare
+#: (``GENERATIONS_BILAN_DE_VIE``, cycle-de-vie.js).
+GENERATIONS_BILAN = (1948, 1955, 1965, 1975, 1990, 2005)
+
+#: Les colonnes du bilan d'une vie, après la génération et son départ :
+#: l'en-tête, sa largeur, et ce qu'elle lit d'un bilan, en clair.
+COLONNES_BILAN = (
+    ("Trav.", 6, lambda bilan: f"{bilan['annees_travaillees']:.1f}"),
+    ("Retr.", 6, lambda bilan: f"{bilan['duree_retraite']:.1f}"),
+    ("Sal. nets", 11, lambda bilan: _milliers(bilan["euros"]["salaires_nets"])),
+    ("Retr. nette", 11, lambda bilan: _milliers(bilan["euros"]["retraite_nette"])),
+    ("Total vie", 11, lambda bilan: _milliers(bilan["euros"]["total_vie_net"])),
+    ("/an trav.", 10, lambda bilan: _milliers(bilan["euros"]["gain_par_annee_travaillee"])),
+    ("Cotis.", 11, lambda bilan: _milliers(bilan["euros"]["cotisations_retraite"])),
+    ("Pour 1 €", 9, lambda bilan: f"{bilan['taux_recuperation']:.2f}"),
+)
+
+
+def _milliers(euros: float) -> str:
+    return f"{euros:,.0f}".replace(",", " ")
+
+
+def bilans(simulateur: SimulateurDeDonnees, generations) -> tuple[dict, dict]:
+    """Le bilan d'une vie sous le système 1 de chaque cas type né en chacune des
+    ``generations`` (``bilanDeVie``), sous ``"<code>|<génération>"`` ; ses montants
+    en années de salaire moyen, et sous ``euros``, au niveau de vie de l'année de
+    référence. Puis les cases qui n'en ont pas, et pourquoi."""
+    reponse = portage({"bilan_vie": {
+        "cas": _cases_des_generations(simulateur, generations),
+        "annee_reference": simulateur.parametres.annee_euros_constants,
+    }})
+    return reponse["resultats"], reponse["echecs"]
+
+
 def _imprimer_le_bilan_de_vie(arguments) -> None:
     generations = ([int(g) for g in arguments.generations.split(",") if g]
-                   if arguments.generations else [1948, 1955, 1965, 1975, 1990, 2005])
-    cas_demandes = [
-        {"cle": cas.code, "options": cas.options(1975, 64.0)}
-        for cas in CAS_TYPES
-    ]
-    entree = json.dumps({
-        "bilan_vie": {
-            "cas": cas_demandes,
-            "generations": generations,
-            "annee_reference": Parametres().annee_courante,
-        }
-    }).encode("utf-8")
-    sortie = subprocess.run(
-        ["node", str(RACINE / "scripts" / "cycle_de_vie.mjs")],
-        input=entree, capture_output=True, check=True,
-    ).stdout.decode("utf-8")
-    donnees = json.loads(sortie)
+                   if arguments.generations else GENERATIONS_BILAN)
+    simulateur = SimulateurDeDonnees(Parametres())
+    resultats, echecs = bilans(simulateur, generations)
+    print("Le bilan d'une vie sous le système actuel, en euros au niveau de vie de "
+          f"{simulateur.parametres.annee_euros_constants}")
     for cas in CAS_TYPES:
-        lignes = donnees["resultats"].get(cas.code) or []
-        if not lignes:
+        cles = [f"{cas.code}|{generation}" for generation in generations]
+        siens = [resultats[cle] for cle in cles if cle in resultats]
+        print()
+        print(cas.libelle)
+        for motif in sorted({echecs[cle] for cle in cles if cle in echecs}):
+            print(f"  sans bilan : {motif}")
+        if not siens:
             continue
-        print(f"\n=== {cas.libelle} (niveau de vie 2026) ===")
-        print(f"{'Gén.':>6} {'Départ':>7} {'Trav.':>6} {'Retr.':>6} "
-              f"{'Sal. nets':>11} {'Retr. nette':>11} {'Total vie':>11} "
-              f"{'/an trav.':>10} {'Cotis.':>10} {'Retour':>8}")
-        for b in lignes:
-            e = b["euros"]
-            retour = f"{b['retour_sur_effort'] * 100:6.1f} %" if b["retour_sur_effort"] else "—"
-            par_an = f"{e['gain_par_annee_travaillee']:9,.0f}€" if e["gain_par_annee_travaillee"] else "—"
-            print(f"{b['generation']:>6} {b['age_depart']:>6.2f}a "
-                  f"{b['duree_carriere']:>5.1f}a {b['duree_retraite']:>5.1f}a "
-                  f"{e['salaires_nets']:10,.0f}€ {e['retraite_nette']:10,.0f}€ "
-                  f"{e['total_vie_net']:10,.0f}€ {par_an:>10} "
-                  f"{e['cotisations_retraite']:9,.0f}€ {retour:>8}")
+        print(f"{'génér.':>6} {'départ':>7}"
+              + "".join(f" {entete:>{largeur}}" for entete, largeur, _ in COLONNES_BILAN))
+        for bilan in siens:
+            print(f"{bilan['generation']:>6} {_mois(bilan['age_depart']):>7}"
+                  + "".join(f" {lire(bilan):>{largeur}}" for _, largeur, lire in COLONNES_BILAN))
     if arguments.json:
-        Path(arguments.json).write_text(json.dumps(donnees, ensure_ascii=False, indent=1),
+        Path(arguments.json).write_text(json.dumps(resultats, ensure_ascii=False, indent=1),
                                         encoding="utf-8")
 
 
@@ -557,8 +592,8 @@ def main(argv: list[str] | None = None) -> int:
     analyseur.add_argument("--json", help="écrit toute la grille dans ce fichier")
     analyseur.add_argument("--ages", help="les cas types à balayer âge par âge, "
                                           "séparés par des virgules")
-    analyseur.add_argument("--generations", help="avec --ages ou --equilibre : les "
-                                                 "générations, séparées par des virgules")
+    analyseur.add_argument("--generations", help="avec --ages, --equilibre ou --bilan-vie : "
+                                                 "les générations, séparées par des virgules")
     analyseur.add_argument("--productivites", help="avec --ages : les hypothèses de "
                                                    "productivité, séparées par des virgules")
     analyseur.add_argument("--equilibre", action="store_true",
@@ -566,8 +601,8 @@ def main(argv: list[str] | None = None) -> int:
     analyseur.add_argument("--etages", action="store_true",
                            help="la pension du départ par étage, en part du dernier revenu")
     analyseur.add_argument("--bilan-vie", action="store_true",
-                           help="salaires nets + retraite nette cumulés sur toute la vie, "
-                                "de la génération 1948 à la génération 2005")
+                           help="ce que chaque cas type gagne et cotise sur toute une vie, "
+                                "d'une génération à l'autre")
     analyseur.add_argument("--impot", nargs="?", const="prix", choices=INDEXATIONS,
                            help="après impôt sur le revenu, le barème projeté sur les prix "
                                 "(par défaut) ou sur le salaire moyen")

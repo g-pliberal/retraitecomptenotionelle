@@ -44,7 +44,12 @@
  *   l'âge cible de l'ETK ;
  * - `ages_de_deces_cor` : `{generations}` — l'âge de décès des cas types du COR ;
  * - `parts_de_vie` : `{cas: [{cle, age, debut}], cor}` — la part de la vie
- *   passée en retraite.
+ *   passée en retraite ;
+ * - `bilans` : `{cas: [{cle, options, pension}]}` — le bilan d'une vie
+ *   (`bilanDeVie`) de chaque carrière, aux options de `carriereSimple`, sans la
+ *   complémentaire santé obligatoire, que les taux du COR ne comptent pas ; avec
+ *   `pension`, celui du même départ, chaque année servie à cette part du
+ *   salaire moyen de l'année.
  *
  * Une majoration y est donnée mois par mois de report, du premier : celle que
  * le Python définit. Il écrit, sous le nom de chaque lecture, ce qu'elle rend,
@@ -54,13 +59,14 @@
 
 import { readFileSync } from "node:fs";
 
+import { salaireMoyenAnnuel } from "../../moteur/js/carriere.js";
 import { PARAMETRES_DEFAUT } from "../../moteur/js/config.js";
 import { Contexte } from "../../moteur/js/contexte.js";
 import { contributionsDUneCarriere } from "../../moteur/js/contributions-equilibre.js";
 import {
-  ageCible, ageDeDecesCor, ageDEquilibre, Convention, conventionApresImpot, conventionCor,
-  conventionNette, diviseurA, fluxDesSystemes, foyerDeLAnnee, indicateurs, partDeVie,
-  partsImposablesParAnnee, remplacementApresImpot, remplacementNet, revenusNets,
+  ageCible, ageDeDecesCor, ageDEquilibre, bilanDeVie, Convention, conventionApresImpot,
+  conventionCor, conventionNette, diviseurA, fluxDesSystemes, foyerDeLAnnee, indicateurs,
+  partDeVie, partsImposablesParAnnee, remplacementApresImpot, remplacementNet, revenusNets,
 } from "../../moteur/js/cycle-de-vie.js";
 import {
   chargerBaremesImpotRevenu, croissanceMacro, impotDuFoyer,
@@ -298,6 +304,19 @@ function lirePartsDeVie({ cas, cor }) {
   return parCle(cas, ({ age, debut }) => partDeVie(simulateur, age, debut, null, cor));
 }
 
+function lireBilans({ cas }) {
+  const simulateur = contexte.simulateur({ ...PARAMETRES_DEFAUT, mutuelle_mensuelle: 0 });
+  return parCle(cas, ({ options, pension = null }) => {
+    const comparaison = simulateur.simuler(carriereDesOptions(simulateur, options));
+    const { actuel } = fluxDesSystemes(simulateur, comparaison, { nets: true });
+    const servie = (annee) => pension * salaireMoyenAnnuel(simulateur.macro, annee);
+    const flux = pension === null ? actuel : actuel.remplace({
+      niveaux: new Map([...actuel.niveaux.keys()].map((annee) => [annee, servie(annee)])),
+    });
+    return bilanDeVie(simulateur, comparaison, "actuel", { actuel: flux }).dictionnaire();
+  });
+}
+
 const LECTURES = {
   indicateurs: lireIndicateurs,
   rendements_par_regime: lireRendementsParRegime,
@@ -308,6 +327,7 @@ const LECTURES = {
   ages_cibles: lireAgesCibles,
   ages_de_deces_cor: lireAgesDeDecesCor,
   parts_de_vie: lirePartsDeVie,
+  bilans: lireBilans,
 };
 const inconnues = Object.keys(demande).filter((lecture) => !(lecture in LECTURES));
 if (inconnues.length > 0 || Object.keys(demande).length === 0) {

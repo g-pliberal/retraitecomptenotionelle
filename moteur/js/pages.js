@@ -8023,7 +8023,7 @@ ${releveControle(controle)}${pensionDAujourdhui(contexte, comparaison, saisie)}
 ${financement(contexte, comparaison, finances, montants)}
 ${courbeDeLaPension(contexte, comparaison, saisie, montants, false)}\
 ${trajectoire(contexte, comparaison, saisie)}${avantEtApresLeDepart(contexte, comparaison, saisie)}
-${toutCeQuOnGagneSurUneVie(contexte, comparaison, saisie)}${partirPlusTotOuPlusTard(contexte, saisie)}${avecOuSansLaReforme(contexte, saisie, montants)}
+${toutCeQuOnGagneSurUneVie(contexte, comparaison, saisie, montants)}${partirPlusTotOuPlusTard(contexte, saisie)}${avecOuSansLaReforme(contexte, saisie, montants)}
 ${fourchette(contexte, saisie, comparaison)}
 ${decomposition(contexte, saisie, comparaison)}
 ${contributionEmployeur(comparaison)}
@@ -8183,120 +8183,137 @@ ${etages}${ajout}
 ${revenus}`);
 }
 
+/** Les deux générations repères que le tableau du bilan nomme. */
+const GENERATIONS_NOMMEES = new Map([[1948, "baby-boom"], [2005, "gén. Z"]]);
+
 /**
- * Tout ce qu'une vie rapporte (salaires nets cumulés + retraite nette espérée
- * cumulée), pour la carrière simulée, puis pour le même parcours rejoué des
- * baby-boomers (1948) aux jeunes générations (2005), chacune au taux plein de
- * son droit.
+ * Tout ce qu'une vie rapporte sous le système 1, et ce qu'elle cotise
+ * (`bilanDeVie`, cycle-de-vie.js) : la carrière de la comparaison d'abord, à
+ * l'âge saisi, dans la phrase et dans la ligne « vous » du tableau ; puis le
+ * même parcours né à chaque génération repère, au taux plein de son droit
+ * (`bilanDeVieGenerations`, contexte.js), en un graphique — ce qu'elle cotise,
+ * ce qu'elle touche — et un tableau. Les euros y sont au niveau de vie de
+ * l'année de référence, quand la page est en euros constants : la phrase le
+ * dit, et donne la même retraite dans les deux unités. Sa CSG est au taux
+ * plein (`conventionNette`), quand `montants` suit la tranche du foyer : où les
+ * deux diffèrent, elle le dit aussi.
  */
-function toutCeQuOnGagneSurUneVie(contexte, comparaison, saisie) {
+function toutCeQuOnGagneSurUneVie(contexte, comparaison, saisie, montants) {
   if (saisie.parPension) return "";
   const simulateur = contexte.simulateur(comparaison.parametres);
-  let monBilan;
+  let bilan;
   try {
-    monBilan = bilanDeVie(simulateur, comparaison, "actuel");
+    bilan = bilanDeVie(simulateur, comparaison);
   } catch (erreur) {
     if (fauteDeProgramme(erreur)) throw erreur;
     return "";
   }
-  if (monBilan === null) return "";
+  if (bilan === null) return "";
 
-  const anneeRef = saisie.euros;
-  const mien = monBilan.enEurosNiveauDeVie(simulateur.macro, anneeRef);
+  const enEuros = (b) => b.enEurosNiveauDeVie(simulateur.macro, saisie.euros);
   const enAns = (v) => `${g.nombre(v, 1)}${"\u202f"}ans`;
-  const ouTiret = (v, rendu) => (v === null || !Number.isFinite(v) ? "—" : rendu(v));
-  const apresImpotPhrase = mien.total_vie_apres_impot === null
-    ? "" : ` (${g.euros(mien.total_vie_apres_impot)} après impôt sur le revenu)`;
+  const pourUnEuro = (v) => (v === null ? "—" : `${g.nombre(v, 2)}${"\u202f"}€`);
+  const vie = enEuros(bilan);
+  const apresImpot = vie.total_vie_apres_impot === null
+    ? "" : ` (${g.euros(vie.total_vie_apres_impot)} après impôt sur le revenu)`;
+  const rendu = bilan.taux_recuperation === null ? ""
+    : ` : chaque euro cotisé rend ${pourUnEuro(bilan.taux_recuperation)} de retraite nette`;
+  const parMois = vie.retraite_nette_constante / (12 * bilan.duree_retraite);
+  const autreCsg = montants.tranche === "taux plein" && !montants.nonResident ? ""
+    : " La CSG y est au taux plein, quand le haut de la page suit votre cas.";
 
-  const serie = contexte.bilanDeVieGenerations(saisie);
-  let comparaisonGenerations = "";
-  if (serie.length >= 2) {
-    const annees = serie.map((b) => b.generation);
-    const convertis = serie.map((b) => ({
-      bilan: b,
-      euros: b.enEurosNiveauDeVie(simulateur.macro, anneeRef),
-    }));
-    const salairesK = convertis.map(({ euros: e }) => Math.round(e.salaires_nets / 1000));
-    const retraitesK = convertis.map(({ euros: e }) => Math.round(e.retraite_nette / 1000));
-    const repere = annees.includes(saisie.naissance) ? saisie.naissance : null;
+  return g.depliant("Tout ce qu'on gagne sur une vie : d'une génération à l'autre", `
+<p>Votre carrière, ${enAns(bilan.annees_travaillees)} de travail puis
+${enAns(bilan.duree_retraite)} de retraite espérés, laisse sous le système actuel
+${g.euros(vie.salaires_nets)} de salaires nets et ${g.euros(vie.retraite_nette)} de
+retraite nette, soit ${g.euros(vie.total_vie_net)} sur toute la vie${apresImpot}. Elle
+verse ${g.euros(vie.cotisations_retraite)} de cotisations retraite, part de
+l'employeur comprise${rendu}.${g.bulle(
+    "Comment ces montants sont comptés",
+    "Une année travaillée apporte son salaire net : le brut, moins les cotisations "
+    + "salariales, la mutuelle d'entreprise, la CSG et la CRDS de cette année-là. Une année "
+    + "de retraite apporte la "
+    + "pension du système 1, revalorisée selon le droit, nette des prélèvements de son "
+    + "année, la CSG au taux plein, et pesée par la chance d'être en vie que l'INSEE "
+    + "projette pour la génération et le sexe. Les cotisations sont celles de la retraite "
+    + "de base et complémentaire : les impôts affectés aux retraites et le déficit n'y sont "
+    + "pas. L'impôt sur le revenu est celui d'une personne seule, prime pour l'emploi des "
+    + "revenus de 2000 à 2014 comprise. « Pour 1 € cotisé » divise la retraite nette par les "
+    + "cotisations : c'est le taux de récupération du modèle TRAJECTOiRE, de la DREES.",
+  )}</p>
+<p>Ces euros sont au niveau de vie de ${saisie.euros} : chaque année y compte pour ce
+qu'elle valait en part du salaire moyen de son époque, ce qui rend comparables un salaire
+de 1970 et une pension de 2060. En euros constants, l'unité du reste de la page, la même
+retraite nette fait ${g.euros(vie.retraite_nette_constante)}, ou ${g.euros(parMois)} par
+mois en moyenne.${autreCsg}</p>${"retraite_seule" in comparaison.contributionEmployeur.annees_par_origine ? `
+<p>L'État employeur équilibre son régime : il ne compte ici que pour la part que la Cour des
+comptes rattache à la retraite de l'agent, mesurée une année et gardée en proportion les
+autres. Sa hausse d'une génération à l'autre suit donc aussi la démographie du régime.</p>` : ""}
+${bilansParGeneration(contexte.bilanDeVieGenerations(saisie), bilan, saisie, enEuros,
+    enAns, pourUnEuro)}`, "bilan-de-vie");
+}
 
-    const trace = g.graphique(
-      `Salaires nets et retraite nette cumulés sur la vie, au niveau de vie de ${anneeRef}`,
-      annees,
-      [
-        new g.Serie("Salaires nets", salairesK, "var(--actuel)"),
-        new g.Serie("Retraite nette", retraitesK, "var(--liberal)"),
-      ],
-      "milliers d'euros",
-      true,
-      0,
-      true,
-      repere,
-      repere === null ? "" : "Votre génération",
-      [],
-      "Génération",
-    );
+/**
+ * Le bilan `mien` au milieu de ceux des générations repères, `autres` : ce qui
+ * change de la première à la dernière, le graphique, le tableau. Sans elles, ce
+ * qui empêche de transposer la saisie (`Saisie.tientASaGeneration`), ou rien.
+ */
+function bilansParGeneration(autres, mien, saisie, enEuros, enAns, pourUnEuro) {
+  if (saisie.tientASaGeneration) {
+    return `<p class="discret">Votre saisie porte des années ou des dates précises
+(relevé de carrière, interruption, enfants, séjour à l'étranger…), qui ne valent que pour
+votre génération : la comparaison avec les autres n'est pas faite.</p>`;
+  }
+  if (autres.length < 2) return "";
+  const euros = autres.map(enEuros);
+  const evolution = (champ) => g.pourcentage(euros.at(-1)[champ] / euros[0][champ] - 1, true, 0);
+  const milliers = (champ) => euros.map((e) => e[champ] / 1000);
 
-    const etiquetteGen = (gen) => {
-      if (gen === saisie.naissance) return `${gen} (vous)`;
-      if (gen === 1948) return "1948 (baby-boom)";
-      if (gen === 2005) return "2005 (gén. Z)";
-      return String(gen);
-    };
+  const graphique = g.graphique(
+    `Ce que chaque génération cotise et touche, au niveau de vie de ${saisie.euros}`,
+    autres.map((b) => b.generation),
+    [
+      new g.Serie("Cotisations retraite", milliers("cotisations_retraite"), "var(--serie-2)"),
+      new g.Serie("Retraite nette", milliers("retraite_nette"), "var(--actuel)"),
+    ],
+    "milliers d'euros", false, 0, true, saisie.naissance, "Votre génération", [], "Génération",
+  );
 
-    const tableau = g.tableau(
-      [
-        "Génération",
-        "Départ",
-        "Travail / retraite",
-        "Salaires nets",
-        "Retraite nette",
-        "Total sur la vie",
-        "Par an travaillé",
-        "Cotisations retraite",
-        "Retour",
-      ],
-      convertis.map(({ bilan: b, euros: e }) => [
-        echapper(etiquetteGen(b.generation)),
+  const rangees = [
+    ...autres.filter((b) => b.generation !== mien.generation || b.age_depart !== mien.age_depart)
+      .map((b) => [b, GENERATIONS_NOMMEES.get(b.generation) ?? null]),
+    [mien, "vous"],
+  ].sort(([a], [b]) => a.generation - b.generation);
+  const tableau = g.tableau(
+    ["Génération", "Départ", "Travail / retraite", "Salaires nets", "Retraite nette",
+      "Total sur la vie", "Par an travaillé", "Cotisations retraite", "Pour 1 € cotisé"],
+    rangees.map(([b, nom]) => {
+      const e = enEuros(b);
+      return [
+        echapper(nom === null ? String(b.generation) : `${b.generation} (${nom})`),
         age(b.age_depart),
-        `${g.nombre(b.duree_carriere, 1)} / ${enAns(b.duree_retraite)}`,
+        `${g.nombre(b.annees_travaillees, 1)} / ${enAns(b.duree_retraite)}`,
         g.euros(e.salaires_nets),
         g.euros(e.retraite_nette),
         g.euros(e.total_vie_net),
-        ouTiret(e.gain_par_annee_travaillee, (v) => g.euros(v)),
+        e.gain_par_annee_travaillee === null ? "—" : g.euros(e.gain_par_annee_travaillee),
         g.euros(e.cotisations_retraite),
-        ouTiret(b.retour_sur_effort, (v) => g.pourcentage(v, false, 1)),
-      ]),
-      ["", "nombre", "nombre", "nombre", "nombre", "nombre", "nombre", "nombre", "nombre"],
-      `Le même métier d'une génération à l'autre, chacune au taux plein (niveau de vie de ${anneeRef})`,
-      true,
-    );
-    comparaisonGenerations = `${trace}${tableau}`;
-  }
-
-  return g.depliant("Tout ce qu'on gagne sur une vie : d'une génération à l'autre", `
-<p>Sur votre carrière (${enAns(monBilan.duree_carriere)} travaillés,
-${enAns(monBilan.duree_retraite)} de retraite espérés), le système actuel laisse
-${g.euros(mien.salaires_nets)} de salaires nets et ${g.euros(mien.retraite_nette)}
-de retraite nette, soit ${g.euros(mien.total_vie_net)} gagnés sur toute la
-vie${apresImpotPhrase}, pour ${g.euros(mien.cotisations_retraite)} de cotisations
-retraite versées par vous et votre employeur.${g.bulle(
-    "Comment ces montants sont comptés",
-    "Chaque année travaillée apporte le salaire net laissé par les cotisations "
-    + "salariales, la CSG et la CRDS réellement en vigueur cette année-là ; chaque "
-    + "année de retraite apporte la pension du système 1 revalorisée selon le droit, "
-    + "nette des prélèvements de son année et pesée par la survie projetée par "
-    + "l'INSEE pour votre génération et votre sexe. Pour comparer équitablement un "
-    + "baby-boomer et un jeune actif sans mêler à la retraite l'enrichissement "
-    + "général du pays depuis 1970, chaque année est rapportée au salaire moyen de "
-    + `son époque, puis exprimée en euros au niveau de vie de ${anneeRef}. La colonne `
-    + "« Retour » rapporte le total gagné sur la vie (salaires nets + retraite nette) "
-    + "à la somme des salaires nets et de toutes les cotisations retraite (salariales "
-    + "et patronales) : au-dessus de 100 %, la retraite nette dépasse toutes les "
-    + "cotisations versées, avant même de compter les impôts affectés et le déficit "
-    + "du système.",
-  )}</p>
-${comparaisonGenerations}`, "bilan-de-vie");
+        pourUnEuro(b.taux_recuperation),
+      ];
+    }),
+    ["", "nombre", "nombre", "nombre", "nombre", "nombre", "nombre", "nombre", "nombre"],
+    "Le même métier d'une génération à l'autre : vous à l'âge saisi, les autres au taux "
+      + `plein de leur droit (niveau de vie de ${saisie.euros})`,
+    true,
+  );
+  return `
+<p>Le même métier, commencé au même âge et payé la même part du salaire moyen : de la
+génération ${autres[0].generation} à la génération ${autres.at(-1).generation}, les
+cotisations varient de ${evolution("cotisations_retraite")}, la retraite nette de
+${evolution("retraite_nette")}, et un euro cotisé rend
+${pourUnEuro(autres.at(-1).taux_recuperation)} au lieu de
+${pourUnEuro(autres[0].taux_recuperation)}.</p>
+${graphique}${tableau}`;
 }
 
 /**

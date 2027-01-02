@@ -1,103 +1,241 @@
+/**
+ * Le bilan d'une vie : ce qu'une carrière laisse de salaires nets et de
+ * retraite nette, et ce qu'elle cotise (`BilanDeVie`, `moteur/js/cycle-de-vie.js`),
+ * puis le même parcours rejoué d'une génération à l'autre
+ * (`Contexte.bilanDeVieGenerations`, `moteur/js/contexte.js`).
+ *
+ * Ces essais tiennent les définitions, sur des sommes posées à la main et sur
+ * ce que la saisie dit. Les montants, eux, se confrontent ailleurs : ses
+ * cotisations et sa durée de retraite au COR, son salaire net à la loi, dans
+ * `tests/test_cycle_de_vie_references.py` ; ici, le bilan d'une carrière entière
+ * rend les indicateurs que ce module confronte déjà à TRAJECTOiRE, au COR et à
+ * l'OCDE.
+ *
+ *     node --test tests/js/bilan-de-vie.test.js
+ */
+
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import test from "node:test";
+import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { salaireMoyenAnnuel } from "../../moteur/js/carriere.js";
+import { PARAMETRES_DEFAUT } from "../../moteur/js/config.js";
 import { Contexte } from "../../moteur/js/contexte.js";
 import {
-  GENERATIONS_BILAN_DE_VIE,
-  bilanDeVie,
-  bilanDeVieParGeneration,
+  GENERATIONS_BILAN_DE_VIE, bilanDeVie, conventionNette, fluxDesSystemes, indicateurs,
 } from "../../moteur/js/cycle-de-vie.js";
 import { Saisie } from "../../moteur/js/saisie.js";
 
-const RACINE = join(dirname(fileURLToPath(import.meta.url)), "../..");
+const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const contexte = new Contexte(
-  JSON.parse(readFileSync(join(RACINE, "moteur/donnees.json"), "utf8")),
-);
+  JSON.parse(readFileSync(join(RACINE, "moteur/donnees.json"), "utf8")));
+const simulateur = contexte.simulateur();
 
-test("bilanDeVie additionne salaires nets et retraite nette sur toute la vie", () => {
-  const simulateur = contexte.simulateur();
-  const carriere = simulateur.carriereSimple({
-    annee_naissance: 1975,
-    sexe: "F",
-    affiliation: "salarie_prive_non_cadre",
-    age_debut: 22,
-    age_liquidation: 64,
-    multiple_salaire: 1.0,
-    profil: "ascendant",
+function proche(obtenu, attendu, tolerance, message = "") {
+  assert.ok(typeof obtenu === "number" && Math.abs(obtenu - attendu) <= tolerance,
+    `${message} : ${obtenu} n'est pas ${attendu} ± ${tolerance}`);
+}
+
+/** La carrière au salaire moyen qu'une page simule, née et partie le 1er janvier. */
+const AU_SALAIRE_MOYEN = {
+  naissance: "1982-01-01", sexe: "H", statut: "salarie_prive_non_cadre",
+  debut: "22", liquidation: "64", unite_revenu: "moyen", salaire: "1.0",
+};
+
+const saisieDe = (champs = {}) => Saisie.depuisRequete(
+  { ...AU_SALAIRE_MOYEN, ...champs }, false, contexte.paquet.presomptions);
+
+const bilanDe = (saisie) => {
+  const comparaison = contexte.simuler(saisie);
+  return bilanDeVie(contexte.simulateur(comparaison.parametres), comparaison);
+};
+
+// -- un bilan ------------------------------------------------------------------
+
+/**
+ * Une pension de 1 000 € par mois en euros de 2026, que les prix seuls
+ * revalorisent : en euros constants, le bilan en garde 1 000 € par mois,
+ * moins ce que les prélèvements retiennent, autant d'années que dure la
+ * retraite. Au niveau de vie de 2026, elle pèse moins, d'autant que les
+ * salaires montent plus vite que les prix.
+ */
+test("une pension que les prix revalorisent garde sa valeur en euros constants", () => {
+  const comparaison = contexte.simuler(saisieDe());
+  const { actuel } = fluxDesSystemes(simulateur, comparaison, { nets: true });
+  const { macro } = simulateur;
+  const annees = [...actuel.niveaux.keys()];
+  const flux = actuel.remplace({
+    niveaux: new Map(annees.map((annee) => [annee, 12_000 * macro.coefficientPrix(2026, annee)])),
   });
-  const comparaison = simulateur.simuler(carriere);
-  const bilan = bilanDeVie(simulateur, comparaison);
-
-  assert.ok(bilan !== null);
-  assert.equal(bilan.generation, 1975);
-  assert.ok(bilan.salaires_nets > 25 && bilan.salaires_nets < 45);
-  assert.ok(bilan.retraite_nette > 8 && bilan.retraite_nette < 22);
-  assert.ok(
-    Math.abs(bilan.total_vie_net - (bilan.salaires_nets + bilan.retraite_nette)) < 1e-9,
-  );
-  assert.ok(
-    Math.abs(
-      bilan.total_vie_apres_impot - (bilan.salaires_apres_impot + bilan.retraite_apres_impot),
-    ) < 1e-9,
-  );
-  assert.ok(bilan.total_vie_apres_impot < bilan.total_vie_net);
-  const euros2026 = bilan.enEurosNiveauDeVie(simulateur.macro, 2026);
-  assert.ok(euros2026.total_vie_net > 1_200_000 && euros2026.total_vie_net < 3_000_000);
-  assert.ok(
-    Math.abs(
-      euros2026.total_vie_net - (euros2026.salaires_nets + euros2026.retraite_nette),
-    ) < 1e-3,
-  );
+  const bilan = bilanDeVie(simulateur, comparaison, "actuel", { actuel: flux });
+  const parMois = bilan.retraite_nette_constante / (12 * bilan.duree_retraite);
+  // La CSG, la CRDS et la CASA, 9,1 %, et 1 % sur la complémentaire.
+  assert.ok(parMois > 1_000 * (1 - 0.101) && parMois < 1_000 * (1 - 0.091), `${parMois}`);
+  const euros = bilan.enEurosNiveauDeVie(macro, 2026);
+  assert.ok(euros.retraite_nette < bilan.retraite_nette_constante);
+  assert.equal(euros.retraite_nette_constante, bilan.retraite_nette_constante);
 });
 
-test("bilanDeVieParGeneration oppose baby-boomer (1948) et zoomer (2005)", () => {
-  const simulateur = contexte.simulateur({ ...contexte.base, conventions_cor: true });
-  const bilans = bilanDeVieParGeneration(simulateur, (generation, age) =>
-    simulateur.carriereSimple({
-      annee_naissance: generation,
-      sexe: "H",
-      affiliation: "salarie_prive_non_cadre",
-      age_debut: 20,
-      age_liquidation: age,
-      multiple_salaire: 1.0,
-      profil: "ascendant",
-    }),
-  );
-
-  assert.deepEqual(
-    bilans.map((b) => b.generation),
-    [...GENERATIONS_BILAN_DE_VIE],
-  );
-  const boomer = bilans.find((b) => b.generation === 1948);
-  const zoomer = bilans.find((b) => b.generation === 2005);
-
-  assert.ok(boomer.duree_carriere < zoomer.duree_carriere);
-  assert.ok(
-    boomer.salaires_nets / boomer.duree_carriere
-      > zoomer.salaires_nets / zoomer.duree_carriere,
-  );
-  assert.ok(boomer.cotisations_retraite < zoomer.cotisations_retraite);
-  assert.ok(boomer.gain_par_annee_travaillee > zoomer.gain_par_annee_travaillee);
-  assert.ok(boomer.retour_sur_effort > zoomer.retour_sur_effort);
+/**
+ * Le bilan d'une carrière entière et ses indicateurs de cycle de vie, sous la
+ * même convention nette, sont les mêmes sommes : le taux de récupération rend
+ * ses cotisations, le taux d'annuité ses salaires nets. Les indicateurs sont
+ * confrontés à TRAJECTOiRE, au COR et à l'OCDE.
+ */
+test("le bilan d'une carrière rend les indicateurs de son cycle de vie", () => {
+  for (const [statut, naissance, debut, liquidation] of [
+    ["salarie_prive_non_cadre", "1982-01-01", "22", "64"],
+    ["salarie_prive_cadre", "1955-06-01", "24", "66"],
+    ["fonctionnaire_etat", "1975-03-01", "25", "65"],
+    ["artisan", "1970-09-01", "25", "67"],
+  ]) {
+    const comparaison = contexte.simuler(saisieDe({ statut, naissance, debut, liquidation }));
+    const flux = fluxDesSystemes(simulateur, comparaison, { nets: true }).actuel;
+    const lus = indicateurs(flux, simulateur, conventionNette(simulateur, comparaison));
+    const bilan = bilanDeVie(simulateur, comparaison);
+    proche(bilan.duree_retraite, lus.duree_retraite, 1e-9, `${statut}, durée de retraite`);
+    proche(bilan.taux_recuperation, lus.taux_recuperation, 1e-9, `${statut}, récupération`);
+    proche(bilan.retraite_nette / bilan.salaires_nets, lus.taux_annuite, 1e-9,
+      `${statut}, annuité`);
+    proche(bilan.retraite_nette / bilan.cotisations_retraite, lus.taux_recuperation, 1e-9,
+      `${statut}, cotisations`);
+  }
 });
 
-test("Contexte.bilanDeVieGenerations inclut la génération saisie à sa place", () => {
-  const saisie = Saisie.depuisRequete({
-    naissance: "1982",
-    sexe: "H",
-    statut: "salarie_prive_cadre",
-    debut: "23",
-    liquidation: "65",
-    unite_revenu: "moyen",
-    salaire: "1.6",
-    profil: "ascendant",
-  }, false, contexte.paquet.presomptions);
-  const serie = contexte.bilanDeVieGenerations(saisie);
-  assert.ok(serie.length === GENERATIONS_BILAN_DE_VIE.length + 1);
-  assert.ok(serie.some((b) => b.generation === 1982));
-  const annees = serie.map((b) => b.generation);
-  assert.deepEqual(annees, [...annees].sort((a, b) => a - b));
+/**
+ * De 22 ans au 1er janvier 2004 à 64 ans au 1er janvier 2046 : quarante-deux
+ * ans, et non les quarante-trois années civiles qu'une année entamée ferait
+ * compter. L'année sans emploi n'est pas une année travaillée.
+ */
+test("les années travaillées se comptent au mois, sans les périodes sans emploi", () => {
+  const entiere = bilanDe(saisieDe());
+  proche(entiere.annees_travaillees, 42, 1e-9, "carrière continue");
+  proche(entiere.gain_par_annee_travaillee, entiere.total_vie_net / 42, 1e-9, "par an");
+  const partieEnJuillet = bilanDe(saisieDe({ liquidation: "64.5" }));
+  proche(partieEnJuillet.annees_travaillees, 42.5, 1e-9, "départ en juillet");
+  const interrompue = bilanDe(saisieDe({
+    metier2_debut: "30", metier2_statut: "chomage_non_indemnise",
+    metier3_debut: "36", metier3_statut: "salarie_prive_non_cadre", metier3_salaire: "1.0",
+  }));
+  proche(interrompue.annees_travaillees, 36, 1e-9, "six ans sans emploi");
+});
+
+// -- d'une génération à l'autre ------------------------------------------------
+
+/**
+ * Chaque génération de la série est celle qu'on obtient en saisissant sa
+ * naissance et son départ : mêmes réglages, même métier, même revenu. C'est ce
+ * qui la rend comparable à la carrière saisie, que la page met en regard.
+ */
+test("chaque génération est celle que la page chiffrerait si on la saisissait", () => {
+  const serie = contexte.bilanDeVieGenerations(saisieDe());
+  assert.deepEqual(serie.map((bilan) => bilan.generation), [...GENERATIONS_BILAN_DE_VIE]);
+  for (const bilan of serie) {
+    const seule = bilanDe(saisieDe({
+      naissance: `${bilan.generation}-01-01`, liquidation: String(bilan.age_depart),
+    }));
+    for (const grandeur of ["salaires_nets", "retraite_nette", "cotisations_retraite",
+      "annees_travaillees", "duree_retraite"]) {
+      proche(bilan[grandeur], seule[grandeur], 1e-9, `${bilan.generation}, ${grandeur}`);
+    }
+  }
+});
+
+/**
+ * Une période sans emploi, que le formulaire range parmi les métiers, suit le
+ * parcours dans chaque génération, au même âge.
+ */
+test("une période sans emploi suit le parcours d'une génération à l'autre", () => {
+  const serie = contexte.bilanDeVieGenerations(saisieDe({
+    metier2_debut: "30", metier2_statut: "chomage_non_indemnise",
+    metier3_debut: "36", metier3_statut: "salarie_prive_non_cadre", metier3_salaire: "1.0",
+  }));
+  assert.equal(serie.length, GENERATIONS_BILAN_DE_VIE.length);
+  for (const bilan of serie) {
+    proche(bilan.annees_travaillees, bilan.age_depart - 22 - 6, 1e-9, `${bilan.generation}`);
+  }
+});
+
+/**
+ * Ce qu'une saisie date, ou que la personne a seule vécu, ne se transpose pas
+ * à une autre génération : rien ne se compare alors, plutôt qu'un parcours
+ * dont ces faits auraient disparu sans le dire.
+ */
+test("un parcours qui tient à sa génération ne se rejoue pas", () => {
+  const cas = {
+    "une naissance d'enfant": { enfants: "1", naissances: "2012" },
+    "des années à temps partiel": { temps_partiel: "2010:2014:80" },
+    "des années sans emploi désignées": { interruptions: "2010:2012:maladie" },
+    "des années outre-mer": { outre_mer: "2010:2014:reunion" },
+    "une retraite progressive": { progressive: "62", quotite: "60" },
+    "un emploi après le départ": { emploi_retraite: "65", emploi_retraite_fin: "67" },
+    "un relevé de carrière": {
+      releve: "2004:salarie_prive_non_cadre:24000:4, 2005:salarie_prive_non_cadre:25000:4",
+    },
+  };
+  for (const [nom, champs] of Object.entries(cas)) {
+    assert.deepEqual(contexte.bilanDeVieGenerations(saisieDe(champs)), [], nom);
+  }
+  // Le conjoint, dont les dates sont les siennes, ne suit pas le parcours : il
+  // ne l'empêche pas.
+  const avecConjoint = contexte.bilanDeVieGenerations(saisieDe({
+    conjoint: "1984", mariage: "2010",
+  }));
+  const seul = contexte.bilanDeVieGenerations(saisieDe());
+  assert.deepEqual(avecConjoint.map((bilan) => bilan.total_vie_net),
+    seul.map((bilan) => bilan.total_vie_net));
+});
+
+/**
+ * La série ne lit que le droit en vigueur : le simulateur ne calcule alors que
+ * lui (`actuelSeul`), et le chiffre comme au milieu des autres systèmes, avant
+ * comme après l'année courante.
+ */
+test("le droit en vigueur seul est celui de la comparaison entière", () => {
+  for (const champs of [{}, { naissance: "1950-03-15", liquidation: "62" },
+    { statut: "fonctionnaire_etat", liquidation: "62" }]) {
+    const carriere = contexte.carriere(saisieDe(champs));
+    const entiere = simulateur.simuler(carriere);
+    const seul = simulateur.simuler(carriere, { actuelSeul: true });
+    assert.ok(entiere.scenarios.length > 0);
+    assert.deepEqual(seul.scenarios, []);
+    assert.equal(seul.actuel.pension_annuelle, entiere.actuel.pension_annuelle);
+    assert.deepEqual(bilanDeVie(simulateur, seul), bilanDeVie(simulateur, entiere));
+  }
+});
+
+/** Qui est né un 29 février se rejoue aussi dans une année qui n'en a pas. */
+test("un 29 février se rejoue dans toutes les générations", () => {
+  const serie = contexte.bilanDeVieGenerations(saisieDe({ naissance: "1984-02-29" }));
+  assert.equal(serie.length, GENERATIONS_BILAN_DE_VIE.length);
+});
+
+/**
+ * Le simulateur ne suit pas les conventions de projection du COR (décision du
+ * propriétaire du 5 octobre 2026, `Parametres.conventions_cor`) : la série non
+ * plus, qui suit les réglages du lecteur.
+ */
+test("la série suit les réglages du site, et non les conventions du COR", () => {
+  assert.equal(PARAMETRES_DEFAUT.conventions_cor, false);
+  const saisie = saisieDe();
+  const [, , , , , jeune] = contexte.bilanDeVieGenerations(saisie);
+  const sousLeCor = contexte.simulateur({
+    ...saisie.parametres(contexte.base), conventions_cor: true });
+  const comparaison = sousLeCor.simuler(contexte.carriere(saisieDe({
+    naissance: "2005-01-01", liquidation: String(jeune.age_depart) })));
+  const duCor = bilanDeVie(sousLeCor, comparaison);
+  assert.ok(Math.abs(jeune.retraite_nette / duCor.retraite_nette - 1) > 1e-3);
+});
+
+/** Au niveau de vie d'une année, l'unité est le salaire moyen de cette année-là. */
+test("le niveau de vie d'une année est son salaire moyen", () => {
+  const bilan = bilanDe(saisieDe());
+  const euros = bilan.enEurosNiveauDeVie(simulateur.macro, 2026);
+  const unite = salaireMoyenAnnuel(simulateur.macro, 2026);
+  proche(euros.total_vie_net, bilan.total_vie_net * unite, 1e-6, "total");
+  proche(euros.total_vie_net, euros.salaires_nets + euros.retraite_nette, 1e-6, "somme");
+  proche(euros.total_vie_apres_impot,
+    euros.salaires_apres_impot + euros.retraite_apres_impot, 1e-6, "après impôt");
 });

@@ -1086,3 +1086,95 @@ def test_la_part_de_vie_de_chaque_generation_est_celle_du_cor_de_2026(cor, porta
     for generation in range(1940, 2001):
         cle = str(generation)
         assert parts[cle] == pytest.approx(duree["part_de_vie"][cle], abs=0.001), generation
+
+
+# ---------------------------------------------------------------------------
+# Le bilan d'une vie : ce qu'on y gagne, et ce qu'on y cotise pour la retraite
+# ---------------------------------------------------------------------------
+
+#: La place du salaire dans l'échelle, sous le plafond de la Sécurité sociale
+#: chaque année : toutes les cotisations portent alors sur tout le salaire.
+SOUS_LE_PLAFOND = 0.6
+
+#: L'année où l'Agirc et l'Arrco, réunies, n'ont plus qu'un taux pour toutes les
+#: entreprises : le COR y trace comme un minimum celui que la loi donne à tous.
+TAUX_UNIQUE_DEPUIS = 2019
+
+#: Ce que la loi retient de 2019 à 2025 du salaire d'un non-cadre sous le
+#: plafond : la vieillesse, 6,90 % plafonnés et 0,40 % de tout le salaire (code
+#: de la sécurité sociale, D. 242-4) ; l'Agirc-Arrco, 3,15 %, et la contribution
+#: d'équilibre général, 0,86 % (accord du 17 novembre 2017) ; la CSG, 9,2 %, et
+#: la CRDS, 0,5 %, sur 98,25 % du salaire (L. 136-1-1, III, et L. 136-8). Ni
+#: maladie ni chômage, que le salarié ne paie plus depuis 2018.
+RETENUES_DU_SALARIE = 0.0690 + 0.0040 + 0.0315 + 0.0086 + (0.092 + 0.005) * 0.9825
+
+#: Ce que la loi retient d'une pension au taux plein : la CSG, 8,3 %
+#: (L. 136-8), la CRDS, 0,5 %, et la contribution additionnelle de solidarité
+#: pour l'autonomie, 0,3 % (L. 137-41) ; la maladie, 1 %, sur la seule
+#: complémentaire (D. 242-8).
+RETENUES_DU_RETRAITE = (0.083 + 0.005 + 0.003, 0.083 + 0.005 + 0.003 + 0.010)
+
+
+def _carriere_sous_le_plafond(debut: int, naissance: int = 1959) -> dict:
+    """Un non-cadre né le 1er janvier, payé 60 % du salaire moyen de ses
+    ``debut`` ans au 31 décembre de ses 66 ans : des années entières."""
+    return {"annee_naissance": naissance, "jour_naissance": 1, "sexe": "H",
+            "affiliation": "salarie_prive_non_cadre", "age_debut": debut,
+            "age_liquidation": 67, "niveau_salaire": SOUS_LE_PLAFOND,
+            "profil_carriere": "plat"}
+
+
+@pytest.fixture(scope="module")
+def bilans(portage) -> dict[str, dict]:
+    """Le bilan d'une vie des carrières que ce chapitre confronte."""
+    cas = [{"cle": "1990-2025", "options": _carriere_sous_le_plafond(31)},
+           {"cle": "2019-2025", "options": _carriere_sous_le_plafond(60)}]
+    for generation in (1960, 1965, 1980):
+        for sexe in ("H", "F"):
+            cas.append({"cle": f"{generation}{sexe}", "pension": 0.5, "options": {
+                **_carriere_sous_le_plafond(20, generation), "sexe": sexe,
+                "age_liquidation": 60}})
+    return _au_portage(bilans={"cas": cas})["bilans"]
+
+
+@pytest.mark.exterieure("COR, rapport annuel de juin 2026, figure 3.1")
+def test_les_cotisations_du_bilan_sont_celles_que_publie_le_cor(bilans):
+    """Trente-six ans de salaire sous le plafond, de 1990 à 2025 : les
+    cotisations du bilan, parts du salarié et de l'employeur, rapportées aux
+    salaires, sont la moyenne des taux que le COR publie pour un non-cadre
+    (rapport de juin 2026, figure 3.1), à 1 % près. Il compte comme le dépôt
+    les contributions d'équilibre ; l'écart est celui de l'Arrco d'avant 1996,
+    que le dépôt lit chez TRAJECTOiRE un peu sous le taux moyen du COR."""
+    publies = _temoin("cor_taux_cotisation.json")
+    taux = [publies["moyen" if annee < TAUX_UNIQUE_DEPUIS else "minimum"][str(annee)]
+            for annee in range(1990, 2026)]
+    bilan = bilans["1990-2025"]
+    assert bilan["salaires_bruts"] == pytest.approx(36 * SOUS_LE_PLAFOND, rel=1e-9)
+    assert bilan["cotisations_retraite"] == pytest.approx(SOUS_LE_PLAFOND * sum(taux), rel=0.01)
+
+
+def test_le_salaire_net_du_bilan_est_celui_que_la_loi_laisse(bilans):
+    """Sept ans de salaire sous le plafond, de 2019 à 2025, aux mêmes taux du
+    salarié : le net du bilan est le brut moins ce que la loi retient, au
+    dix-millième près."""
+    bilan = bilans["2019-2025"]
+    assert bilan["salaires_bruts"] == pytest.approx(7 * SOUS_LE_PLAFOND, rel=1e-9)
+    assert bilan["salaires_nets"] == pytest.approx(
+        7 * SOUS_LE_PLAFOND * (1.0 - RETENUES_DU_SALARIE), rel=1e-4)
+
+
+@pytest.mark.exterieure("COR, rapport annuel de juin 2026, figure 3.6")
+def test_la_retraite_du_bilan_court_l_esperance_de_vie_que_publie_le_cor(cor, bilans):
+    """Une pension d'un demi-salaire moyen chaque année depuis 60 ans : le
+    bilan la sert l'espérance de vie à 60 ans de la génération et du sexe, celle
+    du rapport de juin 2026 à 0,03 an près, et n'en garde que le net, ce que la
+    loi retient d'une pension au taux plein, avec ou sans la maladie de la
+    complémentaire."""
+    sans_maladie, avec_maladie = RETENUES_DU_RETRAITE
+    for generation in (1960, 1965, 1980):
+        for sexe, nom in (("H", "hommes"), ("F", "femmes")):
+            bilan = bilans[f"{generation}{sexe}"]
+            publiee = cor["duree_retraite"]["esperance_60"][nom][str(generation)]
+            assert bilan["duree_retraite"] == pytest.approx(publiee, abs=0.03), generation
+            par_an = bilan["retraite_nette"] / bilan["duree_retraite"]
+            assert 0.5 * (1.0 - avec_maladie) < par_an < 0.5 * (1.0 - sans_maladie), generation
